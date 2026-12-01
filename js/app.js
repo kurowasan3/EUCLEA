@@ -27,7 +27,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.27.3';
+const VERSION = '0.34.0';
 const KEY = 'euclea.v1';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -278,6 +278,30 @@ function relTime(t) {
 }
 
 const view = $('#view');
+
+// 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（入試問題＋内蔵の練習問題）。内訳が要る所ではこれを使う
+function countLabel() {
+  const bank = ENTRIES.filter(e => e.kind === 'bank').length, builtin = ENTRIES.length - bank, n = (x) => x.toLocaleString('ja-JP');
+  return builtin && bank ? `${n(ENTRIES.length)}問（入試問題 ${n(bank)}・内蔵の練習問題 ${n(builtin)}）` : `${n(ENTRIES.length)}問`;
+}
+
+// 切り替えのボタン（難易度・自信・自己採点・想起・テーマ・選択肢など）は、見た目の「選んだ状態」（class="on"）と
+// aria-pressed を常にそろえる。各画面のコードは今のまま class だけを変え、ここで一か所で読み上げ用の状態に写す
+const PRESSABLE = '.toggles > button, .segment > button, .seg3 > button, .feel > button, button.choice, button.subj';
+function syncPressed(el) {
+  if (!(el instanceof Element)) return;
+  const set = (b) => { const v = String(b.classList.contains('on')); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); };
+  if (el.matches(PRESSABLE)) set(el);
+  el.querySelectorAll(PRESSABLE).forEach(set);
+}
+syncPressed(document.body);
+new MutationObserver((muts) => {
+  for (const m of muts) {
+    if (m.type === 'attributes') syncPressed(m.target);
+    else m.addedNodes.forEach(syncPressed);
+  }
+}).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
 let activeGraphs = [];
 function clearGraphs() { activeGraphs.forEach(g => g.destroy()); activeGraphs = []; }
 
@@ -381,7 +405,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech'].includes(tab) ? 'today' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -390,7 +414,8 @@ function route() {
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
-  if (tab === 'practice') return renderPractice();
+  if (tab === 'practice') return renderPractice(arg);
+  if (tab === 'sets') return renderSets();
   if (tab === 'search') return renderSearch(arg);
   if (tab === 'techs') return renderTechs(arg);
   if (tab === 'tech') return renderTech(arg);
@@ -539,7 +564,7 @@ function renderTech(id) {
           ${m.wrong.length ? `<button class="btn" id="twrong">完答できなかった問題 ${Math.min(m.wrong.length, 20)}問</button>` : ''}
           ${transfer.length ? `<button class="btn" id="ttransfer">違う文脈で使う ${transfer.length}問</button>` : ''}
         </div>
-        <p class="muted small" style="margin:8px 0 0">ホームで選んでいる難易度（大学数学：${pr.levels.map(l => LEVELS[l]).join('・') || 'なし'}／検定：${pr.examLevels.map(l => EXAM_LEVELS[l]).join('・') || 'なし'}）の中から、この解法を主に使う問題を、まだ解いていないものからやさしい順に出します。ここから解いた結果は「解法を知らされて解いた」として記録し、習得の判定では区別します。</p>
+        <p class="muted small" style="margin:8px 0 0">「出題の設定」の難易度（大学数学：${pr.levels.map(l => LEVELS[l]).join('・') || 'なし'}／検定：${pr.examLevels.map(l => EXAM_LEVELS[l]).join('・') || 'なし'}）の中から、この解法を主に使う問題を、まだ解いていないものからやさしい順に出します。ここから解いた結果は「解法を知らされて解いた」として記録し、習得の判定では区別します。</p>
       </div>
       <h2>この解法を使う問題</h2>
       <p class="muted small" style="margin:-4px 0 6px">主に使う ${t.main.length}問・補助的に使う ${t.ids.length - t.main.length}問。${TECH.manual.size ? '' : '問題のタグから自動で結びつけています。'}</p>
@@ -702,20 +727,55 @@ function planSummary(plan) {
     + (plan.short ? `（${plan.short.text}）` : '');
 }
 const COURSE_BLURB = {
-  univ: '解析・代数・幾何・確率統計など大学数学の全分野から、分野を混ぜて出します。',
-  suken1: '数学検定1級の1次（計算技能）・2次（数理技能）と同じ形式の問題を、分野を混ぜて出します。',
-  stat: '統計検定2級・準1級・1級の範囲から、本番に近い形式で出します。級は下の科目ごとの演習や「複数の分野を組み合わせて選ぶ」で絞れます。',
-  actuary: 'アクチュアリー資格試験1次（数学・生保数理・損保数理・年金数理・会計経済投資理論）の範囲から、本番に近い形式で出します。',
+  univ: '大学数学の全分野から、分野を混ぜて出します。',
+  suken1: '数検1級の1次・2次と同じ形式で、分野を混ぜて出します。',
+  stat: '統計検定2級・準1級・1級の範囲から、本番に近い形式で出します。',
+  actuary: 'アクチュアリー1次の5科目から、本番に近い形式で出します。',
 };
+// 科目の表示名（数I → 数学I、融合 → 融合問題）
+const subjLabel = (name) => name;
+// 選んだ難易度の要約：続いていれば「基礎〜入試基礎」、全部なら「全難易度」
+// コースに合わせる：大学数学は LEVELS（5段階）、検定は EXAM_LEVELS（易・標準・難）
+function levelsLabel(exam = !!curCourse().exam, levels = exam ? state.practice.examLevels : state.practice.levels) {
+  const N = exam ? EXAM_LEVELS : LEVELS;
+  const ls = [...levels].sort((x, y) => x - y);
+  if (ls.length === Object.keys(N).length) return '全難易度';
+  if (ls.length === 1) return N[ls[0]];
+  const run = ls.every((v, i) => !i || v === ls[i - 1] + 1);
+  return run ? `${N[ls[0]]}〜${N[ls.at(-1)]}` : ls.map(k => N[k]).join('・');
+}
+
+// 出題の設定（難易度・問題数）を下から出すシートで変える。保存先は今と同じ practice.levels・practice.size
+function openLevelSheet(onChange) {
+  const pr = state.practice;
+  const opener = document.activeElement;
+  const el = document.createElement('div');
+  el.className = 'c-sheet';
+  el.innerHTML = `<div class="c-sheet__box" role="dialog" aria-modal="true" aria-labelledby="lvsheet-t">
+    <div class="sheet-head"><b id="lvsheet-t">出題の設定</b><button class="c-btn c-btn--ghost" id="lvdone">閉じる</button></div>
+    <div class="sheet-body" id="lvsheet"></div></div>`;
+  document.body.appendChild(el);
+  const draw = () => {
+    const bar = levelToolbar(pr, () => { draw(); onChange(); });
+    $('#lvsheet').innerHTML = `<p class="sheet-label">難易度（${esc(curCourse().name)}・複数選べます）</p>${bar.html}
+      <p class="sheet-note">今日の演習・全分野ランダム・分野から選ぶ演習に使います。いまの範囲：<b>${levelsLabel()}・${pr.size}問</b>（${pool({ fields: curFields(), levels: LVP() }).length}問から）</p>`;
+    bar.bind();
+  };
+  draw();
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); if (opener && document.contains(opener)) opener.focus(); else $('#lvopen')?.focus(); };
+  const onKey = (ev) => { if (ev.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  el.addEventListener('click', (ev) => { if (ev.target === el) close(); });
+  $('#lvdone', el).addEventListener('click', close);
+  $('#lv button', el)?.focus();
+}
+
 function renderToday() {
   const pr = state.practice;
   const course = curCourse(), cf = curFields();
-  const solved = (list) => list.filter(e => state.problems[e.id]).length;
-  const all = pool({ fields: cf, levels: LVP() });
   const due = dueEntries(state, { fields: cf }).length;
   const marked = markedIds();
   const tabs = courseTabs(renderToday);
-  const bar = levelToolbar(pr, renderToday);
   const today = dayKey();
   const doneN = state.log.filter(l => dayKey(l.t) === today).length;
   const goal = pr.size;
@@ -726,60 +786,60 @@ function renderToday() {
   const plan = todayPlan(pr, weak);
   const firstRun = !state.log.length && !resume;   // 初めて：説明と「まず8問」だけを大きく出す
   const planText = planSummary(plan);
+  const solved = (list) => list.filter(e => state.problems[e.id]).length;
+  const row = (attrs, title, desc = '', count = '') => `<button class="c-row" ${attrs}><span class="c-row__body"><span class="c-row__title">${title}</span>${desc ? `<span class="c-row__desc">${desc}</span>` : ''}</span>${count ? `<span class="c-row__count">${count}</span>` : ''}<span class="c-row__chev" aria-hidden="true">›</span></button>`;
+  // 今日の演習のカード。初めての人は「まず8問」が主役なので、問題を探すの下に置く（最初の画面で吹き出しに隠れないように）
+  const todayCard = `
+      <section class="today-card${firstRun ? ' is-sub' : ''}" aria-label="今日の演習">
+        <button class="${firstRun ? 'hero alt' : 'hero'}" id="todaygo" ${plan.steps.length ? '' : 'disabled'}>
+          <b>今日の演習を始める</b>
+          <span>${planText || '今は出題できる問題がありません'}。${COURSE_BLURB[course.id] || ''}どの解法を使うかを見抜く練習になります。</span>
+        </button>
+        <button class="lv-summary" id="lvopen" aria-haspopup="dialog"><span>出題の設定：<b>${levelsLabel()}・${pr.size}問</b></span><span class="lv-summary__go">変更 ›</span></button>
+      </section>
+`;
   view.innerHTML = `
-    <div class="fade-in">
-      <div class="kicker">EUCLEA · ${esc(course.name)}</div>
-      <h1>今日の学習</h1>
+    <div class="fade-in home">
+      <h1 class="home-h1">今日</h1>
       ${tabs.html}
+      ${firstRun ? '' : `<div class="goal" aria-label="今日の進み具合">
+        <span>今日 <b>${doneN}</b> / ${goal}問${doneN >= goal ? '　目標達成' : ''}${due ? `<span class="goal-due">・復習待ち ${due}問</span>` : ''}</span>
+        <span class="bar"><div style="width:${Math.min(100, Math.round(doneN / Math.max(1, goal) * 100))}%"></div></span>
+      </div>`}
       ${firstRun ? `<div class="panel first-run">
         <p style="margin:0;line-height:1.8"><b>EUCLEA は、大学数学・数学検定1級・統計検定・アクチュアリー試験の問題を解きながら「解法」（考え方の型）を身につけるアプリです。</b>解いた結果から、問題ごとに解き直す時期と、解法ごとの身につき具合を記録し、次に解く問題を選びます。上のタブでコースを選べます。</p>
         <button class="hero" id="firstgo" style="margin-top:12px"><b>まず8問解いてみる</b><span>${course.exam ? `${esc(course.name)}の易しめ〜標準の問題` : '基礎〜演習の問題'}を、分野を混ぜて出します。紙と鉛筆を用意してください。</span></button>
-        <p class="muted small" style="margin:8px 0 0">慣れてきたら、下の難易度ボタンで範囲を変えられます。解法の一覧は「解法から選ぶ」から見られます。</p>
+        <p class="muted small" style="margin:8px 0 0">慣れてきたら、「出題の設定」で難易度と問題数を変えられます。解法の一覧は「解法から選ぶ」から見られます。</p>
       </div>` : ''}
-      ${firstRun ? '' : `<div class="goal" aria-label="今日の進み具合">
-        <span>今日 <b>${doneN}</b> / ${goal}問${doneN >= goal ? '　目標達成' : ''}</span>
-        <span class="bar"><div style="width:${Math.min(100, Math.round(doneN / Math.max(1, goal) * 100))}%"></div></span>
-      </div>`}
+      ${firstRun ? '' : todayCard}
       ${resume ? `<div class="resume-row">
-        <button class="hero alt" id="resume"><b>前回の続き</b><span>全${resume.steps.length}問の ${resume.i + 1}問目から再開します。</span></button>
-        <button class="btn ghost small" id="dropresume">続きを破棄</button>
+        <button class="c-row resume" id="resume"><span class="c-row__body"><span class="c-row__title">前回の続き</span><span class="c-row__desc">全${resume.steps.length}問の ${resume.i + 1}問目から再開します</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>
+        <button class="linkbtn" id="dropresume">続きを破棄</button>
       </div>` : ''}
-      <button class="${firstRun ? 'hero alt' : 'hero'}" id="todaygo" ${plan.steps.length ? '' : 'disabled'}>
-        <b>今日の演習を始める</b>
-        <span>${planText || '今は出題できる問題がありません'}。${COURSE_BLURB[course.id]}どの解法を使うかを見抜く練習になります。</span>
-      </button>
-      ${weak ? `<p class="weak-note">苦手な分野：<b>${esc(weak.f.name)}</b>（得意度 ${Math.round(weak.score * 100)}・${weak.n}問の結果${weak.n < 10 ? '・暫定' : ''}）<button class="linkbtn" id="weakgo">この分野だけ演習 ›</button></p>` : ''}
-      ${bar.html}
-      <div class="btn-row" style="margin-top:0">
-        <button class="btn" id="random">${course.exam ? 'このコースをランダム' : '全分野ランダム'}</button>
-        ${due ? `<button class="btn" id="review">復習だけ ${due}問</button>` : ''}
-        ${marked.length ? `<button class="btn" id="bmset">★ ブックマーク ${marked.length}問</button>` : ''}
-      </div>
-      <p class="sub" style="margin:12px 2px 0">解いた問題 ${solved(all)} / ${all.length}（${esc(course.name)}・選んだ難易度）</p>
-      <form class="search" id="sform" role="search">
-        <input type="search" id="sq" placeholder="問題を探す（例：留数、シロー、区間推定）" enterkeyhint="search" autocomplete="off">
+      ${firstRun ? '' : `<div class="c-list home-list">
+        ${due ? row('id="review"', `復習待ち ${due}問`, '解き直す時期が来た問題だけを解く') : `<div class="c-row is-empty"><span class="c-row__body"><span class="c-row__title">復習待ちはありません</span></span></div>`}
+        ${weak ? row('id="weakgo"', `苦手な分野：${esc(weak.f.name)}`, `得意度 ${Math.round(weak.score * 100)}・${weak.n}問の結果${weak.n < 10 ? '・暫定' : ''}。この分野だけ演習する`) : ''}
+      </div>`}
+      <form class="search home-search" id="sform" role="search">
+        <input type="search" id="sq" placeholder="問題を探す（番号・語。例：留数、シロー、AN-04-005）" enterkeyhint="search" autocomplete="off" aria-label="問題を探す">
         <button class="btn" type="submit">検索</button>
       </form>
-      <div id="sets"></div>
-      <h2>分野ごとに演習</h2>
-      ${subjectsWithFields(course.id).map(sub => {
-        const subAll = pool({ fields: sub.fields.map(f => f.key), levels: LVP() });
-        return `<div class="subj-block">
-          <button class="subj-row" data-s="${esc(sub.name)}" ${subAll.length ? '' : 'disabled'}>
-            <b>${esc(sub.name)}</b><span>${solved(subAll)} / ${subAll.length}</span><i>まとめて ›</i>
-          </button>
-          ${sub.fields.map(f => {
-            const list = pool({ fields: [f.key], levels: LVP() }), d = solved(list);
-            return `<button class="unit-row" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
-              <span class="nm">${esc(f.name)}</span><span class="ct">${d} / ${list.length}</span>
-              <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span>
-            </button>`;
-          }).join('')}
-        </div>`;
-      }).join('')}
-      <div class="btn-row">
-        <a class="btn ghost" href="#techs" id="techlink">解法から選ぶ</a>
-        <button class="btn ghost" id="pick">複数の分野を組み合わせて選ぶ</button>
+      ${firstRun ? todayCard : ''}
+      <div class="c-section"><h2 class="c-section__title">分野から選ぶ</h2><a class="c-section__more" href="#practice" id="pick">組み合わせて選ぶ ›</a></div>
+      <div class="subj-grid">${subjectsWithFields(course.id).map(sub => {
+        const list = pool({ fields: sub.fields.map(f => f.key), levels: LVP() }), d = solved(list);
+        return `<a class="subj-cell" href="#practice=${encodeURIComponent(sub.name)}" data-s="${esc(sub.name)}">
+          <b>${esc(subjLabel(sub.name))}</b><span class="ct">${d} / ${list.length}</span>
+          <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span></a>`;
+      }).join('')}</div>
+      <div class="c-list home-list" style="margin-top:12px">
+        <a class="c-row" href="#techs" id="techlink"><span class="c-row__body"><span class="c-row__title">解法から選ぶ</span><span class="c-row__desc">考え方の型${TECH ? ` ${TECH.list.length}枚` : ''}と、身につき具合</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
+      </div>
+      <div class="c-section"><h2 class="c-section__title">その他</h2></div>
+      <div class="c-list home-list">
+        ${marked.length ? row('id="bmset"', `★ ブックマーク ${marked.length}問`) : ''}
+        <a class="c-row" href="#sets" id="setslink"><span class="c-row__body"><span class="c-row__title">問題セット</span><span class="c-row__desc" id="setsdesc">決まった問題を順に解く</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
+        ${row('id="random"', course.exam ? 'このコースをランダム' : '全分野ランダム', `${esc(course.short || course.name)}・${levelsLabel()}から${pr.size}問`)}
       </div>
       <details class="howto">
         <summary>このアプリの学び方</summary>
@@ -793,7 +853,6 @@ function renderToday() {
       </details>
     </div>`;
   tabs.bind();
-  bar.bind();
   if (!greeted) { greeted = true; setTimeout(() => birdSay(birdMessage('greet'), { sound: false }), 700); }
   const go = (fields) => {
     const cfg = { fields, levels: LVP(), size: pr.size };
@@ -804,6 +863,7 @@ function renderToday() {
   $('#todaygo').addEventListener('click', () => {
     if (plan.steps.length) startSession(plan.steps, { today: true, levels: LVP(), fields: cf, size: pr.size }); else toast('今は出題できる問題がありません');
   });
+  $('#lvopen').addEventListener('click', () => openLevelSheet(renderToday));
   $('#resume')?.addEventListener('click', () => resumeSession(resume));
   $('#firstgo')?.addEventListener('click', () => {
     const lv = { univ: [0, 1, 2], exam: [1, 2] };
@@ -812,17 +872,30 @@ function renderToday() {
   });
   $('#dropresume')?.addEventListener('click', () => { if (confirm('中断した演習の続きを破棄しますか？（解いた記録は残ります）')) { clearSavedSession(); renderToday(); } });
   $('#weakgo')?.addEventListener('click', () => go([weak.f.key]));
-  $$('.unit-row').forEach(b => b.addEventListener('click', () => go([b.dataset.f])));
-  $$('.subj-row').forEach(b => b.addEventListener('click', () => go(FIELDS.filter(f => f.subject === b.dataset.s).map(f => f.key))));
-  $('#pick').addEventListener('click', () => { location.hash = '#practice'; });
   $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const q = $('#sq').value.trim(); if (q) location.hash = '#search=' + encodeURIComponent(q); });
-  drawSets();
   $('#review')?.addEventListener('click', () => {
     const st = pickReview(state, { fields: cf, size: pr.size });
     if (st.length) startSession(st, { review: true, fields: cf, size: pr.size });
   });
   // ブックマーク：混ぜて最大30問（交互練習になるように、付けた順ではなく混ぜる）
   $('#bmset')?.addEventListener('click', () => openIds(shuffle(marked).slice(0, 30)));
+  // 問題セットの行：セットの数と、途中まで解いたセットの数
+  if (M_CAT.loadCollections) M_CAT.loadCollections().then(cols => {
+    const d = $('#setsdesc'); if (!d || !cols.length) return;
+    const going = cols.filter(c => { const k = M_CAT.collectionProgress(state, c); return k > 0 && k < c.items.length; }).length;
+    d.textContent = `${cols.length}セット${going ? `・続きから ${going}セット` : ''}`;
+  }).catch(() => {});
+}
+
+// 問題セットの一覧（#sets）。ホームから1つ深い所に移した（中身・共有リンク #set= の動きは今のまま）
+function renderSets() {
+  view.innerHTML = `<div class="fade-in">
+    <a class="back-link" href="#today">‹ 今日</a>
+    <h1>問題セット</h1>
+    <p class="sub">決まった問題を順に解きます。途中でやめても、次は続きから出します。</p>
+    <div id="sets"><p class="muted">読み込んでいます…</p></div>
+  </div>`;
+  drawSets();
 }
 
 // ---------- 問題セット・共有リンク・検索 ----------
@@ -837,7 +910,7 @@ async function drawSets() {
   // EUCLEA：今のコースの問題セットだけ（先頭の問題の分野で判定）
   const cols = (await M_CAT.loadCollections()).filter(c => { const e = c.items.length && entryById.get(c.items[0].id); return e && courseOfField(e.f) === state.practice.course; });
   if (!cols.length || !document.body.contains(box)) return;
-  box.innerHTML = `<h2>問題セット</h2>${cols.map(c => {
+  box.innerHTML = `${cols.map(c => {
     const done = M_CAT.collectionProgress(state, c), n = c.items.length;
     return `<div class="set-card">
       <button class="set-main" data-set="${esc(c.id)}">
@@ -862,7 +935,7 @@ function resRow(e, note = '') {
   const f = fieldByKey[e.f] || {};
   return `<button class="res-row" data-pid="${esc(e.id)}">
         <span class="nm">${e.th || esc(e.id)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
-        <span class="muted small">${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${levelNameOf(e.lv, e.f)}</span>${valueChip(e)}${state.problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
+        <span class="muted small"><span class="rid">${esc(e.id)}</span>　${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${levelNameOf(e.lv, e.f)}</span>${valueChip(e)}${state.problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
       </button>`;
 }
 function openIds(ids) {
@@ -895,10 +968,10 @@ async function renderSearch(q) {
   const pr = state.practice;
   const bar = levelToolbar(pr, () => renderSearch(q));
   view.innerHTML = `<div class="fade-in">
-    <div class="kicker">問題を探す</div>
+    <div class="kicker">入試問題 ${ENTRIES.filter(e => e.kind === 'bank').length.toLocaleString('ja-JP')}問から探す</div>
     <h1>検索</h1>
     <form class="search" id="sform" role="search">
-      <input type="search" id="sq" value="${esc(q)}" placeholder="例：漸化式 確率、回転体、チェビシェフ" enterkeyhint="search" autocomplete="off">
+      <input type="search" id="sq" value="${esc(q)}" placeholder="例：漸化式 確率、回転体、問題番号 III-DIF-374" enterkeyhint="search" autocomplete="off">
       <button class="btn" type="submit">検索</button>
     </form>
     ${bar.html}
@@ -912,22 +985,27 @@ async function renderSearch(q) {
   try { res = await M_CAT.searchProblems(q, { levels: LVP() }); }
   catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
   dataWarn();
-  const found = res.length;
+  const found = res.length, hiddenByLevel = res.hiddenByLevel || 0;
+  // 問題番号がそのまま一致した問題は，並べ方・絞り込みにかかわらず先頭に出す
+  const exact = M_CAT.exactIdHit(q);
   res = sortResults(filterResults(res));
+  if (exact && found && !res.includes(exact)) res = [exact, ...res];
+  else if (exact && res.includes(exact)) res = [exact, ...res.filter(e => e !== exact)];
+  const hiddenNote = hiddenByLevel ? `<p class="small muted" style="margin:0 0 8px">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（上の難易度ボタンで広げられます）。</p>` : '';
   const tools = `<div class="sres-tools"><select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <select id="ssort" aria-label="並べ方">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${sortKey() === k ? 'selected' : ''}>${v}順</option>`).join('')}</select></div>`;
   const bindTools = () => {
     $('#ssort').addEventListener('change', (ev) => { pr.sort = ev.target.value; save(); renderSearch(q); });
     $('#sfilter').addEventListener('change', (ev) => { pr.sfilter = ev.target.value; save(); searchShown = 30; renderSearch(q); });
   };
-  if (!found) { box.innerHTML = '<p class="muted">見つかりませんでした。言葉を短くするか、難易度の選択を広げてみてください。</p>'; return; }
+  if (!found) { box.innerHTML = hiddenByLevel ? `<p class="muted">選んだ難易度では見つかりませんでした。ほかの難易度に ${hiddenByLevel}問あります。上の難易度ボタンで広げてください。</p>` : '<p class="muted">見つかりませんでした。言葉を短くしてみてください。</p>'; return; }
   if (!res.length) { box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${found}問のうち「${SFILTERS[sfilterKey()]}」の問題はありません</p>${tools}</div>`; bindTools(); return; }
   const fresh = res.filter(e => !state.problems[e.id]);
   const pickIds = [...fresh, ...res.filter(e => state.problems[e.id])].slice(0, pr.size).map(e => e.id);
   box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${sfilterKey() === 'all' ? `${res.length}問 見つかりました（未着手 ${fresh.length}問）` : `${found}問のうち「${SFILTERS[sfilterKey()]}」${res.length}問`}</p>
       ${tools}</div>
     <div class="btn-row" style="margin-top:0"><button class="btn primary" id="sgo">${pickIds.length}問 演習する</button><button class="btn ghost" id="sshare">リンクをコピー</button></div>
-    ${techHitsHTML(q)}
+    ${hiddenNote}${techHitsHTML(q)}
     <div class="results">${res.slice(0, searchShown).map(e => resRow(e)).join('')}</div>
     ${res.length > searchShown ? `<button class="btn ghost block" id="smore">さらに表示（残り ${res.length - searchShown}問）</button>` : ''}`;
   math(box);
@@ -938,10 +1016,24 @@ async function renderSearch(q) {
   $$('.res-row', box).forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
 }
 
+// 問題の本文を読み込めなかったとき：理由と「もう一度読み込む」「今日の学習へ戻る」（学習記録・中断した演習はそのまま）
+function loadFailed(e, retry) {
+  const offline = navigator.onLine === false;
+  view.innerHTML = `<div class="panel load-failed fade-in" role="alert">
+    <h2 style="margin-top:0">問題を読み込めませんでした</h2>
+    <p class="sub">${offline ? 'オフラインのようです。電波のある場所で、もう一度読み込んでください。一度開いた問題は、オフラインでも開けます。' : '通信がうまくいきませんでした。少し待ってから、もう一度読み込んでください。'}</p>
+    <p class="small muted">${esc(e && e.message || '')}</p>
+    <button class="btn primary block" id="lretry">もう一度読み込む</button>
+    <button class="btn ghost block" id="lback" style="margin-top:10px">今日の学習へ戻る</button>
+  </div>`;
+  $('#lretry').addEventListener('click', () => retry());
+  $('#lback').addEventListener('click', () => { if (location.hash !== '#today') location.hash = '#today'; else route(); });
+}
+
 async function startSession(steps, cfg = null) {
   view.innerHTML = '<p class="muted" style="padding:40px 4px">問題を読み込んでいます…</p>';
   try { await ensureBodies(steps.map(s => s.pid).filter(Boolean)); dataWarn(); }
-  catch (e) { showBanner(`<b>問題を読み込めませんでした</b>${esc(e.message)}`); route(); return; }
+  catch (e) { return loadFailed(e, () => startSession(steps, cfg)); }
   session = { steps, i: 0, results: [], cfg };
   saveSession();
   if (!studyStart || Date.now() - lastActivity > 15 * 60000) { studyStart = Date.now(); breakNotified = 0; }
@@ -955,7 +1047,7 @@ async function resumeSession(d) {
   const steps = d.steps.slice(d.i).filter(st => st.kind !== 'problem' || entryById.has(st.pid));
   view.innerHTML = '<p class="muted" style="padding:40px 4px">問題を読み込んでいます…</p>';
   try { await ensureBodies(steps.map(s => s.pid).filter(Boolean)); dataWarn(); }
-  catch (e) { showBanner(`<b>問題を読み込めませんでした</b>${esc(e.message)}`); route(); return; }
+  catch (e) { return loadFailed(e, () => resumeSession(d)); }
   // 進み具合の表示を保つため、解き終えた分も steps に残して i から始める
   session = { steps: [...d.steps.slice(0, d.i), ...steps], i: d.i, results: Array.isArray(d.results) ? d.results : [], cfg: d.cfg || null };
   saveSession();
@@ -1012,6 +1104,27 @@ const FEEL = [
   { k: 1, label: '手が出ない' }, { k: 2, label: '苦戦' }, { k: 3, label: 'ふつう' }, { k: 4, label: 'ほぼ解けた' }, { k: 5, label: '余裕' },
 ];
 
+// 答えの図（管理表の「答えの図」列）：図示せよ・軌跡・領域などの答えを，解説の中にグラフで描く
+function answerFigureHTML(list) {
+  return (Array.isArray(list) ? list : [list]).map(af => `<div class="afig"><div class="afig-title">${af.t ? `答えの図：${af.t}` : '答えの図'}</div>
+    <div class="afig-host" data-af="${encodeURIComponent(JSON.stringify(af))}"></div>
+    <div class="sliders afig-sl"></div>
+    ${af.n ? `<p class="afig-note">${af.n}</p>` : ''}</div>`).join('') +
+    '<p class="muted small afig-help">境界の実線は含む，破線は含まない。指でずらす・＋−で拡大縮小できます。</p>';
+}
+function mountAnswerFigures(root) {
+  $$('.afig-host:not([data-on])', root).forEach((host) => {
+    host.dataset.on = '1';
+    let af; try { af = JSON.parse(decodeURIComponent(host.dataset.af)); } catch (e) { return; }
+    const view = af.v ? { xmin: af.v[0], xmax: af.v[1], ymin: af.v[2], ymax: af.v[3], free: !!af.f } : undefined;
+    try {
+      const g = mountGraph(host, af.e, { view, three: af.m === '3d', mode: af.m === '3d' ? undefined : af.m === 'complex' ? 'complex' : 'xy' });
+      const sl = host.parentElement.querySelector('.afig-sl');
+      if (sl && g.paramNames && g.paramNames().length) renderSliders(sl, g);
+    } catch (e) { /* 描けないときは mountGraph がメッセージを出す */ }
+  });
+}
+
 // 解説を読みやすく：文の終わりで改行し、∫・Σ・lim を大きく表示する
 function bigOps(html) {
   return html.replace(/\$([^$]+)\$/g, (m, body) => /\\(int|iint|sum|prod|lim)\b/.test(body) && !/\\displaystyle/.test(body) ? `$\\displaystyle ${body}$` : m);
@@ -1027,6 +1140,115 @@ function formatSolution(html) {
   t = t.replace(/\$([^$]+)\$([．。，、])/g, (m, body, p) => `$${body}\\text{${p}}$`);
   t = t.replace(/(<br>\s*){2,}/g, '<br>').replace(/<br>\s*(<\/?(div|ol|ul|li|table)\b)/g, '$1').replace(/<br>\s*$/, '');
   return bigOps(t);
+}
+
+// 「答」の枠に入れるのは答えだけにする。太字（\boldsymbol）の答えを含む1文を，途中の計算（枠の上にふつうの文として出す）と
+// 答え（枠の中）に分ける。
+//   ・太字の数式より前に数式があれば，そこまでは計算として枠の外へ。前が短い言葉だけ（「よって最大値は」など）なら枠に残す
+//   ・太字と同じ数式の中に計算があるとき（$a+b=\frac12+\frac13=\boldsymbol{\frac56}$ など）は，その数式を（太字をはずして）枠の外に出し，
+//     枠には「左辺＝答え」（左辺が短い名前のときだけ）か答えだけを入れる
+const ANSWER_BOLD = /\\boldsymbol/;
+const MATH_SEG = /\$[^$]*\$|\\\[[\s\S]*?\\\]/g;
+function stripBold(tex) {
+  let out = '', i = 0;
+  while (i < tex.length) {
+    const k = tex.indexOf('\\boldsymbol', i);
+    if (k < 0) { out += tex.slice(i); break; }
+    out += tex.slice(i, k); let j = k + 11;
+    while (tex[j] === ' ') j++;
+    if (tex[j] !== '{') { i = j; continue; }
+    let d = 0, e = j;
+    for (; e < tex.length; e++) { if (tex[e] === '{') d++; else if (tex[e] === '}' && --d === 0) break; }
+    out += tex.slice(j + 1, e); i = e + 1;
+  }
+  return out;
+}
+// 数式の中の，入れ子の外にある「=」で分ける
+function topLevelEq(tex) {
+  const parts = []; let d = 0, last = 0;
+  for (let i = 0; i < tex.length; i++) {
+    const c = tex[i];
+    if (c === '{' || c === '(' || c === '[') d++;
+    else if (c === '}' || c === ')' || c === ']') d--;
+    else if (c === '=' && d === 0 && tex[i - 1] !== '\\') { parts.push(tex.slice(last, i)); last = i + 1; }
+  }
+  parts.push(tex.slice(last));
+  return parts;
+}
+// 左辺が「名前」と言える短い式か（S，V(l)，P_n，f(0)+f(1)，\mathrm{MQ} など。分数・積分などの計算を含まない）
+const simpleLHS = (t) => { const x = t.trim(); return !!x && x.length <= 24 && !/\\(d?frac|t?frac|int|sum|lim|cdot|times|log|sqrt|left|right|binom)\b/.test(x); };
+// 入れ子の外の「\\」（別行立ての数式の改行）で行に分ける
+function splitRows(tex) {
+  const rows = []; let d = 0, last = 0;
+  for (let i = 0; i < tex.length; i++) {
+    const c = tex[i];
+    if (c === '{') d++; else if (c === '}') d--;
+    else if (c === '\\' && tex[i + 1] === '\\' && d === 0) {
+      rows.push(tex.slice(last, i)); i++;
+      const m = tex.slice(i + 1).match(/^\s*\[[^\]]*\]/); if (m) i += m[0].length;
+      last = i + 1;
+    }
+  }
+  rows.push(tex.slice(last));
+  return rows.map(r => r.trim()).filter(Boolean);
+}
+const tidyEnd = (t) => t.replace(/(\\text\{[．。，、]\}|\\quad|\\qquad|[.,．，;\s])+$/, '');
+// 1つの式（行）から枠に入れる答えを取り出す。太字がなければ null（計算の行）。calc は「この行に計算が含まれる」
+function answerPiece(row) {
+  const k = row.indexOf('\\boldsymbol');
+  if (k < 0) return { piece: null, calc: true };
+  let calc = false, piece = row;
+  const before = row.slice(0, k);
+  if (before.trim()) {
+    const eq = topLevelEq(before);                         // 末尾が「=」なら最後は空
+    const lhs = eq.length >= 2 && !eq[eq.length - 1].trim() ? eq[0] : null;
+    if (!(lhs !== null && eq.length === 2 && simpleLHS(lhs))) {   // 同じ式の中に計算がある
+      calc = true;
+      piece = (lhs !== null && simpleLHS(lhs) ? lhs.trim() + '=' : '') + row.slice(k);
+    }
+  }
+  piece = tidyEnd(piece);
+  // 太字の中が「A=（計算）=答え」のときは，最初の左辺と最後の値だけを枠に（a=b=1 のような短い連なり・並べた答えはそのまま）
+  piece = piece.replace(/\\boldsymbol\s*\{([\s\S]*)\}$/, (all, inner) => {
+    const eqs = topLevelEq(inner);
+    if (eqs.length < 3 || /\\q?quad|\\text|[,;]/.test(inner) || eqs.slice(1, -1).every(x => /^[A-Za-z0-9_'{}\\ ]{1,8}$/.test(x.trim()))) return all;
+    calc = true;
+    return `\\boldsymbol{${eqs[0].trim()}=${eqs[eqs.length - 1].trim()}}`;
+  });
+  return { piece: balanceLR(tidyEnd(piece)), calc };
+}
+// 途中で切った式の \left・\right の数をそろえる（相手のないものは外す）
+function balanceLR(t) {
+  const L = (t.match(/\\left\b/g) || []).length, R = (t.match(/\\right\b/g) || []).length;
+  if (R > L) { let n = R - L; t = t.replace(/\\right\s*(\\[{}|]|\\[a-z]+|[)\]|.])/g, (m) => n-- > 0 ? '' : m); }
+  if (L > R) { let n = L - R; t = t.replace(/\\left\s*(\\[{}|]|\\[a-z]+|[(\[|.])/g, (m) => n-- > 0 ? '' : m); }
+  return t;
+}
+function splitAnswerLine(h) {
+  if (/\\text\s*\{[^}]*\$/.test(h)) return { pre: '', ans: h };   // \text{$x$ …} のように数式が入れ子：分けずにこれまでどおり
+  const segs = [...h.matchAll(MATH_SEG)];
+  const pieces = []; let clean = true;
+  for (const m of segs) {
+    const display = m[0].startsWith('\\[');
+    let body = display ? m[0].slice(2, -2) : m[0].slice(1, -1);
+    if (!body.includes('\\boldsymbol')) { clean = false; continue; }   // 太字のない数式＝途中の計算
+    if (display) {
+      clean = false;                                       // 別行立ての数式は枠の外に残し，枠には答えだけを1行で
+      body = body.replace(/\\(begin|end)\{(gathered|aligned|align\*?|gather\*?|split)\}/g, '');
+      if (/\\begin\{/.test(body)) return { pre: '', ans: h };            // cases・array など：分けずにこれまでどおり
+    }
+    const rows = display ? splitRows(body) : [body];
+    for (let row of rows) {
+      row = row.replace(/&amp;|&(?!(?:lt|gt|amp|quot|#\d+);)/g, '').trim();
+      const r = answerPiece(row);
+      if (r.calc) clean = false;
+      if (r.piece) pieces.push(r.piece);
+    }
+  }
+  const text = h.replace(MATH_SEG, '').replace(/<[^>]+>/g, '').trim();
+  if (text.length > 24) clean = false;                     // 長い説明の文も枠の外へ
+  if (clean || !pieces.length) return { pre: '', ans: h };
+  return { pre: h.replace(MATH_SEG, (m) => m.includes('\\boldsymbol') ? stripBold(m) : m), ans: pieces.map(x => `$${x}$`).join('，') };
 }
 
 // 解説を小問ごとの枠に分ける（見出しバー・別解の枠・点線の区切り・答の枠）。
@@ -1069,7 +1291,12 @@ function solutionSections(html) {
   }
   const lineHTML = (h) => {
     const a = h.replace(/^\s*(?:<b>)?答[：:](?:<\/b>)?\s*/, '');
-    return a !== h || /\\boldsymbol/.test(h) ? `<div class="ansrow"><span class="al">答</span><span class="aa">${a}</span></div>` : h;
+    const box = (x) => `<div class="ansrow"><span class="al">答</span><span class="aa">${x}</span></div>`;
+    if (a !== h) return box(a);
+    // 太字はふつう答えの印。ただし \boldsymbol u・\boldsymbol{v} のような1文字はベクトルの記号なので，それだけの文は答えにしない
+    if (!/\\boldsymbol/.test(h) || !ANSWER_BOLD.test(h.replace(/\\boldsymbol\s*(\{\s*[A-Za-z]\s*\}|[A-Za-z](?![A-Za-z]))/g, ''))) return h;
+    const { pre, ans } = splitAnswerLine(h);
+    return pre ? `${pre}${box(ans)}` : box(ans);
   };
   return secs.filter(x => x.lines.length || (x.head && x.kind !== 'cont')).map(x => {
     let body = '';
@@ -1124,6 +1351,12 @@ function mountBird() {
     birdSay(birdMessage('random'));
   });
   $('.bubble', el).addEventListener('click', () => el.classList.remove('talk'));
+  // 吹き出しが出ているあいだは、ページの下の余白を吹き出しの高さだけ増やし、いちばん下の操作が吹き出しの下に隠れないようにする
+  new MutationObserver(() => {
+    const on = el.classList.contains('talk');
+    document.body.classList.toggle('bird-talk', on);
+    if (on) document.body.style.setProperty('--bird-h', Math.ceil($('.bubble', el).getBoundingClientRect().height + 16) + 'px');
+  }).observe(el, { attributes: true, attributeFilter: ['class'] });
 }
 let studyStart = null, breakNotified = 0, lastActivity = 0;
 function birdCheckBreak() {
@@ -1758,6 +1991,7 @@ function renderWritten(step, e) {
         <div class="segment self" id="self">${SELF.map(x => `<button data-g="${x.id}">${ICON[x.icon]}<span>${x.label}</span></button>`).join('')}</div>` : ''}
       <div id="after"></div>`;
     math(fb);
+    mountAnswerFigures(fb);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !selfParts.length) grade(null);
@@ -1767,6 +2001,7 @@ function renderWritten(step, e) {
     return `<div class="solution fade-in" id="solbox">
         <div class="title">解答・解説</div>
         <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
+        ${b.af ? answerFigureHTML(b.af) : ''}
         ${b.k ? `<div class="keypoint"><b>核となるアイデア</b>${b.k}</div>` : ''}
         ${techChipsHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
@@ -1870,7 +2105,7 @@ function renderWritten(step, e) {
         ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn" id="similar">類題を1問追加</button>` : ''}
         <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
       </div>`;
-    math(after);
+    math(after); mountAnswerFigures(after);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
@@ -1898,7 +2133,8 @@ function confNoteHTML(sg, conf, key) {
 }
 // 解法の想起（任意の1タップ）：主な解法がある問題で、解法を知らされていない演習のときだけ聞く。
 // 答えは直前の記録に r（1=すぐ浮かんだ 2=考えるうちに気づいた 3=浮かばなかった・別の方法で解いた）として残し、解法の習熟の判定に使う
-const RECALL = [[1, 'すぐ浮かんだ'], [2, '考えるうちに気づいた'], [3, '浮かばなかった・別の方法']];
+// 画面では左から「浮かばなかった → 考えるうちに気づいた → すぐ浮かんだ」の順に並べる（記録の値 r は変えない）
+const RECALL = [[3, '浮かばなかった・別の方法'], [2, '考えるうちに気づいた'], [1, 'すぐ浮かんだ']];
 function recallMain(pid) {
   if (!TECH || (session && session.cfg && session.cfg.tech)) return null;
   const m = (TECH.byProblem.get(pid) || []).find(x => x.main);
@@ -2346,10 +2582,11 @@ function renderMap() {
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">${esc(curCourse().name)} · ${curFields().length}分野・${pool({ fields: curFields() }).length}問</div>
+      <div class="kicker">${esc(curCourse().name)} · ${curFields().length}分野・${pool({ fields: curFields() }).length.toLocaleString('ja-JP')}問</div>
       <h1>定着度</h1>
       ${mapTabs.html}
       <p class="sub">分野ごとの進み具合と、最後に解いたときに完答できた割合です。</p>
+      ${(() => { const all = pool({ fields: curFields(), levels: LVP() }); return `<p class="sub" id="solvedline">解いた問題 ${all.filter(e => state.problems[e.id]).length.toLocaleString('ja-JP')} / ${all.length.toLocaleString('ja-JP')}問（出題の設定の難易度：${levelsLabel()}）</p>`; })()}
       ${nextActionsHTML()}
       ${strengthHTML()}
       ${techStrengthHTML()}
@@ -2384,8 +2621,47 @@ function renderMap() {
 }
 
 // ---------- 分野を選ぶ ----------
-function renderPractice() {
+function renderSubject(sub) {
   const pr = state.practice;
+  const solved = (list) => list.filter(e => state.problems[e.id]).length;
+  const draw = () => {
+    const bar = levelToolbar(pr, draw);
+    const subAll = pool({ fields: sub.fields.map(f => f.key), levels: LVP() });
+    view.innerHTML = `<div class="fade-in">
+      <a class="back-link" href="#today">‹ 今日</a>
+      <h1>${esc(subjLabel(sub.name))}</h1>
+      <p class="sub">分野を押すと、その分野から ${pr.size}問を出します（まだ解いていない問題・久しぶりの問題を優先）。</p>
+      ${bar.html}
+      <div class="subj-block">
+        <button class="subj-row" data-s="${esc(sub.name)}" ${subAll.length ? '' : 'disabled'}>
+          <b>${esc(subjLabel(sub.name))}をまとめて</b><span>${solved(subAll)} / ${subAll.length}</span><i>始める ›</i>
+        </button>
+        ${sub.fields.map(f => {
+          const list = pool({ fields: [f.key], levels: LVP() }), d = solved(list);
+          return `<button class="unit-row" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
+            <span class="nm">${esc(f.name)}</span><span class="ct">${d} / ${list.length}</span>
+            <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="btn-row"><a class="btn ghost" href="#practice">複数の分野を組み合わせて選ぶ</a></div>
+    </div>`;
+    bar.bind();
+    const go = (fields) => {
+      const cfg = { fields, levels: LVP(), size: pr.size };
+      const st = pickPractice(state, cfg);
+      if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
+    };
+    $$('.unit-row').forEach(b => b.addEventListener('click', () => go([b.dataset.f])));
+    $('.subj-row').addEventListener('click', () => go(sub.fields.map(f => f.key)));
+  };
+  draw();
+}
+function renderPractice(arg = '') {
+  const pr = state.practice;
+  // #practice=<科目>：ホームの「分野から選ぶ」の格子から。科目の中の分野を1つ押せばすぐ演習
+  const sub = arg && subjectsWithFields(curCourse().id).find(x => x.name === arg);
+  if (sub) return renderSubject(sub);
   const cf = curFields(), cfs = new Set(cf);
   let fields = new Set((pr.fields && pr.fields.length ? pr.fields : cf).filter(k => cfs.has(k)));
   const draw = () => {
@@ -2485,8 +2761,8 @@ function integrityHTML() {
   const items = [...rep.errors.map(x => ['bad', x]), ...rep.warnings.map(x => ['', x])];
   const snaps = store.snapshots(), broken = store.brokenKeys(), use = store.usage();
   const kb = (n) => `${Math.round(n / 1024).toLocaleString('ja-JP')}KB`;
-  return `<details class="integrity" style="margin-top:10px"><summary class="muted small">記録の点検：${ne ? `<b style="color:var(--bad)">正しくない値 ${ne}件</b>` : '正しくない値はありません'}${nw ? `・注意 ${nw}件` : ''}（解答の記録 ${rep.stats.log}件）</summary>
-      ${items.length ? `<ul class="small" style="margin:6px 0;padding-left:1.1em">${items.map(([c, x]) => `<li${c ? ' style="color:var(--bad)"' : ''}>${esc(x.msg)}：${x.count}件（${esc(x.ids.slice(0, 5).join(', '))}${x.count > 5 ? ' ほか' : ''}）</li>`).join('')}</ul>
+  return `<details class="integrity" style="margin-top:10px"><summary class="muted small">記録の点検：${ne ? `<b style="color:var(--bad-ink)">正しくない値 ${ne}件</b>` : '正しくない値はありません'}${nw ? `・注意 ${nw}件` : ''}（解答の記録 ${rep.stats.log}件）</summary>
+      ${items.length ? `<ul class="small" style="margin:6px 0;padding-left:1.1em">${items.map(([c, x]) => `<li${c ? ' style="color:var(--bad-ink)"' : ''}>${esc(x.msg)}：${x.count}件（${esc(x.ids.slice(0, 5).join(', '))}${x.count > 5 ? ' ほか' : ''}）</li>`).join('')}</ul>
         <p class="muted small" style="margin:0">記録は自動では直しません（消える記録が出ないように）。今のデータに無い問題の記録は、そのまま残してあります。</p>` : ''}
       <p class="muted small" style="margin:4px 0 0">この端末に保存している量：記録 ${kb(use.main)}・控え ${kb(use.snaps)}${use.broken ? `・退避 ${kb(use.broken)}` : ''}（多くのブラウザの上限は約5MB）</p>
     </details>
@@ -2501,7 +2777,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.4（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.5（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
@@ -2538,7 +2814,7 @@ function renderSettings() {
           <input type="file" id="imp" accept="application/json" hidden>
         </div>
         ${integrityHTML()}
-        <button class="btn ghost block" id="reset" style="margin-top:10px;color:var(--bad)">記録をすべて消す</button>
+        <button class="btn ghost block" id="reset" style="margin-top:10px;color:var(--bad-ink)">記録をすべて消す</button>
       </div>
       <h2>設計の根拠</h2>
       <div class="panel">

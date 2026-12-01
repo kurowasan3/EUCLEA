@@ -2,7 +2,7 @@
 import { PROBLEMS as BUILTIN, cardById, problemById as builtinById, unitOf as builtinUnit } from './content.js';
 import { retrievability, dueAt, TARGET_R } from './scheduler.js';
 
-export const FILE_VERSION = '0.27.3';
+export const FILE_VERSION = '0.34.0';
 
 // 難易度（大学数学は5段階。検定コースの問題は 1〜3 を 易・標準・難 と呼ぶ）
 export const LEVELS = { 0: '基礎', 1: '標準', 2: '演習', 3: '院試', 4: '院試難関' };
@@ -57,6 +57,9 @@ export async function loadCatalog() {
     META = { count: 0, generated: null, source: null, ok: false, error: e.message, format: null, dataVersion: null, warnings: [] };
   }
   FIELDS = meta ? meta.fields.slice() : [];
+  // 本文の置き方：塊（v0.32〜）か，分野ごとのファイル（それ以前・--legacy の取り込み）
+  const bl = meta && meta.bodies;
+  BODIES = bl && bl.layout === 'chunks' && bl.chunks ? { dir: bl.dir || 'b', size: bl.size || 20, chunks: bl.chunks } : null;
   const keyOf = (subject, name) => {
     let f = FIELDS.find(x => x.subject === subject && x.name === name);
     if (!f) { f = { key: `b-${FIELDS.length}`, subject, name }; FIELDS.push(f); }
@@ -77,31 +80,51 @@ export async function loadCatalog() {
   return META;
 }
 
-// 本文（分野ごとのファイル）を必要な分だけ読み込む
+// 本文を必要な分だけ読み込む。
+//   塊の形（index.json に bodies がある）：問題番号20番ごとの data/b/<塊>.json?h=<中身のハッシュ>。
+//     ハッシュつきの URL なので，中身が同じあいだは同じ URL（Service Worker がそのままキャッシュから返せる）
+//   前の形：分野ごとの data/f-<分野>.json
+// 同じファイルは一度だけ読む（読み込み中のものは同じ Promise を待つ）。失敗したファイルは忘れて，次に呼ばれたら読み直す
+let BODIES = null;   // { dir, size, chunks: { 塊: ハッシュ } } または null
 const bodies = new Map();
 const loaded = new Map();
+// 問題の本文が入るファイル（tools/build_app_data.py の chunk_of と同じ規則）
+export function bodyFile(e) {
+  if (!BODIES) return { path: `data/f-${e.f}.json`, url: `data/f-${e.f}.json`, h: null };
+  const m = /^(.+)-(\d+)$/.exec(e.id);
+  const key = m ? `${m[1]}-${Math.floor(+m[2] / BODIES.size)}` : `_${e.f}`;
+  const h = BODIES.chunks[key];
+  return { path: `data/${BODIES.dir}/${key}.json`, url: `data/${BODIES.dir}/${key}.json${h ? `?h=${h}` : ''}`, h };
+}
 export async function ensureBodies(ids) {
-  const need = new Set();
+  const need = new Map();
   for (const id of ids) {
     const e = entryById.get(id);
-    if (e && e.kind === 'bank' && !bodies.has(id)) need.add(e.f);
+    if (e && e.kind === 'bank' && !bodies.has(id)) { const f = bodyFile(e); need.set(f.path, f); }
   }
-  await Promise.all([...need].map(f => {
-    if (!loaded.has(f)) {
-      loaded.set(f, fetch(`data/f-${f}.json`).then(r => {
-        if (!r.ok) throw new Error(`data/f-${f}.json を読めません（${r.status}）`);
-        return r.json();
-      }).then(d => {
-        // 本文ファイルの版が一覧（index.json）と違う＝一部のファイルだけ古い
-        const v = d._meta && d._meta.dataVersion;
-        if (META.dataVersion && v !== META.dataVersion) staleData.add(`data/f-${f}.json`);
-        for (const [id, b] of Object.entries(d)) if (id !== '_meta') bodies.set(id, b);
-      })
-        .catch(e => { loaded.delete(f); throw e; }));
-    }
-    return loaded.get(f);
+  await Promise.all([...need.values()].map(f => {
+    if (!loaded.has(f.path)) loaded.set(f.path, loadBodyFile(f).catch(e => { loaded.delete(f.path); throw e; }));
+    return loaded.get(f.path);
   }));
 }
+// 1つの本文ファイルを読む。塊の中身のハッシュが一覧と違うとき：キャッシュ（Service Worker の euclea-chunks）が壊れているかもしれないので，
+// その項目を消して一度だけ読み直す。それでも違えば「一部だけ古い」として警告に出す（本文は使う）
+async function loadBodyFile(f, retried = false) {
+  let r;
+  try { r = await fetch(f.url); }
+  catch { throw new Error(`${f.path} を読めません（${typeof navigator !== 'undefined' && navigator.onLine === false ? 'オフライン' : '通信できません'}）`); }
+  if (!r.ok) throw new Error(`${f.path} を読めません（${r.status}）`);
+  const d = await r.json();
+  const m = d._meta || {};
+  const stale = f.h ? m.h !== f.h : (META.dataVersion && m.dataVersion !== META.dataVersion);
+  if (stale && f.h && !retried && typeof caches !== 'undefined') {
+    try { if (await (await caches.open('euclea-chunks')).delete(f.url)) return loadBodyFile(f, true); } catch { /* キャッシュを使えない環境 */ }
+  }
+  if (stale) staleData.add(f.path);
+  for (const [id, b] of Object.entries(d)) if (id !== '_meta') bodies.set(id, b);
+}
+// 読み込んだ本文ファイル（テスト・計測用）
+export const loadedBodyFiles = () => [...loaded.keys()];
 export const getBody = (id) => bodies.get(id);
 
 // 一覧と版が合わなかった本文ファイル（ensureBodies のあとに見る）
@@ -310,24 +333,53 @@ export async function loadSearch() {
   }
   return searchIndex;
 }
-// 空白で区切った語をすべて含む問題を返す。タグが語と一致 > テーマに含む > 本文に含む の順、同点は易しい順
+// 空白で区切った語をすべて含む問題を返す。問題番号が一致 > 問題番号に含む > タグが語と一致 > テーマに含む > 本文に含む の順、同点は易しい順
+// 問題番号（例 III-DIF-374）は normText で「iiidif374」になるので，「III-DIF-374」「dif374」「DIF-374」のどれでも引ける
+// 科目名・分野名（「数III」「数3」「微分法」など）も語として使える（例「数III 374」「数B 漸化式」）
+// 難易度の絞り込み（levels）：問題番号がそのまま一致した問題は，選んだ難易度の外でも返す（番号で開きたい問題が出ないのを防ぐ）。
+// 絞り込みで外れた問題の数は，返す配列の hiddenByLevel に入れる。問題番号で探したとき（どの語も番号の一部）は番号順に並べる
+const ROMAN = { i: '1', ii: '2', iii: '3' };
+const fieldText = (f) => {
+  if (!f) return '';
+  const sub = normText(f.subject), m = sub.match(/^数(i{1,3})$/);
+  return sub + (m ? '数' + ROMAN[m[1]] : '') + normText(f.name);
+};
+const ID_TERM = (t) => /\d/.test(t) && /[a-z]/.test(t);
+const natId = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 export async function searchProblems(query, { levels = null } = {}) {
   const terms = String(query || '').split(/[\s　]+/).map(normText).filter(Boolean);
   if (!terms.length) return [];
   const items = await loadSearch();
   const lp = lvPass(levels);
   const out = [];
+  let hidden = 0;
   for (const [id, text] of items) {
-    if (!terms.every(t => text.includes(t))) continue;
+    const idn = normText(id);
     const e = entryById.get(id);
-    if (!e || (lp && !lp(e))) continue;
+    if (!e) continue;
+    const ft = fieldText(fieldByKey[e.f]);
+    if (!terms.every(t => text.includes(t) || idn.includes(t) || ft.includes(t))) continue;
+    const exact = terms.some(t => t === idn);
+    if (lp && !lp(e) && !exact) { hidden++; continue; }
     const tags = (e.tg || []).map(normText), theme = normText((e.th || '').replace(/<[^>]+>|\$[^$]*\$/g, ''));
-    let score = 0;
-    for (const t of terms) score += tags.includes(t) ? 3 : theme.includes(t) ? 2 : tags.some(x => x.includes(t)) ? 1.5 : 1;
-    out.push({ e, score });
+    let score = 0, byId = true;
+    for (const t of terms) {
+      const idHit = idn.includes(t) && (ID_TERM(t) || /^\d+$/.test(t) || !text.includes(t) && !ft.includes(t));
+      if (!idHit) byId = false;
+      score += idn === t ? 100 : idn.includes(t) && ID_TERM(t) ? 10 : tags.includes(t) ? 3 : theme.includes(t) ? 2 : tags.some(x => x.includes(t)) ? 1.5 : 1;
+    }
+    out.push({ e, score, byId });
   }
-  out.sort((a, b) => b.score - a.score || a.e.lv - b.e.lv || (a.e.id < b.e.id ? -1 : 1));
-  return out.map(x => x.e);
+  out.sort((a, b) => b.score - a.score || (a.byId && b.byId ? natId(a.e.id, b.e.id) : a.e.lv - b.e.lv || (a.e.id < b.e.id ? -1 : 1)));
+  const res = out.map(x => x.e);
+  res.hiddenByLevel = hidden;
+  return res;
+}
+// 問題番号がそのまま一致する問題（無ければ null）。検索結果の並べ替え・絞り込みのあとも先頭に置くのに使う
+export function exactIdHit(query) {
+  const terms = String(query || '').split(/[\s　]+/).map(normText).filter(Boolean);
+  for (const e of ENTRIES) { const idn = normText(e.id); if (terms.includes(idn)) return e; }
+  return null;
 }
 
 // ---------- 解法カード（data/techniques.json を初めて使うときに読む） ----------

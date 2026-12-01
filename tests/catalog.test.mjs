@@ -6,8 +6,12 @@ import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // catalog.js は相対 URL で fetch するので、リポジトリのファイルを返す fetch に差し替える
+const fetched = [];          // 読んだ URL（本文の分割読み込みのテスト用）
+let failNext = null;         // この文字列を含む URL を1回だけ失敗させる
 globalThis.fetch = async (url) => {
-  const p = path.join(root, String(url));
+  fetched.push(String(url));
+  if (failNext && String(url).includes(failNext)) { failNext = null; throw new TypeError('network'); }
+  const p = path.join(root, String(url).split('?')[0]);
   if (!fs.existsSync(p)) return { ok: false, status: 404, json: async () => { throw new Error('404'); } };
   const text = fs.readFileSync(p, 'utf8');
   return { ok: true, status: 200, json: async () => JSON.parse(text) };
@@ -152,6 +156,33 @@ ok(missing.length === 0, `v0.6 の記録にある問題ID がすべてある（�
 ok(st.practice.fields.every(k => CAT.fieldByKey[k]), 'v0.6 の記録にある分野ID がすべてある');
 ok(CAT.fieldByKey['AN-04'].name === '複素解析' && CAT.fieldByKey['T1-46'].name === '統計応用', '分野ID の意味が旧 Mathel（v0.2）と同じ');
 
+// 本文の分割読み込み（v0.32）：塊ごと・二重に読まない・同時に頼んでも1回・失敗したら次に読み直す
+{
+  // 別のモジュールとして読み込み直す（上のテストで全問の本文を読んだあとなので）
+  const CAT = await import('../js/catalog.js?split');
+  await CAT.loadCatalog();
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+  ok(idx.bodies && idx.bodies.layout === 'chunks' && idx.bodies.size === 20, '一覧に本文の置き方（20番ごとの塊）');
+  ok(CAT.bodyFile(CAT.entryById.get('AN-04-020')).path === 'data/b/AN-04-1.json' && CAT.bodyFile(CAT.entryById.get('AN-04-020')).url === `data/b/AN-04-1.json?h=${idx.bodies.chunks['AN-04-1']}`, '問題IDから塊が決まる（AN-04-020 → AN-04-1，URL に中身のハッシュ）');
+  const ids = ['AN-04-001', 'AN-04-019', 'AN-04-020'].filter(id => CAT.entryById.has(id));
+  fetched.length = 0;
+  await Promise.all([CAT.ensureBodies(ids), CAT.ensureBodies(ids)]);
+  const b = fetched.filter(u => u.includes('/b/'));
+  ok(b.length === new Set(b).size && b.length === new Set(ids.map(id => CAT.bodyFile(CAT.entryById.get(id)).path)).size, `同時に頼んでも塊は1回ずつ（${b.join(' ')}）`);
+  ok(ids.every(id => CAT.getBody(id)), '頼んだ問題の本文がそろう');
+  fetched.length = 0;
+  await CAT.ensureBodies(ids);
+  ok(fetched.length === 0, '読み込み済みなら通信しない');
+  const far = CAT.ENTRIES.find(e => e.kind === 'bank' && e.id.startsWith('AL-03-') && !CAT.getBody(e.id));
+  failNext = CAT.bodyFile(far).path;
+  let err = null;
+  try { await CAT.ensureBodies([far.id]); } catch (e) { err = e; }
+  ok(err && err.message.includes(CAT.bodyFile(far).path), `失敗はファイル名つきのエラー（${err && err.message}）`);
+  await CAT.ensureBodies([far.id]);
+  ok(!!CAT.getBody(far.id), '失敗したあと，もう一度頼むと読み直せる');
+  ok(CAT.staleDataFiles().length === 0, 'すべての塊の中身のハッシュが一覧と合う');
+}
+
 // 検索・問題セット（v0.8）
 ok(CAT.normText('最大・最小') === CAT.normText('最大最小') && CAT.normText('ＡＢ　c') === 'abc', 'normText が表記ゆれを吸収する');
 const r1 = await CAT.searchProblems('信頼区間');
@@ -162,6 +193,33 @@ ok((r1[0].tg || []).includes('信頼区間'), 'タグが一致する問題が先
 const r3 = await CAT.searchProblems('正規分布 信頼区間', { levels: [0, 1, 2] });
 ok(r3.length > 0 && r3.every(e => e.lv <= 2), `複数語・難易度の絞り込み（${r3.length}問）`);
 ok((await CAT.searchProblems('')).length === 0, '空の検索は0件');
+// 問題番号で探す（表記ゆれ：ハイフン・大文字小文字・全角）
+for (const q of ['AN-04-020', 'an-04-020', 'AN04020', 'ＡＮ－０４－０２０']) {
+  const r = await CAT.searchProblems(q);
+  ok(r.length >= 1 && r[0].id === 'AN-04-020', `問題番号「${q}」で AN-04-020 が先頭（${r.length}問）`);
+}
+const rp = await CAT.searchProblems('04-020');
+ok(rp.length >= 1 && rp.every(e => e.id.includes('04-020')) && rp.some(e => e.id === 'AN-04-020'), `問題番号の一部「04-020」で探せる（${rp.map(e => e.id).join(', ')}）`);
+const rq = await CAT.searchProblems('AN-04-020 留数');
+ok(rq.length === 1 && rq[0].id === 'AN-04-020' || rq.length === 0, '問題番号と語を組み合わせても動く');
+// 問題番号は難易度の絞り込みの外でも出す（AN-04-020 は院試難関）。外れた数は hiddenByLevel
+const lvOnly = [0, 1, 2];
+const rx = await CAT.searchProblems('AN-04-020', { levels: lvOnly });
+ok(rx.length === 1 && rx[0].id === 'AN-04-020', '問題番号がそのまま一致すれば、選んでいない難易度の問題でも出す');
+const rh = await CAT.searchProblems('固有値', { levels: lvOnly });
+const rall = await CAT.searchProblems('固有値');
+ok(rh.hiddenByLevel === rall.length - rh.length && rh.hiddenByLevel > 0, `難易度で外れた数を返す（${rh.hiddenByLevel}問）`);
+const rhc = await CAT.searchProblems('固有値', { levels: { univ: [0], exam: [1] } });
+ok(rhc.length + rhc.hiddenByLevel === rall.length, 'コースごとの難易度（{ univ, exam }）でも外れた数を返す');
+ok(CAT.exactIdHit('ａｌ－０１－００９')?.id === 'AL-01-009' && CAT.exactIdHit('固有値') === null, 'exactIdHit：表記ゆれを吸収して完全一致だけ');
+// 科目名・分野名でも絞れる
+const rf = await CAT.searchProblems('複素解析 020');
+ok(rf.length >= 1 && rf.every(e => e.f === 'AN-04') && rf.some(e => e.id === 'AN-04-020'), `「複素解析 020」で複素解析の20番（${rf.map(e => e.id).join(', ')}）`);
+const rb = await CAT.searchProblems('統計検定1級 信頼区間');
+ok(rb.length >= 3 && rb.every(e => CAT.fieldByKey[e.f].subject === '統計検定1級'), `「統計検定1級 信頼区間」は統計検定1級だけ（${rb.length}問）`);
+// 問題番号の前半で探すと番号順
+const rpre = await CAT.searchProblems('AN-04-01');
+ok(rpre.length >= 5 && rpre.every((e, i) => !i || rpre[i - 1].id.localeCompare(e.id, 'en', { numeric: true }) < 0), `番号の前半「AN-04-01」は番号順（${rpre.slice(0, 6).map(e => e.id).join(' ')}）`);
 const cols = await CAT.loadCollections();
 ok(cols.length >= 1 && cols.every(c => c.items.every(it => CAT.entryById.has(it.id))), `問題セット ${cols.length}件、すべての問題がある`);
 const pc = CAT.pickCollection({ problems: { [cols[0].items[0].id]: { last: 1, n: 1 } } }, cols[0], 5);

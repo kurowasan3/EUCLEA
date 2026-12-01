@@ -87,6 +87,6 @@ python3 tools/validate_new.py 新しい問題.json <作業用フォルダ>
 ## 管理表に入れる
 
 検査が通ったら、`EUCLEA問題管理表.xlsx` の「問題一覧」に1問1行で足す（ID は既存の続き番号。分野ごとの接頭辞は既存の行にならう）。
-EUCLEA では全問に **「解法」列**（解法カードの ID か名前を読点区切り。先頭が主な解法）を書く。カードの一覧は `content/techniques.json`。
+EUCLEA では全問に **「主な解法」列**（解法カードの ID か名前を1つ）を書き、ほかに使う解法は **「補助の解法」列**（読点区切り。無ければ「補助の解法なし」）に書く。カードの一覧は `content/techniques.json`。
 新しい考え方が必要なら、`content/techniques.json` にカードを足してから使う（`python3 tools/audit_techniques.py` で検査）。
 そのあと `python3 tools/import_xlsx.py EUCLEA問題管理表.xlsx` と `node tests/run.mjs`。

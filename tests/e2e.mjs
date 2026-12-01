@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-let fakeDataVersion = null;
+let fakeDataVersion = null, fakeChunk = null;
 const mock = createMockSupabase({ key: 'sb_publishable_e2e' });   // 同期のテスト用（このサーバーの /mock/ で応える）   // Service Worker のテスト用：index.json の dataVersion を差し替える
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -35,6 +35,7 @@ export const SUPABASE_KEY = 'sb_publishable_e2e';`);
   }
   if (fakeDataVersion && p === '/data/index.json') {
     const d = JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')); d.dataVersion = fakeDataVersion;
+    if (fakeChunk) d.bodies.chunks[fakeChunk] = 'changed000';
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(d));
   }
   const f = path.join(root, p);
@@ -67,14 +68,22 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    ok(await page.locator('#lv').count() === 0 && (await page.locator('#lvopen').innerText()).includes('出題の設定'), 'ホームの難易度は「出題の設定」の行にまとめる');
+    await page.click('#lvopen'); await page.waitForTimeout(300);
+    ok(await page.locator('.c-sheet [role="dialog"]').count() === 1 && await page.evaluate(() => document.activeElement.closest('#lv') !== null), '出題の設定のシートが開き、フォーカスがシートの中へ');
     ok(await page.locator('#lv button').count() === 5, '難易度ボタンが5つ（基礎〜院試難関）');
     ok((await page.locator('#lv').innerText()).includes('院試難関') && (await page.locator('#lv').innerText()).includes('演習'), 'EUCLEA の難易度名');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     // コースの切り替え：検定コースでは難易度が 易・標準・難 の3つになり、その級の問題だけになる
     ok(await page.locator('.course-tabs button').count() === 4, 'コースのタブが4つ（大学数学・数検1級・統計検定・アクチュアリー）');
     await page.click('.course-tabs button[data-c="stat"]'); await page.waitForTimeout(600);
+    await page.click('#lvopen'); await page.waitForTimeout(300);
     ok(await page.locator('#lv button').count() === 3 && (await page.locator('#lv').innerText()).includes('易'), '検定コース：難易度が 易・標準・難 の3つ');
-    const statRows = await page.locator('.subj-row').allInnerTexts();
+    ok((await page.locator('.c-sheet').innerText()).includes('統計検定'), '出題の設定のシートに今のコース名');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    const statRows = await page.locator('.subj-cell').allInnerTexts();
     ok(statRows.length === 3 && ['統計検定2級', '統計検定準1級', '統計検定1級'].every((s, i) => statRows[i].includes(s)), '統計検定コース：2級・準1級・1級が科目として並ぶ');
     await page.click('#random'); await page.waitForTimeout(1200);
     const sid = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.session.v1')).steps.map(x => x.pid));
@@ -86,7 +95,9 @@ try {
     await page.reload(); await page.waitForTimeout(1500);
     ok(await page.locator('.course-tabs button.on').getAttribute('data-c') === 'stat', '旧コース ID（statp1）は統計検定コースとして開く');
     await page.click('.course-tabs button[data-c="univ"]'); await page.waitForTimeout(600);
+    await page.click('#lvopen'); await page.waitForTimeout(300);
     ok(await page.locator('#lv button').count() === 5, '大学数学に戻すと難易度が5つ');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     await page.evaluate("__lemma.open(['AN-01-009', 'GE-02-001'])"); await page.waitForTimeout(800);
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes('入力して採点')), '入力して採点のチップ');
     ok((await page.locator('.chip.val').allInnerTexts()).some(t => /頻出度 [高中低]/.test(t)), '頻出度のチップ');
@@ -113,7 +124,10 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    await page.click('#lvopen'); await page.waitForTimeout(300);
     for (const k of ['1', '2', '3', '4']) await page.click(`#lv button[data-l="${k}"]`);
+    ok((await page.locator('#lvopen').innerText()).includes('基礎'), `シートで変えるとホームの要約も変わる（${await page.locator('#lvopen').innerText()}）`);
+    await page.click('#lvdone'); await page.waitForTimeout(200);
     await page.click('#todaygo'); await page.waitForTimeout(1200);
     ok((await page.locator('.chip').allInnerTexts()).includes('基礎'), '基礎だけ選ぶと基礎の問題が出る');
     await page.goto(U + '#drill'); await page.waitForTimeout(600);
@@ -152,16 +166,16 @@ try {
     ok(st.log.length === old.log.length + 1, '学習記録が続きに足される');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
-  // 4. 一部の data/ だけ古い（f-I-01.json の版が違う）
+  // 4. 一部の data/ だけ古い（本文の塊 b/AN-01-0.json の中身のハッシュが一覧と違う）
   {
-    const page = await newPage({ route: (p) => p.route('**/data/f-AN-01.json', async (r) => {
-      const res = await r.fetch(); const d = await res.json(); d._meta = { dataVersion: 'old000000000' };
+    const page = await newPage({ route: (p) => p.route('**/data/b/AN-01-0.json*', async (r) => {
+      const res = await r.fetch(); const d = await res.json(); d._meta = { h: 'old0000000' };
       await r.fulfill({ response: res, body: JSON.stringify(d) });
     }) });
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.evaluate("__lemma.open(['AN-01-009'])"); await page.waitForTimeout(800);
     const b = page.locator('.banner');
-    ok(await b.count() === 1 && (await b.innerText()).includes('data/f-AN-01.json'), '古い本文ファイルを読むと警告が出る');
+    ok(await b.count() === 1 && (await b.innerText()).includes('data/b/AN-01-0.json'), '古い本文ファイルを読むと警告が出る');
     ok(await page.locator('#inputs input').count() > 0, '警告が出ても問題は解ける');
   }
   // 5. 自己採点の前に解答・解説が出る／設定に「問題データ」が無い（EUCLEA は全問に入力用の答えがあるので、解答の形式を自己採点にして確かめる）
@@ -179,11 +193,26 @@ try {
     ok(!(await page.locator('#view').innerText()).includes('問題データ'), '設定に「問題データ」の項目が無い');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
+  // 5a. 主ボタンの文字と背景のコントラスト（ライト・ダーク）：WCAG AA の 4.5:1 に近いこと
+  for (const scheme of ['light', 'dark']) {
+    const page = await newPage();
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    const worst = await page.evaluate(() => {
+      const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number);
+      const lum = (c) => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      return Math.min(...[...document.querySelectorAll('.hero:not(.alt), .btn.primary')].filter(e => e.offsetParent)
+        .map(e => { const s = getComputedStyle(e); return cr(rgb(s.color), rgb(s.backgroundColor)); }));
+    });
+    ok(worst >= (scheme === 'dark' ? 4.5 : 4.2), `主ボタンの文字が読める（${scheme}：最小コントラスト ${worst.toFixed(2)}:1）`);
+    await page.context().close();
+  }
   // 5b. 今日の学習（v0.16）：今日の演習・中断と再開・自信なしの正解は早めに復習・類題・検索の絞り込み
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    ok((await page.locator('h1').innerText()).includes('今日の学習') && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
+    ok((await page.locator('h1').innerText()).trim() === '今日' && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
     ok(await page.locator('#resume').count() === 0, '中断した演習がなければ「前回の続き」は出ない');
     ok(await page.locator('.first-run #firstgo').count() === 1, '初めての利用では「まず8問解いてみる」');
     await page.click('#todaygo'); await page.waitForTimeout(1500);
@@ -262,6 +291,21 @@ try {
     ok((await page.locator('.tech-page .panel').innerText()).includes('1問を解いた') && await page.locator('#twrong').count() === 1, '解法カードに自分の結果と「間違えた問題を解き直す」');
     await page.goto(U + '#search=' + encodeURIComponent('留数')); await page.waitForTimeout(1500);
     ok(await page.locator('.tech-hits .tech-row').count() >= 1, '検索で解法カードが出る');
+    {
+      // 難易度を基礎〜入試基礎に絞っても，問題番号で探せば入試発展の問題が出る。絞り込みで外れた数も示す
+      const pr0 = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).practice.levels);
+      for (const c of ['lv3', 'lv4']) await page.locator('.toolbar .tog.' + c).first().click();
+      await page.goto(U + '#search=' + encodeURIComponent('AN-04-020')); await page.waitForTimeout(1200);
+      ok(await page.locator('.res-row[data-pid="AN-04-020"]').count() === 1, '難易度を絞っていても問題番号の検索で出る');
+      await page.selectOption('#ssort', 'easy'); await page.waitForTimeout(800);
+      await page.goto(U + '#search=' + encodeURIComponent('固有値')); await page.waitForTimeout(1200);
+      ok((await page.locator('#sres').innerText()).includes('選んでいない難易度に、ほかに'), '難易度で外れた問題の数を示す');
+      await page.goto(U + '#search=' + encodeURIComponent('AL-01-009 ')); await page.waitForTimeout(1200);
+      ok(await page.locator('.res-row').first().getAttribute('data-pid') === 'AL-01-009', '並べ方を変えても問題番号の一致が先頭');
+      for (const c of ['lv3', 'lv4']) await page.locator('.toolbar .tog.' + c).first().click();
+      await page.selectOption('#ssort', 'rel'); await page.waitForTimeout(500);
+      ok(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).practice.levels)) === JSON.stringify(pr0), '難易度の選択を元に戻した');
+    }
     // EUCLEA にはまだ旧 ID（former）が無いので、無い ID のリンクで案内が出ることを確かめる
     await page.goto(U + '#tech=no-such-card'); await page.waitForTimeout(1200);
     ok((await page.locator('#view').innerText()).includes('見つかりません') && await page.locator('a[href="#techs"]').count() >= 1, '無い解法 ID のリンクは「見つかりません」と一覧への案内');
@@ -300,7 +344,16 @@ try {
     const old = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/state-v0.6.json'), 'utf8'));
     const page = await newPage({ state: old });
     await page.goto(U + '#today'); await page.waitForTimeout(1500);
-    ok(await page.locator('#sets .set-card').count() >= 3, '今日の画面に問題セット');
+    ok((await page.locator('#setslink').innerText()).includes('セット'), '今日の画面に問題セットの行（セットの数）');
+    await page.click('#setslink'); await page.waitForTimeout(1200);
+    ok(page.url().endsWith('#sets') && await page.locator('#sets .set-card').count() >= 3, '問題セットの一覧（#sets）');
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    await page.click('.subj-cell[data-s="代数"]'); await page.waitForTimeout(800);
+    ok(page.url().endsWith('#practice=' + encodeURIComponent('代数')) && await page.locator('.unit-row').count() >= 5, 'ホームの科目の格子から、その科目の分野の一覧へ');
+    await page.locator('.unit-row').first().click(); await page.waitForTimeout(1200);
+    ok(await page.locator('#conf button').count() === 3, '分野を1つ押すとすぐ演習が始まる（以前のホームと同じ）');
+    await page.click('#quit'); await page.waitForTimeout(400);
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.fill('#sq', '固有値'); await page.press('#sq', 'Enter'); await page.waitForTimeout(1500);
     const n = await page.locator('.res-row').count();
     ok(n > 0 && (await page.locator('#sres').innerText()).includes('見つかりました'), `検索「固有値」で結果が出る（${n}件表示）`);
@@ -334,20 +387,101 @@ try {
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
     ok(keys.includes('euclea-data-' + v) && keys.some(k => k.startsWith('euclea-v')), `コード用とデータ用のキャッシュが分かれる ${keys}`);
-    ok(await page.evaluate(async () => !!(await caches.match('data/f-AN-01.json'))), '開いた分野の本文がキャッシュされる');
+    const idx0 = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+    const chunkURL = `data/b/AN-01-0.json?h=${idx0.bodies.chunks['AN-01-0']}`;
+    ok(keys.includes('euclea-chunks') && await page.evaluate(async (u) => !!(await (await caches.open('euclea-chunks')).match(u)), chunkURL), '開いた問題の本文の塊がキャッシュされる');
+    ok(!(await page.evaluate(async () => !!(await caches.match('data/f-AN-01.json')))), '分野ごとの本文ファイルは読まない');
+    // キャッシュの塊が壊れていたら（中身のハッシュが一覧と違う）：その項目を消して読み直す。警告は出さず，本文は正しい
+    await page.evaluate(async (u) => { const c = await caches.open('euclea-chunks'); const d = await (await c.match(u)).json(); d._meta.h = 'broken0000'; d['AN-01-009'].q = '<p>壊れた本文</p>'; await c.put(u, new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } })); }, chunkURL);
+    await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1200);
+    await page.evaluate("__lemma.open(['AN-01-009'])"); await page.waitForTimeout(1200);
+    ok(!(await page.locator('.qhtml').first().innerText()).includes('壊れた本文') && await page.locator('.banner').count() === 0, '壊れた塊のキャッシュは読み直して使う（警告なし）');
+    ok(await page.evaluate(async (u) => (await (await (await caches.open('euclea-chunks')).match(u)).json())._meta.h, chunkURL) === idx0.bodies.chunks['AN-01-0'], '読み直した塊でキャッシュが直る');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.evaluate("__lemma.open(['AN-01-009'])"); await page.waitForTimeout(1200);
     ok(await page.locator('#inputs input').count() === 5, 'オフラインでも開いた分野の問題が解ける');
+    // 前の版（v0.31 まで）のアプリが読む分野ごとの f-*.json：サーバーには無いので，Service Worker が塊から組み立てて返す
+    const nAN01 = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.filter(e => e.f === 'AN-01').length;
+    const legacyOff = await page.evaluate(async () => { const r = await fetch('data/f-AN-01.json'); return r.ok ? Object.keys(await r.json()).filter(k => k !== '_meta') : r.status; }).catch(() => 'error');
+    ok(legacyOff === 'error', `オフラインで塊がそろわないときは，一部だけの f-AN-01.json を返さず失敗にする（${legacyOff}）`);
     await page.context().setOffline(false);
+    const legacy = await page.evaluate(async () => { const r = await fetch('data/f-AN-01.json'); const d = await r.json(); return [r.status, Object.keys(d).filter(k => k !== '_meta').length, d._meta && d._meta.dataVersion]; });
+    ok(legacy[0] === 200 && legacy[1] === nAN01 && legacy[2] === v, `前の版のアプリが読む f-AN-01.json を塊から組み立てて返す（${legacy[1]}/${nAN01}問）`);
     fakeDataVersion = 'e2enewversion';
     await page.goto(U + '#today'); await page.waitForTimeout(1500);
     await page.evaluate(async () => fetch('data/index.json', { cache: 'no-cache' }));
     await page.waitForTimeout(500);
     const keys2 = await page.evaluate(async () => caches.keys());
     ok(keys2.includes('euclea-data-e2enewversion') && !keys2.includes('euclea-data-' + v), `データの版が変わると古いデータ用キャッシュを消す ${keys2}`);
-    ok(!(await page.evaluate(async () => !!(await caches.match('data/f-AN-01.json')))), '古い版の本文は残らない');
+    ok(await page.evaluate(async (u) => !!(await (await caches.open('euclea-chunks')).match(u)), chunkURL), '中身の変わらない塊は，データの版が変わってもキャッシュに残る');
+    fakeChunk = 'AN-01-0';
+    await page.evaluate(async () => fetch('data/index.json', { cache: 'no-cache' }));
+    await page.waitForTimeout(500);
+    ok(!(await page.evaluate(async (u) => !!(await (await caches.open('euclea-chunks')).match(u)), chunkURL)), '中身が変わった塊の古いキャッシュは消す');
+    fakeChunk = null;
     fakeDataVersion = null;
+  }
+  // 7b. 本文の分割読み込み（v0.32）：必要な塊だけ・二重に読まない・失敗したら再試行・検索は全問題・戻る
+  {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+    const chunkOf = (id) => { const m = /^(.+)-(\d+)$/.exec(id); return m ? `${m[1]}-${Math.floor(+m[2] / idx.bodies.size)}` : null; };   // 内蔵問題（q01 など）は本文ファイルなし
+    const page = await newPage();
+    const got = [];
+    page.on('request', r => { const u = new URL(r.url()); if (u.pathname.includes('/data/')) got.push(u.pathname.split('/data/')[1]); });
+    await page.goto(U + '#today'); await page.waitForTimeout(1500);
+    ok(got.every(f => !f.startsWith('b/') && !f.startsWith('f-')), `起動時は本文を読まない（${got.join(' ')}）`);
+    got.length = 0;
+    await page.click('#firstgo'); await page.waitForTimeout(1500);
+    const sess = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.session.v1') || 'null'));
+    const pids = (sess ? sess.steps : []).map(st => st.pid).filter(Boolean);
+    const want = new Set(pids.filter(id => idx.problems.some(e => e.id === id)).map(id => 'b/' + chunkOf(id) + '.json'));
+    const read = got.filter(f => f.startsWith('b/') || f.startsWith('f-'));
+    ok(pids.length === 8 && read.length && read.length <= 8, `初回の8問で読む本文ファイルは8個まで（${read.length}個）`);
+    ok(read.every(f => want.has(f)) && [...want].every(f => read.includes(f)), '読むのは出題する問題の塊だけ（全部そろう）');
+    ok(new Set(read).size === read.length, '同じ塊を二度読まない');
+    ok(!read.some(f => f.startsWith('f-')), '分野ごとの大きなファイルは読まない');
+    const fieldsMixed = new Set(pids.map(id => idx.problems.find(e => e.id === id)?.f).filter(Boolean)).size;
+    ok(fieldsMixed >= 3, `分野を混ぜた出題のまま（${fieldsMixed}分野）`);
+    const kb = (await Promise.all(read.map(f => fs.promises.stat(path.join(root, 'data', f)).then(x => x.size)))).reduce((a, b) => a + b, 0) / 1024;
+    const allKb = fs.readdirSync(path.join(root, 'data/b')).reduce((a, f) => a + fs.statSync(path.join(root, 'data/b', f)).size, 0) / 1024;
+    ok(kb < allKb / 4, `初回8問の本文は全体の1/4未満（${Math.round(kb)}KB / ${Math.round(allKb)}KB）`);
+    // 同じ問題をもう一度開いても読み直さない
+    got.length = 0;
+    await page.evaluate((ids) => __lemma.open(ids), pids.slice(0, 3)); await page.waitForTimeout(1000);
+    ok(!got.some(f => f.startsWith('b/')), '読み込み済みの問題は通信せずに開く');
+    await page.click('#quit').catch(() => {}); await page.waitForTimeout(400);
+    // 読み込みに失敗したら，理由と「もう一度読み込む」。押すと読み直して始まる（学習記録はそのまま）
+    const logBefore = await page.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
+    const target = 'AN-04-020';
+    await page.route('**/data/b/' + chunkOf(target) + '.json*', r => r.abort());
+    await page.evaluate((id) => __lemma.open([id]), target); await page.waitForTimeout(1000);
+    ok(await page.locator('.load-failed #lretry').count() === 1 && (await page.locator('.load-failed').innerText()).includes('読み込めませんでした'), '読み込みの失敗を画面に出す（もう一度読み込む）');
+    await page.unroute('**/data/b/' + chunkOf(target) + '.json*');
+    await page.click('#lretry'); await page.waitForTimeout(1200);
+    ok(await page.locator('#conf button').count() === 3 && (await page.locator('.qhtml').first().innerText()).length > 10, '「もう一度読み込む」で問題が開く');
+    ok(await page.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length) === logBefore, '失敗と再試行で学習記録は変わらない');
+    await page.click('#quit').catch(() => {}); await page.waitForTimeout(400);
+    // オフラインで，まだ読んでいない問題：オフラインと分かる表示。「今日の学習へ戻る」
+    await page.context().setOffline(true);
+    const unread = idx.problems.find(e => !pids.some(p => chunkOf(p) === chunkOf(e.id))).id;
+    await page.evaluate((id) => __lemma.open([id]), unread); await page.waitForTimeout(1000);
+    ok((await page.locator('.load-failed').innerText()).includes('オフライン'), 'オフラインのときはそう表示する');
+    await page.click('#lback'); await page.waitForTimeout(800);
+    ok(await page.locator('#todaygo, #firstgo').count() >= 1, '「今日の学習へ戻る」で戻れる');
+    await page.context().setOffline(false);
+    page.errors.length = 0;   // 上でわざと起こした通信の失敗（コンソールの Failed to load resource）は数えない
+    // 検索：まだ本文を読んでいない問題も番号・科目名で見つかり，開くとその塊だけ読む
+    got.length = 0;
+    await page.goto(U + '#search=' + encodeURIComponent('AL-01-009')); await page.waitForTimeout(1500);
+    ok(await page.locator('.res-row[data-pid="AL-01-009"]').count() === 1 && !got.some(f => f.startsWith('b/')), '検索は本文を読まずに全問題から探す（軽い索引）');
+    await page.click('.res-row[data-pid="AL-01-009"]'); await page.waitForTimeout(1200);
+    ok(got.filter(f => f.startsWith('b/')).join() === 'b/' + chunkOf('AL-01-009') + '.json', `検索結果から開くと，その問題の塊だけ読む（${got.filter(f => f.startsWith('b/'))}）`);
+    ok((await page.locator('.pid').first().innerText()).includes('AL-01-009'), '検索結果から正しい問題が開く');
+    await page.goBack(); await page.waitForTimeout(1200);
+    ok(await page.locator('.res-row[data-pid="AL-01-009"]').count() === 1, 'ブラウザの戻るで検索結果に戻る');
+    ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
+    await page.context().close();
   }
   // 8. アカウントと同期：2台の端末でログインすると記録が合わさる（にせ Supabase）
   {
@@ -370,10 +504,10 @@ try {
     const B = await newPage({ state: { ...old, log: old.log.slice(20) } });
     await login(B);
     ok(!A.asked && B.asked, 'ログイン時：アカウントにも端末にも記録があるときだけ、合わせるかを聞く');
-    const nB = await B.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length);
+    const nB = await B.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
     ok(nB === old.log.length, `端末B：両方の端末の記録が合わさる（${nB}件）`);
     await A.click('#acct-now'); await A.waitForTimeout(1500);
-    const nA = await A.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length);
+    const nA = await A.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
     ok(nA === old.log.length, '端末A：「今すぐ同期」で端末Bの記録も入る');
     // 解いたあとは自動で同期の予約が入る（ここでは画面を閉じたときの同期で確かめる）
     await A.evaluate("__lemma.open(['AN-04-001'])"); await A.waitForTimeout(800);
@@ -388,7 +522,7 @@ try {
     await A.goto(U + '#settings'); await A.waitForTimeout(1200);
     await A.click('#acct-out'); await A.waitForTimeout(300);
     await A.click('.chooser [data-k="keep"]'); await A.waitForTimeout(1200);
-    ok(await A.locator('#acct-email').count() === 1 && (await A.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length)) > 0, 'ログアウトしても端末の記録は残る');
+    ok(await A.locator('#acct-email').count() === 1 && (await A.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length)) > 0, 'ログアウトしても端末の記録は残る');
     await B.goto(U + '#settings'); await B.waitForTimeout(1200);
     await B.click('#acct-del'); await B.waitForTimeout(1200);
     ok(mock.rows.size === 0 && mock.users.size === 0, '退会でサーバーの記録とアカウントが消える');
@@ -469,7 +603,7 @@ try {
     ok((await G.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).graphExprs.map(e => e.src))).includes('x^2+y^2=9'), '問題の図：「グラフに写す」で自分のグラフへ');
     await G.click('.gsheet-close'); await G.waitForTimeout(300);
     // 図そのものが答えになる問題は、答え合わせのあと（EUCLEA の自動の図には該当がないので、本文データの図に「答え合わせのあと」の印を付けて確かめる）
-    await G.route('**/data/f-AN-02.json', async (r) => {
+    await G.route('**/data/b/AN-02-0.json*', async (r) => {
       const res = await r.fetch(); const d = await res.json(); d['AN-02-007'].fg.a = 1;
       await r.fulfill({ response: res, body: JSON.stringify(d) });
     });
@@ -489,7 +623,7 @@ try {
     await G.click('[data-fig-sheet]'); await G.waitForTimeout(600);
     ok(await G.locator('.gsheet canvas').count() === 1, '答えになる図：答え合わせのあとは開ける');
     await G.click('.gsheet-close'); await G.waitForTimeout(200);
-    await G.unroute('**/data/f-AN-02.json');
+    await G.unroute('**/data/b/AN-02-0.json*');
     ok(G.errors.length === 0, `ページのエラーなし ${G.errors}`);
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v1')); s.graphMode = '2d'; localStorage.setItem('euclea.v1', JSON.stringify(s)); });
   }
@@ -561,7 +695,7 @@ try {
     ok(srvN() === 0, `消去：アカウントの記録も消える（${srvN()}件）`);
     await Q.goto(U + '#settings'); await Q.waitForTimeout(800);
     await Q.click('#acct-now'); await Q.waitForTimeout(1500);
-    const nQ = await Q.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length);
+    const nQ = await Q.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
     ok(nQ === 0 && srvN() === 0, `消去：ほかの端末の古い記録も、同期で消える（端末 ${nQ}件・サーバー ${srvN()}件）`);
     // ログイン時に「アカウントの記録だけを使う」：端末の記録は書き出してから消える
     await P.evaluate("__lemma.open(['AN-01-009'])"); await P.waitForTimeout(800);
@@ -582,7 +716,7 @@ try {
     await R.goto(U + '#settings'); await R.waitForTimeout(800);
     await R.click('#acct-out'); await R.waitForTimeout(300);
     await R.click('.chooser [data-k="wipe"]'); await R.waitForTimeout(1500);
-    const nR2 = await R.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length);
+    const nR2 = await R.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
     ok(nR2 === 0 && await R.locator('#acct-email').count() === 1, 'ログアウト時に端末の記録も消せる');
     // v0.23：保存されていた記録が壊れていても、上書きせずに退避する
     const BR = await newPage({ raw: '{"log":[{"p":"AN-01-009","t":1700000000000,"g":3}], こわれた' });
@@ -601,7 +735,7 @@ try {
       await pg.locator('#self button[data-g="full"]').click(); await pg.waitForTimeout(300);
     };
     await solve(T1, 'AN-01-001');
-    const t1n = await T1.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length);
+    const t1n = await T1.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
     await solve(T2, 'AN-01-002');
     const both = await T2.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.map(l => l.p));
     ok(t1n >= 1 && both.includes('AN-01-001') && both.includes('AN-01-002'), `2つのタブ：あとから保存したタブが、先のタブの記録を消さない（${both}）`);

@@ -4,7 +4,7 @@
     python3 tools/make_values.py [content フォルダ] [--check]
 
 頻出度は「院試・検定や他の分野でも繰り返し使われる考え方を扱う問題ほど高い」という目安（1=低 2=中 3=高）。
-EUCLEA では全問に管理表の「解法」列（先頭が主な解法）があるので、主な解法が何問の主な解法になっているか
+EUCLEA では全問に管理表の「主な解法」「補助の解法」列（先頭が主な解法）があるので、主な解法が何問の主な解法になっているか
 （＝その考え方が問題集全体で何度出てくるか）と、補助として結びつく分野の広さから決める。
 
   高（3）：主な解法が 5問以上の主な解法で、かつ 2分野以上で使われる
@@ -40,7 +40,7 @@ def judge(content):
     main_n = defaultdict(int)
     fields = defaultdict(set)
     for p in probs:
-        ms = [tname[x] for x in p.get('techniques') or [] if x in tname]
+        ms = [tname[x] for x in ([p['technique_main']] if p.get('technique_main') else []) + (p.get('technique_support') or []) if x in tname]
         if not ms:
             continue
         main_n[ms[0]] += 1
@@ -48,7 +48,7 @@ def judge(content):
             fields[m].add(p['field'])
     out = {}
     for p in sorted(probs, key=lambda p: p['id']):
-        ms = [tname[x] for x in p.get('techniques') or [] if x in tname]
+        ms = [tname[x] for x in ([p['technique_main']] if p.get('technique_main') else []) + (p.get('technique_support') or []) if x in tname]
         if not ms:
             continue
         m = ms[0]

@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""正規データ（content/）→ アプリ用データ（data/index.json と data/f-<分野ID>.json）
+"""正規データ（content/）→ アプリ用データ（data/index.json と data/b/<塊>.json）
 
     python3 tools/build_app_data.py [content フォルダ] [data フォルダ]
 
-出力の形は v0.6 までと同じ（アプリは今の catalog.js のまま読める）。足したもの：
-  f-*.json の "fg"（問題の図。{m: モード, e: [式], a: 答え合わせのあとか, s: manual|auto}）
-  f-*.json の "ch"（選択式の選択肢。content/choices.json から。tools/make_choices.mjs で作る）
+本文（問題文・答え・解説など）は「問題番号20番ごとの塊」に分けて data/b/ に出す（v0.32 から。それまでは分野ごとの f-<分野ID>.json）。
+  塊の名前は問題IDだけで決まる：III-DIF-374 → III-DIF-18（360〜379番）。問題を足しても非表示にしても，ほかの問題の塊は変わらない
+  index.json の "bodies"：{"layout": "chunks", "dir": "b", "size": 20, "chunks": {塊: 中身のハッシュ}}
+  b/*.json の "_meta": {"h": 中身のハッシュ}（一覧と合わない＝一部のファイルだけ古いことに気づくため。中身が同じなら作り直しても同じファイル）
+  アプリは問題に必要な塊だけを読む（初回の8問で分野のファイルを丸ごと読まない）。"bodies" が無い一覧（--legacy の取り込み）は f-*.json を読む
+本文の中身（キー）：
+  "fg"（問題の図。{m: モード, e: [式], a: 答え合わせのあとか, s: manual|auto}）
+  "af"（解説の中に描く答えの図の配列。[{m: モード, e: [式], v: [xmin, xmax, ymin, ymax], n: 一言, t: 見出し, f: 縦横の縮尺を別にするか}]）
+  "ch"（選択式の選択肢。content/choices.json から。tools/make_choices.mjs で作る）
   index.json の "format"（データ形式の版）・"dataVersion"（中身から計算する版）・"builtinUnits"（内蔵問題の単元→分野）
-  f-*.json の "_meta": {"dataVersion"}（一部のファイルだけ古いときに気づくため）
   タグはタグ辞書（content/tags.json）の正規名に置き換えて出す
   search.json（検索用の索引）・collections.json（問題セット）・techniques.json（解法カードと結びつく問題）
 quality.status が "hidden" の問題は出さない。
@@ -24,6 +29,79 @@ import tags as TG  # noqa: E402
 import re  # noqa: E402
 
 FORMAT = 'lemma.data/1'
+CHUNK = 20          # 本文の塊：問題番号20番ごと
+CHUNK_DIR = 'b'
+_ID_NUM = re.compile(r'(.+)-([0-9]+)')   # 半角の数字だけ（js/catalog.js の \d と同じ。全角の数字は番号とみなさない）
+
+
+def chunk_of(pid, field):
+    """問題の本文が入る塊の名前（js/catalog.js の chunkOf と同じ規則）。番号で終わらない ID は分野ごとの塊"""
+    m = _ID_NUM.fullmatch(pid)
+    return f'{m[1]}-{int(m[2]) // CHUNK}' if m else f'_{field}'
+
+
+def body_hash(items):
+    """塊の中身（_meta を除く）のハッシュ。キーの順に依らない"""
+    return hashlib.sha1(json.dumps(items, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest()[:10]
+
+
+def nat_key(pid):
+    """問題IDの自然な順（III-DIF-9 < III-DIF-10）"""
+    return [int(t) if t.isdigit() else t for t in re.split(r'([0-9]+)', pid)]
+
+
+def load_bodies_checked(data):
+    """data/ の一覧と本文を読み，欠け・重複・置き場所・ハッシュを確かめる（監査ツールが一部だけを見て成功しないように）。
+    戻り値：(index, {問題ID: (ファイル名, 本文)}, [問題の説明])。説明が空なら，一覧の全問の本文がちょうど1つずつそろっている"""
+    data = Path(data)
+    idx = json.loads((data / 'index.json').read_text(encoding='utf-8'))
+    bodies, errs = {}, []
+    files = read_bodies(data)
+    for name, _, items in files:
+        for k, v in items.items():
+            if k in bodies:
+                errs.append(f'{k}: 本文が2つのファイルにある（{bodies[k][0]} と {name}）')
+            bodies[k] = (name, v)
+    bl = idx.get('bodies') or {}
+    chunked = bl.get('layout') == 'chunks'
+    if chunked:
+        d = bl.get('dir', CHUNK_DIR)
+        have = {name: meta for name, meta, _ in files}
+        for name in sorted(n for n in have if n.startswith('f-')):
+            errs.append(f'{name}: 塊の形の一覧なのに，前の形の本文ファイルが残っている')
+        for key, h in sorted(bl.get('chunks', {}).items()):
+            name = f'{d}/{key}.json'
+            if name not in have:
+                errs.append(f'{name}: 一覧にある本文ファイルが無い')
+        for name, meta, items in files:
+            if not name.startswith(d + '/'):
+                continue
+            key = name[len(d) + 1:-5]
+            h = body_hash(items)
+            if key not in bl.get('chunks', {}):
+                errs.append(f'{name}: 一覧（bodies.chunks）に無い本文ファイル')
+            elif not (meta.get('h') == h == bl['chunks'][key]):
+                errs.append(f'{name}: 中身のハッシュ {h} が，ファイルの {meta.get("h")}・一覧の {bl["chunks"][key]} と合わない')
+    for e in idx['problems']:
+        if e['id'] not in bodies:
+            errs.append(f'{e["id"]}: 本文が無い')
+        elif chunked and bodies[e['id']][0] != f'{bl.get("dir", CHUNK_DIR)}/{chunk_of(e["id"], e["f"])}.json':
+            errs.append(f'{e["id"]}: 本文が {bodies[e["id"]][0]} にある（{chunk_of(e["id"], e["f"])} のはず）')
+    ids = {e['id'] for e in idx['problems']}
+    for k in sorted(set(bodies) - ids):
+        errs.append(f'{k}: 本文はあるが一覧に無い')
+    return idx, bodies, errs
+
+
+def read_bodies(data):
+    """data/ の本文ファイルを読む（塊の形と，前の分野ごとの形のどちらでも）。
+    戻り値：[(ファイル名 data/ からの相対, _meta, {問題ID: 本文})]"""
+    data = Path(data)
+    out = []
+    for f in sorted((data / CHUNK_DIR).glob('*.json')) + sorted(data.glob('f-*.json')):
+        d = json.loads(f.read_text(encoding='utf-8'))
+        out.append((f.relative_to(data).as_posix(), d.get('_meta', {}), {k: v for k, v in d.items() if k != '_meta'}))
+    return out
 
 
 def load_content(content):
@@ -88,6 +166,72 @@ def builtin_ids(content):
     return {x['id'] for x in json.loads(p.read_text(encoding='utf-8'))} if p.exists() else set()
 
 
+
+NO_MAIN = '主な解法なし'        # 管理表「主な解法」列の予約語：主な解法を明示的に空にする（content では technique_main: null）
+NO_SUPPORT = '補助の解法なし'   # 管理表「補助の解法」列の予約語：補助の解法を明示的に空にする（content では technique_support: []）
+RESERVED = (NO_MAIN, NO_SUPPORT)  # どちらも解法カードの ID・名前・旧 ID には使えない
+MISSING = object()              # content の問題に項目が無い（＝未指定）
+
+
+def technique_spec(p):
+    """content の問題から (technique_main, technique_support) を取り出す。項目が無ければ MISSING。"""
+    return p.get('technique_main', MISSING), p.get('technique_support', MISSING)
+
+
+def select_techniques(main, support, tags, tag2tech, tname):
+    """1問の解法の結びつきを決める。戻り値：(how, 結びつく解法 ID（主が先、補助は書いた順）, 主な解法 ID（0か1個）, 誤りの一覧)
+
+    main・support は content の technique_main・technique_support（項目が無ければ MISSING）、tags は正規名にしたタグ。
+      - 両方とも未指定        → how='auto'  ：タグから自動。話題だけのタグ（weak）以外で最初に当たった解法を主、当たった解法すべてを結びつける
+      - 両方とも指定          → 明示の指定。タグは使わない
+          main が名前・ID     → how='manual'：その解法が主
+          main が None        → how='none'  ：主な解法なし（明示）
+          support が並び      → 補助（書いた順）。[] は補助なし（明示）
+      - 片方だけ指定          → 誤り（未指定と明示の「なし」を混ぜない）
+    誤り：片方だけの指定・無い解法の名前・補助の中の重複・主と同じ解法を補助に書く・予約語を名前として使う・旧形式の techniques。
+    誤りがあっても主は推測しない（main が名前として正しいときだけ主にする）。
+    """
+    hits = [h for t in tags for h in tag2tech.get(t, [])]
+    if main is MISSING and support is MISSING:
+        return 'auto', list(dict.fromkeys(m for m, _ in hits)), [m for m, w in hits if not w][:1], []
+    errs = []
+    if main is MISSING or support is MISSING:
+        errs.append('technique_main と technique_support は両方そろえて書く（片方だけは誤り）')
+    main_id = None
+    if main is not MISSING and main is not None:
+        if not isinstance(main, str) or main in RESERVED or main not in tname:
+            errs.append(f'主な解法「{main}」が解法カードに無い')
+        else:
+            main_id = tname[main]
+    sup_ids = []
+    if support is not MISSING:
+        if not isinstance(support, list):
+            errs.append('technique_support は並び（リスト）で書く')
+            support = []
+        for x in support:
+            if not isinstance(x, str) or x in RESERVED or x not in tname:
+                errs.append(f'補助の解法「{x}」が解法カードに無い')
+                continue
+            t = tname[x]
+            if t == main_id:
+                errs.append(f'補助の解法「{x}」が主な解法と同じ')
+            elif t in sup_ids:
+                errs.append(f'補助の解法「{x}」が重複している')
+            else:
+                sup_ids.append(t)
+    ms = ([main_id] if main_id else []) + sup_ids
+    return ('manual' if main_id else 'none'), ms, ([main_id] if main_id else []), errs
+
+
+def spec_errors(p, tname):
+    """管理表由来の解法の指定の誤り（検査・テスト用。タグは見ない）"""
+    errs = []
+    if 'techniques' in p:
+        errs.append('旧形式の techniques が残っている（technique_main・technique_support に移す）')
+    errs += select_techniques(*technique_spec(p), [], {}, tname)[3]
+    return errs
+
+
 def build(content=ROOT / 'content', out=ROOT / 'data'):
     content, out = Path(content), Path(out)
     tax, meta, problems, files = load_content(content)
@@ -109,6 +253,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     tag2tech, tname = {}, {}   # タグ（正規名）→ [(解法 ID, 補助だけか)]、名前・ID・旧 ID → 解法 ID
     for t in techs:
         for x in [t['id'], t['name'], *t.get('former', [])]:
+            if x in RESERVED:
+                sys.exit(f'解法カード {t["id"]} の ID・名前・旧 ID に予約語「{x}」は使えません')
             tname[x] = t['id']
         weak = {TG.to_canonical(w, cmap) for w in t.get('weak', [])}
         for tg in t['tags']:
@@ -116,7 +262,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             tag2tech.setdefault(c, []).append((t['id'], c in weak))
     tech_ids = {t['id']: [] for t in techs}
     tech_main = {t['id']: [] for t in techs}
-    manual, bad_tech, links = [], [], {}
+    manual, nomain, bad_tech, links = [], [], [], {}
     index, bodies, hidden, search = [], {}, 0, []
     for p in problems:
         if p['quality']['status'] != 'published':
@@ -138,6 +284,11 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             af = figures.get(p['id'])
             if af and af['h'] == hashlib.sha1(p['statement']['tex'].encode('utf-8')).hexdigest()[:12]:
                 b['fg'] = {'m': af['mode'], 'e': af['exprs'], 'a': 1 if af['after'] else 0, 's': 'auto'}
+        # 答えの図：管理表の「答えの図」列（解説の中に描く）
+        afgs = p.get('answer_figures')
+        if afgs:
+            b['af'] = [{'m': f['mode'], 'e': f['exprs'], **({'v': f['view']} if f.get('view') else {}), **({'n': f['note']} if f.get('note') else {}),
+                        **({'t': f['title']} if f.get('title') else {}), **({'f': 1} if f.get('free_aspect') else {})} for f in afgs]
         # 頻出度：管理表の「頻出度」列、なければ判定済みのもの（問題文が同じときだけ）。2（中）は書かない
         v = p.get('value')
         if not v:
@@ -146,22 +297,15 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
                 v = jv['v']
         if v and v != 2:
             e['v'] = v
-        # 解法：管理表の「解法」列があればそれだけ（先頭が主な解法）。なければタグから自動で：
-        # 話題だけのタグ（weak）以外で最初に当たった解法を主、残りを補助とする
-        if p.get('techniques'):
-            ms = []
-            for x in p['techniques']:
-                if x in tname:
-                    ms.append(tname[x])
-                else:
-                    bad_tech.append(f"{p['id']}: {x}")
-            ms = list(dict.fromkeys(ms))
-            main = ms[:1]
-            manual.append(p['id'])
-        else:
-            hits = [h for t in e.get('tg', []) for h in tag2tech.get(t, [])]
-            ms = list(dict.fromkeys(m for m, _ in hits))
-            main = [m for m, w in hits if not w][:1]
+        # 解法：管理表の「主な解法」「補助の解法」列（select_techniques を参照）
+        how, ms, main, errs = select_techniques(*technique_spec(p), e.get('tg', []), tag2tech, tname)
+        if 'techniques' in p:
+            errs = ['旧形式の techniques が残っている（technique_main・technique_support に移す）'] + errs
+        bad_tech += [f"{p['id']}: {x}" for x in errs]
+        if how != 'auto':
+            manual.append(p['id'])      # 明示の指定（主な解法なしも含む）。画面の「（自動）」の表示に使う
+        if how == 'none':
+            nomain.append(p['id'])      # 明示の「主な解法なし」
         for m in ms:
             tech_ids[m].append(p['id'])
         for m in main:
@@ -173,17 +317,22 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             b['ch'] = ch['f']      # 選択式の選択肢（欄の順。先頭が正解、表示のときに混ぜる。null の欄は入力式）
             e['ch'] = 1
         index.append(e)
-        bodies.setdefault(p['field'], {'_meta': {'dataVersion': version}})[p['id']] = b
+        bodies.setdefault(chunk_of(p['id'], p['field']), {})[p['id']] = b
+    used = {e['f'] for e in index}
     fields = [{'key': f['key'], 'subject': f['subject'], 'name': f['name']}
-              for f in sorted(tax['fields'], key=lambda f: f['order']) if f['key'] in bodies]
+              for f in sorted(tax['fields'], key=lambda f: f['order']) if f['key'] in used]
+    hashes = {key: body_hash(items) for key, items in sorted(bodies.items())}
     idx = {'format': FORMAT, 'dataVersion': version, 'generated': meta['generated'], 'source': meta['source'],
-           'count': len(index), 'fields': fields, 'builtinUnits': tax.get('builtinUnits', {}), 'problems': index}
+           'count': len(index), 'fields': fields, 'builtinUnits': tax.get('builtinUnits', {}),
+           'bodies': {'layout': 'chunks', 'dir': CHUNK_DIR, 'size': CHUNK, 'chunks': hashes}, 'problems': index}
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob('f-*.json'):
+    for old in list(out.glob('f-*.json')) + list((out / CHUNK_DIR).glob('*.json')):
         old.unlink()
+    (out / CHUNK_DIR).mkdir(exist_ok=True)
     (out / 'index.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    for key, b in bodies.items():
-        (out / f'f-{key}.json').write_text(json.dumps(b, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    for key, items in bodies.items():
+        b = {'_meta': {'h': hashes[key]}, **{k: items[k] for k in sorted(items, key=nat_key)}}   # 問題IDの順（content の並びに依らず同じバイト）
+        (out / CHUNK_DIR / f'{key}.json').write_text(json.dumps(b, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # 検索用の索引：[ID, 比較用に正規化した文字列]（テーマ・分野名・タグと別名・問題文の文章部分）
     (out / 'search.json').write_text(json.dumps({'dataVersion': version, 'items': search}, ensure_ascii=False,
                                                 separators=(',', ':')), encoding='utf-8')
@@ -213,7 +362,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     tout = [{**{k: v for k, v in t.items() if k not in ('tags', 'weak')}, 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
-                                                     'manual': sorted(manual), 'techniques': tout},
+                                                     'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return {'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
             'collections': len(cols), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
@@ -227,7 +376,7 @@ def main():
           f"非表示 {r['hidden']}問、dataVersion {r['dataVersion']}）")
     print(f"解法カード {r['techniques']}枚（結びつく問題 {r['tech_linked']}問・うち主な解法がある {r['tech_main']}問）")
     for b in r['bad_tech']:
-        print('  解法の名前が見つかりません', b)
+        print('  解法の指定の誤り', b)
     if r['unknown']:
         print('文章中の未対応命令（名前だけ表示）:', ', '.join(r['unknown']))
     for w in r['warn'][:50]:
