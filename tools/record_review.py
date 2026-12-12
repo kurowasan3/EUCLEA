@@ -11,14 +11,16 @@
 CSV の列（UTF-8、Excel で保存したものでよい。確認の手引き docs/REVIEW_GUIDE.md）：
   問題ID   … 例 AN-01-001
   確認者   … ハンドル名でよい（実名は必須でない。公開データに入る。メールアドレスは書かない）
-  確認日   … YYYY-MM-DD
+  確認日   … YYYY-MM-DD（実在する日付）
   問題文・解答・証明・解説・難易度・分類 … 項目ごとに独立に OK ／ 要修正 ／ 未確認（空欄も未確認）／ 該当なし（証明だけ）
-             数学的確認：問題文・解答・証明・解説。証明の小問が無い問題の証明は「該当なし」か空欄
+             OK＝自分で正しさを確認できた。要修正＝具体的な誤り・条件不足・論理の欠落を見つけた。未確認＝確認できていない・判断できない
+             数学的確認：問題文・解答・証明・解説。証明の小問が無い問題の証明は「該当なし」か空欄だけ（OK・要修正は誤り）。
+             証明の小問がある問題の証明は「該当なし」にできない
              教材として：難易度（対象レベル）・分類（単元・分野・関連概念・解法）
   メモ     … 要修正の項目があるときは必須（何をどう直すか。公開データに入る）
 
-判定：問題文・解答・解説（証明の小問がある問題は証明も）がすべて OK →「人による数学的確認済み」。
-      そのどれかが要修正 →「修正待ち」。一部だけ OK →「一部だけ人が確認」。難易度・分類は数学的確認の判定を変えず、別に記録する。
+判定（必須の項目だけで決める）：問題文・解答・解説（証明の小問がある問題は証明も）がすべて OK →「人による数学的確認済み」。
+      必須の項目のどれかが要修正 →「修正待ち」。一部だけ OK →「一部だけ人が確認」。難易度・分類は数学的確認の判定を変えず、別に記録する。
 要修正の問題を直したら、直した内容でもう一度記録する（前の記録は history に残り、すべて OK なら「修正確認済み」）。
 記録のあとで問題文・答え・解説を変えると、その記録は無効になり「人による確認前」に戻る。
 """
@@ -61,14 +63,14 @@ def check_rows(rows, probs):
             errs.append(where + '同じ問題が2行ある'); continue
         seen.add(pid)
         errs += [where + e for e in RS.reviewer_errors(r['確認者'])]
-        if not RS.DATE.match(r['確認日']):
-            errs.append(where + f'確認日が YYYY-MM-DD でない（{r["確認日"]}）')
-        if items.get('proof') == 'na' and 'proof' in RS.required_scope(probs[pid]):
-            errs.append(where + '証明の小問がある問題なので、証明は「該当なし」にできない')
+        if not RS.valid_date(r['確認日']):
+            errs.append(where + f'確認日が実在する YYYY-MM-DD でない（{r["確認日"]}）')
+        if 'proof' in items:
+            errs += [where + e for e in RS.proof_errors(probs[pid], items['proof'])]
         if any(k != 'proof' and v == 'na' for k, v in items.items()):
             errs.append(where + '「該当なし」にできるのは証明だけ')
         if any(v == 'fix' for v in items.values()) and not r['メモ']:
-            errs.append(where + '要修正の項目があるときは、メモに何をどう直すかを書く')
+            errs.append(where + '要修正の項目があるときは、メモに具体的な問題点と修正内容を書く')
         out.append({'pid': pid, 'reviewer': r['確認者'], 'at': r['確認日'], 'items': items, 'note': r['メモ']})
     return out, errs
 

@@ -15,8 +15,10 @@
   数学的確認の項目：statement＝問題文（条件・記号・定義）、answer＝解答（計算・論理・結論）、
                     proof＝証明（証明の小問がある問題だけ。無ければ na）、solution＝解説（論理の省略・定理の適用条件）
   教材としての項目：level＝難易度・対象レベル、classification＝単元・分野・関連概念・解法
-「人による数学的確認済み」は、数学的確認の項目（証明が要らない問題は証明を除く）がすべて ok のとき。
-数学的確認の項目に1つでも fix があれば「修正待ち」。教材としての項目は数学的確認の状態を変えず、別に表示する。
+判定に使うのは必須の項目だけ：問題文・解答・解説、証明の小問がある問題は証明も。
+必須の項目がすべて ok →「人による数学的確認済み」。必須の項目に1つでも fix →「修正待ち」。
+証明の小問が無い問題の証明は「該当なし」だけ（ok・fix は記録しない。旧形式の記録にあっても判定に使わない）。
+証明の小問がある問題の証明は「該当なし」にできない。確認日は実在する日付。教材としての項目は数学的確認の状態を変えず、別に表示する。
 証明が要るのは、入力用の答えに「記述」の小問があるか、問題文に「示せ」「証明せよ」がある問題。
 記録には 確認者（reviewer。ハンドル名でよい。メールアドレスは不可）・確認日（at）・項目（items）・内容の照合値（h）が要る。
 照合値が今の内容と違う記録は「記録のあとで内容が変わった」として確認前に戻す（直したら確認し直す）。
@@ -43,6 +45,19 @@ RESULTS = {'done': '確認済み', 'fix': '要修正'}
 CODE = {'pending': None, 'partial': 'p', 'fix': 'x', 'verified': 'v', 'fixed': 'f'}
 LABEL = {'pending': '人による確認前', 'partial': '一部だけ人が確認', 'fix': '修正待ち', 'verified': '人による数学的確認済み', 'fixed': '修正確認済み'}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def valid_date(s):
+    """YYYY-MM-DD の形で、実在する日付（2026-02-29・2026-13-01・2026-12-32 は不可）"""
+    import datetime
+    s = str(s or '')
+    if not DATE.match(s):
+        return False
+    try:
+        datetime.date.fromisoformat(s)
+    except ValueError:
+        return False
+    return True
 
 
 def content_hash(p):
@@ -75,8 +90,8 @@ def items_of(p, rec):
         it = {k: ('ok' if k in sc else 'unchecked') for k in ITEMS}
         if rec.get('result') == 'fix':   # 旧形式の要修正：どの項目かは分からないので、確かめた対象を要修正とみなす
             it = {k: ('fix' if k in sc else 'unchecked') for k in ITEMS}
-    if 'proof' not in required_scope(p) and it['proof'] == 'unchecked':
-        it['proof'] = 'na'
+    if 'proof' not in required_scope(p):
+        it['proof'] = 'na'   # 証明が要らない問題では、証明の欄の値（旧形式の記録を含む）を判定に使わない
     return it
 
 
@@ -87,12 +102,12 @@ def state_of(p, rec):
     if not str(rec.get('reviewer', '')).strip() or not rec.get('at'):
         return 'pending', None   # 確認者・確認日の無い記録（旧形式）は確認済みにしない
     it = items_of(p, rec)
-    need = required_scope(p)
-    math = {k: it[k] for k in SCOPES}
-    info = {'at': rec['at'], 'by': rec['reviewer'], 'sc': [k for k in SCOPES if math[k] == 'ok'],
+    need = required_scope(p)                 # 判定に使うのは必須の項目だけ（証明は証明の小問がある問題だけ）
+    math = {k: it[k] for k in SCOPES if k in need}
+    info = {'at': rec['at'], 'by': rec['reviewer'], 'sc': [k for k in SCOPES if math.get(k) == 'ok'],
             'pg': {k: it[k] for k in PEDAGOGY}}
     if any(v == 'fix' for v in math.values()):
-        return 'fix', {**info, 'fx': [k for k in SCOPES if math[k] == 'fix']}
+        return 'fix', {**info, 'fx': [k for k in SCOPES if math.get(k) == 'fix']}
     if all(math[k] == 'ok' for k in need):
         fixed_before = any(h.get('result') == 'fix' for h in rec.get('history') or [])
         return ('fixed' if fixed_before else 'verified'), info
@@ -117,6 +132,13 @@ def explain(p, rec):
     return '\n'.join(lines)
 
 
+def proof_errors(p, v):
+    """証明の欄の値と、証明が要るかどうかの組み合わせ"""
+    if 'proof' in required_scope(p):
+        return ['証明の小問がある問題なので、証明は「該当なし」にできない'] if v == 'na' else []
+    return [] if v in ('na', 'unchecked') else [f'証明の小問が無い問題なので、証明は「該当なし」（または空欄）にする（{VALUES.get(v, v)}）']
+
+
 def reviewer_errors(name):
     """確認者の名前の決まり：ハンドル名でよい（実名は必須でない）。メールアドレス・長すぎる名前は不可（個人情報を出さない）"""
     name = str(name or '').strip()
@@ -139,21 +161,26 @@ def validate(doc, probs):
         if pid not in probs:
             errs.append(where + '問題が無い')
         for rr in [r]:   # 前の記録（history）は旧形式のこともあるので検査しない
+            if not rr.get('reviewer') and not any(k in ITEMS for k in (rr.get('items') or {})):
+                continue     # lemma.quality.human/1 の記録（確認者・項目なし）：誤りにはしないが、確認済みにもならない（state_of）
             if rr.get('result') not in RESULTS:
                 errs.append(where + f'結果が {list(RESULTS)} のどれでもない（{rr.get("result")}）')
-            if not DATE.match(str(rr.get('at', ''))):
-                errs.append(where + f'確認日が YYYY-MM-DD でない（{rr.get("at")}）')
+            if not valid_date(rr.get('at')):
+                errs.append(where + f'確認日が実在する YYYY-MM-DD でない（{rr.get("at")}）')
             errs += [where + e for e in reviewer_errors(rr.get('reviewer'))]
-            it = rr.get('items') or {}
-            bad = [f'{k}={v}' for k, v in it.items() if k in ITEMS and v not in VALUES]
-            if not any(k in ITEMS for k in it):
-                errs.append(where + '項目ごとの評価（items）が無い')
-            if bad:
-                errs.append(where + f'評価の値が不正（{bad}）')
-            if pid in probs and 'proof' in required_scope(probs[pid]) and it.get('proof') == 'na':
-                errs.append(where + '証明の小問がある問題で、証明を「該当なし」にしている')
             if not re.match(r'^[0-9a-f]{12}$', str(rr.get('h', ''))):
                 errs.append(where + '照合値（h）が無い')
+            it = rr.get('items') if any(k in ITEMS for k in (rr.get('items') or {})) else None
+            if not it:       # euclea.quality.human/2 の初期の形（scope だけ）：scope の値を確かめる
+                bad = [x for x in rr.get('scope') or [] if x not in SCOPES]
+                if bad or not rr.get('scope'):
+                    errs.append(where + f'確認対象（scope）が無い、または不正（{bad or rr.get("scope")}）')
+                continue
+            bad = [f'{k}={v}' for k, v in it.items() if k not in ITEMS or v not in VALUES]
+            if bad:
+                errs.append(where + f'評価の項目・値が不正（{bad}）')
+            if pid in probs:
+                errs += [where + e for e in proof_errors(probs[pid], it.get('proof', 'unchecked'))]
     return errs
 
 
@@ -169,14 +196,17 @@ def add_record(doc, p, items, reviewer, at, method, note=''):
     errs = reviewer_errors(reviewer)
     if errs:
         raise ValueError(errs[0])
-    if not DATE.match(str(at)):
-        raise ValueError(f'確認日が YYYY-MM-DD でない：{at}')
+    if not valid_date(at):
+        raise ValueError(f'確認日が実在する YYYY-MM-DD でない：{at}')
     bad = [f'{k}={v}' for k, v in items.items() if k not in ITEMS or v not in VALUES]
     if bad:
         raise ValueError(f'評価の項目・値が不正：{bad}')
     it = {k: items.get(k, 'unchecked') for k in ITEMS}
-    if 'proof' in required_scope(p) and it['proof'] == 'na':
-        raise ValueError('証明の小問がある問題で、証明を「該当なし」にはできない')
+    perr = proof_errors(p, it['proof'])
+    if perr:
+        raise ValueError(perr[0])
+    if 'proof' not in required_scope(p):
+        it['proof'] = 'na'
     if all(v in ('unchecked', 'na') for v in it.values()):
         raise ValueError('評価した項目が無い')
     doc['schema'] = SCHEMA
@@ -186,7 +216,7 @@ def add_record(doc, p, items, reviewer, at, method, note=''):
     if old:
         hist = list(old.get('history') or []) + [{k: v for k, v in old.items() if k != 'history'}]
     rec = {'h': content_hash(p), 'at': at, 'reviewer': reviewer.strip(),
-           'result': 'fix' if any(it[k] == 'fix' for k in SCOPES) else 'done',
+           'result': 'fix' if any(it[k] == 'fix' for k in required_scope(p)) else 'done',
            'items': it, 'scope': [k for k in SCOPES if it[k] == 'ok'], 'method': method}
     if note:
         rec['note'] = note

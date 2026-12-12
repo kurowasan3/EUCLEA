@@ -8,6 +8,9 @@
   収録計画の段階 A（土台の8分野：微分積分学・多変数解析・実解析・複素解析・線形代数・群論・集合と位相・確率論）の
   中核単元（syllabus.json の importance 3）に入っている問題から、分野ごとの数（QUOTA）だけ、単元の優先度の高い順に選ぶ。
   同じ分野では難易度が偏らないように、まだ選んでいない難易度を先にとる。証明の小問を含む問題を合わせて6問以上にする。
+確認シートには問題文・答え・解説・確認項目と一般的な確認事項だけを載せ、AI による問題別の注意点・事前分析は載せない
+（確認者の判断を誘導しないため）。AI の事前分析は --ai-notes で別のファイルに書き、確認者が判定を確定するまで見せない：
+  python3 tools/review_sheet.py --ai-notes AN-01-001,AN-01-014 /tmp/ai-notes.md     # docs/ の外に（リポジトリに入れない）
 Markdown は GitHub で数式が表示される形に寄せる（\\[ \\] → $$、enumerate → (1)(2)…）。崩れる式はアプリで開いて見る（各問題のリンク）。
 """
 import csv, json, re, sys
@@ -111,8 +114,6 @@ def sheet(ids, out, title, note):
               f"- タグ：{'・'.join(p.get('tags') or [])}",
               f"- 証明の小問：{'**あり**（証明の項目も確認する）' if proof else 'なし（証明は「該当なし」）'}",
               f"- 照合値：`{RS.content_hash(p)}`（記録したときの内容。直すと変わる）", '']
-        if mc and mc.get('caution'):
-            L += [f"> 解法カードの注意点（確認の観点の参考。人の確認前のカード）：{mc['caution']}", '']
         L += ['### 問題文', '', md_tex(p['statement']['tex']), '',
               '### 答え', '', md_tex(p['answer']['tex']), '',
               '### 入力用の答え', '', '```', (p.get('grading') or {}).get('spec', ''), '```', '',
@@ -140,6 +141,19 @@ def sheet(ids, out, title, note):
     return ids
 
 
+def ai_notes(ids, out):
+    """AI による事前分析（今は解法カードの注意点）を、確認シートとは別のファイルに書く。
+    確認者が判定を確定する前には見せない（docs/REVIEW_GUIDE.md §5）。リポジトリには置かない前提で、出力先を必ず指定する。"""
+    probs = RS.load_problems(ROOT)
+    cards = {c['id']: c for c in load('content/techniques.json')['techniques']}
+    L = ['# AI による事前分析（確認者が判定を確定したあとに開く）', '',
+         'この内容は AI が作成した解法カードの注意点で、人の確認を受けていない。確認の判定の根拠にしない。', '']
+    for pid in ids:
+        mc = cards.get(probs[pid].get('technique_main') or '')
+        L += [f'## {pid}', '', (mc or {}).get('caution') or '（なし）', '']
+    Path(out).write_text('\n'.join(L) + '\n', encoding='utf-8')
+
+
 def main():
     args = sys.argv[1:]
     if '--pilot' in args:
@@ -148,11 +162,18 @@ def main():
         ids = pick_pilot(probs, load('content/syllabus.json'), load('docs/audit/coverage-report.json'))
         sheet(ids, out, '確認シート：試行（20問）',
               '人による確認の運用（[手引き](../REVIEW_GUIDE.md)）を試すための20問。収録計画の段階 A（土台の8分野）の中核単元から、'
-              '`tools/review_sheet.py --pilot` の決まった手順で選んだ（分野ごとの数・単元の優先度・難易度の偏りを避ける・証明の小問を含む問題を6問以上）。')
+              '`tools/review_sheet.py --pilot` の決まった手順で選んだ（分野ごとの数・単元の優先度・難易度の偏りを避ける・証明の小問を含む問題を6問以上）。'
+              'このシートには AI による問題別の注意点・事前分析を載せていない（手引き §1-6）。')
     elif '--ids' in args:
         ids = args[args.index('--ids') + 1].split(',')
         out = [a for a in args if not a.startswith('--') and a != args[args.index('--ids') + 1]][0]
         sheet(ids, out, f'確認シート（{len(ids)}問）', '')
+    elif '--ai-notes' in args:
+        i = args.index('--ai-notes')
+        ids, out = args[i + 1].split(','), args[i + 2]
+        if Path(out).resolve().is_relative_to((ROOT / 'docs').resolve()):
+            print('AI の事前分析は docs/ に置かない（確認者が判定の前に見ないように）'); return 1
+        ai_notes(ids, out)
     else:
         print(__doc__); return 2
     print(f'{len(ids)}問：{",".join(ids)}')

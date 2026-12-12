@@ -98,6 +98,74 @@ _, errs = RR.check_rows(RR.read_rows(H + 'P1,A,2027-01-10,OK,要修正,,OK,OK,OK
 ok(any('メモ' in e for e in errs), '要修正の項目があるのにメモが空なら誤り')
 ok(RR.read_rows('ID,名前\nP1,A\n')[1], '見出しが違う CSV を断る')
 
+# ---- 証明の欄（2026-12-12 の見直し）：必須の項目だけで判定する
+for v in ['ok', 'fix']:
+    try:
+        rec_of(P, items(proof=v)); ok(False, f'証明の小問が無い問題で証明を {v} にできない')
+    except ValueError:
+        ok(True, '')
+r_un = rec_of(P, items(proof='unchecked'))
+ok(r_un['items']['proof'] == 'na' and RS.state_of(P, r_un)[0] == 'verified', '証明の小問が無い問題で証明が空欄（未確認）なら「該当なし」として記録し、判定は確認済み')
+legacy_fix = {'h': RS.content_hash(P), 'at': '2026-12-12', 'reviewer': 'A', 'result': 'fix',
+              'items': {'statement': 'ok', 'answer': 'ok', 'proof': 'fix', 'solution': 'ok', 'level': 'ok', 'classification': 'ok'}}
+ok(RS.state_of(P, legacy_fix)[0] == 'verified', '証明が不要な問題の証明の値（記録に要修正があっても）は判定を変えない')
+legacy_ok = {**legacy_fix, 'items': {**legacy_fix['items'], 'proof': 'ok', 'answer': 'unchecked'}}
+ok(RS.state_of(P, legacy_ok)[0] == 'partial', '証明が不要な問題の証明の OK で確認済みに近づくこともない（必須の項目だけで判定）')
+ok(RS.state_of(P, {'h': RS.content_hash(P), 'at': '2026-12-12', 'reviewer': 'A', 'result': 'done', 'scope': ['statement', 'answer', 'proof', 'solution']})[0] == 'verified',
+   '旧形式（scope だけ）で証明が不要な問題に proof があっても判定は変わらない')
+ok(RS.state_of(PP, rec_of(PP, items(proof='unchecked')))[0] == 'partial' and RS.state_of(PP, rec_of(PP, items(proof='ok')))[0] == 'verified',
+   '証明が必要な問題では証明の OK が必須')
+ok(RS.state_of(PP, rec_of(PP, items(proof='unchecked', answer='unchecked', statement='unchecked', solution='unchecked', level='ok')))[0] == 'pending',
+   '判断できない（未確認）項目だけなら確認前のまま')
+_, errs = RR.check_rows(RR.read_rows(H + 'P1,A,2026-12-12,OK,OK,OK,OK,OK,OK,\nP3,A,2026-12-12,OK,OK,要修正,OK,OK,OK,x\nP2,A,2026-12-12,OK,OK,該当なし,OK,OK,OK,\n')[0], probs)
+ok(sum('証明の小問が無い問題なので' in e for e in errs) == 2 and any('「該当なし」にできない' in e for e in errs), 'CSV の事前検査で証明の欄の不正な組み合わせ（不要なのに OK・要修正、必要なのに該当なし）を断る')
+rows_b, _ = RR.read_rows(H + 'P1,A,2026-12-12,OK,,,,,,\n')
+recs_b, errs_b = RR.check_rows(rows_b, probs)
+ok(not errs_b and recs_b[0]['items']['answer'] == 'unchecked' and recs_b[0]['items']['solution'] == 'unchecked', '空欄は未確認として扱う')
+
+# ---- 日付（実在する日付だけ）
+for d_, good in [('2026-12-12', True), ('2028-02-29', True), ('2026-02-29', False), ('2026-13-01', False), ('2026-12-32', False), ('2026-00-10', False), ('2026-1-1', False), ('', False)]:
+    ok(RS.valid_date(d_) == good, f'日付 {d_!r} は{"有効" if good else "無効"}')
+for bad_d in ['2026-02-29', '2026-13-01', '2026-12-32']:
+    try:
+        rec_of(P, items(), at=bad_d); ok(False, f'実在しない日付 {bad_d} の記録を断る')
+    except ValueError:
+        ok(True, '')
+    _, e_ = RR.check_rows(RR.read_rows(H + f'P1,A,{bad_d},OK,OK,,OK,OK,OK,\n')[0], probs)
+    ok(any('実在する' in e for e in e_), f'CSV で実在しない日付 {bad_d} を断る')
+    ok(any('実在する' in e for e in RS.validate({'schema': RS.SCHEMA, 'results': {'P1': {**r, 'at': bad_d}}}, {'P1': P})), f'human.json の実在しない日付 {bad_d} を誤りにする')
+
+# ---- 既存の記録との互換性
+v1 = {'schema': 'lemma.quality.human/1', 'results': {'P1': {'h': RS.content_hash(P), 'at': '2026-11-23', 'result': 'done', 'method': 'x', 'items': {'数学的正確性': 'OK'}}}}
+ok(not [e for e in RS.validate(v1, {'P1': P}) if 'P1' in e], 'lemma.quality.human/1 の記録は誤りにしない')
+ok(RS.state_of(P, v1['results']['P1'])[0] == 'pending', 'lemma.quality.human/1 の記録は確認済みにしない')
+v2a = {'schema': RS.SCHEMA, 'results': {'P1': {'h': RS.content_hash(P), 'at': '2026-12-12', 'reviewer': 'A', 'result': 'done', 'scope': ['statement', 'answer', 'solution'], 'method': 'x'}}}
+ok(RS.validate(v2a, {'P1': P}) == [] and RS.state_of(P, v2a['results']['P1'])[0] == 'verified', 'scope だけの記録（euclea.quality.human/2 の初期の形）は今も読める')
+d2 = copy.deepcopy(v2a); RS.add_record(d2, P, items(), 'B', '2026-12-13', 'test')
+ok(d2['results']['P1']['history'][0]['scope'] == ['statement', 'answer', 'solution'] and RS.validate(d2, {'P1': P}) == [], '旧形式の記録に新しい記録を足すと、旧記録は history に残る')
+
+# ---- 既存の1,030問の状態（記録が無いので全問「人による確認前」。集計とアプリ用データが一致）
+real_all = RS.load_problems(ROOT)
+st_all = RS.states(real_all, RS.load_human(ROOT))
+ok(len(real_all) == 1030 and all(s_ == 'pending' for s_, _ in st_all.values()), '既存の1,030問はすべて「人による確認前」のまま')
+idx0 = json.loads((ROOT / 'data' / 'index.json').read_text(encoding='utf-8'))
+ok(len(idx0['problems']) == 1030 and all('rv' not in e for e in idx0['problems']), 'アプリ用データも1,030問すべて確認前（rv なし）')
+rep = json.loads((ROOT / 'docs' / 'audit' / 'coverage-report.json').read_text(encoding='utf-8'))
+ok(rep['totals']['review'] == {'pending': 1030}, f'収録状況の集計も 確認前 1,030問（{rep["totals"]["review"]}）')
+
+# ---- 試行シート：AI による問題別の注意点が残っていない
+md = (ROOT / 'docs' / 'review' / 'pilot-01.md').read_text(encoding='utf-8')
+ids_csv = [row[0] for row in __import__('csv').reader((ROOT / 'docs' / 'review' / 'pilot-01.csv').read_text(encoding='utf-8-sig').splitlines())][1:]
+cards = json.loads((ROOT / 'content' / 'techniques.json').read_text(encoding='utf-8'))['techniques']
+cmap = {c['id']: c for c in cards}
+leak = [pid for pid in ids_csv if (cmap.get(real_all[pid].get('technique_main') or '') or {}).get('caution') and cmap[real_all[pid]['technique_main']]['caution'] in md]
+ok(len(ids_csv) == 20 and not leak and '注意点（確認の観点' not in md and '事前分析' not in md.replace('AI による問題別の注意点・事前分析を載せていない', ''),
+   f'試行シートに AI による問題別の注意点が無い（{leak}）')
+ok(all(f'## {pid}' in md for pid in ids_csv), '試行シートの .md と .csv の問題が一致')
+csv_rows = list(__import__('csv').reader((ROOT / 'docs' / 'review' / 'pilot-01.csv').read_text(encoding='utf-8-sig').splitlines()))[1:]
+ok(all((row[5] == '該当なし') == ('proof' not in RS.required_scope(real_all[row[0]])) for row in csv_rows), '試行の CSV：証明の小問が無い問題だけ証明に「該当なし」が入っている')
+ok(RR.check_rows(RR.read_rows((ROOT / 'docs' / 'review' / 'pilot-01.csv').read_text(encoding='utf-8-sig'))[0], real_all) == ([], []), '未記入の試行 CSV は誤りなし・記録0件')
+
 # ---- アプリ用データへの反映（一時フォルダで取り込み）
 tmp = Path(tempfile.mkdtemp())
 try:
