@@ -1378,12 +1378,35 @@ function glossaryHTML(text) {
 
 // ---------- 亀「ゼノ」
 let birdTimer = null;
+// 吹き出しが主な操作（今日の演習・検索など）に重なるなら、吹き出しの高さを詰めて（中はスクロール）重ならないようにする。
+// 端末の文字の大きさ・名言の長さで高さが変わるため。詰めても読めない高さなら閉じる。戻り値：出したままか
+let birdFitTimer = null;
+function fitBubble() {
+  const el = $('#bird'), bub = $('#bird .bubble');
+  if (!el || !bub) return false;
+  // 主な操作：初めての画面では「まず8問解いてみる」と検索、それ以外は今日の演習・出題の設定・前回の続き・復習・検索
+  const keys = $$($('#firstgo') ? '#firstgo, #sq' : '#todaygo, #lvopen, #resume, #review, #sq').map(x => x.getBoundingClientRect()).filter(r => r.height);
+  bub.style.maxHeight = '';
+  const b = bub.getBoundingClientRect();
+  // 吹き出しの上の端が食い込んでいる操作だけを見る（吹き出しより下にある操作は、画面を動かせば見える）
+  const hit = keys.filter(r => r.left < b.right && b.left < r.right && r.top < b.top + 4 && b.top < r.bottom);
+  if (!hit.length) return true;
+  const room = b.bottom - Math.max(...hit.map(r => r.bottom)) - 12;
+  if (room < 56) { el.classList.remove('talk'); return false; }
+  bub.style.maxHeight = room + 'px';
+  return true;
+}
 function birdSay(msg, { sound = true, ms = 9000 } = {}) {
   let el = $('#bird');
   if (!el) return;
   const bub = $('#bird .bubble');
   bub.innerHTML = `<b>${BIRD_NAME}</b>${esc(msg).replace(/\n/g, '<br>')}`;
+  bub.style.maxHeight = '';
   el.classList.add('talk');
+  if (!fitBubble()) return;
+  // 画面の描き直し（解法カードの読み込みのあとなど）で操作の位置が変わることがあるので、話している間は確かめ続ける
+  clearInterval(birdFitTimer);
+  birdFitTimer = setInterval(() => { if (!el.classList.contains('talk')) { clearInterval(birdFitTimer); return; } fitBubble(); }, 250);
   if (sound && state.settings.sound !== false) play('bird');
   clearTimeout(birdTimer);
   birdTimer = setTimeout(() => el.classList.remove('talk'), ms);
