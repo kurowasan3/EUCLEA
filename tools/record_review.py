@@ -17,7 +17,9 @@ CSV の列（UTF-8、Excel で保存したものでよい。確認の手引き d
              数学的確認：問題文・解答・証明・解説。証明の小問が無い問題の証明は「該当なし」か空欄だけ（OK・要修正は誤り）。
              証明の小問がある問題の証明は「該当なし」にできない
              教材として：難易度（対象レベル）・分類（単元・分野・関連概念・解法）
-  メモ     … 要修正の項目があるときは必須（何をどう直すか。公開データに入る）
+  メモ     … 要修正の項目があるときは必須（具体的な問題点と修正内容。公開データに入る）。
+             道具が確かめるのは空でないことだけ。具体的に書かれているかは、記録する前に運用担当が読んで確かめる（--write の前の検査で一覧を出す）
+  確認時間（分）・迷った点 … 任意。試行の測定用で、記録（human.json）には入れない（tools/review_pilot_report.py で集計）
 
 判定（必須の項目だけで決める）：問題文・解答・解説（証明の小問がある問題は証明も）がすべて OK →「人による数学的確認済み」。
       必須の項目のどれかが要修正 →「修正待ち」。一部だけ OK →「一部だけ人が確認」。難易度・分類は数学的確認の判定を変えず、別に記録する。
@@ -32,6 +34,7 @@ import review_state as RS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HEAD = ['問題ID', '確認者', '確認日', '問題文', '解答', '証明', '解説', '難易度', '分類', 'メモ']
+EXTRA = ['確認時間（分）', '迷った点']   # 試行の測定用（記録には入れない。tools/review_pilot_report.py が集計する）
 ITEM_COLS = [('問題文', 'statement'), ('解答', 'answer'), ('証明', 'proof'), ('解説', 'solution'), ('難易度', 'level'), ('分類', 'classification')]
 
 
@@ -39,7 +42,15 @@ def read_rows(text):
     rows = list(csv.reader(io.StringIO(text.lstrip('\ufeff'))))
     if not rows or [c.strip() for c in rows[0][:len(HEAD)]] != HEAD:
         return [], [f'1行目の見出しが {"・".join(HEAD)} でない']
-    return [dict(zip(HEAD, [c.strip() for c in r] + [''] * len(HEAD))) for r in rows[1:] if r and r[0].strip()], []
+    head = [c.strip() for c in rows[0]]
+    cols = HEAD + [c for c in EXTRA if c in head[len(HEAD):]]   # 試行の測定用の列（任意）も読む
+    pos = {c: (head.index(c) if c in head else None) for c in cols}
+    out = []
+    for r in rows[1:]:
+        if not r or not r[0].strip():
+            continue
+        out.append({c: (r[i].strip() if i is not None and i < len(r) else '') for c, i in pos.items()})
+    return out, []
 
 
 def check_rows(rows, probs):
@@ -112,6 +123,11 @@ def main():
         if pg:
             print(f'  {r["pid"]}：{"・".join(pg)}の見直しが必要（数学的確認の判定とは別に記録）')
     print(f'{len(recs)}問を記録する予定：' + '・'.join(f'{RS.LABEL[k]} {v}問' for k, v in tally.items()))
+    memos = [(r['pid'], r['note']) for r in recs if any(v == 'fix' for v in r['items'].values())]
+    if memos:
+        print('要修正のメモ（具体的な問題点と修正内容が書かれているかを、記録する前に読んで確かめる）：')
+        for pid, note in memos:
+            print(f'  {pid}：{note}')
     if '--write' not in args:
         print('（検査だけ。記録するには --write）')
         return 0

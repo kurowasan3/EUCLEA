@@ -161,7 +161,7 @@ $\delta$ を固定して $|f(x)-f(y)|$ の上限を求め，それが $\varepsil
 - 主な解法：ε-N・ε-δ 論法で定義から示す（eps-delta-limit）
 - タグ：リーマン積分・上積分・下積分・可積分条件・区分求積法・院試
 - 証明の小問：**あり**（証明の項目も確認する）
-- 照合値：`4ed90a2404c0`（記録したときの内容。直すと変わる）
+- 照合値：`8e0b2602c501`（記録したときの内容。直すと変わる）
 
 ### 問題文
 
@@ -194,7 +194,7 @@ $\delta$ を固定して $|f(x)-f(y)|$ の上限を求め，それが $\varepsil
 
 (1) どの小区間にも有理数と無理数がともに含まれるので $M_i=1$，$m_i=0$．よってどの分割でも $S_\Delta=1$，$s_\Delta=0$ で，上積分 $\boldsymbol1$，下積分 $\boldsymbol0$．一致しないので可積分でない．
 
-(2) $f\ge0$ で，無理数がどの小区間にもあるので $s_\Delta=0$．$\varepsilon>0$ をとり，$\frac1q\ge\frac\varepsilon2$ となる分母 $q$ をもつ $[0,1]$ の有理数は有限個（$N$ 個とする）である．$[0,1]$ を幅 $h$ の等分割にすると，その $N$ 点を含む小区間は高々 $2N$ 個で，そこでは $M_i\le1$；それ以外の小区間では $M_i<\frac\varepsilon2$．よって
+(2) $f\ge0$ で，無理数がどの小区間にもあるので $s_\Delta=0$．$\varepsilon>0$ をとり，$\frac1q\ge\frac\varepsilon2$ となる分母 $q$ をもつ $[0,1]$ の有理数は有限個（$N$ 個とする）である．$N=0$ のとき（$\varepsilon>2$ のときがそうである）は，すべての小区間で $M_i<\frac\varepsilon2$ なので，どの分割でも $S_\Delta\le\frac\varepsilon2<\varepsilon$ である．以下 $N\ge1$ とする．$[0,1]$ を幅 $h$ の等分割にすると，その $N$ 点を含む小区間は高々 $2N$ 個で，そこでは $M_i\le1$；それ以外の小区間では $M_i<\frac\varepsilon2$．よって
 
 $$
 S_\Delta\le2N h+\frac\varepsilon2\cdot1<\varepsilon\quad\left(h<\frac{\varepsilon}{4N}\right).

@@ -10,7 +10,7 @@
   同じ分野では難易度が偏らないように、まだ選んでいない難易度を先にとる。証明の小問を含む問題を合わせて6問以上にする。
 確認シートには問題文・答え・解説・確認項目と一般的な確認事項だけを載せ、AI による問題別の注意点・事前分析は載せない
 （確認者の判断を誘導しないため）。AI の事前分析は --ai-notes で別のファイルに書き、確認者が判定を確定するまで見せない：
-  python3 tools/review_sheet.py --ai-notes AN-01-001,AN-01-014 /tmp/ai-notes.md     # docs/ の外に（リポジトリに入れない）
+  python3 tools/review_sheet.py --ai-notes AN-01-001,AN-01-014 /tmp/ai-notes.md     # リポジトリの外だけ（中は断る）
 Markdown は GitHub で数式が表示される形に寄せる（\\[ \\] → $$、enumerate → (1)(2)…）。崩れる式はアプリで開いて見る（各問題のリンク）。
 """
 import csv, json, re, sys
@@ -134,11 +134,19 @@ def sheet(ids, out, title, note):
     out.with_suffix('.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
     with open(out.with_suffix('.csv'), 'w', newline='', encoding='utf-8-sig') as fh:
         w = csv.writer(fh)
-        from record_review import HEAD
-        w.writerow(HEAD)
+        from record_review import HEAD, EXTRA
+        w.writerow(HEAD + EXTRA)
         for pid in ids:
-            w.writerow([pid, '', '', '', '', '' if 'proof' in RS.required_scope(probs[pid]) else '該当なし', '', '', '', ''])
+            w.writerow([pid, '', '', '', '', '' if 'proof' in RS.required_scope(probs[pid]) else '該当なし', '', '', '', ''] + [''] * len(EXTRA))
     return ids
+
+
+def ai_notes_path_error(out):
+    """AI の事前分析の出力先はリポジトリの外だけ（リポジトリの中なら、どこでも断る。シンボリックリンクは解決して判定）"""
+    target = Path(out).expanduser().resolve()
+    if target == ROOT.resolve() or target.is_relative_to(ROOT.resolve()):
+        return f'AI の事前分析はリポジトリの外に書く（{target} はリポジトリの中。例：/tmp/ai-notes.md）'
+    return None
 
 
 def ai_notes(ids, out):
@@ -171,8 +179,9 @@ def main():
     elif '--ai-notes' in args:
         i = args.index('--ai-notes')
         ids, out = args[i + 1].split(','), args[i + 2]
-        if Path(out).resolve().is_relative_to((ROOT / 'docs').resolve()):
-            print('AI の事前分析は docs/ に置かない（確認者が判定の前に見ないように）'); return 1
+        err = ai_notes_path_error(out)
+        if err:
+            print(err); return 1
         ai_notes(ids, out)
     else:
         print(__doc__); return 2

@@ -18,7 +18,7 @@ def ok(c, m):
         print('  FAIL ' + m)
 
 def prob(pid, spec='(1) 3', tex='$x$ を求めよ．'):
-    return {'id': pid, 'statement': {'tex': tex}, 'answer': {'tex': '3'}, 'solutions': [{'id': 'main', 'kind': 'main', 'tex': '解説'}],
+    return {'id': pid, 'field': 'AN-01', 'level': 1, 'statement': {'tex': tex}, 'answer': {'tex': '3'}, 'solutions': [{'id': 'main', 'kind': 'main', 'tex': '解説'}],
             'idea': {'tex': '考え方'}, 'grading': {'format': 'lemma-input/1', 'spec': spec}, 'quality': {'status': 'published', 'checks': {'human': True}, 'verified': True}}
 
 def items(**kw):
@@ -166,6 +166,39 @@ csv_rows = list(__import__('csv').reader((ROOT / 'docs' / 'review' / 'pilot-01.c
 ok(all((row[5] == '該当なし') == ('proof' not in RS.required_scope(real_all[row[0]])) for row in csv_rows), '試行の CSV：証明の小問が無い問題だけ証明に「該当なし」が入っている')
 ok(RR.check_rows(RR.read_rows((ROOT / 'docs' / 'review' / 'pilot-01.csv').read_text(encoding='utf-8-sig'))[0], real_all) == ([], []), '未記入の試行 CSV は誤りなし・記録0件')
 
+# ---- AI の事前分析の出力先：リポジトリの中はどこでも断る
+import review_sheet as RSH  # noqa: E402
+import os
+outside = Path(tempfile.mkdtemp())
+for bad_out in [ROOT / 'README.md', ROOT / 'docs' / 'x.md', ROOT / 'ai.md', ROOT, ROOT / 'tools' / '..' / 'notes.md', ROOT / 'docs' / '..' / '..' / ROOT.name / 'w.md']:
+    ok(RSH.ai_notes_path_error(str(bad_out)) is not None, f'AI の事前分析をリポジトリの中（{bad_out}）に書かない')
+link = outside / 'repo-link'
+os.symlink(ROOT, link)
+ok(RSH.ai_notes_path_error(str(link / 'notes.md')) is not None, 'リポジトリを指すシンボリックリンクの先にも書かない')
+ok(RSH.ai_notes_path_error(str(outside / 'notes.md')) is None, 'リポジトリの外（一時フォルダ）には書ける')
+r_cli = subprocess.run([sys.executable, str(ROOT / 'tools' / 'review_sheet.py'), '--ai-notes', 'AN-01-001', str(ROOT / 'ai-notes-test.md')], capture_output=True, text=True)
+ok(r_cli.returncode == 1 and not (ROOT / 'ai-notes-test.md').exists(), '--ai-notes はリポジトリの中への出力を断り、ファイルを作らない')
+shutil.rmtree(outside, ignore_errors=True)
+
+# ---- 試行の集計（review_pilot_report.py）と測定用の列
+import review_pilot_report as RPR  # noqa: E402
+H2 = '問題ID,確認者,確認日,問題文,解答,証明,解説,難易度,分類,メモ,確認時間（分）,迷った点\n'
+rows2, e2 = RR.read_rows(H2 + 'P1,A,2026-12-12,OK,OK,該当なし,OK,OK,OK,,12,\nP2,A,2026-12-12,OK,要修正,OK,OK,要修正,OK,(1) の値が違う：3 ではなく 4,20,難易度の基準\nP3,A,2026-12-12,OK,OK,,,OK,OK,,abc,\n')
+ok(not e2 and rows2[0]['確認時間（分）'] == '12' and rows2[1]['迷った点'] == '難易度の基準', '測定用の列（確認時間・迷った点）を読む')
+rep2, er2 = RPR.summarize(rows2, probs, 100)
+ok(not er2 and rep2['evaluated'] == 3 and rep2['states']['人による数学的確認済み'] == 1 and rep2['states']['修正待ち'] == 1 and rep2['states']['一部だけ人が確認'] == 1,
+   '試行の集計：判定ごとの数が状態判定と同じ')
+ok(rep2['fixRate'] == round(1 / 3, 3) and rep2['itemFixRate']['解答'] == round(1 / 3, 3) and rep2['itemFixRate']['証明'] == 0.0 and rep2['items']['証明']['該当なし'] == 2,
+   '試行の集計：要修正率（証明の要らない問題は証明の分母に入れない）')
+ok(rep2['time']['recorded'] == 2 and rep2['time']['mean'] == 16.0 and rep2['time']['restProblems'] == 97, '試行の集計：確認時間（数でない記入は数えない）と残りの見積もり')
+d3 = RS.new_doc(); RR.apply(RR.check_rows(rows2, probs)[0], probs, d3)
+ok(all('確認時間（分）' not in json.dumps(v, ensure_ascii=False) and '迷った点' not in json.dumps(v, ensure_ascii=False) for v in d3['results'].values()), '測定用の列は記録（human.json）に入れない')
+_, erx = RPR.summarize(RR.read_rows(H2 + 'P1,A,2026-02-29,OK,OK,,OK,OK,OK,,5,\n')[0], probs, 10)
+ok(erx, '試行の集計も CSV の誤り（実在しない日付など）があれば集計しない')
+
+# ---- 試行前に直した問題（AN-01-018 (2)：N=0 の場合）
+an018 = real_all['AN-01-018']['solutions'][0]['tex']
+ok('$N=0$ のとき' in an018 and '以下 $N\\ge1$ とする' in an018, 'AN-01-018 (2) の解説で N=0（ε>2）の場合を扱っている')
 # ---- アプリ用データへの反映（一時フォルダで取り込み）
 tmp = Path(tempfile.mkdtemp())
 try:
