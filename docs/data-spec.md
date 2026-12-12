@@ -86,6 +86,7 @@ v0.6 と同じ項目に、次を足しただけ（古いアプリは無視する
 
 - `index.json`：`format`（`"lemma.data/1"`）、`dataVersion`（`content/` の中身から計算する12桁）、`builtinUnits`
 - `f-*.json`：`"_meta": {"dataVersion"}`。`index.json` と違えば、アプリは「問題データの版が揃っていません」と表示する
+- 確認状況（EUCLEA）：`index.json` の各問題に `rv`（`p` 一部だけ人が確認・`x` 修正待ち・`v` 人による数学的確認済み・`f` 修正確認済み。無ければ人による確認前）と `ai`（AI が作成）。本文の `rv` は確認日・確認者・確認対象（`{at, by, sc}`）。`content/quality/human.json` の記録だけから作る（`tools/review_state.py`）。旧形式の `ok`（管理表の「検証済み」）は出さない
 - `search.json`・`collections.json`：上記。どちらも `dataVersion` を持つ
 - `dataVersion` は taxonomy・problems・tags・collections の中身から計算する
 

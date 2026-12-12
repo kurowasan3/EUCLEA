@@ -131,22 +131,35 @@ export const getBody = (id) => bodies.get(id);
 const staleData = new Set();
 export const staleDataFiles = () => [...staleData];
 
+// 人による確認の状態（tools/review_state.py が content/quality/human.json の記録だけから決める。index.json の rv）
+//   pending 人による確認前／partial 一部だけ人が確認／fix 修正待ち／verified 人による数学的確認済み／fixed 修正確認済み
+export const REVIEW_LABEL = { pending: '人による確認前', partial: '一部だけ人が確認', fix: '修正待ち', verified: '人による数学的確認済み', fixed: '修正確認済み' };
+const RV = { p: 'partial', x: 'fix', v: 'verified', f: 'fixed' };
+export const reviewOf = (e) => (e && RV[e.rv]) || 'pending';
+export const isHumanVerified = (e) => { const r = reviewOf(e); return r === 'verified' || r === 'fixed'; };
+export function reviewCounts(entries) {
+  const c = { pending: 0, partial: 0, fix: 0, verified: 0, fixed: 0, ai: 0, total: 0 };
+  for (const e of entries) { c[reviewOf(e)]++; c.total++; if (e.ai) c.ai++; }
+  return c;
+}
+
 // 共通の問題ビュー：管理表の問題と内蔵問題を同じ形で返す（本文が未読み込みなら html は null）
 //   { id, kind: 'written'|'interactive', field, subject, fieldName, level, levelName, minutes, theme, tags,
-//     verified, html: {q, a, s, k} | null, grading: {format, spec | type}, hints, methods }
+//     review, ai, verified（人による数学的確認済み・修正確認済みのときだけ true）, html: {q, a, s, k} | null, grading: {format, spec | type}, hints, methods }
 export function getProblem(id) {
   const e = entryById.get(id);
   if (!e) return undefined;
   const f = fieldByKey[e.f] || {};
   const base = { id, field: e.f, subject: f.subject, fieldName: f.name, level: e.lv, levelName: levelNameOf(e.lv, e.f),
-    minutes: e.t || null, theme: e.th || null, tags: e.tg || [], verified: !!e.ok };
+    minutes: e.t || null, theme: e.th || null, tags: e.tg || [], review: reviewOf(e), ai: !!e.ai,
+    verified: reviewOf(e) === 'verified' || reviewOf(e) === 'fixed' };
   if (e.kind === 'builtin') {
     const p = builtinById[id];
     return { ...base, kind: 'interactive', html: { q: p.q, a: null, s: p.sol || '', k: null },
       grading: { format: 'builtin/1', type: p.type }, hints: p.hints || [], methods: p.cards.slice() };
   }
   const b = bodies.get(id);
-  return { ...base, kind: 'written', html: b ? { q: b.q, a: b.a, s: b.s, k: b.k } : null,
+  return { ...base, kind: 'written', html: b ? { q: b.q, a: b.a, s: b.s, k: b.k } : null, reviewInfo: b && b.rv ? b.rv : null,
     grading: e.in ? { format: 'lemma-input/1', spec: b ? b.in : null } : null,
     hints: b && b.k ? [b.k] : [], methods: [] };
 }

@@ -44,6 +44,10 @@ FIELD_HARD = {'computational': 2, 'theoretical': 3}
 W = {'imp': 0.35, 'found': 0.25, 'grad': 0.20, 'stumble': 0.10, 'cheap': 0.10}
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import review_state as RS  # noqa: E402
+
+
 def load(p):
     return json.loads((ROOT / p).read_text(encoding='utf-8'))
 
@@ -99,15 +103,15 @@ def main():
     def lvname(p):
         return EXAM_LEVELS.get(p['level'], str(p['level'])) if course_of[p['field']] != 'univ' else UNIV_LEVELS[p['level']]
 
+    rstate = RS.states(probs, RS.load_human(ROOT))
     per = {}
     for i, p in probs.items():
         q = p.get('quality', {})
-        ch = q.get('checks', {})
         sols = p.get('solutions') or []
         per[i] = {
             'field': p['field'], 'course': course_of[p['field']], 'level': p['level'],
             'status': q.get('status'),
-            'review': 'math-reviewed' if ch.get('human') else 'auto-checked' if (ch.get('sympy') or ch.get('dual')) else 'unreviewed',
+            'review': rstate[i][0],   # 人による確認（tools/review_state.py。管理表の印・AI の検算からは決めない）
             'answer': bool((p.get('answer') or {}).get('tex', '').strip()),
             'solution': any(s.get('tex', '').strip() for s in sols),
             'alt': max(0, len(sols) - 1),
@@ -294,7 +298,7 @@ def main():
         mp.write_text(out_md, encoding='utf-8')
     t = report['totals']
     print(f'問題 {t["problems"]}問（アプリ {t["inApp"]}）・{t["fields"]}分野・{t["units"]}単元（問題あり {t["unitsCovered"]}・目標達成 {t["unitsFull"]}）'
-          f'・目標の枠 {t["target"]} のうち {t["filled"]} を満たす・数学的レビュー済み {t["review"].get("math-reviewed", 0)}問・近い問題文 {len(near)}組')
+          f'・目標の枠 {t["target"]} のうち {t["filled"]} を満たす・人による数学的確認済み {t["review"].get("verified", 0) + t["review"].get("fixed", 0)}問・近い問題文 {len(near)}組')
     for e in errors:
         print('  誤り：' + e)
     return 1 if errors else 0

@@ -6,7 +6,7 @@
   python3 tools/audit_problems.py --reviewed FILE [--csv DIR]
                                                   # 人が記入した quality.csv を検証し、管理表の「検証:人間確認」と照合する
                                                   # （入力の誤り・存在しない問題 ID があれば終了コード 1）
-  python3 tools/audit_problems.py --reviewed FILE --record
+  python3 tools/audit_problems.py --reviewed FILE --record --reviewer 名前
                                                   # 誤りが無ければ、完了・要修正を content/quality/human.json に記録する
 
 品質の状態は、自動検証（content/quality/auto.json。tools/verify_math.py）と人の確認（content/quality/human.json・管理表の
@@ -387,18 +387,18 @@ def check_reviewed(rows, byid):
     return res
 
 
-def record_human(res, byid, path=HUMAN_OUT, today=None, method='quality.csv の記入（tools/audit_problems.py --reviewed --record）'):
+def record_human(res, byid, reviewer, path=HUMAN_OUT, today=None, method='quality.csv の記入（tools/audit_problems.py --reviewed --record）'):
     """人の確認の結果を content/quality/human.json に記録する（管理表・問題データは書きかえない）。
-    記録するのは「完了」（9項目すべて OK）と「要修正」だけ。照合用の値（内容）と日付・方法を残す。"""
+    記録するのは「完了」（9項目すべて OK）と「要修正」だけ。9項目は問題文・解答・解説（証明を含む）すべてにわたるので、
+    確認対象はその問題に必要なものすべてとする。確認者・日付・照合用の値を残す（tools/review_state.py）。"""
     import datetime
+    import review_state as RS
     today = today or datetime.date.today().isoformat()
-    doc = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {
-        'schema': 'lemma.quality.human/1', 'note': '人による数学的確認の記録。h は確認した時点の内容の照合用の値。自動検証の結果ではない。', 'results': {}}
+    doc = json.loads(path.read_text(encoding='utf-8')) if path.exists() else RS.new_doc()
     for pid in res['done']:
-        doc['results'][pid] = {'h': content_hash(byid[pid]), 'at': today, 'result': 'done', 'method': method, 'items': res['items'].get(pid, {})}
+        RS.add_record(doc, byid[pid], 'done', reviewer, today, RS.required_scope(byid[pid]), method, items=res['items'].get(pid, {}))
     for pid, bad in res['fix']:
-        doc['results'][pid] = {'h': content_hash(byid[pid]), 'at': today, 'result': 'fix', 'method': method, 'items': res['items'].get(pid, {})}
-    doc['results'] = dict(sorted(doc['results'].items()))
+        RS.add_record(doc, byid[pid], 'fix', reviewer, today, RS.required_scope(byid[pid]), method, note='要修正：' + '・'.join(bad), items=res['items'].get(pid, {}))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     return len(res['done']) + len(res['fix'])
@@ -417,10 +417,13 @@ def main():
         for e in res['errors']: print('  誤り：' + e)
         for w in res['warnings']: print('  警告：' + w)
         if '--record' in args:
+            reviewer = args[args.index('--reviewer') + 1] if '--reviewer' in args else ''
             if res['errors']:
                 print('  誤りがあるので記録しませんでした（直してからもう一度）')
+            elif not reviewer.strip():
+                print('  確認者を --reviewer 名前 で指定してください（記録しませんでした）')
             else:
-                print(f'  {record_human(res, byid)}問の結果を {HUMAN_OUT} に記録しました（管理表は書きかえていません）')
+                print(f'  {record_human(res, byid, reviewer)}問の結果を {HUMAN_OUT} に記録しました（管理表は書きかえていません）')
         if '--csv' in args:
             out = Path(args[args.index('--csv') + 1]); out.mkdir(parents=True, exist_ok=True)
             with open(out / 'reviewed.csv', 'w', newline='', encoding='utf-8-sig') as f:

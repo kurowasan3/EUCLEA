@@ -42,6 +42,8 @@ process.exit(ok ? 0 : 1);`]],
   ['頻出度の自動判定（content/values.json）が「主な解法」「補助の解法」と合っている', py, ['tools/make_values.py', 'content', '--check']],
   ['すべての数式を KaTeX で描画できる', 'node', ['tools/check_katex.cjs']],
   ['収録状況（単元表 content/syllabus.json・README の問題数・docs/coverage.md が実データと合っている）', py, ['tools/coverage_report.py', '--check']],
+  ['人による確認の記録（content/quality/human.json）の形と、アプリ用データの確認状況（rv）が記録と合っている', py, ['tools/review_state.py', '--check']],
+  ['確認状況の決め方（確認前を自動で確認済みにしない・確認者・確認日・確認対象・修正確認済み）', py, ['tests/review_state_test.py']],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
   ['catalog.js の単体テスト（getProblem・v0.6 の学習記録）', 'node', ['tests/catalog.test.mjs']],
   ['解法の習熟度（mastery.js）の単体テスト', 'node', ['tests/mastery.test.mjs']],
@@ -63,7 +65,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {

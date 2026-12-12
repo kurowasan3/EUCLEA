@@ -106,10 +106,11 @@ ok(A.quality_status(pa, {}, {'Q1': {'h': h, 'result': 'fix'}})[1] == 'fix', '人
 ok(A.quality_status(pa, {}, {'Q1': {'h': 'old', 'result': 'done'}})[1] == 'stale', '人の確認のあとで内容が変わったら「古い」（完了とみなさない）')
 ok(A.quality_status(prob('Q2', human=True), {}, {})[1] == 'declared', '管理表の「済」は、内容の照合ができない「管理表で済」として区別')
 fd, hp = tempfile.mkstemp(suffix='.json'); os.close(fd); os.remove(hp)
-n = A.record_human({'done': ['P1'], 'fix': [('P2', ['解答の正確性'])], 'items': {'P1': {}, 'P2': {}}}, byid, path=Path(hp), today='2026-11-23')
+n = A.record_human({'done': ['P1'], 'fix': [('P2', ['解答の正確性'])], 'items': {'P1': {}, 'P2': {}}}, byid, '確認者A', path=Path(hp), today='2026-11-23')
 rec = json.loads(Path(hp).read_text(encoding='utf-8'))['results']
-ok(n == 2 and rec['P1']['result'] == 'done' and rec['P2']['result'] == 'fix' and rec['P1']['h'] == A.content_hash(byid['P1']) and rec['P1']['at'] == '2026-11-23' and rec['P1']['method'],
-   '人の確認の記録に、問題 ID・結果・日付・方法・照合用の値を残す')
+ok(n == 2 and rec['P1']['result'] == 'done' and rec['P2']['result'] == 'fix' and rec['P1']['h'] == A.content_hash(byid['P1']) and rec['P1']['at'] == '2026-11-23' and rec['P1']['method']
+   and rec['P1']['reviewer'] == '確認者A' and {'statement', 'answer', 'solution'} <= set(rec['P1']['scope']),
+   '人の確認の記録に、問題 ID・結果・日付・方法・確認者・確認対象・照合用の値を残す')
 pri4 = A.priority([pa], [], [], [], {}, {}, {'Q1': ('issue', 'none', ['答えの無い小問 (2)'])})
 ok(pri4['Q1'][0] == 1 and any('自動検証' in x for x in pri4['Q1'][1]) and any('構造の候補' in x for x in pri4['Q1'][1]), '自動検証の不一致は優先1、構造の候補も理由に並べる')
 

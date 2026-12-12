@@ -405,7 +405,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review'].includes(tab) ? 'today' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -420,12 +420,43 @@ function route() {
   if (tab === 'techs') return renderTechs(arg);
   if (tab === 'tech') return renderTech(arg);
   if (tab === 'drill') return renderDrillHome(view, drillCtx);
+  if (tab === 'review') return renderReviewAbout();
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
   if (session) return renderStep();
   return renderToday();
 }
 window.addEventListener('hashchange', route);
+
+// ---------- 問題の確認状況について（全体のお知らせ）
+function renderReviewAbout() {
+  const all = ENTRIES.filter(e => e.kind === 'bank');
+  const c = M_CAT.reviewCounts(all);
+  const n = (x) => x.toLocaleString('ja-JP');
+  const byCourse = COURSES.map(co => { const keys = new Set(courseFieldKeys(co.id)); const cc = M_CAT.reviewCounts(all.filter(e => keys.has(e.f))); return { co, cc }; });
+  view.innerHTML = `<div class="fade-in review-about">
+    <div class="kicker">お知らせ</div>
+    <h1>問題の確認状況</h1>
+    <div class="panel">
+      <p style="margin-top:0">EUCLEA の問題は${c.ai === c.total ? 'すべて' : `${n(c.ai)}問が`}AIによって作成されています。収録している ${n(c.total)}問のうち、<b>人による数学的な正確性・解説の十分性の確認が完了しているのは ${n(c.verified + c.fixed)}問</b>です。</p>
+      <p>自動検査（数式が表示できるか・答えの形式・入力用の答えと答えが一致するか）はすべての問題で通っていますが、これは答えや論理が正しいことの確認ではありません。AI による検算も、人による確認とは別に扱っています。</p>
+      <p style="margin-bottom:0">問題の画面の「問題の確認状況」で、問題ごとの状態を確かめられます。検索では確認状況で絞り込めます。誤りに気づいたら、問題番号を添えて知らせてください。</p>
+    </div>
+    <h2>状態の意味</h2>
+    <div class="panel"><dl class="rv-dl">
+      <dt>公開</dt><dd>アプリで解ける（確認が済んでいることは意味しない）</dd>
+      <dt>自動検査を通過</dt><dd>数式の表示・答えの形式・入力用の答えと答えの一致を機械で確かめた</dd>
+      <dt>${M_CAT.REVIEW_LABEL.verified}</dt><dd>人が問題文・解答・解説（証明の小問は証明も）を確かめた。確認日・確認者・確認した対象を記録している</dd>
+      <dt>${M_CAT.REVIEW_LABEL.fixed}</dt><dd>人の確認で指摘された点を直し、もう一度人が確かめた</dd>
+      <dt>${M_CAT.REVIEW_LABEL.fix}</dt><dd>人の確認で直す必要があるとされ、まだ直していない</dd>
+      <dt>${M_CAT.REVIEW_LABEL.pending}</dt><dd>人による確認が完了していない（記録のあとで問題が直された場合も、確認し直すまでこの状態に戻る）</dd>
+    </dl></div>
+    <h2>コースごとの確認状況</h2>
+    <div class="panel"><table class="rv-table"><thead><tr><th>コース</th><th>問題</th><th>確認済み</th><th>修正待ち</th><th>確認前</th></tr></thead><tbody>
+      ${byCourse.map(({ co, cc }) => `<tr><td>${esc(co.name)}</td><td>${n(cc.total)}</td><td>${n(cc.verified + cc.fixed)}</td><td>${n(cc.fix)}</td><td>${n(cc.pending + cc.partial)}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`;
+}
 
 // ---------- 解法カード（data/techniques.json）と解法の習熟（mastery.js） ----------
 let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, manual }
@@ -842,6 +873,7 @@ function renderToday() {
         ${marked.length ? row('id="bmset"', `★ ブックマーク ${marked.length}問`) : ''}
         <a class="c-row" href="#sets" id="setslink"><span class="c-row__body"><span class="c-row__title">問題セット</span><span class="c-row__desc" id="setsdesc">決まった問題を順に解く</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
         ${row('id="random"', course.exam ? 'このコースをランダム' : '全分野ランダム', `${esc(course.short || course.name)}・${levelsLabel()}から${pr.size}問`)}
+        <a class="c-row" href="#review" id="rvlink"><span class="c-row__body"><span class="c-row__title">問題の確認状況</span><span class="c-row__desc">人による数学的確認 ${(() => { const c = M_CAT.reviewCounts(ENTRIES.filter(e => e.kind === 'bank')); return `済み ${(c.verified + c.fixed).toLocaleString('ja-JP')} / ${c.total.toLocaleString('ja-JP')}問`; })()}</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
       </div>
       <details class="howto">
         <summary>このアプリの学び方</summary>
@@ -937,7 +969,7 @@ function resRow(e, note = '') {
   const f = fieldByKey[e.f] || {};
   return `<button class="res-row" data-pid="${esc(e.id)}">
         <span class="nm">${e.th || esc(e.id)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
-        <span class="muted small"><span class="rid">${esc(e.id)}</span>　${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${levelNameOf(e.lv, e.f)}</span>${valueChip(e)}${state.problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
+        <span class="muted small"><span class="rid">${esc(e.id)}</span>　${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${levelNameOf(e.lv, e.f)}</span>${valueChip(e)} ${reviewTag(e)}${state.problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
       </button>`;
 }
 function openIds(ids) {
@@ -952,7 +984,18 @@ const sortKey = () => (SORTS[state.practice.sort] ? state.practice.sort : 'rel')
 // 学習状態での絞り込み：未着手・間違えた（最後の結果が完答でない）・復習待ち・ブックマーク
 const SFILTERS = { all: 'すべて', fresh: '未着手', wrong: '間違えた', due: '復習待ち', marked: 'ブックマーク' };
 const sfilterKey = () => (SFILTERS[state.practice.sfilter] ? state.practice.sfilter : 'all');
+// 確認状況での絞り込み（人が確認済み＝人による数学的確認済み・修正確認済み）
+const RFILTERS = { all: '確認状況：すべて', verified: '人が確認済み', pending: '人による確認前', fix: '修正待ち' };
+const rfilterKey = () => (RFILTERS[state.practice.srv] ? state.practice.srv : 'all');
+function reviewFilter(res) {
+  const k = rfilterKey();
+  if (k === 'all') return res;
+  if (k === 'verified') return res.filter(e => M_CAT.isHumanVerified(e));
+  if (k === 'fix') return res.filter(e => M_CAT.reviewOf(e) === 'fix');
+  return res.filter(e => ['pending', 'partial'].includes(M_CAT.reviewOf(e)));
+}
 function filterResults(res) {
+  res = reviewFilter(res);
   const k = sfilterKey();
   if (k === 'all') return res;
   if (k === 'fresh') return res.filter(e => !state.problems[e.id]);
@@ -995,16 +1038,19 @@ async function renderSearch(q) {
   else if (exact && res.includes(exact)) res = [exact, ...res.filter(e => e !== exact)];
   const hiddenNote = hiddenByLevel ? `<p class="small muted" style="margin:0 0 8px">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（上の難易度ボタンで広げられます）。</p>` : '';
   const tools = `<div class="sres-tools"><select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <select id="srv" aria-label="確認状況で絞り込む">${Object.entries(RFILTERS).map(([k, v]) => `<option value="${k}" ${rfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <select id="ssort" aria-label="並べ方">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${sortKey() === k ? 'selected' : ''}>${v}順</option>`).join('')}</select></div>`;
   const bindTools = () => {
     $('#ssort').addEventListener('change', (ev) => { pr.sort = ev.target.value; save(); renderSearch(q); });
     $('#sfilter').addEventListener('change', (ev) => { pr.sfilter = ev.target.value; save(); searchShown = 30; renderSearch(q); });
+    $('#srv').addEventListener('change', (ev) => { pr.srv = ev.target.value; save(); searchShown = 30; renderSearch(q); });
   };
   if (!found) { box.innerHTML = hiddenByLevel ? `<p class="muted">選んだ難易度では見つかりませんでした。ほかの難易度に ${hiddenByLevel}問あります。上の難易度ボタンで広げてください。</p>` : '<p class="muted">見つかりませんでした。言葉を短くしてみてください。</p>'; return; }
-  if (!res.length) { box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${found}問のうち「${SFILTERS[sfilterKey()]}」の問題はありません</p>${tools}</div>`; bindTools(); return; }
+  const flabel = [sfilterKey() !== 'all' ? SFILTERS[sfilterKey()] : '', rfilterKey() !== 'all' ? RFILTERS[rfilterKey()] : ''].filter(Boolean).join('・');
+  if (!res.length) { box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${found}問のうち「${flabel}」の問題はありません</p>${tools}</div>`; bindTools(); return; }
   const fresh = res.filter(e => !state.problems[e.id]);
   const pickIds = [...fresh, ...res.filter(e => state.problems[e.id])].slice(0, pr.size).map(e => e.id);
-  box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${sfilterKey() === 'all' ? `${res.length}問 見つかりました（未着手 ${fresh.length}問）` : `${found}問のうち「${SFILTERS[sfilterKey()]}」${res.length}問`}</p>
+  box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${!flabel ? `${res.length}問 見つかりました（未着手 ${fresh.length}問）` : `${found}問のうち「${flabel}」${res.length}問`}</p>
       ${tools}</div>
     <div class="btn-row" style="margin-top:0"><button class="btn primary" id="sgo">${pickIds.length}問 演習する</button><button class="btn ghost" id="sshare">リンクをコピー</button></div>
     ${hiddenNote}${techHitsHTML(q)}
@@ -1394,6 +1440,44 @@ function metaChips(e) {
         ${p.minutes ? `<span class="chip plain">目安 ${p.minutes}分</span>` : ''}
         ${p.kind === 'written' ? `<span class="chip plain">${gradingLabel(e, p)}</span>` : ''}`;
 }
+// ---------- 問題の確認状況（人による確認。tools/review_state.py・content/quality/human.json の記録だけから決まる）
+// 「公開」「自動検査」「人による数学的確認」を分けて示す。AI による検算・自動検査は人の確認として扱わない。
+const SCOPE_JA = { statement: '問題文', answer: '解答', proof: '証明', solution: '解説' };
+const RV_SHORT = { pending: '確認前', partial: '一部確認', fix: '修正待ち', verified: '人が確認済み', fixed: '修正確認済み' };
+function reviewInfoText(info) {
+  if (!info) return '';
+  const sc = (info.sc || []).map(k => SCOPE_JA[k] || k).join('・');
+  return `確認日 ${esc(info.at || '')}・確認者 ${esc(info.by || '')}${sc ? `・確認した対象：${esc(sc)}` : ''}`;
+}
+function reviewStatusHTML(e) {
+  const p = problemView(e);
+  const r = p.review || 'pending', info = p.reviewInfo;
+  const made = p.ai ? 'この問題はAIによって作成されています。' : '';
+  const body = {
+    pending: `${made}現在、人による数学的な正確性・解説の十分性の確認は完了していません。`,
+    partial: `${made}人が一部を確認しました（${reviewInfoText(info)}）。それ以外の部分の確認は完了していません。`,
+    fix: `人による確認で修正が必要とされ、修正を待っています（確認日 ${esc(info && info.at || '')}）。答え・解説に誤りがある可能性があります。`,
+    verified: `人が数学的な正確性・解説の十分性を確認しました（${reviewInfoText(info)}）。`,
+    fixed: `人による確認で指摘された点を修正し、もう一度確認しました（${reviewInfoText(info)}）。`,
+  }[r];
+  const human = r === 'verified' || r === 'fixed' ? '済み' : r === 'partial' ? '一部のみ' : r === 'fix' ? '修正待ち' : '未完了';
+  return `<details class="review-status rv-${r}" id="rvbox">
+        <summary><span class="rv-k">問題の確認状況</span><b class="rv-v">${M_CAT.REVIEW_LABEL[r]}</b></summary>
+        <p>${body}</p>
+        <ul class="rv-list">
+          <li><span>公開</span><b>公開中</b></li>
+          <li><span>自動検査（数式の表示・答えの形式・入力用の答えと答えの一致）</span><b>通過</b></li>
+          <li><span>人による数学的確認</span><b>${human}</b></li>
+        </ul>
+        <a href="#review" class="small">確認状況について</a>
+      </details>`;
+}
+// 一覧の小さな表示（確認前は控えめに、人が確認したものは印をつける）
+function reviewTag(e) {
+  const r = M_CAT.reviewOf(e);
+  return `<span class="rv-tag rv-${r}" title="${M_CAT.REVIEW_LABEL[r]}">${r === 'verified' || r === 'fixed' ? '✓ ' : ''}${RV_SHORT[r]}</span>`;
+}
+
 // ---------- ブックマーク：{ 問題ID: { on, t } }（外したときも on:false で残し、同期でよみがえらないようにする）
 function isMarked(id) { const b = (state.bookmarks || {})[id]; return !!(b && b.on); }
 function markedIds() {
@@ -1761,6 +1845,7 @@ function renderWritten(step, e) {
       </div>
       ${whyHTML()}
       <div class="question qhtml">${bigOps(b.q)}</div>
+      ${reviewStatusHTML(e)}
       ${spec ? inputNote + '<div id="inputs" class="inputs"></div>' : '<p class="muted pen">この問題は紙に解いてから、答え合わせで自己採点します。</p>'}
       <div id="conf"><div class="label">${spec ? '判定の前に' : '答え合わせの前に'}：どのくらい自信がある？</div>
         <div class="segment conf">${CONF.map(c => `<button data-c="${c.id}">${ICON[CONF_ICON[c.id]]}<span>${c.label}</span></button>`).join('')}</div></div>
@@ -2792,6 +2877,8 @@ function renderSettings() {
           self: '<b>自己採点</b>：紙に解いてから、答えと解説を見て自分で採点します。',
         }[answerMode()]}</p>
       </div>
+      <h2>問題の確認状況</h2>
+      <div class="panel"><a class="c-row" href="#review" style="padding:0"><span class="c-row__body"><span class="c-row__title">問題の確認状況について</span><span class="c-row__desc">AI が作成した問題と、人による数学的確認の進み具合</span></span><span class="c-row__chev" aria-hidden="true">›</span></a></div>
       <h2>表示と音</h2>
       <div class="panel">
         <div class="setting"><span>画面のテーマ</span>

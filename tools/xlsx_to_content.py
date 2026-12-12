@@ -6,7 +6,7 @@
 - LaTeX は変換せずそのまま入れる（アプリ用 HTML は build_app_data.py が作る）。
 - 分野ID は content/taxonomy.json で決める。表に無い分野があると止まる。
   --new-fields を付けると、無い分野を taxonomy.json の末尾に新しい ID で足してから続ける。
-- 「参考元（非公開）」「メモ」は読まない（公開リポジトリに置くため）。「作成方法」も既定では入れない。
+- 「参考元（非公開）」「メモ」は読まない（公開リポジトリに置くため）。「作成方法」は入れる（INCLUDE_METHOD。EUCLEA では AI 作成かどうかを画面に出す）。
 - タグに「非表示」を含む問題は quality.status = "hidden"（アプリには出ない）。
 形式の詳細は docs/data-spec.md。
 """
@@ -34,7 +34,7 @@ HEADERS = {'ID': 'id', '作成日': 'date', '科目': 'subject', '分野': 'fiel
            '入力用の答え': 'input', '図の式': 'figure', '答えの図': 'answer_figures', '頻出度': 'value', '教育的価値': 'value',
            '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques'}
 PRIVATE = {'source', 'memo'}          # 決して書き出さない列
-INCLUDE_METHOD = False                # 「作成方法」を公開データに入れるか（未決定のため入れない）
+INCLUDE_METHOD = True                 # 「作成方法」を公開データに入れる（EUCLEA：AI 作成の問題であることを画面に出すため。2026-12 決定）
 SCHEMA = 'lemma.problem/1'
 
 

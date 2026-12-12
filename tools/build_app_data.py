@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
+import review_state as RS  # noqa: E402
+HUMAN_RESULTS = {}
 import re  # noqa: E402
 
 FORMAT = 'lemma.data/1'
@@ -119,7 +121,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -150,14 +152,20 @@ def entry_and_body(p, unknown):
         e['th'] = render(p['theme'], ctx)
     if p.get('tags'):
         e['tg'] = p['tags']   # build() で正規名に置き換える
-    if p['quality'].get('verified'):
-        e['ok'] = 1
+    # 人による確認の状態（content/quality/human.json の記録だけから。管理表の「検証済み」の印では確認済みにしない）
+    if 'AI' in str(p.get('provenance', {}).get('method', '')):
+        e['ai'] = 1   # AI が作成した問題（画面の「問題の確認状況」に出す）
+    st, info = RS.state_of(p, HUMAN_RESULTS.get(p['id']))
+    if RS.CODE[st]:
+        e['rv'] = RS.CODE[st]
     sol = p['solutions'][0]['tex'] if p.get('solutions') else ''
     b = {'q': render(p['statement']['tex'], ctx), 'a': render(p['answer']['tex'], ctx),
          's': render(sol, ctx), 'k': render(p['idea']['tex'] if p.get('idea') else '', ctx)}
     if p.get('grading', {}).get('format') == 'lemma-input/1':
         b['in'] = p['grading']['spec']
         e['in'] = 1
+    if info:
+        b['rv'] = info   # 確認日・確認者・確認対象（問題の画面に出す）
     return e, b
 
 
@@ -235,6 +243,9 @@ def spec_errors(p, tname):
 def build(content=ROOT / 'content', out=ROOT / 'data'):
     content, out = Path(content), Path(out)
     tax, meta, problems, files = load_content(content)
+    global HUMAN_RESULTS
+    hp = content / 'quality' / 'human.json'
+    HUMAN_RESULTS = (json.loads(hp.read_text(encoding='utf-8')).get('results') or {}) if hp.exists() else {}
     version = data_version(files, content / 'taxonomy.json')
     unknown = set()
     tagdict = TG.load(content)

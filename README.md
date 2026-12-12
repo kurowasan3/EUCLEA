@@ -30,7 +30,7 @@ iPhone・iPad のブラウザで動き、ホーム画面に追加するとアプ
 | アクチュアリー（1次）・会計・経済・投資理論 | 会計／経済／投資理論 |
 
 収録数は 1,030問（大学数学は各分野20問・計460問、数検・統計検定は各分野15問・計345問、アクチュアリーは各分野15問・計225問）。各分野の単元と問題の対応は [docs/coverage.md](docs/coverage.md)（`content/syllabus.json` から自動で作る）。
-収録状況・品質・今後の計画は 2026-12 の監査の文書を参照：[総合監査](docs/EUCLEA_COMPREHENSIVE_AUDIT.md)・[収録計画](docs/EUCLEA_COVERAGE_PLAN.md)・[品質管理](docs/EUCLEA_CONTENT_QUALITY.md)・[設計と今後](docs/EUCLEA_ARCHITECTURE_ROADMAP.md)。**問題はすべて AI が作成したもので、人による数学的確認はまだ行っていない**（品質管理 §2）。
+収録状況・品質・今後の計画は 2026-12 の監査の文書を参照：[総合監査](docs/EUCLEA_COMPREHENSIVE_AUDIT.md)・[収録計画](docs/EUCLEA_COVERAGE_PLAN.md)・[品質管理](docs/EUCLEA_CONTENT_QUALITY.md)・[設計と今後](docs/EUCLEA_ARCHITECTURE_ROADMAP.md)。**問題はすべて AI が作成したもので、人による数学的確認はまだ行っていない**。問題の画面の「問題の確認状況」とアプリの「問題の確認状況」（`#review`）で状態を示し、検索で確認状況ごとに絞り込める（品質管理 §2）。
 アクチュアリーの問題は日本アクチュアリー会の1次試験（基礎科目）の出題範囲・形式にならった独自の問題で、必要な生命表・計算基数・数表の値は問題文で与えています。
 
 **難易度**：大学数学は 0=基礎（意欲的な高校生でも解ける）・1=標準・2=演習・3=院試・4=院試難関 の5段階。検定・アクチュアリーは 1=易・2=標準・3=難 の3段階。難易度の選択は大学数学と検定で別に持ちます。
@@ -70,6 +70,7 @@ node tests/run.mjs                                    # 検査（全部 ✓ に�
 - 「入力用の答え」列の書き方・問題の作り方は [docs/problem-guide.md](docs/problem-guide.md)。新しい問題は `python3 tools/validate_new.py 新しい問題.json` で検査してから管理表に入れる
 - 自動の図が意味をなさない問題は `content/figures-skip.json` に ID を書く（手で図を付けるときは管理表の「図の式」列）
 - 問題セット：`content/collections/` に JSON を置いて `python3 tools/build_app_data.py`
+- 人による確認の記録：`python3 tools/record_review.py 確認.csv --write`（確認者・確認日・確認対象・結果。`--template` で記入用の CSV）→ `python3 tools/build_app_data.py`。確認済みになるのはこの記録がある問題だけで、記録のあとで問題を直すと確認前に戻る
 - 単元表：`content/syllabus.json`（単元ID `<分野ID>.uNN` は変えない）。問題を足したら単元の `problems` に ID を書き、`python3 tools/coverage_report.py` で網羅表と集計を作り直す（テストで README の問題数・網羅表が最新かを確かめる）
 - タグの言い換え：`content/tags.json` の `aliases`
 

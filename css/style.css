@@ -1061,3 +1061,31 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
     --bird-body: #9cc584; --bird-belly: #f6f3ec; --bird-dark: #5f7e48; --bird-eye: #16171b; --bird-beak: #34492a; --bird-cheek: #e8968f;
     --shell: #d4ad62; --shell-dark: #7d5a2b;
 }
+
+/* EUCLEA：問題の確認状況（人による確認。目立つ警告にせず、状態を正確に伝える） */
+.review-status { margin: var(--sp-12) 0 var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-12); background: var(--surface); font-size: var(--fs-13); color: var(--text-2); }
+.review-status > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--sp-8); min-height: var(--tap); padding: 0 var(--sp-12); }
+.review-status > summary::-webkit-details-marker { display: none; }
+.review-status > summary::after { content: "›"; margin-left: auto; color: var(--text-3); transition: transform .15s; }
+.review-status[open] > summary::after { transform: rotate(90deg); }
+.review-status .rv-k { color: var(--text-2); }
+.review-status .rv-v { color: var(--text); font-weight: var(--fw-bold); }
+.review-status.rv-verified .rv-v, .review-status.rv-fixed .rv-v { color: var(--good-ink); }
+.review-status > p, .review-status > ul, .review-status > a { margin: 0 var(--sp-12) var(--sp-8); }
+.review-status > p { color: var(--text); line-height: 1.7; }
+.review-status > a { display: inline-block; margin-bottom: var(--sp-12); }
+.rv-list { list-style: none; padding: 0; }
+.rv-list li { display: flex; justify-content: space-between; gap: var(--sp-12); padding: 4px 0; border-top: 1px solid var(--line); }
+.rv-list li b { white-space: nowrap; color: var(--text); }
+.rv-tag { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; line-height: 18px; color: var(--text-2); white-space: nowrap; }
+.rv-tag.rv-verified, .rv-tag.rv-fixed { border-color: var(--good-ink); color: var(--good-ink); }
+.rv-tag.rv-fix { border-color: var(--ans-line); color: var(--ans-ink); }
+.review-about .rv-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+.review-about .rv-dl dt { font-weight: var(--fw-bold); white-space: nowrap; }
+.review-about .rv-dl dd { margin: 0; color: var(--text-2); }
+@media (max-width: 480px) { .review-about .rv-dl { grid-template-columns: 1fr; } .review-about .rv-dl dd { margin-bottom: 8px; } }
+.rv-table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
+.rv-table th, .rv-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+.rv-table th:first-child, .rv-table td:first-child { text-align: left; }
+.sres-tools { flex-wrap: wrap; }
+.rv-table th { white-space: nowrap; font-size: 12px; }
