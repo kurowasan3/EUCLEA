@@ -953,8 +953,11 @@ button.c-row, a.c-row { width: 100%; border: 0; border-top: 1px solid var(--line
 /* ホーム：見出しと要約の1行。上の「EUCLEA」帯はホームでは細くする */
 body[data-tab="today"]:not(.immersive) { --appbar-h: 40px; }
 body[data-tab="today"]:not(.immersive)::before { font-size: 16px; }
-.home-h1 { margin: 0 0 6px; }
-.home .goal { margin-bottom: var(--sp-16); }
+/* EUCLEA：見出し「今日」と今日の進み具合を1行に（コースのタブのぶん縦を詰め、あいさつの吹き出しが検索欄に重ならないように） */
+.home .home-head { display: flex; align-items: center; gap: var(--sp-12); margin: 0 0 6px; }
+.home-h1 { margin: 0; flex: 0 0 auto; }
+.home .home-head .goal { flex: 1 1 auto; min-width: 0; margin: 0; }
+.home .course-tabs { margin-bottom: var(--sp-12); }
 .goal-due { margin-left: 2px; color: var(--text-2); font-weight: var(--fw-regular); }
 .today-card { border-radius: var(--r-12); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
 .today-card .hero { border-radius: var(--r-12) var(--r-12) 0 0; box-shadow: none; }

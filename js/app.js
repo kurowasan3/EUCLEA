@@ -282,7 +282,7 @@ const view = $('#view');
 // 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（入試問題＋内蔵の練習問題）。内訳が要る所ではこれを使う
 function countLabel() {
   const bank = ENTRIES.filter(e => e.kind === 'bank').length, builtin = ENTRIES.length - bank, n = (x) => x.toLocaleString('ja-JP');
-  return builtin && bank ? `${n(ENTRIES.length)}問（入試問題 ${n(bank)}・内蔵の練習問題 ${n(builtin)}）` : `${n(ENTRIES.length)}問`;
+  return builtin && bank ? `${n(ENTRIES.length)}問（演習問題 ${n(bank)}・内蔵の練習問題 ${n(builtin)}）` : `${n(ENTRIES.length)}問`;
 }
 
 // 切り替えのボタン（難易度・自信・自己採点・想起・テーマ・選択肢など）は、見た目の「選んだ状態」（class="on"）と
@@ -481,7 +481,7 @@ function renderTechs(q = '') {
       <a class="back" href="#today">‹ 今日</a>
       <h1>解法から選ぶ</h1>
       <p class="sub">大学数学・検定の解法・技法 ${TECH.list.length}枚。カードには考え方の要点・使う場面・注意点と、その解法を使う問題があります。</p>
-      <form class="search" id="tform" role="search"><input id="tq" type="search" placeholder="解法を探す（例：漸化式、内積、はさみうち）" value="${esc(k)}" aria-label="解法を探す"><button class="btn">探す</button></form>
+      <form class="search" id="tform" role="search"><input id="tq" type="search" placeholder="解法を探す（例：留数定理、対角化、優収束定理）" value="${esc(k)}" aria-label="解法を探す"><button class="btn">探す</button></form>
       ${TECH.groups.map(g => {
         const ts = TECH.list.filter(t => t.group === g.id && match(t));
         if (!ts.length) return '';
@@ -800,12 +800,14 @@ function renderToday() {
 `;
   view.innerHTML = `
     <div class="fade-in home">
-      <h1 class="home-h1">今日</h1>
+      <div class="home-head">
+        <h1 class="home-h1">今日</h1>
+        ${firstRun ? '' : `<div class="goal" aria-label="今日の進み具合">
+          <span><b>${doneN}</b> / ${goal}問${doneN >= goal ? '　目標達成' : ''}${due ? `<span class="goal-due">・復習待ち ${due}問</span>` : ''}</span>
+          <span class="bar"><div style="width:${Math.min(100, Math.round(doneN / Math.max(1, goal) * 100))}%"></div></span>
+        </div>`}
+      </div>
       ${tabs.html}
-      ${firstRun ? '' : `<div class="goal" aria-label="今日の進み具合">
-        <span>今日 <b>${doneN}</b> / ${goal}問${doneN >= goal ? '　目標達成' : ''}${due ? `<span class="goal-due">・復習待ち ${due}問</span>` : ''}</span>
-        <span class="bar"><div style="width:${Math.min(100, Math.round(doneN / Math.max(1, goal) * 100))}%"></div></span>
-      </div>`}
       ${firstRun ? `<div class="panel first-run">
         <p style="margin:0;line-height:1.8"><b>EUCLEA は、大学数学・数学検定1級・統計検定・アクチュアリー試験の問題を解きながら「解法」（考え方の型）を身につけるアプリです。</b>解いた結果から、問題ごとに解き直す時期と、解法ごとの身につき具合を記録し、次に解く問題を選びます。上のタブでコースを選べます。</p>
         <button class="hero" id="firstgo" style="margin-top:12px"><b>まず8問解いてみる</b><span>${course.exam ? `${esc(course.name)}の易しめ〜標準の問題` : '基礎〜演習の問題'}を、分野を混ぜて出します。紙と鉛筆を用意してください。</span></button>
@@ -968,10 +970,10 @@ async function renderSearch(q) {
   const pr = state.practice;
   const bar = levelToolbar(pr, () => renderSearch(q));
   view.innerHTML = `<div class="fade-in">
-    <div class="kicker">入試問題 ${ENTRIES.filter(e => e.kind === 'bank').length.toLocaleString('ja-JP')}問から探す</div>
+    <div class="kicker">${ENTRIES.filter(e => e.kind === 'bank').length.toLocaleString('ja-JP')}問から探す</div>
     <h1>検索</h1>
     <form class="search" id="sform" role="search">
-      <input type="search" id="sq" value="${esc(q)}" placeholder="例：漸化式 確率、回転体、問題番号 III-DIF-374" enterkeyhint="search" autocomplete="off">
+      <input type="search" id="sq" value="${esc(q)}" placeholder="例：留数 実積分、シロー、問題番号 AN-04-020" enterkeyhint="search" autocomplete="off">
       <button class="btn" type="submit">検索</button>
     </form>
     ${bar.html}

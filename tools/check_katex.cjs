@@ -7,8 +7,15 @@ const katex = require(path.join(__dirname, '..', 'vendor', 'katex.min.js'));
 const dir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '..', 'data');
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 let total = 0, bad = [];
-// 問題の本文（f-*.json）と、解法カード（techniques.json）の文章
-const sources = fs.readdirSync(dir).filter((f) => f.startsWith('f-')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+// KaTeX は字形の無い文字（数式の中の ①② など）を console.warn で知らせる。描画はできるので数だけ数える
+const metricWarn = new Map();
+console.warn = (m) => { const c = String(m).match(/No character metrics for '(.+?)'/); if (c) metricWarn.set(c[1], (metricWarn.get(c[1]) || 0) + 1); else process.stderr.write(String(m) + '\n'); };
+// 問題の本文（塊 b/*.json、前の形なら f-*.json）と、解法カード（techniques.json）の文章
+const readBodies = (d, pred) => fs.existsSync(d) ? fs.readdirSync(d).filter(pred).map((f) => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))) : [];
+const sources = [...readBodies(dir, (f) => f.startsWith('f-')), ...readBodies(path.join(dir, 'b'), (f) => f.endsWith('.json'))];
+for (const s of sources) delete s._meta;
+const nBodies = sources.reduce((n, s) => n + Object.keys(s).length, 0);
+if (!nBodies) { console.error('問題の本文が見つからない（data/b/ も data/f-*.json も無い）'); process.exit(1); }
 if (fs.existsSync(path.join(dir, 'techniques.json'))) {
   const td = JSON.parse(fs.readFileSync(path.join(dir, 'techniques.json'), 'utf8'));
   sources.push(Object.fromEntries(td.techniques.map((t) => ['解法:' + t.id, { name: t.name, summary: t.summary, essence: t.essence, when: t.when, cue: t.cue }])));
@@ -52,6 +59,7 @@ for (const data of sources) {
     }
   }
 }
-console.log(`数式 ${total}個を検査、描画できないもの ${bad.length}個`);
+console.log(`問題 ${nBodies}問と解法カードの数式 ${total}個を検査、描画できないもの ${bad.length}個`);
+if (metricWarn.size) console.log(`（参考）数式の中の字形の無い文字：${[...metricWarn].map(([c, n]) => `${c} ${n}回`).join('・')}。描画はできるが字体がそろわない`);
 for (const b of bad.slice(0, 80)) console.log(b.join(' | '));
 process.exitCode = bad.length ? 1 : 0;
