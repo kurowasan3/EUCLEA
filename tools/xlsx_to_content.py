@@ -32,7 +32,11 @@ HEADERS = {'ID': 'id', '作成日': 'date', '科目': 'subject', '分野': 'fiel
            '核となるアイデア': 'idea', '参考元（非公開）': 'source', '作成方法': 'method', '検証:二重解答': 'v1',
            '検証:SymPy等': 'v2', '検証:人間確認': 'v3', '検証済み': 'verified', 'タグ': 'tags', 'メモ': 'memo',
            '入力用の答え': 'input', '図の式': 'figure', '答えの図': 'answer_figures', '頻出度': 'value', '教育的価値': 'value',
-           '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques'}
+           '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques',
+           '出典の種類': 'rights'}
+# 「出典の種類」：空欄＝独自（original）。類題＝既存の問題を参考に作り直した（adapted）。参考元そのものは非公開の列にだけ書く
+RIGHTS = {'独自': 'original', 'original': 'original', '類題': 'adapted', 'adapted': 'adapted',
+          '公開ライセンス': 'open-license', '許諾済み': 'licensed', '要確認': 'needs-check'}
 PRIVATE = {'source', 'memo'}          # 決して書き出さない列
 INCLUDE_METHOD = True                 # 「作成方法」を公開データに入れる（EUCLEA：AI 作成の問題であることを画面に出すため。2026-12 決定）
 SCHEMA = 'lemma.problem/1'
@@ -233,7 +237,9 @@ def iso_date(v):
 
 
 def nl(s):
-    return str(s).replace('\r\n', '\n').replace('\r', '\n')
+    s = str(s).replace('\r\n', '\n').replace('\r', '\n')
+    # 表示数式 $$…$$ は \[…\] にそろえる（アプリの変換・数式の検査は \[…\] と $…$ を扱う）
+    return re.sub(r'\$\$(.+?)\$\$', lambda m: '\\[' + m.group(1) + '\\]', s, flags=re.S)
 
 
 class Taxonomy:
@@ -312,8 +318,15 @@ def to_problem(rec, key, issues):
         issues.append('date-unreadable')
     if INCLUDE_METHOD and rec['method']:
         prov['method'] = str(rec['method'])
+    rights = str(rec.get('rights') or '').strip()
+    if rights:
+        if rights not in RIGHTS:
+            issues.append('rights-unknown')
+        else:
+            prov['rights'] = RIGHTS[rights]
     p['provenance'] = prov
-    q = {'status': 'hidden' if '非表示' in raw_tags else 'published', 'checks': checks,
+    hidden = '非表示' in raw_tags or prov.get('rights') == 'needs-check'   # 利用条件の確認が要る問題は公開しない
+    q = {'status': 'hidden' if hidden else 'published', 'checks': checks,
          'verified': rec['verified'] == '✓' or all(checks.values())}
     if level_issue:
         issues.append(level_issue)

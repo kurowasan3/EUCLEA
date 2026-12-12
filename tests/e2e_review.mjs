@@ -7,13 +7,14 @@ const ok = (c, m) => { n++; if (!c) { failed++; console.log('    FAIL ' + m); } 
 const srv = await startServer(); const U = srv.url;
 const browser = await chromium.launch();
 
-// ---- 実データ（1,030問すべて人による確認前）
+// ---- 実データ（公開の問題すべて人による確認前）
 {
   const { ctx, page } = await openPage(browser, { scheme: 'light', seeded: true });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   await page.goto(U + '#today'); await page.waitForTimeout(1200);
   const desc = await page.locator('#rvlink').innerText();
-  ok(/人による数学的確認\s*済み 0 \/ 1,030問/.test(desc), `ホームの「問題の確認状況」の行に件数（${desc.replace(/\s+/g, ' ')}）`);
+  const NPUB = (await (await page.request.get(U + 'data/index.json')).json()).problems.length.toLocaleString('ja-JP');
+  ok(new RegExp(`人による数学的確認\\s*済み 0 / ${NPUB}問`).test(desc), `ホームの「問題の確認状況」の行に件数（${desc.replace(/\s+/g, ' ')}）`);
   await page.evaluate(() => __lemma.open(['AN-04-001'])); await page.waitForTimeout(1200);
   ok(await page.locator('#rvbox').count() === 1, '問題の画面に「問題の確認状況」がある');
   ok(!(await page.locator('#rvbox').evaluate(d => d.open)), '確認状況は閉じた1行で出す（大きな警告にしない）');
@@ -59,7 +60,7 @@ const browser = await chromium.launch();
     await route.fulfill({ response: res, json: j });
   });
   await page.goto(U + '#today'); await page.waitForTimeout(1500);
-  ok((await page.locator('#rvlink').innerText()).includes('済み 2 / 1,030問'), 'ホームの件数は確認済み＋修正確認済みだけ（一部・修正待ちは数えない）');
+  ok((await page.locator('#rvlink').innerText()).includes(`済み 2 / ${(await (await page.request.get(U + 'data/index.json')).json()).problems.length.toLocaleString('ja-JP')}問`), 'ホームの件数は確認済み＋修正確認済みだけ（一部・修正待ちは数えない）');
   const open = async (id) => { await page.goto(U + '#today'); await page.waitForTimeout(600); await page.evaluate((x) => __lemma.open([x]), id); await page.waitForTimeout(1200); await page.click('#rvbox summary'); await page.waitForTimeout(200); return page.locator('#rvbox').innerText(); };
   let t = await open('AN-04-002');
   ok(t.includes('人による数学的確認済み') && t.includes('2027-01-10') && t.includes('確認者A') && t.includes('問題文・解答・解説') && /人による数学的確認\s*済み/.test(t), '確認済み：確認日・確認者・確認した対象を出す');
@@ -90,7 +91,9 @@ const browser = await chromium.launch();
   await page.selectOption('#srv', 'all'); await page.waitForTimeout(300);
   await page.goto(U + '#review'); await page.waitForTimeout(800);
   const row = await page.locator('.rv-table tbody tr').first().innerText();
-  ok(/大学数学\s+460\s+2\s+1\s+457/.test(row), `お知らせの表：大学数学 確認済み 2・修正待ち 1・確認前 457（${row.replace(/\s+/g, ' ')}）`);
+  const univN = (await (await page.request.get(U + 'data/index.json')).json()).problems.filter(e => /^(AN|AL|GE|OT)-/.test(e.f)).length;
+  const fmt = (x) => x.toLocaleString('ja-JP');
+  ok(new RegExp(`大学数学\\s+${fmt(univN)}\\s+2\\s+1\\s+${fmt(univN - 3)}`).test(row), `お知らせの表：大学数学 確認済み 2・修正待ち 1・確認前 ${univN - 3}（${row.replace(/\s+/g, ' ')}）`);
   ok(errs.length === 0, 'ページのエラーなし ' + errs);
   await ctx.close();
 }

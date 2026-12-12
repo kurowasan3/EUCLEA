@@ -29,8 +29,8 @@ iPhone・iPad のブラウザで動き、ホーム画面に追加するとアプ
 | アクチュアリー（1次）・年金数理 | 計算基礎と給付現価／財政方式／財政運営と数理債務 |
 | アクチュアリー（1次）・会計・経済・投資理論 | 会計／経済／投資理論 |
 
-収録数は 1,030問（大学数学は各分野20問・計460問、数検・統計検定は各分野15問・計345問、アクチュアリーは各分野15問・計225問）。各分野の単元と問題の対応は [docs/coverage.md](docs/coverage.md)（`content/syllabus.json` から自動で作る）。
-収録状況・品質・今後の計画は 2026-12 の監査の文書を参照：[総合監査](docs/EUCLEA_COMPREHENSIVE_AUDIT.md)・[収録計画](docs/EUCLEA_COVERAGE_PLAN.md)・[品質管理](docs/EUCLEA_CONTENT_QUALITY.md)・[設計と今後](docs/EUCLEA_ARCHITECTURE_ROADMAP.md)。**問題はすべて AI が作成したもので、人による数学的確認はまだ行っていない**。問題の画面の「問題の確認状況」とアプリの「問題の確認状況」（`#review`）で状態を示し、検索で確認状況ごとに絞り込める（品質管理 §2）。
+収録数は 7,182問（公開。大学数学は計6,612問、数検・統計検定は各分野15問・計345問、アクチュアリーは各分野15問・計225問）。大学数学のうち院試類題 6,152問は、国内外の大学院入試・Qualifying Exam・演習書の問題を参考に作り直した類題（2026-12-12 追加。参考元は非公開の管理表にだけ記録）で、問題文が元の問題を参照していて単独では解けない 278問は直すまで非公開（非公開 278問）にしている。院試類題は入力用の答えが無いので自己採点で、単元表（syllabus.json）への割り当てはまだ。各分野の単元と問題の対応は [docs/coverage.md](docs/coverage.md)（`content/syllabus.json` から自動で作る）。
+収録状況・品質・今後の計画は 2026-12 の監査の文書を参照：[総合監査](docs/EUCLEA_COMPREHENSIVE_AUDIT.md)・[収録計画](docs/EUCLEA_COVERAGE_PLAN.md)・[品質管理](docs/EUCLEA_CONTENT_QUALITY.md)・[設計と今後](docs/EUCLEA_ARCHITECTURE_ROADMAP.md)。**問題はすべて AI が作成したもので、人による数学的確認はまだ行っていない**（院試類題は画面で「既存の問題を参考に作った類題」とも示す）。問題の画面の「問題の確認状況」とアプリの「問題の確認状況」（`#review`）で状態を示し、検索で確認状況ごとに絞り込める（品質管理 §2）。
 アクチュアリーの問題は日本アクチュアリー会の1次試験（基礎科目）の出題範囲・形式にならった独自の問題で、必要な生命表・計算基数・数表の値は問題文で与えています。
 
 **難易度**：大学数学は 0=基礎（意欲的な高校生でも解ける）・1=標準・2=演習・3=院試・4=院試難関 の5段階。検定・アクチュアリーは 1=易・2=標準・3=難 の3段階。難易度の選択は大学数学と検定で別に持ちます。
@@ -65,10 +65,11 @@ node tests/run.mjs                                    # 検査（全部 ✓ に�
 
 - **管理表（xlsx）はリポジトリに入れない**（Lemma と同じ運用。`.gitignore` 済み）。手元に日付つきで保存しておく
 - 問題ID・分野ID（`AN-01` など。`content/taxonomy.json` で固定）は変えない・消さない（`tests/golden/ids.txt` と照合）
-- 「主な解法」列：解法カードの ID か名前を1つ（無いときは「主な解法なし」）。「補助の解法」列：読点区切り（無いときは「補助の解法なし」）。EUCLEA は全問に主な解法を書く（`tests/technique_links_test.py` で確かめる）。v0.4 までの「解法」列（先頭が主）は v0.5 で content の `technique_main`・`technique_support` に移した。手元の管理表は `python3 tools/xlsx_technique_columns.py 旧.xlsx 新.xlsx` で新しい2列にできる
+- 「主な解法」列：解法カードの ID か名前を1つ（無いときは「主な解法なし」）。「補助の解法」列：読点区切り（無いときは「補助の解法なし」）。EUCLEA の独自の問題には主な解法を書く（`tests/technique_links_test.py` で確かめる。院試類題は空欄ならタグから自動）。v0.4 までの「解法」列（先頭が主）は v0.5 で content の `technique_main`・`technique_support` に移した。手元の管理表は `python3 tools/xlsx_technique_columns.py 旧.xlsx 新.xlsx` で新しい2列にできる
 - 問題の本文は `data/b/` に問題番号20番ごとの塊（84ファイル）で入る。中身が変わった塊だけが書き換わるので、`content`・`data`・`tests` フォルダごとアップロードする
 - 「入力用の答え」列の書き方・問題の作り方は [docs/problem-guide.md](docs/problem-guide.md)。新しい問題は `python3 tools/validate_new.py 新しい問題.json` で検査してから管理表に入れる
 - 自動の図が意味をなさない問題は `content/figures-skip.json` に ID を書く（手で図を付けるときは管理表の「図の式」列）
+- 「出典の種類」列：空欄＝独自、「類題」＝既存の問題を参考に作り直した問題（provenance.rights = adapted）、「要確認」＝利用条件の確認が要る問題（取り込んでも非公開）。参考元は「参考元（非公開）」列にだけ書く
 - 問題セット：`content/collections/` に JSON を置いて `python3 tools/build_app_data.py`
 - 人による確認：手引きは [docs/REVIEW_GUIDE.md](docs/REVIEW_GUIDE.md)。`python3 tools/review_sheet.py --pilot docs/review/pilot-01` で確認シート、記入した CSV を `python3 tools/record_review.py シート.csv --write` で記録（確認者はハンドル名でよい。問題文・解答・証明・解説・難易度・分類を独立に評価）→ `python3 tools/build_app_data.py`。確認済みになるのはこの記録がある問題だけで、記録のあとで問題を直すと確認前に戻る
 - 単元表：`content/syllabus.json`（単元ID `<分野ID>.uNN` は変えない）。問題を足したら単元の `problems` に ID を書き、`python3 tools/coverage_report.py` で網羅表と集計を作り直す（テストで README の問題数・網羅表が最新かを確かめる）

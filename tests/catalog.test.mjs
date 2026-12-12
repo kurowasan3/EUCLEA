@@ -69,8 +69,11 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
   ok(T.list.every(t => t.ids.every((id, i) => i === 0 || CAT.entryById.get(t.ids[i - 1]).lv <= CAT.entryById.get(id).lv)), 'カードの問題はやさしい順');
   const bank = CAT.ENTRIES.filter(e => e.kind === 'bank').length;
   ok(T.byProblem.size / bank > 0.8, `解法に結びつく問題 ${T.byProblem.size} / ${bank}`);
-  // EUCLEA：留数定理のカードの問題は複素解析（大学数学・数検）の分野にある
-  ok(T.byId.get('residue-contour-integral').ids.every(id => ['AN-04', 'SK-28'].includes(CAT.entryById.get(id).f)), '留数定理のカードの問題は複素解析の分野にある');
+  // EUCLEA：留数定理を主な解法とする問題は、ほとんどが複素解析（大学数学・数検）の分野にある
+  //（院試類題では微積・多変数・実解析の広義積分を留数で計算する問題もタグから結びつくので、主な解法で見て 9 割以上）
+  { const m = T.byId.get('residue-contour-integral').main || T.byId.get('residue-contour-integral').ids;
+    const inCx = m.filter(id => ['AN-04', 'SK-28'].includes(CAT.entryById.get(id).f)).length;
+    ok(m.length && inCx / m.length >= 0.9, `留数定理を主な解法とする問題の ${inCx}/${m.length} が複素解析の分野にある`); }
 }
 
 // 推薦（v0.18）：理由はすべて決まった規則から付き、解法の候補があれば解法の理由の問題が入る

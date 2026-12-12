@@ -1064,5 +1064,3444 @@
    },
    "verified": false
   }
+ },
+ {
+  "id": "AN-PDE-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 45,
+  "theme": "熱方程式の頻度関数と後退一意性",
+  "topic": "熱方程式の頻度関数と後退一意性",
+  "statement": {
+   "tex": "$\\Omega\\subset\\mathbb R^n$ を滑らかな境界をもつ有界領域とし，$u$ は $\\overline\\Omega\\times[0,\\infty)$ 上の滑らかな実数値関数で\n\\[u_t=\\Delta u\\ \\ (\\Omega\\times(0,\\infty)),\\qquad u=0\\ \\ (\\partial\\Omega\\times[0,\\infty)),\\qquad u(\\cdot,0)\\not\\equiv0\\]\nをみたすとする．$E(t)=\\int_\\Omega u^2dx$，$D(t)=\\int_\\Omega|\\nabla u|^2dx$ とおく．\n\\begin{enumerate}\n  \\item $E'=-2D$，$D'=-2\\int_\\Omega(\\Delta u)^2dx$ を示せ．\n  \\item すべての $t\\geqq0$ で $E(t)>0$ であり，$N(t)=D(t)/E(t)$ は単調非増加であることを示せ．\n  \\item $E(t)\\geqq E(0)e^{-2N(0)t}$ を示せ．さらに，ある $T>0$ で $u(\\cdot,T)\\equiv0$ ならば $u(\\cdot,0)\\equiv0$ であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "すべて証明（(3) は後退一意性）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E'=2\\int uu_t=2\\int u\\Delta u=-2\\int|\\nabla u|^2$（境界で $u=0$）．$D'=2\\int\\nabla u\\cdot\\nabla u_t=-2\\int u_t\\Delta u+2\\int_{\\partial\\Omega}u_t\\partial_\\nu u\\,dS$，境界で $u_t=0$ なので $D'=-2\\int(\\Delta u)^2$．\\hfill$\\square$\n\n(2) まず $E>0$ となる区間 $[0,T^*)$（$T^*=\\inf\\{t\\mid E(t)=0\\}\\in(0,\\infty]$）で考える．Cauchy–Schwarz より\n\\[D=-\\int u\\Delta u\\leqq E^{1/2}\\Bigl(\\int(\\Delta u)^2\\Bigr)^{1/2},\\quad\\text{すなわち}\\quad D^2\\leqq E\\int(\\Delta u)^2.\\]\nよって\n\\[N'=\\frac{D'E-DE'}{E^2}=\\frac{-2E\\int(\\Delta u)^2+2D^2}{E^2}\\leqq0.\\]\nこれより $[0,T^*)$ で $(\\log E)'=-2N\\geqq-2N(0)$，$E(t)\\geqq E(0)e^{-2N(0)t}$．もし $T^*<\\infty$ なら連続性から $E(T^*)\\geqq E(0)e^{-2N(0)T^*}>0$ となり $E(T^*)=0$ に矛盾．したがって $T^*=\\infty$，すべての $t$ で $E>0$ で $N$ は非増加．\\hfill$\\square$\n\n(3) 前半は (2) の議論で得た．$u(\\cdot,0)\\not\\equiv0$ なら $E(T)\\geqq E(0)e^{-2N(0)T}>0$ なので $u(\\cdot,T)\\not\\equiv0$．対偶をとれば後半が従う．\\hfill$\\square$\n\n（注）$N'\\leqq0$ は $(\\log E)''=-2N'\\geqq0$ と同値であり，$\\log E$ の凸性（原題の主張）をより強い形で表している．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $E'=2\\int uu_t=2\\int u\\Delta u=-2\\int|\\nabla u|^2$（境界で $u=0$）．$D'=2\\int\\nabla u\\cdot\\nabla u_t=-2\\int u_t\\Delta u+2\\int_{\\partial\\Omega}u_t\\partial_\\nu u\\,dS$，境界で $u_t=0$ なので $D'=-2\\int(\\Delta u)^2$．\\hfill$\\square$\n\n(2) まず $E>0$ となる区間 $[0,T^*)$（$T^*=\\inf\\{t\\mid E(t)=0\\}\\in(0,\\infty]$）で考える．Cauchy–Schwarz より\n\\[D=-\\int u\\Delta u\\leqq E^{1/2}\\Bigl(\\int(\\Delta u)^2\\Bigr)^{1/2},\\quad\\text{すなわち}\\quad D^2\\leqq E\\int(\\Delta u)^2.\\]\nよって\n\\[N'=\\frac{D'E-DE'}{E^2}=\\frac{-2E\\int(\\Delta u)^2+2D^2}{E^2}\\leqq0.\\]\nこれより $[0,T^*)$ で $(\\log E)'=-2N\\geqq-2N(0)$，$E(t)\\geqq E(0)e^{-2N(0)t}$．もし $T^*<\\infty$ なら連続性から $E(T^*)\\geqq E(0)e^{-2N(0)T^*}>0$ となり $E(T^*)=0$ に矛盾．したがって $T^*=\\infty$，すべての $t$ で $E>0$ で $N$ は非増加．\\hfill$\\square$\n\n(3) 前半は (2) の議論で得た．$u(\\cdot,0)\\not\\equiv0$ なら $E(T)\\geqq E(0)e^{-2N(0)T}>0$ なので $u(\\cdot,T)\\not\\equiv0$．対偶をとれば後半が従う．\\hfill$\\square$\n\n（注）$N'\\leqq0$ は $(\\log E)''=-2N'\\geqq0$ と同値であり，$\\log E$ の凸性（原題の主張）をより強い形で表している．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "エネルギー法",
+   "頻度関数",
+   "対数凸性",
+   "後退一意性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "非斉次 Neumann 熱方程式の長時間挙動",
+  "topic": "非斉次 Neumann 熱方程式の長時間挙動",
+  "statement": {
+   "tex": "定数 $\\alpha,\\beta$ と $w_0\\in C^1([0,\\pi])$ に対し，$[0,\\infty)\\times[0,\\pi]$ 上の古典解 $w$ が\n\\[w_t=w_{xx},\\qquad w_x(t,0)=\\alpha,\\quad w_x(t,\\pi)=\\beta,\\qquad w(0,x)=w_0(x)\\]\nをみたすとする．$k=\\dfrac{\\beta-\\alpha}\\pi$ とおく．\n\\begin{enumerate}\n  \\item $\\displaystyle\\frac{d}{dt}\\int_0^\\pi w\\,dx$ を求めよ．\n  \\item 2次関数 $\\varphi(x)=\\dfrac k2x^2+\\alpha x+c$ が，$v=w-kt-\\varphi$ に対し $v_t=v_{xx}$，$v_x(t,0)=v_x(t,\\pi)=0$，$\\int_0^\\pi v\\,dx=0$ をみたすように定数 $c$ を定めよ．\n  \\item 定数 $C$ があって $|w(t,x)-kt-\\varphi(x)|\\leqq Ce^{-t}$ $(t\\geqq0)$ となることを示せ．\n  \\item さらに $\\int_0^\\pi(w_0-\\varphi)\\cos x\\,dx=0$ ならば，減衰率 $e^{-t}$ を $e^{-4t}$ に改善できることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\beta-\\alpha$　(2) $c=\\dfrac1\\pi\\displaystyle\\int_0^\\pi w_0\\,dx-\\dfrac{(\\beta-\\alpha)\\pi}6-\\dfrac{\\alpha\\pi}2$　(3)(4) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac{d}{dt}\\int_0^\\pi w=\\int_0^\\pi w_{xx}=w_x(t,\\pi)-w_x(t,0)=\\boldsymbol{\\beta-\\alpha}$．\n\n(2) $\\varphi''=k$，$\\varphi'(0)=\\alpha$，$\\varphi'(\\pi)=k\\pi+\\alpha=\\beta$ なので，$v=w-kt-\\varphi$ は $v_t=w_t-k=w_{xx}-\\varphi''=v_{xx}$，$v_x=0$（両端）をみたす．(1) より $\\int_0^\\pi(w-kt)\\,dx$ は $t$ によらず $\\int_0^\\pi w_0$ に等しい．よって $\\int v=0\\iff\\int_0^\\pi\\varphi=\\int_0^\\pi w_0$．$\\int_0^\\pi\\varphi=\\frac{k\\pi^3}6+\\frac{\\alpha\\pi^2}2+c\\pi$ より\n\\[c=\\frac1\\pi\\int_0^\\pi w_0\\,dx-\\frac{(\\beta-\\alpha)\\pi}6-\\frac{\\alpha\\pi}2.\\]\n\n(3) $v_0=w_0-\\varphi\\in C^1$ を余弦展開 $v_0=\\sum_{m\\geqq0}c_m\\cos mx$ すると，$\\int v_0=0$ より $c_0=0$．$v_0'\\in L^2$ で $v_0'$ の正弦係数は $-mc_m$ だから $\\sum m^2|c_m|^2<\\infty$，Cauchy–Schwarz より $\\sum_{m\\geqq1}|c_m|\\leqq\\left(\\sum m^{-2}\\right)^{1/2}\\left(\\sum m^2|c_m|^2\\right)^{1/2}<\\infty$．斉次 Neumann 問題の解の一意性（エネルギー法）より\n\\[v(t,x)=\\sum_{m\\geqq1}c_me^{-m^2t}\\cos mx,\\]\n\\[|v(t,x)|\\leqq\\sum_{m\\geqq1}|c_m|e^{-m^2t}\\leqq e^{-t}\\sum_{m\\geqq1}|c_m|=:Ce^{-t}.\\]\n\\hfill$\\square$\n\n(4) 仮定は $c_1=0$ を意味するので，$|v|\\leqq\\sum_{m\\geqq2}|c_m|e^{-m^2t}\\leqq e^{-4t}\\sum|c_m|$．\\hfill$\\square$"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\frac{d}{dt}\\int_0^\\pi w=\\int_0^\\pi w_{xx}=w_x(t,\\pi)-w_x(t,0)=\\boldsymbol{\\beta-\\alpha}$．\n\n(2) $\\varphi''=k$，$\\varphi'(0)=\\alpha$，$\\varphi'(\\pi)=k\\pi+\\alpha=\\beta$ なので，$v=w-kt-\\varphi$ は $v_t=w_t-k=w_{xx}-\\varphi''=v_{xx}$，$v_x=0$（両端）をみたす．(1) より $\\int_0^\\pi(w-kt)\\,dx$ は $t$ によらず $\\int_0^\\pi w_0$ に等しい．よって $\\int v=0\\iff\\int_0^\\pi\\varphi=\\int_0^\\pi w_0$．$\\int_0^\\pi\\varphi=\\frac{k\\pi^3}6+\\frac{\\alpha\\pi^2}2+c\\pi$ より\n\\[c=\\frac1\\pi\\int_0^\\pi w_0\\,dx-\\frac{(\\beta-\\alpha)\\pi}6-\\frac{\\alpha\\pi}2.\\]\n\n(3) $v_0=w_0-\\varphi\\in C^1$ を余弦展開 $v_0=\\sum_{m\\geqq0}c_m\\cos mx$ すると，$\\int v_0=0$ より $c_0=0$．$v_0'\\in L^2$ で $v_0'$ の正弦係数は $-mc_m$ だから $\\sum m^2|c_m|^2<\\infty$，Cauchy–Schwarz より $\\sum_{m\\geqq1}|c_m|\\leqq\\left(\\sum m^{-2}\\right)^{1/2}\\left(\\sum m^2|c_m|^2\\right)^{1/2}<\\infty$．斉次 Neumann 問題の解の一意性（エネルギー法）より\n\\[v(t,x)=\\sum_{m\\geqq1}c_me^{-m^2t}\\cos mx,\\]\n\\[|v(t,x)|\\leqq\\sum_{m\\geqq1}|c_m|e^{-m^2t}\\leqq e^{-t}\\sum_{m\\geqq1}|c_m|=:Ce^{-t}.\\]\n\\hfill$\\square$\n\n(4) 仮定は $c_1=0$ を意味するので，$|v|\\leqq\\sum_{m\\geqq2}|c_m|e^{-m^2t}\\leqq e^{-4t}\\sum|c_m|$．\\hfill$\\square$"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "Neumann境界条件",
+   "フーリエ余弦展開",
+   "長時間挙動",
+   "保存量"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "4階放物型方程式の減衰率とモーメント",
+  "topic": "4階放物型方程式の減衰率とモーメント",
+  "statement": {
+   "tex": "$u_0$ を $\\mathbb R$ 上の実数値急減少関数とし，$u(t,x)=\\frac1{2\\pi}\\int_{\\mathbb R}e^{ix\\xi-t\\xi^4}\\hat u_0(\\xi)\\,d\\xi$（$u_t+u_{xxxx}=0$，$u(0,\\cdot)=u_0$ の解）とする．$\\hat u_0(\\xi)=\\int u_0(x)e^{-ix\\xi}dx$．\n\\begin{enumerate}\n  \\item $t\\geqq1$ で $\\sup_x|u(t,x)|\\leqq Ct^{-1/4}$ を示せ．\n  \\item $\\int u_0\\,dx=0$，$M_1=\\int xu_0\\,dx\\neq0$ とする．定数 $C_1,C_2>0$ があって，$t\\geqq t_0$ で $C_1t^{-1/2}\\leqq\\sup_x|u(t,x)|\\leqq C_2t^{-1/2}$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明（減衰率 $t^{-1/4}$ が，質量 $0$ で $t^{-1/2}$ に改善）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|u(t,x)|\\leqq\\frac1{2\\pi}\\int|\\hat u_0|e^{-t\\xi^4}d\\xi\\leqq\\frac{\\|u_0\\|_1}{2\\pi}\\int e^{-t\\xi^4}d\\xi=\\frac{\\|u_0\\|_1}{2\\pi}t^{-1/4}\\int e^{-\\eta^4}d\\eta$．\n\n(2) $\\hat u_0(0)=\\int u_0=0$，$\\hat u_0'(0)=-iM_1$，$|\\hat u_0'|\\leqq\\int|xu_0|=:m$ より $|\\hat u_0(\\xi)|\\leqq m|\\xi|$．\n【上界】$|u|\\leqq\\frac m{2\\pi}\\int|\\xi|e^{-t\\xi^4}d\\xi=\\frac m{2\\pi}t^{-1/2}\\int|\\eta|e^{-\\eta^4}d\\eta$．\n【下界】$\\xi=\\eta t^{-1/4}$，$x=yt^{1/4}$ とおくと\n\\[t^{1/2}u(t,yt^{1/4})=\\frac1{2\\pi}\\int t^{1/4}\\hat u_0(\\eta t^{-1/4})e^{iy\\eta-\\eta^4}d\\eta.\\]\n被積分関数は $m|\\eta|e^{-\\eta^4}$ で抑えられ，$t^{1/4}\\hat u_0(\\eta t^{-1/4})\\to-iM_1\\eta$ なので，優収束定理より右辺は\n\\[G(y)=\\frac{-iM_1}{2\\pi}\\int\\eta e^{iy\\eta-\\eta^4}d\\eta\\]\nに収束する．$G$ の Fourier 変換は $-iM_1\\eta e^{-\\eta^4}\\not\\equiv0$ なので $G\\not\\equiv0$，$G(y_0)\\neq0$ となる $y_0$ をとれば，十分大きい $t$ で $\\sup_x|u(t,x)|\\geqq|u(t,y_0t^{1/4})|\\geqq\\frac{|G(y_0)|}2t^{-1/2}$．\\hfill$\\square$"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $|u(t,x)|\\leqq\\frac1{2\\pi}\\int|\\hat u_0|e^{-t\\xi^4}d\\xi\\leqq\\frac{\\|u_0\\|_1}{2\\pi}\\int e^{-t\\xi^4}d\\xi=\\frac{\\|u_0\\|_1}{2\\pi}t^{-1/4}\\int e^{-\\eta^4}d\\eta$．\n\n(2) $\\hat u_0(0)=\\int u_0=0$，$\\hat u_0'(0)=-iM_1$，$|\\hat u_0'|\\leqq\\int|xu_0|=:m$ より $|\\hat u_0(\\xi)|\\leqq m|\\xi|$．\n【上界】$|u|\\leqq\\frac m{2\\pi}\\int|\\xi|e^{-t\\xi^4}d\\xi=\\frac m{2\\pi}t^{-1/2}\\int|\\eta|e^{-\\eta^4}d\\eta$．\n【下界】$\\xi=\\eta t^{-1/4}$，$x=yt^{1/4}$ とおくと\n\\[t^{1/2}u(t,yt^{1/4})=\\frac1{2\\pi}\\int t^{1/4}\\hat u_0(\\eta t^{-1/4})e^{iy\\eta-\\eta^4}d\\eta.\\]\n被積分関数は $m|\\eta|e^{-\\eta^4}$ で抑えられ，$t^{1/4}\\hat u_0(\\eta t^{-1/4})\\to-iM_1\\eta$ なので，優収束定理より右辺は\n\\[G(y)=\\frac{-iM_1}{2\\pi}\\int\\eta e^{iy\\eta-\\eta^4}d\\eta\\]\nに収束する．$G$ の Fourier 変換は $-iM_1\\eta e^{-\\eta^4}\\not\\equiv0$ なので $G\\not\\equiv0$，$G(y_0)\\neq0$ となる $y_0$ をとれば，十分大きい $t$ で $\\sup_x|u(t,x)|\\geqq|u(t,y_0t^{1/4})|\\geqq\\frac{|G(y_0)|}2t^{-1/2}$．\\hfill$\\square$"
+  },
+  "methods": [],
+  "tags": [
+   "4階放物型方程式",
+   "Fourier変換",
+   "減衰評価",
+   "自己相似解",
+   "モーメント"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "最良の Poincaré 定数と熱方程式の最適減衰率",
+  "topic": "最良の Poincaré 定数と熱方程式の最適減衰率",
+  "statement": {
+   "tex": "\\begin{enumerate}\n  \\item $f\\in C^1([0,1])$，$f(0)=f(1)=0$ ならば $\\displaystyle\\int_0^1f^2dx\\leqq\\frac1{\\pi^2}\\int_0^1f'^2dx$ を示し，定数 $\\frac1{\\pi^2}$ が最良であることを示せ．\n  \\item $u$ を $[0,\\infty)\\times[0,1]$ 上の滑らかな関数で $u_t=u_{xx}$，$u(t,0)=u(t,1)=0$ をみたすものとする．$\\int_0^1u(t,x)^2dx\\leqq e^{-2\\pi^2t}\\int_0^1u(0,x)^2dx$ を示し，指数 $2\\pi^2$ が最良であることを示せ．\n  \\item 正方形 $Q=(0,1)^2$ で $\\partial Q$ 上 $0$ となる $f$ について，最良の定数 $c$ で $\\int_Qf^2\\leqq c\\int_Q|\\nabla f|^2$ となる $c$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（等号 $f=\\sin\\pi x$）　(2) 証明　(3) $c=\\dfrac1{2\\pi^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f$ を奇関数に拡張して正弦級数 $f=\\sum_kb_k\\sin k\\pi x$ とすると Parseval より $\\int f^2=\\frac12\\sum b_k^2$，$\\int f'^2=\\frac12\\sum k^2\\pi^2b_k^2\\geqq\\pi^2\\int f^2$．$f=\\sin\\pi x$ で等号．\n\n(2) $E(t)=\\int u^2$ について $E'=2\\int uu_{xx}=-2\\int u_x^2\\leqq-2\\pi^2E$（(1)）．よって $E(t)\\leqq e^{-2\\pi^2t}E(0)$．$u=e^{-\\pi^2t}\\sin\\pi x$ で等号なので最良．\n\n(3) 2重正弦級数 $f=\\sum b_{jk}\\sin j\\pi x\\sin k\\pi y$ で $\\int|\\nabla f|^2=\\frac14\\sum(j^2+k^2)\\pi^2b_{jk}^2\\geqq2\\pi^2\\int f^2$，等号は $\\sin\\pi x\\sin\\pi y$．$c=\\boldsymbol{\\frac1{2\\pi^2}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $f$ を奇関数に拡張して正弦級数 $f=\\sum_kb_k\\sin k\\pi x$ とすると Parseval より $\\int f^2=\\frac12\\sum b_k^2$，$\\int f'^2=\\frac12\\sum k^2\\pi^2b_k^2\\geqq\\pi^2\\int f^2$．$f=\\sin\\pi x$ で等号．\n\n(2) $E(t)=\\int u^2$ について $E'=2\\int uu_{xx}=-2\\int u_x^2\\leqq-2\\pi^2E$（(1)）．よって $E(t)\\leqq e^{-2\\pi^2t}E(0)$．$u=e^{-\\pi^2t}\\sin\\pi x$ で等号なので最良．\n\n(3) 2重正弦級数 $f=\\sum b_{jk}\\sin j\\pi x\\sin k\\pi y$ で $\\int|\\nabla f|^2=\\frac14\\sum(j^2+k^2)\\pi^2b_{jk}^2\\geqq2\\pi^2\\int f^2$，等号は $\\sin\\pi x\\sin\\pi y$．$c=\\boldsymbol{\\frac1{2\\pi^2}}$．"
+  },
+  "methods": [],
+  "tags": [
+   "Poincaré不等式",
+   "Fourier級数",
+   "熱方程式",
+   "固有値",
+   "エネルギー法"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "特異摂動 $-\\varepsilon u''+u=1$ の境界層と収束率",
+  "topic": "特異摂動 $-\\varepsilon u''+u=1$ の境界層と収束率",
+  "statement": {
+   "tex": "$\\varepsilon>0$ に対し $-\\varepsilon u''+u=1$（$-1<x<1$），$u(\\pm1)=0$ の解を $u_\\varepsilon$ とし，$\\delta=\\sqrt\\varepsilon$ とおく．\n\\begin{enumerate}\n  \\item $u_\\varepsilon$ を求めよ．\n  \\item $\\|u_\\varepsilon-1\\|_{L^2(-1,1)}^2$ を $\\delta$ で表し，$\\displaystyle\\lim_{\\varepsilon\\to+0}\\varepsilon^{-1/4}\\|u_\\varepsilon-1\\|_{L^2}$ を求めよ．\n  \\item $\\displaystyle\\lim_{\\varepsilon\\to+0}\\sqrt\\varepsilon\\,\\|u_\\varepsilon'\\|_{L^2}^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u_\\varepsilon=1-\\dfrac{\\cosh(x/\\delta)}{\\cosh(1/\\delta)}$　(2) $\\dfrac{1+\\frac\\delta2\\sinh(2/\\delta)}{\\cosh^2(1/\\delta)}$，極限 $1$　(3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 特解 $1$ と偶関数の斉次解 $C\\cosh(x/\\delta)$，境界条件より $C=-1/\\cosh(1/\\delta)$．\n\n(2) $\\int_{-1}^1\\cosh^2(x/\\delta)dx=\\left[\\frac x2+\\frac\\delta4\\sinh\\frac{2x}\\delta\\right]_{-1}^1=1+\\frac\\delta2\\sinh\\frac2\\delta$．よって $\\|u_\\varepsilon-1\\|^2=\\frac{1+\\frac\\delta2\\sinh(2/\\delta)}{\\cosh^2(1/\\delta)}$．$\\sinh(2/\\delta)=2\\sinh(1/\\delta)\\cosh(1/\\delta)$ より第2項は $\\delta\\tanh(1/\\delta)\\to$ $\\delta$ と同程度，第1項は指数的に小さいので $\\|u_\\varepsilon-1\\|^2=\\delta(1+o(1))$．$\\varepsilon^{-1/4}\\|u_\\varepsilon-1\\|=\\delta^{-1/2}\\|\\cdot\\|\\to\\boldsymbol1$．\n\n(3) $u'=-\\frac{\\sinh(x/\\delta)}{\\delta\\cosh(1/\\delta)}$，$\\int\\sinh^2(x/\\delta)=\\frac\\delta2\\sinh\\frac2\\delta-1$ より $\\|u'\\|^2=\\frac{\\frac\\delta2\\sinh(2/\\delta)-1}{\\delta^2\\cosh^2(1/\\delta)}=\\frac1\\delta(1+o(1))$．$\\sqrt\\varepsilon\\|u'\\|^2=\\delta\\|u'\\|^2\\to\\boldsymbol1$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 特解 $1$ と偶関数の斉次解 $C\\cosh(x/\\delta)$，境界条件より $C=-1/\\cosh(1/\\delta)$．\n\n(2) $\\int_{-1}^1\\cosh^2(x/\\delta)dx=\\left[\\frac x2+\\frac\\delta4\\sinh\\frac{2x}\\delta\\right]_{-1}^1=1+\\frac\\delta2\\sinh\\frac2\\delta$．よって $\\|u_\\varepsilon-1\\|^2=\\frac{1+\\frac\\delta2\\sinh(2/\\delta)}{\\cosh^2(1/\\delta)}$．$\\sinh(2/\\delta)=2\\sinh(1/\\delta)\\cosh(1/\\delta)$ より第2項は $\\delta\\tanh(1/\\delta)\\to$ $\\delta$ と同程度，第1項は指数的に小さいので $\\|u_\\varepsilon-1\\|^2=\\delta(1+o(1))$．$\\varepsilon^{-1/4}\\|u_\\varepsilon-1\\|=\\delta^{-1/2}\\|\\cdot\\|\\to\\boldsymbol1$．\n\n(3) $u'=-\\frac{\\sinh(x/\\delta)}{\\delta\\cosh(1/\\delta)}$，$\\int\\sinh^2(x/\\delta)=\\frac\\delta2\\sinh\\frac2\\delta-1$ より $\\|u'\\|^2=\\frac{\\frac\\delta2\\sinh(2/\\delta)-1}{\\delta^2\\cosh^2(1/\\delta)}=\\frac1\\delta(1+o(1))$．$\\sqrt\\varepsilon\\|u'\\|^2=\\delta\\|u'\\|^2\\to\\boldsymbol1$．"
+  },
+  "methods": [],
+  "tags": [
+   "特異摂動",
+   "境界層",
+   "楕円型方程式",
+   "漸近解析",
+   "エネルギー評価"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 35,
+  "theme": "非局所項で不安定化された熱方程式の安定性",
+  "topic": "非局所項で不安定化された熱方程式の安定性",
+  "statement": {
+   "tex": "$u\\in C^2([0,1]\\times[0,\\infty))$ が\n\\[u_t=u_{xx}+u-\\int_0^1u(y,t)\\,dy\\ \\ (0<x<1,\\ t>0),\\qquad u_x(0,t)=u_x(1,t)=0\\]\nをみたすとし，$\\alpha=\\int_0^1u(x,0)dx$ とする．\n\\begin{enumerate}\n  \\item $\\int_0^1u(x,t)dx=\\alpha$ がすべての $t$ で成り立つことを示せ．\n  \\item $w=u-\\alpha$ について $\\int_0^1w^2dx\\leqq e^{-2(\\pi^2-1)t}\\int_0^1w(x,0)^2dx$ を示せ．\n  \\item 線形項の係数 $1$ を $\\lambda>0$ に変えた $u_t=u_{xx}+\\lambda u-\\lambda\\int u$ で，(2) と同様の指数減衰が成り立つ $\\lambda$ の範囲を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $0<\\lambda<\\pi^2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac d{dt}\\int u=\\int u_{xx}+\\int u-\\int u=[u_x]_0^1=0$．\n\n(2) $w_t=w_{xx}+w$（$\\int u=\\alpha$ を使う），$w_x=0$（両端），$\\int w=0$．平均0の関数について Wirtinger の不等式 $\\int w_x^2\\geqq\\pi^2\\int w^2$（余弦展開 $w=\\sum_{k\\geqq1}c_k\\cos k\\pi x$ で $\\int w_x^2=\\frac12\\sum k^2\\pi^2c_k^2$）．\n\\[\\frac d{dt}\\int w^2=-2\\int w_x^2+2\\int w^2\\leqq-2(\\pi^2-1)\\int w^2.\\]\n\n(3) 同様に $\\frac d{dt}\\int w^2\\leqq-2(\\pi^2-\\lambda)\\int w^2$．$\\lambda<\\pi^2$ なら指数減衰．$\\lambda\\geqq\\pi^2$ では $u=\\alpha+e^{(\\lambda-\\pi^2)t}\\cos\\pi x$ が解で減衰しない（$\\lambda=\\pi^2$ で定常，$>\\pi^2$ で増大）．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\frac d{dt}\\int u=\\int u_{xx}+\\int u-\\int u=[u_x]_0^1=0$．\n\n(2) $w_t=w_{xx}+w$（$\\int u=\\alpha$ を使う），$w_x=0$（両端），$\\int w=0$．平均0の関数について Wirtinger の不等式 $\\int w_x^2\\geqq\\pi^2\\int w^2$（余弦展開 $w=\\sum_{k\\geqq1}c_k\\cos k\\pi x$ で $\\int w_x^2=\\frac12\\sum k^2\\pi^2c_k^2$）．\n\\[\\frac d{dt}\\int w^2=-2\\int w_x^2+2\\int w^2\\leqq-2(\\pi^2-1)\\int w^2.\\]\n\n(3) 同様に $\\frac d{dt}\\int w^2\\leqq-2(\\pi^2-\\lambda)\\int w^2$．$\\lambda<\\pi^2$ なら指数減衰．$\\lambda\\geqq\\pi^2$ では $u=\\alpha+e^{(\\lambda-\\pi^2)t}\\cos\\pi x$ が解で減衰しない（$\\lambda=\\pi^2$ で定常，$>\\pi^2$ で増大）．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "非局所項",
+   "エネルギー法",
+   "Wirtingerの不等式",
+   "安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "熱方程式の解の $L^2_tL^\\infty_x$ 評価",
+  "topic": "熱方程式の解の $L^2_tL^\\infty_x$ 評価",
+  "statement": {
+   "tex": "$u$ は $[0,\\infty)\\times[0,1]$ 上の $C^2$ 級関数で $u_t=u_{xx}$，$u(t,0)=u(t,1)=0$ をみたし，$f=u(0,\\cdot)$，$\\|\\cdot\\|$ を $L^2(0,1)$ ノルムとする．\n\\begin{enumerate}\n  \\item $\\|u(t)\\|^2+2\\int_0^t\\|u_x(s)\\|^2ds=\\|f\\|^2$ を示せ．\n  \\item $h\\in C^1([0,1])$，$h(0)=0$ なら $\\sup|h|^2\\leqq2\\|h\\|\\,\\|h'\\|$ を示せ．\n  \\item $\\displaystyle\\int_0^\\infty\\sup_x|u(t,x)|^2dt\\leqq\\frac{\\|f\\|^2}\\pi$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2)(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac d{dt}\\|u\\|^2=2\\int uu_{xx}=-2\\|u_x\\|^2$ を積分．\n\n(2) $h(x)^2=\\int_0^x2hh'\\leqq2\\|h\\|\\|h'\\|$（Cauchy–Schwarz）．\n\n(3) (1) より $\\int_0^\\infty\\|u_x\\|^2\\leqq\\frac{\\|f\\|^2}2$．Poincaré の不等式 $\\|u\\|\\leqq\\frac1\\pi\\|u_x\\|$ より $\\int_0^\\infty\\|u\\|^2\\leqq\\frac{\\|f\\|^2}{2\\pi^2}$．(2) と Cauchy–Schwarz より\n\\[\\int_0^\\infty\\sup|u|^2dt\\leqq2\\int\\|u\\|\\|u_x\\|\\leqq2\\Bigl(\\int\\|u\\|^2\\Bigr)^{1/2}\\Bigl(\\int\\|u_x\\|^2\\Bigr)^{1/2}\\leqq2\\cdot\\frac{\\|f\\|}{\\sqrt2\\pi}\\cdot\\frac{\\|f\\|}{\\sqrt2}=\\frac{\\|f\\|^2}\\pi.\\]"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\frac d{dt}\\|u\\|^2=2\\int uu_{xx}=-2\\|u_x\\|^2$ を積分．\n\n(2) $h(x)^2=\\int_0^x2hh'\\leqq2\\|h\\|\\|h'\\|$（Cauchy–Schwarz）．\n\n(3) (1) より $\\int_0^\\infty\\|u_x\\|^2\\leqq\\frac{\\|f\\|^2}2$．Poincaré の不等式 $\\|u\\|\\leqq\\frac1\\pi\\|u_x\\|$ より $\\int_0^\\infty\\|u\\|^2\\leqq\\frac{\\|f\\|^2}{2\\pi^2}$．(2) と Cauchy–Schwarz より\n\\[\\int_0^\\infty\\sup|u|^2dt\\leqq2\\int\\|u\\|\\|u_x\\|\\leqq2\\Bigl(\\int\\|u\\|^2\\Bigr)^{1/2}\\Bigl(\\int\\|u_x\\|^2\\Bigr)^{1/2}\\leqq2\\cdot\\frac{\\|f\\|}{\\sqrt2\\pi}\\cdot\\frac{\\|f\\|}{\\sqrt2}=\\frac{\\|f\\|^2}\\pi.\\]"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "エネルギー法",
+   "Agmonの不等式",
+   "Poincaré不等式",
+   "時空評価"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 35,
+  "theme": "周期熱方程式の解析性と後退問題の非可解性",
+  "topic": "周期熱方程式の解析性と後退問題の非可解性",
+  "statement": {
+   "tex": "$u\\in C^2(\\mathbb R\\times[0,\\infty))$ は $u_t=u_{xx}$，$u(x+2\\pi,t)=u(x,t)$ をみたすとする．\n\\begin{enumerate}\n  \\item $u(x,0)=\\cos3x+\\sin x$ のとき $u(x,t)$ を求めよ．\n  \\item 一般に $t>0$ で $x\\mapsto u(x,t)$ は整関数に拡張でき，$|u(x+iy,t)|\\leqq C\\sum_ke^{-k^2t+|k||y|}$ と評価されることを示せ．\n  \\item $\\delta>0$ とし，$[−\\delta,0]$ 上で熱方程式をみたし $v(x,0)=|\\sin x|$ となる周期的な解 $v$ は存在しないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=e^{-9t}\\cos3x+e^{-t}\\sin x$　(2) 証明　(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各 Fourier モードは $e^{-k^2t}$ で減衰する．\n\n(2) $u(x,t)=\\sum_kc_k(t)e^{ikx}$，$c_k(t)=c_k(0)e^{-k^2t}$，$|c_k(0)|\\leqq C=\\max|u(\\cdot,0)|$（一様性は解の Fourier 係数の微分方程式 $c_k'=-k^2c_k$ から）．$x$ を $z=x+iy$ に置き換えた級数は $\\sum Ce^{-k^2t+|k||y|}$ で優越され，$t>0$ なら任意の有界集合上で一様収束するので整関数．\n\n(3) $v$ が存在すれば，$t=-\\delta$ から時刻 $\\delta$ 進んだ時刻0での $v(\\cdot,0)$ は (2) より実解析的．しかし $|\\sin x|$ は $x=0$ で微分可能でない．矛盾．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 各 Fourier モードは $e^{-k^2t}$ で減衰する．\n\n(2) $u(x,t)=\\sum_kc_k(t)e^{ikx}$，$c_k(t)=c_k(0)e^{-k^2t}$，$|c_k(0)|\\leqq C=\\max|u(\\cdot,0)|$（一様性は解の Fourier 係数の微分方程式 $c_k'=-k^2c_k$ から）．$x$ を $z=x+iy$ に置き換えた級数は $\\sum Ce^{-k^2t+|k||y|}$ で優越され，$t>0$ なら任意の有界集合上で一様収束するので整関数．\n\n(3) $v$ が存在すれば，$t=-\\delta$ から時刻 $\\delta$ 進んだ時刻0での $v(\\cdot,0)$ は (2) より実解析的．しかし $|\\sin x|$ は $x=0$ で微分可能でない．矛盾．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "Fourier級数",
+   "解析性",
+   "整関数",
+   "後退問題"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "周期境界の4階拡散方程式と線形増大強制の漸近展開",
+  "topic": "周期境界の4階拡散方程式と線形増大強制の漸近展開",
+  "statement": {
+   "tex": "$u(x,t)$ は $x$ について $2\\pi$ 周期で\n\\[u_t+u_{xxxx}-u_{xx}=t\\cos2x\\quad(t>0),\\qquad u(x,0)=h(x)\\]\nを満たすとする（$h$ は滑らかな $2\\pi$ 周期関数）．\n\\begin{enumerate}\n  \\item $\\displaystyle\\lim_{t\\to\\infty}\\frac{u(x,t)}t$ を求めよ．\n  \\item $\\displaystyle\\lim_{t\\to\\infty}\\Bigl(u(x,t)-\\frac t{20}\\cos2x\\Bigr)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\cos2x}{20}$　(2) $\\bar h-\\dfrac{\\cos2x}{400}$（$\\bar h=\\frac1{2\\pi}\\int_0^{2\\pi}h$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "フーリエ展開 $u=\\sum\\hat u_k(t)e^{ikx}$ で $\\hat u_k'+(k^4+k^2)\\hat u_k=\\hat f_k(t)$．\n$k\\ne0,\\pm2$：$\\hat u_k=\\hat h_ke^{-(k^4+k^2)t}\\to0$（一様に）．$k=0$：$\\hat u_0\\equiv\\bar h$．\n$k=\\pm2$：$\\lambda=20$，$\\hat f_{\\pm2}=t/2$．$\\hat u'+20\\hat u=t/2$ の解は $\\frac t{40}-\\frac1{800}+Ce^{-20t}$．\n合わせて $u=\\bar h+\\left(\\frac t{20}-\\frac1{400}\\right)\\cos2x+O(e^{-2t})$（$k=\\pm1$ の減衰率 $2$）．"
+   }
+  ],
+  "idea": {
+   "tex": "フーリエ展開 $u=\\sum\\hat u_k(t)e^{ikx}$ で $\\hat u_k'+(k^4+k^2)\\hat u_k=\\hat f_k(t)$．\n$k\\ne0,\\pm2$：$\\hat u_k=\\hat h_ke^{-(k^4+k^2)t}\\to0$（一様に）．$k=0$：$\\hat u_0\\equiv\\bar h$．\n$k=\\pm2$：$\\lambda=20$，$\\hat f_{\\pm2}=t/2$．$\\hat u'+20\\hat u=t/2$ の解は $\\frac t{40}-\\frac1{800}+Ce^{-20t}$．\n合わせて $u=\\bar h+\\left(\\frac t{20}-\\frac1{400}\\right)\\cos2x+O(e^{-2t})$（$k=\\pm1$ の減衰率 $2$）．"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ級数",
+   "放物型方程式",
+   "漸近挙動",
+   "周期境界"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "移流拡散方程式の混合境界でのエネルギー減衰と移流の閾値",
+  "topic": "移流拡散方程式の混合境界でのエネルギー減衰と移流の閾値",
+  "statement": {
+   "tex": "$c\\geqq0$ とし，$u(x,t)$ は\n\\[u_t=u_{xx}+cu_x\\ (0<x<1,\\ t>0),\\qquad u(0,t)=0,\\quad u_x(1,t)=0\\]\nの滑らかな解とする．$E(t)=\\frac12\\int_0^1u^2dx$．\n\\begin{enumerate}\n  \\item $E'(t)=-\\int_0^1u_x^2dx+\\dfrac c2u(1,t)^2$ を示せ．\n  \\item $0\\leqq c<2$ のとき $E(t)\\leqq E(0)e^{-\\kappa t}$ となる $\\kappa>0$ を1つ求めよ．（$u(0)=0$ のとき $\\int_0^1u^2\\leqq\\frac4{\\pi^2}\\int_0^1u_x^2$ を用いてよい．）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $\\kappa=\\left(1-\\dfrac c2\\right)\\dfrac{\\pi^2}2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E'=\\int u(u_{xx}+cu_x)=[uu_x]_0^1-\\int u_x^2+\\frac c2[u^2]_0^1=-\\int u_x^2+\\frac c2u(1)^2$．\n\n(2) $u(1)=\\int_0^1u_x$ よりシュワルツで $u(1)^2\\leqq\\int u_x^2$．よって $E'\\leqq-(1-\\frac c2)\\int u_x^2\\leqq-(1-\\frac c2)\\frac{\\pi^2}4\\int u^2=-(1-\\frac c2)\\frac{\\pi^2}2E$．グロンウォール．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $E'=\\int u(u_{xx}+cu_x)=[uu_x]_0^1-\\int u_x^2+\\frac c2[u^2]_0^1=-\\int u_x^2+\\frac c2u(1)^2$．\n\n(2) $u(1)=\\int_0^1u_x$ よりシュワルツで $u(1)^2\\leqq\\int u_x^2$．よって $E'\\leqq-(1-\\frac c2)\\int u_x^2\\leqq-(1-\\frac c2)\\frac{\\pi^2}4\\int u^2=-(1-\\frac c2)\\frac{\\pi^2}2E$．グロンウォール．"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー法",
+   "移流拡散方程式",
+   "ポアンカレ不等式",
+   "グロンウォール"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "調和振動子ポテンシャル付き熱方程式の $L^2$ 減衰の閾値",
+  "topic": "調和振動子ポテンシャル付き熱方程式の $L^2$ 減衰の閾値",
+  "statement": {
+   "tex": "$\\lambda\\in\\mathbb R$ とし，$u(x,t)$ は $u_t=u_{xx}-x^2u+\\lambda u$ の解で，各 $t$ で $u,\\ u_x,\\ xu\\in L^2(\\mathbb R)$ かつ $x\\to\\pm\\infty$ で境界項が消えるとする．\n\\begin{enumerate}\n  \\item $\\displaystyle\\int(u_x^2+x^2u^2)dx\\geqq\\int u^2dx$ を示せ（$\\int u^2=-2\\int xuu_x$ を使う）．\n  \\item $\\lambda<1$ なら $\\|u(t)\\|_2\\leqq e^{-(1-\\lambda)t}\\|u(0)\\|_2$ を示せ．\n  \\item $\\lambda=1$ で $\\|u(t)\\|_2$ が減衰しない解を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $u=e^{-x^2/2}$（定常解）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 部分積分 $\\int u^2=-\\int x(u^2)_x=-2\\int xuu_x\\leqq2\\|xu\\|\\|u_x\\|\\leqq\\|xu\\|^2+\\|u_x\\|^2$．\n(2) $\\frac12\\frac d{dt}\\|u\\|^2=\\int u(u_{xx}-x^2u+\\lambda u)=-\\int(u_x^2+x^2u^2)+\\lambda\\int u^2\\leqq-(1-\\lambda)\\|u\\|^2$．グロンウォール．\n(3) $(e^{-x^2/2})''=(x^2-1)e^{-x^2/2}$ なので $u_{xx}-x^2u+u=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 部分積分 $\\int u^2=-\\int x(u^2)_x=-2\\int xuu_x\\leqq2\\|xu\\|\\|u_x\\|\\leqq\\|xu\\|^2+\\|u_x\\|^2$．\n(2) $\\frac12\\frac d{dt}\\|u\\|^2=\\int u(u_{xx}-x^2u+\\lambda u)=-\\int(u_x^2+x^2u^2)+\\lambda\\int u^2\\leqq-(1-\\lambda)\\|u\\|^2$．グロンウォール．\n(3) $(e^{-x^2/2})''=(x^2-1)e^{-x^2/2}$ なので $u_{xx}-x^2u+u=0$．"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー法",
+   "ハイゼンベルクの不等式",
+   "調和振動子",
+   "熱方程式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-012",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "クライン–ゴルドン方程式の依存領域とエネルギー",
+  "topic": "クライン–ゴルドン方程式の依存領域とエネルギー",
+  "statement": {
+   "tex": "$u\\in C^2$ は $u_{tt}-u_{xx}+u=0$ を満たすとする．$T>0$ を固定し，$0\\leqq t\\leqq T$ に対し\n\\[E(t)=\\int_{-(T-t)}^{T-t}\\bigl(u_t^2+u_x^2+u^2\\bigr)(t,x)\\,dx\\]\nとする．\n\\begin{enumerate}\n  \\item $E'(t)\\leqq0$ を示せ．\n  \\item $u(0,x)=u_t(0,x)=0$（$|x|\\leqq T$）ならば，三角形 $\\{|x|\\leqq T-t,\\ 0\\leqq t\\leqq T\\}$ で $u\\equiv0$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e=u_t^2+u_x^2+u^2$．$E'=-e(t,T-t)-e(t,-(T-t))+\\int2(u_tu_{tt}+u_xu_{xt}+uu_t)dx$．方程式で $u_{tt}=u_{xx}-u$ を代入すると積分は $2\\int(u_tu_x)_xdx=2[u_tu_x]_{-(T-t)}^{T-t}$．\n右端：$-(u_t^2+u_x^2+u^2)+2u_tu_x=-(u_t-u_x)^2-u^2\\leqq0$．左端：$-(u_t+u_x)^2-u^2\\leqq0$．\n(2) $E(0)=0$，$E\\geqq0$，非増加なので $E\\equiv0$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $e=u_t^2+u_x^2+u^2$．$E'=-e(t,T-t)-e(t,-(T-t))+\\int2(u_tu_{tt}+u_xu_{xt}+uu_t)dx$．方程式で $u_{tt}=u_{xx}-u$ を代入すると積分は $2\\int(u_tu_x)_xdx=2[u_tu_x]_{-(T-t)}^{T-t}$．\n右端：$-(u_t^2+u_x^2+u^2)+2u_tu_x=-(u_t-u_x)^2-u^2\\leqq0$．左端：$-(u_t+u_x)^2-u^2\\leqq0$．\n(2) $E(0)=0$，$E\\geqq0$，非増加なので $E\\equiv0$．"
+  },
+  "methods": [],
+  "tags": [
+   "エネルギー法",
+   "依存領域",
+   "クライン–ゴルドン方程式",
+   "一意性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-013",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "周期移流拡散方程式 $u_t=u_{xx}+3iu_x$ の有界性条件",
+  "topic": "周期移流拡散方程式 $u_t=u_{xx}+3iu_x$ の有界性条件",
+  "statement": {
+   "tex": "$u(t,x)$ は $x$ について $2\\pi$ 周期で $u_t=u_{xx}+3iu_x$ を満たし，$t=0$ で連続とする．$\\hat u_k=\\frac1{2\\pi}\\int_{-\\pi}^\\pi u(0,x)e^{-ikx}dx$．\n\\begin{enumerate}\n  \\item $u$ が $[0,\\infty)\\times\\mathbb R$ で有界となるための $\\{\\hat u_k\\}$ に関する必要十分条件を求めよ．\n  \\item そのとき $\\displaystyle\\lim_{t\\to\\infty}\\int_{-\\pi}^\\pi|u(t,x)|^2dx$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u_{-1}=\\hat u_{-2}=0$　(2) $2\\pi(|\\hat u_0|^2+|\\hat u_{-3}|^2)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$u=\\sum\\hat u_k(t)e^{ikx}$ で $\\hat u_k'=(-k^2+3i\\cdot ik)\\hat u_k=-k(k+3)\\hat u_k$．\n$-k(k+3)>0\\iff-3<k<0$，すなわち $k=-1,-2$（増大率 $2$）．$k=0,-3$ は定数．その他は指数減衰．\n(1) 有界 $\\iff\\hat u_{-1}=\\hat u_{-2}=0$（十分性：$t\\geqq\\delta$ では $|\\hat u_k(t)|\\leqq|\\hat u_k|e^{-k(k+3)\\delta}$（$k\\ne0,-1,-2,-3$）でフーリエ級数が一様絶対収束し有界．$0\\leqq t\\leqq\\delta$ では $u$ の $[0,\\delta]\\times[-\\pi,\\pi]$ 上の連続性から有界．）．\n(2) パーセヴァル：$\\int|u|^2=2\\pi\\sum|\\hat u_k(t)|^2\\to2\\pi(|\\hat u_0|^2+|\\hat u_{-3}|^2)$．"
+   }
+  ],
+  "idea": {
+   "tex": "$u=\\sum\\hat u_k(t)e^{ikx}$ で $\\hat u_k'=(-k^2+3i\\cdot ik)\\hat u_k=-k(k+3)\\hat u_k$．\n$-k(k+3)>0\\iff-3<k<0$，すなわち $k=-1,-2$（増大率 $2$）．$k=0,-3$ は定数．その他は指数減衰．\n(1) 有界 $\\iff\\hat u_{-1}=\\hat u_{-2}=0$（十分性：$t\\geqq\\delta$ では $|\\hat u_k(t)|\\leqq|\\hat u_k|e^{-k(k+3)\\delta}$（$k\\ne0,-1,-2,-3$）でフーリエ級数が一様絶対収束し有界．$0\\leqq t\\leqq\\delta$ では $u$ の $[0,\\delta]\\times[-\\pi,\\pi]$ 上の連続性から有界．）．\n(2) パーセヴァル：$\\int|u|^2=2\\pi\\sum|\\hat u_k(t)|^2\\to2\\pi(|\\hat u_0|^2+|\\hat u_{-3}|^2)$．"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ級数",
+   "放物型方程式",
+   "モード解析",
+   "パーセヴァル"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-014",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "減衰項つきクライン–ゴルドン方程式の波動方程式への帰着",
+  "topic": "減衰項つきクライン–ゴルドン方程式の波動方程式への帰着",
+  "statement": {
+   "tex": "$u\\in C^\\infty(\\mathbb R^2)$ は $u_{tt}+2u_t=u_{xx}-u$ を満たし，$|x|>|t|+1$ で $u=0$ とする．\n\\begin{enumerate}\n  \\item $v=e^tu$ とおくと $v_{tt}=v_{xx}$ となることを示せ．\n  \\item $\\displaystyle\\int_{\\mathbb R}|u(t,x)|^2dx\\leqq C(t+1)e^{-2t}$（$t\\geqq0$）を示せ．\n  \\item 一般に $u_{tt}+2au_t=u_{xx}-u$（$0<a<1$）のとき $\\int|u|^2dx$ の減衰率を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) 証明　(3) $O(e^{-2at})$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=e^{-t}v$：$u_t=e^{-t}(v_t-v)$，$u_{tt}=e^{-t}(v_{tt}-2v_t+v)$．$u_{tt}+2u_t+u=e^{-t}v_{tt}$，$u_{xx}=e^{-t}v_{xx}$．\n(2) ダランベール：$v(t,x)=\\frac{v_0(x+t)+v_0(x-t)}2+\\frac12\\int_{x-t}^{x+t}v_1$，$v_0,v_1$ は $[-1,1]$ に台をもち，$|v|\\leqq\\|v_0\\|_\\infty+\\frac12\\|v_1\\|_1=:M$．台は $|x|\\leqq t+1$．$\\int|v|^2\\leqq2(t+1)M^2$，$\\int|u|^2=e^{-2t}\\int|v|^2$．\n(3) $v=e^{at}u$ で $v_{tt}=v_{xx}-(1-a^2)v$（クライン–ゴルドン），エネルギー保存より $\\int|v|^2$ 有界，$\\int|u|^2=O(e^{-2at})$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $u=e^{-t}v$：$u_t=e^{-t}(v_t-v)$，$u_{tt}=e^{-t}(v_{tt}-2v_t+v)$．$u_{tt}+2u_t+u=e^{-t}v_{tt}$，$u_{xx}=e^{-t}v_{xx}$．\n(2) ダランベール：$v(t,x)=\\frac{v_0(x+t)+v_0(x-t)}2+\\frac12\\int_{x-t}^{x+t}v_1$，$v_0,v_1$ は $[-1,1]$ に台をもち，$|v|\\leqq\\|v_0\\|_\\infty+\\frac12\\|v_1\\|_1=:M$．台は $|x|\\leqq t+1$．$\\int|v|^2\\leqq2(t+1)M^2$，$\\int|u|^2=e^{-2t}\\int|v|^2$．\n(3) $v=e^{at}u$ で $v_{tt}=v_{xx}-(1-a^2)v$（クライン–ゴルドン），エネルギー保存より $\\int|v|^2$ 有界，$\\int|u|^2=O(e^{-2at})$．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "ダランベールの公式",
+   "減衰",
+   "エネルギー法"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-015",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "平面のラプラシアンの基本解 $\\frac1{2\\pi}\\log|x|$",
+  "topic": "平面のラプラシアンの基本解 $\\frac1{2\\pi}\\log|x|$",
+  "statement": {
+   "tex": "$\\mathbb R^2$ で $K(x)=\\dfrac1{2\\pi}\\log|x|$ とする．超関数の意味で $\\Delta K=\\delta_0$ を示せ．"
+  },
+  "answer": {
+   "tex": "証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\varphi\\in C_c^\\infty$ に対し $\\langle\\Delta K,\\varphi\\rangle=\\int K\\Delta\\varphi=\\lim_{\\varepsilon\\to0}\\int_{|x|>\\varepsilon}K\\Delta\\varphi$．$|x|>\\varepsilon$ で $\\Delta K=0$．グリーンの公式で\n$\\int_{|x|>\\varepsilon}K\\Delta\\varphi=\\int_{|x|=\\varepsilon}\\left(K\\partial_\\nu\\varphi-\\varphi\\partial_\\nu K\\right)ds$（$\\nu$ は原点向き）．\n第1項：$|K|=\\frac{|\\log\\varepsilon|}{2\\pi}$，周長 $2\\pi\\varepsilon$ で $O(\\varepsilon|\\log\\varepsilon|)\\to0$．第2項：$\\partial_\\nu K=-\\frac1{2\\pi\\varepsilon}$，$-\\int\\varphi\\cdot(-\\frac1{2\\pi\\varepsilon})ds\\to\\varphi(0)$．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\varphi\\in C_c^\\infty$ に対し $\\langle\\Delta K,\\varphi\\rangle=\\int K\\Delta\\varphi=\\lim_{\\varepsilon\\to0}\\int_{|x|>\\varepsilon}K\\Delta\\varphi$．$|x|>\\varepsilon$ で $\\Delta K=0$．グリーンの公式で\n$\\int_{|x|>\\varepsilon}K\\Delta\\varphi=\\int_{|x|=\\varepsilon}\\left(K\\partial_\\nu\\varphi-\\varphi\\partial_\\nu K\\right)ds$（$\\nu$ は原点向き）．\n第1項：$|K|=\\frac{|\\log\\varepsilon|}{2\\pi}$，周長 $2\\pi\\varepsilon$ で $O(\\varepsilon|\\log\\varepsilon|)\\to0$．第2項：$\\partial_\\nu K=-\\frac1{2\\pi\\varepsilon}$，$-\\int\\varphi\\cdot(-\\frac1{2\\pi\\varepsilon})ds\\to\\varphi(0)$．"
+  },
+  "methods": [],
+  "tags": [
+   "基本解",
+   "超関数",
+   "グリーンの公式",
+   "ラプラシアン"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "$-\\Delta u-\\nabla(\\nabla\\cdot u)+u=f$ のフーリエ解法",
+  "topic": "$-\\Delta u-\\nabla(\\nabla\\cdot u)+u=f$ のフーリエ解法",
+  "statement": {
+   "tex": "$f:\\mathbb R^3\\to\\mathbb R^3$ の各成分がシュワルツ関数のとき，$-\\Delta u-\\nabla(\\nabla\\cdot u)+u=f$ を解け．\n\\begin{enumerate}\n  \\item フーリエ変換で $\\hat u(\\xi)=A(\\xi)^{-1}\\hat f(\\xi)$ となる $3\\times3$ 行列 $A(\\xi)$ を求めよ．\n  \\item 射影 $P_\\xi=\\frac{\\xi\\xi^T}{|\\xi|^2}$ を用いて $A(\\xi)^{-1}$ を表せ．\n  \\item $u$ の各成分がシュワルツ関数であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A=(|\\xi|^2+1)E+\\xi\\xi^T$　(2) $A^{-1}=\\dfrac{E-P_\\xi}{|\\xi|^2+1}+\\dfrac{P_\\xi}{2|\\xi|^2+1}$　(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\widehat{-\\Delta u}=|\\xi|^2\\hat u$，$\\widehat{\\nabla(\\nabla\\cdot u)}=-\\xi(\\xi\\cdot\\hat u)$（フーリエ変換の規約 $\\partial\\to i\\xi$）．\n(2) $A=(|\\xi|^2+1)(E-P_\\xi)+(2|\\xi|^2+1)P_\\xi$ で，$E-P_\\xi,P_\\xi$ は直交する射影．\n(3) $A^{-1}$ の各成分は $\\xi$ の滑らかな関数（$P_\\xi$ の原点での不連続は $\\frac{1}{|\\xi|^2+1}-\\frac1{2|\\xi|^2+1}=\\frac{|\\xi|^2}{(|\\xi|^2+1)(2|\\xi|^2+1)}$ と組み合わさって $\\frac{\\xi\\xi^T}{(|\\xi|^2+1)(2|\\xi|^2+1)}$ となり滑らか）で，全ての導関数が多項式で抑えられる．よって $\\hat u\\in\\mathcal S$，$u\\in\\mathcal S$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\widehat{-\\Delta u}=|\\xi|^2\\hat u$，$\\widehat{\\nabla(\\nabla\\cdot u)}=-\\xi(\\xi\\cdot\\hat u)$（フーリエ変換の規約 $\\partial\\to i\\xi$）．\n(2) $A=(|\\xi|^2+1)(E-P_\\xi)+(2|\\xi|^2+1)P_\\xi$ で，$E-P_\\xi,P_\\xi$ は直交する射影．\n(3) $A^{-1}$ の各成分は $\\xi$ の滑らかな関数（$P_\\xi$ の原点での不連続は $\\frac{1}{|\\xi|^2+1}-\\frac1{2|\\xi|^2+1}=\\frac{|\\xi|^2}{(|\\xi|^2+1)(2|\\xi|^2+1)}$ と組み合わさって $\\frac{\\xi\\xi^T}{(|\\xi|^2+1)(2|\\xi|^2+1)}$ となり滑らか）で，全ての導関数が多項式で抑えられる．よって $\\hat u\\in\\mathcal S$，$u\\in\\mathcal S$．"
+  },
+  "methods": [],
+  "tags": [
+   "フーリエ変換",
+   "楕円型方程式系",
+   "シュワルツ空間",
+   "ヘルムホルツ分解"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "スケーリング列の超関数極限：$\\delta'$ を得る",
+  "topic": "スケーリング列の超関数極限：$\\delta'$ を得る",
+  "statement": {
+   "tex": "$\\psi\\in C_c^\\infty(\\mathbb R)$ が $\\int\\psi=0$，$\\int x\\psi(x)dx=-1$ を満たすとし，$\\psi_\\varepsilon(x)=\\varepsilon^{-2}\\psi(x/\\varepsilon)$ とする．\n\\begin{enumerate}\n  \\item 超関数の意味で $\\psi_\\varepsilon\\to\\delta'$ を示せ（$\\langle\\delta',\\phi\\rangle=-\\phi'(0)$）．\n  \\item $\\int\\psi=1$ のとき $\\varepsilon^{-1}\\psi(x/\\varepsilon)\\to\\delta$ を示し，$\\int\\psi=0$ の条件が (1) で必要な理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle\\psi_\\varepsilon,\\phi\\rangle=\\int\\varepsilon^{-1}\\psi(y)\\phi(\\varepsilon y)dy$．$\\phi(\\varepsilon y)=\\phi(0)+\\varepsilon y\\phi'(0)+O(\\varepsilon^2y^2)$．$\\int\\psi=0$ で第1項が消え，第2項は $\\phi'(0)\\int y\\psi=-\\phi'(0)$．剰余は $O(\\varepsilon)$（$\\psi$ は台が有界）．\n(2) 同様に $\\int\\psi(y)\\phi(\\varepsilon y)dy\\to\\phi(0)$．(1) で $\\int\\psi\\ne0$ なら第1項が $\\varepsilon^{-1}\\phi(0)\\int\\psi$ で発散．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\langle\\psi_\\varepsilon,\\phi\\rangle=\\int\\varepsilon^{-1}\\psi(y)\\phi(\\varepsilon y)dy$．$\\phi(\\varepsilon y)=\\phi(0)+\\varepsilon y\\phi'(0)+O(\\varepsilon^2y^2)$．$\\int\\psi=0$ で第1項が消え，第2項は $\\phi'(0)\\int y\\psi=-\\phi'(0)$．剰余は $O(\\varepsilon)$（$\\psi$ は台が有界）．\n(2) 同様に $\\int\\psi(y)\\phi(\\varepsilon y)dy\\to\\phi(0)$．(1) で $\\int\\psi\\ne0$ なら第1項が $\\varepsilon^{-1}\\phi(0)\\int\\psi$ で発散．"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "デルタ関数",
+   "スケーリング",
+   "モーメント"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "$\\mathbb R^3$ での $\\Delta|x|$ と $\\Delta(1/|x|)$ の超関数計算",
+  "topic": "$\\mathbb R^3$ での $\\Delta|x|$ と $\\Delta(1/|x|)$ の超関数計算",
+  "statement": {
+   "tex": "$\\mathbb R^3$ で超関数の意味の計算をせよ．\n\\begin{enumerate}\n  \\item $\\Delta\\frac1{|x|}=-4\\pi\\delta$．\n  \\item $\\Delta|x|=\\frac2{|x|}$（右辺は局所可積分関数で，$\\delta$ の項は現れない）．\n  \\item 有界領域 $\\Omega$（境界滑らか）について $\\nabla\\mathbf 1_\\Omega=-\\nu\\,dS_{\\partial\\Omega}$（$\\nu$ は外向き単位法線）を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|x|>\\varepsilon$ で $\\Delta\\frac1{|x|}=0$．グリーンの公式で境界項 $\\int_{|x|=\\varepsilon}\\left(\\frac1r\\partial_\\nu\\phi-\\phi\\,\\partial_\\nu\\frac1r\\right)$（$\\nu$ は原点向き，$\\partial_\\nu\\frac1r=\\frac1{r^2}$）．第1項 $O(\\varepsilon)$，第2項 $-\\frac1{\\varepsilon^2}\\cdot4\\pi\\varepsilon^2\\phi(0)\\to-4\\pi\\phi(0)$．\n(2) $|x|>0$ で $\\Delta r=\\frac2r$．同様の境界項：$\\int_{r=\\varepsilon}(r\\partial_\\nu\\phi-\\phi\\partial_\\nu r)=O(\\varepsilon^2)$ で消える．\n(3) $\\langle\\nabla\\mathbf 1_\\Omega,\\Phi\\rangle=-\\int_\\Omega\\nabla\\cdot\\Phi=-\\int_{\\partial\\Omega}\\Phi\\cdot\\nu\\,dS$（発散定理）．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $|x|>\\varepsilon$ で $\\Delta\\frac1{|x|}=0$．グリーンの公式で境界項 $\\int_{|x|=\\varepsilon}\\left(\\frac1r\\partial_\\nu\\phi-\\phi\\,\\partial_\\nu\\frac1r\\right)$（$\\nu$ は原点向き，$\\partial_\\nu\\frac1r=\\frac1{r^2}$）．第1項 $O(\\varepsilon)$，第2項 $-\\frac1{\\varepsilon^2}\\cdot4\\pi\\varepsilon^2\\phi(0)\\to-4\\pi\\phi(0)$．\n(2) $|x|>0$ で $\\Delta r=\\frac2r$．同様の境界項：$\\int_{r=\\varepsilon}(r\\partial_\\nu\\phi-\\phi\\partial_\\nu r)=O(\\varepsilon^2)$ で消える．\n(3) $\\langle\\nabla\\mathbf 1_\\Omega,\\Phi\\rangle=-\\int_\\Omega\\nabla\\cdot\\Phi=-\\int_{\\partial\\Omega}\\Phi\\cdot\\nu\\,dS$（発散定理）．"
+  },
+  "methods": [],
+  "tags": [
+   "超関数",
+   "基本解",
+   "グリーンの公式",
+   "発散定理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "$r^{-a}\\in W^{1,p}$ の条件と $p=n$ での $L^\\infty$ 埋め込みの破綻",
+  "topic": "$r^{-a}\\in W^{1,p}$ の条件と $p=n$ での $L^\\infty$ 埋め込みの破綻",
+  "statement": {
+   "tex": "$B_1\\subset\\mathbb R^n$ を単位球，$r=|x|$ とする．\n\\begin{enumerate}\n  \\item $a>0$ について $r^{-a}\\in W^{1,p}(B_1)$ となる条件を求めよ（弱微分が古典的微分に一致することも確かめよ）．\n  \\item $n=2$ で $u=\\log\\log\\frac er$ は $W^{1,2}(B_1)$ に属するが有界でないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(a+1)p<n$　(2) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\nabla r^{-a}|=ar^{-a-1}$，$\\int_0^1r^{-(a+1)p}r^{n-1}dr<\\infty\\iff(a+1)p<n$．このとき $r^{-a}\\in L^p$ も成り立つ．弱微分：$B_\\varepsilon$ を除いて部分積分し境界項 $\\varepsilon^{-a}\\cdot\\varepsilon^{n-1}\\to0$（$a<n-1$ が必要だが $(a+1)p<n$，$p\\geqq1$ から従う）．\n(2) $|\\nabla u|=\\frac1{r\\log(e/r)}$，$\\int_0^1\\frac{r\\,dr}{r^2\\log^2(e/r)}=\\int\\frac{dr}{r\\log^2(e/r)}<\\infty$．$u\\in L^2$ も明らか．$r\\to0$ で $u\\to\\infty$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $|\\nabla r^{-a}|=ar^{-a-1}$，$\\int_0^1r^{-(a+1)p}r^{n-1}dr<\\infty\\iff(a+1)p<n$．このとき $r^{-a}\\in L^p$ も成り立つ．弱微分：$B_\\varepsilon$ を除いて部分積分し境界項 $\\varepsilon^{-a}\\cdot\\varepsilon^{n-1}\\to0$（$a<n-1$ が必要だが $(a+1)p<n$，$p\\geqq1$ から従う）．\n(2) $|\\nabla u|=\\frac1{r\\log(e/r)}$，$\\int_0^1\\frac{r\\,dr}{r^2\\log^2(e/r)}=\\int\\frac{dr}{r\\log^2(e/r)}<\\infty$．$u\\in L^2$ も明らか．$r\\to0$ で $u\\to\\infty$．"
+  },
+  "methods": [],
+  "tags": [
+   "ソボレフ空間",
+   "弱微分",
+   "ソボレフ埋め込み",
+   "臨界指数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "多項式増大度の調和関数は多項式（リウヴィル型定理）",
+  "topic": "多項式増大度の調和関数は多項式（リウヴィル型定理）",
+  "statement": {
+   "tex": "$u$ を $\\mathbb R^n$ 上の調和関数とし，$|u(x)|\\leqq C(1+|x|)^{3/2}$ とする．\n\\begin{enumerate}\n  \\item 内部評価 $|\\nabla^ku(x_0)|\\leqq\\frac{C_k}{R^k}\\sup_{B_R(x_0)}|u|$ を用いて，$u$ の2階導関数がすべて $0$ であることを示せ．\n  \\item $u$ は1次以下の多項式（$u=a\\cdot x+b$）であることを結論せよ．\n  \\item 増大度 $(1+|x|)^{3/2}$ を $(1+|x|)^2$ に替えると何が言えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) 2次以下の調和多項式"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|\\nabla^2u(x_0)|\\leqq\\frac{C_2}{R^2}C(1+|x_0|+R)^{3/2}\\to0$（$R\\to\\infty$）．\n(2) 2階導関数が恒等的に $0$ なので1次式．\n(3) 同様に3階導関数が $0$ で2次以下の多項式，かつ調和（$\\Delta u=0$ なので2次部分は跡零の2次形式）．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $|\\nabla^2u(x_0)|\\leqq\\frac{C_2}{R^2}C(1+|x_0|+R)^{3/2}\\to0$（$R\\to\\infty$）．\n(2) 2階導関数が恒等的に $0$ なので1次式．\n(3) 同様に3階導関数が $0$ で2次以下の多項式，かつ調和（$\\Delta u=0$ なので2次部分は跡零の2次形式）．"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "リウヴィルの定理",
+   "内部評価",
+   "調和多項式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "ロビン境界条件の弱解：係数の符号と一意性",
+  "topic": "ロビン境界条件の弱解：係数の符号と一意性",
+  "statement": {
+   "tex": "$\\Omega\\subset\\mathbb R^n$ を有界滑らかな領域，$\\alpha\\in L^\\infty(\\partial\\Omega)$ とし，$-\\Delta u=f$ in $\\Omega$，$\\partial_\\nu u+\\alpha u=g$ on $\\partial\\Omega$ の弱解を考える．\n\\begin{enumerate}\n  \\item 弱形式を書け．\n  \\item $\\alpha\\geqq0$ かつ $\\alpha\\not\\equiv0$（正の測度の集合で $\\alpha>0$）ならば，任意の $f\\in L^2(\\Omega)$，$g\\in L^2(\\partial\\Omega)$ に対し弱解が一意に存在することを示せ（$\\|u\\|_{L^2}^2\\leqq C(\\|\\nabla u\\|^2+\\int_{\\partial\\Omega}\\alpha u^2)$ を用いてよい）．\n  \\item $\\alpha\\equiv0$（ノイマン条件）のとき，可解条件と解の非一意性を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int\\nabla u\\cdot\\nabla v+\\int_{\\partial\\Omega}\\alpha uv=\\int fv+\\int_{\\partial\\Omega}gv$（全 $v\\in H^1$）　(2) 証明　(3) $\\int_\\Omega f+\\int_{\\partial\\Omega}g=0$ が必要十分，解は定数差を除いて一意"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 双線形形式 $a(u,v)$ は $H^1$ 上連続（トレース定理）で，与えられた不等式から強圧的：$a(u,u)\\geqq c\\|u\\|_{H^1}^2$．右辺はトレース定理で $H^1$ 上の有界線形汎関数．ラックス–ミルグラム．\n(3) $v=1$ で $0=\\int f+\\int g$．$a(u,u)=\\|\\nabla u\\|^2$ は定数で消える．フレドホルムの択一（あるいは平均零部分空間でラックス–ミルグラム）．"
+   }
+  ],
+  "idea": {
+   "tex": "(2) 双線形形式 $a(u,v)$ は $H^1$ 上連続（トレース定理）で，与えられた不等式から強圧的：$a(u,u)\\geqq c\\|u\\|_{H^1}^2$．右辺はトレース定理で $H^1$ 上の有界線形汎関数．ラックス–ミルグラム．\n(3) $v=1$ で $0=\\int f+\\int g$．$a(u,u)=\\|\\nabla u\\|^2$ は定数で消える．フレドホルムの択一（あるいは平均零部分空間でラックス–ミルグラム）．"
+  },
+  "methods": [],
+  "tags": [
+   "弱解",
+   "ラックス–ミルグラム",
+   "ロビン境界条件",
+   "トレース定理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "熱核 $t^{-1/2}e^{-x^2/t}$ の $x$ 微分の $L^1$ ノルムと時間微分への帰着",
+  "topic": "熱核 $t^{-1/2}e^{-x^2/t}$ の $x$ 微分の $L^1$ ノルムと時間微分への帰着",
+  "statement": {
+   "tex": "$u(x,t)=t^{-1/2}e^{-x^2/t}$（$t>0$）とする．\n\\begin{enumerate}\n  \\item $u_t=cu_{xx}$ となる定数 $c$ を求めよ．\n  \\item $\\partial_x^ku=t^{-k/2}q_k\\!\\left(\\frac x{\\sqrt t}\\right)u$（$q_k$ は $k$ 次多項式）を示し，$q_{k+1}$ を $q_k$ で表せ．\n  \\item $\\int_{\\mathbb R}|\\partial_xu|dx=2t^{-1/2}$ を示し，一般に $\\int|\\partial_x^ku|dx=C_kt^{-k/2}$ となることを示せ．\n  \\item (1)(3) を用いて $\\int|\\partial_t^ku|dx\\leqq Ct^{-k}$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c=\\frac14$　(2) $q_{k+1}(s)=q_k'(s)-2sq_k(s)$　(3)(4) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u_t=\\left(-\\frac1{2t}+\\frac{x^2}{t^2}\\right)u$，$u_{xx}=\\left(-\\frac2t+\\frac{4x^2}{t^2}\\right)u$．\n(2) $s=x/\\sqrt t$ とすると $u=t^{-1/2}e^{-s^2}$，$\\partial_x=t^{-1/2}\\partial_s$．\n(3) $u_x$ は奇関数で $x>0$ で負：$\\int|u_x|=2(u(0,t)-u(\\infty,t))=2t^{-1/2}$．一般には $s$ に置換して $C_k=\\int|q_k(s)|e^{-s^2}ds$．\n(4) $\\partial_t^ku=4^{-k}\\partial_x^{2k}u$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $u_t=\\left(-\\frac1{2t}+\\frac{x^2}{t^2}\\right)u$，$u_{xx}=\\left(-\\frac2t+\\frac{4x^2}{t^2}\\right)u$．\n(2) $s=x/\\sqrt t$ とすると $u=t^{-1/2}e^{-s^2}$，$\\partial_x=t^{-1/2}\\partial_s$．\n(3) $u_x$ は奇関数で $x>0$ で負：$\\int|u_x|=2(u(0,t)-u(\\infty,t))=2t^{-1/2}$．一般には $s$ に置換して $C_k=\\int|q_k(s)|e^{-s^2}ds$．\n(4) $\\partial_t^ku=4^{-k}\\partial_x^{2k}u$．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "熱核",
+   "スケーリング",
+   "エルミート多項式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "正弦級数による熱方程式の解：$t\\to\\infty$ の漸近とギブス現象",
+  "topic": "正弦級数による熱方程式の解：$t\\to\\infty$ の漸近とギブス現象",
+  "statement": {
+   "tex": "実数列 $\\{a_k\\}$ が有界であるとし，$u(x,t)=\\displaystyle\\sum_{k\\geqq1}a_k\\sin kx\\,e^{-k^2t}$（$t>0$）とする．\n\\begin{enumerate}\n  \\item $u$ は $\\mathbb R\\times(0,\\infty)$ 上 $C^\\infty$ 級で $u_t=u_{xx}$ を満たすことを示せ．\n  \\item $e^tu(x,t)\\to a_1\\sin x$（$t\\to\\infty$）が $x$ について一様であることを示せ．\n  \\item $a_k=\\frac{2(-1)^{k+1}}k$ のとき，$t\\to+0$ で $u(x,t)\\to x$（$|x|<\\pi$）が成り立つが，$(-\\pi,\\pi)$ 上一様ではないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2)(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $t\\geqq t_0>0$ で項別微分した級数は $\\sum|a_k|k^me^{-k^2t_0}<\\infty$ で優級数をもつ．\n(2) $|e^tu-a_1\\sin x|\\leqq\\sum_{k\\geqq2}|a_k|e^{-(k^2-1)t}\\leqq M\\sum_{k\\geqq2}e^{-(k^2-1)t}\\to0$．\n(3) $x=\\sum\\frac{2(-1)^{k+1}}k\\sin kx$（$|x|<\\pi$ のフーリエ級数）とアーベル型の総和法．一様収束なら極限は $[-\\pi,\\pi]$ で連続に延び，$x=\\pm\\pi$ では $u=0$ なので $\\lim_{x\\to\\pi}x=0$ となり矛盾．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $t\\geqq t_0>0$ で項別微分した級数は $\\sum|a_k|k^me^{-k^2t_0}<\\infty$ で優級数をもつ．\n(2) $|e^tu-a_1\\sin x|\\leqq\\sum_{k\\geqq2}|a_k|e^{-(k^2-1)t}\\leqq M\\sum_{k\\geqq2}e^{-(k^2-1)t}\\to0$．\n(3) $x=\\sum\\frac{2(-1)^{k+1}}k\\sin kx$（$|x|<\\pi$ のフーリエ級数）とアーベル型の総和法．一様収束なら極限は $[-\\pi,\\pi]$ で連続に延び，$x=\\pm\\pi$ では $u=0$ なので $\\lim_{x\\to\\pi}x=0$ となり矛盾．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "フーリエ級数",
+   "一様収束",
+   "ギブス現象"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "極座標の波動型方程式 $f_{rr}=c^2f_{\\theta\\theta}$ のエネルギー保存",
+  "topic": "極座標の波動型方程式 $f_{rr}=c^2f_{\\theta\\theta}$ のエネルギー保存",
+  "statement": {
+   "tex": "$c>0$ とし，$f(r,\\theta)$ は $r>0$ で $C^2$，$\\theta$ について周期 $2\\pi$ で $f_{rr}=c^2f_{\\theta\\theta}$ を満たすとする．\n\\begin{enumerate}\n  \\item $E(r)=\\int_0^{2\\pi}\\left(f_r^2+c^2f_\\theta^2\\right)d\\theta$ が $r$ によらないことを示せ．\n  \\item $f=\\cos(\\theta-cr)$ が方程式を満たすことを確かめ，$E$ の値を求めよ．\n  \\item $\\int_0^{2\\pi}f_rf_\\theta\\,d\\theta$ も保存されることを示せ（運動量）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $E=2\\pi c^2$　(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E'=\\int2f_rf_{rr}+2c^2f_\\theta f_{\\theta r}=\\int2c^2(f_rf_{\\theta\\theta}+f_\\theta f_{r\\theta})d\\theta=2c^2\\int\\partial_\\theta(f_rf_\\theta)d\\theta=0$．\n(2) $f_r=c\\sin(\\theta-cr)$，$f_\\theta=-\\sin(\\theta-cr)$．\n(3) $\\frac{d}{dr}\\int f_rf_\\theta=\\int f_{rr}f_\\theta+f_rf_{r\\theta}=\\int c^2f_{\\theta\\theta}f_\\theta+\\frac12\\partial_\\theta(f_r^2)=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $E'=\\int2f_rf_{rr}+2c^2f_\\theta f_{\\theta r}=\\int2c^2(f_rf_{\\theta\\theta}+f_\\theta f_{r\\theta})d\\theta=2c^2\\int\\partial_\\theta(f_rf_\\theta)d\\theta=0$．\n(2) $f_r=c\\sin(\\theta-cr)$，$f_\\theta=-\\sin(\\theta-cr)$．\n(3) $\\frac{d}{dr}\\int f_rf_\\theta=\\int f_{rr}f_\\theta+f_rf_{r\\theta}=\\int c^2f_{\\theta\\theta}f_\\theta+\\frac12\\partial_\\theta(f_r^2)=0$．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "エネルギー保存",
+   "周期境界条件",
+   "保存量"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "輸送方程式 $f_t+xf_x=0$ の解 $\\varphi(xe^{-t})$ と広義一様収束",
+  "topic": "輸送方程式 $f_t+xf_x=0$ の解 $\\varphi(xe^{-t})$ と広義一様収束",
+  "statement": {
+   "tex": "$\\varphi$ を $\\mathbb R$ 上の $C^1$ 級関数で，$\\varphi(0)>0$，$|x|>1$ で $\\varphi(x)=0$ とする．\n\\begin{enumerate}\n  \\item $f(x,t)=\\varphi(xe^{-t})$ が $f_t+xf_x=0$，$f(x,0)=\\varphi(x)$ を満たすことを示せ．特性曲線を求めよ．\n  \\item $t\\to\\infty$ のとき $f(\\cdot,t)$ の各点極限を求め，それが $\\mathbb R$ 上一様収束でないこと，有界閉区間上では一様収束することを示せ．\n  \\item $g_n(x)=\\varphi(x-n)$ と $h_n(x)=\\varphi(x-\\frac1n)$ の $\\mathbb R$ 上での収束を調べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 特性曲線 $x=x_0e^t$　(2) 各点極限 $\\varphi(0)$（定数）；$x=e^t$ で $f=\\varphi(1)=0$　(3) $g_n\\to0$ 各点だが一様でない；$h_n\\to\\varphi$ 一様"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $f_t=-xe^{-t}\\varphi'$，$f_x=e^{-t}\\varphi'$．特性曲線 $\\dot x=x$ に沿って $f$ は一定．\n(2) $xe^{-t}\\to0$．$\\sup_x|f-\\varphi(0)|\\geqq|\\varphi(1)-\\varphi(0)|=\\varphi(0)$．$|x|\\leqq R$ では平均値の定理で $|f-\\varphi(0)|\\leqq Re^{-t}\\max|\\varphi'|$．\n(3) $\\sup|g_n|=\\max|\\varphi|$．$h_n$ は $\\varphi$ の一様連続性（または $|\\varphi'|$ の有界性）．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $f_t=-xe^{-t}\\varphi'$，$f_x=e^{-t}\\varphi'$．特性曲線 $\\dot x=x$ に沿って $f$ は一定．\n(2) $xe^{-t}\\to0$．$\\sup_x|f-\\varphi(0)|\\geqq|\\varphi(1)-\\varphi(0)|=\\varphi(0)$．$|x|\\leqq R$ では平均値の定理で $|f-\\varphi(0)|\\leqq Re^{-t}\\max|\\varphi'|$．\n(3) $\\sup|g_n|=\\max|\\varphi|$．$h_n$ は $\\varphi$ の一様連続性（または $|\\varphi'|$ の有界性）．"
+  },
+  "methods": [],
+  "tags": [
+   "輸送方程式",
+   "特性曲線",
+   "一様収束",
+   "広義一様収束"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-026",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "$n$ 次元の熱核 $t^{-n/2}e^{-|x|^2/t}$：指数と係数の決定，質量保存と2次モーメント",
+  "topic": "$n$ 次元の熱核 $t^{-n/2}e^{-|x|^2/t}$：指数と係数の決定，質量保存と2次モーメント",
+  "statement": {
+   "tex": "$x\\in\\mathbb R^n$，$t>0$ に対し $u(t,x)=t^{-\\gamma}\\exp\\left(-\\dfrac{|x|^2}t\\right)$ とする．\n\\begin{enumerate}\n  \\item $k\\,u_t=\\Delta u$ がすべての $t,x$ で成り立つような $\\gamma,k$ を求めよ．\n  \\item そのとき $\\int_{\\mathbb R^n}u\\,dx$ が $t$ によらないことを示し，値を求めよ．\n  \\item $\\int_{\\mathbb R^n}|x|^2u\\,dx$ を求めよ．\n  \\item $\\lim_{t\\to+0}u(t,x)$ を $x$ ごとに求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\gamma=\\frac n2$，$k=4$　(2) $\\pi^{n/2}$　(3) $\\frac n2\\pi^{n/2}t$　(4) $x\\ne0$ で $0$，$x=0$ で $+\\infty$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u_t=\\left(-\\frac\\gamma t+\\frac{|x|^2}{t^2}\\right)u$，$\\Delta u=\\left(-\\frac{2n}t+\\frac{4|x|^2}{t^2}\\right)u$．\n(2) ガウス積分 $\\int e^{-|x|^2/t}dx=(\\pi t)^{n/2}$．\n(3) 各座標の分散が $\\frac t2$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $u_t=\\left(-\\frac\\gamma t+\\frac{|x|^2}{t^2}\\right)u$，$\\Delta u=\\left(-\\frac{2n}t+\\frac{4|x|^2}{t^2}\\right)u$．\n(2) ガウス積分 $\\int e^{-|x|^2/t}dx=(\\pi t)^{n/2}$．\n(3) 各座標の分散が $\\frac t2$．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "熱核",
+   "ガウス積分",
+   "拡散"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-027",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "$x$ 方向に周期的で $|y|$ の1次以下で増大する調和関数は $a+by$",
+  "topic": "$x$ 方向に周期的で $|y|$ の1次以下で増大する調和関数は $a+by$",
+  "statement": {
+   "tex": "$u$ を $\\mathbb R^2$ 上の調和関数（$C^2$ 級，$\\Delta u=0$）とする．\n\\begin{enumerate}\n  \\item $u$ が上に有界なら定数であることを，$u$ の調和共役 $v$ と $e^{u+iv}$ を用いて示せ．\n  \\item $u(x+1,y)=u(x,y)$ を満たす定数でない調和関数の例を挙げよ．\n  \\item $u(x+1,y)=u(x,y)$ かつ $|u(x,y)|\\leqq C(1+|y|)$ なら $u=a+by$ であることを，$x$ についてのフーリエ係数 $c_k(y)=\\int_0^1u(x,y)e^{-2\\pi ikx}dx$ を用いて示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $e^{2\\pi y}\\cos2\\pi x$　(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathbb R^2$ は単連結なので $f=u+iv$ は整関数，$|e^f|=e^u\\leqq e^M$ でリウヴィル．\n(3) $c_k''(y)=4\\pi^2k^2c_k(y)$（$u_{xx}$ を部分積分）．$c_k=Ae^{2\\pi|k|y}+Be^{-2\\pi|k|y}$，$|c_k|\\leqq C(1+|y|)$ から $k\\ne0$ で $c_k=0$．$c_0''=0$ で $c_0=a+by$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\mathbb R^2$ は単連結なので $f=u+iv$ は整関数，$|e^f|=e^u\\leqq e^M$ でリウヴィル．\n(3) $c_k''(y)=4\\pi^2k^2c_k(y)$（$u_{xx}$ を部分積分）．$c_k=Ae^{2\\pi|k|y}+Be^{-2\\pi|k|y}$，$|c_k|\\leqq C(1+|y|)$ から $k\\ne0$ で $c_k=0$．$c_0''=0$ で $c_0=a+by$．"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "リウヴィルの定理",
+   "フーリエ係数",
+   "周期関数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-028",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "変数分離 $R(r)\\cos n\\theta$ による円環のディリクレ問題",
+  "topic": "変数分離 $R(r)\\cos n\\theta$ による円環のディリクレ問題",
+  "statement": {
+   "tex": "極座標で $\\Delta h=h_{rr}+\\frac1rh_r+\\frac1{r^2}h_{\\theta\\theta}$ である．\n\\begin{enumerate}\n  \\item $h=R(r)\\cos n\\theta$（$n\\geqq1$）が $\\mathbb R^2\\setminus\\{0\\}$ で調和 $\\iff R=ar^n+br^{-n}$ を示せ．$n=0$ の場合も述べよ．\n  \\item 円環 $1<r<2$ で調和，$r=1$ で $h=0$，$r=2$ で $h=\\cos\\theta$ となる $h$ を求めよ．\n  \\item (2) の $h$ について $\\int_0^{2\\pi}h_r(r,\\theta)r\\,d\\theta$ が $r$ によらないことを確かめ，その値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n=0$ では $R=a+b\\log r$　(2) $h=\\dfrac23\\left(r-\\dfrac1r\\right)\\cos\\theta$　(3) $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $R''+\\frac1rR'-\\frac{n^2}{r^2}R=0$ はオイラー型で $r^{\\pm n}$．\n(2) $R=ar+\\frac br$，$R(1)=0$，$R(2)=1$ から $a=\\frac23$，$b=-\\frac23$．\n(3) $\\cos\\theta$ の積分が $0$．一般に調和関数の流束 $\\int h_r r\\,d\\theta$ は一定（発散定理）．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $R''+\\frac1rR'-\\frac{n^2}{r^2}R=0$ はオイラー型で $r^{\\pm n}$．\n(2) $R=ar+\\frac br$，$R(1)=0$，$R(2)=1$ から $a=\\frac23$，$b=-\\frac23$．\n(3) $\\cos\\theta$ の積分が $0$．一般に調和関数の流束 $\\int h_r r\\,d\\theta$ は一定（発散定理）．"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "変数分離",
+   "ディリクレ問題",
+   "極座標"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-029",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "上半平面のポアソン積分：$f=\\cos x$ で $e^{-t}\\cos x$，$f=\\frac1{1+x^2}$ で $\\frac{1+t}{(1+t)^2+x^2}$，有界性なしの非一意性",
+  "topic": "上半平面のポアソン積分：$f=\\cos x$ で $e^{-t}\\cos x$，$f=\\frac1{1+x^2}$ で $\\frac{1+t}{(1+t)^2+x^2}$，有界性なしの非一意性",
+  "statement": {
+   "tex": "有界連続関数 $f$ に対し $u(t,x)=\\dfrac1\\pi\\displaystyle\\int_{\\mathbb R}\\frac{t}{t^2+(x-y)^2}f(y)dy$（$t>0$）とする．\n\\begin{enumerate}\n  \\item $u$ が調和で $\\sup|u|\\le\\sup|f|$ を満たし，$t\\to+0$ で $f$ に広義一様収束することを示せ．\n  \\item $f(x)=\\cos x$，$f(x)=\\frac1{1+x^2}$ のとき $u$ を求めよ．\n  \\item 境界値 $0$ をもつ調和関数で $u\\equiv0$ 以外のものの例を挙げ，(1) の一意性に有界性が必要であることを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $e^{-t}\\cos x$；$\\frac{1+t}{(1+t)^2+x^2}$　(3) $u(t,x)=t$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ポアソン核 $P_t(x)=\\frac t{\\pi(t^2+x^2)}=\\frac1\\pi\\mathrm{Im}\\frac{-1}{x+it}$ は調和，正で積分 $1$，$t\\to0$ で近似単位元．\n(2) $\\cos x$ の場合は $\\widehat{P_t}(\\xi)=e^{-t|\\xi|}$．$\\frac1{1+x^2}=\\pi P_1$ で $P_t*P_1=P_{t+1}$（半群性）．\n(3) $u(t,x)=t$ は調和で境界値 $0$．有界な調和関数ならリウヴィル型の議論で一意．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) ポアソン核 $P_t(x)=\\frac t{\\pi(t^2+x^2)}=\\frac1\\pi\\mathrm{Im}\\frac{-1}{x+it}$ は調和，正で積分 $1$，$t\\to0$ で近似単位元．\n(2) $\\cos x$ の場合は $\\widehat{P_t}(\\xi)=e^{-t|\\xi|}$．$\\frac1{1+x^2}=\\pi P_1$ で $P_t*P_1=P_{t+1}$（半群性）．\n(3) $u(t,x)=t$ は調和で境界値 $0$．有界な調和関数ならリウヴィル型の議論で一意．"
+  },
+  "methods": [],
+  "tags": [
+   "ポアソン積分",
+   "調和関数",
+   "半群性",
+   "一意性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-030",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "周期熱方程式 $u_t-u_{xx}=f$ で $f$ の平均 $c\\ne0$：$u-ct$ が定常解に収束，$f=1+\\cos x$ の陽解",
+  "topic": "周期熱方程式 $u_t-u_{xx}=f$ で $f$ の平均 $c\\ne0$：$u-ct$ が定常解に収束，$f=1+\\cos x$ の陽解",
+  "statement": {
+   "tex": "$f$ を $2\\pi$ 周期の連続関数，$c=\\frac1{2\\pi}\\int_{-\\pi}^\\pi f$ とし，$2\\pi$ 周期の $u$ が $u_t-u_{xx}=f$，$u(x,0)=u_0(x)$ を満たすとする．\n\\begin{enumerate}\n  \\item フーリエ係数 $\\hat u_k(t)$ の満たす方程式を解け．\n  \\item $u(x,t)-ct$ が $t\\to\\infty$ で $x$ について一様に収束することを示し，極限を $f$ と $u_0$ のフーリエ係数で表せ．\n  \\item $f=1+\\cos x$，$u_0=0$ のとき $u$ を具体的に求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u_k(t)=\\hat u_k(0)e^{-k^2t}+\\frac{\\hat f_k}{k^2}(1-e^{-k^2t})$（$k\\neq0$），$\\hat u_0(t)=\\hat u_0(0)+ct$　(2) 極限 $\\hat u_0(0)+\\sum_{k\\neq0}\\frac{\\hat f_k}{k^2}e^{ikx}$　(3) $u=t+(1-e^{-t})\\cos x$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\hat u_k'+k^2\\hat u_k=\\hat f_k$．\n(2) $\\sum_{k\\neq0}|\\hat u_k(0)|e^{-k^2t}\\to0$（$t\\ge1$ で一様），$\\sum\\frac{|\\hat f_k|}{k^2}e^{-k^2t}\\to0$，$\\sum\\frac{|\\hat f_k|}{k^2}<\\infty$．\n(3) $\\hat f_0=1$，$\\hat f_{\\pm1}=\\frac12$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\hat u_k'+k^2\\hat u_k=\\hat f_k$．\n(2) $\\sum_{k\\neq0}|\\hat u_k(0)|e^{-k^2t}\\to0$（$t\\ge1$ で一様），$\\sum\\frac{|\\hat f_k|}{k^2}e^{-k^2t}\\to0$，$\\sum\\frac{|\\hat f_k|}{k^2}<\\infty$．\n(3) $\\hat f_0=1$，$\\hat f_{\\pm1}=\\frac12$．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "フーリエ級数",
+   "漸近挙動",
+   "周期境界条件"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-031",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "円周平均の展開 $\\frac1{2\\pi R}\\int_{\\partial B_R}u-u(x)=\\frac{R^2}4\\Delta u(x)+o(R^2)$ と平均値性からの調和性，$u(0)=\\bar u_R-\\frac1{2\\pi}\\int\\log\\frac R{|y|}\\Delta u$",
+  "topic": "円周平均の展開 $\\frac1{2\\pi R}\\int_{\\partial B_R}u-u(x)=\\frac{R^2}4\\Delta u(x)+o(R^2)$ と平均値性からの調和性，$u(0)=\\bar u_R-\\frac1{2\\pi}\\int\\log\\frac R{|y|}\\Delta u$",
+  "statement": {
+   "tex": "$u\\in C^2(\\mathbb R^2)$ とする．\n\\begin{enumerate}\n  \\item $M(R)=\\frac1{2\\pi R}\\int_{|y-x|=R}u\\,d\\sigma$ について $M'(R)=\\frac1{2\\pi R}\\int_{B_R(x)}\\Delta u\\,dy$ を示せ．\n  \\item $M(R)-u(x)=\\frac{R^2}4\\Delta u(x)+o(R^2)$ を示し，すべての $x,R$ で $M(R)=u(x)$ ならば $\\Delta u=0$ を導け．\n  \\item $u(0)=M(R)-\\frac1{2\\pi}\\int_{B_R(0)}\\log\\frac R{|y|}\\Delta u(y)dy$ を示せ．\n  \\item $u=y_1^2$ と $u=|y|^2$ で (2)(3) を確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2)(3) 証明　(4) $u=y_1^2$：$M(R)-u(0)=\\frac{R^2}2=\\frac{R^2}4\\cdot2$；$u=|y|^2$：$R^2-\\frac1{2\\pi}\\cdot4\\cdot2\\pi\\cdot\\frac{R^2}4=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M(R)=\\frac1{2\\pi}\\int_0^{2\\pi}u(x+R\\omega)d\\theta$ を微分し発散定理．\n(2) $M'(R)=\\frac R2\\Delta u(x)+o(R)$ を積分．\n(3) (1) を $0$ から $R$ まで積分しフビニ：$\\int_0^R\\frac1{2\\pi r}\\int_{B_r}\\Delta u\\,dr=\\frac1{2\\pi}\\int_{B_R}\\Delta u(y)\\log\\frac R{|y|}dy$．\n(4) $\\int_0^Rr\\log\\frac Rr\\,dr=\\frac{R^2}4$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $M(R)=\\frac1{2\\pi}\\int_0^{2\\pi}u(x+R\\omega)d\\theta$ を微分し発散定理．\n(2) $M'(R)=\\frac R2\\Delta u(x)+o(R)$ を積分．\n(3) (1) を $0$ から $R$ まで積分しフビニ：$\\int_0^R\\frac1{2\\pi r}\\int_{B_r}\\Delta u\\,dr=\\frac1{2\\pi}\\int_{B_R}\\Delta u(y)\\log\\frac R{|y|}dy$．\n(4) $\\int_0^Rr\\log\\frac Rr\\,dr=\\frac{R^2}4$．"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "平均値の性質",
+   "グリーンの表示",
+   "ラプラシアン"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-032",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "湯川ポテンシャル $G_k=\\frac{e^{-k|x|}}{4\\pi|x|}$：$(-\\Delta+k^2)G=0$（$x\\neq0$），$\\int G=\\frac1{k^2}$，流束 $-1$，球の指示関数での $u(0)$",
+  "topic": "湯川ポテンシャル $G_k=\\frac{e^{-k|x|}}{4\\pi|x|}$：$(-\\Delta+k^2)G=0$（$x\\neq0$），$\\int G=\\frac1{k^2}$，流束 $-1$，球の指示関数での $u(0)$",
+  "statement": {
+   "tex": "$k>0$，$G(x)=\\frac{e^{-k|x|}}{4\\pi|x|}$（$x\\in\\mathbb R^3\\setminus0$），$u=G*f$ とする．\n\\begin{enumerate}\n  \\item $r=|x|$ について $\\Delta G=G''+\\frac2rG'$ を用い，$x\\neq0$ で $(-\\Delta+k^2)G=0$ を示せ．\n  \\item $\\lim_{\\varepsilon\\to0}\\int_{|x|=\\varepsilon}\\frac{\\partial G}{\\partial n}d\\sigma=-1$（$n$ は外向き）を示せ．\n  \\item $\\int_{\\mathbb R^3}G=\\frac1{k^2}$ を示し，$f\\equiv1$ のとき $u\\equiv\\frac1{k^2}$ が $(-\\Delta+k^2)u=1$ をみたすことを確かめよ．\n  \\item $f=\\mathbf 1_{\\{|y|<R\\}}$ のとき $u(0)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) 確認　(4) $u(0)=\\frac1{k^2}\\left(1-(1+kR)e^{-kR}\\right)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $rG=\\frac{e^{-kr}}{4\\pi}$ で $\\Delta G=\\frac1r(rG)''=k^2G$．\n(2) $\\partial_rG=-\\frac{e^{-kr}}{4\\pi}(\\frac1{r^2}+\\frac kr)$，球面積 $4\\pi\\varepsilon^2$．\n(3) $\\int_0^\\infty\\frac{e^{-kr}}{4\\pi r}4\\pi r^2dr=\\frac1{k^2}$．\n(4) $\\int_0^Rre^{-kr}dr=\\frac{1-(1+kR)e^{-kR}}{k^2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $rG=\\frac{e^{-kr}}{4\\pi}$ で $\\Delta G=\\frac1r(rG)''=k^2G$．\n(2) $\\partial_rG=-\\frac{e^{-kr}}{4\\pi}(\\frac1{r^2}+\\frac kr)$，球面積 $4\\pi\\varepsilon^2$．\n(3) $\\int_0^\\infty\\frac{e^{-kr}}{4\\pi r}4\\pi r^2dr=\\frac1{k^2}$．\n(4) $\\int_0^Rre^{-kr}dr=\\frac{1-(1+kR)e^{-kR}}{k^2}$．"
+  },
+  "methods": [],
+  "tags": [
+   "基本解",
+   "湯川ポテンシャル",
+   "ヘルムホルツ型方程式",
+   "流束"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-033",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "円環 $1<r<2$ のディリクレ問題：変数分離解 $1,\\log r,r^{\\pm n}\\cos n\\theta$，$u|_{r=1}=1+\\cos\\theta$，$u|_{r=2}=0$ の解 $1-\\frac{\\log r}{\\log2}+(\\frac4{3r}-\\frac r3)\\cos\\theta$",
+  "topic": "円環 $1<r<2$ のディリクレ問題：変数分離解 $1,\\log r,r^{\\pm n}\\cos n\\theta$，$u|_{r=1}=1+\\cos\\theta$，$u|_{r=2}=0$ の解 $1-\\frac{\\log r}{\\log2}+(\\frac4{3r}-\\frac r3)\\cos\\theta$",
+  "statement": {
+   "tex": "円環 $\\Omega=\\{1<r<2\\}$ で $\\Delta u=0$ を考える．\n\\begin{enumerate}\n  \\item 変数分離解 $R(r)\\Theta(\\theta)$（$\\Theta$ は周期 $2\\pi$）をすべて求めよ．\n  \\item $u|_{r=1}=1+\\cos\\theta$，$u|_{r=2}=0$ をみたす解を求めよ．\n  \\item (2) の解について，円 $r=\\sqrt2$ 上の平均値を求めよ．\n  \\item 一般の境界値 $f,g$ に対して円周平均 $m(r)$ が $a+b\\log r$ の形になることを (1) から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1,\\ \\log r,\\ r^{\\pm n}\\cos n\\theta,\\ r^{\\pm n}\\sin n\\theta$（$n\\ge1$）　(2) $u=1-\\frac{\\log r}{\\log2}+\\left(\\frac4{3r}-\\frac r3\\right)\\cos\\theta$　(3) $\\frac12$　(4) 定数項成分のみが平均に寄与"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $r^2R''+rR'-n^2R=0$．$n=0$ で $1,\\log r$．\n(2) 定数成分 $A+B\\log r$ で $A=1$，$A+B\\log2=0$．$\\cos\\theta$ 成分 $ar+\\frac br$ で $a+b=1$，$2a+\\frac b2=0$ より $a=-\\frac13,b=\\frac43$．\n(3) $1-\\frac{\\log\\sqrt2}{\\log2}$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $r^2R''+rR'-n^2R=0$．$n=0$ で $1,\\log r$．\n(2) 定数成分 $A+B\\log r$ で $A=1$，$A+B\\log2=0$．$\\cos\\theta$ 成分 $ar+\\frac br$ で $a+b=1$，$2a+\\frac b2=0$ より $a=-\\frac13,b=\\frac43$．\n(3) $1-\\frac{\\log\\sqrt2}{\\log2}$．"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラス方程式",
+   "変数分離",
+   "円環",
+   "ディリクレ問題"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-034",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "熱方程式のデュアメル原理：熱核で $\\cos x\\mapsto e^{-\\tau}\\cos x$，$\\varphi=\\cos x\\cdot\\mathbf 1_{s\\ge0}$ の解 $u=(1-e^{-t})\\cos x$，$\\varepsilon$ 切断が必要な理由",
+  "topic": "熱方程式のデュアメル原理：熱核で $\\cos x\\mapsto e^{-\\tau}\\cos x$，$\\varphi=\\cos x\\cdot\\mathbf 1_{s\\ge0}$ の解 $u=(1-e^{-t})\\cos x$，$\\varepsilon$ 切断が必要な理由",
+  "statement": {
+   "tex": "$G(x,\\tau)=\\frac1{2\\sqrt{\\pi\\tau}}e^{-x^2/4\\tau}$（$\\tau>0$）とする．\n\\begin{enumerate}\n  \\item $G_\\tau=G_{xx}$，$\\int_{\\mathbb R}G\\,dx=1$ を示せ．\n  \\item $\\int_{\\mathbb R}G(x-y,\\tau)\\cos y\\,dy=e^{-\\tau}\\cos x$ を示せ．\n  \\item $\\varphi(y,s)=\\cos y\\cdot\\mathbf 1_{\\{s\\ge0\\}}$ に対し $u(x,t)=\\int_{-\\infty}^t\\int G(x-y,t-s)\\varphi(y,s)dyds$ を計算し，$t>0$ で $u_t-u_{xx}=\\cos x$ を確かめよ．\n  \\item $\\int_{\\mathbb R}|G_{xx}(x,\\tau)|dx$ が $\\tau^{-1}$ の定数倍であることを示し，$u_{xx}$ を積分記号下で直接計算すると $s\\to t$ で発散しうる理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $u=(1-e^{-t})\\cos x$（$t\\ge0$）　(4) スケーリング $G(x,\\tau)=\\tau^{-1/2}G(x/\\sqrt\\tau,1)$ より $\\int|G_{xx}|=c\\tau^{-1}$，$\\int_0\\frac{d\\tau}\\tau=\\infty$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) フーリエ変換 $\\hat G(\\xi,\\tau)=e^{-\\tau\\xi^2}$，$\\xi=\\pm1$．\n(3) $u=\\cos x\\int_0^te^{-(t-s)}ds$．$u_t=e^{-t}\\cos x$，$u_{xx}=-(1-e^{-t})\\cos x$．"
+   }
+  ],
+  "idea": {
+   "tex": "(2) フーリエ変換 $\\hat G(\\xi,\\tau)=e^{-\\tau\\xi^2}$，$\\xi=\\pm1$．\n(3) $u=\\cos x\\int_0^te^{-(t-s)}ds$．$u_t=e^{-t}\\cos x$，$u_{xx}=-(1-e^{-t})\\cos x$．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "熱核",
+   "デュアメルの原理",
+   "フーリエ変換"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-035",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "台の小さい関数の $L^2$ 評価：1 次元で $\\mathrm{supp}\\,u\\subset$ 長さ $\\ell$ の区間なら $\\|u\\|_2\\le\\frac{\\ell^2}{\\pi^2}\\|u''\\|_2$（最良），$d$ 次元への一般化の方針",
+  "topic": "台の小さい関数の $L^2$ 評価：1 次元で $\\mathrm{supp}\\,u\\subset$ 長さ $\\ell$ の区間なら $\\|u\\|_2\\le\\frac{\\ell^2}{\\pi^2}\\|u''\\|_2$（最良），$d$ 次元への一般化の方針",
+  "statement": {
+   "tex": "\\begin{enumerate}\n  \\item $u\\in C^2$，$\\mathrm{supp}\\,u\\subset[0,\\ell]$ のとき $\\|u\\|_2\\le\\frac{\\ell^2}{\\pi^2}\\|u''\\|_2$ を，$[0,\\ell]$ のディリクレ固有関数展開 $\\sin\\frac{k\\pi x}\\ell$ で示せ．\n  \\item 定数 $\\frac{\\ell^2}{\\pi^2}$ が最良であることを示せ（台の条件を緩めた近似で）．\n  \\item $u_n''=f_n$，$\\|f_n\\|_2\\le M$，$\\mathrm{supp}\\,u_n$ が長さ $\\ell_n\\to0$ の区間に含まれれば $\\|u_n\\|_2\\to0$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $\\sin\\frac{\\pi x}\\ell$ を滑らかに切り落とした列　(3) $\\|u_n\\|\\le\\frac{\\ell_n^2}{\\pi^2}M\\to0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $u=\\sum b_k\\sin\\frac{k\\pi x}\\ell$，$u''=-\\sum(\\frac{k\\pi}\\ell)^2b_k\\sin$．$u(0)=u(\\ell)=0$．\n(2) $\\sin\\frac{\\pi x}\\ell$ は固有値 $\\frac{\\pi^2}{\\ell^2}$ の固有関数．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $u=\\sum b_k\\sin\\frac{k\\pi x}\\ell$，$u''=-\\sum(\\frac{k\\pi}\\ell)^2b_k\\sin$．$u(0)=u(\\ell)=0$．\n(2) $\\sin\\frac{\\pi x}\\ell$ は固有値 $\\frac{\\pi^2}{\\ell^2}$ の固有関数．"
+  },
+  "methods": [],
+  "tags": [
+   "ポアンカレ不等式",
+   "ディリクレ固有値",
+   "台",
+   "L2評価"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-036",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 45,
+  "theme": "反応拡散方程式 $u_t=u_{xx}+Ru-u^3$（$(0,L)$，ディリクレ）：$R<(\\frac\\pi L)^2$ で $\\|u\\|_2$ は指数減衰，リャプノフ汎関数 $E(u)=\\int\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4$",
+  "topic": "反応拡散方程式 $u_t=u_{xx}+Ru-u^3$（$(0,L)$，ディリクレ）：$R<(\\frac\\pi L)^2$ で $\\|u\\|_2$ は指数減衰，リャプノフ汎関数 $E(u)=\\int\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4$",
+  "statement": {
+   "tex": "$u_t=u_{xx}+Ru-u^3$（$0<x<L$），$u(t,0)=u(t,L)=0$ の滑らかな解を考える．\n\\begin{enumerate}\n  \\item $\\frac d{dt}\\frac12\\|u\\|_2^2\\le(R-\\frac{\\pi^2}{L^2})\\|u\\|_2^2$ を示し，$R<\\frac{\\pi^2}{L^2}$ なら $\\|u(t)\\|_2\\le e^{-(\\pi^2/L^2-R)t}\\|u(0)\\|_2$ を示せ．\n  \\item $E(u)=\\int_0^L\\left(\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4\\right)dx$ について $\\frac d{dt}E=-\\int u_t^2$ を示せ．\n  \\item $R>\\frac{\\pi^2}{L^2}$ のとき，$u=\\varepsilon\\sin\\frac{\\pi x}L$（$\\varepsilon$ 小）で $E<0=E(0)$ となることを示し，$0$ に収束しない解があることを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $E(\\varepsilon\\phi)=\\frac{\\varepsilon^2}2(\\frac{\\pi^2}{L^2}-R)\\|\\phi\\|^2+O(\\varepsilon^4)<0$；$E$ は減少するので $0$ に近づけない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int u\\,u_{xx}=-\\int u_x^2\\le-\\frac{\\pi^2}{L^2}\\int u^2$（ポアンカレ），$-\\int u^4\\le0$．\n(2) $\\int u_xu_{xt}=-\\int u_{xx}u_t$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\int u\\,u_{xx}=-\\int u_x^2\\le-\\frac{\\pi^2}{L^2}\\int u^2$（ポアンカレ），$-\\int u^4\\le0$．\n(2) $\\int u_xu_{xt}=-\\int u_{xx}u_t$．"
+  },
+  "methods": [],
+  "tags": [
+   "反応拡散方程式",
+   "エネルギー法",
+   "ポアンカレ不等式",
+   "リャプノフ汎関数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-037",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 45,
+  "theme": "弦の熱平衡（エネルギー等分配）：$\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$（ブラウン橋），中点で $\\frac{kTl}{4\\tau}$，$x=\\frac l4$ で $\\frac{3kTl}{16\\tau}$",
+  "topic": "弦の熱平衡（エネルギー等分配）：$\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$（ブラウン橋），中点で $\\frac{kTl}{4\\tau}$，$x=\\frac l4$ で $\\frac{3kTl}{16\\tau}$",
+  "statement": {
+   "tex": "長さ $l$，張力 $\\tau$ の弦 $y_{tt}=\\frac\\tau\\mu y_{xx}$（両端固定）が温度 $T$ で熱平衡にある．\n\\begin{enumerate}\n  \\item $y=\\sum a_m(t)\\sin\\frac{m\\pi x}l$ と展開し，第 $m$ モードの位置エネルギーが $\\frac{\\tau m^2\\pi^2}{4l}a_m^2$ であることを示せ．\n  \\item 等分配則 $\\langle\\text{位置エネルギー}\\rangle=\\frac{kT}2$ から $\\langle a_m^2\\rangle=\\frac{2kTl}{\\tau m^2\\pi^2}$ を導け．\n  \\item $\\sum_{m\\ge1}\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\theta(\\pi-\\theta)}2$（$0\\le\\theta\\le\\pi$）を用いて $\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$ を示せ．\n  \\item $x=\\frac l2,\\frac l4$ での値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2)(3) 証明　(4) $\\frac{kTl}{4\\tau}$，$\\frac{3kTl}{16\\tau}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac\\tau2\\int y_x^2=\\frac\\tau2(\\frac{m\\pi}l)^2a_m^2\\frac l2$．\n(3) モード間の相関なし．$\\sum\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\pi^2}{12}-\\frac12\\sum\\frac{\\cos2m\\theta}{m^2}$ とフーリエ級数 $\\sum\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $\\frac\\tau2\\int y_x^2=\\frac\\tau2(\\frac{m\\pi}l)^2a_m^2\\frac l2$．\n(3) モード間の相関なし．$\\sum\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\pi^2}{12}-\\frac12\\sum\\frac{\\cos2m\\theta}{m^2}$ とフーリエ級数 $\\sum\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "エネルギー等分配",
+   "フーリエ級数",
+   "ブラウン橋"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-038",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 40,
+  "theme": "周期外力の熱方程式 $u_t=u_{xx}+\\sin t\\sin\\pi x$：周期解 $u=\\frac{\\pi^2\\sin t-\\cos t}{\\pi^4+1}\\sin\\pi x$，時間 $2\\pi$ 写像の縮小率 $e^{-2\\pi^3}$",
+  "topic": "周期外力の熱方程式 $u_t=u_{xx}+\\sin t\\sin\\pi x$：周期解 $u=\\frac{\\pi^2\\sin t-\\cos t}{\\pi^4+1}\\sin\\pi x$，時間 $2\\pi$ 写像の縮小率 $e^{-2\\pi^3}$",
+  "statement": {
+   "tex": "$u_t=u_{xx}+\\sin t\\sin\\pi x$（$0<x<1$），$u(t,0)=u(t,1)=0$ を考える．\n\\begin{enumerate}\n  \\item $E(t)=\\|u\\|^2$ について $\\frac{dE}{dt}\\le-2\\pi^2E+2\\|f\\|\\sqrt E$ を示せ．\n  \\item 時間 $2\\pi$ 写像 $T$ が $\\|T\\phi-T\\psi\\|\\le e^{-2\\pi\\cdot\\pi^2}\\|\\phi-\\psi\\|$ をみたすことを示せ．\n  \\item $u=A(t)\\sin\\pi x$ とおき，周期解 $A=\\frac{\\pi^2\\sin t-\\cos t}{\\pi^4+1}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ポアンカレ不等式　(2) 差は外力なしの熱方程式で $\\|w(t)\\|\\le e^{-\\pi^2t}\\|w(0)\\|$　(3) $A'+\\pi^2A=\\sin t$ の周期解"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $A=\\alpha\\sin t+\\beta\\cos t$ を代入し係数比較：$\\pi^2\\alpha-\\beta=1$，$\\alpha+\\pi^2\\beta=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "(3) $A=\\alpha\\sin t+\\beta\\cos t$ を代入し係数比較：$\\pi^2\\alpha-\\beta=1$，$\\alpha+\\pi^2\\beta=0$．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "周期解",
+   "縮小写像",
+   "エネルギー法"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "熱方程式の基本解と L^1 から L^2・L^∞ への最適減衰定数",
+  "topic": "熱方程式の基本解と L^1 から L^2・L^∞ への最適減衰定数",
+  "statement": {
+   "tex": "$u_t=u_{xx}$，$u(0,x)=f(x)$（$f\\in L^1(\\mathbb R)$）の解を考える．\n\\begin{enumerate}\n  \\item Fourier 変換を用いて $u(t,x)=\\int K_t(x-y)f(y)\\,dy$，$K_t(x)=\\dfrac{1}{\\sqrt{4\\pi t}}e^{-x^2/(4t)}$ を導け．\n  \\item $\\|u(t)\\|_{L^2}\\leqq C_2t^{-1/4}\\|f\\|_{L^1}$，$\\|u(t)\\|_{L^\\infty}\\leqq C_\\infty t^{-1/2}\\|f\\|_{L^1}$ を示し，Young の不等式から得られる定数 $C_2,C_\\infty$ を求めよ．\n  \\item (2) の定数が最良であることを，$f$ を $0$ に集中する近似単位元に取って示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u(t,\\xi)=e^{-t\\xi^2}\\hat f(\\xi)$ の逆変換　(2) $C_2=\\|K_1\\|_{L^2}=(8\\pi)^{-1/4}$（$\\|K_t\\|_2^2=\\frac{1}{\\sqrt{8\\pi t}}$），$C_\\infty=\\|K_1\\|_\\infty=(4\\pi)^{-1/2}$　(3) $f_\\varepsilon\\geqq0$，$\\|f_\\varepsilon\\|_1=1$，$f_\\varepsilon\\to\\delta$ なら $u\\to K_t$ となり等号に近づく"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\|K*f\\|_p\\leqq\\|K\\|_p\\|f\\|_1$．$\\|K_t\\|_2^2=\\int\\frac{e^{-x^2/(2t)}}{4\\pi t}dx=\\frac{\\sqrt{2\\pi t}}{4\\pi t}$．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\|K*f\\|_p\\leqq\\|K\\|_p\\|f\\|_1$．$\\|K_t\\|_2^2=\\int\\frac{e^{-x^2/(2t)}}{4\\pi t}dx=\\frac{\\sqrt{2\\pi t}}{4\\pi t}$．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "熱核",
+   "Youngの不等式",
+   "減衰評価"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1240",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ラプラシアンの直交不変性と，Δu=1 の回転対称解の全体，原点で滑らかに延びる解の決定",
+  "topic": "ラプラシアンの直交不変性と，Δu=1 の回転対称解の全体，原点で滑らかに延びる解の決定",
+  "statement": {
+   "tex": "$n\\ge3$ とし，$\\mathbb{R}^n$ 上のラプラシアン $\\Delta$ を考える．\n\\begin{enumerate}\n\\item 直交行列 $Q$ に対し $\\Delta(u\\circ Q)=(\\Delta u)\\circ Q$ を示せ．また $\\mathbb{R}^2$ 上の作用素 $L=\\partial_1^2+2\\partial_2^2$ はある回転で不変でないことを具体的に示せ．\n\\item $\\mathbb{R}^n\\setminus\\{0\\}$ 上で $\\Delta u=1$ を満たす回転対称な $u=u(r)$ をすべて求めよ．\n\\item そのうち $\\mathbb{R}^n$ 全体に $C^2$ 級に延びるものを決定せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 連鎖律で $\\Delta(u\\circ Q)=\\operatorname{tr}(Q^T(\\nabla^2u)Q)=\\operatorname{tr}(\\nabla^2u)$．$L$ に $90^\\circ$ 回転を施すと $2\\partial_1^2+\\partial_2^2$ となり，$u=x_1^2$ で値が $2$ と $4$ に分かれる．　(2) $u''+\\frac{n-1}{r}u'=1$ より $u=\\dfrac{r^2}{2n}+A+Br^{2-n}$．　(3) $B=0$ のときに限り，$u=\\dfrac{|x|^2}{2n}+A$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転対称なら $\\Delta u=r^{1-n}(r^{n-1}u')'$ で，1 階線形方程式に帰着する．"
+   }
+  ],
+  "idea": {
+   "tex": "回転対称なら $\\Delta u=r^{1-n}(r^{n-1}u')'$ で，1 階線形方程式に帰着する．"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラス方程式",
+   "回転対称",
+   "直交変換",
+   "基本解"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1241",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "R^3 の湯川型作用素 Δ-m^2 の基本解 -e^{-mr}/(4πr) を検証し，その全積分を求める",
+  "topic": "R^3 の湯川型作用素 Δ-m^2 の基本解 -e^{-mr}/(4πr) を検証し，その全積分を求める",
+  "statement": {
+   "tex": "$m>0$ とし，$\\mathbb{R}^3$ 上の作用素 $\\Delta-m^2$ を考える．\n\\begin{enumerate}\n\\item $r=|x|$ のみの関数で $(\\Delta-m^2)E=0$（$x\\neq0$）を満たし，$r\\to\\infty$ で減衰するものを求めよ．\n\\item 定数を選び $E=-\\dfrac{e^{-mr}}{4\\pi r}$ が超関数の意味で $(\\Delta-m^2)E=\\delta$ を満たすことを，Green の公式で示せ．\n\\item $\\int_{\\mathbb{R}^3}E\\,dx$ を求め，Fourier 変換による値と一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(rE)''=m^2(rE)$ より $E=c\\,e^{-mr}/r$．　(2) $\\varepsilon$ 球を除いて Green の公式を使うと，$\\int E(\\Delta-m^2)\\phi=\\lim\\oint_{|x|=\\varepsilon}(E\\partial_n\\phi-\\phi\\partial_nE)\\,dS=\\phi(0)$．　(3) $-\\int_0^\\infty re^{-mr}dr=-\\dfrac{1}{m^2}$．$\\hat E(\\xi)=-\\frac{1}{|\\xi|^2+m^2}$ で $\\hat E(0)=-\\frac{1}{m^2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "回転対称なら $rE$ が 1 次元の方程式を満たす．原点近傍の挙動は $-1/(4\\pi r)$ と同じ．"
+   }
+  ],
+  "idea": {
+   "tex": "回転対称なら $rE$ が 1 次元の方程式を満たす．原点近傍の挙動は $-1/(4\\pi r)$ と同じ．"
+  },
+  "methods": [],
+  "tags": [
+   "基本解",
+   "湯川ポテンシャル",
+   "Greenの公式",
+   "超関数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1242",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "u_x+3u_y=u^3 を特性曲線で解き，初期値 1/(1+x^2) での爆発時刻を求める",
+  "topic": "u_x+3u_y=u^3 を特性曲線で解き，初期値 1/(1+x^2) での爆発時刻を求める",
+  "statement": {
+   "tex": "$h$ を $\\mathbb{R}$ 上の $C^\\infty$ 関数とし，$u_x+3u_y=u^3$，$u(x,0)=h(x)$ を考える．\n\\begin{enumerate}\n\\item 特性曲線法で解 $u$ を $h$ で表せ．\n\\item 解が定義される $y>0$ 側の領域を記述せよ．\n\\item $h(x)=\\dfrac{1}{1+x^2}$ のとき，解が $y>0$ 方向で最初に爆発する $y$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 特性曲線 $x=x_0+t,\\ y=3t$ 上で $\\frac{du}{dt}=u^3$ より $u^{-2}=h^{-2}-2t$．$u(x,y)=\\dfrac{h(x-y/3)}{\\sqrt{1-\\frac23y\\,h(x-y/3)^2}}$．　(2) $\\frac23y\\,h(x-y/3)^2<1$ を満たす領域．　(3) $y=\\frac{3}{2h^2}$ が最小になるのは $h$ 最大の $x_0=0$ で $y=\\frac32$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "特性曲線に沿った常微分方程式 $u'=u^3$ を解く．"
+   }
+  ],
+  "idea": {
+   "tex": "特性曲線に沿った常微分方程式 $u'=u^3$ を解く．"
+  },
+  "methods": [],
+  "tags": [
+   "特性曲線法",
+   "非線形1階PDE",
+   "爆発",
+   "初期値問題"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1243",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "下に有界な調和関数の Liouville 型定理を R^n で示し，劣調和関数では崩れることを見る",
+  "topic": "下に有界な調和関数の Liouville 型定理を R^n で示し，劣調和関数では崩れることを見る",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\mathbb{R}^n$ 上の調和関数 $f$ が下に有界なら定数であることを Harnack の不等式で示せ．\n\\item $\\mathbb{R}^2$ 上の調和関数 $f$ が全射でなければ定数であることを (1) から導け．\n\\item $\\mathbb{R}^2$ 上の劣調和関数で全射でなく定数でもないものを挙げ，(2) が劣調和関数では成り立たないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f-\\inf f\\ge0$ に Harnack を半径 $R\\to\\infty$ で適用すると $\\sup_{B_r}\\le C\\inf_{B_r}$ が $\\to$ 一定となり，$f-\\inf f$ は定数．　(2) $\\mathbb{R}^2$ は連結なので像は区間．全射でなければ上か下に有界で (1) を $\\pm f$ に適用．　(3) $f=x^2+y^2$ は $\\Delta f=4\\ge0$ で像は $[0,\\infty)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Harnack の不等式で振動を抑える．"
+   }
+  ],
+  "idea": {
+   "tex": "Harnack の不等式で振動を抑える．"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "Liouvilleの定理",
+   "Harnackの不等式",
+   "劣調和関数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1280",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "逆向き熱方程式の不適切性の定量化と解の存在条件",
+  "topic": "逆向き熱方程式の不適切性の定量化と解の存在条件",
+  "statement": {
+   "tex": "区間 $(0,\\pi)$ 上で $u_t=-u_{xx}$，$u(t,0)=u(t,\\pi)=0$，$u(0,x)=f(x)$ を考える．\n\\begin{enumerate}\n\\item $f(x)=\\varepsilon\\sin(nx)$ に対する解を求めよ．\n\\item $\\varepsilon=10^{-3}$ のとき，$\\sup_x|u(\\tfrac12,x)|\\ge10^6$ となる最小の $n$ を求めよ．\n\\item $f=\\sum_k b_k\\sin(kx)\\in L^2$ に対し，$[0,T]$ 上で $L^2$ 値の解が存在するための $b_k$ の条件を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=\\varepsilon e^{n^2t}\\sin(nx)$．　(2) $e^{n^2/2}\\ge10^9$，すなわち $n^2\\ge18\\ln10\\approx41.4$ より $n=7$．　(3) $\\sum_k b_k^2e^{2k^2T}<\\infty$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "変数分離でモード $k$ が $e^{k^2t}$ 倍される．"
+   }
+  ],
+  "idea": {
+   "tex": "変数分離でモード $k$ が $e^{k^2t}$ 倍される．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "逆向き",
+   "不適切問題",
+   "フーリエ級数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1281",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "下からの劣線形評価をもつ調和関数のリウヴィル型定理",
+  "topic": "下からの劣線形評価をもつ調和関数のリウヴィル型定理",
+  "statement": {
+   "tex": "$u$ を $\\mathbb{R}^n$ 上の調和関数とし，ある $A>0$，$0\\le\\alpha<1$ で $u(x)\\ge -A(1+|x|)^\\alpha$ が成り立つとする．\n\\begin{enumerate}\n\\item 非負調和関数 $v$ に対する球 $B_R(0)$ 上のハルナック不等式 $\\frac{R^{n-2}(R-|x|)}{(R+|x|)^{n-1}}v(0)\\le v(x)\\le\\frac{R^{n-2}(R+|x|)}{(R-|x|)^{n-1}}v(0)$ を $v=u+A(1+R)^\\alpha$ に適用せよ．\n\\item $R\\to\\infty$ として $u$ が定数であることを示せ．\n\\item $\\alpha=1$ では結論が成り立たない例を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B_R$ 上 $v\\ge0$，$v(0)=u(0)+A(1+R)^\\alpha$．　(2) $x$ を固定すると両側の係数は $1+O(|x|/R)$ なので $|v(x)-v(0)|\\le C|x|R^{-1}\\,(|u(0)|+A(1+R)^\\alpha)\\to0$．よって $u(x)=u(0)$．　(3) $u(x)=x_1$ は $u\\ge-|x|$ を満たすが定数でない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "下からの評価で非負化してハルナックを使い，誤差が $R^{\\alpha-1}$ で消えることを確かめる．"
+   }
+  ],
+  "idea": {
+   "tex": "下からの評価で非負化してハルナックを使い，誤差が $R^{\\alpha-1}$ で消えることを確かめる．"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "ハルナック不等式",
+   "リウヴィルの定理",
+   "増大度"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1282",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "反応項の符号が逆の放物型方程式の最大値原理",
+  "topic": "反応項の符号が逆の放物型方程式の最大値原理",
+  "statement": {
+   "tex": "$Q=[0,T]\\times[0,1]$ 上で $u_t-u_{xx}-u=0$ を考える．\n\\begin{enumerate}\n\\item 初期値・境界値がすべて $\\le0$ ならば $Q$ 上で $u\\le0$ を示せ．\n\\item 初期値・境界値がすべて $\\le M$ $(M>0)$ ならば $u(t,x)\\le Me^{t}$ を示せ．\n\\item 原題の方程式 $u_t-u_{xx}+u=0$ に対する「内部最大点で $u\\le0$」という直接の議論が，この方程式ではそのままでは使えない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $w=e^{-t}u$ は $w_t=w_{xx}$ を満たし，放物境界で $w\\le0$．熱方程式の弱最大値原理で $w\\le0$．　(2) 放物境界で $w=e^{-t}u\\le M$ なので $w\\le M$，すなわち $u\\le Me^t$．　(3) 内部最大点では $u_t-u_{xx}\\ge0$ から $u=u_t-u_{xx}\\ge0$ が出るだけで，$u>0$ と矛盾しない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "指数因子で反応項を消して熱方程式に帰着する．"
+   }
+  ],
+  "idea": {
+   "tex": "指数因子で反応項を消して熱方程式に帰着する．"
+  },
+  "methods": [],
+  "tags": [
+   "最大値原理",
+   "熱方程式",
+   "反応拡散",
+   "比較原理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1283",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ノイマン境界条件の熱方程式の具体解と最良減衰率",
+  "topic": "ノイマン境界条件の熱方程式の具体解と最良減衰率",
+  "statement": {
+   "tex": "$[0,\\pi]$ 上で $u_t=u_{xx}$，$u_x(t,0)=u_x(t,\\pi)=0$，$u(0,x)=\\cos^2x$ とする．\n\\begin{enumerate}\n\\item 解 $u$ を求め，$\\int_0^\\pi u\\,dx$ が保存されることを確かめよ．\n\\item $\\lim_{t\\to\\infty}u$ と $\\|u(t)-\\lim u\\|_{L^2(0,\\pi)}$ を求めよ．\n\\item 平均 $0$ の $w$ に対するウィルティンガー不等式 $\\int_0^\\pi w^2\\le\\int_0^\\pi w_x^2$ からエネルギー減衰 $\\|w(t)\\|\\le e^{-t}\\|w(0)\\|$ を導き，(2) と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=\\frac12+\\frac12e^{-4t}\\cos2x$．$\\int_0^\\pi u=\\pi/2$ は一定．　(2) 極限 $\\frac12$，$\\|u-\\tfrac12\\|=\\frac12\\sqrt{\\pi/2}\\,e^{-4t}$．　(3) $\\frac{d}{dt}\\|w\\|^2=-2\\|w_x\\|^2\\le-2\\|w\\|^2$ より $e^{-t}$．実際は第 1 モード $\\cos x$ を含まないので $e^{-4t}$ と速い．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "余弦展開して各モードが $e^{-k^2t}$ で減衰することを使う．"
+   }
+  ],
+  "idea": {
+   "tex": "余弦展開して各モードが $e^{-k^2t}$ で減衰することを使う．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "ノイマン条件",
+   "エネルギー法",
+   "ウィルティンガー不等式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1284",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "外力付き波動方程式のエネルギー評価",
+  "topic": "外力付き波動方程式のエネルギー評価",
+  "statement": {
+   "tex": "$u$ は空間方向にコンパクト台をもつ滑らかな関数で $u_{tt}=u_{xx}-F(t,x)$ を満たし，$E(t)=\\int_{\\mathbb{R}}(u_t^2+u_x^2)\\,dx$ とする．\n\\begin{enumerate}\n\\item $E'(t)=-2\\int u_tF\\,dx$ を示せ．\n\\item $\\|F(t,\\cdot)\\|_{L^2}\\le(1+t)^{-2}$ のとき $\\sqrt{E(t)}\\le\\sqrt{E(0)}+1-\\frac{1}{1+t}$ を示せ．\n\\item $E(0)=4$ のとき $E(1)$ の上界を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $E'=2\\int(u_tu_{tt}+u_xu_{xt})$ に方程式を代入し，部分積分で $\\int u_tu_{xx}=-\\int u_xu_{xt}$．　(2) $|E'|\\le2\\sqrt E\\,\\|F\\|$ より $(\\sqrt E)'\\le(1+t)^{-2}$ を積分．　(3) $\\sqrt{E(1)}\\le2+\\frac12$ より $E(1)\\le\\frac{25}{4}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "コーシー・シュワルツで $|E'|\\le 2\\sqrt E\\|F\\|$ とし，$\\sqrt E$ の微分不等式にする．"
+   }
+  ],
+  "idea": {
+   "tex": "コーシー・シュワルツで $|E'|\\le 2\\sqrt E\\|F\\|$ とし，$\\sqrt E$ の微分不等式にする．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "エネルギー法",
+   "外力",
+   "微分不等式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1320",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "熱核の時間微分の多項式表示と L1 ノルムの最良定数",
+  "topic": "熱核の時間微分の多項式表示と L1 ノルムの最良定数",
+  "statement": {
+   "tex": "$u(x,t)=t^{-1/2}e^{-x^2/(4t)}$（$x\\in\\mathbb{R},t>0$）とする．\n\\begin{enumerate}\n\\item $\\partial_tu=t^{-1}p_1\\!\\left(\\frac{x^2}t\\right)u$，$\\partial_t^2u=t^{-2}p_2\\!\\left(\\frac{x^2}t\\right)u$ となる多項式 $p_1,p_2$ を求めよ．\n\\item 各 $k\\ge1$ について $\\partial_t^ku=t^{-k}p_k(x^2/t)u$ となる $k$ 次多項式 $p_k$ が存在することを示せ．\n\\item $\\int_{-\\infty}^\\infty\\partial_tu\\,dx=0$ を示し，$\\int_{-\\infty}^\\infty|\\partial_tu(x,t)|\\,dx=C\\,t^{-1}$ となる定数 $C$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $p_1(s)=\\frac s4-\\frac12$，$p_2(s)=\\frac{s^2}{16}-\\frac{3s}4+\\frac34$．　(2) 帰納法：$\\partial_t\\bigl(t^{-k}p_k(x^2/t)u\\bigr)=t^{-k-1}\\bigl(-kp_k-sp_k'+p_kp_1\\bigr)u$（$s=x^2/t$）で，$p_kp_1$ が次数を 1 上げる．　(3) $\\int u\\,dx=2\\sqrt\\pi$ は $t$ に依らないので微分して $0$．$x=\\sqrt t\\,y$ と置換して $C=\\int_{-\\infty}^{\\infty}\\left|\\frac{y^2}4-\\frac12\\right|e^{-y^2/4}dy=2\\sqrt2\\,e^{-1/2}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$x=\\sqrt t\\,y$ の相似変数で $t$ 依存を分離し，$C$ は $|y|=\\sqrt2$ で符号が変わることに注意して計算する．"
+   }
+  ],
+  "idea": {
+   "tex": "$x=\\sqrt t\\,y$ の相似変数で $t$ 依存を分離し，$C$ は $|y|=\\sqrt2$ で符号が変わることに注意して計算する．"
+  },
+  "methods": [],
+  "tags": [
+   "熱核",
+   "偏導関数",
+   "L1評価",
+   "相似変数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1321",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "フーリエ正弦級数で与えた熱方程式の解の連続性とエネルギーの減衰率",
+  "topic": "フーリエ正弦級数で与えた熱方程式の解の連続性とエネルギーの減衰率",
+  "statement": {
+   "tex": "$\\sum_{k\\ge1}|a_k|<\\infty$ とし，$u(x,t)=\\sum_{k=1}^\\infty a_k\\sin(kx)e^{-k^2t}$（$t\\ge0$）とする．\n\\begin{enumerate}\n\\item $u$ は $\\mathbb{R}\\times[0,\\infty)$ で連続で，$t>0$ では $C^\\infty$ 級かつ $u_t=u_{xx}$ を満たすことを示せ．\n\\item $E(t)=\\int_0^\\pi u(x,t)^2dx$ を $a_k$ で表し，$a_k=2^{-k}$ のとき $E(0)$ を求めよ．\n\\item $a_1\\neq0$ のとき $\\lim_{t\\to\\infty}e^{2t}E(t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $|a_k\\sin(kx)e^{-k^2t}|\\le|a_k|$ でワイエルシュトラスの M 判定法より一様収束し連続．$t\\ge\\delta>0$ では $k^me^{-k^2\\delta}|a_k|$ が総和可能なので項別微分可能で，各項が熱方程式を満たす．　(2) 直交性 $\\int_0^\\pi\\sin kx\\sin lx\\,dx=\\frac\\pi2\\delta_{kl}$ より $E(t)=\\frac\\pi2\\sum a_k^2e^{-2k^2t}$．$a_k=2^{-k}$ なら $E(0)=\\frac\\pi2\\cdot\\frac13=\\frac\\pi6$．　(3) $\\frac\\pi2a_1^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "優級数による一様収束で連続性と項別微分を正当化し，エネルギーはパーセバルの等式で計算する．"
+   }
+  ],
+  "idea": {
+   "tex": "優級数による一様収束で連続性と項別微分を正当化し，エネルギーはパーセバルの等式で計算する．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "フーリエ級数",
+   "一様収束",
+   "エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1360",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "波動方程式で初速度がガウス関数 $e^{-ax^2}$：フーリエ解 $\\frac{\\sin kct}{kc}$ と誤差関数による表示，$u(0,t)\\to\\frac{\\sqrt\\pi}{2c\\sqrt a}$",
+  "topic": "波動方程式で初速度がガウス関数 $e^{-ax^2}$：フーリエ解 $\\frac{\\sin kct}{kc}$ と誤差関数による表示，$u(0,t)\\to\\frac{\\sqrt\\pi}{2c\\sqrt a}$",
+  "statement": {
+   "tex": "$u_{tt}=c^2u_{xx}$（$x\\in\\mathbb R$，$t\\ge0$），$u(x,0)=0$，$u_t(x,0)=e^{-ax^2}$（$a,c>0$）を考える．$U(k,t)=\\frac1{\\sqrt{2\\pi}}\\int u(x,t)e^{-ikx}dx$ とする．\n\\begin{enumerate}\n  \\item $d\\in\\mathbb R$ に対し $\\int_{-\\infty}^\\infty e^{-a(x+id)^2}dx$ を複素積分で求め，それを用いて $e^{-ax^2}$ のフーリエ変換を求めよ．\n  \\item $U(k,t)$ をみたす常微分方程式を導き，初期条件のもとで $U(k,t)$ を求めよ．\n  \\item $u(x,t)$ を誤差関数 $\\mathrm{erf}(z)=\\frac2{\\sqrt\\pi}\\int_0^ze^{-s^2}ds$ で表し，$\\lim_{t\\to\\infty}u(0,t)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 長方形経路で積分路を実軸に戻して $\\sqrt{\\pi/a}$．$e^{-ax^2}$ の変換は $\\frac1{\\sqrt{2a}}e^{-k^2/(4a)}$．　(2) $U_{tt}=-c^2k^2U$，$U(k,0)=0$，$U_t(k,0)=\\frac1{\\sqrt{2a}}e^{-k^2/(4a)}$ より $U(k,t)=\\frac1{\\sqrt{2a}}e^{-k^2/(4a)}\\frac{\\sin(kct)}{kc}$．　(3) ダランベールの公式と一致して $u(x,t)=\\frac1{2c}\\int_{x-ct}^{x+ct}e^{-as^2}ds=\\frac{\\sqrt\\pi}{4c\\sqrt a}\\big(\\mathrm{erf}(\\sqrt a(x+ct))-\\mathrm{erf}(\\sqrt a(x-ct))\\big)$．$u(0,t)\\to\\frac{\\sqrt\\pi}{2c\\sqrt a}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "フーリエ空間では各波数が単振動になる．初速度のみを与えると $\\sin(kct)/(kc)$ が現れ，逆変換は区間平均（ダランベール）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "フーリエ空間では各波数が単振動になる．初速度のみを与えると $\\sin(kct)/(kc)$ が現れ，逆変換は区間平均（ダランベール）になる．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "フーリエ変換",
+   "ガウス積分",
+   "ダランベールの公式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-1361",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "断熱境界（ノイマン条件）の熱方程式 $u(x,0)=x$：余弦級数 $\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac{4}{k^2\\pi^2}\\cos k\\pi x\\,e^{-k^2\\pi^2t}$",
+  "topic": "断熱境界（ノイマン条件）の熱方程式 $u(x,0)=x$：余弦級数 $\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac{4}{k^2\\pi^2}\\cos k\\pi x\\,e^{-k^2\\pi^2t}$",
+  "statement": {
+   "tex": "$u_t=u_{xx}$（$0\\le x\\le1$，$t\\ge0$），$u_x(0,t)=u_x(1,t)=0$，$u(x,0)=x$ を考える．\n\\begin{enumerate}\n  \\item 変数分離 $u=\\xi(x)\\tau(t)$ で境界条件をみたす解をすべて求めよ．\n  \\item $\\int_0^1\\cos(n\\pi x)\\cos(m\\pi x)dx$ を求め，初期条件をみたす解を余弦級数で表せ．\n  \\item $\\int_0^1u(x,t)dx$ が時間によらないことを示し，$t\\to\\infty$ での極限と収束の速さを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\xi''=-\\mu\\xi$，$\\tau'=-\\mu\\tau$ で，境界条件から $\\mu=k^2\\pi^2$，$\\xi=\\cos k\\pi x$（$k=0,1,2,\\dots$），$u_k=e^{-k^2\\pi^2t}\\cos k\\pi x$．　(2) $n=m=0$ で $1$，$n=m\\ge1$ で $\\frac12$，$n\\ne m$ で $0$．$x=\\frac12+\\sum_{k\\ge1}\\frac{2((-1)^k-1)}{k^2\\pi^2}\\cos k\\pi x$ より $u=\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac4{k^2\\pi^2}\\cos(k\\pi x)e^{-k^2\\pi^2t}$．　(3) $\\frac{d}{dt}\\int u=\\int u_{xx}=[u_x]_0^1=0$．$u\\to\\frac12$ で，誤差は $O(e^{-\\pi^2t})$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ノイマン条件では定数モード（$k=0$）が残り，それが保存される平均値になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ノイマン条件では定数モード（$k=0$）が残り，それが保存される平均値になる．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "フーリエ級数",
+   "ノイマン条件",
+   "変数分離"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-3040",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "波速 2 の弦の振動を変数分離で解き，半周期後の形とエネルギーを求める",
+  "topic": "波速 2 の弦の振動を変数分離で解き，半周期後の形とエネルギーを求める",
+  "statement": {
+   "tex": "$0<x<1$，$t>0$ で $u_{tt}=4u_{xx}$，境界条件 $u(t,0)=u(t,1)=0$，初期条件 $u(0,x)=\\sin^3\\pi x$，$u_t(0,x)=\\sin 2\\pi x\\cos\\pi x$ を考える．\n\\begin{enumerate}\n\\item $u=z(t)w(x)$ とおき，$w''=lw$，$w(0)=w(1)=0$ が非自明解をもつのは $l=-n^2\\pi^2$（$n=1,2,\\dots$）に限ることを，$l\\ge0$ の場合も含めて示せ．\n\\item 解 $u(t,x)$ を有限和の形で求めよ．\n\\item $u(1/2,x)$ を求めよ．また $E(t)=\\dfrac12\\displaystyle\\int_0^1\\bigl(u_t^2+4u_x^2\\bigr)dx$ の値を求め，$t$ によらないことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $l=\\mu^2>0$ なら $w=c_1\\cosh\\mu x+c_2\\sinh\\mu x$ で $c_1=0$，$c_2\\sinh\\mu=0$ から $w\\equiv0$．$l=0$ なら $w=c_1+c_2x$ で $w\\equiv0$．$l<0$ なら $w=c_2\\sin\\sqrt{-l}\\,x$ で $\\sin\\sqrt{-l}=0$，すなわち $l=-n^2\\pi^2$．　(2) $\\sin^3\\pi x=\\frac34\\sin\\pi x-\\frac14\\sin3\\pi x$，$\\sin2\\pi x\\cos\\pi x=\\frac12(\\sin\\pi x+\\sin3\\pi x)$．$z_n=A_n\\cos2n\\pi t+B_n\\sin2n\\pi t$ とおき係数比較して\n$u=\\Bigl(\\frac34\\cos2\\pi t+\\frac{1}{4\\pi}\\sin2\\pi t\\Bigr)\\sin\\pi x+\\Bigl(-\\frac14\\cos6\\pi t+\\frac{1}{12\\pi}\\sin6\\pi t\\Bigr)\\sin3\\pi x$．　(3) $u(1/2,x)=-\\frac34\\sin\\pi x+\\frac14\\sin3\\pi x=-\\sin^3\\pi x$．$E(t)=\\dfrac{1+9\\pi^2}{8}$（一定）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "分離定数の符号で場合分けして固有関数 $\\sin n\\pi x$ を得，初期値を三角関数の積和公式で有限個の固有関数に分解する．"
+   }
+  ],
+  "idea": {
+   "tex": "分離定数の符号で場合分けして固有関数 $\\sin n\\pi x$ を得，初期値を三角関数の積和公式で有限個の固有関数に分解する．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "変数分離法",
+   "固有関数展開",
+   "エネルギー保存"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-3041",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "半径 2 の円板と円環でのディリクレ問題を極座標の変数分離で解く",
+  "topic": "半径 2 の円板と円環でのディリクレ問題を極座標の変数分離で解く",
+  "statement": {
+   "tex": "極座標 $x=r\\cos\\theta$，$y=r\\sin\\theta$ を用いる．\n\\begin{enumerate}\n\\item 円板 $x^2+y^2<4$ で $\\Delta u=0$，円周 $x^2+y^2=4$ 上で $u=xy^2$ となる $u$ を $x,y$ の多項式で求めよ．\n\\item 円環 $1<r<2$ で $\\Delta v=0$，$r=1$ 上で $v=0$，$r=2$ 上で $v=xy^2$ となる $v$ を $r,\\theta$ で表せ．\n\\item (1) の $u$ の閉円板 $x^2+y^2\\le4$ における最大値を求めよ．また (1) で $r^{-n}$ や $\\log r$ の項を含めない理由と，(2) では含める必要がある理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $r=2$ で $xy^2=8\\cos\\theta\\sin^2\\theta=2\\cos\\theta-2\\cos3\\theta$．$u=2\\cdot\\frac r2\\cos\\theta-2\\bigl(\\frac r2\\bigr)^3\\cos3\\theta=x-\\frac14(x^3-3xy^2)$，すなわち $u=x-\\frac{x^3}{4}+\\frac{3xy^2}{4}$．　(2) 各モードに $a_nr^n+b_nr^{-n}$（$n=0$ は $a_0+b_0\\log r$）を用い，$r=1$ で 0，$r=2$ で上の係数に合わせると $v=\\frac43\\Bigl(r-\\frac1r\\Bigr)\\cos\\theta-\\frac{16}{63}\\Bigl(r^3-\\frac1{r^3}\\Bigr)\\cos3\\theta$．　(3) 最大値原理より最大値は円周上の $8\\cos\\theta\\sin^2\\theta$ の最大値で，$\\cos\\theta=1/\\sqrt3$ のとき $\\dfrac{16\\sqrt3}{9}$．円板では原点で有界（滑らか）であるために $r^{-n}$，$\\log r$ を除くが，円環は原点を含まないのでそれらも許され，内外 2 つの境界条件を満たすのに必要．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "境界値を $\\cos n\\theta$，$\\sin n\\theta$ に分解し，各モードの動径部分を $r^{\\pm n}$ から選ぶ．"
+   }
+  ],
+  "idea": {
+   "tex": "境界値を $\\cos n\\theta$，$\\sin n\\theta$ に分解し，各モードの動径部分を $r^{\\pm n}$ から選ぶ．"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラス方程式",
+   "ディリクレ問題",
+   "極座標",
+   "最大値原理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-3120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "非対称な位置で弾いた弦の振動をフーリエ級数で解き，欠ける倍音とダランベール解による点値を確かめる",
+  "topic": "非対称な位置で弾いた弦の振動をフーリエ級数で解き，欠ける倍音とダランベール解による点値を確かめる",
+  "statement": {
+   "tex": "$u_{tt}=u_{xx}$ $(0<x<1,\\ t>0)$，$u(t,0)=u(t,1)=0$，$u_t(0,x)=0$，\n\\[u(0,x)=\\begin{cases}3x, & 0\\le x\\le\\frac13,\\\\ \\frac32(1-x), & \\frac13\\le x\\le1\\end{cases}\\]\nとする．\n\\begin{enumerate}\n\\item 変数分離により $u=\\sum_{n\\ge1}A_n\\cos n\\pi t\\sin n\\pi x$ の係数 $A_n$ を求めよ．\n\\item 3 の倍数番目の倍音が現れないことを示せ．\n\\item ダランベールの公式を用いて $u(1,x)=-u(0,1-x)$ を示し，$u\\bigl(\\frac13,\\frac13\\bigr)$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $A_n=2\\int_0^1u(0,x)\\sin n\\pi x\\,dx=\\dfrac{9\\sin(n\\pi/3)}{n^2\\pi^2}$．　(2) $n=3j$ なら $\\sin(j\\pi)=0$ で $A_{3j}=0$．　(3) $F$ を $u(0,\\cdot)$ の奇かつ周期2の拡張とすると $u=\\frac12\\bigl(F(x+t)+F(x-t)\\bigr)$．$t=1$ で $F(x+1)=F(x-1)=-F(1-x)$ より $u(1,x)=-u(0,1-x)$．$u(\\frac13,\\frac13)=\\frac12\\bigl(F(\\frac23)+F(0)\\bigr)=\\frac12\\cdot\\frac12=\\frac14$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "係数は区分線形関数のフーリエ正弦係数．奇周期拡張によるダランベール解で特定点の値が初等的に出る．"
+   }
+  ],
+  "idea": {
+   "tex": "係数は区分線形関数のフーリエ正弦係数．奇周期拡張によるダランベール解で特定点の値が初等的に出る．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "変数分離",
+   "フーリエ正弦級数",
+   "ダランベールの公式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-600",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 35,
+  "theme": "x d/dx と軟化子の交換子の明示公式",
+  "topic": "x d/dx と軟化子の交換子の明示公式",
+  "statement": {
+   "tex": "$\\chi\\in C_c^\\infty(-1,1)$，$\\chi\\ge0$，$\\int\\chi=1$，$\\chi_\\varepsilon(x)=\\varepsilon^{-1}\\chi(x/\\varepsilon)$，$L=x\\frac{d}{dx}$ とする．\n\\begin{enumerate}\n\\item コンパクト台の $u\\in L^2$ に対し $\\chi_\\varepsilon*(Lu)-L(\\chi_\\varepsilon*u)=-\\psi_\\varepsilon*u$ を示せ．ただし $\\psi(z)=\\chi(z)+z\\chi'(z)$，$\\psi_\\varepsilon(z)=\\varepsilon^{-1}\\psi(z/\\varepsilon)$．\n\\item $\\int\\psi=0$ を示し，$\\|\\psi_\\varepsilon*u\\|_2\\le\\|\\psi\\|_1\\|u\\|_2$ かつ $\\psi_\\varepsilon*u\\to0$（$L^2$）を示せ．\n\\item $Lu\\in L^2$ ならば $L(\\chi_\\varepsilon*u)\\to Lu$ in $L^2$ を結論せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 部分積分で $\\chi_\\varepsilon*(yu')(x)=\\int[\\chi_\\varepsilon'(x-y)y-\\chi_\\varepsilon(x-y)]u\\,dy$，$x(\\chi_\\varepsilon*u)'$ を引くと $-\\int[(x-y)\\chi_\\varepsilon'(x-y)+\\chi_\\varepsilon(x-y)]u\\,dy$．$z\\chi_\\varepsilon'(z)=(z\\chi')_\\varepsilon$．　(2) $\\int z\\chi'=-\\int\\chi=-1$．Young の不等式，および $\\psi_\\varepsilon*u\\to(\\int\\psi)u=0$（近似単位元の議論）．　(3) $L(\\chi_\\varepsilon*u)=\\chi_\\varepsilon*Lu+\\psi_\\varepsilon*u\\to Lu$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "交換子が平均 0 の核の畳み込みになる．"
+   }
+  ],
+  "idea": {
+   "tex": "交換子が平均 0 の核の畳み込みになる．"
+  },
+  "methods": [],
+  "tags": [
+   "Friedrichsの補題",
+   "軟化子",
+   "交換子",
+   "超関数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-640",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "トーラス上の Schrödinger 型方程式の解空間の次元",
+  "topic": "トーラス上の Schrödinger 型方程式の解空間の次元",
+  "statement": {
+   "tex": "$\\mathbb T=(\\mathbb R/\\mathbb Z)^2$ 上で $\\Delta f=af$ を考える．\n\\begin{enumerate}\n  \\item $a\\geqq0$ が連続で $\\{a>0\\}$ が空でないとき，滑らかな解は $f\\equiv0$ のみであることを示せ．\n  \\item $a\\equiv-4\\pi^2N$（$N$ は正整数）のとき，解空間の次元は $r_2(N)=\\#\\{(m,n)\\in\\mathbb Z^2\\mid m^2+n^2=N\\}$ であることを示し，$N=5$ と $N=25$ の場合に求めよ．\n  \\item 一般の連続関数 $a$ に対して解空間が有限次元であることを，単位球のコンパクト性を用いて示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int|\\nabla f|^2+\\int af^2=0$ で $f$ は定数，$a>0$ の点で $f=0$　(2) Fourier 展開で $e^{2\\pi i(mx+ny)}$ のうち $m^2+n^2=N$ のもの；$N=5$ で $8$，$N=25$ で $12$　(3) 解空間の $L^2$ 単位球は楕円型評価で $H^2$ 有界，Rellich で $L^2$ コンパクト，よって有限次元"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) は $\\|f\\|_{H^2}\\leqq C(\\|\\Delta f\\|_{L^2}+\\|f\\|_{L^2})\\leqq C'\\|f\\|_{L^2}$ による．実解空間の次元も同じ（$e^{\\pm}$ を $\\cos,\\sin$ に組み替える）．"
+   }
+  ],
+  "idea": {
+   "tex": "(3) は $\\|f\\|_{H^2}\\leqq C(\\|\\Delta f\\|_{L^2}+\\|f\\|_{L^2})\\leqq C'\\|f\\|_{L^2}$ による．実解空間の次元も同じ（$e^{\\pm}$ を $\\cos,\\sin$ に組み替える）．"
+  },
+  "methods": [],
+  "tags": [
+   "楕円型方程式",
+   "トーラス",
+   "Fourier級数",
+   "Rellichの定理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-680",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "1 次元湯川型方程式 $-f''+m^2f=g$ のグリーン関数と具体解",
+  "topic": "1 次元湯川型方程式 $-f''+m^2f=g$ のグリーン関数と具体解",
+  "statement": {
+   "tex": "$m>0$ とし，$\\hat g(k)=\\frac{1}{\\sqrt{2\\pi}}\\int_{\\mathbb{R}}e^{-ikx}g(x)\\,dx$ とする．\n\\begin{enumerate}\n\\item $G_m(x)=\\frac{e^{-m|x|}}{2m}$ が超関数の意味で $-G_m''+m^2G_m=\\delta$ を満たすことを示し，$\\hat G_m(k)=\\frac{1}{\\sqrt{2\\pi}(k^2+m^2)}$ を確かめよ．\n\\item $m=2$，$g(x)=e^{-|x|}$ のとき $f=G_2*g$ を閉じた形で求めよ．\n\\item (2) の $f$ が $C^1$ 級であり，$-f''+4f=g$ が $x\\neq0$ で古典的に成り立つことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x\\neq0$ で $G_m''=m^2G_m$，$G_m'$ は $0$ で $-\\frac12$ から $\\frac12$ へ跳ぶので $G_m''=m^2G_m-\\delta$．フーリエ変換は $\\frac{1}{\\sqrt{2\\pi}}\\frac{1}{2m}\\cdot\\frac{2m}{k^2+m^2}$．　(2) $f(x)=\\frac13e^{-|x|}-\\frac16e^{-2|x|}$．　(3) $f'(0\\pm)=\\mp\\frac13\\pm\\frac13=0$ で $C^1$．$x>0$ で $-f''+4f=-\\frac13e^{-x}+\\frac46e^{-2x}+\\frac43e^{-x}-\\frac46e^{-2x}=e^{-x}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "特殊解 $Ae^{-|x|}$ と斉次解 $Be^{-2|x|}$ を組み合わせ，$x=0$ で $C^1$ となるよう $B$ を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "特殊解 $Ae^{-|x|}$ と斉次解 $Be^{-2|x|}$ を組み合わせ，$x=0$ で $C^1$ となるよう $B$ を決める．"
+  },
+  "methods": [],
+  "tags": [
+   "グリーン関数",
+   "フーリエ変換",
+   "超関数",
+   "湯川ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-7050",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 25,
+  "theme": "時間依存係数の移流拡散方程式の基本解と極限分布",
+  "topic": "時間依存係数の移流拡散方程式の基本解と極限分布",
+  "statement": {
+   "tex": "$C(t),D(t)$ を連続関数（$D\\ge0$）として，確率密度 $f(x;y,t)$ が\n\\[\\frac{\\partial f}{\\partial t}=-C(t)\\frac{\\partial f}{\\partial y}+\\frac{D(t)}{2}\\frac{\\partial^2f}{\\partial y^2},\\qquad f(x;y,0)=\\delta(y-x)\\]\nおよび $y\\to\\pm\\infty$ で $f,\\ \\partial_yf\\to0$ を満たすとする．\n\\begin{enumerate}\n\\item $f$ は平均 $x+\\int_0^tC(s)ds$，分散 $\\int_0^tD(s)ds$ の正規密度であることを示せ．\n\\item $C(t)=\\mu e^{-t}$，$D(t)=\\sigma^2e^{-t}$ のとき $f$ を具体的に書け．\n\\item (2) の場合，$t\\to\\infty$ で $X(t)$ の分布が収束することを示して極限分布を求め，$C,D$ が定数の場合との違いを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z=y-\\int_0^tC$，$s=\\int_0^tD$ と変換すると $g_s=\\tfrac12g_{zz}$ となり熱核から従う．　(2) $f=\\dfrac{1}{\\sqrt{2\\pi\\sigma^2(1-e^{-t})}}\\exp\\left\\{-\\dfrac{(y-x-\\mu(1-e^{-t}))^2}{2\\sigma^2(1-e^{-t})}\\right\\}$．　(3) $N(x+\\mu,\\sigma^2)$ に収束する．定数係数では分散 $Dt\\to\\infty$ で分布は広がり続け，収束しない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "移動座標と時間変換で熱方程式に帰着．係数の積分が有限なら分布は極限をもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "移動座標と時間変換で熱方程式に帰着．係数の積分が有限なら分布は極限をもつ．"
+  },
+  "methods": [],
+  "tags": [
+   "移流拡散方程式",
+   "基本解",
+   "正規分布",
+   "時間依存係数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-7051",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 35,
+  "theme": "片側吸収・片側反射の区間のグリーン関数と脱出時間",
+  "topic": "片側吸収・片側反射の区間のグリーン関数と脱出時間",
+  "statement": {
+   "tex": "作用素 $L=\\theta-\\tfrac12\\dfrac{d^2}{dx^2}$（$\\theta>0$，$0<x<1$）を考える．\n\\begin{enumerate}\n\\item 境界条件 $u(0)=0$（吸収壁），$u'(1)=0$（反射壁）のグリーン関数 $G_\\theta(x,y)$ を求めよ（$s=\\sqrt{2\\theta}$ とおく）．\n\\item $\\theta\\to0$ の極限 $G_0(x,y)$ を求めよ．\n\\item この境界条件の下で標準ウィーナー過程が $0$ に吸収される時刻 $T$ について，$E\\{e^{-\\theta T}\\}=\\dfrac{\\cosh(s(1-x))}{\\cosh s}$ を確かめ，$\\int_0^1G_\\theta(x,y)dy=\\dfrac{1-E e^{-\\theta T}}{\\theta}$ が成り立つこと，および $E T$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x\\le y$ で $G_\\theta=\\dfrac{2\\sinh(sx)\\cosh(s(1-y))}{s\\cosh s}$，$x\\ge y$ で $x,y$ を入れ替えたもの．　(2) $G_0(x,y)=2\\min(x,y)$．　(3) $\\cosh(s(1-x))/\\cosh s$ は $\\tfrac12u''=\\theta u$，$u(0)=1$，$u'(1)=0$ を満たす．等式は直接積分で確かめられ，$E T=\\int_0^1G_0\\,dy=x(2-x)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\sinh(sx)$ と $\\cosh(s(1-x))$ のロンスキアンは $-s\\cosh s$ で，飛び条件 $u'(y-)-u'(y+)=2$ から係数が決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\sinh(sx)$ と $\\cosh(s(1-x))$ のロンスキアンは $-s\\cosh s$ で，飛び条件 $u'(y-)-u'(y+)=2$ から係数が決まる．"
+  },
+  "methods": [],
+  "tags": [
+   "グリーン関数",
+   "反射壁",
+   "吸収壁",
+   "脱出時間"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-800",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ナビエ方程式の平面波：縦波と横波の速さ",
+  "topic": "ナビエ方程式の平面波：縦波と横波の速さ",
+  "statement": {
+   "tex": "等方線形弾性体 $\\rho_0\\partial_t^2u=\\nabla\\cdot[\\lambda(\\operatorname{tr}\\nabla u)I+2\\mu\\operatorname{Sym}\\nabla u]$ を考える．\n\\begin{enumerate}\n\\item これがナビエ方程式 $\\rho_0\\partial_t^2u=\\mu\\Delta u+(\\lambda+\\mu)\\nabla(\\nabla\\cdot u)$ に一致することを示せ．\n\\item 平面波 $u=a\\,e^{i(kx_1-\\omega t)}$ が解となる条件を，$a\\parallel e_1$（縦波）と $a\\perp e_1$（横波）の場合に求めよ．\n\\item $\\lambda=\\mu$ のとき縦波と横波の速さの比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\nabla\\cdot(\\lambda(\\nabla\\cdot u)I)=\\lambda\\nabla(\\nabla\\cdot u)$，$\\nabla\\cdot(\\mu(\\nabla u+\\nabla u^T))=\\mu\\Delta u+\\mu\\nabla(\\nabla\\cdot u)$．　(2) 縦波 $\\omega=k\\sqrt{(\\lambda+2\\mu)/\\rho_0}$，横波 $\\omega=k\\sqrt{\\mu/\\rho_0}$．　(3) $\\sqrt3$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "フーリエ変換すると記号行列は $\\mu|k|^2I+(\\lambda+\\mu)kk^T$ で，固有値が $k$ 方向と直交方向で分かれる．"
+   }
+  ],
+  "idea": {
+   "tex": "フーリエ変換すると記号行列は $\\mu|k|^2I+(\\lambda+\\mu)kk^T$ で，固有値が $k$ 方向と直交方向で分かれる．"
+  },
+  "methods": [],
+  "tags": [
+   "線形弾性",
+   "ナビエ方程式",
+   "平面波",
+   "分散関係"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-801",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "応力のパワーとニュートン流体の散逸",
+  "topic": "応力のパワーとニュートン流体の散逸",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 対称テンソル場 $S$ とベクトル場 $v$ に対し $\\nabla\\cdot(Sv)=(\\nabla\\cdot S)\\cdot v+S:\\operatorname{Sym}\\nabla v$ を示せ．\n\\item ニュートン流体 $S=-pI+2\\nu D$（$D=\\operatorname{Sym}\\nabla v$）について $S:D=-p\\,\\nabla\\cdot v+2\\nu|D|^2$ を示し，非圧縮なら非負であることを確かめよ．\n\\item 単純せん断流 $v=(\\gamma x_2,0,0)$ における単位体積あたりの散逸 $2\\nu|D|^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 成分で $\\partial_j(S_{ij}v_i)=(\\partial_jS_{ij})v_i+S_{ij}\\partial_jv_i$，$S$ 対称より反対称部分は消える．　(2) $I:D=\\operatorname{tr}D=\\nabla\\cdot v$．　(3) $D$ の非零成分は $D_{12}=D_{21}=\\gamma/2$ で $2\\nu|D|^2=\\nu\\gamma^2$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "応力のパワーは対称部分だけが寄与する．"
+   }
+  ],
+  "idea": {
+   "tex": "応力のパワーは対称部分だけが寄与する．"
+  },
+  "methods": [],
+  "tags": [
+   "連続体力学",
+   "応力",
+   "散逸",
+   "ニュートン流体"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-802",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ヘルムホルツ型方程式 $(1-\\Delta)u=f$ のグリーン関数",
+  "topic": "ヘルムホルツ型方程式 $(1-\\Delta)u=f$ のグリーン関数",
+  "statement": {
+   "tex": "$(1-\\Delta)u=f$ を $\\mathbb{R}^d$ で考える（フーリエ変換は $\\hat f(\\xi)=\\int f e^{-2\\pi ix\\cdot\\xi}dx$）．\n\\begin{enumerate}\n\\item $\\hat u$ を $\\hat f$ で表し，$\\|u\\|_{L^2}\\le\\|f\\|_{L^2}$ を示せ．\n\\item $d=1$ と $d=3$ の基本解（グリーン関数）を答えよ．\n\\item $d=1$，$f(x)=e^{-|x|}$ のとき解 $u$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\hat u=\\hat f/(1+4\\pi^2|\\xi|^2)$，乗数は $1$ 以下でプランシュレル．　(2) $d=1$：$\\frac12e^{-|x|}$，$d=3$：$\\frac{e^{-|x|}}{4\\pi|x|}$．　(3) $u=\\frac12(1+|x|)e^{-|x|}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) は $x>0$ で $u-u''=e^{-x}$ を直接確かめ，偶関数で $x=0$ で $C^1$ につながる．"
+   }
+  ],
+  "idea": {
+   "tex": "(3) は $x>0$ で $u-u''=e^{-x}$ を直接確かめ，偶関数で $x=0$ で $C^1$ につながる．"
+  },
+  "methods": [],
+  "tags": [
+   "ヘルムホルツ方程式",
+   "グリーン関数",
+   "フーリエ変換",
+   "プランシュレル"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-803",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "擬微分作用素の記号と微分作用素の対応",
+  "topic": "擬微分作用素の記号と微分作用素の対応",
+  "statement": {
+   "tex": "$Q\\psi(x)=\\iint\\sigma(x,\\xi)\\psi(y)e^{2\\pi i(x-y)\\cdot\\xi}dy\\,d\\xi$ とする．\n\\begin{enumerate}\n\\item $Q(e^{2\\pi ix\\cdot\\eta})=\\sigma(x,\\eta)e^{2\\pi ix\\cdot\\eta}$ を形式的に示せ．\n\\item $d=1$ で $Q\\psi=\\psi''-2x\\psi'+3\\psi$ となる記号 $\\sigma$ を求めよ．\n\\item $\\sigma(x,\\xi)=q(x)+\\xi^TA\\xi$（$A$ 定数正定値）のとき $Q$ を微分作用素として書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\int e^{-2\\pi iy\\cdot(\\xi-\\eta)}dy=\\delta(\\xi-\\eta)$．　(2) $\\partial\\leftrightarrow2\\pi i\\xi$ より $\\sigma=-4\\pi^2\\xi^2-4\\pi ix\\xi+3$．　(3) $Q=q(x)-\\frac1{4\\pi^2}\\sum_{j,k}A_{jk}\\partial_j\\partial_k$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "記号は指数関数への作用の「固有値」として読める．$x$ 依存係数は左に置かれる．"
+   }
+  ],
+  "idea": {
+   "tex": "記号は指数関数への作用の「固有値」として読める．$x$ 依存係数は左に置かれる．"
+  },
+  "methods": [],
+  "tags": [
+   "擬微分作用素",
+   "記号",
+   "フーリエ変換",
+   "微分作用素"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-804",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 35,
+  "theme": "ベクトル値楕円型系の記号行列の逆",
+  "topic": "ベクトル値楕円型系の記号行列の逆",
+  "statement": {
+   "tex": "$\\mathbb{R}^3$ 上で $-\\Delta u-\\nabla(\\nabla\\cdot u)+u=f$（$f$ は各成分シュワルツ）を考える．\n\\begin{enumerate}\n\\item 記号行列 $M(\\xi)$ を求め，その逆が $M^{-1}=\\frac{I}{1+4\\pi^2|\\xi|^2}-\\frac{4\\pi^2\\xi\\xi^T}{(1+4\\pi^2|\\xi|^2)(1+8\\pi^2|\\xi|^2)}$ であることを示せ．\n\\item 解 $u$ の各成分がシュワルツであることを示せ．\n\\item 符号を変えた $-\\Delta u+\\nabla(\\nabla\\cdot u)+u=f$ の記号行列の逆を求め，$\\xi=0$ で滑らかであることを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M=(1+4\\pi^2|\\xi|^2)I+4\\pi^2\\xi\\xi^T$，$\\xi$ 方向の固有値 $1+8\\pi^2|\\xi|^2$，直交方向 $1+4\\pi^2|\\xi|^2$．　(2) $M^{-1}$ の成分は滑らかで全導関数が多項式増大なので $\\hat u=M^{-1}\\hat f\\in\\mathcal{S}$．　(3) $M^{-1}=\\frac{I+4\\pi^2\\xi\\xi^T}{1+4\\pi^2|\\xi|^2}$，多項式の有理式で分母は正．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\xi\\xi^T/|\\xi|^2$ は原点で特異だが，係数を合わせると打ち消し合う．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\xi\\xi^T/|\\xi|^2$ は原点で特異だが，係数を合わせると打ち消し合う．"
+  },
+  "methods": [],
+  "tags": [
+   "楕円型系",
+   "記号行列",
+   "シュワルツ空間",
+   "フーリエ乗数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-840",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "Dirichlet-Neumann 混合境界の非斉次波動方程式を定常解の分離で解く",
+  "topic": "Dirichlet-Neumann 混合境界の非斉次波動方程式を定常解の分離で解く",
+  "statement": {
+   "tex": "次の問題を考える．\n\\[u_{tt}=u_{xx}+\\tfrac{\\pi^2}{4}\\sin\\tfrac{\\pi x}{2}\\ (0<x<1,\\ t>0),\\quad u(0,t)=0,\\ u_x(1,t)=1,\\]\n\\[u(x,0)=x+2\\sin\\tfrac{\\pi x}{2},\\quad u_t(x,0)=\\sin\\tfrac{3\\pi x}{2}.\\]\n\\begin{enumerate}\n\\item 定常解 $w(x)$ を求めよ．\n\\item $v=u-w$ の満たす問題の固有関数を求め，$u(x,t)$ を求めよ．\n\\item $u$ の時間平均 $\\lim_{T\\to\\infty}\\frac1T\\int_0^T u(x,t)\\,dt$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $w=x+\\sin\\frac{\\pi x}{2}$．　(2) 固有関数 $\\sin\\bigl((n-\\frac12)\\pi x\\bigr)$．$u=x+\\sin\\frac{\\pi x}{2}\\bigl(1+\\cos\\frac{\\pi t}{2}\\bigr)+\\frac{2}{3\\pi}\\sin\\frac{3\\pi x}{2}\\sin\\frac{3\\pi t}{2}$．　(3) $x+\\sin\\frac{\\pi x}{2}$（定常解に一致）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$w''=-\\frac{\\pi^2}{4}\\sin\\frac{\\pi x}{2}$，$w(0)=0,\\ w'(1)=1$ を解く．$v$ の初期値はちょうど 2 つの固有モードになる．"
+   }
+  ],
+  "idea": {
+   "tex": "$w''=-\\frac{\\pi^2}{4}\\sin\\frac{\\pi x}{2}$，$w(0)=0,\\ w'(1)=1$ を解く．$v$ の初期値はちょうど 2 つの固有モードになる．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "変数分離",
+   "混合境界条件",
+   "定常解"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-841",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "反応項付き熱方程式 u_t=u_xx-4(u-1) を定常解 1+sinh2x/sinh2 で分離して解く",
+  "topic": "反応項付き熱方程式 u_t=u_xx-4(u-1) を定常解 1+sinh2x/sinh2 で分離して解く",
+  "statement": {
+   "tex": "$u_t=u_{xx}-4(u-1)$ $(0<x<1,\\ t>0)$，$u(0,t)=1,\\ u(1,t)=2$，$u(x,0)=f(x)$ とする．\n\\begin{enumerate}\n\\item 定常解 $w(x)$ を求めよ．\n\\item $u=w+v$ とおき，$v$ を正弦級数で表せ（係数は $f$ の積分で書け）．\n\\item $f(x)=1+x$ のとき係数を明示的に求め，$t\\to\\infty$ で $u\\to w$ となる速さを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $w=1+\\frac{\\sinh2x}{\\sinh2}$．　(2) $v=\\sum b_ne^{-(n^2\\pi^2+4)t}\\sin n\\pi x$，$b_n=2\\int_0^1(f-w)\\sin n\\pi x\\,dx$．　(3) $b_n=\\frac{8(-1)^{n+1}}{n\\pi(n^2\\pi^2+4)}$．減衰は $e^{-(\\pi^2+4)t}$ の速さ．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\int_0^1\\sinh2x\\sin n\\pi x\\,dx=\\frac{(-1)^{n+1}n\\pi\\sinh2}{n^2\\pi^2+4}$ を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\int_0^1\\sinh2x\\sin n\\pi x\\,dx=\\frac{(-1)^{n+1}n\\pi\\sinh2}{n^2\\pi^2+4}$ を使う．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "定常解",
+   "正弦級数",
+   "減衰率"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-842",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "長さ pi の弦を pi/3 の位置で弾いたときのフーリエ級数解と d'Alembert 表示",
+  "topic": "長さ pi の弦を pi/3 の位置で弾いたときのフーリエ級数解と d'Alembert 表示",
+  "statement": {
+   "tex": "弦の変位 $u(x,t)$ は $u_{tt}=c^2u_{xx}$ $(0<x<\\pi)$，$u(0,t)=u(\\pi,t)=0$，$u_t(x,0)=0$，\n\\[u(x,0)=f(x)=\\begin{cases}x&(0\\le x\\le\\frac\\pi3)\\\\ \\frac{\\pi-x}{2}&(\\frac\\pi3\\le x\\le\\pi)\\end{cases}\\]\nを満たす．\n\\begin{enumerate}\n\\item 変数分離で $u=\\sum b_n\\sin nx\\cos nct$ を求め，$b_n$ を明示せよ．$n$ が $3$ の倍数のモードがどうなるか述べよ．\n\\item $u=\\frac12\\bigl(F(x+ct)+F(x-ct)\\bigr)$ と書け，$F$ が $f$ のどのような拡張か答えよ．\n\\item $u\\bigl(\\frac\\pi3,\\frac{\\pi}{3c}\\bigr)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b_n=\\frac{3\\sin(n\\pi/3)}{\\pi n^2}$．$n\\equiv0\\pmod3$ のモードは励起されない．　(2) $F$ は $f$ の奇かつ周期 $2\\pi$ の拡張．　(3) $\\frac12\\bigl(F(\\frac{2\\pi}{3})+F(0)\\bigr)=\\frac12\\cdot\\frac\\pi6=\\frac{\\pi}{12}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "弾いた位置 $a$ が $\\frac{\\pi}{3}$ なので $\\sin\\frac{n\\pi}{3}=0$ となる倍音が消える．"
+   }
+  ],
+  "idea": {
+   "tex": "弾いた位置 $a$ が $\\frac{\\pi}{3}$ なので $\\sin\\frac{n\\pi}{3}=0$ となる倍音が消える．"
+  },
+  "methods": [],
+  "tags": [
+   "波動方程式",
+   "フーリエ級数",
+   "d'Alembertの公式",
+   "倍音"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-843",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Neumann 境界の不安定な反応拡散方程式 u_t=u_xx+pi^2 u で有界性の条件と極限を求める",
+  "topic": "Neumann 境界の不安定な反応拡散方程式 u_t=u_xx+pi^2 u で有界性の条件と極限を求める",
+  "statement": {
+   "tex": "$u_t=u_{xx}+\\pi^2u$ $(0<x<1)$，$u_x(0,t)=u_x(1,t)=0$，$u(x,0)=f(x)$ とする．\n\\begin{enumerate}\n\\item 余弦級数で解を表せ．\n\\item 解が $t\\to\\infty$ で有界にとどまる $f$ の条件と，そのときの極限関数を求めよ．\n\\item $f(x)=x-\\frac12$ のとき極限関数を明示せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $u=\\frac{a_0}{2}e^{\\pi^2t}+\\sum_{n\\ge1}a_ne^{(1-n^2)\\pi^2t}\\cos n\\pi x$，$a_n=2\\int_0^1f\\cos n\\pi x\\,dx$．　(2) $\\int_0^1f\\,dx=0$．極限 $a_1\\cos\\pi x$．　(3) $a_1=-\\frac{4}{\\pi^2}$ より $-\\frac{4}{\\pi^2}\\cos\\pi x$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "第 0 モードのみ増大し，第 1 モードが中立，それ以外は減衰する．"
+   }
+  ],
+  "idea": {
+   "tex": "第 0 モードのみ増大し，第 1 モードが中立，それ以外は減衰する．"
+  },
+  "methods": [],
+  "tags": [
+   "反応拡散方程式",
+   "Neumann境界条件",
+   "余弦級数",
+   "安定性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-844",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "四分円の扇形での Laplace 方程式：混合境界と境界値 2+sin^3 theta",
+  "topic": "四分円の扇形での Laplace 方程式：混合境界と境界値 2+sin^3 theta",
+  "statement": {
+   "tex": "$0\\le r\\le a,\\ 0\\le\\theta\\le\\frac\\pi2$ で $\\Delta u=0$，$u(r,0)=2$，$u_\\theta(r,\\frac\\pi2)=0$，$u(a,\\theta)=2+\\sin^3\\theta$，$u$ は $r\\to0$ で有界とする．\n\\begin{enumerate}\n\\item $u=2+v$ とおき，$v$ の満たす問題を書け．\n\\item $\\theta$ 方向の固有関数を求め，$\\sin^3\\theta$ をそれらで展開せよ．\n\\item $u(r,\\theta)$ を求め，$u(\\frac a2,\\frac\\pi2)$ を計算せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\Delta v=0$，$v(r,0)=0$，$v_\\theta(r,\\frac\\pi2)=0$，$v(a,\\theta)=\\sin^3\\theta$．　(2) $\\sin(2n-1)\\theta$．$\\sin^3\\theta=\\frac34\\sin\\theta-\\frac14\\sin3\\theta$．　(3) $u=2+\\frac34\\frac ra\\sin\\theta-\\frac14\\bigl(\\frac ra\\bigr)^3\\sin3\\theta$．$u(\\frac a2,\\frac\\pi2)=2+\\frac38+\\frac{1}{32}=\\frac{77}{32}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Dirichlet-Neumann 条件の固有値は $(2n-1)^2$，動径方向は $r^{2n-1}$．"
+   }
+  ],
+  "idea": {
+   "tex": "Dirichlet-Neumann 条件の固有値は $(2n-1)^2$，動径方向は $r^{2n-1}$．"
+  },
+  "methods": [],
+  "tags": [
+   "Laplace方程式",
+   "極座標",
+   "変数分離",
+   "混合境界条件"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-880",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "PDE の分類と調和関数 $\\ln(x^2+y^2)$：円環 $1\\le r\\le e$ で最大値 2，最小値 0；原点を囲む円の平均は $2\\ln\\max(|c|,R)$ で平均値性が破れる",
+  "topic": "PDE の分類と調和関数 $\\ln(x^2+y^2)$：円環 $1\\le r\\le e$ で最大値 2，最小値 0；原点を囲む円の平均は $2\\ln\\max(|c|,R)$ で平均値性が破れる",
+  "statement": {
+   "tex": "\\begin{enumerate}\n  \\item $u_t+(u_x)^2=0$，$u_t+uu_{xx}=0$，$u_{tt}-u_{xx}=\\sin u$ をそれぞれ線形・半線形・準線形・完全非線形に分類せよ．\n  \\item $u=\\ln(x^2+y^2)$ が調和であることを示し，円環 $1\\le r\\le e$ での最大値・最小値と取る場所を求めよ．\n  \\item 中心 $(c,0)$，半径 $1$ の円上の $u$ の平均を $c=2$ と $c=\\frac12$ で求め，平均値の性質が成り立つか比較せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 完全非線形，準線形，半線形　(2) $\\Delta u=0$（$r>0$）；最大 $2$（$r=e$），最小 $0$（$r=1$），ともに境界　(3) 平均は $2\\ln\\max(c,1)$：$c=2$ で $\\ln4=u(2,0)$，$c=\\frac12$ で $0\\neq u(\\frac12,0)=-\\ln4$（円板が特異点を含む）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\frac1{2\\pi}\\int_0^{2\\pi}\\ln|c+Re^{i\\phi}|\\,d\\phi=\\ln\\max(|c|,R)$（イェンセン）．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\frac1{2\\pi}\\int_0^{2\\pi}\\ln|c+Re^{i\\phi}|\\,d\\phi=\\ln\\max(|c|,R)$（イェンセン）．"
+  },
+  "methods": [],
+  "tags": [
+   "調和関数",
+   "最大値原理",
+   "平均値の性質",
+   "PDEの分類"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-881",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 35,
+  "theme": "完全非線形 1 階方程式 $u_{x_1}u_{x_2}=u+2$，$u(x_1,0)=3x_1$ を特性曲線法で：$u=x_1x_2+3x_1+\\frac23x_2$",
+  "topic": "完全非線形 1 階方程式 $u_{x_1}u_{x_2}=u+2$，$u(x_1,0)=3x_1$ を特性曲線法で：$u=x_1x_2+3x_1+\\frac23x_2$",
+  "statement": {
+   "tex": "$u_{x_1}u_{x_2}=u+2$（$x_2\\ge0$），$u(x_1,0)=3x_1$ を考える．\n\\begin{enumerate}\n  \\item $F(p,q,z)=pq-z-2$ に対する特性方程式を書き，初期条件 $p_0,q_0$ を求めよ．\n  \\item 特性曲線を解いて $u$ を求めよ．\n  \\item 原題の $u_{x_1}u_{x_2}-u=1$，$u(x_1,0)=x_1$ の解を同じ方法で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dot x_1=q$，$\\dot x_2=p$，$\\dot p=p$，$\\dot q=q$，$\\dot z=2pq$；$p_0=3$，$q_0=\\frac{3s+2}{3}$　(2) $u=\\frac{(3x_1+2)(x_2+3)}{3}-2=x_1x_2+3x_1+\\frac23x_2$　(3) $u=(x_1+1)(x_2+1)-1=x_1x_2+x_1+x_2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$v=u+2$ とおくと $v_{x_1}v_{x_2}=v$ で積の形の解．"
+   }
+  ],
+  "idea": {
+   "tex": "$v=u+2$ とおくと $v_{x_1}v_{x_2}=v$ で積の形の解．"
+  },
+  "methods": [],
+  "tags": [
+   "特性曲線法",
+   "完全非線形",
+   "1階偏微分方程式",
+   "初期値問題"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-PDE-882",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 3,
+  "minutes": 30,
+  "theme": "非斉次熱方程式 $u_t-2u_{xx}=\\sin\\frac{\\pi x}{2}$ の固有関数展開：強制モードは定常解 $\\frac{2}{\\pi^2}\\sin\\frac{\\pi x}{2}$ へ，初期モードは $e^{-9\\pi^2t/2}$ で減衰",
+  "topic": "非斉次熱方程式 $u_t-2u_{xx}=\\sin\\frac{\\pi x}{2}$ の固有関数展開：強制モードは定常解 $\\frac{2}{\\pi^2}\\sin\\frac{\\pi x}{2}$ へ，初期モードは $e^{-9\\pi^2t/2}$ で減衰",
+  "statement": {
+   "tex": "$u_t-2u_{xx}=\\sin\\frac{\\pi x}{2}$（$0<x<2$，$t>0$），$u(0,t)=u(2,t)=0$，$u(x,0)=\\sin\\frac{3\\pi x}{2}$ を考える．\n\\begin{enumerate}\n  \\item 固有値問題を解き，$u=\\sum c_n(t)\\sin\\frac{n\\pi x}{2}$ の係数が満たす方程式を書け．\n  \\item 解を求めよ．\n  \\item $t\\to\\infty$ での極限と定常解を求め，原題（$u_t-3u_{xx}=0$ on $(0,3)$，初期値 $\\sin\\frac{7\\pi x}{3}$）の解も書け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $c_n'+\\frac{n^2\\pi^2}{2}c_n=\\delta_{n1}$，$c_n(0)=\\delta_{n3}$　(2) $u=\\frac2{\\pi^2}(1-e^{-\\pi^2t/2})\\sin\\frac{\\pi x}2+e^{-9\\pi^2t/2}\\sin\\frac{3\\pi x}2$　(3) $\\frac2{\\pi^2}\\sin\\frac{\\pi x}{2}$；原題は $e^{-49\\pi^2t/3}\\sin\\frac{7\\pi x}{3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ソース項と初期値がそれぞれ 1 つのモードだけを励起する．"
+   }
+  ],
+  "idea": {
+   "tex": "ソース項と初期値がそれぞれ 1 つのモードだけを励起する．"
+  },
+  "methods": [],
+  "tags": [
+   "熱方程式",
+   "変数分離",
+   "固有関数展開",
+   "非斉次問題"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
  }
 ]

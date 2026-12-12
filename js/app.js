@@ -438,7 +438,7 @@ function renderReviewAbout() {
     <div class="kicker">お知らせ</div>
     <h1>問題の確認状況</h1>
     <div class="panel">
-      <p style="margin-top:0">EUCLEA の問題は${c.ai === c.total ? 'すべて' : `${n(c.ai)}問が`}AIによって作成されています。収録している ${n(c.total)}問のうち、<b>人による数学的な正確性・解説の十分性の確認が完了しているのは ${n(c.verified + c.fixed)}問</b>です。</p>
+      <p style="margin-top:0">EUCLEA の問題は${c.ai === c.total ? 'すべて' : `${n(c.ai)}問が`}AIによって作成されています。${c.adapted ? `そのうち ${n(c.adapted)}問は、大学院入試・Qualifying Exam・演習書などの既存の問題を参考に作り直した類題です（参考元は公開していません）。` : ''}収録している ${n(c.total)}問のうち、<b>人による数学的な正確性・解説の十分性の確認が完了しているのは ${n(c.verified + c.fixed)}問</b>です。</p>
       <p>自動検査（数式が表示できるか・答えの形式・入力用の答えと答えが一致するか）はすべての問題で通っていますが、これは答えや論理が正しいことの確認ではありません。AI による検算も、人による確認とは別に扱っています。</p>
       <p style="margin-bottom:0">問題の画面の「問題の確認状況」で、問題ごとの状態を確かめられます。検索では確認状況で絞り込めます。誤りに気づいたら、問題番号を添えて知らせてください。</p>
     </div>
@@ -1452,12 +1452,12 @@ function reviewInfoText(info) {
 function reviewStatusHTML(e) {
   const p = problemView(e);
   const r = p.review || 'pending', info = p.reviewInfo;
-  const made = p.ai ? 'この問題はAIによって作成されています。' : '';
+  const made = (p.ai ? 'この問題はAIによって作成されています。' : '') + (p.adapted ? '大学院入試・演習書などの既存の問題を参考に作り直した類題です（参考元は公開していません）。' : '');
   const body = {
     pending: `${made}現在、人による数学的な正確性・解説の十分性の確認は完了していません。`,
     partial: `${made}人が一部を確認しました（${reviewInfoText(info)}）。それ以外の部分の確認は完了していません。`,
     fix: `人による確認で修正が必要とされ、修正を待っています（確認日 ${esc(info && info.at || '')}${info && info.fx && info.fx.length ? `・要修正：${info.fx.map(k => SCOPE_JA[k] || k).join('・')}` : ''}）。答え・解説に誤りがある可能性があります。`,
-    verified: `人が数学的な正確性・解説の十分性を確認しました（${reviewInfoText(info)}）。`,
+    verified: `${p.adapted ? '既存の問題を参考に作り直した類題です。' : ''}人が数学的な正確性・解説の十分性を確認しました（${reviewInfoText(info)}）。`,
     fixed: `人による確認で指摘された点を修正し、もう一度確認しました（${reviewInfoText(info)}）。`,
   }[r];
   const human = r === 'verified' || r === 'fixed' ? '済み' : r === 'partial' ? '一部のみ' : r === 'fix' ? '修正待ち' : '未完了';
@@ -1466,7 +1466,7 @@ function reviewStatusHTML(e) {
         <p>${body}</p>
         <ul class="rv-list">
           <li><span>公開</span><b>公開中</b></li>
-          <li><span>自動検査（数式の表示・答えの形式・入力用の答えと答えの一致）</span><b>通過</b></li>
+          <li><span>自動検査（${p.grading ? '数式の表示・答えの形式・入力用の答えと答えの一致' : '数式の表示'}）</span><b>通過</b></li>
           <li><span>人による数学的確認</span><b>${human}</b></li>
           ${info && info.pg ? `<li><span>難易度・分類（教材としての確認）</span><b>${['level', 'classification'].map(k => ({ ok: 'OK', fix: '見直し待ち', unchecked: '未確認' }[info.pg[k]] || '未確認')).join('・')}</b></li>` : ''}
         </ul>

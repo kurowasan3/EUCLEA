@@ -1053,5 +1053,382 @@
    },
    "verified": false
   }
+ },
+ {
+  "id": "GE-LGE-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 3,
+  "minutes": 30,
+  "theme": "パラメータ付き2次曲面の型の判定",
+  "topic": "パラメータ付き2次曲面の型の判定",
+  "statement": {
+   "tex": "実数 $t$ に対し，$\\mathbb R^3$ の2次曲面\n\\[Q_t:\\ x^2+y^2-z^2+t(xy+yz+zx)=1\\]\nを考える．\n\\begin{enumerate}\n  \\item 各 $t$ について $Q_t$ の型（楕円面・一葉双曲面・二葉双曲面・柱面など）を決定せよ．\n  \\item $Q_t$ が直線を含むような $t$ の範囲を求めよ．\n  \\item $Q_2$ の方程式を平方完成し，$Q_2$ がどの方向に平行な直線の和集合かを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $t<2$：一葉双曲面，$t=2$：双曲柱面，$t>2$：二葉双曲面　(2) $t\\leqq2$　(3) $(x+y+z)^2-2z^2=1$，方向 $(1,-1,0)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "係数行列は $A_t=\\begin{pmatrix}1&t/2&t/2\\\\t/2&1&t/2\\\\t/2&t/2&-1\\end{pmatrix}$．\n\n(1) $(1,-1,0)$ は固有値 $1-\\frac t2$ の固有ベクトル．その直交補空間 $\\langle u=\\frac1{\\sqrt2}(1,1,0),\\ e_3\\rangle$ 上で $su+we_3$ を代入すると，2次形式は\n\\[\\left(1+\\frac t2\\right)s^2+\\sqrt2\\,t\\,sw-w^2,\\qquad\\det\\begin{pmatrix}1+\\frac t2&\\frac t{\\sqrt2}\\\\\\frac t{\\sqrt2}&-1\\end{pmatrix}=-\\frac{t^2+t+2}2<0\\]\n（$t^2+t+2$ の判別式は負）．よってこの平面上の固有値は常に正1つ・負1つ．符号は残りの固有値 $1-\\frac t2$ で決まる：\n\\begin{itemize}\n  \\item $t<2$：符号 $(+,+,-)$ で $X^TA_tX=1$ は\\textbf{一葉双曲面}．\n  \\item $t=2$：$(+,0,-)$ で\\textbf{双曲柱面}．\n  \\item $t>2$：$(+,-,-)$ で\\textbf{二葉双曲面}．\n\\end{itemize}\n（検算：$\\det A_t=\\frac{(t-2)(t^2+t+2)}4$．）\n\n(2) 一葉双曲面と双曲柱面は線織面なので直線を含む．二葉双曲面 $\\lambda X^2-\\mu Y^2-\\nu Z^2=1$（$\\lambda,\\mu,\\nu>0$）上では $|X|\\geqq\\lambda^{-1/2}$．直線 $p+sv$ が含まれるなら，$v_1\\neq0$ だと $X$ 座標が $0$ を通るので不可，$v_1=0$ だと2次の係数 $-\\mu v_2^2-\\nu v_3^2<0$ が $0$ にならず不可．よって $\\boldsymbol{t\\leqq2}$．\n\n(3) $x^2+y^2-z^2+2(xy+yz+zx)=(x+y)^2+2z(x+y)-z^2=(x+y+z)^2-2z^2$．よって $Q_2:(x+y+z)^2-2z^2=1$．$x+y$ と $z$ は $(1,-1,0)$ 方向の平行移動で不変なので，$Q_2$ は $(1,-1,0)$ に平行な直線の和集合（双曲線 $(x+y+z)^2-2z^2=1$ を底とする柱面）．"
+   }
+  ],
+  "idea": {
+   "tex": "係数行列は $A_t=\\begin{pmatrix}1&t/2&t/2\\\\t/2&1&t/2\\\\t/2&t/2&-1\\end{pmatrix}$．\n\n(1) $(1,-1,0)$ は固有値 $1-\\frac t2$ の固有ベクトル．その直交補空間 $\\langle u=\\frac1{\\sqrt2}(1,1,0),\\ e_3\\rangle$ 上で $su+we_3$ を代入すると，2次形式は\n\\[\\left(1+\\frac t2\\right)s^2+\\sqrt2\\,t\\,sw-w^2,\\qquad\\det\\begin{pmatrix}1+\\frac t2&\\frac t{\\sqrt2}\\\\\\frac t{\\sqrt2}&-1\\end{pmatrix}=-\\frac{t^2+t+2}2<0\\]\n（$t^2+t+2$ の判別式は負）．よってこの平面上の固有値は常に正1つ・負1つ．符号は残りの固有値 $1-\\frac t2$ で決まる：\n\\begin{itemize}\n  \\item $t<2$：符号 $(+,+,-)$ で $X^TA_tX=1$ は\\textbf{一葉双曲面}．\n  \\item $t=2$：$(+,0,-)$ で\\textbf{双曲柱面}．\n  \\item $t>2$：$(+,-,-)$ で\\textbf{二葉双曲面}．\n\\end{itemize}\n（検算：$\\det A_t=\\frac{(t-2)(t^2+t+2)}4$．）\n\n(2) 一葉双曲面と双曲柱面は線織面なので直線を含む．二葉双曲面 $\\lambda X^2-\\mu Y^2-\\nu Z^2=1$（$\\lambda,\\mu,\\nu>0$）上では $|X|\\geqq\\lambda^{-1/2}$．直線 $p+sv$ が含まれるなら，$v_1\\neq0$ だと $X$ 座標が $0$ を通るので不可，$v_1=0$ だと2次の係数 $-\\mu v_2^2-\\nu v_3^2<0$ が $0$ にならず不可．よって $\\boldsymbol{t\\leqq2}$．\n\n(3) $x^2+y^2-z^2+2(xy+yz+zx)=(x+y)^2+2z(x+y)-z^2=(x+y+z)^2-2z^2$．よって $Q_2:(x+y+z)^2-2z^2=1$．$x+y$ と $z$ は $(1,-1,0)$ 方向の平行移動で不変なので，$Q_2$ は $(1,-1,0)$ に平行な直線の和集合（双曲線 $(x+y+z)^2-2z^2=1$ を底とする柱面）．"
+  },
+  "methods": [],
+  "tags": [
+   "2次曲面",
+   "対称行列",
+   "固有値",
+   "符号数",
+   "線織面"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-LGE-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 4,
+  "minutes": 40,
+  "theme": "線形制約つき最小二乗：アフィン部分空間への射影",
+  "topic": "線形制約つき最小二乗：アフィン部分空間への射影",
+  "statement": {
+   "tex": "$X$ を $n\\times p$ 列フルランク，$\\Lambda$ を $p\\times r$ 列フルランクとし，$\\Lambda'\\beta=d$ の下で $\\|Y-X\\beta\\|^2$ を最小化する．\n\\begin{enumerate}\n  \\item ラグランジュ乗数法により解が\n  \\[\\hat\\beta_c=\\hat\\beta-(X'X)^{-1}\\Lambda\\bigl(\\Lambda'(X'X)^{-1}\\Lambda\\bigr)^{-1}(\\Lambda'\\hat\\beta-d)\\]\n  （$\\hat\\beta$ は制約なしの最小二乗解）となることを示せ．\n  \\item $X\\hat\\beta_c$ は $Y$ の，アフィン部分空間 $\\{X\\beta\\mid\\Lambda'\\beta=d\\}$ への直交射影であることを示せ．\n  \\item $\\|Y-X\\hat\\beta_c\\|^2-\\|Y-X\\hat\\beta\\|^2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $(\\Lambda'\\hat\\beta-d)'\\bigl(\\Lambda'(X'X)^{-1}\\Lambda\\bigr)^{-1}(\\Lambda'\\hat\\beta-d)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $L=\\|Y-X\\beta\\|^2+2\\mu'(\\Lambda'\\beta-d)$．$X'X\\beta-X'Y+\\Lambda\\mu=0$ より $\\beta=\\hat\\beta-(X'X)^{-1}\\Lambda\\mu$．制約から $\\mu=(\\Lambda'(X'X)^{-1}\\Lambda)^{-1}(\\Lambda'\\hat\\beta-d)$．\n(2) アフィン部分空間 $A=\\{X\\beta\\mid\\Lambda'\\beta=d\\}$ の方向空間は $D=\\{X\\delta\\mid\\Lambda'\\delta=0\\}$．$Y-X\\hat\\beta_c=(Y-X\\hat\\beta)+X(X'X)^{-1}\\Lambda\\mu$．第1項は $C(X)$ に直交，第2項と $X\\delta$ の内積は $\\mu'\\Lambda'\\delta=0$．よって $Y-X\\hat\\beta_c\\perp D$ で，$X\\hat\\beta_c\\in A$．\n(3) $X\\hat\\beta-X\\hat\\beta_c\\in C(X)$ と $Y-X\\hat\\beta\\perp C(X)$ よりピタゴラス：差 $=\\|X(X'X)^{-1}\\Lambda\\mu\\|^2=\\mu'\\Lambda'(X'X)^{-1}\\Lambda\\mu$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $L=\\|Y-X\\beta\\|^2+2\\mu'(\\Lambda'\\beta-d)$．$X'X\\beta-X'Y+\\Lambda\\mu=0$ より $\\beta=\\hat\\beta-(X'X)^{-1}\\Lambda\\mu$．制約から $\\mu=(\\Lambda'(X'X)^{-1}\\Lambda)^{-1}(\\Lambda'\\hat\\beta-d)$．\n(2) アフィン部分空間 $A=\\{X\\beta\\mid\\Lambda'\\beta=d\\}$ の方向空間は $D=\\{X\\delta\\mid\\Lambda'\\delta=0\\}$．$Y-X\\hat\\beta_c=(Y-X\\hat\\beta)+X(X'X)^{-1}\\Lambda\\mu$．第1項は $C(X)$ に直交，第2項と $X\\delta$ の内積は $\\mu'\\Lambda'\\delta=0$．よって $Y-X\\hat\\beta_c\\perp D$ で，$X\\hat\\beta_c\\in A$．\n(3) $X\\hat\\beta-X\\hat\\beta_c\\in C(X)$ と $Y-X\\hat\\beta\\perp C(X)$ よりピタゴラス：差 $=\\|X(X'X)^{-1}\\Lambda\\mu\\|^2=\\mu'\\Lambda'(X'X)^{-1}\\Lambda\\mu$．"
+  },
+  "methods": [],
+  "tags": [
+   "直交射影",
+   "アフィン部分空間",
+   "制約つき最小二乗",
+   "ラグランジュ乗数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-LGE-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 3,
+  "minutes": 35,
+  "theme": "リッジ回帰のハット行列は射影でない：特異値分解による記述",
+  "topic": "リッジ回帰のハット行列は射影でない：特異値分解による記述",
+  "statement": {
+   "tex": "$X$ を $n\\times p$ 行列，特異値分解 $X=UDV'$（$D=\\mathrm{diag}(d_1,\\dots,d_p)$，$d_i>0$）とする．$\\lambda>0$ に対しリッジ推定量 $\\hat\\beta_\\lambda=(X'X+\\lambda I)^{-1}X'Y$ を考える．\n\\begin{enumerate}\n  \\item $X\\hat\\beta_\\lambda=H_\\lambda Y$，$H_\\lambda=U\\,\\mathrm{diag}\\!\\left(\\frac{d_i^2}{d_i^2+\\lambda}\\right)U'$ を示せ．\n  \\item $H_\\lambda$ は対称だが冪等でない（直交射影でない）ことを示し，$\\lambda\\to0$ で $C(X)$ への直交射影に収束することを示せ．\n  \\item 有効自由度 $\\mathrm{tr}H_\\lambda$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $\\sum_i\\dfrac{d_i^2}{d_i^2+\\lambda}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $X'X+\\lambda I=V(D^2+\\lambda I)V'$，$X(X'X+\\lambda I)^{-1}X'=UD(D^2+\\lambda)^{-1}DU'$．\n(2) 固有値 $\\frac{d_i^2}{d_i^2+\\lambda}\\in(0,1)$ なので $H^2\\ne H$．$\\lambda\\to0$ で固有値 $\\to1$，$UU'$（$C(X)=C(U)$ への射影）．\n(3) トレースは固有値の和．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $X'X+\\lambda I=V(D^2+\\lambda I)V'$，$X(X'X+\\lambda I)^{-1}X'=UD(D^2+\\lambda)^{-1}DU'$．\n(2) 固有値 $\\frac{d_i^2}{d_i^2+\\lambda}\\in(0,1)$ なので $H^2\\ne H$．$\\lambda\\to0$ で固有値 $\\to1$，$UU'$（$C(X)=C(U)$ への射影）．\n(3) トレースは固有値の和．"
+  },
+  "methods": [],
+  "tags": [
+   "直交射影",
+   "特異値分解",
+   "リッジ回帰",
+   "ハット行列"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-LGE-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 3,
+  "minutes": 40,
+  "theme": "2 次曲面 ${}^t\\boldsymbol xA_a\\boldsymbol x=\\pm1$（$A_a$ 三重対角）の型の $a$ による分類：連結性とコンパクト性",
+  "topic": "2 次曲面 ${}^t\\boldsymbol xA_a\\boldsymbol x=\\pm1$（$A_a$ 三重対角）の型の $a$ による分類：連結性とコンパクト性",
+  "statement": {
+   "tex": "$A_a=\\begin{pmatrix}1&a&0\\\\a&1&a\\\\0&a&1\\end{pmatrix}$（$a\\ge0$）とし，$S_a^\\pm=\\{\\boldsymbol x\\in\\mathbb R^3\\mid{}^t\\boldsymbol xA_a\\boldsymbol x=\\pm1\\}$ とする．\n\\begin{enumerate}\n  \\item $A_a$ の固有値と正規直交固有ベクトルを求めよ．\n  \\item $S_a^+$ の型（楕円面・一葉双曲面・楕円柱面など）を $a$ で分類し，コンパクトとなる条件を求めよ．\n  \\item $S_a^-$ が空でない条件と，そのときの連結成分の個数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$：$\\frac1{\\sqrt2}(1,0,-1)$；$1\\pm\\sqrt2a$：$\\frac12(1,\\pm\\sqrt2,1)$　(2) $0\\le a<\\frac1{\\sqrt2}$ 楕円面（コンパクト），$a=\\frac1{\\sqrt2}$ 楕円柱面，$a>\\frac1{\\sqrt2}$ 一葉双曲面　(3) $a>\\frac1{\\sqrt2}$；二葉双曲面で 2 成分"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固有多項式 $(1-x)((1-x)^2-2a^2)$．\n(2) 主軸座標で $X^2+(1+\\sqrt2a)Y^2+(1-\\sqrt2a)Z^2=1$．$1-\\sqrt2a$ の符号で分類．コンパクト $\\iff$ すべて正．\n(3) 左辺 $=-1$ には負の固有値が必要．負 1 個・正 2 個で $-(\\text{正})+|\\lambda|Z^2=1$ 型，$Z$ の符号で 2 成分．$a=\\frac1{\\sqrt2}$ では左辺 $\\ge0$ で空．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 固有多項式 $(1-x)((1-x)^2-2a^2)$．\n(2) 主軸座標で $X^2+(1+\\sqrt2a)Y^2+(1-\\sqrt2a)Z^2=1$．$1-\\sqrt2a$ の符号で分類．コンパクト $\\iff$ すべて正．\n(3) 左辺 $=-1$ には負の固有値が必要．負 1 個・正 2 個で $-(\\text{正})+|\\lambda|Z^2=1$ 型，$Z$ の符号で 2 成分．$a=\\frac1{\\sqrt2}$ では左辺 $\\ge0$ で空．"
+  },
+  "methods": [],
+  "tags": [
+   "2次曲面",
+   "主軸変換",
+   "固有値",
+   "連結性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-LGE-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 3,
+  "minutes": 40,
+  "theme": "$O(3)$ の行列式 $-1$ の元は回転鏡映，$SO(4)$ は固有値 1 をもたない例，具体行列の回転軸と角",
+  "topic": "$O(3)$ の行列式 $-1$ の元は回転鏡映，$SO(4)$ は固有値 1 をもたない例，具体行列の回転軸と角",
+  "statement": {
+   "tex": "\\begin{enumerate}\n  \\item $A\\in O(3)$，$\\det A=-1$ ならば $A$ は固有値 $-1$ をもち，ある軸のまわりの回転とその軸に垂直な平面に関する鏡映の合成であることを示せ．\n  \\item $SO(4)$ の元で固有値 $1$ をもたないものの例を挙げよ．\n  \\item $A=\\frac13\\begin{pmatrix}2&-1&2\\\\2&2&-1\\\\-1&2&2\\end{pmatrix}$ が $SO(3)$ に属することを確かめ，回転軸と回転角を求めよ．$-A$ はどのような変換か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $R_\\theta\\oplus R_\\varphi$（$\\theta,\\varphi\\notin2\\pi\\mathbb Z$）　(3) 軸 $\\langle(1,1,1)\\rangle$，角 $\\frac\\pi3$；$-A$ は軸 $(1,1,1)$ まわりの角 $\\frac{4\\pi}3$ の回転と，軸に垂直な平面に関する鏡映の合成"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固有値は絶対値 1 で，複素共役の対と実数．積が $-1$ なので実固有値 $-1$ をもつ．その固有ベクトルの直交補空間は不変で，そこでの制限は $SO(2)$．\n(2) $\\det=1$，固有値 $e^{\\pm i\\theta},e^{\\pm i\\varphi}$．\n(3) ${}^tAA=E$，$\\det A=1$．$(A-E)\\boldsymbol x=0$ から $(1,1,1)$．$\\mathrm{tr}A=2=1+2\\cos\\varphi$．$-A$：軸方向に $-1$，垂直面では $-R_{\\pi/3}=R_{4\\pi/3}$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 固有値は絶対値 1 で，複素共役の対と実数．積が $-1$ なので実固有値 $-1$ をもつ．その固有ベクトルの直交補空間は不変で，そこでの制限は $SO(2)$．\n(2) $\\det=1$，固有値 $e^{\\pm i\\theta},e^{\\pm i\\varphi}$．\n(3) ${}^tAA=E$，$\\det A=1$．$(A-E)\\boldsymbol x=0$ から $(1,1,1)$．$\\mathrm{tr}A=2=1+2\\cos\\varphi$．$-A$：軸方向に $-1$，垂直面では $-R_{\\pi/3}=R_{4\\pi/3}$．"
+  },
+  "methods": [],
+  "tags": [
+   "直交群",
+   "回転",
+   "鏡映",
+   "固有値"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-LGE-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 3,
+  "minutes": 35,
+  "theme": "双曲放物面 $z=xy$ の二重線織性：接平面との交わりは 2 直線 $(x-a)(y-b)=0$",
+  "topic": "双曲放物面 $z=xy$ の二重線織性：接平面との交わりは 2 直線 $(x-a)(y-b)=0$",
+  "statement": {
+   "tex": "$S=\\{(x,y,z)\\mid z=xy\\}$ とする．\n\\begin{enumerate}\n  \\item 点 $P=(a,b,ab)$ における接平面 $H_P$ の方程式を求めよ．\n  \\item $H_P\\cap S$ が $P$ を通る 2 直線の和集合であることを示し，その方向ベクトルを求めよ．\n  \\item $S$ 上の直線は (2) の 2 族のいずれかに属し，同じ族の異なる 2 直線はねじれの位置にあることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $z=bx+ay-ab$　(2) $(x-a)(y-b)=0$ より $L_1:\\{x=a,z=ay\\}$（方向 $(0,1,a)$），$L_2:\\{y=b,z=bx\\}$（方向 $(1,0,b)$）　(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $z_x=y,z_y=x$．\n(2) $xy-bx-ay+ab=(x-a)(y-b)$．\n(3) 直線 $\\boldsymbol p+s\\boldsymbol d$ が $S$ に含まれる条件は，$s^2$ の係数 $d_1d_2=0$．$d_1=0$ なら $x$ 一定の族．$x=a$ と $x=a'$ の直線は平行でない（方向 $(0,1,a)$，$(0,1,a')$）かつ交わらない（$x$ が異なる）．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $z_x=y,z_y=x$．\n(2) $xy-bx-ay+ab=(x-a)(y-b)$．\n(3) 直線 $\\boldsymbol p+s\\boldsymbol d$ が $S$ に含まれる条件は，$s^2$ の係数 $d_1d_2=0$．$d_1=0$ なら $x$ 一定の族．$x=a$ と $x=a'$ の直線は平行でない（方向 $(0,1,a)$，$(0,1,a')$）かつ交わらない（$x$ が異なる）．"
+  },
+  "methods": [],
+  "tags": [
+   "線織面",
+   "双曲放物面",
+   "接平面",
+   "ねじれの位置"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-LGE-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 3,
+  "minutes": 40,
+  "theme": "$U(3)$ と $S^1\\times SU(3)$：位相同型だが群同型でない（中心 $S^1$ は連結，$S^1\\times\\mathbb Z/3$ は非連結），$U(n)\\cong(S^1\\times SU(n))/\\mathbb Z/n$",
+  "topic": "$U(3)$ と $S^1\\times SU(3)$：位相同型だが群同型でない（中心 $S^1$ は連結，$S^1\\times\\mathbb Z/3$ は非連結），$U(n)\\cong(S^1\\times SU(n))/\\mathbb Z/n$",
+  "statement": {
+   "tex": "\\begin{enumerate}\n  \\item $U(n)$ と $SU(n)$ の中心を求めよ．\n  \\item $U(n)\\to S^1\\times SU(n)$，$A\\mapsto(\\det A,\\ \\mathrm{diag}(\\det A^{-1},1,\\dots,1)A)$ が同相写像であることを示せ．\n  \\item $U(3)$ と $S^1\\times SU(3)$ は群として同型でないことを示せ．\n  \\item $S^1\\times SU(n)\\to U(n)$，$(z,B)\\mapsto zB$ が全射準同型で核が $\\mathbb Z/n$ であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $U(n)$：$\\{zE\\mid|z|=1\\}\\cong S^1$；$SU(n)$：$\\{\\zeta E\\mid\\zeta^n=1\\}$　(2) 証明　(3) 中心の連結性　(4) 核 $\\{(\\zeta^{-1},\\zeta E)\\}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) $S^1\\times SU(3)$ の中心は $S^1\\times\\mathbb Z/3$．\n(4) $\\det(zB)=z^n$ で全射．"
+   }
+  ],
+  "idea": {
+   "tex": "(3) $S^1\\times SU(3)$ の中心は $S^1\\times\\mathbb Z/3$．\n(4) $\\det(zB)=z^n$ で全射．"
+  },
+  "methods": [],
+  "tags": [
+   "ユニタリ群",
+   "中心",
+   "リー群",
+   "商群"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-LGE-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 3,
+  "minutes": 30,
+  "theme": "直線の係数ベクトルに作用する鏡映の $3\\times3$ 行列と，単位円の接線族 $(2t,t^2-1,-(t^2+1))$ の像",
+  "topic": "直線の係数ベクトルに作用する鏡映の $3\\times3$ 行列と，単位円の接線族 $(2t,t^2-1,-(t^2+1))$ の像",
+  "statement": {
+   "tex": "平面の直線 $\\alpha x+\\beta y+\\gamma=0$ を係数ベクトル $(\\alpha,\\beta,\\gamma)^{\\mathsf T}$ で表す．\n\\begin{enumerate}\n  \\item 点 $\\vec b$ を通り単位法線 $\\vec n$ をもつ直線 $B$ に関する鏡映で，直線 $A$ を写した直線の係数ベクトルが $M(\\alpha,\\beta,\\gamma)^{\\mathsf T}$ となる $3\\times3$ 行列 $M$ を $\\vec b,\\vec n$ で表せ．\n  \\item $\\det M$ を求めよ．\n  \\item 直線族 $D_t:\\ 2tx+(t^2-1)y-(t^2+1)=0$（$t\\in\\mathbb R$）はすべて単位円に接することを示せ．\n  \\item 直線 $y=1$ に関する鏡映による $D_t$ の像の係数ベクトルを求め，それらがすべて接する円を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $M=\\begin{pmatrix}I-2\\vec n\\vec n^{\\mathsf T}&\\vec 0\\\\2(\\vec n\\cdot\\vec b)\\vec n^{\\mathsf T}&1\\end{pmatrix}$　(2) $-1$　(4) $(2t,\\,1-t^2,\\,t^2-3)$；中心 $(0,2)$，半径 $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 鏡映 $R(\\vec p)=H\\vec p+2(\\vec n\\cdot\\vec b)\\vec n$（$H=I-2\\vec n\\vec n^{\\mathsf T}$）は対合．$\\vec a\\cdot R(\\vec q)+\\gamma=(H\\vec a)\\cdot\\vec q+2(\\vec n\\cdot\\vec b)(\\vec n\\cdot\\vec a)+\\gamma$．\n(3) $(2t)^2+(t^2-1)^2=(t^2+1)^2$ より原点からの距離は 1．\n(4) $\\vec n=(0,1)$，$\\vec n\\cdot\\vec b=1$．$(0,2)$ からの距離は $\\frac{|2(1-t^2)+t^2-3|}{t^2+1}=1$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 鏡映 $R(\\vec p)=H\\vec p+2(\\vec n\\cdot\\vec b)\\vec n$（$H=I-2\\vec n\\vec n^{\\mathsf T}$）は対合．$\\vec a\\cdot R(\\vec q)+\\gamma=(H\\vec a)\\cdot\\vec q+2(\\vec n\\cdot\\vec b)(\\vec n\\cdot\\vec a)+\\gamma$．\n(3) $(2t)^2+(t^2-1)^2=(t^2+1)^2$ より原点からの距離は 1．\n(4) $\\vec n=(0,1)$，$\\vec n\\cdot\\vec b=1$．$(0,2)$ からの距離は $\\frac{|2(1-t^2)+t^2-3|}{t^2+1}=1$．"
+  },
+  "methods": [],
+  "tags": [
+   "鏡映",
+   "射影的表示",
+   "直線族",
+   "包絡線"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
  }
 ]

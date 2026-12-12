@@ -144,14 +144,15 @@ ok(RS.validate(v2a, {'P1': P}) == [] and RS.state_of(P, v2a['results']['P1'])[0]
 d2 = copy.deepcopy(v2a); RS.add_record(d2, P, items(), 'B', '2026-12-13', 'test')
 ok(d2['results']['P1']['history'][0]['scope'] == ['statement', 'answer', 'solution'] and RS.validate(d2, {'P1': P}) == [], '旧形式の記録に新しい記録を足すと、旧記録は history に残る')
 
-# ---- 既存の1,030問の状態（記録が無いので全問「人による確認前」。集計とアプリ用データが一致）
+# ---- 既存の問題の状態（記録が無いので全問「人による確認前」。集計とアプリ用データが一致。数は実データから）
 real_all = RS.load_problems(ROOT)
 st_all = RS.states(real_all, RS.load_human(ROOT))
-ok(len(real_all) == 1030 and all(s_ == 'pending' for s_, _ in st_all.values()), '既存の1,030問はすべて「人による確認前」のまま')
+n_pub = sum(1 for p in real_all.values() if p['quality']['status'] == 'published')
+ok(len(real_all) >= 1030 and all(s_ == 'pending' for s_, _ in st_all.values()), f'既存の {len(real_all)}問はすべて「人による確認前」のまま')
 idx0 = json.loads((ROOT / 'data' / 'index.json').read_text(encoding='utf-8'))
-ok(len(idx0['problems']) == 1030 and all('rv' not in e for e in idx0['problems']), 'アプリ用データも1,030問すべて確認前（rv なし）')
+ok(len(idx0['problems']) == n_pub and all('rv' not in e for e in idx0['problems']), f'アプリ用データ（公開の {n_pub}問）もすべて確認前（rv なし）')
 rep = json.loads((ROOT / 'docs' / 'audit' / 'coverage-report.json').read_text(encoding='utf-8'))
-ok(rep['totals']['review'] == {'pending': 1030}, f'収録状況の集計も 確認前 1,030問（{rep["totals"]["review"]}）')
+ok(rep['totals']['review'] == {'pending': len(real_all)}, f'収録状況の集計も すべて確認前（{rep["totals"]["review"]}）')
 
 # ---- 試行シート：AI による問題別の注意点が残っていない
 md = (ROOT / 'docs' / 'review' / 'pilot-01.md').read_text(encoding='utf-8')

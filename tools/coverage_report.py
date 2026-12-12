@@ -104,6 +104,8 @@ def main():
         return EXAM_LEVELS.get(p['level'], str(p['level'])) if course_of[p['field']] != 'univ' else UNIV_LEVELS[p['level']]
 
     rstate = RS.states(probs, RS.load_human(ROOT))
+    syl0 = load('content/syllabus.json')
+    in_unit_ids = {i for f in syl0['fields'] for u in f['units'] for i in u['problems']}
     per = {}
     for i, p in probs.items():
         q = p.get('quality', {})
@@ -123,7 +125,8 @@ def main():
             'tech_support': len(p.get('technique_support') or []),
             'in_app': i in app_ids,
             'proof': bool(re.search(r'記述', (p.get('grading') or {}).get('spec', ''))),
-            'source': 'original' if not p.get('provenance', {}).get('source') else 'recorded',
+            'rights': p.get('provenance', {}).get('rights') or 'original',
+            'unit': p['id'] in in_unit_ids,
         }
 
     # ---- 単元 ----
@@ -179,8 +182,10 @@ def main():
                 'priority': round(score, 1), 'note': u.get('note', ''),
             })
     unmapped = sorted(i for i in probs if i not in in_unit)
-    if unmapped:
-        errors.append(f'どの単元にも入っていない問題：{len(unmapped)}問（{unmapped[:5]}…）')
+    # 独自に作った問題は必ず単元に入れる。院試類題（provenance.rights = adapted）は単元の割り当てが済むまで「単元未割り当て」として数える
+    bad_unmapped = [i for i in unmapped if probs[i].get('provenance', {}).get('rights') != 'adapted']
+    if bad_unmapped:
+        errors.append(f'どの単元にも入っていない問題：{len(bad_unmapped)}問（{bad_unmapped[:5]}…）')
 
     # ---- 分野・コース ----
     def summarize(ids):
@@ -201,6 +206,8 @@ def main():
             'withTechMain': sum(per[i]['tech_ok'] for i in ids),
             'techMainInData': sum(i in linked_main for i in ids),
             'inApp': sum(per[i]['in_app'] for i in ids),
+            'adapted': sum(per[i]['rights'] == 'adapted' for i in ids),
+            'unitUnassigned': sum(not per[i]['unit'] for i in ids),
         }
 
     by_field = []
@@ -223,17 +230,23 @@ def main():
 
     # ---- 重複・孤立 ----
     sh = {i: shingles(norm_stmt(p['statement']['tex'])) for i, p in probs.items()}
+    # 近い問題文：全組を比べると問題数の2乗で遅いので、大学数学は同じ分野の中、検定・アクチュアリーは同じコースの中だけ比べる
     near = []
-    ids = sorted(probs)
-    for a in range(len(ids)):
-        for b in range(a + 1, len(ids)):
-            x, y = sh[ids[a]], sh[ids[b]]
-            if not x or not y or min(len(x), len(y)) / max(len(x), len(y)) < 0.6:
-                continue
-            j = len(x & y) / len(x | y)
-            if j >= 0.6:
-                near.append([ids[a], ids[b], round(j, 2)])
-    near.sort(key=lambda r: -r[2])
+    groups = collections.defaultdict(list)
+    for i in sorted(probs):
+        groups[per[i]['field'] if per[i]['course'] == 'univ' else per[i]['course']].append(i)
+    for g in sorted(groups):
+        ids = groups[g]
+        for a in range(len(ids)):
+            x = sh[ids[a]]
+            for b in range(a + 1, len(ids)):
+                y = sh[ids[b]]
+                if not x or not y or min(len(x), len(y)) / max(len(x), len(y)) < 0.6:
+                    continue
+                j = len(x & y) / len(x | y)
+                if j >= 0.6:
+                    near.append([ids[a], ids[b], round(j, 2)])
+    near.sort(key=lambda r: (-r[2], r[0], r[1]))
     cols = {}
     for fp in sorted(glob.glob(str(ROOT / 'content' / 'collections' / '*.json'))):
         c = json.loads(Path(fp).read_text(encoding='utf-8'))
@@ -247,13 +260,18 @@ def main():
 
     # ---- README との照合 ----
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-    tot = len(probs)
-    cnt = {c['course']: c['problems'] for c in by_course}
+    pub = {i for i in probs if per[i]['status'] == 'published'}
+    tot = len(pub)
+    cnt = {cid: sum(1 for i in pub if per[i]['course'] == cid) for cid, _, _ in COURSES}
+    adapted = sum(1 for i in pub if per[i]['rights'] == 'adapted')
+    hidden = len(probs) - len(pub)
     expect = [
-        (f'収録数は {tot:,}問', '総数'),
-        (f'計{cnt["univ"]}問', '大学数学'),
+        (f'収録数は {tot:,}問', '総数（公開）'),
+        (f'計{cnt["univ"]:,}問', '大学数学'),
         (f'計{cnt["suken1"] + cnt["stat"]}問', '数検・統計検定'),
         (f'計{cnt["actuary"]}問', 'アクチュアリー'),
+        (f'院試類題 {adapted:,}問', '院試類題'),
+        (f'非公開 {hidden:,}問', '非公開'),
         (f'{len(cards)}枚', '解法カード'),
     ]
     for s, what in expect:
@@ -265,7 +283,8 @@ def main():
         'schema': 'euclea.coverage-report/1',
         'dataVersion': idx.get('dataVersion'),
         'totals': {
-            'problems': tot, 'inApp': len(app_ids & set(probs)), 'appOnly': sorted(app_ids - set(probs)),
+            'problems': len(probs), 'published': tot, 'hidden': hidden, 'inApp': len(app_ids & set(probs)), 'appOnly': sorted(app_ids - set(probs)),
+            'unitUnassignedIds': len(unmapped),
             'fields': len(fields), 'units': units_total,
             'unitsCovered': sum(1 for u in unit_rows if u['count']),
             'unitsFull': sum(1 for u in unit_rows if u['filled'] >= u['need']),
@@ -297,7 +316,7 @@ def main():
         jp.write_text(out_json, encoding='utf-8')
         mp.write_text(out_md, encoding='utf-8')
     t = report['totals']
-    print(f'問題 {t["problems"]}問（アプリ {t["inApp"]}）・{t["fields"]}分野・{t["units"]}単元（問題あり {t["unitsCovered"]}・目標達成 {t["unitsFull"]}）'
+    print(f'問題 {t["problems"]}問（公開 {t["published"]}・アプリ {t["inApp"]}・単元未割り当て {t["unitUnassignedIds"]}）・{t["fields"]}分野・{t["units"]}単元（問題あり {t["unitsCovered"]}・目標達成 {t["unitsFull"]}）'
           f'・目標の枠 {t["target"]} のうち {t["filled"]} を満たす・人による数学的確認済み {t["review"].get("verified", 0) + t["review"].get("fixed", 0)}問・近い問題文 {len(near)}組')
     for e in errors:
         print('  誤り：' + e)

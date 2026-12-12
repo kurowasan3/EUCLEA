@@ -138,8 +138,8 @@ const RV = { p: 'partial', x: 'fix', v: 'verified', f: 'fixed' };
 export const reviewOf = (e) => (e && RV[e.rv]) || 'pending';
 export const isHumanVerified = (e) => { const r = reviewOf(e); return r === 'verified' || r === 'fixed'; };
 export function reviewCounts(entries) {
-  const c = { pending: 0, partial: 0, fix: 0, verified: 0, fixed: 0, ai: 0, total: 0 };
-  for (const e of entries) { c[reviewOf(e)]++; c.total++; if (e.ai) c.ai++; }
+  const c = { pending: 0, partial: 0, fix: 0, verified: 0, fixed: 0, ai: 0, adapted: 0, total: 0 };
+  for (const e of entries) { c[reviewOf(e)]++; c.total++; if (e.ai) c.ai++; if (e.ad) c.adapted++; }
   return c;
 }
 
@@ -151,7 +151,7 @@ export function getProblem(id) {
   if (!e) return undefined;
   const f = fieldByKey[e.f] || {};
   const base = { id, field: e.f, subject: f.subject, fieldName: f.name, level: e.lv, levelName: levelNameOf(e.lv, e.f),
-    minutes: e.t || null, theme: e.th || null, tags: e.tg || [], review: reviewOf(e), ai: !!e.ai,
+    minutes: e.t || null, theme: e.th || null, tags: e.tg || [], review: reviewOf(e), ai: !!e.ai, adapted: !!e.ad,
     verified: reviewOf(e) === 'verified' || reviewOf(e) === 'fixed' };
   if (e.kind === 'builtin') {
     const p = builtinById[id];

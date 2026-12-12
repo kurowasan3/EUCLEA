@@ -9,7 +9,7 @@
    旧「解法」列〈v0.29.1 から読まない〉・解法の列が無いのに content に明示の指定がある）を確かめる。
 3. 書き出したデータ全体：主は1問に1つまで・主は結びつき（ids）に含まれる・nomain／manual が content の指定と一致・
    全問が規則どおり（指定のある問題は指定どおり、無い問題はタグから自動）・指定に誤りが無い・旧形式の techniques が無い。
-4. EUCLEA：全問に主な解法が明示され、アプリのデータでもその解法が主になっている。
+4. EUCLEA：独自の問題には主な解法が明示され、アプリのデータでもその解法が主になっている（院試類題はタグから自動でもよい）。
 5. タグの無いカードは指定した問題にだけ結びつく。
 """
 import csv
@@ -179,9 +179,12 @@ for i, p in probs.items():
     expect(sorted(linked.get(i, [])) == sorted(ms), f'{i}: 結びつく解法が規則と違う')
     n_auto += how == 'auto'
 
-# 4. EUCLEA：全問に「主な解法」を明示している（管理表の旧「解法」列の先頭）。主はその指定どおり
+# 4. EUCLEA：独自に作った問題（出典の種類が空欄）には「主な解法」を明示している。主はその指定どおり
+#    院試類題（provenance.rights = adapted）は指定が無ければタグから自動（3. で規則どおりかを確かめる）
 for i, p in probs.items():
     m = p.get('technique_main', MISSING)
+    if p.get('provenance', {}).get('rights') == 'adapted' and m is MISSING:
+        continue
     expect(m not in (MISSING, None), f'{i}: 主な解法が明示されていない')
     expect(m in (MISSING, None) or main.get(i) == [tn.get(m)], f'{i}: 主な解法が {main.get(i)}（指定 {m}）')
 

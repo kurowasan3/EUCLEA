@@ -155,6 +155,8 @@ def entry_and_body(p, unknown):
     # 人による確認の状態（content/quality/human.json の記録だけから。管理表の「検証済み」の印では確認済みにしない）
     if 'AI' in str(p.get('provenance', {}).get('method', '')):
         e['ai'] = 1   # AI が作成した問題（画面の「問題の確認状況」に出す）
+    if p.get('provenance', {}).get('rights') == 'adapted':
+        e['ad'] = 1   # 既存の問題を参考に作った類題（画面の「問題の確認状況」に出す。参考元は出さない）
     st, info = RS.state_of(p, HUMAN_RESULTS.get(p['id']))
     if RS.CODE[st]:
         e['rv'] = RS.CODE[st]

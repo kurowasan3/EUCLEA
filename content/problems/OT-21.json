@@ -1059,5 +1059,3116 @@
    },
    "verified": false
   }
+ },
+ {
+  "id": "OT-DIS-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "互いに交わる辺の族の数え上げ",
+  "topic": "互いに交わる辺の族の数え上げ",
+  "statement": {
+   "tex": "$n\\geqq2$，$E_n=\\{1,2,\\dots,n\\}$ とし，$E_n$ の2元部分集合（辺）全体を $\\binom{E_n}2$ とする．$\\binom{E_n}2$ の $k$ 元部分集合 $S$ で，任意の $T,T'\\in S$ について $T\\cap T'\\neq\\emptyset$ となるものの個数を $A(n,k)$ とする．\n\\begin{enumerate}\n  \\item 互いに交わる辺の族は，ある頂点を共有する（星）か，ある3点の三角形の辺の部分集合であることを示せ．\n  \\item $A(n,k)$ を求めよ．\n  \\item 大きさ $n-1$ の互いに交わる辺の族全体を $\\mathcal E_n$ とし，$F_n:E_n\\to\\mathcal E_n$ を $F_n(i)=\\{T\\in\\binom{E_n}2\\mid i\\in T\\}$ で定める．$F_n$ が全単射となる $n$ をすべて求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $A(n,1)=\\binom n2$，$A(n,2)=n\\binom{n-1}2$，$A(n,3)=n\\binom{n-1}3+\\binom n3$，$k\\geqq4$ で $A(n,k)=n\\binom{n-1}k$　(3) $n=3$ または $n\\geqq5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $S$ のすべての辺が共有する頂点がないとする．$\\{a,b\\}\\in S$ をとる．$a$ を含まない辺があり，それは $b$ を含むので $\\{b,c\\}$．$b$ を含まない辺があり，それは $\\{a,b\\}$ と $a$ で，$\\{b,c\\}$ と $c$ で交わるので $\\{a,c\\}$．三角形の3辺すべてと交わる2元集合は $\\{a,b,c\\}$ に含まれるので，$S$ は三角形 $\\{a,b,c\\}$ の辺の部分集合．\\hfill$\\square$\n\n(2) $k=1$：$\\binom n2$．\n$k=2$：交わる2辺はちょうど1頂点を共有するので，中心 $n$ 通り×残り2点 $\\binom{n-1}2$．\n$k=3$：中心をもつ3辺の星 $n\\binom{n-1}3$ と，三角形 $\\binom n3$（三角形は星でない）．\n$k\\geqq4$：(1) より星のみで，2辺以上の星の中心は一意なので $n\\binom{n-1}k$．\n\n(3) $F_n(i)$ は $n-1$ 個の辺からなる星で，$|\\mathcal E_n|=A(n,n-1)$．\n\\begin{itemize}\n  \\item $n=2$：$F_2(1)=F_2(2)=\\{\\{1,2\\}\\}$ で単射でない．\n  \\item $n=3$：$A(3,2)=3$ で，3つの族はすべて相異なる $F_3(i)$．全単射．\n  \\item $n=4$：$\\mathcal E_4$ に三角形（4個）が含まれ，全射でない．\n  \\item $n\\geqq5$：$n-1\\geqq4$ なので $\\mathcal E_n$ は星のみで，大きさ $n-1$ の星は $F_n(i)$ に限り，中心は一意．全単射．\n\\end{itemize}\nよって $\\boldsymbol{n=3}$ または $\\boldsymbol{n\\geqq5}$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $S$ のすべての辺が共有する頂点がないとする．$\\{a,b\\}\\in S$ をとる．$a$ を含まない辺があり，それは $b$ を含むので $\\{b,c\\}$．$b$ を含まない辺があり，それは $\\{a,b\\}$ と $a$ で，$\\{b,c\\}$ と $c$ で交わるので $\\{a,c\\}$．三角形の3辺すべてと交わる2元集合は $\\{a,b,c\\}$ に含まれるので，$S$ は三角形 $\\{a,b,c\\}$ の辺の部分集合．\\hfill$\\square$\n\n(2) $k=1$：$\\binom n2$．\n$k=2$：交わる2辺はちょうど1頂点を共有するので，中心 $n$ 通り×残り2点 $\\binom{n-1}2$．\n$k=3$：中心をもつ3辺の星 $n\\binom{n-1}3$ と，三角形 $\\binom n3$（三角形は星でない）．\n$k\\geqq4$：(1) より星のみで，2辺以上の星の中心は一意なので $n\\binom{n-1}k$．\n\n(3) $F_n(i)$ は $n-1$ 個の辺からなる星で，$|\\mathcal E_n|=A(n,n-1)$．\n\\begin{itemize}\n  \\item $n=2$：$F_2(1)=F_2(2)=\\{\\{1,2\\}\\}$ で単射でない．\n  \\item $n=3$：$A(3,2)=3$ で，3つの族はすべて相異なる $F_3(i)$．全単射．\n  \\item $n=4$：$\\mathcal E_4$ に三角形（4個）が含まれ，全射でない．\n  \\item $n\\geqq5$：$n-1\\geqq4$ なので $\\mathcal E_n$ は星のみで，大きさ $n-1$ の星は $F_n(i)$ に限り，中心は一意．全単射．\n\\end{itemize}\nよって $\\boldsymbol{n=3}$ または $\\boldsymbol{n\\geqq5}$．"
+  },
+  "methods": [],
+  "tags": [
+   "組合せ論",
+   "交差族",
+   "Erdős-Ko-Rado",
+   "数え上げ",
+   "グラフ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "有向閉路の重みの積とポテンシャル（裁定機会）",
+  "topic": "有向閉路の重みの積とポテンシャル（裁定機会）",
+  "statement": {
+   "tex": "有限有向グラフ $G=(V,E)$ と $w:E\\to\\mathbb R_{>0}$ について，次を考える．\n\\begin{itemize}\n  \\item[(I)] すべての有向閉路 $C$ で $\\prod_{e\\in C}w(e)\\leqq1$．\n  \\item[(II)] ある $p:V\\to\\mathbb R_{>0}$ があって，すべての辺 $e=(u,v)$ で $p(u)w(e)\\leqq p(v)$．\n\\end{itemize}\n\\begin{enumerate}\n  \\item (I) $\\iff$ (II) を示せ．\n  \\item 「すべての有向閉路で積 $<1$」と「すべての辺で $p(u)w(e)<p(v)$ となる $p$ が存在」が同値であることを示せ．\n  \\item 3通貨 A,B,C の両替レートを $w(A,B)=2$，$w(B,A)=\\frac12$，$w(B,C)=3$，$w(C,B)=\\frac13$，$w(C,A)=x$，$w(A,C)=y$ とする（$x,y>0$）．(I) が成り立つ（裁定機会がない）条件を求め，そのときの $p$ を1つ与えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $x\\leqq\\frac16$ かつ $y\\leqq6$．$p(A)=1,p(B)=2,p(C)=6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 【(II)⇒(I)】閉路 $u_0\\to u_1\\to\\cdots\\to u_k=u_0$ で $p(u_i)w(e_i)\\leqq p(u_{i+1})$ を掛け合わせ $\\prod w\\leqq1$．\n【(I)⇒(II)】$p(v)$ を「$v$ で終わる有向歩道（長さ0を含む，その積は1）の重みの積の上限」とする．歩道は単純道と閉路に分解でき，閉路の積は $\\leqq1$ なので，上限は有限個の単純道の最大値で有限，$p(v)\\geqq1>0$．辺 $(u,v)$ で $u$ までの歩道を延長すれば $p(u)w(e)\\leqq p(v)$．\\hfill$\\square$\n\n(2) 【⇐】(1) と同様に積が $<1$．【⇒】単純閉路は有限個なので，$\\lambda>1$ をすべての単純閉路 $C$ で $\\lambda^{|C|}\\prod_Cw\\leqq1$ となるようにとれる．一般の閉路は単純閉路に分解できるので $w'=\\lambda w$ は (I) をみたし，(1) より $p(u)\\lambda w(e)\\leqq p(v)$，よって $p(u)w(e)<p(v)$．\\hfill$\\square$\n\n(3) 単純閉路は A↔B（積1），B↔C（積1），A↔C（積 $xy$），A→B→C→A（積 $6x$），A→C→B→A（積 $\\frac y6$）．(I) $\\iff6x\\leqq1,\\ \\frac y6\\leqq1,\\ xy\\leqq1$．前2つから $xy\\leqq1$ は従うので条件は $\\boldsymbol{x\\leqq\\frac16,\\ y\\leqq6}$．$p=(1,2,6)$ は $1\\cdot2\\leqq2$，$2\\cdot\\frac12\\leqq1$，$2\\cdot3\\leqq6$，$6\\cdot\\frac13\\leqq2$，$6x\\leqq1$，$y\\leqq6$ をみたす．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 【(II)⇒(I)】閉路 $u_0\\to u_1\\to\\cdots\\to u_k=u_0$ で $p(u_i)w(e_i)\\leqq p(u_{i+1})$ を掛け合わせ $\\prod w\\leqq1$．\n【(I)⇒(II)】$p(v)$ を「$v$ で終わる有向歩道（長さ0を含む，その積は1）の重みの積の上限」とする．歩道は単純道と閉路に分解でき，閉路の積は $\\leqq1$ なので，上限は有限個の単純道の最大値で有限，$p(v)\\geqq1>0$．辺 $(u,v)$ で $u$ までの歩道を延長すれば $p(u)w(e)\\leqq p(v)$．\\hfill$\\square$\n\n(2) 【⇐】(1) と同様に積が $<1$．【⇒】単純閉路は有限個なので，$\\lambda>1$ をすべての単純閉路 $C$ で $\\lambda^{|C|}\\prod_Cw\\leqq1$ となるようにとれる．一般の閉路は単純閉路に分解できるので $w'=\\lambda w$ は (I) をみたし，(1) より $p(u)\\lambda w(e)\\leqq p(v)$，よって $p(u)w(e)<p(v)$．\\hfill$\\square$\n\n(3) 単純閉路は A↔B（積1），B↔C（積1），A↔C（積 $xy$），A→B→C→A（積 $6x$），A→C→B→A（積 $\\frac y6$）．(I) $\\iff6x\\leqq1,\\ \\frac y6\\leqq1,\\ xy\\leqq1$．前2つから $xy\\leqq1$ は従うので条件は $\\boldsymbol{x\\leqq\\frac16,\\ y\\leqq6}$．$p=(1,2,6)$ は $1\\cdot2\\leqq2$，$2\\cdot\\frac12\\leqq1$，$2\\cdot3\\leqq6$，$6\\cdot\\frac13\\leqq2$，$6x\\leqq1$，$y\\leqq6$ をみたす．"
+  },
+  "methods": [],
+  "tags": [
+   "有向グラフ",
+   "ポテンシャル",
+   "最短路",
+   "Bellman-Ford",
+   "裁定"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 4,
+  "minutes": 40,
+  "theme": "分数マッチングの半整数性",
+  "topic": "分数マッチングの半整数性",
+  "statement": {
+   "tex": "有限無向グラフ $G=(V,E)$ に対し線形計画問題\n\\[\\mathrm{LP}(G):\\ \\max\\sum_{e\\in E}x_e\\quad\\text{s.t.}\\quad\\sum_{e\\ni v}x_e\\leqq1\\ (v\\in V),\\ x_e\\geqq0\\]\nを考える．$\\nu(G)$ を最大マッチングのサイズ，$\\tau(G)$ を最小頂点被覆のサイズとする．\n\\begin{enumerate}\n  \\item $\\nu(G)\\leqq\\mathrm{LP}(G)\\leqq\\min\\{\\tau(G),\\ |V|/2\\}$ を示せ．\n  \\item $\\mathrm{LP}(G)$ は各成分が $0,\\frac12,1$ のいずれかである最適解をもつことを示せ（2部グラフでは $\\mathrm{LP}$ が整数最適解をもつことは用いてよい）．\n  \\item 完全グラフ $K_{2m+1}$ と Petersen グラフについて $\\mathrm{LP}$ の最適値と $\\nu$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) 証明（2部2重被覆）　(3) $K_{2m+1}$：$\\mathrm{LP}=m+\\frac12$，$\\nu=m$．Petersen：$\\mathrm{LP}=\\nu=5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) マッチングの指示ベクトルは実行可能なので $\\nu\\leqq\\mathrm{LP}$．頂点被覆 $C$ について $\\sum_ex_e\\leqq\\sum_{v\\in C}\\sum_{e\\ni v}x_e\\leqq|C|$．また $\\sum_ex_e=\\frac12\\sum_v\\sum_{e\\ni v}x_e\\leqq\\frac{|V|}2$．\n\n(2) 2部グラフ $\\tilde G$ を，頂点 $V'\\sqcup V''$（$V$ の2つのコピー），辺 $\\{u'v'',v'u''\\}$（$uv\\in E$ ごとに2本）で作る．\n\\begin{itemize}\n  \\item $x$ が $G$ で実行可能なら $y_{u'v''}=y_{v'u''}=x_{uv}$ は $\\tilde G$ で実行可能で値は2倍．\n  \\item $y$ が $\\tilde G$ で実行可能なら $x_{uv}=\\frac12(y_{u'v''}+y_{v'u''})$ は $G$ で実行可能（頂点 $v$ で $\\frac12(\\sum_{v'}+\\sum_{v''})\\leqq1$）で値は半分．\n\\end{itemize}\nよって $\\mathrm{LP}(\\tilde G)=2\\,\\mathrm{LP}(G)$．$\\tilde G$ の整数最適解 $y\\in\\{0,1\\}$ から作った $x$ は $G$ の最適解で，成分は $0,\\frac12,1$．\\hfill$\\square$\n\n(3) $K_{2m+1}$：全辺に $\\frac1{2m}$ を置くと各頂点で和1，値 $\\binom{2m+1}2\\cdot\\frac1{2m}=\\frac{2m+1}2$．(1) の上界 $|V|/2$ と一致し $\\mathrm{LP}=m+\\frac12$．頂点数が奇数なので $\\nu=m$（全頂点を被覆するマッチングはない）．\nPetersen グラフ：完全マッチング（外周と内側の星形を結ぶ5本のスポーク）があるので $\\nu=5=|V|/2$，(1) より $\\mathrm{LP}=5$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) マッチングの指示ベクトルは実行可能なので $\\nu\\leqq\\mathrm{LP}$．頂点被覆 $C$ について $\\sum_ex_e\\leqq\\sum_{v\\in C}\\sum_{e\\ni v}x_e\\leqq|C|$．また $\\sum_ex_e=\\frac12\\sum_v\\sum_{e\\ni v}x_e\\leqq\\frac{|V|}2$．\n\n(2) 2部グラフ $\\tilde G$ を，頂点 $V'\\sqcup V''$（$V$ の2つのコピー），辺 $\\{u'v'',v'u''\\}$（$uv\\in E$ ごとに2本）で作る．\n\\begin{itemize}\n  \\item $x$ が $G$ で実行可能なら $y_{u'v''}=y_{v'u''}=x_{uv}$ は $\\tilde G$ で実行可能で値は2倍．\n  \\item $y$ が $\\tilde G$ で実行可能なら $x_{uv}=\\frac12(y_{u'v''}+y_{v'u''})$ は $G$ で実行可能（頂点 $v$ で $\\frac12(\\sum_{v'}+\\sum_{v''})\\leqq1$）で値は半分．\n\\end{itemize}\nよって $\\mathrm{LP}(\\tilde G)=2\\,\\mathrm{LP}(G)$．$\\tilde G$ の整数最適解 $y\\in\\{0,1\\}$ から作った $x$ は $G$ の最適解で，成分は $0,\\frac12,1$．\\hfill$\\square$\n\n(3) $K_{2m+1}$：全辺に $\\frac1{2m}$ を置くと各頂点で和1，値 $\\binom{2m+1}2\\cdot\\frac1{2m}=\\frac{2m+1}2$．(1) の上界 $|V|/2$ と一致し $\\mathrm{LP}=m+\\frac12$．頂点数が奇数なので $\\nu=m$（全頂点を被覆するマッチングはない）．\nPetersen グラフ：完全マッチング（外周と内側の星形を結ぶ5本のスポーク）があるので $\\nu=5=|V|/2$，(1) より $\\mathrm{LP}=5$．"
+  },
+  "methods": [],
+  "tags": [
+   "線形計画法",
+   "マッチング",
+   "頂点被覆",
+   "2部グラフ",
+   "半整数性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "カット関数の劣モジュラ性と最小カットの個数",
+  "topic": "カット関数の劣モジュラ性と最小カットの個数",
+  "statement": {
+   "tex": "有限単純グラフ $G=(V,E)$ と $X\\subset V$ に対し，$f(X)$ を $X$ と $V\\setminus X$ を結ぶ辺の本数とする．\n\\begin{enumerate}\n  \\item $f(X)+f(Y)\\geqq f(X\\cap Y)+f(X\\cup Y)$ および $f(X)+f(Y)\\geqq f(X\\setminus Y)+f(Y\\setminus X)$ を示せ．\n  \\item 異なる頂点 $s,t$ を固定し，$s\\in X$，$t\\notin X$ をみたす $X$ のうち $f$ を最小にするもの全体を $\\mathcal F_{st}$ とする．$\\mathcal F_{st}$ は $\\cap$ と $\\cup$ で閉じていることを示し，包含関係で最小の元がただ1つあることを示せ．\n  \\item 閉路グラフ $C_n$（$n\\geqq3$）で，$f$ の最小値（空でない真部分集合上）と，それを与える $X$ の個数を求めよ．\n  \\item 完全グラフ $K_n$（$n\\geqq3$）について同じ問いに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) 最小値 $2$，個数 $n(n-1)$　(4) 最小値 $n-1$，個数 $2n$（1点集合とその補集合）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A=X\\setminus Y$，$B=Y\\setminus X$，$C=X\\cap Y$，$D=V\\setminus(X\\cup Y)$ とし，$e(P,Q)$ を $P,Q$ 間の辺数とする．$f(X)=e(A,B)+e(A,D)+e(C,B)+e(C,D)$ などを書き下すと\n\\[f(X)+f(Y)=f(X\\cap Y)+f(X\\cup Y)+2e(A,B),\\]\n\\[f(X)+f(Y)=f(X\\setminus Y)+f(Y\\setminus X)+2e(C,D)\\]\nが得られ，不等式が従う．\\hfill$\\square$\n\n(2) $X,Y\\in\\mathcal F_{st}$ なら $X\\cap Y,X\\cup Y$ も $s$ を含み $t$ を含まないので，最小値 $\\lambda$ について $f(X\\cap Y),f(X\\cup Y)\\geqq\\lambda$．(1) より $2\\lambda\\geqq f(X\\cap Y)+f(X\\cup Y)\\geqq2\\lambda$ で等号，ともに $\\mathcal F_{st}$ に属する．有限族なので全体の共通部分 $\\bigcap\\mathcal F_{st}$ が $\\mathcal F_{st}$ の最小元．\\hfill$\\square$\n\n(3) $C_n$ では $f(X)$ は「$X$ が円周上でなす弧（極大な連続部分）の個数」の2倍．最小値は $2$ で，$X$ が1つの弧のとき．弧は始点 $n$ 通り×長さ $1,\\dots,n-1$ で $n(n-1)$ 個．\n\n(4) $f(X)=|X|(n-|X|)$ は $1\\leqq|X|\\leqq n-1$ で $|X|=1,n-1$ のとき最小 $n-1$．該当する $X$ は $2n$ 個．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $A=X\\setminus Y$，$B=Y\\setminus X$，$C=X\\cap Y$，$D=V\\setminus(X\\cup Y)$ とし，$e(P,Q)$ を $P,Q$ 間の辺数とする．$f(X)=e(A,B)+e(A,D)+e(C,B)+e(C,D)$ などを書き下すと\n\\[f(X)+f(Y)=f(X\\cap Y)+f(X\\cup Y)+2e(A,B),\\]\n\\[f(X)+f(Y)=f(X\\setminus Y)+f(Y\\setminus X)+2e(C,D)\\]\nが得られ，不等式が従う．\\hfill$\\square$\n\n(2) $X,Y\\in\\mathcal F_{st}$ なら $X\\cap Y,X\\cup Y$ も $s$ を含み $t$ を含まないので，最小値 $\\lambda$ について $f(X\\cap Y),f(X\\cup Y)\\geqq\\lambda$．(1) より $2\\lambda\\geqq f(X\\cap Y)+f(X\\cup Y)\\geqq2\\lambda$ で等号，ともに $\\mathcal F_{st}$ に属する．有限族なので全体の共通部分 $\\bigcap\\mathcal F_{st}$ が $\\mathcal F_{st}$ の最小元．\\hfill$\\square$\n\n(3) $C_n$ では $f(X)$ は「$X$ が円周上でなす弧（極大な連続部分）の個数」の2倍．最小値は $2$ で，$X$ が1つの弧のとき．弧は始点 $n$ 通り×長さ $1,\\dots,n-1$ で $n(n-1)$ 個．\n\n(4) $f(X)=|X|(n-|X|)$ は $1\\leqq|X|\\leqq n-1$ で $|X|=1,n-1$ のとき最小 $n-1$．該当する $X$ は $2n$ 個．"
+  },
+  "methods": [],
+  "tags": [
+   "グラフ",
+   "カット",
+   "劣モジュラ関数",
+   "最小カット",
+   "束"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "根付き $k$ 弧連結な向き付けと入次数",
+  "topic": "根付き $k$ 弧連結な向き付けと入次数",
+  "statement": {
+   "tex": "有限無向グラフ（多重辺可）$G=(V,E)$，$r\\in V$，$k\\geqq1$ について，$E=E_1\\sqcup\\cdots\\sqcup E_k$ で各 $E_i$ は全域木の辺集合とする．$G$ の向き付け $D$ について次の2条件を考える．\n\\begin{itemize}\n  \\item[(A)] 空でない任意の $X\\subset V\\setminus\\{r\\}$ に対し，$V\\setminus X$ から $X$ へ入る弧が $k$ 本以上ある．\n  \\item[(B)] $\\mathrm{indeg}(r)=0$，$v\\neq r$ なら $\\mathrm{indeg}(v)=k$．\n\\end{itemize}\n\\begin{enumerate}\n  \\item (A) $\\iff$ (B) を示せ．\n  \\item $k=1$（$G$ は木）のとき，(B) をみたす向き付けはただ1つであることを示し，それを述べよ．\n  \\item $G=K_4$（2つの全域木に分解できる）と頂点 $r$ について，(A) をみたす向き付けの個数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $r$ から外向きに向き付けたもの（根付き有向木）　(3) $2$ 個"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 【(B)⇒(A)】$\\sum_{v\\in X}\\mathrm{indeg}(v)=k|X|$ は「$X$ 内の弧数」＋「$X$ に入る弧数」．$X$ 内の辺は各 $E_i$ から高々 $|X|-1$ 本（森）なので高々 $k(|X|-1)$．よって入る弧は $\\geqq k$．\n【(A)⇒(B)】$X=\\{v\\}$ として $\\mathrm{indeg}(v)\\geqq k$．$\\sum_{v\\neq r}\\mathrm{indeg}(v)\\geqq k(|V|-1)=|E|=\\sum_v\\mathrm{indeg}(v)$ より等号が成り立ち，$\\mathrm{indeg}(r)=0$，$\\mathrm{indeg}(v)=k$．\\hfill$\\square$\n\n(2) $r$ から外向き（各辺を $r$ に近い側から遠い側へ）に向き付ければ (B) をみたす．逆に (B) をみたす向き付けで，$v\\neq r$ から入ってくる唯一の弧を逆にたどると，木なので閉路にならず，入次数 $0$ の唯一の頂点 $r$ で止まる．よって $r$-$v$ 路上の辺はすべて $r$ から外向きで，どの辺もある $r$-$v$ 路に含まれるので一意．\n\n(3) (B) より $r$ の3辺はすべて外向き．残りの3頂点は $r$ から1本ずつ入り，三角形の辺からちょうど1本ずつ入る必要がある．三角形の向き付けで各頂点の入次数が1なのは2つの巡回的な向きのみ．よって $\\boldsymbol2$ 個．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 【(B)⇒(A)】$\\sum_{v\\in X}\\mathrm{indeg}(v)=k|X|$ は「$X$ 内の弧数」＋「$X$ に入る弧数」．$X$ 内の辺は各 $E_i$ から高々 $|X|-1$ 本（森）なので高々 $k(|X|-1)$．よって入る弧は $\\geqq k$．\n【(A)⇒(B)】$X=\\{v\\}$ として $\\mathrm{indeg}(v)\\geqq k$．$\\sum_{v\\neq r}\\mathrm{indeg}(v)\\geqq k(|V|-1)=|E|=\\sum_v\\mathrm{indeg}(v)$ より等号が成り立ち，$\\mathrm{indeg}(r)=0$，$\\mathrm{indeg}(v)=k$．\\hfill$\\square$\n\n(2) $r$ から外向き（各辺を $r$ に近い側から遠い側へ）に向き付ければ (B) をみたす．逆に (B) をみたす向き付けで，$v\\neq r$ から入ってくる唯一の弧を逆にたどると，木なので閉路にならず，入次数 $0$ の唯一の頂点 $r$ で止まる．よって $r$-$v$ 路上の辺はすべて $r$ から外向きで，どの辺もある $r$-$v$ 路に含まれるので一意．\n\n(3) (B) より $r$ の3辺はすべて外向き．残りの3頂点は $r$ から1本ずつ入り，三角形の辺からちょうど1本ずつ入る必要がある．三角形の向き付けで各頂点の入次数が1なのは2つの巡回的な向きのみ．よって $\\boldsymbol2$ 個．"
+  },
+  "methods": [],
+  "tags": [
+   "グラフの向き付け",
+   "全域木",
+   "弧連結度",
+   "入次数",
+   "数え上げ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "文字列の書き換え写像による $B_{n,k}$ の巡回",
+  "topic": "文字列の書き換え写像による $B_{n,k}$ の巡回",
+  "statement": {
+   "tex": "$\\{a,b\\}$ 上の有限文字列全体 $B$（空列 $\\epsilon$ を含む）上の関数 $g:B\\times B\\to B$ を\n\\[g(\\epsilon,u)=u,\\ g(aw,u)=g(w,ua),\\ g(baw,u)=uabw,\\ g(bbw,u)=g(bw,bu),\\ g(b,u)=bu\\]\nで定め，$f(w)=g(w,\\epsilon)$ とする．$B_{n,k}$ を長さ $n$ で $a$ を $k$ 個含む文字列全体とする．\n\\begin{enumerate}\n  \\item $f(B_{n,k})\\subset B_{n,k}$ を示せ．\n  \\item $f^i(bbaa)$（$i=0,1,2,\\dots$）を求め，$B_{4,2}$ を一巡することを確かめよ．\n  \\item $f$ の $B_{5,2}$ 上の周期（$f^i(bbbaa)=bbbaa$ となる最小の $i\\geqq1$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $bbaa\\to baba\\to abba\\to baab\\to abab\\to aabb\\to bbaa$（6個）　(3) $10$（$=\\binom52$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g(w,u)$ の各規則は，$w$ と $u$ の文字を並べ替えて移すだけで文字の多重集合（$a,b$ の個数）を保つ（$g(baw,u)=uabw$ も $b,a,w,u$ の並べ替え）．よって $|f(w)|=|w|$，$a$ の個数も保たれる．\n\n(2) 定義に従って計算：$f(bbaa)=g(baa,b)=b\\cdot ab\\cdot a=baba$．同様に $baba\\mapsto abba\\mapsto baab\\mapsto abab\\mapsto aabb\\mapsto bbaa$．6個 $=\\binom42$ で $B_{4,2}$ 全体を一巡．\n\n(3) $bbbaa\\to bbaba\\to babba\\to abbba\\to bbaab\\to babab\\to abbab\\to baabb\\to ababb\\to aabbb\\to bbbaa$．周期 $\\boldsymbol{10}=\\binom52$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $g(w,u)$ の各規則は，$w$ と $u$ の文字を並べ替えて移すだけで文字の多重集合（$a,b$ の個数）を保つ（$g(baw,u)=uabw$ も $b,a,w,u$ の並べ替え）．よって $|f(w)|=|w|$，$a$ の個数も保たれる．\n\n(2) 定義に従って計算：$f(bbaa)=g(baa,b)=b\\cdot ab\\cdot a=baba$．同様に $baba\\mapsto abba\\mapsto baab\\mapsto abab\\mapsto aabb\\mapsto bbaa$．6個 $=\\binom42$ で $B_{4,2}$ 全体を一巡．\n\n(3) $bbbaa\\to bbaba\\to babba\\to abbba\\to bbaab\\to babab\\to abbab\\to baabb\\to ababb\\to aabbb\\to bbbaa$．周期 $\\boldsymbol{10}=\\binom52$．"
+  },
+  "methods": [],
+  "tags": [
+   "文字列",
+   "再帰的定義",
+   "組合せ生成",
+   "巡回",
+   "保存量"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "全域木の交換性と最大重み全域木の一意性",
+  "topic": "全域木の交換性と最大重み全域木の一意性",
+  "statement": {
+   "tex": "有限連結無向グラフ $G=(V,E)$，重み $w:E\\to\\mathbb R$ を考える．\n\\begin{enumerate}\n  \\item 全域木 $T_1\\neq T_2$ と $e_1\\in T_1\\setminus T_2$ に対し，$e_2\\in T_2\\setminus T_1$ で $(T_1\\setminus\\{e_1\\})\\cup\\{e_2\\}$ と $(T_2\\setminus\\{e_2\\})\\cup\\{e_1\\}$ がともに全域木となるものが存在することを示せ．\n  \\item 重みが相異なるとき，重み最大の全域木は一意であることを示せ．\n  \\item 重みが相異なるとき，任意のカット（$V$ の分割 $S\\sqcup S^c$）を横切る辺のうち重み最大の辺は，最大重み全域木に含まれることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2)(3) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T_1\\setminus\\{e_1\\}$ は2成分 $S,S^c$ に分かれる．$T_2\\cup\\{e_1\\}$ はただ1つの閉路 $C$ をもち，$C$ は $e_1$ を含み $S$ と $S^c$ を行き来するので，$e_1$ 以外に $S,S^c$ を結ぶ辺 $e_2\\in C$ がある．$e_2\\notin T_1$（$T_1$ で $S,S^c$ を結ぶのは $e_1$ だけ）．$(T_1\\setminus e_1)\\cup e_2$ は2成分をつなぐので全域木，$(T_2\\setminus e_2)\\cup e_1$ は閉路 $C$ の辺を1本取り除いたので全域木．\n\n(2) 最大重み全域木 $T_1\\neq T_2$ があるとし，$T_1\\triangle T_2$ の中で重み最大の辺を $e_1$（$T_1$ 側として一般性を失わない）とする．(1) の $e_2\\in T_2\\setminus T_1$ について $w(e_2)<w(e_1)$（相異なり $e_1$ が最大）．すると $(T_2\\setminus e_2)\\cup e_1$ は $T_2$ より重く矛盾．\n\n(3) 最大重み全域木 $T$ がカットの最大辺 $e$ を含まないとする．$T\\cup\\{e\\}$ の閉路はカットを2回以上横切るので，カットを横切る別の辺 $f\\in T$ がある．$(T\\setminus f)\\cup e$ は全域木で $w(e)>w(f)$ より重く矛盾．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $T_1\\setminus\\{e_1\\}$ は2成分 $S,S^c$ に分かれる．$T_2\\cup\\{e_1\\}$ はただ1つの閉路 $C$ をもち，$C$ は $e_1$ を含み $S$ と $S^c$ を行き来するので，$e_1$ 以外に $S,S^c$ を結ぶ辺 $e_2\\in C$ がある．$e_2\\notin T_1$（$T_1$ で $S,S^c$ を結ぶのは $e_1$ だけ）．$(T_1\\setminus e_1)\\cup e_2$ は2成分をつなぐので全域木，$(T_2\\setminus e_2)\\cup e_1$ は閉路 $C$ の辺を1本取り除いたので全域木．\n\n(2) 最大重み全域木 $T_1\\neq T_2$ があるとし，$T_1\\triangle T_2$ の中で重み最大の辺を $e_1$（$T_1$ 側として一般性を失わない）とする．(1) の $e_2\\in T_2\\setminus T_1$ について $w(e_2)<w(e_1)$（相異なり $e_1$ が最大）．すると $(T_2\\setminus e_2)\\cup e_1$ は $T_2$ より重く矛盾．\n\n(3) 最大重み全域木 $T$ がカットの最大辺 $e$ を含まないとする．$T\\cup\\{e\\}$ の閉路はカットを2回以上横切るので，カットを横切る別の辺 $f\\in T$ がある．$(T\\setminus f)\\cup e$ は全域木で $w(e)>w(f)$ より重く矛盾．"
+  },
+  "methods": [],
+  "tags": [
+   "全域木",
+   "マトロイド",
+   "交換公理",
+   "貪欲法",
+   "カット性質"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "最小平均閉路とポテンシャルの具体計算",
+  "topic": "最小平均閉路とポテンシャルの具体計算",
+  "statement": {
+   "tex": "有限有向グラフ $G=(V,E)$，$w:E\\to\\mathbb R$，実数 $t$ について次の同値を考える：(i) 平均重み $<t$ の単純有向閉路がない；(ii) $p:V\\to\\mathbb R$ があってすべての辺 $(u,v)$ で $p(v)-p(u)+t\\leqq w(e)$．\n\\begin{enumerate}\n  \\item (i) $\\iff$ (ii) を示せ．\n  \\item $V=\\{1,2,3\\}$，辺と重みを $1\\to2:1$，$2\\to3:2$，$3\\to1:6$，$2\\to1:4$，$3\\to2:1$ とする．(i) が成り立つ最大の $t$（最小平均閉路の値）を求め，そのときの $p$ を1つ与えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $t^*=\\frac32$（閉路 $2\\to3\\to2$），$p=(p_1,p_2,p_3)=(0,-\\frac12,0)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $w'=w-t$ とおくと (ii) は $p(v)\\leqq p(u)+w'(e)$，(i) は「$w'$ で負の単純閉路がない」．\n【(ii)⇒(i)】閉路上で和をとると $\\sum w'\\geqq\\sum(p(v)-p(u))=0$．\n【(i)⇒(ii)】負の単純閉路がなければ負の閉路歩道もない（単純閉路に分解）．$p(v)=$「$v$ で終わる歩道（長さ0を含む）の $w'$ 長の下限」は単純道の有限個の最小値で有限，辺で延長すれば $p(v)\\leqq p(u)+w'(e)$．\n\n(2) 単純閉路：$1\\to2\\to1$（平均 $\\frac{1+4}2=\\frac52$），$2\\to3\\to2$（$\\frac{2+1}2=\\frac32$），$1\\to2\\to3\\to1$（$\\frac{1+2+6}3=3$）．最小は $\\frac32$．$t=\\frac32$ で $p=(0,-\\frac12,0)$ を確かめる：$p_2-p_1=-\\frac12\\leqq1-\\frac32$，$p_3-p_2=\\frac12\\leqq2-\\frac32$，$p_1-p_3=0\\leqq\\frac92$，$p_1-p_2=\\frac12\\leqq\\frac52$，$p_2-p_3=-\\frac12\\leqq-\\frac12$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $w'=w-t$ とおくと (ii) は $p(v)\\leqq p(u)+w'(e)$，(i) は「$w'$ で負の単純閉路がない」．\n【(ii)⇒(i)】閉路上で和をとると $\\sum w'\\geqq\\sum(p(v)-p(u))=0$．\n【(i)⇒(ii)】負の単純閉路がなければ負の閉路歩道もない（単純閉路に分解）．$p(v)=$「$v$ で終わる歩道（長さ0を含む）の $w'$ 長の下限」は単純道の有限個の最小値で有限，辺で延長すれば $p(v)\\leqq p(u)+w'(e)$．\n\n(2) 単純閉路：$1\\to2\\to1$（平均 $\\frac{1+4}2=\\frac52$），$2\\to3\\to2$（$\\frac{2+1}2=\\frac32$），$1\\to2\\to3\\to1$（$\\frac{1+2+6}3=3$）．最小は $\\frac32$．$t=\\frac32$ で $p=(0,-\\frac12,0)$ を確かめる：$p_2-p_1=-\\frac12\\leqq1-\\frac32$，$p_3-p_2=\\frac12\\leqq2-\\frac32$，$p_1-p_3=0\\leqq\\frac92$，$p_1-p_2=\\frac12\\leqq\\frac52$，$p_2-p_3=-\\frac12\\leqq-\\frac12$．"
+  },
+  "methods": [],
+  "tags": [
+   "有向グラフ",
+   "最小平均閉路",
+   "ポテンシャル",
+   "最短路",
+   "双対性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "正則2部グラフの辺彩色数（König の定理）",
+  "topic": "正則2部グラフの辺彩色数（König の定理）",
+  "statement": {
+   "tex": "\\begin{enumerate}\n  \\item $r$ 正則（$r\\geqq1$）な有限2部グラフは完全マッチングをもつことを示せ．\n  \\item $r$ 正則2部グラフの辺彩色数は $r$ であることを示せ．\n  \\item 2部でない2正則グラフ $K_3$ の辺彩色数を求め，(2) が2部性なしには成り立たないことを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) $3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 両側 $L,R$ は辺数 $r|L|=r|R|$ より同じ大きさ．$S\\subset L$ から出る $r|S|$ 本の辺はすべて $N(S)$ に入り，$N(S)$ に入る辺は $r|N(S)|$ 本以下なので $|N(S)|\\geqq|S|$．Hall の定理より $L$ を飽和するマッチングがあり，$|L|=|R|$ なので完全．\n\n(2) 辺彩色数 $\\geqq$ 最大次数 $=r$．(1) の完全マッチングを1色で塗って除くと $(r-1)$ 正則2部グラフが残る．帰納法で $r$ 色で塗れる．\n\n(3) $K_3$ の3辺は互いに端点を共有するので相異なる色が必要で $3>2=r$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 両側 $L,R$ は辺数 $r|L|=r|R|$ より同じ大きさ．$S\\subset L$ から出る $r|S|$ 本の辺はすべて $N(S)$ に入り，$N(S)$ に入る辺は $r|N(S)|$ 本以下なので $|N(S)|\\geqq|S|$．Hall の定理より $L$ を飽和するマッチングがあり，$|L|=|R|$ なので完全．\n\n(2) 辺彩色数 $\\geqq$ 最大次数 $=r$．(1) の完全マッチングを1色で塗って除くと $(r-1)$ 正則2部グラフが残る．帰納法で $r$ 色で塗れる．\n\n(3) $K_3$ の3辺は互いに端点を共有するので相異なる色が必要で $3>2=r$．"
+  },
+  "methods": [],
+  "tags": [
+   "グラフ理論",
+   "辺彩色",
+   "2部グラフ",
+   "Hallの定理",
+   "マッチング"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "次善の全域木は1辺交換で得られる",
+  "topic": "次善の全域木は1辺交換で得られる",
+  "statement": {
+   "tex": "連結な重みつきグラフ $G$ の辺の重みはすべて相異なるとする．\n\\begin{enumerate}\n  \\item 最小全域木 $T$ は一意であることを示せ．\n  \\item 重み $T$ 以外の全域木のうち重み最小のもの（次善の全域木）$T'$ は，$T$ から1本の辺を除き1本の辺を加えたもの $T-e+f$ として得られることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) カット性：各辺 $e$ について，$e$ を除いた $T$ の2成分が定めるカットで $e$ は最軽量（さもなくば交換で重さが減る）．相異なる重みならカットの最軽量辺は一意で，任意の MST は同じ辺を含む．\n\n(2) $T'\\ne T$ を次善とし，$f\\in T'\\setminus T$ で最軽量のもの…ではなく，$e\\in T\\setminus T'$ をとる．$T'+e$ には閉路 $C$ があり，$C$ 上に $T$ に属さない辺 $f$ がある．もし $|T'\\triangle T|>2$ なら，$T''=T'+e-f$ を考える．サイクル性（$T$ が MST なので $T+f$ の閉路で $f$ は最重）を使うと $w(e)<w(f)$ と取れ，$w(T'')<w(T')$ かつ $T''\\ne T$ となり $T'$ の次善性に矛盾．よって $|T'\\triangle T|=2$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) カット性：各辺 $e$ について，$e$ を除いた $T$ の2成分が定めるカットで $e$ は最軽量（さもなくば交換で重さが減る）．相異なる重みならカットの最軽量辺は一意で，任意の MST は同じ辺を含む．\n\n(2) $T'\\ne T$ を次善とし，$f\\in T'\\setminus T$ で最軽量のもの…ではなく，$e\\in T\\setminus T'$ をとる．$T'+e$ には閉路 $C$ があり，$C$ 上に $T$ に属さない辺 $f$ がある．もし $|T'\\triangle T|>2$ なら，$T''=T'+e-f$ を考える．サイクル性（$T$ が MST なので $T+f$ の閉路で $f$ は最重）を使うと $w(e)<w(f)$ と取れ，$w(T'')<w(T')$ かつ $T''\\ne T$ となり $T'$ の次善性に矛盾．よって $|T'\\triangle T|=2$．"
+  },
+  "methods": [],
+  "tags": [
+   "最小全域木",
+   "交換論法",
+   "カット性",
+   "サイクル性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 4,
+  "minutes": 40,
+  "theme": "トランスバーサル・マトロイドとマッチングの非マトロイド性",
+  "topic": "トランスバーサル・マトロイドとマッチングの非マトロイド性",
+  "statement": {
+   "tex": "\\begin{enumerate}\n  \\item グラフ $G$ のマッチング（辺集合）全体は一般にマトロイドの独立集合族にならないことを，4頂点の道 $P_4$ で示せ．\n  \\item 二部グラフ $(L,R;E)$ において，「$L$ の部分集合 $S$ で，$S$ の全頂点を端点とするマッチングが存在するもの」全体は $L$ 上のマトロイドの独立集合族をなすことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $P_4=v_1v_2v_3v_4$ で $\\{v_2v_3\\}$ と $\\{v_1v_2,v_3v_4\\}$ の交換公理が破れる　(2) 証明（増加道）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I=\\{v_2v_3\\}$，$J=\\{v_1v_2,v_3v_4\\}$ はマッチング，$|I|<|J|$ だが $J$ のどちらの辺を加えても $v_2$ か $v_3$ が重複する．\n\n(2) 空集合と遺伝性は明らか．交換：$|S|<|T|$，$S$ を覆うマッチング $M_S$，$T$ を覆う $M_T$ とする．$M_S\\triangle M_T$ は交互の道と閉路の和．$T$ 側の頂点は $S$ 側より多く覆われているので，$T\\setminus S$ の頂点を端点とし $M_T$ 辺から始まる交互道 $P$ で，もう一方の端が $R$ 側か $L\\setminus S$ でないものがある．$M_S\\triangle P$ は $S\\cup\\{t\\}$（$t\\in T\\setminus S$）を覆うマッチングとなる．（端点の数え上げ：$|S|<|T|$ より $M_T$ 辺で始まり終わる成分がある．）"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $I=\\{v_2v_3\\}$，$J=\\{v_1v_2,v_3v_4\\}$ はマッチング，$|I|<|J|$ だが $J$ のどちらの辺を加えても $v_2$ か $v_3$ が重複する．\n\n(2) 空集合と遺伝性は明らか．交換：$|S|<|T|$，$S$ を覆うマッチング $M_S$，$T$ を覆う $M_T$ とする．$M_S\\triangle M_T$ は交互の道と閉路の和．$T$ 側の頂点は $S$ 側より多く覆われているので，$T\\setminus S$ の頂点を端点とし $M_T$ 辺から始まる交互道 $P$ で，もう一方の端が $R$ 側か $L\\setminus S$ でないものがある．$M_S\\triangle P$ は $S\\cup\\{t\\}$（$t\\in T\\setminus S$）を覆うマッチングとなる．（端点の数え上げ：$|S|<|T|$ より $M_T$ 辺で始まり終わる成分がある．）"
+  },
+  "methods": [],
+  "tags": [
+   "マトロイド",
+   "トランスバーサル",
+   "マッチング",
+   "増加道"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-012",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "頂点素なパスのメンガーの定理（頂点分割による帰着）",
+  "topic": "頂点素なパスのメンガーの定理（頂点分割による帰着）",
+  "statement": {
+   "tex": "有向グラフ $G$ の相異なる非隣接頂点 $s,t$ について，内部の頂点を共有しない $s$-$t$ 有向パスの最大本数は，$s,t$ 以外の頂点集合で全ての $s$-$t$ パスと交わるものの最小サイズに等しいことを示せ．ただし「辺素なパスの最大本数＝最小 $s$-$t$ 辺カット」（最大流最小カット）は用いてよい．"
+  },
+  "answer": {
+   "tex": "証明（頂点 $v$ を $v^-\\to v^+$ の1辺に分割）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$G'$：各頂点 $v\\ne s,t$ を $v^-,v^+$ に分け辺 $(v^-,v^+)$ を加え，元の辺 $(u,v)$ を $(u^+,v^-)$（$s^+=s$，$t^-=t$）に置き換える．元の辺は容量 $\\infty$（または $|V|$ 本の平行辺）とする．\n$G$ の内部頂点素なパス $\\leftrightarrow$ $G'$ の辺素なパス（各 $(v^-,v^+)$ を1回しか使えない）．\n$G'$ の有限の最小カットは $(v^-,v^+)$ 型の辺のみからなり（$s,t$ 非隣接なので有限カットが存在），これは $G$ の頂点分離集合に対応．最大流最小カットより結論．"
+   }
+  ],
+  "idea": {
+   "tex": "$G'$：各頂点 $v\\ne s,t$ を $v^-,v^+$ に分け辺 $(v^-,v^+)$ を加え，元の辺 $(u,v)$ を $(u^+,v^-)$（$s^+=s$，$t^-=t$）に置き換える．元の辺は容量 $\\infty$（または $|V|$ 本の平行辺）とする．\n$G$ の内部頂点素なパス $\\leftrightarrow$ $G'$ の辺素なパス（各 $(v^-,v^+)$ を1回しか使えない）．\n$G'$ の有限の最小カットは $(v^-,v^+)$ 型の辺のみからなり（$s,t$ 非隣接なので有限カットが存在），これは $G$ の頂点分離集合に対応．最大流最小カットより結論．"
+  },
+  "methods": [],
+  "tags": [
+   "メンガーの定理",
+   "最大流最小カット",
+   "頂点分割",
+   "グラフ理論"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-013",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "二部グラフの最大マッチングの欠損公式（ケーニッヒ–オーレ）",
+  "topic": "二部グラフの最大マッチングの欠損公式（ケーニッヒ–オーレ）",
+  "statement": {
+   "tex": "二部グラフ $G=(U,V;E)$ の最大マッチングの大きさを $\\nu(G)$ とする．\n\\begin{enumerate}\n  \\item $\\nu(G)=|U|-\\max_{W\\subset U}\\bigl(|W|-|\\Gamma(W)|\\bigr)$ を示せ（$W=\\emptyset$ を含めるので右辺の max は $\\geqq0$）．ホールの結婚定理は用いてよい．\n  \\item $k\\geqq1$ 正則な二部グラフ（全頂点の次数 $k$）は完全マッチングをもつことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d=\\max(|W|-|\\Gamma(W)|)$．任意のマッチングは $W$ のうち高々 $|\\Gamma(W)|$ 個しか覆えないので $\\nu\\leqq|U|-d$．逆に $V$ に $d$ 個の新頂点を加え $U$ の全頂点と結ぶと，全ての $W$ で $|\\Gamma'(W)|\\geqq|W|$ となりホールより $U$ を覆うマッチングがある．新頂点の分 $d$ 本を除けば $\\nu\\geqq|U|-d$．\n(2) $W\\subset U$ から出る $k|W|$ 本の辺は $\\Gamma(W)$ に入り，$\\Gamma(W)$ の次数和は $k|\\Gamma(W)|$ なので $|W|\\leqq|\\Gamma(W)|$．また $|U|k=|E|=|V|k$ で $|U|=|V|$．ホールより完全マッチング．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) $d=\\max(|W|-|\\Gamma(W)|)$．任意のマッチングは $W$ のうち高々 $|\\Gamma(W)|$ 個しか覆えないので $\\nu\\leqq|U|-d$．逆に $V$ に $d$ 個の新頂点を加え $U$ の全頂点と結ぶと，全ての $W$ で $|\\Gamma'(W)|\\geqq|W|$ となりホールより $U$ を覆うマッチングがある．新頂点の分 $d$ 本を除けば $\\nu\\geqq|U|-d$．\n(2) $W\\subset U$ から出る $k|W|$ 本の辺は $\\Gamma(W)$ に入り，$\\Gamma(W)$ の次数和は $k|\\Gamma(W)|$ なので $|W|\\leqq|\\Gamma(W)|$．また $|U|k=|E|=|V|k$ で $|U|=|V|$．ホールより完全マッチング．"
+  },
+  "methods": [],
+  "tags": [
+   "ホールの定理",
+   "マッチング",
+   "二部グラフ",
+   "ケーニッヒの定理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-014",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "2 進カウンタのならし計算量：増加のみなら $O(n)$，増減混在で $\\Theta(nk)$，ポテンシャル関数",
+  "topic": "2 進カウンタのならし計算量：増加のみなら $O(n)$，増減混在で $\\Theta(nk)$，ポテンシャル関数",
+  "statement": {
+   "tex": "$k$ ビットの 2 進カウンタ（初期値 $0$）に対する操作 INC（1 加える）のコストを反転したビット数とする．\n\\begin{enumerate}\n  \\item $n$ 回の INC の総コストが $2n$ 未満であることを，ポテンシャル関数 $\\Phi=$（1 であるビットの数）を用いて示せ．\n  \\item INC と DEC（1 減らす）を混在させると，$n$ 回の操作で総コストが $\\Theta(nk)$ となる列が存在することを示せ．\n  \\item 各桁が $\\{0,1,2\\}$ の冗長 2 進表現を用いると INC の最悪コストを $O(1)$ にできることの概略を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（ならしコスト 2）　(2) $2^{k-1}-1$ と $2^{k-1}$ の間で INC と DEC を交互に繰り返す　(3) 概略（「2 の直後は 0 か 1」という不変条件を保ち，最下位の 2 を 1 つだけ繰り上げる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) INC で末尾の $t$ 個の 1 が 0 になり 1 個の 0 が 1 になる．実コスト $t+1$，$\\Delta\\Phi=1-t$．ならしコスト $2$．$\\Phi\\ge0$，初期 $0$．\n(2) $0111\\cdots1\\leftrightarrow1000\\cdots0$ は毎回 $k$ ビット反転．\n(3) 各操作で定数個の桁のみ書き換える正則表現（Clancy–Knuth 型）．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) INC で末尾の $t$ 個の 1 が 0 になり 1 個の 0 が 1 になる．実コスト $t+1$，$\\Delta\\Phi=1-t$．ならしコスト $2$．$\\Phi\\ge0$，初期 $0$．\n(2) $0111\\cdots1\\leftrightarrow1000\\cdots0$ は毎回 $k$ ビット反転．\n(3) 各操作で定数個の桁のみ書き換える正則表現（Clancy–Knuth 型）．"
+  },
+  "methods": [],
+  "tags": [
+   "ならし解析",
+   "ポテンシャル法",
+   "2進カウンタ",
+   "計算量"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-015",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "反射グレイ符号 $G(x,n)$ の閉じた式 $x\\oplus\\lfloor x/2\\rfloor$ と逆変換ループの不変条件",
+  "topic": "反射グレイ符号 $G(x,n)$ の閉じた式 $x\\oplus\\lfloor x/2\\rfloor$ と逆変換ループの不変条件",
+  "statement": {
+   "tex": "$G(x,0)=0$，$x<2^n$ のとき $G(x,n+1)=G(x,n)$，$2^n\\le x<2^{n+1}$ のとき $G(x,n+1)=2^n+G(2^{n+1}-1-x,n)$ と定める（$\\oplus$ はビットごとの排他的論理和）．\n\\begin{enumerate}\n  \\item $0\\le x<2^n$ で $G(x,n)=x\\oplus\\lfloor x/2\\rfloor$ を示せ．\n  \\item $G(x,n)$ と $G(x+1,n)$ はちょうど 1 ビットだけ異なることを示せ．\n  \\item $g=G(b,n)$ から $b$ を復元するプログラム\n  \\[B:=0;\\ H:=g;\\ \\textbf{while}\\ H>0\\ \\textbf{do}\\ B:=B\\oplus H;\\ H:=\\lfloor H/2\\rfloor\\ \\textbf{done}\\]\n  のループ不変条件を述べ，終了時に $B=b$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) 不変条件：$B\\oplus\\bigoplus_{k\\ge0}\\lfloor H/2^k\\rfloor=b$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 帰納法．$x\\ge2^n$ で $y=2^{n+1}-1-x$ は $x$ の下位 $n+1$ ビットの反転．$y\\oplus\\lfloor y/2\\rfloor$ は $x\\oplus\\lfloor x/2\\rfloor$ の下位 $n$ ビットと等しく（反転が 2 回で打ち消す），最上位ビットは $1$．\n(2) $x\\to x+1$ は末尾の $1\\cdots1$ と直前の $0$ を反転し，$x\\oplus\\lfloor x/2\\rfloor$ ではその境目の 1 ビットのみ変化．\n(3) $b=\\bigoplus_{k\\ge0}\\lfloor g/2^k\\rfloor$（(1) の逆）．初期 $B=0,H=g$ で成立．ループで $B\\oplus H$ と $H\\mapsto\\lfloor H/2\\rfloor$ により不変．終了時 $H=0$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 帰納法．$x\\ge2^n$ で $y=2^{n+1}-1-x$ は $x$ の下位 $n+1$ ビットの反転．$y\\oplus\\lfloor y/2\\rfloor$ は $x\\oplus\\lfloor x/2\\rfloor$ の下位 $n$ ビットと等しく（反転が 2 回で打ち消す），最上位ビットは $1$．\n(2) $x\\to x+1$ は末尾の $1\\cdots1$ と直前の $0$ を反転し，$x\\oplus\\lfloor x/2\\rfloor$ ではその境目の 1 ビットのみ変化．\n(3) $b=\\bigoplus_{k\\ge0}\\lfloor g/2^k\\rfloor$（(1) の逆）．初期 $B=0,H=g$ で成立．ループで $B\\oplus H$ と $H\\mapsto\\lfloor H/2\\rfloor$ により不変．終了時 $H=0$．"
+  },
+  "methods": [],
+  "tags": [
+   "グレイ符号",
+   "ループ不変条件",
+   "排他的論理和",
+   "プログラム検証"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "二分木から Dyck 語への写像 $F(N(l,r))=\\mathsf aF(l)\\mathsf bF(r)$：全単射性・カタラン数・鏡像の再帰的定義",
+  "topic": "二分木から Dyck 語への写像 $F(N(l,r))=\\mathsf aF(l)\\mathsf bF(r)$：全単射性・カタラン数・鏡像の再帰的定義",
+  "statement": {
+   "tex": "二分木の集合 $T$（$E\\in T$，$l,r\\in T\\Rightarrow N(l,r)\\in T$）に対し，$F(E)=\\varepsilon$，$F(N(l,r))=\\mathsf aF(l)\\mathsf bF(r)$ とする．\n\\begin{enumerate}\n  \\item $F$ は単射であり，像は「$\\mathsf a$ と $\\mathsf b$ の個数が等しく，任意の接頭辞で $\\mathsf a$ の個数 $\\ge$ $\\mathsf b$ の個数」を満たす語（Dyck 語）全体であることを示せ．\n  \\item 長さ $2n$ の Dyck 語の個数がカタラン数 $C_n=\\frac1{n+1}\\binom{2n}n$ であることを (1) と再帰的な数え上げで示せ．\n  \\item 語 $w$ を逆順にし $\\mathsf a,\\mathsf b$ を入れ替えた語を $\\bar w$ とする．$F(M(t))=\\overline{F(t)}$ を満たす $M:T\\to T$ を再帰的に定義し，帰納法で示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) 例：$M(E)=E$，$M(N(l,r))$ は $\\overline{\\mathsf aF(l)\\mathsf bF(r)}=\\overline{F(r)}\\,\\mathsf a\\,\\overline{F(l)}\\,\\mathsf b$ を実現する木（$r$ の右端に沿って挿入する補助関数を用いて定義）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 最初の $\\mathsf a$ に対応する $\\mathsf b$ は，接頭辞の差が初めて 0 になる位置で一意に決まる（一意分解）．\n(2) $C_{n+1}=\\sum_{k=0}^nC_kC_{n-k}$ と母関数．\n(3) $\\overline{F(r)}\\mathsf a\\overline{F(l)}\\mathsf b$ の分解：補助関数 $J(s,u)$ を $F(J(s,u))=F(s)\\,\\mathsf a F(u)\\mathsf b$ となるよう $J(E,u)=N(u,E)$，$J(N(l',r'),u)=N(l',J(r',u))$ で定め，$M(N(l,r))=J(M(r),M(l))$．帰納法で検証．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 最初の $\\mathsf a$ に対応する $\\mathsf b$ は，接頭辞の差が初めて 0 になる位置で一意に決まる（一意分解）．\n(2) $C_{n+1}=\\sum_{k=0}^nC_kC_{n-k}$ と母関数．\n(3) $\\overline{F(r)}\\mathsf a\\overline{F(l)}\\mathsf b$ の分解：補助関数 $J(s,u)$ を $F(J(s,u))=F(s)\\,\\mathsf a F(u)\\mathsf b$ となるよう $J(E,u)=N(u,E)$，$J(N(l',r'),u)=N(l',J(r',u))$ で定め，$M(N(l,r))=J(M(r),M(l))$．帰納法で検証．"
+  },
+  "methods": [],
+  "tags": [
+   "二分木",
+   "Dyck語",
+   "カタラン数",
+   "再帰的定義"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 4,
+  "minutes": 45,
+  "theme": "異なる $K$ 色の玉を取り除く最大回数：$\\max\\{t\\mid\\sum\\min(a_i,t)\\ge Kt\\}$ と貪欲法の最適性",
+  "topic": "異なる $K$ 色の玉を取り除く最大回数：$\\max\\{t\\mid\\sum\\min(a_i,t)\\ge Kt\\}$ と貪欲法の最適性",
+  "statement": {
+   "tex": "$M$ 色の玉がそれぞれ $a_1\\ge\\cdots\\ge a_M\\ge1$ 個ある．相異なる $K$ 色の玉を 1 個ずつ取り除く操作を，できる限り繰り返す（$1\\le K\\le M$）．\n\\begin{enumerate}\n  \\item 操作を $t$ 回行えるならば $\\sum_i\\min(a_i,t)\\ge Kt$ であることを示せ．\n  \\item 毎回「残数の多い順に $K$ 色」を選ぶ貪欲法が，(1) の条件を満たす最大の $t$ 回の操作を実現することを示せ．\n  \\item $(a_i)=(5,4,3,1)$，$K=3$ のとき最大回数と残る玉の個数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明　(3) 4 回，残り 1 個"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各色は高々 $t$ 回（毎回 1 個）かつ高々 $a_i$ 個しか使えない．\n(2) $t$ が条件を満たすとき，貪欲法の 1 回の後の配列 $a'$ が $t-1$ について条件を満たすことを示す（帰納法）：残数の多い色を減らすので $\\min(a_i,t)$ の総和の減り方が最小で $K$ ちょうど．\n(3) $t=4$：$4+4+3+1=12\\ge12$．$t=5$：$5+4+3+1=13<15$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 各色は高々 $t$ 回（毎回 1 個）かつ高々 $a_i$ 個しか使えない．\n(2) $t$ が条件を満たすとき，貪欲法の 1 回の後の配列 $a'$ が $t-1$ について条件を満たすことを示す（帰納法）：残数の多い色を減らすので $\\min(a_i,t)$ の総和の減り方が最小で $K$ ちょうど．\n(3) $t=4$：$4+4+3+1=12\\ge12$．$t=5$：$5+4+3+1=13<15$．"
+  },
+  "methods": [],
+  "tags": [
+   "貪欲法",
+   "最適性",
+   "組合せ最適化",
+   "不変条件"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "極大マッチングと最大マッチング：任意の極大マッチングは最大の半分以上（$n_{\\max}\\le2n_{\\min}$），パス $P_4$ で比 2，頂点被覆の 2 近似",
+  "topic": "極大マッチングと最大マッチング：任意の極大マッチングは最大の半分以上（$n_{\\max}\\le2n_{\\min}$），パス $P_4$ で比 2，頂点被覆の 2 近似",
+  "statement": {
+   "tex": "行列 $A$ の非零成分 $a_{ij}$ を行 $i$ と列 $j$ を結ぶ二部グラフの辺とみる．\n\\begin{enumerate}\n  \\item 原題の手順（行・列が未使用の非零成分を選び続ける）の結果の $n$ は，このグラフの極大マッチングの大きさであることを示せ．\n  \\item 任意の極大マッチング $M$ と最大マッチング $M^*$ について $|M^*|\\le2|M|$ を示せ．\n  \\item 比が 2 となる例（パス $P_4$ に対応する行列）を挙げよ．\n  \\item 極大マッチングの端点全体が頂点被覆で，最小頂点被覆の 2 倍以下であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明　(2) $M^*$ の各辺は $M$ の端点を含み，$M$ の各辺の 2 端点は $M^*$ の高々 2 辺に属する　(3) $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 型：中央の辺を選ぶと 1，最大は 2　(4) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(4) 被覆は $M$ の各辺から少なくとも 1 端点を含む．"
+   }
+  ],
+  "idea": {
+   "tex": "(4) 被覆は $M$ の各辺から少なくとも 1 端点を含む．"
+  },
+  "methods": [],
+  "tags": [
+   "マッチング",
+   "近似アルゴリズム",
+   "二部グラフ",
+   "頂点被覆"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "項の数え上げ：アリティ 0,1,2 の記号 $c,f,g$ でサイズ $m$ の項の数はモツキン数 $1,1,2,4,9,21,51$（$T=z(1+T+T^2)$），再帰的列挙",
+  "topic": "項の数え上げ：アリティ 0,1,2 の記号 $c,f,g$ でサイズ $m$ の項の数はモツキン数 $1,1,2,4,9,21,51$（$T=z(1+T+T^2)$），再帰的列挙",
+  "statement": {
+   "tex": "定数 $c$（アリティ 0），$f$（アリティ 1），$g$（アリティ 2）から作られる項を考え，記号の個数をサイズとする（例：$f(g(c,g(c,c)))$ はサイズ 6）．\n\\begin{enumerate}\n  \\item サイズ $m$ の項の個数 $t_m$ が $t_1=1$，$t_m=t_{m-1}+\\sum_{i=1}^{m-2}t_it_{m-1-i}$ をみたすことを示せ．\n  \\item $t_1,\\dots,t_7$ を求めよ．\n  \\item 母関数 $T(z)=\\sum t_mz^m$ が $T=z(1+T+T^2)$ をみたすことを示せ．\n  \\item サイズ $m$ の項を重複なく列挙する再帰的手続きを述べ，その正しさを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 根の記号で場合分け　(2) $1,1,2,4,9,21,51$　(3) 証明　(4) 根が $c$（$m=1$），$f$ で子のサイズ $m-1$，$g$ で子のサイズ $(i,m-1-i)$ を全組合せ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(4) 根の記号と部分項のサイズ分割で項は一意に分解されるので重複も漏れもない．"
+   }
+  ],
+  "idea": {
+   "tex": "(4) 根の記号と部分項のサイズ分割で項は一意に分解されるので重複も漏れもない．"
+  },
+  "methods": [],
+  "tags": [
+   "数え上げ",
+   "母関数",
+   "モツキン数",
+   "再帰"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "ハミング数（5 平滑数）の小さい順の列挙：3 本のポインタで $O(n)$ 時間・記憶，最初の 15 項 $1,2,3,4,5,6,8,9,10,12,15,16,18,20,24$",
+  "topic": "ハミング数（5 平滑数）の小さい順の列挙：3 本のポインタで $O(n)$ 時間・記憶，最初の 15 項 $1,2,3,4,5,6,8,9,10,12,15,16,18,20,24$",
+  "statement": {
+   "tex": "$S=\\{2^i3^j5^k\\mid i,j,k\\ge0\\}$ の最小の $n$ 個を小さい順に出力したい．\n\\begin{enumerate}\n  \\item 3 本のポインタ $i_2,i_3,i_5$ を用い，$h_{m+1}=\\min(2h_{i_2},3h_{i_3},5h_{i_5})$ とし，等しいポインタを進める手続きを書け．\n  \\item この手続きが $S$ の元を重複なく小さい順にすべて出力することを示せ．\n  \\item 計算量が $O(n)$ であることを示し，最初の 15 項を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 手続き　(2) 不変条件：$h_1<\\cdots<h_m$ は $S$ の最小 $m$ 個で，$2h_{i_2}$ は $h_m$ より大きい $2\\cdot S$ の最小元（他も同様）　(3) $1,2,3,4,5,6,8,9,10,12,15,16,18,20,24$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) $S\\setminus\\{1\\}=2S\\cup3S\\cup5S$．"
+   }
+  ],
+  "idea": {
+   "tex": "(2) $S\\setminus\\{1\\}=2S\\cup3S\\cup5S$．"
+  },
+  "methods": [],
+  "tags": [
+   "アルゴリズム",
+   "ハミング数",
+   "計算量",
+   "ループ不変条件"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "最大部分和（カダネ法）の $O(n)$ アルゴリズムと正当性，環状配列版 $\\max(\\text{通常の最大},\\text{総和}-\\text{最小部分和})$，$[5,-3,5]$ で 7 と 10",
+  "topic": "最大部分和（カダネ法）の $O(n)$ アルゴリズムと正当性，環状配列版 $\\max(\\text{通常の最大},\\text{総和}-\\text{最小部分和})$，$[5,-3,5]$ で 7 と 10",
+  "statement": {
+   "tex": "整数配列 $a_1,\\dots,a_n$ の連続部分列の和の最大値を求める．\n\\begin{enumerate}\n  \\item $b_i=\\max(a_i,b_{i-1}+a_i)$（$i$ で終わる最大部分和）とする $O(n)$ アルゴリズムを書き，正当性を示せ．開始位置と長さも出力するよう拡張せよ．\n  \\item 配列を環状とみなす場合，答えが $\\max(\\text{通常の最大},\\ \\sum a_i-\\text{最小部分和})$ であることを示せ（すべて負の場合に注意）．\n  \\item $a=[5,-3,5]$ で両方の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 帰納法：$b_i$ の定義が正しいこと　(2) 環状部分列の補集合は通常の部分列　(3) 7，10"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 全要素が負なら最小部分和が全体となり補集合が空になるので通常の最大値を採る．"
+   }
+  ],
+  "idea": {
+   "tex": "(2) 全要素が負なら最小部分和が全体となり補集合が空になるので通常の最大値を採る．"
+  },
+  "methods": [],
+  "tags": [
+   "動的計画法",
+   "最大部分和",
+   "計算量",
+   "アルゴリズム"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 40,
+  "theme": "フルヴィッツ四元数の数え上げ：座標が全て整数か全て半奇数の $\\mathbb R^4$ のベクトルで長さの 2 乗が $n$ のものは $24\\sum_{d\\mid n,d\\text{ 奇}}d$ 個，$n=1,2,5$ で 24, 24, 144",
+  "topic": "フルヴィッツ四元数の数え上げ：座標が全て整数か全て半奇数の $\\mathbb R^4$ のベクトルで長さの 2 乗が $n$ のものは $24\\sum_{d\\mid n,d\\text{ 奇}}d$ 個，$n=1,2,5$ で 24, 24, 144",
+  "statement": {
+   "tex": "$\\mathbb R^4$ のベクトルで，座標がすべて整数か，すべて半奇数（$\\frac12$ の奇数倍）であるものの集合を $\\mathcal H$ とする．\n\\begin{enumerate}\n  \\item 長さの 2 乗が 1 の元を数え，24 個であることを示せ．\n  \\item 長さの 2 乗が 2 の元を数えよ．\n  \\item 長さの 2 乗が 5 の元を数えよ．\n  \\item 公式 $N(n)=24\\sum_{d\\mid n,\\ d\\text{ 奇数}}d$ と比較し，原題（長さ 3，すなわち $n=9$）の値を予想せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 整数 8 個＋半奇数 16 個　(2) 24（整数のみ：$\\pm1$ が 2 個）　(3) 144　(4) $24\\cdot13=312$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) 整数：$(\\pm2,\\pm1,0,0)$ 型 $4\\cdot3\\cdot4=48$；半奇数：$(\\pm\\frac32,\\pm\\frac32,\\pm\\frac12,\\pm\\frac12)$ 型 $\\binom42\\cdot16=96$．"
+   }
+  ],
+  "idea": {
+   "tex": "(3) 整数：$(\\pm2,\\pm1,0,0)$ 型 $4\\cdot3\\cdot4=48$；半奇数：$(\\pm\\frac32,\\pm\\frac32,\\pm\\frac12,\\pm\\frac12)$ 型 $\\binom42\\cdot16=96$．"
+  },
+  "methods": [],
+  "tags": [
+   "数え上げ",
+   "格子",
+   "四元数",
+   "表現数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 25,
+  "theme": "HH も TTT も含まない長さ $n$ の表裏列の個数がパドヴァン型漸化式 $f_n=f_{n-2}+f_{n-3}$ をみたすこと",
+  "topic": "HH も TTT も含まない長さ $n$ の表裏列の個数がパドヴァン型漸化式 $f_n=f_{n-2}+f_{n-3}$ をみたすこと",
+  "statement": {
+   "tex": "公正な硬貨を $n$ 回投げる．表を H，裏を T と書く．\n\\begin{enumerate}\n  \\item 「H が 2 回続かず，T が 3 回続かない」長さ $n$ の列の個数を $f_n$ とする．$f_1,\\ldots,f_6$ を求めよ．\n  \\item $n\\ge4$ で $f_n=f_{n-2}+f_{n-3}$ を示せ．\n  \\item この事象の確率 $p_n=f_n/2^n$ について，$\\lim_{n\\to\\infty}p_n^{1/n}$ を，ある 3 次方程式の実根 $\\rho$ を用いて表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2,3,4,5,7,9$　(3) $\\rho/2$（$\\rho$ は $x^3=x+1$ の実根，$\\rho\\approx1.3247$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(2) 末尾の状態（H，T，TT）で分類し転送行列を立てると，特性多項式は $x^3-x-1$．初期値 $f_1,f_2,f_3$ で確かめる．\n(3) 特性根のうち実根 $\\rho$ が絶対値最大（他の 2 根の絶対値は $\\rho^{-1/2}<1$）．"
+   }
+  ],
+  "idea": {
+   "tex": "(2) 末尾の状態（H，T，TT）で分類し転送行列を立てると，特性多項式は $x^3-x-1$．初期値 $f_1,f_2,f_3$ で確かめる．\n(3) 特性根のうち実根 $\\rho$ が絶対値最大（他の 2 根の絶対値は $\\rho^{-1/2}<1$）．"
+  },
+  "methods": [],
+  "tags": [
+   "漸化式",
+   "転送行列",
+   "パドヴァン数列",
+   "数え上げ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "重心細分（三角形 1 つを 6 つに）での $(v,e,f)$ の漸化式とオイラー標数の保存，$e_n/f_n\\to\\frac32$，$v_n/f_n\\to\\frac12$",
+  "topic": "重心細分（三角形 1 つを 6 つに）での $(v,e,f)$ の漸化式とオイラー標数の保存，$e_n/f_n\\to\\frac32$，$v_n/f_n\\to\\frac12$",
+  "statement": {
+   "tex": "面がすべて三角形の閉多面体に対し，各三角形の各辺の中点と重心を新たな頂点として加え，三角形を 6 個の三角形に分割する操作（重心細分）を繰り返す．$n$ 回後の頂点数・辺数・面数を $v_n,e_n,f_n$ とする．\n\\begin{enumerate}\n  \\item $v_n,e_n,f_n$ を $v_{n-1},e_{n-1},f_{n-1}$ で表せ．\n  \\item $v_n-e_n+f_n=v_0-e_0+f_0$ を示せ．\n  \\item $e_n$ を $e_0,f_0,n$ で表し，$\\lim e_n/f_n$，$\\lim v_n/f_n$ を求めよ．\n  \\item 正八面体から始めたとき $(v_2,e_2,f_2)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $v_n=v_{n-1}+e_{n-1}+f_{n-1}$，$e_n=2e_{n-1}+6f_{n-1}$，$f_n=6f_{n-1}$　(3) $e_n=2^ne_0+\\frac32f_0(6^n-2^n)$；$\\frac32$，$\\frac12$　(4) $(146,432,288)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各辺は 2 本に分かれ，各面の内部に 6 本の辺が加わる．\n(3) $e_n-\\frac32f_n=2^n\\left(e_0-\\frac32f_0\\right)$．閉曲面では $2e_0=3f_0$ なので実は $e_n=\\frac32f_n$．$v_n=e_n-f_n+\\chi$．"
+   }
+  ],
+  "idea": {
+   "tex": "(1) 各辺は 2 本に分かれ，各面の内部に 6 本の辺が加わる．\n(3) $e_n-\\frac32f_n=2^n\\left(e_0-\\frac32f_0\\right)$．閉曲面では $2e_0=3f_0$ なので実は $e_n=\\frac32f_n$．$v_n=e_n-f_n+\\chi$．"
+  },
+  "methods": [],
+  "tags": [
+   "オイラー標数",
+   "細分",
+   "漸化式",
+   "多面体"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1120",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "F_101 での k 乗根：一意性の条件，x^7=3 の解，x^5=3 の可解性",
+  "topic": "F_101 での k 乗根：一意性の条件，x^7=3 の解，x^5=3 の可解性",
+  "statement": {
+   "tex": "$p=101$ とする．\n\\begin{enumerate}\n\\item $\\gcd(k,100)=1$ なら任意の $a\\in\\mathbb{F}_{101}$ に対し $x^k=a$ の解が唯一つであることを示せ．\n\\item $x^7=3$ を $\\mathbb{F}_{101}$ で解け．\n\\item $x^5=3$ が $\\mathbb{F}_{101}$ で解を持つかを $3^{20}$ を計算して判定せよ．一般に $5\\mid p-1$ のとき $x^5=a$（$a\\ne0$）の解の個数は $0$ か $5$ であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x\\mapsto x^k$ は巡回群 $\\mathbb{F}_{101}^\\times$ の自己同型（逆は $x\\mapsto x^{k'}$，$kk'\\equiv1\\pmod{100}$），$0\\mapsto0$．　(2) $7\\cdot43=301\\equiv1$ より $x=3^{43}=26$（$26^7\\equiv3$）．　(3) $3^{20}\\equiv84\\ne1$ なので $3$ は $5$ 乗数でなく解なし．解があれば $x\\zeta$（$\\zeta^5=1$，$5$ 個）が全解．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "巡回群の冪写像の核と像を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "巡回群の冪写像の核と像を使う．"
+  },
+  "methods": [],
+  "tags": [
+   "有限体",
+   "巡回群",
+   "冪剰余",
+   "Fermatの小定理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1200",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "バーンサイドの補題による格子点部分集合の類別",
+  "topic": "バーンサイドの補題による格子点部分集合の類別",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item バーンサイドの補題（軌道の個数は固定点の個数の平均）を示せ．\n\\item $[0,4]\\times[0,2]$ の格子点 $15$ 個からなる集合 $S$ に，長方形の縦・横の対称軸に関する鏡映が生成する群 $V_4$ が作用する．$3$ 点部分集合の同値類の個数を求めよ．\n\\item $[0,2]^2$ の格子点 $9$ 個に正方形の対称群 $D_4$ が作用するとき，$3$ 点部分集合の同値類の個数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sum_g|\\mathrm{Fix}(g)|=\\sum_x|G_x|=\\sum_x|G|/|Gx|=|G|\\cdot(\\text{軌道数})$．　(2) 恒等 $455$，縦軸鏡映 $19$，横軸鏡映 $35$，$180^\\circ$ 回転 $7$ で $(455+19+35+7)/4=129$．　(3) $16$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "各対称で固定される部分集合は，固定点と $2$ 点軌道の組合せで数える．"
+   }
+  ],
+  "idea": {
+   "tex": "各対称で固定される部分集合は，固定点と $2$ 点軌道の組合せで数える．"
+  },
+  "methods": [],
+  "tags": [
+   "バーンサイドの補題",
+   "群作用",
+   "数え上げ",
+   "対称性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1240",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Z/p での Fermat 方程式：全奇素数で反例があり，指数 3 に固定すると例外素数は 2,7,13",
+  "topic": "Z/p での Fermat 方程式：全奇素数で反例があり，指数 3 に固定すると例外素数は 2,7,13",
+  "statement": {
+   "tex": "$\\mathbb{Z}/p$ において $x^n+y^n=z^n$，$xyz\\neq0$ を満たす解を非自明解とよぶ．\n\\begin{enumerate}\n\\item 任意の奇素数 $p$ に対し，ある $n\\ge3$ で非自明解が存在することを示せ．$p=2$ ではどうか．\n\\item $n=3$ に固定する．$p<200$ で非自明解をもたない素数をすべて求めよ．\n\\item $p\\equiv2\\pmod3$ なら $n=3$ の非自明解が必ず存在することを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n=p$ とすると $x^p=x$ なので $1+1=2$ が解（$p\\ge3$ で $2\\neq0$）．$p=2$ では $x=y=z=1$ のみ候補で $1+1=0\\neq1$ なので解なし．　(2) $p=2,7,13$．　(3) $x\\mapsto x^3$ は $\\mathbb{F}_p^\\times$ の自己同型なので全元が立方数．$1+1=2=c^3$ となる $c$ をとればよい．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Fermat の小定理で指数を落とす．$p\\equiv1\\pmod3$ では立方剰余が $(p-1)/3$ 個しかなく，小さい素数で例外が出る．"
+   }
+  ],
+  "idea": {
+   "tex": "Fermat の小定理で指数を落とす．$p\\equiv1\\pmod3$ では立方剰余が $(p-1)/3$ 個しかなく，小さい素数で例外が出る．"
+  },
+  "methods": [],
+  "tags": [
+   "Fermat方程式",
+   "有限体",
+   "立方剰余",
+   "Schurの定理"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1241",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "2 mod 3, 1 mod 3, 1 mod 8 の素数がそれぞれ無限個あることを多項式の値の素因子で示す",
+  "topic": "2 mod 3, 1 mod 3, 1 mod 8 の素数がそれぞれ無限個あることを多項式の値の素因子で示す",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $p\\equiv2\\pmod3$ の素数が無限個あることを示せ．\n\\item 素数 $p\\neq3$ が $n^2+n+1$ を割るなら $p\\equiv1\\pmod3$ であることを示し，$p\\equiv1\\pmod3$ の素数が無限個あることを導け．\n\\item 奇素数 $p$ が $n^4+1$ を割るなら $p\\equiv1\\pmod8$ であることを示し，$p\\equiv1\\pmod8$ の素数が無限個あることを導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3p_1\\cdots p_k-1$ は $\\equiv2\\pmod3$ なので $2\\bmod3$ の素因子をもち，それは $p_i$ でない．　(2) $p\\mid n^2+n+1$ なら $n^3\\equiv1$，$n\\not\\equiv1$（$n\\equiv1$ なら $p=3$）で $n$ の位数は 3，$3\\mid p-1$．$N=(p_1\\cdots p_k)$ として $N^2+N+1$ の素因子を使う．　(3) $n^4\\equiv-1$ なら $n$ の位数は 8 で $8\\mid p-1$．$(2p_1\\cdots p_k)^4+1$ の素因子を使う．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "素因子 $p$ での $n$ の乗法的位数が $p-1$ を割ることを使う．"
+   }
+  ],
+  "idea": {
+   "tex": "素因子 $p$ での $n$ の乗法的位数が $p-1$ を割ることを使う．"
+  },
+  "methods": [],
+  "tags": [
+   "素数の無限性",
+   "乗法的位数",
+   "合同式",
+   "円分多項式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1242",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "Mersenne 数 2^29-1 と 2^23-1 の最小素因子を法 2p と法 8 の条件で特定する",
+  "topic": "Mersenne 数 2^29-1 と 2^23-1 の最小素因子を法 2p と法 8 の条件で特定する",
+  "statement": {
+   "tex": "$p$ を奇素数，$q$ を $2^p-1$ の素因子とする．\n\\begin{enumerate}\n\\item $q\\equiv1\\pmod{2p}$ を示せ．さらに $q\\equiv\\pm1\\pmod8$ を示せ．\n\\item $2^{29}-1$ が $300$ 未満の素因子をもつことを知っているとして，それを求めよ．\n\\item $2^{23}-1$ の最小素因子を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ の位数は $p$ で $p\\mid q-1$，$q$ は奇数なので $2p\\mid q-1$．$2\\equiv(2^{(p+1)/2})^2$ は平方剰余なので $q\\equiv\\pm1\\pmod8$．　(2) 候補は $59,233$（$58k+1$ 型の素数）．$59\\equiv3\\pmod8$ は除外され $233$．　(3) $47$（$47=2\\cdot23+1$，$47\\equiv7\\pmod8$）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "素因子での 2 の位数と，第二補充法則．"
+   }
+  ],
+  "idea": {
+   "tex": "素因子での 2 の位数と，第二補充法則．"
+  },
+  "methods": [],
+  "tags": [
+   "Mersenne数",
+   "乗法的位数",
+   "平方剰余",
+   "第二補充法則"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1243",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Euler 積から Σ_{p≤x}1/p ≥ log log x − 1/2 を導き，Σ1/p^2<1/2 を数値で確かめる",
+  "topic": "Euler 積から Σ_{p≤x}1/p ≥ log log x − 1/2 を導き，Σ1/p^2<1/2 を数値で確かめる",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\prod_{p\\le x}(1-1/p)^{-1}\\ge\\sum_{n\\le x}\\frac1n\\ge\\log x$ を示せ．\n\\item $0\\le t\\le\\frac12$ で $-\\log(1-t)\\le t+t^2$ を示し，$\\sum_p\\frac{1}{p^2}<\\frac12$ を用いて $\\sum_{p\\le x}\\frac1p\\ge\\log\\log x-\\frac12$ を導け．\n\\item $\\sum_p\\frac{1}{p^2}$ の数値（小数第 3 位まで）を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 各因子を等比級数に展開すると，$x$ 以下の素因数のみをもつ全自然数の逆数和を含む．$\\sum_{n\\le x}\\frac1n\\ge\\int_1^{x}\\frac{dt}{t}$．　(2) $h(t)=t+t^2+\\log(1-t)$ は $h(0)=0$，$h'(t)=1+2t-\\frac{1}{1-t}=\\frac{t(1-2t)}{1-t}\\ge0$．対数をとり $\\log\\log x\\le\\sum\\frac1p+\\sum\\frac1{p^2}$．　(3) $0.452$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Euler 積の対数をとり，2 次以上の項を $\\sum1/p^2$ で抑える．"
+   }
+  ],
+  "idea": {
+   "tex": "Euler 積の対数をとり，2 次以上の項を $\\sum1/p^2$ で抑える．"
+  },
+  "methods": [],
+  "tags": [
+   "素数の逆数和",
+   "Euler積",
+   "対数不等式",
+   "素数ゼータ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1244",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "n^2+n+1 と n^4+1 の素因子の法 3，法 8 での制約を具体値で確かめる",
+  "topic": "n^2+n+1 と n^4+1 の素因子の法 3，法 8 での制約を具体値で確かめる",
+  "statement": {
+   "tex": "$n$ を整数とする．\n\\begin{enumerate}\n\\item 素数 $p\\neq3$ が $n^2+n+1$ を割るなら $p\\equiv1\\pmod3$ を示し，$n=2,3,4$ で確かめよ．\n\\item 奇素数 $p$ が $n^4+1$ を割るなら $p\\equiv1\\pmod8$ を示し，$n=2,3$ で確かめよ．\n\\item 奇素数 $p$ が $n^2+2$ を割るなら $p\\equiv1,3\\pmod8$ を示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $n$ の位数が 3 で $3\\mid p-1$．$7=7$，$13=13$，$21=3\\cdot7$．　(2) $n$ の位数が 8 で $8\\mid p-1$．$17$，$82=2\\cdot41$．　(3) $-2$ が平方剰余となる条件 $\\left(\\frac{-2}{p}\\right)=1\\iff p\\equiv1,3\\pmod8$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "位数の議論と平方剰余の補充法則．"
+   }
+  ],
+  "idea": {
+   "tex": "位数の議論と平方剰余の補充法則．"
+  },
+  "methods": [],
+  "tags": [
+   "素因子",
+   "乗法的位数",
+   "平方剰余",
+   "補充法則"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1245",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "F_3^4 の 2 次元部分空間の個数 130 と，固定した部分空間の補空間の個数 q^{k(n-k)}",
+  "topic": "F_3^4 の 2 次元部分空間の個数 130 と，固定した部分空間の補空間の個数 q^{k(n-k)}",
+  "statement": {
+   "tex": "$V=\\mathbb{F}_q^n$ とする．\n\\begin{enumerate}\n\\item $k$ 次元部分空間の個数を求め，$q=3,n=4,k=2$ で値を出せ．\n\\item 固定した $k$ 次元部分空間 $U$ の補空間（$W\\cap U=0,\\ \\dim W=n-k$）の個数が $q^{k(n-k)}$ であることを示し，$q=3,n=4,k=2$ で値を出せ．\n\\item $\\mathbb{F}_2^3$ の部分空間の総数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\binom nk_q=\\dfrac{(q^n-1)\\cdots(q^n-q^{k-1})}{(q^k-1)\\cdots(q^k-q^{k-1})}$．$\\frac{80\\cdot78}{8\\cdot6}=130$．　(2) 補空間は線形写像 $V/U\\to U$ のグラフと 1 対 1 で $q^{k(n-k)}$ 個．$81$．　(3) $1+7+7+1=16$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "一次独立な組を数えて基底の取り方で割る．補空間はグラフで表せる．"
+   }
+  ],
+  "idea": {
+   "tex": "一次独立な組を数えて基底の取り方で割る．補空間はグラフで表せる．"
+  },
+  "methods": [],
+  "tags": [
+   "Gauss二項係数",
+   "有限体",
+   "部分空間",
+   "補空間"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1246",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "Σ_k C(n-k,k) t^k の母関数 1/(1-x-tx^2) から t=-1 で周期 6，t=2 で Jacobsthal 数，t=-1/4 で (n+1)/2^n",
+  "topic": "Σ_k C(n-k,k) t^k の母関数 1/(1-x-tx^2) から t=-1 で周期 6，t=2 で Jacobsthal 数，t=-1/4 で (n+1)/2^n",
+  "statement": {
+   "tex": "$S_n(t)=\\displaystyle\\sum_{k}\\binom{n-k}{k}t^k$ とする．\n\\begin{enumerate}\n\\item $\\sum_nS_n(t)x^n=\\dfrac{1}{1-x-tx^2}$ を示せ．\n\\item $S_n(-1)$ を求めよ．\n\\item $S_n(2)$ と $S_n(-\\frac14)$ の閉じた式を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\frac{1}{1-x(1+tx)}=\\sum_m x^m(1+tx)^m$ で $x^n$ の係数を集める．　(2) $1-x+x^2$ の根は 1 の原始 6 乗根で，$S_n(-1)$ は $1,1,0,-1,-1,0$ を周期 6 で繰り返す．　(3) $1-x-2x^2=(1-2x)(1+x)$ から $S_n(2)=\\dfrac{2^{n+1}+(-1)^n}{3}$．$1-x+\\frac{x^2}{4}=(1-\\frac x2)^2$ から $S_n(-\\frac14)=\\dfrac{n+1}{2^n}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "母関数の分母の因数分解から閉じた式を得る．"
+   }
+  ],
+  "idea": {
+   "tex": "母関数の分母の因数分解から閉じた式を得る．"
+  },
+  "methods": [],
+  "tags": [
+   "母関数",
+   "二項係数",
+   "線形漸化式",
+   "Jacobsthal数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1247",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "F_7 上の 2 元 2 次形式の零点の個数で双曲型と非等方型を区別し，3 元形式の零点 p^2 個を確かめる",
+  "topic": "F_7 上の 2 元 2 次形式の零点の個数で双曲型と非等方型を区別し，3 元形式の零点 p^2 個を確かめる",
+  "statement": {
+   "tex": "$p$ を奇素数とする．\n\\begin{enumerate}\n\\item $\\mathbb{F}_p^2$ で $x^2+\\varepsilon y^2=0$ の解の個数を，$-\\varepsilon$ が平方数かどうかで答えよ．$p=7$，$\\varepsilon=1,3$ で確かめよ．\n\\item 非退化な 3 元 2 次形式の $\\mathbb{F}_p^3$ での零点の個数が $p^2$ であることを示し，$p=7$，$x^2+y^2+z^2$ で確かめよ．\n\\item $\\mathbb{F}_7$ 上で $x^2+y^2$ と $x^2+2y^2$ は同値か．判別式の平方類で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-\\varepsilon$ が平方なら $2p-1$ 個，そうでなければ 1 個．$p=7$ で $-1$ は非平方なので 1 個，$-3=4$ は平方なので 13 個．　(2) 1 つの零ベクトルでない零点から双曲平面を分離し $xy+cz^2$ と書くと，$z$ を固定して $xy=-cz^2$ の解を数えて $p^2$．$p=7$ で 49 個．　(3) 同値．判別式 $1$ と $2=3^2$ は同じ平方類．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "有限体上の非退化形式は次元と判別式の平方類で分類される．"
+   }
+  ],
+  "idea": {
+   "tex": "有限体上の非退化形式は次元と判別式の平方類で分類される．"
+  },
+  "methods": [],
+  "tags": [
+   "二次形式",
+   "有限体",
+   "判別式",
+   "零点の個数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1360",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "直列・並列縮約で 1 本の辺になるグラフ：操作回数の不変量と辺数の上界 $2n-3$",
+  "topic": "直列・並列縮約で 1 本の辺になるグラフ：操作回数の不変量と辺数の上界 $2n-3$",
+  "statement": {
+   "tex": "自己ループをもたず多重辺は許す無向グラフ $G$ に対し，次の 2 種の操作を考える．\nB 操作：同じ 2 頂点を結ぶ 2 本の辺を 1 本にまとめる．\nC 操作：次数 2 の頂点 $v$ が相異なる頂点 $u,w$ とそれぞれ 1 本の辺で結ばれているとき，$v$ を除き $u$ と $w$ を結ぶ 1 本の辺で置き換える．\nこれらを繰り返して辺 1 本だけのグラフにできるとき，$G$ を A グラフとよぶ．\n\\begin{enumerate}\n  \\item 完全 2 部グラフ $K_{2,3}$，$K_4$ から 1 辺を除いたグラフ，車輪グラフ $W_4$（4 頂点の閉路と，それら全てに隣接する中心 1 頂点からなる 5 頂点のグラフ）のそれぞれについて，A グラフであるか判定せよ．\n  \\item 頂点数 $n$，辺数 $m$ の A グラフを辺 1 本に縮約するとき，操作の順序によらず C 操作はちょうど $n-2$ 回，B 操作はちょうど $m-n+1$ 回行われることを示せ．\n  \\item 多重辺をもたない A グラフでは $m\\le 2n-3$ であることを (2) を用いて示し，等号を達成する例を $n\\ge 2$ のすべてについて構成せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $K_{2,3}$：中央の 3 頂点に C 操作を行うと 2 頂点間の 3 重辺になり，B 操作 2 回で 1 辺．A グラフである．$K_4$ から 1 辺を除いたもの：次数 2 の 2 頂点に C 操作を行うと 3 重辺になり A グラフである．$W_4$：全頂点の次数が 3 以上で多重辺もなく，最初の操作が行えないので A グラフでない．　(2) C 操作 1 回で頂点数と辺数が 1 ずつ減り，B 操作 1 回で辺数だけが 1 減る．最終状態は頂点 2，辺 1 なので C 操作は $n-2$ 回，B 操作は $(m-1)-(n-2)=m-n+1$ 回．　(3) 単純グラフから始めると多重辺は C 操作によってのみ生じ，1 回の C 操作で新たに生じる平行辺は高々 1 組なので B 操作の回数 $\\le$ C 操作の回数．よって $m-n+1\\le n-2$，すなわち $m\\le 2n-3$．等号例：頂点 $v_1,\\dots,v_n$ で，$v_1v_2$ と，各 $k\\ge3$ に対し $v_kv_1$，$v_kv_2$ を辺とするグラフ（$K_{2,n-2}$ に辺 $v_1v_2$ を加えたもの）．辺数 $1+2(n-2)=2n-3$ で，$v_k$ を順に C 操作し B 操作でまとめれば 1 辺になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "C 操作と B 操作が頂点数・辺数をそれぞれどれだけ減らすかを数えれば回数は決まる．単純グラフでは B 操作の回数が C 操作の回数で抑えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "C 操作と B 操作が頂点数・辺数をそれぞれどれだけ減らすかを数えれば回数は決まる．単純グラフでは B 操作の回数が C 操作の回数で抑えられる．"
+  },
+  "methods": [],
+  "tags": [
+   "直列並列グラフ",
+   "グラフの縮約",
+   "辺数の上界",
+   "不変量"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1361",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "言語の代入 $L\\{a\\mapsto L_a,b\\mapsto L_b\\}$ とその「逆像」の正則性：部分集合構成による DFA",
+  "topic": "言語の代入 $L\\{a\\mapsto L_a,b\\mapsto L_b\\}$ とその「逆像」の正則性：部分集合構成による DFA",
+  "statement": {
+   "tex": "$\\Sigma=\\{a,b\\}$ とする．語 $w$ と言語 $L_a,L_b$ に対し，$w$ の各文字 $a$（$b$）を $L_a$（$L_b$）の語で独立に置き換えて得られる語の全体を $w\\{a\\mapsto L_a,b\\mapsto L_b\\}$ とし，言語 $L$ に対しては $L\\{a\\mapsto L_a,b\\mapsto L_b\\}=\\bigcup_{w\\in L}w\\{a\\mapsto L_a,b\\mapsto L_b\\}$ と定める（$\\varepsilon\\{\\dots\\}=\\{\\varepsilon\\}$）．\n\\begin{enumerate}\n  \\item $L=(ab)^*b$，$L_a=\\{b\\}$，$L_b=\\{a,aa\\}$ のとき，$L\\{a\\mapsto L_a,b\\mapsto L_b\\}$ を正則表現で表せ．\n  \\item $L'$ を $a$ の個数が偶数である語の全体，$L_a'=\\{a,ab\\}$，$L_b'=\\{ba^n\\mid n\\ge0\\}$ とする．$\\{w\\in\\Sigma^*\\mid w\\{a\\mapsto L_a',b\\mapsto L_b'\\}\\subseteq L'\\}$ を正則表現で表せ．\n  \\item $L_0,L_1,L_2$ がそれぞれ全域的な DFA $A_i=(Q_i,\\Sigma,\\delta_i,q_{i,0},F_i)$ で受理されるとき，$\\{w\\mid w\\{a\\mapsto L_1,b\\mapsto L_2\\}\\subseteq L_0\\}$ を受理する DFA を状態集合 $2^{Q_0}$ 上に構成し，その正しさを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(ba+baa)^*(a+aa)$．　(2) $(aa)^*$．$L_a'$ の語はどちらも $a$ を 1 個含み，$L_b'$ は $a$ の個数が任意の語を含むので，$w$ が $b$ を含むと像に $a$ の個数が奇数の語が現れる．$b$ を含まない $w=a^k$ の像の語の $a$ の個数は $k$ なので $k$ 偶数が条件．　(3) $R_c(q)=\\{\\delta_0^*(q,u)\\mid u\\in L_{c}\\}$（$c=a$ なら $L_1$，$c=b$ なら $L_2$）とおく．状態を $S\\subseteq Q_0$，初期状態 $\\{q_{0,0}\\}$，遷移 $\\Delta(S,c)=\\bigcup_{q\\in S}R_c(q)$，受理状態 $\\{S\\mid S\\subseteq F_0\\}$ とする．帰納法により $\\Delta^*(\\{q_{0,0}\\},w)$ は $w$ の像の語を $A_0$ に読ませたときの到達状態全体に一致し，像が $L_0$ に含まれることと到達状態がすべて $F_0$ に入ることは同値．$R_c(q)$ は $A_0$ と $A_1$（または $A_2$）の積オートマトンの到達可能性で計算できる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "「すべての置き換え方について」を扱うには，到達しうる $A_0$ の状態の集合を状態として持てばよい．"
+   }
+  ],
+  "idea": {
+   "tex": "「すべての置き換え方について」を扱うには，到達しうる $A_0$ の状態の集合を状態として持てばよい．"
+  },
+  "methods": [],
+  "tags": [
+   "正則言語",
+   "代入",
+   "部分集合構成",
+   "有限オートマトン"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1362",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "順序付き二分木の重み付き深さ：$P=(1,4,2,1)$ ではハフマン下界 $H_P=14$ に届かず最適値 16",
+  "topic": "順序付き二分木の重み付き深さ：$P=(1,4,2,1)$ ではハフマン下界 $H_P=14$ に届かず最適値 16",
+  "statement": {
+   "tex": "葉を $n$ 個もつ順序付き二分木 $T$ の左から $i$ 番目の葉を $v_i$，その深さを $d_T(v_i)$ とする．正の数列 $P=(c_1,\\dots,c_n)$ に対し $S_P=\\sum c_i$，$H_P=-\\sum c_i\\log_2(c_i/S_P)$，$W_P(T)=\\sum c_i d_T(v_i)$ とおく．\n\\begin{enumerate}\n  \\item $P=(1,4,2,1)$ について，$W_P(T)$ を最小にする $T$ と最小値を求めよ．また $H_P$ を求めよ．\n  \\item 任意の $T$ に対し $W_P(T)\\ge H_P$ であることを，クラフトの不等式 $\\sum 2^{-d_T(v_i)}\\le1$ を用いて示せ．\n  \\item 等号 $W_P(T)=H_P$ が成り立つための必要十分条件を述べよ．また，葉の並び順を自由に入れ替えてよい場合，$P=(1,4,2,1)$ で $W$ の最小値が $H_P$ に一致することを確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 4 葉の全二分木の深さ列と $W$：$(1,2,3,3)\\!:18$，$(1,3,3,2)\\!:21$，$(2,2,2,2)\\!:16$，$(2,3,3,1)\\!:21$，$(3,3,2,1)\\!:20$．最小は完全平衡木で $16$．$S_P=8$，$H_P=1\\cdot3+4\\cdot1+2\\cdot2+1\\cdot3=14$．　(2) $x_i=c_i/S_P$ とおくと，ギブスの不等式（$\\sum c_i\\log_2 y_i$ は $\\sum y_i\\le1$ の下で $y_i=x_i$ で最大）を $y_i=2^{-d_T(v_i)}$ に適用して $-W_P(T)=\\sum c_i\\log_2 2^{-d_i}\\le\\sum c_i\\log_2 x_i=-H_P$．　(3) 等号は $2^{-d_T(v_i)}=c_i/S_P$ がすべての $i$ で成り立つとき，かつそのときに限る．並べ替え可なら重み $4,2,1,1$ に深さ $1,2,3,3$ を割り当てて $4+4+3+3=14=H_P$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "葉の順序が固定されると，深さの割り当てが左右の並びに縛られるため下界に届かないことがある．"
+   }
+  ],
+  "idea": {
+   "tex": "葉の順序が固定されると，深さの割り当てが左右の並びに縛られるため下界に届かないことがある．"
+  },
+  "methods": [],
+  "tags": [
+   "クラフトの不等式",
+   "エントロピー",
+   "ハフマン符号",
+   "アルファベット木"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1363",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "左商 $L_1\\triangleleft L_2$：$a^*b\\triangleleft(ab+ba)^*=(\\varepsilon+a)(ab+ba)^*$，正則 $\\triangleleft$ 文脈自由は正則とは限らない",
+  "topic": "左商 $L_1\\triangleleft L_2$：$a^*b\\triangleleft(ab+ba)^*=(\\varepsilon+a)(ab+ba)^*$，正則 $\\triangleleft$ 文脈自由は正則とは限らない",
+  "statement": {
+   "tex": "$\\Sigma=\\{a,b\\}$ とし，言語 $L_1,L_2$ に対し $L_1\\triangleleft L_2=\\{w\\in\\Sigma^*\\mid \\exists v\\in L_1,\\ vw\\in L_2\\}$ と定める．\n\\begin{enumerate}\n  \\item $a^*b\\triangleleft(ab+ba)^*$ を正則表現で表せ．\n  \\item $A_1,A_2$ を全域的な DFA とし，$R=\\{\\delta_2^*(q_{2,0},v)\\mid v\\in L(A_1)\\}$ とおく．$L(A_1)\\triangleleft L(A_2)$ を受理する $\\varepsilon$ 遷移付き NFA を $R$ を用いて構成し，$R$ が積オートマトン上の到達可能性で計算できることを説明せよ．\n  \\item 「任意の正則言語 $R$ と文脈自由言語 $L$ について $R\\triangleleft L$ は正則である」は正しいか．正しくなければ反例を挙げよ．また $R\\triangleleft L$ は常に文脈自由であるかを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\varepsilon+a)(ab+ba)^*$．$(ab+ba)^*$ の語の接頭辞で $a^kb$ の形のものは $b$ と $ab$ のみ（先頭 2 文字は $ab$ か $ba$ なので $aa$ は現れない）．$v=ab$ なら $w\\in(ab+ba)^*$，$v=b$ なら $w\\in a(ab+ba)^*$．　(2) $A_2$ の状態と遷移をそのまま使い，新しい初期状態から $R$ の各状態へ $\\varepsilon$ 遷移を張る．受理状態は $F_2$．$R$ は積 DFA $A_1\\times A_2$ で $(q_{1,0},q_{2,0})$ から到達できる $(p,q)$ のうち $p\\in F_1$ となるものの第 2 成分全体．　(3) 正しくない．$R=\\{\\varepsilon\\}$，$L=\\{a^nb^n\\mid n\\ge0\\}$ とすると $R\\triangleleft L=L$ は正則でない．一方 $R\\triangleleft L$ は常に文脈自由（PDA と DFA の積で $v\\in R$ を推測しつつ読み飛ばす構成，あるいは文脈自由言語の正則言語による商についての閉包性）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "左商は「$A_2$ をどの状態から再開するか」の集合で決まる．左右の役割を入れ替えると正則性は保たれない．"
+   }
+  ],
+  "idea": {
+   "tex": "左商は「$A_2$ をどの状態から再開するか」の集合で決まる．左右の役割を入れ替えると正則性は保たれない．"
+  },
+  "methods": [],
+  "tags": [
+   "左商",
+   "正則言語",
+   "文脈自由言語",
+   "閉包性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1364",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "最小全域木への辺追加：木の経路上の最大辺と比較して $O(|V|)$ で更新（重み 12 から 8 へ）",
+  "topic": "最小全域木への辺追加：木の経路上の最大辺と比較して $O(|V|)$ で更新（重み 12 から 8 へ）",
+  "statement": {
+   "tex": "頂点 $1,\\dots,5$，辺と重み $(1,2;4)$，$(1,3;1)$，$(2,3;3)$，$(2,4;2)$，$(3,4;5)$，$(3,5;7)$，$(4,5;6)$ をもつ無向グラフ $G$ を考える．\n\\begin{enumerate}\n  \\item $G$ の最小全域木 $T$ とその重みを求めよ．\n  \\item $G$ に辺 $(1,5)$（重み $2$）を加えたグラフの最小全域木を，$T$ 上の $1$ から $5$ への経路を用いて求めよ．\n  \\item 一般に，最小全域木 $T$ をもつグラフに辺 $e=(u,v)$（重み $w$）を加えたとき，「$T$ 上の $u$-$v$ 経路の最大重み辺 $f$ が $w$ より重ければ $f$ を $e$ に交換し，そうでなければ $T$ のまま」で最小全域木が得られることを示し，$O(|V|)$ で実行できる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T=\\{(1,3),(2,4),(2,3),(4,5)\\}$，重み $1+2+3+6=12$．　(2) 経路 $1-3-2-4-5$ の最大辺は $(4,5;6)>2$ なので交換し，$\\{(1,3),(1,5),(2,4),(2,3)\\}$，重み $8$．　(3) $G+e$ の辺は $T$ の辺と $e$ 以外では閉路性質により最小全域木から除ける（$G$ の各非木辺は $T$ 上の閉路で最大）．よって $T\\cup\\{e\\}$ の最小全域木を求めればよく，これは唯一の閉路（$e$ と $u$-$v$ 経路）から最大辺を除いたもの．経路は $T$ 上の DFS で $O(|V|)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "閉路性質：閉路上の最大重み辺を含まない最小全域木がある．$T\\cup\\{e\\}$ には閉路が 1 つだけ．"
+   }
+  ],
+  "idea": {
+   "tex": "閉路性質：閉路上の最大重み辺を含まない最小全域木がある．$T\\cup\\{e\\}$ には閉路が 1 つだけ．"
+  },
+  "methods": [],
+  "tags": [
+   "最小全域木",
+   "閉路性質",
+   "カット性質",
+   "グラフアルゴリズム"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1365",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "シャッフル積：異なる文字の語の $|u\\otimes v|=\\binom{|u|+|v|}{|u|}$，$\\{a^nb^n\\}\\otimes\\{c^md^m\\}$ は文脈自由でない",
+  "topic": "シャッフル積：異なる文字の語の $|u\\otimes v|=\\binom{|u|+|v|}{|u|}$，$\\{a^nb^n\\}\\otimes\\{c^md^m\\}$ は文脈自由でない",
+  "statement": {
+   "tex": "語 $w_1,w_2$ のシャッフル $w_1\\otimes w_2$ を，両者の文字の相対順序を保ったまま交互に並べてできる語の集合とし，言語に対しては和集合で拡張する．\n\\begin{enumerate}\n  \\item $\\{ab\\}\\otimes\\{ab\\}$ と $\\{ab,c\\}\\otimes\\{d\\}$ を求めよ．\n  \\item $u,v$ に現れる文字がすべて相異なるとき $|u\\otimes v|=\\binom{|u|+|v|}{|u|}$ を示せ．また $\\{ab\\}\\otimes\\{ab\\}$ ではこの式が成り立たない理由を述べよ．\n  \\item $L=\\{a^nb^n\\mid n\\ge0\\}\\otimes\\{c^md^m\\mid m\\ge0\\}$ と正則言語 $a^*c^*b^*d^*$ の共通部分を求め，$L$ が文脈自由でないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{ab\\}\\otimes\\{ab\\}=\\{aabb,abab\\}$．$\\{ab,c\\}\\otimes\\{d\\}=\\{dab,adb,abd,dc,cd\\}$．　(2) 長さ $|u|+|v|$ の位置のうち $u$ の文字を置く位置を選べば語が決まり，文字が相異なるので異なる選び方は異なる語を与える．$\\{ab\\}\\otimes\\{ab\\}$ では 6 通りの選び方が同じ語を重複して与えるので 2 個しかない．　(3) 共通部分は $\\{a^nc^mb^nd^m\\mid n,m\\ge0\\}$．文脈自由言語と正則言語の共通部分は文脈自由なので，$L$ が文脈自由ならこれも文脈自由．しかし $a^pc^pb^pd^p$ にポンピング補題を適用すると，ポンプされる部分 $vxy$（長さ $\\le p$）は隣接する高々 2 種の文字ブロックにしか触れず，$a$ と $b$ の個数，または $c$ と $d$ の個数の一致が崩れる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "正則言語との共通部分で形を整えてからポンピング補題を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "正則言語との共通部分で形を整えてからポンピング補題を使う．"
+  },
+  "methods": [],
+  "tags": [
+   "シャッフル積",
+   "文脈自由言語",
+   "ポンピング補題",
+   "二項係数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1366",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "ラビン・カープ法：$q=11$ のローリングハッシュで「31415926535」から「26」を探すと偽一致 3 回",
+  "topic": "ラビン・カープ法：$q=11$ のローリングハッシュで「31415926535」から「26」を探すと偽一致 3 回",
+  "statement": {
+   "tex": "文字 $1,\\dots,9$ からなる文字列について，先頭 $m$ 文字のハッシュを $h(s,m)=\\big(\\sum_{i=0}^{m-1}s[i]\\,d^{m-1-i}\\big)\\bmod q$ とする（$d=10$，$q=11$）．\n\\begin{enumerate}\n  \\item $h(s+i+1,m)$ を $h(s+i,m)$，$s[i]$，$s[i+m]$，$d^{m-1}\\bmod q$ から $O(1)$ で求める式を書け．\n  \\item $s=31415926535$，$p=26$ に対し，各位置 $i$ のハッシュ値を求め，ハッシュ値だけで判定する方法が最初に返す $i$ と，正しい答えの $i$ を求めよ．\n  \\item ハッシュ一致時に文字比較で確かめる方法の最悪計算量を $l(s),l(p)$ で表し，それが起きる入力の例を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $h(s+i+1,m)=\\big((h(s+i,m)-s[i]\\,d^{m-1})\\,d+s[i+m]\\big)\\bmod q$．　(2) $h(p)=26\\bmod 11=4$．窓 $31,14,41,15,59,92,26,65,53,35$ のハッシュは $9,3,8,4,4,4,4,10,9,2$．ハッシュのみの方法は $i=3$（窓 $15$）を返すが，正解は $i=6$．偽一致は $i=3,4,5$ の 3 回．　(3) $O(l(s)\\,l(p))$．例：$s=1^{N}$，$p=1^{m-2}22$（$m\\ge2$）では $p$ の値と $1^m$ の値の差が $11\\equiv0\\pmod{11}$ なので全位置でハッシュが一致し，しかも不一致は末尾 2 文字なので毎回 $\\Theta(m)$ の比較が必要になる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ハッシュの一致は文字列の一致を意味しない．確認比較を入れると正しさは保証されるが，衝突が多いと素朴法と同じ計算量になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ハッシュの一致は文字列の一致を意味しない．確認比較を入れると正しさは保証されるが，衝突が多いと素朴法と同じ計算量になる．"
+  },
+  "methods": [],
+  "tags": [
+   "文字列照合",
+   "ローリングハッシュ",
+   "ラビン・カープ法",
+   "計算量"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1367",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "チョムスキー標準形文法と DFA の積文法 $G_{\\mathcal A}$：$\\{a^nb^n\\}$ が偶数長に含まれることの判定と規則数 29",
+  "topic": "チョムスキー標準形文法と DFA の積文法 $G_{\\mathcal A}$：$\\{a^nb^n\\}$ が偶数長に含まれることの判定と規則数 29",
+  "statement": {
+   "tex": "チョムスキー標準形の文法 $G$：$S\\to AB\\mid AC$，$C\\to SB$，$A\\to a$，$B\\to b$ を考える．DFA $\\mathcal A=(Q,\\Sigma,\\delta,q_0,F)$ と $G$ から，非終端記号 $X_{q,q'}$（$X$ は $G$ の非終端記号，$q,q'\\in Q$）をもつ文法 $G_{\\mathcal A}$ を，$X\\to YZ$ ごとに $X_{q,q'}\\to Y_{q,q''}Z_{q'',q'}$，$X\\to a$ ごとに $X_{q,\\delta(q,a)}\\to a$，および $S'\\to S_{q_0,q}$（$q\\in F$）で定める．\n\\begin{enumerate}\n  \\item $L(G)$ を求めよ．\n  \\item $\\mathcal A$ を「長さが奇数の語を受理する」2 状態 DFA とする．$G_{\\mathcal A}$ の規則の総数を求めよ．また，生成的な非終端記号を求める算法で $L(G_{\\mathcal A})=\\emptyset$ を確かめ，$L(G)$ が偶数長の語だけからなることを結論せよ．\n  \\item 一般に $L(G)\\subseteq L(\\mathcal A)$ の判定手順を，補 DFA，積文法，空判定を組み合わせて述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\{a^nb^n\\mid n\\ge1\\}$．　(2) 状態 $0$（偶），$1$（奇），$F=\\{1\\}$．2 項規則 3 本 $\\times|Q|^3=24$，終端規則 2 本 $\\times|Q|=4$，開始規則 1 本で合計 29．生成的な記号は $A_{q,1-q}$，$B_{q,1-q}$ から始まり，$S_{q,q}$（$AB$：$q\\to1-q\\to q$），$C_{q,1-q}$（$SB$），$S_{q,q}$（$AC$）のみが生成的となる．$S'\\to S_{0,1}$ の $S_{0,1}$ は生成的でないので空．　(3) $\\mathcal A$ の受理状態を反転した $\\bar{\\mathcal A}$ を作り，$G_{\\bar{\\mathcal A}}$ を構成して空判定する．空でなければ反例があり，空なら $L(G)\\setminus\\{\\varepsilon\\}\\subseteq L(\\mathcal A)$．$\\varepsilon$ については $S\\to\\varepsilon$ の有無と $q_0\\in F$ を別に確かめる．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$X_{q,q'}$ は「$X$ から導出され，$\\mathcal A$ を $q$ から $q'$ へ動かす語」を表す．状態の偶奇を追えば生成的な記号は $S_{q,q}$ に限られる．"
+   }
+  ],
+  "idea": {
+   "tex": "$X_{q,q'}$ は「$X$ から導出され，$\\mathcal A$ を $q$ から $q'$ へ動かす語」を表す．状態の偶奇を追えば生成的な記号は $S_{q,q}$ に限られる．"
+  },
+  "methods": [],
+  "tags": [
+   "文脈自由文法",
+   "チョムスキー標準形",
+   "空判定",
+   "積構成"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1368",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "バケットへの挿入ソートの比較回数：$K=1$ で期待値 $\\frac{N(N-1)}4+N-H_N$（$N=4$ で $59/12$）",
+  "topic": "バケットへの挿入ソートの比較回数：$K=1$ で期待値 $\\frac{N(N-1)}4+N-H_N$（$N=4$ で $59/12$）",
+  "statement": {
+   "tex": "$0\\le A[i]<M$ の整数配列を $K$ 個のバケット $B[0],\\dots,B[K-1]$ に分け，各要素 $x$ を $B[\\lfloor xK/M\\rfloor]$ に，先頭から比較して「$x\\le$ 要素」となる最初の位置へ挿入する（最後まで該当しなければ末尾）．その後バケットを順に連結する．比較「$x\\le B[m][j]$」の実行回数を $C$ とする．\n\\begin{enumerate}\n  \\item 連結の段階で $A[i]$ に代入すべき式を書け．また $C$ の最大値を $N$ で表せ．\n  \\item $K=1$ とし，$A$ は相異なる $N$ 個の値の一様ランダムな順列とする．$j$ 番目に挿入される要素の比較回数の期待値が $\\frac{j-1}2+\\big(1-\\frac1j\\big)$ であることを示し，$\\mathbb E[C]=\\frac{N(N-1)}4+N-H_N$（$H_N=\\sum_{k=1}^N\\frac1k$）を導け．$N=3,4$ での値を求めよ．\n  \\item 一般の $K$ で $A[i]$ が独立一様のとき，$\\mathbb E[C]$ の主要項が $\\frac{N^2}{4K}$ 程度であることを説明し，計算量を $O(N)$ にするための $K$ の選び方を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $B[m].\\mathrm{get}(j)$．全要素が同じバケットに昇順で入るとき，$j$ 番目の挿入で $j-1$ 回比較し $C=\\frac{N(N-1)}2$．　(2) 既存 $j-1$ 個のうち $x$ より小さいものの個数（期待値 $\\frac{j-1}2$）だけ比較が進み，$x$ が最大でなければ（確率 $1-\\frac1j$）さらに 1 回比較して止まる．和をとって $\\frac{N(N-1)}4+N-H_N$．$N=3$：$\\frac83$，$N=4$：$\\frac{59}{12}$．　(3) 2 要素が同じバケットに入る確率は約 $\\frac1K$ で，同じバケットの組ごとに比較が平均約 $\\frac12$ 回生じるので主要項は $\\binom N2\\frac1{2K}\\approx\\frac{N^2}{4K}$．$K=\\Theta(N)$ とすれば期待 $O(N)$（バケットの走査 $O(K)$ も含めて）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "比較回数は「先に入った同じバケットの要素で自分より小さいものの個数」と「自分が最大でないかどうか」で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "比較回数は「先に入った同じバケットの要素で自分より小さいものの個数」と「自分が最大でないかどうか」で決まる．"
+  },
+  "methods": [],
+  "tags": [
+   "バケットソート",
+   "挿入ソート",
+   "期待計算量",
+   "調和数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1369",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "部分列順序 $\\preceq$ による上方閉包・下方閉包の有限オートマトン構成と $(ab)^*$ の例",
+  "topic": "部分列順序 $\\preceq$ による上方閉包・下方閉包の有限オートマトン構成と $(ab)^*$ の例",
+  "statement": {
+   "tex": "語 $v$ が $w$ の部分列（文字を飛び飛びに選んで得られる語）であることを $v\\preceq w$ と書く．$\\Sigma=\\{a,b\\}$ とする．\n\\begin{enumerate}\n  \\item $\\{w\\mid abb\\preceq w\\}$ を受理する DFA で状態数最小のものを与え，状態数を答えよ．\n  \\item DFA $\\mathcal A=(Q,\\Sigma,\\delta,q_0,F)$ が受理する $L$ に対し，$\\{w\\mid v\\in L\\text{ for every }v\\preceq w\\}$ を受理する DFA を，状態集合 $2^Q$ 上で構成せよ．\n  \\item $L=(ab)^*$ および $L=\\{w\\mid w\\text{ の }a\\text{ の個数は高々 1}\\}$ のそれぞれについて，(2) の言語を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 状態 $0,1,2,3$（読んだ $abb$ の接頭辞の長さ）で，$0\\xrightarrow{a}1$，$1\\xrightarrow{b}2$，$2\\xrightarrow{b}3$，それ以外は自己ループ，受理状態 $3$．状態数 4（$\\varepsilon,a,ab,abb$ はマイヒル・ネローデ同値類として相異なる）．　(2) 状態 $S\\subseteq Q$，初期状態 $\\{q_0\\}$，遷移 $S\\xrightarrow{c}S\\cup\\delta(S,c)$（文字 $c$ を部分列に含めるか否か），受理状態 $\\{S\\mid S\\subseteq F\\}$．$S$ は $w$ の読み込み済み部分の部分列全体で到達しうる状態の集合になる．　(3) $(ab)^*$：$a\\preceq ab$ だが $a\\notin L$ なので，非空の語はすべて不適で $\\{\\varepsilon\\}$．$a$ が高々 1 個の語全体：部分列をとると $a$ の個数は増えないので $L$ 自身．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "部分列をとる操作では「その文字を使うか使わないか」の非決定性を部分集合で吸収する．下方閉な $L$ に対しては (2) の言語は $L$ に一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "部分列をとる操作では「その文字を使うか使わないか」の非決定性を部分集合で吸収する．下方閉な $L$ に対しては (2) の言語は $L$ に一致する．"
+  },
+  "methods": [],
+  "tags": [
+   "部分列",
+   "有限オートマトン",
+   "部分集合構成",
+   "マイヒル・ネローデ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1370",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "高さ $n$ の最小 AVL 木の頂点数 $N_n=F_{n+3}-1$：$N_{10}=232$，$N_n/r^n\\to r^3/\\sqrt5$",
+  "topic": "高さ $n$ の最小 AVL 木の頂点数 $N_n=F_{n+3}-1$：$N_{10}=232$，$N_n/r^n\\to r^3/\\sqrt5$",
+  "statement": {
+   "tex": "各頂点が「葉」「子が 1 つで高さ 1」「子が 2 つで子の高さの差がちょうど 1」のいずれかである高さ $n$ の二分木を $T_n$ とし，その頂点数を $N_n$ とする（$N_0=1$，$N_1=2$）．$r=\\frac{1+\\sqrt5}2$，$F_k$ をフィボナッチ数（$F_1=F_2=1$）とする．\n\\begin{enumerate}\n  \\item $N_n=N_{n-1}+N_{n-2}+1$ を示し，$N_n=F_{n+3}-1$ を導け．$N_5,N_{10}$ を求めよ．\n  \\item $\\lim_{n\\to\\infty}N_n/r^n$ を求め，$r^n\\le N_n\\le r^{n+2}$ と整合することを確かめよ．\n  \\item $N_n$ 個の整数を，各頂点の値が子の値以上となるように $T_n$ に割り当てる $O(N_n)$ のアルゴリズムを与えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 根の 2 つの子は高さ $n-1$ と $n-2$ の同じ型の木．$M_n=N_n+1$ は $M_n=M_{n-1}+M_{n-2}$，$M_0=2=F_3$，$M_1=3=F_4$ より $M_n=F_{n+3}$．$N_5=20$，$N_{10}=232$．　(2) $F_k\\sim r^k/\\sqrt5$ より $N_n/r^n\\to r^3/\\sqrt5\\approx1.894$．これは $1$ と $r^2\\approx2.618$ の間にある．　(3) 葉から根へ（後順）の順序で頂点を並べ，ボトムアップのヒープ構築（各頂点で子の大きい方と比較して下へふるい落とす）を行う．各頂点のふるい落としは部分木の高さに比例し，高さ $h$ の頂点数は $O(N_n r^{-h})$ 程度なので総和は $O(N_n)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$N_n+1$ がフィボナッチ漸化式をみたす．ヒープ構築の線形性は $\\sum_h h\\,r^{-h}<\\infty$ から従う．"
+   }
+  ],
+  "idea": {
+   "tex": "$N_n+1$ がフィボナッチ漸化式をみたす．ヒープ構築の線形性は $\\sum_h h\\,r^{-h}<\\infty$ から従う．"
+  },
+  "methods": [],
+  "tags": [
+   "AVL木",
+   "フィボナッチ数",
+   "ヒープ構築",
+   "漸化式"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1371",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ダイクストラ法の実行表と負辺での失敗例，二分ヒープによる $O((|V|+|E|)\\log|V|)$",
+  "topic": "ダイクストラ法の実行表と負辺での失敗例，二分ヒープによる $O((|V|+|E|)\\log|V|)$",
+  "statement": {
+   "tex": "有向グラフ $S\\to A\\,(4)$，$S\\to B\\,(1)$，$B\\to A\\,(2)$，$A\\to C\\,(1)$，$B\\to C\\,(5)$，$C\\to D\\,(3)$，$A\\to D\\,(6)$（括弧内は辺の長さ）を考える．\n\\begin{enumerate}\n  \\item $S$ を始点としてダイクストラ法を実行し，各反復で取り出す頂点と配列 $c$ の値の変化を示せ．\n  \\item 3 頂点で負の長さの辺を 1 本含み，ダイクストラ法が誤った最短距離を出力する例を挙げよ．\n  \\item 未確定集合を配列で管理する場合と二分ヒープで管理する場合の全体の計算量を比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 初期 $c=(S,A,B,C,D)=(0,\\infty,\\infty,\\infty,\\infty)$．$S$ 取出し：$A=4,B=1$．$B$ 取出し：$A=3,C=6$．$A$ 取出し：$C=4,D=9$．$C$ 取出し：$D=7$．$D$ 取出し．最終 $c=(0,3,1,4,7)$．　(2) $S\\to A\\,(2)$，$S\\to B\\,(3)$，$B\\to A\\,(-2)$．$A$ が先に $c[A]=2$ で確定するが真の最短距離は $1$．　(3) 配列：最小値探索 $O(|V|)$ を $|V|$ 回，緩和 $O(|E|)$ で $O(|V|^2)$．二分ヒープ：取出し $O(|V|\\log|V|)$，緩和（キー減少）$O(|E|\\log|V|)$ で $O((|V|+|E|)\\log|V|)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ダイクストラ法は「取り出した頂点の距離はそれ以上縮まない」ことに依存し，負辺があるとこれが崩れる．"
+   }
+  ],
+  "idea": {
+   "tex": "ダイクストラ法は「取り出した頂点の距離はそれ以上縮まない」ことに依存し，負辺があるとこれが崩れる．"
+  },
+  "methods": [],
+  "tags": [
+   "最短経路",
+   "ダイクストラ法",
+   "二分ヒープ",
+   "負辺"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1372",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "$\\{ww^R\\}$ は文脈自由だが $\\{ww\\}$ は文脈自由でない：$a^*b^*a^*b^*$ との共通部分とポンピング補題",
+  "topic": "$\\{ww^R\\}$ は文脈自由だが $\\{ww\\}$ は文脈自由でない：$a^*b^*a^*b^*$ との共通部分とポンピング補題",
+  "statement": {
+   "tex": "$\\Sigma=\\{a,b\\}$ とする．\n\\begin{enumerate}\n  \\item 文法 $S\\to AA$，$A\\to c\\mid aAbb$ で $acbbc$ を導出する構文木を描き，ポンピング補題の条件 $uvwxy=acbbc$，$|vx|>0$，$uv^nwx^ny\\in L$（$n\\ge0$）をみたす分解を 1 つ与えよ．\n  \\item $\\{ww^R\\mid w\\in\\Sigma^*\\}$（$w^R$ は $w$ の反転）を生成する文脈自由文法を与えよ．\n  \\item $\\{ww\\mid w\\in\\Sigma^*\\}\\cap a^*b^*a^*b^*=\\{a^ib^ja^ib^j\\}$ を示し，これにポンピング補題を適用して $\\{ww\\}$ が文脈自由でないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $S\\to AA$，左の $A\\to aAbb\\to acbb$，右の $A\\to c$．分解 $u=\\varepsilon$，$v=a$，$w=c$，$x=bb$，$y=c$（$a^ncb^{2n}c\\in L$）．　(2) $S\\to aSa\\mid bSb\\mid\\varepsilon$．　(3) $ww\\in a^*b^*a^*b^*$ なら $w=a^ib^j$ の形に限られる（$w$ が $b$ の後に $a$ を含むと $ww$ が $a^*b^*a^*b^*$ に入らない，などの場合分け）．$z=a^pb^pa^pb^p$ に補題を適用すると $|vwx|\\le p$ より $vx$ は隣接する高々 2 ブロックに含まれ，ポンプ後は前半と後半の対応するブロック長が一致しなくなる．正則言語との共通部分は文脈自由性を保つので $\\{ww\\}$ は文脈自由でない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "反転は入れ子構造でスタックに乗るが，複製は交差構造でスタックに乗らない．"
+   }
+  ],
+  "idea": {
+   "tex": "反転は入れ子構造でスタックに乗るが，複製は交差構造でスタックに乗らない．"
+  },
+  "methods": [],
+  "tags": [
+   "文脈自由文法",
+   "ポンピング補題",
+   "構文木",
+   "閉包性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1373",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "各文字の出現回数の偶奇：$L_{\\forall,n}$ の NFA は $2^n$ 状態必要，$L_{\\exists,n}$ は NFA $2n+1$ 状態だが DFA $2^n$ 状態",
+  "topic": "各文字の出現回数の偶奇：$L_{\\forall,n}$ の NFA は $2^n$ 状態必要，$L_{\\exists,n}$ は NFA $2n+1$ 状態だが DFA $2^n$ 状態",
+  "statement": {
+   "tex": "$\\Sigma_n=\\{a_1,\\dots,a_n\\}$ とし，$L_{\\forall,n}$ を「すべての $a_i$ の出現回数が偶数」，$L_{\\exists,n}$ を「ある $a_i$ の出現回数が偶数」の語の集合とする．\n\\begin{enumerate}\n  \\item $L_{\\exists,n}$ を受理する $\\varepsilon$ 遷移なしの NFA を $2n+1$ 状態で構成せよ．\n  \\item 語の集合 $\\{u_S\\mid S\\subseteq\\{1,\\dots,n\\}\\}$（$u_S$ は $S$ に属する $a_i$ を 1 回ずつ並べた語）が $L_{\\exists,n}$ に対してマイヒル・ネローデの意味で互いに区別可能であることを示し，DFA が $2^n$ 状態以上必要であることを導け．\n  \\item 組 $(u_S,u_S)$ の集合が $L_{\\forall,n}$ の騙し集合（$u_Su_S\\in L$，$S\\ne T$ なら $u_Su_T\\notin L$ または $u_Tu_S\\notin L$）になることを示し，NFA が $2^n$ 状態以上必要であることを導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 初期状態 $q_0$ と，各 $i$ について $a_i$ の偶奇を記録する 2 状態 $e_i,o_i$．$q_0$ から最初の文字で各 $i$ の成分へ非決定的に遷移する（$q_0\\xrightarrow{a_i}o_i$，$q_0\\xrightarrow{a_j}e_i$（$j\\ne i$））．$e_i,o_i$ は $a_i$ で入れ替わり他の文字で不変．受理状態は $q_0$ と $e_i$．状態数 $2n+1$．　(2) $S\\ne T$ とし，対称性から $i\\in S\\setminus T$ がとれるとしてよい．接尾辞 $x=u_{\\overline T}$（$T$ に属さない文字を 1 回ずつ）をつけると，$u_Tx$ では全文字がちょうど 1 回で $L_{\\exists,n}$ に入らず，$u_Sx$ では $a_i$ が 2 回で $L_{\\exists,n}$ に入る．よって $2^n$ 個の $u_S$ は互いに区別され，DFA は $2^n$ 状態以上必要．　(3) $u_Su_S$ は各文字が偶数回．$S\\ne T$ なら $u_Su_T$ で $S\\triangle T$ の文字が奇数回．受理計算で $u_S$ を読んだ直後の状態がすべて異なることが必要になり $2^n$ 状態以上．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "DFA の下界はマイヒル・ネローデ同値類，NFA の下界は騙し集合で示す．$\\exists$ と $\\forall$ で非決定性の効き方が逆になる．"
+   }
+  ],
+  "idea": {
+   "tex": "DFA の下界はマイヒル・ネローデ同値類，NFA の下界は騙し集合で示す．$\\exists$ と $\\forall$ で非決定性の効き方が逆になる．"
+  },
+  "methods": [],
+  "tags": [
+   "状態計算量",
+   "マイヒル・ネローデ",
+   "騙し集合",
+   "非決定性"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1374",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "素集合データ構造：$2^N$ 要素で素朴な併合は高さ $2^N-1$，サイズ（ランク）による併合で高さ $\\le N$",
+  "topic": "素集合データ構造：$2^N$ 要素で素朴な併合は高さ $2^N-1$，サイズ（ランク）による併合で高さ $\\le N$",
+  "statement": {
+   "tex": "$2^N$ 個の要素の単集合から始め，木の森で素集合を表す．MERGE$(A,B)$ は $A$ の根を $B$ の根の子にする．\n\\begin{enumerate}\n  \\item すべてを 1 つにまとめるのに必要な MERGE の回数と，最終的な木の高さの最小値・最大値を答えよ．$N=3$ の場合の値も示せ．\n  \\item 要素数の少ない方の根を多い方の根の子にする規則（サイズによる併合）では，高さ $h$ の木は $2^h$ 個以上の要素を含むことを帰納法で示し，最終的な高さが $N$ 以下であることを導け．また高さがちょうど $N$ になる併合の順序を示せ．\n  \\item FIND の際の経路圧縮を説明し，それが各 FIND の計算量のオーダーを悪化させないことを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2^N-1$ 回．最小高さ 1（すべてを同じ根に直接つなぐ），最大高さ $2^N-1$（鎖状に 1 つずつつなぐ）．$N=3$ で 7 回，高さ 1 から 7．　(2) 高さが増えるのは要素数 $s\\le t$ の木の根を他方の根の子にするときだけで，新しい高さ $h'=h_A+1$ について要素数 $s+t\\ge2s\\ge2\\cdot2^{h_A}=2^{h'}$．よって $2^h\\le2^N$，$h\\le N$．同じ大きさの木を対にして併合する（トーナメント型）と高さ $N$（二項木）．　(3) 根まで辿った後，経路上の全頂点の親を根に付け替える．付け替えは辿った頂点数に比例する追加作業なので FIND のオーダーは変わらない．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "サイズによる併合では，ある頂点の深さが 1 増えるたびにその頂点を含む集合の大きさが 2 倍以上になる．"
+   }
+  ],
+  "idea": {
+   "tex": "サイズによる併合では，ある頂点の深さが 1 増えるたびにその頂点を含む集合の大きさが 2 倍以上になる．"
+  },
+  "methods": [],
+  "tags": [
+   "素集合データ構造",
+   "union-find",
+   "経路圧縮",
+   "帰納法"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1375",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "最長増加部分列と $\\ell_i$ による分割：$6,2,8,4,9,1,5,7,3$ で LIS 4，LDS 3，エルデシュ・セケレシュの定理",
+  "topic": "最長増加部分列と $\\ell_i$ による分割：$6,2,8,4,9,1,5,7,3$ で LIS 4，LDS 3，エルデシュ・セケレシュの定理",
+  "statement": {
+   "tex": "相異なる数の列 $A=a_1,\\dots,a_n$ について，$a_i$ で終わる増加部分列の最大長を $\\ell_i$ とする．\n\\begin{enumerate}\n  \\item $A=6,2,8,4,9,1,5,7,3$ について $\\ell_1,\\dots,\\ell_9$，最長増加部分列とその長さ，最長減少部分列の長さを求めよ．\n  \\item $\\ell_i=\\ell_j$（$i<j$）なら $a_i>a_j$ であることを示し，(1) の列で $\\ell_i$ の値ごとの添字集合が減少列になっていることを確かめよ．\n  \\item 長さ $m^2+1$ の任意の列は長さ $m+1$ の単調部分列をもつことを示し，長さ $m^2$ でそれをもたない列を $m=3$ で構成せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\ell=(1,1,2,2,3,1,3,4,2)$，最長増加部分列は例えば $2,4,5,7$（長さ 4），最長減少部分列は例えば $6,4,1$ や $8,4,3$（長さ 3）．　(2) $a_i<a_j$ なら $a_i$ で終わる列に $a_j$ を付け足して $\\ell_j\\ge\\ell_i+1$ となり矛盾．$\\ell=1$：$6,2,1$，$\\ell=2$：$8,4,3$，$\\ell=3$：$9,5$，$\\ell=4$：$7$ はいずれも減少列．　(3) 最長増加部分列の長さが $m$ 以下なら $\\ell_i$ は $m$ 種類以下の値しかとらず，鳩の巣原理である値が $m+1$ 回以上現れ，(2) より長さ $m+1$ の減少列ができる．例：$3,2,1,6,5,4,9,8,7$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\ell_i$ の値で列を分類すると各クラスは減少列になる（ディルワース型の分割）．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\ell_i$ の値で列を分類すると各クラスは減少列になる（ディルワース型の分割）．"
+  },
+  "methods": [],
+  "tags": [
+   "最長増加部分列",
+   "エルデシュ・セケレシュの定理",
+   "鳩の巣原理",
+   "動的計画法"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1376",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "同じ文字が 2 回現れる語の言語：3 文字アルファベットで NFA 5 状態，補集合の最小 DFA 9 状態，補集合は 16 語",
+  "topic": "同じ文字が 2 回現れる語の言語：3 文字アルファベットで NFA 5 状態，補集合の最小 DFA 9 状態，補集合は 16 語",
+  "statement": {
+   "tex": "$\\Sigma=\\{a,b,c\\}$ とし，$L$ を「ある文字が 2 回以上現れる語」の全体とする．\n\\begin{enumerate}\n  \\item $L$ を受理する 5 状態以下の NFA を与えよ．\n  \\item $\\Sigma^*\\setminus L$ に属する語の個数を求め，それを受理する最小 DFA の状態数を，状態が互いに区別できることを示して求めよ．\n  \\item NFA が与えられたとき，受理言語が無限集合かどうかを判定する方法を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 初期状態 $s$（全文字で自己ループ），各文字 $x$ について状態 $p_x$（$s\\xrightarrow{x}p_x$，$p_x$ は全文字で自己ループ，$p_x\\xrightarrow{x}f$），受理状態 $f$（全文字で自己ループ）．計 5 状態．　(2) 補集合は相異なる文字からなる語で $1+3+6+6=16$ 個．DFA の状態は「既に現れた文字の集合」8 個と死状態 1 個．$S\\ne T$ なら $S\\triangle T$ の文字 $x$ について一方は $x$ を読むと死状態に行き他方は受理を続けるので区別でき，死状態は受理語をもたないので他と区別でき，最小 DFA は 9 状態．　(3) 初期状態から到達可能かつ受理状態へ到達可能な状態だけを残し，その部分グラフに閉路があるかを DFS で調べる．閉路があれば無限，なければ有限．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "補集合は有限言語で，DFA の状態は既出文字の集合で記述できる．無限性は「有用な閉路」の有無で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "補集合は有限言語で，DFA の状態は既出文字の集合で記述できる．無限性は「有用な閉路」の有無で決まる．"
+  },
+  "methods": [],
+  "tags": [
+   "有限オートマトン",
+   "最小DFA",
+   "マイヒル・ネローデ",
+   "有限言語"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1377",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "プリム法と最小全域木の個数：同じ重みの辺があると最小全域木は 4 個（重み 6）",
+  "topic": "プリム法と最小全域木の個数：同じ重みの辺があると最小全域木は 4 個（重み 6）",
+  "statement": {
+   "tex": "頂点 $1,\\dots,5$，辺と重み $(1,2;1)$，$(2,3;2)$，$(1,3;2)$，$(3,4;1)$，$(2,4;3)$，$(4,5;2)$，$(3,5;2)$ のグラフ $G$ を考える．\n\\begin{enumerate}\n  \\item 頂点 1 から始めるプリム法を実行し，追加される辺の順序と最小全域木の重みを答えよ（同じ重みの候補は番号の小さい辺を優先する）．\n  \\item $G$ の最小全域木の個数を求めよ．\n  \\item 隣接行列で与えられた密グラフでは $O(V^2)$，隣接リストと二分ヒープでは $O(E\\log V)$ で実行できることを説明し，プリム法の正しさをカット性質から示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(1,2;1)$，$(1,3;2)$，$(3,4;1)$，$(3,5;2)$ の順で重み $6$．　(2) 重み 1 の 2 辺は必ず含まれ，$\\{1,2\\}$ と $\\{3,4\\}$ をつなぐ重み 2 の辺 $(2,3)$ か $(1,3)$，頂点 5 をつなぐ $(4,5)$ か $(3,5)$ を選ぶので $2\\times2=4$ 個．　(3) 各未訪問頂点への最小辺の重みを配列で保持し，毎回 $O(V)$ で最小を選び $O(V)$ で更新して計 $O(V^2)$．ヒープでは各辺についてキー減少 $O(\\log V)$ で $O(E\\log V)$．各ステップで選ぶ辺は現在の頂点集合とその補集合のカットの最小辺なので，ある最小全域木に含まれる（交換論法）．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "最小全域木の個数は，重みごとに連結成分を縮約したときの選び方の積で数えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "最小全域木の個数は，重みごとに連結成分を縮約したときの選び方の積で数えられる．"
+  },
+  "methods": [],
+  "tags": [
+   "最小全域木",
+   "プリム法",
+   "カット性質",
+   "計算量"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1378",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "$\\{a^mb^n\\mid 0<m<n\\}$ は正則でないが $\\{a^mb^n\\mid m\\equiv n\\pmod 3\\}$ は正則で最小 DFA は 7 状態",
+  "topic": "$\\{a^mb^n\\mid 0<m<n\\}$ は正則でないが $\\{a^mb^n\\mid m\\equiv n\\pmod 3\\}$ は正則で最小 DFA は 7 状態",
+  "statement": {
+   "tex": "$\\Sigma=\\{a,b\\}$ とする．\n\\begin{enumerate}\n  \\item 状態数 $k$ の NFA が受理する長さ $k$ 以上の語 $w$ は，$w=xyz$，$|y|>0$，$|xy|\\le k$，$xy^nz\\in L$（$n\\ge0$）と分解できることを示せ．\n  \\item $\\{a^mb^n\\mid 0<m<n\\}$ が正則でないことを示せ．\n  \\item $\\{a^mb^n\\mid m,n\\ge0,\\ m\\equiv n\\pmod3\\}$ を受理する最小 DFA の状態数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 受理計算の最初の $k+1$ 個の状態の中に同じ状態が 2 回現れ（鳩の巣原理），その間に読んだ部分を $y$ とする．　(2) 正則とし，状態数 $k$ に対して $w=a^kb^{k+1}$ をとると $y=a^j$（$j\\ge1$）で，$xy^2z=a^{k+j}b^{k+1}$ は $m<n$ をみたさない．　(3) $a$ を読んでいる段階の $m\\bmod3$（3 状態），$b$ に入ってからの $(m-n)\\bmod3$（3 状態），$b$ の後に $a$ が来た死状態の計 7 状態．$a$ 段階の 3 状態は接尾辞 $b^r$ で，$b$ 段階の 3 状態も $b^r$ で互いに区別され，$a$ 段階と $b$ 段階は接尾辞 $ab^r$ で区別されるので最小．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "比較 $m<n$ は有限状態で数えきれないが，剰余は有限状態で数えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "比較 $m<n$ は有限状態で数えきれないが，剰余は有限状態で数えられる．"
+  },
+  "methods": [],
+  "tags": [
+   "ポンピング補題",
+   "正則言語",
+   "最小DFA",
+   "マイヒル・ネローデ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1379",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "ヒープソート：$(6,2,9,4,1,8,3)$ のボトムアップ構築で最小ヒープ $(1,2,3,4,6,8,9)$，上位 $k$ 個の取り出し $O(n+k\\log n)$",
+  "topic": "ヒープソート：$(6,2,9,4,1,8,3)$ のボトムアップ構築で最小ヒープ $(1,2,3,4,6,8,9)$，上位 $k$ 個の取り出し $O(n+k\\log n)$",
+  "statement": {
+   "tex": "最小値を先頭に持ってくるヒープソートを考える．\n\\begin{enumerate}\n  \\item 配列 $(6,2,9,4,1,8,3)$ に対し，添字の大きい内部頂点から順にふるい落とすボトムアップ構築を行い，構築後の配列を示せ．\n  \\item ボトムアップ構築が $O(n)$ であることを，高さ $h$ の頂点が約 $n/2^{h+1}$ 個であることから示せ．\n  \\item 長さ $n$ の配列から小さい順に $k$ 個を整列して得る計算量を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 添字 2 の $9$ と子 $8,3$：$3$ と交換．添字 1 の $2$ と子 $4,1$：$1$ と交換．添字 0 の $6$ と子 $1,3$：$1$ と交換，続いて $6$ と子 $4,2$：$2$ と交換．結果 $(1,2,3,4,6,8,9)$．　(2) 総コスト $\\sum_h\\frac n{2^{h+1}}O(h)=O\\big(n\\sum_h\\frac h{2^h}\\big)=O(n)$．　(3) 構築 $O(n)$ と $k$ 回の最小値取り出し $O(k\\log n)$ で $O(n+k\\log n)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "多くの頂点は葉に近く，ふるい落としの距離が短い．"
+   }
+  ],
+  "idea": {
+   "tex": "多くの頂点は葉に近く，ふるい落としの距離が短い．"
+  },
+  "methods": [],
+  "tags": [
+   "ヒープソート",
+   "ヒープ構築",
+   "計算量",
+   "優先度付きキュー"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1380",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "DFA 最小化の分割細分化 $R_{n+1}=\\Phi(R_n)$：3 の倍数を判定する冗長な 5 状態 DFA が 2 回で 3 状態に縮約",
+  "topic": "DFA 最小化の分割細分化 $R_{n+1}=\\Phi(R_n)$：3 の倍数を判定する冗長な 5 状態 DFA が 2 回で 3 状態に縮約",
+  "statement": {
+   "tex": "2 進数（上位桁から読む）が 3 の倍数かを判定する DFA を，状態 $q_0,\\dots,q_4$，受理状態 $\\{q_0,q_3\\}$，遷移 $q_0\\!:\\!(0\\to q_0,1\\to q_4)$，$q_1\\!:\\!(0\\to q_2,1\\to q_3)$，$q_2\\!:\\!(0\\to q_1,1\\to q_2)$，$q_3\\!:\\!(0\\to q_0,1\\to q_1)$，$q_4\\!:\\!(0\\to q_2,1\\to q_0)$ で与える（$q_3,q_4$ はそれぞれ剰余 $0,1$ の重複）．$R_0=Q\\times Q$，$(q,q')\\in\\Phi(R)\\iff(q\\in F\\Leftrightarrow q'\\in F)$ かつ各文字 $a$ で $(\\delta(q,a),\\delta(q',a))\\in R$ とする．\n\\begin{enumerate}\n  \\item $R_1,R_2,R_3$ を同値類の形で求め，何段で停止するか答えよ．\n  \\item 一般に $R_0\\supseteq R_1\\supseteq\\cdots$ であり，状態数 $|Q|$ の DFA では高々 $|Q|-1$ 段程度で停止することを説明せよ．\n  \\item 極限 $R_\\omega$ が「同じ言語を受理する」関係 $\\approx$ に一致することの要点を述べ，最小 DFA を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $R_1$：$\\{q_0,q_3\\},\\{q_1,q_2,q_4\\}$．$R_2$：$q_2$ は 1 で $q_2$（非受理）へ，$q_1,q_4$ は 1 で受理状態へ行くので $\\{q_0,q_3\\},\\{q_1,q_4\\},\\{q_2\\}$．$R_3=R_2$ で停止（2 段で安定）．　(2) $\\Phi$ の単調性と $R_1\\subseteq R_0$ から帰納的に減少．各段で同値類の数が増えなければ以後不変で，類の数は 1 から $|Q|$ までなので高々 $|Q|-1$ 回の真の細分化で止まる．　(3) $R_n$ は長さ $n-1$ 以下の語で区別できないことを表し，$R_\\omega\\subseteq\\approx$；逆は $\\approx\\subseteq\\Phi(\\approx)$ と単調性から $\\approx\\subseteq R_n$．最小 DFA は剰余 $0,1,2$ の 3 状態．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ムーアの分割細分化アルゴリズムそのもの．"
+   }
+  ],
+  "idea": {
+   "tex": "ムーアの分割細分化アルゴリズムそのもの．"
+  },
+  "methods": [],
+  "tags": [
+   "DFA最小化",
+   "同値関係",
+   "不動点",
+   "マイヒル・ネローデ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1381",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "$\\varepsilon$-NFA の和・積構成：$(ab+b)^*a$ と「$aa$ を含む」の共通部分は空，「$bb$ を含む」との共通部分の最短語は $bba$",
+  "topic": "$\\varepsilon$-NFA の和・積構成：$(ab+b)^*a$ と「$aa$ を含む」の共通部分は空，「$bb$ を含む」との共通部分の最短語は $bba$",
+  "statement": {
+   "tex": "$\\Sigma=\\{a,b\\}$ とし，$L_1=(ab+b)^*a$，$L_2$ を部分語 $aa$ を含む語，$L_3$ を部分語 $bb$ を含む語の全体とする．\n\\begin{enumerate}\n  \\item $L_1$ を受理する $\\varepsilon$-NFA を与え，$\\varepsilon$ 遷移を除去した NFA を構成せよ．\n  \\item $L_1\\cup L_2$ を受理する $\\varepsilon$-NFA と，$L_1\\cap L_2$ を受理する積オートマトンを構成し，$L_1\\cap L_2=\\emptyset$ を示せ．\n  \\item $L_1\\cap L_3$ の最短語を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 状態 $p$（初期），$r$，$f$（受理）で $p\\xrightarrow{a}r$，$r\\xrightarrow{b}p$，$p\\xrightarrow{b}p$，$p\\xrightarrow{\\varepsilon}s$，$s\\xrightarrow{a}f$ など．$\\varepsilon$ 閉包をとると $p\\xrightarrow{a}\\{r,f\\}$，$p\\xrightarrow{b}p$，$r\\xrightarrow{b}p$ の 3 状態 NFA（受理 $f$）．　(2) 和は新しい初期状態から各 NFA の初期状態へ $\\varepsilon$ 遷移．積は状態の組で同時に遷移させ，両成分が受理のとき受理．$L_1$ の語では $a$ の直後は必ず $b$ か語末で，最後の $a$ の直前は $b$ か語頭なので $aa$ が現れない．積オートマトンで受理状態が到達不能なことからも分かる．　(3) $bba$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "積オートマトンの受理状態への到達可能性で共通部分の空判定ができ，BFS で最短語も得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "積オートマトンの受理状態への到達可能性で共通部分の空判定ができ，BFS で最短語も得られる．"
+  },
+  "methods": [],
+  "tags": [
+   "ε-NFA",
+   "積オートマトン",
+   "正則言語",
+   "空判定"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1382",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "プロセススケジューリング：FCFS・非横取り SJF・横取り SJF の平均ターンアラウンド時間と SJF の最適性（交換論法）",
+  "topic": "プロセススケジューリング：FCFS・非横取り SJF・横取り SJF の平均ターンアラウンド時間と SJF の最適性（交換論法）",
+  "statement": {
+   "tex": "プロセス $A,B,C,D$ の到着時刻と実行時間（単位 ms）がそれぞれ $(0,8)$，$(1,4)$，$(2,9)$，$(3,5)$ である．同時に実行できるのは 1 つで，切り替えの費用は無視する．\n\\begin{enumerate}\n  \\item 到着順（FCFS）で実行したときの平均ターンアラウンド時間，平均待ち時間，平均応答時間を求めよ．\n  \\item 非横取りの最短ジョブ優先（SJF）と横取りの最短残り時間優先（SRTF）について同じ量を求めよ．\n  \\item 全プロセスが時刻 0 に到着する場合，非横取りスケジュールの中で実行時間の短い順が平均ターンアラウンド時間を最小にすることを交換論法で示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 完了時刻 $A8,B12,C21,D26$．平均ターンアラウンド $\\frac{61}4$，平均待ち $\\frac{35}4$，平均応答 $\\frac{35}4$．　(2) SJF：$A$（0–8），$B$（8–12），$D$（12–17），$C$（17–26）で平均ターンアラウンド $\\frac{57}4$，待ち $\\frac{31}4$，応答 $\\frac{31}4$．SRTF：$A$（0–1），$B$（1–5），$D$（5–10），$A$（10–17），$C$（17–26）で平均ターンアラウンド $13$，待ち $\\frac{13}2$，応答 $\\frac{17}4$．　(3) 隣り合う $i,j$ が $e_i>e_j$ の順で実行されているとき入れ替えると，2 つの完了時刻の和は $e_i-e_j>0$ だけ減り，他は変わらない．よって逆転のない順序（短い順）が最適．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ターンアラウンド時間の総和は $\\sum_k(n-k+1)e_{(k)}$ の形で，短いジョブを先にするほど小さい．"
+   }
+  ],
+  "idea": {
+   "tex": "ターンアラウンド時間の総和は $\\sum_k(n-k+1)e_{(k)}$ の形で，短いジョブを先にするほど小さい．"
+  },
+  "methods": [],
+  "tags": [
+   "スケジューリング",
+   "最短ジョブ優先",
+   "交換論法",
+   "平均待ち時間"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1383",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "「後ろから 4 文字目が $a$」の言語：NFA 5 状態に対し DFA は $2^4=16$ 状態必要",
+  "topic": "「後ろから 4 文字目が $a$」の言語：NFA 5 状態に対し DFA は $2^4=16$ 状態必要",
+  "statement": {
+   "tex": "$\\Sigma=\\{a,b\\}$，$L_k=\\{w\\mid |w|\\ge k$ かつ後ろから $k$ 文字目が $a\\}$ とする．\n\\begin{enumerate}\n  \\item $L_4$ を受理する 5 状態の NFA を与えよ．\n  \\item $L_4$ を受理する DFA を，直近 4 文字を記憶する方法で構成し，状態数を答えよ．\n  \\item 長さ $k$ の語全体 $\\Sigma^k$ の $2^k$ 個がマイヒル・ネローデの意味で互いに区別できることを示し，$L_k$ の DFA は $2^k$ 状態以上必要であることを導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q_0$（全文字で自己ループ），$q_0\\xrightarrow{a}q_1\\xrightarrow{a,b}q_2\\xrightarrow{a,b}q_3\\xrightarrow{a,b}q_4$，受理 $q_4$．　(2) 状態を直近 4 文字（不足分は $b$ で補う）とし，文字を読むたびに左へずらす．受理は先頭が $a$ の状態．$2^4=16$ 状態．　(3) $u\\ne v\\in\\Sigma^k$ が $i$ 文字目（$1\\le i\\le k$）で初めて異なり $u_i=a$，$v_i=b$ とする．$z=b^{i-1}$ を付けると $uz$ の後ろから $k$ 文字目は $u_i=a$，$vz$ では $v_i=b$ なので一方のみ受理．よって $2^k$ 状態以上．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "NFA は「ここが後ろから $k$ 文字目」と推測でき，DFA は直近 $k$ 文字をすべて覚える必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "NFA は「ここが後ろから $k$ 文字目」と推測でき，DFA は直近 $k$ 文字をすべて覚える必要がある．"
+  },
+  "methods": [],
+  "tags": [
+   "非決定性有限オートマトン",
+   "部分集合構成",
+   "状態計算量",
+   "マイヒル・ネローデ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1384",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二分ヒープの挿入と最小値削除の追跡：$[10,30,20,50,40,25]$ に 15，5 を挿入し 2 回削除",
+  "topic": "二分ヒープの挿入と最小値削除の追跡：$[10,30,20,50,40,25]$ に 15，5 を挿入し 2 回削除",
+  "statement": {
+   "tex": "配列表現の最小ヒープ $[10,30,20,50,40,25]$（添字 $i$ の子は $2i+1,2i+2$）を考える．\n\\begin{enumerate}\n  \\item $15$，続いて $5$ を挿入したときの各段階の配列を示せ．\n  \\item その後，最小値の削除を 2 回行ったときの各段階の配列を示せ．\n  \\item $n$ 要素のヒープでの挿入，最小値削除，最大値の探索で訪れる頂点数のオーダーを理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $15$ を末尾（親 $20$）に置き交換：$[10,30,15,50,40,25,20]$．$5$ を末尾（親 $50$）に置き $50,30,10$ と順に交換：$[5,10,15,30,40,25,20,50]$．　(2) 1 回目：$5$ を除き末尾の $50$ を根へ，$10,30$ と交換：$[10,30,15,50,40,25,20]$．2 回目：$10$ を除き $20$ を根へ，$15$ と交換：$[15,30,20,50,40,25]$．　(3) 挿入・削除は木の高さ $O(\\log n)$．最大値は葉のどれかで，葉は約 $n/2$ 個あるので $\\Theta(n)$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ヒープ順序は親子間だけの制約なので，最大値の位置は葉の中で特定できない．"
+   }
+  ],
+  "idea": {
+   "tex": "ヒープ順序は親子間だけの制約なので，最大値の位置は葉の中で特定できない．"
+  },
+  "methods": [],
+  "tags": [
+   "二分ヒープ",
+   "優先度付きキュー",
+   "計算量",
+   "データ構造"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1385",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 35,
+  "theme": "区分線形写像の周期点の個数 $\\#\\mathrm{Fix}(f^p)=\\mathrm{tr}\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}^p$（リュカ数 $1,3,4,7,11,18$），増大率 $\\log\\frac{1+\\sqrt5}2$",
+  "topic": "区分線形写像の周期点の個数 $\\#\\mathrm{Fix}(f^p)=\\mathrm{tr}\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}^p$（リュカ数 $1,3,4,7,11,18$），増大率 $\\log\\frac{1+\\sqrt5}2$",
+  "statement": {
+   "tex": "$f:[0,1]\\to[0,1]$ を $f(x)=x+\\frac12$（$0\\le x\\le\\frac12$），$f(x)=2-2x$（$\\frac12\\le x\\le1$）で定め，$I_1=[0,\\frac12]$，$I_2=[\\frac12,1]$ とする．\n\\begin{enumerate}\n  \\item $f(I_1)$，$f(I_2)$ を求め，「$f(I_i)\\supseteq I_j$ なら $a_{ij}=1$」で定める遷移行列 $A$ を求めよ．\n  \\item $f^p(x)=x$ の解の個数 $N(p)$ を $p=1,\\dots,6$ について求め，$\\mathrm{tr}\\,A^p$ と比較せよ．\n  \\item $\\lim_{p\\to\\infty}\\frac1p\\log N(p)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $f(I_1)=I_2$，$f(I_2)=[0,1]=I_1\\cup I_2$．$A=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$．　(2) $N(p)=1,3,4,7,11,18$ で $\\mathrm{tr}\\,A^p$ と一致（リュカ数 $L_p=\\varphi^p+(-\\varphi)^{-p}$）．許される遷移列ごとに $f^p$ の分枝がちょうど 1 つの不動点をもつ．　(3) $\\log\\varphi=\\log\\frac{1+\\sqrt5}2\\approx0.4812$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "マルコフ分割による記号力学系では，周期点の個数は遷移行列の冪のトレースで数えられ，増大率は位相的エントロピーを与える．"
+   }
+  ],
+  "idea": {
+   "tex": "マルコフ分割による記号力学系では，周期点の個数は遷移行列の冪のトレースで数えられ，増大率は位相的エントロピーを与える．"
+  },
+  "methods": [],
+  "tags": [
+   "記号力学系",
+   "周期点",
+   "遷移行列",
+   "位相的エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1386",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "二分探索木の挿入・削除の追跡と，平衡条件下での高さの範囲（12 頂点で最小 3，最大 4）",
+  "topic": "二分探索木の挿入・削除の追跡と，平衡条件下での高さの範囲（12 頂点で最小 3，最大 4）",
+  "statement": {
+   "tex": "二分探索木（根の値 $8$，その子 $3,13$，$3$ の子 $1,6$，$13$ の子 $10,15$，$6$ の左の子 $5$）を考える．高さは根から葉までの辺数の最大値とする．\n\\begin{enumerate}\n  \\item $4$ を挿入，$7$ を挿入，$3$ を削除，$8$ を削除の順に操作したときの木と高さを答えよ（2 つの子をもつ頂点の削除では右部分木の最小値で置き換える）．\n  \\item 「2 つの子をもつ頂点では左右の部分木の高さの差が 1 以下，子が 1 つの頂点ではその子の高さが 0」をみたす木を平衡木とよぶ．高さ $h$ の平衡木の頂点数の最小値 $N_h$ の漸化式を求め，12 頂点の平衡木の高さの最小値と最大値を答えよ．\n  \\item 平衡木の高さは $2\\log_2n$ 以下であることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ 挿入：$5$ の左の子（高さ 4）．$7$ 挿入：$6$ の右の子（高さ 4）．$3$ 削除：後継 $4$ で置き換え，$4$ の子 $1,6$，$6$ の子 $5,7$（高さ 3）．$8$ 削除：後継 $10$ が根になり，$13$ は右の子 $15$ のみ（高さ 3）．　(2) $N_0=1$，$N_1=2$，$N_h=N_{h-1}+N_{h-2}+1$ で $1,2,4,7,12,20$．最小高さ $\\lfloor\\log_212\\rfloor=3$，最大高さは $N_h\\le12$ となる最大の $h$ で $4$．　(3) $N_h\\ge2N_{h-2}$ より $N_h\\ge2^{h/2}$，よって $n\\ge2^{h/2}$，$h\\le2\\log_2n$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "平衡木の最小頂点数はフィボナッチ型の漸化式に従い，2 段ごとに 2 倍以上になる．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡木の最小頂点数はフィボナッチ型の漸化式に従い，2 段ごとに 2 倍以上になる．"
+  },
+  "methods": [],
+  "tags": [
+   "二分探索木",
+   "平衡木",
+   "AVL木",
+   "高さ"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-1387",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "文字列集合の表現：$\\{DOG,DOT,DOVE,DEAL,DEALT\\}$ のトライは 11 頂点（内部 7），圧縮トライは 8 頂点，二分探索木の平均比較回数 $11/5$",
+  "topic": "文字列集合の表現：$\\{DOG,DOT,DOVE,DEAL,DEALT\\}$ のトライは 11 頂点（内部 7），圧縮トライは 8 頂点，二分探索木の平均比較回数 $11/5$",
+  "statement": {
+   "tex": "英大文字（$m=26$ 種）の文字列集合 $S=\\{\\mathrm{DOG},\\mathrm{DOT},\\mathrm{DOVE},\\mathrm{DEAL},\\mathrm{DEALT}\\}$ を考える．\n\\begin{enumerate}\n  \\item $S$ を与えられた順に挿入して辞書式順序の二分探索木を作り，その形と，$S$ の各要素を探索するときの比較回数の平均を求めよ．\n  \\item $S$ を表すトライ（各内部頂点が大きさ $m$ のポインタ配列をもつ）の頂点数，内部頂点数，ポインタ配列の総要素数を求めよ．語の終わりを表す印が必要になる頂点も答えよ．\n  \\item 子が 1 つで語の終わりでもない頂点を辺に縮約した圧縮トライの頂点数を求め，圧縮が有効な状況を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 根 DOG，左の子 DEAL（その右の子 DEALT），右の子 DOT（その右の子 DOVE）．比較回数は $1,2,3,2,3$ で平均 $\\frac{11}5$．　(2) 頂点は空文字列を含む相異なる接頭辞の数で 11 個，子をもつ内部頂点は $\\varepsilon,\\mathrm D,\\mathrm{DE},\\mathrm{DEA},\\mathrm{DEAL},\\mathrm{DO},\\mathrm{DOV}$ の 7 個，配列要素は $7\\times26=182$．DEAL は DEALT の接頭辞なので終端印が必要．　(3) DE，DEA，DOV を縮約して 8 頂点（根，D，DO，DOG，DOT，DOVE，DEAL，DEALT）．文字列が長く分岐が少ない（$\\ell\\gg n$）ときに有効．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "トライの大きさは接頭辞の数で決まり，分岐しない鎖を縮約すると分岐点と終端だけが残る．"
+   }
+  ],
+  "idea": {
+   "tex": "トライの大きさは接頭辞の数で決まり，分岐しない鎖を縮約すると分岐点と終端だけが残る．"
+  },
+  "methods": [],
+  "tags": [
+   "トライ",
+   "二分探索木",
+   "圧縮トライ",
+   "データ構造"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-2180",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "$p<q\\le p!+1$ を満たす素数 $q$：$5!+1=11^2$，$7!+1=71^2$，$11!+1$ は素数；ウィルソンの定理から $(q-1-p)!\\equiv(-1)^{q-1-p}\\pmod q$",
+  "topic": "$p<q\\le p!+1$ を満たす素数 $q$：$5!+1=11^2$，$7!+1=71^2$，$11!+1$ は素数；ウィルソンの定理から $(q-1-p)!\\equiv(-1)^{q-1-p}\\pmod q$",
+  "statement": {
+   "tex": "素数 $p$ に対し $q$ を $p!+1$ の最小素因数とする．\n\\begin{enumerate}\n\\item $p<q\\le p!+1$ を示せ．\n\\item $p=5,7,11$ について $p!+1$ を素因数分解し，$q$ を求めよ．\n\\item ウィルソンの定理を用いて $(q-1-p)!\\equiv(-1)^{q-1-p}\\pmod q$ を示し，$p=7$ の場合に確かめよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $q\\le p$ なら $q\\mid p!$ で $q\\mid1$ となり矛盾．　(2) $5!+1=11^2$（$q=11$），$7!+1=71^2$（$q=71$），$11!+1=39916801$ は素数（$q=39916801$）．　(3) $(q-1)!=p!\\cdot(p+1)\\cdots(q-1)\\equiv-1$ かつ $p!\\equiv-1$ より $(p+1)\\cdots(q-1)\\equiv1$．各因子 $p+i\\equiv-(q-p-i)$ により左辺 $\\equiv(-1)^{q-1-p}(q-1-p)!$．$p=7$：$63!\\equiv-1\\pmod{71}$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) は $p!\\equiv-1\\pmod q$ とウィルソンの定理を比べるだけ．$p=7$ の検算は $63!\\bmod 71=70$．"
+   }
+  ],
+  "idea": {
+   "tex": "(3) は $p!\\equiv-1\\pmod q$ とウィルソンの定理を比べるだけ．$p=7$ の検算は $63!\\bmod 71=70$．"
+  },
+  "methods": [],
+  "tags": [
+   "素数",
+   "階乗",
+   "ウィルソンの定理",
+   "素因数分解"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-2181",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "素因数分解の一意性とヒルベルト単数系 $\\{1,5,9,13,\\dots\\}$：$441=9\\cdot49=21\\cdot21$，100 以下の既約元は 19 個",
+  "topic": "素因数分解の一意性とヒルベルト単数系 $\\{1,5,9,13,\\dots\\}$：$441=9\\cdot49=21\\cdot21$，100 以下の既約元は 19 個",
+  "statement": {
+   "tex": "$H=\\{n\\ge1: n\\equiv1\\pmod4\\}$ は乗法で閉じている．$H$ の元 $n>1$ が $H$ の 2 つの $1$ でない元の積に書けないとき $H$-既約という．\n\\begin{enumerate}\n\\item 自然数 $a>1$ が素数の積に表せることを，強い帰納法で示せ．同じ議論で $H$ の各元が $H$-既約元の積になることも示せ．\n\\item $9,21,49$ が $H$-既約であることを確かめ，$441$ が $H$-既約元の積として 2 通りに表せることを示せ．\n\\item 100 以下の $H$-既約元の個数を求めよ．また，自然数の一意性の証明で用いる「$p\\mid bc\\Rightarrow p\\mid b$ または $p\\mid c$」が $H$ で破れる例を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $a$ が素数でなければ $a=bc$，$1<b,c<a$ で帰納法の仮定を使う．$H$ でも同様．　(2) $9,21,49$ の真の約数 $3,7$ は $H$ に属さない．$441=9\\cdot49=21\\cdot21$．　(3) 19 個．$21\\mid 9\\cdot49$（$H$ 内で）だが $21\\nmid9$，$21\\nmid49$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$H$ は存在は保つが素元性（ユークリッドの補題）を失う．既約元の数え上げは計算機で確認．"
+   }
+  ],
+  "idea": {
+   "tex": "$H$ は存在は保つが素元性（ユークリッドの補題）を失う．既約元の数え上げは計算機で確認．"
+  },
+  "methods": [],
+  "tags": [
+   "素因数分解",
+   "一意性",
+   "ヒルベルト数",
+   "既約元"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-680",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 3,
+  "minutes": 30,
+  "theme": "立方の末尾桁：$n^3\\equiv2019\\pmod{10^4}$ の一意解",
+  "topic": "立方の末尾桁：$n^3\\equiv2019\\pmod{10^4}$ の一意解",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $\\gcd(a,10)=1$ なら $n^3\\equiv a\\pmod{10^k}$ を満たす $n\\in[1,10^k]$ がちょうど $1$ つ存在することを示せ．\n\\item $n^3\\equiv2019\\pmod{10^4}$ を満たす $1\\le n\\le10^4$ を求めよ．\n\\item $n^3\\equiv2018\\pmod{10^4}$ は解をもたないことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(\\mathbb{Z}/2^k)^\\times$，$(\\mathbb{Z}/5^k)^\\times$ の位数 $2^{k-1}$，$4\\cdot5^{k-1}$ は $3$ と互いに素なので $3$ 乗写像は全単射．中国剰余定理で $(\\mathbb{Z}/10^k)^\\times$ 上全単射．　(2) $n=2939$．　(3) $2018$ は偶数なので $n$ は偶数で $n^3\\equiv0\\pmod8$ だが $2018\\equiv2\\pmod8$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "単数群の位数と指数 $3$ が互いに素なら冪写像は全単射．"
+   }
+  ],
+  "idea": {
+   "tex": "単数群の位数と指数 $3$ が互いに素なら冪写像は全単射．"
+  },
+  "methods": [],
+  "tags": [
+   "合同式",
+   "中国剰余定理",
+   "冪写像",
+   "単数群"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OT-DIS-720",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-21",
+  "level": 2,
+  "minutes": 25,
+  "theme": "N=n^11 から n を桁数と mod 10^4 の 11 乗根で求める",
+  "topic": "N=n^11 から n を桁数と mod 10^4 の 11 乗根で求める",
+  "statement": {
+   "tex": "$N=3271500113638522459655630839945167863$（$37$ 桁）は正の整数 $n$ の $11$ 乗である．\n\\begin{enumerate}\n\\item 桁数から $n$ の範囲を求め，$n$ が $4$ 桁であることを示せ．\n\\item $\\gcd(n,10)=1$ を示し，$\\lambda(10^4)=500$ と $11\\cdot91\\equiv1\\pmod{500}$ を用いて $n\\equiv N^{91}\\pmod{10^4}$ を示せ．\n\\item $n$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $10^{36}\\le N<10^{37}$ より $10^{36/11}\\approx1873.8\\le n<10^{37/11}\\approx2310.1$．　(2) $N$ の末尾が $3$ なので $n$ は奇数で $5$ の倍数でない．$(\\mathbb{Z}/10^4)^\\times$ の指数が $500$ なので $x\\mapsto x^{11}$ の逆は $x\\mapsto x^{91}$．　(3) $N\\equiv7863$，$7863^{91}\\equiv2087\\pmod{10^4}$，範囲内なので $n=2087$．"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Carmichael 関数で冪写像の逆を作り，大きさで一意に決める．"
+   }
+  ],
+  "idea": {
+   "tex": "Carmichael 関数で冪写像の逆を作り，大きさで一意に決める．"
+  },
+  "methods": [],
+  "tags": [
+   "冪根",
+   "Carmichael関数",
+   "合同式",
+   "桁数"
+  ],
+  "provenance": {
+   "created": "2026-11-23",
+   "method": "AI生成",
+   "rights": "adapted"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
  }
 ]
