@@ -473,13 +473,16 @@ try {
     page.errors.length = 0;   // 上でわざと起こした通信の失敗（コンソールの Failed to load resource）は数えない
     // 検索：まだ本文を読んでいない問題も番号・科目名で見つかり，開くとその塊だけ読む
     got.length = 0;
-    await page.goto(U + '#search=' + encodeURIComponent('AL-01-009')); await page.waitForTimeout(1500);
-    ok(await page.locator('.res-row[data-pid="AL-01-009"]').count() === 1 && !got.some(f => f.startsWith('b/')), '検索は本文を読まずに全問題から探す（軽い索引）');
-    await page.click('.res-row[data-pid="AL-01-009"]'); await page.waitForTimeout(1200);
-    ok(got.filter(f => f.startsWith('b/')).join() === 'b/' + chunkOf('AL-01-009') + '.json', `検索結果から開くと，その問題の塊だけ読む（${got.filter(f => f.startsWith('b/'))}）`);
-    ok((await page.locator('.pid').first().innerText()).includes('AL-01-009'), '検索結果から正しい問題が開く');
+    // まだ塊を読んでいない問題を選ぶ（最初の8問は乱数で選ぶので，固定の ID だと塊が読み込み済みのことがある）
+    const opened = [...pids, target, unread];
+    const sq = idx.problems.find(e => e.f !== 'AN-01' && !opened.some(p => chunkOf(p) === chunkOf(e.id))).id;
+    await page.goto(U + '#search=' + encodeURIComponent(sq)); await page.waitForTimeout(1500);
+    ok(await page.locator(`.res-row[data-pid="${sq}"]`).count() === 1 && !got.some(f => f.startsWith('b/')), '検索は本文を読まずに全問題から探す（軽い索引）');
+    await page.click(`.res-row[data-pid="${sq}"]`); await page.waitForTimeout(1200);
+    ok(got.filter(f => f.startsWith('b/')).join() === 'b/' + chunkOf(sq) + '.json', `検索結果から開くと，その問題の塊だけ読む（${got.filter(f => f.startsWith('b/'))}）`);
+    ok((await page.locator('.pid').first().innerText()).includes(sq), '検索結果から正しい問題が開く');
     await page.goBack(); await page.waitForTimeout(1200);
-    ok(await page.locator('.res-row[data-pid="AL-01-009"]').count() === 1, 'ブラウザの戻るで検索結果に戻る');
+    ok(await page.locator(`.res-row[data-pid="${sq}"]`).count() === 1, 'ブラウザの戻るで検索結果に戻る');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
     await page.context().close();
   }
