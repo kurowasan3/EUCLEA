@@ -70,7 +70,7 @@ node tests/run.mjs                                    # 検査（全部 ✓ に�
 - 「入力用の答え」列の書き方・問題の作り方は [docs/problem-guide.md](docs/problem-guide.md)。新しい問題は `python3 tools/validate_new.py 新しい問題.json` で検査してから管理表に入れる
 - 自動の図が意味をなさない問題は `content/figures-skip.json` に ID を書く（手で図を付けるときは管理表の「図の式」列）
 - 問題セット：`content/collections/` に JSON を置いて `python3 tools/build_app_data.py`
-- 人による確認の記録：`python3 tools/record_review.py 確認.csv --write`（確認者・確認日・確認対象・結果。`--template` で記入用の CSV）→ `python3 tools/build_app_data.py`。確認済みになるのはこの記録がある問題だけで、記録のあとで問題を直すと確認前に戻る
+- 人による確認：手引きは [docs/REVIEW_GUIDE.md](docs/REVIEW_GUIDE.md)。`python3 tools/review_sheet.py --pilot docs/review/pilot-01` で確認シート、記入した CSV を `python3 tools/record_review.py シート.csv --write` で記録（確認者はハンドル名でよい。問題文・解答・証明・解説・難易度・分類を独立に評価）→ `python3 tools/build_app_data.py`。確認済みになるのはこの記録がある問題だけで、記録のあとで問題を直すと確認前に戻る
 - 単元表：`content/syllabus.json`（単元ID `<分野ID>.uNN` は変えない）。問題を足したら単元の `problems` に ID を書き、`python3 tools/coverage_report.py` で網羅表と集計を作り直す（テストで README の問題数・網羅表が最新かを確かめる）
 - タグの言い換え：`content/tags.json` の `aliases`
 

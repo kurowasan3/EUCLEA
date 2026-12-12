@@ -46,8 +46,8 @@ const browser = await chromium.launch();
   const { ctx, page } = await openPage(browser, { scheme: 'dark', seeded: true });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   const SET = { 'AN-04-002': 'v', 'AN-04-003': 'f', 'AN-04-004': 'x', 'AN-04-005': 'p' };
-  const INFO = { 'AN-04-002': { at: '2027-01-10', by: '確認者A', sc: ['statement', 'answer', 'solution'] }, 'AN-04-003': { at: '2027-01-12', by: '確認者B', sc: ['statement', 'answer', 'solution'] },
-    'AN-04-004': { at: '2027-01-11', by: '確認者B' }, 'AN-04-005': { at: '2027-01-13', by: '確認者C', sc: ['statement', 'answer'] } };
+  const INFO = { 'AN-04-002': { at: '2027-01-10', by: '確認者A', sc: ['statement', 'answer', 'solution'], pg: { level: 'ok', classification: 'fix' } }, 'AN-04-003': { at: '2027-01-12', by: '確認者B', sc: ['statement', 'answer', 'solution'] },
+    'AN-04-004': { at: '2027-01-11', by: '確認者B', sc: ['statement'], fx: ['answer'] }, 'AN-04-005': { at: '2027-01-13', by: '確認者C', sc: ['statement', 'answer'] } };
   await page.route('**/data/index.json*', async (route) => {
     const res = await route.fetch(); const j = await res.json();
     for (const e of j.problems) if (SET[e.id]) e.rv = SET[e.id];
@@ -64,12 +64,13 @@ const browser = await chromium.launch();
   let t = await open('AN-04-002');
   ok(t.includes('人による数学的確認済み') && t.includes('2027-01-10') && t.includes('確認者A') && t.includes('問題文・解答・解説') && /人による数学的確認\s*済み/.test(t), '確認済み：確認日・確認者・確認した対象を出す');
   ok(!t.includes('完了していません'), '確認済みの問題に「未確認」の文を出さない');
+  ok(/難易度・分類（教材としての確認）\s*OK・見直し待ち/.test(t), '難易度・分類の確認は数学的確認と別の行に出す');
   await page.click('#quit').catch(() => {});
   t = await open('AN-04-003');
   ok(t.includes('修正確認済み') && t.includes('もう一度確認しました') && t.includes('確認者B'), '修正確認済み');
   await page.click('#quit').catch(() => {});
   t = await open('AN-04-004');
-  ok(t.includes('修正待ち') && t.includes('誤りがある可能性'), '修正待ち');
+  ok(t.includes('修正待ち') && t.includes('誤りがある可能性') && t.includes('要修正：解答'), '修正待ち：要修正の項目を出す');
   await page.click('#quit').catch(() => {});
   t = await open('AN-04-005');
   ok(t.includes('一部だけ人が確認') && t.includes('問題文・解答') && /人による数学的確認\s*一部のみ/.test(t), '一部だけ確認：確認済みにしない');

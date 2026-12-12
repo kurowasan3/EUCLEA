@@ -11,11 +11,18 @@
   verified     | 人による数学的確認済み                               | "v"
   fixed        | 指摘を直したあと、人が確認し直した（修正確認済み）      | "f"
 
-確認対象（scope）：statement＝問題文、answer＝解答、proof＝証明、solution＝解説。
-「確認済み」に必要なのは 問題文・解答・解説、証明の小問（入力用の答えに「記述」がある）を含む問題では証明も。
-記録には 確認者（reviewer）・確認日（at）・確認対象（scope）・内容の照合値（h）が要る。照合値が今の内容と違う記録は
-「記録のあとで内容が変わった」として確認前に戻す（直したら確認し直す）。
+確認は6つの項目を独立に評価する（items。値は ok＝問題なし・fix＝要修正・unchecked＝未確認・na＝該当なし）。
+  数学的確認の項目：statement＝問題文（条件・記号・定義）、answer＝解答（計算・論理・結論）、
+                    proof＝証明（証明の小問がある問題だけ。無ければ na）、solution＝解説（論理の省略・定理の適用条件）
+  教材としての項目：level＝難易度・対象レベル、classification＝単元・分野・関連概念・解法
+「人による数学的確認済み」は、数学的確認の項目（証明が要らない問題は証明を除く）がすべて ok のとき。
+数学的確認の項目に1つでも fix があれば「修正待ち」。教材としての項目は数学的確認の状態を変えず、別に表示する。
+証明が要るのは、入力用の答えに「記述」の小問があるか、問題文に「示せ」「証明せよ」がある問題。
+記録には 確認者（reviewer。ハンドル名でよい。メールアドレスは不可）・確認日（at）・項目（items）・内容の照合値（h）が要る。
+照合値が今の内容と違う記録は「記録のあとで内容が変わった」として確認前に戻す（直したら確認し直す）。
+旧形式の記録（items が無く scope と result だけ）は、scope の項目を ok として読む。
 
+  python3 tools/review_state.py --explain AN-01-001   # 1問の判定の理由
   python3 tools/review_state.py            # 状態の集計
   python3 tools/review_state.py --check    # human.json の形・問題 ID・アプリ用データの rv が記録と合っているかを検査（テスト）
 """
@@ -25,8 +32,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HUMAN = Path('content') / 'quality' / 'human.json'
 SCHEMA = 'euclea.quality.human/2'
-SCOPES = {'statement': '問題文', 'answer': '解答', 'proof': '証明', 'solution': '解説'}
+SCOPES = {'statement': '問題文', 'answer': '解答', 'proof': '証明', 'solution': '解説'}          # 数学的確認の項目
+PEDAGOGY = {'level': '難易度', 'classification': '分類'}                                          # 教材としての項目
+ITEMS = {**SCOPES, **PEDAGOGY}
 SCOPE_JA = {v: k for k, v in SCOPES.items()}
+ITEM_JA = {v: k for k, v in ITEMS.items()}
+VALUES = {'ok': 'OK', 'fix': '要修正', 'unchecked': '未確認', 'na': '該当なし'}
+VALUE_JA = {v: k for k, v in VALUES.items()}
 RESULTS = {'done': '確認済み', 'fix': '要修正'}
 CODE = {'pending': None, 'partial': 'p', 'fix': 'x', 'verified': 'v', 'fixed': 'f'}
 LABEL = {'pending': '人による確認前', 'partial': '一部だけ人が確認', 'fix': '修正待ち', 'verified': '人による数学的確認済み', 'fixed': '修正確認済み'}
@@ -54,20 +66,67 @@ def load_human(root=ROOT):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def items_of(p, rec):
+    """記録の項目ごとの評価。旧形式（scope・result だけ）は scope の項目を ok として読む"""
+    if rec.get('items') and any(k in ITEMS for k in rec['items']):
+        it = {k: rec['items'].get(k, 'unchecked') for k in ITEMS}
+    else:
+        sc = set(rec.get('scope') or [])
+        it = {k: ('ok' if k in sc else 'unchecked') for k in ITEMS}
+        if rec.get('result') == 'fix':   # 旧形式の要修正：どの項目かは分からないので、確かめた対象を要修正とみなす
+            it = {k: ('fix' if k in sc else 'unchecked') for k in ITEMS}
+    if 'proof' not in required_scope(p) and it['proof'] == 'unchecked':
+        it['proof'] = 'na'
+    return it
+
+
 def state_of(p, rec):
-    """(状態, 詳細)。詳細は画面に出す確認者・確認日・確認対象（確認済み・修正確認済み・一部のときだけ）"""
+    """(状態, 詳細)。詳細は画面に出す確認日・確認者・確認した項目・教材としての項目（記録が今の内容に合うときだけ）"""
     if not rec or rec.get('h') != content_hash(p):
         return 'pending', None
-    if rec.get('result') == 'fix':
-        return 'fix', {'at': rec.get('at'), 'by': rec.get('reviewer')}
-    if rec.get('result') != 'done' or not rec.get('reviewer') or not rec.get('at'):
+    if not str(rec.get('reviewer', '')).strip() or not rec.get('at'):
         return 'pending', None   # 確認者・確認日の無い記録（旧形式）は確認済みにしない
-    scope = [s for s in rec.get('scope') or [] if s in SCOPES]
-    info = {'at': rec['at'], 'by': rec['reviewer'], 'sc': scope}
-    if not set(required_scope(p)) <= set(scope):
-        return 'partial', info
-    fixed_before = any(h.get('result') == 'fix' for h in rec.get('history') or [])
-    return ('fixed' if fixed_before else 'verified'), info
+    it = items_of(p, rec)
+    need = required_scope(p)
+    math = {k: it[k] for k in SCOPES}
+    info = {'at': rec['at'], 'by': rec['reviewer'], 'sc': [k for k in SCOPES if math[k] == 'ok'],
+            'pg': {k: it[k] for k in PEDAGOGY}}
+    if any(v == 'fix' for v in math.values()):
+        return 'fix', {**info, 'fx': [k for k in SCOPES if math[k] == 'fix']}
+    if all(math[k] == 'ok' for k in need):
+        fixed_before = any(h.get('result') == 'fix' for h in rec.get('history') or [])
+        return ('fixed' if fixed_before else 'verified'), info
+    if not info['sc']:
+        return 'pending', None
+    return 'partial', info
+
+
+def explain(p, rec):
+    """判定の理由（人が読む文）"""
+    if not rec:
+        return '記録が無い → 人による確認前'
+    if rec.get('h') != content_hash(p):
+        return f'記録の照合値 {rec.get("h")} が今の内容 {content_hash(p)} と違う（記録のあとで問題が直された）→ 人による確認前'
+    st, info = state_of(p, rec)
+    it = items_of(p, rec)
+    need = required_scope(p)
+    lines = [f'確認者 {rec.get("reviewer")}・確認日 {rec.get("at")}',
+             '数学的確認：' + '・'.join(f'{SCOPES[k]} {VALUES[it[k]]}{"（必要）" if k in need else ""}' for k in SCOPES),
+             '教材として：' + '・'.join(f'{PEDAGOGY[k]} {VALUES[it[k]]}' for k in PEDAGOGY),
+             f'→ {LABEL[st]}' + ('（前に要修正の記録がある）' if st == 'fixed' else '')]
+    return '\n'.join(lines)
+
+
+def reviewer_errors(name):
+    """確認者の名前の決まり：ハンドル名でよい（実名は必須でない）。メールアドレス・長すぎる名前は不可（個人情報を出さない）"""
+    name = str(name or '').strip()
+    if not name:
+        return ['確認者が無い']
+    if '@' in name or re.search(r'https?://', name):
+        return ['確認者にメールアドレス・URL は書かない（ハンドル名でよい）']
+    if len(name) > 40:
+        return ['確認者の名前が長すぎる（40字まで）']
+    return []
 
 
 def validate(doc, probs):
@@ -84,11 +143,15 @@ def validate(doc, probs):
                 errs.append(where + f'結果が {list(RESULTS)} のどれでもない（{rr.get("result")}）')
             if not DATE.match(str(rr.get('at', ''))):
                 errs.append(where + f'確認日が YYYY-MM-DD でない（{rr.get("at")}）')
-            if not str(rr.get('reviewer', '')).strip():
-                errs.append(where + '確認者が無い')
-            bad = [s for s in rr.get('scope') or [] if s not in SCOPES]
-            if bad or not rr.get('scope'):
-                errs.append(where + f'確認対象が無い、または不正（{bad or rr.get("scope")}）')
+            errs += [where + e for e in reviewer_errors(rr.get('reviewer'))]
+            it = rr.get('items') or {}
+            bad = [f'{k}={v}' for k, v in it.items() if k in ITEMS and v not in VALUES]
+            if not any(k in ITEMS for k in it):
+                errs.append(where + '項目ごとの評価（items）が無い')
+            if bad:
+                errs.append(where + f'評価の値が不正（{bad}）')
+            if pid in probs and 'proof' in required_scope(probs[pid]) and it.get('proof') == 'na':
+                errs.append(where + '証明の小問がある問題で、証明を「該当なし」にしている')
             if not re.match(r'^[0-9a-f]{12}$', str(rr.get('h', ''))):
                 errs.append(where + '照合値（h）が無い')
     return errs
@@ -101,30 +164,32 @@ def new_doc():
             'results': {}}
 
 
-def add_record(doc, p, result, reviewer, at, scope, method, note='', items=None):
-    """1問の確認の記録を足す。前の記録は history に移す（修正確認済みの判定に使う）"""
-    if result not in RESULTS:
-        raise ValueError(f'結果が不正：{result}')
-    if not str(reviewer or '').strip():
-        raise ValueError('確認者が無い')
+def add_record(doc, p, items, reviewer, at, method, note=''):
+    """1問の確認の記録を足す（items は項目ごとの評価）。前の記録は history に移す（修正確認済みの判定に使う）"""
+    errs = reviewer_errors(reviewer)
+    if errs:
+        raise ValueError(errs[0])
     if not DATE.match(str(at)):
         raise ValueError(f'確認日が YYYY-MM-DD でない：{at}')
-    bad = [x for x in scope if x not in SCOPES]
-    if bad or not scope:
-        raise ValueError(f'確認対象が不正：{bad or scope}')
-    if doc.get('schema') != SCHEMA:   # 旧形式（lemma.quality.human/1）は確認者・確認対象が無いので、そのまま history に残す
-        doc['schema'] = SCHEMA
+    bad = [f'{k}={v}' for k, v in items.items() if k not in ITEMS or v not in VALUES]
+    if bad:
+        raise ValueError(f'評価の項目・値が不正：{bad}')
+    it = {k: items.get(k, 'unchecked') for k in ITEMS}
+    if 'proof' in required_scope(p) and it['proof'] == 'na':
+        raise ValueError('証明の小問がある問題で、証明を「該当なし」にはできない')
+    if all(v in ('unchecked', 'na') for v in it.values()):
+        raise ValueError('評価した項目が無い')
+    doc['schema'] = SCHEMA
     res = doc.setdefault('results', {})
     old = res.get(p['id'])
     hist = []
     if old:
         hist = list(old.get('history') or []) + [{k: v for k, v in old.items() if k != 'history'}]
-    rec = {'h': content_hash(p), 'at': at, 'reviewer': reviewer.strip(), 'result': result,
-           'scope': [x for x in SCOPES if x in scope], 'method': method}
+    rec = {'h': content_hash(p), 'at': at, 'reviewer': reviewer.strip(),
+           'result': 'fix' if any(it[k] == 'fix' for k in SCOPES) else 'done',
+           'items': it, 'scope': [k for k in SCOPES if it[k] == 'ok'], 'method': method}
     if note:
         rec['note'] = note
-    if items:
-        rec['items'] = items
     if hist:
         rec['history'] = hist
     res[p['id']] = rec
@@ -148,6 +213,12 @@ def states(probs, doc):
 def main():
     probs = load_problems()
     doc = load_human()
+    if '--explain' in sys.argv:
+        pid = sys.argv[sys.argv.index('--explain') + 1]
+        if pid not in probs:
+            print(f'{pid} は無い'); return 1
+        print(pid + '\n' + explain(probs[pid], (doc.get('results') or {}).get(pid)))
+        return 0
     st = states(probs, doc)
     cnt = collections.Counter(s for s, _ in st.values())
     stale = sum(1 for pid, r in (doc.get('results') or {}).items() if pid in probs and r.get('h') != content_hash(probs[pid]))

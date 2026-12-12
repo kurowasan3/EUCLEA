@@ -8,16 +8,18 @@
   python3 tools/record_review.py 確認.csv                  # 検査だけ（記録しない）
   python3 tools/record_review.py 確認.csv --write          # 誤りが無ければ記録し、python3 tools/build_app_data.py でアプリに反映
 
-CSV の列（UTF-8、Excel で保存したものでよい）：
+CSV の列（UTF-8、Excel で保存したものでよい。確認の手引き docs/REVIEW_GUIDE.md）：
   問題ID   … 例 AN-01-001
-  確認者   … 名前（公開データに入る。イニシャル・ハンドル名でもよい）
+  確認者   … ハンドル名でよい（実名は必須でない。公開データに入る。メールアドレスは書かない）
   確認日   … YYYY-MM-DD
-  確認対象 … 問題文・解答・証明・解説 のうち確かめたもの（「・」「、」区切り）。
-             確認済みになるのは 問題文・解答・解説（証明の小問がある問題は証明も）をすべて確かめたとき。足りなければ「一部だけ人が確認」
-  結果     … 確認済み ／ 要修正
-  メモ     … 任意（要修正なら直す内容。公開データに入る）
+  問題文・解答・証明・解説・難易度・分類 … 項目ごとに独立に OK ／ 要修正 ／ 未確認（空欄も未確認）／ 該当なし（証明だけ）
+             数学的確認：問題文・解答・証明・解説。証明の小問が無い問題の証明は「該当なし」か空欄
+             教材として：難易度（対象レベル）・分類（単元・分野・関連概念・解法）
+  メモ     … 要修正の項目があるときは必須（何をどう直すか。公開データに入る）
 
-要修正の問題を直したら、直した内容でもう一度「確認済み」を記録する（前の記録は history に残り、状態は「修正確認済み」になる）。
+判定：問題文・解答・解説（証明の小問がある問題は証明も）がすべて OK →「人による数学的確認済み」。
+      そのどれかが要修正 →「修正待ち」。一部だけ OK →「一部だけ人が確認」。難易度・分類は数学的確認の判定を変えず、別に記録する。
+要修正の問題を直したら、直した内容でもう一度記録する（前の記録は history に残り、すべて OK なら「修正確認済み」）。
 記録のあとで問題文・答え・解説を変えると、その記録は無効になり「人による確認前」に戻る。
 """
 import csv, io, json, re, sys
@@ -27,48 +29,53 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_state as RS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-HEAD = ['問題ID', '確認者', '確認日', '確認対象', '結果', 'メモ']
-RESULT_JA = {'確認済み': 'done', '要修正': 'fix'}
+HEAD = ['問題ID', '確認者', '確認日', '問題文', '解答', '証明', '解説', '難易度', '分類', 'メモ']
+ITEM_COLS = [('問題文', 'statement'), ('解答', 'answer'), ('証明', 'proof'), ('解説', 'solution'), ('難易度', 'level'), ('分類', 'classification')]
 
 
 def read_rows(text):
-    rows = list(csv.reader(io.StringIO(text.lstrip('﻿'))))
+    rows = list(csv.reader(io.StringIO(text.lstrip('\ufeff'))))
     if not rows or [c.strip() for c in rows[0][:len(HEAD)]] != HEAD:
         return [], [f'1行目の見出しが {"・".join(HEAD)} でない']
-    return [dict(zip(HEAD, [c.strip() for c in r] + [''] * len(HEAD))) for r in rows[1:] if any(c.strip() for c in r)], []
+    return [dict(zip(HEAD, [c.strip() for c in r] + [''] * len(HEAD))) for r in rows[1:] if r and r[0].strip()], []
 
 
 def check_rows(rows, probs):
-    """(記録する行, 誤り)。誤りが1つでもあれば記録しない"""
+    """(記録する行, 誤り)。誤りが1つでもあれば記録しない。何も評価していない行は飛ばす"""
     out, errs, seen = [], [], set()
     for n, r in enumerate(rows, 2):
         where = f'{n}行目（{r["問題ID"] or "ID なし"}）：'
         pid = r['問題ID']
+        items = {}
+        for col, key in ITEM_COLS:
+            v = r[col] or '未確認'
+            if v not in RS.VALUE_JA:
+                errs.append(where + f'{col}は OK・要修正・未確認・該当なし のどれか（{v}）')
+                continue
+            items[key] = RS.VALUE_JA[v]
+        if all(v in ('unchecked', 'na') for v in items.values()) and len(items) == len(ITEM_COLS):
+            continue   # まだ何も評価していない行（記入途中のシート）
         if pid not in probs:
             errs.append(where + '問題が無い'); continue
         if pid in seen:
             errs.append(where + '同じ問題が2行ある'); continue
         seen.add(pid)
-        if not r['確認者']:
-            errs.append(where + '確認者が空')
+        errs += [where + e for e in RS.reviewer_errors(r['確認者'])]
         if not RS.DATE.match(r['確認日']):
             errs.append(where + f'確認日が YYYY-MM-DD でない（{r["確認日"]}）')
-        names = [x for x in re.split(r'[・、,，/／\s]+', r['確認対象']) if x]
-        bad = [x for x in names if x not in RS.SCOPE_JA]
-        if bad or not names:
-            errs.append(where + f'確認対象は 問題文・解答・証明・解説 から（{"・".join(bad) or "空"}）')
-        if r['結果'] not in RESULT_JA:
-            errs.append(where + f'結果は 確認済み か 要修正（{r["結果"] or "空"}）')
-        if r['結果'] == '要修正' and not r['メモ']:
-            errs.append(where + '要修正のときはメモに直す内容を書く')
-        out.append({'pid': pid, 'reviewer': r['確認者'], 'at': r['確認日'], 'scope': [RS.SCOPE_JA[x] for x in names if x in RS.SCOPE_JA],
-                    'result': RESULT_JA.get(r['結果']), 'note': r['メモ']})
+        if items.get('proof') == 'na' and 'proof' in RS.required_scope(probs[pid]):
+            errs.append(where + '証明の小問がある問題なので、証明は「該当なし」にできない')
+        if any(k != 'proof' and v == 'na' for k, v in items.items()):
+            errs.append(where + '「該当なし」にできるのは証明だけ')
+        if any(v == 'fix' for v in items.values()) and not r['メモ']:
+            errs.append(where + '要修正の項目があるときは、メモに何をどう直すかを書く')
+        out.append({'pid': pid, 'reviewer': r['確認者'], 'at': r['確認日'], 'items': items, 'note': r['メモ']})
     return out, errs
 
 
 def apply(rows, probs, doc, method='tools/record_review.py'):
     for r in rows:
-        RS.add_record(doc, probs[r['pid']], r['result'], r['reviewer'], r['at'], r['scope'], method, note=r['note'])
+        RS.add_record(doc, probs[r['pid']], r['items'], r['reviewer'], r['at'], method, note=r['note'])
     return doc
 
 
@@ -77,7 +84,7 @@ def main():
     if '--template' in args:
         w = csv.writer(sys.stdout)
         w.writerow(HEAD)
-        w.writerow(['AN-01-001', '確認者の名前', '2027-01-10', '問題文・解答・解説', '確認済み', ''])
+        w.writerow(['AN-01-001', 'ハンドル名', '2027-01-10', 'OK', 'OK', '該当なし', 'OK', 'OK', 'OK', ''])
         return 0
     files = [a for a in args if not a.startswith('--')]
     if not files:
@@ -92,12 +99,17 @@ def main():
     if errs:
         print('誤りがあるので記録しませんでした')
         return 1
-    print(f'{len(recs)}問：確認済み {sum(r["result"] == "done" for r in recs)}・要修正 {sum(r["result"] == "fix" for r in recs)}')
+    tally = {}
     for r in recs:
-        st, _ = RS.state_of(probs[r['pid']], {'h': RS.content_hash(probs[r['pid']]), **r, 'scope': r['scope']})
+        st, _ = RS.state_of(probs[r['pid']], {'h': RS.content_hash(probs[r['pid']]), 'reviewer': r['reviewer'], 'at': r['at'], 'items': r['items']})
+        tally[st] = tally.get(st, 0) + 1
         if st == 'partial':
-            need = [RS.SCOPES[x] for x in RS.required_scope(probs[r['pid']]) if x not in r['scope']]
-            print(f'  {r["pid"]}：確認対象に {"・".join(need)} が無いので「一部だけ人が確認」になる')
+            need = [RS.SCOPES[x] for x in RS.required_scope(probs[r['pid']]) if r['items'].get(x) != 'ok']
+            print(f'  {r["pid"]}：{"・".join(need)} が OK でないので「一部だけ人が確認」になる')
+        pg = [RS.PEDAGOGY[k] for k in RS.PEDAGOGY if r['items'].get(k) == 'fix']
+        if pg:
+            print(f'  {r["pid"]}：{"・".join(pg)}の見直しが必要（数学的確認の判定とは別に記録）')
+    print(f'{len(recs)}問を記録する予定：' + '・'.join(f'{RS.LABEL[k]} {v}問' for k, v in tally.items()))
     if '--write' not in args:
         print('（検査だけ。記録するには --write）')
         return 0

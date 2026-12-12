@@ -1456,7 +1456,7 @@ function reviewStatusHTML(e) {
   const body = {
     pending: `${made}現在、人による数学的な正確性・解説の十分性の確認は完了していません。`,
     partial: `${made}人が一部を確認しました（${reviewInfoText(info)}）。それ以外の部分の確認は完了していません。`,
-    fix: `人による確認で修正が必要とされ、修正を待っています（確認日 ${esc(info && info.at || '')}）。答え・解説に誤りがある可能性があります。`,
+    fix: `人による確認で修正が必要とされ、修正を待っています（確認日 ${esc(info && info.at || '')}${info && info.fx && info.fx.length ? `・要修正：${info.fx.map(k => SCOPE_JA[k] || k).join('・')}` : ''}）。答え・解説に誤りがある可能性があります。`,
     verified: `人が数学的な正確性・解説の十分性を確認しました（${reviewInfoText(info)}）。`,
     fixed: `人による確認で指摘された点を修正し、もう一度確認しました（${reviewInfoText(info)}）。`,
   }[r];
@@ -1468,6 +1468,7 @@ function reviewStatusHTML(e) {
           <li><span>公開</span><b>公開中</b></li>
           <li><span>自動検査（数式の表示・答えの形式・入力用の答えと答えの一致）</span><b>通過</b></li>
           <li><span>人による数学的確認</span><b>${human}</b></li>
+          ${info && info.pg ? `<li><span>難易度・分類（教材としての確認）</span><b>${['level', 'classification'].map(k => ({ ok: 'OK', fix: '見直し待ち', unchecked: '未確認' }[info.pg[k]] || '未確認')).join('・')}</b></li>` : ''}
         </ul>
         <a href="#review" class="small">確認状況について</a>
       </details>`;

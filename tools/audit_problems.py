@@ -387,6 +387,19 @@ def check_reviewed(rows, byid):
     return res
 
 
+def nine_to_items(nine, p):
+    """9項目の記入（OK・要修正・×・空欄）を、確認の6項目（tools/review_state.py の ITEMS）に読みかえる"""
+    import review_state as RS
+    def v(*names):
+        vals = [str(nine.get(n, '')).strip() for n in names]
+        if any(x in ('要修正', '×') for x in vals):
+            return 'fix'
+        return 'ok' if vals and all(x == 'OK' for x in vals) else 'unchecked'
+    return {'statement': v('数学的正確性', '問題文の明確さ'), 'answer': v('解答の正確性'),
+            'proof': v('数学的正確性') if 'proof' in RS.required_scope(p) else 'na',
+            'solution': v('解説の十分性'), 'level': v('難易度の妥当性'), 'classification': v('分類・タグの妥当性')}
+
+
 def record_human(res, byid, reviewer, path=HUMAN_OUT, today=None, method='quality.csv の記入（tools/audit_problems.py --reviewed --record）'):
     """人の確認の結果を content/quality/human.json に記録する（管理表・問題データは書きかえない）。
     記録するのは「完了」（9項目すべて OK）と「要修正」だけ。9項目は問題文・解答・解説（証明を含む）すべてにわたるので、
@@ -396,9 +409,9 @@ def record_human(res, byid, reviewer, path=HUMAN_OUT, today=None, method='qualit
     today = today or datetime.date.today().isoformat()
     doc = json.loads(path.read_text(encoding='utf-8')) if path.exists() else RS.new_doc()
     for pid in res['done']:
-        RS.add_record(doc, byid[pid], 'done', reviewer, today, RS.required_scope(byid[pid]), method, items=res['items'].get(pid, {}))
+        RS.add_record(doc, byid[pid], nine_to_items(res['items'].get(pid, {}), byid[pid]), reviewer, today, method)
     for pid, bad in res['fix']:
-        RS.add_record(doc, byid[pid], 'fix', reviewer, today, RS.required_scope(byid[pid]), method, note='要修正：' + '・'.join(bad), items=res['items'].get(pid, {}))
+        RS.add_record(doc, byid[pid], nine_to_items(res['items'].get(pid, {}), byid[pid]), reviewer, today, method, note='要修正：' + '・'.join(bad))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     return len(res['done']) + len(res['fix'])
