@@ -132,8 +132,11 @@ ok(CAT.ENTRIES.some(e => e.v === 3) && CAT.ENTRIES.some(e => e.v === 1), '頻出
   const empty = { attempts: {}, problems: {} };
   const hi = CAT.pool({ levels: [3] }).filter(e => CAT.valueOf(e) === 3).length / CAT.pool({ levels: [3] }).length;
   const byId = new Map(CAT.ENTRIES.map(e => [e.id, e]));
+  // 院試の段の頻出度「高」は 1% ほどしか無いので、無作為の揺れで落ちないよう乱数を固定し、回数を増やす
+  const rnd = Math.random; let x = 20261215; Math.random = () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; };
   let n = 0, h = 0;
-  for (let i = 0; i < 40; i++) for (const it of CAT.pickPractice(empty, { size: 10, levels: [3] })) { n++; if (CAT.valueOf(byId.get(it.pid)) === 3) h++; }
+  for (let i = 0; i < 400; i++) for (const it of CAT.pickPractice(empty, { size: 10, levels: [3] })) { n++; if (CAT.valueOf(byId.get(it.pid)) === 3) h++; }
+  Math.random = rnd;
   ok(h / n > hi, `頻出度の高い問題が多めに出る（出題 ${(h / n).toFixed(2)} > 全体 ${hi.toFixed(2)}）`);
 }
 
