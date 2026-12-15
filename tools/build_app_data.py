@@ -121,7 +121,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'syllabus.json', tax_path.parent / 'units_ai.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -362,6 +362,27 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     cols.sort(key=lambda c: (c.get('order', 10 ** 6), c['id']))
     (out / 'collections.json').write_text(json.dumps({'dataVersion': version, 'collections': cols}, ensure_ascii=False,
                                                      separators=(',', ':')), encoding='utf-8')
+    # 単元（data/units.json。単元の画面を開いたときに読む）：単元の一覧、人の割り当て（h）、AI判定の候補（ai。人の確認前）
+    pub = {e['id'] for e in index}
+    sp, ap = content / 'syllabus.json', content / 'units_ai.json'
+    if sp.exists():
+        syl = json.loads(sp.read_text(encoding='utf-8'))
+        ufields, hmap = {}, {}
+        for f in syl['fields']:
+            if f['field'] not in used:
+                continue
+            ufields[f['field']] = [[u['id'], u['name'], u.get('importance', 2)] for u in f['units']]
+            for u in f['units']:
+                for pid in u['problems']:
+                    if pid in pub:
+                        hmap.setdefault(pid, []).append(u['id'])
+        aimap = {}
+        if ap.exists():
+            for pid, cs in json.loads(ap.read_text(encoding='utf-8'))['candidates'].items():
+                if pid in pub and pid not in hmap:
+                    aimap[pid] = [[c['u'], 1 if c['c'] == '高' else 2] for c in cs]
+        (out / 'units.json').write_text(json.dumps({'dataVersion': version, 'fields': ufields, 'h': hmap, 'ai': aimap},
+                                                   ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # 解法カード：カードの内容と、結びつく問題の ID（難易度の低い順）
     lv = {e['id']: e['lv'] for e in index}
     # よく一緒に結びつく解法（同じ問題に結びつく回数。5問以上のものを多い順に3つまで）

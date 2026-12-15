@@ -47,6 +47,8 @@ process.exit(ok ? 0 : 1);`]],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
   ['catalog.js の単体テスト（getProblem・v0.6 の学習記録）', 'node', ['tests/catalog.test.mjs']],
   ['解法の習熟度（mastery.js）の単体テスト', 'node', ['tests/mastery.test.mjs']],
+  ['単元別の集計（units.js：AI判定の候補を単元の数に混ぜない・未割り当てを別に数える）', 'node', ['tests/units.test.mjs']],
+  ['AI判定の単元候補（content/units_ai.json）の形と、人の割り当て・分野との整合', py, ['tools/scale_audit.py', '--check']],
   ['品質監査（人の記入の検証・優先順）の単体テスト', py, ['tests/audit_problems_test.py']],
   ['院試類題の公開品質監査（公開ファイルに参考元が無い・ID と公開状態が今のデータと合う・直しやすさの分類）', py, ['tests/audit_adapted_test.py']],
   ['自動検証（verify_math）の単体テスト', py, ['tests/verify_math_test.py']],
@@ -66,7 +68,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']], ['単元別の画面と、検索の分野の絞り込み・リセット（スマートフォンの幅）', 'node', ['tests/e2e_units.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {

@@ -45,3 +45,15 @@ one('(1) {60°, 180°}', '60, 180', true);
 one('4^(1/3)-2', '2^(2/3)-2', true);
 if (!fieldTeX(P(7)[0]).includes('cases')) { console.log('FAIL fieldTeX'); process.exitCode = 1; }
 console.log(`answer.test: ${passed} 件 OK${process.exitCode ? '（失敗あり）' : ''}`);
+
+// 同値を確かめられない（正解の式がどの代入でも実数にならない）ときは、不正解にせず「判定できない」（自己採点に回す）
+{
+  const sp = parseSpec('(1) sqrt(-1-x^2)\n(2) x+C\n(3) 場合分け{ x<0 → sqrt(x-5) | x>=0 → sqrt(-1-x) }');
+  const r1 = checkField(sp.parts[0].fields[0], { mode: 'plain', text: 'x' });
+  if (r1.ok === null && r1.undecided) passed++; else { console.log('FAIL 確かめられない式を不正解にしない', r1); process.exitCode = 1; }
+  const r3 = checkField(sp.parts[2].fields[0], { mode: 'cases', rows: [{ cond: 'x<0', val: '1' }, { cond: 'x>=0', val: '2' }] });
+  if (r3.ok === null && r3.undecided) passed++; else { console.log('FAIL 確かめられない場合分けを不正解にしない', r3); process.exitCode = 1; }
+  const r2 = checkField(sp.parts[1].fields[0], { mode: 'plain', text: 'x+5' });
+  if (r2.ok === true) passed++; else { console.log('FAIL 不定積分は従来どおり', r2); process.exitCode = 1; }
+  console.log('判定できない場合のテスト済み');
+}

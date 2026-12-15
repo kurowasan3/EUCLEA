@@ -421,6 +421,17 @@ export function loadTechniques() {
   return techniques;
 }
 
+// ---------- 単元（data/units.json。単元の画面を開いたときに読む。AI判定の候補は人の割り当てと別に持つ） ----------
+let unitsData = null;
+export function loadUnits() {
+  if (!unitsData) {
+    unitsData = fetch('data/units.json').then(r => { if (!r.ok) throw new Error(`data/units.json を読めません（${r.status}）`); return r.json(); })
+      .then(d => { if (META.dataVersion && d.dataVersion !== META.dataVersion) staleData.add('data/units.json'); return d; })
+      .catch(e => { unitsData = null; throw e; });
+  }
+  return unitsData;
+}
+
 // ---------- 問題セット（data/collections.json） ----------
 let collections = null;
 export async function loadCollections() {

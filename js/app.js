@@ -10,6 +10,7 @@ import * as M_PLANE from './plane.js';
 import * as M_PARSER from './parser.js';
 import * as M_CAT from './catalog.js';
 import * as M_MAST from './mastery.js';
+import * as M_UNITS from './units.js';
 import * as M_ANS from './answer.js';
 import * as M_UI from './ui.js';
 import * as M_DRILL from './drill.js';
@@ -405,7 +406,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review'].includes(tab) ? 'today' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review', 'units'].includes(tab) ? 'today' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -421,6 +422,7 @@ function route() {
   if (tab === 'tech') return renderTech(arg);
   if (tab === 'drill') return renderDrillHome(view, drillCtx);
   if (tab === 'review') return renderReviewAbout();
+  if (tab === 'units') return renderUnits(arg);
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
   if (session) return renderStep();
@@ -1009,6 +1011,9 @@ function sortResults(res) {
   const cmp = { freq: (a, b) => v(b) - v(a) || a.lv - b.lv, easy: (a, b) => a.lv - b.lv || v(b) - v(a), hard: (a, b) => b.lv - a.lv || v(b) - v(a) }[k];
   return cmp ? res.map((e, i) => [e, i]).sort((a, b) => cmp(a[0], b[0]) || a[1] - b[1]).map(x => x[0]) : res;
 }
+// 分野での絞り込み（空＝すべての分野）。言葉を入れなくても、分野を選べばその分野の問題を一覧できる
+const sfieldKey = () => (fieldByKey[state.practice.sfield] ? state.practice.sfield : '');
+const searchDefault = () => sfilterKey() === 'all' && rfilterKey() === 'all' && sortKey() === 'rel' && !sfieldKey();
 async function renderSearch(q) {
   const pr = state.practice;
   const bar = levelToolbar(pr, () => renderSearch(q));
@@ -1025,41 +1030,62 @@ async function renderSearch(q) {
   bar.bind();
   $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const v = $('#sq').value.trim(); searchShown = 30; location.hash = '#search=' + encodeURIComponent(v); });
   const box = $('#sres');
-  if (!q) { box.innerHTML = '<p class="muted">テーマ・タグ・問題文の言葉で探せます。空白で区切ると、すべてを含む問題を探します。</p>'; return; }
-  let res;
-  try { res = await M_CAT.searchProblems(q, { levels: LVP() }); }
-  catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
-  dataWarn();
-  const found = res.length, hiddenByLevel = res.hiddenByLevel || 0;
-  // 問題番号がそのまま一致した問題は，並べ方・絞り込みにかかわらず先頭に出す
-  const exact = M_CAT.exactIdHit(q);
-  res = sortResults(filterResults(res));
-  if (exact && found && !res.includes(exact)) res = [exact, ...res];
-  else if (exact && res.includes(exact)) res = [exact, ...res.filter(e => e !== exact)];
-  const hiddenNote = hiddenByLevel ? `<p class="small muted" style="margin:0 0 8px">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（上の難易度ボタンで広げられます）。</p>` : '';
-  const tools = `<div class="sres-tools"><select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+  const fkey = sfieldKey();
+  const fieldSel = `<select id="sfield" aria-label="分野で絞り込む"><option value="">分野：すべて</option>${subjectsWithFields().map(sb => `<optgroup label="${esc(subjLabel(sb.name))}">${sb.fields.map(f => `<option value="${esc(f.key)}" ${fkey === f.key ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  const tools = `<div class="sres-tools">${fieldSel}<select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <select id="srv" aria-label="確認状況で絞り込む">${Object.entries(RFILTERS).map(([k, v]) => `<option value="${k}" ${rfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-      <select id="ssort" aria-label="並べ方">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${sortKey() === k ? 'selected' : ''}>${v}順</option>`).join('')}</select></div>`;
+      <select id="ssort" aria-label="並べ方">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${sortKey() === k ? 'selected' : ''}>${v}順</option>`).join('')}</select>
+      ${searchDefault() ? '' : '<button class="btn small ghost" id="sreset" type="button">条件をリセット</button>'}</div>`;
   const bindTools = () => {
     $('#ssort').addEventListener('change', (ev) => { pr.sort = ev.target.value; save(); renderSearch(q); });
     $('#sfilter').addEventListener('change', (ev) => { pr.sfilter = ev.target.value; save(); searchShown = 30; renderSearch(q); });
     $('#srv').addEventListener('change', (ev) => { pr.srv = ev.target.value; save(); searchShown = 30; renderSearch(q); });
+    $('#sfield').addEventListener('change', (ev) => { pr.sfield = ev.target.value; save(); searchShown = 30; renderSearch(q); });
+    $('#sreset')?.addEventListener('click', () => { pr.sfilter = 'all'; pr.srv = 'all'; pr.sort = 'rel'; pr.sfield = ''; save(); searchShown = 30; renderSearch(q); });
   };
-  if (!found) { box.innerHTML = hiddenByLevel ? `<p class="muted">選んだ難易度では見つかりませんでした。ほかの難易度に ${hiddenByLevel}問あります。上の難易度ボタンで広げてください。</p>` : '<p class="muted">見つかりませんでした。言葉を短くしてみてください。</p>'; return; }
-  const flabel = [sfilterKey() !== 'all' ? SFILTERS[sfilterKey()] : '', rfilterKey() !== 'all' ? RFILTERS[rfilterKey()] : ''].filter(Boolean).join('・');
+  if (!q && !fkey) {
+    box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px">${tools}</div><p class="muted">テーマ・タグ・問題文の言葉で探せます。空白で区切ると、すべてを含む問題を探します。分野を選ぶと、言葉を入れなくてもその分野の問題を一覧できます。</p>`;
+    bindTools(); return;
+  }
+  let res;
+  if (q) {
+    try { res = await M_CAT.searchProblems(q, { levels: LVP() }); }
+    catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
+    if (fkey) {
+      const hb = res.hiddenByLevel;
+      res = res.filter(e => e.f === fkey);
+      res.hiddenByLevel = hb ? (await M_CAT.searchProblems(q)).filter(e => e.f === fkey).length - res.length : 0;
+    }
+  } else {
+    // 言葉なし・分野だけ：その分野の問題（難易度の選択に従う）
+    res = pool({ fields: [fkey], levels: LVP() }).filter(e => e.kind === 'bank');
+    res.hiddenByLevel = pool({ fields: [fkey] }).filter(e => e.kind === 'bank').length - res.length;
+  }
+  dataWarn();
+  const found = res.length, hiddenByLevel = res.hiddenByLevel || 0;
+  // 問題番号がそのまま一致した問題は，並べ方・絞り込みにかかわらず先頭に出す
+  const exact = q ? M_CAT.exactIdHit(q) : null;
+  res = sortResults(filterResults(res));
+  if (exact && found && !res.includes(exact)) res = [exact, ...res];
+  else if (exact && res.includes(exact)) res = [exact, ...res.filter(e => e !== exact)];
+  const hiddenNote = hiddenByLevel ? `<p class="small muted" style="margin:0 0 8px">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（上の難易度ボタンで広げられます）。</p>` : '';
+  if (!found) { box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px">${tools}</div>` + (hiddenByLevel ? `<p class="muted">選んだ難易度では見つかりませんでした。ほかの難易度に ${hiddenByLevel}問あります。上の難易度ボタンで広げてください。</p>` : `<p class="muted">見つかりませんでした。${fkey ? '分野を「すべて」にするか、' : ''}言葉を短くしてみてください。</p>`); bindTools(); return; }
+  const flabel = [fkey ? fieldByKey[fkey].name : '', sfilterKey() !== 'all' ? SFILTERS[sfilterKey()] : '', rfilterKey() !== 'all' ? RFILTERS[rfilterKey()] : ''].filter(Boolean).join('・');
   if (!res.length) { box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${found}問のうち「${flabel}」の問題はありません</p>${tools}</div>`; bindTools(); return; }
   const fresh = res.filter(e => !state.problems[e.id]);
   const pickIds = [...fresh, ...res.filter(e => state.problems[e.id])].slice(0, pr.size).map(e => e.id);
-  box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${!flabel ? `${res.length}問 見つかりました（未着手 ${fresh.length}問）` : `${found}問のうち「${flabel}」${res.length}問`}</p>
+  const head = q ? (!flabel ? `${res.length}問 見つかりました（未着手 ${fresh.length}問）` : `${found}問のうち「${flabel}」${res.length}問（未着手 ${fresh.length}問）`)
+    : `「${flabel}」${res.length}問（未着手 ${fresh.length}問）`;
+  box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0" id="scount">${head}</p>
       ${tools}</div>
-    <div class="btn-row" style="margin-top:0"><button class="btn primary" id="sgo">${pickIds.length}問 演習する</button><button class="btn ghost" id="sshare">リンクをコピー</button></div>
-    ${hiddenNote}${techHitsHTML(q)}
+    <div class="btn-row" style="margin-top:0"><button class="btn primary" id="sgo">${pickIds.length}問 演習する</button>${q ? '<button class="btn ghost" id="sshare">リンクをコピー</button>' : ''}${fkey ? `<a class="btn ghost" href="#units=${esc(fkey)}">単元別に見る</a>` : ''}</div>
+    ${hiddenNote}${q ? techHitsHTML(q) : ''}
     <div class="results">${res.slice(0, searchShown).map(e => resRow(e)).join('')}</div>
     ${res.length > searchShown ? `<button class="btn ghost block" id="smore">さらに表示（残り ${res.length - searchShown}問）</button>` : ''}`;
   math(box);
   $('#sgo').addEventListener('click', () => startSession(pickIds.map(pid => ({ kind: 'problem', pid })), { ids: pickIds, size: pickIds.length }));
   bindTools();
-  $('#sshare').addEventListener('click', () => copyLink(shareURL('search=' + encodeURIComponent(q))));
+  $('#sshare')?.addEventListener('click', () => copyLink(shareURL('search=' + encodeURIComponent(q))));
   $('#smore')?.addEventListener('click', () => { searchShown += 60; renderSearch(q); });
   $$('.res-row', box).forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
 }
@@ -2048,8 +2074,11 @@ function renderWritten(step, e) {
   function checkOne(x) {
     if (x.f.kind === 'self') return { ok: null };
     if (x.mode === 'choice') return { ok: x.pick === 0, choice: true };
-    return checkField(x.f, x.mode === 'cases' ? { mode: 'cases', rows: x.rows } : { mode: 'plain', text: x.text });
+    const r = checkField(x.f, x.mode === 'cases' ? { mode: 'cases', rows: x.rows } : { mode: 'plain', text: x.text });
+    return r.undecided ? { ...r, ok: null, part: x.part } : r;   // 同値を確かめられない欄は自己採点に回す（不正解にしない）
   }
+  // 自己採点する小問：もともと自己採点の小問 ＋ 自動で確かめられなかった欄の小問
+  const selfNow = () => [...new Set([...selfParts, ...(a.results || []).filter(r => r && r.undecided).map(r => r.part)])];
   function judge() {
     const res = fields.map(checkOne);
     // 書き方の誤りだけなら、試行に数えずに知らせる
@@ -2089,7 +2118,8 @@ function renderWritten(step, e) {
     const autoRes = spec ? a.results.filter(r => r.ok !== null) : [];
     const autoAll = autoRes.length && autoRes.every(r => r.ok);
     const answerKey = spec ? specAnswerHTML() : `<div class="ans qhtml">${b.a}</div>`;
-    const needSelf = !spec || selfParts.length > 0;   // 自己採点がある＝先に解答・解説を見せてから聞く
+    const sp = selfNow();
+    const needSelf = !spec || sp.length > 0;   // 自己採点がある＝先に解答・解説を見せてから聞く
     fb.innerHTML = `
       ${spec && autoRes.length ? `<div id="autores">${autoBanner()}</div>` : ''}
       <div class="solution anskey-box fade-in">
@@ -2098,14 +2128,14 @@ function renderWritten(step, e) {
       </div>
       ${spec && autoRes.some(r => !r.ok && !r.choice) ? '<p class="muted dispute-note">自分の答えも正しいはずなのに×のときは、欄の横の「判定がおかしい？」を押してください。記録に残り、テスト記録のCSVにも出ます。</p>' : ''}
       ${needSelf ? solutionHTML() : ''}
-      ${needSelf ? `<div class="label">${spec ? `解答と見比べて、自己採点の小問（${selfParts.map(n => n ? `(${n})` : '').join('')}）はどうだった？` : '解答と見比べて、自分の答案はどうだった？'}</div>
+      ${needSelf ? `<div class="label">${spec ? `解答と見比べて、自己採点の小問（${sp.map(n => n ? `(${n})` : '').join('')}）はどうだった？` : '解答と見比べて、自分の答案はどうだった？'}</div>
         <div class="segment self" id="self">${SELF.map(x => `<button data-g="${x.id}">${ICON[x.icon]}<span>${x.label}</span></button>`).join('')}</div>` : ''}
       <div id="after"></div>`;
     math(fb);
     mountAnswerFigures(fb);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
-    if (spec && !selfParts.length) grade(null);
+    if (spec && !sp.length) grade(null);
   }
 
   function solutionHTML() {
@@ -2731,6 +2761,54 @@ function renderMap() {
   }));
 }
 
+// ---------- 単元別（#units=<分野>）：人が割り当てた問題で単元ごとに集計。AI判定の候補と単元未割り当ては別に出す ----------
+let UNITS = null;
+async function renderUnits(fieldKey) {
+  const f = fieldByKey[fieldKey];
+  if (!f) { location.hash = '#today'; return; }
+  const sub = subjectsWithFields(courseOfField(fieldKey)).find(x => x.fields.some(y => y.key === fieldKey));
+  view.innerHTML = `<div class="fade-in"><a class="back-link" href="#practice=${esc(sub ? sub.name : '')}">‹ ${esc(sub ? subjLabel(sub.name) : '戻る')}</a>
+    <h1>${esc(f.name)}の単元</h1><div id="ubox"><p class="muted">単元を読み込んでいます…</p></div></div>`;
+  let d, linked = null;
+  try { d = await M_CAT.loadUnits(); } catch (e) { $('#ubox').innerHTML = `<p class="muted">単元のデータを読めませんでした（${esc(e.message)}）。</p>`; return; }
+  try { const T = await loadTechniques(); linked = new Set(T.byProblem.keys()); } catch { /* 解法カードを読めなくても単元は出す */ }
+  if (location.hash !== '#units=' + encodeURIComponent(fieldKey) && location.hash !== '#units=' + fieldKey) return;   // 読み込み中に移った
+  UNITS = UNITS && UNITS.src === d ? UNITS : { src: d, ...M_UNITS.indexUnits(d) };
+  const ctx = { state, entryById, last: M_UNITS.latestResults(state.log), linked };
+  const fs = M_UNITS.fieldUnitStats(fieldKey, UNITS, ctx);
+  const pct = (x) => x == null ? '—' : Math.round(x * 100) + '%';
+  const lvChips = (bl) => Object.entries(bl).sort((a, b) => a[0] - b[0]).map(([lv, n]) => `<span class="uchip">${esc(levelNameOf(+lv, fieldKey))} ${n}</span>`).join('');
+  const row = (r) => {
+    const st = r.stats, aiN = r.ai.length;
+    return `<div class="urow${st.total ? '' : ' empty'}" data-u="${esc(r.id)}">
+      <div class="uhead"><b>${esc(r.name)}</b>${r.imp >= 3 ? '<span class="uimp">中核</span>' : ''}</div>
+      <div class="unums"><span>${st.total}問</span><span>演習済み ${st.solved}</span><span>未演習 ${st.fresh}</span><span>正答率 ${pct(st.accuracy)}</span><span>習得度 ${st.mastery == null ? 'データ不足' : pct(st.mastery)}</span><span>解法カード ${pct(st.cardCoverage)}</span></div>
+      <div class="ulv">${lvChips(st.byLevel)}${aiN ? `<span class="uchip ai">AI判定の候補 ${aiN}問</span>` : ''}</div>
+      ${st.total || aiN ? `<div class="btn-row" style="margin-top:6px">${st.total ? `<button class="btn small" data-go="h">${Math.min(st.total, state.practice.size)}問 演習</button>` : ''}${aiN ? `<button class="btn small ghost" data-go="ai">AI判定の候補で演習</button>` : ''}</div>` : ''}
+    </div>`;
+  };
+  const un = fs.unassigned;
+  $('#ubox').innerHTML = `<p class="sub">単元の問題数・正答率・習得度は、人が単元に割り当てた問題だけで数えます。<b>AI判定の候補</b>は人の確認前の分類で、単元の問題数には入れていません。</p>
+    <p class="small muted">単元 ${fs.rows.length}（問題のある単元 ${fs.covered}）・単元未割り当て ${un.total}問（うち AI判定の候補あり ${fs.unassignedWithAi}問）</p>
+    <div class="ulist">${fs.rows.map(row).join('')}</div>
+    <div class="urow unassigned"><div class="uhead"><b>単元未割り当て</b></div>
+      <div class="unums"><span>${un.total}問</span><span>演習済み ${un.solved}</span><span>未演習 ${un.fresh}</span><span>正答率 ${pct(un.accuracy)}</span></div>
+      <div class="ulv">${lvChips(un.byLevel)}</div>
+      ${un.total ? `<div class="btn-row" style="margin-top:6px"><button class="btn small" id="ugo-un">${Math.min(un.total, state.practice.size)}問 演習</button></div>` : ''}</div>`;
+  const start = (ids, label) => {
+    const fresh = ids.filter(id => !state.problems[id]), old = ids.filter(id => state.problems[id]).sort((a, b) => state.problems[a].last - state.problems[b].last);
+    const pick = [...fresh, ...old].slice(0, state.practice.size);
+    if (!pick.length) { toast('この単元の問題はありません'); return; }
+    startSession(pick.map(pid => ({ kind: 'problem', pid })), { ids: pick, size: pick.length, label });
+  };
+  $$('.urow[data-u] [data-go]').forEach(b => b.addEventListener('click', () => {
+    const uid = b.closest('.urow').dataset.u;
+    const ids = b.dataset.go === 'ai' ? UNITS.ai.get(uid).map(x => x.pid) : UNITS.human.get(uid).filter(id => entryById.has(id));
+    start(ids.filter(id => entryById.has(id)), UNITS.units.get(uid).name);
+  }));
+  $('#ugo-un')?.addEventListener('click', () => start(fs.unassignedIds, '単元未割り当て'));
+}
+
 // ---------- 分野を選ぶ ----------
 function renderSubject(sub) {
   const pr = state.practice;
@@ -2749,10 +2827,10 @@ function renderSubject(sub) {
         </button>
         ${sub.fields.map(f => {
           const list = pool({ fields: [f.key], levels: LVP() }), d = solved(list);
-          return `<button class="unit-row" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
+          return `<div class="unit-wrap"><button class="unit-row" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
             <span class="nm">${esc(f.name)}</span><span class="ct">${d} / ${list.length}</span>
             <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span>
-          </button>`;
+          </button><a class="unit-link" href="#units=${esc(f.key)}" aria-label="${esc(f.name)}の単元別の進み具合">単元別 ›</a></div>`;
         }).join('')}
       </div>
       <div class="btn-row"><a class="btn ghost" href="#practice">複数の分野を組み合わせて選ぶ</a></div>
@@ -2888,7 +2966,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.5（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.6（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
@@ -3049,7 +3127,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

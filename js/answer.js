@@ -198,7 +198,7 @@ function sameAntiderivative(u, e) {
     if (diff === null) diff = b - a;
     else if (!close(b - a, diff)) return { ok: false };
   }
-  return valid >= 4 ? { ok: true } : { ok: false, error: '値を確かめられませんでした' };
+  return valid >= 4 ? { ok: true } : { ok: null, undecided: true, error: '自動では確かめられませんでした。解答と見比べて自己採点します' };   // 確かめられないときは不正解にしない
 }
 
 // 式どうしの比較（自由変数に乱数を代入）
@@ -232,7 +232,8 @@ function sameValue(u, e) {
     if (skip) continue;
     if (valid >= 4) return { ok: true };
   }
-  return { ok: false, error: '値を確かめられませんでした' };
+  // どの代入でも値を確かめられなかった：同値かどうか分からないので不正解にしない（この欄は自己採点に回す）
+  return { ok: null, undecided: true, error: '自動では確かめられませんでした。解答と見比べて自己採点します' };
 }
 
 function cleanUser(text, label) {
@@ -342,7 +343,7 @@ function checkCases(user, expected) {
     compared++;
     if (!Number.isFinite(b) || !close(a, b)) return { ok: false };
   }
-  return compared >= 5 ? { ok: true } : { ok: false, error: '値を確かめられませんでした' };
+  return compared >= 5 ? { ok: true } : { ok: null, undecided: true, error: '自動では確かめられませんでした。解答と見比べて自己採点します' };   // 確かめられないときは不正解にしない
 }
 
 const ALL = { kind: 'all', vars: new Set(), atoms: [], test: () => true };
@@ -385,7 +386,9 @@ function checkField0(field, input) {
         const v = parseUserValue(text, field.label);
         const items = v.ast.t === 'tuple' ? v.ast.items.map(a => ({ ast: a, fn: compile(a) })) : [v];
         if (items.length !== field.items.length) return { ok: false, error: `${field.items.length}つの値を (a, b) の形で答えます` };
-        return { ok: field.items.every((e, i) => sameValue(items[i], e).ok) };
+        const rs = field.items.map((e, i) => sameValue(items[i], e));
+        if (rs.some(r => r.ok === false)) return { ok: false };
+        return rs.every(r => r.ok) ? { ok: true } : rs.find(r => r.undecided);   // 確かめられない成分があれば判定しない
       }
       case 'ratio': {
         const u = cleanUser(text).replace(/\s/g, '').split(':').map(t => compile(parse(t))({}));
