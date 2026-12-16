@@ -1,8 +1,10 @@
-"""tools/record_classification.py（単元分類の人手検証の記録）の単体テスト。実データのファイルは書きかえない。"""
-import copy, csv, io, json, sys
+"""tools/record_classification.py（単元分類の人手検証の記録）の単体テスト。実データのファイルは書きかえない
+（記録・反映の通しの試験は、一時フォルダのコピーで行う）。"""
+import copy, csv, datetime, hashlib, io, json, shutil, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 import record_classification as R
+import classification_sheets as CS
 
 n = bad = 0
 def ok(name, cond):
@@ -17,75 +19,122 @@ syl = {'fields': [
 ]}
 uai = {'candidates': {'A1': [{'u': 'AL-10.u01', 'c': '高'}], 'A2': [{'u': 'AL-10.u02', 'c': '中'}]}}
 probs = {'E1': {}, 'A1': {}, 'A2': {}, 'A3': {}}
-H = ['問題ID', '判定', '確定する単元', '新しい単元の案', '正しい分野', 'AIの予測', '確認者', '確認日', 'メモ']
+H = CS.COMPARE
 
-def run(rows):
-    buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=H); w.writeheader()
+def rows_csv(rows, base=None):
+    buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=H, extrasaction='ignore'); w.writeheader()
     for r in rows:
-        w.writerow({**{k: '' for k in H}, '確認者': 'mitoka', '確認日': '2026-12-16', **r})
-    rs, e = R.read_csv(buf.getvalue())
-    return R.plan(rs, probs, syl, uai)
+        w.writerow({**{k: '' for k in H}, '確認者': 'mitoka', '確認日': '2026-12-16', '判断理由': '問題文を読んで判断',
+                    '人の判定（AIを見る前）の単元': 'AL-09.u08', '人の判定（AIを見る前）の理由': 'AI を見る前の理由', **r})
+    return buf.getvalue()
 
+def run(rows, doc=None, update=False):
+    rs, e = R.read_csv(rows_csv(rows))
+    return R.plan(rs, probs, syl, uai, doc, update=update, today=datetime.date(2026, 12, 16))
+
+# ---- 判定ごとの単元
 recs, errs = run([{'問題ID': 'E1', '判定': '既存の割り当てが正しい'}])
-ok('既存が正しい：単元は変えない', not errs and recs[0]['after'] == ['AL-09.u08'] == recs[0]['before'])
+ok('既存が正しい：単元は変えない・AI を見て変えていない', not errs and recs[0]['after'] == ['AL-09.u08'] == recs[0]['before'] and recs[0]['changedAfterAI'] is False)
 recs, errs = run([{'問題ID': 'E1', '判定': 'AIの予測が正しい', 'AIの予測': 'AL-09.u16'}])
-ok('AI が正しい（既存）：置き換え', not errs and recs[0]['after'] == ['AL-09.u16'] and recs[0]['before'] == ['AL-09.u08'])
-recs, errs = run([{'問題ID': 'E1', '判定': '複数単元', 'AIの予測': 'AL-09.u16'}])
-ok('複数単元：AI の予測を足す', not errs and recs[0]['after'] == ['AL-09.u08', 'AL-09.u16'])
-recs, errs = run([{'問題ID': 'A1', '判定': 'AIの予測が正しい'}])
+ok('AI が正しい（既存）：置き換え・AI を見て判断を変えたと記録', not errs and recs[0]['after'] == ['AL-09.u16'] and recs[0]['changedAfterAI'] is True
+   and recs[0]['blind'] == {'units': ['AL-09.u08'], 'reason': 'AI を見る前の理由'} and recs[0]['ai']['units'] == ['AL-09.u16'])
+recs, errs = run([{'問題ID': 'E1', '判定': '複数単元', 'AIの予測': 'AL-09.u16', '人の判定（AIを見る前）の単元': 'AL-09.u08 AL-09.u16'}])
+ok('複数単元：AI の予測を足す（見る前の判断と同じ）', not errs and recs[0]['after'] == ['AL-09.u08', 'AL-09.u16'] and recs[0]['changedAfterAI'] is False)
+recs, errs = run([{'問題ID': 'A1', '判定': 'AIの予測が正しい', '人の判定（AIを見る前）の単元': 'AL-10.u01'}])
 ok('AI が正しい（院試類題）：units_ai の候補を確定', not errs and recs[0]['after'] == ['AL-10.u01'] and recs[0]['before'] == [])
-recs, errs = run([{'問題ID': 'A2', '判定': '別の単元が正しい', '確定する単元': 'AL-10.u01'}])
+recs, errs = run([{'問題ID': 'A2', '判定': '別の単元が正しい', '確定する単元': 'AL-10.u01', '人の判定（AIを見る前）の単元': 'AL-10.u01'}])
 ok('別の単元が正しい', not errs and recs[0]['after'] == ['AL-10.u01'])
-recs, errs = run([{'問題ID': 'A3', '判定': '該当する単元が無い', '新しい単元の案': '代数曲線の種数'}])
+recs, errs = run([{'問題ID': 'A3', '判定': '該当する単元が無い', '新しい単元の案': '代数曲線の種数', '人の判定（AIを見る前）の単元': ''}])
+ok('該当する単元が無い：見る前の判定が分野だけでも、単元か分野のどちらかが要る', errs)
+recs, errs = run([{'問題ID': 'A3', '判定': '該当する単元が無い', '新しい単元の案': '代数曲線の種数', '人の判定（AIを見る前）の単元': '', '人の判定（AIを見る前）の分野': 'AL-10'}])
 ok('該当する単元が無い：未割り当てのまま、案を残す', not errs and recs[0]['after'] == [] and recs[0]['newUnit'] == '代数曲線の種数')
-recs, errs = run([{'問題ID': 'A3', '判定': '分野が誤り', '正しい分野': 'AL-09'}])
-ok('分野が誤り：記録だけ', not errs and recs[0]['field'] == 'AL-09' and recs[0]['after'] == [])
+recs, errs = run([{'問題ID': 'A3', '判定': '分野が誤り', '正しい分野': 'AL-09', '人の判定（AIを見る前）の単元': '', '人の判定（AIを見る前）の分野': 'AL-09'}])
+ok('分野が誤り：記録だけ', not errs and recs[0]['field'] == 'AL-09' and recs[0]['after'] == [] and recs[0]['changedAfterAI'] is False)
 recs, errs = run([{'問題ID': 'E1', '判定': '未確認'}, {'問題ID': 'A1', '判定': ''}])
 ok('未確認・空欄は飛ばす', not errs and not recs)
 
+# ---- 拒否する入力
 for rows, why in [
+    ([{'問題ID': 'Z9', '判定': 'AIの予測が正しい'}], '未知の問題 ID'),
+    ([{'問題ID': 'E1', '判定': '別の単元が正しい', '確定する単元': 'AL-99.u01'}], '単元表に無い単元'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '人の判定（AIを見る前）の単元': 'XX-01.u01'}], 'AI を見る前の単元が単元表に無い'),
+    ([{'問題ID': 'A3', '判定': '分野が誤り', '正しい分野': 'XX-99', '人の判定（AIを見る前）の分野': 'AL-09'}], '分野が一覧に無い'),
+    ([{'問題ID': 'A3', '判定': '分野が誤り', '正しい分野': 'AL-09', '人の判定（AIを見る前）の単元': '', '人の判定（AIを見る前）の分野': 'XX-99'}], 'AI を見る前の分野が一覧に無い'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認者': ''}], '確認者が空'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認日': ''}], '確認日が空'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認日': '2026-02-30'}], '実在しない日付'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認日': '2026-12-17'}], '未来の日付'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認者': 'a@b.jp'}], '確認者にメールアドレス'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認者': 'dryrun'}], '確認者 dryrun（試験用の名義）'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認者': 'AI'}], '確認者 AI'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認者': 'Claude'}], '確認者 Claude'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '判断理由': ''}], '判断理由が空'),
+    ([{'問題ID': 'A1', '判定': 'AIの予測が正しい', '人の判定（AIを見る前）の単元': ''}], 'AI の候補だけ（AI を見る前の判定が無い）では記録しない'),
+    ([{'問題ID': 'A1', '判定': 'AIの予測が正しい', '人の判定（AIを見る前）の単元': 'AL-10.u01', '人の判定（AIを見る前）の理由': ''}], 'AI を見る前の理由が空'),
     ([{'問題ID': 'A1', '判定': '既存の割り当てが正しい'}], '人の割り当てが無い問題に「既存が正しい」'),
     ([{'問題ID': 'E1', '判定': '既存の割り当てが誤り'}], '確定する単元が無い'),
     ([{'問題ID': 'E1', '判定': '既存の割り当てが誤り', '確定する単元': 'AL-09.u08'}], '今と同じ単元'),
-    ([{'問題ID': 'E1', '判定': '複数単元'}], '足す単元が無い（AI の予測も無い）'),
+    ([{'問題ID': 'E1', '判定': '複数単元'}], '足す単元が無い'),
     ([{'問題ID': 'E1', '判定': '単元の粒度が不適切'}], '新しい単元の案が無い'),
-    ([{'問題ID': 'A3', '判定': '分野が誤り', '正しい分野': 'XX-99'}], '分野が一覧に無い'),
     ([{'問題ID': 'E1', '判定': 'どちらも妥当でない'}], 'メモが無い'),
     ([{'問題ID': 'E1', '判定': 'たぶん正しい'}], '使えない判定'),
-    ([{'問題ID': 'E1', '判定': '別の単元が正しい', '確定する単元': 'AL-99.u01'}], '単元表に無い単元'),
-    ([{'問題ID': 'Z9', '判定': 'AIの予測が正しい'}], '問題が無い'),
-    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認日': '2026-02-30'}], '実在しない日付'),
-    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認日': '2999-01-01'}], '未来の日付'),
-    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい', '確認者': 'a@b.jp'}], '確認者にメールアドレス'),
-    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい'}, {'問題ID': 'E1', '判定': '複数単元', 'AIの予測': 'AL-09.u16'}], '同じ問題が2回'),
+    ([{'問題ID': 'E1', '判定': '既存の割り当てが正しい'}, {'問題ID': 'E1', '判定': '既存の割り当てが正しい'}], '同じ CSV に同じ問題が2回'),
 ]:
     recs, errs = run(rows)
-    ok(f'誤りを検出：{why}', errs)
+    ok(f'拒否：{why}', bool(errs))
+rs, e = R.read_csv('問題ID,判定,確認者,確認日\nE1,既存の割り当てが正しい,mitoka,2026-12-16\n')
+ok('第1段の列の無い CSV（AI を見る前の判定・判断理由が無い）は読まない', e)
+recs, errs = run([{'問題ID': 'E1', '判定': '既存の割り当てが正しい'}], doc={'records': [{'id': 'E1'}]})
+ok('すでに記録のある問題は --update なしでは拒否', errs and not recs)
+recs, errs = run([{'問題ID': 'E1', '判定': '既存の割り当てが正しい'}], doc={'records': [{'id': 'A2'}, {'id': 'E1'}]}, update=True)
+ok('--update：前の記録の番号を supersedes に残す', not errs and recs[0]['supersedes'] == 1)
 
-# 反映：syllabus.json と units_ai.json（コピーで）
-s2, u2 = copy.deepcopy(syl), copy.deepcopy(uai)
-recs, _ = run([{'問題ID': 'E1', '判定': 'AIの予測が正しい', 'AIの予測': 'AL-09.u16'}, {'問題ID': 'A1', '判定': 'AIの予測が正しい'}, {'問題ID': 'A3', '判定': '該当する単元が無い', '新しい単元の案': 'x'}])
-R.apply(s2, u2, recs)
-cur = R.human_units(s2)
-ok('反映：既存を置き換え', cur.get('E1') == ['AL-09.u16'])
-ok('反映：院試類題を割り当て、AI の候補から外す', cur.get('A1') == ['AL-10.u01'] and 'A1' not in u2['candidates'] and 'A2' in u2['candidates'])
-ok('反映：該当なしは割り当てない', 'A3' not in cur)
-# 取り消し（before と after を入れ替えた記録）で元に戻る
-R.apply(s2, u2, [{'id': 'E1', 'before': ['AL-09.u16'], 'after': ['AL-09.u08']}])
-ok('取り消しで元の単元に戻る', R.human_units(s2).get('E1') == ['AL-09.u08'])
-ok('元の syllabus は変えていない', R.human_units(syl).get('E1') == ['AL-09.u08'])
+# ---- 通し（一時フォルダ）：検査だけではファイルが一切変わらない／記録・判定し直し・取り消しの履歴
+tmp = Path(tempfile.mkdtemp())
+real = R.load(R.SYL)
+pid = next(p for f in real['fields'] for u in f['units'] for p in u['problems'])
+u0 = next(u['id'] for f in real['fields'] for u in f['units'] if pid in u['problems'])
+fld = next(f for f in real['fields'] if any(u['id'] == u0 for u in f['units']))
+u1 = next(u['id'] for u in fld['units'] if u['id'] != u0 and pid not in u['problems'])
+shutil.copy(R.SYL, tmp / 'syllabus.json'); shutil.copy(R.UAI, tmp / 'units_ai.json')
+R.SYL, R.UAI, R.REC = tmp / 'syllabus.json', tmp / 'units_ai.json', tmp / 'classification.json'
+digest = lambda: {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in tmp.iterdir()}
+def write_csv(rows, name):
+    rs = rows_csv([{**r, '人の判定（AIを見る前）の単元': r.get('人の判定（AIを見る前）の単元', u0)} for r in rows])
+    (tmp / name).write_text(rs, encoding='utf-8'); return str(tmp / name)
+c1 = write_csv([{'問題ID': pid, '判定': '複数単元', '確定する単元': u1, '確認日': datetime.date.today().isoformat()}], 'a.csv')
+before = digest()
+ok('検査だけ：終了コード 0', R.main([c1]) == 0)
+ok('検査だけ：ファイルが一切変わらない（記録ファイルも作らない）', digest() == before and not R.REC.exists())
+ok('記録・反映', R.main([c1, '--write']) == 0 and set(R.human_units(R.load(R.SYL))[pid]) == {u0, u1})
+ok('同じ問題をもう一度は拒否', R.main([c1, '--write']) == 1)
+c2 = write_csv([{'問題ID': pid, '判定': '既存の割り当てが誤り', '確定する単元': u0, '判断理由': '見直した', '確認者': 'reviewer2', '確認日': datetime.date.today().isoformat()}], 'b.csv')
+ok('--update で判定し直す', R.main([c2, '--write', '--update']) == 0 and R.human_units(R.load(R.SYL))[pid] == [u0])
+h = R.history(R.load(R.REC), pid)
+ok('履歴：誰が・いつ・何を（2件、2件目は1件目を supersedes）', len(h) == 2 and h[0]['by'] == 'mitoka' and h[1]['by'] == 'reviewer2' and h[1]['supersedes'] == 0
+   and h[1]['before'] == h[0]['after'] and h[0]['blind']['units'] == [u0])
+ok('取り消しは理由が要る', R.main(['--revert', pid, '--by', 'reviewer2', '--at', datetime.date.today().isoformat(), '--write']) == 1)
+ok('取り消し', R.main(['--revert', pid, '--by', 'reviewer2', '--at', datetime.date.today().isoformat(), '--reason', '誤記', '--write']) == 0
+   and set(R.human_units(R.load(R.SYL))[pid]) == {u0, u1})
+h = R.history(R.load(R.REC), pid)
+ok('取り消しも履歴に残る（3件）', len(h) == 3 and h[2]['decision'] == '取り消し' and h[2]['supersedes'] == 1)
+doc = R.load(R.REC); s2 = R.load(R.SYL)
+for f in s2['fields']:
+    for u in f['units']:
+        u['problems'] = [x for x in u['problems'] if x != pid]
+R.save(R.SYL, s2)
+ok('記録の外で単元を変えると検査で見つかる', R.check() == 1)
+shutil.rmtree(tmp)
 
-# 実データの記録の検査（記録が無ければそのまま通る）
-ok('記録の検査', R.check() == 0)
-
-# 確認シート：判定の欄は空、AI の見立ては 01 だけ、単元 ID は単元表にある
-units = {u['id'] for f in json.load(open(R.SYL, encoding='utf-8'))['fields'] for u in f['units']}
-for name in ('classification-01.csv', 'classification-02.csv', 'classification-03.csv'):
-    rows = list(csv.DictReader(open(R.ROOT / 'docs/review' / name, encoding='utf-8-sig')))
-    ok(f'{name}：行がある', rows)
-    ok(f'{name}：判定・確認者は空欄（AI が埋めていない）', all(not r['判定'] and not r['確認者'] and not r['確定する単元'] for r in rows))
-    ok(f'{name}：AI の予測は単元表にある', all(u in units for r in rows for u in r['AIの予測'].split()))
-    ok(f'{name}：AI の見立ては 01 だけ', all(bool(r['AIの見立て（参考）']) == (name == 'classification-01.csv') for r in rows))
+# ---- 確認シート：第1段は AI の情報を一切含まない
+for k in ('01', '02', '03'):
+    p = R.ROOT / 'docs/review' / f'classification-{k}-blind.csv'
+    rows = list(csv.DictReader(open(p, encoding='utf-8-sig')))
+    head = rows[0].keys() if rows else []
+    ok(f'{p.name}：行がある', rows)
+    ok(f'{p.name}：AI の予測・確信度・AI が推す分野・AI の見立ての列が無い', not any('AI' in h and 'AIを見る前' not in h for h in head) and '確信度' not in head and '参考：上位3候補' not in head)
+    ok(f'{p.name}：人の判定・確認者は空欄', all(not r['人の判定（AIを見る前）の単元'] and not r['確認者'] for r in rows))
+ok('旧形式（AI を先に見せる）のシートを置かない', not any((R.ROOT / 'docs/review' / f'classification-{k}.csv').exists() for k in ('01', '02', '03')))
 
 print(f'{n - bad}/{n} 件 OK')
 sys.exit(1 if bad else 0)

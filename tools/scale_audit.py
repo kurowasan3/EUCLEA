@@ -215,19 +215,28 @@ def classify(P):
         cand = fieldmask[p['field']]
         order = sorted(cand, key=lambda ui: -sc[ui])
         top, second = sc[order[0]], (sc[order[1]] if len(order) > 1 else 0)
-        same = [ui for ui in range(len(U)) if course[ufield[U[ui]]] == course[p['field']]]   # 分野の確認は同じコースの中だけ
+        same = [ui for ui in range(len(U)) if course[ufield[U[ui]]] == course[p['field']]]   # 分野の確認は同じコースの中だけ（v0.6.1）
         g = max(same, key=lambda ui: sc[ui])
+        ga = int(np.argmax(sc))                                                                   # 旧定義（v0.6）：全コース
         loo_pred[pid] = (U[order[0]], top, top - second)
-        loo.append((top, top - second, U[order[0]] in us, any(U[o] in us for o in order[:3]), float(sc[g] / max(top, 1e-9)) if ufield[U[g]] != p['field'] else 1.0))
+        loo.append((top, top - second, U[order[0]] in us, any(U[o] in us for o in order[:3]), float(sc[g] / max(top, 1e-9)) if ufield[U[g]] != p['field'] else 1.0,
+                    float(sc[ga] / max(top, 1e-9)) if ufield[U[ga]] != p['field'] else 1.0))
     # 確信度：1位と2位の差の比（差 ÷ 1位のスコア）。既存の問題の一つ抜きで、区間ごとの的中率が 85%・70% 以上の境界
     rel = [r[1] / max(r[0], 1e-9) for r in loo]
     t_hi, t_mid, table = calibrate(rel, [r[2] for r in loo])
     floor = float(np.percentile([r[0] for r in loo], 5))
     # 分野の確認：別の分野の単元が自分の分野の 1位より何倍高いか。既存の問題で 99% が下回る倍率
     f_ratio = float(np.percentile([r[4] for r in loo], 99))
+    f_ratio_all = float(np.percentile([r[5] for r in loo], 99))   # 旧定義のしきい値（全コースで比べた倍率の 99% 点）
+    loo_course = [course[byid[pid]['field']] for pid in human if pid in row]
+    per_course = {}
+    for c in sorted(set(loo_course)):
+        a_ = [r[5] for r, cc in zip(loo, loo_course) if cc == c]; n_ = [r[4] for r, cc in zip(loo, loo_course) if cc == c]
+        per_course[c] = {'既存の問題': len(a_), '旧定義の倍率の99%点': round(float(np.percentile(a_, 99)), 3), '新定義の倍率の99%点': round(float(np.percentile(n_, 99)), 3),
+                         '全コースで最も近い分野が別のコース': sum(1 for x, y in zip(a_, n_) if x > y + 1e-9)}
     acc = {'一つ抜きの件数': len(loo), '1位の的中率': round(sum(r[2] for r in loo) / len(loo), 3), '上位3位以内の的中率': round(sum(r[3] for r in loo) / len(loo), 3),
            '確信度の統計量': '（1位−2位）÷1位', 'しきい値（高）': round(t_hi, 3), 'しきい値（中）': round(t_mid, 3), 'スコアの下限（既存の5%点）': round(floor, 3),
-           '分野の確認の倍率（既存の99%点）': round(f_ratio, 3), '区間ごとの的中率': table}
+           '分野の確認の倍率（既存の99%点）': round(f_ratio, 3), '旧定義の倍率（全コース、既存の99%点）': round(f_ratio_all, 3), '分野の確認の倍率（コース別）': per_course, '区間ごとの的中率': table}
     for name in ('高', '中', '低'):
         sel = [r for r, x in zip(loo, rel) if confidence(x, r[0], t_hi, t_mid, floor) == name]
         acc[f'確信度{name}の的中率（既存）'] = round(sum(r[2] for r in sel) / len(sel), 3) if sel else None
@@ -251,6 +260,10 @@ def classify(P):
         same = course_units[course[p['field']]]
         g = max(same, key=lambda ui: sc[ui]); gfield = ufield[U[g]]
         field_flag = gfield != p['field'] and sc[g] >= f_ratio * top
+        ga = int(np.argmax(sc)); ga_field = ufield[U[ga]]
+        ratio_c = float(sc[g] / max(top, 1e-9)) if gfield != p['field'] else 1.0
+        ratio_a = float(sc[ga] / max(top, 1e-9)) if ga_field != p['field'] else 1.0
+        old_flag = ga_field != p['field'] and sc[ga] >= f_ratio_all * top
         reason_none = ''
         if conf == '低':
             reason_none = ('単元名・既存の問題との本文の重なりが小さい（既存の単元では表しにくい内容の可能性）' if top < floor
@@ -280,6 +293,9 @@ def classify(P):
                          '推奨分野': gfield if field_flag else p['field'],
                          '推奨単元': ' '.join(rec) if conf != '低' else '', '推奨単元名': ' / '.join(units[u]['name'] for u in rec) if conf != '低' else '',
                          '参考：上位3候補': ' '.join(U[o] for o in order[:3]),
+                         '別分野の倍率（同じコース）': f'{ratio_c:.3f}', '同じコースで最も近い別分野': gfield if gfield != p['field'] else '',
+                         '別分野の倍率（全コース）': f'{ratio_a:.3f}', '全コースで最も近い分野': ga_field if ga_field != p['field'] else '',
+                         '旧定義の分野の確認（v0.6）': 'はい' if old_flag else '',
                          '確信度': conf, 'スコア': f'{top:.3f}',
                          '判定根拠': ('共通の特徴語：' + '，'.join(why)) if why else '共通の特徴語なし',
                          'AI判定状態': state, '人手確認状態': '未確認', '未分類の理由': reason_none})
@@ -503,6 +519,36 @@ def main():
                      '類題（公開）の未分類の理由': dict(collections.Counter(r['未分類の理由'] for r in pubA if r['未分類の理由'])),
                      '既存の状態': dict(collections.Counter(r['AI判定状態'] for r in crow if r['区分'] == '既存')),
                      '分野の確認（全体）': sum(1 for r in crow if '分野の確認' in r['AI判定状態'])}
+    # 分野の確認の新旧（v0.6 の全コース定義 → v0.6.1 の同じコースの定義）。公開中の院試類題で、問題 ID の集合として比べる
+    course = course_of()
+    acc_ = cacc
+    new_ids = {r['問題ID'] for r in pubA if '分野の確認' in r['AI判定状態']}
+    old_ids = {r['問題ID'] for r in pubA if r['旧定義の分野の確認（v0.6）']}
+    byid_r = {r['問題ID']: r for r in pubA}
+    t_new, t_old = acc_['分野の確認の倍率（既存の99%点）'], acc_['旧定義の倍率（全コース、既存の99%点）']
+    def why_removed(r):
+        a = r['全コースで最も近い分野']
+        return '全コースで最も近い分野が別のコース（新定義では比べない）' if a and course.get(a) != course.get(r['現在の分野']) else 'その他'
+    def why_added(r):
+        a = r['全コースで最も近い分野']
+        if a and course.get(a) != course.get(r['現在の分野']):
+            return '全コースで最も近いのは別のコースの分野だった（旧定義ではその倍率で判定）。同じコースの別分野の倍率が新しいしきい値以上'
+        if not a:
+            return '全コースで最も近いのは自分の分野（旧定義では判定しない）'
+        return f'同じ別分野の倍率が {t_new}〜{t_old} 倍（しきい値が下がった分）'
+    removed = sorted(old_ids - new_ids); added = sorted(new_ids - old_ids)
+    summary['分野の確認の新旧'] = {
+        '旧定義（v0.6）': f'自分の分野の単元の1位のスコアに対し、全コースの全単元の中で最も高いスコアが別の分野で、その比が既存の問題（一つ抜き）の 99% 点 {t_old} 倍以上',
+        '新定義（v0.6.1）': f'比べる単元を同じコースの分野に限る。しきい値も同じ定義で既存の問題から求め直した 99% 点 {t_new} 倍以上',
+        'コースと科目の対応（js/catalog.js の COURSES と同じ）': {**COURSE_SUBJECTS, 'univ': '上のどれにも入らない科目（解析・代数・幾何・その他）'},
+        '旧定義の件数': len(old_ids), '新定義の件数': len(new_ids), '両方': len(old_ids & new_ids),
+        '旧定義だけ（外れた）': len(removed), '新定義だけ（加わった）': len(added),
+        '外れた理由': dict(collections.Counter(why_removed(byid_r[i]) for i in removed)),
+        '加わった理由': dict(collections.Counter(why_added(byid_r[i]) for i in added)),
+        '問題 ID の重複': {'旧': len(old_ids) != sum(1 for r in pubA if r['旧定義の分野の確認（v0.6）']), '新': len(new_ids) != sum(1 for r in pubA if '分野の確認' in r['AI判定状態'])},
+        'しきい値が下がった理由': '旧定義では、内容の重なる別のコースの単元（例：数検の解析と大学数学の微分積分）とも比べるため、既存の問題でも別のコースの単元が一番近くなることがあり、どのコースでも倍率の分布の上側が大きく、99% 点が高く出ていた（コース別の値は 単元 → 一つ抜きの検証 → 分野の確認の倍率（コース別））。しきい値が下がった分が増加の主因',
+    }
+
     # 単元の粒度：人の割り当て数・AI の候補数（類題）の分布と、未分類の類題のタグから新しい単元の候補
     syl = load('content/syllabus.json')
     byid = {p['id']: p for p in P}
