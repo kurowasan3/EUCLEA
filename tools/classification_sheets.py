@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """単元分類の人手検証（EUCLEA Phase 2）の確認シートを作る。2段階で、人の判断が AI に引きずられないようにする。
 
-第1段（AI を見ない）：docs/review/classification-0N-blind.csv
-  AI の予測・確信度・AI が推す分野・AI の見立てを一切入れない。人が問題を読んで単元（と分野）を選び、理由を書く。
+第1段（AI も既存の分類も見ない）：docs/review/classification-0N-blind.csv
+  問題 ID・今の分野・今の単元・AI の予測・確信度・AI が推す分野・AI の見立てを一切入れない。整理番号で問題を指し、
+  テーマ・問題文・答えを載せる。人が問題を読み、単元の一覧（classification-units.csv）から分野と単元を選び、理由を書く。
 第2段（AI と比べる）：python3 tools/classification_sheets.py --compare 記入済みの第1段.csv
-  第1段の判断に AI の予測を並べたシートを作る。人が最終判定・判断理由を書き、tools/record_classification.py で記録する。
+  整理番号を問題 ID に戻し、第1段の判断に、今の分野・単元と AI の予測を並べたシートを作る。人が最終判定・判断理由を書き、tools/record_classification.py で記録する。
   第1段の判断は記録に残り、AI を見て判断を変えたかどうかが分かる。
 
 対象：
   01 … 既存の割り当てと AI の予測が食い違い、AI の確信度が高い既存の問題（全件。無作為標本ではない）
   02 … 同じコースの別の分野の単元のほうがずっと近い院試類題（分野の組ごとに 2問）
   03 … AI判定の単元候補（院試類題。分野ごとに 高 3問・中 2問）
-抜き取りは乱数の種を固定（SEED）。選び方そのものは AI の判定にもとづくので、「AI と食い違いがある問題だ」ということは第1段でも分かる。
+抜き取りと整理番号の並びは乱数の種で決まる（SEED）。選び方そのものは AI の判定にもとづくので、「AI と食い違いがある問題だ」ということは第1段でも分かる（避けられない）。
+問題文で検索すれば問題 ID は分かるが、第1段を書き終えるまで調べない（手引きに書く）。
 
   python3 tools/classification_sheets.py                    # 第1段のシートと、第2段の材料（AI 側、classification-ai.json）
   python3 tools/classification_sheets.py --compare 01.csv  # 第2段のシートを標準出力に
@@ -25,11 +27,14 @@ SEED = 20261216
 PER_PAIR, MIN_PAIR = 2, 5          # 02：問題が5問以上ある分野の組から 2問ずつ（組ごとの傾向を見る。気になる組は増やす）
 PER_FIELD = {'高': 3, '中': 2}      # 03：分野ごとに 高 3問・中 2問
 
-BLIND = ['問題ID', '区分', '分野', 'テーマ', '現在の単元', '現在の単元名',
-         '人の判定（AIを見る前）の単元', '人の判定（AIを見る前）の分野', '人の判定（AIを見る前）の理由', '確認者', '確認日']
-COMPARE = BLIND[:6] + ['人の判定（AIを見る前）の単元', '人の判定（AIを見る前）の分野', '人の判定（AIを見る前）の理由',
-                       'AIの予測', 'AIの予測の単元名', '参考：上位3候補', '確信度', 'AIが推す分野', 'AIの見立て（参考）',
-                       '判定', '確定する単元', '新しい単元の案', '正しい分野', '判断理由', '確認者', '確認日', 'メモ']
+# 第1段：問題 ID（接頭辞が分野を示す）・分野・今の単元・AI の情報を出さない。整理番号で問題を指し、問題文と答えを載せる
+BLIND = ['整理番号', 'テーマ', '問題文', '答え',
+         '人の判定（AIを見る前）の分野', '人の判定（AIを見る前）の単元', '人の判定（AIを見る前）の理由', '確認者', '確認日']
+JUDGE = ['人の判定（AIを見る前）の単元', '人の判定（AIを見る前）の分野', '人の判定（AIを見る前）の理由']
+# 第2段：ここで初めて問題 ID・今の分野と単元・AI の予測を出す
+COMPARE = ['整理番号', '問題ID', '区分', '分野', 'テーマ', '現在の単元', '現在の単元名'] + JUDGE + [
+    'AIの予測', 'AIの予測の単元名', '参考：上位3候補', '確信度', 'AIが推す分野', 'AIの見立て（参考）',
+    '判定', '確定する単元', '新しい単元の案', '正しい分野', '判断理由', '確認者', '確認日', 'メモ']
 
 # 01 の 16問：AI が問題文と単元名を読んで付けた参考意見（判定ではない）。第2段のシートにだけ出す
 AI_VIEW = {
@@ -71,15 +76,16 @@ def select():
     syl = load('content/syllabus.json')
     uname = {u['id']: u['name'] for f in syl['fields'] for u in f['units']}
     names = lambda ids: ' / '.join(uname.get(u, u) for u in ids.split())
-    theme = {}
+    theme, body = {}, {}
     for f in (ROOT / 'content/problems').glob('*.json'):
         for p in json.load(open(f, encoding='utf-8')):
-            theme[p['id']] = p['theme']
+            theme[p['id']] = p['theme']; body[p['id']] = (p['statement']['tex'], p['answer']['tex'])
 
     def row(r):
         ai_u = r['推奨単元'] or r['参考：上位3候補'].split()[0]
         cur = '' if r['現在の単元'] == '未割り当て' else r['現在の単元']
         return {'問題ID': r['問題ID'], '区分': r['区分'], '分野': r['現在の分野'], 'テーマ': theme.get(r['問題ID'], ''),
+                '問題文': body[r['問題ID']][0], '答え': body[r['問題ID']][1],
                 '現在の単元': cur, '現在の単元名': names(cur) if cur else '',
                 'AIの予測': ai_u, 'AIの予測の単元名': names(ai_u),
                 '参考：上位3候補': ' / '.join(f'{u} {uname.get(u, "")}' for u in r['参考：上位3候補'].split()), '確信度': r['確信度'],
@@ -105,6 +111,11 @@ def select():
         s3 += [row(r) for r in rng.sample(sorted(v, key=lambda r: r['問題ID']), min(PER_FIELD[c], len(v)))]
     stats = {'01': len(s1), '02': len(s2), '02の分野の組': len(pairs), '02の抜き取り元の組（5問以上）': sum(1 for _, n in pairs if n >= MIN_PAIR),
              '02の対象全体': sum(n for _, n in pairs), '03': len(s3), '03の対象全体': len(cand3), '03の分野数': len({f for f, _ in by3})}
+    # 整理番号：シートの中で並びを混ぜてから振る（02 で同じ分野の組が並ばないように）。乱数の種で決まる
+    for k, rows in (('01', s1), ('02', s2), ('03', s3)):
+        random.Random(f'{SEED}-{k}').shuffle(rows)
+        for i, r in enumerate(rows, 1):
+            r['整理番号'] = f'C{k}-{i:03d}'
     return {'01': s1, '02': s2, '03': s3}, stats, pairs
 
 
@@ -113,22 +124,31 @@ def main(argv=None):
     ap.add_argument('--compare', help='記入済みの第1段のシート')
     a = ap.parse_args(argv)
     sheets, stats, pairs = select()
-    ai = {r['問題ID']: r for rows in sheets.values() for r in rows}
+    byno = {r['整理番号']: r for rows in sheets.values() for r in rows}
     if a.compare:
-        filled = list(csv.DictReader(io.StringIO(Path(a.compare).read_text(encoding='utf-8').lstrip('﻿'))))
-        out, miss = [], []
+        filled = list(csv.DictReader(io.StringIO(Path(a.compare).read_text(encoding='utf-8').lstrip('\ufeff'))))
+        out, miss, unknown = [], [], []
         for r in filled:
-            if not r.get('問題ID'):
+            no = (r.get('整理番号') or '').strip()
+            if not no:
                 continue
+            if no not in byno:
+                unknown.append(no); continue
             if not (r.get('人の判定（AIを見る前）の単元', '').strip() or r.get('人の判定（AIを見る前）の分野', '').strip()):
-                miss.append(r['問題ID']); continue
-            out.append({**ai.get(r['問題ID'], {}), **{k: r.get(k, '') for k in BLIND}})
+                miss.append(no); continue
+            out.append({**byno[no], **{k: r.get(k, '') for k in JUDGE + ['確認者', '確認日']}})
+        if unknown:
+            print(f'整理番号が今のシートに無い（シートを作り直した？）：{" ".join(unknown)}', file=sys.stderr); return 1
         if miss:
             print(f'第1段の判定（AI を見る前の単元か分野）が無い行は第2段に出さない：{" ".join(miss)}', file=sys.stderr)
         sys.stdout.write(csv_text(COMPARE, out))
         return 0
+    # 単元の一覧（第1段で単元を選ぶため。問題の割り当ては載せない）
+    syl = load('content/syllabus.json'); fname = {f['key']: f['name'] for f in load('content/taxonomy.json')['fields']}
+    ref = [{'分野': f['field'], '分野名': fname.get(f['field'], ''), '単元': u['id'], '単元名': u['name']} for f in syl['fields'] for u in f['units']]
+    (OUT / 'classification-units.csv').write_text(csv_text(['分野', '分野名', '単元', '単元名'], ref), encoding='utf-8')
     for k, rows in sheets.items():
-        (OUT / f'classification-{k}-blind.csv').write_text(csv_text(BLIND, rows), encoding='utf-8')
+        (OUT / f'classification-{k}-blind.csv').write_text(csv_text(BLIND, sorted(rows, key=lambda r: r['整理番号'])), encoding='utf-8')
         old = OUT / f'classification-{k}.csv'
         if old.exists():
             old.unlink()      # AI の予測を先に見せる旧形式のシートは置かない

@@ -126,15 +126,47 @@ R.save(R.SYL, s2)
 ok('記録の外で単元を変えると検査で見つかる', R.check() == 1)
 shutil.rmtree(tmp)
 
-# ---- 確認シート：第1段は AI の情報を一切含まない
+# ---- 確認シート：第1段は AI の情報も既存の分類も含まない。第2段で初めて出す
+import contextlib
+syl_now = json.load(open(R.ROOT / 'content/syllabus.json', encoding='utf-8'))
+uid_re = __import__('re').compile(r'\b[A-Z0-9]{2}-\d{2}\.u\d{2}\b')
+cur_units = R.human_units(syl_now)
+all_ids = set(R.RS.load_problems())
+id_re = __import__('re').compile(r'\b[A-Z]{2}-(?:\d{2}|[A-Z]{3})-\d{3,}\b')
 for k in ('01', '02', '03'):
     p = R.ROOT / 'docs/review' / f'classification-{k}-blind.csv'
     rows = list(csv.DictReader(open(p, encoding='utf-8-sig')))
-    head = rows[0].keys() if rows else []
+    head = list(rows[0].keys()) if rows else []
     ok(f'{p.name}：行がある', rows)
-    ok(f'{p.name}：AI の予測・確信度・AI が推す分野・AI の見立ての列が無い', not any('AI' in h and 'AIを見る前' not in h for h in head) and '確信度' not in head and '参考：上位3候補' not in head)
-    ok(f'{p.name}：人の判定・確認者は空欄', all(not r['人の判定（AIを見る前）の単元'] and not r['確認者'] for r in rows))
-ok('旧形式（AI を先に見せる）のシートを置かない', not any((R.ROOT / 'docs/review' / f'classification-{k}.csv').exists() for k in ('01', '02', '03')))
+    ok(f'{p.name}：列は整理番号・テーマ・問題文・答えと記入欄だけ', head == CS.BLIND)
+    ok(f'{p.name}：問題 ID・今の分野・今の単元・AI の列が無い', not ({'問題ID', '分野', '現在の単元', '現在の単元名', 'AIの予測', '確信度', 'AIが推す分野', 'AIの見立て（参考）'} & set(head)))
+    ok(f'{p.name}：問題文と答えがある', all(r['問題文'].strip() and r['答え'].strip() for r in rows))
+    ok(f'{p.name}：どの欄にも単元 ID・問題 ID が出ない', not any(uid_re.search(v or '') for r in rows for v in r.values())
+       and not any(m in all_ids for r in rows for v in r.values() for m in id_re.findall(v or '')))
+    ok(f'{p.name}：人の判定・確認者は空欄', all(not r['人の判定（AIを見る前）の単元'] and not r['人の判定（AIを見る前）の分野'] and not r['確認者'] for r in rows))
+ok('旧形式（AI・既存の分類を先に見せる）のシートを置かない', not any((R.ROOT / 'docs/review' / f'classification-{k}.csv').exists() for k in ('01', '02', '03')))
+units_ref = list(csv.DictReader(open(R.ROOT / 'docs/review/classification-units.csv', encoding='utf-8-sig')))
+ok('単元の一覧：全単元があり、問題の割り当ては載せない', len(units_ref) == sum(len(f['units']) for f in syl_now['fields']) and list(units_ref[0].keys()) == ['分野', '分野名', '単元', '単元名'])
+
+# 第2段：整理番号から問題 ID に戻し、今の分類と AI の予測を並べる
+tmp = Path(tempfile.mkdtemp())
+rows = list(csv.DictReader(open(R.ROOT / 'docs/review/classification-01-blind.csv', encoding='utf-8-sig')))
+for r in rows[:3]:
+    r['人の判定（AIを見る前）の分野'] = 'AL-09'; r['人の判定（AIを見る前）の理由'] = '問題文から'; r['確認者'] = 'mitoka'; r['確認日'] = '2026-12-16'
+(tmp / 'b.csv').write_text(CS.csv_text(CS.BLIND, rows), encoding='utf-8')
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+    rc = CS.main(['--compare', str(tmp / 'b.csv')])
+cmp_rows = list(csv.DictReader(io.StringIO(buf.getvalue().lstrip('\ufeff'))))
+ok('第2段：記入した 3行だけ出る', rc == 0 and len(cmp_rows) == 3)
+ok('第2段：問題 ID・今の単元・AI の予測が出て、第1段の判断を引き継ぐ', all(r['問題ID'] and r['現在の単元'] == ' '.join(cur_units.get(r['問題ID'], [])) and r['AIの予測']
+   and r['人の判定（AIを見る前）の分野'] == 'AL-09' and r['確認者'] == 'mitoka' for r in cmp_rows))
+rs, e = R.read_csv(buf.getvalue())
+ok('第2段のシートは記録の道具がそのまま読める', not e)
+(tmp / 'x.csv').write_text(CS.csv_text(CS.BLIND, [{**rows[0], '整理番号': 'C01-999'}]), encoding='utf-8')
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    ok('第2段：今のシートに無い整理番号は断る', CS.main(['--compare', str(tmp / 'x.csv')]) == 1)
+shutil.rmtree(tmp)
 
 print(f'{n - bad}/{n} 件 OK')
 sys.exit(1 if bad else 0)

@@ -5,7 +5,7 @@ AI の判定（docs/audit/euclea_classification_audit.csv・content/units_ai.jso
 確認済みにならない。AI の候補だけでは単元は変わらない（人の第1段の判定・判断理由・確認者・確認日が要る）。
 
 確認は2段階（docs/review/CLASSIFICATION_GUIDE.md）：
-  第1段 … AI を見ずに単元（と分野）を選び、理由を書く（classification-0N-blind.csv）
+  第1段 … AI も既存の分類も問題 ID も見ずに、問題文から分野と単元を選び、理由を書く（classification-0N-blind.csv）
   第2段 … tools/classification_sheets.py --compare で AI の予測を並べ、最終判定と判断理由を書く → このツールで記録
 記録（content/quality/classification.json）には、変更前の人の割り当て・第1段の判定・その時点の AI の候補・最終判定・
 判断理由・確認者・確認日が残る。AI を見て判断を変えたかどうか（changedAfterAI）も残る。記録は追記だけで、消さない。
