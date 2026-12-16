@@ -149,7 +149,17 @@ def integrity(P):
 
 
 # ---------------------------------------------------------------- 2. 単元
+COURSE_SUBJECTS = {'suken1': ['数学検定1級'], 'stat': ['統計検定2級', '統計検定準1級', '統計検定1級'],
+                   'actuary': ['アクチュアリー数学', '生保数理', '損保数理', '年金数理', '会計・経済・投資理論']}   # js/catalog.js の COURSES と同じ
+
+
+def course_of():
+    subj = {f['key']: f['subject'] for f in load('content/taxonomy.json')['fields']}
+    return {k: next((c for c, ss in COURSE_SUBJECTS.items() if s in ss), 'univ') for k, s in subj.items()}
+
+
 def classify(P):
+    course = course_of()
     from sklearn.preprocessing import normalize
     import numpy as np, scipy.sparse as sp
     syl = load('content/syllabus.json')
@@ -205,7 +215,8 @@ def classify(P):
         cand = fieldmask[p['field']]
         order = sorted(cand, key=lambda ui: -sc[ui])
         top, second = sc[order[0]], (sc[order[1]] if len(order) > 1 else 0)
-        g = int(np.argmax(sc))
+        same = [ui for ui in range(len(U)) if course[ufield[U[ui]]] == course[p['field']]]   # 分野の確認は同じコースの中だけ
+        g = max(same, key=lambda ui: sc[ui])
         loo_pred[pid] = (U[order[0]], top, top - second)
         loo.append((top, top - second, U[order[0]] in us, any(U[o] in us for o in order[:3]), float(sc[g] / max(top, 1e-9)) if ufield[U[g]] != p['field'] else 1.0))
     # 確信度：1位と2位の差の比（差 ÷ 1位のスコア）。既存の問題の一つ抜きで、区間ごとの的中率が 85%・70% 以上の境界
@@ -223,6 +234,9 @@ def classify(P):
         acc[f'確信度{name}の件数（既存）'] = len(sel)
     # 本番：全問題
     rows_out, ai = [], {}
+    course_units = collections.defaultdict(list)
+    for ui, k in enumerate(U):
+        course_units[course[ufield[k]]].append(ui)
     C = normalize(S)
     allsc = (C @ X.T).toarray()   # 単元 × 問題
     for p in P:
@@ -234,7 +248,8 @@ def classify(P):
         rec = [U[order[0]]]
         if len(order) > 1 and second >= 0.85 * top and top >= floor:
             rec.append(U[order[1]])   # 2位が1位に近い：複数の単元にまたがる候補
-        g = int(np.argmax(sc)); gfield = ufield[U[g]]
+        same = course_units[course[p['field']]]
+        g = max(same, key=lambda ui: sc[ui]); gfield = ufield[U[g]]
         field_flag = gfield != p['field'] and sc[g] >= f_ratio * top
         reason_none = ''
         if conf == '低':
