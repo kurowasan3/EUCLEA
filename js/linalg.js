@@ -1,7 +1,7 @@
 // 有理数の行列の厳密な計算（ワークベンチの「線形代数」）
 //   成分はすべて Q（js/rational.js）。浮動小数点は、厳密に書けない固有値の近似と図にだけ使う。
 
-import { Q, Q0, Q1, P, Surd, allRoots, sturmCount } from './rational.js';
+import { Q, Q0, Q1, P, Surd, allRoots, sturmCount, squarefreeDecomposition, rationalRoots } from './rational.js';
 
 export const FILE_VERSION = '0.34.0';
 
@@ -163,6 +163,27 @@ export function eigen(A) {
     }
     return out;
   });
+  // 幾何的重複度（有理数でない固有値）：重複度 m の平方因子 g から有理根を除いた h について、dim ker h(A) は h の根の幾何的重複度の和
+  //   h が2次なら Q 上既約で、共役な2根の幾何的重複度は等しい → 和の半分。和が deg h なら各 1、m·deg h なら各 m（どれも 1 以上 m 以下なので）。
+  //   それ以外は根ごとには決めず、和だけを返す（geomSum）。h(A) は有理数の行列なので、ここまで厳密
+  const evalAt = (q) => { let S = A.map(r => r.map(() => Q0)); for (let k = q.length - 1; k >= 0; k--) S = M.add(M.mul(S, A), M.scale(M.id(n), q[k])); return S; };
+  for (const { poly, mult } of squarefreeDecomposition(cp)) {
+    let h = poly;
+    for (const r of rationalRoots(h).roots) for (let k = 0; k < r.mult; k++) h = P.divmod(h, [r.q.neg(), Q1]).q;
+    const d = P.deg(h);
+    if (d < 1) continue;
+    const K = n - rref(evalAt(h)).rank;
+    const members = vals.filter(v => !v.vectors && v.mult === mult && (() => {
+      // h(λ) ≈ 0 で h の根かどうかを見分ける（同じ重複度の別の因子と混ざらないように）
+      let re = 0, im = 0; const c = h.map(x => x.toNumber());
+      for (let i = c.length - 1; i >= 0; i--) { const r2 = re * v.approx.re - im * v.approx.im + c[i]; im = re * v.approx.im + im * v.approx.re; re = r2; }
+      return Math.hypot(re, im) <= 1e-6 * (1 + c.reduce((s2, x) => s2 + Math.abs(x), 0)) * (1 + Math.hypot(v.approx.re, v.approx.im)) ** d;
+    })());
+    if (members.length !== d) { for (const v of members) v.geomSum = { sum: K, of: d }; continue; }
+    const per = d === 2 ? K / 2 : K === d ? 1 : K === mult * d ? mult : null;
+    for (const v of members) { if (per !== null && Number.isInteger(per)) v.geom = per; else v.geomSum = { sum: K, of: d }; }
+  }
+
   // 対角化（複素数の範囲）：最小多項式が重根を持たない ⇔ s(A) = 0（s は固有多項式の平方因子の無い部分）。有理数で厳密に確かめる
   //   実数の範囲：さらに s の実根の数（シュトゥルム列、厳密）が s の次数に等しい
   const sq = P.squarefree(cp);

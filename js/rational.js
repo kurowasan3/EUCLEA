@@ -298,6 +298,20 @@ function recoverRational(p, x) {
   return null;
 }
 
+// 平方因子の分解（ユンの算法）：p = c·Π g_m^m（g_m は平方因子を持たず、互いに素、モニック）
+export function squarefreeDecomposition(p) {
+  p = P.norm(p);
+  const out = [];
+  if (P.deg(p) < 1) return out;
+  let g = P.gcd(p, P.deriv(p)), w = P.divmod(P.monic(p), g).q, mult = 1;
+  while (P.deg(w) >= 1) {
+    const y = P.gcd(w, g), z = P.divmod(w, y).q;
+    if (P.deg(z) >= 1) out.push({ poly: P.monic(z), mult });
+    w = y; g = P.divmod(g, y).q; mult++;
+  }
+  return out;
+}
+
 // 数値の根 z の誤差の目安：円板 |w − z| ≤ n·|p(z)/p′(z)| には p の根がある（古典的な結果）。
 //   p(z) は浮動小数点で評価するので、評価の丸め誤差の上限 2n·ε·Σ|c_i||z|^i を足す。浮動小数点の計算なので「目安」で、保証ではない
 export function rootErr(poly, z) {
