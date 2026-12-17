@@ -54,7 +54,8 @@ const close = (a, b, tol) => Math.abs(a - b) <= tol * (1 + Math.abs(b));
   ok(Math.abs(r.value) < 1e-12 && r.status === 'approx', '∫_{−1.5}^{1.5} tan x = 0（奇関数、π/2 をまたがない）'); }
 // 誤差の見積もりは保証された上界ではないことを結果に持たせる
 { const r = analyzeFunction('sin x', { interval: ['0', '1'] }).integral;
-  ok(r.errKind === 'estimate' && !('bound' in r), '数値積分の誤差は「推定値」（保証された上界ではない）として返す'); }
+  // Phase 2（2026-12-17）：区間演算による「保証された範囲」bound を別に持つようになった。推定値 err を保証と混同しないことは同じ
+  ok(r.errKind === 'estimate' && (!r.bound || (r.bound.lo <= 1 - Math.cos(1) && 1 - Math.cos(1) <= r.bound.hi)), '数値積分の誤差は「推定値」（保証された上界ではない）として返す。保証された範囲 bound は区間演算で別に'); }
 
 // 広義積分・特異積分・主値積分は計算しない（理由を区別して）
 const why = (f, a, b) => analyzeFunction(f, { interval: [a, b] }).integral;
