@@ -68,6 +68,11 @@ try {
   // グラフ（式を関数にする）
   await page.goto(U + '#graph'); await page.waitForTimeout(1200);
   ok(await page.locator('canvas').count() > 0, 'グラフが描ける');
+  // 数学ワークベンチ：微分積分（区間演算を含む）と、線形代数を別のスレッド（Web Worker）で計算できる（CSP の worker-src）
+  await page.goto(U + '#wb=calc:sin(x)/sin(x)'); await page.waitForTimeout(1500);
+  ok((await page.locator('.wb-out').innerText()).includes('分母が 0'), 'dist：ワークベンチ（微分積分）が動く');
+  await page.goto(U + '#wb=lin:0 2 1 0;1 0 0 1;0 0 0 2;0 0 1 0'); await page.waitForTimeout(2500);
+  ok((await page.locator('.wb-out').innerText()).includes('幾何的重複度 1（代数的重複度 2）'), 'dist：ワークベンチ（線形代数）を別のスレッドで計算できる');
   // 配信してはいけないもの
   for (const p of ['content/meta.json', 'tools/build_app_data.py', 'tests/run.mjs', 'README.md', 'supabase/schema.sql']) {
     const r = await page.request.get(U + p);

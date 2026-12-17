@@ -406,6 +406,7 @@ export class Graph {
       }
     }
     this.drawStrokes(col.sketch);
+    this.drawHoles(col);
     this.drawTrace(col);
   }
 
@@ -722,6 +723,18 @@ export class Graph {
       ctx.globalAlpha = 0.85;
       this.strokePath(color, false, 3);
       ctx.globalAlpha = 1;
+    }
+  }
+
+  // 穴（定義されない点で、左右の極限が等しいもの）：白抜きの丸。ワークベンチが holes = [{ x, y, color }] を入れる（v0.7.2）
+  drawHoles(col) {
+    if (!this.holes || !this.holes.length) return;
+    const { ctx } = this;
+    for (const h of this.holes) {
+      if (!Number.isFinite(h.x) || !Number.isFinite(h.y)) continue;
+      ctx.beginPath(); ctx.arc(this.sx(h.x), this.sy(h.y), 4.5, 0, TAU);
+      ctx.fillStyle = col.bg; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = h.color || col.axis; ctx.stroke();
     }
   }
 

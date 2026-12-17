@@ -78,6 +78,19 @@ await page.fill('#wbf', '0*ln(x)'); await page.locator('input[data-k="d1"]').che
 const drawn = await page.evaluate(() => { const c = document.querySelector('.wb-graph canvas'); return !!c; });
 ok(drawn, '0·ln x も描ける');
 
+// ---- Phase 2（独立検証）で直した点を画面でも確かめる
+await page.fill('#wbf', 'sec x'); await settle();
+ok((await page.locator('.wb-err').innerText()).includes('使えません'), 'sec x は対応していない関数として知らせる（文字の積として計算しない）');
+await page.fill('#wbf', '1.2.3x'); await settle();
+ok((await page.locator('.wb-err').innerText()).includes('数の書き方'), '「1.2.3」は数の書き方の誤り');
+await page.fill('#wbf', 'sin(x)/sin(x)'); await page.fill('#wba', '1'); await page.fill('#wbb', '4'); await settle();
+{ const d = await secText('定義域'); ok(d.includes('分母が 0') && (await secL('定義域').locator('annotation').allTextContents()).some(s => s.includes('x = \\pi')), 'sin x / sin x の x=π を記号で知らせる'); }
+ok((await secText('定積分')).includes('計算しない'), '∫₁⁴ sin x / sin x は x=π で定義されないので計算しない');
+await page.fill('#wbf', 'sin x'); await page.fill('#wba', '0'); await page.fill('#wbb', 'pi'); await settle();
+t = await secText('定積分'); ok(t.includes('保証された範囲') && t.includes('区間演算'), '定積分に区間演算の「保証された範囲」を出す');
+await page.fill('#wbf', 'x/x'); await settle();
+ok((await secText('定義域')).includes('白抜きの丸'), 'x/x の x=0 は穴（グラフで白抜きの丸）');
+
 // ---- タップで接線
 await page.fill('#wbf', 'x^2'); await page.fill('#wbx0', ''); await settle();
 const box = await page.locator('.wb-graph canvas').boundingBox();
@@ -127,6 +140,8 @@ await page.fill('#wbA', '0 -1 1 0\n1 0 0 1\n0 0 0 -1\n0 0 1 0'); await settle();
 ok((await secText('対角化')).includes('対角化できません'), '固有値 ±i が重根で対角化できない 4×4 を判定（以前は「判定しません」）');
 await page.fill('#wbA', '0 -1\n1 0'); await settle();
 ok((await secText('対角化')).includes('複素数の範囲で'), '回転行列は複素数の範囲でだけ対角化できる');
+await page.fill('#wbA', '0 2 1 0\n1 0 0 1\n0 0 0 2\n0 0 1 0'); await settle();
+ok((await secText('固有値と固有ベクトル')).includes('幾何的重複度 1（代数的重複度 2）'), '±√2 の幾何的重複度 1・代数的重複度 2 を区別して出す');
 await page.fill('#wbA', '1 1\n0 1'); await settle();
 ok((await secText('対角化')).includes('対角化できません'), '[[1,1],[0,1]] は対角化できない');
 await page.fill('#wbA', '1 2\n3 4'); await settle();
@@ -140,6 +155,17 @@ ok((await secText('Ax = b')).includes('解なし'), 'Ax=b の解なし');
 await page.fill('#wbbv', '3 6'); await settle();
 ok((await secText('Ax = b')).includes('解は無数'), 'Ax=b の解は無数');
 ok((await secText('逆行列')).includes('逆行列はありません'), '特異行列の逆行列は無い');
+// 大きな成分の 8×8：別のスレッドで計算し、その間も画面が応答する
+{ let seed = 5; const r = () => (seed = (seed * 48271) % 2147483647);
+  const big = Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => String(r()) + String(r()) + String(r()).slice(0, 6)).join(' ')).join('\n');
+  const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.fill('#wbA', big); await page.waitForTimeout(250);
+  const t0 = Date.now(); await page.evaluate(() => 1); const lag = Date.now() - t0;
+  ok(lag < 300, `8×8 の計算中も画面が応答する（${lag}ms）`);
+  await page.waitForFunction(() => !document.querySelector('.wb-busy'), null, { timeout: 15000 }).catch(() => {});
+  const txt = await page.locator('.wb-out').innerText();
+  ok(txt.includes('固有多項式') || txt.includes('中止'), '8×8 の結果（または中止の理由）が出る');
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); }
 await page.fill('#wbA', '1 2 3\n4 5'); await settle();
 ok((await page.locator('.wb-err').innerText()).includes('成分の数'), '行の長さの誤りを知らせる');
 await page.fill('#wbA', '1 2 3\n4 5 6'); await page.fill('#wbbv', ''); await settle();

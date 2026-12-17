@@ -148,7 +148,8 @@ function calcPanel(root, ctx, st) {
     g.setExpressions(ex);
     let swapped = false;
     for (const [i, fn] of fnItems) if (fn && g.items[i]) { g.items[i].a = { kind: 'fx', f: (sc) => fn(sc.x), params: new Set() }; swapped = true; }
-    if (swapped) g.draw();
+    g.holes = ok && A.holes ? A.holes.map(h => ({ x: h.x, y: h.y, color: COL.f })) : [];
+    if (swapped || g.holes.length) g.draw();
   }
 
   g.onTap = (tr) => {
@@ -192,9 +193,13 @@ function results(A, params) {
   else {
     const items = [];
     for (const [l, r] of D.undefinedRanges) items.push(`<li>${m(`x \\in [${fmt(l, 5)},\\ ${fmt(r, 5)}]`)} 付近で値が定まらない（定義域の外）</li>`);
-    for (const b of D.breaks) items.push(`<li>${b.exact ? `${m(`x = ${b.xTeX}`)} ${badge('exact')}` : m(`x \\approx ${fmt(b.x, 6)}`)}：${b.kind === 'pole' ? '発散（極）' : b.kind === 'jump' ? `跳び（左 ${fmt(b.left, 4)}・右 ${fmt(b.right, 4)}）` : '定義されない点'}${b.why ? `（${b.why}）` : ''}</li>`);
+    for (const b of D.breaks) {
+      const hole = (A.holes || []).find(h => Math.abs(h.x - b.x) < 1e-12 * (1 + Math.abs(b.x)));
+      const what = b.kind === 'pole' ? '定義されない（発散する。極）' : b.kind === 'jump' ? `定義されるが連続でない（跳び：左 ${fmt(b.left, 4)}・右 ${fmt(b.right, 4)}）` : hole ? `定義されない（左右の極限は等しく ${m(`\\approx ${fmt(hole.y, 8)}`)}。グラフでは白抜きの丸）` : '定義されない';
+      items.push(`<li>${b.exact ? `${m(`x = ${b.xTeX}`)} ${badge('exact')}` : m(`x \\approx ${fmt(b.x, 6)}`)}：${what}${b.why ? `（${b.why}）` : ''}</li>`);
+    }
     out.push(sec('定義域と気をつける点', 'approx', `${items.length ? `<ul>${items.join('')}</ul>` : '<p>表示範囲では、値の定まらない点・不連続点は見つかりませんでした。</p>'}
-      <p class="muted wb-note">表示範囲を数値で調べた結果です（範囲の外・調べた点の間の細かい変化は見落とすことがあります）。「厳密」の札の点は、多項式の分母・負の指数の底・対数の引数の根として記号で求めたものです（約分はしません。x/x の x=0 も定義されない点）。</p>`));
+      <p class="muted wb-note">「厳密」の札の点は記号で求めました（分母・負の指数の底・対数の引数の零点と tan の極。多項式の根と、sin・cos・tan の引数が1次式のときの x = (kπ − b)/a。約分はしないので、x/x の x=0 も定義されない点）。${D.singularComplete === false ? '<b>式の一部は零点を記号で求められないため、その部分は数値の調べに頼っています。</b>' : ''}札の無い点・範囲は表示範囲を数値で調べた結果で、調べた点の間の細かい変化や範囲の外は見落とすことがあります。微分できない点（角）は増減表に出します。</p>`));
   }
   // 増減表
   out.push(tableSec(A));
@@ -207,8 +212,11 @@ function results(A, params) {
     const head = m(`\\int_{${fmt(I.a ?? 0, 6)}}^{${fmt(I.b ?? 0, 6)}} f(x)\\,dx`);
     if (I.status === 'exact') out.push(sec('定積分', 'exact', `<p>${head} ${m(`= ${I.valueTeX}`)}${/frac/.test(I.valueTeX) ? `（${m(`\\approx ${fmt(I.value, 10)}`)}）` : ''}</p><p class="muted wb-note">${I.cond}。区間の端は、入力した表記どおりの有理数（有限小数・分数）として扱っています。</p>`));
     else if (I.status === 'approx' && I.errKind === 'rounding') out.push(sec('定積分', 'approx', `<p>${head} ${m(`\\approx ${fmt(I.value, 12)}`)}</p><p class="muted wb-note">${I.method}。${I.cond}。</p>`));
-    else if (I.status === 'approx') out.push(sec('定積分', 'approx', `<p>${head} ${m(`\\approx ${fmt(I.value, 12)}`)}</p>
-      <p class="muted wb-note">${I.method}。誤差推定値 ${m(`${I.err.toExponential(1)}`)}（保証された誤差の上界ではありません。標本点の間にある細い山などは見落とすことがあります）。${I.disagree ? '<b>区間の分け方を変えると結果が食い違いました。この値は信用しないでください。</b>' : I.loose ? '目標の精度に届きませんでした。' : ''}${I.cond}。${I.byAntideriv != null ? `原始関数による値 ${m(fmt(I.byAntideriv, 12))} と照合できます。` : ''}</p>`));
+    else if (I.status === 'approx') {
+      const bd = I.bound ? `<p>保証された範囲：${m(`${fmt(I.bound.lo, 12)} \\le \\int \\le ${fmt(I.bound.hi, 12)}`)} <span class="wb-badge wb-exact">保証</span></p><p class="muted wb-note">区間演算（値の範囲を必ず含む区間で計算し、丸めを外側に広げる）で求めた上界・下界です。ブラウザの初等関数（sin・exp など）の誤差が数 ulp 以内であることだけを前提にしています。f が区間で定義され有界であることの証明にもなっています。</p>` : '<p class="muted wb-note"><b>区間演算で、f が区間で有界であることを証明できませんでした</b>（数値の調べでは特異点は見つかっていません）。下の値は推定だけです。</p>';
+      out.push(sec('定積分', 'approx', `<p>${head} ${m(`\\approx ${fmt(I.value, 12)}`)}</p>${bd}
+      <p class="muted wb-note">${I.unreliable ? '<b>数値積分の値が保証された範囲と合わなかったため、範囲の中点を示しています（ずれは保証された範囲の半幅以下）。</b>' : `${I.method}。誤差推定値 ${m(`${I.err.toExponential(1)}`)}（保証された誤差の上界ではありません）。`}${I.disagree ? '<b>区間の分け方を変えると結果が食い違いました。この値は信用しないでください。</b>' : I.loose ? '目標の精度に届きませんでした。' : ''}${I.cond}。${I.byAntideriv != null ? `原始関数による値 ${m(fmt(I.byAntideriv, 12))} と照合できます。` : ''}</p>`));
+    }
     else out.push(sec('定積分', 'none', `<p>${I.reason}</p>`));
   }
   // 接線
@@ -275,22 +283,53 @@ function linPanel(root, ctx, st) {
     <div class="wb-out" aria-live="polite"></div>
     <div class="btn-row" style="margin-top:12px"><a class="btn" href="#drill">計算トレーニング「行列と固有値」で練習する</a></div>`;
   const $ = (s) => root.querySelector(s);
-  let timer = null;
+  let timer = null, seq = 0, worker = null, watchdog = null;
+  // 計算は別のスレッド（js/wb-worker.js）で。使えなければ、この場で計算する
+  const startWorker = () => { try { worker = new Worker(new URL('./wb-worker.js', import.meta.url), { type: 'module' }); worker.onmessage = onResult; worker.onerror = () => { worker = null; }; } catch { worker = null; } };
+  const onResult = (e) => {
+    const { id, html, error } = e.data || {};
+    if (id !== seq) return;
+    clearTimeout(watchdog);
+    if (error) { $('.wb-err').textContent = error; $('.wb-out').innerHTML = ''; return; }
+    $('.wb-out').innerHTML = html;
+    renderMath(root, ctx);
+  };
   const recompute = () => {
     timer = null;
     st.A = $('#wbA').value; st.bv = $('#wbbv').value; store(st);
     let A, b = null;
     try { A = parseMatrix(st.A); b = st.bv.trim() ? parseVector(st.bv) : null; $('.wb-err').textContent = ''; }
     catch (e) { $('.wb-err').textContent = e.message; $('.wb-out').innerHTML = ''; $('.wb-map').innerHTML = ''; return; }
-    $('.wb-out').innerHTML = linResults(A, b);
     drawMap($('.wb-map'), A);
-    renderMath(root, ctx);
+    renderMath($('.wb-map'), ctx);
+    const id = ++seq;
+    if (!worker) startWorker();
+    if (worker) {
+      $('.wb-out').innerHTML = '<p class="muted wb-note wb-busy">計算しています…</p>';
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => {
+        // 時間がかかりすぎる計算は打ち切る（結果を出さない。誤った結果も出さない）
+        if (id !== seq) return;
+        worker.terminate(); worker = null;
+        $('.wb-out').innerHTML = '<section class="wb-sec"><h3>計算を中止しました <span class="wb-badge wb-none">計算しない</span></h3><p>8 秒以内に終わらなかったため、計算を打ち切りました。成分の桁数（分数の分母・分子）を減らすか、行列を小さくしてください。</p></section>';
+      }, 8000);
+      worker.postMessage({ id, A: st.A, b: st.bv });
+    } else {
+      $('.wb-out').innerHTML = linResults(A, b);
+      renderMath(root, ctx);
+    }
   };
   const schedule = () => { if (timer) clearTimeout(timer); timer = setTimeout(recompute, 150); };
   $('#wbA').addEventListener('input', schedule);
   $('#wbbv').addEventListener('input', schedule);
   recompute();
-  return () => { if (timer) clearTimeout(timer); };
+  return () => { if (timer) clearTimeout(timer); clearTimeout(watchdog); if (worker) worker.terminate(); };
+}
+
+// 別のスレッドから呼ぶ（js/wb-worker.js）：文字列の行列・右辺から、結果の HTML を作る（数式は TeX のまま。画面の側で描く）
+export function linResultsHTML(Asrc, bsrc) {
+  const A = parseMatrix(Asrc), b = bsrc && String(bsrc).trim() ? parseVector(bsrc) : null;
+  return linResults(A, b);
 }
 
 function linResults(A, b) {
@@ -324,11 +363,12 @@ function linResults(A, b) {
       const lam = v.exact ? m(`\\lambda = ${v.exact.toTeX()}`) : `${m(`\\lambda \\approx ${fmtComplex(v.approx, dig)}`)}<span class="muted wb-note">（誤差の目安 ${Number.isFinite(v.err) ? v.err.toExponential(0) : '不明'}）</span>`;
       const mult = v.mult > 1 ? `（重複度 ${v.mult}）` : '';
       let vec = '';
+      const gm = v.geom != null ? `幾何的重複度 ${v.geom}（代数的重複度 ${v.mult}）` : v.geomSum ? `この因子の ${v.geomSum.of} 個の根の幾何的重複度の和は ${v.geomSum.sum}（根ごとには決めていません）` : '';
       if (v.vectors) vec = `固有空間の基底：${v.vectors.map(w => m(texV(w))).join('、')}`;
       else if (v.vector2) vec = `固有ベクトル：${m(texV(v.vector2))}`;
       else if (!v.exact) vec = '<span class="muted">固有ベクトルは出しません（固有値が近似のため）</span>';
       else vec = '<span class="muted">固有ベクトルは 2×2 のときだけ厳密に出します</span>';
-      return `<li>${lam}${mult} ${v.exact ? '' : badge('approx')}<br>${vec}</li>`;
+      return `<li>${lam}${mult} ${v.exact ? '' : badge('approx')}<br>${vec}${gm ? `<br><span class="muted wb-note">${gm}</span>` : ''}</li>`;
     });
     out.push(sec('固有値と固有ベクトル', allExact ? 'exact' : 'approx', `<ul class="wb-eig">${rows.join('')}</ul>
       <p class="muted wb-note">固有多項式の有理根と2次の因数の根は厳密に、それ以外は数値（アバース法）で求めています。</p>`));
