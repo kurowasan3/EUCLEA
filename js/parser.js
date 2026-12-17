@@ -64,7 +64,7 @@ function tokenize(src) {
       if (em) j += em[0].length;
       const v = parseFloat(s.slice(i, j));
       if (Number.isNaN(v)) throw new Error('数の書き方が正しくありません');
-      out.push({ k: 'num', v });
+      out.push({ k: 'num', v, raw: s.slice(i, j) });   // raw：入力どおりの表記（厳密な有理数にするため。js/cas.js）
       i = j; continue;
     }
     if (c === 'π') { out.push({ k: 'const', v: 'pi' }); i++; continue; }
@@ -160,7 +160,7 @@ class Parser {
   parsePrimary() {
     const tok = this.next();
     if (!tok) throw new Error('式が途中で終わっています');
-    if (tok.k === 'num') return { t: 'num', v: tok.v };
+    if (tok.k === 'num') return { t: 'num', v: tok.v, raw: tok.raw };
     if (tok.k === 'const') return { t: 'const', n: tok.v };
     if (tok.k === 'var') return { t: 'var', n: tok.v };
     if (tok.k === '(') {

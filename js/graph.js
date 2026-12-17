@@ -474,9 +474,26 @@ export class Graph {
       const py = this.sy(y);
       const cl = Math.max(-lim, Math.min(lim + H, py));
       if (pen && prevY !== null && Math.abs(py - prevY) > H * 1.5) pen = false; // 漸近線での縦線を防ぐ
+      // 跳び（floor・符号関数など）：隣の画素との差が 3px を超えたら、間を2分して差が縮まらなければ線を切る（v0.7.1）
+      if (pen && prevY !== null && Math.abs(py - prevY) > 3 && this.jumpBetween(f, s, this.wx(px - 1), this.wx(px), prevY, py)) pen = false;
       if (pen) ctx.lineTo(px, cl); else { ctx.moveTo(px, cl); pen = true; }
       prevY = py;
     }
+  }
+
+  // [x0, x1] の間で f が跳ぶか：差の大きい方の半分を 40 回たどり、最後まで 1.5px 以上の差が残れば跳び
+  jumpBetween(f, s, x0, x1, p0, p1) {
+    let a = x0, b = x1, ya = p0, yb = p1;
+    for (let k = 0; k < 40; k++) {
+      const m = (a + b) / 2;
+      if (!(m > a && m < b)) break;
+      s.x = m;
+      const y = f(s);
+      if (!Number.isFinite(y)) return true;
+      const pm = this.sy(y);
+      if (Math.abs(pm - ya) >= Math.abs(yb - pm)) { b = m; yb = pm; } else { a = m; ya = pm; }
+    }
+    return Math.abs(yb - ya) > 1.5;
   }
 
   pathFy(f, s) {

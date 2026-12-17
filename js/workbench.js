@@ -86,7 +86,6 @@ function calcPanel(root, ctx, st) {
   const g = ctx.mountGraph(root.querySelector('.wb-graph'), [], { mode: 'xy' });
   let A = null, timer = null;
   const $ = (s) => root.querySelector(s);
-  const num = (s) => { const t = String(s).trim(); if (!t) return null; try { const v = parse(t); if (freeVars(v).size) return NaN; return compileConst(v); } catch { return NaN; } };
 
   const recompute = () => {
     timer = null;
@@ -99,11 +98,11 @@ function calcPanel(root, ctx, st) {
     const params = {};
     for (const n of names) params[n] = Number.isFinite(st.params[n]) ? st.params[n] : 1;
     const lo = g.wx(0), hi = g.wx(g.W || 360);
-    const x0 = num(st.x0), a = num(st.a), b = num(st.b);
-    A = analyzeFunction(st.f, { params, range: [Math.min(lo, hi), Math.max(lo, hi)], interval: a != null && b != null && Number.isFinite(a) && Number.isFinite(b) ? [a, b] : null, at: x0 != null && Number.isFinite(x0) ? x0 : null });
-    err.textContent = A.error || ([x0, a, b].some(v => Number.isNaN(v)) ? '接線の点・積分区間は数（π や 1/3 も可）で入れてください' : '');
+    // 区間の端・接線の点は文字列のまま渡す（有理数なら厳密に使えるように。π・√ は近似）
+    A = analyzeFunction(st.f, { params, range: [Math.min(lo, hi), Math.max(lo, hi)], interval: st.a.trim() && st.b.trim() ? [st.a, st.b] : null, at: st.x0.trim() || null });
+    err.textContent = A.error || '';
     drawSliders(names, params);
-    drawGraph(params, x0, a, b);
+    drawGraph(params);
     $('.wb-out').innerHTML = A.error ? '' : results(A, params);
     renderMath(root, ctx);
   };
@@ -125,16 +124,17 @@ function calcPanel(root, ctx, st) {
     });
   }
 
-  function drawGraph(params, x0, a, b) {
-    const ex = [];
+  // 計算と描画の分担：f・f′・f″ は cas.js が数値に評価する関数（途中で ∞ になったら NaN、f の定義域の外は NaN）をそのまま描く。
+  //   グラフの線は画素ごとの標本で、描画の精度は計算の精度とは別（結果の欄の値・札が計算の結果）
+  function drawGraph(params) {
+    const ex = [], fnItems = [];
     const ok = !A.error;
     if (ok) {
-      ex.push({ src: `y=${st.f}`, color: COL.f });
-      const plainOf = (ast) => { try { const s = toPlain(ast); parse(s); return s; } catch { return null; } };
-      if (st.show.d1 && A.deriv && A.deriv.status === 'exact') { const s = plainOf(A.deriv.ast); if (s) ex.push({ src: `y=${s}`, color: COL.d1 }); }
-      if (st.show.d2 && A.deriv2 && A.deriv2.status === 'exact') { const s = plainOf(A.deriv2.ast); if (s) ex.push({ src: `y=${s}`, color: COL.d2 }); }
+      fnItems.push([ex.length, A.plot ? A.plot.f : null]); ex.push({ src: `y=${st.f}`, color: COL.f });
+      if (st.show.d1 && A.deriv && A.deriv.status === 'exact') { fnItems.push([ex.length, A.plot.d1]); ex.push({ src: 'y=0', color: COL.d1 }); }
+      if (st.show.d2 && A.deriv2 && A.deriv2.status === 'exact') { fnItems.push([ex.length, A.plot.d2]); ex.push({ src: 'y=0', color: COL.d2 }); }
       if (st.show.area && A.integral && A.integral.status !== 'none') {
-        const lo = Math.min(a, b), hi = Math.max(a, b);
+        const lo = Math.min(A.integral.a, A.integral.b), hi = Math.max(A.integral.a, A.integral.b);
         ex.push({ src: `0<=y<=${st.f}, ${plainNum(lo)}<=x<=${plainNum(hi)}`, color: COL.area });
         ex.push({ src: `${st.f}<=y<=0, ${plainNum(lo)}<=x<=${plainNum(hi)}`, color: COL.areaNeg });
       }
@@ -146,6 +146,9 @@ function calcPanel(root, ctx, st) {
     }
     for (const [k, v] of Object.entries(params)) ex.push({ src: `${k}=${plainNum(v)}`, hidden: true });
     g.setExpressions(ex);
+    let swapped = false;
+    for (const [i, fn] of fnItems) if (fn && g.items[i]) { g.items[i].a = { kind: 'fx', f: (sc) => fn(sc.x), params: new Set() }; swapped = true; }
+    if (swapped) g.draw();
   }
 
   g.onTap = (tr) => {
@@ -172,22 +175,6 @@ function calcPanel(root, ctx, st) {
   return () => { if (timer) clearTimeout(timer); };
 }
 
-// 定数の式（π・e・分数）を数に
-function compileConst(ast) {
-  // parser の compile を使わず、ここでは小さく評価する（文字を含まないことは呼び出し側で確かめている）
-  switch (ast.t) {
-    case 'num': return ast.v;
-    case 'const': return ast.n === 'pi' ? Math.PI : Math.E;
-    case 'neg': return -compileConst(ast.a);
-    case 'bin': {
-      const a = compileConst(ast.a), b = compileConst(ast.b);
-      return ast.op === '+' ? a + b : ast.op === '-' ? a - b : ast.op === '*' ? a * b : ast.op === '/' ? a / b : Math.pow(a, b);
-    }
-    case 'call': { const x = compileConst(ast.a); const F = { sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, ln: Math.log, log: Math.log, abs: Math.abs }[ast.f]; return F ? F(x) : NaN; }
-    default: return NaN;
-  }
-}
-
 function results(A, params) {
   const out = [];
   const pnote = Object.keys(params).length ? `<p class="muted wb-note">文字は今の値（${Object.entries(params).map(([k, v]) => `${k}=${plainNum(v)}`).join('、')}）を代入して計算しています。</p>` : '';
@@ -197,17 +184,17 @@ function results(A, params) {
     const c = A.deriv.check;
     out.push(sec('導関数', 'exact', `${m(`f'(x) = ${A.deriv.tex}`, true)}
       ${A.deriv2 && A.deriv2.status === 'exact' ? m(`f''(x) = ${A.deriv2.tex}`, true) : `<p class="muted">第2次導関数：${A.deriv2 ? A.deriv2.reason : ''}</p>`}
-      <p class="muted wb-note">記号の微分（約分などの整理はしていません）。${c.checked ? `表示範囲の ${c.checked} 点で数値微分と照合し、一致しました（相対誤差 ${c.maxErr.toExponential(1)} 以下）。` : ''}微分できない点では、この式は使えません。</p>`));
-  } else out.push(sec('導関数', 'none', `<p>${A.deriv ? A.deriv.reason : ''}</p>`));
+      <p class="muted wb-note">微分の規則（和・積・商・合成関数）を式に当てて求めた記号の導関数です（約分などの整理はしていません）。${c.checked ? `誤りを見つけるための検査として、表示範囲の ${c.checked} 点で数値微分と照合し、一致しました（相対的な差 ${c.maxErr.toExponential(1)} 以下）。この照合は正しさの証明ではありません。` : '桁落ち・特異点のため、数値微分との照合はできませんでした。'}式は f の定義域の中で、微分できる点でだけ意味を持ちます。</p>`));
+  } else out.push(sec('導関数', 'none', `<p>${A.deriv ? A.deriv.reason : ''}</p>${A.deriv && A.deriv.failed ? '<p class="muted wb-note">記号の計算と数値の照合が食い違うのは、このアプリの計算の誤りの可能性があります。式を添えて知らせてください。</p>' : ''}`));
   // 定義域
   const D = A.domain;
   if (D.exact) out.push(sec('定義域と気をつける点', 'exact', '<p>多項式なので、実数全体で定義され、何回でも微分できます。</p>'));
   else {
     const items = [];
     for (const [l, r] of D.undefinedRanges) items.push(`<li>${m(`x \\in [${fmt(l, 5)},\\ ${fmt(r, 5)}]`)} 付近で値が定まらない（定義域の外）</li>`);
-    for (const b of D.breaks) items.push(`<li>${m(`x \\approx ${fmt(b.x, 6)}`)}：${b.kind === 'pole' ? '発散（極）' : b.kind === 'jump' ? `跳び（左 ${fmt(b.left, 4)}・右 ${fmt(b.right, 4)}）` : '値が定まらない点'}</li>`);
+    for (const b of D.breaks) items.push(`<li>${b.exact ? `${m(`x = ${b.xTeX}`)} ${badge('exact')}` : m(`x \\approx ${fmt(b.x, 6)}`)}：${b.kind === 'pole' ? '発散（極）' : b.kind === 'jump' ? `跳び（左 ${fmt(b.left, 4)}・右 ${fmt(b.right, 4)}）` : '定義されない点'}${b.why ? `（${b.why}）` : ''}</li>`);
     out.push(sec('定義域と気をつける点', 'approx', `${items.length ? `<ul>${items.join('')}</ul>` : '<p>表示範囲では、値の定まらない点・不連続点は見つかりませんでした。</p>'}
-      <p class="muted wb-note">表示範囲 ${m(`[${fmt(A.table.range ? A.table.range[0] : 0, 4)},\\ ${fmt(A.table.range ? A.table.range[1] : 0, 4)}]`)} を数値で調べた結果です。範囲の外・調べた点の間の細かい変化は見落とすことがあります。</p>`));
+      <p class="muted wb-note">表示範囲を数値で調べた結果です（範囲の外・調べた点の間の細かい変化は見落とすことがあります）。「厳密」の札の点は、多項式の分母・負の指数の底・対数の引数の根として記号で求めたものです（約分はしません。x/x の x=0 も定義されない点）。</p>`));
   }
   // 増減表
   out.push(tableSec(A));
@@ -218,9 +205,10 @@ function results(A, params) {
   const I = A.integral;
   if (I) {
     const head = m(`\\int_{${fmt(I.a ?? 0, 6)}}^{${fmt(I.b ?? 0, 6)}} f(x)\\,dx`);
-    if (I.status === 'exact') out.push(sec('定積分', 'exact', `<p>${head} ${m(`= ${I.valueTeX}`)}${/frac/.test(I.valueTeX) ? `（${m(`\\approx ${fmt(I.value, 10)}`)}）` : ''}</p><p class="muted wb-note">${I.cond}。区間の端は入力どおりの有限小数として計算しています。</p>`));
+    if (I.status === 'exact') out.push(sec('定積分', 'exact', `<p>${head} ${m(`= ${I.valueTeX}`)}${/frac/.test(I.valueTeX) ? `（${m(`\\approx ${fmt(I.value, 10)}`)}）` : ''}</p><p class="muted wb-note">${I.cond}。区間の端は、入力した表記どおりの有理数（有限小数・分数）として扱っています。</p>`));
+    else if (I.status === 'approx' && I.errKind === 'rounding') out.push(sec('定積分', 'approx', `<p>${head} ${m(`\\approx ${fmt(I.value, 12)}`)}</p><p class="muted wb-note">${I.method}。${I.cond}。</p>`));
     else if (I.status === 'approx') out.push(sec('定積分', 'approx', `<p>${head} ${m(`\\approx ${fmt(I.value, 12)}`)}</p>
-      <p class="muted wb-note">${I.method}。誤差の見積もり ${m(`${I.err.toExponential(1)}`)}${I.loose ? '（目標の精度に届きませんでした）' : ''}。${I.cond}。${I.byAntideriv != null ? `原始関数による値 ${m(fmt(I.byAntideriv, 12))} と照合できます。` : ''}</p>`));
+      <p class="muted wb-note">${I.method}。誤差推定値 ${m(`${I.err.toExponential(1)}`)}（保証された誤差の上界ではありません。標本点の間にある細い山などは見落とすことがあります）。${I.disagree ? '<b>区間の分け方を変えると結果が食い違いました。この値は信用しないでください。</b>' : I.loose ? '目標の精度に届きませんでした。' : ''}${I.cond}。${I.byAntideriv != null ? `原始関数による値 ${m(fmt(I.byAntideriv, 12))} と照合できます。` : ''}</p>`));
     else out.push(sec('定積分', 'none', `<p>${I.reason}</p>`));
   }
   // 接線
@@ -228,7 +216,7 @@ function results(A, params) {
   if (T) {
     if (T.status === 'none') out.push(sec('接線', 'none', `<p>${T.reason}</p>`));
     else if (T.exact) out.push(sec('接線', 'exact', `<p>${m(`x_0 = ${T.exact.x0.toTeX()}`)} で ${m(`f(x_0) = ${T.exact.y0.toTeX()}`)}、${m(`f'(x_0) = ${T.exact.m.toTeX()}`)}</p>${m(`y = ${tanTeX(T.exact.m, T.exact.x0, T.exact.y0)}`, true)}`));
-    else out.push(sec('接線', 'approx', `<p>${m(`x_0 = ${fmt(T.x0, 8)}`)} で ${m(`f(x_0) \\approx ${fmt(T.y0, 8)}`)}、${m(`f'(x_0) \\approx ${fmt(T.m, 8)}`)}</p><p class="muted wb-note">導関数の式に x₀ を代入した値（浮動小数点）。</p>`));
+    else out.push(sec('接線', 'approx', `<p>${m(`x_0 = ${fmt(T.x0, 8)}`)} で ${m(`f(x_0) \\approx ${fmt(T.y0, 8)}`)}、${m(`f'(x_0) \\approx ${fmt(T.m, 8)}`)}</p><p class="muted wb-note">${T.why || '導関数の式に x₀ を代入した値'}（浮動小数点）。</p>`));
   }
   return out.join('');
 }
@@ -261,15 +249,15 @@ function tableSec(A) {
       const p = pts[i];
       head.push(`<td>${m(p.xTeX)}</td>`);
       r1.push(`<td>${p.kind === 'crit' ? '0' : '<span title="微分できない・定まらない">×</span>'}</td>`);
-      const lab = p.ext === 'max' ? '<small>極大</small>' : p.ext === 'min' ? '<small>極小</small>' : '';
+      const lab = p.ext === 'max' ? '<small>極大</small>' : p.ext === 'min' ? '<small>極小</small>' : p.kind === 'crit' && signs[i] !== null && signs[i + 1] !== null ? '<small>極値でない</small>' : '';
       r2.push(`<td>${p.valueTeX && p.valueTeX !== '—' ? m(p.valueTeX) : '—'}${lab}</td>`);
     }
   }
   head.push(`<td>${m(edgeR)}</td>`); r1.push('<td></td>'); r2.push('<td></td>');
   const kinds = pts.filter(p => p.kind !== 'crit').map(p => `${m(`x \\approx ${fmt(p.x, 6)}`)}：${p.kind === 'corner' ? '関数は定まるが微分できない（角・縦の接線）' : p.kind === 'edge' ? '定義域の端' : '不連続・発散'}`);
   const note = T.scope === 'all'
-    ? (T.status === 'exact' ? "f′(x)=0 を厳密に解き、各区間の符号は区間の中の点で確かめました。" : "f′(x)=0 の根の一部は厳密に書けないため、近似値で表示しています（近似の根は「近似」と付けています）。")
-    : `表示範囲 ${m(`[${fmt(T.range[0], 4)},\\ ${fmt(T.range[1], 4)}]`)} の中で、f′ の符号の変化・接する零点・微分できない点を数値で探しました。範囲の外は調べていません。`;
+    ? (T.status === 'exact' ? "f′(x)=0 の根を厳密に求め、各区間の f′ の符号は、区間の中にあることを厳密に確かめた有理数の点で、有理数の計算で決めました。極値は局所的なもので、最大値・最小値（大域）は示していません。" : "f′(x)=0 の根の一部は厳密に書けないため、近似値で表示しています（近似の根は「近似」と付けています）。極値は局所的なものです。")
+    : `表示範囲 ${m(`[${fmt(T.range[0], 4)},\\ ${fmt(T.range[1], 4)}]`)} の中で、f′ の符号の変化・接する零点・微分できない点を数値で探しました。範囲の外は調べていません。極値は局所的なもので、最大値・最小値（大域）は示していません。臨界点（f′=0）でも、前後で符号が変わらなければ極値ではありません。`;
   return sec('増減表', T.status, `<div class="wb-table-wrap"><table class="wb-table"><tbody><tr>${head.join('')}</tr><tr>${r1.join('')}</tr><tr>${r2.join('')}</tr></tbody></table></div>
     ${kinds.length ? `<ul class="wb-note">${kinds.map(k => `<li>${k}</li>`).join('')}</ul>` : ''}<p class="muted wb-note">${note}</p>`);
 }
@@ -331,7 +319,9 @@ function linResults(A, b) {
     out.push(sec('固有多項式', 'exact', `${m(`\\det(\\lambda I - A) = ${texCharPoly(E.charPoly)}`, true)}`));
     const allExact = E.values.every(v => v.exact);
     const rows = E.values.map(v => {
-      const lam = v.exact ? m(`\\lambda = ${v.exact.toTeX()}`) : m(`\\lambda \\approx ${fmtComplex(v.approx, 10)}`);
+      // 近似の固有値は、誤差の目安で支えられる桁だけを出す
+      const dig = v.exact ? 0 : Math.max(2, Math.min(12, Math.floor(-Math.log10((v.err || 1e-12) / (Math.hypot(v.approx.re, v.approx.im) || 1)))));
+      const lam = v.exact ? m(`\\lambda = ${v.exact.toTeX()}`) : `${m(`\\lambda \\approx ${fmtComplex(v.approx, dig)}`)}<span class="muted wb-note">（誤差の目安 ${Number.isFinite(v.err) ? v.err.toExponential(0) : '不明'}）</span>`;
       const mult = v.mult > 1 ? `（重複度 ${v.mult}）` : '';
       let vec = '';
       if (v.vectors) vec = `固有空間の基底：${v.vectors.map(w => m(texV(w))).join('、')}`;
@@ -343,7 +333,7 @@ function linResults(A, b) {
     out.push(sec('固有値と固有ベクトル', allExact ? 'exact' : 'approx', `<ul class="wb-eig">${rows.join('')}</ul>
       <p class="muted wb-note">固有多項式の有理根と2次の因数の根は厳密に、それ以外は数値（アバース法）で求めています。</p>`));
     const D = E.diag;
-    out.push(sec('対角化', D.ok === null ? 'none' : 'exact', `<p>${D.ok === true ? `対角化できます${D.field === 'C' ? '（複素数の範囲で。実数の範囲ではできません）' : ''}。` : D.ok === false ? '対角化できません。' : ''}${D.why}。</p>`));
+    out.push(sec('対角化', 'exact', `<p>${D.ok ? `対角化できます${D.field === 'C' ? '（複素数の範囲で。固有値に実数でないものがあるので、実数の範囲ではできません）' : '（実数の範囲で）'}。` : '対角化できません（複素数の範囲でも）。'}${D.why}。</p><p class="muted wb-note">固有値が近似でも、この判定は有理数の計算（最小多項式・シュトゥルム列）で行っています。異なる固有値は ${D.distinct} 個、そのうち実数は ${D.realRoots} 個。</p>`));
   }
   return out.join('');
 }

@@ -4,8 +4,18 @@
 //     approx ：数値計算（誤差の見積もりか桁を添える）
 //     none   ：計算しない（理由を添える）
 //   記号微分の結果は、必ず数値微分と照合してから使う（verifyDerivative）。合わなければ使わない。
+//   ただし照合は誤りを見つけるための検査で、正しさの証明ではない（導関数が「厳密」なのは、微分の規則を構文木に当てた結果だから）。
+//
+// 「厳密」と表示する条件（2026-12-17 の監査で明文化。docs/design/EUCLEA_LEARNING_ENVIRONMENT_DESIGN.md §5-2）
+//   1. 値・式が、有理数の演算（js/rational.js、BigInt）か記号の規則だけで得られている
+//   2. 入力の数が、入力どおりの有理数として扱える（文字列で受け取った有限小数・分数。π・√2・倍精度の小数は除く）
+//   3. 判定（増減の符号・大小）も有理数の計算で行っている
+//   分数・根号で書けることは、厳密である理由にならない。
+//
+// 数値の評価は strictFn（途中で ±∞・NaN になったら NaN）。1/(1/x) の x=0 を 0 としない。
+// 0^0 は 1 とする（多項式・べき級数の慣習。x^0 を定数 1 とする扱いと合わせる）。負の指数の 0^(−k) は定めない。
 
-import { parse, compile, toTeX, freeVars } from './parser.js';
+import { parse, toTeX, freeVars, FN } from './parser.js';
 import { Q, Q0, Q1, P, Surd, allRoots } from './rational.js';
 
 export const FILE_VERSION = '0.34.0';
@@ -21,7 +31,7 @@ const hasVar = (ast, v) => freeVars(ast).has(v);
 // 定数の部分木を有理数として読めるなら Q、読めなければ null（π・e・関数を含むもの）
 export function constQ(ast, params = {}) {
   switch (ast.t) {
-    case 'num': return Q.fromNumber(ast.v);
+    case 'num': return ast.raw ? Q.parse(ast.raw) : Q.fromNumber(ast.v);
     case 'var': return ast.n in params && Number.isFinite(params[ast.n]) ? Q.fromNumber(params[ast.n]) : null;
     case 'neg': { const a = constQ(ast.a, params); return a && a.neg(); }
     case 'bin': {
@@ -33,7 +43,10 @@ export function constQ(ast, params = {}) {
       if (ast.op === '/') return b.isZero() ? null : a.div(b);
       if (ast.op === '^') {
         if (!b.isInt() || Math.abs(Number(b.n)) > 64) return null;
-        if (a.isZero() && b.sign() <= 0) return null;
+        if (a.isZero() && b.sign() < 0) return null;
+        // 桁が大きくなりすぎるものは扱わない（((2^64)^64)^64 など。ブラウザを止めないため）
+        const bits = Math.max(a.n.toString(16).length, a.d.toString(16).length) * 4 * Math.abs(Number(b.n));
+        if (bits > 65536) return null;
         return a.pow(Number(b.n));
       }
       return null;
@@ -43,7 +56,8 @@ export function constQ(ast, params = {}) {
 }
 function qAst(q) {
   const a = q.abs();
-  const body = a.isInt() ? { t: 'num', v: Number(a.n) } : bin('/', { t: 'num', v: Number(a.n) }, { t: 'num', v: Number(a.d) });
+  const nn = (b) => ({ t: 'num', v: Number(b), raw: String(b) });
+  const body = a.isInt() ? nn(a.n) : bin('/', nn(a.n), nn(a.d));
   return q.sign() < 0 ? neg(body) : body;
 }
 
@@ -135,7 +149,8 @@ export function simplify(ast) {
           if (qa && qa.eq(Q1)) return num(1);
           if (qb && a.t === 'bin' && a.op === '^') {                        // (u^p)^q → u^(pq)（整数のときだけ）
             const qp = constQ(a.b);
-            if (qp && qp.isInt() && qb.isInt()) return simplify(bin('^', a.a, qAst(qp.mul(qb))));
+            // 正の整数どうしだけ（(x⁻¹)⁻¹ → x のように定義域が広がる変形はしない）
+            if (qp && qp.isInt() && qb.isInt() && qp.sign() > 0 && qb.sign() > 0) return simplify(bin('^', a.a, qAst(qp.mul(qb))));
           }
           return bin('^', a, b);
       }
@@ -212,11 +227,14 @@ export function diff(ast, v = 'x') {
   throw new Error('この式は微分できません');
 }
 
+// 厳密に扱う多項式の次数の上限（これより高い次数は、根・増減表を厳密に求める計算が重くなるので数値の扱いに回す）
+export const POLY_MAX_DEG = 40;
+
 // ---------------------------------------------------------------- 多項式として読む（係数は有理数。文字は今の値を代入）
 export function toPoly(ast, v = 'x', params = {}) {
   const rec = (e) => {
     switch (e.t) {
-      case 'num': return P.norm([Q.fromNumber(e.v)]);
+      case 'num': return P.norm([e.raw ? Q.parse(e.raw) : Q.fromNumber(e.v)]);
       case 'const': return null;
       case 'var':
         if (e.n === v) return [Q0, Q1];
@@ -227,6 +245,7 @@ export function toPoly(ast, v = 'x', params = {}) {
         if (e.op === '^') {
           const base = rec(e.a), k = constQ(e.b, params);
           if (!base || !k || !k.isInt() || k.sign() < 0 || k.n > 60n) return null;
+          if (P.deg(base) * Number(k.n) > POLY_MAX_DEG) return null;
           let r = [Q1]; for (let i = 0n; i < k.n; i++) r = P.mul(r, base);
           return r;
         }
@@ -234,7 +253,7 @@ export function toPoly(ast, v = 'x', params = {}) {
         if (!a || !b) return null;
         if (e.op === '+') return P.add(a, b);
         if (e.op === '-') return P.sub(a, b);
-        if (e.op === '*') return P.mul(a, b);
+        if (e.op === '*') return P.deg(a) + P.deg(b) > POLY_MAX_DEG ? null : P.mul(a, b);
         if (e.op === '/') { if (P.deg(b) !== 0) return null; return P.scale(a, b[0].inv()); }
         return null;
       }
@@ -245,19 +264,40 @@ export function toPoly(ast, v = 'x', params = {}) {
 }
 
 // ---------------------------------------------------------------- 数値の道具
+// 途中の値が ±∞・NaN になったら NaN にする評価（1/(1/x) の x=0、(x⁻¹)⁻¹ の x=0 を「定義されない」とする）
+const FIN = (y) => (typeof y === 'number' && Number.isFinite(y) ? y : NaN);
+function strictCode(ast) {
+  switch (ast.t) {
+    case 'num': return `(${ast.v})`;
+    case 'const': return ast.n === 'pi' ? 'Math.PI' : 'Math.E';
+    case 'var': return `K(s[${JSON.stringify(ast.n)}])`;
+    case 'neg': return `(-${strictCode(ast.a)})`;
+    case 'call': return `K(F.${ast.f}(${strictCode(ast.a)}))`;
+    case 'bin':
+      if (ast.op === '^') return `K(F.pow(${strictCode(ast.a)},${strictCode(ast.b)}))`;
+      return `K(${strictCode(ast.a)}${ast.op}${strictCode(ast.b)})`;
+  }
+  throw new Error('この式は評価できません');
+}
+export function strictCompile(ast) {
+  const fn = new Function('F', 'K', 's', `return ${strictCode(ast)};`);
+  return (scope) => fn(FN, FIN, scope);
+}
 export function fnOf(ast, v = 'x') {
-  const f = compile(ast);
+  const f = strictCompile(ast);
   return (x, params = {}) => { const s = { ...params, [v]: x }; const y = f(s); return typeof y === 'number' ? y : NaN; };
 }
 
 // 数値微分（リチャードソン補外つき中心差分）。f が x の近くで定まらないときは NaN
+//   noise：f の値の丸め誤差が差分商に入る大きさの目安（|f| が大きいと桁落ちする。x + 10^20 など）
 export function numDeriv(f, x) {
   const h = 1e-3 * Math.max(1, Math.abs(x));
   const D = (h) => (f(x + h) - f(x - h)) / (2 * h);
   const d1 = D(h), d2 = D(h / 2), d3 = D(h / 4);
   const r1 = (4 * d2 - d1) / 3, r2 = (4 * d3 - d2) / 3;
   const r = (16 * r2 - r1) / 15;
-  return { value: r, spread: Math.abs(r2 - r1) };
+  const M = Math.max(Math.abs(f(x + h)), Math.abs(f(x - h)), Math.abs(f(x)));
+  return { value: r, spread: Math.abs(r2 - r1), noise: 64 * Number.EPSILON * M / (h / 4) };
 }
 
 // 記号の導関数 df が f の導関数として正しいかを、区間の中の点で数値微分と照合する
@@ -267,12 +307,13 @@ export function verifyDerivative(f, df, lo = -3, hi = 3, n = 40) {
     const x = lo + (hi - lo) * ((i + 0.5) / n + 0.37 / n * Math.sin(i * 12.9898));
     const y = f(x), dy = df(x);
     if (!Number.isFinite(y) || !Number.isFinite(dy)) continue;
-    const { value, spread } = numDeriv(f, x);
-    if (!Number.isFinite(value) || spread > 1e-4 * (1 + Math.abs(value))) continue;   // 近くに滑らかでない点がある
+    const { value, spread, noise } = numDeriv(f, x);
+    if (!Number.isFinite(value) || spread > 1e-4 * (1 + Math.abs(value)) + noise) continue;   // 近くに滑らかでない点がある
+    if (noise > 1e-3 * (1 + Math.abs(dy))) continue;   // 桁落ちが大きく、この点では照合の意味がない
     const err = Math.abs(value - dy) / (1 + Math.abs(dy));
     checked++;
     if (err > maxErr) maxErr = err;
-    if (err > 1e-6 && !bad) bad = x;
+    if (Math.abs(value - dy) > 1e-6 * (1 + Math.abs(dy)) + 4 * noise && !bad) bad = x;
   }
   return { ok: checked > 0 && !bad, checked, maxErr, bad };
 }
@@ -297,9 +338,13 @@ export function scanDomain(f, lo, hi, n = 600) {
       start = null;
     }
   }
-  // 極・跳び
+  // 極・跳び：隣どうしの差が、前後の差より目立って大きい組だけを2分して調べる（滑らかな所は調べない＝速い）
+  const ds = ys.slice(1).map((y, i) => Math.abs(y - ys[i]));
+  const fin = ds.filter(Number.isFinite).sort((a, b) => a - b), med = fin.length ? fin[fin.length >> 1] : 0;
   for (let i = 0; i < n; i++) {
     if (!Number.isFinite(ys[i]) || !Number.isFinite(ys[i + 1])) continue;
+    const nb = Math.max(Number.isFinite(ds[i - 1]) ? ds[i - 1] : 0, Number.isFinite(ds[i + 1]) ? ds[i + 1] : 0);
+    if (!(ds[i] > 2 * nb || ds[i] > 50 * med)) continue;
     const r = jumpAt(f, xs[i], xs[i + 1], ys[i], ys[i + 1]);
     if (r) breaks.push(r);
   }
@@ -357,11 +402,14 @@ function gk15(f, a, b) {
   }
   return { a, b, K: K * h, err: Math.abs((K - G) * h), ok };
 }
-// 戻り値：{ value, err, ok, reason }。err は |K15 − G7| の和（保守的な見積もり）
-export function integrate(f, a, b, { tol = 1e-11, maxIntervals = 4000 } = {}) {
+// 戻り値：{ value, err, ok, reason }。err は |K15 − G7| の和。
+//   これは誤差の「推定値」で、保証された上界ではない（標本点の間にある細い山などは見落としうる）。
+//   panels：最初に区間を何等分しておくか（細い山を見落としにくくする。definiteIntegral は 200）
+export function integrate(f, a, b, { tol = 1e-11, maxIntervals = 6000, panels = 1 } = {}) {
   if (a === b) return { value: 0, err: 0, ok: true };
-  if (a > b) { const r = integrate(f, b, a, { tol, maxIntervals }); return { ...r, value: -r.value }; }
-  let parts = [gk15(f, a, b)];
+  if (a > b) { const r = integrate(f, b, a, { tol, maxIntervals, panels }); return { ...r, value: -r.value }; }
+  let parts = [];
+  for (let k = 0; k < panels; k++) parts.push(gk15(f, a + (b - a) * k / panels, k === panels - 1 ? b : a + (b - a) * (k + 1) / panels));
   for (let it = 0; it < maxIntervals; it++) {
     if (parts.some(p => !p.ok)) return { ok: false, reason: 'nonfinite' };
     const err = parts.reduce((s, p) => s + p.err, 0);
@@ -482,15 +530,85 @@ function polyAst(p, v) {
   return simplify(parse(P.toPlain(p, v)));
 }
 
+// ---------------------------------------------------------------- 入力の上限（ブラウザを止めないため）
+export const INPUT_LIMITS = { chars: 300, nodes: 400, depth: 40 };
+export function checkInput(src) {
+  const s = String(src ?? '');
+  if (!s.trim()) return '式が空です';
+  if (s.length > INPUT_LIMITS.chars) return `式が長すぎます（${s.length}文字。${INPUT_LIMITS.chars}文字までにしてください）`;
+  let d = 0, m = 0;
+  for (const c of s) { if ('([{'.includes(c)) m = Math.max(m, ++d); else if (')]}'.includes(c)) d--; }
+  if (m > INPUT_LIMITS.depth) return `括弧の入れ子が深すぎます（${m}段。${INPUT_LIMITS.depth}段までにしてください）`;
+  return null;
+}
+function astSize(ast) {
+  switch (ast.t) {
+    case 'bin': return 1 + astSize(ast.a) + astSize(ast.b);
+    case 'neg': case 'call': return 1 + astSize(ast.a);
+    case 'tuple': return 1 + ast.items.reduce((s, x) => s + astSize(x), 0);
+    default: return 1;
+  }
+}
+
+// 区間の端・接線の点の入力：文字列は式として読み、有理数なら q（厳密に使える）。数（number）は整数のときだけ q を持つ
+export function resolveNumber(x) {
+  if (x == null || x === '') return null;
+  if (typeof x === 'number') {
+    if (!Number.isFinite(x)) return { error: '有限の数を入れてください' };
+    return { v: x, q: Number.isSafeInteger(x) ? Q.of(BigInt(x)) : null, src: String(x) };
+  }
+  const src = String(x).trim();
+  if (!src) return null;
+  let ast;
+  try { ast = parse(src); } catch (e) { return { error: `「${src}」：${e.message}` }; }
+  if (freeVars(ast).size) return { error: `「${src}」は数ではありません（π・e・分数・√ は使えます。∞ は扱いません）` };
+  const v = strictCompile(ast)({});
+  if (!Number.isFinite(v)) return { error: `「${src}」の値が定まりません` };
+  return { v, q: constQ(ast), src };
+}
+
+// 記号で分かる「定義されない点」：多項式の分母の実根・負の指数の底の実根・対数の引数の実根
+//   約分しない（x/x の x=0 も定義されない点）。根が厳密に書けるときは exact
+export function singularPoints(ast, v = 'x', params = {}) {
+  const out = [];
+  const rootsOf = (e, why) => {
+    const p = toPoly(e, v, params);
+    if (!p || P.deg(p) < 1) return;
+    for (const r of allRoots(p)) {
+      if (r.approx.im !== 0) continue;
+      out.push({ x: r.approx.re, exact: !!r.exact, xTeX: r.exact ? r.exact.toTeX() : fmt(r.approx.re), surd: r.exact, why });
+    }
+  };
+  const walk = (e) => {
+    switch (e.t) {
+      case 'bin':
+        if (e.op === '/') rootsOf(e.b, '分母が 0');
+        if (e.op === '^') { const k = constQ(e.b, params); if (k && k.sign() < 0) rootsOf(e.a, '負の指数の底が 0'); }
+        walk(e.a); walk(e.b); break;
+      case 'call':
+        if (e.f === 'ln' || e.f === 'log') rootsOf(e.a, '対数の引数が 0');
+        walk(e.a); break;
+      case 'neg': walk(e.a); break;
+      case 'tuple': e.items.forEach(walk); break;
+    }
+  };
+  walk(ast);
+  out.sort((a, b) => a.x - b.x);
+  return out.filter((p, i) => !i || Math.abs(p.x - out[i - 1].x) > 1e-12 * (1 + Math.abs(p.x)));
+}
+
 // ---------------------------------------------------------------- まとめ：f(x) を調べる
-// opts：{ v, params, range:[lo,hi]（表示範囲＝数値の調べの範囲）, interval:[a,b]（定積分。null 可）, at:x0（接線。null 可） }
+// opts：{ v, params, range:[lo,hi]（表示範囲＝数値の調べの範囲）, interval:[a,b]（定積分。文字列か数。null 可）, at:x0（接線。文字列か数。null 可） }
 export function analyzeFunction(src, opts = {}) {
   const v = opts.v || 'x', params = opts.params || {};
   const [lo, hi] = opts.range || [-6, 6];
   const out = { src, v, notes: [] };
+  const bad = checkInput(src);
+  if (bad) return { ...out, error: bad };
   let ast;
-  try { ast = parse(src); } catch (e) { return { ...out, error: e.message }; }
+  try { ast = parse(src); } catch (e) { return { ...out, error: e instanceof RangeError ? '式が複雑すぎます' : e.message }; }
   if (ast.t === 'tuple') return { ...out, error: '1つの式 f(x) を入れてください（組は扱いません）' };
+  if (astSize(ast) > INPUT_LIMITS.nodes) return { ...out, error: `式が複雑すぎます（${INPUT_LIMITS.nodes} 個の項・演算までにしてください）` };
   const fv = [...freeVars(ast)];
   const unknown = fv.filter(n => n !== v && !(n in params));
   if (unknown.length) return { ...out, error: `文字 ${unknown.join('・')} の値が決まっていません`, unknown };
@@ -498,52 +616,80 @@ export function analyzeFunction(src, opts = {}) {
   out.tex = texOf(ast);
   const f0 = fnOf(ast, v), f = (x) => f0(x, params);
   out.f = f;
-
-  // 多項式なら厳密に
   const poly = toPoly(ast, v, params);
   out.poly = poly;
   out.usesParams = fv.some(n => n !== v);
 
-  // 導関数
-  let d1, d2;
-  try { d1 = simplify(diff(ast, v)); d2 = simplify(diff(d1, v)); }
-  catch (e) { out.deriv = { status: 'none', reason: e.message }; }
+  // 表示範囲のどこでも定義されないなら、何も計算しない
+  if (!poly) {
+    let any = false;
+    for (let i = 0; i <= 600 && !any; i++) any = Number.isFinite(f(lo + (hi - lo) * i / 600));
+    if (!any) return { ...out, error: `表示範囲 [${fmt(lo, 4)}, ${fmt(hi, 4)}] のどこでも f(x) の値が定まりません（定義域を確かめてください）` };
+  }
+
+  // 導関数：表示は簡約した式、数値は簡約前の式（簡約で定義域が広がらないように）で、さらに f の定義域に制限する
+  let d1r, d1, d2r, d2;
+  //   f″ は簡約した f′ から求め（簡約前の式どうしでは式が爆発的に大きくなる）、定義域は f と簡約前の f′ で制限する
+  try { d1r = diff(ast, v); d1 = simplify(d1r); d2r = diff(d1, v); d2 = astSize(d2r) > 20000 ? null : simplify(d2r); }
+  catch (e) { out.deriv = { status: 'none', reason: e instanceof RangeError ? '式が複雑すぎて微分できません' : e.message }; }
   if (d1) {
-    const df = ((g) => (x) => g(x, params))(fnOf(d1, v));
-    const ddf = ((g) => (x) => g(x, params))(fnOf(d2, v));
+    const big1 = astSize(d1r) > 3000, big2 = !d2;
+    const g1 = fnOf(d1r, v), g2 = big2 ? () => NaN : fnOf(d2, v);
+    const df = (x) => (Number.isFinite(f(x)) ? g1(x, params) : NaN);
+    const ddf = (x) => (Number.isFinite(f(x)) && Number.isFinite(g1(x, params)) ? g2(x, params) : NaN);
     const chk = verifyDerivative(f, df, lo, hi);
     const chk2 = verifyDerivative(df, ddf, lo, hi);
-    if (!chk.ok && chk.checked > 0) out.deriv = { status: 'none', reason: `記号の導関数が数値微分と合いませんでした（x≈${fmt(chk.bad)}）。表示しません` };
+    out.plot = { f, d1: df, d2: ddf };
+    if (!chk.ok && chk.checked > 0) out.deriv = { status: 'none', failed: true, reason: `記号の導関数が数値微分と合いませんでした（x≈${fmt(chk.bad)}）。計算の誤りの可能性があるため表示しません`, check: chk };
     else {
       const p1 = poly && P.deriv(poly), p2 = p1 && P.deriv(p1);
-      out.deriv = { status: 'exact', ast: d1, tex: p1 ? P.toTeX(p1, v) : texOf(d1), df, check: chk };
-      out.deriv2 = chk2.ok || chk2.checked === 0 ? { status: 'exact', ast: d2, tex: p2 ? P.toTeX(p2, v) : texOf(d2), df: ddf, check: chk2 } : { status: 'none', reason: '第2次導関数が数値微分と合いませんでした' };
-      if (chk.checked === 0) out.notes.push('表示範囲に、導関数を数値で照合できる点がありませんでした');
+      out.deriv = { status: 'exact', ast: d1, raw: d1r, tex: p1 ? P.toTeX(p1, v) : texOf(d1), df, check: chk };
+      out.deriv.heavy = big1;
+      out.deriv2 = big2 ? { status: 'none', reason: '式が複雑すぎるため、第2次導関数は求めません' }
+        : !chk2.ok && chk2.checked > 0 ? { status: 'none', failed: true, reason: '第2次導関数が数値微分と合いませんでした' }
+        : { status: 'exact', ast: d2, tex: p2 ? P.toTeX(p2, v) : texOf(d2), df: ddf, check: chk2 };
+      if (chk.checked === 0) out.notes.push('表示範囲に、導関数を数値で照合できる点がありませんでした（桁落ち・特異点のため）');
     }
   }
 
-  // 定義域・不連続（数値の調べ。多項式は全体で連続なので調べない）
-  out.domain = poly ? { exact: true, undefinedRanges: [], breaks: [] } : { exact: false, ...scanDomain(f, lo, hi) };
+  // 定義域・不連続（多項式は全体で連続。それ以外は数値の調べ＋記号で分かる特異点）
+  if (poly) out.domain = { exact: true, undefinedRanges: [], breaks: [] };
+  else {
+    const sc = scanDomain(f, lo, hi);
+    const sing = singularPoints(ast, v, params).filter(p => p.x >= lo && p.x <= hi);
+    const tol = (hi - lo) / 300;
+    const breaks = sc.breaks.filter(b => !sing.some(s => Math.abs(s.x - b.x) < tol));
+    for (const s of sing) {
+      const near = sc.breaks.find(b => Math.abs(b.x - s.x) < tol);
+      breaks.push({ x: s.x, kind: near && near.kind === 'pole' ? 'pole' : 'point', exact: s.exact, xTeX: s.xTeX, why: s.why });
+    }
+    breaks.sort((a, b) => a.x - b.x);
+    out.domain = { exact: false, undefinedRanges: sc.undefinedRanges, breaks, singular: singularPoints(ast, v, params) };
+  }
 
-  // 臨界点・増減表
   out.table = increaseTable(out, lo, hi);
 
   // 不定積分
   const F = antiderivative(ast, v, params);
   if (F) {
     const Ff = ((g) => (x) => g(x, params))(fnOf(F.ast, v));
-    // 確かめる：F' = f
     const chk = verifyDerivative(Ff, f, lo, hi);
-    if (chk.ok || (F.how === 'poly')) out.antideriv = { status: 'exact', ast: F.ast, tex: F.poly ? P.toTeX(F.poly, v) : texOf(F.ast), F: Ff, poly: F.poly, how: F.how };
-    else out.antideriv = { status: 'none', reason: '求めた原始関数を微分しても f に戻らなかったため、表示しません' };
-    if (F.how === 'table' && /ln/.test(out.antideriv.tex || '')) out.notes.push('ln|ax+b| の原始関数は、ax+b=0 をまたがない区間ごとに成り立ちます（積分定数は区間ごとに別）');
+    if (F.how === 'poly' || chk.ok) out.antideriv = { status: 'exact', ast: F.ast, tex: F.poly ? P.toTeX(F.poly, v) : texOf(F.ast), F: Ff, poly: F.poly, how: F.how };
+    else out.antideriv = { status: 'none', reason: '求めた原始関数を微分しても f に戻ることを確かめられなかったため、表示しません' };
+    if (F.how === 'table' && /ln|log/.test(out.antideriv.tex || '')) out.notes.push('ln|ax+b| の原始関数は、ax+b=0 をまたがない区間ごとに成り立ちます（積分定数は区間ごとに別）');
   } else out.antideriv = { status: 'none', reason: '原始関数を記号で求めるのは、多項式と sin・cos・e^(ax+b)・1/(ax+b)・sinh・cosh の和だけです' };
 
-  // 定積分
-  if (opts.interval) out.integral = definiteIntegral(out, opts.interval[0], opts.interval[1]);
-
-  // 接線
-  if (opts.at != null && Number.isFinite(opts.at)) out.tangent = tangentAt(out, opts.at);
+  if (opts.interval) {
+    const a = resolveNumber(opts.interval[0]), b = resolveNumber(opts.interval[1]);
+    if (!a || !b) out.integral = null;
+    else if (a.error || b.error) out.integral = { status: 'none', kind: 'input', reason: a.error || b.error };
+    else out.integral = definiteIntegral(out, a, b);
+  }
+  if (opts.at != null && opts.at !== '') {
+    const x0 = resolveNumber(opts.at);
+    if (x0 && x0.error) out.tangent = { status: 'none', kind: 'input', reason: x0.error };
+    else if (x0) out.tangent = tangentAt(out, x0);
+  }
   return out;
 }
 
@@ -555,75 +701,105 @@ export function fmt(x, digits = 6) {
 }
 const surdNum = (s) => { const v = s.toNumber(); return typeof v === 'number' ? v : NaN; };
 
-// 増減表：多項式は実数全体で厳密に（根が厳密に書けないときは近似）、それ以外は表示範囲で数値に
+// 増減表
+//   多項式：f′ の実根（有理数・2次の無理数は厳密、他は近似）で区切り、各区間の符号は「区間の中の有理数の点」で f′ を有理数で評価して決める。
+//          点がすべて厳密で、その有理数の点が区間の中にあることも厳密に確かめられたときだけ status = exact
+//   それ以外：表示範囲で数値に調べる（status = approx）。f′ の符号の変化が細かすぎて格子で調べきれないときは作らない（none）
 function increaseTable(A, lo, hi) {
-  const { f, poly, v } = A;
+  const { f, poly } = A;
   if (!A.deriv || A.deriv.status !== 'exact') return { status: 'none', reason: '導関数が求まらないため作りません' };
   const df = A.deriv.df;
-  if (!poly && isNum(A.deriv.ast, 0)) return { status: 'none', reason: '導関数が（跳びの点を除いて）恒等的に 0 なので、増減表は作りません（区間ごとに定数）' };
-  let points = [];   // { x, exactTeX|null, kind: 'crit'|'corner'|'break'|'edge', valueTeX, value }
-  let scope;
-  if (poly) {
-    scope = 'all';
-    const p1 = P.deriv(poly);
-    if (P.deg(p1) < 1) return { status: 'exact', scope, rows: [], constant: P.deg(p1) < 0, note: P.deg(p1) < 0 ? '定数関数' : '1次関数：単調' };
-    for (const r of allRoots(p1)) {
-      if (r.approx.im !== 0) continue;
-      const pt = { x: r.approx.re, kind: 'crit', mult: r.mult };
-      if (r.exact) {
-        pt.xTeX = r.exact.toTeX();
-        const val = evalPolySurd(poly, r.exact);
-        pt.valueTeX = val.toTeX(); pt.value = surdNum(val); pt.exact = true;
-      } else { pt.xTeX = `${fmt(r.approx.re)}\\ (\\text{近似})`; pt.value = P.evalNum(poly, r.approx.re); pt.valueTeX = fmt(pt.value); pt.exact = false; }
-      points.push(pt);
-    }
-  } else {
-    scope = 'range';
-    const skip = A.domain.breaks.map(b => b.x);
-    const dsc = scanDomain(df, lo, hi);
-    for (const z of realZeros(df, lo, hi, { skip: [...skip, ...dsc.breaks.map(b => b.x)] })) points.push({ x: z.x, kind: 'crit', exact: false });
-    // f が定まり連続なのに f' が跳ぶ・発散する点 → 微分できない点
-    for (const b of dsc.breaks) {
-      if (skip.some(s => Math.abs(s - b.x) < (hi - lo) / 300)) continue;
-      if (!Number.isFinite(f(b.x))) continue;
-      points.push({ x: b.x, kind: 'corner', exact: false });
-    }
-    for (const b of A.domain.breaks) points.push({ x: b.x, kind: 'break', sub: b.kind, exact: false });
-    for (const [l, r] of A.domain.undefinedRanges) { if (l > lo) points.push({ x: l, kind: 'edge', exact: false }); if (r < hi) points.push({ x: r, kind: 'edge', exact: false }); }
-    points = points.filter(p => p.x > lo && p.x < hi);
-    for (const p of points) {
-      // 端の点・跳び・極では値は片側の極限で、表には出さない
-      if (p.kind === 'break' || p.kind === 'edge') { p.valueTeX = '—'; continue; }
-      const y = f(p.x);
-      p.value = y; p.xTeX = `${fmt(p.x)}`; p.valueTeX = Number.isFinite(y) ? fmt(y) : '—';
-    }
-    for (const p of points) if (!p.xTeX) p.xTeX = fmt(p.x);
+  if (A.deriv.heavy) return { status: 'none', reason: '導関数の式が大きすぎて、表示範囲を数値で調べるのに時間がかかりすぎるため作りません' };
+  if (!poly && isNum(A.deriv.ast, 0)) return { status: 'none', reason: '導関数が（定義域で、跳びの点を除いて）恒等的に 0 なので、増減表は作りません（区間ごとに定数）' };
+  if (poly) return polyTable(A);
+
+  const tolX = (hi - lo) / 300;
+  // 格子で調べきれるか：f′ の符号の変化の数が、格子を倍にしても同じで、多すぎないこと
+  const changes = (n) => { let c = 0, last = 0; for (let i = 0; i <= n; i++) { const y = df(lo + (hi - lo) * i / n); if (!Number.isFinite(y) || y === 0) continue; const s = Math.sign(y); if (last && s !== last) c++; last = s; } return c; };
+  const c1 = changes(1200), c2 = changes(2400);
+  if (c1 !== c2 || c2 > 150) return { status: 'none', reason: `表示範囲では f′ の符号が細かく変わりすぎて、数値で調べきれません（格子 1200 点で ${c1} 回、2400 点で ${c2} 回）。表示範囲を狭めてください`, range: [lo, hi] };
+
+  const brk = A.domain.breaks;
+  let points = [];
+  const dsc = scanDomain(df, lo, hi);
+  for (const z of realZeros(df, lo, hi, { skip: [...brk.map(b => b.x), ...dsc.breaks.map(b => b.x)] })) {
+    if (Number.isFinite(f(z.x))) points.push({ x: z.x, kind: 'crit', exact: false, cross: z.cross });
   }
-  points.sort((a, b) => a.x - b.x);
+  const edges = [];
+  for (const [l, r] of A.domain.undefinedRanges) { if (l > lo) edges.push(l); if (r < hi) edges.push(r); }
+  // f が定まり連続なのに f′ が跳ぶ・発散する点 → 微分できない点（定義域の端・f の不連続点は除く）
+  for (const b of dsc.breaks) {
+    if (brk.some(s => Math.abs(s.x - b.x) < tolX) || edges.some(e => Math.abs(e - b.x) < tolX)) continue;
+    if (!Number.isFinite(f(b.x))) continue;
+    points.push({ x: b.x, kind: 'corner', exact: false });
+  }
+  for (const b of brk) points.push({ x: b.x, kind: 'break', sub: b.kind, exact: !!b.exact, xTeX: b.xTeX });
+  for (const e of edges) points.push({ x: e, kind: 'edge', exact: false });
+  points = points.filter(p => p.x > lo && p.x < hi).sort((a, b) => a.x - b.x);
   points = points.filter((p, i) => !i || Math.abs(p.x - points[i - 1].x) > 1e-9 * (1 + Math.abs(p.x)));
-  // 各区間の f' の符号（区間の中央で評価）
-  const edges = scope === 'all' ? [-Infinity, ...points.map(p => p.x), Infinity] : [lo, ...points.map(p => p.x), hi];
-  const signs = [];
-  for (let i = 0; i + 1 < edges.length; i++) {
-    let a = edges[i], b = edges[i + 1];
-    if (!Number.isFinite(a)) a = Number.isFinite(b) ? b - 1 - Math.abs(b) : -1;
-    if (!Number.isFinite(b)) b = a + 1 + Math.abs(a);
-    let m = (a + b) / 2, s = df(m);
-    if (!Number.isFinite(s) || !Number.isFinite(f(m))) {
-      // 中央が定義域の外：区間全体が外かを確かめる
-      const xs = [0.25, 0.75].map(t => a + (b - a) * t).filter(x => Number.isFinite(f(x)) && Number.isFinite(df(x)));
-      if (!xs.length) { signs.push(null); continue; }
-      s = df(xs[0]);
-    }
-    signs.push(Math.abs(s) < 1e-13 ? 0 : Math.sign(s));
+  for (const p of points) {
+    if (!p.xTeX) p.xTeX = fmt(p.x);
+    if (p.kind === 'break' || p.kind === 'edge') { p.valueTeX = '—'; continue; }
+    p.value = f(p.x); p.valueTeX = fmt(p.value);
   }
+  const signs = intervalSigns([lo, ...points.map(p => p.x), hi], f, df);
   for (let i = 0; i < points.length; i++) {
     const L = signs[i], R = signs[i + 1], p = points[i];
-    if (p.kind === 'break' || p.kind === 'edge') { p.ext = null; continue; }
-    if (L === null || R === null) { p.ext = null; continue; }
+    p.ext = null;
+    if (p.kind === 'break' || p.kind === 'edge' || L === null || R === null) continue;
+    // 食い違いの検査：符号が変わると判定した零点の両側で符号が同じ、などは数値の調べが信用できない
+    if (p.kind === 'crit' && p.cross && L === R) return { status: 'none', reason: `x≈${fmt(p.x)} の前後で f′ の符号の判定が食い違いました。表示範囲を狭めてください`, range: [lo, hi] };
     p.ext = L > 0 && R < 0 ? 'max' : L < 0 && R > 0 ? 'min' : null;
   }
-  return { status: poly && points.every(p => p.exact) ? 'exact' : 'approx', scope, range: [lo, hi], points, signs };
+  return { status: 'approx', scope: 'range', range: [lo, hi], points, signs, signProof: 'numeric' };
+}
+function intervalSigns(edges, f, df) {
+  const signs = [];
+  for (let i = 0; i + 1 < edges.length; i++) {
+    const a = edges[i], b = edges[i + 1];
+    const xs = [0.5, 0.3, 0.7, 0.15, 0.85].map(t => a + (b - a) * t).filter(x => Number.isFinite(f(x)) && Number.isFinite(df(x)));
+    if (!xs.length) { signs.push(null); continue; }
+    const s = df(xs[0]);
+    signs.push(Math.abs(s) < 1e-13 ? 0 : Math.sign(s));
+  }
+  return signs;
+}
+
+function polyTable(A) {
+  const { poly } = A;
+  const p1 = P.deriv(poly);
+  if (P.deg(p1) < 1) return { status: 'exact', scope: 'all', points: [], signs: [], note: P.deg(p1) < 0 ? '定数関数' : '1次関数：単調', constant: P.deg(p1) < 0, signProof: 'exact' };
+  const points = [];
+  for (const r of allRoots(p1)) {
+    if (r.approx.im !== 0) continue;
+    const pt = { x: r.approx.re, kind: 'crit', mult: r.mult, surd: r.exact };
+    if (r.exact) {
+      pt.xTeX = r.exact.toTeX();
+      const val = evalPolySurd(poly, r.exact);
+      pt.valueTeX = val.toTeX(); pt.value = surdNum(val); pt.exact = true;
+    } else { pt.xTeX = `${fmt(r.approx.re)}\\ (\\text{近似})`; pt.value = P.evalNum(poly, r.approx.re); pt.valueTeX = fmt(pt.value); pt.exact = false; }
+    points.push(pt);
+  }
+  points.sort((a, b) => a.x - b.x);
+  // 区間の中の有理数の点 t_i を選び、f′(t_i) の符号を有理数で求める
+  const allExact = points.every(p => p.exact);
+  const signs = [];
+  let proof = allExact ? 'exact' : 'numeric';
+  for (let i = 0; i <= points.length; i++) {
+    const L = i > 0 ? points[i - 1] : null, R = i < points.length ? points[i] : null;
+    const xf = L && R ? (L.x + R.x) / 2 : L ? L.x + 1 + Math.abs(L.x) : R ? R.x - 1 - Math.abs(R.x) : 0;
+    let t = Q.fromNumber(xf);
+    if (allExact) {
+      const inside = (!L || cmpQSurd(t, L.surd) > 0) && (!R || cmpQSurd(t, R.surd) < 0);
+      if (!inside) proof = 'numeric';
+    }
+    signs.push(P.eval(p1, t).sign());
+  }
+  for (let i = 0; i < points.length; i++) {
+    const L = signs[i], R = signs[i + 1];
+    points[i].ext = L > 0 && R < 0 ? 'max' : L < 0 && R > 0 ? 'min' : null;
+  }
+  return { status: allExact && proof === 'exact' ? 'exact' : 'approx', scope: 'all', points, signs, signProof: proof };
 }
 
 // 多項式の値を a+b√r で厳密に
@@ -633,60 +809,92 @@ function evalPolySurd(poly, s) {
   return r;
 }
 
+// 定積分。a, b は resolveNumber の結果 { v, q, src }
+//   kind（計算しない理由）：input・improper-endpoint（端で定まらない＝広義積分）・interior-singularity（中で発散・定義されない。
+//   主値積分も扱わない）・domain（定義域の外を含む）・numeric（数値積分の失敗）
 export function definiteIntegral(A, a, b) {
   const { f, poly } = A;
-  if (!(Number.isFinite(a) && Number.isFinite(b))) return { status: 'none', reason: '区間の端は有限の数にしてください（広義積分は扱いません）' };
+  if (!a || !b) return null;
   if (poly) {
-    // 多項式：区間の端が有限小数（入力どおり）なら厳密
-    const qa = Q.fromNumber(a), qb = Q.fromNumber(b), F = P.integ(poly);
-    const val = P.eval(F, qb).sub(P.eval(F, qa));
-    return { status: 'exact', a, b, valueTeX: val.toTeX(), value: val.toNumber(), cond: '多項式は連続なので、どの有限区間でも積分できる' };
+    const F = P.integ(poly);
+    if (a.q && b.q) {
+      const val = P.eval(F, b.q).sub(P.eval(F, a.q));
+      return { status: 'exact', a: a.v, b: b.v, aTeX: a.q.toTeX(), bTeX: b.q.toTeX(), valueTeX: val.toTeX(), value: val.toNumber(), cond: '多項式は連続なので、どの有限区間でも積分できる。原始関数に区間の端（有理数）を代入して有理数で計算した' };
+    }
+    const val = P.evalNum(F, b.v) - P.evalNum(F, a.v);
+    return { status: 'approx', a: a.v, b: b.v, value: val, errKind: 'rounding', method: '原始関数（厳密）に区間の端の小数の値を代入', cond: '区間の端が有理数でない（π・√ など）ため、値は浮動小数点の近似（丸め誤差だけ）' };
   }
-  const lo = Math.min(a, b), hi = Math.max(a, b);
-  if (!Number.isFinite(f(a)) || !Number.isFinite(f(b))) {
-    return { status: 'none', reason: `区間の端（x=${fmt(Number.isFinite(f(a)) ? b : a)}）で f の値が定まりません。広義積分は扱いません` };
+  const lo = Math.min(a.v, b.v), hi = Math.max(a.v, b.v);
+  const none = (kind, reason) => ({ status: 'none', kind, reason, a: a.v, b: b.v });
+  if (a.v === b.v) return { status: 'exact', a: a.v, b: b.v, valueTeX: '0', value: 0, cond: '区間の長さが 0' };
+  // 記号で分かる特異点
+  const sing = (A.domain.singular || singularPoints(A.ast, A.v, {})).filter(s => s.x >= lo - 1e-12 * (1 + Math.abs(lo)) && s.x <= hi + 1e-12 * (1 + Math.abs(hi)));
+  const endSing = sing.find(s => Math.abs(s.x - lo) <= 1e-12 * (1 + Math.abs(lo)) || Math.abs(s.x - hi) <= 1e-12 * (1 + Math.abs(hi)));
+  if (endSing) return none('improper-endpoint', `区間の端 x=${endSing.xTeX} で f が定義されません（${endSing.why}）。広義積分は扱いません`);
+  if (sing.length) return none('interior-singularity', `区間の中の x=${sing[0].xTeX} で f が定義されません（${sing[0].why}）。広義積分・主値積分は扱いません`);
+  if (!Number.isFinite(f(a.v)) || !Number.isFinite(f(b.v))) {
+    return none('improper-endpoint', `区間の端（x=${fmt(Number.isFinite(f(a.v)) ? b.v : a.v)}）で f の値が定まりません。広義積分は扱いません`);
   }
   const sc = scanDomain(f, lo, hi, 2000);
-  if (sc.undefinedRanges.length) return { status: 'none', reason: `区間の中に f の値が定まらない範囲（x≈${fmt(sc.undefinedRanges[0][0])}〜${fmt(sc.undefinedRanges[0][1])}）があるため計算しません` };
+  if (sc.undefinedRanges.length) return none('domain', `区間の中に f の値が定まらない範囲（x≈${fmt(sc.undefinedRanges[0][0])}〜${fmt(sc.undefinedRanges[0][1])}）があるため計算しません`);
   const poles = sc.breaks.filter(p => p.kind === 'pole' || p.kind === 'point');
-  if (poles.length) return { status: 'none', reason: `区間の中の x≈${fmt(poles[0].x)} で f が発散するか定まらないため計算しません（広義積分は扱いません）` };
+  if (poles.length) return none('interior-singularity', `区間の中の x≈${fmt(poles[0].x)} で f が発散するか定まらないため計算しません（広義積分・主値積分は扱いません）`);
   const jumps = sc.breaks.filter(p => p.kind === 'jump').map(p => p.x);
   const cuts = [lo, ...jumps, hi];
-  let value = 0, err = 0, loose = false;
-  for (let i = 0; i + 1 < cuts.length; i++) {
-    const r = integrate(f, cuts[i], cuts[i + 1]);
-    if (!r.ok) return { status: 'none', reason: '数値積分の途中で値が定まらない点に当たったため、計算をやめました' };
-    value += r.value; err += r.err; loose = loose || !!r.loose;
-  }
-  if (a > b) value = -value;
-  const res = { status: 'approx', a, b, value, err, loose, method: '適応ガウス＝クロンロッド法（7-15 点）' };
+  const run = (panels) => {
+    let value = 0, err = 0, loose = false;
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      const w = (cuts[i + 1] - cuts[i]) / (hi - lo);
+      const r = integrate(f, cuts[i], cuts[i + 1], { panels: Math.max(4, Math.round(panels * w)) });
+      if (!r.ok) return null;
+      value += r.value; err += r.err; loose = loose || !!r.loose;
+    }
+    return { value, err, loose };
+  };
+  const r1 = run(200), r2 = r1 && run(137);
+  if (!r1 || !r2) return none('numeric', '数値積分の途中で値が定まらない点に当たったため、計算をやめました（区間の中に特異点がある可能性）');
+  let value = r1.value, err = r1.err;
+  const disagree = Math.abs(r1.value - r2.value) > 10 * (r1.err + r2.err) + 1e-13 * Math.abs(r1.value);
+  if (a.v > b.v) value = -value;
+  const res = { status: 'approx', a: a.v, b: b.v, value, err, errKind: 'estimate', loose: r1.loose || r2.loose || disagree, disagree,
+    method: '適応ガウス＝クロンロッド法（7-15 点、最初に 200 等分。137 等分でも計算して照合）' };
   res.cond = jumps.length ? `区間の中の跳び（x≈${jumps.map(x => fmt(x)).join('、')}）で区間を分けて計算（有界で不連続点が有限個なら積分できる）` : '区間で f は有界で、数値の調べでは不連続点が見つからなかった';
-  // 原始関数があれば照合して示す
   if (A.antideriv && A.antideriv.status === 'exact' && !A.antideriv.poly && !jumps.length) {
-    const Fb = A.antideriv.F(b), Fa = A.antideriv.F(a);
+    const Fb = A.antideriv.F(b.v), Fa = A.antideriv.F(a.v);
     if (Number.isFinite(Fb - Fa)) res.byAntideriv = Fb - Fa;
   }
   return res;
 }
 
+// x0 は resolveNumber の結果。多項式で x0 が有理数なら厳密
 export function tangentAt(A, x0) {
   const { f } = A;
-  const y0 = f(x0);
-  if (!Number.isFinite(y0)) return { status: 'none', x0, reason: `x=${fmt(x0)} は定義域の外です` };
-  if (!A.deriv || A.deriv.status !== 'exact') return { status: 'none', x0, y0, reason: '導関数が求まっていません' };
-  const m = A.deriv.df(x0);
-  // 片側の差分商が合うか（角・縦の接線）
-  const h = 1e-6 * Math.max(1, Math.abs(x0));
-  const left = (y0 - f(x0 - h)) / h, right = (f(x0 + h) - y0) / h;
+  const x = x0.v, y0 = f(x);
+  if (!Number.isFinite(y0)) return { status: 'none', x0: x, reason: `x=${fmt(x)} は定義域の外です` };
+  if (!A.deriv || A.deriv.status !== 'exact') return { status: 'none', x0: x, y0, reason: '導関数が求まっていません' };
+  if (A.domain && A.domain.breaks && A.domain.breaks.some(b => b.exact && Math.abs(b.x - x) < 1e-12 * (1 + Math.abs(x)))) return { status: 'none', x0: x, reason: `x=${fmt(x)} では f が定義されません` };
+  const m = A.deriv.df(x);
+  const h = 1e-6 * Math.max(1, Math.abs(x));
+  const left = (y0 - f(x - h)) / h, right = (f(x + h) - y0) / h;
   if (!Number.isFinite(m) || !Number.isFinite(left) || !Number.isFinite(right) || Math.abs(left - right) > 1e-3 * (1 + Math.abs(left) + Math.abs(right))) {
-    return { status: 'none', x0, y0, left, right, reason: `x=${fmt(x0)} で微分できません（左右の差分商 ${fmt(left, 4)}・${fmt(right, 4)}）` };
+    return { status: 'none', x0: x, y0, left, right, reason: `x=${fmt(x)} で微分できません（左右の差分商 ${fmt(left, 4)}・${fmt(right, 4)}）` };
   }
-  let exact = null;
-  if (A.poly) {
-    // 点が有限小数なら、傾きと値を厳密に
-    const q = Q.fromNumber(x0);
-    const qy = P.eval(A.poly, q), qm = P.eval(P.deriv(A.poly), q);
-    exact = { x0: q, y0: qy, m: qm };
+  if (A.poly && x0.q) {
+    const qy = P.eval(A.poly, x0.q), qm = P.eval(P.deriv(A.poly), x0.q);
+    return { status: 'exact', x0: x, y0: qy.toNumber(), m: qm.toNumber(), exact: { x0: x0.q, y0: qy, m: qm } };
   }
-  return { status: exact ? 'exact' : 'approx', x0, y0, m, exact };
+  return { status: 'approx', x0: x, y0, m, exact: null, why: A.poly ? '点が有理数でない（π・√ など）ため、浮動小数点で計算' : '導関数の式に点の値を浮動小数点で代入' };
+}
+
+// 有理数 t と実数 s = a + b√r（r > 0）の大小を厳密に：sign(t − s)
+export function cmpQSurd(t, s) {
+  t = Q.of(t);
+  const c = t.sub(s.a);
+  if (s.b.isZero()) return c.sign();
+  if (s.r < 0n) throw new RangeError('複素数とは比べられません');
+  const sb = s.b.sign();
+  if (c.sign() !== sb) return c.isZero() ? -sb : c.sign();
+  const lhs = c.mul(c), rhs = s.b.mul(s.b).mul(new Q(s.r));
+  const k = lhs.cmp(rhs);
+  return k === 0 ? 0 : k > 0 ? c.sign() : -c.sign();
 }

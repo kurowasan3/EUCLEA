@@ -47,7 +47,7 @@ t = await secText('導関数');
 ok((await page.locator('.wb-sec').first().locator('annotation').allTextContents()).some(s => s.includes('\\cos')), '式を sin x に変えると導関数が cos x に');
 ok((await secText('増減表')).includes('近似'), 'sin x の増減表は「近似」（表示範囲で数値）');
 t = await secText('定積分');
-ok(t.includes('近似') && t.includes('誤差の見積もり'), '多項式でない関数の定積分は近似＋誤差の見積もり');
+ok(t.includes('近似') && t.includes('誤差推定値') && t.includes('保証された誤差の上界ではありません'), '多項式でない関数の定積分は近似＋誤差推定値（保証された上界ではないと明記）');
 await page.fill('#wba', '0'); await page.fill('#wbb', 'pi'); await settle();
 ok((await secL('定積分').locator('annotation').allTextContents()).some(s => /\\approx 2(\b|$)/.test(s)), '∫₀^π sin x ≈ 2（区間に π を入れられる）');
 
@@ -55,9 +55,28 @@ ok((await secL('定積分').locator('annotation').allTextContents()).some(s => /
 await page.fill('#wbf', '1/x'); await page.fill('#wba', '-1'); await page.fill('#wbb', '1'); await settle();
 t = await secText('定積分');
 ok(t.includes('計算しない') && t.includes('広義積分'), '∫_{−1}^{1} 1/x は計算しない（理由つき）');
-ok((await secText('定義域')).includes('値が定まらない') || (await secText('定義域')).includes('発散'), '1/x の x=0 を知らせる');
+{ const d = await secText('定義域'); ok(d.includes('分母が 0') && d.includes('厳密'), `1/x の x=0（分母の根）を厳密に知らせる`); }
 await page.fill('#wbf', 'e^(-x^2)'); await settle();
 ok((await secText('不定積分')).includes('計算しない'), 'e^(−x²) の不定積分は計算しない');
+
+// ---- 監査（2026-12-17）で直した点を画面でも確かめる
+await page.fill('#wbf', 'x'); await page.fill('#wba', '0'); await page.fill('#wbb', 'pi'); await settle();
+ok(await secL('定積分').locator('h3 .wb-badge').innerText() === '近似', '∫₀^π x dx：端が π なので札は「近似」（厳密と出さない）');
+await page.fill('#wbb', '1/3'); await settle();
+ok((await secText('定積分')).includes('厳密') && (await secL('定積分').locator('annotation').allTextContents()).some(s => s.includes('\\frac{1}{18}')), '∫₀^{1/3} x dx = 1/18（厳密）');
+await page.fill('#wbf', 'x^2'); await page.fill('#wbx0', '1/3'); await settle();
+ok((await secL('接線').locator('annotation').allTextContents()).some(s => s.includes('x_0 = \\frac{1}{3}')) && (await secText('接線')).includes('厳密'), 'x₀=1/3 の接線を 1/3 で厳密に');
+await page.fill('#wbf', 'e^(-1000000(x-0.123)^2)'); await page.fill('#wba', '-5'); await page.fill('#wbb', '5'); await settle();
+ok((await secL('定積分').locator('annotation').allTextContents()).some(s => /0\.0017724/.test(s)), '細い山の積分 √π/1000 を見落とさない');
+await page.fill('#wbf', 'sin(1000x)'); await settle();
+t = await secText('増減表'); ok(t.includes('計算しない') && t.includes('狭めて'), 'sin(1000x)：表示範囲で調べきれないので増減表を出さない');
+await page.fill('#wbf', 'sqrt(-1-x^2)'); await settle();
+ok((await page.locator('.wb-err').innerText()).includes('どこでも') && await page.locator('.wb-out .wb-sec').count() === 0, 'どこでも定義されない式は、結果を出さずに知らせる');
+await page.fill('#wbf', Array(80).fill('sin(x)').join('+')); await settle();
+ok((await page.locator('.wb-err').innerText()).includes('長すぎ'), '長すぎる式は断る（分かる理由）');
+await page.fill('#wbf', '0*ln(x)'); await page.locator('input[data-k="d1"]').check(); await settle();
+const drawn = await page.evaluate(() => { const c = document.querySelector('.wb-graph canvas'); return !!c; });
+ok(drawn, '0·ln x も描ける');
 
 // ---- タップで接線
 await page.fill('#wbf', 'x^2'); await page.fill('#wbx0', ''); await settle();
@@ -104,6 +123,10 @@ const before = await page.locator('.wb-svg polygon').getAttribute('points');
 await page.locator('.wb-t input').fill('0'); await page.locator('.wb-t input').dispatchEvent('input');
 ok(await page.locator('.wb-svg polygon').getAttribute('points') !== before, 't を動かすと図が変わる');
 
+await page.fill('#wbA', '0 -1 1 0\n1 0 0 1\n0 0 0 -1\n0 0 1 0'); await settle();
+ok((await secText('対角化')).includes('対角化できません'), '固有値 ±i が重根で対角化できない 4×4 を判定（以前は「判定しません」）');
+await page.fill('#wbA', '0 -1\n1 0'); await settle();
+ok((await secText('対角化')).includes('複素数の範囲で'), '回転行列は複素数の範囲でだけ対角化できる');
 await page.fill('#wbA', '1 1\n0 1'); await settle();
 ok((await secText('対角化')).includes('対角化できません'), '[[1,1],[0,1]] は対角化できない');
 await page.fill('#wbA', '1 2\n3 4'); await settle();

@@ -1,7 +1,7 @@
 // 有理数の行列の厳密な計算（ワークベンチの「線形代数」）
 //   成分はすべて Q（js/rational.js）。浮動小数点は、厳密に書けない固有値の近似と図にだけ使う。
 
-import { Q, Q0, Q1, P, Surd, allRoots } from './rational.js';
+import { Q, Q0, Q1, P, Surd, allRoots, sturmCount } from './rational.js';
 
 export const FILE_VERSION = '0.34.0';
 
@@ -20,13 +20,15 @@ export function parseMatrix(src) {
   if (rows.some(r => r.length !== m)) throw new Error('行によって成分の数が違います');
   if (rows.length > 8 || m > 8) throw new Error('8×8 までにしてください');
   return rows.map((r, i) => r.map((x, j) => {
-    try { return Q.parse(x); } catch { throw new Error(`${i + 1}行${j + 1}列の「${x}」を数として読めません`); }
+    if (x.length > 40) throw new Error(`${i + 1}行${j + 1}列の成分が長すぎます（40文字まで）`);
+    try { return Q.parse(x); } catch { throw new Error(`${i + 1}行${j + 1}列の「${x.slice(0, 20)}」を数として読めません（整数・分数・小数で入れてください）`); }
   }));
 }
 export function parseVector(src) {
   const parts = String(src).trim().replace(/^\(|\)$|^\[|\]$/g, '').split(/[\s,;]+/).filter(Boolean);
   if (!parts.length) return null;
-  return parts.map((x, i) => { try { return Q.parse(x); } catch { throw new Error(`b の${i + 1}番目「${x}」を数として読めません`); } });
+  if (parts.length > 8) throw new Error('b の成分が多すぎます（8個まで）');
+  return parts.map((x, i) => { if (x.length > 40) throw new Error(`b の${i + 1}番目が長すぎます（40文字まで）`); try { return Q.parse(x); } catch { throw new Error(`b の${i + 1}番目「${x}」を数として読めません`); } });
 }
 
 // ---------------------------------------------------------------- 基本
@@ -146,7 +148,7 @@ export function eigen(A) {
   const cp = charPoly(A);
   const roots = allRoots(cp);
   const vals = roots.map(r => {
-    const out = { mult: r.mult, exact: r.exact, approx: r.approx, real: r.approx.im === 0 };
+    const out = { mult: r.mult, exact: r.exact, approx: r.approx, real: r.approx.im === 0, err: r.err };
     if (r.exact && r.exact.isRational()) {
       const lam = r.exact.a;
       const B = A.map((row, i) => row.map((x, j) => (i === j ? x.sub(lam) : x)));
@@ -161,18 +163,22 @@ export function eigen(A) {
     }
     return out;
   });
-  // 対角化：固有多項式が重根を持たなければ（複素数の範囲で）対角化できる。重根があるときは、有理固有値の幾何的重複度で判定
-  const sf = P.deg(P.gcd(cp, P.deriv(cp))) === 0;
-  let diag;
-  if (sf) diag = { ok: true, why: '固有多項式が重根を持たない（固有値がすべて異なる）', field: vals.every(v => v.real) ? 'R' : 'C' };
+  // 対角化（複素数の範囲）：最小多項式が重根を持たない ⇔ s(A) = 0（s は固有多項式の平方因子の無い部分）。有理数で厳密に確かめる
+  //   実数の範囲：さらに s の実根の数（シュトゥルム列、厳密）が s の次数に等しい
+  const sq = P.squarefree(cp);
+  let S = A.map(r => r.map(() => Q0));
+  for (let k = sq.length - 1; k >= 0; k--) S = M.add(M.mul(S, A), M.scale(M.id(n), sq[k]));
+  const ok = S.every(r => r.every(x => x.isZero()));
+  const distinct = P.deg(sq), nReal = sturmCount(sq);
+  const field = nReal === distinct ? 'R' : 'C';
+  const sf = P.deg(sq) === n;
+  let why;
+  if (ok) why = sf ? '固有多項式が重根を持たない（固有値がすべて異なる）' : '重根があるが、最小多項式が重根を持たない（固有多項式の平方因子の無い部分 s について s(A) = O を有理数で確かめた）';
   else {
-    const multiple = vals.filter(v => v.mult > 1);
-    if (multiple.every(v => v.vectors)) {
-      const bad = multiple.find(v => v.geom < v.mult);
-      diag = bad ? { ok: false, why: `固有値 ${bad.exact.toTeX()} の重複度 ${bad.mult} に対し、固有空間の次元が ${bad.geom}` }
-        : { ok: true, why: 'どの重根でも、固有空間の次元が重複度に等しい', field: vals.every(v => v.real) ? 'R' : 'C' };
-    } else diag = { ok: null, why: '重根の固有値が有理数でないため、ここでは判定しません' };
+    const bad = vals.find(v => v.vectors && v.geom < v.mult);
+    why = bad ? `固有値 ${bad.exact.toTeX()} の重複度 ${bad.mult} に対し、固有空間の次元が ${bad.geom}` : '最小多項式が重根を持つ（固有多項式の平方因子の無い部分 s について s(A) ≠ O）';
   }
+  const diag = { ok, why, field: ok ? field : null, realRoots: nReal, distinct };
   return { charPoly: cp, values: vals, diag };
 }
 

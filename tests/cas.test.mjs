@@ -124,7 +124,7 @@ for (const [src, a, b, want] of I) {
   ok(A.integral.status === 'exact' && A.integral.valueTeX === '-2', '∫₀² (x³−3x)dx = −2（厳密）');
   ok(A.tangent.status === 'exact' && A.tangent.exact.m.eq(Q.of(9)) && A.tangent.exact.y0.eq(Q.of(2)), 'x=2 の接線：傾き 9、点 (2,2)');
 }
-{ const A = analyzeFunction('x^3-3x', { interval: [0, 0.1] }); ok(A.integral.valueTeX === '-\\frac{599}{40000}', '端が小数でも厳密：∫₀^0.1 (x³−3x)dx = 1/40000 − 3/200 = −599/40000'); }
+{ const A = analyzeFunction('x^3-3x', { interval: ['0', '0.1'] }); ok(A.integral.valueTeX === '-\\frac{599}{40000}', '端が小数でも厳密：∫₀^0.1 (x³−3x)dx = 1/40000 − 3/200 = −599/40000'); }
 // 2次の無理数の極値（厳密）
 { const A = analyzeFunction('x^3-6x'); const p0 = A.table.points;
   ok(p0[0].xTeX === '-\\sqrt{2}' && p0[0].valueTeX === '4\\sqrt{2}' && p0[1].valueTeX === '-4\\sqrt{2}', 'x³−6x：x=±√2 で極値 ±4√2（厳密）'); }

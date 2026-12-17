@@ -4,7 +4,7 @@
 //   本文の塊用 … euclea-chunks（data/b/<塊>.json?h=<中身のハッシュ>。URL が中身で決まるので「まずキャッシュ」。
 //                 一覧（data/index.json）を取り直したときに，一覧に無くなった塊・古いハッシュの塊を消す）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'euclea-v0.7.0';
+const VERSION = 'euclea-v0.7.1';
 const FILES = [
   "./",
   "index.html",

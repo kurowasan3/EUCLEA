@@ -131,7 +131,16 @@ export const P = {
     return { q: P.norm(q), r };
   },
   monic(a) { a = P.norm(a); return a.length ? P.scale(a, a[a.length - 1].inv()) : a; },
-  gcd(a, b) { a = P.norm(a); b = P.norm(b); while (b.length) [a, b] = [b, P.divmod(a, b).r]; return P.monic(a); },
+  // 正の数を掛けて、整数係数で係数の最大公約数が 1 の多項式に（符号は変えない。ユークリッドの互除法の係数の膨張を抑える）
+  primitive(a) {
+    a = P.norm(a);
+    if (!a.length) return a;
+    let L = 1n; for (const c of a) L = L / bgcd(L, c.d) * c.d;
+    const ints = a.map(c => c.n * (L / c.d));
+    const g = ints.reduce((x, y) => bgcd(x, y), 0n) || 1n;
+    return ints.map(x => new Q(x / g));
+  },
+  gcd(a, b) { a = P.primitive(a); b = P.primitive(b); while (b.length) [a, b] = [b, P.primitive(P.divmod(a, b).r)]; return P.monic(a); },
   // 平方因子を持たない部分（重根を1つにする）：p / gcd(p, p')
   squarefree(a) { const g = P.gcd(a, P.deriv(a)); return P.monic(P.divmod(a, g).q); },
   toPlain(a, v = 'x') { return P.toTeX(a, v, true); },
@@ -267,8 +276,41 @@ export function numericRoots(p) {
     });
     if (moved < 1e-15) break;
   }
-  return z.map(r => (Math.abs(r.im) < 1e-10 * (1 + Math.abs(r.re)) ? { re: r.re, im: 0 } : r))
-    .sort((x, y) => x.re - y.re || x.im - y.im);
+  // 実数か複素数かは、ここでは決めない（虚部が小さいだけの複素数がある）。allRoots がシュトゥルム列で決める
+  return z.sort((x, y) => x.re - y.re || x.im - y.im);
+}
+
+// 数値の根 x の近くの有理数（連分数の近似分数）で、本当に根になるものを探す（厳密に P(c) = 0 を確かめる）
+function recoverRational(p, x) {
+  if (!Number.isFinite(x)) return null;
+  const cands = [];
+  let h0 = 1n, h1 = 0n, k0 = 0n, k1 = 1n, y = x;
+  for (let it = 0; it < 30; it++) {
+    const a = Math.floor(y);
+    if (!Number.isFinite(a) || Math.abs(a) > 1e17) break;
+    const A = BigInt(a);
+    [h0, h1] = [A * h0 + h1, h0]; [k0, k1] = [A * k0 + k1, k0];
+    if (k0 > 10n ** 12n) break;
+    cands.push(new Q(h0, k0));
+    const fr = y - a; if (fr < 1e-12) break; y = 1 / fr;
+  }
+  for (const c of cands) if (P.eval(p, c).isZero()) return c;
+  return null;
+}
+
+// 数値の根 z の誤差の目安：円板 |w − z| ≤ n·|p(z)/p′(z)| には p の根がある（古典的な結果）。
+//   p(z) は浮動小数点で評価するので、評価の丸め誤差の上限 2n·ε·Σ|c_i||z|^i を足す。浮動小数点の計算なので「目安」で、保証ではない
+export function rootErr(poly, z) {
+  const c = P.norm(poly).map(x => x.toNumber()), n = c.length - 1;
+  let pr = c[n], pi = 0, dr = 0, di = 0, bound = Math.abs(c[n]);
+  const az = Math.hypot(z.re, z.im);
+  for (let i = n - 1; i >= 0; i--) {
+    [dr, di] = [dr * z.re - di * z.im + pr, dr * z.im + di * z.re + pi];
+    [pr, pi] = [pr * z.re - pi * z.im + c[i], pr * z.im + pi * z.re];
+    bound = bound * az + Math.abs(c[i]);
+  }
+  const pv = Math.hypot(pr, pi) + 2 * n * Number.EPSILON * bound, dv = Math.hypot(dr, di);
+  return dv > 0 ? n * pv / dv : Infinity;
 }
 
 // 多項式のすべての根：厳密に書けるもの（有理数・2次の無理数）と数値のもの
@@ -279,6 +321,21 @@ export function allRoots(p) {
   const { roots, rest, complete } = rationalRoots(p);
   for (const r of roots) out.push({ exact: new Surd(r.q), approx: { re: r.q.toNumber(), im: 0 }, mult: r.mult });
   let restP = rest;
+  // 有理根の候補が多すぎて調べきれなかったとき：数値の根に近い有理数を推測し、厳密に確かめて外す
+  if (!complete) {
+    for (let found = true; found && P.deg(restP) >= 1;) {
+      found = false;
+      for (const z of numericRoots(restP)) {
+        if (Math.abs(z.im) > 1e-6 * (1 + Math.abs(z.re))) continue;
+        const c = recoverRational(restP, z.re);
+        if (!c) continue;
+        let mult = 0;
+        while (P.deg(restP) >= 1 && P.eval(restP, c).isZero()) { restP = P.divmod(restP, [c.neg(), Q1]).q; mult++; }
+        out.push({ exact: new Surd(c), approx: { re: c.toNumber(), im: 0 }, mult });
+        found = true; break;
+      }
+    }
+  }
   // 残りの重根：平方因子の分解（gcd）で重複度をそろえる
   const pieces = [];
   if (P.deg(restP) >= 1) {
@@ -300,7 +357,28 @@ export function allRoots(p) {
       const rs = quadraticRoots(poly);
       if (rs) { for (const s of rs) { const v = s.toNumber(); out.push({ exact: s, approx: typeof v === 'number' ? { re: v, im: 0 } : v, mult }); } continue; }
     }
-    for (const z of numericRoots(poly)) out.push({ exact: null, approx: z, mult });
+    // 実根の数はシュトゥルム列で厳密に数え、虚部の小さい順にその数だけを実数とする
+    const zs = numericRoots(poly), k = sturmCount(poly);
+    const order = zs.map((z, i) => [Math.abs(z.im), i]).sort((a, b) => a[0] - b[0]);
+    const realIdx = new Set(order.slice(0, k).map(([, i]) => i));
+    zs.forEach((z, i) => out.push({ exact: null, approx: realIdx.has(i) ? { re: z.re, im: 0 } : z, mult, err: rootErr(poly, z) }));
   }
   return out.sort((x, y) => x.approx.re - y.approx.re || x.approx.im - y.approx.im);
+}
+
+// シュトゥルム列：多項式 p の相異なる実根の個数（厳密。浮動小数点を使わない）
+export function sturmCount(p) {
+  p = P.norm(p);
+  if (P.deg(p) < 1) return 0;
+  const seq = [P.primitive(p), P.primitive(P.deriv(p))];
+  while (P.deg(seq[seq.length - 1]) > 0) {
+    const r = P.divmod(seq[seq.length - 2], seq[seq.length - 1]).r;
+    if (!r.length) break;
+    seq.push(P.primitive(r.map(c => c.neg())));   // 正の数倍は符号の変化の数を変えない
+  }
+  // 重根があるときは gcd で割った列と同じ数になる（最後の項で割っても符号の変化の数は変わらない）
+  const changes = (signs) => { let c = 0, last = 0; for (const s of signs) { if (!s) continue; if (last && s !== last) c++; last = s; } return c; };
+  const lead = (q) => q[q.length - 1].sign();
+  const atNeg = seq.map(q => (P.deg(q) % 2 === 0 ? 1 : -1) * lead(q)), atPos = seq.map(lead);
+  return changes(atNeg) - changes(atPos);
 }
