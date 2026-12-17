@@ -167,7 +167,12 @@ export function eigen(A) {
   //   h が2次なら Q 上既約で、共役な2根の幾何的重複度は等しい → 和の半分。和が deg h なら各 1、m·deg h なら各 m（どれも 1 以上 m 以下なので）。
   //   それ以外は根ごとには決めず、和だけを返す（geomSum）。h(A) は有理数の行列なので、ここまで厳密
   const evalAt = (q) => { let S = A.map(r => r.map(() => Q0)); for (let k = q.length - 1; k >= 0; k--) S = M.add(M.mul(S, A), M.scale(M.id(n), q[k])); return S; };
-  for (const { poly, mult } of squarefreeDecomposition(cp)) {
+  const decomp = squarefreeDecomposition(cp);
+  for (const { poly, mult } of decomp) {
+    if (mult === 1) {   // 1 ≤ 幾何的重複度 ≤ 代数的重複度 = 1
+      for (const v of vals) if (v.mult === 1 && v.geom == null) v.geom = 1;
+      continue;
+    }
     let h = poly;
     for (const r of rationalRoots(h).roots) for (let k = 0; k < r.mult; k++) h = P.divmod(h, [r.q.neg(), Q1]).q;
     const d = P.deg(h);
@@ -186,11 +191,13 @@ export function eigen(A) {
 
   // 対角化（複素数の範囲）：最小多項式が重根を持たない ⇔ s(A) = 0（s は固有多項式の平方因子の無い部分）。有理数で厳密に確かめる
   //   実数の範囲：さらに s の実根の数（シュトゥルム列、厳密）が s の次数に等しい
-  const sq = P.squarefree(cp);
+  const sq = decomp.reduce((acc, d) => P.mul(acc, d.poly), [Q1]);
   let S = A.map(r => r.map(() => Q0));
   for (let k = sq.length - 1; k >= 0; k--) S = M.add(M.mul(S, A), M.scale(M.id(n), sq[k]));
   const ok = S.every(r => r.every(x => x.isZero()));
-  const distinct = P.deg(sq), nReal = sturmCount(sq);
+  // 実根の数：allRoots は有理数・2次の無理数を厳密に、それ以外の因子はシュトゥルム列で実数か決めている（ここで数え直さない）
+  const distinct = P.deg(sq), nReal = vals.filter(v => v.real).length;
+  if (vals.length !== distinct) throw new Error('固有値の数が固有多項式の相異なる根の数と合いません');
   const field = nReal === distinct ? 'R' : 'C';
   const sf = P.deg(sq) === n;
   let why;

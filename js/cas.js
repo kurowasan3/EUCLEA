@@ -557,7 +557,7 @@ function polyAst(p, v) {
 }
 
 // ---------------------------------------------------------------- 入力の上限（ブラウザを止めないため）
-export const INPUT_LIMITS = { chars: 300, nodes: 400, depth: 40 };
+export const INPUT_LIMITS = { chars: 300, nodes: 400, depth: 20 };   // 括弧 20 段（Phase 2：40 段では計算に数秒かかる式があった）
 // 対応していない関数名：parser は知らない文字の並びを文字の積として読む（sec x → s·e·c·x、log10(x) → ln(10)·x）。
 //   黙って別の式を計算しないように、ここで止めて書き方を示す
 const UNSUPPORTED = { arsinh: 'ln(x+sqrt(x^2+1))', asinh: 'ln(x+sqrt(x^2+1))', arcosh: 'ln(x+sqrt(x^2-1))', acosh: 'ln(x+sqrt(x^2-1))',
@@ -724,7 +724,7 @@ export function analyzeFunction(src, opts = {}) {
   if (!poly) {
     let any = false;
     for (let i = 0; i <= 600 && !any; i++) any = Number.isFinite(f(lo + (hi - lo) * i / 600));
-    if (!any) return { ...out, error: `表示範囲 [${fmt(lo, 4)}, ${fmt(hi, 4)}] のどこでも f(x) の値が定まりません（定義域を確かめてください）` };
+    if (!any) return { ...out, error: `表示範囲 [${fmt(lo, 4)}, ${fmt(hi, 4)}] で調べた 601 点のどこでも f(x) の値が定まりません（定義域を確かめてください。孤立した点でだけ定義される場合は、この調べでは見つけられません）` };
   }
 
   // 導関数：表示は簡約した式、数値は簡約前の式（簡約で定義域が広がらないように）で、さらに f の定義域に制限する
@@ -973,7 +973,7 @@ export function definiteIntegral(A, a, b) {
   let disagree = Math.abs(r1.value - r2.value) > 10 * (r1.err + r2.err) + 1e-13 * Math.abs(r1.value);
   // 区間演算で ∫ を必ず挟む（f が [lo, hi] で定義され有界であることの証明にもなる）。挟めなければ bound は無し
   const size = astSize(A.ast) + (A.deriv && A.deriv.raw ? astSize(A.deriv.raw) : 0);
-  const enc = integralEnclosure(A.ast, lo, hi, { v: A.v, params: A.params || {}, dAst: A.deriv && A.deriv.raw, budget: Math.max(500, Math.min(12000, Math.floor(3e6 / size))), target: 1e-10 });
+  const enc = integralEnclosure(A.ast, lo, hi, { v: A.v, params: A.params || {}, dAst: A.deriv && A.deriv.raw, budget: Math.max(400, Math.min(12000, Math.floor(6e5 / size))), target: 1e-10 });
   let unreliable = false, method = '適応ガウス＝クロンロッド法（7-15 点、最初に 200 等分。137 等分でも計算して照合）';
   if (enc) {
     const inside = (v) => v >= enc.lo && v <= enc.hi;

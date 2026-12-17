@@ -69,6 +69,8 @@ process.exit(ok ? 0 : 1);`]],
   ['ワークベンチの記号計算・数値解析（cas.js・rational.js：既知の導関数・積分・根・特異点・増減表）', 'node', ['tests/cas.test.mjs']],
   ['ワークベンチの行列の厳密な計算（linalg.js：行列式・逆行列・連立方程式・固有値・対角化・恒等式）', 'node', ['tests/linalg.test.mjs']],
   ['ワークベンチの敵対的監査（2026-12-17）の再現テスト：厳密の条件・特異点・広義積分・細い山・桁落ち・対角化・グラフの跳び・入力の上限', 'node', ['tests/audit_math.test.mjs']],
+  ['数学エンジンの独立検証 Phase 2 の再現テストと性質のテスト（数の書き方・未対応の関数・三角関数の零点・極・区間演算の保証された範囲・幾何的重複度）', 'node', ['tests/audit_math_phase2.test.mjs']],
+  ['数学エンジンの差分テスト（SymPy・mpmath を参照に：導関数・不定積分・定積分・多項式・行列）', py, ['tests/differential_sympy.py']],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
