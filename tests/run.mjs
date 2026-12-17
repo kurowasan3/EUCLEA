@@ -66,10 +66,12 @@ process.exit(ok ? 0 : 1);`]],
   ['サーバー側の書き込み制限（supabase/guard.sql を PostgreSQL＝PGlite で）', 'node', ['tests/server_guard.test.mjs']],
   ['CSS の変数に定義の無いものが無い', 'node', ['tools/css_unused.mjs', '--check']],
   ['複素数平面・ベクトルの式（plane.js）の単体テスト', 'node', ['tests/plane.test.mjs']],
+  ['ワークベンチの記号計算・数値解析（cas.js・rational.js：既知の導関数・積分・根・特異点・増減表）', 'node', ['tests/cas.test.mjs']],
+  ['ワークベンチの行列の厳密な計算（linalg.js：行列式・逆行列・連立方程式・固有値・対角化・恒等式）', 'node', ['tests/linalg.test.mjs']],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']], ['単元別の画面と、検索の分野の絞り込み・リセット（スマートフォンの幅）', 'node', ['tests/e2e_units.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']], ['単元別の画面と、検索の分野の絞り込み・リセット（スマートフォンの幅）', 'node', ['tests/e2e_units.mjs']], ['数学ワークベンチ（計算とグラフの連動・タップで接線・厳密／近似／計算しない・行列）', 'node', ['tests/e2e_workbench.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {

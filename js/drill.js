@@ -343,6 +343,7 @@ export function renderDrillHome(view, ctx) {
           <small>${b ? `ベスト ${b.ok}/${b.n}・${fmtTime(b.ms)}` : 'まだ記録なし'}</small>
         </button>`;
       }).join('')}</div>
+      <p class="muted" style="margin-top:16px">自分の式や行列で確かめるときは <a href="#wb">数学ワークベンチ</a>（導関数・増減表・積分・行列式・固有値）。</p>
     </div>`;
   view.querySelector('#dsize').addEventListener('change', (e) => { st.size = +e.target.value; ctx.save(); });
   view.querySelectorAll('.drill-card').forEach(b => b.addEventListener('click', () => runDrill(view, ctx, b.dataset.t)));

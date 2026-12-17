@@ -374,6 +374,7 @@ export class Graph {
     }
     this.trace = best || { x, y: this.wy(py), color: null };
     this.draw();
+    if (this.onTap) this.onTap(this.trace);   // ワークベンチ：タップした x で接線・微分係数を出す
   }
 
   requestDraw() {
