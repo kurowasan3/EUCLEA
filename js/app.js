@@ -25,12 +25,15 @@ import * as M_CAS from './cas.js';
 import * as M_LIN from './linalg.js';
 import * as M_RAT from './rational.js';
 import * as M_IV from './interval.js';
+import * as M_RICH from './rich.js';
+import * as M_PLOT from './plot.js';
+import { validateRich, renderRich, mountRich } from './rich.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, EXAM_LEVELS, COURSES, courseById, courseFieldKeys, courseOfField, levelNameOf, levelNamesFor, lvPass,
   FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
-  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques,
+  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadRich,
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
@@ -1193,6 +1196,21 @@ function answerFigureHTML(list) {
     ${af.n ? `<p class="afig-note">${af.n}</p>` : ''}</div>`).join('') +
     '<p class="muted small afig-help">境界の実線は含む，破線は含まない。指でずらす・＋−で拡大縮小できます。</p>';
 }
+// リッチ解説（data/rich.json にあるときだけ。既存の解説はそのまま、その下に足す）。読めない・形が合わないときは出さない
+function mountRichHost(root, problemHTML) {
+  const host = root.querySelector('.rx-host:not([data-done])');
+  if (!host) return;
+  host.dataset.done = '1';
+  const pid = host.dataset.pid;
+  loadRich().then(docs => {
+    const doc = docs[pid];
+    if (!doc || !host.isConnected) return;
+    const v = validateRich(doc);
+    if (!v.ok) { console.warn(`リッチ解説 ${pid} を表示しません：`, v.errors); return; }
+    host.innerHTML = renderRich(doc, { problemHTML });
+    mountRich(host, doc, { math, tex });
+  }).catch(() => { /* オフラインで未取得など：既存の解説だけを出す */ });
+}
 function mountAnswerFigures(root) {
   $$('.afig-host:not([data-on])', root).forEach((host) => {
     host.dataset.on = '1';
@@ -2140,6 +2158,7 @@ function renderWritten(step, e) {
       <div id="after"></div>`;
     math(fb);
     mountAnswerFigures(fb);
+    mountRichHost(fb, b.q);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !sp.length) grade(null);
@@ -2154,7 +2173,7 @@ function renderWritten(step, e) {
         ${techChipsHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
-      </div>`;
+      </div><div class="rx-host" data-pid="${esc(e.id)}"></div>`;
   }
 
   function specAnswerHTML() {
@@ -2253,7 +2272,7 @@ function renderWritten(step, e) {
         ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn" id="similar">類題を1問追加</button>` : ''}
         <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
       </div>`;
-    math(after); mountAnswerFigures(after);
+    math(after); mountAnswerFigures(after); mountRichHost(after, b.q);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
@@ -2974,7 +2993,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.7.2（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.8.0（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
@@ -3127,6 +3146,7 @@ bootWarn();
 loadCatalog().then((meta) => {
   ready = true;
   setTimeout(() => loadTechniques().then(t => { TECH = t; }).catch(() => {}), 800);   // 解説の解法リンク・定着度で使う
+  setTimeout(() => loadRich().catch(() => {}), 1500);   // リッチ解説（小さい）：オフラインでも出せるように先に取っておく（Service Worker が保存する）
   route();
   initSync();
   if (meta.ok) dataWarn();
@@ -3135,7 +3155,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

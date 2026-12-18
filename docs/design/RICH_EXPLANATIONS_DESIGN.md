@@ -202,3 +202,25 @@
 - 3D の静的な図（既存の `graph3d` を、答えの図と同じく対話的なまま使う）。
 - 概念・定理のデータ（`c.…`・`t.…`）の本体。ID の欄だけ用意する。
 - 既存の解説の一括変換。
+
+## 9. 実装（2026-12-18、v0.8.0）
+
+| 部品 | ファイル |
+|---|---|
+| 検査・表示・教材 | `js/rich.js`（`validateRich`・`renderRich`・`mountRich`・`widgetState`・`widgetCompute`） |
+| 図・グラフ（SVG） | `js/plot.js`（`renderPlot`：function・sequence・contour・linear-map・vectors） |
+| 検算の実行 | `tools/rich_checks.mjs`（`node tools/rich_checks.mjs` で一覧） |
+| データ | `content/rich/<問題ID>.json` → `tools/build_app_data.py` → `data/rich.json`（`catalog.js` の `loadRich`） |
+| 画面 | `js/app.js` の `mountRichHost`（解答・解説の下に足す。起動の後に `data/rich.json` を先に取っておき、オフラインでも出せるように） |
+| テスト | `tests/rich.test.mjs`（単体）・`tests/e2e_rich.mjs`（ブラウザ）・`tests/fixtures/rich-widgets.json`（教材5種類のテスト用文書） |
+
+検算の種類（`checks[].type`）：`derivative`・`identity`・`value`・`critical-points`・`hessian`・`eigenvalues`・`eigenvector`・`diagonalization`・`matrix-power-entry`・`matrix`・`limit`・`series-sum`・`power-series`・`factorial-ratio`・`factorial-value`・`partial-sums`。
+結果は exact（有理数・記号）・points（有理数の点で厳密に一致）・numeric（浮動小数点。証明ではない）を区別する。
+
+図と文章の食い違いを防ぐ仕組み：
+
+- 点の y・接線・固有ベクトル・凡例の式は、表示のたびにデータの式から計算する。
+- 図の点に `check` を付けると、その値が検算の値と一致することをテストで確かめる（白丸の極限の値など）。
+- 数列の極限の線は、同じ数列の検算（級数の和・極限）の値と一致しなければテストが落ちる。
+
+人による確認が必要な箇所は [docs/audit/rich-explanations-review-2026-12-18.md](../audit/rich-explanations-review-2026-12-18.md)。
