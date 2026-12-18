@@ -397,24 +397,23 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             continue
         rich[d['problem']] = d
     (out / 'rich.json').write_text(json.dumps({'dataVersion': version, 'docs': rich}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    # 数学知識体系（data/kb.json）：content/knowledge の概念・定理。中身の検査（関係・循環・仮定の参照・検算）は node のテスト（tests/kb.test.mjs）
-    kb = {'dataVersion': version, 'concepts': [], 'theorems': []}
+    # 数学知識体系（data/kb.json）：content/knowledge の概念・定理・問題との関係（euclea.kb/2）。中身の検査（関係・循環・証明の段・仮定の参照・検算）は node のテスト（tests/kb.test.mjs）
+    kb = {'schema': 'euclea.kb/2', 'dataVersion': version, 'concepts': [], 'theorems': [], 'links': []}
     kdir = content / 'knowledge'
-    for name in ('concepts', 'theorems'):
+    for name, key in (('concepts', 'records'), ('theorems', 'records'), ('problem-links', 'links')):
         f = kdir / f'{name}.json'
         if not f.exists():
             continue
         d = json.loads(f.read_text(encoding='utf-8'))
-        if d.get('schema') != 'euclea.kb/1':
-            raise SystemExit(f'{f.name}: schema が euclea.kb/1 ではありません')
-        kb[name] = d['records']
+        if d.get('schema') != 'euclea.kb/2':
+            raise SystemExit(f'{f.name}: schema が euclea.kb/2 ではありません')
+        kb['links' if name == 'problem-links' else name] = d[key]
     kids = [r['id'] for r in kb['concepts'] + kb['theorems']]
     if len(kids) != len(set(kids)):
         raise SystemExit('knowledge: ID が重複しています')
-    for r in kb['concepts'] + kb['theorems']:
-        for p in r.get('problems', []):
-            if p not in pub:
-                raise SystemExit(f'knowledge {r["id"]}: 問題 {p} は公開中の問題にありません')
+    for l in kb['links']:
+        if l['problem'] not in pub:
+            raise SystemExit(f'knowledge: 問題との関係 {l["problem"]} は公開中の問題にありません')
     (out / 'kb.json').write_text(json.dumps(kb, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # 解法カード：カードの内容と、結びつく問題の ID（難易度の低い順）
     lv = {e['id']: e['lv'] for e in index}

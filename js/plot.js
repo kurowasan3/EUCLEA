@@ -192,7 +192,7 @@ function functionPlot(spec, objects, uid) {
   const F = frame(spec, { equal: !!spec.equal });
   const v = spec.var || 'x';
   let body = axes(F, spec), defs = '';
-  const legend = [], data = { curves: [], points: [], tangent: null, area: null, asymptotes: [] }, descs = [];
+  const legend = [], data = { curves: [], points: [], tangent: null, secant: null, area: null, asymptotes: [] }, descs = [];
   const clip = `clip-path="url(#${uid}-c)"`;
   // 面積（網かけ）：曲線と x 軸の間。描くのは定義域の中だけ
   if (spec.area) {
@@ -240,6 +240,22 @@ function functionPlot(spec, objects, uid) {
     const lineTeX = mq && b0q ? `y = ${linTeX(mq, b0q, v)}` : `y = ${fmtNum(m)}(${v} - ${fmtNum(a.v)}) + ${fmtNum(y0)}`;
     legend.push({ style: { ...st, marker: 'diamond' }, tex: lineTeX, text: t.label || `${v} = ${fmtNum(a.v, a.q)} での接線（傾き ${fmtNum(m, mq)}）` });
     descs.push(`点 (${fmtNum(a.v, a.q)}, ${fmtNum(y0, yq)}) での接線、傾き ${fmtNum(m, mq)}`);
+  }
+  // 弦（2点を結ぶ直線）：端点・傾きはデータの式から計算する
+  if (spec.secant) {
+    const sc = spec.secant, ast = curveOf(sc.of, objects, v), f = fnOf(ast, v);
+    const a = num(sc.from, '弦の左端'), b = num(sc.to, '弦の右端');
+    const faq = a.q ? exactEval(ast, { [v]: a.q }) : null, fbq = b.q ? exactEval(ast, { [v]: b.q }) : null;
+    const fa = faq ? faq.toNumber() : f(a.v), fb = fbq ? fbq.toNumber() : f(b.v);
+    if (!Number.isFinite(fa) || !Number.isFinite(fb) || a.v === b.v) throw new Error('弦の端点で値が定まりません');
+    const mq = faq && fbq && a.q && b.q ? fbq.sub(faq).div(b.q.sub(a.q)) : null, m = mq ? mq.toNumber() : (fb - fa) / (b.v - a.v);
+    const st = STYLES[(sc.style ?? 2) % STYLES.length];
+    const Ls = (x) => fa + m * (x - a.v);
+    body += `<line ${pathAttr(st)} ${clip} x1="${r2(F.X(F.x0))}" y1="${r2(F.Y(Ls(F.x0)))}" x2="${r2(F.X(F.x1))}" y2="${r2(F.Y(Ls(F.x1)))}"/>`;
+    body += marker('square', F.X(a.v), F.Y(fa), st.cls) + marker('square', F.X(b.v), F.Y(fb), st.cls);
+    data.secant = { a: a.v, b: b.v, fa, fb, m, mq };
+    legend.push({ style: { ...st, marker: 'square' }, tex: '', text: sc.label || `${fmtNum(a.v, a.q)} と ${fmtNum(b.v, b.q)} を結ぶ弦（傾き ${fmtNum(m, mq)}）` });
+    descs.push(`点 (${fmtNum(a.v, a.q)}, ${fmtNum(fa, faq)}) と (${fmtNum(b.v, b.q)}, ${fmtNum(fb, fbq)}) を結ぶ弦、傾き ${fmtNum(m, mq)}`);
   }
   // 点
   for (const p of spec.points || []) {

@@ -281,6 +281,15 @@ export function renderRich(doc, opts = {}) {
     + `</div></div></section>`;
 }
 
+// ---------------------------------------------------------------- 文書の外での図（知識体系の講義ページ）
+// b：graph・figure・interactive のブロック。文書の参照（{{…}}）は使わない
+export function standaloneBlockHTML(b, objects, { pfx = 'kbf', num = 1 } = {}) {
+  const ctx = { pfx, kb: null, eqNum: new Map(), thm: new Map(), figNum: new Map(), checks: new Map() };
+  if (b.type === 'graph' || b.type === 'figure') return figureHTML(b, { objects }, ctx, num);
+  if (b.type === 'interactive') return blockHTML(b, { objects }, ctx);
+  return '';
+}
+
 // ---------------------------------------------------------------- 操作できる教材
 // 設定を読み、初めの状態を作る（検査でも使う）
 function rangeOf(r, what) {
@@ -415,7 +424,7 @@ export function mountRich(root, doc, ctx) {
     if (b) mountWidget(host.querySelector('.rx-int-body'), b, doc.objects || {}, ctx);
   }
 }
-function mountWidget(body, b, objects, ctx) {
+export function mountWidget(body, b, objects, ctx) {
   let s;
   try { s = widgetState(b, objects); } catch (e) { body.innerHTML = `<p class="rx-err">教材を作れませんでした：${esc(e.message)}</p>`; return; }
   const values = { ...s.values };

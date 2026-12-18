@@ -1,2288 +1,4648 @@
 {
- "schema": "euclea.kb/1",
- "note": "定理・命題。仮定（hypotheses）は H1… と番号をつけ、適用できない例（failures）は破れている仮定（violates）を必ず書く。誤解しやすい例は kind: misconception。docs/design/KNOWLEDGE_BASE_DESIGN.md",
- "records": [
-  {
-   "id": "t.an.monotone-sequence",
-   "name": "単調収束定理（有界な単調数列の収束）",
-   "area": "an",
-   "kind": "theorem",
-   "category": "極限",
-   "statement": "実数列 $(a_n)$ が単調増加（すべての $n$ で $a_n\\le a_{n+1}$）で上に有界なら、$(a_n)$ は収束し、$\\lim a_n=\\sup_n a_n$。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$(a_n)$ は実数列で、すべての $n$ について $a_n\\le a_{n+1}$（単調増加）"
-    },
-    {
-     "id": "H2",
-     "text": "$(a_n)$ は上に有界（ある $M$ ですべての $n$ について $a_n\\le M$）"
-    }
-   ],
-   "conclusion": "$(a_n)$ は収束し、$\\lim_{n\\to\\infty}a_n=\\sup\\{a_n:n\\ge1\\}$。",
-   "proofIdea": "上限 $\\alpha$ の特徴づけ（$\\alpha-\\varepsilon$ より大きい項がある）と単調性から、その番号から先はすべて $(\\alpha-\\varepsilon,\\alpha]$ に入る。",
-   "proof": {
-    "steps": [
-     {
-      "text": "H2 と実数の連続性より $\\alpha=\\sup_n a_n$ が存在する。",
-      "uses": [
-       "c.an.supremum"
-      ]
-     },
-     {
-      "text": "$\\varepsilon>0$ に対し、上限の性質から $a_N>\\alpha-\\varepsilon$ となる $N$ がある。",
-      "uses": [
-       "c.an.supremum"
-      ]
-     },
-     {
-      "text": "H1 より $n\\ge N$ で $\\alpha-\\varepsilon<a_N\\le a_n\\le\\alpha$。よって $|a_n-\\alpha|<\\varepsilon$ で、$a_n\\to\\alpha$。",
-      "uses": [
-       "c.an.sequence-limit"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.an.supremum",
-    "c.an.sequence-limit"
-   ],
-   "examples": [
-    {
-     "text": "$a_n=1-\\frac1n$ は単調増加で $1$ 以下、極限は $1$。"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$a_n=n$ は単調増加だが上に有界でなく、収束しない。",
-     "violates": [
-      "H2"
-     ]
-    },
-    {
-     "text": "$a_n=(-1)^n$ は有界だが単調でなく、収束しない。",
-     "violates": [
-      "H1"
-     ]
-    }
-   ],
-   "problems": [
-    "AN-01-009",
-    "AN-01-001"
-   ],
-   "techniques": [
-    "eps-delta-limit"
-   ],
-   "checks": [],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.ivt",
-   "name": "中間値の定理",
-   "area": "an",
-   "kind": "theorem",
-   "category": "連続",
-   "statement": "$a<b$ とし、$f$ を閉区間 $[a,b]$ で連続な実数値関数とする。$k$ が $f(a)$ と $f(b)$ の間の値（$f(a)<k<f(b)$ または $f(b)<k<f(a)$）なら、$f(c)=k$ となる $c\\in(a,b)$ が存在する。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ の各点で連続な実数値関数"
-    },
-    {
-     "id": "H2",
-     "text": "$k$ は $f(a)$ と $f(b)$ の間にある（$f(a)<k<f(b)$ または $f(b)<k<f(a)$）"
-    }
-   ],
-   "conclusion": "$f(c)=k$ となる $c\\in(a,b)$ が存在する（一意とは限らない）。",
-   "proofIdea": "$f(a)<k<f(b)$ として、$f(x)<k$ となる点の集合の上限 $c$ をとり、$f(c)<k$ と $f(c)>k$ のどちらも連続性に反することを示す。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$f(a)<k<f(b)$ の場合を示す（逆の場合は $-f,-k$ に適用）。$S=\\{x\\in[a,b]: f(x)<k\\}$ は $a$ を含み $b$ で上に有界なので、上限 $c=\\sup S$ がある。",
-      "uses": [
-       "c.an.supremum"
-      ]
-     },
-     {
-      "text": "$f(c)<k$ なら、連続性から $c$ の右の近くにも $f<k$ の点があり（$c<b$ に注意）、$c$ が上界であることに反する。",
-      "uses": [
-       "c.an.continuity"
-      ]
-     },
-     {
-      "text": "$f(c)>k$ なら、連続性から $c$ の左の近くでは $f>k$ で、その範囲に $S$ の点がないので $c$ より小さい上界があり、上限であることに反する。よって $f(c)=k$。$f(a)<k<f(b)$ より $c\\ne a,b$。",
-      "uses": [
-       "c.an.continuity"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.an.continuity",
-    "c.an.supremum"
-   ],
-   "examples": [
-    {
-     "text": "$p(x)=x^3-2x-5$ は $p(2)=-1<0<16=p(3)$ なので、$(2,3)$ に根をもつ。",
-     "check": "p2"
-    },
-    {
-     "text": "根を挟む区間を半分ずつにしていく二分法の根拠になる。"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $[-1,1]$ で $f(-1)=-1<0<1=f(1)$ だが、$f(c)=0$ となる点はない（$x=0$ で連続でない）。",
-     "violates": [
-      "H1"
-     ]
-    },
-    {
-     "text": "$k$ が $f(a),f(b)$ の間にないときは何も言えない：$f(x)=x^2$ は $[-1,1]$ で $f(\\pm1)=1$ だが、$k=\\frac12$ をとる点はある一方、$k=2$ をとる点はない。",
-     "violates": [
-      "H2"
-     ]
-    },
-    {
-     "text": "逆は成り立たない：中間値の性質をもつが連続でない関数がある。$f(x)=\\sin\\frac1x\\ (x\\ne0),\\ f(0)=0$ は $0$ を含むどの区間でも中間値の性質をもつが、$x=0$ で連続でない。",
-     "kind": "misconception"
-    }
-   ],
-   "problems": [
-    "AN-01-010",
-    "AN-CAL-2183"
-   ],
-   "techniques": [
-    "continuity-existence-theorems"
-   ],
-   "objects": {
-    "p": {
-     "type": "function",
-     "expr": "x^3-2*x-5"
-    }
-   },
-   "checks": [
-    {
-     "id": "p2",
-     "type": "value",
-     "of": "p",
-     "at": {
-      "x": "2"
-     },
-     "expect": "-1",
-     "claim": "p(2) = −1"
-    },
-    {
-     "id": "p3",
-     "type": "value",
-     "of": "p",
-     "at": {
-      "x": "3"
-     },
-     "expect": "16",
-     "claim": "p(3) = 16"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.evt",
-   "name": "最大値・最小値の定理",
-   "area": "an",
-   "kind": "theorem",
-   "category": "連続",
-   "statement": "有界閉区間 $[a,b]$ で連続な実数値関数 $f$ は、$[a,b]$ のどこかで最大値と最小値をとる。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$f$ は区間 $I$ の各点で連続な実数値関数"
-    },
-    {
-     "id": "H2",
-     "text": "$I=[a,b]$ は有界な閉区間（$a\\le b$ は実数）"
-    }
-   ],
-   "conclusion": "$f(c_1)=\\max_{x\\in I}f(x)$、$f(c_2)=\\min_{x\\in I}f(x)$ となる $c_1,c_2\\in I$ が存在する。",
-   "proofIdea": "まず $f$ が有界であることを（有界な点列は収束する部分列をもつこと＝ボルツァーノ＝ワイエルシュトラスの定理で）示し、上限 $M$ に近づく点列の収束部分列の極限で $f=M$ となることを連続性で示す。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$f$ が上に有界でないとすると、$f(x_n)>n$ となる点列 $(x_n)\\subset[a,b]$ がとれる。有界な点列は収束する部分列 $x_{n_k}\\to x_*$ をもち、閉区間なので $x_*\\in[a,b]$。連続性から $f(x_{n_k})\\to f(x_*)$ となり、$f(x_{n_k})>n_k$ に矛盾。",
-      "uses": [
-       "c.an.continuity",
-       "c.an.sequence-limit"
-      ]
-     },
-     {
-      "text": "よって $M=\\sup f$ が存在する。$f(x_n)>M-\\frac1n$ となる点列の収束部分列の極限 $c_1\\in[a,b]$ で、連続性から $f(c_1)=M$。最小値は $-f$ に適用する。",
-      "uses": [
-       "c.an.supremum",
-       "c.an.continuity"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.an.continuity",
-    "c.an.supremum",
-    "c.an.sequence-limit"
-   ],
-   "examples": [
-    {
-     "text": "$f(x)=x(1-x)$ は $[0,1]$ で最大値 $\\frac14$（$x=\\frac12$）、最小値 $0$（$x=0,1$）をとる。",
-     "check": "q"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$f(x)=x$ は開区間 $(0,1)$ で連続だが、最大値も最小値もとらない（上限 $1$・下限 $0$ に届かない）。",
-     "violates": [
-      "H2"
-     ]
-    },
-    {
-     "text": "$f(x)=\\frac1x$ は $(0,1]$ で連続だが、上に有界でなく最大値をもたない。",
-     "violates": [
-      "H2"
-     ]
-    },
-    {
-     "text": "$f(x)=x\\ (0\\le x<1),\\ f(1)=0$ は $[0,1]$ で定義されているが $x=1$ で連続でなく、上限 $1$ をとる点がない。",
-     "violates": [
-      "H1"
-     ]
-    },
-    {
-     "text": "最大値をとる点は1つとは限らないし、端点のこともある。",
-     "kind": "misconception"
-    }
-   ],
-   "problems": [
-    "AN-02-010"
-   ],
-   "techniques": [
-    "continuity-existence-theorems"
-   ],
-   "objects": {
-    "q": {
-     "type": "function",
-     "expr": "x*(1-x)"
-    }
-   },
-   "checks": [
-    {
-     "id": "q",
-     "type": "value",
-     "of": "q",
-     "at": {
-      "x": "1/2"
-     },
-     "expect": "1/4",
-     "claim": "x(1−x) は x = 1/2 で 1/4"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.rolle",
-   "name": "ロルの定理",
-   "area": "an",
-   "kind": "theorem",
-   "category": "微分",
-   "statement": "$a<b$ とし、$f$ が $[a,b]$ で連続、$(a,b)$ で微分可能で、$f(a)=f(b)$ ならば、$f'(c)=0$ となる $c\\in(a,b)$ が存在する。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ で連続"
-    },
-    {
-     "id": "H2",
-     "text": "$f$ は開区間 $(a,b)$ の各点で微分可能"
-    },
-    {
-     "id": "H3",
-     "text": "$f(a)=f(b)$"
-    }
-   ],
-   "conclusion": "$f'(c)=0$ となる $c\\in(a,b)$ が存在する。",
-   "proofIdea": "最大値・最小値の定理で最大か最小を内部でとる点を見つけ、そこで微分係数が $0$ になることを差分商の符号で示す。",
-   "proof": {
-    "steps": [
-     {
-      "text": "H1 と最大値・最小値の定理より、$f$ は $[a,b]$ で最大値 $M$・最小値 $m$ をとる。",
-      "uses": [
-       "t.an.evt"
-      ]
-     },
-     {
-      "text": "$M=m$ なら $f$ は定数で、すべての $c\\in(a,b)$ で $f'(c)=0$。",
-      "uses": [
-       "c.an.derivative"
-      ]
-     },
-     {
-      "text": "$M>m$ なら、H3 より $M,m$ の少なくとも一方は内部の点 $c\\in(a,b)$ でとる。$c$ で最大なら、差分商 $\\frac{f(c+h)-f(c)}h$ は $h>0$ で $\\le0$、$h<0$ で $\\ge0$。H2 より極限 $f'(c)$ があるので $f'(c)=0$（最小でも同様）。",
-      "uses": [
-       "c.an.derivative"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.an.evt",
-    "c.an.derivative"
-   ],
-   "examples": [
-    {
-     "text": "$f(x)=x^2-x$ は $f(0)=f(1)=0$ で、$f'(c)=2c-1=0$ となる $c=\\frac12$ がある。",
-     "check": "c"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$f(x)=|x|$ は $[-1,1]$ で連続、$f(-1)=f(1)$ だが、$x=0$ で微分可能でなく、$f'(x)=\\pm1$ で $0$ にならない。",
-     "violates": [
-      "H2"
-     ]
-    },
-    {
-     "text": "$f(x)=x\\ (0\\le x<1),\\ f(1)=0$ は $f(0)=f(1)$、$(0,1)$ で微分可能だが $x=1$ で連続でなく、$(0,1)$ で $f'=1$。",
-     "violates": [
-      "H1"
-     ]
-    },
-    {
-     "text": "$f(x)=x$ は $[0,1]$ で連続・微分可能だが $f(0)\\ne f(1)$ で、$f'=1$。",
-     "violates": [
-      "H3"
-     ]
-    }
-   ],
-   "problems": [
-    "AN-01-012"
-   ],
-   "techniques": [
-    "mean-value-taylor-remainder"
-   ],
-   "objects": {
-    "f": {
-     "type": "function",
-     "expr": "x^2-x"
-    }
-   },
-   "checks": [
-    {
-     "id": "c",
-     "type": "value",
-     "of": "f",
-     "d": [
-      "x"
-     ],
-     "at": {
-      "x": "1/2"
-     },
-     "expect": "0",
-     "claim": "f′(1/2) = 0"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.mvt",
-   "name": "平均値の定理（ラグランジュ）",
-   "area": "an",
-   "kind": "theorem",
-   "category": "微分",
-   "statement": "$a<b$ とし、$f$ が $[a,b]$ で連続、$(a,b)$ で微分可能ならば、$\\dfrac{f(b)-f(a)}{b-a}=f'(c)$ となる $c\\in(a,b)$ が存在する。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ で連続"
-    },
-    {
-     "id": "H2",
-     "text": "$f$ は開区間 $(a,b)$ の各点で微分可能"
-    }
-   ],
-   "conclusion": "$\\dfrac{f(b)-f(a)}{b-a}=f'(c)$ となる $c\\in(a,b)$ が存在する。",
-   "proofIdea": "両端を結ぶ直線（弦）との差 $g(x)=f(x)-f(a)-\\frac{f(b)-f(a)}{b-a}(x-a)$ にロルの定理を使う。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$m=\\frac{f(b)-f(a)}{b-a}$、$g(x)=f(x)-f(a)-m(x-a)$ とおくと、$g$ は H1・H2 をみたし $g(a)=g(b)=0$。",
-      "uses": []
-     },
-     {
-      "text": "ロルの定理より $g'(c)=f'(c)-m=0$ となる $c\\in(a,b)$ がある。",
-      "uses": [
-       "t.an.rolle"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.an.rolle"
-   ],
-   "examples": [
-    {
-     "text": "$f(x)=x^3$ を $[0,1]$ で：平均の傾き $1$ に対し $f'(c)=3c^2=1$ から $c=\\frac1{\\sqrt3}$。",
-     "check": "c3"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$f(x)=|x|$ を $[-1,2]$ で：平均の傾きは $\\frac{2-1}{3}=\\frac13$ だが、$f'(x)=\\pm1\\ (x\\ne0)$ で一致する点がない（$x=0$ で微分可能でない）。",
-     "violates": [
-      "H2"
-     ],
-     "check": "slope"
-    },
-    {
-     "text": "$c$ の位置は一般には分からず、一意とも限らない。定理は「ある」ことだけを言う。",
-     "kind": "misconception"
-    }
-   ],
-   "problems": [
-    "AN-01-012",
-    "AN-CAL-2667"
-   ],
-   "techniques": [
-    "mean-value-taylor-remainder"
-   ],
-   "objects": {
-    "f": {
-     "type": "function",
-     "expr": "x^3"
-    }
-   },
-   "checks": [
-    {
-     "id": "c3",
-     "type": "value",
-     "expr": "3*(1/sqrt(3))^2",
-     "expect": "1",
-     "claim": "3c² = 1（c = 1/√3）"
-    },
-    {
-     "id": "slope",
-     "type": "value",
-     "expr": "(abs(2)-abs(-1))/3",
-     "expect": "1/3",
-     "claim": "(|2| − |−1|)/3 = 1/3"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.cauchy-mvt",
-   "name": "コーシーの平均値の定理",
-   "area": "an",
-   "kind": "theorem",
-   "category": "微分",
-   "statement": "$a<b$ とし、$f,g$ が $[a,b]$ で連続、$(a,b)$ で微分可能で、$(a,b)$ で $g'(x)\\ne0$ ならば、$g(a)\\ne g(b)$ であり、$\\dfrac{f(b)-f(a)}{g(b)-g(a)}=\\dfrac{f'(c)}{g'(c)}$ となる $c\\in(a,b)$ が存在する。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$a<b$ で、$f,g$ は閉区間 $[a,b]$ で連続"
-    },
-    {
-     "id": "H2",
-     "text": "$f,g$ は開区間 $(a,b)$ の各点で微分可能"
-    },
-    {
-     "id": "H3",
-     "text": "$(a,b)$ のすべての $x$ で $g'(x)\\ne0$"
-    }
-   ],
-   "conclusion": "$g(a)\\ne g(b)$ で、$\\dfrac{f(b)-f(a)}{g(b)-g(a)}=\\dfrac{f'(c)}{g'(c)}$ となる $c\\in(a,b)$ が存在する。",
-   "proofIdea": "$h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ にロルの定理を使う。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$g(a)=g(b)$ なら、ロルの定理で $g'(c)=0$ となる $c$ があり H3 に反する。よって $g(a)\\ne g(b)$。",
-      "uses": [
-       "t.an.rolle"
-      ]
-     },
-     {
-      "text": "$h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ は $h(a)=h(b)$ をみたす。ロルの定理より $h'(c)=0$、すなわち $(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$。H3 で割る。",
-      "uses": [
-       "t.an.rolle"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.an.rolle"
-   ],
-   "examples": [
-    {
-     "text": "$g(x)=x$ とすると、ラグランジュの平均値の定理になる。"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$f(x)=x^2,\\ g(x)=x^3$ を $[-1,1]$ で：左辺は $\\frac{1-1}{1-(-1)}=0$ だが、$\\frac{f'(c)}{g'(c)}=\\frac{2}{3c}$ は $0$ にならない（$g'(0)=0$）。",
-     "violates": [
-      "H3"
-     ],
-     "check": "cm"
-    }
-   ],
-   "problems": [
-    "AN-CAL-110"
-   ],
-   "techniques": [
-    "mean-value-taylor-remainder"
-   ],
-   "checks": [
-    {
-     "id": "cm",
-     "type": "value",
-     "expr": "((1)^2-(-1)^2)/((1)^3-(-1)^3)",
-     "expect": "0",
-     "claim": "(f(1) − f(−1))/(g(1) − g(−1)) = 0"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.lhopital",
-   "name": "ロピタルの定理",
-   "area": "an",
-   "kind": "theorem",
-   "category": "極限",
-   "former": [
-    "c.an.lhopital"
-   ],
-   "statement": "$a\\in\\mathbb R$ を含む開区間 $I$ について、$f,g$ が $I\\setminus\\{a\\}$ で微分可能で $g'(x)\\ne0$、かつ $\\lim_{x\\to a}f(x)=\\lim_{x\\to a}g(x)=0$ または $\\lim_{x\\to a}|g(x)|=\\infty$ とする。このとき $\\lim_{x\\to a}\\dfrac{f'(x)}{g'(x)}=L$（$L\\in\\mathbb R$ または $\\pm\\infty$）が存在すれば、$\\lim_{x\\to a}\\dfrac{f(x)}{g(x)}=L$。片側極限・$a=\\pm\\infty$ でも同様。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$f,g$ は、$a$ を含む開区間 $I$ から $a$ を除いた集合 $I\\setminus\\{a\\}$ で微分可能"
-    },
-    {
-     "id": "H2",
-     "text": "$I\\setminus\\{a\\}$ のすべての $x$ で $g'(x)\\ne0$"
-    },
-    {
-     "id": "H3",
-     "text": "$\\lim_{x\\to a}f(x)=\\lim_{x\\to a}g(x)=0$（$\\frac00$ 型）、または $\\lim_{x\\to a}|g(x)|=\\infty$（$\\frac{\\cdot}{\\infty}$ 型）"
-    },
-    {
-     "id": "H4",
-     "text": "$\\lim_{x\\to a}\\dfrac{f'(x)}{g'(x)}=L$ が（$\\mathbb R\\cup\\{\\pm\\infty\\}$ の中に）存在する"
-    }
-   ],
-   "conclusion": "$\\lim_{x\\to a}\\dfrac{f(x)}{g(x)}=L$。",
-   "proofIdea": "$\\frac00$ 型では $f(a)=g(a)=0$ と定め直してコーシーの平均値の定理を $[a,x]$ に使うと $\\frac{f(x)}{g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$（$\\xi$ は $a$ と $x$ の間）となり、$x\\to a$ で $\\xi\\to a$。$\\frac\\infty\\infty$ 型は区間の取り方を工夫して同じ定理を使う。",
-   "proof": {
-    "steps": [
-     {
-      "text": "（$\\frac00$ 型・$x\\to a+0$）$f(a)=g(a)=0$ と定めると、$f,g$ は $[a,x]$ で連続（H3）、$(a,x)$ で微分可能（H1）、$g'\\ne0$（H2）。",
-      "uses": [
-       "c.an.continuity"
-      ]
-     },
-     {
-      "text": "コーシーの平均値の定理より $\\frac{f(x)}{g(x)}=\\frac{f(x)-f(a)}{g(x)-g(a)}=\\frac{f'(\\xi_x)}{g'(\\xi_x)}$ となる $\\xi_x\\in(a,x)$ がある。",
-      "uses": [
-       "t.an.cauchy-mvt"
-      ]
-     },
-     {
-      "text": "$x\\to a+0$ で $\\xi_x\\to a+0$ なので、H4 から右辺は $L$ に近づく。左側の極限も同様。",
-      "uses": [
-       "c.an.function-limit"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.an.cauchy-mvt",
-    "c.an.function-limit",
-    "c.an.continuity",
-    "c.an.derivative"
-   ],
-   "examples": [
-    {
-     "text": "$\\displaystyle\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}=\\lim_{x\\to0}\\frac{1-\\cos x}{3x^2}=\\frac16$（2回目もまた $\\frac00$ 型なので続ける）。",
-     "check": "ex"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$\\frac00$ 型でない：$\\lim_{x\\to0}\\frac{x+1}{x+2}=\\frac12$ だが、分子・分母を微分すると $\\frac11=1$ になってしまう。",
-     "violates": [
-      "H3"
-     ],
-     "check": "nh3"
-    },
-    {
-     "text": "$f(x)=x^2\\sin\\frac1x,\\ g(x)=x$ で $x\\to0$：$\\frac fg=x\\sin\\frac1x\\to0$ だが、$\\frac{f'}{g'}=2x\\sin\\frac1x-\\cos\\frac1x$ は極限をもたない。定理は使えない（この例では極限そのものは存在する）。",
-     "violates": [
-      "H4"
-     ],
-     "check": "nh4"
-    },
-    {
-     "text": "分子・分母を別々に微分する。商 $\\frac fg$ の導関数を計算するのではない。",
-     "kind": "misconception"
-    }
-   ],
-   "problems": [
-    "AN-01-011"
-   ],
-   "techniques": [
-    "taylor-expansion-limit"
-   ],
-   "checks": [
-    {
-     "id": "ex",
-     "type": "limit",
-     "expr": "(x-sin(x))/x^3",
-     "to": "0",
-     "expect": "1/6",
-     "hs": [
-      0.1,
-      0.01,
-      0.001
-     ],
-     "tol": 0.0001,
-     "claim": "(x − sin x)/x³ → 1/6"
-    },
-    {
-     "id": "nh3",
-     "type": "limit",
-     "expr": "(x+1)/(x+2)",
-     "to": "0",
-     "expect": "1/2",
-     "claim": "(x+1)/(x+2) → 1/2"
-    },
-    {
-     "id": "nh4",
-     "type": "limit",
-     "expr": "x*sin(1/x)",
-     "to": "0",
-     "expect": "0",
-     "tol": 2e-05,
-     "claim": "x sin(1/x) → 0"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.taylor",
-   "name": "テイラーの定理（ラグランジュの剰余項）",
-   "area": "an",
-   "kind": "theorem",
-   "category": "微分",
-   "former": [
-    "c.an.taylor"
-   ],
-   "statement": "$n\\ge0$ を整数、$I$ を開区間とし、$f$ が $I$ で $n+1$ 回微分可能とする。$a,x\\in I$、$x\\ne a$ ならば、$a$ と $x$ の間（両端を除く）の $\\xi$ が存在して $f(x)=\\sum_{k=0}^{n}\\dfrac{f^{(k)}(a)}{k!}(x-a)^k+\\dfrac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}$。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$n\\ge0$ は整数で、$f$ は開区間 $I$ の各点で $n+1$ 回微分可能"
-    },
-    {
-     "id": "H2",
-     "text": "$a,x\\in I$ かつ $x\\ne a$"
-    }
-   ],
-   "conclusion": "$a$ と $x$ の間の $\\xi$（$\\xi\\ne a,x$）が存在して $f(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}$。",
-   "proofIdea": "剰余 $R(t)=f(t)-\\sum_{k\\le n}\\frac{f^{(k)}(a)}{k!}(t-a)^k$ と $(t-a)^{n+1}$ に、コーシーの平均値の定理を $n+1$ 回くり返し使う。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$R(t)=f(t)-\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(t-a)^k$、$G(t)=(t-a)^{n+1}$ とおくと、$R^{(k)}(a)=G^{(k)}(a)=0\\ (0\\le k\\le n)$。",
-      "uses": [
-       "c.an.derivative"
-      ]
-     },
-     {
-      "text": "コーシーの平均値の定理を $\\frac{R}{G}$、$\\frac{R'}{G'}$、…に順に使うと $\\frac{R(x)}{G(x)}=\\frac{R^{(n+1)}(\\xi)}{G^{(n+1)}(\\xi)}=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}$（$G^{(k)}$ は $a$ 以外で $0$ でない）。",
-      "uses": [
-       "t.an.cauchy-mvt"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.an.cauchy-mvt",
-    "c.an.derivative"
-   ],
-   "examples": [
-    {
-     "text": "$f=e^x,\\ a=0,\\ x=1,\\ n=2$：$e=1+1+\\frac12+\\frac{e^\\xi}{6}\\ (0<\\xi<1)$ で、剰余 $e-\\frac52\\approx0.2183$ は $\\frac16$ と $\\frac e6$ の間。",
-     "check": "rem"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$f(x)=x|x|$、$a=0$、$n=1$：$f$ は1回しか微分できず（$f'(x)=2|x|$ は $0$ で微分可能でない）、2次の剰余項 $\\frac{f''(\\xi)}{2}x^2$ の形は使えない。",
-     "violates": [
-      "H1"
-     ]
-    },
-    {
-     "text": "$f(x)=e^{-1/x^2}\\ (x\\ne0),\\ f(0)=0$ は $0$ でのすべての微分係数が $0$ で、テイラー級数は $0$ だが $f\\ne0$。定理（有限次の展開と剰余項）は成り立っている：剰余項が $f$ そのもの。テイラー級数が $f$ に収束するとは限らない。",
-     "kind": "misconception"
-    }
-   ],
-   "problems": [
-    "AN-01-015",
-    "AN-01-002"
-   ],
-   "techniques": [
-    "mean-value-taylor-remainder",
-    "taylor-expansion-limit"
-   ],
-   "checks": [
-    {
-     "id": "rem",
-     "type": "value",
-     "expr": "e-5/2",
-     "expect": "0.21828",
-     "tol": 1e-05,
-     "claim": "e − 5/2 ≈ 0.2183（1/6 ≈ 0.1667 と e/6 ≈ 0.4530 の間）"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.an.second-derivative-test",
-   "name": "2変数関数の極値判定（2階の偏導関数による判定）",
-   "area": "an",
-   "kind": "theorem",
-   "category": "多変数の微分",
-   "former": [
-    "c.an.second-derivative-test"
-   ],
-   "statement": "$U\\subset\\mathbb R^2$ を開集合、$f$ を $U$ で $C^2$ 級、$p\\in U$ を臨界点（$f_x(p)=f_y(p)=0$）とし、$D=f_{xx}(p)f_{yy}(p)-f_{xy}(p)^2$ とする。$D>0$ かつ $f_{xx}(p)>0$ なら $f$ は $p$ で狭義の極小、$D>0$ かつ $f_{xx}(p)<0$ なら狭義の極大、$D<0$ なら $p$ で極値をとらない。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$U\\subset\\mathbb R^2$ は開集合で、$f$ は $U$ で $C^2$ 級（2階までの偏導関数が存在して連続）"
-    },
-    {
-     "id": "H2",
-     "text": "$p\\in U$ は臨界点：$f_x(p)=f_y(p)=0$"
-    },
-    {
-     "id": "H3",
-     "text": "$D=f_{xx}(p)f_{yy}(p)-f_{xy}(p)^2\\ne0$"
-    }
-   ],
-   "conclusion": "$D>0,\\ f_{xx}(p)>0$ なら狭義の極小。$D>0,\\ f_{xx}(p)<0$ なら狭義の極大。$D<0$ なら極値ではない（鞍点）。",
-   "proofIdea": "$g(t)=f(p+th)$ に1変数のテイラーの定理を使うと、臨界点では $f(p+h)-f(p)=\\frac12Q(h)+o(|h|^2)$（$Q$ はヘッセ行列の2次形式）。$Q$ の符号は $D$ と $f_{xx}$ の符号で決まる（平方完成）。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$h\\in\\mathbb R^2$ を固定し $g(t)=f(p+th)$ とおく。H1 より $g$ は $C^2$ 級で、テイラーの定理（$n=1$）と H2 から $f(p+h)-f(p)=\\frac12h^{\\mathsf T}H_f(p+\\theta h)h\\ (0<\\theta<1)$。",
-      "uses": [
-       "t.an.taylor",
-       "c.an.hessian"
-      ]
-     },
-     {
-      "text": "$Q(h)=h^{\\mathsf T}H_f(p)h=f_{xx}h_1^2+2f_{xy}h_1h_2+f_{yy}h_2^2$。$f_{xx}\\ne0$ なら $Q=f_{xx}\\left(h_1+\\frac{f_{xy}}{f_{xx}}h_2\\right)^2+\\frac{D}{f_{xx}}h_2^2$ なので、$D>0$ のとき $Q$ の符号は $f_{xx}$ と同じで $Q(h)\\ne0\\ (h\\ne0)$、$D<0$ のとき正負両方の値をとる。",
-      "uses": [
-       "c.an.hessian"
-      ]
-     },
-     {
-      "text": "$H_f$ の連続性（H1）から、$p$ の近くで2次形式の符号は $p$ でのものと同じ（H3 が必要）。これから極小・極大・極値でないことが従う。",
-      "uses": [
-       "c.an.critical-point"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.an.taylor",
-    "c.an.hessian",
-    "c.an.critical-point"
-   ],
-   "examples": [
-    {
-     "text": "$f=x^3-3xy+y^3$：$(1,1)$ は $D=27>0,\\ f_{xx}=6>0$ で極小。",
-     "check": "mn"
-    },
-    {
-     "text": "同じ $f$ の $(0,0)$ は $D=-9<0$ で鞍点。",
-     "check": "sd"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$x^4+y^4$（原点で極小）と $x^4-y^4$（原点は鞍点）は、どちらも原点で $D=0$ となり、この判定法では区別できない。",
-     "violates": [
-      "H3"
-     ],
-     "check": "u0"
-    },
-    {
-     "text": "臨界点でない点には使えない：$f=x^2+y$ の原点では $f_y=1\\ne0$ で、$D=0\\cdot0-0=0$ を計算しても意味がない（そもそも極値でない）。",
-     "violates": [
-      "H2"
-     ]
-    }
-   ],
-   "problems": [
-    "AN-02-001",
-    "AN-02-012"
-   ],
-   "techniques": [
-    "hessian-extremum"
-   ],
-   "objects": {
-    "f": {
-     "type": "function2",
-     "expr": "x^3-3*x*y+y^3"
-    },
-    "u": {
-     "type": "function2",
-     "expr": "x^4+y^4"
-    },
-    "w": {
-     "type": "function2",
-     "expr": "x^4-y^4"
-    }
-   },
-   "checks": [
-    {
-     "id": "mn",
-     "type": "hessian",
-     "of": "f",
-     "at": [
-      "1",
-      "1"
-     ],
-     "expect": "min",
-     "claim": "(1,1) は極小"
-    },
-    {
-     "id": "sd",
-     "type": "hessian",
-     "of": "f",
-     "at": [
-      "0",
-      "0"
-     ],
-     "expect": "saddle",
-     "claim": "(0,0) は鞍点"
-    },
-    {
-     "id": "u0",
-     "type": "hessian",
-     "of": "u",
-     "at": [
-      "0",
-      "0"
-     ],
-     "expect": "undetermined",
-     "claim": "x⁴+y⁴ の原点で D = 0"
-    },
-    {
-     "id": "w0",
-     "type": "hessian",
-     "of": "w",
-     "at": [
-      "0",
-      "0"
-     ],
-     "expect": "undetermined",
-     "claim": "x⁴−y⁴ の原点で D = 0"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.sr.comparison",
-   "name": "比較判定法",
-   "area": "sr",
-   "kind": "theorem",
-   "category": "級数",
-   "statement": "ある番号 $n_0$ から先のすべての $n$ で $0\\le a_n\\le b_n$ が成り立ち、$\\sum b_n$ が収束するならば、$\\sum a_n$ も収束する。対偶として、$\\sum a_n$ が発散すれば $\\sum b_n$ も発散する。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "ある $n_0$ があって、$n\\ge n_0$ のすべての $n$ で $0\\le a_n\\le b_n$"
-    },
-    {
-     "id": "H2",
-     "text": "$\\sum b_n$ は収束する"
-    }
-   ],
-   "conclusion": "$\\sum a_n$ は収束する。",
-   "proofIdea": "$\\sum a_n$ の部分和は単調増加で、$\\sum b_n$ の和で上から押さえられるので、単調収束定理で収束する。",
-   "proof": {
-    "steps": [
-     {
-      "text": "H1 より $n\\ge n_0$ で部分和 $\\sum_{k=n_0}^na_k$ は単調増加で、$\\le\\sum_{k=n_0}^\\infty b_k$（H2）。",
-      "uses": [
-       "c.sr.series"
-      ]
-     },
-     {
-      "text": "有界な単調数列は収束する。",
-      "uses": [
-       "t.an.monotone-sequence"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.sr.series",
-    "t.an.monotone-sequence"
-   ],
-   "examples": [
-    {
-     "text": "$\\frac1{n^2+n}\\le\\frac1{n^2}$ と $\\sum\\frac1{n^2}$ の収束から、$\\sum\\frac1{n^2+n}$ は収束する（和は $1$）。",
-     "check": "tele"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$a_n=-1,\\ b_n=\\frac1{n^2}$：$a_n\\le b_n$ で $\\sum b_n$ は収束するが、$\\sum a_n$ は発散する（$a_n\\ge0$ が破れている）。",
-     "violates": [
-      "H1"
-     ]
-    }
-   ],
-   "problems": [
-    "AN-01-003",
-    "AN-01-017"
-   ],
-   "techniques": [
-    "series-convergence-test"
-   ],
-   "checks": [
-    {
-     "id": "tele",
-     "type": "partial-sums",
-     "term": "1/(n^2+n)",
-     "from": 1,
-     "N": 9,
-     "expect": "9/10",
-     "claim": "Σ_{n=1}^{9} 1/(n²+n) = 9/10（部分和 1 − 1/(N+1)）"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.sr.ratio-test",
-   "name": "ダランベールの比判定法",
-   "area": "sr",
-   "kind": "theorem",
-   "category": "級数",
-   "former": [
-    "c.an.ratio-test"
-   ],
-   "statement": "すべての $n$ で $a_n>0$ とし、$r=\\lim_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}$ が（$[0,\\infty]$ の中に）存在するとする。$r<1$ なら $\\sum a_n$ は収束し、$r>1$ なら発散する。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "すべての $n$ で $a_n>0$（負の項を含む級数には $|a_n|$ に適用する）"
-    },
-    {
-     "id": "H2",
-     "text": "$r=\\lim_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}$ が $[0,\\infty]$ の中に存在する"
-    }
-   ],
-   "conclusion": "$r<1$ なら $\\sum a_n$ は収束する。$r>1$ なら発散する。$r=1$ のときは何も言えない。",
-   "proofIdea": "$r<s<1$ をとると、ある番号から先で $a_{n+1}\\le sa_n$、よって $a_n\\le Cs^n$ となり、等比級数と比較する。$r>1$ なら項が $0$ に近づかない。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$r<1$ のとき：$r<s<1$ をとると、ある $N$ から先で $\\frac{a_{n+1}}{a_n}<s$。よって $n\\ge N$ で $a_n\\le a_Ns^{n-N}$。",
-      "uses": [
-       "c.an.sequence-limit"
-      ]
-     },
-     {
-      "text": "$\\sum s^n$（等比級数）は収束するので、比較判定法で $\\sum a_n$ も収束する。",
-      "uses": [
-       "c.sr.geometric-series",
-       "t.sr.comparison"
-      ]
-     },
-     {
-      "text": "$r>1$ のとき：ある番号から先で $a_{n+1}>a_n>0$ となり $a_n\\not\\to0$ なので、$\\sum a_n$ は発散する。",
-      "uses": [
-       "c.sr.series"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.an.sequence-limit",
-    "c.sr.geometric-series",
-    "t.sr.comparison",
-    "c.sr.series"
-   ],
-   "examples": [
-    {
-     "text": "$a_n=\\frac{(n!)^2}{(2n)!}$：$\\frac{a_{n+1}}{a_n}=\\frac{n+1}{2(2n+1)}\\to\\frac14<1$ なので収束する。",
-     "check": "rt"
-    }
-   ],
-   "failures": [
-    {
-     "text": "比の極限がない：$a_n=2^{-n+(-1)^n}$ では比が $2$ と $\\frac18$ を交互にとり極限がないが、$a_n\\le2^{1-n}$ なので $\\sum a_n$ は収束する（比判定法は使えないが、比較判定法で分かる）。",
-     "violates": [
-      "H2"
-     ]
-    },
-    {
-     "text": "$r=1$ では判定できない：$\\sum\\frac1n$（発散）も $\\sum\\frac1{n^2}$（収束）も $r=1$。",
-     "kind": "misconception",
-     "check": "r1"
-    }
-   ],
-   "problems": [
-    "AN-01-003",
-    "AN-01-013"
-   ],
-   "techniques": [
-    "series-convergence-test"
-   ],
-   "checks": [
-    {
-     "id": "rt",
-     "type": "factorial-ratio",
-     "fact": {
-      "num": [
-       {
-        "arg": "n",
-        "pow": 2
-       }
+  "schema": "euclea.kb/2",
+  "note": "定理・命題。仮定 H1…・結論・直観・証明の段（id・role・text・uses・hypotheses・from・note）・statement_uses。証明の依存は段の uses から計算する。docs/design/MATHEMATICAL_LEARNING_DESIGN.md",
+  "records": [
+    {
+      "id": "t.an.monotone-sequence",
+      "name": "単調収束定理（有界な単調数列の収束）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "極限",
+      "statement": "実数列 $(a_n)$ が単調増加（すべての $n$ で $a_n\\le a_{n+1}$）で上に有界なら、$(a_n)$ は収束し、$\\lim a_n=\\sup_n a_n$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$(a_n)$ は実数列で、すべての $n$ について $a_n\\le a_{n+1}$（単調増加）"
+        },
+        {
+          "id": "H2",
+          "text": "$(a_n)$ は上に有界（ある $M$ ですべての $n$ について $a_n\\le M$）"
+        }
       ],
-      "den": [
-       {
-        "arg": "2*n",
-        "pow": 1
-       }
-      ]
-     },
-     "expect": "(n+1)/(2*(2*n+1))",
-     "claim": "a_{n+1}/a_n = (n+1)/(2(2n+1))"
+      "conclusion": "$(a_n)$ は収束し、$\\lim_{n\\to\\infty}a_n=\\sup\\{a_n:n\\ge1\\}$。",
+      "intuition": "上に頭打ちされながら増え続ける数列は、行き場がなく、どこかの値（上限）に吸い寄せられる。",
+      "proofIdea": "上限 $\\alpha$ の特徴づけ（$\\alpha-\\varepsilon$ より大きい項がある）と単調性から、その番号から先はすべて $(\\alpha-\\varepsilon,\\alpha]$ に入る。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "H2 と実数の連続性より、上限 $\\alpha=\\sup_n a_n$ が存在する。",
+            "uses": [
+              "c.an.supremum"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "任意の $\\varepsilon>0$ に対し、上限の性質から $a_N>\\alpha-\\varepsilon$ となる $N$ がある。",
+            "uses": [
+              "c.an.supremum"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$n\\ge N$ なら H1 より $\\alpha-\\varepsilon<a_N\\le a_n\\le\\alpha$、よって $|a_n-\\alpha|<\\varepsilon$。",
+            "uses": [],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "数列の極限の定義より $a_n\\to\\alpha$。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.sequence-limit",
+        "c.an.supremum"
+      ],
+      "examples": [
+        {
+          "text": "$a_n=1-\\frac1n$ は単調増加で $1$ 以下、極限は $1$。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$a_n=n$ は単調増加だが上に有界でなく、収束しない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$a_n=(-1)^n$ は有界だが単調でなく、収束しない。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "r1",
-     "type": "limit",
-     "expr": "n^2/(n+1)^2",
-     "var": "n",
-     "to": "inf",
-     "expect": "1",
-     "tol": 1e-05,
-     "claim": "Σ1/n² の比 n²/(n+1)² → 1"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.sr.absolute-implies-convergence",
-   "name": "絶対収束する級数は収束する",
-   "area": "sr",
-   "kind": "theorem",
-   "category": "級数",
-   "statement": "実数列 $(a_n)$ について $\\sum|a_n|$ が収束するならば、$\\sum a_n$ も収束し、$\\left|\\sum a_n\\right|\\le\\sum|a_n|$。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$(a_n)$ は実数列で、$\\sum|a_n|$ が収束する"
-    }
-   ],
-   "conclusion": "$\\sum a_n$ は収束し、$\\left|\\sum a_n\\right|\\le\\sum|a_n|$。",
-   "proofIdea": "$0\\le a_n+|a_n|\\le2|a_n|$ に比較判定法を使い、$\\sum a_n=\\sum(a_n+|a_n|)-\\sum|a_n|$ とする。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$0\\le a_n+|a_n|\\le2|a_n|$ で、H1 より $\\sum2|a_n|$ は収束する。比較判定法で $\\sum(a_n+|a_n|)$ は収束する。",
-      "uses": [
-       "t.sr.comparison"
-      ]
-     },
-     {
-      "text": "$\\sum a_n=\\sum(a_n+|a_n|)-\\sum|a_n|$ は収束する2つの級数の差なので収束する。不等式は部分和で成り立つ三角不等式の極限。",
-      "uses": [
-       "c.sr.absolute-convergence"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.sr.comparison",
-    "c.sr.absolute-convergence"
-   ],
-   "examples": [
-    {
-     "text": "$\\sum\\frac{(-1)^n}{n^2}$ は絶対収束するので収束する。"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$a_n=(-1)^n$：$\\sum|a_n|=\\sum1$ は発散し、$\\sum a_n$ も収束しない。",
-     "violates": [
-      "H1"
-     ]
+      "id": "t.an.monotone-subsequence",
+      "name": "単調な部分列の補題",
+      "area": "an",
+      "kind": "lemma",
+      "category": "極限",
+      "statement": "任意の実数列 $(a_n)$ は、単調（単調増加または単調減少）な部分列をもつ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$(a_n)$ は実数列（大小を比べられる値の列）"
+        }
+      ],
+      "conclusion": "$(a_n)$ は単調な部分列 $(a_{n_k})$（$n_1<n_2<\\cdots$）をもつ。",
+      "intuition": "「そこから先のどの項よりも大きいか等しい項」（山頂）が無限にあれば下り坂の部分列、有限個なら、最後の山頂より先では必ずもっと大きい項が後ろにあるので上り坂の部分列がとれる。",
+      "proofIdea": "山頂（$a_n\\ge a_m$ がすべての $m>n$ で成り立つ番号 $n$）の個数で場合分けする。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "番号 $n$ が「山頂」であるとは、すべての $m>n$ で $a_n\\ge a_m$ となること、と定める。",
+            "uses": [],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "case",
+            "text": "山頂が無限個 $n_1<n_2<\\cdots$ あるとき：山頂の定義から $a_{n_1}\\ge a_{n_2}\\ge\\cdots$ で、単調減少な部分列が得られる。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "case",
+            "text": "山頂が有限個のとき：最後の山頂より大きい $n_1$ をとる。$n_1$ は山頂でないので $a_{n_2}>a_{n_1}$ となる $n_2>n_1$ があり、$n_2$ も山頂でないので同様に $n_3$ が…と続け、単調増加な部分列が得られる。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "どちらの場合も単調な部分列がある。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [],
+      "examples": [
+        {
+          "text": "$a_n=(-1)^n\\left(1+\\frac1n\\right)$：偶数番目の部分列 $1+\\frac1{2k}$ は単調減少。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "大小のない値の列（例えば複素数の列 $i^n$）には「単調」が定まらず、この補題は使えない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "単調な部分列が収束するとは限らない：$a_n=n$ の部分列はどれも発散する（収束には有界性が要る→ボルツァーノ＝ワイエルシュトラスの定理）。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "text": "逆は成り立たない：$\\sum\\frac{(-1)^{n+1}}{n}$ は収束するが、絶対収束しない（条件収束）。",
-     "kind": "misconception"
-    }
-   ],
-   "problems": [
-    "AN-01-013"
-   ],
-   "techniques": [
-    "series-convergence-test"
-   ],
-   "checks": [],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.sr.termwise-diff",
-   "name": "べき級数の項別微分",
-   "area": "sr",
-   "kind": "theorem",
-   "category": "級数",
-   "former": [
-    "c.an.termwise-differentiation"
-   ],
-   "statement": "べき級数 $f(x)=\\sum_{n=0}^\\infty a_n(x-c)^n$ の収束半径を $R>0$ とする。$|x-c|<R$ のとき、$f$ は $x$ で微分可能で $f'(x)=\\sum_{n=1}^\\infty na_n(x-c)^{n-1}$。右辺のべき級数の収束半径も $R$。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$f(x)=\\sum_{n=0}^\\infty a_n(x-c)^n$ はべき級数で、収束半径 $R$ は $R>0$（$R=\\infty$ でもよい）"
+      "id": "t.an.bolzano-weierstrass",
+      "name": "ボルツァーノ＝ワイエルシュトラスの定理",
+      "area": "an",
+      "kind": "theorem",
+      "category": "極限",
+      "statement": "有界な実数列は、収束する部分列をもつ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$(a_n)$ は実数列"
+        },
+        {
+          "id": "H2",
+          "text": "$(a_n)$ は有界：ある $M$ ですべての $n$ について $|a_n|\\le M$"
+        }
+      ],
+      "conclusion": "収束する部分列 $(a_{n_k})$ が存在する（極限は $[-M,M]$ に入る）。",
+      "intuition": "有界な範囲に無限個の点を打てば、どこかに点が密集する場所がある。そこへ向かう部分列がとれる。",
+      "proofIdea": "単調な部分列をとり、有界性と単調収束定理で収束させる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "単調な部分列の補題より、単調な部分列 $(a_{n_k})$ がある。",
+            "uses": [
+              "t.an.monotone-subsequence"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "H2 より、部分列も $|a_{n_k}|\\le M$ をみたし有界。",
+            "uses": [],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "有界な単調数列は収束する（単調減少なら $-a_{n_k}$ に単調収束定理を使う）。",
+            "uses": [
+              "t.an.monotone-sequence"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "よって $(a_{n_k})$ は収束する。$|a_{n_k}|\\le M$ の極限をとって、極限も $[-M,M]$ に入る。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.sequence-limit"
+      ],
+      "examples": [
+        {
+          "text": "$a_n=(-1)^n$ は有界で、偶数番目の部分列は $1$、奇数番目は $-1$ に収束する。"
+        },
+        {
+          "text": "$a_n=\\sin n$ は有界なので、（具体的に書けなくても）収束する部分列がある。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$a_n=n$ は有界でなく、どの部分列も発散する。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "H2",
-     "text": "$|x-c|<R$（境界 $|x-c|=R$ は含まない）"
-    }
-   ],
-   "conclusion": "$f$ は $x$ で微分可能で、$f'(x)=\\sum_{n=1}^\\infty na_n(x-c)^{n-1}$。この級数の収束半径も $R$。",
-   "proofIdea": "$|x-c|\\le r<R$ の範囲で、項を微分した級数がワイエルシュトラスの M 判定法で一様収束することを示し、一様収束する導関数の列の極限は極限の導関数であることを使う。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$\\limsup|na_n|^{1/n}=\\limsup|a_n|^{1/n}$（$n^{1/n}\\to1$）なので、微分した級数の収束半径も $R$。",
-      "uses": [
-       "c.sr.radius-of-convergence"
-      ]
-     },
-     {
-      "text": "$0<r<R$ を固定すると、$|x-c|\\le r$ で微分した級数は $\\sum n|a_n|r^{n-1}<\\infty$ で押さえられ一様収束する。一様収束する導関数の列について極限と微分の順序が交換でき、結論を得る。",
-      "uses": [
-       "c.an.derivative",
-       "c.sr.power-series"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.sr.radius-of-convergence",
-    "c.an.derivative",
-    "c.sr.power-series"
-   ],
-   "examples": [
-    {
-     "text": "$\\sum_{n=0}^\\infty x^n=\\frac1{1-x}$ を微分して $\\sum_{n=1}^\\infty nx^{n-1}=\\frac1{(1-x)^2}\\ (|x|<1)$。",
-     "check": "td"
-    }
-   ],
-   "failures": [
-    {
-     "text": "境界では使えない：$\\sum\\frac{x^n}{n}$ は $x=-1$ で収束するが、項別に微分した $\\sum x^{n-1}$ は $x=-1$ で発散する。",
-     "violates": [
-      "H2"
-     ]
-    }
-   ],
-   "problems": [
-    "AN-01-019",
-    "AN-01-003"
-   ],
-   "techniques": [
-    "uniform-convergence-termwise"
-   ],
-   "checks": [
-    {
-     "id": "td",
-     "type": "power-series",
-     "term": "n*x^(n-1)",
-     "from": 1,
-     "closed": "1/(1-x)^2",
-     "at": [
-      "1/2",
-      "-1/2",
-      "1/3"
-     ],
-     "claim": "Σ n x^{n−1} = 1/(1−x)²"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "解析入門 I",
-     "author": "杉浦光夫",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.la.det-invertible",
-   "name": "正則行列と行列式",
-   "area": "la",
-   "kind": "theorem",
-   "category": "行列式",
-   "statement": "体 $K$ の成分の $n$ 次正方行列 $A$ について、$A$ が正則（逆行列をもつ）$\\iff\\det A\\ne0$。このとき $A^{-1}=\\dfrac{1}{\\det A}\\operatorname{adj}A$（$\\operatorname{adj}A$ は余因子行列）。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
-    }
-   ],
-   "conclusion": "$A$ が正則 $\\iff\\det A\\ne0$。正則なら $A^{-1}=\\frac{1}{\\det A}\\operatorname{adj}A$。",
-   "proofIdea": "($\\Rightarrow$) $\\det A\\det A^{-1}=\\det E=1$。($\\Leftarrow$) 余因子展開から $A\\operatorname{adj}A=(\\det A)E$。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$A$ が正則なら $\\det(A)\\det(A^{-1})=\\det(AA^{-1})=\\det E=1$ なので $\\det A\\ne0$。",
-      "uses": [
-       "c.la.determinant"
-      ]
-     },
-     {
-      "text": "余因子展開により $A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$。$\\det A\\ne0$ なら両辺を $\\det A$ で割って逆行列が得られる。",
-      "uses": [
-       "c.la.determinant"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.la.determinant",
-    "c.la.matrix"
-   ],
-   "examples": [
-    {
-     "text": "$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ は $\\det=0$ なので逆行列をもたない。",
-     "check": "d0"
-    }
-   ],
-   "failures": [
-    {
-     "text": "正方行列でない $2\\times3$ 行列には行列式がなく、この定理は使えない（一方の側からの逆行列をもつことはある）。",
-     "violates": [
-      "H1"
-     ]
-    }
-   ],
-   "problems": [
-    "AL-01-001",
-    "AL-01-009"
-   ],
-   "techniques": [
-    "la-det-elimination"
-   ],
-   "objects": {
-    "B": {
-     "type": "matrix",
-     "value": "1 2; 2 4"
-    }
-   },
-   "checks": [
-    {
-     "id": "d0",
-     "type": "determinant",
-     "matrix": "B",
-     "expect": "0",
-     "claim": "det = 0"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "線型代数入門",
-     "author": "齋藤正彦",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.la.eigen-char-eq",
-   "name": "固有値と固有方程式",
-   "area": "la",
-   "kind": "theorem",
-   "category": "固有値",
-   "statement": "体 $K$ の成分の $n$ 次正方行列 $A$ と $\\lambda\\in K$ について、$\\lambda$ が $A$ の固有値 $\\iff\\det(\\lambda E-A)=0$。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
+      "id": "t.an.cauchy-complete",
+      "name": "コーシー列の収束（実数の完備性）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "極限",
+      "statement": "実数のコーシー列は収束する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$(a_n)$ は実数列で、極限も実数の中で考える"
+        },
+        {
+          "id": "H2",
+          "text": "$(a_n)$ はコーシー列"
+        }
+      ],
+      "conclusion": "ある $\\alpha\\in\\mathbb R$ があって $a_n\\to\\alpha$。",
+      "intuition": "先の項どうしがいくらでも近くなる数列は、ボルツァーノ＝ワイエルシュトラスで見つけた集積点に、まるごと引き寄せられる。",
+      "proofIdea": "コーシー列は有界。収束部分列をとり、コーシー性で全体もその極限に近づくことを示す。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$\\varepsilon=1$ に対する $N$ をとると、$n\\ge N$ で $|a_n|\\le|a_N|+1$。よって $(a_n)$ は有界。",
+            "uses": [
+              "c.an.cauchy-sequence"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "ボルツァーノ＝ワイエルシュトラスの定理より、収束する部分列 $a_{n_k}\\to\\alpha\\in\\mathbb R$ がある。",
+            "uses": [
+              "t.an.bolzano-weierstrass"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$\\varepsilon>0$ に対し、コーシー性から $m,n\\ge N$ で $|a_m-a_n|<\\frac\\varepsilon2$、収束から $n_k\\ge N$ で $|a_{n_k}-\\alpha|<\\frac\\varepsilon2$ となる $k$ がとれる。$n\\ge N$ なら $|a_n-\\alpha|\\le|a_n-a_{n_k}|+|a_{n_k}-\\alpha|<\\varepsilon$。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "よって $a_n\\to\\alpha$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.cauchy-sequence",
+        "c.an.sequence-limit"
+      ],
+      "examples": [
+        {
+          "text": "$a_n=\\sum_{k=1}^n\\frac1{k^2}$ はコーシー列（$|a_m-a_n|\\le\\frac1{\\min(m,n)}$）なので、極限を知らなくても収束が分かる（極限は $\\frac{\\pi^2}6$。この値は検算していない）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "有理数の範囲で考えると成り立たない：$\\sqrt2$ の小数近似 $1,\\ 1.4,\\ 1.41,\\ \\dots$ は有理数のコーシー列だが、有理数の極限をもたない。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [
+        "banach-completeness"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "H2",
-     "text": "$\\lambda$ は $K$ の元（固有値は $K$ の中で考える）"
-    }
-   ],
-   "conclusion": "$\\lambda$ が $A$ の固有値 $\\iff\\varphi_A(\\lambda)=\\det(\\lambda E-A)=0$。",
-   "proofIdea": "$\\lambda$ が固有値 $\\iff(\\lambda E-A)v=0$ が零でない解をもつ $\\iff\\lambda E-A$ が正則でない $\\iff\\det(\\lambda E-A)=0$。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$Av=\\lambda v\\ (v\\ne0)\\iff(\\lambda E-A)v=0\\ (v\\ne0)$。",
-      "uses": [
-       "c.la.eigenvalue"
-      ]
-     },
-     {
-      "text": "零でない解があることは $\\lambda E-A$ が正則でないことと同値で、それは $\\det(\\lambda E-A)=0$ と同値。",
-      "uses": [
-       "t.la.det-invertible",
-       "c.la.char-poly"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.la.eigenvalue",
-    "c.la.char-poly",
-    "t.la.det-invertible"
-   ],
-   "examples": [
-    {
-     "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$：$\\det(\\lambda E-A)=(\\lambda-2)(\\lambda-5)$ で、固有値は $2,5$。",
-     "check": "ev"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$K=\\mathbb R$ で回転 $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$：固有方程式 $\\lambda^2+1=0$ の根 $\\pm i$ は $\\mathbb R$ の元でないので、実数の固有値はない（$\\lambda\\in K$ という条件が大事）。",
-     "violates": [
-      "H2"
-     ]
-    }
-   ],
-   "problems": [
-    "AL-01-002"
-   ],
-   "techniques": [
-    "la-diagonalization"
-   ],
-   "objects": {
-    "A": {
-     "type": "matrix",
-     "value": "4 1; 2 3"
-    }
-   },
-   "checks": [
-    {
-     "id": "ev",
-     "type": "eigenvalues",
-     "matrix": "A",
-     "expect": [
-      "2",
-      "5"
-     ],
-     "claim": "固有値 2, 5"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "線型代数入門",
-     "author": "齋藤正彦",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.la.distinct-eigen-independent",
-   "name": "異なる固有値の固有ベクトルは一次独立",
-   "area": "la",
-   "kind": "theorem",
-   "category": "固有値",
-   "statement": "$n$ 次正方行列 $A$ の相異なる固有値 $\\lambda_1,\\dots,\\lambda_k$ に属する固有ベクトル $v_1,\\dots,v_k$ は一次独立である。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
+      "id": "t.an.sequential-continuity",
+      "name": "点列による連続性",
+      "area": "an",
+      "kind": "proposition",
+      "category": "連続",
+      "statement": "$f$ が定義域 $D$ の点 $a$ で連続で、$D$ の点列 $(x_n)$ が $a$ に収束するならば、$f(x_n)\\to f(a)$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f:D\\to\\mathbb R$ は点 $a\\in D$ で連続"
+        },
+        {
+          "id": "H2",
+          "text": "$(x_n)$ は $D$ の点列で、$x_n\\to a$"
+        }
+      ],
+      "conclusion": "$f(x_n)\\to f(a)\\ (n\\to\\infty)$。",
+      "intuition": "入力が $a$ に近づけば、連続な関数の出力は $f(a)$ に近づく。数列の言葉で連続性を使う道具。",
+      "proofIdea": "連続性の $\\delta$ に、数列の収束の $N$ を合わせる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$\\varepsilon>0$ に対し、連続性から $\\delta>0$ があって、$|x-a|<\\delta$（$x\\in D$）なら $|f(x)-f(a)|<\\varepsilon$。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$x_n\\to a$ なので、ある $N$ から先で $|x_n-a|<\\delta$。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "conclusion",
+            "text": "$n\\ge N$ で $|f(x_n)-f(a)|<\\varepsilon$。よって $f(x_n)\\to f(a)$。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity",
+        "c.an.sequence-limit"
+      ],
+      "examples": [
+        {
+          "text": "$f(x)=x^2$、$x_n=1+\\frac1n$ なら $f(x_n)=1+\\frac2n+\\frac1{n^2}\\to1=f(1)$。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $0$ で連続でなく、$x_n=-\\frac1n\\to0$ でも $f(x_n)=-1\\not\\to1=f(0)$。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "H2",
-     "text": "$\\lambda_1,\\dots,\\lambda_k\\in K$ は $A$ の固有値で、互いに異なる"
+      "id": "t.an.ivt",
+      "name": "中間値の定理",
+      "area": "an",
+      "kind": "theorem",
+      "category": "連続",
+      "statement": "$a<b$ とし、$f$ を閉区間 $[a,b]$ で連続な実数値関数とする。$k$ が $f(a)$ と $f(b)$ の間の値（$f(a)<k<f(b)$ または $f(b)<k<f(a)$）なら、$f(c)=k$ となる $c\\in(a,b)$ が存在する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ の各点で連続な実数値関数"
+        },
+        {
+          "id": "H2",
+          "text": "$k$ は $f(a)$ と $f(b)$ の間にある（$f(a)<k<f(b)$ または $f(b)<k<f(a)$）"
+        }
+      ],
+      "conclusion": "$f(c)=k$ となる $c\\in(a,b)$ が存在する（一意とは限らない）。",
+      "intuition": "地続きのグラフが、高さ $f(a)$ の点から高さ $f(b)$ の点まで行くなら、その間のどの高さの線も必ず横切る。",
+      "proofIdea": "$f(a)<k<f(b)$ として、$f(x)<k$ となる点の集合の上限 $c$ をとり、$f(c)<k$ と $f(c)>k$ のどちらも連続性に反することを示す。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$f(a)<k<f(b)$ の場合を示す（逆向きなら $-f,-k$ に適用）。",
+            "uses": [],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "setup",
+            "text": "$S=\\{x\\in[a,b]: f(x)<k\\}$ は $a$ を含み $b$ で上に有界なので、上限 $c=\\sup S\\in[a,b]$ がある。",
+            "uses": [
+              "c.an.supremum"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "contradiction",
+            "text": "$f(c)<k$ と仮定する。$f(b)>k$ より $c<b$。連続性から $c$ の右の近くでも $f<k$ で、$S$ に $c$ より大きい点があり、$c$ が上界であることに反する。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "contradiction",
+            "text": "$f(c)>k$ と仮定する。$f(a)<k$ より $c>a$。連続性から $c-\\delta<x\\le c$ で $f>k$ となる $\\delta>0$ があり、その範囲に $S$ の点がないので $c-\\delta$ も上界になり、上限であることに反する。",
+            "uses": [
+              "c.an.continuity",
+              "c.an.supremum"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "よって $f(c)=k$。$f(a)<k<f(b)$ より $c\\ne a,b$ なので $c\\in(a,b)$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$p(x)=x^3-2x-5$ は $p(2)=-1<0<16=p(3)$ なので、$(2,3)$ に根をもつ。",
+          "check": "p2"
+        },
+        {
+          "text": "根を挟む区間を半分ずつにしていく二分法の根拠になる。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $[-1,1]$ で $f(-1)=-1<0<1=f(1)$ だが、$f(c)=0$ となる点はない（$x=0$ で連続でない）。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$k$ が $f(a),f(b)$ の間にないときは何も言えない：$f(x)=x^2$ は $[-1,1]$ で $f(\\pm1)=1$ だが、$k=\\frac12$ をとる点はある一方、$k=2$ をとる点はない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "逆は成り立たない：中間値の性質をもつが連続でない関数がある。$f(x)=\\sin\\frac1x\\ (x\\ne0),\\ f(0)=0$ は $0$ を含むどの区間でも中間値の性質をもつが、$x=0$ で連続でない。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [
+        "continuity-existence-theorems"
+      ],
+      "objects": {
+        "p": {
+          "type": "function",
+          "expr": "x^3-2*x-5"
+        }
+      },
+      "checks": [
+        {
+          "id": "p2",
+          "type": "value",
+          "of": "p",
+          "at": {
+            "x": "2"
+          },
+          "expect": "-1",
+          "claim": "p(2) = −1",
+          "mode": "exact"
+        },
+        {
+          "id": "p3",
+          "type": "value",
+          "of": "p",
+          "at": {
+            "x": "3"
+          },
+          "expect": "16",
+          "claim": "p(3) = 16",
+          "mode": "exact"
+        }
+      ],
+      "figures": [
+        {
+          "id": "root",
+          "type": "graph",
+          "plot": {
+            "kind": "function",
+            "x": [
+              1.5,
+              3.2
+            ],
+            "y": [
+              -4,
+              17
+            ],
+            "curves": [
+              {
+                "of": "p",
+                "name": "y"
+              }
+            ],
+            "asymptotes": [
+              {
+                "y": "0",
+                "label": "高さ k = 0 の水平線"
+              }
+            ],
+            "points": [
+              {
+                "x": "2",
+                "on": "p",
+                "label": "{xy}",
+                "below": true
+              },
+              {
+                "x": "3",
+                "on": "p",
+                "label": "{xy}"
+              }
+            ]
+          },
+          "alt": "y=x^3-2x-5 のグラフ。x=2 で値 -1、x=3 で値 16 なので、その間で高さ 0 の水平線を横切る。",
+          "caption": "$p(2)=-1<0<16=p(3)$ なので、グラフは $(2,3)$ のどこかで高さ $0$ の線を横切る。"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "H3",
-     "text": "$v_i$ は $\\lambda_i$ に属する固有ベクトル（$v_i\\ne0,\\ Av_i=\\lambda_iv_i$）"
-    }
-   ],
-   "conclusion": "$v_1,\\dots,v_k$ は一次独立。",
-   "proofIdea": "$k$ についての帰納法。$\\sum c_iv_i=0$ に $A$ を掛けたものと $\\lambda_k$ 倍したものの差をとり、$v_k$ を消去する。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$k=1$ は $v_1\\ne0$ から明らか。$k-1$ 個で成り立つとし、$\\sum_{i=1}^kc_iv_i=0$ とする。",
-      "uses": [
-       "c.la.linear-independence"
-      ]
-     },
-     {
-      "text": "$A$ を掛けると $\\sum c_i\\lambda_iv_i=0$、$\\lambda_k$ 倍すると $\\sum c_i\\lambda_kv_i=0$。差は $\\sum_{i<k}c_i(\\lambda_i-\\lambda_k)v_i=0$。",
-      "uses": [
-       "c.la.eigenvalue"
-      ]
-     },
-     {
-      "text": "帰納法の仮定と H2（$\\lambda_i\\ne\\lambda_k$）から $c_i=0\\ (i<k)$。すると $c_kv_k=0$ で $c_k=0$。",
-      "uses": [
-       "c.la.linear-independence"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.la.eigenvalue",
-    "c.la.linear-independence"
-   ],
-   "examples": [
-    {
-     "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ の固有値 $5,2$ の固有ベクトル $(1,1),(1,-2)$ は一次独立（行列式 $-3\\ne0$）。",
-     "check": "pd"
-    }
-   ],
-   "failures": [
-    {
-     "text": "同じ固有値に属する固有ベクトルどうしは一次従属になりうる：$(1,1)$ と $(2,2)$ はどちらも固有値 $5$ に属する。",
-     "violates": [
-      "H2"
-     ],
-     "check": "v22"
-    }
-   ],
-   "problems": [
-    "AL-01-002",
-    "AL-01-013"
-   ],
-   "techniques": [
-    "la-diagonalization"
-   ],
-   "objects": {
-    "P": {
-     "type": "matrix",
-     "value": "1 1; 1 -2"
-    },
-    "A": {
-     "type": "matrix",
-     "value": "4 1; 2 3"
-    }
-   },
-   "checks": [
-    {
-     "id": "pd",
-     "type": "determinant",
-     "matrix": "P",
-     "expect": "-3",
-     "claim": "det[[1,1],[1,−2]] = −3"
-    },
-    {
-     "id": "v22",
-     "type": "eigenvector",
-     "matrix": "A",
-     "lambda": "5",
-     "vector": "2, 2",
-     "claim": "(2,2) も λ=5 の固有ベクトル"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "線型代数入門",
-     "author": "齋藤正彦",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.la.distinct-diagonalizable",
-   "name": "固有値がすべて異なる行列は対角化可能",
-   "area": "la",
-   "kind": "corollary",
-   "category": "固有値",
-   "statement": "体 $K$ の成分の $n$ 次正方行列 $A$ の固有多項式が、$K$ の中に相異なる $n$ 個の根をもつならば、$A$ は $K$ の上で対角化可能である。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
-    },
-    {
-     "id": "H2",
-     "text": "固有多項式 $\\varphi_A$ は $K$ の中に相異なる $n$ 個の根をもつ"
-    }
-   ],
-   "conclusion": "$A$ は $K$ の上で対角化可能：各固有値の固有ベクトルを並べた $P$ で $P^{-1}AP$ が対角行列。",
-   "proofIdea": "$n$ 個の相異なる固有値の固有ベクトルは一次独立なので、$K^n$ の基底になる。",
-   "proof": {
-    "steps": [
-     {
-      "text": "H2 と固有方程式の定理より、$A$ は $K$ の中に $n$ 個の相異なる固有値をもつ。各々の固有ベクトル $v_i\\in K^n$ をとる。",
-      "uses": [
-       "t.la.eigen-char-eq"
-      ]
-     },
-     {
-      "text": "それらは一次独立なので $P=(v_1\\cdots v_n)$ は正則で、$AP=PD$。",
-      "uses": [
-       "t.la.distinct-eigen-independent",
-       "c.la.diagonalization"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "t.la.eigen-char-eq",
-    "t.la.distinct-eigen-independent",
-    "c.la.diagonalization"
-   ],
-   "examples": [
-    {
-     "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ は固有値 $2,5$（相異なる）なので対角化可能。",
-     "check": "a"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ は固有値が重なり（$2$ が2重）、対角化できない。",
-     "violates": [
-      "H2"
-     ],
-     "check": "j"
-    },
-    {
-     "text": "$K=\\mathbb R$ で回転 $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$：根 $\\pm i$ が $\\mathbb R$ の中にないので、実数の範囲では対角化できない（複素数の範囲ではできる）。",
-     "violates": [
-      "H2"
-     ],
-     "check": "r"
-    },
-    {
-     "text": "逆は成り立たない：単位行列 $E$ は固有値が重なっている（$1$ が2重）が、すでに対角行列（対角化可能）。",
-     "kind": "misconception",
-     "check": "e"
-    }
-   ],
-   "problems": [
-    "AL-01-002",
-    "AL-01-013"
-   ],
-   "techniques": [
-    "la-diagonalization"
-   ],
-   "objects": {
-    "A": {
-     "type": "matrix",
-     "value": "4 1; 2 3"
-    },
-    "J": {
-     "type": "matrix",
-     "value": "2 1; 0 2"
-    },
-    "R": {
-     "type": "matrix",
-     "value": "0 -1; 1 0"
-    },
-    "E": {
-     "type": "matrix",
-     "value": "1 0; 0 1"
-    }
-   },
-   "checks": [
-    {
-     "id": "a",
-     "type": "diagonalizable",
-     "matrix": "A",
-     "field": "R",
-     "expect": true,
-     "claim": "実数の範囲で対角化できる"
+      "id": "t.an.evt",
+      "name": "最大値・最小値の定理",
+      "area": "an",
+      "kind": "theorem",
+      "category": "連続",
+      "statement": "有界閉区間 $[a,b]$ で連続な実数値関数 $f$ は、$[a,b]$ のどこかで最大値と最小値をとる。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f$ は区間 $I$ の各点で連続な実数値関数"
+        },
+        {
+          "id": "H2",
+          "text": "$I=[a,b]$ は有界な閉区間（$a\\le b$ は実数）"
+        }
+      ],
+      "conclusion": "$f(c_1)=\\max_{x\\in I}f(x)$、$f(c_2)=\\min_{x\\in I}f(x)$ となる $c_1,c_2\\in I$ が存在する。",
+      "intuition": "閉じた区間の上の連続なグラフには、一番高い点と一番低い点が実際にある（端が欠けていたり、無限に伸びていたりしなければ）。",
+      "proofIdea": "まず $f$ が有界であることを（有界な点列は収束する部分列をもつこと＝ボルツァーノ＝ワイエルシュトラスの定理で）示し、上限 $M$ に近づく点列の収束部分列の極限で $f=M$ となることを連続性で示す。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$f$ が上に有界でないと仮定すると、$f(x_n)>n$ となる点列 $x_n\\in[a,b]$ がとれる。",
+            "uses": [],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$(x_n)$ は有界なので、ボルツァーノ＝ワイエルシュトラスの定理より収束する部分列 $x_{n_k}\\to x_*$ がある。",
+            "uses": [
+              "t.an.bolzano-weierstrass"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$a\\le x_{n_k}\\le b$ の極限をとって $x_*\\in[a,b]$（閉区間であることを使う）。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "contradiction",
+            "text": "点列による連続性より $f(x_{n_k})\\to f(x_*)$ で有限の値に収束するが、$f(x_{n_k})>n_k\\to\\infty$ に反する。よって $f$ は上に有界。",
+            "uses": [
+              "t.an.sequential-continuity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1",
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "上限 $M=\\sup f$ がある。$f(y_n)>M-\\frac1n$ となる $y_n$ をとり、S2・S3 と同様に収束部分列 $y_{n_k}\\to y_*\\in[a,b]$ をとると、$f(y_*)=\\lim f(y_{n_k})=M$。",
+            "uses": [
+              "c.an.supremum",
+              "t.an.bolzano-weierstrass",
+              "t.an.sequential-continuity"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [
+              "S4"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "conclusion",
+            "text": "よって最大値 $M=f(y_*)$ をとる。最小値は $-f$ に同じ議論を適用する。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S5"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$f(x)=x(1-x)$ は $[0,1]$ で最大値 $\\frac14$（$x=\\frac12$）、最小値 $0$（$x=0,1$）をとる。",
+          "check": "q"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=x$ は開区間 $(0,1)$ で連続だが、最大値も最小値もとらない（上限 $1$・下限 $0$ に届かない）。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$f(x)=\\frac1x$ は $(0,1]$ で連続だが、上に有界でなく最大値をもたない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$f(x)=x\\ (0\\le x<1),\\ f(1)=0$ は $[0,1]$ で定義されているが $x=1$ で連続でなく、上限 $1$ をとる点がない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "最大値をとる点は1つとは限らないし、端点のこともある。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [
+        "continuity-existence-theorems"
+      ],
+      "objects": {
+        "q": {
+          "type": "function",
+          "expr": "x*(1-x)"
+        }
+      },
+      "checks": [
+        {
+          "id": "q",
+          "type": "value",
+          "of": "q",
+          "at": {
+            "x": "1/2"
+          },
+          "expect": "1/4",
+          "claim": "x(1−x) は x = 1/2 で 1/4",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "j",
-     "type": "diagonalizable",
-     "matrix": "J",
-     "expect": false,
-     "claim": "[[2,1],[0,2]] は対角化できない"
+      "id": "t.an.rolle",
+      "name": "ロルの定理",
+      "area": "an",
+      "kind": "theorem",
+      "category": "微分",
+      "statement": "$a<b$ とし、$f$ が $[a,b]$ で連続、$(a,b)$ で微分可能で、$f(a)=f(b)$ ならば、$f'(c)=0$ となる $c\\in(a,b)$ が存在する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ で連続"
+        },
+        {
+          "id": "H2",
+          "text": "$f$ は開区間 $(a,b)$ の各点で微分可能"
+        },
+        {
+          "id": "H3",
+          "text": "$f(a)=f(b)$"
+        }
+      ],
+      "conclusion": "$f'(c)=0$ となる $c\\in(a,b)$ が存在する。",
+      "intuition": "出発点と同じ高さに戻ってくる滑らかな道には、途中に必ず平らな（傾き $0$ の）地点がある：山頂か谷底。",
+      "proofIdea": "最大値・最小値の定理で最大か最小を内部でとる点を見つけ、そこで微分係数が $0$ になることを差分商の符号で示す。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "最大値・最小値の定理より、$f$ は $[a,b]$ で最大値 $M$・最小値 $m$ をとる。",
+            "uses": [
+              "t.an.evt"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "case",
+            "text": "$M=m$ なら $f$ は定数で、すべての $c\\in(a,b)$ で $f'(c)=0$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "case",
+            "text": "$M>m$ なら、H3（$f(a)=f(b)$）より $M,m$ の少なくとも一方は内部の点 $c\\in(a,b)$ でとる。",
+            "uses": [],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$c$ で最大なら、差分商 $\\frac{f(c+h)-f(c)}h$ は $h>0$ で $\\le0$、$h<0$ で $\\ge0$。H2 よりその極限 $f'(c)$ があるので $f'(c)=0$（最小でも同様）。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "どちらの場合も $f'(c)=0$ となる $c\\in(a,b)$ がある。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$f(x)=x^2-x$ は $f(0)=f(1)=0$ で、$f'(c)=2c-1=0$ となる $c=\\frac12$ がある。",
+          "check": "c"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=|x|$ は $[-1,1]$ で連続、$f(-1)=f(1)$ だが、$x=0$ で微分可能でなく、$f'(x)=\\pm1$ で $0$ にならない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$f(x)=x\\ (0\\le x<1),\\ f(1)=0$ は $f(0)=f(1)$、$(0,1)$ で微分可能だが $x=1$ で連続でなく、$(0,1)$ で $f'=1$。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$f(x)=x$ は $[0,1]$ で連続・微分可能だが $f(0)\\ne f(1)$ で、$f'=1$。",
+          "violates": [
+            "H3"
+          ]
+        }
+      ],
+      "techniques": [
+        "mean-value-taylor-remainder"
+      ],
+      "objects": {
+        "f": {
+          "type": "function",
+          "expr": "x^2-x"
+        }
+      },
+      "checks": [
+        {
+          "id": "c",
+          "type": "value",
+          "of": "f",
+          "d": [
+            "x"
+          ],
+          "at": {
+            "x": "1/2"
+          },
+          "expect": "0",
+          "claim": "f′(1/2) = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "r",
-     "type": "diagonalizable",
-     "matrix": "R",
-     "field": "R",
-     "expect": false,
-     "claim": "回転は実数の範囲で対角化できない"
+      "id": "t.an.mvt",
+      "name": "平均値の定理（ラグランジュ）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "微分",
+      "statement": "$a<b$ とし、$f$ が $[a,b]$ で連続、$(a,b)$ で微分可能ならば、$\\dfrac{f(b)-f(a)}{b-a}=f'(c)$ となる $c\\in(a,b)$ が存在する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ で連続"
+        },
+        {
+          "id": "H2",
+          "text": "$f$ は開区間 $(a,b)$ の各点で微分可能"
+        }
+      ],
+      "conclusion": "$\\dfrac{f(b)-f(a)}{b-a}=f'(c)$ となる $c\\in(a,b)$ が存在する。",
+      "intuition": "区間全体での平均の傾き（両端を結ぶ弦の傾き）と同じ傾きの接線が、途中のどこかで引ける。",
+      "proofIdea": "両端を結ぶ直線（弦）との差 $g(x)=f(x)-f(a)-\\frac{f(b)-f(a)}{b-a}(x-a)$ にロルの定理を使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$m=\\frac{f(b)-f(a)}{b-a}$、$g(x)=f(x)-f(a)-m(x-a)$ とおく。$g$ は $[a,b]$ で連続、$(a,b)$ で微分可能で、$g(a)=g(b)=0$。",
+            "uses": [],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "ロルの定理より $g'(c)=0$ となる $c\\in(a,b)$ がある。",
+            "uses": [
+              "t.an.rolle"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "conclusion",
+            "text": "$g'(c)=f'(c)-m=0$ なので $f'(c)=m$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$f(x)=x^3$ を $[0,1]$ で：平均の傾き $1$ に対し $f'(c)=3c^2=1$ から $c=\\frac1{\\sqrt3}$。",
+          "check": "c3"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=|x|$ を $[-1,2]$ で：平均の傾きは $\\frac{2-1}{3}=\\frac13$ だが、$f'(x)=\\pm1\\ (x\\ne0)$ で一致する点がない（$x=0$ で微分可能でない）。",
+          "violates": [
+            "H2"
+          ],
+          "check": "slope"
+        },
+        {
+          "text": "$c$ の位置は一般には分からず、一意とも限らない。定理は「ある」ことだけを言う。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [
+        "mean-value-taylor-remainder"
+      ],
+      "objects": {
+        "f": {
+          "type": "function",
+          "expr": "x^3"
+        }
+      },
+      "checks": [
+        {
+          "id": "c3",
+          "type": "value",
+          "expr": "3*(1/sqrt(3))^2",
+          "expect": "1",
+          "claim": "3c² = 1（c = 1/√3）",
+          "mode": "numeric"
+        },
+        {
+          "id": "slope",
+          "type": "value",
+          "expr": "(abs(2)-abs(-1))/3",
+          "expect": "1/3",
+          "claim": "(|2| − |−1|)/3 = 1/3",
+          "mode": "numeric"
+        }
+      ],
+      "figures": [
+        {
+          "id": "sec",
+          "type": "graph",
+          "plot": {
+            "kind": "function",
+            "x": [
+              -0.2,
+              1.2
+            ],
+            "y": [
+              -0.3,
+              1.4
+            ],
+            "curves": [
+              {
+                "of": "f",
+                "name": "y"
+              }
+            ],
+            "secant": {
+              "of": "f",
+              "from": "0",
+              "to": "1",
+              "label": "両端を結ぶ弦（傾き 1）"
+            },
+            "tangent": {
+              "of": "f",
+              "at": "1/sqrt(3)",
+              "label": "x = 1/√3 での接線（傾き 1、弦と平行）"
+            }
+          },
+          "alt": "y=x^3 の [0,1] での弦と、それと平行な x=1/√3 での接線。両者の傾きはどちらも 1。",
+          "caption": "$y=x^3$ の $[0,1]$ での弦の傾きは $1$。$f'(c)=3c^2=1$ となる $c=\\frac1{\\sqrt3}$ で、接線は弦と平行になる。"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "e",
-     "type": "diagonalizable",
-     "matrix": "E",
-     "field": "R",
-     "expect": true,
-     "claim": "E は対角化可能"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "線型代数入門",
-     "author": "齋藤正彦",
-     "publisher": "東京大学出版会",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.de.picard-lindelof",
-   "name": "解の存在と一意性（ピカール＝リンデレフの定理）",
-   "area": "de",
-   "kind": "theorem",
-   "category": "存在と一意性",
-   "statement": "$a,b>0$、$R=\\{(t,x):|t-t_0|\\le a,\\ |x-x_0|\\le b\\}$ とし、$f$ が $R$ で連続で、$x$ についてリプシッツ条件 $|f(t,x)-f(t,y)|\\le L|x-y|$ をみたすとする。$M=\\max_R|f|$、$h=\\min\\left(a,\\frac bM\\right)$（$M=0$ なら $h=a$）とおくと、初期値問題 $x'=f(t,x),\\ x(t_0)=x_0$ は区間 $[t_0-h,t_0+h]$ でただ1つの解をもつ。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$f$ は長方形 $R=\\{|t-t_0|\\le a,\\ |x-x_0|\\le b\\}$（$a,b>0$）で連続"
+      "id": "t.an.cauchy-mvt",
+      "name": "コーシーの平均値の定理",
+      "area": "an",
+      "kind": "theorem",
+      "category": "微分",
+      "statement": "$a<b$ とし、$f,g$ が $[a,b]$ で連続、$(a,b)$ で微分可能で、$(a,b)$ で $g'(x)\\ne0$ ならば、$g(a)\\ne g(b)$ であり、$\\dfrac{f(b)-f(a)}{g(b)-g(a)}=\\dfrac{f'(c)}{g'(c)}$ となる $c\\in(a,b)$ が存在する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a<b$ で、$f,g$ は閉区間 $[a,b]$ で連続"
+        },
+        {
+          "id": "H2",
+          "text": "$f,g$ は開区間 $(a,b)$ の各点で微分可能"
+        },
+        {
+          "id": "H3",
+          "text": "$(a,b)$ のすべての $x$ で $g'(x)\\ne0$"
+        }
+      ],
+      "conclusion": "$g(a)\\ne g(b)$ で、$\\dfrac{f(b)-f(a)}{g(b)-g(a)}=\\dfrac{f'(c)}{g'(c)}$ となる $c\\in(a,b)$ が存在する。",
+      "intuition": "2つの量 $f,g$ を同時に動かしたときの「変化の比」の平均は、途中のどこかでの瞬間の変化の比 $\\frac{f'}{g'}$ に等しい。",
+      "proofIdea": "$h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ にロルの定理を使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "contradiction",
+            "text": "$g(a)=g(b)$ と仮定すると、ロルの定理で $g'(c)=0$ となる $c\\in(a,b)$ があり、H3 に反する。よって $g(a)\\ne g(b)$。",
+            "uses": [
+              "t.an.rolle"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2",
+              "H3"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "setup",
+            "text": "$h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ とおくと、$h(a)=h(b)=f(b)g(a)-g(b)f(a)$ で、$h$ は $[a,b]$ で連続、$(a,b)$ で微分可能。",
+            "uses": [],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "ロルの定理より $h'(c)=0$、すなわち $(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$ となる $c\\in(a,b)$ がある。",
+            "uses": [
+              "t.an.rolle"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "H3（$g'(c)\\ne0$）と S1（$g(b)-g(a)\\ne0$）で両辺を割る。",
+            "uses": [],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": [
+              "S1",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$g(x)=x$ とすると、ラグランジュの平均値の定理になる。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=x^2,\\ g(x)=x^3$ を $[-1,1]$ で：左辺は $\\frac{1-1}{1-(-1)}=0$ だが、$\\frac{f'(c)}{g'(c)}=\\frac{2}{3c}$ は $0$ にならない（$g'(0)=0$）。",
+          "violates": [
+            "H3"
+          ],
+          "check": "cm"
+        }
+      ],
+      "techniques": [
+        "mean-value-taylor-remainder"
+      ],
+      "checks": [
+        {
+          "id": "cm",
+          "type": "value",
+          "expr": "((1)^2-(-1)^2)/((1)^3-(-1)^3)",
+          "expect": "0",
+          "claim": "(f(1) − f(−1))/(g(1) − g(−1)) = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "H2",
-     "text": "$f$ は $R$ で $x$ についてリプシッツ条件をみたす：ある $L$ で $|f(t,x)-f(t,y)|\\le L|x-y|$"
-    }
-   ],
-   "conclusion": "$h=\\min(a,b/M)$（$M=\\max_R|f|$、$M=0$ なら $h=a$）として、$x'=f(t,x),\\ x(t_0)=x_0$ の解が $[t_0-h,t_0+h]$ でただ1つ存在する。",
-   "proofIdea": "積分方程式 $x(t)=x_0+\\int_{t_0}^tf(s,x(s))ds$ に直し、逐次近似 $x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))ds$ が一様収束することを、$|x_{k+1}-x_k|\\le\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$ で示す。一意性はグロンウォールの不等式（または同じ評価）から。",
-   "proof": {
-    "steps": [
-     {
-      "text": "H1 より、初期値問題は積分方程式 $x(t)=x_0+\\int_{t_0}^tf(s,x(s))\\,ds$ と同値（連続な解について）。",
-      "uses": [
-       "c.de.ivp",
-       "c.an.continuity"
-      ]
-     },
-     {
-      "text": "$h$ の取り方から、逐次近似 $x_k$ はすべて $R$ の中にとどまる（$|x_k(t)-x_0|\\le M|t-t_0|\\le b$）。",
-      "uses": [
-       "c.an.continuity"
-      ]
-     },
-     {
-      "text": "H2 から帰納的に $|x_{k+1}(t)-x_k(t)|\\le\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$。右辺の和は収束するので $x_k$ は一様収束し、極限が解になる。",
-      "uses": [
-       "c.de.lipschitz"
-      ]
-     },
-     {
-      "text": "2つの解 $x,y$ の差 $u=|x-y|$ は $u(t)\\le L\\left|\\int_{t_0}^tu\\right|$ をみたし、同じ評価をくり返すと $u\\equiv0$。",
-      "uses": [
-       "c.de.lipschitz"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.de.ivp",
-    "c.de.lipschitz",
-    "c.an.continuity"
-   ],
-   "examples": [
-    {
-     "text": "$x'=x,\\ x(0)=1$：逐次近似は $x_k(t)=\\sum_{j=0}^k\\frac{t^j}{j!}$ で、解 $e^t$ に収束する。"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$x'=3x^{2/3},\\ x(0)=0$：$f(x)=3x^{2/3}$ は連続だが $x=0$ の近くでリプシッツ条件をみたさず、$x\\equiv0$ と $x=t^3$ の2つの解がある（$t^3$ は $t\\ge0$ で $(t^3)'=3t^2=3(t^3)^{2/3}$、$t=2$ で両辺 $12$）。",
-     "violates": [
-      "H2"
-     ],
-     "check": "nu"
+      "id": "t.an.lhopital",
+      "name": "ロピタルの定理（有限の点）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "極限",
+      "former": [
+        "c.an.lhopital"
+      ],
+      "statement": "$a\\in\\mathbb R$、$b>a$ とし、$f,g$ が $(a,b)$ で微分可能で $g'(x)\\ne0$ とする。$\\lim_{x\\to a+0}f(x)=\\lim_{x\\to a+0}g(x)=0$、または $\\lim_{x\\to a+0}|g(x)|=\\infty$ で、$\\lim_{x\\to a+0}\\dfrac{f'(x)}{g'(x)}=L$（$L\\in\\mathbb R$ または $\\pm\\infty$）が存在するならば、$\\lim_{x\\to a+0}\\dfrac{f(x)}{g(x)}=L$。左側極限 $x\\to a-0$（区間 $(c,a)$）でも同様で、両側でこの仮定が成り立てば両側極限について成り立つ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a\\in\\mathbb R$ は有限の点で、$b>a$。$f,g$ は開区間 $(a,b)$ の各点で微分可能"
+        },
+        {
+          "id": "H2",
+          "text": "$(a,b)$ のすべての $x$ で $g'(x)\\ne0$"
+        },
+        {
+          "id": "H3",
+          "text": "$\\lim_{x\\to a+0}f(x)=\\lim_{x\\to a+0}g(x)=0$（$\\frac00$ 型）、または $\\lim_{x\\to a+0}|g(x)|=\\infty$（$\\frac{\\cdot}{\\infty}$ 型）"
+        },
+        {
+          "id": "H4",
+          "text": "$\\lim_{x\\to a+0}\\dfrac{f'(x)}{g'(x)}=L$ が $\\mathbb R\\cup\\{\\pm\\infty\\}$ の中に存在する"
+        }
+      ],
+      "conclusion": "$\\lim_{x\\to a+0}\\dfrac{f(x)}{g(x)}=L$。（左側も同様。両側で成り立てば両側極限も $L$。$x\\to\\pm\\infty$ は別の定理「ロピタルの定理（無限遠点）」。）",
+      "intuition": "$f,g$ がともに $0$ から動き出すとき（または $g$ が爆発するとき）、比 $\\frac fg$ を決めるのは、それぞれの「動き出す速さ」の比 $\\frac{f'}{g'}$。",
+      "proofIdea": "$a<x<y<b$ でコーシーの平均値の定理を使い、$\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ とする。$\\frac00$ 型では $x\\to a+0$ として $\\frac{f(y)}{g(y)}$ を、$\\frac\\cdot\\infty$ 型では $y$ を固定して $x\\to a+0$ とし、$\\frac fg$ を $\\frac{f'}{g'}$ の値で挟む。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$a<x<y<b$ なら、$f,g$ は $[x,y]$ で連続・$(x,y)$ で微分可能で $g'\\ne0$ なので、コーシーの平均値の定理より $\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ となる $\\xi\\in(x,y)$ がある。",
+            "uses": [
+              "t.an.cauchy-mvt"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "setup",
+            "text": "$L$ の任意の近傍 $V$（$L=\\pm\\infty$ なら $(M,\\infty)$ などの形）に対し、H4 より $\\delta>0$ があって、$a<\\xi<a+\\delta$ なら $\\frac{f'(\\xi)}{g'(\\xi)}\\in V$。",
+            "uses": [
+              "c.an.function-limit"
+            ],
+            "hypotheses": [
+              "H4"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "case",
+            "text": "（$\\frac00$ 型）$a<y<a+\\delta$ を固定し、S1 で $x\\to a+0$ とすると $f(x),g(x)\\to0$ なので、$\\frac{f(y)}{g(y)}$ は $V$ の値の極限で、$V$ の閉包に入る。$V$ は任意なので $\\frac{f(y)}{g(y)}\\to L\\ (y\\to a+0)$。",
+            "uses": [
+              "c.an.function-limit"
+            ],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "case",
+            "text": "（$\\frac\\cdot\\infty$ 型）$a<x<y<a+\\delta$ で $y$ を固定する。$\\frac{f(x)}{g(x)}=\\frac{f(y)-f(x)}{g(y)-g(x)}\\left(1-\\frac{g(y)}{g(x)}\\right)+\\frac{f(y)}{g(x)}$ と書け、$x\\to a+0$ で $|g(x)|\\to\\infty$ より第2因子は $1$ に、最後の項は $0$ に近づく。第1因子は S1 で $V$ に入るので、$\\frac{f(x)}{g(x)}$ の値はやがて $V$ を少し広げた近傍に入る。",
+            "uses": [
+              "c.an.function-limit"
+            ],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": [
+              "S1",
+              "S2"
+            ],
+            "note": "$L=\\pm\\infty$ のときも、$V=(M,\\infty)$ として同じ評価をする。"
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "どちらの型でも $\\lim_{x\\to a+0}\\frac{f(x)}{g(x)}=L$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.function-limit",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$\\displaystyle\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}=\\lim_{x\\to0}\\frac{1-\\cos x}{3x^2}=\\frac16$（2回目もまた $\\frac00$ 型なので続ける）。",
+          "check": "ex"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$\\frac00$ 型でない：$\\lim_{x\\to0+0}\\frac{x+1}{x+2}=\\frac12$ だが、分子・分母を微分すると $\\frac11=1$ になってしまう。",
+          "violates": [
+            "H3"
+          ],
+          "check": "nh3"
+        },
+        {
+          "text": "$f(x)=x^2\\sin\\frac1x,\\ g(x)=x$ で $x\\to0+0$：$\\frac fg=x\\sin\\frac1x\\to0$ だが、$\\frac{f'}{g'}=2x\\sin\\frac1x-\\cos\\frac1x$ は極限をもたない。定理は使えない（この例では極限そのものは存在する）。",
+          "violates": [
+            "H4"
+          ],
+          "check": "nh4"
+        },
+        {
+          "text": "$x\\to\\infty$ の極限にはこの定理は使えない（$a$ は有限の点）。無限遠点の版を使う。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "分子・分母を別々に微分する。商 $\\frac fg$ の導関数を計算するのではない。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [
+        "taylor-expansion-limit"
+      ],
+      "objects": {
+        "q": {
+          "type": "function",
+          "expr": "(x-sin(x))/x^3"
+        }
+      },
+      "checks": [
+        {
+          "id": "ex",
+          "type": "limit",
+          "expr": "(x-sin(x))/x^3",
+          "to": "0",
+          "expect": "1/6",
+          "hs": [
+            0.1,
+            0.01,
+            0.001
+          ],
+          "tol": 0.0001,
+          "claim": "(x − sin x)/x³ → 1/6",
+          "mode": "numeric"
+        },
+        {
+          "id": "nh3",
+          "type": "limit",
+          "expr": "(x+1)/(x+2)",
+          "to": "0",
+          "expect": "1/2",
+          "claim": "(x+1)/(x+2) → 1/2（x → +0）",
+          "side": "+",
+          "mode": "numeric"
+        },
+        {
+          "id": "nh4",
+          "type": "limit",
+          "expr": "x*sin(1/x)",
+          "to": "0",
+          "expect": "0",
+          "tol": 0.00002,
+          "claim": "x sin(1/x) → 0（x → +0）",
+          "side": "+",
+          "mode": "numeric"
+        }
+      ],
+      "figures": [
+        {
+          "id": "q",
+          "type": "graph",
+          "plot": {
+            "kind": "function",
+            "x": [
+              -3,
+              3
+            ],
+            "y": [
+              0,
+              0.25
+            ],
+            "curves": [
+              {
+                "of": "q",
+                "name": "y"
+              }
+            ],
+            "points": [
+              {
+                "x": "0",
+                "y": "1/6",
+                "hole": true,
+                "check": "ex",
+                "label": "x → 0 で 1/6"
+              }
+            ]
+          },
+          "alt": "(x - sin x)/x^3 のグラフ。x=0 では定義されないが、近づくと高さ 1/6 に近づく。",
+          "caption": "$\\frac{x-\\sin x}{x^3}$ は $x=0$ で $\\frac00$ 型。ロピタルの定理を3回使うと $\\frac16$。"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "text": "解は $[t_0-h,t_0+h]$ でしか保証されない：$x'=x^2,\\ x(0)=1$ は $f$ がどこでも局所リプシッツでも、解 $x=\\frac1{1-t}$ は $t\\to1$ で爆発する（$\\left(\\frac1{1-t}\\right)'=\\frac1{(1-t)^2}$）。",
-     "kind": "misconception",
-     "check": "blow"
-    }
-   ],
-   "problems": [
-    "AN-05-007",
-    "AN-ODE-1160",
-    "AN-ODE-2805"
-   ],
-   "techniques": [
-    "energy-estimate-uniqueness",
-    "banach-completeness"
-   ],
-   "checks": [
-    {
-     "id": "nu",
-     "type": "value",
-     "expr": "3*(2^3)^(2/3)",
-     "expect": "12",
-     "tol": 1e-12,
-     "claim": "t = 2 で 3(t³)^{2/3} = 12 = 3t²"
+      "id": "t.an.lhopital-infinity",
+      "name": "ロピタルの定理（無限遠点）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "極限",
+      "statement": "ある $c>0$ について $f,g$ が $(c,\\infty)$ で微分可能で $g'(x)\\ne0$ とする。$\\lim_{x\\to\\infty}f(x)=\\lim_{x\\to\\infty}g(x)=0$、または $\\lim_{x\\to\\infty}|g(x)|=\\infty$ で、$\\lim_{x\\to\\infty}\\dfrac{f'(x)}{g'(x)}=L$（$L\\in\\mathbb R$ または $\\pm\\infty$）が存在するならば、$\\lim_{x\\to\\infty}\\dfrac{f(x)}{g(x)}=L$。$x\\to-\\infty$ も同様。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "ある $c>0$ について、$f,g$ は $(c,\\infty)$ の各点で微分可能"
+        },
+        {
+          "id": "H2",
+          "text": "$(c,\\infty)$ のすべての $x$ で $g'(x)\\ne0$"
+        },
+        {
+          "id": "H3",
+          "text": "$\\lim_{x\\to\\infty}f(x)=\\lim_{x\\to\\infty}g(x)=0$、または $\\lim_{x\\to\\infty}|g(x)|=\\infty$"
+        },
+        {
+          "id": "H4",
+          "text": "$\\lim_{x\\to\\infty}\\dfrac{f'(x)}{g'(x)}=L$ が $\\mathbb R\\cup\\{\\pm\\infty\\}$ の中に存在する"
+        }
+      ],
+      "conclusion": "$\\lim_{x\\to\\infty}\\dfrac{f(x)}{g(x)}=L$。",
+      "intuition": "$x=\\frac1t$ と置き換えると、$x\\to\\infty$ は $t\\to+0$ になり、有限の点 $0$ でのロピタルの定理に帰着する。",
+      "proofIdea": "$F(t)=f(1/t),\\ G(t)=g(1/t)$ とおき、$t\\to0+0$ で有限の点の版を使う。$\\frac{F'}{G'}=\\frac{f'(1/t)}{g'(1/t)}$ で、$-\\frac1{t^2}$ の因子が打ち消し合う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$F(t)=f(1/t),\\ G(t)=g(1/t)$ とおく。H1 より $F,G$ は $(0,1/c)$ で微分可能で、$F'(t)=-\\frac{f'(1/t)}{t^2}$、$G'(t)=-\\frac{g'(1/t)}{t^2}\\ne0$（H2）。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [],
+            "note": "合成関数の微分（連鎖律）を使う。連鎖律は知識体系に未登録。"
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$t\\to0+0$ のとき $x=1/t\\to\\infty$ なので、H3 から $F,G\\to0$ または $|G|\\to\\infty$、H4 から $\\frac{F'(t)}{G'(t)}=\\frac{f'(1/t)}{g'(1/t)}\\to L$。",
+            "uses": [
+              "c.an.function-limit"
+            ],
+            "hypotheses": [
+              "H3",
+              "H4"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "ロピタルの定理（有限の点 $a=0$、右側）より $\\lim_{t\\to0+0}\\frac{F(t)}{G(t)}=L$。",
+            "uses": [
+              "t.an.lhopital"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$\\frac{f(x)}{g(x)}=\\frac{F(1/x)}{G(1/x)}$ なので、$x\\to\\infty$ で $L$ に近づく。",
+            "uses": [
+              "c.an.function-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.function-limit",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{\\log x}{x}=\\lim_{x\\to\\infty}\\frac{1/x}{1}=0$（$\\frac\\infty\\infty$ 型）。",
+          "check": "lg"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$\\frac{x+\\sin x}{x}\\to1\\ (x\\to\\infty)$ だが、$\\frac{f'}{g'}=1+\\cos x$ は極限をもたない。定理は使えない。",
+          "violates": [
+            "H4"
+          ],
+          "check": "xs"
+        },
+        {
+          "text": "$\\lim_{x\\to\\infty}\\frac{x+1}{x+2}$ を、分子・分母が $\\infty$ でないかのように扱う誤りはない（$\\frac\\infty\\infty$ 型）が、$\\lim_{x\\to\\infty}\\frac{1/x}{1+1/x}$ は分母が $0$ にも $\\infty$ にもならないので H3 をみたさない（値は代入で $0$）。",
+          "violates": [
+            "H3"
+          ]
+        }
+      ],
+      "techniques": [
+        "taylor-expansion-limit"
+      ],
+      "checks": [
+        {
+          "id": "lg",
+          "type": "limit",
+          "expr": "ln(x)/x",
+          "var": "x",
+          "to": "inf",
+          "expect": "0",
+          "tol": 0.0001,
+          "claim": "log x / x → 0",
+          "mode": "numeric"
+        },
+        {
+          "id": "xs",
+          "type": "limit",
+          "expr": "(x+sin(x))/x",
+          "var": "x",
+          "to": "inf",
+          "expect": "1",
+          "tol": 0.00001,
+          "claim": "(x + sin x)/x → 1",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "blow",
-     "type": "derivative",
-     "of": "1/(1-x)",
-     "expect": "1/(1-x)^2",
-     "claim": "(1/(1−t))′ = 1/(1−t)² = x²"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "Theory of Ordinary Differential Equations",
-     "author": "E. A. Coddington, N. Levinson",
-     "publisher": "McGraw-Hill",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.de.linear-first-order-solution",
-   "name": "1階線形微分方程式の解の公式",
-   "area": "de",
-   "kind": "theorem",
-   "category": "線形",
-   "statement": "$p,q$ が開区間 $I$ で連続、$t_0\\in I$、$x_0\\in\\mathbb R$ とする。$P(t)=\\int_{t_0}^tp(s)ds$ とおくと、初期値問題 $x'+p(t)x=q(t),\\ x(t_0)=x_0$ は $I$ 全体でただ1つの解 $x(t)=e^{-P(t)}\\left(x_0+\\int_{t_0}^te^{P(s)}q(s)\\,ds\\right)$ をもつ。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$p,q$ は開区間 $I$ で連続"
+      "id": "t.an.taylor",
+      "name": "テイラーの定理（ラグランジュの剰余項）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "微分",
+      "former": [
+        "c.an.taylor"
+      ],
+      "statement": "$n\\ge0$ を整数、$I$ を開区間とし、$f$ が $I$ で $n+1$ 回微分可能とする。$a,x\\in I$、$x\\ne a$ ならば、$a$ と $x$ の間（両端を除く）の $\\xi$ が存在して $f(x)=\\sum_{k=0}^{n}\\dfrac{f^{(k)}(a)}{k!}(x-a)^k+\\dfrac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$n\\ge0$ は整数で、$f$ は開区間 $I$ の各点で $n+1$ 回微分可能"
+        },
+        {
+          "id": "H2",
+          "text": "$a,x\\in I$ かつ $x\\ne a$"
+        }
+      ],
+      "conclusion": "$a$ と $x$ の間の $\\xi$（$\\xi\\ne a,x$）が存在して $f(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}$。",
+      "intuition": "$f$ を $a$ のまわりで多項式で近似したときの誤差は、次の次数の項の形 $\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}$ で正確に書ける（$\\xi$ の位置は分からなくてもよい）。",
+      "proofIdea": "剰余 $R(t)=f(t)-\\sum_{k\\le n}\\frac{f^{(k)}(a)}{k!}(t-a)^k$ と $(t-a)^{n+1}$ に、コーシーの平均値の定理を $n+1$ 回くり返し使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$R(t)=f(t)-\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(t-a)^k$、$G(t)=(t-a)^{n+1}$ とおく。H1 より $R,G$ は $n+1$ 回微分でき、$R^{(k)}(a)=G^{(k)}(a)=0\\ (0\\le k\\le n)$、$R^{(n+1)}=f^{(n+1)}$、$G^{(n+1)}=(n+1)!$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "コーシーの平均値の定理を $\\frac RG,\\frac{R'}{G'},\\dots$ に順に使う：$\\frac{R(x)}{G(x)}=\\frac{R(x)-R(a)}{G(x)-G(a)}=\\frac{R'(\\xi_1)}{G'(\\xi_1)}=\\cdots=\\frac{R^{(n+1)}(\\xi)}{G^{(n+1)}(\\xi)}$。各段の区間は $a$ と $x$ の間で、$G^{(k)}$（$k\\le n$）は $a$ 以外で $0$ にならないので、定理の仮定（$g'\\ne0$）がみたされる。",
+            "uses": [
+              "t.an.cauchy-mvt"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "conclusion",
+            "text": "$R(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}$ で、$\\xi$ は $a$ と $x$ の間。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$f=e^x,\\ a=0,\\ x=1,\\ n=2$：$e=1+1+\\frac12+\\frac{e^\\xi}{6}\\ (0<\\xi<1)$ で、剰余 $e-\\frac52\\approx0.2183$ は $\\frac16$ と $\\frac e6$ の間。",
+          "check": "rem"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=x|x|$、$a=0$、$n=1$：$f$ は1回しか微分できず（$f'(x)=2|x|$ は $0$ で微分可能でない）、2次の剰余項 $\\frac{f''(\\xi)}{2}x^2$ の形は使えない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$f(x)=e^{-1/x^2}\\ (x\\ne0),\\ f(0)=0$ は $0$ でのすべての微分係数が $0$ で、テイラー級数は $0$ だが $f\\ne0$。定理（有限次の展開と剰余項）は成り立っている：剰余項が $f$ そのもの。テイラー級数が $f$ に収束するとは限らない。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [
+        "mean-value-taylor-remainder",
+        "taylor-expansion-limit"
+      ],
+      "checks": [
+        {
+          "id": "rem",
+          "type": "value",
+          "expr": "e-5/2",
+          "expect": "0.21828",
+          "tol": 0.00001,
+          "claim": "e − 5/2 ≈ 0.2183（1/6 ≈ 0.1667 と e/6 ≈ 0.4530 の間）",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "H2",
-     "text": "$t_0\\in I$、$x_0\\in\\mathbb R$"
-    }
-   ],
-   "conclusion": "解は $I$ 全体で存在してただ1つで、$x(t)=e^{-P(t)}\\left(x_0+\\int_{t_0}^te^{P(s)}q(s)\\,ds\\right)$、$P(t)=\\int_{t_0}^tp$。",
-   "proofIdea": "積分因子 $e^{P}$ を掛けると $(e^{P}x)'=e^{P}q$。両辺を $t_0$ から積分する。",
-   "proof": {
-    "steps": [
-     {
-      "text": "H1 より $P$ は $C^1$ 級で $P'=p$。任意の解 $x$ について $(e^{P}x)'=e^{P}(x'+px)=e^{P}q$。",
-      "uses": [
-       "c.an.derivative"
-      ]
-     },
-     {
-      "text": "$t_0$ から $t$ まで積分して $e^{P(t)}x(t)-x_0=\\int_{t_0}^te^{P}q$（H2）。よって解は公式の形に限られ（一意性）、逆に公式の関数は解である（存在）。",
-      "uses": [
-       "c.de.linear-first-order",
-       "c.de.ivp"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.de.linear-first-order",
-    "c.de.ivp",
-    "c.an.derivative"
-   ],
-   "examples": [
-    {
-     "text": "$x'+x=1,\\ x(0)=0$：$P=t$ で $x=e^{-t}\\int_0^te^{s}ds=1-e^{-t}$。",
-     "check": "d"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$p$ が区間の点で連続でない：$x'-\\frac xt=0$ を $0$ を含む区間で考えると、$x=Ct$ がどれも $x(0)=0$ をみたし（一意でない）、$x(0)=1$ をみたす解はない。$p(t)=-\\frac1t$ は $t=0$ で定義されない。",
-     "violates": [
-      "H1"
-     ]
-    }
-   ],
-   "problems": [
-    "AN-05-009",
-    "AN-05-003"
-   ],
-   "techniques": [
-    "linear-ode-standard",
-    "ode-elementary-quadrature"
-   ],
-   "checks": [
-    {
-     "id": "d",
-     "type": "derivative",
-     "of": "1-exp(-x)",
-     "expect": "exp(-x)",
-     "claim": "(1 − e^{−t})′ = e^{−t}（t を x と書いた）"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
-    {
-     "title": "Theory of Ordinary Differential Equations",
-     "author": "E. A. Coddington, N. Levinson",
-     "publisher": "McGraw-Hill",
-     "locator": null,
-     "checked": false
-    }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  },
-  {
-   "id": "t.de.linear-system-eigen",
-   "name": "固有ベクトルによる線形連立方程式の解",
-   "area": "de",
-   "kind": "proposition",
-   "category": "線形",
-   "statement": "$A$ を実数の成分の $n$ 次正方行列とし、$\\lambda\\in\\mathbb R$ を $A$ の固有値、$v$ をそれに属する固有ベクトルとすると、$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の解である。$A$ が実数の範囲で $n$ 個の一次独立な固有ベクトル $v_1,\\dots,v_n$（固有値 $\\lambda_i$）をもてば、すべての解は $x(t)=\\sum_{i}c_ie^{\\lambda_it}v_i$ と書ける。",
-   "hypotheses": [
-    {
-     "id": "H1",
-     "text": "$A$ は実数の成分の $n$ 次正方行列（定数）"
+      "id": "t.an.second-derivative-test",
+      "name": "2変数関数の極値判定（2階の偏導関数による判定）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "多変数の微分",
+      "former": [
+        "c.an.second-derivative-test"
+      ],
+      "statement": "$U\\subset\\mathbb R^2$ を開集合、$f$ を $U$ で $C^2$ 級、$p\\in U$ を臨界点（$f_x(p)=f_y(p)=0$）とし、$D=f_{xx}(p)f_{yy}(p)-f_{xy}(p)^2$ とする。$D>0$ かつ $f_{xx}(p)>0$ なら $f$ は $p$ で狭義の極小、$D>0$ かつ $f_{xx}(p)<0$ なら狭義の極大、$D<0$ なら $p$ で極値をとらない。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$U\\subset\\mathbb R^2$ は開集合で、$f$ は $U$ で $C^2$ 級（2階までの偏導関数が存在して連続）"
+        },
+        {
+          "id": "H2",
+          "text": "$p\\in U$ は臨界点：$f_x(p)=f_y(p)=0$"
+        },
+        {
+          "id": "H3",
+          "text": "$D=f_{xx}(p)f_{yy}(p)-f_{xy}(p)^2\\ne0$"
+        }
+      ],
+      "conclusion": "$D>0,\\ f_{xx}(p)>0$ なら狭義の極小。$D>0,\\ f_{xx}(p)<0$ なら狭義の極大。$D<0$ なら極値ではない（鞍点）。",
+      "intuition": "臨界点のまわりでは、関数は2次式 $\\frac12h^{\\mathsf T}H_fh$ でよく近似できる。その2次式が「お椀型」（どの向きにも上がる）か「鞍型」（向きによって上がったり下がったり）かを、$D$ と $f_{xx}$ の符号で見分ける。",
+      "proofIdea": "$g(t)=f(p+th)$ に1変数のテイラーの定理を使うと、臨界点では $f(p+h)-f(p)=\\frac12Q(h)+o(|h|^2)$（$Q$ はヘッセ行列の2次形式）。$Q$ の符号は $D$ と $f_{xx}$ の符号で決まる（平方完成）。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$h\\in\\mathbb R^2$ を、$p+th\\in U\\ (|t|\\le1)$ となるようにとり、$g(t)=f(p+th)$ とおく。H1 より $g$ は $C^2$ 級で、H2 より $g'(0)=f_x(p)h_1+f_y(p)h_2=0$、$g''(t)=Q_{p+th}(h)$（$Q_q(h)=h^{\\mathsf T}H_f(q)h$）。",
+            "uses": [
+              "c.an.partial-derivative",
+              "c.an.hessian"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [],
+            "note": "多変数の連鎖律を使う（知識体系に未登録）。"
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "テイラーの定理（$n=1$）より $f(p+h)-f(p)=g(1)-g(0)=\\frac12g''(\\theta)=\\frac12Q_{p+\\theta h}(h)$ となる $\\theta\\in(0,1)$ がある（$\\theta$ は $h$ による）。",
+            "uses": [
+              "t.an.taylor"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$D>0,\\ f_{xx}(p)>0$ のとき：$f_{xx}f_{yy}>f_{xy}^2\\ge0$ より $f_{yy}(p)>0$ で、$H_f(p)$ の固有値はともに正（積 $D>0$、和 $f_{xx}+f_{yy}>0$）。最小の固有値を $m>0$ とすると $Q_p(h)\\ge m|h|^2$。",
+            "uses": [
+              "c.an.hessian",
+              "c.la.eigenvalue"
+            ],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": []
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "H1（2階の偏導関数の連続性）から、$|h|$ が十分小さければ $|Q_{p+\\theta h}(h)-Q_p(h)|\\le\\frac m2|h|^2$。S2・S3 と合わせて $f(p+h)-f(p)\\ge\\frac m4|h|^2>0\\ (h\\ne0)$ で、狭義の極小。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "case",
+            "text": "$D>0,\\ f_{xx}(p)<0$ のとき：$-f$ に S3・S4 を適用して、狭義の極大。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "case",
+            "text": "$D<0$ のとき：$H_f(p)$ の固有値は正と負（積が負）。正の固有値の固有ベクトル $h_+$、負の固有値の固有ベクトル $h_-$ の向きに $h=th_\\pm$ と小さくとると、S4 と同じ評価で $f(p+th_+)>f(p)>f(p+th_-)$。よって極値ではない。",
+            "uses": [
+              "c.la.eigenvalue",
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1",
+              "H3"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S7",
+            "role": "conclusion",
+            "text": "S4・S5・S6 で、3つの場合の結論が得られる。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4",
+              "S5",
+              "S6"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.critical-point",
+        "c.an.hessian"
+      ],
+      "examples": [
+        {
+          "text": "$f=x^3-3xy+y^3$：$(1,1)$ は $D=27>0,\\ f_{xx}=6>0$ で極小。",
+          "check": "mn"
+        },
+        {
+          "text": "同じ $f$ の $(0,0)$ は $D=-9<0$ で鞍点。",
+          "check": "sd"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$x^4+y^4$（原点で極小）と $x^4-y^4$（原点は鞍点）は、どちらも原点で $D=0$ となり、この判定法では区別できない。",
+          "violates": [
+            "H3"
+          ],
+          "check": "u0"
+        },
+        {
+          "text": "臨界点でない点には使えない：$f=x^2+y$ の原点では $f_y=1\\ne0$ で、$D=0\\cdot0-0=0$ を計算しても意味がない（そもそも極値でない）。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [
+        "hessian-extremum"
+      ],
+      "objects": {
+        "f": {
+          "type": "function2",
+          "expr": "x^3-3*x*y+y^3"
+        },
+        "u": {
+          "type": "function2",
+          "expr": "x^4+y^4"
+        },
+        "w": {
+          "type": "function2",
+          "expr": "x^4-y^4"
+        }
+      },
+      "checks": [
+        {
+          "id": "mn",
+          "type": "hessian",
+          "of": "f",
+          "at": [
+            "1",
+            "1"
+          ],
+          "expect": "min",
+          "claim": "(1,1) は極小",
+          "mode": "exact"
+        },
+        {
+          "id": "sd",
+          "type": "hessian",
+          "of": "f",
+          "at": [
+            "0",
+            "0"
+          ],
+          "expect": "saddle",
+          "claim": "(0,0) は鞍点",
+          "mode": "exact"
+        },
+        {
+          "id": "u0",
+          "type": "hessian",
+          "of": "u",
+          "at": [
+            "0",
+            "0"
+          ],
+          "expect": "undetermined",
+          "claim": "x⁴+y⁴ の原点で D = 0",
+          "mode": "exact"
+        },
+        {
+          "id": "w0",
+          "type": "hessian",
+          "of": "w",
+          "at": [
+            "0",
+            "0"
+          ],
+          "expect": "undetermined",
+          "claim": "x⁴−y⁴ の原点で D = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "H2",
-     "text": "$\\lambda\\in\\mathbb R$ は $A$ の固有値で、$v\\ne0$ は $Av=\\lambda v$ をみたす"
-    }
-   ],
-   "conclusion": "$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の解。（さらに一次独立な固有ベクトルが $n$ 個あれば、一般解は $\\sum c_ie^{\\lambda_it}v_i$。）",
-   "proofIdea": "$(e^{\\lambda t}v)'=\\lambda e^{\\lambda t}v=e^{\\lambda t}Av=A(e^{\\lambda t}v)$。一般解は、解の一意性と、初期値 $x(0)$ を固有ベクトルで展開できることから。",
-   "proof": {
-    "steps": [
-     {
-      "text": "$x(t)=e^{\\lambda t}v$ とすると $x'(t)=\\lambda e^{\\lambda t}v$。H2 より $\\lambda v=Av$ なので $x'=Ax$。",
-      "uses": [
-       "c.la.eigenvalue",
-       "c.de.linear-system"
-      ]
-     }
-    ]
-   },
-   "uses": [
-    "c.la.eigenvalue",
-    "c.de.linear-system"
-   ],
-   "examples": [
-    {
-     "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$：$x=e^{5t}(1,1)$ と $e^{2t}(1,-2)$ が解で、一般解は $c_1e^{5t}(1,1)+c_2e^{2t}(1,-2)$。",
-     "check": "v5"
-    }
-   ],
-   "failures": [
-    {
-     "text": "$v$ が固有ベクトルでないと解にならない：$x=e^{5t}(1,0)$ は $x'=5e^{5t}(1,0)$ だが $Ax=e^{5t}(4,2)$。",
-     "violates": [
-      "H2"
-     ]
-    }
-   ],
-   "problems": [
-    "AN-05-004",
-    "AN-ODE-2801"
-   ],
-   "techniques": [
-    "ode-const-coeff-linear",
-    "la-diagonalization"
-   ],
-   "objects": {
-    "A": {
-     "type": "matrix",
-     "value": "4 1; 2 3"
-    }
-   },
-   "checks": [
-    {
-     "id": "v5",
-     "type": "eigenvector",
-     "matrix": "A",
-     "lambda": "5",
-     "vector": "1, 1",
-     "claim": "(1,1) は λ=5 の固有ベクトル"
+      "id": "t.an.uniform-limit-continuous",
+      "name": "一様収束の極限の連続性",
+      "area": "an",
+      "kind": "theorem",
+      "category": "関数列",
+      "statement": "集合 $E$ 上の連続関数の列 $(f_n)$ が $f$ に一様収束するならば、$f$ も $E$ で連続である。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "各 $f_n$ は $E$ の各点で連続"
+        },
+        {
+          "id": "H2",
+          "text": "$f_n$ は $E$ 上で $f$ に一様収束する"
+        }
+      ],
+      "conclusion": "$f$ は $E$ の各点で連続。",
+      "intuition": "$f$ は、どこでも $\\varepsilon$ 以内に近い連続関数 $f_n$ に挟まれているので、$f$ にも大きな跳びが生じない。",
+      "proofIdea": "$|f(x)-f(a)|\\le|f(x)-f_n(x)|+|f_n(x)-f_n(a)|+|f_n(a)-f(a)|$ の3項を $\\frac\\varepsilon3$ ずつで押さえる（$\\varepsilon/3$ 論法）。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$\\varepsilon>0$ と $a\\in E$ をとる。一様収束から、$\\sup_E|f_n-f|<\\frac\\varepsilon3$ となる $n$ を1つ固定する。",
+            "uses": [
+              "c.an.uniform-convergence"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$f_n$ の $a$ での連続性から、$|x-a|<\\delta$ なら $|f_n(x)-f_n(a)|<\\frac\\varepsilon3$ となる $\\delta>0$ がある。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "conclusion",
+            "text": "$|x-a|<\\delta$ なら $|f(x)-f(a)|\\le|f(x)-f_n(x)|+|f_n(x)-f_n(a)|+|f_n(a)-f(a)|<\\varepsilon$。よって $f$ は $a$ で連続。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.uniform-convergence",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$f(x)=\\sum_{n\\ge1}\\frac{\\sin nx}{n^2}$ は、M 判定法で一様収束する連続関数の和なので連続。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$x^n$ は $[0,1]$ で各点収束するが一様収束せず、極限（$x<1$ で $0$、$x=1$ で $1$）は連続でない。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [
+        "uniform-convergence-termwise"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     },
     {
-     "id": "v2",
-     "type": "eigenvector",
-     "matrix": "A",
-     "lambda": "2",
-     "vector": "1, -2",
-     "claim": "(1,−2) は λ=2 の固有ベクトル"
-    }
-   ],
-   "verification": {
-    "statement": "needs-proof"
-   },
-   "sources": [
+      "id": "t.an.uniform-derivative",
+      "name": "一様収束と微分（導関数の列の一様収束）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "関数列",
+      "statement": "有界な区間 $I$ 上で微分可能な関数の列 $(f_n)$ について、ある $x_0\\in I$ で $(f_n(x_0))$ が収束し、$(f_n')$ が $I$ 上で $g$ に一様収束するならば、$(f_n)$ は $I$ 上である $f$ に一様収束し、$f$ は微分可能で $f'=g$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$I$ は有界な区間で、各 $f_n$ は $I$ の各点で微分可能"
+        },
+        {
+          "id": "H2",
+          "text": "ある $x_0\\in I$ で $(f_n(x_0))$ が収束する"
+        },
+        {
+          "id": "H3",
+          "text": "$(f_n')$ は $I$ 上で $g$ に一様収束する"
+        }
+      ],
+      "conclusion": "$(f_n)$ は $I$ 上である $f$ に一様収束し、$f$ は $I$ で微分可能で $f'=g$（極限と微分の順序が交換できる）。",
+      "intuition": "関数そのものが近づいても、傾きが近づくとは限らない（細かく揺れる関数）。傾き（導関数）の方が一様に近づけば、極限の関数の傾きもその極限になる。",
+      "proofIdea": "$f_n-f_m$ に平均値の定理を使って、関数の差を導関数の差で押さえる。差分商についても同じ評価が一様に成り立つので、極限の順序を交換できる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "平均値の定理を $f_n-f_m$ に使うと、$x,y\\in I$ について $|(f_n-f_m)(x)-(f_n-f_m)(y)|\\le|x-y|\\sup_I|f_n'-f_m'|$。",
+            "uses": [
+              "t.an.mvt"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$y=x_0$ として、$|f_n(x)-f_m(x)|\\le|f_n(x_0)-f_m(x_0)|+|I|\\sup_I|f_n'-f_m'|$。H2・H3 より右辺は $m,n\\to\\infty$ で一様に $0$ に近づく。各 $x$ で $(f_n(x))$ はコーシー列なので収束し、その極限を $f(x)$ とすると、$m\\to\\infty$ として $f_n\\to f$ は一様収束。",
+            "uses": [
+              "t.an.cauchy-complete",
+              "c.an.uniform-convergence"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2",
+              "H3"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$x\\in I$ を固定し、$y\\ne x$ で $\\varphi_n(y)=\\frac{f_n(y)-f_n(x)}{y-x}$ とおく。S1 より $|\\varphi_n(y)-\\varphi_m(y)|\\le\\sup_I|f_n'-f_m'|$ で、$(\\varphi_n)$ は $y$ について一様にコーシー、$\\varphi_n\\to\\varphi=\\frac{f(y)-f(x)}{y-x}$ は一様収束。",
+            "uses": [
+              "c.an.uniform-convergence"
+            ],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$\\varepsilon>0$ に対し、$\\sup_y|\\varphi_n-\\varphi|<\\frac\\varepsilon3$ かつ $|f_n'(x)-g(x)|<\\frac\\varepsilon3$ となる $n$ をとり、$f_n$ の微分可能性から $|y-x|$ が小さければ $|\\varphi_n(y)-f_n'(x)|<\\frac\\varepsilon3$。合わせて $|\\varphi(y)-g(x)|<\\varepsilon$。",
+            "uses": [
+              "c.an.function-limit",
+              "c.an.derivative"
+            ],
+            "hypotheses": [
+              "H1",
+              "H3"
+            ],
+            "from": [
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "よって $f'(x)=\\lim_{y\\to x}\\varphi(y)=g(x)$。S2 と合わせて結論を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.uniform-convergence",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "べき級数の部分和の列は、収束半径の内側の閉区間でこの定理の仮定をみたす（べき級数の項別微分の証明）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f_k(x)=\\frac{\\sin kx}{\\sqrt k}$ は $0$ に一様収束するが、$f_k'(x)=\\sqrt k\\cos kx$ は一様収束しない（$f_k'(0)=\\sqrt k\\to\\infty$）。極限 $0$ の導関数は $0$ だが、$f_k'$ の極限はない。",
+          "violates": [
+            "H3"
+          ],
+          "check": "amp"
+        },
+        {
+          "text": "$f_n(x)=n$（定数）は $f_n'=0$ が一様収束するが、どの点でも $f_n(x)$ は収束しない。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [
+        "uniform-convergence-termwise"
+      ],
+      "objects": {
+        "s1": {
+          "type": "function",
+          "expr": "sin(x)"
+        },
+        "s4": {
+          "type": "function",
+          "expr": "sin(4x)/2"
+        },
+        "s16": {
+          "type": "function",
+          "expr": "sin(16x)/4"
+        }
+      },
+      "checks": [
+        {
+          "id": "amp",
+          "type": "limit",
+          "expr": "1/sqrt(n)",
+          "var": "n",
+          "to": "inf",
+          "expect": "0",
+          "tol": 0.002,
+          "claim": "振れ幅 1/√k → 0",
+          "mode": "numeric"
+        }
+      ],
+      "figures": [
+        {
+          "id": "osc",
+          "type": "graph",
+          "plot": {
+            "kind": "function",
+            "x": [
+              0,
+              3.2
+            ],
+            "y": [
+              -1.1,
+              1.1
+            ],
+            "curves": [
+              {
+                "of": "s1",
+                "name": "f_1"
+              },
+              {
+                "of": "s4",
+                "name": "f_4"
+              },
+              {
+                "of": "s16",
+                "name": "f_{16}"
+              }
+            ]
+          },
+          "alt": "sin(kx)/√k のグラフ（k=1,4,16）。k が大きいほど振れ幅は小さくなるが、細かく揺れて傾きは大きくなる。",
+          "caption": "$f_k(x)=\\frac{\\sin kx}{\\sqrt k}$ は $0$ に一様収束する（振れ幅 $\\frac1{\\sqrt k}$）が、傾き $f_k'(0)=\\sqrt k$ は発散する。導関数の一様収束（H3）が無いと、極限と微分は交換できない。"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
     {
-     "title": "Theory of Ordinary Differential Equations",
-     "author": "E. A. Coddington, N. Levinson",
-     "publisher": "McGraw-Hill",
-     "locator": null,
-     "checked": false
+      "id": "t.an.weierstrass-m-test",
+      "name": "ワイエルシュトラスの M 判定法",
+      "area": "an",
+      "kind": "theorem",
+      "category": "関数列",
+      "statement": "集合 $E$ 上の関数 $f_n$ が、定数 $M_n$ で $|f_n(x)|\\le M_n$（すべての $x\\in E$、$n$）をみたし、$\\sum M_n$ が収束するならば、$\\sum f_n$ は $E$ の各点で絶対収束し、$E$ 上で一様収束する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f_n$ は集合 $E$ 上の実数値関数"
+        },
+        {
+          "id": "H2",
+          "text": "すべての $x\\in E$ と $n$ について $|f_n(x)|\\le M_n$（$M_n$ は $x$ によらない定数）"
+        },
+        {
+          "id": "H3",
+          "text": "$\\sum M_n$ は収束する"
+        }
+      ],
+      "conclusion": "$\\sum f_n(x)$ は各 $x\\in E$ で絶対収束し、部分和 $S_N$ は和 $S$ に $E$ 上で一様収束する。",
+      "intuition": "各項の大きさを、$x$ によらない数 $M_n$ でまとめて押さえられれば、残りの和（尾）も $x$ によらずに小さくなる。",
+      "proofIdea": "各点の収束は比較判定法。尾の大きさ $\\left|\\sum_{n>N}f_n(x)\\right|\\le\\sum_{n>N}M_n$ が $x$ によらないことから一様収束。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "各 $x\\in E$ で、H2・H3 と比較判定法より $\\sum|f_n(x)|$ は収束し、絶対収束する級数は収束するので $S(x)=\\sum f_n(x)$ が定まる。",
+            "uses": [
+              "t.sr.comparison",
+              "t.sr.absolute-implies-convergence"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2",
+              "H3"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$|S(x)-S_N(x)|=\\left|\\sum_{n>N}f_n(x)\\right|\\le\\sum_{n>N}|f_n(x)|\\le\\sum_{n>N}M_n$（すべての $x\\in E$）。",
+            "uses": [
+              "t.sr.absolute-implies-convergence"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "H3 より、収束する級数の尾 $\\sum_{n>N}M_n$ は $N\\to\\infty$ で $0$ に近づく。",
+            "uses": [
+              "c.sr.series"
+            ],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": []
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$\\sup_E|S-S_N|\\le\\sum_{n>N}M_n\\to0$ なので、$S_N\\to S$ は一様収束。",
+            "uses": [
+              "c.an.uniform-convergence"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.uniform-convergence",
+        "c.sr.series"
+      ],
+      "examples": [
+        {
+          "text": "$\\sum\\frac{\\sin nx}{n^2}$ は $|\\frac{\\sin nx}{n^2}|\\le\\frac1{n^2}$、$\\sum\\frac1{n^2}<\\infty$ なので $\\mathbb R$ 上で一様収束する。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$\\sum_{n\\ge0}x^n$ は $[0,1)$ で各点収束するが、$\\sup_{[0,1)}x^n=1$ で $\\sum1$ は発散し、M 判定法は使えない。実際、尾 $\\frac{x^{N+1}}{1-x}$ は $x\\to1$ でいくらでも大きく、一様収束しない。",
+          "violates": [
+            "H3"
+          ]
+        },
+        {
+          "text": "$M_n$ が $x$ による（$|x^n|\\le x^n$）のでは H2 にならない。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [
+        "uniform-convergence-termwise"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.ftc",
+      "name": "微分積分学の基本定理",
+      "area": "an",
+      "kind": "theorem",
+      "category": "積分",
+      "statement": "$a<b$、$f$ を $[a,b]$ で連続とする。$F(x)=\\int_a^xf(t)\\,dt$ は $[a,b]$ で微分可能で（端点では片側）、$F'=f$。さらに $G'=f$ をみたす任意の $G$ について $\\int_a^bf=G(b)-G(a)$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ で連続"
+        }
+      ],
+      "conclusion": "$F(x)=\\int_a^xf$ は微分可能で $F'=f$。$G'=f$ なら $\\int_a^bf=G(b)-G(a)$。",
+      "intuition": "面積を右へ少し $h$ だけ伸ばすと、増える面積はほぼ高さ $f(x)$ × 幅 $h$。だから面積の増え方の速さは $f(x)$。",
+      "proofIdea": "$\\frac{F(x+h)-F(x)}h-f(x)=\\frac1h\\int_x^{x+h}(f(t)-f(x))dt$ を連続性で押さえる。$G-F$ は導関数が $0$ なので定数（平均値の定理）。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$x\\in[a,b]$、$h\\ne0$（$x+h\\in[a,b]$）について $\\frac{F(x+h)-F(x)}h-f(x)=\\frac1h\\int_x^{x+h}(f(t)-f(x))\\,dt$。",
+            "uses": [
+              "c.an.riemann-integral"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [],
+            "note": "連続関数がリーマン可積分であること（一様連続性による）と、積分の区間についての加法性を使う。どちらも知識体系に未登録。"
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$f$ の $x$ での連続性（H1）から、$|t-x|<\\delta$ なら $|f(t)-f(x)|<\\varepsilon$。$|h|<\\delta$ なら S1 の右辺の絶対値は $\\varepsilon$ 以下。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "よって $F'(x)=f(x)$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$G'=f$ なら $(G-F)'=0$。平均値の定理より $G-F$ は定数で、$G(b)-G(a)=F(b)-F(a)=\\int_a^bf$。",
+            "uses": [
+              "t.an.mvt"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "S3・S4 より結論を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.riemann-integral",
+        "c.an.continuity",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$F(x)=\\int_0^xt^2dt=\\frac{x^3}3$ で $F'(x)=x^2$。",
+          "check": "f3"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $[-1,1]$ で連続でなく、$F(x)=\\int_0^xf=|x|$ は $x=0$ で微分可能でない（$F'(0)=f(0)$ とは言えない）。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [
+        "improper-integral-convergence"
+      ],
+      "checks": [
+        {
+          "id": "f3",
+          "type": "derivative",
+          "of": "x^3/3",
+          "expect": "x^2",
+          "claim": "(x³/3)′ = x²",
+          "mode": "points"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.sr.comparison",
+      "name": "比較判定法",
+      "area": "sr",
+      "kind": "theorem",
+      "category": "級数",
+      "statement": "ある番号 $n_0$ から先のすべての $n$ で $0\\le a_n\\le b_n$ が成り立ち、$\\sum b_n$ が収束するならば、$\\sum a_n$ も収束する。対偶として、$\\sum a_n$ が発散すれば $\\sum b_n$ も発散する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "ある $n_0$ があって、$n\\ge n_0$ のすべての $n$ で $0\\le a_n\\le b_n$"
+        },
+        {
+          "id": "H2",
+          "text": "$\\sum b_n$ は収束する"
+        }
+      ],
+      "conclusion": "$\\sum a_n$ は収束する。",
+      "intuition": "大きい方の級数の合計が有限なら、各項がそれ以下（で負でない）の級数の合計も有限。",
+      "proofIdea": "$\\sum a_n$ の部分和は単調増加で、$\\sum b_n$ の和で上から押さえられるので、単調収束定理で収束する。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "H1 より、$n\\ge n_0$ で部分和 $T_N=\\sum_{k=n_0}^Na_k$ は単調増加。",
+            "uses": [
+              "c.sr.series"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "H1 と H2 より $T_N\\le\\sum_{k=n_0}^Nb_k\\le\\sum_{k=n_0}^\\infty b_k<\\infty$ で、$(T_N)$ は上に有界。",
+            "uses": [
+              "c.sr.series"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "単調収束定理より $(T_N)$ は収束する。",
+            "uses": [
+              "t.an.monotone-sequence"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "最初の有限個の項を足しても収束は変わらないので、$\\sum a_n$ は収束する。",
+            "uses": [
+              "c.sr.series"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.sr.series"
+      ],
+      "examples": [
+        {
+          "text": "$\\frac1{n^2+n}\\le\\frac1{n^2}$ と $\\sum\\frac1{n^2}$ の収束から、$\\sum\\frac1{n^2+n}$ は収束する（和は $1$）。",
+          "check": "tele"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$a_n=-1,\\ b_n=\\frac1{n^2}$：$a_n\\le b_n$ で $\\sum b_n$ は収束するが、$\\sum a_n$ は発散する（$a_n\\ge0$ が破れている）。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [
+        "series-convergence-test"
+      ],
+      "checks": [
+        {
+          "id": "tele",
+          "type": "partial-sums",
+          "term": "1/(n^2+n)",
+          "from": 1,
+          "N": 9,
+          "expect": "9/10",
+          "claim": "Σ_{n=1}^{9} 1/(n²+n) = 9/10（部分和 1 − 1/(N+1)）",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.sr.ratio-test",
+      "name": "ダランベールの比判定法",
+      "area": "sr",
+      "kind": "theorem",
+      "category": "級数",
+      "former": [
+        "c.an.ratio-test"
+      ],
+      "statement": "すべての $n$ で $a_n>0$ とし、$r=\\lim_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}$ が（$[0,\\infty]$ の中に）存在するとする。$r<1$ なら $\\sum a_n$ は収束し、$r>1$ なら発散する。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "すべての $n$ で $a_n>0$（負の項を含む級数には $|a_n|$ に適用する）"
+        },
+        {
+          "id": "H2",
+          "text": "$r=\\lim_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}$ が $[0,\\infty]$ の中に存在する"
+        }
+      ],
+      "conclusion": "$r<1$ なら $\\sum a_n$ は収束する。$r>1$ なら発散する。$r=1$ のときは何も言えない。",
+      "intuition": "隣の項との比がやがて $1$ 未満の一定の値 $s$ 以下になれば、項は公比 $s$ の等比数列より速く小さくなり、合計は有限。",
+      "proofIdea": "$r<s<1$ をとると、ある番号から先で $a_{n+1}\\le sa_n$、よって $a_n\\le Cs^n$ となり、等比級数と比較する。$r>1$ なら項が $0$ に近づかない。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "（$r<1$）$r<s<1$ をとる。H2 より、ある $N$ から先で $\\frac{a_{n+1}}{a_n}<s$。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "H1（$a_n>0$）より、$n\\ge N$ で $a_n\\le a_Ns^{n-N}$。",
+            "uses": [],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$\\sum s^n$（等比級数、$0<s<1$）は収束するので、比較判定法より $\\sum a_n$ は収束する。",
+            "uses": [
+              "c.sr.geometric-series",
+              "t.sr.comparison"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "（$r>1$）H2 より、ある番号から先で $a_{n+1}>a_n>0$。よって $a_n\\not\\to0$ で、$\\sum a_n$ は発散する。",
+            "uses": [
+              "c.sr.series"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "$r<1$ なら収束（S3）、$r>1$ なら発散（S4）。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.sr.series",
+        "c.an.sequence-limit"
+      ],
+      "examples": [
+        {
+          "text": "$a_n=\\frac{(n!)^2}{(2n)!}$：$\\frac{a_{n+1}}{a_n}=\\frac{n+1}{2(2n+1)}\\to\\frac14<1$ なので収束する。",
+          "check": "rt"
+        }
+      ],
+      "failures": [
+        {
+          "text": "比の極限がない：$a_n=2^{-n+(-1)^n}$ では比が $2$ と $\\frac18$ を交互にとり極限がないが、$a_n\\le2^{1-n}$ なので $\\sum a_n$ は収束する（比判定法は使えないが、比較判定法で分かる）。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$r=1$ では判定できない：$\\sum\\frac1n$（発散）も $\\sum\\frac1{n^2}$（収束）も $r=1$。",
+          "kind": "misconception",
+          "check": "r1"
+        }
+      ],
+      "techniques": [
+        "series-convergence-test"
+      ],
+      "checks": [
+        {
+          "id": "rt",
+          "type": "factorial-ratio",
+          "fact": {
+            "num": [
+              {
+                "arg": "n",
+                "pow": 2
+              }
+            ],
+            "den": [
+              {
+                "arg": "2*n",
+                "pow": 1
+              }
+            ]
+          },
+          "expect": "(n+1)/(2*(2*n+1))",
+          "claim": "a_{n+1}/a_n = (n+1)/(2(2n+1))",
+          "mode": "exact"
+        },
+        {
+          "id": "r1",
+          "type": "limit",
+          "expr": "n^2/(n+1)^2",
+          "var": "n",
+          "to": "inf",
+          "expect": "1",
+          "tol": 0.00001,
+          "claim": "Σ1/n² の比 n²/(n+1)² → 1",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.sr.absolute-implies-convergence",
+      "name": "絶対収束する級数は収束する",
+      "area": "sr",
+      "kind": "theorem",
+      "category": "級数",
+      "statement": "実数列 $(a_n)$ について $\\sum|a_n|$ が収束するならば、$\\sum a_n$ も収束し、$\\left|\\sum a_n\\right|\\le\\sum|a_n|$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$(a_n)$ は実数列で、$\\sum|a_n|$ が収束する"
+        }
+      ],
+      "conclusion": "$\\sum a_n$ は収束し、$\\left|\\sum a_n\\right|\\le\\sum|a_n|$。",
+      "intuition": "符号を全部そろえても（絶対値をとっても）合計が有限なら、符号が混ざって打ち消し合う元の級数の合計も有限。",
+      "proofIdea": "$0\\le a_n+|a_n|\\le2|a_n|$ に比較判定法を使い、$\\sum a_n=\\sum(a_n+|a_n|)-\\sum|a_n|$ とする。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$0\\le a_n+|a_n|\\le2|a_n|$ で、H1 より $\\sum2|a_n|$ は収束する。比較判定法で $\\sum(a_n+|a_n|)$ は収束する。",
+            "uses": [
+              "t.sr.comparison"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$\\sum a_n=\\sum(a_n+|a_n|)-\\sum|a_n|$ は、収束する2つの級数の差なので収束する。",
+            "uses": [
+              "c.sr.series"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "部分和で $\\left|\\sum_{n\\le N}a_n\\right|\\le\\sum_{n\\le N}|a_n|\\le\\sum|a_n|$（三角不等式）。$N\\to\\infty$ として不等式を得る。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$\\sum a_n$ は収束し、$\\left|\\sum a_n\\right|\\le\\sum|a_n|$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.sr.absolute-convergence",
+        "c.sr.series"
+      ],
+      "examples": [
+        {
+          "text": "$\\sum\\frac{(-1)^n}{n^2}$ は絶対収束するので収束する。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$a_n=(-1)^n$：$\\sum|a_n|=\\sum1$ は発散し、$\\sum a_n$ も収束しない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "逆は成り立たない：$\\sum\\frac{(-1)^{n+1}}{n}$ は収束するが、絶対収束しない（条件収束）。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [
+        "series-convergence-test"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.sr.termwise-diff",
+      "name": "べき級数の項別微分",
+      "area": "sr",
+      "kind": "theorem",
+      "category": "級数",
+      "former": [
+        "c.an.termwise-differentiation"
+      ],
+      "statement": "べき級数 $f(x)=\\sum_{n=0}^\\infty a_n(x-c)^n$ の収束半径を $R>0$ とする。$|x-c|<R$ のとき、$f$ は $x$ で微分可能で $f'(x)=\\sum_{n=1}^\\infty na_n(x-c)^{n-1}$。右辺のべき級数の収束半径も $R$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f(x)=\\sum_{n=0}^\\infty a_n(x-c)^n$ はべき級数で、収束半径 $R$ は $R>0$（$R=\\infty$ でもよい）"
+        },
+        {
+          "id": "H2",
+          "text": "$|x-c|<R$（境界 $|x-c|=R$ は含まない）"
+        }
+      ],
+      "conclusion": "$f$ は $x$ で微分可能で、$f'(x)=\\sum_{n=1}^\\infty na_n(x-c)^{n-1}$。この級数の収束半径も $R$。",
+      "intuition": "べき級数は収束する範囲の内側では「無限次の多項式」として扱え、多項式と同じように項ごとに微分してよい。",
+      "proofIdea": "収束半径より小さい半径の閉区間では、微分した級数がワイエルシュトラスの M 判定法で一様収束する（係数の評価に比判定法を使う）。一様収束する導関数の列についての定理で、極限と微分を交換する。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$|x-c|<r<\\rho<R$ となる $r,\\rho$ をとる。収束半径の定義から $(a_n\\rho^n)$ は有界：$|a_n|\\rho^n\\le K$。",
+            "uses": [
+              "c.sr.radius-of-convergence"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$|t-c|\\le r$ で $|na_n(t-c)^{n-1}|\\le\\frac K\\rho\\,n\\left(\\frac r\\rho\\right)^{n-1}=:M_n$。$\\frac{M_{n+1}}{M_n}=\\frac{n+1}n\\cdot\\frac r\\rho\\to\\frac r\\rho<1$ なので、比判定法で $\\sum M_n$ は収束する。",
+            "uses": [
+              "t.sr.ratio-test"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "M 判定法より、$\\sum na_n(t-c)^{n-1}$ は $[c-r,c+r]$ で一様収束する。",
+            "uses": [
+              "t.an.weierstrass-m-test"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "部分和 $f_N(t)=\\sum_{n\\le N}a_n(t-c)^n$ は微分可能で、$f_N(c)=a_0$ は収束し、$f_N'$ は S3 で一様収束する。一様収束と微分の定理より、$f$ は $[c-r,c+r]$ で微分可能で $f'=\\sum na_n(t-c)^{n-1}$。",
+            "uses": [
+              "t.an.uniform-derivative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "微分した級数の収束半径は、S2 より $R$ 以上。$|a_n||x-c|^n\\le|x-c|\\cdot|na_n(x-c)^{n-1}|$ なので、もし $|x-c|>R$ で微分した級数の項が有界なら $(a_n|x-c|^n)$ も有界となり、収束半径の定義に反する。よって収束半径はちょうど $R$。",
+            "uses": [
+              "c.sr.radius-of-convergence"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "conclusion",
+            "text": "S4・S5 より結論を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4",
+              "S5"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.sr.power-series",
+        "c.sr.radius-of-convergence",
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$\\sum_{n=0}^\\infty x^n=\\frac1{1-x}$ を微分して $\\sum_{n=1}^\\infty nx^{n-1}=\\frac1{(1-x)^2}\\ (|x|<1)$。",
+          "check": "td"
+        }
+      ],
+      "failures": [
+        {
+          "text": "境界では使えない：$\\sum\\frac{x^n}{n}$ は $x=-1$ で収束するが、項別に微分した $\\sum x^{n-1}$ は $x=-1$ で発散する。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [
+        "uniform-convergence-termwise"
+      ],
+      "checks": [
+        {
+          "id": "td",
+          "type": "power-series",
+          "term": "n*x^(n-1)",
+          "from": 1,
+          "closed": "1/(1-x)^2",
+          "at": [
+            "1/2",
+            "-1/2",
+            "1/3"
+          ],
+          "claim": "Σ n x^{n−1} = 1/(1−x)²",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.det-invertible",
+      "name": "正則行列と行列式",
+      "area": "la",
+      "kind": "theorem",
+      "category": "行列式",
+      "statement": "体 $K$ の成分の $n$ 次正方行列 $A$ について、$A$ が正則（逆行列をもつ）$\\iff\\det A\\ne0$。このとき $A^{-1}=\\dfrac{1}{\\det A}\\operatorname{adj}A$（$\\operatorname{adj}A$ は余因子行列）。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
+        }
+      ],
+      "conclusion": "$A$ が正則 $\\iff\\det A\\ne0$。正則なら $A^{-1}=\\frac{1}{\\det A}\\operatorname{adj}A$。",
+      "intuition": "行列式は、線形写像で面積（体積）が何倍になるか。$0$ 倍につぶれる写像は、元に戻せない。",
+      "proofIdea": "($\\Rightarrow$) $\\det A\\det A^{-1}=\\det E=1$。($\\Leftarrow$) 余因子展開から $A\\operatorname{adj}A=(\\det A)E$。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "（$\\Rightarrow$）$A$ が正則なら $\\det A\\cdot\\det A^{-1}=\\det(AA^{-1})=\\det E=1$ なので $\\det A\\ne0$。",
+            "uses": [
+              "c.la.determinant"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [],
+            "note": "行列式の乗法性 $\\det(AB)=\\det A\\det B$ を使う（知識体系に未登録）。"
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "余因子展開により $A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$。",
+            "uses": [
+              "c.la.determinant"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（$\\Leftarrow$）$\\det A\\ne0$ なら、S2 の両辺を $\\det A$ で割って $A^{-1}=\\frac1{\\det A}\\operatorname{adj}A$ が逆行列。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "S1・S3 より同値と逆行列の公式を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.determinant"
+      ],
+      "examples": [
+        {
+          "text": "$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ は $\\det=0$ なので逆行列をもたない。",
+          "check": "d0"
+        }
+      ],
+      "failures": [
+        {
+          "text": "正方行列でない $2\\times3$ 行列には行列式がなく、この定理は使えない（一方の側からの逆行列をもつことはある）。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [
+        "la-det-elimination"
+      ],
+      "objects": {
+        "B": {
+          "type": "matrix",
+          "value": "1 2; 2 4"
+        }
+      },
+      "checks": [
+        {
+          "id": "d0",
+          "type": "determinant",
+          "matrix": "B",
+          "expect": "0",
+          "claim": "det = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.eigen-char-eq",
+      "name": "固有値と固有方程式",
+      "area": "la",
+      "kind": "theorem",
+      "category": "固有値",
+      "statement": "体 $K$ の成分の $n$ 次正方行列 $A$ と $\\lambda\\in K$ について、$\\lambda$ が $A$ の固有値 $\\iff\\det(\\lambda E-A)=0$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
+        },
+        {
+          "id": "H2",
+          "text": "$\\lambda$ は $K$ の元（固有値は $K$ の中で考える）"
+        }
+      ],
+      "conclusion": "$\\lambda$ が $A$ の固有値 $\\iff\\varphi_A(\\lambda)=\\det(\\lambda E-A)=0$。",
+      "intuition": "$\\lambda$ が固有値であることは「$\\lambda E-A$ がある方向のベクトルを $0$ につぶす」ことで、それは行列式が $0$ になることと同じ。",
+      "proofIdea": "$\\lambda$ が固有値 $\\iff(\\lambda E-A)v=0$ が零でない解をもつ $\\iff\\lambda E-A$ が正則でない $\\iff\\det(\\lambda E-A)=0$。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$Av=\\lambda v\\ (v\\ne0)\\iff(\\lambda E-A)v=0\\ (v\\ne0)$。",
+            "uses": [
+              "c.la.eigenvalue"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$(\\lambda E-A)v=0$ が零でない解をもつ $\\iff$ $\\lambda E-A$ が正則でない。",
+            "uses": [],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ],
+            "note": "正方行列では「単射 ⟺ 全射 ⟺ 正則」（次元定理）を使う。次元定理は知識体系に未登録。"
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$\\lambda E-A$ が正則でない $\\iff\\det(\\lambda E-A)=0$。",
+            "uses": [
+              "t.la.det-invertible",
+              "c.la.char-poly"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "S1〜S3 をつなげて、$\\lambda$ が固有値 $\\iff\\varphi_A(\\lambda)=0$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.eigenvalue",
+        "c.la.char-poly"
+      ],
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$：$\\det(\\lambda E-A)=(\\lambda-2)(\\lambda-5)$ で、固有値は $2,5$。",
+          "check": "ev"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$K=\\mathbb R$ で回転 $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$：固有方程式 $\\lambda^2+1=0$ の根 $\\pm i$ は $\\mathbb R$ の元でないので、実数の固有値はない（$\\lambda\\in K$ という条件が大事）。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [
+        "la-diagonalization"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        }
+      },
+      "checks": [
+        {
+          "id": "ev",
+          "type": "eigenvalues",
+          "matrix": "A",
+          "expect": [
+            "2",
+            "5"
+          ],
+          "claim": "固有値 2, 5",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.distinct-eigen-independent",
+      "name": "異なる固有値の固有ベクトルは一次独立",
+      "area": "la",
+      "kind": "theorem",
+      "category": "固有値",
+      "statement": "$n$ 次正方行列 $A$ の相異なる固有値 $\\lambda_1,\\dots,\\lambda_k$ に属する固有ベクトル $v_1,\\dots,v_k$ は一次独立である。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
+        },
+        {
+          "id": "H2",
+          "text": "$\\lambda_1,\\dots,\\lambda_k\\in K$ は $A$ の固有値で、互いに異なる"
+        },
+        {
+          "id": "H3",
+          "text": "$v_i$ は $\\lambda_i$ に属する固有ベクトル（$v_i\\ne0,\\ Av_i=\\lambda_iv_i$）"
+        }
+      ],
+      "conclusion": "$v_1,\\dots,v_k$ は一次独立。",
+      "intuition": "違う倍率で伸び縮みする方向どうしは、互いの組み合わせでは作れない。",
+      "proofIdea": "$k$ についての帰納法。$\\sum c_iv_i=0$ に $A$ を掛けたものと $\\lambda_k$ 倍したものの差をとり、$v_k$ を消去する。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$k$ についての帰納法。$k=1$ は $v_1\\ne0$（H3）から一次独立。$k-1$ 個で成り立つとして、$\\sum_{i=1}^kc_iv_i=0$ とする。",
+            "uses": [
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "両辺に $A$ を掛けると $\\sum c_i\\lambda_iv_i=0$（H1・H3）、$\\lambda_k$ 倍すると $\\sum c_i\\lambda_kv_i=0$。差をとって $\\sum_{i<k}c_i(\\lambda_i-\\lambda_k)v_i=0$。",
+            "uses": [
+              "c.la.eigenvalue"
+            ],
+            "hypotheses": [
+              "H1",
+              "H3"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "帰納法の仮定から $c_i(\\lambda_i-\\lambda_k)=0\\ (i<k)$。H2（$\\lambda_i\\ne\\lambda_k$）より $c_i=0$。",
+            "uses": [
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "すると $c_kv_k=0$ で $v_k\\ne0$ より $c_k=0$。よって $v_1,\\dots,v_k$ は一次独立。",
+            "uses": [],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.eigenvalue",
+        "c.la.linear-independence"
+      ],
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ の固有値 $5,2$ の固有ベクトル $(1,1),(1,-2)$ は一次独立（行列式 $-3\\ne0$）。",
+          "check": "pd"
+        }
+      ],
+      "failures": [
+        {
+          "text": "同じ固有値に属する固有ベクトルどうしは一次従属になりうる：$(1,1)$ と $(2,2)$ はどちらも固有値 $5$ に属する。",
+          "violates": [
+            "H2"
+          ],
+          "check": "v22"
+        }
+      ],
+      "techniques": [
+        "la-diagonalization"
+      ],
+      "objects": {
+        "P": {
+          "type": "matrix",
+          "value": "1 1; 1 -2"
+        },
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        }
+      },
+      "checks": [
+        {
+          "id": "pd",
+          "type": "determinant",
+          "matrix": "P",
+          "expect": "-3",
+          "claim": "det[[1,1],[1,−2]] = −3",
+          "mode": "exact"
+        },
+        {
+          "id": "v22",
+          "type": "eigenvector",
+          "matrix": "A",
+          "lambda": "5",
+          "vector": "2, 2",
+          "claim": "(2,2) も λ=5 の固有ベクトル",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.distinct-diagonalizable",
+      "name": "固有値がすべて異なる行列は対角化可能",
+      "area": "la",
+      "kind": "corollary",
+      "category": "固有値",
+      "statement": "体 $K$ の成分の $n$ 次正方行列 $A$ の固有多項式が、$K$ の中に相異なる $n$ 個の根をもつならば、$A$ は $K$ の上で対角化可能である。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
+        },
+        {
+          "id": "H2",
+          "text": "固有多項式 $\\varphi_A$ は $K$ の中に相異なる $n$ 個の根をもつ"
+        }
+      ],
+      "conclusion": "$A$ は $K$ の上で対角化可能：各固有値の固有ベクトルを並べた $P$ で $P^{-1}AP$ が対角行列。",
+      "intuition": "固有値が $n$ 個ばらばらなら、伸び縮みする方向が $n$ 本そろい、それを軸にとれば $A$ は各軸を伸ばすだけの写像になる。",
+      "proofIdea": "$n$ 個の相異なる固有値の固有ベクトルは一次独立なので、$K^n$ の基底になる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "H2 と固有値と固有方程式の定理より、$A$ は $K$ の中に相異なる $n$ 個の固有値 $\\lambda_1,\\dots,\\lambda_n$ をもつ。各々の固有ベクトル $v_i\\in K^n$ をとる。",
+            "uses": [
+              "t.la.eigen-char-eq"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "異なる固有値の固有ベクトルなので、$v_1,\\dots,v_n$ は一次独立。",
+            "uses": [
+              "t.la.distinct-eigen-independent"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$P=(v_1\\cdots v_n)$ は列が一次独立なので正則で、$AP=P\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$。",
+            "uses": [
+              "c.la.diagonalization"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ],
+            "note": "「列が一次独立な正方行列は正則」は次元定理による（知識体系に未登録）。"
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$P^{-1}AP$ は対角行列で、$A$ は $K$ の上で対角化可能。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.char-poly",
+        "c.la.diagonalization"
+      ],
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ は固有値 $2,5$（相異なる）なので対角化可能。",
+          "check": "a"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ は固有値が重なり（$2$ が2重）、対角化できない。",
+          "violates": [
+            "H2"
+          ],
+          "check": "j"
+        },
+        {
+          "text": "$K=\\mathbb R$ で回転 $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$：根 $\\pm i$ が $\\mathbb R$ の中にないので、実数の範囲では対角化できない（複素数の範囲ではできる）。",
+          "violates": [
+            "H2"
+          ],
+          "check": "r"
+        },
+        {
+          "text": "逆は成り立たない：単位行列 $E$ は固有値が重なっている（$1$ が2重）が、すでに対角行列（対角化可能）。",
+          "kind": "misconception",
+          "check": "e"
+        }
+      ],
+      "techniques": [
+        "la-diagonalization"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        },
+        "J": {
+          "type": "matrix",
+          "value": "2 1; 0 2"
+        },
+        "R": {
+          "type": "matrix",
+          "value": "0 -1; 1 0"
+        },
+        "E": {
+          "type": "matrix",
+          "value": "1 0; 0 1"
+        }
+      },
+      "checks": [
+        {
+          "id": "a",
+          "type": "diagonalizable",
+          "matrix": "A",
+          "field": "R",
+          "expect": true,
+          "claim": "実数の範囲で対角化できる",
+          "mode": "exact"
+        },
+        {
+          "id": "j",
+          "type": "diagonalizable",
+          "matrix": "J",
+          "expect": false,
+          "claim": "[[2,1],[0,2]] は対角化できない",
+          "mode": "exact"
+        },
+        {
+          "id": "r",
+          "type": "diagonalizable",
+          "matrix": "R",
+          "field": "R",
+          "expect": false,
+          "claim": "回転は実数の範囲で対角化できない",
+          "mode": "exact"
+        },
+        {
+          "id": "e",
+          "type": "diagonalizable",
+          "matrix": "E",
+          "field": "R",
+          "expect": true,
+          "claim": "E は対角化可能",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.de.gronwall",
+      "name": "グロンウォールの不等式",
+      "area": "de",
+      "kind": "lemma",
+      "category": "存在と一意性",
+      "statement": "$u$ を $[t_0,t_1]$ で連続な非負の関数、$C\\ge0,\\ L\\ge0$ を定数とする。すべての $t\\in[t_0,t_1]$ で $u(t)\\le C+L\\int_{t_0}^tu(s)\\,ds$ ならば、$u(t)\\le Ce^{L(t-t_0)}$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$u$ は $[t_0,t_1]$ で連続で $u\\ge0$"
+        },
+        {
+          "id": "H2",
+          "text": "定数 $C\\ge0,\\ L\\ge0$ について、すべての $t\\in[t_0,t_1]$ で $u(t)\\le C+L\\int_{t_0}^tu(s)\\,ds$（右辺は $u$ について1次）"
+        }
+      ],
+      "conclusion": "すべての $t\\in[t_0,t_1]$ で $u(t)\\le Ce^{L(t-t_0)}$。特に $C=0$ なら $u\\equiv0$。",
+      "intuition": "「今の大きさは、これまでの大きさの積分の $L$ 倍以下」なら、増え方は指数関数 $e^{Lt}$ より速くならない。",
+      "proofIdea": "$V(t)=\\int_{t_0}^tu$ とおくと $V'\\le C+LV$。$e^{-L(t-t_0)}$ を掛けて積分する。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$V(t)=\\int_{t_0}^tu(s)\\,ds$ とおく。H1（連続性）と微分積分学の基本定理より $V'=u$、$V(t_0)=0$。",
+            "uses": [
+              "t.an.ftc"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "H2 より $V'=u\\le C+LV$。$e^{-L(t-t_0)}$ を掛けると $\\left(e^{-L(t-t_0)}V\\right)'\\le Ce^{-L(t-t_0)}$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "導関数が右辺以下の関数どうしの差は単調減少（平均値の定理）なので、$t_0$ から積分して $e^{-L(t-t_0)}V(t)\\le\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$（$L>0$。$L=0$ なら $u\\le C$ で明らか）。",
+            "uses": [
+              "t.an.mvt"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "H2 から $u(t)\\le C+LV(t)\\le C+C\\left(e^{L(t-t_0)}-1\\right)=Ce^{L(t-t_0)}$。",
+            "uses": [],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.riemann-integral",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$u=Ce^{L(t-t_0)}$ では等号が成り立つ：$C+L\\int_{t_0}^tCe^{L(s-t_0)}ds=Ce^{L(t-t_0)}$。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "右辺が $u$ について1次でないと成り立たない：$u(t)=\\frac1{1-t}$ は $u=1+\\int_0^tu^2$ をみたすが、$t\\to1$ で爆発し、指数関数では押さえられない（$\\left(\\frac1{1-t}\\right)'=\\frac1{(1-t)^2}=u^2$）。",
+          "violates": [
+            "H2"
+          ],
+          "check": "bl"
+        }
+      ],
+      "techniques": [
+        "energy-estimate-uniqueness"
+      ],
+      "checks": [
+        {
+          "id": "bl",
+          "type": "derivative",
+          "of": "1/(1-x)",
+          "expect": "1/(1-x)^2",
+          "claim": "(1/(1−t))′ = 1/(1−t)²",
+          "mode": "points"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.de.picard-lindelof",
+      "name": "解の存在と一意性（ピカール＝リンデレフの定理）",
+      "area": "de",
+      "kind": "theorem",
+      "category": "存在と一意性",
+      "statement": "$a,b>0$、$R=\\{(t,x):|t-t_0|\\le a,\\ |x-x_0|\\le b\\}$ とし、$f$ が $R$ で連続で、$x$ についてリプシッツ条件 $|f(t,x)-f(t,y)|\\le L|x-y|$ をみたすとする。$M=\\max_R|f|$、$h=\\min\\left(a,\\frac bM\\right)$（$M=0$ なら $h=a$）とおくと、初期値問題 $x'=f(t,x),\\ x(t_0)=x_0$ は区間 $[t_0-h,t_0+h]$ でただ1つの解をもつ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f$ は長方形 $R=\\{|t-t_0|\\le a,\\ |x-x_0|\\le b\\}$（$a,b>0$）で連続"
+        },
+        {
+          "id": "H2",
+          "text": "$f$ は $R$ で $x$ についてリプシッツ条件をみたす：ある $L$ で $|f(t,x)-f(t,y)|\\le L|x-y|$"
+        }
+      ],
+      "conclusion": "$h=\\min(a,b/M)$（$M=\\max_R|f|$、$M=0$ なら $h=a$）として、$x'=f(t,x),\\ x(t_0)=x_0$ の解が $[t_0-h,t_0+h]$ でただ1つ存在する。",
+      "intuition": "変化の規則 $f$ が、状態のずれを一定の倍率以上に広げない（リプシッツ）なら、出発点から先の動きはただ1通りに決まる。",
+      "proofIdea": "積分方程式に直し、逐次近似の差を $\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$ で評価して M 判定法で一様収束させる。一意性はグロンウォールの不等式。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$f$ が連続（H1）なので、連続な $x$ について、初期値問題と積分方程式 $x(t)=x_0+\\int_{t_0}^tf(s,x(s))ds$ は同値。",
+            "uses": [
+              "t.an.ftc",
+              "c.de.ivp"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))ds$ は、$|t-t_0|\\le h$ で連続で $|x_k(t)-x_0|\\le M|t-t_0|\\le b$（$h$ の取り方）なので、$R$ の中にとどまる。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "H2 から帰納的に $|x_{k+1}(t)-x_k(t)|\\le\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$。",
+            "uses": [
+              "c.de.lipschitz"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$\\sum\\frac{ML^kh^{k+1}}{(k+1)!}<\\infty$ なので、M 判定法より $x_k=x_0+\\sum(x_{j+1}-x_j)$ は一様収束し、一様収束の極限 $x$ は連続。",
+            "uses": [
+              "t.an.weierstrass-m-test",
+              "t.an.uniform-limit-continuous"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "H2 より $\\left|\\int f(s,x_k)-\\int f(s,x)\\right|\\le Lh\\sup|x_k-x|\\to0$ なので、漸化式の極限をとって $x$ は積分方程式をみたす。S1 より初期値問題の解。",
+            "uses": [
+              "c.de.lipschitz"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1",
+              "S4"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "claim",
+            "text": "2つの解 $x,y$ について $u=|x-y|$ は $u(t)\\le L\\left|\\int_{t_0}^tu\\right|$（H2）。グロンウォールの不等式（$C=0$）より $u\\equiv0$。",
+            "uses": [
+              "t.de.gronwall"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S7",
+            "role": "conclusion",
+            "text": "解は $[t_0-h,t_0+h]$ で存在し（S5）、ただ1つ（S6）。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S5",
+              "S6"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.de.ivp",
+        "c.de.lipschitz",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$x'=x,\\ x(0)=1$：逐次近似は $x_k(t)=\\sum_{j=0}^k\\frac{t^j}{j!}$ で、解 $e^t$ に収束する。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$x'=3x^{2/3},\\ x(0)=0$：$f(x)=3x^{2/3}$ は連続だが $x=0$ の近くでリプシッツ条件をみたさず、$x\\equiv0$ と $x=t^3$ の2つの解がある（$t^3$ は $t\\ge0$ で $(t^3)'=3t^2=3(t^3)^{2/3}$、$t=2$ で両辺 $12$）。",
+          "violates": [
+            "H2"
+          ],
+          "check": "nu"
+        },
+        {
+          "text": "解は $[t_0-h,t_0+h]$ でしか保証されない：$x'=x^2,\\ x(0)=1$ は $f$ がどこでも局所リプシッツでも、解 $x=\\frac1{1-t}$ は $t\\to1$ で爆発する（$\\left(\\frac1{1-t}\\right)'=\\frac1{(1-t)^2}$）。",
+          "kind": "misconception",
+          "check": "blow"
+        }
+      ],
+      "techniques": [
+        "energy-estimate-uniqueness",
+        "banach-completeness"
+      ],
+      "checks": [
+        {
+          "id": "nu",
+          "type": "value",
+          "expr": "3*(2^3)^(2/3)",
+          "expect": "12",
+          "tol": 1e-12,
+          "claim": "t = 2 で 3(t³)^{2/3} = 12 = 3t²",
+          "mode": "numeric"
+        },
+        {
+          "id": "blow",
+          "type": "derivative",
+          "of": "1/(1-x)",
+          "expect": "1/(1-x)^2",
+          "claim": "(1/(1−t))′ = 1/(1−t)² = x²",
+          "mode": "points"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.de.linear-first-order-solution",
+      "name": "1階線形微分方程式の解の公式",
+      "area": "de",
+      "kind": "theorem",
+      "category": "線形",
+      "statement": "$p,q$ が開区間 $I$ で連続、$t_0\\in I$、$x_0\\in\\mathbb R$ とする。$P(t)=\\int_{t_0}^tp(s)ds$ とおくと、初期値問題 $x'+p(t)x=q(t),\\ x(t_0)=x_0$ は $I$ 全体でただ1つの解 $x(t)=e^{-P(t)}\\left(x_0+\\int_{t_0}^te^{P(s)}q(s)\\,ds\\right)$ をもつ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$p,q$ は開区間 $I$ で連続"
+        },
+        {
+          "id": "H2",
+          "text": "$t_0\\in I$、$x_0\\in\\mathbb R$"
+        }
+      ],
+      "conclusion": "解は $I$ 全体で存在してただ1つで、$x(t)=e^{-P(t)}\\left(x_0+\\int_{t_0}^te^{P(s)}q(s)\\,ds\\right)$、$P(t)=\\int_{t_0}^tp$。",
+      "intuition": "積分因子 $e^{P}$ を掛けると、左辺が1つの関数の微分 $(e^Px)'$ にまとまり、あとは積分するだけになる。",
+      "proofIdea": "積分因子 $e^{P}$ を掛けると $(e^{P}x)'=e^{P}q$。両辺を $t_0$ から積分する。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "H1 より $p$ は連続なので、微分積分学の基本定理から $P(t)=\\int_{t_0}^tp$ は微分可能で $P'=p$。",
+            "uses": [
+              "t.an.ftc"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "任意の解 $x$ について $(e^Px)'=e^P(x'+px)=e^Pq$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$e^Pq$ は連続なので、$t_0$ から $t$ まで積分して（基本定理）$e^{P(t)}x(t)-x_0=\\int_{t_0}^te^{P}q$（H2）。よって解は公式の形に限られる（一意性）。",
+            "uses": [
+              "t.an.ftc"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "逆に、公式の関数を微分すると方程式と初期条件をみたす（存在）。",
+            "uses": [
+              "t.an.ftc",
+              "c.de.linear-first-order"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "解は $I$ 全体で存在してただ1つで、公式で与えられる。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.de.linear-first-order",
+        "c.de.ivp",
+        "c.an.riemann-integral"
+      ],
+      "examples": [
+        {
+          "text": "$x'+x=1,\\ x(0)=0$：$P=t$ で $x=e^{-t}\\int_0^te^{s}ds=1-e^{-t}$。",
+          "check": "d"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$p$ が区間の点で連続でない：$x'-\\frac xt=0$ を $0$ を含む区間で考えると、$x=Ct$ がどれも $x(0)=0$ をみたし（一意でない）、$x(0)=1$ をみたす解はない。$p(t)=-\\frac1t$ は $t=0$ で定義されない。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [
+        "linear-ode-standard",
+        "ode-elementary-quadrature"
+      ],
+      "checks": [
+        {
+          "id": "d",
+          "type": "derivative",
+          "of": "1-exp(-x)",
+          "expect": "exp(-x)",
+          "claim": "(1 − e^{−t})′ = e^{−t}（t を x と書いた）",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.de.linear-system-eigen",
+      "name": "固有ベクトルによる線形連立方程式の解",
+      "area": "de",
+      "kind": "proposition",
+      "category": "線形",
+      "statement": "$A$ を実数の成分の $n$ 次正方行列とし、$\\lambda\\in\\mathbb R$ を $A$ の固有値、$v$ をそれに属する固有ベクトルとすると、$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の解である。さらに $A$ が実数の範囲で $n$ 個の一次独立な固有ベクトル $v_1,\\dots,v_n$（固有値 $\\lambda_i$）をもてば、すべての解は $x(t)=\\sum_ic_ie^{\\lambda_it}v_i$ と書ける。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は実数の成分の $n$ 次正方行列（定数）"
+        },
+        {
+          "id": "H2",
+          "text": "$\\lambda\\in\\mathbb R$ は $A$ の固有値で、$v\\ne0$ は $Av=\\lambda v$ をみたす"
+        },
+        {
+          "id": "H3",
+          "text": "（後半のみ）$A$ は実数の範囲で $n$ 個の一次独立な固有ベクトル $v_1,\\dots,v_n$ をもつ（固有値 $\\lambda_1,\\dots,\\lambda_n$）"
+        }
+      ],
+      "conclusion": "$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の解。H3 のもとで、すべての解は $\\sum_ic_ie^{\\lambda_it}v_i$ の形。",
+      "intuition": "固有ベクトルの方向では $A$ は $\\lambda$ 倍するだけなので、その方向の成分は1変数の $x'=\\lambda x$ と同じく $e^{\\lambda t}$ 倍で動く。",
+      "proofIdea": "$(e^{\\lambda t}v)'=\\lambda e^{\\lambda t}v=A(e^{\\lambda t}v)$。一般解は、初期値を固有ベクトルで展開し、解の一意性（ピカール＝リンデレフ）を使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$x(t)=e^{\\lambda t}v$ とすると $x'(t)=\\lambda e^{\\lambda t}v$。H2 より $\\lambda v=Av$ なので $x'=A(e^{\\lambda t}v)=Ax$。",
+            "uses": [
+              "c.la.eigenvalue",
+              "c.de.linear-system"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "方程式が線形なので、S1 の解の1次結合 $y(t)=\\sum c_ie^{\\lambda_it}v_i$ も解。",
+            "uses": [
+              "c.de.linear-system"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "任意の解 $x$ について、H3 より $x(0)=\\sum c_iv_i$ と書ける。$y(0)=x(0)$ で、$f(t,x)=Ax$ はリプシッツ条件（$L=\\|A\\|$）をみたすので、解の一意性より $x=y$。",
+            "uses": [
+              "t.de.picard-lindelof",
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [
+              "H1",
+              "H3"
+            ],
+            "from": [
+              "S2"
+            ],
+            "note": "一意性は、各有界区間でピカール＝リンデレフの定理を使ってつなぐ。"
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "S1 で前半、S3 で後半が示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.de.linear-system",
+        "c.la.eigenvalue",
+        "c.la.linear-independence"
+      ],
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$：$x=e^{5t}(1,1)$ と $e^{2t}(1,-2)$ が解で、一般解は $c_1e^{5t}(1,1)+c_2e^{2t}(1,-2)$。",
+          "check": "v5"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$v$ が固有ベクトルでないと解にならない：$x=e^{5t}(1,0)$ は $x'=5e^{5t}(1,0)$ だが $Ax=e^{5t}(4,2)$。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$A=\\begin{pmatrix}2&1\\\\-1&0\\end{pmatrix}$ は固有値 $1$（重根）で固有ベクトルが1本しかなく、$e^tv$ の形の解だけでは一般解にならない（$te^t$ の項が要る）。",
+          "violates": [
+            "H3"
+          ],
+          "check": "nd"
+        }
+      ],
+      "techniques": [
+        "ode-const-coeff-linear",
+        "la-diagonalization"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        },
+        "B": {
+          "type": "matrix",
+          "value": "2 1; -1 0"
+        }
+      },
+      "checks": [
+        {
+          "id": "v5",
+          "type": "eigenvector",
+          "matrix": "A",
+          "lambda": "5",
+          "vector": "1, 1",
+          "claim": "(1,1) は λ=5 の固有ベクトル",
+          "mode": "exact"
+        },
+        {
+          "id": "v2",
+          "type": "eigenvector",
+          "matrix": "A",
+          "lambda": "2",
+          "vector": "1, -2",
+          "claim": "(1,−2) は λ=2 の固有ベクトル",
+          "mode": "exact"
+        },
+        {
+          "id": "nd",
+          "type": "diagonalizable",
+          "matrix": "B",
+          "expect": false,
+          "claim": "[[2,1],[−1,0]] は対角化できない（固有ベクトルが足りない）",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
     }
-   ],
-   "provenance": {
-    "author": "ai",
-    "created": "2026-12-19",
-    "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
-   },
-   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed": null
-   }
-  }
- ]
+  ]
 }
