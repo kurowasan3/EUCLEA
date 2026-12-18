@@ -1274,3 +1274,86 @@ ul.wb-note { padding-left: 1.2em; margin: 6px 0; }
   .rx-main > .rx-sec:first-child { margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .rx-flash { outline-style: dashed; } }
+
+/* ---------- 数学知識体系（js/kb.js・js/kbview.js。docs/design/KNOWLEDGE_BASE_DESIGN.md） ---------- */
+.kb-page h2 { font-size: 15px; margin: 22px 0 6px; }
+.kb-badge { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: var(--r-full); border: 1px solid currentColor; }
+.kb-badge.draft { color: var(--warn-ink); background: var(--warn-soft); }
+.kb-badge.ok { color: var(--ok-ink); background: var(--ok-soft); }
+.kb-def, .kb-thm { margin: 12px 0; padding: 12px 14px; border-radius: var(--r-8); background: var(--primary-soft); border-left: 4px solid var(--primary); line-height: 1.85; }
+.kb-thm { border-left-style: double; border-left-width: 6px; }
+.kb-def p, .kb-thm p { margin: 0; }
+.kb-def-t { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 8px 0 2px !important; }
+.kb-def .kb-def-t, .kb-thm .kb-def-t { margin-top: 0 !important; }
+.kb-hyp { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 6px; }
+.kb-hyp li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-8); background: var(--card); scroll-margin-top: 80px; }
+.kb-hid { flex: 0 0 auto; font-weight: 700; font-size: 12.5px; border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 0 6px; line-height: 1.6; margin-top: 3px; }
+.kb-concl { padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-8); }
+.kb-ex { padding-left: 1.3em; margin: 6px 0; }
+.kb-ex li { margin: 6px 0; line-height: 1.8; }
+.kb-ex.non li::marker { content: '× '; color: var(--bad-ink); }
+.kb-ex.mis li::marker { content: '! '; color: var(--warn-ink); }
+.kb-viol { display: inline-block; font-size: 12px; font-weight: 700; color: var(--bad-ink); border: 1px dashed var(--bad); border-radius: 4px; padding: 0 6px; margin-right: 6px; }
+.kb-hlink { border: 0; background: none; padding: 0 2px; color: inherit; font: inherit; text-decoration: underline; }
+.kb-ck { font-size: 11px; border: 1px solid var(--ok); color: var(--ok-ink); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+.kb-proof { margin: 8px 0; border: 1px solid var(--line); border-radius: var(--r-8); padding: 4px 12px; }
+.kb-proof > summary { cursor: pointer; font-weight: 700; min-height: 36px; display: flex; align-items: center; }
+.kb-proof ol { padding-left: 1.3em; }
+.kb-proof li p { margin: 4px 0; line-height: 1.8; }
+.kb-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 6px 0; }
+.kb-dl dt { color: var(--ink-3); font-size: 13px; padding-top: 4px; }
+.kb-dl dd { margin: 0; }
+.kb-src { margin: 0; padding-left: 1.2em; }
+.kb-pre { padding-left: 1.5em; margin: 6px 0; }
+.kb-pre li { margin: 3px 0; }
+.kb-pre li.direct > a { font-weight: 700; }
+.kb-plist { display: grid; gap: 4px; }
+.kb-prow { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-8); color: inherit; text-decoration: none; min-height: 44px; }
+.kb-pid { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--ink-3); }
+.kb-chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+button.kb-chip { font: inherit; cursor: pointer; }
+.kb-k { font-size: 11px; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; line-height: 1.5; opacity: .85; }
+.kb-chip.theorem .kb-k { border-style: double; border-width: 3px; padding: 0 3px; line-height: 1.2; }
+.kb-search { display: flex; gap: 8px; margin: 10px 0; }
+.kb-search input { flex: 1 1 auto; min-width: 0; min-height: 44px; }
+.kb-rows { display: grid; gap: 4px; }
+.kb-row { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-8); color: inherit; text-decoration: none; min-height: 44px; }
+.kb-row.theorem { border-style: double; border-width: 3px; padding: 6px 8px; }
+.kb-areas .chip.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.rx-kbrow { margin: 6px 0; }
+.rx-kbrow p { margin: 2px 0; }
+.rx-kbref { border: 0; background: none; padding: 0 1px; font: inherit; color: var(--primary); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+/* 演習の画面に重ねる説明 */
+.kb-sheet-wrap { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .42); display: flex; align-items: flex-end; justify-content: center; }
+.kb-sheet { position: relative; width: min(640px, 100%); max-height: 82dvh; overflow-y: auto; background: var(--card); color: var(--ink); border-radius: 16px 16px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(0, 0, 0, .25); line-height: 1.8; }
+.kb-sheet h2 { margin: 2px 0 6px; font-size: 17px; padding-right: 72px; }
+.kb-sheet .kicker { margin: 0; }
+.kb-close { position: absolute; top: 12px; right: 12px; }
+@media (min-width: 760px) { .kb-sheet-wrap { align-items: center; } .kb-sheet { border-radius: 16px; } }
+/* 知識マップ */
+.kbm-wrap { overflow: auto; max-width: 100%; max-height: 72dvh; border: 1px solid var(--line); border-radius: var(--r-12); background: var(--g-bg); margin: 8px 0; }
+.kbm { display: block; font-size: 12px; font-family: inherit; }
+.kbm-n rect { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.4; }
+.kbm-n.theorem rect { stroke-width: 1.2; }
+.kbm-n.theorem rect.inner { fill: none; }
+.kbm-n text { fill: var(--ink); }
+.kbm-n text.kbm-area { font-size: 9px; fill: var(--ink-3); }
+.kbm-n:hover rect, .kbm-n:focus rect { stroke: var(--primary); stroke-width: 2.4; }
+.kbm-n:focus { outline: none; }
+.kbm-n:focus-visible rect:first-of-type { stroke-width: 3.5; }
+.kbm-n.focus rect:first-of-type { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 2.6; }
+.kbm-e { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
+.kbm-e.use { stroke: var(--g-label); stroke-width: 1; }
+.kbm-e.ext { stroke: var(--key); }
+.kbm-e.spc { stroke: var(--ok); stroke-width: 1.8; }
+.kbm-e.eqv { stroke: var(--primary); stroke-width: 3; }
+.kbm-e.hi { stroke: var(--primary); stroke-width: 2.4; }
+.kbm-ah { fill: var(--ink-3); }
+.kbm-legend { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; }
+.kbm-legend li { display: flex; align-items: center; gap: 6px; }
+.kbm-sw { width: 40px; height: 14px; }
+.kbm-swn { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.2; }
+.kbm-list { padding-left: 1.6em; font-size: 14px; }
+.kbm-list li { margin: 3px 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (min-width: 960px) { .kb-mappage .kbm-wrap { --kbm-w: min(1160px, calc(100vw - 48px)); width: var(--kbm-w); max-width: none; margin-left: calc(50% - var(--kbm-w) / 2); } }

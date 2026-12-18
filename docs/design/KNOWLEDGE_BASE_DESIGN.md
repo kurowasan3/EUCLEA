@@ -68,11 +68,12 @@ Phase 3 のリッチ解説には、定理を `c.` で書いた ID がありま�
 | `requires` | A は B を前提とする | あり | する |
 | `extends` | A は B を発展させた概念 | あり | する |
 | `special-case-of` | A は B の特殊な場合 | あり | する |
-| `uses-theorem` | A は定理 B を利用する | あり（B は定理） | する |
+| `uses-theorem` | A は定理 B を利用する | あり（B は定理） | しない（下の注） |
 | `equivalent` | A と B は同値 | なし | 同値な組をまとめてから検査 |
 | `related` | 関連する | なし | しない |
 
 定理の `uses`（使う定義・補題）も、依存の辺として循環の検査に入れる。
+`uses-theorem` は入れない：「固有値」を扱うのに「固有方程式の定理」を使い、その定理が「固有値」の定義を使うのは循環ではないため（定義の依存ではなく、使い方の関係）。
 逆向きの関係（「この概念を前提にする」「一般化」「この概念を使う定理」）は保存せず、表示のときに計算する（両方に書いて食い違うことを防ぐ）。
 
 検査（`validateKB`）：
@@ -81,7 +82,7 @@ Phase 3 のリッチ解説には、定理を `c.` で書いた ID がありま�
 - 存在しない ID（関係・`uses`・`problems`・`techniques`）。
 - 自分自身への関係、同じ組の重複、関係の種類と相手の種類（`uses-theorem` の相手は定理、それ以外は概念）。
 - 同値と前提の矛盾（A ≡ B なのに A が B を前提にする）。
-- 循環：同値な概念をまとめたうえで、依存の辺（`requires`・`extends`・`special-case-of`・`uses-theorem`・定理の `uses`）に有向の閉路がないこと（強連結成分で見つけ、閉路の ID を示す）。
+- 循環：同値な概念をまとめたうえで、依存の辺（`requires`・`extends`・`special-case-of`・定理の `uses`）に有向の閉路がないこと（強連結成分で見つけ、閉路の ID を示す）。
 - 定理の仮定・結論・適用できない例の参照。
 - 確認状態の規則。
 
@@ -135,3 +136,23 @@ Phase 3 のリッチ解説には、定理を `c.` で書いた ID がありま�
 - リッチ解説の既存の ID（`former` で解決する）。
 - 既存の数式・グラフエンジン（検算に cas.js・linalg.js、図に SVG を自前で）。
 - 依存パッケージは増やさない。
+
+## 7. 実装（2026-12-19、v0.9.0）
+
+| 部品 | ファイル |
+|---|---|
+| 検査・関係の計算・循環の検出（強連結成分、再帰なし） | `js/kb.js`（`validateKB`・`indexKB`・`relationsOf`・`prerequisitesOf`・`layers`・`findCycles`・`richUsage`） |
+| 画面の HTML・知識マップの SVG | `js/kbview.js`（`conceptPageHTML`・`theoremPageHTML`・`kbIndexHTML`・`kbSummaryHTML`・`knowledgeMapSVG`・`mapIds`） |
+| データ | `content/knowledge/concepts.json`（28）・`theorems.json`（20）→ `tools/build_app_data.py` → `data/kb.json`（`catalog.js` の `loadKB`） |
+| 画面 | `js/app.js`：`#kb`・`#concept=`・`#theorem=`・`#kmap`、演習の画面に重ねる説明（`openKBSheet`）、解法カードの一覧からの入口 |
+| リッチ解説 | `js/rich.js`：`{{c:ID}}`・`{{t:ID}}`、定理ブロックの `kb`、使う概念・定理のチップ。`validateRich(doc, { kb })` で ID を確かめる |
+| 検算 | `tools/rich_checks.mjs` に `determinant`・`diagonalizable` を追加（linalg.js の判定） |
+| テスト | `tests/kb.test.mjs`（単体）・`tests/e2e_kb.mjs`（ブラウザ・dist・オフライン） |
+
+知識マップの配置：
+
+- 層は前提からの最長の道の長さで決め、層の中は重心法で4回並べ替える。
+- 依存の辺はすべて上（前提）から下（発展）へ向く（テストで確かめる）。
+- 関連（related）と「利用する定理」の線は図では省き、各ページの「関係」に出す。
+
+人による確認が必要な箇所は [docs/audit/knowledge-base-review-2026-12-19.md](../audit/knowledge-base-review-2026-12-19.md)。

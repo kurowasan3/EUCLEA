@@ -28,12 +28,16 @@ import * as M_IV from './interval.js';
 import * as M_RICH from './rich.js';
 import * as M_PLOT from './plot.js';
 import { validateRich, renderRich, mountRich } from './rich.js';
+import * as M_KB from './kb.js';
+import * as M_KBV from './kbview.js';
+import { indexKB, richUsage } from './kb.js';
+import { conceptPageHTML, theoremPageHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, mapIds, mapLegendHTML, hrefOf as kbHref, kindLabel as kbKind } from './kbview.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, EXAM_LEVELS, COURSES, courseById, courseFieldKeys, courseOfField, levelNameOf, levelNamesFor, lvPass,
   FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
-  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadRich,
+  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadRich, loadKB,
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
@@ -415,7 +419,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review', 'units'].includes(tab) ? 'today' : tab === 'wb' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review', 'units', 'kb', 'concept', 'theorem', 'kmap'].includes(tab) ? 'today' : tab === 'wb' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -429,6 +433,9 @@ function route() {
   if (tab === 'search') return renderSearch(arg);
   if (tab === 'techs') return renderTechs(arg);
   if (tab === 'tech') return renderTech(arg);
+  if (tab === 'kb') return renderKB(arg);
+  if (tab === 'concept' || tab === 'theorem') return renderKBRecord(tab, arg);
+  if (tab === 'kmap') return renderKMap(arg);
   if (tab === 'drill') return renderDrillHome(view, drillCtx);
   if (tab === 'wb') return renderWorkbench(view, { ...drillCtx, mountGraph: (host, ex, o) => mountGraph(host, ex, o) }, arg);
   if (tab === 'review') return renderReviewAbout();
@@ -506,6 +513,111 @@ function pickFromIds(ids, { levels = null, size = 8, main = null, pred = null } 
     .sort((a, b) => a.key[0] - b.key[0] || a.key[1] - b.key[1] || a.key[2] - b.key[2] || a.key[3] - b.key[3])
     .slice(0, size).map(x => ({ kind: 'problem', pid: x.e.id }));
 }
+// ---------- 数学知識体系（概念・定理・知識マップ。docs/design/KNOWLEDGE_BASE_DESIGN.md） ----------
+let KB = null;   // { K：索引, usage：概念・定理 → それを使う詳しい解説の問題 }
+async function ensureKB() {
+  if (KB) return KB;
+  const [d, rich] = await Promise.all([loadKB(), loadRich().catch(() => ({}))]);
+  const K = indexKB(d);
+  KB = { K, usage: richUsage(K, rich) };
+  return KB;
+}
+async function withKB(fn) {
+  if (!KB) {
+    view.innerHTML = '<p class="muted" style="padding:40px 4px">概念・定理を読み込んでいます…</p>';
+    try { await ensureKB(); } catch (e) { view.innerHTML = `<p class="muted" style="padding:40px 4px">概念・定理のデータを読み込めませんでした（${esc(e.message)}）。オフラインで、まだ一度も読み込んでいないときに起きます。</p><a class="btn" href="#today">今日へ</a>`; return; }
+    if (!TECH) { try { TECH = await loadTechniques(); } catch { /* 解法カードの名前は ID のまま */ } }
+  }
+  fn();
+}
+const kbCtx = () => ({ problemTitle: (p) => entryById.get(p)?.th || '', techName: (t) => (TECH && TECH.byId.get(t) ? TECH.byId.get(t).name.replace(/\*\*/g, '') : t), richUsage: KB.usage });
+// ページの中の移動（仮定の番号など）：# リンクを使わない（画面の切り替えと衝突しないように）
+function kbJumps(root) {
+  root.addEventListener('click', (ev) => {
+    const j = ev.target.closest('[data-jump]');
+    if (!j) return;
+    const t = document.getElementById(j.dataset.jump);
+    if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('rx-flash'); setTimeout(() => t.classList.remove('rx-flash'), 1200); }
+  });
+}
+function renderKB(q = '') {
+  if (!KB) return withKB(() => renderKB(q));
+  view.innerHTML = kbIndexHTML(KB.K, { query: q });
+  math(view);
+  $('#kbform').addEventListener('submit', (ev) => { ev.preventDefault(); location.hash = '#kb=' + encodeURIComponent($('#kbq').value.trim()); });
+}
+function renderKBRecord(tab, id) {
+  if (!KB) return withKB(() => renderKBRecord(tab, id));
+  const r = KB.K.resolve(id);
+  if (!r) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その概念・定理は見つかりません。</p><a class="btn" href="#kb">概念・定理の一覧へ</a>'; return; }
+  if (r.id !== id || (tab === 'concept') !== (r.type === 'concept')) { history.replaceState(null, '', kbHref(r)); }   // 旧 ID・種類の違うハッシュは今のページへ
+  view.innerHTML = r.type === 'concept' ? conceptPageHTML(KB.K, r.id, kbCtx()) : theoremPageHTML(KB.K, r.id, kbCtx());
+  document.title = `${r.name}｜EUCLEA`;
+  math(view);
+  kbJumps(view);
+}
+function renderKMap(arg = '') {
+  if (!KB) return withKB(() => renderKMap(arg));
+  const K = KB.K, sel = mapIds(K, arg);
+  if (!sel.ids.length) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その概念・定理は見つかりません。</p><a class="btn" href="#kmap">知識マップ（すべて）へ</a>'; return; }
+  const m = knowledgeMapSVG(K, sel.ids, { focus: sel.focus });
+  const opt = (a, label) => `<a class="chip${arg === a ? ' on' : ''}" href="#kmap${a ? '=' + a : ''}"${arg === a ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  const list = m.layers.flat().map(id => {
+    const r = K.byId.get(id);
+    const dep = m.edges.filter(e => e.from === id).map(e => K.byId.get(e.to));
+    return `<li><a href="${kbHref(r)}">${esc(r.name)}</a> <span class="muted small">${kbKind(r)}</span>${dep.length ? `<span class="small">　← ${dep.map(x => esc(x.name)).join('、')}</span>` : ''}</li>`;
+  }).join('');
+  view.innerHTML = `<div class="fade-in kb-page kb-mappage">
+    <a class="back" href="#kb">‹ 概念・定理の一覧</a>
+    <div class="kicker">数学の知識体系</div>
+    <h1>知識マップ${sel.focus ? `：${esc(sel.title)}` : ''}</h1>
+    <p class="sub">データの関係（前提・発展・特殊な場合・定理が使う定義と補題）から作った図。上が前提、下が発展。${sel.focus ? 'この概念・定理の前提をさかのぼった全体と、これを直接使うもの。' : ''}枠を押すとそのページへ。</p>
+    <p class="chips kb-areas">${opt('', 'すべて')}${M_KB.AREAS.map(a => opt('area:' + a.key, a.name)).join('')}</p>
+    ${mapLegendHTML()}
+    <div class="kbm-wrap" tabindex="0" aria-label="知識マップ（横に動かせます）">${m.svg}</div>
+    <p class="small muted">関連（related）と「利用する定理」の線は省いています。各ページの「関係」に一覧があります。</p>
+    <h2>文字の一覧（学ぶ順。← の右は前提）</h2>
+    <ol class="kbm-list">${list}</ol>
+  </div>`;
+  const f = view.querySelector('.kbm-n.focus');
+  if (f) { const w = view.querySelector('.kbm-wrap'); const r = f.getBBox(); w.scrollLeft = Math.max(0, r.x + r.width / 2 - w.clientWidth / 2); }
+}
+// 演習の画面に重ねて出す説明（画面は移らない。全体のページは新しいタブ）
+function openKBSheet(id, opener) {
+  let wrap = document.getElementById('kbsheet');
+  const show = (html) => {
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'kbsheet'; wrap.className = 'kb-sheet-wrap';
+      wrap.innerHTML = '<div class="kb-sheet" role="dialog" aria-modal="true" aria-labelledby="kbsheet-t"><button type="button" class="kb-close btn small" aria-label="閉じる">閉じる</button><div class="kb-sheet-body"></div></div>';
+      document.body.appendChild(wrap);
+      const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); if (opener && opener.isConnected) opener.focus(); };
+      const onKey = (ev) => {
+        if (ev.key === 'Escape') return close();
+        if (ev.key !== 'Tab') return;
+        // 開いている間は、フォーカスを説明の中にとどめる
+        const fs = [...wrap.querySelectorAll('button, a[href]')];
+        if (!fs.length) return;
+        const first = fs[0], last = fs[fs.length - 1];
+        if (ev.shiftKey && (document.activeElement === first || !wrap.contains(document.activeElement))) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && (document.activeElement === last || !wrap.contains(document.activeElement))) { ev.preventDefault(); first.focus(); }
+      };
+      document.addEventListener('keydown', onKey);
+      wrap.addEventListener('click', (ev) => {
+        if (ev.target === wrap || ev.target.closest('.kb-close')) return close();
+        const k = ev.target.closest('button[data-kb]');
+        if (k) openKBSheet(k.dataset.kb, opener);
+      });
+    }
+    const body = wrap.querySelector('.kb-sheet-body');
+    body.innerHTML = html;
+    math(body);
+    wrap.querySelector('.kb-close').focus();
+  };
+  ensureKB().then(({ K }) => show(kbSummaryHTML(K, id) || '<p class="muted">この概念・定理の説明はまだありません。</p>'))
+    .catch(() => show('<p class="muted">概念・定理のデータを読み込めませんでした（オフラインで、まだ一度も読み込んでいないときなど）。</p>'));
+}
+
 async function withTech(fn) {
   if (!TECH) {
     view.innerHTML = '<p class="muted" style="padding:40px 4px">解法カードを読み込んでいます…</p>';
@@ -524,6 +636,7 @@ function renderTechs(q = '') {
       <a class="back" href="#today">‹ 今日</a>
       <h1>解法から選ぶ</h1>
       <p class="sub">大学数学・検定の解法・技法 ${TECH.list.length}枚。カードには考え方の要点・使う場面・注意点と、その解法を使う問題があります。</p>
+      <p><a class="btn small" href="#kb">概念・定理の一覧</a> <a class="btn small" href="#kmap">知識マップ</a></p>
       <form class="search" id="tform" role="search"><input id="tq" type="search" placeholder="解法を探す（例：留数定理、対角化、優収束定理）" value="${esc(k)}" aria-label="解法を探す"><button class="btn">探す</button></form>
       ${TECH.groups.map(g => {
         const ts = TECH.list.filter(t => t.group === g.id && match(t));
@@ -1202,13 +1315,15 @@ function mountRichHost(root, problemHTML) {
   if (!host) return;
   host.dataset.done = '1';
   const pid = host.dataset.pid;
-  loadRich().then(docs => {
+  loadRich().then(async docs => {
     const doc = docs[pid];
     if (!doc || !host.isConnected) return;
-    const v = validateRich(doc);
+    // 知識体系は無くても表示する（概念のチップが出ないだけ）
+    const kb = await ensureKB().then(x => x.K).catch(() => null);
+    const v = validateRich(doc, { kb });
     if (!v.ok) { console.warn(`リッチ解説 ${pid} を表示しません：`, v.errors); return; }
-    host.innerHTML = renderRich(doc, { problemHTML });
-    mountRich(host, doc, { math, tex });
+    host.innerHTML = renderRich(doc, { problemHTML, kb });
+    mountRich(host, doc, { math, tex, openKB: openKBSheet });
   }).catch(() => { /* オフラインで未取得など：既存の解説だけを出す */ });
 }
 function mountAnswerFigures(root) {
@@ -2993,7 +3108,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.8.0（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.9.0（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
@@ -3146,7 +3261,7 @@ bootWarn();
 loadCatalog().then((meta) => {
   ready = true;
   setTimeout(() => loadTechniques().then(t => { TECH = t; }).catch(() => {}), 800);   // 解説の解法リンク・定着度で使う
-  setTimeout(() => loadRich().catch(() => {}), 1500);   // リッチ解説（小さい）：オフラインでも出せるように先に取っておく（Service Worker が保存する）
+  setTimeout(() => { loadRich().catch(() => {}); loadKB().catch(() => {}); }, 1500);   // リッチ解説・知識体系（小さい）：オフラインでも出せるように先に取っておく（Service Worker が保存する）
   route();
   initSync();
   if (meta.ok) dataWarn();
@@ -3155,7 +3270,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/kb.js': M_KB.FILE_VERSION, 'js/kbview.js': M_KBV.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

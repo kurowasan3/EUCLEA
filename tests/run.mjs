@@ -76,9 +76,10 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['リッチ解説（形式の検査・後方互換・表示・KaTeX・検算・図と式の整合・図の部品・操作できる教材）', 'node', ['tests/rich.test.mjs']],
   ['リッチ解説の検算（content/rich の checks をすべて実行）', 'node', ['tools/rich_checks.mjs']],
+  ['数学知識体系（ID・存在しない参照・循環・関係の整合・定理の仮定と結論・検算・リッチ解説との相互リンク・知識マップ）', 'node', ['tests/kb.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']], ['単元別の画面と、検索の分野の絞り込み・リセット（スマートフォンの幅）', 'node', ['tests/e2e_units.mjs']], ['数学ワークベンチ（計算とグラフの連動・タップで接線・厳密／近似／計算しない・行列）', 'node', ['tests/e2e_workbench.mjs']], ['リッチ解説（iPhone・iPad・PC の幅、ライト・ダーク、操作、既存の解説との共存、dist・オフライン）', 'node', ['tests/e2e_rich.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']], ['単元別の画面と、検索の分野の絞り込み・リセット（スマートフォンの幅）', 'node', ['tests/e2e_units.mjs']], ['数学ワークベンチ（計算とグラフの連動・タップで接線・厳密／近似／計算しない・行列）', 'node', ['tests/e2e_workbench.mjs']], ['リッチ解説（iPhone・iPad・PC の幅、ライト・ダーク、操作、既存の解説との共存、dist・オフライン）', 'node', ['tests/e2e_rich.mjs']], ['数学知識体系（概念・定理・知識マップの画面、解説から重ねて開く説明、スマートフォン・PC、ライト・ダーク、dist・オフライン）', 'node', ['tests/e2e_kb.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {
