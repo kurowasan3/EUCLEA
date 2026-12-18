@@ -1,0 +1,24 @@
+{
+  "schema": "euclea.rich/1",
+  "problem": "AN-99-001",
+  "version": 1,
+  "title": "テスト用：操作できる教材の5種類",
+  "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "テスト専用（tests/fixtures）。アプリには入らない。" },
+  "objects": {
+    "q": { "type": "function", "expr": "x^2-2x" },
+    "s": { "type": "function", "expr": "sin(x)" },
+    "h": { "type": "sequence", "term": "1/2^n" },
+    "M": { "type": "matrix", "value": "2 1; 1 2" }
+  },
+  "checks": [
+    { "id": "geo", "type": "series-sum", "term": "h", "from": 1, "expect": "1", "claim": "Σ 1/2ⁿ = 1" }
+  ],
+  "blocks": [
+    { "id": "w1", "type": "interactive", "section": "visual", "widget": "param-function", "title": "2次関数", "config": { "expr": "a*x^2+b*x+c", "x": [-4, 4], "y": [-6, 10], "params": { "a": { "min": -2, "max": 2, "step": 0.25, "value": 1 }, "b": { "min": -4, "max": 4, "step": 0.5, "value": 0 }, "c": { "min": -4, "max": 4, "step": 0.5, "value": -1 } }, "readouts": [ { "label": "判別式 D", "expr": "b^2-4*a*c" }, { "label": "軸 x", "expr": "-b/(2*a)" } ] }, "alt": "係数 a, b, c をスライダーで変えると 2 次関数のグラフが変わる教材。" },
+    { "id": "w2", "type": "interactive", "section": "visual", "widget": "tangent", "config": { "of": "q", "name": "f", "x": [-2, 4], "y": [-2, 6], "x0": { "min": -1, "max": 3, "step": 0.5, "value": 2 } }, "alt": "接点を動かすと接線と傾きが変わる教材。" },
+    { "id": "w3", "type": "interactive", "section": "visual", "widget": "integral", "config": { "of": "q", "x": [-1, 4], "y": [-2, 6], "a": { "min": -1, "max": 4, "step": 0.5, "value": 0 }, "b": { "min": -1, "max": 4, "step": 0.5, "value": 3 } }, "alt": "積分の区間を動かすと面積と定積分の値が変わる教材。" },
+    { "id": "w3s", "type": "interactive", "section": "visual", "widget": "integral", "config": { "of": "s", "x": [-1, 7], "y": [-1.5, 1.5], "a": { "min": 0, "max": 6, "step": 0.5, "value": 0 }, "b": { "min": 0, "max": 6, "step": 0.5, "value": 3 } }, "alt": "sin x の積分の区間を動かす教材（多項式でないので近似値）。" },
+    { "id": "w4", "type": "interactive", "section": "visual", "widget": "sequence", "config": { "of": "h", "N": { "min": 1, "max": 30, "step": 1, "value": 5 }, "x": [0, 31], "y": [0, 1.2], "limit": "1", "eps": "1/20" }, "alt": "項数を変えると部分和が 1 に近づく様子が分かる教材。" },
+    { "id": "w5", "type": "interactive", "section": "visual", "widget": "matrix-map", "config": { "matrix": "M", "x": [-4, 4], "y": [-4, 4] }, "alt": "行列の成分を変えると平面の写り方が変わる教材。" }
+  ]
+}

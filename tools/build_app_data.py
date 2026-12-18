@@ -121,7 +121,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'syllabus.json', tax_path.parent / 'units_ai.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'syllabus.json', tax_path.parent / 'units_ai.json'] + sorted((tax_path.parent / 'collections').glob('*.json')) + sorted((tax_path.parent / 'rich').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -383,6 +383,20 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
                     aimap[pid] = [[c['u'], 1 if c['c'] == '高' else 2] for c in cs]
         (out / 'units.json').write_text(json.dumps({'dataVersion': version, 'fields': ufields, 'h': hmap, 'ai': aimap},
                                                    ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # リッチ解説（data/rich.json。解説を開いたときに読む）：content/rich/<問題ID>.json をまとめる。公開中の問題のものだけ
+    #   中身の検査（ブロック・参照・図・検算）は node のテスト（tests/rich.test.mjs）。ここでは形と問題IDだけ確かめる
+    rich = {}
+    for f in sorted((content / 'rich').glob('*.json')) if (content / 'rich').exists() else []:
+        d = json.loads(f.read_text(encoding='utf-8'))
+        if not str(d.get('schema', '')).startswith('euclea.rich/'):
+            raise SystemExit(f'{f.name}: schema が euclea.rich/… ではありません')
+        if d.get('problem') != f.stem:
+            raise SystemExit(f'{f.name}: problem（{d.get("problem")}）がファイル名と違います')
+        if d['problem'] not in pub:
+            WARN.append(f'リッチ解説 {f.stem}: 公開中の問題ではないので入れません')
+            continue
+        rich[d['problem']] = d
+    (out / 'rich.json').write_text(json.dumps({'dataVersion': version, 'docs': rich}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # 解法カード：カードの内容と、結びつく問題の ID（難易度の低い順）
     lv = {e['id']: e['lv'] for e in index}
     # よく一緒に結びつく解法（同じ問題に結びつく回数。5問以上のものを多い順に3つまで）
@@ -399,7 +413,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return {'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
-            'collections': len(cols), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
+            'collections': len(cols), 'rich': len(rich), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
             'dataVersion': version, 'unknown': sorted(unknown), 'warn': list(WARN)}
 
 

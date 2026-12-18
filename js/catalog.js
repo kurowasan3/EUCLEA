@@ -432,6 +432,17 @@ export function loadUnits() {
   return unitsData;
 }
 
+// ---------- リッチ解説（data/rich.json。解説を開いたときに読む。docs/design/RICH_EXPLANATIONS_DESIGN.md） ----------
+let richData = null;
+export function loadRich() {
+  if (!richData) {
+    richData = fetch('data/rich.json').then(r => { if (!r.ok) throw new Error(`data/rich.json を読めません（${r.status}）`); return r.json(); })
+      .then(d => { if (META.dataVersion && d.dataVersion !== META.dataVersion) staleData.add('data/rich.json'); return d.docs || {}; })
+      .catch(e => { richData = null; throw e; });
+  }
+  return richData;
+}
+
 // ---------- 問題セット（data/collections.json） ----------
 let collections = null;
 export async function loadCollections() {
