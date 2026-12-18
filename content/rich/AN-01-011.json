@@ -1,0 +1,110 @@
+{
+  "schema": "euclea.rich/1",
+  "problem": "AN-01-011",
+  "version": 1,
+  "title": "不定形の極限とロピタルの定理",
+  "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "AI が作成したサンプル。検算（checks）は自動で確かめているが、極限の検算は数値（近づけた点での値）で、証明ではない。文章・図の説明の妥当性は人による確認がまだ。" },
+  "concepts": ["c.an.indeterminate-form", "c.an.lhopital", "c.an.taylor"],
+  "objects": {
+    "g1": { "type": "function", "expr": "1/sin(x)^2-1/x^2" },
+    "g2": { "type": "function", "expr": "x^sin(x)" },
+    "xl": { "type": "function", "expr": "x*ln(x)" },
+    "g3": { "type": "function", "expr": "((1+x)^(1/x)-e)/x" }
+  },
+  "checks": [
+    { "id": "lim1", "type": "limit", "expr": "g1", "to": "0", "expect": "1/3", "hs": [1e-1, 1e-2, 1e-3, 1e-4], "claim": "lim_{x→0} (1/sin²x − 1/x²) = 1/3" },
+    { "id": "common", "type": "identity", "lhs": "1/sin(x)^2-1/x^2", "rhs": "(x^2-sin(x)^2)/(x^2*sin(x)^2)", "claim": "通分：1/sin²x − 1/x² = (x² − sin²x)/(x² sin²x)" },
+    { "id": "sx", "type": "limit", "expr": "sin(x)^2/x^2", "to": "0", "expect": "1", "claim": "sin²x/x² → 1" },
+    { "id": "nA", "type": "derivative", "of": "x^2-sin(x)^2", "expect": "2*x-sin(2*x)", "claim": "(x² − sin²x)′ = 2x − sin 2x" },
+    { "id": "nB", "type": "derivative", "of": "2*x-sin(2*x)", "expect": "2-2*cos(2*x)", "claim": "(2x − sin 2x)′ = 2 − 2cos 2x" },
+    { "id": "nC", "type": "derivative", "of": "2-2*cos(2*x)", "expect": "4*sin(2*x)", "claim": "(2 − 2cos 2x)′ = 4 sin 2x" },
+    { "id": "nD", "type": "derivative", "of": "4*sin(2*x)", "expect": "8*cos(2*x)", "claim": "(4 sin 2x)′ = 8 cos 2x" },
+    { "id": "dA", "type": "derivative", "of": "x^4", "expect": "4*x^3", "claim": "(x⁴)′ = 4x³" },
+    { "id": "dB", "type": "derivative", "of": "4*x^3", "expect": "12*x^2", "claim": "(4x³)′ = 12x²" },
+    { "id": "dC", "type": "derivative", "of": "12*x^2", "expect": "24*x", "claim": "(12x²)′ = 24x" },
+    { "id": "dD", "type": "derivative", "of": "24*x", "expect": "24", "claim": "(24x)′ = 24" },
+    { "id": "last", "type": "value", "expr": "8*cos(2*x)/24", "at": { "x": "0" }, "expect": "1/3", "tol": 1e-15, "claim": "8cos 0/24 = 1/3" },
+    { "id": "quart", "type": "limit", "expr": "(x^2-sin(x)^2)/x^4", "to": "0", "expect": "1/3", "hs": [1e-1, 1e-2, 1e-3], "tol": 1e-4, "claim": "(x² − sin²x)/x⁴ → 1/3" },
+    { "id": "lim2", "type": "limit", "expr": "g2", "to": "0", "side": "+", "expect": "1", "hs": [1e-2, 1e-4, 1e-6, 1e-8, 1e-10], "tol": 1e-7, "claim": "lim_{x→+0} x^{sin x} = 1" },
+    { "id": "logform", "type": "identity", "lhs": "ln(x^sin(x))", "rhs": "sin(x)/x*(x*ln(x))", "claim": "log x^{sin x} = (sin x / x)·(x log x)（x > 0）" },
+    { "id": "xlog", "type": "limit", "expr": "xl", "to": "0", "side": "+", "expect": "0", "hs": [1e-2, 1e-4, 1e-6, 1e-8, 1e-10], "tol": 1e-8, "claim": "x log x → 0（x → +0）" },
+    { "id": "lhx", "type": "identity", "lhs": "(1/x)/(-1/x^2)", "rhs": "-x", "claim": "(1/x)/(−1/x²) = −x" },
+    { "id": "lim3", "type": "limit", "expr": "g3", "to": "0", "expect": "-e/2", "hs": [1e-2, 1e-3, 1e-4, 1e-5], "tol": 1e-4, "claim": "lim_{x→0} ((1+x)^{1/x} − e)/x = −e/2" },
+    { "id": "gser", "type": "limit", "expr": "(ln(1+x)/x-1)/x", "to": "0", "expect": "-1/2", "hs": [1e-2, 1e-3, 1e-4], "tol": 1e-3, "claim": "log(1+x)/x = 1 − x/2 + O(x²)" },
+    { "id": "n1", "type": "value", "of": "g1", "at": { "x": "0.01" }, "expect": "0.33334", "tol": 5e-6, "claim": "(1) の関数は x = 0.01 で約 0.33334" },
+    { "id": "n3", "type": "value", "of": "g3", "at": { "x": "0.001" }, "expect": "-1.3579", "tol": 5e-5, "claim": "(3) の関数は x = 0.001 で約 −1.3579" },
+    { "id": "eh", "type": "value", "expr": "-e/2", "expect": "-1.3591", "tol": 5e-5, "claim": "−e/2 ≈ −1.3591" },
+    { "id": "e0", "type": "value", "expr": "e^0", "expect": "1", "tol": 0, "claim": "e⁰ = 1" }
+  ],
+  "blocks": [
+    { "id": "ov1", "type": "paragraph", "section": "overview", "text": "3つの極限はどれも、そのまま代入すると $\\infty-\\infty$、$0^0$、$\\frac00$ の形（不定形）になり、値が決まりません。それぞれを、計算できる形 $\\frac00$・$\\frac\\infty\\infty$ に直してから、ロピタルの定理や展開で求めます。" },
+    { "id": "ov2", "type": "paragraph", "section": "overview", "text": "答え：(1) {{ck:lim1}}　(2) {{ck:lim2}}　(3) {{ck:lim3}}" },
+
+    { "id": "pr1", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "lh", "name": "ロピタルの定理", "text": "$x\\to a$ で $f,g$ がともに $0$ に（またはともに $\\pm\\infty$ に）近づき、$a$ の近くで $g'(x)\\ne0$ のとき、$\\displaystyle\\lim\\frac{f'(x)}{g'(x)}$ が存在すれば $\\displaystyle\\lim\\frac{f(x)}{g(x)}$ も存在して同じ値になる。", "concepts": ["c.an.lhopital"] },
+    { "id": "pr2", "type": "theorem", "section": "prereq", "kind": "formula", "ref": "taylor", "name": "よく使う展開", "text": "$x\\to0$ で $\\sin x=x-\\dfrac{x^3}{6}+O(x^5)$、$\\log(1+x)=x-\\dfrac{x^2}{2}+O(x^3)$、$e^t=1+t+O(t^2)$。", "concepts": ["c.an.taylor"], "problems": ["AN-01-015"] },
+
+    { "id": "st1", "type": "table", "section": "setup", "caption": "そのまま代入したときの形と、直し方", "head": ["", "そのままの形", "直し方"], "rowHead": true, "rows": [
+      ["(1)", "$\\infty-\\infty$", "通分して $\\frac00$ 型"],
+      ["(2)", "$0^0$", "対数をとって $0\\cdot(-\\infty)$ → $\\frac{\\infty}{\\infty}$ 型"],
+      ["(3)", "$\\frac00$（分子 $e-e$）", "$(1+x)^{1/x}$ を $e^{g(x)}$ と書いて展開"]
+    ] },
+
+    { "id": "sg1", "type": "paragraph", "section": "strategy", "text": "ロピタルの定理が使えるのは $\\frac00$ 型と $\\frac\\infty\\infty$ 型だけです。だから「まず形を直す」が最初の一手になります。形が直れば、微分（ロピタル）か、知っている展開（{{thm:taylor}}）で処理します。" },
+
+    { "id": "s1h", "type": "heading", "section": "solution", "level": 3, "text": "(1) ∞ − ∞ 型" },
+    { "id": "s1e", "type": "equation", "section": "solution", "label": "c1", "tex": "\\frac{1}{\\sin^2x}-\\frac{1}{x^2}=\\frac{x^2-\\sin^2x}{x^2\\sin^2x}=\\frac{x^2-\\sin^2x}{x^4}\\cdot\\frac{x^2}{\\sin^2x}", "uses": ["common"] },
+    { "id": "s1p", "type": "paragraph", "section": "solution", "text": "右の因子 $\\dfrac{x^2}{\\sin^2 x}$ は {{ck:sx}} に近づくので、左の因子 $\\dfrac{x^2-\\sin^2x}{x^4}$（$\\frac00$ 型）の極限を求めれば十分です。分母を $x^4$ にそろえるのは、微分の計算を簡単にするためです。", "uses": ["sx"] },
+    { "id": "s1d", "type": "derivation", "section": "solution", "title": "ロピタルの定理を4回使う（各段で分子・分母とも 0 に近づくことを確かめながら）", "uses": ["nA", "nB", "nC", "nD", "dA", "dB", "dC", "dD", "last"], "steps": [
+      { "tex": "\\lim_{x\\to0}\\frac{x^2-\\sin^2x}{x^4}=\\lim_{x\\to0}\\frac{2x-\\sin2x}{4x^3}", "why": "分子の微分は $2x-2\\sin x\\cos x=2x-\\sin2x$（2倍角の公式）。" },
+      { "tex": "=\\lim_{x\\to0}\\frac{2-2\\cos2x}{12x^2}", "why": "まだ $\\frac00$ 型なので、もう一度。" },
+      { "tex": "=\\lim_{x\\to0}\\frac{4\\sin2x}{24x}", "why": "まだ $\\frac00$ 型。" },
+      { "tex": "=\\lim_{x\\to0}\\frac{8\\cos2x}{24}=\\frac{8}{24}=\\frac13", "why": "分母が $0$ でなくなったので代入できる。" }
+    ] },
+    { "id": "s1r", "type": "paragraph", "section": "solution", "text": "よって {{eq:c1}} から、極限は $\\dfrac13\\cdot1=$ {{ck:lim1}}。" },
+
+    { "id": "s2h", "type": "heading", "section": "solution", "level": 3, "text": "(2) 0⁰ 型" },
+    { "id": "s2d", "type": "derivation", "section": "solution", "uses": ["logform", "lhx", "xlog", "e0"], "steps": [
+      { "tex": "\\log x^{\\sin x}=\\sin x\\cdot\\log x=\\frac{\\sin x}{x}\\cdot x\\log x", "why": "指数を下ろすために対数をとる（$x>0$ なので $\\log$ が使える）。" },
+      { "tex": "x\\log x=\\frac{\\log x}{1/x},\\qquad \\lim_{x\\to+0}\\frac{(\\log x)'}{(1/x)'}=\\lim_{x\\to+0}\\frac{1/x}{-1/x^2}=\\lim_{x\\to+0}(-x)=0", "why": "$\\frac{-\\infty}{\\infty}$ 型にしてロピタルの定理。" },
+      { "tex": "\\log x^{\\sin x}\\to1\\cdot0=0\\quad\\Longrightarrow\\quad x^{\\sin x}=e^{\\log x^{\\sin x}}\\to e^0=1", "why": "$e^t$ は連続なので、指数の極限をそのまま代入してよい。" }
+    ] },
+
+    { "id": "s3h", "type": "heading", "section": "solution", "level": 3, "text": "(3) (1 + x)^{1/x} − e" },
+    { "id": "s3d", "type": "derivation", "section": "solution", "uses": ["gser", "lim3"], "steps": [
+      { "tex": "(1+x)^{1/x}=e^{g(x)},\\qquad g(x)=\\frac{\\log(1+x)}{x}=1-\\frac x2+O(x^2)", "why": "{{thm:taylor}} の $\\log(1+x)$ の展開を $x$ で割る。" },
+      { "tex": "e^{g(x)}=e\\cdot e^{-\\frac x2+O(x^2)}=e\\left(1-\\frac x2+O(x^2)\\right)", "why": "$e^{1+t}=e\\cdot e^t$ と、$e^t=1+t+O(t^2)$。" },
+      { "tex": "\\frac{(1+x)^{1/x}-e}{x}=\\frac{e\\left(-\\frac x2+O(x^2)\\right)}{x}=-\\frac e2+O(x)\\ \\longrightarrow\\ -\\frac e2", "why": "分子の $e$ が打ち消し合い、$x$ で割れる形になる。" }
+    ] },
+
+    { "id": "v1", "type": "graph", "section": "visual", "plot": { "kind": "function", "x": [-2.5, 2.5], "y": [0, 2], "curves": [ { "of": "g1", "label": "(1) の関数" } ], "points": [ { "x": "0", "y": "1/3", "hole": true, "check": "lim1", "label": "x → 0 で 1/3 に近づく" } ] },
+      "alt": "1/sin^2 x - 1/x^2 のグラフ。x=0 では定義されないが、左右どちらから近づいても高さ 1/3 に近づく。",
+      "caption": "(1) の関数は $x=0$ で定義されない（白丸）が、左右から近づくと高さ $\\tfrac13$ に近づく。$\\infty-\\infty$ と聞くと発散しそうですが、2つの $\\infty$ がほぼ同じ速さで大きくなり、差が有限の値に落ち着きます。" },
+    { "id": "v2", "type": "graph", "section": "visual", "plot": { "kind": "function", "x": [-0.1, 3], "y": [-0.6, 1.6], "curves": [ { "of": "g2", "from": "0.001", "label": "(2) の関数" }, { "of": "xl", "from": "0.001", "label": "指数の中に出てくる部分" } ], "points": [ { "x": "0", "y": "1", "hole": true, "check": "lim2", "label": "→ 1" }, { "x": "0", "y": "0", "hole": true, "check": "xlog", "label": "→ 0", "below": true } ] },
+      "alt": "x^{sin x} と x log x のグラフ。x が 0 に近づくと x log x は 0 に、x^{sin x} は 1 に近づく。",
+      "caption": "$x\\to+0$ で $x\\log x$（破線）が $0$ に近づくので、$x^{\\sin x}=e^{\\sin x\\log x}$（実線）は $e^0=1$ に近づく。$x\\le0$ では $x^{\\sin x}$ は（実数の範囲では）考えないので描いていない。" },
+    { "id": "v3", "type": "graph", "section": "visual", "plot": { "kind": "function", "x": [-0.5, 3], "y": [-3, 0], "curves": [ { "of": "g3", "label": "(3) の関数" } ], "points": [ { "x": "0", "y": "-e/2", "hole": true, "check": "lim3", "label": "x → 0 で −e/2 ≈ −1.36", "below": true } ] },
+      "alt": "((1+x)^{1/x}-e)/x のグラフ。x=0 では定義されないが、近づくと高さ -e/2（約 -1.36）に近づく。",
+      "caption": "(3) の関数。$x=0$ の近くでのグラフの高さが、$(1+x)^{1/x}$ が $e$ に近づく「速さ」を表しています（$(1+x)^{1/x}\\approx e-\\tfrac e2x$）。" },
+
+    { "id": "w1", "type": "callout", "section": "why", "kind": "why", "title": "なぜ (1) でそのままロピタルを使わないのか", "text": "$\\frac1{\\sin^2x}-\\frac1{x^2}$ は分数の形ではないので、ロピタルの定理の仮定（$\\frac00$ か $\\frac\\infty\\infty$）に当てはまりません。通分してはじめて使えます。" },
+    { "id": "w2", "type": "callout", "section": "why", "kind": "why", "title": "なぜ対数をとるのか（(2)）", "text": "$x^{\\sin x}$ は底も指数も動くので、どちらの効果が勝つか分かりません。対数をとると積 $\\sin x\\cdot\\log x$ になり、「$0$ に近づくもの × $-\\infty$ に近づくもの」の勝負を、ロピタルで決着できる形にできます。" },
+    { "id": "w3", "type": "paragraph", "section": "why", "detail": true, "text": "(1) は展開でも確かめられます。$\\sin x=x-\\frac{x^3}6+O(x^5)$ より $\\sin^2x=x^2-\\frac{x^4}3+O(x^6)$。よって $x^2-\\sin^2x=\\frac{x^4}3+O(x^6)$ で、$\\dfrac{x^2-\\sin^2x}{x^4}\\to$ {{ck:quart}}。ロピタルを4回使うより短く済みます。", "uses": ["quart"] },
+
+    { "id": "c1", "type": "list", "section": "verify", "items": [
+      "数値で近づけて確かめる：(1) は $x=0.01$ で約 {{ck:n1}}、(3) は $x=0.001$ で約 {{ck:n3}}（$-e/2\\approx$ {{ck:eh}}）。",
+      "(1) は2つの方法（ロピタル4回・$\\sin x$ の展開）で同じ値 {{ck:lim1}} になる。",
+      "(3) の最後の行で、分子の定数項 $e-e$ が消えていること（消えなければ $\\frac{\\text{定数}}{x}$ で発散するはず）。"
+    ], "uses": ["lim1", "quart", "lim3", "n1", "n3", "eh"] },
+
+    { "id": "p1", "type": "callout", "section": "pitfall", "kind": "warning", "title": "ロピタルの条件の確かめ忘れ", "text": "各段で分子・分母がともに $0$（または $\\pm\\infty$）に近づくことを確かめてから微分します。(1) の4回目の後は分母が $24$ で $0$ でないので、そこで止めて代入します。" },
+    { "id": "p2", "type": "callout", "section": "pitfall", "kind": "warning", "title": "商の微分と取り違えない", "text": "ロピタルの定理では分子と分母を別々に微分します。$\\left(\\frac fg\\right)'$ を計算するのではありません。" },
+    { "id": "p3", "type": "callout", "section": "pitfall", "kind": "note", "title": "1^∞ 型も対数で", "text": "(3) の $(1+x)^{1/x}$ のような $1^\\infty$ 型も、(2) と同じく対数をとって $\\log(1+x)/x$ の形にするのが基本です。", "detail": true },
+
+    { "id": "g1", "type": "paragraph", "section": "generalize", "text": "不定形の極限は、関数を $x^n$ の項に展開して「どの次数の項が最初に残るか」を見ると、まとめて理解できます。テイラーの定理の剰余項を使えば、展開の誤差の大きさも評価できます。", "problems": ["AN-01-015", "AN-01-019"] },
+    { "id": "g2", "type": "summary", "section": "generalize", "items": [
+      "$\\infty-\\infty$ → 通分。$0^0$・$1^\\infty$・$\\infty^0$ → 対数をとる。",
+      "$\\frac00$・$\\frac\\infty\\infty$ になったら、ロピタルの定理か展開。",
+      "グラフでは「その点で定義されない（白丸）が、近づく高さは決まっている」と見える。"
+    ] }
+  ]
+}

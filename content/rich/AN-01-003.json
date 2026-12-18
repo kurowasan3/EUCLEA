@@ -1,0 +1,99 @@
+{
+  "schema": "euclea.rich/1",
+  "problem": "AN-01-003",
+  "version": 1,
+  "title": "比判定法と級数の和",
+  "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "AI が作成したサンプル。検算（checks）は自動で確かめているが、文章・図の説明の妥当性は人による確認がまだ。級数の和の検算は数値（部分和と残りの評価）で、証明ではない。" },
+  "concepts": ["c.an.ratio-test", "c.an.power-series", "c.an.termwise-differentiation"],
+  "objects": {
+    "r": { "type": "sequence", "term": "(n+1)/(2*(2*n+1))" },
+    "b": { "type": "sequence", "term": "n^2/2^n" },
+    "g": { "type": "function", "expr": "x*(1+x)/(1-x)^3" }
+  },
+  "checks": [
+    { "id": "ratio", "type": "factorial-ratio", "fact": { "num": [{ "arg": "n", "pow": 2 }], "den": [{ "arg": "2*n", "pow": 1 }] }, "expect": "(n+1)/(2*(2*n+1))", "claim": "b_{n+1}/b_n = (n + 1)/(2(2n + 1))（b_n = (n!)²/(2n)!、n = 1…30 で厳密）" },
+    { "id": "ratio2", "type": "identity", "lhs": "(n+1)^2/((2*n+2)*(2*n+1))", "rhs": "(n+1)/(2*(2*n+1))", "claim": "(n+1)²/((2n+2)(2n+1)) = (n+1)/(2(2n+1))" },
+    { "id": "rlim", "type": "limit", "expr": "r", "var": "n", "to": "inf", "expect": "1/4", "claim": "比の極限は 1/4" },
+    { "id": "b1", "type": "factorial-value", "fact": { "num": [{ "arg": "n", "pow": 2 }], "den": [{ "arg": "2*n", "pow": 1 }] }, "n": 1, "expect": "1/2", "claim": "b₁ = (1!)²/2! = 1/2" },
+    { "id": "b2", "type": "factorial-value", "fact": { "num": [{ "arg": "n", "pow": 2 }], "den": [{ "arg": "2*n", "pow": 1 }] }, "n": 2, "expect": "1/6", "claim": "b₂ = (2!)²/4! = 1/6" },
+    { "id": "r1", "type": "value", "of": "r", "at": { "n": "1" }, "expect": "1/3", "claim": "n = 1 で比は 1/3" },
+    { "id": "d1", "type": "derivative", "of": "1/(1-x)", "var": "x", "expect": "1/(1-x)^2", "claim": "(1/(1−x))′ = 1/(1−x)²" },
+    { "id": "d2", "type": "derivative", "of": "x/(1-x)^2", "var": "x", "expect": "(1+x)/(1-x)^3", "claim": "(x/(1−x)²)′ = (1+x)/(1−x)³" },
+    { "id": "simp", "type": "identity", "lhs": "((1-x)+2*x)/(1-x)^3", "rhs": "(1+x)/(1-x)^3", "claim": "((1−x) + 2x)/(1−x)³ = (1+x)/(1−x)³" },
+    { "id": "ps1", "type": "power-series", "term": "n*x^n", "from": 1, "closed": "x/(1-x)^2", "at": ["1/2", "-1/2", "1/3", "-4/5"], "claim": "Σ n xⁿ = x/(1−x)²（|x| < 1 のいくつかの x で）" },
+    { "id": "ps2", "type": "power-series", "term": "n^2*x^n", "from": 1, "closed": "x*(1+x)/(1-x)^3", "at": ["1/2", "-1/2", "1/3", "-4/5", "9/10"], "N": 800, "claim": "Σ n² xⁿ = x(1+x)/(1−x)³（|x| < 1 のいくつかの x で）" },
+    { "id": "g12", "type": "value", "of": "g", "at": { "x": "1/2" }, "expect": "6", "claim": "x = 1/2 で 6" },
+    { "id": "sum", "type": "series-sum", "term": "b", "from": 1, "expect": "6", "claim": "Σ n²/2ⁿ = 6" },
+    { "id": "S3", "type": "partial-sums", "term": "b", "from": 1, "N": 3, "expect": "21/8", "claim": "S₃ = 21/8" },
+    { "id": "S10", "type": "partial-sums", "term": "b", "from": 1, "N": 10, "expect": "2999/512", "claim": "S₁₀ = 2999/512" },
+    { "id": "S20", "type": "partial-sums", "term": "b", "from": 1, "N": 20, "expect": "3145485/524288", "claim": "S₂₀ = 3145485/524288" }
+  ],
+  "blocks": [
+    { "id": "ov1", "type": "paragraph", "section": "overview", "text": "(1) 階乗を含む級数が収束することを、隣り合う項の比で示します。(2) 等比級数を微分して $\\sum n^2x^n$ を求め、(3) $x=\\tfrac12$ を代入して $\\sum n^2/2^n$ を計算します。" },
+    { "id": "ov2", "type": "paragraph", "section": "overview", "text": "答え：(1) 比の極限は {{ck:rlim}}（$<1$ なので収束）　(2) $\\dfrac{x(1+x)}{(1-x)^3}$　(3) {{ck:sum}}" },
+
+    { "id": "pr1", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "ratio", "name": "ダランベールの比判定法", "text": "正の項の級数 $\\sum b_n$ で $\\displaystyle\\lim_{n\\to\\infty}\\frac{b_{n+1}}{b_n}=r$ が存在するとき、$r<1$ なら収束、$r>1$ なら発散。$r=1$ のときはこの方法では判定できない。", "concepts": ["c.an.ratio-test"], "problems": ["AN-01-013"] },
+    { "id": "pr2", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "termwise", "name": "べき級数の項別微分", "text": "べき級数 $\\sum a_nx^n$ が $|x|<R$ で収束するなら、その範囲で $\\dfrac{d}{dx}\\sum a_nx^n=\\sum na_nx^{n-1}$ が成り立つ（収束半径は変わらない）。", "concepts": ["c.an.power-series"], "problems": ["AN-01-019"] },
+
+    { "id": "st1", "type": "paragraph", "section": "setup", "text": "$b_n=\\dfrac{(n!)^2}{(2n)!}$ は $b_1=$ {{ck:b1}}、$b_2=$ {{ck:b2}}、… と急速に小さくなりますが、「小さくなる」だけでは収束は言えません（$\\sum\\frac1n$ は発散）。どのくらいの速さで小さくなるかを、比で測ります。" },
+
+    { "id": "sg1", "type": "list", "section": "strategy", "items": [
+      "(1)：階乗は比をとると大部分が約分で消える。だから比判定法が向いている。",
+      "(2)：$\\sum x^n$ を微分すると $\\sum nx^{n-1}$。$x$ を掛けて $\\sum nx^n$ に戻す。これを2回くり返すと重み $n^2$ が付く。",
+      "(3)：(2) の式は $|x|<1$ で成り立つので、$x=\\tfrac12$ を代入してよい。"
+    ] },
+
+    { "id": "s1h", "type": "heading", "section": "solution", "level": 3, "text": "(1) 比の極限と収束" },
+    { "id": "s1d", "type": "derivation", "section": "solution", "uses": ["ratio", "ratio2", "rlim"], "steps": [
+      { "tex": "\\frac{b_{n+1}}{b_n}=\\frac{((n+1)!)^2}{(2n+2)!}\\cdot\\frac{(2n)!}{(n!)^2}", "why": "分数の割り算を掛け算に直す。" },
+      { "tex": "=\\frac{(n+1)^2}{(2n+2)(2n+1)}", "why": "$(n+1)!=(n+1)\\cdot n!$、$(2n+2)!=(2n+2)(2n+1)\\cdot(2n)!$ で約分する。" },
+      { "tex": "=\\frac{n+1}{2(2n+1)}=\\frac{1+\\frac1n}{2\\left(2+\\frac1n\\right)}\\ \\longrightarrow\\ \\frac14\\quad(n\\to\\infty)", "why": "$2n+2=2(n+1)$ で約分し、分母・分子を $n$ で割る。" }
+    ] },
+    { "id": "s1p", "type": "paragraph", "section": "solution", "text": "極限 {{ck:rlim}} は $1$ より小さいので、{{thm:ratio}}により $\\sum b_n$ は収束します。" },
+
+    { "id": "s2h", "type": "heading", "section": "solution", "level": 3, "text": "(2) Σ n²xⁿ を求める" },
+    { "id": "s2d", "type": "derivation", "section": "solution", "uses": ["d1", "d2", "simp", "ps1", "ps2"], "steps": [
+      { "tex": "\\sum_{n=0}^{\\infty}x^n=\\frac{1}{1-x}\\quad(|x|<1)", "why": "出発点（等比級数）。" },
+      { "tex": "\\sum_{n=1}^{\\infty}nx^{n-1}=\\frac{1}{(1-x)^2}\\ \\Longrightarrow\\ \\sum_{n=1}^{\\infty}nx^{n}=\\frac{x}{(1-x)^2}", "why": "両辺を $x$ で微分（{{thm:termwise}}）し、$x$ を掛ける。$n=0$ の項は微分で $0$ になる。" },
+      { "tex": "\\sum_{n=1}^{\\infty}n^2x^{n-1}=\\frac{d}{dx}\\frac{x}{(1-x)^2}=\\frac{(1-x)+2x}{(1-x)^3}=\\frac{1+x}{(1-x)^3}", "why": "もう一度微分する。商の微分で、分子は $(1-x)^2+x\\cdot2(1-x)$、共通因子 $(1-x)$ で約分。" },
+      { "tex": "\\sum_{n=1}^{\\infty}n^2x^{n}=\\frac{x(1+x)}{(1-x)^3}\\quad(|x|<1)", "why": "$x$ を掛けて $x^n$ に戻す。" }
+    ] },
+    { "id": "s2e", "type": "equation", "section": "solution", "label": "ps", "tex": "\\sum_{n=1}^{\\infty}n^2x^{n}=\\frac{x(1+x)}{(1-x)^3}\\qquad(|x|<1)" },
+
+    { "id": "s3h", "type": "heading", "section": "solution", "level": 3, "text": "(3) Σ n²/2ⁿ の値" },
+    { "id": "s3p", "type": "paragraph", "section": "solution", "text": "$x=\\tfrac12$ は $|x|<1$ をみたすので {{eq:ps}} に代入できて、$\\dfrac{\\frac12\\cdot\\frac32}{\\left(\\frac12\\right)^3}=\\dfrac{3/4}{1/8}=$ {{ck:g12}}。よって $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{n^2}{2^n}=$ {{ck:sum}}。", "uses": ["g12", "sum"] },
+
+    { "id": "v1", "type": "graph", "section": "visual", "plot": { "kind": "sequence", "of": "r", "n": [1, 30], "x": [0, 31], "y": [0, 0.6], "limit": "1/4", "eps": "1/40", "termLabel": "比 b_{n+1}/b_n（●）", "limitLabel": "極限 1/4" },
+      "alt": "比 b_{n+1}/b_n を n=1 から 30 まで点で描いた図。点は 1/3 から下がって 1/4 の水平線に近づいていく。",
+      "caption": "比 $b_{n+1}/b_n$ は $\\tfrac14$ に近づき、$n$ が大きいところでは $\\tfrac14$ の近くの帯（幅 $\\tfrac1{40}$）に入る。だから先のほうの項は、だいたい公比 $\\tfrac14$ の等比数列のように減っていく。" },
+    { "id": "v2", "type": "graph", "section": "visual", "plot": { "kind": "sequence", "of": "b", "n": [1, 20], "x": [0, 21], "y": [0, 7], "partial": true, "limit": "6", "eps": "1/4", "termLabel": "項 n²/2ⁿ（●）", "partialLabel": "部分和 S_N（■）", "limitLabel": "和 6" },
+      "alt": "n^2/2^n の各項と部分和の図。項は n=3 で最大になってから 0 に近づき、部分和は増えながら 6 の水平線に近づく。",
+      "caption": "項 $n^2/2^n$（●）は $n=3$ で最大になったあと急速に $0$ に近づき、部分和（■）は $6$ に近づく。$S_{10}=$ {{ck:S10}}、$S_{20}=$ {{ck:S20}}。", "uses": ["S10", "S20", "sum"] },
+    { "id": "v3", "type": "interactive", "section": "visual", "widget": "sequence", "title": "部分和の項数を変える", "config": { "of": "b", "N": { "min": 1, "max": 40, "step": 1, "value": 8, "label": "項数 N" }, "x": [0, 41], "y": [0, 7], "limit": "6", "eps": "1/10" },
+      "alt": "項数 N をスライダーで変えると、n^2/2^n の部分和の図と S_N の値、6 との差が更新される教材。",
+      "caption": "$N$ を増やすと部分和は $6$ に近づきます。$6$ との差が $0.1$ より小さくなるのは何項目からか、スライダーで確かめてみましょう。" },
+    { "id": "v4", "type": "graph", "section": "visual", "plot": { "kind": "function", "x": [-1, 0.9], "y": [-1, 30], "curves": [ { "of": "g", "name": "y", "label": "Σ n²xⁿ の和" } ], "asymptotes": [ { "x": "1", "label": "x = 1 に近づくと和は限りなく大きくなる" } ], "points": [ { "x": "1/2", "on": "g", "label": "x = 1/2 で {y}" } ] },
+      "alt": "x(1+x)/(1-x)^3 のグラフ。x が 1 に近づくと急に大きくなり、x=1/2 のとき値 6 の点が打たれている。",
+      "caption": "{{eq:ps}} の右辺のグラフ。$x=\\tfrac12$ の点が (3) の答え。$x\\to1$ で値が限りなく大きくなるのは、$x=1$ が収束の境目（収束半径 $1$）だから。", "uses": ["g12"] },
+
+    { "id": "w1", "type": "callout", "section": "why", "kind": "why", "title": "なぜ比が 1 より小さいと収束するのか", "text": "比がある番号から先でずっと $\\tfrac13$ 以下（$\\tfrac14<\\tfrac13<1$）なら、その先の項は公比 $\\tfrac13$ の等比数列で上から押さえられます。等比級数は公比が $1$ より小さければ収束するので、元の級数も収束します。{{fig:v1}} は、この「やがて等比数列より小さくなる」様子を表しています。" },
+    { "id": "w2", "type": "callout", "section": "why", "kind": "why", "title": "なぜ微分してから x を掛けるのか", "text": "$x^n$ を微分すると $nx^{n-1}$ になり、係数に $n$ が1つ付きます。ただし次数が1つ下がるので、$x$ を掛けて $x^n$ に戻します。この「微分して $x$ を掛ける」を2回行うと係数が $n^2$ になります。" },
+
+    { "id": "c1", "type": "list", "section": "verify", "items": [
+      "初めの数項を足す：$S_3=\\tfrac12+1+\\tfrac98=$ {{ck:S3}}。$S_{20}\\approx5.9995$ で $6$ に近い。",
+      "(2) の式に $x=0$ を代入すると $0$（左辺もすべての項が $0$）。",
+      "比判定法の比を $n=1$ で直接計算：$b_2/b_1=\\tfrac16\\div\\tfrac12=$ {{ck:r1}}、式 $\\tfrac{n+1}{2(2n+1)}$ に $n=1$ を代入しても {{ck:r1}}。"
+    ], "uses": ["S3", "S20", "ratio", "r1", "b1", "b2"] },
+
+    { "id": "p1", "type": "callout", "section": "pitfall", "kind": "warning", "title": "和の始まりの番号", "text": "$\\sum_{n=0}^\\infty x^n$ を微分すると $n=0$ の項が消えて $\\sum_{n=1}^\\infty$ になります。始まりの番号がずれると答えが変わる式もあるので、毎回確かめましょう。" },
+    { "id": "p2", "type": "callout", "section": "pitfall", "kind": "warning", "title": "代入できる範囲", "text": "{{eq:ps}} は $|x|<1$ でだけ成り立ちます。$x=2$ を代入して $\\sum n^22^n=\\frac{2\\cdot3}{(-1)^3}=-6$ とするのは誤りです（左辺は発散）。" },
+    { "id": "p3", "type": "callout", "section": "pitfall", "kind": "note", "title": "比の極限が 1 のとき", "text": "$\\sum\\frac1n$（発散）も $\\sum\\frac1{n^2}$（収束）も比の極限は $1$ です。$r=1$ では比判定法は何も言えません。", "detail": true },
+
+    { "id": "g1", "type": "paragraph", "section": "generalize", "text": "同じ方法で、$\\sum n^kx^n$ は「微分して $x$ を掛ける」を $k$ 回くり返せば求まります。また (1) の $b_n$ はスターリングの公式から $b_n\\sim\\sqrt{\\pi n}/4^n$ とふるまうことが分かり、比の極限 $\\tfrac14$ と合っています。", "problems": ["AN-01-019", "AN-01-015"] },
+    { "id": "g2", "type": "summary", "section": "generalize", "items": [
+      "階乗・累乗を含む項 → 比 $b_{n+1}/b_n$ の極限を見る（比判定法）。",
+      "係数に $n$ の多項式が付いた級数 → 等比級数を項別微分して $x$ を掛ける。",
+      "代入する前に、収束する範囲（ここでは $|x|<1$）に入っているか確かめる。"
+    ] }
+  ]
+}

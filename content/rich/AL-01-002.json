@@ -1,0 +1,100 @@
+{
+  "schema": "euclea.rich/1",
+  "problem": "AL-01-002",
+  "version": 1,
+  "title": "2次行列の固有値と行列の累乗",
+  "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "AI が作成したサンプル。検算（checks）は自動で確かめているが、文章・図の説明の妥当性は人による確認がまだ。" },
+  "concepts": ["c.la.eigenvalue", "c.la.diagonalization", "c.la.matrix-power"],
+  "objects": {
+    "A": { "type": "matrix", "value": "4 1; 2 3" },
+    "chi": { "type": "function", "var": "x", "expr": "x^2-7*x+10" }
+  },
+  "checks": [
+    { "id": "eig", "type": "eigenvalues", "matrix": "A", "expect": ["2", "5"], "claim": "A の固有値は 2 と 5" },
+    { "id": "char", "type": "identity", "lhs": "(4-x)*(3-x)-2", "rhs": "(x-2)*(x-5)", "claim": "det(A − λE) = (λ − 2)(λ − 5)（λ を x と書いた）" },
+    { "id": "v5", "type": "eigenvector", "matrix": "A", "lambda": "5", "vector": "1, 1", "claim": "(1, 1) は固有値 5 の固有ベクトル" },
+    { "id": "v2", "type": "eigenvector", "matrix": "A", "lambda": "2", "vector": "1, -2", "claim": "(1, −2) は固有値 2 の固有ベクトル" },
+    { "id": "diag", "type": "diagonalization", "matrix": "A", "P": "1 1; 1 -2", "D": "5 0; 0 2", "Pinv": "2/3 1/3; 1/3 -1/3", "claim": "P⁻¹AP = diag(5, 2)、P⁻¹ = (1/3)[[2, 1], [1, −1]]" },
+    { "id": "pow11", "type": "matrix-power-entry", "matrix": "A", "entry": [0, 0], "n": [1, 15], "expect": "(2^n+2*5^n)/3", "claim": "A^n の (1,1) 成分 = (2ⁿ + 2·5ⁿ)/3（n = 1…15 で確かめる）" },
+    { "id": "pow12", "type": "matrix-power-entry", "matrix": "A", "entry": [0, 1], "n": [1, 15], "expect": "(5^n-2^n)/3", "claim": "A^n の (1,2) 成分 = (5ⁿ − 2ⁿ)/3" },
+    { "id": "pow21", "type": "matrix-power-entry", "matrix": "A", "entry": [1, 0], "n": [1, 15], "expect": "(2*5^n-2*2^n)/3", "claim": "A^n の (2,1) 成分 = (2·5ⁿ − 2·2ⁿ)/3" },
+    { "id": "pow22", "type": "matrix-power-entry", "matrix": "A", "entry": [1, 1], "n": [1, 15], "expect": "(5^n+2*2^n)/3", "claim": "A^n の (2,2) 成分 = (5ⁿ + 2·2ⁿ)/3" },
+    { "id": "a1", "type": "value", "expr": "(2^n+2*5^n)/3", "at": { "n": "1" }, "expect": "4", "claim": "n = 1 で 4" },
+    { "id": "a2", "type": "value", "expr": "(2^n+2*5^n)/3", "at": { "n": "2" }, "expect": "18", "claim": "n = 2 で 18" },
+    { "id": "a3", "type": "value", "expr": "(2^n+2*5^n)/3", "at": { "n": "3" }, "expect": "86", "claim": "n = 3 で 86" },
+    { "id": "a4", "type": "value", "expr": "(2^n+2*5^n)/3", "at": { "n": "4" }, "expect": "422", "claim": "n = 4 で 422" },
+    { "id": "r1", "type": "value", "expr": "(2^n+2*5^n)/3/5^n", "at": { "n": "1" }, "expect": "0.8", "claim": "n = 1 で比 0.8" },
+    { "id": "r2", "type": "value", "expr": "(2^n+2*5^n)/3/5^n", "at": { "n": "2" }, "expect": "0.72", "claim": "n = 2 で比 0.72" },
+    { "id": "r3", "type": "value", "expr": "(2^n+2*5^n)/3/5^n", "at": { "n": "3" }, "expect": "0.688", "claim": "n = 3 で比 0.688" },
+    { "id": "r4", "type": "value", "expr": "(2^n+2*5^n)/3/5^n", "at": { "n": "4" }, "expect": "0.6752", "claim": "n = 4 で比 0.6752" },
+    { "id": "Asq", "type": "matrix", "matrix": "A", "power": 2, "expect": "18 7; 14 11", "claim": "A² = [[18, 7], [14, 11]]" },
+    { "id": "detA", "type": "value", "expr": "4*3-1*2", "expect": "10", "claim": "det A = 10" },
+    { "id": "split", "type": "identity", "lhs": "2/3*1+1/3*1", "rhs": "1", "claim": "e₁ = (2/3)(1, 1) + (1/3)(1, −2) の第1成分" },
+    { "id": "split2", "type": "identity", "lhs": "2/3*1+1/3*(-2)", "rhs": "0", "claim": "e₁ = (2/3)(1, 1) + (1/3)(1, −2) の第2成分" },
+    { "id": "ratioform", "type": "identity", "lhs": "(2^n+2*5^n)/3/5^n", "rhs": "((2/5)^n+2)/3", "claim": "(A^n)_{11}/5ⁿ = ((2/5)ⁿ + 2)/3" },
+    { "id": "ratio", "type": "limit", "expr": "((2/5)^n+2)/3", "var": "n", "to": "inf", "expect": "2/3", "tol": 1e-9, "claim": "A^n の (1,1) 成分 / 5ⁿ → 2/3" }
+  ],
+  "blocks": [
+    { "id": "ov1", "type": "paragraph", "section": "overview", "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ の固有値を求め（(1)）、それを使って $A^n$ の $(1,1)$ 成分を $n$ の式で表します（(2)）。" },
+    { "id": "ov2", "type": "paragraph", "section": "overview", "text": "答え：(1) 固有値 {{ck:eig}}　(2) $\\dfrac{2^n+2\\cdot5^n}{3}$" },
+
+    { "id": "pr1", "type": "theorem", "section": "prereq", "kind": "definition", "ref": "eig", "name": "固有値・固有ベクトル", "text": "零でないベクトル $\\boldsymbol v$ と数 $\\lambda$ が $A\\boldsymbol v=\\lambda\\boldsymbol v$ をみたすとき、$\\lambda$ を固有値、$\\boldsymbol v$ を固有ベクトルという。$\\lambda$ が固有値 $\\iff \\det(A-\\lambda E)=0$。", "concepts": ["c.la.eigenvalue"] },
+    { "id": "pr2", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "diag", "name": "対角化", "text": "2次正方行列が相異なる2つの固有値 $\\lambda_1,\\lambda_2$ をもつとき、固有ベクトル $\\boldsymbol v_1,\\boldsymbol v_2$ を並べた $P=(\\boldsymbol v_1\\ \\boldsymbol v_2)$ は逆行列をもち、$P^{-1}AP=\\begin{pmatrix}\\lambda_1&0\\\\0&\\lambda_2\\end{pmatrix}$ となる。", "concepts": ["c.la.diagonalization"], "problems": ["AL-01-004", "AL-01-013"] },
+
+    { "id": "st1", "type": "paragraph", "section": "setup", "text": "$A^n$ を直接 $n$ 回かけ算するのは大変です。しかし対角行列なら $\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix}^n=\\begin{pmatrix}a^n&0\\\\0&b^n\\end{pmatrix}$ とすぐ計算できます。そこで $A$ を対角行列に「見えるように」基底を取り替えます。その基底が固有ベクトルです。" },
+
+    { "id": "sg1", "type": "list", "section": "strategy", "ordered": true, "items": [
+      "固有方程式 $\\det(A-\\lambda E)=0$ を解いて固有値を求める。",
+      "各固有値について $(A-\\lambda E)\\boldsymbol v=\\boldsymbol 0$ を解き、固有ベクトルを1つずつ選ぶ。",
+      "固有ベクトルを並べて $P$ を作り、$A=PDP^{-1}$ から $A^n=PD^nP^{-1}$ を計算する。"
+    ] },
+
+    { "id": "s1h", "type": "heading", "section": "solution", "level": 3, "text": "(1) 固有値" },
+    { "id": "s1d", "type": "derivation", "section": "solution", "uses": ["char", "eig"], "steps": [
+      { "tex": "\\det(A-\\lambda E)=\\begin{vmatrix}4-\\lambda & 1\\\\ 2 & 3-\\lambda\\end{vmatrix} = (4-\\lambda)(3-\\lambda)-1\\cdot 2", "why": "2次の行列式 $ad-bc$。" },
+      { "tex": "=\\lambda^2-7\\lambda+10=(\\lambda-2)(\\lambda-5)", "why": "展開して因数分解。" }
+    ] },
+    { "id": "s1p", "type": "paragraph", "section": "solution", "text": "よって固有値は {{ck:eig}}。" },
+
+    { "id": "s2h", "type": "heading", "section": "solution", "level": 3, "text": "(2) A^n の (1,1) 成分" },
+    { "id": "s2d", "type": "derivation", "section": "solution", "title": "固有ベクトルを求める", "uses": ["v5", "v2"], "steps": [
+      { "tex": "\\lambda=5:\\ (A-5E)\\boldsymbol v=\\begin{pmatrix}-1&1\\\\2&-2\\end{pmatrix}\\boldsymbol v=\\boldsymbol 0 \\ \\Rightarrow\\ \\boldsymbol v_1=\\begin{pmatrix}1\\\\1\\end{pmatrix}", "why": "1行目から $-v_1+v_2=0$。2行目は1行目の $-2$ 倍なので条件は1つだけ。" },
+      { "tex": "\\lambda=2:\\ (A-2E)\\boldsymbol v=\\begin{pmatrix}2&1\\\\2&1\\end{pmatrix}\\boldsymbol v=\\boldsymbol 0 \\ \\Rightarrow\\ \\boldsymbol v_2=\\begin{pmatrix}1\\\\-2\\end{pmatrix}", "why": "$2v_1+v_2=0$ をみたす零でないベクトルを1つ選ぶ。" }
+    ] },
+    { "id": "s2e1", "type": "equation", "section": "solution", "label": "P", "tex": "P=\\begin{pmatrix}1&1\\\\1&-2\\end{pmatrix},\\quad P^{-1}=\\frac13\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix},\\quad P^{-1}AP=\\begin{pmatrix}5&0\\\\0&2\\end{pmatrix}", "uses": ["diag"] },
+    { "id": "s2e2", "type": "equation", "section": "solution", "label": "An", "uses": ["pow11", "pow12", "pow21", "pow22"], "tex": "A^n = P\\begin{pmatrix}5^n&0\\\\0&2^n\\end{pmatrix}P^{-1} = \\frac13\\begin{pmatrix}2\\cdot5^n+2^n & 5^n-2^n\\\\ 2\\cdot5^n-2\\cdot2^n & 5^n+2\\cdot2^n\\end{pmatrix}" },
+    { "id": "s2p", "type": "paragraph", "section": "solution", "text": "$A=PDP^{-1}$ なら $A^n=(PDP^{-1})(PDP^{-1})\\cdots(PDP^{-1})=PD^nP^{-1}$（間の $P^{-1}P$ が $E$ になって消える）。{{eq:An}} の $(1,1)$ 成分が答えで $\\dfrac{2^n+2\\cdot5^n}{3}$ です。", "uses": ["pow11"] },
+
+    { "id": "v1", "type": "figure", "section": "visual", "figure": { "kind": "linear-map", "matrix": "A", "x": [-2.5, 6], "y": [-3, 6], "show": ["grid", "square", "basis", "eigen"] },
+      "alt": "行列 A による平面の写り方の図。単位正方形が面積10の平行四辺形に写り、固有ベクトル (1,1) と (1,-2) の方向の直線はそれぞれ自分自身に写る。",
+      "caption": "$A$ で平面がどう写るか。ほとんどの向きのベクトルは向きが変わりますが、固有ベクトルの方向（一点鎖線）だけは同じ直線の上に写り、長さが $\\lambda$ 倍になるだけです。" },
+    { "id": "v1p", "type": "paragraph", "section": "visual", "text": "$\\boldsymbol v_1=(1,1)$ の方向では $5$ 倍、$\\boldsymbol v_2=(1,-2)$ の方向では $2$ 倍。この2方向を軸にして見ると、$A$ は「それぞれの軸を伸ばすだけ」の写像、つまり対角行列 $\\begin{pmatrix}5&0\\\\0&2\\end{pmatrix}$ になります。" },
+    { "id": "v2", "type": "interactive", "section": "visual", "widget": "matrix-map", "title": "行列の成分を変えてみる", "config": { "matrix": "A", "x": [-4, 7], "y": [-4, 7] },
+      "alt": "行列の成分を入力すると、平面の写り方の図と、行列式・固有値が更新される教材。",
+      "caption": "例えば $\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$（固有値が重なる）や $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$（回転。実数の固有値がない）を入れると、固有ベクトルの方向の線がどうなるか比べられます。" },
+    { "id": "v3", "type": "table", "section": "visual", "caption": "$A^n$ の $(1,1)$ 成分と、その $5^n$ に対する比（{{ck:ratio}} に近づく）", "head": ["$n$", "$1$", "$2$", "$3$", "$4$"], "rowHead": true, "rows": [
+      ["$(A^n)_{11}$", "{{ck:a1}}", "{{ck:a2}}", "{{ck:a3}}", "{{ck:a4}}"],
+      ["$(A^n)_{11}/5^n$", "{{ck:r1}}", "{{ck:r2}}", "{{ck:r3}}", "{{ck:r4}}"]
+    ], "uses": ["a1", "a2", "a3", "a4", "r1", "r2", "r3", "r4", "ratioform", "ratio"] },
+
+    { "id": "w1", "type": "callout", "section": "why", "kind": "why", "title": "なぜ固有ベクトルで分解するのか", "text": "$\\boldsymbol e_1=(1,0)$ を固有ベクトルで $\\boldsymbol e_1=\\tfrac23\\boldsymbol v_1+\\tfrac13\\boldsymbol v_2$ と書くと、$A^n\\boldsymbol e_1=\\tfrac23\\cdot5^n\\boldsymbol v_1+\\tfrac13\\cdot2^n\\boldsymbol v_2$。各成分は固有値の $n$ 乗が掛かるだけです。第1成分を読むと $\\tfrac23\\cdot5^n+\\tfrac13\\cdot2^n$ で、{{eq:An}} と同じ答えが行列の積を使わずに出ます。", "uses": ["split", "split2"] },
+    { "id": "w2", "type": "paragraph", "section": "why", "text": "$n$ が大きくなると $5^n$ の項が圧倒的に大きくなるので、$(A^n)_{11}/5^n$ は {{ck:ratio}} に近づきます（{{fig:v1}} の $5$ 倍の方向が支配的になる）。", "detail": true },
+
+    { "id": "c1", "type": "list", "section": "verify", "items": [
+      "$n=1$ を代入すると {{ck:a1}}（$A$ の $(1,1)$ 成分 $4$ と一致）。",
+      "$n=2$ を代入すると {{ck:a2}}。実際に $A^2=\\begin{pmatrix}18&7\\\\14&11\\end{pmatrix}$ と計算した値と一致。",
+      "$P^{-1}$ は $PP^{-1}=E$ になることを確かめる。",
+      "固有値の和 $2+5=7$ は $A$ の対角成分の和（トレース）$4+3$ に、積 $2\\cdot5=10$ は $\\det A$ に等しい。"
+    ], "uses": ["a1", "a2", "Asq", "diag", "detA"] },
+
+    { "id": "p1", "type": "callout", "section": "pitfall", "kind": "warning", "title": "P と D の並び順", "text": "$P$ の第1列を $\\lambda=5$ の固有ベクトルにしたら、$D$ の $(1,1)$ 成分も $5$ にします。順番がずれると $A^n$ の式が別のものになります。" },
+    { "id": "p2", "type": "callout", "section": "pitfall", "kind": "warning", "title": "固有ベクトルの選び方", "text": "固有ベクトルは何倍してもよいので、$\\boldsymbol v_1=(2,2)$ と選んでも答えは同じです（$P^{-1}$ がそのぶん変わる）。答えが変わったら計算の誤りです。", "detail": true },
+
+    { "id": "g1", "type": "paragraph", "section": "generalize", "text": "固有値が重なると、固有ベクトルが足りず対角化できないことがあります（例：$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$）。そのときはジョルダン標準形を使って $A^n$ を計算します。", "concepts": ["c.la.jordan"], "problems": ["AL-01-004", "AL-01-013"] },
+    { "id": "g2", "type": "summary", "section": "generalize", "items": [
+      "固有値は $\\det(A-\\lambda E)=0$、固有ベクトルは $(A-\\lambda E)\\boldsymbol v=\\boldsymbol 0$。",
+      "固有ベクトルを並べた $P$ で $A=PDP^{-1}$、$A^n=PD^nP^{-1}$。",
+      "図では、固有ベクトルの方向だけが写しても同じ直線の上にとどまる。"
+    ] }
+  ]
+}
