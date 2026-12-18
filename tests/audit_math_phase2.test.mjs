@@ -3,7 +3,7 @@
 //   記録：docs/audit/workbench-math-audit-phase2-2026-12-17.md（不具合の番号 P2-xx）
 import { Q, P, Surd } from '../js/rational.js';
 import { parse } from '../js/parser.js';
-import { analyzeFunction, scanDomain, fnOf, diff, simplify, integrate } from '../js/cas.js';
+import { analyzeFunction, scanDomain, fnOf, diff, simplify, integrate, resolveNumber } from '../js/cas.js';
 import { parseMatrix as pm, M, det, inverse, rref, eigen, charPoly } from '../js/linalg.js';
 
 let n = 0, bad = 0;
@@ -13,9 +13,13 @@ const safe = (f) => { try { return f(); } catch (e) { return { thrown: e.message
 
 // ================================================================ P2-01 数の書き方の誤りを黙って別の数にする
 //   「1.2.3」は数として正しくない。1.2 と読んではいけない（入力と計算の値が違う）
+//   最終レビュー（2026-12-18）：この確かめを parser からワークベンチの入力（checkInput・resolveNumber）に移した。
+//   parser は採点にも使われ、parser で止めると学習者の答えの採点結果が変わる（採点は変えない方針）。ワークベンチでの意図は同じ
 for (const s of ['1.2.3', '2..3', '1.2.3x', '0..5']) {
-  const r = safe(() => parse(s));
-  ok(r && r.thrown, `P2-01 「${s}」は書き方の誤り（${r && r.thrown ? r.thrown : '読めてしまう'}）`);
+  const A = analyzeFunction(s);
+  ok(!!A.error && /数の書き方/.test(A.error), `P2-01 ワークベンチで「${s}」は書き方の誤り（${A.error || '読めてしまう'}）`);
+  const r = resolveNumber(s);
+  ok(r && r.error && /数の書き方/.test(r.error), `P2-01 区間の端・接線の点の「${s}」も書き方の誤り`);
 }
 { const A = safe(() => analyzeFunction('1.2.3x')); ok(!A.thrown && !!A.error, `P2-01 ワークベンチで「1.2.3x」は例外でなくエラー表示（${A.thrown || A.error}）`); }
 

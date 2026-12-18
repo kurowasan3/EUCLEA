@@ -59,8 +59,6 @@ function tokenize(src) {
     if (/[0-9.]/.test(c)) {
       let j = i;
       while (j < s.length && /[0-9.]/.test(s[j])) j++;
-      // 「1.2.3」「2..3」は数の書き方の誤り（1.2 や 2 と読まない。入力と計算する値を食い違わせない）
-      if (!/^(\d+\.?\d*|\.\d+)$/.test(s.slice(i, j))) throw new Error(`数の書き方が正しくありません：「${s.slice(i, j)}」`);
       // 指数表記 1.6e-19、6.02E23
       const em = s.slice(j).match(/^[eE][+-]?\d+/);
       if (em) j += em[0].length;
