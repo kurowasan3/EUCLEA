@@ -71,6 +71,8 @@ process.exit(ok ? 0 : 1);`]],
   ['ワークベンチの敵対的監査（2026-12-17）の再現テスト：厳密の条件・特異点・広義積分・細い山・桁落ち・対角化・グラフの跳び・入力の上限', 'node', ['tests/audit_math.test.mjs']],
   ['数学エンジンの独立検証 Phase 2 の再現テストと性質のテスト（数の書き方・未対応の関数・三角関数の零点・極・区間演算の保証された範囲・幾何的重複度）', 'node', ['tests/audit_math_phase2.test.mjs']],
   ['数学エンジンの差分テスト（SymPy・mpmath を参照に：導関数・不定積分・定積分・多項式・行列）', py, ['tests/differential_sympy.py']],
+  ['区間演算の独立検証（mpmath 60 桁の値が区間に入るか：定数・境界の点・乱数の式と区間・自動微分・定積分の保証された範囲）', py, ['tests/differential_interval.py']],
+  ['最終レビュー：代数的重複度と幾何的重複度が違う例・実数／複素数の範囲での対角化', 'node', ['tests/final_review.test.mjs']],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];

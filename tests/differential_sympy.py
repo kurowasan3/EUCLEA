@@ -288,7 +288,10 @@ def check_matrices():
     J = [sp.Matrix([[2, 1, 0], [0, 2, 0], [0, 0, 3]]), sp.Matrix([[2, 0, 0], [0, 2, 0], [0, 0, 3]]), sp.Matrix([[1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1]]),
          sp.diag(sp.Matrix([[0, -1], [1, 0]]), sp.Matrix([[0, -1], [1, 0]])), sp.Matrix([[0, -1, 1, 0], [1, 0, 0, 1], [0, 0, 0, -1], [0, 0, 1, 0]]),
          sp.diag(C2, C2), sp.Matrix(sp.BlockMatrix([[C2, sp.eye(2)], [sp.zeros(2), C2]])), sp.diag(D3, D3), sp.Matrix(sp.BlockMatrix([[D3, sp.eye(3)], [sp.zeros(3), D3]])),
-         sp.diag(5, 5, 5, 5, 5), sp.zeros(3, 3), sp.Matrix([[7]])]
+         sp.diag(5, 5, 5, 5, 5), sp.zeros(3, 3), sp.Matrix([[7]]),
+         # 最終レビュー：複素数のジョルダン型、根ごとに決められない因子 (λ²−2)(λ²−3)（√2 側だけジョルダン細胞）
+         sp.Matrix(sp.BlockMatrix([[sp.Matrix([[1, -2], [1, 1]]), sp.eye(2)], [sp.zeros(2), sp.Matrix([[1, -2], [1, 1]])]])),
+         sp.diag(sp.Matrix(sp.BlockMatrix([[C2, sp.eye(2)], [sp.zeros(2), C2]])), sp.Matrix([[0, 3], [1, 0]]), sp.Matrix([[0, 3], [1, 0]]))]
     cases = []
     for Jm in J:
         n = Jm.rows
@@ -331,6 +334,7 @@ def check_matrices():
             continue
         Mm = mp.matrix([[mp.mpf(sp.Rational(e).p) / sp.Rational(e).q for e in Mx.row(i)] for i in range(n)])
         tot, allreal = 0, True
+        sums = {}
         for (z, k), e in zip(groups, eig):
             real = abs(mp.im(z)) < mp.mpf('1e-25')
             allreal = allreal and real
@@ -340,6 +344,11 @@ def check_matrices():
             tot += g
             if e['geom'] is not None and e['geom'] != g: fail('幾何的重複度', r['s'], e, g)
             if e['geom'] is None and e['geomSum'] is None: fail('幾何的重複度を出さない', r['s'], e)
+            if e['geom'] is None and e['geomSum']:
+                key = (e['mult'], e['geomSum']['sum'], e['geomSum']['of'])
+                sums.setdefault(key, []).append(g)
+        for (mult, sm, of), gs in sums.items():
+            if len(gs) != of or sum(gs) != sm: fail('幾何的重複度の和', r['s'], (mult, sm, of), gs)
         dg = tot == n
         if r['diag']['ok'] != dg: fail('対角化', r['s'], r['diag'], dg)
         elif dg and (r['diag']['field'] == 'R') != allreal: fail('実数の範囲での対角化', r['s'], r['diag'])
