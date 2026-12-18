@@ -17,7 +17,7 @@
 
 import { parse, toTeX, freeVars, FN } from './parser.js';
 import { Q, Q0, Q1, P, Surd, allRoots } from './rational.js';
-import { integralEnclosure } from './interval.js';
+import { integralEnclosure, evalInterval, add as iAdd, sub as iSub, mul as iMul, div as iDiv } from './interval.js';
 
 export const FILE_VERSION = '0.34.0';
 
@@ -565,9 +565,17 @@ const UNSUPPORTED = { arsinh: 'ln(x+sqrt(x^2+1))', asinh: 'ln(x+sqrt(x^2+1))', a
   cosec: '1/sin(x)', sech: '1/cosh(x)', csch: '1/sinh(x)', coth: 'cosh(x)/sinh(x)', sec: '1/cos(x)', csc: '1/sin(x)', cot: 'cos(x)/sin(x)',
   log10: 'ln(x)/ln(10)', log2: 'ln(x)/ln(2)', lg: 'ln(x)/ln(10)', erf: '（対応していません）', sgn: 'sign(x)' };
 const UNSUPPORTED_RE = new RegExp(`(?<![A-Za-z])(${Object.keys(UNSUPPORTED).sort((a, b) => b.length - a.length).join('|')})`);
+// 数の書き方の誤り（1.2.3・2..3）：parser は 1.2・2 と読んでしまう。ワークベンチでは止める（P2-01）。
+//   parser 自体は変えない（採点が同じ parser を使うため。最終レビュー 2026-12-18：採点の結果を変えない）
+export function badNumber(src) {
+  for (const m of String(src ?? '').matchAll(/[0-9.]+/g)) if (!/^(\d+\.?\d*|\.\d+)$/.test(m[0])) return `数の書き方が正しくありません：「${m[0]}」`;
+  return null;
+}
 export function checkInput(src) {
   const s = String(src ?? '');
   if (!s.trim()) return '式が空です';
+  const bn = badNumber(s);
+  if (bn) return bn;
   const um = s.match(UNSUPPORTED_RE);
   if (um) return `「${um[1]}」は使えません（対応していない関数です）。${UNSUPPORTED[um[1]].startsWith('（') ? '' : `${UNSUPPORTED[um[1]]} のように書いてください`}`;
   if (s.length > INPUT_LIMITS.chars) return `式が長すぎます（${s.length}文字。${INPUT_LIMITS.chars}文字までにしてください）`;
@@ -590,16 +598,19 @@ export function resolveNumber(x) {
   if (x == null || x === '') return null;
   if (typeof x === 'number') {
     if (!Number.isFinite(x)) return { error: '有限の数を入れてください' };
-    return { v: x, q: Number.isSafeInteger(x) ? Q.of(BigInt(x)) : null, src: String(x) };
+    return { v: x, q: Number.isSafeInteger(x) ? Q.of(BigInt(x)) : null, src: String(x), enc: [x, x] };   // 数（倍精度）は、その値そのもの
   }
   const src = String(x).trim();
   if (!src) return null;
+  const bn = badNumber(src);
+  if (bn) return { error: bn };
   let ast;
   try { ast = parse(src); } catch (e) { return { error: `「${src}」：${e.message}` }; }
   if (freeVars(ast).size) return { error: `「${src}」は数ではありません（π・e・分数・√ は使えます。∞ は扱いません）` };
   const v = strictCompile(ast)({});
   if (!Number.isFinite(v)) return { error: `「${src}」の値が定まりません` };
-  return { v, q: constQ(ast), src };
+  // enc：入力した式の真の値を必ず含む区間（区間演算。π・√2・0.1 など、倍精度で表せない値のため）。求まらなければ null
+  return { v, q: constQ(ast), src, enc: evalInterval(ast, [0, 0]) };
 }
 
 // 記号で分かる「定義されない点」：多項式の分母の実根・負の指数の底の実根・対数の引数の実根
@@ -935,7 +946,12 @@ export function definiteIntegral(A, a, b) {
       return { status: 'exact', a: a.v, b: b.v, aTeX: a.q.toTeX(), bTeX: b.q.toTeX(), valueTeX: val.toTeX(), value: val.toNumber(), cond: '多項式は連続なので、どの有限区間でも積分できる。原始関数に区間の端（有理数）を代入して有理数で計算した' };
     }
     const val = P.evalNum(F, b.v) - P.evalNum(F, a.v);
-    return { status: 'approx', a: a.v, b: b.v, value: val, errKind: 'rounding', method: '原始関数（厳密）に区間の端の小数の値を代入', cond: '区間の端が有理数でない（π・√ など）ため、値は浮動小数点の近似（丸め誤差だけ）' };
+    // 保証された範囲：厳密な原始関数 F を、区間の端の真の値を含む区間で評価する（区間のホーナー法）
+    const qI = (q) => { const n = Number(q.n), d = Number(q.d); return Number.isFinite(n) && Number.isFinite(d) ? iMul([n, n], iDiv([1, 1], [d, d])) : null; };   // Number(BigInt) は最近接丸め
+    const FI = (E) => { if (!E) return null; let r = [0, 0]; for (let i = F.length - 1; i >= 0; i--) { r = iAdd(iMul(r, E), qI(F[i])); if (!r) return null; } return r; };
+    const Bd = iSub(FI(b.enc), FI(a.enc));
+    return { status: 'approx', a: a.v, b: b.v, value: val, errKind: 'rounding', bound: Bd ? { lo: Bd[0], hi: Bd[1] } : null, boundedProof: true,
+      method: '原始関数（厳密）に区間の端の小数の値を代入', cond: '区間の端が有理数でない（π・√ など）ため、値は浮動小数点の近似。保証された範囲は、原始関数を区間の端の真の値を含む区間で評価した' };
   }
   const lo = Math.min(a.v, b.v), hi = Math.max(a.v, b.v);
   const none = (kind, reason) => ({ status: 'none', kind, reason, a: a.v, b: b.v });
@@ -972,8 +988,27 @@ export function definiteIntegral(A, a, b) {
   let value = r1.value, err = r1.err;
   let disagree = Math.abs(r1.value - r2.value) > 10 * (r1.err + r2.err) + 1e-13 * Math.abs(r1.value);
   // 区間演算で ∫ を必ず挟む（f が [lo, hi] で定義され有界であることの証明にもなる）。挟めなければ bound は無し
-  const size = astSize(A.ast) + (A.deriv && A.deriv.raw ? astSize(A.deriv.raw) : 0);
-  const enc = integralEnclosure(A.ast, lo, hi, { v: A.v, params: A.params || {}, dAst: A.deriv && A.deriv.raw, budget: Math.max(400, Math.min(12000, Math.floor(6e5 / size))), target: 1e-10 });
+  // 区間演算の評価の回数：初等関数は級数で計算するので重い。式の大きさと初等関数の数で抑える（回数が少ないと範囲が広くなるだけで、正しさは変わらない）
+  const trans = (e) => e.t === 'call' ? (['floor', 'ceil', 'sign', 'abs'].includes(e.f) ? 0 : 1) + trans(e.a) : e.t === 'bin' ? trans(e.a) + trans(e.b) + (e.op === '^' && !(e.b.t === 'num' && Number.isInteger(e.b.v)) ? 1 : 0) : e.t === 'neg' ? trans(e.a) : 0;
+  const cost = astSize(A.ast) + 25 * trans(A.ast);
+  let enc = integralEnclosure(A.ast, lo, hi, { v: A.v, params: A.params || {}, budget: Math.max(120, Math.min(4000, Math.floor(6e4 / cost))), target: 1e-10 });
+  // 真の端は浮動小数点数 a.v・b.v と違いうる（π・0.1 など）。∫_{真の a}^{真の b} = ∫_{a.v}^{b.v} + (端の分)。
+  //   端の分は |真の端 − 浮動小数点数の端| × max|f|（その間で）以下。どちらも区間演算で上界を取る（求まらなければ保証しない）
+  if (enc) {
+    let S = [enc.lo, enc.hi];
+    for (const e of [a, b]) {
+      if (!e.enc) { S = null; break; }
+      const H = [Math.min(e.enc[0], e.v), Math.max(e.enc[1], e.v)];
+      if (H[0] === H[1]) continue;
+      const F = evalInterval(A.ast, H, A.v, A.params || {});
+      if (!F) { S = null; break; }
+      // 端の分 ∈ (区間 H の長さ) × [−max|f|, max|f|]。区間演算（外向きの丸め）で足す
+      const M = Math.max(Math.abs(F[0]), Math.abs(F[1]));
+      S = iAdd(S, iMul(iSub([H[1], H[1]], [H[0], H[0]]), [-M, M]));
+      if (!S) break;
+    }
+    enc = S ? { ...enc, lo: S[0], hi: S[1] } : null;
+  }
   let unreliable = false, method = '適応ガウス＝クロンロッド法（7-15 点、最初に 200 等分。137 等分でも計算して照合）';
   if (enc) {
     const inside = (v) => v >= enc.lo && v <= enc.hi;
