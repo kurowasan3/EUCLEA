@@ -99,7 +99,7 @@ mustFail('下書きなのに確認者が書いてある', d => { d.review.review
 // ---------------------------------------------------------------- 4. 表示（HTML）
 for (const { file, doc } of [...docs, { file: 'fixture', doc: fixture }]) {
   const h = renderRich(doc), hs = renderRich(doc, { mode: 'short' });
-  ok(!/\{\{(eq|thm|ck|fig):/.test(h), `${file}：参照 {{…}} がすべて置き換わる`);
+  ok(!/\{\{(eq|thm|ck|fig|c|t):/.test(h), `${file}：参照 {{…}} がすべて置き換わる`);
   ok(doc.blocks.every(b => h.includes(`-${b.id}"`) || b.type === 'equation' || (b.type === 'theorem' && b.ref)), `${file}：すべてのブロックが出る（ID）`);
   const nEq = doc.blocks.filter(b => b.type === 'equation').length;
   ok(nEq === 0 || h.includes(`(${nEq})</span>`), `${file}：式番号が 1…${nEq} と振られる`);

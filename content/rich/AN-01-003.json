@@ -1,7 +1,7 @@
 {
   "schema": "euclea.rich/1",
   "problem": "AN-01-003",
-  "version": 1,
+  "version": 2,
   "title": "比判定法と級数の和",
   "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "AI が作成したサンプル。検算（checks）は自動で確かめているが、文章・図の説明の妥当性は人による確認がまだ。級数の和の検算は数値（部分和と残りの評価）で、証明ではない。" },
   "concepts": ["c.an.ratio-test", "c.an.power-series", "c.an.termwise-differentiation"],
@@ -32,8 +32,8 @@
     { "id": "ov1", "type": "paragraph", "section": "overview", "text": "(1) 階乗を含む級数が収束することを、隣り合う項の比で示します。(2) 等比級数を微分して $\\sum n^2x^n$ を求め、(3) $x=\\tfrac12$ を代入して $\\sum n^2/2^n$ を計算します。" },
     { "id": "ov2", "type": "paragraph", "section": "overview", "text": "答え：(1) 比の極限は {{ck:rlim}}（$<1$ なので収束）　(2) $\\dfrac{x(1+x)}{(1-x)^3}$　(3) {{ck:sum}}" },
 
-    { "id": "pr1", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "ratio", "name": "ダランベールの比判定法", "text": "正の項の級数 $\\sum b_n$ で $\\displaystyle\\lim_{n\\to\\infty}\\frac{b_{n+1}}{b_n}=r$ が存在するとき、$r<1$ なら収束、$r>1$ なら発散。$r=1$ のときはこの方法では判定できない。", "concepts": ["c.an.ratio-test"], "problems": ["AN-01-013"] },
-    { "id": "pr2", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "termwise", "name": "べき級数の項別微分", "text": "べき級数 $\\sum a_nx^n$ が $|x|<R$ で収束するなら、その範囲で $\\dfrac{d}{dx}\\sum a_nx^n=\\sum na_nx^{n-1}$ が成り立つ（収束半径は変わらない）。", "concepts": ["c.an.power-series"], "problems": ["AN-01-019"] },
+    { "id": "pr1", "type": "theorem", "section": "prereq", "kb": "t.sr.ratio-test", "kind": "theorem", "ref": "ratio", "name": "ダランベールの比判定法", "text": "正の項の級数 $\\sum b_n$ で $\\displaystyle\\lim_{n\\to\\infty}\\frac{b_{n+1}}{b_n}=r$ が存在するとき、$r<1$ なら収束、$r>1$ なら発散。$r=1$ のときはこの方法では判定できない。", "concepts": ["c.an.ratio-test"], "problems": ["AN-01-013"] },
+    { "id": "pr2", "type": "theorem", "section": "prereq", "kb": "t.sr.termwise-diff", "kind": "theorem", "ref": "termwise", "name": "べき級数の項別微分", "text": "べき級数 $\\sum a_nx^n$ が $|x|<R$ で収束するなら、その範囲で $\\dfrac{d}{dx}\\sum a_nx^n=\\sum na_nx^{n-1}$ が成り立つ（収束半径は変わらない）。", "concepts": ["c.an.power-series"], "problems": ["AN-01-019"] },
 
     { "id": "st1", "type": "paragraph", "section": "setup", "text": "$b_n=\\dfrac{(n!)^2}{(2n)!}$ は $b_1=$ {{ck:b1}}、$b_2=$ {{ck:b2}}、… と急速に小さくなりますが、「小さくなる」だけでは収束は言えません（$\\sum\\frac1n$ は発散）。どのくらいの速さで小さくなるかを、比で測ります。" },
 

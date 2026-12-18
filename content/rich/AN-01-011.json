@@ -1,7 +1,7 @@
 {
   "schema": "euclea.rich/1",
   "problem": "AN-01-011",
-  "version": 1,
+  "version": 2,
   "title": "不定形の極限とロピタルの定理",
   "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "AI が作成したサンプル。検算（checks）は自動で確かめているが、極限の検算は数値（近づけた点での値）で、証明ではない。文章・図の説明の妥当性は人による確認がまだ。" },
   "concepts": ["c.an.indeterminate-form", "c.an.lhopital", "c.an.taylor"],
@@ -37,11 +37,11 @@
     { "id": "e0", "type": "value", "expr": "e^0", "expect": "1", "tol": 0, "claim": "e⁰ = 1" }
   ],
   "blocks": [
-    { "id": "ov1", "type": "paragraph", "section": "overview", "text": "3つの極限はどれも、そのまま代入すると $\\infty-\\infty$、$0^0$、$\\frac00$ の形（不定形）になり、値が決まりません。それぞれを、計算できる形 $\\frac00$・$\\frac\\infty\\infty$ に直してから、ロピタルの定理や展開で求めます。" },
+    { "id": "ov1", "type": "paragraph", "section": "overview", "text": "3つの極限はどれも、そのまま代入すると $\\infty-\\infty$、$0^0$、$\\frac00$ の形（{{c:c.an.indeterminate-form}}）になり、値が決まりません。それぞれを、計算できる形 $\\frac00$・$\\frac\\infty\\infty$ に直してから、ロピタルの定理や展開で求めます。" },
     { "id": "ov2", "type": "paragraph", "section": "overview", "text": "答え：(1) {{ck:lim1}}　(2) {{ck:lim2}}　(3) {{ck:lim3}}" },
 
-    { "id": "pr1", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "lh", "name": "ロピタルの定理", "text": "$x\\to a$ で $f,g$ がともに $0$ に（またはともに $\\pm\\infty$ に）近づき、$a$ の近くで $g'(x)\\ne0$ のとき、$\\displaystyle\\lim\\frac{f'(x)}{g'(x)}$ が存在すれば $\\displaystyle\\lim\\frac{f(x)}{g(x)}$ も存在して同じ値になる。", "concepts": ["c.an.lhopital"] },
-    { "id": "pr2", "type": "theorem", "section": "prereq", "kind": "formula", "ref": "taylor", "name": "よく使う展開", "text": "$x\\to0$ で $\\sin x=x-\\dfrac{x^3}{6}+O(x^5)$、$\\log(1+x)=x-\\dfrac{x^2}{2}+O(x^3)$、$e^t=1+t+O(t^2)$。", "concepts": ["c.an.taylor"], "problems": ["AN-01-015"] },
+    { "id": "pr1", "type": "theorem", "section": "prereq", "kb": "t.an.lhopital", "kind": "theorem", "ref": "lh", "name": "ロピタルの定理", "text": "$x\\to a$ で $f,g$ がともに $0$ に（またはともに $\\pm\\infty$ に）近づき、$a$ の近くで $g'(x)\\ne0$ のとき、$\\displaystyle\\lim\\frac{f'(x)}{g'(x)}$ が存在すれば $\\displaystyle\\lim\\frac{f(x)}{g(x)}$ も存在して同じ値になる。", "concepts": ["c.an.lhopital"] },
+    { "id": "pr2", "type": "theorem", "section": "prereq", "kb": "t.an.taylor", "kind": "formula", "ref": "taylor", "name": "よく使う展開", "text": "$x\\to0$ で $\\sin x=x-\\dfrac{x^3}{6}+O(x^5)$、$\\log(1+x)=x-\\dfrac{x^2}{2}+O(x^3)$、$e^t=1+t+O(t^2)$。", "concepts": ["c.an.taylor"], "problems": ["AN-01-015"] },
 
     { "id": "st1", "type": "table", "section": "setup", "caption": "そのまま代入したときの形と、直し方", "head": ["", "そのままの形", "直し方"], "rowHead": true, "rows": [
       ["(1)", "$\\infty-\\infty$", "通分して $\\frac00$ 型"],

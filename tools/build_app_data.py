@@ -121,7 +121,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'syllabus.json', tax_path.parent / 'units_ai.json'] + sorted((tax_path.parent / 'collections').glob('*.json')) + sorted((tax_path.parent / 'rich').glob('*.json'))
+    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'syllabus.json', tax_path.parent / 'units_ai.json'] + sorted((tax_path.parent / 'collections').glob('*.json')) + sorted((tax_path.parent / 'rich').glob('*.json')) + sorted((tax_path.parent / 'knowledge').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -397,6 +397,25 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             continue
         rich[d['problem']] = d
     (out / 'rich.json').write_text(json.dumps({'dataVersion': version, 'docs': rich}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # 数学知識体系（data/kb.json）：content/knowledge の概念・定理。中身の検査（関係・循環・仮定の参照・検算）は node のテスト（tests/kb.test.mjs）
+    kb = {'dataVersion': version, 'concepts': [], 'theorems': []}
+    kdir = content / 'knowledge'
+    for name in ('concepts', 'theorems'):
+        f = kdir / f'{name}.json'
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text(encoding='utf-8'))
+        if d.get('schema') != 'euclea.kb/1':
+            raise SystemExit(f'{f.name}: schema が euclea.kb/1 ではありません')
+        kb[name] = d['records']
+    kids = [r['id'] for r in kb['concepts'] + kb['theorems']]
+    if len(kids) != len(set(kids)):
+        raise SystemExit('knowledge: ID が重複しています')
+    for r in kb['concepts'] + kb['theorems']:
+        for p in r.get('problems', []):
+            if p not in pub:
+                raise SystemExit(f'knowledge {r["id"]}: 問題 {p} は公開中の問題にありません')
+    (out / 'kb.json').write_text(json.dumps(kb, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # 解法カード：カードの内容と、結びつく問題の ID（難易度の低い順）
     lv = {e['id']: e['lv'] for e in index}
     # よく一緒に結びつく解法（同じ問題に結びつく回数。5問以上のものを多い順に3つまで）
@@ -413,7 +432,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return {'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
-            'collections': len(cols), 'rich': len(rich), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
+            'collections': len(cols), 'rich': len(rich), 'kb': len(kids), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
             'dataVersion': version, 'unknown': sorted(unknown), 'warn': list(WARN)}
 
 

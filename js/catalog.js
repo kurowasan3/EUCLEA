@@ -443,6 +443,17 @@ export function loadRich() {
   return richData;
 }
 
+// ---------- 数学知識体系（data/kb.json。概念・定理の画面・知識マップ・解説の中の概念のチップ。docs/design/KNOWLEDGE_BASE_DESIGN.md） ----------
+let kbData = null;
+export function loadKB() {
+  if (!kbData) {
+    kbData = fetch('data/kb.json').then(r => { if (!r.ok) throw new Error(`data/kb.json を読めません（${r.status}）`); return r.json(); })
+      .then(d => { if (META.dataVersion && d.dataVersion !== META.dataVersion) staleData.add('data/kb.json'); return d; })
+      .catch(e => { kbData = null; throw e; });
+  }
+  return kbData;
+}
+
 // ---------- 問題セット（data/collections.json） ----------
 let collections = null;
 export async function loadCollections() {

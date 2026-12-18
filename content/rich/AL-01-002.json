@@ -1,7 +1,7 @@
 {
   "schema": "euclea.rich/1",
   "problem": "AL-01-002",
-  "version": 1,
+  "version": 2,
   "title": "2次行列の固有値と行列の累乗",
   "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "AI が作成したサンプル。検算（checks）は自動で確かめているが、文章・図の説明の妥当性は人による確認がまだ。" },
   "concepts": ["c.la.eigenvalue", "c.la.diagonalization", "c.la.matrix-power"],
@@ -38,10 +38,10 @@
     { "id": "ov1", "type": "paragraph", "section": "overview", "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ の固有値を求め（(1)）、それを使って $A^n$ の $(1,1)$ 成分を $n$ の式で表します（(2)）。" },
     { "id": "ov2", "type": "paragraph", "section": "overview", "text": "答え：(1) 固有値 {{ck:eig}}　(2) $\\dfrac{2^n+2\\cdot5^n}{3}$" },
 
-    { "id": "pr1", "type": "theorem", "section": "prereq", "kind": "definition", "ref": "eig", "name": "固有値・固有ベクトル", "text": "零でないベクトル $\\boldsymbol v$ と数 $\\lambda$ が $A\\boldsymbol v=\\lambda\\boldsymbol v$ をみたすとき、$\\lambda$ を固有値、$\\boldsymbol v$ を固有ベクトルという。$\\lambda$ が固有値 $\\iff \\det(A-\\lambda E)=0$。", "concepts": ["c.la.eigenvalue"] },
-    { "id": "pr2", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "diag", "name": "対角化", "text": "2次正方行列が相異なる2つの固有値 $\\lambda_1,\\lambda_2$ をもつとき、固有ベクトル $\\boldsymbol v_1,\\boldsymbol v_2$ を並べた $P=(\\boldsymbol v_1\\ \\boldsymbol v_2)$ は逆行列をもち、$P^{-1}AP=\\begin{pmatrix}\\lambda_1&0\\\\0&\\lambda_2\\end{pmatrix}$ となる。", "concepts": ["c.la.diagonalization"], "problems": ["AL-01-004", "AL-01-013"] },
+    { "id": "pr1", "type": "theorem", "section": "prereq", "kb": "c.la.eigenvalue", "kind": "definition", "ref": "eig", "name": "固有値・固有ベクトル", "text": "零でないベクトル $\\boldsymbol v$ と数 $\\lambda$ が $A\\boldsymbol v=\\lambda\\boldsymbol v$ をみたすとき、$\\lambda$ を固有値、$\\boldsymbol v$ を固有ベクトルという。$\\lambda$ が固有値 $\\iff \\det(A-\\lambda E)=0$。", "concepts": ["c.la.eigenvalue"] },
+    { "id": "pr2", "type": "theorem", "section": "prereq", "kb": "t.la.distinct-diagonalizable", "kind": "theorem", "ref": "diag", "name": "対角化", "text": "2次正方行列が相異なる2つの固有値 $\\lambda_1,\\lambda_2$ をもつとき、固有ベクトル $\\boldsymbol v_1,\\boldsymbol v_2$ を並べた $P=(\\boldsymbol v_1\\ \\boldsymbol v_2)$ は逆行列をもち、$P^{-1}AP=\\begin{pmatrix}\\lambda_1&0\\\\0&\\lambda_2\\end{pmatrix}$ となる。", "concepts": ["c.la.diagonalization"], "problems": ["AL-01-004", "AL-01-013"] },
 
-    { "id": "st1", "type": "paragraph", "section": "setup", "text": "$A^n$ を直接 $n$ 回かけ算するのは大変です。しかし対角行列なら $\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix}^n=\\begin{pmatrix}a^n&0\\\\0&b^n\\end{pmatrix}$ とすぐ計算できます。そこで $A$ を対角行列に「見えるように」基底を取り替えます。その基底が固有ベクトルです。" },
+    { "id": "st1", "type": "paragraph", "section": "setup", "text": "$A^n$ を直接 $n$ 回かけ算するのは大変です。しかし対角行列なら $\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix}^n=\\begin{pmatrix}a^n&0\\\\0&b^n\\end{pmatrix}$ とすぐ計算できます。そこで $A$ を対角行列に「見えるように」基底を取り替えます。その基底が固有ベクトルです（{{c:c.la.diagonalization}}）。" },
 
     { "id": "sg1", "type": "list", "section": "strategy", "ordered": true, "items": [
       "固有方程式 $\\det(A-\\lambda E)=0$ を解いて固有値を求める。",

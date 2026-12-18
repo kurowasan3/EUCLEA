@@ -1,7 +1,7 @@
 {
   "schema": "euclea.rich/1",
   "problem": "AN-02-001",
-  "version": 1,
+  "version": 2,
   "title": "偏微分と2変数関数の極値",
   "review": { "status": "draft", "author": "ai", "created": "2026-12-18", "reviewer": null, "reviewed": null, "notes": "AI が作成したサンプル。検算（checks）は自動で確かめているが、文章・図の説明の妥当性は人による確認がまだ。" },
   "concepts": ["c.an.partial-derivative", "c.an.critical-point", "c.an.second-derivative-test"],
@@ -28,11 +28,11 @@
     { "id": "anti", "type": "identity", "lhs": "x^3-3*x*(-x)+(-x)^3", "rhs": "3*x^2", "claim": "直線 y = −x の上で f(x, −x) = 3x²" }
   ],
   "blocks": [
-    { "id": "ov1", "type": "paragraph", "section": "overview", "text": "$f(x,y)=x^3-3xy+y^3$ について、(1) 偏微分係数を求め、(2) 臨界点（$f_x=f_y=0$ の点）をすべて求め、(3) 2階の偏導関数を使って極小かどうかを判定します。" },
+    { "id": "ov1", "type": "paragraph", "section": "overview", "text": "$f(x,y)=x^3-3xy+y^3$ について、(1) 偏微分係数を求め、(2) {{c:c.an.critical-point}}（$f_x=f_y=0$ の点）をすべて求め、(3) 2階の偏導関数を使って極小かどうかを判定します。" },
     { "id": "ov2", "type": "paragraph", "section": "overview", "text": "答え：(1) $f_x(2,1)=$ {{ck:fx21}}、$f_y(2,1)=$ {{ck:fy21}}　(2) $(0,0)$、$(1,1)$　(3) 極小値 {{ck:fmin}}（点 $(1,1)$）" },
 
-    { "id": "pr1", "type": "theorem", "section": "prereq", "kind": "definition", "ref": "partial", "name": "偏導関数", "text": "$f_x$ は $y$ を定数とみなして $x$ で微分したもの、$f_y$ は $x$ を定数とみなして $y$ で微分したもの。", "concepts": ["c.an.partial-derivative"] },
-    { "id": "pr2", "type": "theorem", "section": "prereq", "kind": "theorem", "ref": "test", "name": "2階の偏導関数による判定", "text": "臨界点で $D=f_{xx}f_{yy}-(f_{xy})^2$ とおく。$D>0$ かつ $f_{xx}>0$ なら極小、$D>0$ かつ $f_{xx}<0$ なら極大、$D<0$ なら極値ではない（鞍点）。$D=0$ のときはこの方法では判定できない。", "concepts": ["c.an.second-derivative-test"], "problems": ["AN-02-012", "AN-02-005"] },
+    { "id": "pr1", "type": "theorem", "section": "prereq", "kb": "c.an.partial-derivative", "kind": "definition", "ref": "partial", "name": "偏導関数", "text": "$f_x$ は $y$ を定数とみなして $x$ で微分したもの、$f_y$ は $x$ を定数とみなして $y$ で微分したもの。", "concepts": ["c.an.partial-derivative"] },
+    { "id": "pr2", "type": "theorem", "section": "prereq", "kb": "t.an.second-derivative-test", "kind": "theorem", "ref": "test", "name": "2階の偏導関数による判定", "text": "臨界点で $D=f_{xx}f_{yy}-(f_{xy})^2$ とおく。$D>0$ かつ $f_{xx}>0$ なら極小、$D>0$ かつ $f_{xx}<0$ なら極大、$D<0$ なら極値ではない（鞍点）。$D=0$ のときはこの方法では判定できない。", "concepts": ["c.an.second-derivative-test"], "problems": ["AN-02-012", "AN-02-005"] },
 
     { "id": "st1", "type": "paragraph", "section": "setup", "text": "1変数の極値では「$f'(x)=0$ の点を探し、$f''$ の符号で判定」しました。2変数でも同じ流れで、微分が偏微分に、$f''$ の符号が $D$ と $f_{xx}$ の符号に置き換わります。" },
     { "id": "st2", "type": "table", "section": "setup", "head": ["", "1変数", "2変数"], "rowHead": true, "rows": [

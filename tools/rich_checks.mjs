@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 import { parse, freeVars } from '../js/parser.js';
 import { diff, simplify, strictCompile } from '../js/cas.js';
 import { Q, Q0, Q1 } from '../js/rational.js';
-import { parseMatrix, eigen, M } from '../js/linalg.js';
+import { parseMatrix, eigen, det, M } from '../js/linalg.js';
 import { exactEval, exprOf, num } from '../js/plot.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -180,6 +180,15 @@ export function runCheck(c, objects = {}) {
         const A = matOf(c.matrix, objects), got = matPow(A, c.power), want = parseMatrix(c.expect);
         const ok = got.every((r, i) => r.every((x, j) => x.eq(want[i][j])));
         return { ok, mode: 'exact', detail: `A^${c.power} = [${got.map(r => r.join(' ')).join('; ')}]` };
+      }
+      case 'determinant': {   // 行列式の値（厳密）
+        const A = matOf(c.matrix, objects), d = det(A);
+        return { ok: d.eq(qs(c.expect)), mode: 'exact', detail: `det = ${d}（期待 ${c.expect}）` };
+      }
+      case 'diagonalizable': {   // 対角化できるか（field：R なら実数の範囲、C なら複素数の範囲）。linalg.js の判定（重複度・最小多項式）
+        const A = matOf(c.matrix, objects), dg = eigen(A).diag;
+        const got = c.field === 'R' ? dg.ok && dg.field === 'R' : dg.ok;
+        return { ok: got === c.expect, mode: 'exact', detail: `${c.field === 'R' ? '実数' : '複素数'}の範囲で対角化${got ? 'できる' : 'できない'}（${dg.why}）（期待 ${c.expect ? 'できる' : 'できない'}）` };
       }
       case 'limit': return limitCheck(c, objects);
       case 'series-sum': {

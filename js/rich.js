@@ -47,7 +47,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 // ---------------------------------------------------------------- 検査
 // 文の中の参照：{{eq:ラベル}}・{{thm:参照名}}・{{ck:検算ID}}・{{fig:ブロックID}}
-const REF = /\{\{(eq|thm|ck|fig):([A-Za-z0-9_.\-]+)\}\}/g;
+const REF = /\{\{(eq|thm|ck|fig|c|t):([A-Za-z0-9_.\-]+)\}\}/g;   // c・t：数学知識体系（data/kb.json）の概念・定理
 function textsOf(b) {
   const out = [];
   const add = (s) => { if (typeof s === 'string') out.push(s); };
@@ -61,7 +61,8 @@ function textsOf(b) {
 // $ の数を数えて、閉じていない数式を見つける（\$ は数えない）
 function unbalancedDollar(s) { const n = (s.replace(/\\\$/g, '').match(/\$/g) || []).length; return n % 2 === 1; }
 
-export function validateRich(doc) {
+// opts.kb：数学知識体系の索引（js/kb.js の indexKB）。あれば概念・定理の ID を確かめる（旧 ID も解決できればよい）
+export function validateRich(doc, opts = {}) {
   const errors = [], warnings = [];
   const E = (m) => errors.push(m), W = (m) => warnings.push(m);
   if (!doc || typeof doc !== 'object') return { ok: false, errors: ['文書がありません'], warnings };
@@ -149,7 +150,16 @@ export function validateRich(doc) {
     if (kind === 'thm' && !thms.has(key)) E(`${b.id} の {{thm:${key}}} に当たる定理・定義がありません`);
     if (kind === 'ck' && !checkIds.has(key)) E(`${b.id} の {{ck:${key}}} に当たる検算がありません`);
     if (kind === 'fig' && !ids.has(key)) E(`${b.id} の {{fig:${key}}} に当たるブロックがありません`);
+    if ((kind === 'c' || kind === 't') && opts.kb) { const r = opts.kb.resolve(key); if (!r) E(`${b.id} の {{${kind}:${key}}} に当たる${kind === 'c' ? '概念' : '定理'}がありません`); else if ((kind === 'c') !== (r.type === 'concept')) E(`${b.id} の {{${kind}:${key}}} は${r.type === 'concept' ? '概念' : '定理'}です`); }
   }
+  if (opts.kb) {
+    for (const b of doc.blocks || []) {
+      for (const c of b.concepts || []) if (!opts.kb.resolve(c)) E(`${b.id} の concepts「${c}」が知識体系にありません`);
+      if (b.kb != null && !opts.kb.resolve(b.kb)) E(`${b.id} の kb「${b.kb}」が知識体系にありません`);
+    }
+    for (const c of doc.concepts || []) if (!opts.kb.resolve(c)) E(`concepts「${c}」が知識体系にありません`);
+  }
+  for (const b of doc.blocks || []) if (b.kb != null && b.type !== 'theorem') E(`${b.id}：kb は定理ブロック（theorem）だけに書けます`);
   for (const b of doc.blocks || []) for (const u of b.uses || []) if (!ids.has(u) && !checkIds.has(u) && !thms.has(u)) E(`${b.id} の uses「${u}」に当たるものがありません`);
   return { ok: errors.length === 0, errors, warnings };
 }
@@ -173,6 +183,10 @@ function inline(s, ctx) {
     if (kind === 'eq') { const n = ctx.eqNum.get(key); return `<button type="button" class="rx-ref" data-jump="${ctx.pfx}-eq-${esc(key)}">(${n ?? '?'})</button>`; }
     if (kind === 'thm') { const t = ctx.thm.get(key); return `<button type="button" class="rx-ref" data-jump="${ctx.pfx}-thm-${esc(key)}">${esc(t ? t.label : key)}</button>`; }
     if (kind === 'fig') { const n = ctx.figNum.get(key); return `<button type="button" class="rx-ref" data-jump="${ctx.pfx}-${esc(key)}">図${n ?? '?'}</button>`; }
+    if (kind === 'c' || kind === 't') {
+      const r = ctx.kb && ctx.kb.resolve(key);
+      return `<button type="button" class="rx-kbref" data-kb="${esc(key)}">${esc(r ? r.name : key)}</button>`;
+    }
     const c = ctx.checks.get(key);
     return c ? `<span class="rx-ck" title="検算 ${esc(key)} で確かめる値">\\(${esc(expectTeX(c))}\\)</span>` : '?';
   });
@@ -214,7 +228,9 @@ function blockHTML(b, doc, ctx) {
     case 'callout': { const k = CALLOUT_KINDS[b.kind] ? b.kind : 'note'; return `<aside class="rx-call rx-c-${k}" id="${id}"${det}><p class="rx-call-t"><span class="rx-call-k">${CALLOUT_KINDS[k]}</span>${b.title ? esc(b.title) : ''}</p><p>${inline(b.text, ctx)}</p></aside>`; }
     case 'theorem': {
       const t = ctx.thm.get(b.ref) || { label: THEOREM_KINDS[b.kind || 'theorem'] };
-      return `<div class="rx-thm rx-t-${esc(b.kind || 'theorem')}" id="${b.ref ? `${ctx.pfx}-thm-${esc(b.ref)}` : id}"${det}${concepts}><p class="rx-thm-t"><b>${esc(THEOREM_KINDS[b.kind || 'theorem'])}</b>${b.name ? `（${esc(b.name)}）` : ''}</p><p>${inline(b.text, ctx)}</p>${relatedHTML(b)}</div>`;
+      const kr = b.kb && ctx.kb ? ctx.kb.resolve(b.kb) : null;
+      const kbl = kr ? `<p class="rx-rel"><button type="button" class="chip kb-chip ${kr.type}" data-kb="${esc(kr.id)}"><span class="kb-k">${kr.type === 'theorem' ? '定理' : '概念'}</span>${esc(kr.name)}：仮定・証明・例を見る</button></p>` : '';
+      return `<div class="rx-thm rx-t-${esc(b.kind || 'theorem')}" id="${b.ref ? `${ctx.pfx}-thm-${esc(b.ref)}` : id}"${det}${concepts}><p class="rx-thm-t"><b>${esc(THEOREM_KINDS[b.kind || 'theorem'])}</b>${b.name ? `（${esc(b.name)}）` : ''}</p><p>${inline(b.text, ctx)}</p>${kbl}${relatedHTML(b)}</div>`;
     }
     case 'proof': return `<div class="rx-proof" id="${id}"${det}><p class="rx-proof-t">証明</p>${b.text ? `<p>${inline(b.text, ctx)}</p>` : ''}${b.steps ? stepsHTML(b.steps, ctx) : ''}<p class="rx-qed" aria-label="証明終わり">□</p></div>`;
     case 'example': return `<div class="rx-ex" id="${id}"${det}><p class="rx-ex-t">例${b.title ? `：${inline(b.title, ctx)}` : ''}</p><p>${inline(b.text, ctx)}</p></div>`;
@@ -227,7 +243,7 @@ function blockHTML(b, doc, ctx) {
 // opts.mode：'detailed'（既定）か 'short'
 export function renderRich(doc, opts = {}) {
   const pfx = `rx-${String(doc.problem).replace(/[^A-Za-z0-9]/g, '')}`;
-  const ctx = { pfx, eqNum: new Map(), thm: new Map(), figNum: new Map(), checks: new Map((doc.checks || []).map(c => [c.id, c])) };
+  const ctx = { pfx, kb: opts.kb || null, eqNum: new Map(), thm: new Map(), figNum: new Map(), checks: new Map((doc.checks || []).map(c => [c.id, c])) };
   let eq = 0, fig = 0;
   for (const b of doc.blocks) {
     if (b.type === 'equation') ctx.eqNum.set(b.label, ++eq);
@@ -245,13 +261,22 @@ export function renderRich(doc, opts = {}) {
     ? `<span class="rx-badge ok">${esc(rv.reviewer)} が ${esc(rv.reviewed)} に確認</span>`
     : `<span class="rx-badge draft">${rv.author === 'ai' ? 'AI が作成した下書き' : '下書き'}・人による確認はまだ</span>`;
   const short = opts.mode === 'short';
+  // この解説で使う概念・定理（知識体系にあるものだけ。旧 ID は今の ID に）
+  let kbRow = '';
+  if (opts.kb) {
+    const seen = new Map();
+    const add = (id) => { const r = opts.kb.resolve(id); if (r && !seen.has(r.id)) seen.set(r.id, r); };
+    for (const c of doc.concepts || []) add(c);
+    for (const b of doc.blocks) { for (const c of b.concepts || []) add(c); if (b.kb) add(b.kb); for (const m of JSON.stringify(b).matchAll(/\{\{[ct]:([A-Za-z0-9_.\-]+)\}\}/g)) add(m[1]); }
+    if (seen.size) kbRow = `<div class="rx-kbrow"><p class="small muted">この解説で使う概念・定理（押すと説明）</p><p class="chips">${[...seen.values()].map(r => `<button type="button" class="chip kb-chip ${r.type}" data-kb="${esc(r.id)}"><span class="kb-k">${r.type === 'theorem' ? '定理' : '概念'}</span>${esc(r.name)}</button>`).join('')}</p></div>`;
+  }
   const toc = `<nav class="rx-toc" aria-label="解説の目次">${secs.map(s => `<button type="button" class="rx-toc-i" data-jump="${pfx}-s-${s.key}" data-short="${SECTION_OF[s.key].short ? 1 : 0}">${SECTION_OF[s.key].label}</button>`).join('')}</nav>`;
   // 問題文（opts.problemHTML：アプリが表示している問題文の HTML。広い画面では左に固定、狭い画面では開いて見る）
   const q = opts.problemHTML ? `<details class="rx-q"><summary>問題文</summary><div class="qhtml">${opts.problemHTML}</div></details>` : '';
   return `<section class="rx${short ? ' short' : ''}" data-problem="${esc(doc.problem)}" data-version="${doc.version}" aria-label="詳しい解説">`
     + `<header class="rx-head"><p class="rx-title">詳しい解説${doc.title ? `<span class="rx-sub">${esc(doc.title)}</span>` : ''}</p>${badge}`
     + `<div class="rx-mode" role="group" aria-label="解説の長さ"><button type="button" data-mode="short" aria-pressed="${short}">短く</button><button type="button" data-mode="detailed" aria-pressed="${!short}">詳しく</button></div></header>`
-    + `<div class="rx-grid"><aside class="rx-side">${q}${toc}</aside><div class="rx-main">`
+    + `<div class="rx-grid"><aside class="rx-side">${q}${toc}${kbRow}</aside><div class="rx-main">`
     + secs.map(s => `<section class="rx-sec" id="${pfx}-s-${s.key}" data-sec="${s.key}" data-short="${SECTION_OF[s.key].short ? 1 : 0}"><h4 class="rx-sec-h">${SECTION_OF[s.key].label}</h4>${s.blocks.map(b => blockHTML(b, doc, ctx)).join('')}</section>`).join('')
     + `</div></div></section>`;
 }
@@ -370,6 +395,8 @@ export function mountRich(root, doc, ctx) {
   const q = box.querySelector('.rx-q');
   if (q && typeof matchMedia === 'function' && matchMedia('(min-width: 960px)').matches) q.open = true;
   box.addEventListener('click', (ev) => {
+    const k = ev.target.closest('[data-kb]');
+    if (k && ctx.openKB) { ev.preventDefault(); ctx.openKB(k.dataset.kb, k); return; }
     const j = ev.target.closest('[data-jump]');
     if (j) {
       const t = document.getElementById(j.dataset.jump);
