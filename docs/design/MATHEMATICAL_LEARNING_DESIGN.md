@@ -163,3 +163,13 @@ v1 のデータは `tests/fixtures/kb-v1/` に残し、移行して検査が通�
 - 証明の各段に根拠（使う定義・定理・仮定・前の段）。
 - 作成者・出典・確認状態は Phase 4 と同じ規則（AI は確認者にできない）。新しいデータもすべて AI 作成の下書き。
 - 人による確認は開発の妨げにしない：未確認のデータでも検査・表示・テストはすべて動く。
+
+## 8. 実装（2026-12-19、v0.10.0）
+
+- `js/kb.js`：`euclea.kb/2` の検査・移行・グラフ（`edgesOf(K, view)`、view は `math`・`proof`・`learn`・`class`）・証明の構造の検査（`validateProof`）・問題との関係（`linksFor`・`linksForProblem`）。v1 のデータは `migrateKB` で読み替えてから同じ関数で扱う（`validateKB` の結果の `legacy` が真）
+- `js/kbview.js`：講義ページ（`recordPageHTML`。節が空なら出さない）・証明の段（`proofHTML`）・問題の画面の「関係する概念・定理」（`problemKBHTML`）・知識マップ（`knowledgeMapSVG(K, ids, { view })`・`areaMapSVG`）
+- 図・グラフは Phase 3 の部品をそのまま使う（`js/rich.js` の `standaloneBlockHTML`・`mountWidget`、`js/plot.js`）。平均値の定理の図のため、`plot.js` に弦（`secant`）を足した（端点が有理数なら傾きを厳密に出す）
+- 検算の結果の種類（`checks[].mode`：`exact`・`points`・`numeric`・`exact+numeric`）をデータに書き、画面で「厳密」「数値・証明ではない」などと書き分ける。書いた種類が実際の検算（`tools/rich_checks.mjs` の `runCheck`）の結果と同じことをテストで確かめる（データだけ書き換えて「厳密」と見せることはできない）
+- 知識マップは、1 つの層が 8 個を超えるとその層を折り返す（同じ層の中には辺が無いので、どの辺も上から下を向いたまま）
+- 数学的依存の図には、分類（`special_case_of`）を点線で重ねるが、配置（層）には使わない
+- 設計 §1-2 からの変更：`statement_uses` は「配列であること」だけを要求する（命題を述べるのに知識体系の概念が要らない定理もあるため。空の配列なら数学的依存の図では孤立する）

@@ -1,7 +1,10 @@
-// 数学知識体系（Phase 4）のブラウザでのテスト（Playwright・Chromium）
+// 数学知識体系（Phase 4・5）のブラウザでのテスト（Playwright・Chromium）
 //   node tests/e2e_kb.mjs
-//   ・一覧・概念・定理・知識マップの画面（スマートフォン・PC、ライト・ダーク）：数式・はみ出し・エラー
-//   ・定理の仮定（H1…）への移動、旧 ID のリンク、無い ID、絞り込み、知識マップの枠から各ページへ
+//   ・一覧・講義ページ（概念・定理）・知識マップ 4 種類（スマートフォン・PC、ライト・ダーク）：数式・はみ出し・エラー
+//   ・講義の目次・定理の仮定（H1…）・証明の段（S1…）の根拠への移動、図の中の動かせる教材、旧 ID のリンク、無い ID、絞り込み
+//   ・知識マップの種類の切り替え（学ぶ順・数学的依存・証明の依存・分野別）、枠から各ページへ
+//   ・問題の画面の「関係する概念・定理」（解答を読んで確かめた関係だけ）
+//   期待する個数は data/kb.json から計算する（数を手で書かない）
 //   ・演習の詳しい解説から概念・定理の説明を重ねて開く（画面は移らない・記録は今までどおり）
 //   ・data/kb.json が読めなくても詳しい解説は出る
 //   ・配信用の dist/（CSP）・Service Worker で、オフラインでも概念・定理の画面が開く
@@ -11,6 +14,12 @@ import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { chromium, startServer, openPage, selfMode, root, UI_STATE } from './ui_screens.mjs';
+import { indexKB, edgesOf, linksForProblem, linksFor, proofRequires } from '../js/kb.js';
+import { mapIds } from '../js/kbview.js';
+
+const K = indexKB(JSON.parse(fs.readFileSync(path.join(root, 'data/kb.json'), 'utf8')));
+const T = (id) => K.byId.get(id);
+const inArea = (a) => K.all.filter(r => r.area === a).length;
 
 let fail = 0, pass = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -29,7 +38,7 @@ try {
   for (const [vname, viewport] of [['スマートフォン', { width: 390, height: 844 }], ['PC', { width: 1280, height: 860 }]]) for (const scheme of ['light', 'dark']) {
     const tag = `${vname}・${scheme}`;
     const { ctx, page } = await openPage(browser, { viewport, scheme });
-    for (const [hash, h1] of [['#kb', '概念・定理'], ['#concept=c.la.eigenvalue', '固有値・固有ベクトル'], ['#theorem=t.an.lhopital', 'ロピタルの定理'], ['#theorem=t.de.picard-lindelof', '解の存在と一意性'], ['#kmap', '知識マップ'], ['#kmap=t.an.taylor', '知識マップ：テイラー']]) {
+    for (const [hash, h1] of [['#kb', '概念・定理'], ['#concept=c.la.eigenvalue', '固有値・固有ベクトル'], ['#theorem=t.an.lhopital', 'ロピタルの定理'], ['#theorem=t.de.picard-lindelof', '解の存在と一意性'], ['#kmap', '知識マップ：学ぶ順'], ['#kmap=t.an.taylor', '知識マップ：学ぶ順（テイラー'], ['#kmap=view:math', '知識マップ：数学的依存'], ['#kmap=view:proof,t.an.evt', '知識マップ：証明の依存（最大値'], ['#kmap=view:areas', '知識マップ：分野別'], ['#concept=c.an.uniform-convergence', '一様収束'], ['#theorem=t.an.bolzano-weierstrass', T('t.an.bolzano-weierstrass').name]]) {
       await page.goto(U + hash); await page.waitForTimeout(900);
       const m = await metrics(page);
       ok(m.h1.startsWith(h1), `${tag} ${hash}：見出し（${m.h1}）`);
@@ -40,6 +49,9 @@ try {
     await page.goto(U + '#kmap'); await page.waitForTimeout(700);
     const col = await page.evaluate(() => { const r = document.querySelector('.kbm-n rect'), t = document.querySelector('.kbm-n text'), w = document.querySelector('.kbm-wrap'); return { fill: getComputedStyle(r).fill, stroke: getComputedStyle(r).stroke, text: getComputedStyle(t).fill, bg: getComputedStyle(w).backgroundColor }; });
     ok(col.stroke !== col.fill && col.text !== col.fill, `${tag}：知識マップの枠・文字・地の色が違う（${JSON.stringify(col)}）`);
+    await page.goto(U + '#theorem=t.an.mvt'); await page.waitForTimeout(900);
+    const sc = await page.evaluate(() => { const s = document.querySelector('.kb-step'), c = getComputedStyle(s); return { bg: c.backgroundColor, fg: c.color, bd: c.borderColor, svg: document.querySelectorAll('.kb-sec[data-sec="figures"] svg').length }; });
+    ok(sc.bg !== sc.fg && sc.bd !== sc.bg && sc.svg >= 1, `${tag}：証明の段の地・文字・枠の色が違い、図がある（${JSON.stringify(sc)}）`);
     ok(page.errors.length === 0, `${tag}：エラーなし ${page.errors.join(' / ')}`);
     if (scheme === 'dark') await page.screenshot({ path: path.join(os.tmpdir(), `kb-${vname}-map.png`) }).catch(() => {});
     await ctx.close();
@@ -49,22 +61,32 @@ try {
   {
     const { ctx, page } = await openPage(browser, { viewport: { width: 390, height: 844 } });
     // 定理：破れている仮定のボタンで仮定へ（ハッシュは変わらない）
+    const rolle = T('t.an.rolle');
     await page.goto(U + '#theorem=t.an.rolle'); await page.waitForTimeout(800);
-    const hyp = await page.locator('.kb-hyp li').count();
-    ok(hyp === 3, `ロルの定理：仮定 H1〜H3（${hyp}）`);
-    ok(await page.locator('.kb-viol').count() === 3, 'ロルの定理：適用できない例 3 つに、破れている仮定');
-    await page.locator('.kb-hlink[data-jump="kb-H2"]').first().click(); await page.waitForTimeout(800);
+    const hyp = await page.locator('.kb-lecture .kb-hyp li').count();
+    ok(hyp === rolle.hypotheses.length, `ロルの定理：仮定 H1〜（${hyp}）`);
+    ok(await page.locator('.kb-viol').count() === rolle.failures.filter(f => f.violates).length, 'ロルの定理：適用できない例すべてに、破れている仮定');
+    await page.locator('.kb-viol .kb-hlink[data-jump="kb-H2"]').first().click(); await page.waitForTimeout(800);
     const top = await page.evaluate(() => document.getElementById('kb-H2').getBoundingClientRect().top);
     ok(top > 0 && top < 844 && await page.evaluate(() => location.hash) === '#theorem=t.an.rolle', `仮定 H2 へ移動し、画面は変わらない（top ${Math.round(top)}）`);
-    // 証明を開く
-    await page.locator('.kb-proof summary').click(); await page.waitForTimeout(200);
-    ok(await page.locator('.kb-proof li').first().isVisible(), '証明を開ける');
-    // 使う定理のチップ → そのページ
-    await page.locator('.chips .kb-chip.theorem').first().click(); await page.waitForTimeout(800);
-    ok(await page.evaluate(() => location.hash) === '#theorem=t.an.evt', `使う定理（最大値・最小値の定理）のページへ（${await page.evaluate(() => location.hash)}）`);
+    // 講義の目次 → 証明の節
+    await page.locator('.kb-toc-i[data-jump="kb-sec-proof"]').click(); await page.waitForTimeout(800);
+    const ptop = await page.evaluate(() => document.getElementById('kb-sec-proof').getBoundingClientRect().top);
+    ok(ptop >= -2 && ptop < 300, `目次から「証明」の節へ（top ${Math.round(ptop)}）`);
+    // 証明の段：すべて表示され、根拠の段へ移れる
+    ok(await page.locator('.kb-step').count() === rolle.proof.steps.length, `証明の段（${rolle.proof.steps.length}）をすべて表示`);
+    const last = rolle.proof.steps.at(-1), back = last.from[0];
+    await page.locator(`#kb-${last.id} .kb-hlink[data-jump="kb-${back}"]`).click(); await page.waitForTimeout(800);
+    const stop = await page.evaluate((id) => document.getElementById('kb-' + id).getBoundingClientRect().top, back);
+    ok(stop > 0 && stop < 844, `結論の段 ${last.id} の根拠 ${back} へ移動（top ${Math.round(stop)}）`);
+    ok(await page.locator('.kb-auto').filter({ hasText: '自動検証：なし' }).count() === rolle.proof.steps.filter(x => !x.check).length, '検算のない段はすべて「自動検証：なし」');
+    // 証明で使う定理 → そのページ
+    const firstT = proofRequires(rolle).find(x => x.startsWith('t.'));
+    await page.locator('.kb-sec[data-sec="theorems"] .kb-tbrief a').first().click(); await page.waitForTimeout(800);
+    ok(await page.evaluate(() => location.hash) === `#theorem=${firstT}`, `証明で使う定理のページへ（${await page.evaluate(() => location.hash)}）`);
     // 旧 ID・種類の違うハッシュは今のページへ
     await page.goto(U + '#concept=c.an.lhopital'); await page.waitForTimeout(800);
-    ok(await page.evaluate(() => location.hash) === '#theorem=t.an.lhopital' && (await page.locator('h1').innerText()) === 'ロピタルの定理', '旧 ID（#concept=c.an.lhopital）は今のページ（#theorem=t.an.lhopital）へ');
+    ok(await page.evaluate(() => location.hash) === '#theorem=t.an.lhopital' && (await page.locator('h1').innerText()) === T('t.an.lhopital').name, '旧 ID（#concept=c.an.lhopital）は今のページ（#theorem=t.an.lhopital）へ');
     await page.goto(U + '#concept=c.la.nothing'); await page.waitForTimeout(600);
     ok(/見つかりません/.test(await page.locator('#view').innerText()), '無い ID は「見つかりません」');
     // 一覧の絞り込み
@@ -73,17 +95,31 @@ try {
     const rows = await page.locator('.kb-row').allInnerTexts();
     ok(rows.length >= 3 && rows.every(t => /固有/.test(t)), `一覧の絞り込み「固有」（${rows.length} 件）`);
     // 概念のページ：前提（学ぶ順）・関連問題
-    await page.goto(U + '#concept=c.la.diagonalization'); await page.waitForTimeout(800);
-    ok(await page.locator('.kb-pre li').count() >= 3 && await page.locator('.kb-pre li.direct').count() === 2, '対角化：前提の全体と、直接の前提 2 つ');
-    ok(await page.locator('.kb-prow').count() >= 3, '対角化：関連問題・使う詳しい解説');
-    // 関連問題を押すと、その問題の演習が始まる（既存の #ids= の仕組み）
+    const dg = 'c.la.diagonalization', directN = new Set(edgesOf(K, 'learn').filter(e => e.from === dg).map(e => e.to)).size;
+    await page.goto(U + '#concept=' + dg); await page.waitForTimeout(800);
+    ok(await page.locator('.kb-pre li').count() >= directN && await page.locator('.kb-pre li.direct').count() === directN, `対角化：前提の全体と、直接の前提 ${directN} つ`);
+    ok(await page.locator('.kb-sec[data-sec="problems"] .kb-prow').count() >= linksFor(K, dg).length && linksFor(K, dg).length >= 1, '対角化：関連問題（解答を読んで確かめた関係）');
     await page.locator('.kb-prow').first().click(); await page.waitForTimeout(1500);
     ok(await page.locator('.qhtml').count() >= 1, '関連問題から演習を始められる');
-    // 知識マップ：枠を押すとそのページへ
+    // 図の中の動かせる教材（リッチ解説の部品）
+    await page.goto(U + '#concept=c.an.derivative'); await page.waitForTimeout(1200);
+    ok(await page.locator('.kb-sec[data-sec="figures"] .rx-int svg').count() >= 1, '微分のページ：接線の教材が動く形で表示される');
+    // 知識マップ：分野・種類の切り替え、枠を押すとそのページへ
     await page.goto(U + '#kmap=area:la'); await page.waitForTimeout(800);
     const nn = await page.locator('.kbm-n').count();
-    ok(nn === 12, `線形代数の知識マップ：8 概念 + 4 定理（${nn}）`);
+    ok(nn === inArea('la'), `線形代数の知識マップ（${nn}）`);
     ok(await page.locator('.kbm-list li').count() === nn, '知識マップと同じ内容の文字の一覧');
+    await page.locator('.kb-views a', { hasText: '数学的依存' }).click(); await page.waitForTimeout(800);
+    const mm = mapIds(K, 'view:math,area:la'), mset = new Set(mm.ids);
+    const want = edgesOf(K, 'math').filter(e => mset.has(e.from) && mset.has(e.to)).length + edgesOf(K, 'class').filter(e => mset.has(e.from) && mset.has(e.to)).length;
+    ok(await page.evaluate(() => location.hash) === '#kmap=view:math,area:la' && await page.locator('.kbm path.kbm-e').count() === want, `種類の切り替え：数学的依存（分野はそのまま、線 ${want} 本）`);
+    await page.locator('.kb-views a', { hasText: '証明の依存' }).click(); await page.waitForTimeout(800);
+    ok(await page.locator('.kbm-n').count() === mapIds(K, 'view:proof,area:la').ids.length, '種類の切り替え：証明の依存');
+    await page.locator('.kb-views a', { hasText: '分野別' }).click(); await page.waitForTimeout(800);
+    ok(await page.locator('.kbm-n.area').count() === 4 && await page.locator('.kb-atable tbody tr').count() === 4, '分野別の全体構造：4 分野と表');
+    await page.locator('.kbm-n.area').nth(2).click(); await page.waitForTimeout(800);
+    ok(/^#kmap=view:learn,area:/.test(await page.evaluate(() => location.hash)), '分野を押すとその分野の学ぶ順の図へ');
+    await page.goto(U + '#kmap=area:la'); await page.waitForTimeout(800);
     await page.locator('.kbm-n[data-id="c.la.jordan"]').click(); await page.waitForTimeout(800);
     ok(await page.evaluate(() => location.hash) === '#concept=c.la.jordan', '知識マップの枠からページへ');
     // 解法カードの一覧から入れる
@@ -105,14 +141,16 @@ try {
     const h0 = await page.evaluate(() => location.hash);
     await page.locator('.rx-thm .kb-chip').first().click(); await page.waitForTimeout(700);
     ok(await page.locator('#kbsheet [role="dialog"]').count() === 1 && /ロピタルの定理/.test(await page.locator('#kbsheet h2').innerText()), '定理ブロックからロピタルの定理の説明を重ねて開く');
-    ok(await page.locator('#kbsheet .kb-hyp li').count() === 4, '重ねた説明に仮定 H1〜H4');
+    ok(await page.locator('#kbsheet .kb-hyp li').count() === T('t.an.lhopital').hypotheses.length, '重ねた説明に仮定がすべて');
     ok(await page.evaluate(() => location.hash) === h0 && await page.locator('#solbox').count() === 1, '画面は移らない（演習の画面のまま）');
     ok(await page.evaluate(() => document.activeElement.classList.contains('kb-close')), '開いたら「閉じる」にフォーカス');
     for (let i = 0; i < 8; i++) await page.keyboard.press('Tab');
     ok(await page.evaluate(() => !!document.activeElement.closest('#kbsheet')), 'Tab を押してもフォーカスは説明の中');
     await page.locator('#kbsheet button[data-kb]').first().click(); await page.waitForTimeout(500);
-    ok(/コーシーの平均値の定理/.test(await page.locator('#kbsheet h2').innerText()), '説明の中の前提から、別の説明へ');
-    ok((await page.locator('#kbsheet a[target="_blank"]').getAttribute('href')).startsWith('#theorem='), '全体のページは新しいタブ');
+    const firstPre = T(edgesOf(K, 'learn').find(e => e.from === 't.an.lhopital').to).name;
+    ok((await page.locator('#kbsheet h2').innerText()) === firstPre, `説明の中の前提から、別の説明へ（${firstPre}）`);
+    const preR = K.all.find(r => r.name === firstPre);
+    ok((await page.locator('#kbsheet a[target="_blank"]').getAttribute('href')) === `#${preR.type}=${preR.id}`, '全体のページ（講義ページ）は新しいタブ');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     ok(await page.locator('#kbsheet').count() === 0, 'Esc で閉じる');
     await page.locator('.rx-kbref').first().click(); await page.waitForTimeout(500);
@@ -124,6 +162,32 @@ try {
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
     ok(st.problems['AN-01-011'] && !/"(c|t)\.(an|sr|la|de)\./.test(JSON.stringify(st)), '自己採点は記録され、記録に知識体系の項目は入らない');
     ok(page.errors.length === 0, `重ねた説明：エラーなし ${page.errors.join(' / ')}`);
+    await ctx.close();
+  }
+  // 問題の画面：この問題に関係する概念・定理（解答を読んで確かめた関係だけ）
+  {
+    const pid = 'AN-05-007', ls = linksForProblem(K, pid);
+    const { ctx, page } = await openPage(browser, { viewport: { width: 1280, height: 860 } });
+    await selfMode(page, U);
+    await page.evaluate((p) => __lemma.open([p]), pid); await page.waitForTimeout(900);
+    ok(await page.locator('.kb-pkb').count() === 0, '解答を開く前は出さない');
+    await page.locator('#conf button').nth(1).click(); await page.click('#reveal');
+    await page.waitForSelector('.kb-pkb .kb-chip', { timeout: 8000 }).catch(() => {});
+    ok(ls.length >= 1 && await page.locator('.kb-pkb .kb-chip').count() === ls.length, `${pid}：関係する概念・定理のチップ（${ls.length}）`);
+    ok(/人の確認はまだ/.test(await page.locator('.kb-pkb').innerText()), '関係は AI によるもので未確認と表示');
+    const h0 = await page.evaluate(() => location.hash);
+    await page.locator('.kb-pkb .kb-chip[data-kb="t.de.gronwall"]').click(); await page.waitForTimeout(700);
+    ok(/グロンウォール/.test(await page.locator('#kbsheet h2').innerText()) && await page.evaluate(() => location.hash) === h0, 'チップからグロンウォールの不等式の説明を重ねて開き、画面は移らない');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    ok(st.problems[pid] && !/"(c|t)\.(an|sr|la|de)\./.test(JSON.stringify(st)), '自己採点は今までどおり記録され、記録に知識体系の項目は入らない');
+    // 関係のない問題には何も出さない
+    const none = [...new Set(JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.map(e => e.id))].find(p => !linksForProblem(K, p).length && /^AN-01-/.test(p));
+    await page.evaluate((p) => __lemma.open([p]), none); await page.waitForTimeout(900);
+    await page.locator('#conf button').nth(1).click(); await page.click('#reveal'); await page.waitForTimeout(1500);
+    ok(await page.locator('.kb-pkb').count() === 0, `関係のない問題（${none}）には出さない`);
+    ok(page.errors.length === 0, `問題の画面：エラーなし ${page.errors.join(' / ')}`);
     await ctx.close();
   }
   // data/kb.json が読めないときも詳しい解説は出る（チップが出ないだけ）
@@ -182,7 +246,11 @@ try {
     await ctx.setOffline(true);
     await page.reload().catch(() => {}); await page.waitForTimeout(1500);
     await page.goto(D + '#kmap=area:de').catch(() => {}); await page.waitForTimeout(1200);
-    ok(await page.locator('.kbm-n').count() === 9, `dist・オフライン：微分方程式の知識マップ（${await page.locator('.kbm-n').count()}）`);
+    ok(await page.locator('.kbm-n').count() === inArea('de'), `dist・オフライン：微分方程式の知識マップ（${await page.locator('.kbm-n').count()}）`);
+    await page.goto(D + '#kmap=view:proof').catch(() => {}); await page.waitForTimeout(1200);
+    ok(await page.locator('.kbm-n').count() === mapIds(K, 'view:proof').ids.length, 'dist・オフライン：証明の依存の図');
+    await page.goto(D + '#theorem=t.de.gronwall').catch(() => {}); await page.waitForTimeout(1200);
+    ok(await page.locator('.kb-step').count() === T('t.de.gronwall').proof.steps.length && await page.locator('.kb-sec[data-sec="figures"] svg, .kb-sec .katex').count() > 3, 'dist・オフライン：定理の講義ページ（証明の段・数式）');
     await page.goto(D + '#concept=c.de.lipschitz').catch(() => {}); await page.waitForTimeout(1000);
     ok(/リプシッツ/.test(await page.locator('h1').innerText()) && await page.locator('.katex').count() > 3, 'dist・オフライン：概念のページと数式');
     ok(errs.length === 0, `dist（CSP）：エラー・CSP 違反なし ${errs.join(' / ')}`);
