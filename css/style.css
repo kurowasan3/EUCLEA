@@ -1296,10 +1296,6 @@ ul.wb-note { padding-left: 1.2em; margin: 6px 0; }
 .kb-viol { display: inline-block; font-size: 12px; font-weight: 700; color: var(--bad-ink); border: 1px dashed var(--bad); border-radius: 4px; padding: 0 6px; margin-right: 6px; }
 .kb-hlink { border: 0; background: none; padding: 0 2px; color: inherit; font: inherit; text-decoration: underline; }
 .kb-ck { font-size: 11px; border: 1px solid var(--ok); color: var(--ok-ink); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
-.kb-proof { margin: 8px 0; border: 1px solid var(--line); border-radius: var(--r-8); padding: 4px 12px; }
-.kb-proof > summary { cursor: pointer; font-weight: 700; min-height: 36px; display: flex; align-items: center; }
-.kb-proof ol { padding-left: 1.3em; }
-.kb-proof li p { margin: 4px 0; line-height: 1.8; }
 .kb-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 6px 0; }
 .kb-dl dt { color: var(--ink-3); font-size: 13px; padding-top: 4px; }
 .kb-dl dd { margin: 0; }
@@ -1319,7 +1315,7 @@ button.kb-chip { font: inherit; cursor: pointer; }
 .kb-rows { display: grid; gap: 4px; }
 .kb-row { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-8); color: inherit; text-decoration: none; min-height: 44px; }
 .kb-row.theorem { border-style: double; border-width: 3px; padding: 6px 8px; }
-.kb-areas .chip.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.kb-areas .chip.on, .kb-views .chip.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .rx-kbrow { margin: 6px 0; }
 .rx-kbrow p { margin: 2px 0; }
 .rx-kbref { border: 0; background: none; padding: 0 1px; font: inherit; color: var(--primary); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
@@ -1357,3 +1353,37 @@ button.kb-chip { font: inherit; cursor: pointer; }
 .kbm-list li { margin: 3px 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (min-width: 960px) { .kb-mappage .kbm-wrap { --kbm-w: min(1160px, calc(100vw - 48px)); width: var(--kbm-w); max-width: none; margin-left: calc(50% - var(--kbm-w) / 2); } }
+/* Phase 5：講義ページ・証明の段・図の種類（docs/design/MATHEMATICAL_LEARNING_DESIGN.md） */
+.kb-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.kb-toc-i { border: 1px solid var(--line); background: var(--surface-2); border-radius: var(--r-full); padding: 3px 12px; min-height: 32px; font-size: 12.5px; }
+.kb-sec { scroll-margin-top: 16px; }
+.kb-lecture h2 { scroll-margin-top: 16px; }
+.kb-secn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--primary); color: var(--primary); font-size: 12px; margin-right: 8px; }
+.kb-tag { font-size: 11px; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 4px; color: var(--ink-2); }
+.kb-tbrief { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-8); border-left: 3px double var(--primary); }
+.kb-tbrief p { margin: 2px 0; }
+.kb-steps { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; counter-reset: none; }
+.kb-step { border: 1px solid var(--line); border-radius: var(--r-8); padding: 8px 12px; background: var(--card); scroll-margin-top: 80px; line-height: 1.8; }
+.kb-step.conclusion { border-width: 2px; border-color: var(--primary); }
+.kb-step.contradiction { border-left: 4px dashed var(--bad); }
+.kb-step.case { border-left: 4px solid var(--key); }
+.kb-step p { margin: 2px 0; }
+.kb-step-h { display: flex; gap: 8px; align-items: center; }
+.kb-sid { font-weight: 700; font-size: 12.5px; border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 0 6px; }
+.kb-role { font-size: 12px; color: var(--ink-3); }
+.kb-basis-k { display: inline-block; font-size: 11px; font-weight: 700; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+.kb-note { color: var(--ink-2); }
+.kb-auto { color: var(--ink-3); }
+.kb-pkb { margin: 12px 0 0; }
+.kb-pkb p { margin: 2px 0; }
+.kb-atable { border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+.kb-atable th, .kb-atable td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; }
+.kbm-e.def { stroke: var(--ink-2); stroke-width: 1.6; }
+.kbm-e.stu { stroke: var(--ink-3); stroke-width: 1.1; }
+.kbm-e.prf { stroke: var(--bad); stroke-width: 1.3; }
+.kbm-e.lrn { stroke: var(--g-label); stroke-width: 1.4; }
+.kbm-e.area { stroke: var(--ink-2); }
+.kbm-cnt { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--g-bg); stroke-width: 4px; }
+.kbm-an { font-size: 15px; font-weight: 700; }
+.kbm-n.area rect { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 1.6; }
+.kb-ck.num { border-style: dashed; }

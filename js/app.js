@@ -31,7 +31,8 @@ import { validateRich, renderRich, mountRich } from './rich.js';
 import * as M_KB from './kb.js';
 import * as M_KBV from './kbview.js';
 import { indexKB, richUsage } from './kb.js';
-import { conceptPageHTML, theoremPageHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, mapIds, mapLegendHTML, hrefOf as kbHref, kindLabel as kbKind } from './kbview.js';
+import { recordPageHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, areaMapSVG, mapIds, mapLegendHTML, problemKBHTML, MAP_VIEWS, hrefOf as kbHref, kindLabel as kbKind } from './kbview.js';
+import { mountWidget } from './rich.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -537,7 +538,7 @@ function kbJumps(root) {
     const j = ev.target.closest('[data-jump]');
     if (!j) return;
     const t = document.getElementById(j.dataset.jump);
-    if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('rx-flash'); setTimeout(() => t.classList.remove('rx-flash'), 1200); }
+    if (t) { t.scrollIntoView({ behavior: 'smooth', block: /^H[1-6]$/.test(t.tagName) ? 'start' : 'center' }); t.classList.add('rx-flash'); setTimeout(() => t.classList.remove('rx-flash'), 1200); }
   });
 }
 function renderKB(q = '') {
@@ -551,36 +552,52 @@ function renderKBRecord(tab, id) {
   const r = KB.K.resolve(id);
   if (!r) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その概念・定理は見つかりません。</p><a class="btn" href="#kb">概念・定理の一覧へ</a>'; return; }
   if (r.id !== id || (tab === 'concept') !== (r.type === 'concept')) { history.replaceState(null, '', kbHref(r)); }   // 旧 ID・種類の違うハッシュは今のページへ
-  view.innerHTML = r.type === 'concept' ? conceptPageHTML(KB.K, r.id, kbCtx()) : theoremPageHTML(KB.K, r.id, kbCtx());
+  view.innerHTML = recordPageHTML(KB.K, r.id, kbCtx());
   document.title = `${r.name}｜EUCLEA`;
   math(view);
   kbJumps(view);
+  // 図・グラフの中の動かせる教材（リッチ解説と同じ部品）
+  for (const host of view.querySelectorAll('.rx-int')) {
+    const f = (r.figures || []).find(x => x.id === host.dataset.block);
+    if (f) mountWidget(host.querySelector('.rx-int-body'), f, r.objects || {}, { math, tex });
+  }
 }
 function renderKMap(arg = '') {
   if (!KB) return withKB(() => renderKMap(arg));
   const K = KB.K, sel = mapIds(K, arg);
-  if (!sel.ids.length) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その概念・定理は見つかりません。</p><a class="btn" href="#kmap">知識マップ（すべて）へ</a>'; return; }
-  const m = knowledgeMapSVG(K, sel.ids, { focus: sel.focus });
-  const opt = (a, label) => `<a class="chip${arg === a ? ' on' : ''}" href="#kmap${a ? '=' + a : ''}"${arg === a ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  const list = m.layers.flat().map(id => {
-    const r = K.byId.get(id);
-    const dep = m.edges.filter(e => e.from === id).map(e => K.byId.get(e.to));
-    return `<li><a href="${kbHref(r)}">${esc(r.name)}</a> <span class="muted small">${kbKind(r)}</span>${dep.length ? `<span class="small">　← ${dep.map(x => esc(x.name)).join('、')}</span>` : ''}</li>`;
-  }).join('');
+  if (!sel.ids.length) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その概念・定理は見つかりません。</p><a class="btn" href="#kmap">知識マップへ</a>'; return; }
+  const viewTab = (v) => { const a = [`view:${v}`, ...(v !== 'areas' && sel.focus ? [sel.focus] : []), ...(v !== 'areas' && sel.area ? [`area:${sel.area}`] : [])].join(','); return `<a class="chip${sel.view === v ? ' on' : ''}" href="#kmap=${a}"${sel.view === v ? ' aria-current="page"' : ''}>${esc(MAP_VIEWS[v])}</a>`; };
+  const areaTab = (a, label) => { const on = (sel.area || '') === a && !sel.focus; return `<a class="chip${on ? ' on' : ''}" href="#kmap=view:${sel.view === 'areas' ? 'learn' : sel.view}${a ? ',area:' + a : ''}"${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`; };
+  let fig, list;
+  if (sel.view === 'areas') {
+    const m = areaMapSVG(K);
+    fig = m.svg;
+    list = `<table class="kb-atable"><caption class="small muted">分野ごとの項目数と、分野をまたぐ依存（学ぶ順）の本数</caption><thead><tr><th scope="col">分野</th><th scope="col">概念</th><th scope="col">定理</th><th scope="col">分野の中の依存</th></tr></thead><tbody>${M_KB.AREAS.map(a => `<tr><th scope="row"><a href="#kmap=view:learn,area:${a.key}">${esc(a.name)}</a></th><td>${m.count[a.key].concepts}</td><td>${m.count[a.key].theorems}</td><td>${m.count[a.key].inner}</td></tr>`).join('')}</tbody></table>
+      <ul class="kbm-list">${m.cross.map(e => `<li>${esc(M_KB.AREA_NAME[e.to])} は ${esc(M_KB.AREA_NAME[e.from])} の項目を ${e.n} 回前提にする</li>`).join('')}</ul>`;
+  } else {
+    const m = knowledgeMapSVG(K, sel.ids, { focus: sel.focus, view: sel.view });
+    fig = m.svg;
+    list = `<ol class="kbm-list">${m.layers.flat().map(id => {
+      const r = K.byId.get(id);
+      const dep = m.edges.filter(e => e.from === id).map(e => K.byId.get(e.to));
+      return `<li><a href="${kbHref(r)}">${esc(r.name)}</a> <span class="muted small">${kbKind(r)}</span>${dep.length ? `<span class="small">　← ${dep.map(x => esc(x.name)).join('、')}</span>` : ''}</li>`;
+    }).join('')}</ol>`;
+  }
   view.innerHTML = `<div class="fade-in kb-page kb-mappage">
     <a class="back" href="#kb">‹ 概念・定理の一覧</a>
     <div class="kicker">数学の知識体系</div>
-    <h1>知識マップ${sel.focus ? `：${esc(sel.title)}` : ''}</h1>
-    <p class="sub">データの関係（前提・発展・特殊な場合・定理が使う定義と補題）から作った図。上が前提、下が発展。${sel.focus ? 'この概念・定理の前提をさかのぼった全体と、これを直接使うもの。' : ''}枠を押すとそのページへ。</p>
-    <p class="chips kb-areas">${opt('', 'すべて')}${M_KB.AREAS.map(a => opt('area:' + a.key, a.name)).join('')}</p>
-    ${mapLegendHTML()}
-    <div class="kbm-wrap" tabindex="0" aria-label="知識マップ（横に動かせます）">${m.svg}</div>
-    <p class="small muted">関連（related）と「利用する定理」の線は省いています。各ページの「関係」に一覧があります。</p>
-    <h2>文字の一覧（学ぶ順。← の右は前提）</h2>
-    <ol class="kbm-list">${list}</ol>
+    <h1>知識マップ：${esc(MAP_VIEWS[sel.view])}${sel.focus ? `（${esc(sel.title)}）` : sel.area ? `（${esc(sel.title)}）` : ''}</h1>
+    <p class="sub">${sel.view === 'areas' ? '分野ごとの項目数と、分野をまたぐ依存。分野を押すとその分野の学ぶ順の図へ。' : `${esc(M_KB.GRAPHS[sel.view].note)}から作った図。上が前提、下がそれに依存するもの。${sel.focus ? 'この項目の前提をさかのぼった全体と、これを直接使うもの。' : ''}枠を押すとそのページへ。`}</p>
+    <p class="chips kb-views" aria-label="図の種類">${['learn', 'math', 'proof', 'areas'].map(viewTab).join('')}</p>
+    ${sel.view === 'areas' ? '' : `<p class="chips kb-areas" aria-label="分野">${areaTab('', 'すべて')}${M_KB.AREAS.map(a => areaTab(a.key, a.name)).join('')}</p>`}
+    ${mapLegendHTML(sel.view)}
+    <div class="kbm-wrap" tabindex="0" aria-label="知識マップ（横に動かせます）">${fig}</div>
+    ${sel.view === 'learn' ? '<p class="small muted">関連（related）・特殊な場合・利用する定理の線は、この図では省いています。各ページの「関係」に一覧があります。</p>' : ''}
+    <h2>文字の一覧${sel.view === 'areas' ? '' : '（上の図と同じ順。← の右は前提）'}</h2>
+    ${list}
   </div>`;
   const f = view.querySelector('.kbm-n.focus');
-  if (f) { const w = view.querySelector('.kbm-wrap'); const r = f.getBBox(); w.scrollLeft = Math.max(0, r.x + r.width / 2 - w.clientWidth / 2); }
+  if (f) { const w = view.querySelector('.kbm-wrap'); const r = f.getBBox(); w.scrollLeft = Math.max(0, r.x + r.width / 2 - w.clientWidth / 2); w.scrollTop = Math.max(0, r.y - 80); }
 }
 // 演習の画面に重ねて出す説明（画面は移らない。全体のページは新しいタブ）
 function openKBSheet(id, opener) {
@@ -1310,7 +1327,19 @@ function answerFigureHTML(list) {
     '<p class="muted small afig-help">境界の実線は含む，破線は含まない。指でずらす・＋−で拡大縮小できます。</p>';
 }
 // リッチ解説（data/rich.json にあるときだけ。既存の解説はそのまま、その下に足す）。読めない・形が合わないときは出さない
+// 問題に関係する概念・定理（解答の本文を読んで確かめた関係だけ）。押すと演習の画面の上に説明
+function mountProblemKB(root) {
+  const host = root.querySelector('.kb-host:not([data-done])');
+  if (!host) return;
+  host.dataset.done = '1';
+  ensureKB().then(({ K }) => {
+    if (!host.isConnected) return;
+    host.innerHTML = problemKBHTML(K, host.dataset.pid);
+    host.addEventListener('click', (ev) => { const k = ev.target.closest('[data-kb]'); if (k) openKBSheet(k.dataset.kb, k); });
+  }).catch(() => { /* 知識体系が読めないときは出さない */ });
+}
 function mountRichHost(root, problemHTML) {
+  mountProblemKB(root);
   const host = root.querySelector('.rx-host:not([data-done])');
   if (!host) return;
   host.dataset.done = '1';
@@ -2288,7 +2317,7 @@ function renderWritten(step, e) {
         ${techChipsHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
-      </div><div class="rx-host" data-pid="${esc(e.id)}"></div>`;
+      </div><div class="kb-host" data-pid="${esc(e.id)}"></div><div class="rx-host" data-pid="${esc(e.id)}"></div>`;
   }
 
   function specAnswerHTML() {
@@ -3108,7 +3137,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.9.0（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.10.0（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
