@@ -298,6 +298,29 @@ export function proofSummary(R) {
   return { fail: v.filter(x => x.status === 'fail').length, warn: v.filter(x => x.status === 'warn').length, pass: v.filter(x => x.status === 'pass').length };
 }
 
+// グラフごとの循環（同値な概念をまとめてから）
+export function graphCycles(K) {
+  const rep = equivalenceClasses(K);
+  const nodes = uniq(K.all.map(r => rep(r.id)));
+  const out = {};
+  for (const view of ['math', 'proof', 'learn', 'class']) {
+    const edges = edgesOf(K, view).map(e => ({ from: rep(e.from), to: rep(e.to) }));
+    out[view] = { selfEquivalent: uniq(edges.filter(e => e.from === e.to).map(e => e.from)), cycles: findCycles(nodes, edges.filter(e => e.from !== e.to)) };
+  }
+  return out;
+}
+const normText = (x) => String(x || '').replace(/[\s　、。，．,.()（）]/g, '').toLowerCase();
+export function duplicatesOf(K) {
+  const out = [];
+  const seen = (what, key, val, id, map) => { if (!key) return; const e = map.get(key); if (e) { if (!e.ids.includes(id)) e.ids.push(id); } else map.set(key, { what, value: val, ids: [id] }); };
+  const names = new Map(), stm = new Map();
+  for (const r of K.all) {
+    for (const n of uniq([r.name, ...(r.aliases || [])])) seen('名前・別名', normText(n), n, r.id, names);
+    if (r.type === 'theorem') seen('命題の文', normText(r.statement), String(r.statement).slice(0, 30), r.id, stm);
+  }
+  for (const m of [names, stm]) for (const e of m.values()) if (e.ids.length > 1) out.push(e);
+  return out;
+}
 // ---------------------------------------------------------------- 検査
 export function validateKB(kb0, ctx = {}) {
   const errors = [], warnings = [];
@@ -461,13 +484,13 @@ export function validateKB(kb0, ctx = {}) {
     if (lk.has(key)) E(`${at}：重複（${l.kind}）`);
     lk.add(key);
   }
-  const rep = equivalenceClasses(K);
-  const nodes = uniq(K.all.map(r => rep(r.id)));
-  for (const view of ['math', 'proof', 'learn', 'class']) {
-    const edges = edgesOf(K, view).map(e => ({ from: rep(e.from), to: rep(e.to) }));
-    for (const e of edges) if (e.from === e.to) E(`${e.from}：同値な概念どうしの間に依存の関係があります（${GRAPHS[view].name}）`);
-    for (const c of findCycles(nodes, edges.filter(e => e.from !== e.to))) E(`循環参照（${GRAPHS[view].name}）：${c.join(' → ')}`);
+  const G = graphCycles(K);
+  for (const view of Object.keys(G)) {
+    for (const x of G[view].selfEquivalent) E(`${x}：同値な概念どうしの間に依存の関係があります（${GRAPHS[view].name}）`);
+    for (const c of G[view].cycles) E(`循環参照（${GRAPHS[view].name}）：${c.join(' → ')}`);
   }
+  // 重複の検査（同じ定理・概念を二重に登録しない）：名前・別名・命題の文
+  for (const d of duplicatesOf(K)) E(`重複：${d.what}「${d.value}」が ${d.ids.join('・')} にあります`);
   return { ok: errors.length === 0, errors, warnings, legacy };
 }
 
@@ -561,4 +584,80 @@ export function richUsage(K, richDocs) {
 export function checkedExamples(r) {
   const items = [...(r.examples || []), ...(r.nonExamples || []), ...(r.failures || [])];
   return { checked: items.filter(x => x.check).length, total: items.length };
+}
+
+// ---------------------------------------------------------------- 知識体系の監査（docs/design/KNOWLEDGE_CLOSURE_DESIGN.md §4）
+export function auditKB(K) {
+  const direct = [], indirect = [], facts = new Map();
+  for (const t of K.theorems) {
+    const F = proofFacts(K, t).unregistered;
+    if (F.length) direct.push({ id: t.id, items: F });
+    for (const f of F) { const k = `${f.kind}:${f.text}`; (facts.get(k) || facts.set(k, { kind: f.kind, text: f.text, at: [] }).get(k)).at.push(...f.steps.map(sid => `${t.id}@${sid}`)); }
+    const inh = inheritedUnregistered(K, t.id);
+    if (inh.length) indirect.push({ id: t.id, via: uniq(inh.map(x => x.via)) });
+  }
+  const G = graphCycles(K);
+  const used = new Set(K.theorems.flatMap(t => proofRequires(t)));
+  const touched = new Set();
+  for (const view of ['math', 'proof', 'learn', 'class']) for (const e of edgesOf(K, view)) { touched.add(e.from); touched.add(e.to); }
+  for (const r of K.concepts) for (const x of r.relations || []) { touched.add(r.id); touched.add(x.to); }
+  for (const l of K.links) { const r = K.resolve(l.target); if (r) touched.add(r.id); }
+  const notes = K.all.filter(r => /未登録/.test(`${r.explanation || ''}${r.definition || ''}${r.statement || ''}`)).map(r => ({ id: r.id, text: (r.explanation || '').match(/[^。]*未登録[^。]*。?/g) || [] }));
+  const byKind = {};
+  for (const l of K.links) byKind[l.kind || '(なし)'] = (byKind[l.kind || '(なし)'] || 0) + 1;
+  return {
+    counts: { concepts: K.concepts.length, theorems: K.theorems.length, links: K.links.length },
+    directUnregistered: direct, indirectUnregistered: indirect, unregisteredFacts: [...facts.values()],
+    cycles: Object.fromEntries(Object.entries(G).map(([v, x]) => [v, x.cycles])),
+    isolated: K.all.filter(r => !touched.has(r.id)).map(r => r.id),
+    unreferencedInProofs: { concepts: K.concepts.filter(r => !used.has(r.id)).map(r => r.id), theorems: K.theorems.filter(r => !used.has(r.id)).map(r => r.id) },
+    explanationNotes: notes,
+    duplicates: duplicatesOf(K),
+    links: { total: K.links.length, byKind, unreviewed: K.links.filter(l => l.status !== 'reviewed').length, withoutLinks: K.all.filter(r => !linksFor(K, r.id).length).map(r => r.id) },
+  };
+}
+
+// ---------------------------------------------------------------- 学習経路（docs/design/KNOWLEDGE_CLOSURE_DESIGN.md §6）
+export const PATH_STAGES = [
+  { key: 'concept', name: '概念の理解' }, { key: 'definition', name: '定義の習得' }, { key: 'theorem', name: '定理の理解' },
+  { key: 'proof', name: '証明の理解' }, { key: 'example', name: '例題' }, { key: 'exercise', name: '演習問題' }, { key: 'advanced', name: '発展内容' },
+];
+export const PATH_BASIS = {
+  target: '目標', statement: '命題に使う定義', math: '数学的に必要（定義・命題の依存）', recommended: '推奨（学ぶ順）',
+  about: 'この概念を扱う定理', proof: '証明で必要', link: '問題との関係',
+};
+export const EXAMPLE_KINDS = ['definition_understanding', 'conceptual_understanding', 'calculation'];
+export const EXERCISE_KINDS = ['theorem_application', 'proof', 'counterexample'];
+// ctx.level(pid)：問題の難易度（小さいほどやさしい。無ければ順序は ID 順）
+export function learningPath(K, id, ctx = {}) {
+  const r = K.resolve(id);
+  if (!r) return null;
+  const S = Object.fromEntries(PATH_STAGES.map(s => [s.key, []]));
+  const seen = new Set();
+  const put = (stage, item) => { const k = item.problem ? `p:${item.problem}:${item.target}` : `k:${item.id}`; if (seen.has(k)) return; seen.add(k); S[stage].push(item); };
+  const order = (ids) => learningOrder(K, ids);
+  // 1. 概念の理解
+  if (r.type === 'concept') put('concept', { id: r.id, basis: 'target' });
+  else for (const c of order((r.statement_uses || []).filter(x => K.byId.has(x)))) put('concept', { id: c, basis: 'statement' });
+  // 2. 定義の習得：数学的依存（定義・命題の依存）と、学ぶ順だけの前提を分ける
+  const mathPre = new Set(prerequisitesOf(K, r.id, 'math'));
+  const learnPre = prerequisitesOf(K, r.id, 'learn');
+  const proofPre = new Set(r.type === 'theorem' ? prerequisitesOf(K, r.id, 'proof') : []);
+  for (const c of learnPre.filter(x => K.byId.get(x).type === 'concept' && mathPre.has(x))) put('definition', { id: c, basis: 'math' });
+  for (const c of learnPre.filter(x => K.byId.get(x).type === 'concept' && !mathPre.has(x) && !proofPre.has(x))) put('definition', { id: c, basis: 'recommended' });
+  // 3. 定理の理解
+  const thms = r.type === 'theorem' ? [r.id] : order(theoremsAbout(K, r.id));
+  for (const t of thms) put('theorem', { id: t, basis: r.type === 'theorem' ? 'target' : 'about' });
+  // 4. 証明の理解：定理の理解の段の定理が、証明で直接使う定理・補題（さかのぼった全体は「証明の依存の図」で）と、その定理自身の証明
+  const pp = order(uniq(thms.flatMap(t => proofRequires(K.byId.get(t)))).filter(x => K.byId.get(x)?.type === 'theorem' && !thms.includes(x)));
+  for (const t of pp) put('proof', { id: t, basis: 'proof', for: thms.filter(y => proofRequires(K.byId.get(y)).includes(t)) });
+  for (const t of thms) put('proof', { id: t, basis: 'target', proofOf: true });
+  // 5・6. 例題・演習問題：目標と定理の理解の段の定理への問題との関係（解答を読んで確かめたものだけ）
+  const lv = ctx.level || (() => 0);
+  const links = uniq([r.id, ...thms]).flatMap(x => linksFor(K, x)).filter(l => l.basis === 'solution-read')
+    .sort((a, b) => lv(a.problem) - lv(b.problem) || a.problem.localeCompare(b.problem));
+  for (const l of links) put(EXERCISE_KINDS.includes(l.kind) ? 'exercise' : 'example', { problem: l.problem, target: K.resolve(l.target).id, kind: l.kind, evidence: l.evidence, status: l.status, reviewer: l.reviewer || null, basis: 'link' });
+  // 7. 発展内容：学ぶ順でこれ（と定理の理解の段の定理）を直接の前提にする項目
+  for (const x of order(uniq([r.id, ...thms].flatMap(y => nextToLearn(K, y))).filter(x => x !== r.id && !thms.includes(x)))) put('advanced', { id: x, basis: 'recommended' });
+  return { target: r.id, stages: PATH_STAGES.map(s => ({ ...s, items: S[s.key] })) };
 }
