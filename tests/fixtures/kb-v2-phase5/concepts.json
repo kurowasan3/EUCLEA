@@ -1,0 +1,2334 @@
+{
+  "schema": "euclea.kb/2",
+  "note": "概念（定義）。関係（relations）：defines・learning_prerequisite・extends・special_case_of・uses_theorem・equivalent・related。逆向きの関係は保存しない（js/kb.js で計算）。docs/design/MATHEMATICAL_LEARNING_DESIGN.md",
+  "records": [
+    {
+      "id": "c.an.supremum",
+      "name": "上限・下限（実数の連続性）",
+      "area": "an",
+      "category": "実数",
+      "definition": "空でない部分集合 $S\\subset\\mathbb R$ の**上限** $\\sup S$ とは、$S$ の上界（すべての $x\\in S$ について $x\\le M$ となる $M$）のうち最小のもの。実数の連続性（完備性）とは「上に有界な空でない部分集合は必ず上限をもつ」という性質。",
+      "intuition": "数直線に「すき間」がないこと。有理数だけでは $\\{x\\in\\mathbb Q: x^2<2\\}$ の上限が有理数の中に見つからないが、実数ではちょうど $\\sqrt2$ がふさがっている。",
+      "explanation": "$\\alpha=\\sup S$ は次の2条件で特徴づけられる：(i) すべての $x\\in S$ で $x\\le\\alpha$、(ii) 任意の $\\varepsilon>0$ に対して $x>\\alpha-\\varepsilon$ となる $x\\in S$ がある。上限は $S$ に属するとは限らない。",
+      "examples": [
+        {
+          "text": "$S=\\{1-\\frac1n: n\\ge1\\}$ の上限は $1$（$S$ には属さない）。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$S=\\mathbb N$ は上に有界でないので、実数の中に上限をもたない。"
+        },
+        {
+          "text": "有理数の範囲では $\\{x\\in\\mathbb Q: x^2<2\\}$ に上限がない（$\\sqrt2\\notin\\mathbb Q$）。"
+        }
+      ],
+      "relations": [],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.sequence-limit",
+      "name": "数列の極限（ε-N 論法）",
+      "area": "an",
+      "category": "極限",
+      "definition": "数列 $(a_n)$ が $\\alpha$ に**収束する**とは、任意の $\\varepsilon>0$ に対して、ある自然数 $N$ が存在し、$n\\ge N$ ならば $|a_n-\\alpha|<\\varepsilon$ となること。このとき $\\lim_{n\\to\\infty}a_n=\\alpha$ と書く。",
+      "intuition": "どんなに狭い幅 $\\varepsilon$ の帯を $\\alpha$ のまわりに描いても、ある番号から先の項はすべてその帯に入る。",
+      "explanation": "$N$ は $\\varepsilon$ に応じて選んでよい（$\\varepsilon$ が小さいほど $N$ は大きくなる）。収束しない数列は「発散する」という。極限は存在すれば一意。",
+      "examples": [
+        {
+          "text": "$a_n=\\frac1n$ は $0$ に収束する。$N>\\frac1\\varepsilon$ ととればよい。",
+          "check": "inv"
+        },
+        {
+          "text": "$a_n=\\left(1+\\frac1n\\right)^n$ は $e$ に収束する。",
+          "check": "e"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$a_n=(-1)^n$ は収束しない（$\\varepsilon=1$ の帯に、ある番号から先がすべて入る $\\alpha$ はない）。"
+        },
+        {
+          "text": "$a_n=n$ は収束しない（$+\\infty$ に発散する）。"
+        }
+      ],
+      "relations": [],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [
+        {
+          "id": "inv",
+          "type": "limit",
+          "expr": "1/n",
+          "var": "n",
+          "to": "inf",
+          "expect": "0",
+          "tol": 0.00001,
+          "claim": "1/n → 0",
+          "mode": "numeric"
+        },
+        {
+          "id": "e",
+          "type": "limit",
+          "expr": "(1+1/n)^n",
+          "var": "n",
+          "to": "inf",
+          "expect": "e",
+          "tol": 0.000002,
+          "claim": "(1+1/n)^n → e",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.function-limit",
+      "name": "関数の極限（ε-δ 論法）",
+      "area": "an",
+      "category": "極限",
+      "definition": "$f$ が点 $a$ のまわり（$a$ 自身を除いてよい）で定義されているとする。$\\lim_{x\\to a}f(x)=L$ とは、任意の $\\varepsilon>0$ に対して、ある $\\delta>0$ が存在し、$0<|x-a|<\\delta$ をみたす定義域の $x$ について $|f(x)-L|<\\varepsilon$ となること。",
+      "intuition": "$x$ を $a$ に十分近づければ（$a$ そのものは見ない）、$f(x)$ を $L$ にいくらでも近づけられる。",
+      "explanation": "$x=a$ での値 $f(a)$ は極限に関係しない（定義されていなくてもよい）。片側極限 $x\\to a+0$・$x\\to a-0$ も同様に定義し、極限が存在するのは両側の極限が存在して等しいとき。",
+      "examples": [
+        {
+          "text": "$\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{x}=1$（$x=0$ では定義されていない）。",
+          "check": "sinc"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$\\sin\\frac1x$ は $x\\to0$ で極限をもたない（$0$ の近くで $-1$ と $1$ の間を振動し続ける）。"
+        },
+        {
+          "text": "$\\frac{|x|}{x}$ は $x\\to0$ で、右からは $1$、左からは $-1$ に近づき、極限は存在しない。",
+          "check": "sgnp"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "to": "c.an.sequence-limit"
+        }
+      ],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [
+        {
+          "id": "sinc",
+          "type": "limit",
+          "expr": "sin(x)/x",
+          "to": "0",
+          "expect": "1",
+          "claim": "sin x / x → 1",
+          "mode": "numeric"
+        },
+        {
+          "id": "sgnp",
+          "type": "limit",
+          "expr": "abs(x)/x",
+          "to": "0",
+          "side": "+",
+          "expect": "1",
+          "claim": "|x|/x → 1（x → +0）",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.continuity",
+      "name": "連続性",
+      "area": "an",
+      "category": "連続",
+      "definition": "$f$ が定義域の点 $a$ で**連続**であるとは、任意の $\\varepsilon>0$ に対して、ある $\\delta>0$ が存在し、$|x-a|<\\delta$ をみたす定義域の $x$ について $|f(x)-f(a)|<\\varepsilon$ となること。$a$ が定義域の集積点なら、これは $\\lim_{x\\to a}f(x)=f(a)$ と同じ。区間 $I$ のすべての点で連続なとき、$f$ は $I$ で連続という。",
+      "intuition": "入力を少し動かしても、出力は少ししか動かない。グラフを「ペンを離さずに描ける」という言い方は、区間で定義された関数についての目安。",
+      "explanation": "連続性は点ごとの性質。和・積・合成で保たれる。区間上の連続関数には中間値の定理・最大値の定理が成り立つ。",
+      "examples": [
+        {
+          "text": "多項式・$\\sin x$・$e^x$ は $\\mathbb R$ で連続。"
+        },
+        {
+          "text": "$f(x)=x\\sin\\frac1x\\ (x\\ne0),\\ f(0)=0$ は $x=0$ で連続（$|f(x)|\\le|x|$）。",
+          "check": "xsin"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $x=0$ で連続でない。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "learning_prerequisite",
+          "to": "c.an.function-limit"
+        }
+      ],
+      "techniques": [
+        "continuity-existence-theorems"
+      ],
+      "checks": [
+        {
+          "id": "xsin",
+          "type": "limit",
+          "expr": "x*sin(1/x)",
+          "to": "0",
+          "expect": "0",
+          "tol": 0.00002,
+          "claim": "x sin(1/x) → 0",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.derivative",
+      "name": "微分可能性・微分係数",
+      "area": "an",
+      "category": "微分",
+      "definition": "$f$ が点 $a$ を含む開区間で定義されているとき、極限 $\\displaystyle f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$ が（有限の値として）存在すれば、$f$ は $a$ で**微分可能**といい、$f'(a)$ を微分係数という。",
+      "intuition": "$a$ の近くで、グラフが傾き $f'(a)$ の直線（接線）でよく近似できること：$f(a+h)\\approx f(a)+f'(a)h$。",
+      "explanation": "微分可能なら連続だが、逆は成り立たない。各点の $f'(x)$ を並べた関数が導関数。",
+      "examples": [
+        {
+          "text": "$f(x)=x^2$ は $f'(x)=2x$。$a=1$ で $f'(1)=2$。",
+          "check": "sq"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$f(x)=|x|$ は $x=0$ で連続だが微分可能でない：差分商 $\\frac{|h|}{h}$ は右から $1$、左から $-1$ に近づく。",
+          "check": "absr"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.function-limit"
+        },
+        {
+          "type": "related",
+          "to": "c.an.continuity"
+        }
+      ],
+      "techniques": [
+        "mean-value-taylor-remainder"
+      ],
+      "objects": {
+        "f": {
+          "type": "function",
+          "expr": "x^3-3x"
+        }
+      },
+      "checks": [
+        {
+          "id": "sq",
+          "type": "derivative",
+          "of": "x^2",
+          "expect": "2*x",
+          "claim": "(x²)′ = 2x",
+          "mode": "points"
+        },
+        {
+          "id": "absr",
+          "type": "limit",
+          "expr": "abs(x)/x",
+          "to": "0",
+          "side": "-",
+          "expect": "-1",
+          "claim": "|h|/h → −1（h → −0）",
+          "mode": "numeric"
+        }
+      ],
+      "figures": [
+        {
+          "id": "tan",
+          "type": "interactive",
+          "widget": "tangent",
+          "title": "接点を動かす",
+          "config": {
+            "of": "f",
+            "name": "f",
+            "x": [
+              -2.5,
+              2.5
+            ],
+            "y": [
+              -4,
+              4
+            ],
+            "x0": {
+              "min": -2,
+              "max": 2,
+              "step": 0.25,
+              "value": 0.5,
+              "label": "接点 x₀"
+            }
+          },
+          "alt": "f(x)=x^3-3x のグラフと、スライダーで動かせる接点での接線。接線の傾きが微分係数 f'(x0) として表示される。",
+          "caption": "接点 $x_0$ を動かすと、接線の傾き $f'(x_0)=3x_0^2-3$ が変わる。$x_0=\\pm1$ で傾きが $0$ になる。"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.partial-derivative",
+      "name": "偏微分",
+      "area": "an",
+      "category": "多変数の微分",
+      "definition": "2変数関数 $f(x,y)$ の点 $(a,b)$ での $x$ についての偏微分係数は $\\displaystyle f_x(a,b)=\\lim_{h\\to0}\\frac{f(a+h,b)-f(a,b)}{h}$（$y=b$ を固定した1変数関数の微分係数）。$f_y$ も同様。",
+      "intuition": "他の変数を止めて、1つの座標軸の方向にだけ動いたときの変化率。",
+      "explanation": "偏微分可能であっても、全微分可能・連続とは限らない（偏微分は軸の方向しか見ないため）。2階の偏導関数が連続なら $f_{xy}=f_{yx}$（シュワルツの定理）。",
+      "examples": [
+        {
+          "text": "$f=x^3-3xy+y^3$ なら $f_x=3x^2-3y$、$f_y=-3x+3y^2$。",
+          "check": "fx"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$f(x,y)=\\frac{xy}{x^2+y^2}\\ ((x,y)\\ne(0,0)),\\ f(0,0)=0$ は原点で $f_x=f_y=0$（偏微分可能）だが、直線 $y=x$ の上では値が $\\frac12$ なので原点で連続でない。",
+          "check": "diag"
+        }
+      ],
+      "relations": [
+        {
+          "type": "extends",
+          "to": "c.an.derivative"
+        },
+        {
+          "type": "defines",
+          "to": "c.an.function-limit"
+        }
+      ],
+      "techniques": [
+        "multivar-limit-differentiability"
+      ],
+      "objects": {
+        "f": {
+          "type": "function2",
+          "expr": "x^3-3*x*y+y^3"
+        }
+      },
+      "checks": [
+        {
+          "id": "fx",
+          "type": "derivative",
+          "of": "f",
+          "var": "x",
+          "expect": "3*x^2-3*y",
+          "claim": "f_x = 3x² − 3y",
+          "mode": "points"
+        },
+        {
+          "id": "diag",
+          "type": "identity",
+          "lhs": "x*x/(x^2+x^2)",
+          "rhs": "1/2",
+          "claim": "直線 y = x の上で xy/(x²+y²) = 1/2",
+          "mode": "points"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.critical-point",
+      "name": "臨界点（停留点）",
+      "area": "an",
+      "category": "多変数の微分",
+      "definition": "開集合 $U\\subset\\mathbb R^2$ で偏微分可能な $f$ について、$f_x(p)=f_y(p)=0$ となる点 $p\\in U$ を**臨界点**（停留点）という。",
+      "intuition": "どの軸の方向に動いても、1次の変化率が $0$ の点。山頂・谷底・峠（鞍点）の候補。",
+      "explanation": "$f$ が $p$ で偏微分可能で、$p$ で極値をとるなら $p$ は臨界点（必要条件）。臨界点が極値とは限らない。分類には2階の偏導関数を使う。",
+      "examples": [
+        {
+          "text": "$f=x^3-3xy+y^3$ の臨界点は $(0,0)$ と $(1,1)$ の2つ。",
+          "check": "crit"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "同じ $f$ の臨界点 $(0,0)$ は極値ではない（鞍点）。",
+          "check": "sad"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.partial-derivative"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.second-derivative-test"
+        }
+      ],
+      "techniques": [
+        "hessian-extremum"
+      ],
+      "objects": {
+        "f": {
+          "type": "function2",
+          "expr": "x^3-3*x*y+y^3"
+        }
+      },
+      "checks": [
+        {
+          "id": "crit",
+          "type": "critical-points",
+          "of": "f",
+          "expect": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "range": 4,
+          "claim": "臨界点は (0,0) と (1,1)",
+          "mode": "exact+numeric"
+        },
+        {
+          "id": "sad",
+          "type": "hessian",
+          "of": "f",
+          "at": [
+            "0",
+            "0"
+          ],
+          "expect": "saddle",
+          "claim": "(0,0) は鞍点",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.hessian",
+      "name": "ヘッセ行列",
+      "area": "an",
+      "category": "多変数の微分",
+      "definition": "$C^2$ 級の $f(x,y)$ の点 $p$ での**ヘッセ行列**は $H_f(p)=\\begin{pmatrix}f_{xx}(p)&f_{xy}(p)\\\\f_{yx}(p)&f_{yy}(p)\\end{pmatrix}$（$C^2$ 級なら $f_{xy}=f_{yx}$ で対称行列）。",
+      "intuition": "臨界点のまわりでの「曲がり方」をまとめた行列。$f(p+h)\\approx f(p)+\\frac12 h^{\\mathsf T}H_f(p)h$。",
+      "explanation": "臨界点では、$H_f(p)$ の固有値の符号（両方正・両方負・正と負）が、極小・極大・鞍点に対応する。行列式 $\\det H_f(p)=f_{xx}f_{yy}-f_{xy}^2$ がその判定に使われる。",
+      "examples": [
+        {
+          "text": "$f=x^3-3xy+y^3$ では $H_f=\\begin{pmatrix}6x&-3\\\\-3&6y\\end{pmatrix}$、$\\det H_f(1,1)=27$。",
+          "check": "d11"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.partial-derivative"
+        },
+        {
+          "type": "related",
+          "to": "c.la.eigenvalue"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.second-derivative-test"
+        }
+      ],
+      "techniques": [
+        "hessian-extremum",
+        "quadratic-form-lagrange"
+      ],
+      "checks": [
+        {
+          "id": "d11",
+          "type": "value",
+          "expr": "(6*x)*(6*y)-(-3)^2",
+          "at": {
+            "x": "1",
+            "y": "1"
+          },
+          "expect": "27",
+          "claim": "det H_f(1,1) = 27",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.indeterminate-form",
+      "name": "不定形",
+      "area": "an",
+      "category": "極限",
+      "definition": "極限 $\\lim f(x)\\,\\square\\,g(x)$ で、$f,g$ それぞれの極限だけからは値が決まらない形：$\\frac00$、$\\frac\\infty\\infty$、$0\\cdot\\infty$、$\\infty-\\infty$、$0^0$、$1^\\infty$、$\\infty^0$。",
+      "intuition": "「$0$ に近づくもの」と「$\\infty$ に近づくもの」などの綱引きで、どちらが勝つかは速さ次第。",
+      "explanation": "$\\frac00$・$\\frac\\infty\\infty$ 以外の形は、通分・対数をとるなどで $\\frac00$・$\\frac\\infty\\infty$ に直してから、ロピタルの定理やテイラー展開で処理する。",
+      "examples": [
+        {
+          "text": "$\\frac1{\\sin^2x}-\\frac1{x^2}$（$\\infty-\\infty$ 型）は $x\\to0$ で $\\frac13$。",
+          "check": "l1"
+        },
+        {
+          "text": "$x^{\\sin x}$（$0^0$ 型）は $x\\to+0$ で $1$。",
+          "check": "l2"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$\\frac1x$ で $x\\to+0$ は「$\\frac10$」の形だが不定形ではない（$+\\infty$ に発散すると決まる）。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.function-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.lhopital"
+        }
+      ],
+      "techniques": [
+        "taylor-expansion-limit"
+      ],
+      "checks": [
+        {
+          "id": "l1",
+          "type": "limit",
+          "expr": "1/sin(x)^2-1/x^2",
+          "to": "0",
+          "expect": "1/3",
+          "hs": [
+            0.1,
+            0.01,
+            0.001,
+            0.0001
+          ],
+          "claim": "→ 1/3",
+          "mode": "numeric"
+        },
+        {
+          "id": "l2",
+          "type": "limit",
+          "expr": "x^sin(x)",
+          "to": "0",
+          "side": "+",
+          "expect": "1",
+          "hs": [
+            0.01,
+            0.0001,
+            0.000001,
+            1e-8,
+            1e-10
+          ],
+          "tol": 1e-7,
+          "claim": "→ 1",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.riemann-integral",
+      "name": "リーマン積分",
+      "area": "an",
+      "category": "積分",
+      "definition": "有界な関数 $f:[a,b]\\to\\mathbb R$ と分割 $\\Delta$ について、各小区間での $f$ の上限・下限から上和 $S_\\Delta$・下和 $s_\\Delta$ を作る。$\\inf_\\Delta S_\\Delta=\\sup_\\Delta s_\\Delta$ のとき $f$ は**リーマン可積分**といい、この共通の値を $\\int_a^bf(x)\\,dx$ と書く。",
+      "intuition": "グラフの下の面積を、外側からの長方形（上和）と内側からの長方形（下和）で挟み、両者が同じ値に近づけば、それが面積。",
+      "explanation": "可積分 $\\iff$ 任意の $\\varepsilon>0$ に対し $S_\\Delta-s_\\Delta<\\varepsilon$ となる分割がある（リーマンの条件）。閉区間で連続な関数は可積分（一様連続性による。知識体系には未登録）。",
+      "examples": [
+        {
+          "text": "$\\int_0^1x^2dx=\\frac13$：右端のリーマン和は $\\sum_{k=1}^n\\frac{k^2}{n^3}=\\frac{(n+1)(2n+1)}{6n^2}\\to\\frac13$。",
+          "check": "rs"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "ディリクレ関数（有理数で $1$、無理数で $0$）は $[0,1]$ でどの分割でも上和 $1$・下和 $0$ で、可積分でない。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.supremum"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.ftc"
+        }
+      ],
+      "techniques": [
+        "eps-delta-limit"
+      ],
+      "checks": [
+        {
+          "id": "rs",
+          "type": "limit",
+          "expr": "(n+1)*(2*n+1)/(6*n^2)",
+          "var": "n",
+          "to": "inf",
+          "expect": "1/3",
+          "tol": 0.00001,
+          "claim": "(n+1)(2n+1)/(6n²) → 1/3",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.uniform-convergence",
+      "name": "一様収束",
+      "area": "an",
+      "category": "関数列",
+      "definition": "集合 $E$ 上の関数列 $(f_n)$ が $f$ に**一様収束**するとは、$\\sup_{x\\in E}|f_n(x)-f(x)|\\to0\\ (n\\to\\infty)$、すなわち任意の $\\varepsilon>0$ に対して $N$ があり、$n\\ge N$ ならば**すべての** $x\\in E$ で $|f_n(x)-f(x)|<\\varepsilon$ となること。",
+      "intuition": "$f$ のグラフのまわりに幅 $\\varepsilon$ の帯を描くと、ある番号から先の $f_n$ のグラフが**丸ごと**その帯に入る。",
+      "explanation": "各点収束（$x$ ごとに $f_n(x)\\to f(x)$）では $N$ が $x$ によってよいが、一様収束では $x$ によらない $N$ がとれる。一様収束なら連続性が極限に保たれ、積分と極限の順序が交換できる。導関数については、導関数の列の一様収束が必要。",
+      "examples": [
+        {
+          "text": "$x^n$ は $[0,\\frac12]$ で $0$ に一様収束する：$\\sup_{[0,1/2]}x^n=2^{-n}\\to0$。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$x^n$ は $[0,1)$ で各点で $0$ に収束するが一様収束しない：$x=1-\\frac1n$ で $x^n=\\left(1-\\frac1n\\right)^n\\to e^{-1}$ なので、$\\sup|x^n-0|$ は $0$ に近づかない。",
+          "check": "ex"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.sequence-limit"
+        },
+        {
+          "type": "defines",
+          "to": "c.an.supremum"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.weierstrass-m-test"
+        }
+      ],
+      "techniques": [
+        "uniform-convergence-termwise"
+      ],
+      "objects": {
+        "p1": {
+          "type": "function",
+          "expr": "x"
+        },
+        "p2": {
+          "type": "function",
+          "expr": "x^2"
+        },
+        "p5": {
+          "type": "function",
+          "expr": "x^5"
+        },
+        "p20": {
+          "type": "function",
+          "expr": "x^20"
+        }
+      },
+      "checks": [
+        {
+          "id": "ex",
+          "type": "limit",
+          "expr": "(1-1/n)^n",
+          "var": "n",
+          "to": "inf",
+          "expect": "exp(-1)",
+          "tol": 0.000001,
+          "claim": "(1 − 1/n)ⁿ → 1/e",
+          "mode": "numeric"
+        }
+      ],
+      "figures": [
+        {
+          "id": "xn",
+          "type": "graph",
+          "plot": {
+            "kind": "function",
+            "x": [
+              0,
+              1
+            ],
+            "y": [
+              0,
+              1.05
+            ],
+            "curves": [
+              {
+                "of": "p1",
+                "name": "x"
+              },
+              {
+                "of": "p2",
+                "name": "x^2"
+              },
+              {
+                "of": "p5",
+                "name": "x^5"
+              },
+              {
+                "of": "p20",
+                "name": "x^{20}"
+              }
+            ]
+          },
+          "alt": "x, x^2, x^5, x^20 のグラフ。n が大きくなると 0 から 1 未満の範囲では 0 に近づくが、x=1 の近くでは値 1 に近い部分が残る。",
+          "caption": "$x^n$ は $[0,1)$ の各点で $0$ に近づくが、$x=1$ のすぐ左ではいつまでも $1$ に近い値をとる。$\\sup_{[0,1)}x^n=1$ なので一様収束しない。"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.cauchy-sequence",
+      "name": "コーシー列",
+      "area": "an",
+      "category": "極限",
+      "definition": "実数列 $(a_n)$ が**コーシー列**であるとは、任意の $\\varepsilon>0$ に対して、ある自然数 $N$ が存在し、$m,n\\ge N$ ならば $|a_m-a_n|<\\varepsilon$ となること。",
+      "intuition": "極限の値を知らなくても、「先の項どうしがいくらでも近くなる」ことで収束を判定できる形。",
+      "explanation": "実数では、コーシー列であることと収束することは同値（実数の完備性）。有理数の範囲ではこれが成り立たない（$\\sqrt2$ に近づく有理数列はコーシー列だが、有理数の極限をもたない）。",
+      "examples": [
+        {
+          "text": "$a_n=\\frac1n$ はコーシー列：$|a_m-a_n|\\le\\frac1N$（$m,n\\ge N$）。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$a_n=\\log n$ は隣の項との差 $\\log\\frac{n+1}{n}$ が $0$ に近づくが、$a_{2n}-a_n=\\log2$ がいつまでも残るのでコーシー列でない。",
+          "check": "ln2"
+        }
+      ],
+      "relations": [
+        {
+          "type": "learning_prerequisite",
+          "to": "c.an.sequence-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.cauchy-complete"
+        }
+      ],
+      "techniques": [
+        "banach-completeness"
+      ],
+      "checks": [
+        {
+          "id": "ln2",
+          "type": "value",
+          "expr": "ln(2000)-ln(1000)",
+          "expect": "ln(2)",
+          "tol": 1e-12,
+          "claim": "log 2000 − log 1000 = log 2",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.sr.series",
+      "name": "級数の収束",
+      "area": "sr",
+      "category": "級数",
+      "definition": "数列 $(a_n)$ の部分和 $S_N=\\sum_{n=1}^{N}a_n$ が収束するとき、級数 $\\sum_{n=1}^\\infty a_n$ は**収束する**といい、その極限を級数の和という。部分和が収束しないとき発散するという。",
+      "intuition": "足していった途中の合計が、ある値に落ち着くかどうか。",
+      "explanation": "$\\sum a_n$ が収束すれば $a_n\\to0$（必要条件）。逆は成り立たない。正の項の級数は、部分和が上に有界なら収束する（単調増加なので）。",
+      "examples": [
+        {
+          "text": "$\\sum_{n=1}^\\infty\\frac{n^2}{2^n}=6$。",
+          "check": "s6"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$\\sum\\frac1n$ は $\\frac1n\\to0$ でも発散する（調和級数）。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.sequence-limit"
+        }
+      ],
+      "techniques": [
+        "series-convergence-test"
+      ],
+      "objects": {
+        "b": {
+          "type": "sequence",
+          "term": "n^2/2^n"
+        }
+      },
+      "checks": [
+        {
+          "id": "s6",
+          "type": "series-sum",
+          "term": "n^2/2^n",
+          "from": 1,
+          "expect": "6",
+          "claim": "Σ n²/2ⁿ = 6",
+          "mode": "numeric"
+        }
+      ],
+      "figures": [
+        {
+          "id": "ps",
+          "type": "graph",
+          "plot": {
+            "kind": "sequence",
+            "of": "b",
+            "n": [
+              1,
+              20
+            ],
+            "x": [
+              0,
+              21
+            ],
+            "y": [
+              0,
+              7
+            ],
+            "partial": true,
+            "limit": "6",
+            "eps": "1/4",
+            "termLabel": "項（●）",
+            "partialLabel": "部分和（■）",
+            "limitLabel": "和 6"
+          },
+          "alt": "n^2/2^n の各項と部分和の図。部分和は増えながら 6 の水平線に近づく。",
+          "caption": "級数の和は部分和の極限：$\\sum_{n\\ge1}\\frac{n^2}{2^n}$ の部分和は $6$ に近づく。"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.sr.power-series",
+      "name": "べき級数",
+      "area": "sr",
+      "category": "級数",
+      "former": [
+        "c.an.power-series"
+      ],
+      "definition": "$\\sum_{n=0}^\\infty a_n(x-c)^n$ の形の級数を、$c$ を中心とする**べき級数**という。",
+      "intuition": "「無限次の多項式」。どの $x$ で収束するかは、係数 $a_n$ の大きさで決まる。",
+      "explanation": "収束する $x$ の集合は、$c$ を中心とする区間（端点を含むかは場合による）。その内部では項別に微分・積分できる。",
+      "examples": [
+        {
+          "text": "$\\sum_{n=0}^\\infty x^n=\\frac1{1-x}\\ (|x|<1)$。",
+          "check": "geo"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.sr.series"
+        }
+      ],
+      "techniques": [
+        "uniform-convergence-termwise"
+      ],
+      "checks": [
+        {
+          "id": "geo",
+          "type": "power-series",
+          "term": "x^n",
+          "from": 0,
+          "closed": "1/(1-x)",
+          "at": [
+            "1/2",
+            "-1/2",
+            "9/10"
+          ],
+          "N": 800,
+          "claim": "Σ xⁿ = 1/(1−x)",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.sr.geometric-series",
+      "name": "等比級数",
+      "area": "sr",
+      "category": "級数",
+      "definition": "$\\sum_{n=0}^\\infty r^n$（初項 $1$、公比 $r$）の形の級数。$|r|<1$ のとき収束して和は $\\frac1{1-r}$、$|r|\\ge1$ のとき発散する。",
+      "intuition": "毎回同じ比率で縮む量を足し続ける。比率が $1$ 未満なら合計は有限。",
+      "explanation": "部分和は $S_N=\\frac{1-r^{N+1}}{1-r}\\ (r\\ne1)$ と書け、$r^{N+1}\\to0\\iff|r|<1$ から収束の条件が分かる。比判定法・比較判定法の「基準」として使う。",
+      "examples": [
+        {
+          "text": "$\\sum_{n=0}^\\infty\\frac1{2^n}=2$。",
+          "check": "g2"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$r=-1$：$1-1+1-\\cdots$ は部分和が $1,0,1,0,\\dots$ で収束しない。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "special_case_of",
+          "to": "c.sr.power-series"
+        },
+        {
+          "type": "defines",
+          "to": "c.sr.series"
+        }
+      ],
+      "techniques": [
+        "series-convergence-test"
+      ],
+      "checks": [
+        {
+          "id": "g2",
+          "type": "series-sum",
+          "term": "1/2^n",
+          "from": 0,
+          "expect": "2",
+          "claim": "Σ 1/2ⁿ = 2",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.sr.absolute-convergence",
+      "name": "絶対収束・条件収束",
+      "area": "sr",
+      "category": "級数",
+      "definition": "$\\sum|a_n|$ が収束するとき、$\\sum a_n$ は**絶対収束**するという。$\\sum a_n$ は収束するが絶対収束しないとき、**条件収束**するという。",
+      "intuition": "符号の打ち消し合いに頼らずに収束するかどうか。",
+      "explanation": "絶対収束する級数は収束し、項を並べ替えても和が変わらない。条件収束する級数は、並べ替えで和が変わりうる（リーマンの再配列定理）。",
+      "examples": [
+        {
+          "text": "$\\sum\\frac{(-1)^n}{n^2}$ は絶対収束する（$\\sum\\frac1{n^2}$ が収束）。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$\\sum\\frac{(-1)^{n+1}}{n}$ は収束する（和は $\\log2$）が、絶対収束しない（条件収束）。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.sr.series"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.sr.absolute-implies-convergence"
+        }
+      ],
+      "techniques": [
+        "series-convergence-test"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.sr.radius-of-convergence",
+      "name": "収束半径",
+      "area": "sr",
+      "category": "級数",
+      "definition": "べき級数 $\\sum a_n(x-c)^n$ の**収束半径**は $R=\\sup\\{\\,r\\ge0:\\ (a_nr^n)_n\\ \\text{が有界}\\,\\}\\in[0,\\infty]$。",
+      "intuition": "中心 $c$ から、どこまで離れても収束するかの距離。その内側では収束、外側では発散。",
+      "explanation": "$|x-c|<R$ では絶対収束し、$|x-c|>R$ では発散する。$|x-c|=R$ では収束・発散のどちらもありうる。$\\lim\\left|\\frac{a_n}{a_{n+1}}\\right|$ が存在すればそれが $R$（ダランベール）、一般には $\\frac1R=\\limsup|a_n|^{1/n}$（コーシー＝アダマール）。",
+      "examples": [
+        {
+          "text": "$\\sum\\frac{x^n}{n}$ の収束半径は $1$。"
+        },
+        {
+          "text": "$\\sum n^2x^n$ の収束半径も $1$（係数の比 $\\frac{n^2}{(n+1)^2}\\to1$）。",
+          "check": "r1"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "境界では様子が違う：$\\sum\\frac{x^n}{n}$ は $x=-1$ で収束、$x=1$ で発散。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.sr.power-series"
+        },
+        {
+          "type": "defines",
+          "to": "c.an.supremum"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.sr.termwise-diff"
+        }
+      ],
+      "techniques": [
+        "uniform-convergence-termwise"
+      ],
+      "checks": [
+        {
+          "id": "r1",
+          "type": "limit",
+          "expr": "n^2/(n+1)^2",
+          "var": "n",
+          "to": "inf",
+          "expect": "1",
+          "tol": 0.00001,
+          "claim": "n²/(n+1)² → 1",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.matrix",
+      "name": "行列",
+      "area": "la",
+      "category": "行列",
+      "definition": "体 $K$（$\\mathbb R$ や $\\mathbb C$）の元を $m$ 行 $n$ 列に並べたものを $m\\times n$ 行列という。$m=n$ のとき $n$ 次正方行列。和・スカラー倍・積（$(AB)_{ij}=\\sum_k a_{ik}b_{kj}$、$A$ の列数 $=B$ の行数のとき）が定まる。",
+      "intuition": "線形写像 $K^n\\to K^m$ を数の表で表したもの。積は写像の合成。",
+      "explanation": "積は結合法則をみたすが、一般に交換法則はみたさない（$AB\\ne BA$）。",
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ のとき $A^2=\\begin{pmatrix}18&7\\\\14&11\\end{pmatrix}$。",
+          "check": "a2"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [],
+      "techniques": [
+        "la-matrix-representation"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        }
+      },
+      "checks": [
+        {
+          "id": "a2",
+          "type": "matrix",
+          "matrix": "A",
+          "power": 2,
+          "expect": "18 7; 14 11",
+          "claim": "A² = [[18,7],[14,11]]",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.determinant",
+      "name": "行列式",
+      "area": "la",
+      "category": "行列式",
+      "definition": "$n$ 次正方行列 $A=(a_{ij})$ の行列式は $\\det A=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\,a_{1\\sigma(1)}a_{2\\sigma(2)}\\cdots a_{n\\sigma(n)}$。$n=2$ なら $\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc$。",
+      "intuition": "列ベクトルが張る平行四辺形（平行六面体）の符号つきの面積（体積）。線形写像による面積の拡大率。",
+      "explanation": "各列について線形・2つの列を入れ替えると符号が変わる・$\\det E=1$ の3性質で特徴づけられる。$\\det(AB)=\\det A\\det B$。",
+      "examples": [
+        {
+          "text": "$\\det\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}=10$。",
+          "check": "d1"
+        },
+        {
+          "text": "$\\det\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}=0$（2列目が1列目の2倍）。",
+          "check": "d0"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.det-invertible"
+        }
+      ],
+      "techniques": [
+        "la-det-elimination"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        },
+        "B": {
+          "type": "matrix",
+          "value": "1 2; 2 4"
+        }
+      },
+      "checks": [
+        {
+          "id": "d1",
+          "type": "determinant",
+          "matrix": "A",
+          "expect": "10",
+          "claim": "det A = 10",
+          "mode": "exact"
+        },
+        {
+          "id": "d0",
+          "type": "determinant",
+          "matrix": "B",
+          "expect": "0",
+          "claim": "det B = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.linear-independence",
+      "name": "一次独立（線形独立）",
+      "area": "la",
+      "category": "ベクトル空間",
+      "definition": "ベクトル $v_1,\\dots,v_k$ が**一次独立**とは、$c_1v_1+\\cdots+c_kv_k=0$ ならば $c_1=\\cdots=c_k=0$ となること。そうでないとき一次従属という。",
+      "intuition": "どのベクトルも、残りのベクトルの組み合わせでは作れない（無駄がない）。",
+      "explanation": "$K^n$ の $n$ 個のベクトルが一次独立 $\\iff$ それらを並べた行列の行列式が $0$ でない。",
+      "examples": [
+        {
+          "text": "$(1,1)$ と $(1,-2)$ は一次独立（並べた行列の行列式が $-3\\ne0$）。",
+          "check": "pd"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$(1,2)$ と $(2,4)$ は一次従属（$2(1,2)-(2,4)=0$）。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "to": "c.la.determinant"
+        }
+      ],
+      "techniques": [
+        "la-rank-nullity"
+      ],
+      "objects": {
+        "P": {
+          "type": "matrix",
+          "value": "1 1; 1 -2"
+        }
+      },
+      "checks": [
+        {
+          "id": "pd",
+          "type": "determinant",
+          "matrix": "P",
+          "expect": "-3",
+          "claim": "det[[1,1],[1,−2]] = −3",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.eigenvalue",
+      "name": "固有値・固有ベクトル",
+      "area": "la",
+      "category": "固有値",
+      "definition": "$n$ 次正方行列 $A$（成分は体 $K$）について、$Av=\\lambda v$ をみたす $\\lambda\\in K$ と零でないベクトル $v\\in K^n$ があるとき、$\\lambda$ を**固有値**、$v$ を $\\lambda$ に属する**固有ベクトル**という。",
+      "intuition": "$A$ で写しても向きが変わらず（同じ直線の上にとどまり）、$\\lambda$ 倍されるだけのベクトル。",
+      "explanation": "固有値は固有方程式 $\\det(\\lambda E-A)=0$ の $K$ の中の解。どの体で考えるか（$\\mathbb R$ か $\\mathbb C$）で、固有値があるかどうかが変わる。",
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ の固有値は $2,5$。",
+          "check": "ev"
+        },
+        {
+          "text": "$(1,1)$ は固有値 $5$ に属する固有ベクトル。",
+          "check": "v5"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "回転 $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ は実数の固有値をもたない（固有方程式 $\\lambda^2+1=0$）。複素数の範囲では $\\pm i$。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.eigen-char-eq"
+        }
+      ],
+      "techniques": [
+        "la-diagonalization"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        }
+      },
+      "checks": [
+        {
+          "id": "ev",
+          "type": "eigenvalues",
+          "matrix": "A",
+          "expect": [
+            "2",
+            "5"
+          ],
+          "claim": "固有値 2, 5",
+          "mode": "exact"
+        },
+        {
+          "id": "v5",
+          "type": "eigenvector",
+          "matrix": "A",
+          "lambda": "5",
+          "vector": "1, 1",
+          "claim": "(1,1) は λ=5 の固有ベクトル",
+          "mode": "exact"
+        }
+      ],
+      "figures": [
+        {
+          "id": "map",
+          "type": "figure",
+          "figure": {
+            "kind": "linear-map",
+            "matrix": "A",
+            "x": [
+              -2.5,
+              6
+            ],
+            "y": [
+              -3,
+              6
+            ]
+          },
+          "alt": "行列 A=[[4,1],[2,3]] による平面の写り方。固有ベクトル (1,1) と (1,-2) の方向の直線は自分自身に写る。",
+          "caption": "固有ベクトルの方向（一点鎖線）だけは、写しても同じ直線の上にとどまり、$\\lambda$ 倍されるだけ。"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.char-poly",
+      "name": "固有多項式",
+      "area": "la",
+      "category": "固有値",
+      "definition": "$n$ 次正方行列 $A$ の**固有多項式**は $\\varphi_A(\\lambda)=\\det(\\lambda E-A)$（$\\lambda$ の $n$ 次の多項式）。",
+      "intuition": "固有値を「多項式の根」として求めるための道具。",
+      "explanation": "$\\det(A-\\lambda E)=(-1)^n\\varphi_A(\\lambda)$ なので、どちらの形で書いても根は同じ。$\\varphi_A(\\lambda)=\\lambda^2-(\\operatorname{tr}A)\\lambda+\\det A\\ (n=2)$。相似な行列の固有多項式は等しい。",
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ では $\\varphi_A(\\lambda)=\\lambda^2-7\\lambda+10=(\\lambda-2)(\\lambda-5)$。",
+          "check": "cp"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.determinant"
+        },
+        {
+          "type": "related",
+          "to": "c.la.eigenvalue"
+        }
+      ],
+      "techniques": [
+        "la-annihilating-polynomial"
+      ],
+      "checks": [
+        {
+          "id": "cp",
+          "type": "identity",
+          "lhs": "(x-4)*(x-3)-1*2",
+          "rhs": "(x-2)*(x-5)",
+          "claim": "det(λE−A) = (λ−2)(λ−5)（λ を x と書いた）",
+          "mode": "points"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.diagonalization",
+      "name": "対角化",
+      "area": "la",
+      "category": "固有値",
+      "definition": "$n$ 次正方行列 $A$ が（体 $K$ の上で）**対角化可能**とは、$K$ の成分の正則行列 $P$ があって $P^{-1}AP$ が対角行列になること。",
+      "intuition": "基底をうまく取り替えると、$A$ が「各軸の方向に伸び縮みするだけ」の写像に見える。",
+      "explanation": "$A$ が対角化可能 $\\iff$ $A$ の固有ベクトルからなる $K^n$ の基底がある。このとき $P$ の列は固有ベクトル、対角成分は対応する固有値。$A^n=PD^nP^{-1}$ の計算に使う。",
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ は $P=\\begin{pmatrix}1&1\\\\1&-2\\end{pmatrix}$ で $P^{-1}AP=\\operatorname{diag}(5,2)$。",
+          "check": "dg"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ は対角化できない（固有値 $2$ の固有空間が1次元）。",
+          "check": "nd"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        },
+        {
+          "type": "learning_prerequisite",
+          "to": "c.la.eigenvalue"
+        },
+        {
+          "type": "learning_prerequisite",
+          "to": "c.la.linear-independence"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.distinct-diagonalizable"
+        }
+      ],
+      "techniques": [
+        "la-diagonalization"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        },
+        "J": {
+          "type": "matrix",
+          "value": "2 1; 0 2"
+        }
+      },
+      "checks": [
+        {
+          "id": "dg",
+          "type": "diagonalization",
+          "matrix": "A",
+          "P": "1 1; 1 -2",
+          "D": "5 0; 0 2",
+          "claim": "AP = PD",
+          "mode": "exact"
+        },
+        {
+          "id": "nd",
+          "type": "diagonalizable",
+          "matrix": "J",
+          "expect": false,
+          "claim": "[[2,1],[0,2]] は対角化できない",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.matrix-power",
+      "name": "行列の累乗",
+      "area": "la",
+      "category": "行列",
+      "definition": "正方行列 $A$ と自然数 $n$ について $A^n=A\\cdot A\\cdots A$（$n$ 個）、$A^0=E$。",
+      "intuition": "同じ線形写像を $n$ 回くり返すこと。",
+      "explanation": "対角化 $A=PDP^{-1}$ ができれば $A^n=PD^nP^{-1}$。できない場合はジョルダン標準形やケーリー・ハミルトンの定理（$A$ の固有多項式で次数を下げる）を使う。",
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ の $A^n$ の $(1,1)$ 成分は $\\frac{2^n+2\\cdot5^n}{3}$。",
+          "check": "p11"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        },
+        {
+          "type": "related",
+          "to": "c.la.diagonalization"
+        }
+      ],
+      "techniques": [
+        "la-diagonalization",
+        "la-jordan-nilpotent-split"
+      ],
+      "objects": {
+        "A": {
+          "type": "matrix",
+          "value": "4 1; 2 3"
+        }
+      },
+      "checks": [
+        {
+          "id": "p11",
+          "type": "matrix-power-entry",
+          "matrix": "A",
+          "entry": [
+            0,
+            0
+          ],
+          "n": [
+            1,
+            12
+          ],
+          "expect": "(2^n+2*5^n)/3",
+          "claim": "(A^n)₁₁ = (2ⁿ+2·5ⁿ)/3（n = 1…12）",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.jordan",
+      "name": "ジョルダン標準形",
+      "area": "la",
+      "category": "固有値",
+      "definition": "$J_k(\\lambda)$ を、対角成分がすべて $\\lambda$、そのすぐ上の成分がすべて $1$、他が $0$ の $k$ 次正方行列（ジョルダン細胞）とする。複素正方行列 $A$ に対し、正則行列 $P$ で $P^{-1}AP$ をジョルダン細胞を対角に並べた形にしたものを、$A$ の**ジョルダン標準形**という（細胞の並べ方を除いて一意）。",
+      "intuition": "対角化できない行列でも、「ほぼ対角」な形にはできる。ずれ（上の $1$）が、固有ベクトルの不足を表す。",
+      "explanation": "複素数の範囲では、どの正方行列にもジョルダン標準形がある。対角化可能 $\\iff$ すべての細胞が1次。$J_k(\\lambda)=\\lambda E+N$（$N$ は冪零）と分けると累乗・指数関数が計算しやすい。",
+      "examples": [
+        {
+          "text": "$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}=J_2(2)$ はそれ自身がジョルダン標準形で、固有値は $2$（重複度 $2$）。",
+          "check": "je"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        },
+        {
+          "type": "extends",
+          "to": "c.la.diagonalization"
+        }
+      ],
+      "techniques": [
+        "la-jordan-nilpotent-split",
+        "la-jordan-rank-commutant"
+      ],
+      "objects": {
+        "J": {
+          "type": "matrix",
+          "value": "2 1; 0 2"
+        }
+      },
+      "checks": [
+        {
+          "id": "je",
+          "type": "eigenvalues",
+          "matrix": "J",
+          "expect": [
+            "2",
+            "2"
+          ],
+          "claim": "固有値 2（重複度 2）",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.de.ode",
+      "name": "常微分方程式とその解",
+      "area": "de",
+      "category": "基礎",
+      "definition": "未知関数 $x(t)$ とその導関数の関係式 $F(t,x,x',\\dots,x^{(n)})=0$ を（$n$ 階の）**常微分方程式**という。区間 $I$ で $n$ 回微分可能で、$I$ のすべての $t$ で式をみたす関数を、$I$ での**解**という。",
+      "intuition": "「変化の規則」から、変化そのもの（関数）を決める方程式。",
+      "explanation": "解は区間とあわせて考える。一般に解は無数にあり（任意定数）、初期条件で1つに絞る。",
+      "examples": [
+        {
+          "text": "$x'=2tx$ の解は $x=Ce^{t^2}$（$C$ は任意の定数）。",
+          "check": "sep"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.an.derivative"
+        }
+      ],
+      "techniques": [
+        "ode-elementary-quadrature"
+      ],
+      "checks": [
+        {
+          "id": "sep",
+          "type": "derivative",
+          "of": "exp(x^2)",
+          "expect": "2*x*exp(x^2)",
+          "claim": "(e^{t²})′ = 2t e^{t²}（t を x と書いた）",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.de.ivp",
+      "name": "初期値問題",
+      "area": "de",
+      "category": "基礎",
+      "definition": "1階の方程式 $x'=f(t,x)$ と初期条件 $x(t_0)=x_0$ の組を**初期値問題**という。解とは、$t_0$ を含む区間で定義され、方程式と初期条件をみたす関数。",
+      "intuition": "「今の状態」と「変化の規則」から、その先（と過去）を決める問題。",
+      "explanation": "解の存在・一意性は自明ではない。$f$ が連続で $x$ についてリプシッツ条件をみたせば、$t_0$ の近くで解がただ1つある（ピカール＝リンデレフの定理）。",
+      "examples": [
+        {
+          "text": "$x'=x,\\ x(0)=1$ の解は $x=e^t$。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$x'=3x^{2/3},\\ x(0)=0$ には $x\\equiv0$ と $x=t^3$ の2つの解がある（一意でない）。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.de.ode"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.de.picard-lindelof"
+        }
+      ],
+      "techniques": [
+        "energy-estimate-uniqueness"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.de.separable",
+      "name": "変数分離形",
+      "area": "de",
+      "category": "求積法",
+      "definition": "$x'=g(t)h(x)$ の形の1階常微分方程式。",
+      "intuition": "$t$ の部分と $x$ の部分に分けて、それぞれ積分できる形。",
+      "explanation": "$h(x)\\ne0$ の範囲で $\\int\\frac{dx}{h(x)}=\\int g(t)\\,dt$ と変形して解く。$h(x_*)=0$ となる $x_*$ では定数関数 $x\\equiv x_*$ も解（割り算で落としやすい）。",
+      "examples": [
+        {
+          "text": "$x'=2tx$：$g(t)=2t,\\ h(x)=x$。解は $x=Ce^{t^2}$（$C=0$ も含む）。",
+          "check": "s"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$x'=t+x$ は変数分離形ではない（1階線形として解く）。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "special_case_of",
+          "to": "c.de.ode"
+        },
+        {
+          "type": "defines",
+          "to": "c.de.ode"
+        }
+      ],
+      "techniques": [
+        "ode-elementary-quadrature"
+      ],
+      "checks": [
+        {
+          "id": "s",
+          "type": "derivative",
+          "of": "exp(x^2)",
+          "expect": "2*x*exp(x^2)",
+          "claim": "(e^{t²})′ = 2t e^{t²}（t を x と書いた）",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.de.linear-first-order",
+      "name": "1階線形微分方程式",
+      "area": "de",
+      "category": "線形",
+      "definition": "$x'+p(t)x=q(t)$ の形の方程式。$q\\equiv0$ のとき同次（斉次）、そうでないとき非同次という。",
+      "intuition": "$x$ について1次なので、解の重ね合わせができる：非同次の解 $=$ 特解 $+$ 同次の一般解。",
+      "explanation": "積分因子 $e^{P(t)}$（$P'=p$）を掛けると $(e^{P}x)'=e^{P}q$ となり、積分で解ける。",
+      "examples": [
+        {
+          "text": "$x'+x=1,\\ x(0)=0$ の解は $x=1-e^{-t}$。",
+          "check": "lf"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "special_case_of",
+          "to": "c.de.ode"
+        },
+        {
+          "type": "defines",
+          "to": "c.de.ode"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.de.linear-first-order-solution"
+        }
+      ],
+      "techniques": [
+        "linear-ode-standard",
+        "ode-elementary-quadrature"
+      ],
+      "checks": [
+        {
+          "id": "lf",
+          "type": "identity",
+          "lhs": "exp(-x)+(1-exp(-x))",
+          "rhs": "1",
+          "claim": "x = 1 − e^{−t} で x′ + x = e^{−t} + (1 − e^{−t}) = 1",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.de.lipschitz",
+      "name": "リプシッツ条件",
+      "area": "de",
+      "category": "存在と一意性",
+      "definition": "$f(t,x)$ が領域 $D$ で $x$ について**リプシッツ条件**をみたすとは、ある定数 $L\\ge0$ があって、$D$ の任意の $(t,x),(t,y)$ について $|f(t,x)-f(t,y)|\\le L|x-y|$ となること。",
+      "intuition": "$x$ を動かしたときの $f$ の変化が、変化量の定数倍で押さえられる（傾きが暴れない）。",
+      "explanation": "$D$ が $x$ の方向に凸で $\\frac{\\partial f}{\\partial x}$ が有界なら、平均値の定理からリプシッツ条件をみたす。リプシッツ条件をみたせば $x$ について連続だが、逆は成り立たない。",
+      "examples": [
+        {
+          "text": "$f(t,x)=\\sin x$ は $L=1$ でリプシッツ条件をみたす（$|\\cos|\\le1$）。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$f(x)=3x^{2/3}$ は $x=0$ を含む範囲でリプシッツ条件をみたさない：$\\frac{f(h)-f(0)}{h}=3h^{-1/3}$ は $h\\to+0$ で限りなく大きい（$h=0.001$ で $30$）。",
+          "check": "nl"
+        }
+      ],
+      "relations": [
+        {
+          "type": "related",
+          "to": "c.an.continuity"
+        }
+      ],
+      "techniques": [
+        "energy-estimate-uniqueness"
+      ],
+      "checks": [
+        {
+          "id": "nl",
+          "type": "value",
+          "expr": "3*h^(-1/3)",
+          "at": {
+            "h": "1/1000"
+          },
+          "expect": "30",
+          "tol": 1e-9,
+          "claim": "3·0.001^{−1/3} = 30",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.de.linear-system",
+      "name": "定数係数の線形連立微分方程式",
+      "area": "de",
+      "category": "線形",
+      "definition": "$A$ を定数の $n$ 次正方行列として、$x'(t)=Ax(t)$（$x(t)\\in\\mathbb R^n$）の形の方程式。",
+      "intuition": "$n$ 個の量が、互いの線形な組み合わせの速さで変化する系。",
+      "explanation": "解は $x(t)=e^{tA}x(0)$。$A$ が対角化できれば、固有値 $\\lambda_i$・固有ベクトル $v_i$ を使って $x(t)=\\sum c_ie^{\\lambda_it}v_i$。",
+      "examples": [
+        {
+          "text": "$x'=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}x$ の解の1つは $x=e^{5t}(1,1)$。"
+        }
+      ],
+      "nonExamples": [],
+      "relations": [
+        {
+          "type": "special_case_of",
+          "to": "c.de.ode"
+        },
+        {
+          "type": "defines",
+          "to": "c.de.ode"
+        },
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        },
+        {
+          "type": "related",
+          "to": "c.la.eigenvalue"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.de.linear-system-eigen"
+        }
+      ],
+      "techniques": [
+        "ode-const-coeff-linear"
+      ],
+      "checks": [],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    }
+  ]
+}
