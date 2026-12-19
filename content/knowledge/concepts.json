@@ -2021,7 +2021,7 @@
       "name": "初期値問題",
       "area": "de",
       "category": "基礎",
-      "definition": "1階の方程式 $x'=f(t,x)$ と初期条件 $x(t_0)=x_0$ の組を**初期値問題**という。解とは、$t_0$ を含む区間で定義され、方程式と初期条件をみたす関数。",
+      "definition": "1階の方程式 $x'=f(t,x)$（$x$ は実数値、または $\\mathbb R^n$ に値をとる。後者は連立方程式）と初期条件 $x(t_0)=x_0$ の組を**初期値問題**という。解とは、$t_0$ を含む区間で定義され、方程式と初期条件をみたす関数。",
       "intuition": "「今の状態」と「変化の規則」から、その先（と過去）を決める問題。",
       "explanation": "解の存在・一意性は自明ではない。$f$ が連続で $x$ についてリプシッツ条件をみたせば、$t_0$ の近くで解がただ1つある（ピカール＝リンデレフの定理）。",
       "examples": [
@@ -2042,6 +2042,10 @@
         {
           "type": "uses_theorem",
           "to": "t.de.picard-lindelof"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.de.picard-lindelof-vector"
         }
       ],
       "techniques": [
@@ -2200,6 +2204,9 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
+      },
+      "ode": {
+        "valued": "scalar"
       }
     },
     {
@@ -2207,7 +2214,7 @@
       "name": "リプシッツ条件",
       "area": "de",
       "category": "存在と一意性",
-      "definition": "$f(t,x)$ が領域 $D$ で $x$ について**リプシッツ条件**をみたすとは、ある定数 $L\\ge0$ があって、$D$ の任意の $(t,x),(t,y)$ について $|f(t,x)-f(t,y)|\\le L|x-y|$ となること。",
+      "definition": "$f(t,x)$（$x\\in\\mathbb R^n$ で、値も $\\mathbb R^n$。$n=1$ ならスカラー）が領域 $D$ で $x$ について**リプシッツ条件**をみたすとは、ある定数 $L\\ge0$ があって、$D$ の任意の $(t,x),(t,y)$ について $\\|f(t,x)-f(t,y)\\|\\le L\\|x-y\\|$ となること（$n=1$ なら $\\|\\cdot\\|$ は絶対値）。",
       "intuition": "$x$ を動かしたときの $f$ の変化が、変化量の定数倍で押さえられる（傾きが暴れない）。",
       "explanation": "$D$ が $x$ の方向に凸で $\\frac{\\partial f}{\\partial x}$ が有界なら、平均値の定理からリプシッツ条件をみたす。リプシッツ条件をみたせば $x$ について連続だが、逆は成り立たない。",
       "examples": [
@@ -2225,6 +2232,10 @@
         {
           "type": "related",
           "to": "c.an.continuity"
+        },
+        {
+          "type": "defines",
+          "to": "c.la.norm"
         }
       ],
       "techniques": [
@@ -2301,6 +2312,10 @@
         {
           "type": "uses_theorem",
           "to": "t.de.linear-system-eigen"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.de.picard-lindelof-vector"
         }
       ],
       "techniques": [
@@ -2323,6 +2338,443 @@
         "author": "ai",
         "created": "2026-12-19",
         "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      },
+      "ode": {
+        "valued": "vector"
+      }
+    },
+    {
+      "id": "c.an.uniform-continuity",
+      "name": "一様連続",
+      "area": "an",
+      "category": "連続",
+      "definition": "関数 $f:D\\to\\mathbb R$ が $D$ で**一様連続**であるとは、任意の $\\varepsilon>0$ に対して、ある $\\delta>0$ が存在し、$|x-y|<\\delta$ をみたす $D$ の任意の $x,y$ について $|f(x)-f(y)|<\\varepsilon$ となること（$\\delta$ は $x,y$ によらない）。",
+      "intuition": "どこでも同じ幅 $\\delta$ で連続性を保証できる。各点での連続性では $\\delta$ が点ごとに違ってよいが、一様連続では1つの $\\delta$ で済む。",
+      "explanation": "一様連続なら各点で連続。逆は成り立たないが、有界閉区間の上では連続なら一様連続（{{t:t.an.heine-cantor}}）。$|f(x)-f(y)|\\le L|x-y|$ をみたせば一様連続（$\\delta=\\varepsilon/L$）。",
+      "examples": [
+        {
+          "text": "$\\sin x$ は $\\mathbb R$ で一様連続：$|\\sin x-\\sin y|\\le|x-y|$ なので $\\delta=\\varepsilon$ でよい。"
+        },
+        {
+          "text": "$\\sqrt x$ は $[0,\\infty)$ で一様連続：$|\\sqrt x-\\sqrt y|\\le\\sqrt{|x-y|}$ なので $\\delta=\\varepsilon^2$ でよい。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$x^2$ は $\\mathbb R$ で一様連続でない：$x=n,\\ y=n+\\frac1n$ で $|x-y|=\\frac1n\\to0$ だが $y^2-x^2=2+\\frac1{n^2}$（$n=1000$ で $2.000001$）。",
+          "check": "sq"
+        },
+        {
+          "text": "$\\frac1x$ は $(0,1]$ で連続だが一様連続でない：$x=\\frac1n,\\ y=\\frac1{2n}$ で $|x-y|\\to0$、$|f(x)-f(y)|=n$。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "learning_prerequisite",
+          "to": "c.an.continuity"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.heine-cantor"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "sq",
+          "type": "value",
+          "expr": "(n+1/n)^2-n^2",
+          "at": {
+            "n": "1000"
+          },
+          "expect": "2000001/1000000",
+          "tol": 1e-12,
+          "claim": "(1000+1/1000)² − 1000² = 2.000001",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.basis-dimension",
+      "name": "基底と次元",
+      "area": "la",
+      "category": "ベクトル空間",
+      "definition": "体 $K$ 上のベクトル空間 $V$ のベクトルの組 $v_1,\\dots,v_n$ が $V$ の**基底**であるとは、一次独立で、$V$ を張る（$V$ のすべてのベクトルが $v_1,\\dots,v_n$ の1次結合で書ける）こと。有限個のベクトルからなる基底をもつとき $V$ は**有限次元**で、基底のベクトルの個数を**次元** $\\dim V$ という（$\\{0\\}$ の次元は $0$）。",
+      "intuition": "座標軸の選び方。次元は「独立に動ける方向の数」。",
+      "explanation": "次元が基底の取り方によらないことは、シュタイニッツの交換定理（$n$ 個のベクトルで張られる空間の一次独立な組は $n$ 個以下）による。交換定理は知識体系に未登録。",
+      "examples": [
+        {
+          "text": "$K^n$ の標準基底 $e_1,\\dots,e_n$。$\\dim K^n=n$。"
+        },
+        {
+          "text": "2 次以下の多項式の空間の基底 $1,x,x^2$。次元は $3$。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$\\mathbb R^2$ の $(1,0),(2,0)$ は基底でない：一次従属で（並べた行列の行列式が $0$）、$(0,1)$ を張らない。",
+          "check": "dp"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.linear-independence"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "dp",
+          "type": "determinant",
+          "matrix": "1 2; 0 0",
+          "expect": "0",
+          "claim": "det[(1,0) (2,0)] = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.linear-map",
+      "name": "線形写像",
+      "area": "la",
+      "category": "ベクトル空間",
+      "definition": "体 $K$ 上のベクトル空間 $V,W$ について、写像 $T:V\\to W$ が**線形写像**であるとは、すべての $u,v\\in V$、$c\\in K$ で $T(u+v)=T(u)+T(v)$、$T(cv)=cT(v)$ となること。$m\\times n$ 行列 $A$ は $x\\mapsto Ax$ で線形写像 $K^n\\to K^m$ を定める。",
+      "intuition": "和とスカラー倍を保つ写像。原点を原点に、直線を直線（または点）に移す。",
+      "explanation": "線形写像は基底の行き先で決まる。基底を決めると行列で表せる（{{c:c.la.representation-matrix}}）。",
+      "examples": [
+        {
+          "text": "微分 $p\\mapsto p'$ は多項式の空間の線形写像。"
+        },
+        {
+          "text": "回転 $x\\mapsto\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}x$。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$T(x)=x+1$（$\\mathbb R\\to\\mathbb R$）は線形でない：$T(0)=1\\ne0$。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.kernel-image",
+      "name": "核と像",
+      "area": "la",
+      "category": "ベクトル空間",
+      "definition": "線形写像 $T:V\\to W$ の**核** $\\operatorname{Ker}T=\\{v\\in V:T(v)=0\\}$ と**像** $\\operatorname{Im}T=\\{T(v):v\\in V\\}$。それぞれ $V,W$ の部分空間。行列 $A$ では $\\operatorname{Ker}A=\\{x:Ax=0\\}$（同次方程式の解の空間）、$\\operatorname{Im}A$ は $A$ の列ベクトルが張る空間。",
+      "intuition": "核は「つぶれて $0$ になる方向」、像は「実際に届く先」。",
+      "explanation": "$T$ が単射 $\\iff\\operatorname{Ker}T=\\{0\\}$（$T(u)=T(v)\\iff u-v\\in\\operatorname{Ker}T$）。",
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$：$\\operatorname{Ker}A$ は $(2,-1)$ が張る直線、$\\operatorname{Im}A$ は $(1,2)$ が張る直線（$\\det A=0$ なので核は $\\{0\\}$ でない）。",
+          "check": "dk"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$\\{x\\in\\mathbb R^2:Ax=b\\}$（$b\\ne0$）は $0$ を含まないので部分空間でなく、核ではない。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.linear-map"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "dk",
+          "type": "determinant",
+          "matrix": "1 2; 2 4",
+          "expect": "0",
+          "claim": "det[[1,2],[2,4]] = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.rank",
+      "name": "階数",
+      "area": "la",
+      "category": "ベクトル空間",
+      "definition": "線形写像 $T$ の**階数** $\\operatorname{rank}T=\\dim\\operatorname{Im}T$。行列 $A$ の階数 $\\operatorname{rank}A$ は $x\\mapsto Ax$ の階数、すなわち $A$ の列ベクトルが張る空間の次元。",
+      "intuition": "像の広がりの次元。情報がどれだけ生き残るか。",
+      "explanation": "行基本変形で階段形にしたときの零でない行の数に等しい（この一致は知識体系に未登録）。次元定理 {{t:t.la.rank-nullity}} で核の次元と結びつく。",
+      "examples": [
+        {
+          "text": "$\\operatorname{rank}\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}=1$。"
+        },
+        {
+          "text": "$n$ 次単位行列の階数は $n$。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "階数は、階段形にする前の零でない行の数ではない：$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ は零でない行が $2$ つあるが、階数は $1$。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.kernel-image"
+        },
+        {
+          "type": "defines",
+          "to": "c.la.basis-dimension"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.representation-matrix",
+      "name": "表現行列",
+      "area": "la",
+      "category": "ベクトル空間",
+      "definition": "有限次元のベクトル空間 $V,W$ の基底 $v_1,\\dots,v_n$、$w_1,\\dots,w_m$ を決める。線形写像 $T:V\\to W$ について $T(v_j)=\\sum_ia_{ij}w_i$ となる $m\\times n$ 行列 $A=(a_{ij})$ を、これらの基底に関する $T$ の**表現行列**という。$v=\\sum_jx_jv_j$ の座標を $x$ とすると、$T(v)$ の座標は $Ax$。",
+      "intuition": "線形写像を、基底という座標系で読んだときの表。",
+      "explanation": "$K^n\\to K^m$ の $x\\mapsto Ax$ の、標準基底に関する表現行列は $A$ 自身。合成の表現行列が表現行列の積になること、基底を変えたときの変換 $P^{-1}AP$ は、知識体系に定理としては未登録。",
+      "examples": [
+        {
+          "text": "2 次以下の多項式の空間で、微分 $D$ の基底 $1,x,x^2$ に関する表現行列は $\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}$。3 回微分すると $0$ なので、この行列の 3 乗は零行列。",
+          "check": "d3"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "表現行列は線形写像だけでは決まらない：$\\mathbb R^2$ の恒等写像でも、定義域と行き先で別の基底をとると、単位行列でない表現行列になる。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.linear-map"
+        },
+        {
+          "type": "defines",
+          "to": "c.la.basis-dimension"
+        },
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "d3",
+          "type": "matrix",
+          "matrix": "0 1 0; 0 0 2; 0 0 0",
+          "power": 3,
+          "expect": "0 0 0; 0 0 0; 0 0 0",
+          "claim": "微分の表現行列の 3 乗 = O",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.la.norm",
+      "name": "ノルム（ベクトルと行列）",
+      "area": "la",
+      "category": "ベクトル空間",
+      "definition": "$\\mathbb R^n$ のベクトル $x$ の（ユークリッド）**ノルム** $\\|x\\|=\\sqrt{x_1^2+\\cdots+x_n^2}$。$\\|x\\|\\ge0$（$=0\\iff x=0$）、$\\|cx\\|=|c|\\|x\\|$、$\\|x+y\\|\\le\\|x\\|+\\|y\\|$ をみたす。$n=1$ なら絶対値。$m\\times n$ 行列 $A$ の（作用素）ノルムは $\\|A\\|=\\max_{\\|x\\|=1}\\|Ax\\|$ で、すべての $x$ で $\\|Ax\\|\\le\\|A\\|\\|x\\|$。",
+      "intuition": "ベクトルの長さ。行列のノルムは、その行列が長さを何倍まで引き伸ばすか。",
+      "explanation": "ユークリッドノルムの三角不等式はコーシー＝シュワルツの不等式から、作用素ノルムの最大値が存在することは単位球面上の連続関数の最大値の存在から出る（どちらも知識体系に未登録）。",
+      "examples": [
+        {
+          "text": "$\\|(3,4)\\|=5$。",
+          "check": "n5"
+        },
+        {
+          "text": "$A=\\begin{pmatrix}2&0\\\\0&-3\\end{pmatrix}$ なら $\\|A\\|=3$。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$x_1^2+x_2^2$ はノルムでない：$2x$ にすると $4$ 倍になり、$\\|cx\\|=|c|\\|x\\|$ をみたさない。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "defines",
+          "to": "c.la.matrix"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "n5",
+          "type": "value",
+          "expr": "sqrt(3^2+4^2)",
+          "at": {},
+          "expect": "5",
+          "tol": 1e-12,
+          "claim": "‖(3, 4)‖ = 5",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
       },
       "review": {
         "status": "draft",

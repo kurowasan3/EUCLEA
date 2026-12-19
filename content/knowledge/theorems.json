@@ -298,7 +298,8 @@
             "role": "conclusion",
             "text": "よって $(a_{n_k})$ は収束する。$|a_{n_k}|\\le M$ の極限をとって、極限も $[-M,M]$ に入る。",
             "uses": [
-              "c.an.sequence-limit"
+              "c.an.sequence-limit",
+              "t.an.limit-laws"
             ],
             "hypotheses": [],
             "from": [
@@ -381,7 +382,8 @@
             "role": "claim",
             "text": "$\\varepsilon=1$ に対する $N$ をとると、$n\\ge N$ で $|a_n|\\le|a_N|+1$。よって $(a_n)$ は有界。",
             "uses": [
-              "c.an.cauchy-sequence"
+              "c.an.cauchy-sequence",
+              "t.an.triangle-inequality"
             ],
             "hypotheses": [
               "H2"
@@ -407,7 +409,8 @@
             "role": "claim",
             "text": "$\\varepsilon>0$ に対し、コーシー性から $m,n\\ge N$ で $|a_m-a_n|<\\frac\\varepsilon2$、収束から $n_k\\ge N$ で $|a_{n_k}-\\alpha|<\\frac\\varepsilon2$ となる $k$ がとれる。$n\\ge N$ なら $|a_n-\\alpha|\\le|a_n-a_{n_k}|+|a_{n_k}-\\alpha|<\\varepsilon$。",
             "uses": [
-              "c.an.sequence-limit"
+              "c.an.sequence-limit",
+              "t.an.triangle-inequality"
             ],
             "hypotheses": [
               "H2"
@@ -854,7 +857,8 @@
             "role": "claim",
             "text": "$a\\le x_{n_k}\\le b$ の極限をとって $x_*\\in[a,b]$（閉区間であることを使う）。",
             "uses": [
-              "c.an.sequence-limit"
+              "c.an.sequence-limit",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H2"
@@ -1053,7 +1057,8 @@
             "role": "claim",
             "text": "$c$ で最大なら、差分商 $\\frac{f(c+h)-f(c)}h$ は $h>0$ で $\\le0$、$h<0$ で $\\ge0$。H2 よりその極限 $f'(c)$ があるので $f'(c)=0$（最小でも同様）。",
             "uses": [
-              "c.an.derivative"
+              "c.an.derivative",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H2"
@@ -1180,7 +1185,10 @@
             "id": "S1",
             "role": "setup",
             "text": "$m=\\frac{f(b)-f(a)}{b-a}$、$g(x)=f(x)-f(a)-m(x-a)$ とおく。$g$ は $[a,b]$ で連続、$(a,b)$ で微分可能で、$g(a)=g(b)=0$。",
-            "uses": [],
+            "uses": [
+              "t.an.derivative-rules",
+              "t.an.differentiable-continuous"
+            ],
             "hypotheses": [
               "H1",
               "H2"
@@ -1204,7 +1212,8 @@
             "role": "conclusion",
             "text": "$g'(c)=f'(c)-m=0$ なので $f'(c)=m$。",
             "uses": [
-              "c.an.derivative"
+              "c.an.derivative",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [],
             "from": [
@@ -1367,7 +1376,10 @@
             "id": "S2",
             "role": "setup",
             "text": "$h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ とおくと、$h(a)=h(b)=f(b)g(a)-g(b)f(a)$ で、$h$ は $[a,b]$ で連続、$(a,b)$ で微分可能。",
-            "uses": [],
+            "uses": [
+              "t.an.derivative-rules",
+              "t.an.differentiable-continuous"
+            ],
             "hypotheses": [
               "H1",
               "H2"
@@ -1379,7 +1391,8 @@
             "role": "claim",
             "text": "ロルの定理より $h'(c)=0$、すなわち $(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$ となる $c\\in(a,b)$ がある。",
             "uses": [
-              "t.an.rolle"
+              "t.an.rolle",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [],
             "from": [
@@ -1519,7 +1532,8 @@
             "role": "case",
             "text": "（$\\frac00$ 型）$a<y<a+\\delta$ を固定し、S1 で $x\\to a+0$ とすると $f(x),g(x)\\to0$ なので、$\\frac{f(y)}{g(y)}$ は $V$ の値の極限で、$V$ の閉包に入る。$V$ は任意なので $\\frac{f(y)}{g(y)}\\to L\\ (y\\to a+0)$。",
             "uses": [
-              "c.an.function-limit"
+              "c.an.function-limit",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H3"
@@ -1534,7 +1548,8 @@
             "role": "case",
             "text": "（$\\frac\\cdot\\infty$ 型）$a<x<y<a+\\delta$ で $y$ を固定する。$\\frac{f(x)}{g(x)}=\\frac{f(y)-f(x)}{g(y)-g(x)}\\left(1-\\frac{g(y)}{g(x)}\\right)+\\frac{f(y)}{g(x)}$ と書け、$x\\to a+0$ で $|g(x)|\\to\\infty$ より第2因子は $1$ に、最後の項は $0$ に近づく。第1因子は S1 で $V$ に入るので、$\\frac{f(x)}{g(x)}$ の値はやがて $V$ を少し広げた近傍に入る。",
             "uses": [
-              "c.an.function-limit"
+              "c.an.function-limit",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H3"
@@ -1734,14 +1749,15 @@
             "role": "setup",
             "text": "$F(t)=f(1/t),\\ G(t)=g(1/t)$ とおく。H1 より $F,G$ は $(0,1/c)$ で微分可能で、$F'(t)=-\\frac{f'(1/t)}{t^2}$、$G'(t)=-\\frac{g'(1/t)}{t^2}\\ne0$（H2）。",
             "uses": [
-              "c.an.derivative"
+              "c.an.derivative",
+              "t.an.chain-rule",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [
               "H1",
               "H2"
             ],
-            "from": [],
-            "note": "合成関数の微分（連鎖律）を使う。連鎖律は知識体系に未登録。"
+            "from": []
           },
           {
             "id": "S2",
@@ -1891,7 +1907,8 @@
             "role": "setup",
             "text": "$R(t)=f(t)-\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(t-a)^k$、$G(t)=(t-a)^{n+1}$ とおく。H1 より $R,G$ は $n+1$ 回微分でき、$R^{(k)}(a)=G^{(k)}(a)=0\\ (0\\le k\\le n)$、$R^{(n+1)}=f^{(n+1)}$、$G^{(n+1)}=(n+1)!$。",
             "uses": [
-              "c.an.derivative"
+              "c.an.derivative",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [
               "H1"
@@ -1901,16 +1918,17 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "コーシーの平均値の定理を $\\frac RG,\\frac{R'}{G'},\\dots$ に順に使う：$\\frac{R(x)}{G(x)}=\\frac{R(x)-R(a)}{G(x)-G(a)}=\\frac{R'(\\xi_1)}{G'(\\xi_1)}=\\cdots=\\frac{R^{(n+1)}(\\xi)}{G^{(n+1)}(\\xi)}$。各段の区間は $a$ と $x$ の間で、$G^{(k)}$（$k\\le n$）は $a$ 以外で $0$ にならないので、定理の仮定（$g'\\ne0$）がみたされる。",
-            "uses": [
-              "t.an.cauchy-mvt"
-            ],
+            "text": "L1 を $k=0,1,\\dots,n$ と繰り返すと $\\frac{R(x)}{G(x)}=\\frac{R'(\\xi_1)}{G'(\\xi_1)}=\\cdots=\\frac{R^{(n+1)}(\\xi)}{G^{(n+1)}(\\xi)}$（$\\xi=\\xi_{n+1}$ は $a$ と $x$ の間で、$a,x$ と異なる。H2 より $x\\ne a$ なので $G(x)\\ne0$）。",
+            "uses": [],
             "hypotheses": [
               "H1",
               "H2"
             ],
             "from": [
               "S1"
+            ],
+            "lemmas": [
+              "L1"
             ]
           },
           {
@@ -1922,6 +1940,20 @@
             "from": [
               "S1",
               "S2"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "$k=0,1,\\dots,n$ について、$a$ と $\\xi_k$ の間（端点を除く）に $\\xi_{k+1}$ があって $\\frac{R^{(k)}(\\xi_k)}{G^{(k)}(\\xi_k)}=\\frac{R^{(k+1)}(\\xi_{k+1})}{G^{(k+1)}(\\xi_{k+1})}$（$\\xi_0=x$）。",
+            "justification": "S1 より $R^{(k)}(a)=G^{(k)}(a)=0$ なので、左辺は $\\frac{R^{(k)}(\\xi_k)-R^{(k)}(a)}{G^{(k)}(\\xi_k)-G^{(k)}(a)}$。$G^{(k+1)}(t)=\\frac{(n+1)!}{(n-k)!}(t-a)^{n-k}$ は $a$ と $\\xi_k$ の間（端点を除く）で $0$ でなく、$R^{(k)},G^{(k)}$ は H1 から微分可能なので、コーシーの平均値の定理が使える。",
+            "uses": [
+              "t.an.cauchy-mvt",
+              "t.an.derivative-rules"
+            ],
+            "hypotheses": [
+              "H1"
             ]
           }
         ]
@@ -2018,17 +2050,17 @@
           {
             "id": "S1",
             "role": "setup",
-            "text": "$h\\in\\mathbb R^2$ を、$p+th\\in U\\ (|t|\\le1)$ となるようにとり、$g(t)=f(p+th)$ とおく。H1 より $g$ は $C^2$ 級で、H2 より $g'(0)=f_x(p)h_1+f_y(p)h_2=0$、$g''(t)=Q_{p+th}(h)$（$Q_q(h)=h^{\\mathsf T}H_f(q)h$）。",
+            "text": "$h\\in\\mathbb R^2$ を、$p+th\\in U\\ (|t|\\le1)$ となるようにとり、$g(t)=f(p+th)$ とおく。H1 と多変数の連鎖律（$\\gamma(t)=p+th$）より $g'(t)=f_x(p+th)h_1+f_y(p+th)h_2$。$f_x,f_y$ も $C^1$ 級なので、もう一度使って $g''(t)=Q_{p+th}(h)$（$Q_q(h)=h^{\\mathsf T}H_f(q)h$）。H2 より $g'(0)=0$。",
             "uses": [
               "c.an.partial-derivative",
-              "c.an.hessian"
+              "c.an.hessian",
+              "t.an.chain-rule-multi"
             ],
             "hypotheses": [
               "H1",
               "H2"
             ],
-            "from": [],
-            "note": "多変数の連鎖律を使う（知識体系に未登録）。"
+            "from": []
           },
           {
             "id": "S2",
@@ -2048,19 +2080,27 @@
             "text": "$D>0,\\ f_{xx}(p)>0$ のとき：$f_{xx}f_{yy}>f_{xy}^2\\ge0$ より $f_{yy}(p)>0$ で、$H_f(p)$ の固有値はともに正（積 $D>0$、和 $f_{xx}+f_{yy}>0$）。最小の固有値を $m>0$ とすると $Q_p(h)\\ge m|h|^2$。",
             "uses": [
               "c.an.hessian",
-              "c.la.eigenvalue"
+              "c.la.eigenvalue",
+              "c.la.char-poly"
             ],
             "hypotheses": [
               "H3"
             ],
-            "from": []
+            "from": [],
+            "unregistered": [
+              {
+                "kind": "theorem",
+                "text": "実対称行列は直交行列で対角化でき、最小の固有値 $m$ について $h^{\\mathsf T}Hh\\ge m\\|h\\|^2$（実対称行列のスペクトル定理）"
+              }
+            ]
           },
           {
             "id": "S4",
             "role": "claim",
-            "text": "H1（2階の偏導関数の連続性）から、$|h|$ が十分小さければ $|Q_{p+\\theta h}(h)-Q_p(h)|\\le\\frac m2|h|^2$。S2・S3 と合わせて $f(p+h)-f(p)\\ge\\frac m4|h|^2>0\\ (h\\ne0)$ で、狭義の極小。",
+            "text": "$|Q_q(h)-Q_p(h)|\\le\\sum_{i,j}|H_{ij}(q)-H_{ij}(p)||h_i||h_j|\\le\\Bigl(\\sum_{i,j}|H_{ij}(q)-H_{ij}(p)|\\Bigr)|h|^2$。H1（2階の偏導関数の連続性）から、$|h|$ が十分小さければ $|Q_{p+\\theta h}(h)-Q_p(h)|\\le\\frac m2|h|^2$。S2・S3 と合わせて $f(p+h)-f(p)\\ge\\frac m4|h|^2>0\\ (h\\ne0)$ で、狭義の極小。",
             "uses": [
-              "c.an.continuity"
+              "c.an.continuity",
+              "t.an.triangle-inequality"
             ],
             "hypotheses": [
               "H1"
@@ -2083,10 +2123,11 @@
           {
             "id": "S6",
             "role": "case",
-            "text": "$D<0$ のとき：$H_f(p)$ の固有値は正と負（積が負）。正の固有値の固有ベクトル $h_+$、負の固有値の固有ベクトル $h_-$ の向きに $h=th_\\pm$ と小さくとると、S4 と同じ評価で $f(p+th_+)>f(p)>f(p+th_-)$。よって極値ではない。",
+            "text": "$D<0$ のとき：$H_f(p)$ の固有多項式の判別式は $(f_{xx}-f_{yy})^2+4f_{xy}^2>0$ なので、固有値は実数で、積が $D<0$ より正と負。正の固有値 $\\lambda_+$ の固有ベクトル $h_+$ では $Q_p(h_+)=\\lambda_+|h_+|^2>0$、負の $\\lambda_-$ では $Q_p(h_-)<0$。$h=th_\\pm$ と小さくとると、S4 と同じ評価で $f(p+th_+)>f(p)>f(p+th_-)$。よって極値ではない。",
             "uses": [
               "c.la.eigenvalue",
-              "c.an.continuity"
+              "c.an.continuity",
+              "c.la.char-poly"
             ],
             "hypotheses": [
               "H1",
@@ -2283,7 +2324,8 @@
             "role": "conclusion",
             "text": "$|x-a|<\\delta$ なら $|f(x)-f(a)|\\le|f(x)-f_n(x)|+|f_n(x)-f_n(a)|+|f_n(a)-f(a)|<\\varepsilon$。よって $f$ は $a$ で連続。",
             "uses": [
-              "c.an.continuity"
+              "c.an.continuity",
+              "t.an.triangle-inequality"
             ],
             "hypotheses": [],
             "from": [
@@ -2369,7 +2411,8 @@
             "role": "claim",
             "text": "平均値の定理を $f_n-f_m$ に使うと、$x,y\\in I$ について $|(f_n-f_m)(x)-(f_n-f_m)(y)|\\le|x-y|\\sup_I|f_n'-f_m'|$。",
             "uses": [
-              "t.an.mvt"
+              "t.an.mvt",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [
               "H1"
@@ -2382,7 +2425,9 @@
             "text": "$y=x_0$ として、$|f_n(x)-f_m(x)|\\le|f_n(x_0)-f_m(x_0)|+|I|\\sup_I|f_n'-f_m'|$。H2・H3 より右辺は $m,n\\to\\infty$ で一様に $0$ に近づく。各 $x$ で $(f_n(x))$ はコーシー列なので収束し、その極限を $f(x)$ とすると、$m\\to\\infty$ として $f_n\\to f$ は一様収束。",
             "uses": [
               "t.an.cauchy-complete",
-              "c.an.uniform-convergence"
+              "c.an.uniform-convergence",
+              "t.an.triangle-inequality",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H1",
@@ -2414,7 +2459,8 @@
             "text": "$\\varepsilon>0$ に対し、$\\sup_y|\\varphi_n-\\varphi|<\\frac\\varepsilon3$ かつ $|f_n'(x)-g(x)|<\\frac\\varepsilon3$ となる $n$ をとり、$f_n$ の微分可能性から $|y-x|$ が小さければ $|\\varphi_n(y)-f_n'(x)|<\\frac\\varepsilon3$。合わせて $|\\varphi(y)-g(x)|<\\varepsilon$。",
             "uses": [
               "c.an.function-limit",
-              "c.an.derivative"
+              "c.an.derivative",
+              "t.an.triangle-inequality"
             ],
             "hypotheses": [
               "H1",
@@ -2594,7 +2640,8 @@
             "role": "claim",
             "text": "$|S(x)-S_N(x)|=\\left|\\sum_{n>N}f_n(x)\\right|\\le\\sum_{n>N}|f_n(x)|\\le\\sum_{n>N}M_n$（すべての $x\\in E$）。",
             "uses": [
-              "t.sr.absolute-implies-convergence"
+              "t.sr.absolute-implies-convergence",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H2"
@@ -2704,20 +2751,22 @@
             "role": "setup",
             "text": "$x\\in[a,b]$、$h\\ne0$（$x+h\\in[a,b]$）について $\\frac{F(x+h)-F(x)}h-f(x)=\\frac1h\\int_x^{x+h}(f(t)-f(x))\\,dt$。",
             "uses": [
-              "c.an.riemann-integral"
+              "c.an.riemann-integral",
+              "t.an.continuous-integrable",
+              "t.an.integral-properties"
             ],
             "hypotheses": [
               "H1"
             ],
-            "from": [],
-            "note": "連続関数がリーマン可積分であること（一様連続性による）と、積分の区間についての加法性を使う。どちらも知識体系に未登録。"
+            "from": []
           },
           {
             "id": "S2",
             "role": "claim",
             "text": "$f$ の $x$ での連続性（H1）から、$|t-x|<\\delta$ なら $|f(t)-f(x)|<\\varepsilon$。$|h|<\\delta$ なら S1 の右辺の絶対値は $\\varepsilon$ 以下。",
             "uses": [
-              "c.an.continuity"
+              "c.an.continuity",
+              "t.an.integral-properties"
             ],
             "hypotheses": [
               "H1"
@@ -2743,7 +2792,8 @@
             "role": "claim",
             "text": "$G'=f$ なら $(G-F)'=0$。平均値の定理より $G-F$ は定数で、$G(b)-G(a)=F(b)-F(a)=\\int_a^bf$。",
             "uses": [
-              "t.an.mvt"
+              "t.an.mvt",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [],
             "from": [
@@ -2858,7 +2908,8 @@
             "role": "claim",
             "text": "H1 と H2 より $T_N\\le\\sum_{k=n_0}^Nb_k\\le\\sum_{k=n_0}^\\infty b_k<\\infty$ で、$(T_N)$ は上に有界。",
             "uses": [
-              "c.sr.series"
+              "c.sr.series",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H1",
@@ -3005,7 +3056,8 @@
             "text": "$\\sum s^n$（等比級数、$0<s<1$）は収束するので、比較判定法より $\\sum a_n$ は収束する。",
             "uses": [
               "c.sr.geometric-series",
-              "t.sr.comparison"
+              "t.sr.comparison",
+              "t.an.limit-laws"
             ],
             "hypotheses": [],
             "from": [
@@ -3157,7 +3209,8 @@
             "role": "claim",
             "text": "$\\sum a_n=\\sum(a_n+|a_n|)-\\sum|a_n|$ は、収束する2つの級数の差なので収束する。",
             "uses": [
-              "c.sr.series"
+              "c.sr.series",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H1"
@@ -3171,7 +3224,9 @@
             "role": "claim",
             "text": "部分和で $\\left|\\sum_{n\\le N}a_n\\right|\\le\\sum_{n\\le N}|a_n|\\le\\sum|a_n|$（三角不等式）。$N\\to\\infty$ として不等式を得る。",
             "uses": [
-              "c.an.sequence-limit"
+              "c.an.sequence-limit",
+              "t.an.triangle-inequality",
+              "t.an.limit-laws"
             ],
             "hypotheses": [],
             "from": [
@@ -3424,13 +3479,13 @@
             "role": "claim",
             "text": "（$\\Rightarrow$）$A$ が正則なら $\\det A\\cdot\\det A^{-1}=\\det(AA^{-1})=\\det E=1$ なので $\\det A\\ne0$。",
             "uses": [
-              "c.la.determinant"
+              "c.la.determinant",
+              "t.la.det-multiplicative"
             ],
             "hypotheses": [
               "H1"
             ],
-            "from": [],
-            "note": "行列式の乗法性 $\\det(AB)=\\det A\\det B$ を使う（知識体系に未登録）。"
+            "from": []
           },
           {
             "id": "S2",
@@ -3442,7 +3497,13 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "unregistered": [
+              {
+                "kind": "theorem",
+                "text": "余因子展開（$A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$）"
+              }
+            ]
           },
           {
             "id": "S3",
@@ -3566,14 +3627,15 @@
             "id": "S2",
             "role": "claim",
             "text": "$(\\lambda E-A)v=0$ が零でない解をもつ $\\iff$ $\\lambda E-A$ が正則でない。",
-            "uses": [],
+            "uses": [
+              "t.la.injective-iff-invertible"
+            ],
             "hypotheses": [
               "H1"
             ],
             "from": [
               "S1"
-            ],
-            "note": "正方行列では「単射 ⟺ 全射 ⟺ 正則」（次元定理）を使う。次元定理は知識体系に未登録。"
+            ]
           },
           {
             "id": "S3",
@@ -3874,13 +3936,13 @@
             "role": "claim",
             "text": "$P=(v_1\\cdots v_n)$ は列が一次独立なので正則で、$AP=P\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$。",
             "uses": [
-              "c.la.diagonalization"
+              "c.la.diagonalization",
+              "t.la.injective-iff-invertible"
             ],
             "hypotheses": [],
             "from": [
               "S2"
-            ],
-            "note": "「列が一次独立な正方行列は正則」は次元定理による（知識体系に未登録）。"
+            ]
           },
           {
             "id": "S4",
@@ -4046,7 +4108,8 @@
             "role": "claim",
             "text": "H2 より $V'=u\\le C+LV$。$e^{-L(t-t_0)}$ を掛けると $\\left(e^{-L(t-t_0)}V\\right)'\\le Ce^{-L(t-t_0)}$。",
             "uses": [
-              "c.an.derivative"
+              "c.an.derivative",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [
               "H2"
@@ -4060,7 +4123,8 @@
             "role": "claim",
             "text": "導関数が右辺以下の関数どうしの差は単調減少（平均値の定理）なので、$t_0$ から積分して $e^{-L(t-t_0)}V(t)\\le\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$（$L>0$。$L=0$ なら $u\\le C$ で明らか）。",
             "uses": [
-              "t.an.mvt"
+              "t.an.mvt",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [],
             "from": [
@@ -4097,6 +4161,17 @@
             "H2"
           ],
           "check": "bl"
+        },
+        {
+          "text": "$L\\ge0$ が要る：$[0,1]$ で $u\\equiv\\frac12$、$C=1$、$L=-1$ とすると $u(t)\\le1-\\int_0^tu=1-\\frac t2$ はみたされるが、$t=1$ で $u=\\frac12>e^{-1}=Ce^{L}$。",
+          "violates": [
+            "H2"
+          ],
+          "check": "ln"
+        },
+        {
+          "text": "向きに注意：仮定も結論も $t\\ge t_0$ の側だけ。$t<t_0$ の側には直接使えないので、$s=2t_0-t$ と時間を反転してから使う（ピカール＝リンデレフの定理の一意性の証明の局所補題）。",
+          "kind": "misconception"
         }
       ],
       "techniques": [
@@ -4110,6 +4185,16 @@
           "expect": "1/(1-x)^2",
           "claim": "(1/(1−t))′ = 1/(1−t)²",
           "mode": "points"
+        },
+        {
+          "id": "ln",
+          "type": "value",
+          "expr": "1/2-exp(-1)",
+          "at": {},
+          "expect": "0.13212055882855767",
+          "tol": 1e-9,
+          "claim": "1/2 − e^{−1} ≈ 0.1321 > 0",
+          "mode": "numeric"
         }
       ],
       "verification": {
@@ -4137,22 +4222,34 @@
     },
     {
       "id": "t.de.picard-lindelof",
-      "name": "解の存在と一意性（ピカール＝リンデレフの定理）",
+      "name": "ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）",
       "area": "de",
       "kind": "theorem",
       "category": "存在と一意性",
-      "statement": "$a,b>0$、$R=\\{(t,x):|t-t_0|\\le a,\\ |x-x_0|\\le b\\}$ とし、$f$ が $R$ で連続で、$x$ についてリプシッツ条件 $|f(t,x)-f(t,y)|\\le L|x-y|$ をみたすとする。$M=\\max_R|f|$、$h=\\min\\left(a,\\frac bM\\right)$（$M=0$ なら $h=a$）とおくと、初期値問題 $x'=f(t,x),\\ x(t_0)=x_0$ は区間 $[t_0-h,t_0+h]$ でただ1つの解をもつ。",
+      "statement": "$a,b>0$、$R=[t_0-a,t_0+a]\\times[x_0-b,x_0+b]$ とし、$f:R\\to\\mathbb R$ は連続で、$x$ についてリプシッツ条件 $|f(t,x)-f(t,y)|\\le L|x-y|$ をみたすとする。$M=\\max_R|f|$、$h=\\min\\left(a,\\frac bM\\right)$（$M=0$ なら $h=a$）とおく。(存在) 初期値問題 $x'=f(t,x),\\ x(t_0)=x_0$ の解 $x:[t_0-h,t_0+h]\\to\\mathbb R$ で、グラフが $R$ に入るものがある。(一意性) $t_0$ を含む区間 $J\\subset[t_0-a,t_0+a]$ 上の解で、グラフが $R$ に入るものはただ1つ。",
       "hypotheses": [
         {
           "id": "H1",
-          "text": "$f$ は長方形 $R=\\{|t-t_0|\\le a,\\ |x-x_0|\\le b\\}$（$a,b>0$）で連続"
+          "text": "（定義域）$a,b>0$ で、$f$ は長方形 $R=[t_0-a,t_0+a]\\times[x_0-b,x_0+b]$ の上で定義されている"
         },
         {
           "id": "H2",
-          "text": "$f$ は $R$ で $x$ についてリプシッツ条件をみたす：ある $L$ で $|f(t,x)-f(t,y)|\\le L|x-y|$"
+          "text": "（値域）$f$ は実数値（未知関数 $x(t)$ も実数値。スカラー版）"
+        },
+        {
+          "id": "H3",
+          "text": "（初期条件）$x(t_0)=x_0\\in\\mathbb R$（点 $(t_0,x_0)$ は $R$ の中心）"
+        },
+        {
+          "id": "H4",
+          "text": "（連続性）$f:R\\to\\mathbb R$ は連続"
+        },
+        {
+          "id": "H5",
+          "text": "（リプシッツ条件）ある $L\\ge0$ で、$R$ の任意の $(t,x),(t,y)$ について $|f(t,x)-f(t,y)|\\le L|x-y|$"
         }
       ],
-      "conclusion": "$h=\\min(a,b/M)$（$M=\\max_R|f|$、$M=0$ なら $h=a$）として、$x'=f(t,x),\\ x(t_0)=x_0$ の解が $[t_0-h,t_0+h]$ でただ1つ存在する。",
+      "conclusion": "解は $[t_0-h,t_0+h]$ で存在し（C1）、グラフが $R$ に入る解は一意（C2）。連立方程式（ベクトル値）にはベクトル値版を使う。",
       "intuition": "変化の規則 $f$ が、状態のずれを一定の倍率以上に広げない（リプシッツ）なら、出発点から先の動きはただ1通りに決まる。",
       "proofIdea": "積分方程式に直し、逐次近似の差を $\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$ で評価して M 判定法で一様収束させる。一意性はグロンウォールの不等式。",
       "proof": {
@@ -4161,39 +4258,50 @@
           {
             "id": "S1",
             "role": "claim",
-            "text": "$f$ が連続（H1）なので、連続な $x$ について、初期値問題と積分方程式 $x(t)=x_0+\\int_{t_0}^tf(s,x(s))ds$ は同値。",
+            "text": "$f$ が連続（H4）なので、グラフが $R$ に入る連続な $x$ について、初期値問題（H3）と積分方程式 $x(t)=x_0+\\int_{t_0}^tf(s,x(s))\\,ds$ は同値（微分積分学の基本定理）。",
             "uses": [
               "t.an.ftc",
               "c.de.ivp"
             ],
             "hypotheses": [
-              "H1"
+              "H3",
+              "H4"
             ],
             "from": []
           },
           {
             "id": "S2",
             "role": "claim",
-            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))ds$ は、$|t-t_0|\\le h$ で連続で $|x_k(t)-x_0|\\le M|t-t_0|\\le b$（$h$ の取り方）なので、$R$ の中にとどまる。",
+            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))\\,ds$ を考える。$f$ は実数値（H2）で、$x_k$ が連続でグラフが $R$（H1）に入れば、積分の性質から $|x_{k+1}(t)-x_0|\\le M|t-t_0|\\le Mh\\le b$ なので $x_{k+1}$ もそうなる。帰納法で、すべての $x_k$ は $[t_0-h,t_0+h]$ で連続で、グラフが $R$ に入る。",
             "uses": [
-              "c.an.continuity"
+              "c.an.continuity",
+              "t.an.integral-properties"
             ],
             "hypotheses": [
-              "H1"
+              "H1",
+              "H2",
+              "H4"
             ],
             "from": [
               "S1"
+            ],
+            "unregistered": [
+              {
+                "kind": "theorem",
+                "text": "有界閉集合（$R$）の上の連続関数は最大値をとる（多変数の最大値・最小値の定理。$M$ の存在）"
+              }
             ]
           },
           {
             "id": "S3",
             "role": "claim",
-            "text": "H2 から帰納的に $|x_{k+1}(t)-x_k(t)|\\le\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$。",
+            "text": "H5 と積分の性質から、帰納的に $|x_{k+1}(t)-x_k(t)|\\le\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$。",
             "uses": [
-              "c.de.lipschitz"
+              "c.de.lipschitz",
+              "t.an.integral-properties"
             ],
             "hypotheses": [
-              "H2"
+              "H5"
             ],
             "from": [
               "S2"
@@ -4202,8 +4310,9 @@
           {
             "id": "S4",
             "role": "claim",
-            "text": "$\\sum\\frac{ML^kh^{k+1}}{(k+1)!}<\\infty$ なので、M 判定法より $x_k=x_0+\\sum(x_{j+1}-x_j)$ は一様収束し、一様収束の極限 $x$ は連続。",
+            "text": "$M_k=\\frac{ML^kh^{k+1}}{(k+1)!}$ について $\\sum M_k<\\infty$（比判定法。比は $\\frac{Lh}{k+2}\\to0$）。M 判定法より $x_k=x_0+\\sum_{j<k}(x_{j+1}-x_j)$ は一様収束し、極限 $x$ は連続（一様収束の極限の連続性）で、グラフが $R$ に入る。",
             "uses": [
+              "t.sr.ratio-test",
               "t.an.weierstrass-m-test",
               "t.an.uniform-limit-continuous"
             ],
@@ -4215,12 +4324,13 @@
           {
             "id": "S5",
             "role": "claim",
-            "text": "H2 より $\\left|\\int f(s,x_k)-\\int f(s,x)\\right|\\le Lh\\sup|x_k-x|\\to0$ なので、漸化式の極限をとって $x$ は積分方程式をみたす。S1 より初期値問題の解。",
+            "text": "H5 より $\\left|\\int_{t_0}^t\\bigl(f(s,x_k(s))-f(s,x(s))\\bigr)ds\\right|\\le Lh\\sup|x_k-x|\\to0$。漸化式の極限をとって $x$ は積分方程式をみたし、S1 より解（C1）。",
             "uses": [
-              "c.de.lipschitz"
+              "c.de.lipschitz",
+              "t.an.integral-properties"
             ],
             "hypotheses": [
-              "H2"
+              "H5"
             ],
             "from": [
               "S1",
@@ -4230,21 +4340,26 @@
           {
             "id": "S6",
             "role": "claim",
-            "text": "2つの解 $x,y$ について $u=|x-y|$ は $u(t)\\le L\\left|\\int_{t_0}^tu\\right|$（H2）。グロンウォールの不等式（$C=0$）より $u\\equiv0$。",
+            "text": "（一意性）$J$ 上の2つの解 $x,y$ について、$u=|x-y|$ は連続で $u\\ge0$。S1 と H5 から、$t\\ge t_0$ で $u(t)\\le L\\int_{t_0}^tu$。グロンウォールの不等式（$C=0$）より、$t\\ge t_0$ で $u=0$。$t\\le t_0$ の側は $u(t)\\le L\\int_t^{t_0}u$ で、L1（時間の反転）でグロンウォールの不等式の形にして $u=0$。",
             "uses": [
-              "t.de.gronwall"
+              "c.de.lipschitz",
+              "t.de.gronwall",
+              "t.an.integral-properties"
             ],
             "hypotheses": [
-              "H2"
+              "H5"
             ],
             "from": [
               "S1"
+            ],
+            "lemmas": [
+              "L1"
             ]
           },
           {
             "id": "S7",
             "role": "conclusion",
-            "text": "解は $[t_0-h,t_0+h]$ で存在し（S5）、ただ1つ（S6）。",
+            "text": "解は $[t_0-h,t_0+h]$ で存在し（S5、C1）、グラフが $R$ に入る解は一意（S6、C2）。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -4252,12 +4367,29 @@
               "S6"
             ]
           }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "（時間の反転）$J$ の $t\\le t_0$ の部分で $u(t)\\le L\\int_t^{t_0}u$ なら、$v(s)=u(2t_0-s)$ は $s\\ge t_0$（$2t_0-s\\in J$）で $v(s)\\le L\\int_{t_0}^sv$ をみたす。",
+            "justification": "$\\int_t^{t_0}u(r)\\,dr$ で $r=2t_0-\\sigma$ と置き換えると $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_{t_0}^sv$（$s=2t_0-t$）。$v$ は連続で $v\\ge0$ なので、グロンウォールの不等式の仮定の形になる。",
+            "uses": [
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [],
+            "unregistered": [
+              {
+                "kind": "identity",
+                "text": "1 次の変数変換 $r=2t_0-\\sigma$ による定積分の置換（向きの反転）"
+              }
+            ]
+          }
         ]
       },
       "statement_uses": [
+        "c.an.continuity",
         "c.de.ivp",
-        "c.de.lipschitz",
-        "c.an.continuity"
+        "c.de.lipschitz"
       ],
       "examples": [
         {
@@ -4268,7 +4400,7 @@
         {
           "text": "$x'=3x^{2/3},\\ x(0)=0$：$f(x)=3x^{2/3}$ は連続だが $x=0$ の近くでリプシッツ条件をみたさず、$x\\equiv0$ と $x=t^3$ の2つの解がある（$t^3$ は $t\\ge0$ で $(t^3)'=3t^2=3(t^3)^{2/3}$、$t=2$ で両辺 $12$）。",
           "violates": [
-            "H2"
+            "H5"
           ],
           "check": "nu"
         },
@@ -4276,6 +4408,10 @@
           "text": "解は $[t_0-h,t_0+h]$ でしか保証されない：$x'=x^2,\\ x(0)=1$ は $f$ がどこでも局所リプシッツでも、解 $x=\\frac1{1-t}$ は $t\\to1$ で爆発する（$\\left(\\frac1{1-t}\\right)'=\\frac1{(1-t)^2}$）。",
           "kind": "misconception",
           "check": "blow"
+        },
+        {
+          "text": "連立方程式（$x(t)\\in\\mathbb R^n$）にこのスカラー版を成分ごとに使うことはできない：各成分の式に他の成分が入るので、成分ごとの独立な方程式にはならない。ベクトル値版を使う。",
+          "kind": "misconception"
         }
       ],
       "techniques": [
@@ -4322,6 +4458,26 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "（解の存在）$h=\\min(a,\\frac bM)$（$M=\\max_R|f|$。$M=0$ なら $h=a$）として、解 $x:[t_0-h,t_0+h]\\to\\mathbb R$ で、すべての $t$ で $(t,x(t))\\in R$ となるものが存在する"
+        },
+        {
+          "id": "C2",
+          "text": "（解の一意性）$t_0$ を含む区間 $J\\subset[t_0-a,t_0+a]$ 上の2つの解で、グラフが $R$ に入るものは、$J$ 上で一致する"
+        }
+      ],
+      "ode": {
+        "valued": "scalar",
+        "domain": "H1",
+        "codomain": "H2",
+        "initial": "H3",
+        "continuity": "H4",
+        "lipschitz": "H5",
+        "existence": "C1",
+        "uniqueness": "C2"
       }
     },
     {
@@ -4364,7 +4520,9 @@
             "role": "claim",
             "text": "任意の解 $x$ について $(e^Px)'=e^P(x'+px)=e^Pq$。",
             "uses": [
-              "c.an.derivative"
+              "c.an.derivative",
+              "t.an.derivative-rules",
+              "t.an.chain-rule"
             ],
             "hypotheses": [],
             "from": [
@@ -4392,7 +4550,9 @@
             "text": "逆に、公式の関数を微分すると方程式と初期条件をみたす（存在）。",
             "uses": [
               "t.an.ftc",
-              "c.de.linear-first-order"
+              "c.de.linear-first-order",
+              "t.an.derivative-rules",
+              "t.an.chain-rule"
             ],
             "hypotheses": [],
             "from": [
@@ -4466,6 +4626,9 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
+      },
+      "ode": {
+        "valued": "scalar"
       }
     },
     {
@@ -4501,7 +4664,8 @@
             "text": "$x(t)=e^{\\lambda t}v$ とすると $x'(t)=\\lambda e^{\\lambda t}v$。H2 より $\\lambda v=Av$ なので $x'=A(e^{\\lambda t}v)=Ax$。",
             "uses": [
               "c.la.eigenvalue",
-              "c.de.linear-system"
+              "c.de.linear-system",
+              "t.an.derivative-rules"
             ],
             "hypotheses": [
               "H1",
@@ -4526,9 +4690,11 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "任意の解 $x$ について、H3 より $x(0)=\\sum c_iv_i$ と書ける。$y(0)=x(0)$ で、$f(t,x)=Ax$ はリプシッツ条件（$L=\\|A\\|$）をみたすので、解の一意性より $x=y$。",
+            "text": "任意の解 $x$ について、H3 より $x(0)=\\sum c_iv_i$ と書けて $y(0)=x(0)$。$T>0$ を任意にとると、$x,y$ は $[-T,T]$ で連続なので、各成分に最大値・最小値の定理を使って有界で、ある $b$ で $\\|x(t)-x(0)\\|,\\|y(t)-x(0)\\|\\le b$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、ベクトル値版のピカール＝リンデレフの定理の一意性（C2。$a=T$、$J=[-T,T]$）から $[-T,T]$ で $x=y$。$T$ は任意。",
             "uses": [
-              "t.de.picard-lindelof",
+              "t.de.picard-lindelof-vector",
+              "c.la.norm",
+              "t.an.evt",
               "c.la.linear-independence"
             ],
             "hypotheses": [
@@ -4537,8 +4703,7 @@
             ],
             "from": [
               "S2"
-            ],
-            "note": "一意性は、各有界区間でピカール＝リンデレフの定理を使ってつなぐ。"
+            ]
           },
           {
             "id": "S4",
@@ -4642,6 +4807,2193 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
+      },
+      "ode": {
+        "valued": "vector"
+      }
+    },
+    {
+      "id": "t.an.triangle-inequality",
+      "name": "三角不等式",
+      "area": "an",
+      "kind": "identity",
+      "category": "極限",
+      "statement": "実数 $a,b$ について $|a+b|\\le|a|+|b|$、$\\bigl||a|-|b|\\bigr|\\le|a-b|$。帰納法により $\\left|\\sum_{k=1}^na_k\\right|\\le\\sum_{k=1}^n|a_k|$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a,b$（$a_1,\\dots,a_n$）は実数で、$|x|=\\max(x,-x)$ は実数の絶対値"
+        }
+      ],
+      "conclusion": "$|a+b|\\le|a|+|b|$、$\\bigl||a|-|b|\\bigr|\\le|a-b|$、$\\left|\\sum_{k=1}^na_k\\right|\\le\\sum_{k=1}^n|a_k|$。",
+      "intuition": "寄り道（$0$ を経由）しても道のりは短くならない。打ち消し合いがあると、和の絶対値は小さくなる。",
+      "proofIdea": "$-|a|\\le a\\le|a|$ を辺々足す。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "絶対値の定義（H1）から $-|a|\\le a\\le|a|$、$-|b|\\le b\\le|b|$。",
+            "uses": [],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "辺々足して $-(|a|+|b|)\\le a+b\\le|a|+|b|$。よって $|a+b|=\\max(a+b,-(a+b))\\le|a|+|b|$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$a=(a-b)+b$ に S2 を使うと $|a|\\le|a-b|+|b|$。$a,b$ を入れ替えて $|b|\\le|a-b|+|a|$。合わせて $\\bigl||a|-|b|\\bigr|\\le|a-b|$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "和の不等式は S2 を $n$ についての帰納法で繰り返す：$\\left|\\sum_{k\\le n+1}a_k\\right|\\le\\left|\\sum_{k\\le n}a_k\\right|+|a_{n+1}|$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [],
+      "examples": [
+        {
+          "text": "$a=3,\\ b=-5$：$|a+b|=2\\le8=|a|+|b|$（符号が違うと不等号は真に成り立つ）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "絶対値の代わりに $x^2$ を使うと成り立たない：$(1+1)^2=4>1^2+1^2=2$。三角不等式は絶対値（ノルム）の性質。",
+          "violates": [
+            "H1"
+          ],
+          "check": "sq"
+        },
+        {
+          "text": "等号 $|a+b|=|a|+|b|$ が成り立つのは $ab\\ge0$（同符号か、一方が $0$）のときだけ。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "sq",
+          "type": "value",
+          "expr": "(1+1)^2-(1^2+1^2)",
+          "at": {},
+          "expect": "2",
+          "tol": 1e-12,
+          "claim": "(1+1)² − (1²+1²) = 2 > 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.limit-laws",
+      "name": "極限の基本性質（和・積・大小）",
+      "area": "an",
+      "kind": "proposition",
+      "category": "極限",
+      "statement": "$a_n\\to\\alpha,\\ b_n\\to\\beta$（実数）とする。(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$。関数の極限（$x\\to a$、$x\\to\\infty$）についても同じ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$(a_n),(b_n)$ は実数列で、$a_n\\to\\alpha\\in\\mathbb R$、$b_n\\to\\beta\\in\\mathbb R$（関数の極限なら、$f(x)\\to\\alpha$、$g(x)\\to\\beta$）"
+        },
+        {
+          "id": "H2",
+          "text": "（(iii) のみ）すべての $n$ で $a_n\\le b_n$（関数なら $a$ の近くで $f\\le g$）"
+        }
+      ],
+      "conclusion": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) $\\alpha\\le\\beta$。関数の極限でも同じ。",
+      "intuition": "極限は和・積・大小の関係と両立する。ただし $<$ は極限で $\\le$ に弱まる。",
+      "proofIdea": "$\\varepsilon$ を分けて三角不等式で評価する。積は、収束する数列が有界であることを使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "（和）$\\varepsilon>0$ に対し、$n\\ge N$ で $|a_n-\\alpha|<\\frac\\varepsilon2$、$|b_n-\\beta|<\\frac\\varepsilon2$ となる $N$ がとれる。三角不等式より $|(a_n+b_n)-(\\alpha+\\beta)|<\\varepsilon$。定数倍は $|ca_n-c\\alpha|=|c||a_n-\\alpha|$ から。",
+            "uses": [
+              "c.an.sequence-limit",
+              "t.an.triangle-inequality"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "収束する数列は有界：$\\varepsilon=1$ に対する $N$ から先で $|b_n|\\le|\\beta|+1$（三角不等式）なので、すべての $n$ で $|b_n|\\le B$ となる $B$ がある。",
+            "uses": [
+              "c.an.sequence-limit",
+              "t.an.triangle-inequality"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（積）$|a_nb_n-\\alpha\\beta|\\le|a_n-\\alpha||b_n|+|\\alpha||b_n-\\beta|\\le B|a_n-\\alpha|+|\\alpha||b_n-\\beta|$。右辺は S1 により $0$ に近づく。",
+            "uses": [
+              "t.an.triangle-inequality"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "contradiction",
+            "text": "（大小）$\\alpha>\\beta$ と仮定し $\\varepsilon=\\frac{\\alpha-\\beta}2$ とすると、十分大きい $n$ で $a_n>\\alpha-\\varepsilon=\\beta+\\varepsilon>b_n$ となり、H2 に反する。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "関数の極限では、「$n\\ge N$」を「$0<|x-a|<\\delta$」（$x\\to\\infty$ なら「$x>M$」）に置き換えて、S1〜S4 と同じ評価をする。",
+            "uses": [
+              "c.an.function-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S3",
+              "S4"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "conclusion",
+            "text": "(i)〜(iii) が、数列と関数の極限の両方で示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S5"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.sequence-limit",
+        "c.an.function-limit"
+      ],
+      "examples": [
+        {
+          "text": "$a_n=1+\\frac1n\\to1$、$b_n=2-\\frac1{n^2}\\to2$ なら $a_nb_n\\to2$。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "収束しない数列には使えない：$a_n=(-1)^n$、$b_n=(-1)^{n+1}$ は収束しないが、$a_n+b_n=0$、$a_nb_n=-1$ は収束する。和・積の極限を、各項の極限の和・積として書くことはできない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$a_n<b_n$ でも $\\alpha<\\beta$ とは限らない：$a_n=0<b_n=\\frac1n$ だが、極限はどちらも $0$。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.differentiable-continuous",
+      "name": "微分可能なら連続",
+      "area": "an",
+      "kind": "proposition",
+      "category": "微分",
+      "statement": "$f$ が点 $a$ で微分可能なら、$f$ は $a$ で連続。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f$ は $a$ を含む開区間で定義され、$a$ で微分可能（$f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}h$ が存在する）"
+        }
+      ],
+      "conclusion": "$\\lim_{x\\to a}f(x)=f(a)$。",
+      "intuition": "接線が引けるなら、グラフは $a$ でつながっている。",
+      "proofIdea": "$f(a+h)-f(a)$ を「差分商 × $h$」と書く。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$h\\ne0$ で $f(a+h)-f(a)=\\frac{f(a+h)-f(a)}h\\cdot h$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$h\\to0$ で第1因子は $f'(a)$ に（H1）、第2因子は $0$ に近づくので、極限の積の性質より積は $f'(a)\\cdot0=0$ に近づく。",
+            "uses": [
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "conclusion",
+            "text": "$f(a+h)\\to f(a)\\ (h\\to0)$ なので、$f$ は $a$ で連続。",
+            "uses": [
+              "c.an.continuity"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.derivative",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "多項式・$\\sin x$・$e^x$ は微分可能なので、各点で連続。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$a$ で微分可能でないと結論は出ない：$f(x)=\\operatorname{sgn}x$（$f(0)=0$）は $\\frac{f(h)-f(0)}h=\\frac1{|h|}$ が発散し、$0$ で微分可能でも連続でもない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "逆は成り立たない：$|x|$ は $0$ で連続だが微分可能でない。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.derivative-rules",
+      "name": "微分の基本公式（和・積・べき・指数関数）",
+      "area": "an",
+      "kind": "identity",
+      "category": "微分",
+      "statement": "$f,g$ が $a$ で微分可能なら、$f+g$、$cf$、$fg$ も $a$ で微分可能で、$(f+g)'=f'+g'$、$(cf)'=cf'$、$(fg)'=f'g+fg'$（$a$ で）。また、整数 $k$ について $(t^k)'=kt^{k-1}$（$k<0$ なら $t\\ne0$ で）、$c\\in\\mathbb R$ について $(e^{ct})'=ce^{ct}$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f,g$ は $a$ を含む開区間で定義され、$a$ で微分可能"
+        }
+      ],
+      "conclusion": "$(f+g)'=f'+g'$、$(cf)'=cf'$、$(fg)'=f'g+fg'$、$(t^k)'=kt^{k-1}$、$(e^{ct})'=ce^{ct}$。",
+      "intuition": "積の微分は、縦と横の長さが同時に変わる長方形の面積の増え方：$\\Delta(fg)\\approx f'g\\,\\Delta t+fg'\\,\\Delta t$。",
+      "proofIdea": "差分商を分解して、極限の和・積の性質を使う。積では、$g$ の連続性（微分可能なら連続）が要る。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "（和・定数倍）差分商が $\\frac{(f+g)(a+h)-(f+g)(a)}h=\\frac{f(a+h)-f(a)}h+\\frac{g(a+h)-g(a)}h$ と分かれるので、極限の和の性質から $(f+g)'(a)=f'(a)+g'(a)$。定数倍も同様。",
+            "uses": [
+              "c.an.derivative",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "（積）$\\frac{f(a+h)g(a+h)-f(a)g(a)}h=\\frac{f(a+h)-f(a)}h\\,g(a+h)+f(a)\\,\\frac{g(a+h)-g(a)}h$。$g$ は $a$ で連続（微分可能なら連続）なので $g(a+h)\\to g(a)$。極限の和・積の性質から、右辺は $f'(a)g(a)+f(a)g'(a)$ に近づく。",
+            "uses": [
+              "t.an.differentiable-continuous",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（べき）$(t)'=1$ と S2 から、帰納法で $(t^k)'=kt^{k-1}\\ (k\\ge1)$。$k=-1$ では $t\\ne0$ で $\\frac{1/(t+h)-1/t}h=\\frac{-1}{t(t+h)}\\to-\\frac1{t^2}$。$t^{-m}=(t^{-1})^m$ に S2 を帰納的に使って $(t^{-m})'=-mt^{-m-1}$。",
+            "uses": [
+              "c.an.derivative",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "（指数関数）$c\\ne0$ なら $\\frac{e^{c(t+h)}-e^{ct}}h=ce^{ct}\\cdot\\frac{e^{ch}-1}{ch}\\to ce^{ct}$。$c=0$ なら定数で、微分は $0$。",
+            "uses": [
+              "c.an.derivative",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [],
+            "from": [],
+            "unregistered": [
+              {
+                "kind": "identity",
+                "text": "指数関数の性質 $e^{x+y}=e^xe^y$ と $\\lim_{h\\to0}\\frac{e^h-1}h=1$（指数関数の定義による）"
+              }
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "S1〜S4 で各公式が示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$(x\\sin x)'=\\sin x+x\\cos x$。",
+          "check": "pr"
+        },
+        {
+          "text": "$(e^{2t})'=2e^{2t}$。",
+          "check": "ex"
+        }
+      ],
+      "failures": [
+        {
+          "text": "微分可能でない関数には使えない：$f=g=|x|$ なら $fg=x^2$ は $0$ で微分可能だが、$f'(0)$ がないので、積の公式の右辺は意味をもたない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$(fg)'=f'g'$ ではない：$f=g=x$ で $(x^2)'=2x$ だが $f'g'=1$。",
+          "kind": "misconception",
+          "check": "sq"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "pr",
+          "type": "derivative",
+          "of": "x*sin(x)",
+          "expect": "sin(x)+x*cos(x)",
+          "claim": "(x sin x)′ = sin x + x cos x",
+          "mode": "numeric"
+        },
+        {
+          "id": "ex",
+          "type": "derivative",
+          "of": "exp(2*x)",
+          "expect": "2*exp(2*x)",
+          "claim": "(e^{2x})′ = 2e^{2x}",
+          "mode": "numeric"
+        },
+        {
+          "id": "sq",
+          "type": "derivative",
+          "of": "x^2",
+          "expect": "2*x",
+          "claim": "(x²)′ = 2x（≠ 1）",
+          "mode": "points"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.chain-rule",
+      "name": "連鎖律（合成関数の微分）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "微分",
+      "statement": "$g$ が $a$ で微分可能、$f$ が $g(a)$ で微分可能なら、$f\\circ g$ は $a$ で微分可能で $(f\\circ g)'(a)=f'(g(a))\\,g'(a)$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$g$ は $a$ を含む開区間で定義され、$a$ で微分可能"
+        },
+        {
+          "id": "H2",
+          "text": "$f$ は $b=g(a)$ を含む開区間で定義され、$b$ で微分可能"
+        }
+      ],
+      "conclusion": "$(f\\circ g)'(a)=f'(g(a))\\,g'(a)$。",
+      "intuition": "$x$ を少し動かすと $g$ は $g'(a)$ 倍、さらに $f$ は $f'(g(a))$ 倍に拡大される。拡大率は掛け算になる。",
+      "proofIdea": "$f$ の差分商を、$y=b$ で値 $f'(b)$ をとる連続な関数 $\\varphi$ に置き換える（$g(x)=g(a)$ となる $x$ があっても割り算をしないで済む）。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$\\varphi(y)=\\frac{f(y)-f(b)}{y-b}\\ (y\\ne b)$、$\\varphi(b)=f'(b)$ とおく。H2 より $\\varphi$ は $b$ で連続で、すべての $y$ で $f(y)-f(b)=\\varphi(y)(y-b)$。",
+            "uses": [
+              "c.an.derivative",
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "H1 より $g$ は $a$ で連続（微分可能なら連続）なので、$a$ の近くで $g(x)$ は $f$ の定義域に入り、$x\\to a$ で $g(x)\\to b$。",
+            "uses": [
+              "t.an.differentiable-continuous"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$\\varphi$ の $b$ での連続性（S1）と S2 から、$\\varphi(g(x))\\to\\varphi(b)=f'(b)\\ (x\\to a)$。",
+            "uses": [
+              "c.an.continuity",
+              "c.an.function-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "S1 で $y=g(x)$ とすると $\\frac{f(g(x))-f(g(a))}{x-a}=\\varphi(g(x))\\cdot\\frac{g(x)-g(a)}{x-a}$。$x\\to a$ で、S3 と H1 より右辺は $f'(b)g'(a)$ に近づく（極限の積）。",
+            "uses": [
+              "c.an.derivative",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1",
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "よって $(f\\circ g)'(a)=f'(g(a))\\,g'(a)$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.derivative"
+      ],
+      "examples": [
+        {
+          "text": "$(\\sin x^2)'=2x\\cos x^2$。",
+          "check": "cr"
+        },
+        {
+          "text": "$(e^{-x^2})'=-2xe^{-x^2}$。",
+          "check": "ce"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f$ が $g(a)$ で微分可能でないと使えない：$f(y)=|y|$、$g(x)=x^3$ なら $f\\circ g=|x|^3$ は $0$ で微分可能（微分係数 $0$）だが、$f'(0)$ がないので公式は使えない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$g$ が微分可能でないと使えない：$g(x)=|x|$、$f(y)=y^2$ なら $f\\circ g=x^2$ は微分可能だが、$g'(0)$ がない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$(f\\circ g)'=f'\\circ g'$ ではない：$(\\sin x^2)'=2x\\cos x^2$ で、$\\cos(2x)$ ではない。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "cr",
+          "type": "derivative",
+          "of": "sin(x^2)",
+          "expect": "2*x*cos(x^2)",
+          "claim": "(sin x²)′ = 2x cos x²",
+          "mode": "numeric"
+        },
+        {
+          "id": "ce",
+          "type": "derivative",
+          "of": "exp(-x^2)",
+          "expect": "-2*x*exp(-x^2)",
+          "claim": "(e^{−x²})′ = −2x e^{−x²}",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.chain-rule-multi",
+      "name": "多変数の連鎖律（曲線に沿った微分）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "多変数の微分",
+      "statement": "$U\\subset\\mathbb R^n$ を開集合、$f:U\\to\\mathbb R$ を $C^1$ 級（1階の偏導関数が存在して連続）、$\\gamma=(\\gamma_1,\\dots,\\gamma_n)$ を開区間 $J$ から $U$ への写像で、各成分が $t\\in J$ で微分可能とする。このとき $f\\circ\\gamma$ は $t$ で微分可能で $(f\\circ\\gamma)'(t)=\\sum_{i=1}^n\\frac{\\partial f}{\\partial x_i}(\\gamma(t))\\,\\gamma_i'(t)$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$U\\subset\\mathbb R^n$ は開集合で、$f$ は $U$ で $C^1$ 級（1階の偏導関数が存在して連続）"
+        },
+        {
+          "id": "H2",
+          "text": "$\\gamma:J\\to U$（$J$ は開区間）の各成分 $\\gamma_i$ は $t\\in J$ で微分可能"
+        }
+      ],
+      "conclusion": "$(f\\circ\\gamma)'(t)=\\sum_{i=1}^n\\partial_if(\\gamma(t))\\,\\gamma_i'(t)$。",
+      "intuition": "各座標方向の変化の寄与を、その方向の偏微分係数で重みづけて足す。",
+      "proofIdea": "差 $f(\\gamma(t+h))-f(\\gamma(t))$ を、座標を1つずつ動かす $n$ 個の差に分け、それぞれに1変数の平均値の定理を使う。偏導関数の連続性で極限をとる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$x=\\gamma(t)$、$y=\\gamma(t+h)$、$p^{(k)}=(y_1,\\dots,y_k,x_{k+1},\\dots,x_n)$（$p^{(0)}=x$、$p^{(n)}=y$）とおくと $f(y)-f(x)=\\sum_{k=1}^n\\bigl(f(p^{(k)})-f(p^{(k-1)})\\bigr)$。$U$ は開集合（H1）で $x$ を中心とする小さな立方体が $U$ に入り、$\\gamma$ は $t$ で連続（微分可能なら連続、H2）なので、$h$ が小さければ $p^{(k)}$ と、隣り合う $p^{(k-1)},p^{(k)}$ を結ぶ線分はその立方体に入る。",
+            "uses": [
+              "c.an.partial-derivative",
+              "t.an.differentiable-continuous"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$k$ 番目の差は第 $k$ 座標だけを $x_k$ から $y_k$ へ動かすので、1変数の平均値の定理より $f(p^{(k)})-f(p^{(k-1)})=\\partial_kf(q^{(k)})\\,(y_k-x_k)$ となる、その線分上の点 $q^{(k)}$ がある（$y_k=x_k$ なら差は $0$）。",
+            "uses": [
+              "t.an.mvt",
+              "c.an.partial-derivative"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$h\\to0$ で $y\\to x$ なので $q^{(k)}\\to x$。H1（偏導関数の連続性）から $\\partial_kf(q^{(k)})\\to\\partial_kf(x)$、H2 から $\\frac{y_k-x_k}h=\\frac{\\gamma_k(t+h)-\\gamma_k(t)}h\\to\\gamma_k'(t)$。",
+            "uses": [
+              "c.an.continuity",
+              "c.an.derivative"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$\\frac{f(\\gamma(t+h))-f(\\gamma(t))}h=\\sum_k\\partial_kf(q^{(k)})\\frac{y_k-x_k}h\\to\\sum_k\\partial_kf(\\gamma(t))\\gamma_k'(t)$（極限の和・積）。",
+            "uses": [
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.partial-derivative",
+        "c.an.derivative",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$f(x,y)=x^2y$、$\\gamma(t)=(t,t^2)$：$f(\\gamma(t))=t^4$ で、公式でも $2xy\\cdot1+x^2\\cdot2t=2t^3+2t^3=4t^3$。",
+          "check": "cm"
+        }
+      ],
+      "failures": [
+        {
+          "text": "偏導関数が連続でないと成り立たない：$f(x,y)=\\frac{xy}{x^2+y^2}$（原点では $0$）は原点で $f_x=f_y=0$ だが、$\\gamma(t)=(t,t)$ に沿うと $t\\ne0$ で $f(\\gamma(t))=\\frac12$、$t=0$ で $0$ なので、$f\\circ\\gamma$ は $0$ で連続ですらない（公式なら微分係数 $0$）。",
+          "violates": [
+            "H1"
+          ],
+          "check": "xy"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "cm",
+          "type": "derivative",
+          "of": "x^4",
+          "expect": "4*x^3",
+          "claim": "(t⁴)′ = 4t³（公式 2xy·1 + x²·2t の値と同じ）",
+          "mode": "points"
+        },
+        {
+          "id": "xy",
+          "type": "value",
+          "expr": "x*y/(x^2+y^2)",
+          "at": {
+            "x": "1/1000",
+            "y": "1/1000"
+          },
+          "expect": "1/2",
+          "tol": 1e-12,
+          "claim": "f(t, t) = 1/2（t = 0.001）",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.heine-cantor",
+      "name": "閉区間上の連続関数の一様連続性（ハイネ＝カントールの定理）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "連続",
+      "statement": "有界な閉区間 $[a,b]$ で連続な関数は、$[a,b]$ で一様連続。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$f$ は区間 $I$ の各点で連続な実数値関数"
+        },
+        {
+          "id": "H2",
+          "text": "$I=[a,b]$ は有界な閉区間（$a\\le b$ は実数）"
+        }
+      ],
+      "conclusion": "$f$ は $[a,b]$ で一様連続。",
+      "intuition": "閉区間では、「変化が急になる場所」が逃げ場を失う。$x^2$ は遠くへ、$\\frac1x$ は $0$ の近くへ逃げるが、有界閉区間ではどちらもできない。",
+      "proofIdea": "一様連続でないとすると、近づくのに値が離れる2つの点列がとれる。ボルツァーノ＝ワイエルシュトラスの定理で収束部分列をとり、極限の点での連続性に矛盾させる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "一様連続でないと仮定すると、ある $\\varepsilon>0$ について、各 $n$ で $|x_n-y_n|<\\frac1n$ かつ $|f(x_n)-f(y_n)|\\ge\\varepsilon$ となる $x_n,y_n\\in I$ がとれる。",
+            "uses": [
+              "c.an.uniform-continuity"
+            ],
+            "hypotheses": [],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "H2 より $(x_n)$ は有界なので、ボルツァーノ＝ワイエルシュトラスの定理より収束する部分列 $x_{n_k}\\to c$ がある。$a\\le x_{n_k}\\le b$ の極限をとって $c\\in[a,b]$（極限は $\\le$ を保つ）。",
+            "uses": [
+              "t.an.bolzano-weierstrass",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$|y_{n_k}-c|\\le|y_{n_k}-x_{n_k}|+|x_{n_k}-c|<\\frac1{n_k}+|x_{n_k}-c|\\to0$ なので $y_{n_k}\\to c$。",
+            "uses": [
+              "t.an.triangle-inequality",
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "contradiction",
+            "text": "H1（$c$ での連続性）と点列による連続性から $f(x_{n_k})\\to f(c)$、$f(y_{n_k})\\to f(c)$。よって $|f(x_{n_k})-f(y_{n_k})|\\le|f(x_{n_k})-f(c)|+|f(c)-f(y_{n_k})|\\to0$ となり、$\\ge\\varepsilon$ に反する。",
+            "uses": [
+              "t.an.sequential-continuity",
+              "t.an.triangle-inequality"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1",
+              "S2",
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "よって $f$ は $[a,b]$ で一様連続。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity",
+        "c.an.uniform-continuity"
+      ],
+      "examples": [
+        {
+          "text": "$\\sqrt x$ は $[0,1]$ で連続なので一様連続（$0$ での傾きは無限大でも構わない）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "有界でない区間では成り立たない：$x^2$ は $\\mathbb R$ で連続だが一様連続でない（$x=n,\\ y=n+\\frac1n$ で値の差は $2+\\frac1{n^2}$）。",
+          "violates": [
+            "H2"
+          ],
+          "check": "sq"
+        },
+        {
+          "text": "閉でない区間では成り立たない：$\\frac1x$ は $(0,1]$ で連続だが一様連続でない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "連続でないと成り立たない：$[-1,1]$ の符号関数は、$0$ をはさむ近い2点で値が $2$ 離れる。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "sq",
+          "type": "value",
+          "expr": "(n+1/n)^2-n^2",
+          "at": {
+            "n": "1000"
+          },
+          "expect": "2000001/1000000",
+          "tol": 1e-12,
+          "claim": "(1000+1/1000)² − 1000² = 2.000001",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.continuous-integrable",
+      "name": "連続関数のリーマン可積分性",
+      "area": "an",
+      "kind": "theorem",
+      "category": "積分",
+      "statement": "閉区間 $[a,b]$ で連続な関数は、$[a,b]$ でリーマン可積分。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ の各点で連続"
+        }
+      ],
+      "conclusion": "$f$ は $[a,b]$ でリーマン可積分。",
+      "intuition": "細かく分けると、各小区間での値のぶれ（最大 − 最小）が一斉に小さくなる。",
+      "proofIdea": "一様連続性（ハイネ＝カントール）から、幅 $\\delta$ 未満の分割では上和と下和の差が $\\varepsilon(b-a)$ 未満。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "H1 と最大値・最小値の定理より、$f$ は $[a,b]$ で有界で、各小区間 $[x_{i-1},x_i]$ でも最大値 $M_i$・最小値 $m_i$ をとる（$f$ はそこでも連続）。",
+            "uses": [
+              "t.an.evt"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "ハイネ＝カントールの定理より $f$ は $[a,b]$ で一様連続。$\\varepsilon>0$ に対し、$|x-y|<\\delta$ なら $|f(x)-f(y)|<\\varepsilon$ となる $\\delta>0$ がある。",
+            "uses": [
+              "t.an.heine-cantor"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "小区間の幅がすべて $\\delta$ 未満の分割 $\\Delta$ では $M_i-m_i<\\varepsilon$（$M_i,m_i$ をとる2点の距離は $\\delta$ 未満）なので、$S_\\Delta-s_\\Delta=\\sum(M_i-m_i)(x_i-x_{i-1})<\\varepsilon(b-a)$。",
+            "uses": [
+              "c.an.riemann-integral"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "L1 より $\\sup_{\\Delta'}s_{\\Delta'}\\le\\inf_{\\Delta'}S_{\\Delta'}$ で、どちらも $s_\\Delta$ と $S_\\Delta$ の間にある。S3 より $0\\le\\inf S-\\sup s<\\varepsilon(b-a)$。$\\varepsilon$ は任意なので $\\inf S=\\sup s$。",
+            "uses": [
+              "c.an.supremum"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "よって $f$ はリーマン可積分。",
+            "uses": [
+              "c.an.riemann-integral"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "任意の2つの分割 $\\Delta,\\Delta'$ について $s_\\Delta\\le S_{\\Delta'}$（下和はどの上和も超えない）。",
+            "justification": "$\\Delta,\\Delta'$ の分点を合わせた共通の細分 $\\Delta''$ をとる。小区間を分けると、各部分での上限はもとの上限以下、下限はもとの下限以上なので、細分で上和は増えず、下和は減らない。よって $s_\\Delta\\le s_{\\Delta''}\\le S_{\\Delta''}\\le S_{\\Delta'}$。",
+            "uses": [
+              "c.an.riemann-integral",
+              "c.an.supremum"
+            ],
+            "hypotheses": []
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.continuity",
+        "c.an.riemann-integral"
+      ],
+      "examples": [
+        {
+          "text": "$\\int_0^1x^2\\,dx=\\frac13$：多項式は連続なので可積分。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "閉区間全体で連続でないと保証されない：$[0,1]$ で $f(x)=\\frac1x\\ (x>0)$、$f(0)=0$ は有界でなく、リーマン可積分でない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "連続でなくても可積分なことはある：階段関数は可積分。この定理は十分条件。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.integral-properties",
+      "name": "定積分の基本性質（線形性・単調性・区間についての加法性）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "積分",
+      "statement": "$f,g$ を $[a,b]$（$a<b$）で連続な関数とする。(i) $\\int_a^b(\\alpha f+\\beta g)=\\alpha\\int_a^bf+\\beta\\int_a^bg$。(ii) $f\\le g$ なら $\\int_a^bf\\le\\int_a^bg$。特に $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$。(iii) $a<c<b$ なら $\\int_a^bf=\\int_a^cf+\\int_c^bf$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$a<b$ で、$f,g$ は $[a,b]$ で連続"
+        },
+        {
+          "id": "H2",
+          "text": "（(iii) のみ）$a<c<b$"
+        }
+      ],
+      "conclusion": "(i) 線形性、(ii) 単調性と $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$、(iii) 区間についての加法性。",
+      "intuition": "面積は、足し算・拡大・大小と両立し、区間を切って足しても変わらない。",
+      "proofIdea": "リーマン和で同じ関係を確かめ、分割を細かくして極限をとる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "H1 より $f,g,\\alpha f+\\beta g$ は連続なので可積分。$|f|$ も連続（三角不等式 $\\bigl||f(x)|-|f(y)|\\bigr|\\le|f(x)-f(y)|$）なので可積分。",
+            "uses": [
+              "t.an.continuous-integrable",
+              "t.an.triangle-inequality"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "（線形性）各小区間から点 $\\xi_i$ を選んだリーマン和 $R_\\Delta(f)=\\sum f(\\xi_i)(x_i-x_{i-1})$ は $s_\\Delta\\le R_\\Delta\\le S_\\Delta$ をみたすので、L1 より分割の幅を $0$ に近づけると $\\int_a^bf$ に近づく。$R_\\Delta(\\alpha f+\\beta g)=\\alpha R_\\Delta(f)+\\beta R_\\Delta(g)$ の極限をとる。",
+            "uses": [
+              "c.an.riemann-integral",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（単調性）$f\\le g$ なら $R_\\Delta(f)\\le R_\\Delta(g)$ で、極限は $\\le$ を保つ。$-|f|\\le f\\le|f|$ に (i)・(ii) を使って $\\left|\\int f\\right|\\le\\int|f|$。",
+            "uses": [
+              "c.an.riemann-integral",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "（加法性）$c$ を分点に含む分割では、リーマン和が $[a,c]$ の分と $[c,b]$ の分の和になる。分割の幅を $0$ に近づけて極限をとる（L1 を $[a,c]$、$[c,b]$、$[a,b]$ で使う）。",
+            "uses": [
+              "c.an.riemann-integral",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "(i)〜(iii) が示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3",
+              "S4"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "$f$ が $[a,b]$ で連続なら、分割の小区間の幅の最大値を $0$ に近づけると $S_\\Delta-s_\\Delta\\to0$。",
+            "justification": "ハイネ＝カントールの定理で $f$ は一様連続なので、連続関数のリーマン可積分性の証明の S3 と同じく、幅が $\\delta$ 未満の分割で $S_\\Delta-s_\\Delta<\\varepsilon(b-a)$。",
+            "uses": [
+              "t.an.heine-cantor",
+              "c.an.riemann-integral"
+            ],
+            "hypotheses": [
+              "H1"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.riemann-integral",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$\\left|\\int_0^{2\\pi}\\sin x\\,dx\\right|=0\\le\\int_0^{2\\pi}|\\sin x|\\,dx=4$。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$a>b$ では単調性の向きが逆になる：$\\int_1^0 1\\,dx=-1<0=\\int_1^0 0\\,dx$（$1\\ge0$ なのに）。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.basis-extension",
+      "name": "一次独立な組の基底への延長",
+      "area": "la",
+      "kind": "lemma",
+      "category": "ベクトル空間",
+      "statement": "有限次元のベクトル空間 $V$ の一次独立な組 $v_1,\\dots,v_k$ に、ベクトルを付け加えて $V$ の基底にできる。特に $k\\le\\dim V$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$V$ は有限次元のベクトル空間（$\\dim V=n$）"
+        },
+        {
+          "id": "H2",
+          "text": "$v_1,\\dots,v_k\\in V$ は一次独立"
+        }
+      ],
+      "conclusion": "$v_1,\\dots,v_k,v_{k+1},\\dots,v_n$ が $V$ の基底になるような $v_{k+1},\\dots,v_n$ がある。$k\\le n$。",
+      "intuition": "足りない方向を1本ずつ足していけば、いつか全体を張る。",
+      "proofIdea": "張る空間に入らないベクトルを付け加えても一次独立のまま。$n$ 次元の空間の一次独立な組は $n$ 個以下なので、いつか止まる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$v_1,\\dots,v_k$ が $V$ を張らないなら、張る空間に入らない $w$ をとると $v_1,\\dots,v_k,w$ も一次独立：$\\sum c_iv_i+cw=0$ で $c\\ne0$ なら $w$ が張る空間に入ってしまうので $c=0$、すると H2 から $c_i=0$。",
+            "uses": [
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "S1 を繰り返す。$n$ 次元の空間の一次独立な組は $n$ 個以下なので、高々 $n-k$ 回で止まる。止まったとき、組は一次独立で $V$ を張るので基底。",
+            "uses": [
+              "c.la.basis-dimension"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ],
+            "unregistered": [
+              {
+                "kind": "theorem",
+                "text": "$n$ 次元の空間の一次独立な組は $n$ 個以下（シュタイニッツの交換定理）"
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "conclusion",
+            "text": "よって基底に延長でき、$k\\le n$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.basis-dimension",
+        "c.la.linear-independence"
+      ],
+      "examples": [
+        {
+          "text": "$\\mathbb R^3$ の $(1,1,0)$ に $(0,1,0),(0,0,1)$ を加えると基底になる（並べた行列の行列式は $1$）。",
+          "check": "bx"
+        }
+      ],
+      "failures": [
+        {
+          "text": "一次独立でない組は基底に延長できない：$(1,0),(2,0)$ を含む $\\mathbb R^2$ の基底はない（並べた行列式が $0$）。",
+          "violates": [
+            "H2"
+          ],
+          "check": "dp"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "bx",
+          "type": "determinant",
+          "matrix": "1 0 0; 1 1 0; 0 0 1",
+          "expect": "1",
+          "claim": "det[(1,1,0) (0,1,0) (0,0,1)] = 1",
+          "mode": "exact"
+        },
+        {
+          "id": "dp",
+          "type": "determinant",
+          "matrix": "1 2; 0 0",
+          "expect": "0",
+          "claim": "det[(1,0) (2,0)] = 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.rank-nullity",
+      "name": "次元定理",
+      "area": "la",
+      "kind": "theorem",
+      "category": "ベクトル空間",
+      "statement": "有限次元のベクトル空間 $V$ からの線形写像 $T:V\\to W$ について $\\dim\\operatorname{Ker}T+\\dim\\operatorname{Im}T=\\dim V$。特に $m\\times n$ 行列 $A$ について $\\dim\\operatorname{Ker}A+\\operatorname{rank}A=n$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$V$ は有限次元、$W$ はベクトル空間（同じ体 $K$ 上）"
+        },
+        {
+          "id": "H2",
+          "text": "$T:V\\to W$ は線形写像"
+        }
+      ],
+      "conclusion": "$\\dim\\operatorname{Ker}T+\\dim\\operatorname{Im}T=\\dim V$。行列なら $\\dim\\operatorname{Ker}A+\\operatorname{rank}A=n$。",
+      "intuition": "定義域の次元は、つぶれる方向（核）と生き残る方向（像）に分けられる。",
+      "proofIdea": "核の基底を $V$ の基底に延長し、付け加えた分の像が像の基底になることを示す。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$\\operatorname{Ker}T$ は $V$ の部分空間で（H2）、有限次元。その基底 $u_1,\\dots,u_k$ を、基底の延長の補題で $V$ の基底 $u_1,\\dots,u_k,w_1,\\dots,w_r$ に延長する（$k+r=\\dim V$）。",
+            "uses": [
+              "c.la.kernel-image",
+              "t.la.basis-extension"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [],
+            "unregistered": [
+              {
+                "kind": "theorem",
+                "text": "有限次元の空間の部分空間は有限次元（基底をもつ）"
+              }
+            ]
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "（張る）$v=\\sum a_iu_i+\\sum b_jw_j$ なら、$T(u_i)=0$ と線形性から $T(v)=\\sum b_jT(w_j)$。よって $T(w_1),\\dots,T(w_r)$ は $\\operatorname{Im}T$ を張る。",
+            "uses": [
+              "c.la.linear-map",
+              "c.la.kernel-image"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（一次独立）$\\sum b_jT(w_j)=0$ なら $T\\bigl(\\sum b_jw_j\\bigr)=0$ で $\\sum b_jw_j\\in\\operatorname{Ker}T$。$\\sum b_jw_j=\\sum a_iu_i$ と書けるので、$u_1,\\dots,u_k,w_1,\\dots,w_r$ の一次独立性から $b_j=0$。",
+            "uses": [
+              "c.la.linear-map",
+              "c.la.kernel-image",
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$T(w_1),\\dots,T(w_r)$ は $\\operatorname{Im}T$ の基底で $\\dim\\operatorname{Im}T=r$。$\\dim\\operatorname{Ker}T+\\dim\\operatorname{Im}T=k+r=\\dim V$。",
+            "uses": [
+              "c.la.basis-dimension"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "行列 $A$ には $T(x)=Ax$（$K^n\\to K^m$）を使う。$\\operatorname{rank}A=\\dim\\operatorname{Im}A$ なので $\\dim\\operatorname{Ker}A+\\operatorname{rank}A=n$。",
+            "uses": [
+              "c.la.rank"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.kernel-image",
+        "c.la.basis-dimension",
+        "c.la.rank",
+        "c.la.linear-map"
+      ],
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$：$\\det A=0$ で、核は直線（次元 $1$）、階数は $1$。$1+1=2$。",
+          "check": "dk"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$V$ が無限次元では式が意味をもたない：多項式全体の空間での微分は、核が定数（次元 $1$）、像が多項式全体（無限次元）。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "線形でない写像では成り立たない：$T(x)=x^2$（$\\mathbb R\\to\\mathbb R$）は $T(x)=0$ の解が $\\{0\\}$ だが、値の集合 $[0,\\infty)$ は部分空間ですらない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "$\\dim\\operatorname{Ker}T+\\dim\\operatorname{Im}T=\\dim W$ ではない（行き先の次元は関係ない）。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "dk",
+          "type": "determinant",
+          "matrix": "1 2; 2 4",
+          "expect": "0",
+          "claim": "det[[1,2],[2,4]] = 0（階数 < 2）",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.injective-iff-invertible",
+      "name": "正方行列の単射・全射・正則",
+      "area": "la",
+      "kind": "corollary",
+      "category": "ベクトル空間",
+      "statement": "$n$ 次正方行列 $A$ について次は同値：(a) $Ax=0$ の解は $x=0$ だけ（$x\\mapsto Ax$ は単射）。(b) $x\\mapsto Ax$ は全射（$\\operatorname{rank}A=n$）。(c) $A$ は正則。また (a) は「$A$ の列ベクトルが一次独立」と同じ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列"
+        }
+      ],
+      "conclusion": "(a) $\\iff$ (b) $\\iff$ (c)、(a) $\\iff$ 列ベクトルが一次独立。",
+      "intuition": "正方行列では、つぶれる方向がなければ（核が $0$）、行き先をすべて埋め尽くす。",
+      "proofIdea": "次元定理で (a) と (b) を結び、全単射の逆写像から逆行列を作る。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "次元定理より $\\dim\\operatorname{Ker}A+\\operatorname{rank}A=n$。よって $\\operatorname{Ker}A=\\{0\\}\\iff\\operatorname{rank}A=n$。$\\operatorname{Im}A$ の基底（$n$ 個）を $K^n$ の基底に延長しても $n$ 個のままなので、$\\operatorname{rank}A=n\\iff\\operatorname{Im}A=K^n$。よって (a) $\\iff$ (b)。",
+            "uses": [
+              "t.la.rank-nullity",
+              "t.la.basis-extension",
+              "c.la.kernel-image"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "(c) ⇒ (a)：$A$ が正則なら、$Ax=0$ に左から $A^{-1}$ を掛けて $x=0$。",
+            "uses": [
+              "c.la.kernel-image",
+              "c.la.matrix"
+            ],
+            "hypotheses": [],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "(a)(b) ⇒ (c)：$x\\mapsto Ax$ は全単射なので逆写像 $S$ がある。$A(S(u)+S(v))=u+v$ から $S(u+v)=S(u)+S(v)$、スカラー倍も同様で、$S$ は線形。$B$ の第 $j$ 列を $S(e_j)$ とすると $Bx=S(x)$ なので、すべての $x$ で $ABx=x$、$BAx=S(Ax)=x$。よって $AB=BA=E$。",
+            "uses": [
+              "c.la.linear-map",
+              "c.la.matrix"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$Ax=\\sum_jx_ja_j$（$a_j$ は第 $j$ 列）なので、「$Ax=0\\Rightarrow x=0$」は列 $a_1,\\dots,a_n$ の一次独立性そのもの。",
+            "uses": [
+              "c.la.linear-independence",
+              "c.la.kernel-image"
+            ],
+            "hypotheses": [],
+            "from": []
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "(a)⇔(b)（S1）、(c)⇒(a)（S2）、(a)(b)⇒(c)（S3）、(a)⇔列の一次独立（S4）。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.matrix",
+        "c.la.kernel-image",
+        "c.la.rank",
+        "c.la.linear-independence"
+      ],
+      "examples": [
+        {
+          "text": "$\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ は $\\det=-2\\ne0$ で正則なので、列は一次独立で、$Ax=0$ の解は $0$ だけ。",
+          "check": "dt"
+        }
+      ],
+      "failures": [
+        {
+          "text": "正方行列でないと成り立たない：$A=\\begin{pmatrix}1\\\\0\\end{pmatrix}$（$2\\times1$）は単射だが全射でない。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "dt",
+          "type": "determinant",
+          "matrix": "1 2; 3 4",
+          "expect": "-2",
+          "claim": "det[[1,2],[3,4]] = −2",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.det-multiplicative",
+      "name": "行列式の乗法性",
+      "area": "la",
+      "kind": "theorem",
+      "category": "行列式",
+      "statement": "$n$ 次正方行列 $A,B$ について $\\det(AB)=\\det A\\det B$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A,B$ は体 $K$ の成分の $n$ 次正方行列"
+        }
+      ],
+      "conclusion": "$\\det(AB)=\\det A\\det B$。",
+      "intuition": "行列式は「体積の拡大率（向きつき）」。2 回続けて変換すると、拡大率は掛け算になる。",
+      "proofIdea": "$A$ を固定し、$B$ の列の関数 $D(B)=\\det(AB)$ が多重線形・交代的であることから $D(B)=D(E)\\det B$。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$AB$ の第 $j$ 列は $Ab_j$（$b_j$ は $B$ の第 $j$ 列）。",
+            "uses": [
+              "c.la.matrix"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$D(b_1,\\dots,b_n)=\\det(Ab_1\\cdots Ab_n)$ は、行列式の多重線形性・交代性と $x\\mapsto Ax$ の線形性から、各 $b_j$ について線形で、2つの $b_j$ が等しければ $0$。",
+            "uses": [
+              "c.la.determinant",
+              "c.la.linear-map"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ],
+            "unregistered": [
+              {
+                "kind": "identity",
+                "text": "行列式は各列について線形で、2つの列が等しければ $0$（多重線形性・交代性。定義の式から出る）"
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "多重線形で交代的な関数は $D(B)=D(E)\\det B$ と書ける。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ],
+            "unregistered": [
+              {
+                "kind": "theorem",
+                "text": "列について多重線形・交代的な関数 $D$ は $D(B)=D(E)\\det B$（行列式の特徴づけ）"
+              }
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$D(E)=\\det(AE)=\\det A$ なので $\\det(AB)=\\det A\\det B$。",
+            "uses": [
+              "c.la.determinant"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.determinant",
+        "c.la.matrix"
+      ],
+      "examples": [
+        {
+          "text": "$A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$、$B=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$：$AB=\\begin{pmatrix}2&3\\\\4&7\\end{pmatrix}$ で $\\det(AB)=2=(-2)\\cdot(-1)$。",
+          "check": "ab"
+        }
+      ],
+      "failures": [
+        {
+          "text": "正方行列でないと $\\det A$ が定まらない：$A$ が $2\\times3$、$B$ が $3\\times2$ なら $\\det(AB)$ はあるが、右辺は意味をもたない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$\\det(A+B)=\\det A+\\det B$ ではない：$A=B=E_2$ で $\\det(2E_2)=4\\ne2$。",
+          "kind": "misconception",
+          "check": "de"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "ab",
+          "type": "determinant",
+          "matrix": "2 3; 4 7",
+          "expect": "2",
+          "claim": "det(AB) = det[[2,3],[4,7]] = 2",
+          "mode": "exact"
+        },
+        {
+          "id": "da",
+          "type": "determinant",
+          "matrix": "1 2; 3 4",
+          "expect": "-2",
+          "claim": "det A = −2",
+          "mode": "exact"
+        },
+        {
+          "id": "db",
+          "type": "determinant",
+          "matrix": "0 1; 1 1",
+          "expect": "-1",
+          "claim": "det B = −1",
+          "mode": "exact"
+        },
+        {
+          "id": "de",
+          "type": "determinant",
+          "matrix": "2 0; 0 2",
+          "expect": "4",
+          "claim": "det(2E₂) = 4",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.de.picard-lindelof-vector",
+      "name": "ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）",
+      "area": "de",
+      "kind": "theorem",
+      "category": "存在と一意性",
+      "statement": "$a,b>0$、$R=[t_0-a,t_0+a]\\times\\overline B(x_0,b)$（$x_0\\in\\mathbb R^n$）とし、$f:R\\to\\mathbb R^n$ は連続で、$x$ についてリプシッツ条件 $\\|f(t,x)-f(t,y)\\|\\le L\\|x-y\\|$ をみたすとする。$M=\\max_R\\|f\\|$、$h=\\min\\left(a,\\frac bM\\right)$（$M=0$ なら $h=a$）とおく。(存在) 初期値問題 $x'=f(t,x),\\ x(t_0)=x_0$ の解 $x:[t_0-h,t_0+h]\\to\\mathbb R^n$ で、グラフが $R$ に入るものがある。(一意性) $t_0$ を含む区間 $J\\subset[t_0-a,t_0+a]$ 上の解で、グラフが $R$ に入るものはただ1つ。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "（定義域）$n\\ge1$、$a,b>0$ で、$f$ は $R=[t_0-a,t_0+a]\\times\\overline B(x_0,b)$（$\\overline B(x_0,b)=\\{x\\in\\mathbb R^n:\\|x-x_0\\|\\le b\\}$）の上で定義されている"
+        },
+        {
+          "id": "H2",
+          "text": "（値域）$f$ は $\\mathbb R^n$ に値をとる（未知関数 $x(t)$ も $\\mathbb R^n$ に値をとる。連立方程式）"
+        },
+        {
+          "id": "H3",
+          "text": "（初期条件）$x(t_0)=x_0\\in\\mathbb R^n$（点 $(t_0,x_0)$ は $R$ の中心）"
+        },
+        {
+          "id": "H4",
+          "text": "（連続性）$f:R\\to\\mathbb R^n$ は連続"
+        },
+        {
+          "id": "H5",
+          "text": "（リプシッツ条件）ある $L\\ge0$ で、$R$ の任意の $(t,x),(t,y)$ について $\\|f(t,x)-f(t,y)\\|\\le L\\|x-y\\|$"
+        }
+      ],
+      "conclusion": "解は $[t_0-h,t_0+h]$ で存在し（C1）、グラフが $R$ に入る解は一意（C2）。",
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "（解の存在）$h=\\min(a,\\frac bM)$（$M=\\max_R\\|f\\|$。$M=0$ なら $h=a$）として、解 $x:[t_0-h,t_0+h]\\to\\mathbb R^n$ で、すべての $t$ で $(t,x(t))\\in R$ となるものが存在する"
+        },
+        {
+          "id": "C2",
+          "text": "（解の一意性）$t_0$ を含む区間 $J\\subset[t_0-a,t_0+a]$ 上の2つの解で、グラフが $R$ に入るものは、$J$ 上で一致する"
+        }
+      ],
+      "intuition": "スカラー版と同じく、「傾きの場が連続で、$x$ について暴れない（リプシッツ）」なら解は1本だけ。絶対値をノルムに替えれば、連立方程式でも同じ議論が通る。",
+      "proofIdea": "積分方程式に直し、逐次近似をノルムで評価する。ベクトル値の積分の評価 $\\left\\|\\int g\\right\\|\\le\\int\\|g\\|$（局所補題 L1）と、成分ごとの M 判定法（L2）を使う。一意性はグロンウォールの不等式を $u=\\|x-y\\|$（実数値）に使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$f$ が連続（H4）なので、グラフが $R$ に入る連続な $x$ について、初期値問題（H3）と積分方程式 $x(t)=x_0+\\int_{t_0}^tf(s,x(s))\\,ds$（積分は成分ごと）は同値（成分ごとに微分積分学の基本定理）。",
+            "uses": [
+              "t.an.ftc",
+              "c.de.ivp"
+            ],
+            "hypotheses": [
+              "H3",
+              "H4"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))\\,ds$ を考える。$f$ は $\\mathbb R^n$ 値（H2）で、$x_k$ が連続でグラフが $R$（H1）に入れば、L1 から $\\|x_{k+1}(t)-x_0\\|\\le M|t-t_0|\\le Mh\\le b$ なので $x_{k+1}$ もそうなる。帰納法で、すべての $x_k$ は $[t_0-h,t_0+h]$ で連続で、グラフが $R$ に入る。",
+            "uses": [
+              "c.an.continuity",
+              "t.an.integral-properties",
+              "c.la.norm"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2",
+              "H4"
+            ],
+            "from": [
+              "S1"
+            ],
+            "lemmas": [
+              "L1"
+            ],
+            "unregistered": [
+              {
+                "kind": "theorem",
+                "text": "有界閉集合（$R$）の上の連続関数は最大値をとる（多変数の最大値・最小値の定理。$M$ の存在）"
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "H5 と L1 から、帰納的に $\\|x_{k+1}(t)-x_k(t)\\|\\le\\frac{ML^k|t-t_0|^{k+1}}{(k+1)!}$。",
+            "uses": [
+              "c.de.lipschitz",
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [
+              "H5"
+            ],
+            "from": [
+              "S2"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$M_k=\\frac{ML^kh^{k+1}}{(k+1)!}$ について $\\sum M_k<\\infty$（比判定法。比は $\\frac{Lh}{k+2}\\to0$）。L2 より $x_k=x_0+\\sum_{j<k}(x_{j+1}-x_j)$ は一様収束し、極限 $x$ は連続で、グラフが $R$ に入る。",
+            "uses": [
+              "t.sr.ratio-test"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ],
+            "lemmas": [
+              "L2"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "H5 と L1 より $\\left\\|\\int_{t_0}^t\\bigl(f(s,x_k(s))-f(s,x(s))\\bigr)ds\\right\\|\\le Lh\\sup\\|x_k-x\\|\\to0$。漸化式の極限をとって $x$ は積分方程式をみたし、S1 より解（C1）。",
+            "uses": [
+              "c.de.lipschitz",
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [
+              "H5"
+            ],
+            "from": [
+              "S1",
+              "S4"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "claim",
+            "text": "（一意性）$J$ 上の2つの解 $x,y$ について、$u=\\|x-y\\|$ は連続で $u\\ge0$（実数値の関数）。S1・H5・L1 から、$t\\ge t_0$ で $u(t)\\le L\\int_{t_0}^tu$。グロンウォールの不等式（$C=0$）より、$t\\ge t_0$ で $u=0$。$t\\le t_0$ の側は L3（時間の反転）でグロンウォールの不等式の形にして $u=0$。",
+            "uses": [
+              "c.de.lipschitz",
+              "t.de.gronwall",
+              "c.la.norm"
+            ],
+            "hypotheses": [
+              "H5"
+            ],
+            "from": [
+              "S1"
+            ],
+            "lemmas": [
+              "L1",
+              "L3"
+            ]
+          },
+          {
+            "id": "S7",
+            "role": "conclusion",
+            "text": "解は $[t_0-h,t_0+h]$ で存在し（S5、C1）、グラフが $R$ に入る解は一意（S6、C2）。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S5",
+              "S6"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "連続な $g:[\\alpha,\\beta]\\to\\mathbb R^n$ について $\\left\\|\\int_\\alpha^\\beta g\\right\\|\\le\\int_\\alpha^\\beta\\|g\\|$（積分は成分ごと）。",
+            "justification": "リーマン和で $\\left\\|\\sum g(\\xi_i)\\Delta_i\\right\\|\\le\\sum\\|g(\\xi_i)\\|\\Delta_i$（ノルムの三角不等式）。分割を細かくして極限をとる：成分ごとのリーマン和はそれぞれの積分に、$\\|g\\|$（連続）のリーマン和は $\\int\\|g\\|$ に近づき、ノルムは連続なので左辺は $\\left\\|\\int g\\right\\|$ に近づく。",
+            "uses": [
+              "c.la.norm",
+              "t.an.integral-properties",
+              "c.an.riemann-integral",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": []
+          },
+          {
+            "id": "L2",
+            "statement": "連続な $\\mathbb R^n$ 値関数の列 $y_j$ が $\\sup_t\\|y_j(t)\\|\\le M_j$、$\\sum M_j<\\infty$ をみたせば、$\\sum y_j$ は一様収束し、和は連続。",
+            "justification": "各成分 $|(y_j)_i|\\le\\|y_j\\|\\le M_j$ なので、成分ごとに M 判定法と一様収束の極限の連続性を使う。$\\|z\\|\\le\\sqrt n\\max_i|z_i|$ なので、成分がすべて一様収束すればベクトルとしても一様収束。",
+            "uses": [
+              "t.an.weierstrass-m-test",
+              "t.an.uniform-limit-continuous",
+              "c.la.norm"
+            ],
+            "hypotheses": []
+          },
+          {
+            "id": "L3",
+            "statement": "（時間の反転）$J$ の $t\\le t_0$ の部分で $u(t)\\le L\\int_t^{t_0}u$ なら、$v(s)=u(2t_0-s)$ は $s\\ge t_0$（$2t_0-s\\in J$）で $v(s)\\le L\\int_{t_0}^sv$ をみたす。",
+            "justification": "$\\int_t^{t_0}u(r)\\,dr$ で $r=2t_0-\\sigma$ と置き換えると $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_{t_0}^sv$（$s=2t_0-t$）。$v$ は連続で $v\\ge0$ なので、グロンウォールの不等式の仮定の形になる。",
+            "uses": [
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [],
+            "unregistered": [
+              {
+                "kind": "identity",
+                "text": "1 次の変数変換 $r=2t_0-\\sigma$ による定積分の置換（向きの反転）"
+              }
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.de.ivp",
+        "c.de.lipschitz",
+        "c.la.norm",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$x'=Ax$（$A$ は定数の $n$ 次正方行列）では $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、リプシッツ条件（H5）が $L=\\|A\\|$ でみたされる。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "リプシッツ条件がないと一意性が崩れる：$x=(x_1,x_2)$、$x_1'=3x_1^{2/3}$、$x_2'=0$、$x(0)=0$ には $x\\equiv0$ と $x(t)=(t^3,0)$ の2つの解がある。",
+          "violates": [
+            "H5"
+          ],
+          "check": "cu"
+        },
+        {
+          "text": "スカラー版を成分ごとに使うことはできない：連立方程式では各成分の式に他の成分が入るので、成分ごとに独立な方程式にはならない。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "cu",
+          "type": "derivative",
+          "of": "x^3",
+          "expect": "3*x^2",
+          "claim": "(t³)′ = 3t² = 3(t³)^{2/3}（t ≥ 0）",
+          "mode": "points"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "Theory of Ordinary Differential Equations",
+          "author": "E. A. Coddington, N. Levinson",
+          "publisher": "McGraw-Hill",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 6：証明の根拠の完全化）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      },
+      "relations": [
+        {
+          "type": "learning_prerequisite",
+          "to": "t.de.picard-lindelof"
+        }
+      ],
+      "ode": {
+        "valued": "vector",
+        "domain": "H1",
+        "codomain": "H2",
+        "initial": "H3",
+        "continuity": "H4",
+        "lipschitz": "H5",
+        "existence": "C1",
+        "uniqueness": "C2"
       }
     }
   ]
