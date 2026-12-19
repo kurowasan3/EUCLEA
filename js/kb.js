@@ -36,7 +36,21 @@ export const GRAPHS = {
   learn: { name: '学ぶ順', note: '数学的依存・証明の依存に、先に学ぶとよい（learning_prerequisite）・発展（extends）を加えたもの' },
   class: { name: '分類（特殊な場合）', note: '特殊な場合 → 一般' },
 };
-export const THEOREM_KINDS = { theorem: '定理', proposition: '命題', lemma: '補題', corollary: '系' };
+export const THEOREM_KINDS = { theorem: '定理', proposition: '命題', lemma: '補題', corollary: '系', identity: '基本公式' };
+// 証明に現れる事実の 4 種類（docs/design/PROOF_COMPLETENESS_DESIGN.md §1）
+export const FACT_KINDS = { definition: '定義', theorem: '定理・補題', identity: '基本公式・恒等式', local_lemma: '証明内の補助命題' };
+export const UNREGISTERED_KINDS = { definition: '定義', theorem: '定理・補題', identity: '基本公式・恒等式' };
+// 証明の構造検査（6 つを別々に）。どれも推論そのものの正しさは確かめない
+export const PROOF_CHECKS = {
+  refs: { name: '参照先', desc: '段・局所補題が参照する定義・定理・仮定・段・検算がある' },
+  cycles: { name: '循環', desc: '証明の依存を辿って自分に戻らない（定理自身を使わない）' },
+  connection: { name: '段のつながりの形', desc: 'from は前の段だけを指し、setup・conclusion 以外の段に根拠があり、すべての段が結論につながる（推論の正しさは見ない）' },
+  registered: { name: '根拠の登録', desc: 'この証明が直接使う事実が、すべて知識体系に登録されている（使う定理の証明の中の未登録は、その定理の検査で数え、「証明で使う知識」に表示する）' },
+  hypotheses: { name: '仮定の使用', desc: 'すべての仮定がどこかの段で使われている（使われない仮定は警告。証明の誤りとは限らない）' },
+  conclusion: { name: '結論', desc: '最後の段が結論で、前の段から導いている' },
+};
+export const ODE_VALUED = { scalar: 'スカラー値', vector: 'ベクトル値（連立）' };
+export const ODE_FIELDS = { domain: '定義域', codomain: '値域', initial: '初期条件', continuity: '連続性', lipschitz: 'リプシッツ条件', existence: '解の存在', uniqueness: '解の一意性' };
 export const STATEMENT_CLASSES = {
   definition: '定義（取り決め。標準的な定義と合っているかは人が確かめる）',
   'needs-proof': '一般の命題（自動では確かめていない。証明は人が確かめる）',
@@ -102,7 +116,30 @@ export function indexKB(kb0) {
 }
 // 証明の依存（証明の段の uses の和）
 export function proofRequires(r) {
-  return uniq(((r.proof && r.proof.steps) || []).flatMap(s => s.uses || []));
+  const p = r.proof || {};
+  return uniq([...(p.steps || []).flatMap(s => s.uses || []), ...(p.lemmas || []).flatMap(l => l.uses || [])]);
+}
+// 事実の種類（ID から）
+export function factKind(K, id) {
+  const x = K.byId.get(id);
+  if (!x) return null;
+  return x.type === 'concept' ? 'definition' : x.kind === 'identity' ? 'identity' : 'theorem';
+}
+// 証明で使う知識：種類ごとに、ID（または局所補題・未登録の文）と使う段の一覧
+export function proofFacts(K, r) {
+  const p = r.proof || {}, out = { definition: [], theorem: [], identity: [], local_lemma: [], unregistered: [] };
+  const add = (kind, key, item, sid) => { let e = out[kind].find(x => x.key === key); if (!e) out[kind].push(e = { key, ...item, steps: [] }); if (sid && !e.steps.includes(sid)) e.steps.push(sid); };
+  const lemmaOf = new Map((p.lemmas || []).map(l => [l.id, l]));
+  for (const s of p.steps || []) {
+    for (const u of s.uses || []) { const k = factKind(K, u); if (k) add(k, u, { id: u }, s.id); }
+    for (const l of s.lemmas || []) if (lemmaOf.has(l)) add('local_lemma', l, { id: l, lemma: lemmaOf.get(l) }, s.id);
+    for (const x of s.unregistered || []) add('unregistered', `${x.kind}:${x.text}`, { kind: x.kind, text: x.text }, s.id);
+  }
+  for (const l of p.lemmas || []) {
+    for (const u of l.uses || []) { const k = factKind(K, u); if (k) add(k, u, { id: u }, l.id); }
+    for (const x of l.unregistered || []) add('unregistered', `${x.kind}:${x.text}`, { kind: x.kind, text: x.text }, l.id);
+  }
+  return out;
 }
 // グラフの辺（A → B：A が B に依存する）。view：math・proof・learn・class
 export function edgesOf(K, view = 'learn') {
@@ -160,50 +197,105 @@ export function findCycles(nodes, edges) {
   return out;
 }
 
-// ---------------------------------------------------------------- 証明の構造の検査
-export function validateProof(r, K) {
-  const E = [];
+// ---------------------------------------------------------------- 証明の構造検査（6 つを別々に）
+function proofCycleMembers(K) {
+  if (!K._proofCyc) { const cs = findCycles(K.all.map(r => r.id), edgesOf(K, 'proof')); K._proofCyc = new Map(cs.flatMap(c => c.map(x => [x, c]))); }
+  return K._proofCyc;
+}
+export function proofReport(r, K) {
   const at = r.id;
-  const p = r.proof || {};
-  const steps = p.steps || [];
-  if (!steps.length) { E.push(`${at}：証明の段がありません`); return E; }
-  if (!['steps', 'legacy'].includes(p.structure)) E.push(`${at}：proof.structure は steps か legacy`);
+  const R = Object.fromEntries(Object.keys(PROOF_CHECKS).map(k => [k, { status: 'pass', msgs: [] }]));
+  const fail = (k, m) => { R[k].status = 'fail'; R[k].msgs.push(m); };
+  const warn = (k, m) => { if (R[k].status === 'pass') R[k].status = 'warn'; R[k].msgs.push(m); };
+  const p = r.proof || {}, steps = p.steps || [], lemmas = p.lemmas || [];
+  if (!steps.length) { fail('conclusion', `${at}：証明の段がありません`); return R; }
+  if (!['steps', 'legacy'].includes(p.structure)) fail('connection', `${at}：proof.structure は steps か legacy`);
   const hids = new Set((r.hypotheses || []).map(h => h.id));
   const checkIds = new Set((r.checks || []).map(c => c.id));
+  const lids = new Map();
+  const refUse = (where, u) => {
+    if (!K.byId.has(u)) fail('refs', `${at}：${where} の uses「${u}」が知識体系にありません${K.former.has(u) ? `（旧 ID。今は ${K.former.get(u)}）` : ''}`);
+    if (u === r.id) fail('cycles', `${at}：${where} で定理自身を使っています（循環論法）`);
+  };
+  const refUnreg = (where, list) => {
+    if (list != null && !Array.isArray(list)) { fail('refs', `${at}：${where} の unregistered は配列`); return; }
+    for (const x of list || []) {
+      if (!UNREGISTERED_KINDS[x.kind]) fail('refs', `${at}：${where} の未登録の根拠の kind は ${Object.keys(UNREGISTERED_KINDS).join('・')}`);
+      if (!x.text || String(x.text).length < 8) fail('refs', `${at}：${where} の未登録の根拠に text（何を使うか）がありません`);
+      warn('registered', `${where}：未登録の${UNREGISTERED_KINDS[x.kind] || '根拠'}「${String(x.text || '').slice(0, 40)}」`);
+    }
+  };
+  lemmas.forEach((l) => {
+    if (!/^L\d+$/.test(l.id || '')) fail('refs', `${at}：局所補題の id は L1, L2, …（${l.id}）`);
+    if (lids.has(l.id)) fail('refs', `${at}：局所補題の id が重複：${l.id}`);
+    lids.set(l.id, l);
+    if (!l.statement) fail('refs', `${at}：局所補題 ${l.id} に statement がありません`);
+    if (!l.justification) fail('connection', `${at}：局所補題 ${l.id} に justification（なぜ成り立つか）がありません`);
+    for (const u of l.uses || []) refUse(`局所補題 ${l.id}`, u);
+    for (const h of l.hypotheses || []) if (!hids.has(h)) fail('refs', `${at}：局所補題 ${l.id} の仮定「${h}」がありません`);
+    refUnreg(`局所補題 ${l.id}`, l.unregistered);
+  });
   const pos = new Map();
   steps.forEach((s, i) => {
-    if (!/^S\d+$/.test(s.id || '')) E.push(`${at}：証明の段の id は S1, S2, …（${s.id}）`);
-    if (pos.has(s.id)) E.push(`${at}：証明の段の id が重複：${s.id}`);
+    if (!/^S\d+$/.test(s.id || '')) fail('refs', `${at}：証明の段の id は S1, S2, …（${s.id}）`);
+    if (pos.has(s.id)) fail('refs', `${at}：証明の段の id が重複：${s.id}`);
     pos.set(s.id, i);
-    if (!s.text) E.push(`${at}：${s.id} に text がありません`);
-    if (s.role != null && !STEP_ROLES[s.role]) E.push(`${at}：${s.id} の role「${s.role}」は使えません`);
-    for (const u of s.uses || []) {
-      if (!K.byId.has(u)) E.push(`${at}：${s.id} の uses「${u}」が知識体系にありません${K.former.has(u) ? `（旧 ID。今は ${K.former.get(u)}）` : ''}`);
-      if (u === r.id) E.push(`${at}：${s.id} で定理自身を使っています（循環論法）`);
-    }
-    for (const h of s.hypotheses || []) if (!hids.has(h)) E.push(`${at}：${s.id} の仮定「${h}」がありません`);
-    if (s.check && !checkIds.has(s.check)) E.push(`${at}：${s.id} の check「${s.check}」に当たる検算がありません`);
+    if (!s.text) fail('refs', `${at}：${s.id} に text がありません`);
+    if (s.role != null && !STEP_ROLES[s.role]) fail('refs', `${at}：${s.id} の role「${s.role}」は使えません`);
+    for (const u of s.uses || []) refUse(s.id, u);
+    for (const l of s.lemmas || []) if (!lids.has(l)) fail('refs', `${at}：${s.id} の局所補題「${l}」がありません`);
+    for (const h of s.hypotheses || []) if (!hids.has(h)) fail('refs', `${at}：${s.id} の仮定「${h}」がありません`);
+    if (s.check && !checkIds.has(s.check)) fail('refs', `${at}：${s.id} の check「${s.check}」に当たる検算がありません`);
+    refUnreg(s.id, s.unregistered);
+    if (/未登録/.test(s.note || '') && !(s.unregistered || []).length) warn('registered', `${s.id}：補足に「未登録」とあるが、未登録の根拠（unregistered）に書いていない`);
   });
+  for (const [id] of lids) if (!steps.some(s => (s.lemmas || []).includes(id))) warn('connection', `局所補題 ${id} がどの段からも使われていません`);
   steps.forEach((s, i) => {
     for (const f of s.from || []) {
-      if (!pos.has(f)) E.push(`${at}：${s.id} の from「${f}」に当たる段がありません`);
-      else if (pos.get(f) >= i) E.push(`${at}：${s.id} の from「${f}」は後ろの段（または自分）を指しています`);
+      if (!pos.has(f)) fail('refs', `${at}：${s.id} の from「${f}」に当たる段がありません`);
+      else if (pos.get(f) >= i) fail('connection', `${at}：${s.id} の from「${f}」は後ろの段（または自分）を指しています`);
     }
   });
-  if (p.structure === 'legacy') return E;
+  const cyc = proofCycleMembers(K).get(r.id);
+  if (cyc) fail('cycles', `${at}：証明の依存が循環しています：${cyc.join(' → ')}`);
+  if (p.structure === 'legacy') return R;
   const last = steps[steps.length - 1];
-  if (last.role !== 'conclusion') E.push(`${at}：最後の段（${last.id}）の role は conclusion`);
+  if (last.role !== 'conclusion') fail('conclusion', `${at}：最後の段（${last.id}）の role は conclusion`);
+  if (last.role === 'conclusion' && !(last.from || []).length && steps.length > 1) fail('conclusion', `${at}：結論の段（${last.id}）の from がありません`);
   for (const s of steps) {
     if (s.role === 'conclusion' || s.role === 'setup') continue;
-    if (!(s.uses || []).length && !(s.hypotheses || []).length && !(s.from || []).length) E.push(`${at}：${s.id} に根拠（uses・hypotheses・from）がありません`);
+    if (!(s.uses || []).length && !(s.hypotheses || []).length && !(s.from || []).length && !(s.lemmas || []).length && !(s.unregistered || []).length)
+      fail('connection', `${at}：${s.id} に根拠（uses・lemmas・hypotheses・from・unregistered）がありません`);
   }
-  if (last.role === 'conclusion' && !(last.from || []).length && steps.length > 1) E.push(`${at}：結論の段（${last.id}）の from がありません`);
   const reach = new Set([last.id]);
   for (let i = steps.length - 1; i >= 0; i--) if (reach.has(steps[i].id)) for (const f of steps[i].from || []) reach.add(f);
-  for (const s of steps) if (!reach.has(s.id)) E.push(`${at}：${s.id} は結論に使われていません（from でつながっていない）`);
-  const usedH = new Set(steps.flatMap(s => s.hypotheses || []));
-  for (const h of hids) if (!usedH.has(h)) E.push(`${at}：仮定 ${h} が証明のどの段でも使われていません`);
-  return E;
+  for (const s of steps) if (!reach.has(s.id)) fail('connection', `${at}：${s.id} は結論に使われていません（from でつながっていない）`);
+  const usedH = new Set([...steps.flatMap(s => s.hypotheses || []), ...lemmas.flatMap(l => l.hypotheses || [])]);
+  for (const h of hids) if (!usedH.has(h)) warn('hypotheses', `仮定 ${h} が証明のどの段でも使われていません（余分な仮定か、段に書き漏らした可能性）`);
+  return R;
+}
+// 証明の依存を辿った先（その定理の証明が使う定理・補題の証明）にある未登録の根拠
+export function inheritedUnregistered(K, id) {
+  const seen = new Set([id]), stack = [id], out = [];
+  while (stack.length) {
+    const x = K.byId.get(stack.pop());
+    for (const u of x.type === 'theorem' ? proofRequires(x) : []) {
+      if (seen.has(u) || !K.byId.has(u)) continue;
+      seen.add(u); stack.push(u);
+      const y = K.byId.get(u);
+      if (y.type === 'theorem') for (const f of proofFacts(K, y).unregistered) out.push({ via: u, kind: f.kind, text: f.text });
+    }
+  }
+  return out;
+}
+// 構造の誤り（fail）だけの一覧（Phase 5 からの互換）
+export function validateProof(r, K) {
+  const R = proofReport(r, K);
+  return Object.values(R).filter(x => x.status === 'fail').flatMap(x => x.msgs);
+}
+export function proofSummary(R) {
+  const v = Object.values(R);
+  return { fail: v.filter(x => x.status === 'fail').length, warn: v.filter(x => x.status === 'warn').length, pass: v.filter(x => x.status === 'pass').length };
 }
 
 // ---------------------------------------------------------------- 検査
@@ -236,7 +328,15 @@ export function validateKB(kb0, ctx = {}) {
     if (!legacy && 'problems' in r) E(`${at}：v2 では problems を書かず、問題との関係（links）に書きます`);
     for (const t of r.techniques || []) if (ctx.techniqueIds && !ctx.techniqueIds.has(t)) E(`${at}：解法カード「${t}」がありません`);
     if (!Array.isArray(r.sources)) E(`${at}：sources（出典）の欄がありません（無いなら空の配列）`);
-    for (const s of r.sources || []) { if (!s.title) E(`${at}：出典に title がありません`); if (typeof s.checked !== 'boolean') E(`${at}：出典の checked（記述と照合したか）がありません`); }
+    for (const s of r.sources || []) {
+      if (!s.title) E(`${at}：出典に title がありません`);
+      if (typeof s.checked !== 'boolean') E(`${at}：出典の checked（記述と照合したか）がありません`);
+      const lc = s.locator;
+      if (lc != null && typeof lc !== 'string') {
+        if (typeof lc !== 'object' || Object.keys(lc).some(k => !['chapter', 'section', 'page'].includes(k))) E(`${at}：出典の locator は { chapter, section, page }`);
+        if (lc.page != null && s.checked !== true) E(`${at}：出典の頁（locator.page）は、記述と照合した出典（checked: true）にだけ書けます（照合していない頁番号を作らない）`);
+      } else if (typeof lc === 'string' && s.checked !== true) E(`${at}：出典の位置（locator）は、記述と照合した出典にだけ文字で書けます`);
+    }
     const pv = r.provenance || {};
     if (!['ai', 'human'].includes(pv.author)) E(`${at}：provenance.author は ai か human`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(pv.created || '')) E(`${at}：provenance.created（YYYY-MM-DD）がありません`);
@@ -270,6 +370,7 @@ export function validateKB(kb0, ctx = {}) {
   }
   for (const r of K.concepts) {
     const at = r.id;
+    if (r.ode && !ODE_VALUED[r.ode.valued]) E(`${at}：ode.valued は scalar か vector`);
     if (!r.definition) E(`${at}：definition（定義）がありません`);
     if (!r.intuition) W(`${at}：intuition（直観的な説明）がありません`);
     const pairs = new Set();
@@ -312,7 +413,28 @@ export function validateKB(kb0, ctx = {}) {
     }
     if (!r.proofIdea) W(`${at}：proofIdea（証明の要点）がありません`);
     if (!legacy && !r.intuition) E(`${at}：intuition（直観的な説明）がありません`);
-    for (const m of validateProof(r, K)) E(m);
+    const rep = proofReport(r, K);
+    for (const [k, x] of Object.entries(rep)) {
+      if (k === 'cycles') { for (const m of x.msgs) if (/循環論法/.test(m)) E(m); continue; }   // 定理どうしの循環は下のグラフの検査で
+      if (x.status === 'fail') for (const m of x.msgs) E(m);
+      else if (x.status === 'warn') for (const m of x.msgs) W(`${at}：${m}`);
+    }
+    const cps = r.conclusionParts || [];
+    const cids = new Set();
+    for (const c of cps) { if (!/^C\d+$/.test(c.id || '') || cids.has(c.id) || !c.text) E(`${at}：conclusionParts は { id: C1…, text }（重複なし）`); cids.add(c.id); }
+    if (r.ode) {
+      if (!ODE_VALUED[r.ode.valued]) E(`${at}：ode.valued は scalar か vector`);
+      for (const [k, v] of Object.entries(r.ode)) {
+        if (k === 'valued') continue;
+        if (!ODE_FIELDS[k]) E(`${at}：ode の「${k}」は使えません`);
+        else if (!(hids.has(v) || cids.has(v))) E(`${at}：ode.${k} の「${v}」が仮定（H#）にも結論の部分（C#）にもありません`);
+      }
+    }
+    const vecByStatement = (r.statement_uses || []).some(u => K.byId.get(u)?.ode?.valued === 'vector');
+    if (vecByStatement && r.ode?.valued !== 'vector') E(`${at}：ベクトル値（連立）の方程式を命題に使うので、ode.valued は vector`);
+    if (r.ode?.valued === 'vector' || vecByStatement) {
+      for (const u of proofRequires(r)) if (K.byId.get(u)?.ode?.valued === 'scalar') E(`${at}：連立（ベクトル値）の方程式の証明で、スカラー版の「${K.byId.get(u).name}」（${u}）を使っています`);
+    }
     for (const f of r.failures || []) {
       if (f.kind === 'misconception') { if (f.violates) E(`${at}：誤解しやすい例（misconception）に violates は書きません`); continue; }
       if (!Array.isArray(f.violates) || !f.violates.length) E(`${at}：適用できない例「${String(f.text).slice(0, 20)}…」に、破れている仮定（violates）がありません`);
