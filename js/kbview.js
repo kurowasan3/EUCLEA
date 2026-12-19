@@ -2,7 +2,7 @@
 //   HTML の文字列を作る（DOM を使わない）。数式は $…$ のまま出し、表示の側で KaTeX にする。
 //   docs/design/MATHEMATICAL_LEARNING_DESIGN.md §3・§5。
 
-import { AREAS, AREA_NAME, RELATIONS, CHECK_MODES, FACT_KINDS, UNREGISTERED_KINDS, PROOF_CHECKS, ODE_VALUED, ODE_FIELDS, proofReport, proofSummary, proofFacts, inheritedUnregistered, THEOREM_KINDS, STATEMENT_CLASSES, STEP_ROLES, LINK_KINDS, LINK_BASIS, GRAPHS,
+import { AREAS, AREA_NAME, RELATIONS, CHECK_MODES, PATH_STAGES, PATH_BASIS, learningPath, FACT_KINDS, UNREGISTERED_KINDS, PROOF_CHECKS, ODE_VALUED, ODE_FIELDS, proofReport, proofSummary, proofFacts, inheritedUnregistered, THEOREM_KINDS, STATEMENT_CLASSES, STEP_ROLES, LINK_KINDS, LINK_BASIS, GRAPHS,
   relationsOf, prerequisitesOf, nextToLearn, edgesOf, layers, learningOrder, checkedExamples, theoremsAbout, linksFor, linksForProblem, proofRequires } from './kb.js';
 import { standaloneBlockHTML } from './rich.js';
 
@@ -147,6 +147,12 @@ function figuresHTML(r) {
   if (!fs.length) return '';
   return fs.map((f, i) => standaloneBlockHTML(f, r.objects || {}, { pfx: `kbf-${r.id.replace(/[^a-z0-9]/g, '')}`, num: i + 1 })).join('');
 }
+// 問題との関係の確認状態（未確認（AI）・確認済み（人））
+export function linkStatusHTML(l) {
+  return l.status === 'reviewed' && l.reviewer
+    ? `<span class="kb-ls ok" title="人が確認した関係">確認済み（${esc(l.reviewer)}）</span>`
+    : `<span class="kb-ls draft" title="AI が解答を読んで付けた関係。人の確認はまだ">未確認（AI）</span>`;
+}
 function problemsHTML(K, r, ctx) {
   const ls = linksFor(K, r.id);
   const ok = ls.filter(l => l.basis === 'solution-read'), cand = ls.filter(l => l.basis !== 'solution-read');
@@ -155,11 +161,12 @@ function problemsHTML(K, r, ctx) {
   let h = '';
   for (const [kind, label] of Object.entries(LINK_KINDS)) {
     const g = ok.filter(l => l.kind === kind);
-    if (g.length) h += `<p class="kb-def-t">${esc(label)}</p><div class="kb-plist">${g.map(l => row(l.problem, `<br><span class="small muted">${esc(l.evidence)}</span>`)).join('')}</div>`;
+    if (g.length) h += `<p class="kb-def-t">${esc(label)}</p><div class="kb-plist">${g.map(l => row(l.problem, `<br><span class="small muted">${esc(l.evidence)}</span> ${linkStatusHTML(l)}`)).join('')}</div>`;
   }
   if (cand.length) h += `<p class="kb-def-t">候補（${esc(LINK_BASIS['v1-title-match'])}）</p><div class="kb-plist">${cand.map(l => row(l.problem)).join('')}</div>`;
   if (rich.length) h += `<p class="kb-def-t">この${r.type === 'theorem' ? '定理' : '概念'}を使う詳しい解説</p><div class="kb-plist">${rich.map(p => row(p)).join('')}</div>`;
-  return h ? `${h}<p class="small muted">関係は、解答の本文を読んでその${r.type === 'theorem' ? '定理' : '概念'}を使う箇所を確かめたもの（AI による。人の確認はまだ）。</p>` : '';
+  const nRev = ok.filter(l => l.status === 'reviewed').length;
+  return h ? `${h}<p class="small muted">関係は、解答の本文を読んでその${r.type === 'theorem' ? '定理' : '概念'}を使う箇所を確かめたもの。確認済み ${nRev} 件・未確認（AI）${ok.length - nRev} 件。</p>` : '';
 }
 function techHTML(r, ctx) {
   const ts = (r.techniques || []).map(t => ({ id: t, name: ctx.techName ? ctx.techName(t) : t })).filter(t => t.name);
@@ -221,6 +228,7 @@ export function recordPageHTML(K, id, ctx = {}) {
     <h1>${esc(r.name)}</h1>
     ${r.aliases && r.aliases.length ? `<p class="muted small">別名：${r.aliases.map(esc).join('、')}</p>` : ''}
     <p>${reviewBadge(r)}</p>
+    <p class="kb-pathlink"><a class="btn small" href="#path=${encodeURIComponent(r.id)}">この${r.type === 'theorem' ? '定理' : '概念'}の学習経路（7 段階）›</a></p>
     <nav class="kb-toc" aria-label="講義の目次"><button type="button" class="kb-toc-i" data-jump="kb-sec-pre">前提知識</button>${secs.map(([k, t], i) => `<button type="button" class="kb-toc-i" data-jump="kb-sec-${k}">${i + 1}. ${esc(t)}</button>`).join('')}<button type="button" class="kb-toc-i" data-jump="kb-sec-src">出典・確認状態</button></nav>
     <h2 id="kb-sec-pre">前提知識</h2>${prereqHTML(K, r)}
     ${secs.map(([k, t, body], i) => `<section class="kb-sec" data-sec="${k}"><h2 id="kb-sec-${k}"><span class="kb-secn">${i + 1}</span>${esc(t)}</h2>${body}</section>`).join('')}
@@ -262,13 +270,14 @@ export function kbSummaryHTML(K, id) {
     : `${r.intuition ? `<p class="small">${kbText(r.intuition, K)}</p>` : ''}<p class="kb-def-t">仮定</p><ol class="kb-hyp">${(r.hypotheses || []).map(h => `<li><span class="kb-hid">${esc(h.id)}</span><span>${kbText(h.text, K)}</span></li>`).join('')}</ol><p class="kb-def-t">結論</p><p>${kbText(r.conclusion, K)}</p>`;
   return `<div class="kb-sum" data-kb="${esc(r.id)}"><p class="kicker">${esc(AREA_NAME[r.area])}・${kindLabel(r)}</p><h2 id="kbsheet-t">${esc(r.name)}</h2>${reviewBadge(r)}${body}
     ${pre.length ? `<p class="kb-def-t">前提</p><p class="chips">${pre.map(x => `<button type="button" class="chip kb-chip ${x.type}" data-kb="${esc(x.id)}"><span class="kb-k">${kindLabel(x)}</span>${esc(x.name)}</button>`).join('')}</p>` : ''}
-    <p><a class="btn small" href="${hrefOf(r)}" target="_blank" rel="noopener">講義のページを新しいタブで開く</a></p></div>`;
+    <p><a class="btn small" href="${hrefOf(r)}" target="_blank" rel="noopener">講義のページを新しいタブで開く</a> <a class="btn small" href="#path=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">学習経路</a></p></div>`;
 }
 // 問題の画面：この問題に関係する概念・定理（解答の本文を読んで確かめた関係だけ）
 export function problemKBHTML(K, pid) {
   const ls = linksForProblem(K, pid);
   if (!ls.length) return '';
-  return `<div class="kb-pkb"><p class="small muted">この問題に関係する概念・定理（押すと説明。AI が解答を読んで付けた関係で、人の確認はまだ）</p><p class="chips">${ls.map(l => { const r = K.resolve(l.target); return `<button type="button" class="chip kb-chip ${r.type}" data-kb="${esc(r.id)}" title="${esc(l.evidence)}"><span class="kb-k">${esc(LINK_KINDS[l.kind] || '')}</span>${esc(r.name)}</button>`; }).join('')}</p></div>`;
+  const nRev = ls.filter(l => l.status === 'reviewed').length;
+  return `<div class="kb-pkb"><p class="small muted">この問題に関係する概念・定理（押すと説明。${nRev === ls.length ? '人が確認した関係' : nRev ? `確認済み ${nRev} 件・未確認（AI）${ls.length - nRev} 件` : 'AI が解答を読んで付けた関係で、人の確認はまだ'}）</p><p class="chips">${ls.map(l => { const r = K.resolve(l.target); const rev = l.status === 'reviewed' && l.reviewer; return `<button type="button" class="chip kb-chip ${r.type} ${rev ? 'reviewed' : 'draft'}" data-kb="${esc(r.id)}" data-status="${rev ? 'reviewed' : 'draft'}" title="${esc(l.evidence)}（${rev ? `確認済み：${esc(l.reviewer)}` : '未確認（AI）'}）"><span class="kb-k">${esc(LINK_KINDS[l.kind] || '')}</span>${esc(r.name)}${rev ? ' <span class="kb-ls ok">確認済み</span>' : ''}</button>`; }).join('')}</p></div>`;
 }
 
 // ---------------------------------------------------------------- 知識マップ
@@ -402,4 +411,38 @@ export function mapLegendHTML(view = 'learn') {
   const sw = (st) => `<svg class="kbm-sw" viewBox="0 0 40 12" aria-hidden="true"><path class="kbm-e ${st.cls}" d="M2 6L34 6"${st.dash ? ` stroke-dasharray="${st.dash}"` : ''}/><path d="M32 2L38 6L32 10" class="kbm-e ${st.cls}" fill="none"/></svg>`;
   const kinds = { learn: ['defines', 'statement_uses', 'proof_requires', 'learning_prerequisite', 'extends'], math: ['defines', 'statement_uses', 'special_case_of'], proof: ['proof_requires'], areas: [] }[view] || [];
   return `<ul class="kbm-legend"><li><svg class="kbm-sw" viewBox="0 0 40 16" aria-hidden="true"><rect x="2" y="2" width="36" height="12" rx="5" class="kbm-swn concept"/></svg>概念（角の丸い枠）</li><li><svg class="kbm-sw" viewBox="0 0 40 16" aria-hidden="true"><rect x="2" y="2" width="36" height="12" rx="1" class="kbm-swn theorem"/><rect x="4" y="4" width="32" height="8" rx="1" class="kbm-swn theorem"/></svg>定理（二重の枠）</li>${kinds.map(k => `<li>${sw(MAP_EDGE_STYLES[k])}${esc(MAP_EDGE_STYLES[k].label)}</li>`).join('')}</ul>`;
+}
+
+// ---------------------------------------------------------------- 学習経路（7 段階を 1 つずつ）
+const BASIS_CLS = { target: 'tgt', statement: 'math', math: 'math', recommended: 'rec', about: 'about', proof: 'prf', link: 'lnk' };
+export function learningPathHTML(K, id, ctx = {}) {
+  const P = learningPath(K, id, ctx);
+  if (!P) return '';
+  const r = K.byId.get(P.target);
+  const item = (x) => {
+    if (x.problem) {
+      const t = K.byId.get(x.target);
+      return `<li class="kb-pi"><a class="kb-prow" href="#ids=${esc(x.problem)}"><span class="kb-pid">${esc(x.problem)}</span><span>${esc(ctx.problemTitle ? ctx.problemTitle(x.problem) : '')}<br><span class="small muted">${esc(LINK_KINDS[x.kind] || '')}：${esc(t.name)}。${esc(x.evidence)}</span></span><span class="muted small">解く ›</span></a>${linkStatusHTML(x)}</li>`;
+    }
+    const y = K.byId.get(x.id);
+    const sub = x.proofOf ? '証明を読む' : x.for && x.for.length ? `${x.for.map(f => K.byId.get(f).name).join('・')}の証明で使う` : '';
+    return `<li class="kb-pi"><a href="${hrefOf(y)}${x.proofOf ? '' : ''}">${esc(y.name)}</a> <span class="muted small">${esc(kindLabel(y))}</span>
+      <span class="kb-pb ${BASIS_CLS[x.basis] || ''}">${esc(PATH_BASIS[x.basis] || '')}</span>${sub ? ` <span class="small muted">${esc(sub)}</span>` : ''}
+      ${y.intuition && (x.basis === 'target' || x.basis === 'statement') ? `<p class="small">${kbText(y.intuition, K)}</p>` : ''}</li>`;
+  };
+  const empty = { example: 'この項目に結びついた例題（定義の理解・概念の理解・計算）は、まだありません。', exercise: 'この項目に結びついた演習問題（定理の適用・証明・反例）は、まだありません。' };
+  return `<div class="fade-in kb-page kb-pathpage" data-path="${esc(r.id)}">
+    <a class="back" href="${hrefOf(r)}">‹ ${esc(r.name)}</a>
+    <div class="kicker">学習経路・${esc(AREA_NAME[r.area])}</div>
+    <h1>${esc(r.name)}の学習経路</h1>
+    <p class="small">知識体系のデータ（関係・証明の依存・問題との関係）から作った順序です。<span class="kb-pb math">数学的に必要</span>・<span class="kb-pb prf">証明で必要</span>は依存関係、<span class="kb-pb rec">推奨（学ぶ順）</span>は学ぶ順の提案で、区別して表示します。項目・関係はすべて AI が作成し、人の確認はまだです。</p>
+    <ol class="kb-steps-nav" role="tablist" aria-label="学習経路の段階">${P.stages.map((s, i) => `<li><button type="button" role="tab" class="kb-stage-t" data-stage="${i}" aria-selected="${i === 0}" aria-controls="kb-stage-${i}"><span class="kb-secn">${i + 1}</span>${esc(s.name)}<span class="kb-cnt">${s.items.length}</span></button></li>`).join('')}</ol>
+    ${P.stages.map((s, i) => `<section class="kb-stage" id="kb-stage-${i}" role="tabpanel" data-key="${s.key}" ${i ? 'hidden' : ''}>
+      <h2><span class="kb-secn">${i + 1}</span>${esc(s.name)}</h2>
+      ${s.items.length ? `<ol class="kb-pitems">${s.items.map(item).join('')}</ol>` : `<p class="small muted">${esc(empty[s.key] || 'この段階に当たる項目は、データにはありません。')}</p>`}
+      ${s.key === 'proof' ? `<p class="small"><a href="#kmap=view:proof,${encodeURIComponent(r.type === 'theorem' ? r.id : (P.stages[2].items[0] || {}).id || r.id)}">証明の依存をさかのぼった全体（図）›</a></p>` : ''}
+      ${s.key === 'definition' ? `<p class="small"><a href="#kmap=view:math,${encodeURIComponent(r.id)}">数学的依存の図 ›</a>　<a href="#kmap=view:learn,${encodeURIComponent(r.id)}">学ぶ順の図 ›</a></p>` : ''}
+      <p class="kb-stage-nav">${i ? `<button type="button" class="btn small" data-stage="${i - 1}">‹ ${esc(P.stages[i - 1].name)}</button>` : ''} ${i < P.stages.length - 1 ? `<button type="button" class="btn small primary" data-stage="${i + 1}">${esc(P.stages[i + 1].name)} ›</button>` : ''}</p>
+    </section>`).join('')}
+  </div>`;
 }

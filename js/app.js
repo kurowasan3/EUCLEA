@@ -31,7 +31,7 @@ import { validateRich, renderRich, mountRich } from './rich.js';
 import * as M_KB from './kb.js';
 import * as M_KBV from './kbview.js';
 import { indexKB, richUsage } from './kb.js';
-import { recordPageHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, areaMapSVG, mapIds, mapLegendHTML, problemKBHTML, MAP_VIEWS, hrefOf as kbHref, kindLabel as kbKind } from './kbview.js';
+import { recordPageHTML, learningPathHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, areaMapSVG, mapIds, mapLegendHTML, problemKBHTML, MAP_VIEWS, hrefOf as kbHref, kindLabel as kbKind } from './kbview.js';
 import { mountWidget } from './rich.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
@@ -420,7 +420,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review', 'units', 'kb', 'concept', 'theorem', 'kmap'].includes(tab) ? 'today' : tab === 'wb' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review', 'units', 'kb', 'concept', 'theorem', 'kmap', 'path'].includes(tab) ? 'today' : tab === 'wb' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -437,6 +437,7 @@ function route() {
   if (tab === 'kb') return renderKB(arg);
   if (tab === 'concept' || tab === 'theorem') return renderKBRecord(tab, arg);
   if (tab === 'kmap') return renderKMap(arg);
+  if (tab === 'path') return renderPath(arg);
   if (tab === 'drill') return renderDrillHome(view, drillCtx);
   if (tab === 'wb') return renderWorkbench(view, { ...drillCtx, mountGraph: (host, ex, o) => mountGraph(host, ex, o) }, arg);
   if (tab === 'review') return renderReviewAbout();
@@ -546,6 +547,22 @@ function renderKB(q = '') {
   view.innerHTML = kbIndexHTML(KB.K, { query: q });
   math(view);
   $('#kbform').addEventListener('submit', (ev) => { ev.preventDefault(); location.hash = '#kb=' + encodeURIComponent($('#kbq').value.trim()); });
+}
+// 学習経路：7 段階を 1 つずつ表示（前へ・次へ、段階の一覧から選ぶ）
+function renderPath(id) {
+  if (!KB) return withKB(() => renderPath(id));
+  const r = KB.K.resolve(id);
+  if (!r) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その概念・定理は見つかりません。</p><a class="btn" href="#kb">概念・定理の一覧へ</a>'; return; }
+  if (r.id !== id) history.replaceState(null, '', `#path=${encodeURIComponent(r.id)}`);
+  view.innerHTML = learningPathHTML(KB.K, r.id, { ...kbCtx(), level: (p) => entryById.get(p)?.lv ?? 9 });
+  document.title = `${r.name}の学習経路｜EUCLEA`;
+  math(view);
+  const show = (i) => {
+    view.querySelectorAll('.kb-stage').forEach((s, k) => { s.hidden = k !== i; });
+    view.querySelectorAll('.kb-stage-t').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    view.querySelector(`#kb-stage-${i} h2`)?.scrollIntoView({ block: 'nearest' });
+  };
+  view.addEventListener('click', (ev) => { const b = ev.target.closest('button[data-stage]'); if (b) show(Number(b.dataset.stage)); });
 }
 function renderKBRecord(tab, id) {
   if (!KB) return withKB(() => renderKBRecord(tab, id));
@@ -3137,7 +3154,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.11.0（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.12.0（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
