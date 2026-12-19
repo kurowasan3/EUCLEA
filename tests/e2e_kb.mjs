@@ -14,7 +14,7 @@ import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { chromium, startServer, openPage, selfMode, root, UI_STATE } from './ui_screens.mjs';
-import { indexKB, edgesOf, linksForProblem, linksFor, proofRequires } from '../js/kb.js';
+import { indexKB, edgesOf, linksForProblem, linksFor, proofRequires, proofFacts, inheritedUnregistered } from '../js/kb.js';
 import { mapIds } from '../js/kbview.js';
 
 const K = indexKB(JSON.parse(fs.readFileSync(path.join(root, 'data/kb.json'), 'utf8')));
@@ -38,7 +38,7 @@ try {
   for (const [vname, viewport] of [['スマートフォン', { width: 390, height: 844 }], ['PC', { width: 1280, height: 860 }]]) for (const scheme of ['light', 'dark']) {
     const tag = `${vname}・${scheme}`;
     const { ctx, page } = await openPage(browser, { viewport, scheme });
-    for (const [hash, h1] of [['#kb', '概念・定理'], ['#concept=c.la.eigenvalue', '固有値・固有ベクトル'], ['#theorem=t.an.lhopital', 'ロピタルの定理'], ['#theorem=t.de.picard-lindelof', '解の存在と一意性'], ['#kmap', '知識マップ：学ぶ順'], ['#kmap=t.an.taylor', '知識マップ：学ぶ順（テイラー'], ['#kmap=view:math', '知識マップ：数学的依存'], ['#kmap=view:proof,t.an.evt', '知識マップ：証明の依存（最大値'], ['#kmap=view:areas', '知識マップ：分野別'], ['#concept=c.an.uniform-convergence', '一様収束'], ['#theorem=t.an.bolzano-weierstrass', T('t.an.bolzano-weierstrass').name]]) {
+    for (const [hash, h1] of [['#kb', '概念・定理'], ['#concept=c.la.eigenvalue', '固有値・固有ベクトル'], ['#theorem=t.an.lhopital', 'ロピタルの定理'], ['#theorem=t.de.picard-lindelof', T('t.de.picard-lindelof').name], ['#kmap', '知識マップ：学ぶ順'], ['#kmap=t.an.taylor', '知識マップ：学ぶ順（テイラー'], ['#kmap=view:math', '知識マップ：数学的依存'], ['#kmap=view:proof,t.an.evt', '知識マップ：証明の依存（最大値'], ['#kmap=view:areas', '知識マップ：分野別'], ['#concept=c.an.uniform-convergence', '一様収束'], ['#theorem=t.an.bolzano-weierstrass', T('t.an.bolzano-weierstrass').name], ['#theorem=t.de.picard-lindelof-vector', T('t.de.picard-lindelof-vector').name], ['#theorem=t.la.rank-nullity', '次元定理']]) {
       await page.goto(U + hash); await page.waitForTimeout(900);
       const m = await metrics(page);
       ok(m.h1.startsWith(h1), `${tag} ${hash}：見出し（${m.h1}）`);
@@ -84,6 +84,26 @@ try {
     const firstT = proofRequires(rolle).find(x => x.startsWith('t.'));
     await page.locator('.kb-sec[data-sec="theorems"] .kb-tbrief a').first().click(); await page.waitForTimeout(800);
     ok(await page.evaluate(() => location.hash) === `#theorem=${firstT}`, `証明で使う定理のページへ（${await page.evaluate(() => location.hash)}）`);
+    // Phase 6：証明で使う知識・局所補題・未登録の根拠・構造検査・方程式の型
+    const pv = T('t.de.picard-lindelof-vector'), Fv = proofFacts(K, pv);
+    await page.goto(U + '#theorem=t.de.picard-lindelof-vector'); await page.waitForTimeout(900);
+    const nFacts = Fv.definition.length + Fv.theorem.length + Fv.identity.length + Fv.local_lemma.length;
+    ok(await page.locator('.kb-facts tbody tr:not(.kb-fk)').count() === nFacts, `ベクトル値版：証明で使う知識の表（${nFacts} 行）`);
+    ok(await page.locator('.kb-unreg li').count() === Fv.unregistered.length + inheritedUnregistered(K, pv.id).length, 'ベクトル値版：未登録の根拠の警告（直接・さかのぼった分）');
+    ok(await page.locator('.kb-pchk-t tr').count() === 6 && /保証されません/.test(await page.locator('.kb-pchk').innerText()), '構造検査の表（6 行）と、正しさは保証しない旨');
+    ok(await page.locator('.kb-pchk-t tr[data-check="registered"] .kb-st.warn').count() === 1 && await page.locator('.kb-pchk-t .kb-st.fail').count() === 0, '未登録の根拠は「警告」、不合格なし');
+    await page.locator('#kb-S6 .kb-hlink[data-jump="kb-L3"]').click(); await page.waitForTimeout(800);
+    const ltop = await page.evaluate(() => document.getElementById('kb-L3').getBoundingClientRect().top);
+    ok(ltop > 0 && ltop < 844, `段 S6 から局所補題 L3（時間の反転）へ移動（top ${Math.round(ltop)}）`);
+    await page.locator('.kb-ode .kb-hlink[data-jump="kb-H5"]').click(); await page.waitForTimeout(800);
+    const htop = await page.evaluate(() => document.getElementById('kb-H5').getBoundingClientRect().top);
+    ok(htop > 0 && htop < 844 && await page.locator('.kb-ode tr').count() === 7, `方程式の型の表（7 行）から仮定 H5（リプシッツ条件）へ（top ${Math.round(htop)}）`);
+    const fr = Fv.definition.find(x => x.id === 'c.la.norm');
+    await page.locator(`.kb-facts a[href="#concept=c.la.norm"]`).first().click(); await page.waitForTimeout(800);
+    ok(fr && await page.evaluate(() => location.hash) === '#concept=c.la.norm', '証明で使う知識の表から、依存する知識のページへ');
+    await page.goto(U + '#theorem=t.la.eigen-char-eq'); await page.waitForTimeout(900);
+    ok(/さかのぼると/.test(await page.locator('.kb-unreg').innerText()) && /シュタイニッツ/.test(await page.locator('.kb-unreg').innerText()), '固有方程式：証明の依存をさかのぼった未登録の根拠（シュタイニッツの交換定理）');
+    ok(await page.locator('.kb-facts a[href="#theorem=t.la.injective-iff-invertible"]').count() === 1, '固有方程式：次元定理から出る「正方行列の単射・全射・正則」を証明で使う知識に');
     // 旧 ID・種類の違うハッシュは今のページへ
     await page.goto(U + '#concept=c.an.lhopital'); await page.waitForTimeout(800);
     ok(await page.evaluate(() => location.hash) === '#theorem=t.an.lhopital' && (await page.locator('h1').innerText()) === T('t.an.lhopital').name, '旧 ID（#concept=c.an.lhopital）は今のページ（#theorem=t.an.lhopital）へ');
@@ -251,6 +271,8 @@ try {
     ok(await page.locator('.kbm-n').count() === mapIds(K, 'view:proof').ids.length, 'dist・オフライン：証明の依存の図');
     await page.goto(D + '#theorem=t.de.gronwall').catch(() => {}); await page.waitForTimeout(1200);
     ok(await page.locator('.kb-step').count() === T('t.de.gronwall').proof.steps.length && await page.locator('.kb-sec[data-sec="figures"] svg, .kb-sec .katex').count() > 3, 'dist・オフライン：定理の講義ページ（証明の段・数式）');
+    await page.goto(D + '#theorem=t.de.picard-lindelof-vector').catch(() => {}); await page.waitForTimeout(1200);
+    ok(await page.locator('.kb-pchk-t tr').count() === 6 && await page.locator('.kb-lemmas .kb-step').count() === 3 && await page.locator('.kb-ode').count() === 1, 'dist・オフライン：ベクトル値版（構造検査・局所補題・方程式の型）');
     await page.goto(D + '#concept=c.de.lipschitz').catch(() => {}); await page.waitForTimeout(1000);
     ok(/リプシッツ/.test(await page.locator('h1').innerText()) && await page.locator('.katex').count() > 3, 'dist・オフライン：概念のページと数式');
     ok(errs.length === 0, `dist（CSP）：エラー・CSP 違反なし ${errs.join(' / ')}`);

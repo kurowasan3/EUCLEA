@@ -1,12 +1,14 @@
 // 数学知識体系（euclea.kb/2）の検査
 //   ID・存在しない参照・関係モデル（数学的依存／証明の依存／学ぶ順）の整合・グラフごとの循環・
-//   証明の段の参照・仮定と結論の表示・問題との関係・旧データ（v1）との互換・検算（厳密と数値の区別）・知識マップ
-//   docs/design/MATHEMATICAL_LEARNING_DESIGN.md
+//   証明の段の参照・仮定と結論の表示・問題との関係・旧データ（v1・Phase 5）との互換・検算（厳密と数値の区別）・知識マップ
+//   Phase 6：証明に現れる事実の4種類・局所補題・未登録の根拠・証明の構造検査（6つ）・微分方程式の型（スカラー／ベクトル値）
+//   docs/design/MATHEMATICAL_LEARNING_DESIGN.md、docs/design/PROOF_COMPLETENESS_DESIGN.md
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { validateKB, validateProof, indexKB, migrateKB, isV1, findCycles, relationsOf, prerequisitesOf, nextToLearn, edgesOf, dependencyEdges, layers, learningOrder,
-  proofRequires, linksFor, linksForProblem, richUsage, RELATIONS, KB_SCHEMA, KB_SCHEMA_V1, LINK_KINDS, CHECK_MODES } from '../js/kb.js';
+  proofRequires, linksFor, linksForProblem, richUsage, RELATIONS, KB_SCHEMA, KB_SCHEMA_V1, LINK_KINDS, CHECK_MODES,
+  proofReport, proofSummary, proofFacts, factKind, inheritedUnregistered, PROOF_CHECKS, ODE_FIELDS } from '../js/kb.js';
 import { recordPageHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, areaMapSVG, areaStructure, mapIds, kbText, proofHTML, problemKBHTML, mapLegendHTML } from '../js/kbview.js';
 import { validateRich, renderRich } from '../js/rich.js';
 import { runCheck, loadRichDocs } from '../tools/rich_checks.mjs';
@@ -29,7 +31,7 @@ const v1 = { schema: KB_SCHEMA_V1, concepts: J('tests/fixtures/kb-v1/concepts.js
 ok([cfile, tfile, lfile].every(f => f.schema === KB_SCHEMA), `schema は ${KB_SCHEMA}`);
 const v = validateKB(kb, ctx);
 ok(v.ok && !v.legacy, `知識体系のデータが検査を通る ${v.errors.slice(0, 5).join(' / ')}`);
-ok(v.warnings.length === 0, `警告なし ${v.warnings.slice(0, 5).join(' / ')}`);
+ok(v.warnings.every(w => /：未登録の(定義|定理・補題|基本公式・恒等式)「/.test(w)), `警告は、書いてある未登録の根拠だけ（Phase 6 §2：未登録の根拠は警告） ${v.warnings.filter(w => !/未登録の/.test(w)).slice(0, 5).join(' / ')}`);
 for (const a of ['an', 'sr', 'la', 'de']) {
   const cs = K.concepts.filter(r => r.area === a).length, ts = K.theorems.filter(r => r.area === a).length;
   ok(cs >= 3 && ts >= 3, `分野 ${a}：概念 ${cs}・定理 ${ts}（3 以上）`);
@@ -127,7 +129,11 @@ mustFail('証明の段：定理自身を使う', d => { step(d, 't.an.rolle', 'S
 mustFail('証明の段：最後が結論でない', d => { step(d, 't.an.rolle', 'S5').role = 'claim'; }, /conclusion/);
 mustFail('証明の段：根拠が無い', d => { Object.assign(step(d, 't.an.rolle', 'S4'), { uses: [], hypotheses: [], from: [] }); }, /根拠/);
 mustFail('証明の段：結論につながらない段', d => { step(d, 't.an.rolle', 'S5').from = ['S4']; T(d, 't.an.rolle').proof.steps.splice(1, 0); step(d, 't.an.rolle', 'S2').role = 'claim'; }, /結論に使われていません/);
-mustFail('証明の段：使われない仮定', d => { T(d, 't.an.rolle').hypotheses.push({ id: 'H4', text: '使わない仮定を足す' }); }, /H4 が証明のどの段でも/);
+// 使われない仮定は警告で、誤りではない（Phase 6 §3。余分な仮定か書き漏らしで、証明の誤りとは限らない）
+{ const d = clone(kb); T(d, 't.an.rolle').hypotheses.push({ id: 'H4', text: '使わない仮定を足す' });
+  const r = validateKB(d, ctx), rep = proofReport(T(d, 't.an.rolle'), indexKB(d));
+  ok(r.ok && r.warnings.some(w => /H4 が証明のどの段でも/.test(w)), '使われない仮定は警告（誤りではない）');
+  ok(rep.hypotheses.status === 'warn' && Object.entries(rep).every(([k, x]) => k === 'hypotheses' || x.status !== 'fail'), '構造検査：「仮定の使用」だけが警告で、ほかは不合格にしない'); }
 mustFail('証明の段：検算の参照先が無い', d => { step(d, 't.an.rolle', 'S2').check = 'nope'; }, /check/);
 mustFail('証明の structure', d => { T(d, 't.an.rolle').proof.structure = 'free'; }, /structure/);
 // 問題との関係
@@ -176,7 +182,7 @@ ok(E.math.every(e => ['defines', 'statement_uses'].includes(e.type)) && E.proof.
 ok(JSON.stringify(dependencyEdges(K)) === JSON.stringify(E.learn), 'dependencyEdges は学ぶ順');
 for (const t of K.theorems) {
   const pr = proofRequires(t);
-  ok(JSON.stringify(pr) === JSON.stringify([...new Set(t.proof.steps.flatMap(s => s.uses))]), `${t.id}：証明の依存（proof_requires）は段の uses から計算`);
+  ok(JSON.stringify(pr) === JSON.stringify([...new Set([...t.proof.steps.flatMap(s => s.uses), ...(t.proof.lemmas || []).flatMap(l => l.uses)])]), `${t.id}：証明の依存（proof_requires）は段と局所補題の uses から計算`);
   ok(E.proof.filter(e => e.from === t.id).map(e => e.to).sort().join() === pr.filter(x => K.byId.has(x)).sort().join(), `${t.id}：証明の依存の図の辺 = 段の uses`);
 }
 // 逆向きの関係は計算で、両方のページに出る
@@ -235,7 +241,7 @@ for (const t of K.theorems) {
   ok(t.proof.steps.every(s => h.includes(`id="kb-${s.id}"`)), `${t.id}：証明の段をすべて表示`);
   ok(t.proof.steps.every(s => (s.from || []).every(f => h.includes(`data-jump="kb-${f}"`)) && (s.hypotheses || []).every(x => h.includes(`data-jump="kb-${x}"`))), `${t.id}：段の根拠（前の段・仮定）へ移れる`);
   const nAuto = (h.match(/自動検証：なし（人が確かめる論理）/g) || []).length;
-  ok(nAuto === t.proof.steps.filter(s => !s.check).length, `${t.id}：検算のない段はすべて「自動検証：なし」（${nAuto}）`);
+  ok(nAuto === t.proof.steps.filter(s => !s.check).length + (t.proof.lemmas || []).length, `${t.id}：検算のない段と局所補題はすべて「自動検証：なし」（${nAuto}）`);
   ok(!/検証済み|証明済み|正しいことを確認/.test(h), `${t.id}：自動で確かめていない論理を「検証済み」と書かない`);
   ok(/人による確認はまだ/.test(h) && /自動では確かめていない/.test(h), `${t.id}：未確認・自動では確かめていないことを表示`);
   ok(!/href="#kb-/.test(h), `${t.id}：ページ内の # リンクを使わない（ハッシュの画面切り替えと衝突しない）`);
@@ -256,6 +262,113 @@ ok(kbText('{{t:c.an.lhopital}}', K).includes('href="#theorem=t.an.lhopital"'), '
 ok(kbIndexHTML(K, { query: '固有' }).includes('固有値・固有ベクトル') && !kbIndexHTML(K, { query: '固有' }).includes('中間値の定理'), '一覧の絞り込み');
 ok(/仮定/.test(kbSummaryHTML(K, 't.an.lhopital')) && /結論/.test(kbSummaryHTML(K, 't.an.lhopital')) && /定義/.test(kbSummaryHTML(K, 'c.la.matrix')) && kbSummaryHTML(K, 'c.an.lhopital').includes('ロピタル'), '重ねて出す説明（定理は仮定と結論、概念は定義。旧 ID も）');
 ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無ければ何も出さない');
+
+// ---------------------------------------------------------------- 6b. Phase 6：証明の根拠の完全化と構造検査
+{
+  // Phase 5 のデータ（そのまま）も読めて、構造の誤りなし
+  const p5 = { schema: KB_SCHEMA, concepts: J('tests/fixtures/kb-v2-phase5/concepts.json').records, theorems: J('tests/fixtures/kb-v2-phase5/theorems.json').records, links: J('tests/fixtures/kb-v2-phase5/problem-links.json').links };
+  const r5 = validateKB(p5, ctx), K5 = indexKB(p5);
+  ok(r5.ok, `Phase 5 のデータもそのまま検査を通る ${r5.errors.slice(0, 3).join(' / ')}`);
+  ok(r5.warnings.length === 6 && r5.warnings.every(w => /補足に「未登録」/.test(w)), `Phase 5 の「未登録」の補足（6 件）は、未登録の根拠として書いていない警告になる（${r5.warnings.length}）`);
+  ok(K5.theorems.every(t => proofSummary(proofReport(t, K5)).fail === 0), 'Phase 5 の 30 定理：構造検査の不合格なし');
+  ok(K5.all.every(r => { try { recordPageHTML(K5, r.id, {}); return true; } catch { return false; } }), 'Phase 5 のデータのページを表示できる');
+  const old30 = K5.theorems.map(t => t.id);
+  ok(old30.length === 30 && old30.every(id => K.byId.has(id)), '既存 30 定理の ID はすべて残る');
+  ok(K5.all.every(r => K.byId.has(r.id)), 'Phase 5 の概念・定理の ID はすべて残る（ID を変えない）');
+
+  // 調べるよう求められた4つの事実は、登録した項目として証明から使われる
+  const usesIn = (tid, sid, id) => T(kb, tid).proof.steps.find(s => s.id === sid).uses.includes(id);
+  ok(usesIn('t.an.lhopital-infinity', 'S1', 't.an.chain-rule'), '連鎖律：ロピタル（無限遠点）S1 から');
+  ok(usesIn('t.an.second-derivative-test', 'S1', 't.an.chain-rule-multi'), '多変数の連鎖律：2変数の極値判定 S1 から');
+  ok(usesIn('t.la.det-invertible', 'S1', 't.la.det-multiplicative'), '行列式の乗法性：正則行列と行列式 S1 から');
+  ok(usesIn('t.la.eigen-char-eq', 'S2', 't.la.injective-iff-invertible') && proofRequires(K.byId.get('t.la.injective-iff-invertible')).includes('t.la.rank-nullity'), '次元定理：固有方程式 S2 → 正方行列の単射・全射・正則 → 次元定理');
+  ok(usesIn('t.la.distinct-diagonalizable', 'S3', 't.la.injective-iff-invertible'), '次元定理：対角化可能 S3 から');
+  ok(usesIn('t.an.ftc', 'S1', 't.an.continuous-integrable') && usesIn('t.an.ftc', 'S1', 't.an.integral-properties') && proofRequires(K.byId.get('t.an.continuous-integrable')).includes('t.an.heine-cantor'), '連続関数のリーマン可積分性（一様連続性による）：基本定理 S1 から');
+  ok(K.theorems.every(t => t.proof.steps.every(s => !/未登録/.test(s.note || '') || (s.unregistered || []).length)), '「未登録」の補足は、すべて未登録の根拠（unregistered）として書いた');
+  for (const id of ['c.an.uniform-continuity', 't.an.heine-cantor', 't.an.chain-rule', 't.an.continuous-integrable', 't.an.integral-properties', 'c.la.basis-dimension', 'c.la.linear-map', 'c.la.kernel-image', 'c.la.rank', 'c.la.representation-matrix', 't.la.rank-nullity', 't.la.det-multiplicative', 't.de.picard-lindelof-vector'])
+    ok(K.byId.has(id), `${id} がある`);
+  // 既存と重ならない：同じ名前の項目がない
+  const names = K.all.map(r => r.name);
+  ok(new Set(names).size === names.length, '名前の重複なし（既存と同じ定理を足していない）');
+
+  // 事実の 4 種類
+  ok(factKind(K, 'c.an.continuity') === 'definition' && factKind(K, 't.an.chain-rule') === 'theorem' && factKind(K, 't.an.triangle-inequality') === 'identity' && factKind(K, 't.la.basis-extension') === 'theorem', '事実の種類：定義・定理（補題を含む）・基本公式');
+  ok(K.theorems.filter(t => t.kind === 'identity').length >= 2, '基本公式（identity）の項目');
+  const F = proofFacts(K, K.byId.get('t.de.picard-lindelof-vector'));
+  ok(F.local_lemma.map(x => x.id).join() === 'L1,L2,L3' && F.local_lemma.every(x => x.steps.length) && F.definition.some(x => x.id === 'c.la.norm' && x.steps.includes('S2')), '証明で使う知識：局所補題と、使う段の対応');
+  for (const t of K.theorems) {
+    const Fx = proofFacts(K, t), stepIds = new Set([...t.proof.steps.map(s => s.id), ...(t.proof.lemmas || []).map(l => l.id)]);
+    const n = Fx.definition.length + Fx.theorem.length + Fx.identity.length;
+    ok(n === proofRequires(t).length && [...Fx.definition, ...Fx.theorem, ...Fx.identity, ...Fx.local_lemma, ...Fx.unregistered].every(x => x.steps.length && x.steps.every(sid => stepIds.has(sid))), `${t.id}：証明で使う知識の一覧が証明の依存と一致し、各項目に使う段がある`);
+  }
+  // 構造検査（6 つを別々に）
+  for (const t of K.theorems) {
+    const R = proofReport(t, K);
+    ok(Object.keys(R).join() === Object.keys(PROOF_CHECKS).join() && proofSummary(R).fail === 0, `${t.id}：構造検査 6 つ、不合格なし`);
+    ok(['refs', 'cycles', 'connection', 'conclusion', 'hypotheses'].every(k => R[k].status === 'pass'), `${t.id}：参照・循環・つながり・結論・仮定の使用は合格`);
+    ok((R.registered.status === 'warn') === (proofFacts(K, t).unregistered.length > 0), `${t.id}：根拠の登録は、未登録の根拠があるときだけ警告`);
+  }
+  const unreg = K.theorems.flatMap(t => proofFacts(K, t).unregistered);
+  const unregOld = K.theorems.filter(t => old30.includes(t.id)).flatMap(t => proofFacts(K, t).unregistered);
+  ok(unreg.length === v.warnings.length && unreg.length <= 11, `未登録の根拠の数（全体 ${unreg.length}、既存 30 定理 ${unregOld.length}）は警告の数と同じ`);
+  ok(inheritedUnregistered(K, 't.la.eigen-char-eq').some(x => /シュタイニッツ/.test(x.text)), '依存をさかのぼった未登録の根拠：固有方程式 → … → 基底の延長（シュタイニッツの交換定理）');
+  // 構造検査の誤りを見つける（局所補題・未登録の根拠）
+  mustFail('局所補題：存在しない L', d => { T(d, 't.an.taylor').proof.steps[1].lemmas = ['L9']; }, /局所補題「L9」/);
+  mustFail('局所補題：理由が無い', d => { delete T(d, 't.an.taylor').proof.lemmas[0].justification; }, /justification/);
+  mustFail('局所補題：uses に存在しない ID', d => { T(d, 't.an.taylor').proof.lemmas[0].uses.push('t.an.nothing'); }, /局所補題 L1 の uses/);
+  mustFail('局所補題：定理自身を使う', d => { T(d, 't.an.taylor').proof.lemmas[0].uses.push('t.an.taylor'); }, /循環論法/);
+  mustFail('局所補題：id の形', d => { T(d, 't.an.taylor').proof.lemmas[0].id = 'X1'; }, /L1, L2/);
+  mustFail('未登録の根拠：kind', d => { step(d, 't.an.rolle', 'S2').unregistered = [{ kind: 'axiom', text: '選択公理を使う（例）' }]; }, /kind/);
+  mustFail('未登録の根拠：text', d => { step(d, 't.an.rolle', 'S2').unregistered = [{ kind: 'theorem' }]; }, /text/);
+  mustFail('証明の依存の循環（基本公式を通る）', d => { step(d, 't.an.triangle-inequality', 'S2').uses.push('t.an.limit-laws'); }, /循環参照（証明の依存）/);
+  { const d = clone(kb); step(d, 't.an.rolle', 'S2').unregistered = [{ kind: 'identity', text: '定数関数の微分は 0（例として未登録扱い）' }];
+    const r = validateKB(d, ctx), rep = proofReport(T(d, 't.an.rolle'), indexKB(d));
+    ok(r.ok && r.warnings.length === v.warnings.length + 1 && rep.registered.status === 'warn', '未登録の根拠を書くと、誤りではなく警告が1件増える'); }
+  { const d = clone(kb); step(d, 't.an.rolle', 'S2').note = 'この段は知識体系に未登録の事実を使う';
+    ok(validateKB(d, ctx).warnings.some(w => /補足に「未登録」/.test(w)), '補足に「未登録」と書いて unregistered に書かないと警告'); }
+  { const d = clone(kb); T(d, 't.an.taylor').proof.steps[1].lemmas = [];
+    const r = validateKB(d, ctx); ok(r.warnings.some(w => /局所補題 L1 がどの段からも使われていません/.test(w)), '使われない局所補題は警告'); }
+  { const d = clone(kb); step(d, 't.an.triangle-inequality', 'S2').uses.push('t.an.limit-laws');
+    const Kd = indexKB(d); ok(proofReport(T(d, 't.an.limit-laws'), Kd).cycles.status === 'fail' && proofReport(T(d, 't.an.triangle-inequality'), Kd).cycles.status === 'fail', '構造検査：循環にかかわる定理の「循環」が不合格'); }
+
+  // 微分方程式の型（スカラー版・ベクトル値版）
+  const ps = K.byId.get('t.de.picard-lindelof'), pv = K.byId.get('t.de.picard-lindelof-vector');
+  ok(ps.ode.valued === 'scalar' && pv.ode.valued === 'vector', 'ピカール＝リンデレフ：スカラー版とベクトル値版を分けた');
+  for (const t of [ps, pv]) {
+    ok(Object.keys(ODE_FIELDS).every(k => t.ode[k]), `${t.id}：定義域・値域・初期条件・連続性・リプシッツ条件・存在・一意性をすべて書いた`);
+    const H = Object.fromEntries(t.hypotheses.map(h => [h.id, h.text])), Cp = Object.fromEntries(t.conclusionParts.map(c => [c.id, c.text]));
+    ok(/定義域/.test(H[t.ode.domain]) && /値域/.test(H[t.ode.codomain]) && /初期条件/.test(H[t.ode.initial]) && /連続/.test(H[t.ode.continuity]) && /リプシッツ/.test(H[t.ode.lipschitz]) && /存在/.test(Cp[t.ode.existence]) && /一意/.test(Cp[t.ode.uniqueness]), `${t.id}：型の各項目が、その内容の仮定・結論を指す`);
+    ok(t.proof.steps.find(s => s.uses.includes('t.de.gronwall')) && (t.proof.lemmas || []).some(l => /時間の反転/.test(l.statement)), `${t.id}：一意性でグロンウォールの不等式を $t<t_0$ の側に使うときは、時間を反転する局所補題を通す`);
+  }
+  ok(/\\mathbb R\^n/.test(pv.hypotheses.map(h => h.text).join()) && /\\\|/.test(pv.hypotheses.find(h => h.id === pv.ode.lipschitz).text) && !/\\mathbb R\^n/.test(ps.hypotheses.map(h => h.text).join()), '値域：ベクトル値版は ℝ^n とノルム、スカラー版は ℝ と絶対値');
+  ok(K.theorems.filter(t => t.ode?.valued === 'vector').every(t => proofRequires(t).every(u => K.byId.get(u)?.ode?.valued !== 'scalar')), '連立（ベクトル値）の定理の証明は、スカラー版を使わない');
+  ok(proofRequires(K.byId.get('t.de.linear-system-eigen')).includes('t.de.picard-lindelof-vector') && !proofRequires(K.byId.get('t.de.linear-system-eigen')).includes('t.de.picard-lindelof'), '線形連立方程式の一意性はベクトル値版で');
+  mustFail('連立の方程式の証明でスカラー版を使う', d => { step(d, 't.de.linear-system-eigen', 'S3').uses.push('t.de.picard-lindelof'); }, /スカラー版/);
+  mustFail('連立の方程式を命題に使うのに型が無い', d => { delete T(d, 't.de.linear-system-eigen').ode; }, /ode\.valued は vector/);
+  mustFail('型の項目が無い仮定を指す', d => { T(d, 't.de.picard-lindelof').ode.lipschitz = 'H9'; }, /ode\.lipschitz/);
+  mustFail('型の値', d => { T(d, 't.de.picard-lindelof').ode.valued = 'matrix'; }, /scalar か vector/);
+  mustFail('結論の部分の id', d => { T(d, 't.de.picard-lindelof').conclusionParts[0].id = 'X'; }, /conclusionParts/);
+  { const h = recordPageHTML(K, pv.id, {}); ok(/方程式の型：ベクトル値/.test(h) && Object.values(ODE_FIELDS).every(l => h.includes(`>${l}<`)), 'ページに方程式の型の表（定義域〜一意性）'); }
+
+  // 出典の章・節・頁（照合していない頁番号は書けない）
+  mustFail('照合していない出典に頁', d => { C(d, 'c.la.matrix').sources[0].locator = { chapter: '1', page: '12' }; }, /照合していない頁番号/);
+  mustFail('locator の形', d => { C(d, 'c.la.matrix').sources[0].locator = { line: 3 }; }, /locator/);
+  { const d = clone(kb); C(d, 'c.la.matrix').sources[0].locator = { chapter: '第1章' };
+    ok(validateKB(d, ctx).ok, '章・節は照合前でも書ける（頁は照合後だけ）'); }
+  { const d = clone(kb); Object.assign(C(d, 'c.la.matrix').sources[0], { locator: { chapter: '第1章', page: '12' }, checked: true });
+    ok(validateKB(d, ctx).ok, '照合した出典には頁を書ける'); }
+
+  // 画面：証明で使う知識・未登録の根拠の警告・構造検査（正しいとは表示しない）
+  for (const t of K.theorems) {
+    const h = recordPageHTML(K, t.id, {});
+    const Fx = proofFacts(K, t);
+    ok(h.includes('id="kb-facts"') && [...Fx.definition, ...Fx.theorem, ...Fx.identity].every(x => h.includes(`href="${K.byId.get(x.id).type === 'theorem' ? '#theorem=' : '#concept='}${x.id}"`)), `${t.id}：証明で使う知識と、そのページへのリンク`);
+    ok((h.match(/data-check="/g) || []).length === 6 && /各段の推論が正しいかは確かめていません/.test(h) && /証明が数学的に正しいことは保証されません/.test(h), `${t.id}：構造検査 6 つと、推論の正しさは確かめていない旨`);
+    ok(!/検証済み|証明済み|正しいことを確認/.test(h), `${t.id}：「検証済み」と表示しない`);
+    ok(Fx.unregistered.length ? /未登録の根拠が \d+ 件あります/.test(h) : !/未登録の根拠が \d+ 件あります/.test(h), `${t.id}：未登録の根拠があるときだけ警告`);
+    ok((t.proof.lemmas || []).every(l => h.includes(`id="kb-${l.id}"`)), `${t.id}：局所補題を表示（段から移れる）`);
+  }
+}
 
 // ---------------------------------------------------------------- 7. 検算（厳密な計算と数値計算を分ける）
 let nChecks = 0; const modes = {};
