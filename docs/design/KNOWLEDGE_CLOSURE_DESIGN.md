@@ -84,3 +84,13 @@ c.la.determinant（ライプニッツの式で定義）
 ## 8. 重複の検査
 
 名前・別名が他の項目と同じ、または命題の文が同じ定理は誤りにする（同じ定理を二重に登録しない）。
+
+## 9. 実装（2026-12-19、v0.12.0）
+
+- `js/kb.js`：`graphCycles`・`duplicatesOf`（`validateKB` の誤りに）・`auditKB`・`learningPath`（`PATH_STAGES`・`PATH_BASIS`）
+- `js/kbview.js`：`learningPathHTML`（段階のタブ・前へ／次へ）、`linkStatusHTML`（関係の確認状態）。講義ページと重ねて出す説明から学習経路へ
+- `tools/kb_audit.mjs`：監査の文書（`docs/audit/kb-closure-report.md`）を作る。`tests/run.mjs` で `--check`
+- データは `tests/fixtures/kb-v2-phase6` から作り直した（AI が作成）。概念 38 → 41、定理 44 → 54、問題との関係 80 → 118
+- 微分の基本公式（`t.an.derivative-rules`）の命題から指数関数の部分を外した（ID は同じ。名前を「（和・積・べき）」に）。指数関数の微分を使う定理（グロンウォール・1 階線形・線形連立）は `t.an.exp-properties` を参照する
+- ノルム（`c.la.norm`）の定義から「三角不等式をみたす」を外し、`t.la.cauchy-schwarz` に移した
+- 学習経路の「証明の理解」は、定理の証明が**直接**使う定理だけを出す（さかのぼった全体は証明の依存の図。概念によっては数十件になり、段階として読めないため）

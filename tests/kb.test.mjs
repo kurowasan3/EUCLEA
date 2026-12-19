@@ -2,14 +2,16 @@
 //   ID・存在しない参照・関係モデル（数学的依存／証明の依存／学ぶ順）の整合・グラフごとの循環・
 //   証明の段の参照・仮定と結論の表示・問題との関係・旧データ（v1・Phase 5）との互換・検算（厳密と数値の区別）・知識マップ
 //   Phase 6：証明に現れる事実の4種類・局所補題・未登録の根拠・証明の構造検査（6つ）・微分方程式の型（スカラー／ベクトル値）
+//   Phase 7：未登録の根拠の解消・行列式の基礎理論の依存・重複の検査・監査（auditKB）・学習経路・問題との関係の拡張・確認状態の表示
 //   docs/design/MATHEMATICAL_LEARNING_DESIGN.md、docs/design/PROOF_COMPLETENESS_DESIGN.md
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { validateKB, validateProof, indexKB, migrateKB, isV1, findCycles, relationsOf, prerequisitesOf, nextToLearn, edgesOf, dependencyEdges, layers, learningOrder,
   proofRequires, linksFor, linksForProblem, richUsage, RELATIONS, KB_SCHEMA, KB_SCHEMA_V1, LINK_KINDS, CHECK_MODES,
-  proofReport, proofSummary, proofFacts, factKind, inheritedUnregistered, PROOF_CHECKS, ODE_FIELDS } from '../js/kb.js';
-import { recordPageHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, areaMapSVG, areaStructure, mapIds, kbText, proofHTML, problemKBHTML, mapLegendHTML } from '../js/kbview.js';
+  proofReport, proofSummary, proofFacts, factKind, inheritedUnregistered, PROOF_CHECKS, ODE_FIELDS,
+  auditKB, duplicatesOf, learningPath, PATH_STAGES, EXAMPLE_KINDS, EXERCISE_KINDS } from '../js/kb.js';
+import { recordPageHTML, learningPathHTML, linkStatusHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, areaMapSVG, areaStructure, mapIds, kbText, proofHTML, problemKBHTML, mapLegendHTML } from '../js/kbview.js';
 import { validateRich, renderRich } from '../js/rich.js';
 import { runCheck, loadRichDocs } from '../tools/rich_checks.mjs';
 
@@ -311,7 +313,8 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   const unreg = K.theorems.flatMap(t => proofFacts(K, t).unregistered);
   const unregOld = K.theorems.filter(t => old30.includes(t.id)).flatMap(t => proofFacts(K, t).unregistered);
   ok(unreg.length === v.warnings.length && unreg.length <= 11, `未登録の根拠の数（全体 ${unreg.length}、既存 30 定理 ${unregOld.length}）は警告の数と同じ`);
-  ok(inheritedUnregistered(K, 't.la.eigen-char-eq').some(x => /シュタイニッツ/.test(x.text)), '依存をさかのぼった未登録の根拠：固有方程式 → … → 基底の延長（シュタイニッツの交換定理）');
+  { const p6 = { schema: KB_SCHEMA, concepts: J('tests/fixtures/kb-v2-phase6/concepts.json').records, theorems: J('tests/fixtures/kb-v2-phase6/theorems.json').records, links: [] };
+    ok(inheritedUnregistered(indexKB(p6), 't.la.eigen-char-eq').some(x => /シュタイニッツ/.test(x.text)), '依存をさかのぼった未登録の根拠（Phase 6 のデータ）：固有方程式 → … → 基底の延長（シュタイニッツの交換定理）'); }
   // 構造検査の誤りを見つける（局所補題・未登録の根拠）
   mustFail('局所補題：存在しない L', d => { T(d, 't.an.taylor').proof.steps[1].lemmas = ['L9']; }, /局所補題「L9」/);
   mustFail('局所補題：理由が無い', d => { delete T(d, 't.an.taylor').proof.lemmas[0].justification; }, /justification/);
@@ -368,6 +371,84 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
     ok(Fx.unregistered.length ? /未登録の根拠が \d+ 件あります/.test(h) : !/未登録の根拠が \d+ 件あります/.test(h), `${t.id}：未登録の根拠があるときだけ警告`);
     ok((t.proof.lemmas || []).every(l => h.includes(`id="kb-${l.id}"`)), `${t.id}：局所補題を表示（段から移れる）`);
   }
+}
+
+// ---------------------------------------------------------------- 6c. Phase 7：知識体系の閉包・学習経路
+{
+  const p6 = { schema: KB_SCHEMA, concepts: J('tests/fixtures/kb-v2-phase6/concepts.json').records, theorems: J('tests/fixtures/kb-v2-phase6/theorems.json').records, links: J('tests/fixtures/kb-v2-phase6/problem-links.json').links };
+  const r6 = validateKB(p6, ctx), K6 = indexKB(p6);
+  ok(r6.ok && r6.warnings.length === 11 && r6.warnings.every(w => /未登録の/.test(w)), `Phase 6 のデータもそのまま検査を通る（未登録の根拠 11 件は警告）${r6.errors.slice(0, 2).join(' / ')}`);
+  ok(K6.all.every(r => K.byId.has(r.id)), 'Phase 6 の項目の ID はすべて残る');
+  ok(K6.links.every(l => K.links.some(x => x.problem === l.problem && x.target === l.target && x.kind === l.kind)), 'Phase 6 の問題との関係はすべて残る');
+  ok(K6.theorems.length === 44 && K6.theorems.filter(t => proofFacts(K6, t).unregistered.length).length === 8, 'Phase 6：44 定理のうち 8 定理に直接の未登録の根拠');
+
+  // 9 種類の未登録の根拠：どれも登録した項目（または局所補題）で解消
+  const usesIn = (tid, sid, id) => (T(kb, tid).proof.steps.find(s => s.id === sid) || {}).uses?.includes(id);
+  const lemUses = (tid, lid, id) => (T(kb, tid).proof.lemmas || []).find(l => l.id === lid)?.uses.includes(id);
+  ok(usesIn('t.la.det-invertible', 'S2', 't.la.cofactor-expansion'), '余因子展開 → 正則行列と行列式 S2');
+  ok(usesIn('t.de.picard-lindelof', 'S2', 't.an.evt-multi') && usesIn('t.de.picard-lindelof-vector', 'S2', 't.an.evt-multi'), '多変数の最大値の定理 → ピカール＝リンデレフ S2（両版）');
+  ok(lemUses('t.de.picard-lindelof', 'L1', 't.an.substitution') && lemUses('t.de.picard-lindelof-vector', 'L3', 't.an.substitution'), '置換積分 → 時間の反転の局所補題（両版）');
+  ok(!proofRequires(K.byId.get('t.an.derivative-rules')).includes('t.an.exp-properties') && ['t.de.gronwall', 't.de.linear-first-order-solution', 't.de.linear-system-eigen'].every(t => proofRequires(K.byId.get(t)).includes('t.an.exp-properties')), '指数関数の性質：微分の基本公式から外し（循環を避ける）、使う定理は指数関数の定理を参照');
+  ok(usesIn('t.la.basis-extension', 'S2', 't.la.steinitz'), 'シュタイニッツの交換定理 → 基底の延長 S2');
+  ok(usesIn('t.la.rank-nullity', 'S1', 't.la.subspace-dimension') && usesIn('t.la.injective-iff-invertible', 'S1', 't.la.subspace-dimension'), '部分空間の次元 → 次元定理 S1・単射全射正則 S1');
+  ok(usesIn('t.la.det-multiplicative', 'S2', 't.la.det-basic-properties') && usesIn('t.la.det-multiplicative', 'S3', 't.la.det-characterization'), '多重線形性・特徴づけ → 乗法性 S2・S3');
+  const sd = T(kb, 't.an.second-derivative-test'), sdS3 = sd.proof.steps.find(s => s.id === 'S3');
+  ok(!(sdS3.unregistered || []).length && sdS3.lemmas.includes('L1') && /2\\times2/.test(sd.proof.lemmas.find(l => l.id === 'L1').statement) && !K.all.some(r => /スペクトル定理/.test(r.name)), 'スペクトル定理は登録せず、2×2 の局所補題に置き換え（一般の定理は使わない）');
+  ok(K.theorems.every(t => !proofFacts(K, t).unregistered.length), '証明の段・局所補題の未登録の根拠：0');
+  ok(lemUses('t.de.picard-lindelof-vector', 'L1', 't.la.cauchy-schwarz') && !/三角不等式.{0,10}をみたす/.test(C(kb, 'c.la.norm').definition), 'ノルムの三角不等式は定義から外し、コーシー＝シュワルツの定理で');
+  // 行列式の基礎理論：乗法性の証明が乗法性そのもの・正則性の定理に依存しない
+  const preMul = prerequisitesOf(K, 't.la.det-multiplicative', 'proof');
+  ok(!preMul.includes('t.la.det-multiplicative') && !preMul.includes('t.la.det-invertible') && preMul.includes('t.la.det-characterization') && preMul.includes('t.la.det-basic-properties') && preMul.includes('t.la.sign-multiplicative'), '行列式の乗法性の証明の前提：特徴づけ・基本性質・置換の符号（乗法性・正則性の定理を使わない）');
+  for (const t of ['t.la.det-characterization', 't.la.det-basic-properties', 't.la.cofactor-expansion', 't.la.sign-multiplicative'])
+    ok(!prerequisitesOf(K, t, 'proof').some(x => ['t.la.det-multiplicative', 't.la.det-invertible'].includes(x)), `${t}：証明の前提に乗法性・正則性の定理がない`);
+  ok(prerequisitesOf(K, 't.la.det-invertible', 'proof').includes('t.la.cofactor-expansion') && prerequisitesOf(K, 't.la.det-invertible', 'proof').includes('t.la.det-multiplicative'), '正則行列と行列式：余因子展開と乗法性から');
+  ok(prerequisitesOf(K, 't.an.exp-properties', 'proof').includes('t.an.uniform-derivative') && prerequisitesOf(K, 't.an.exp-properties', 'proof').includes('t.an.weierstrass-m-test'), '指数関数の性質は、項別微分を通して一様収束の定理（導関数の列・M 判定法）につながる');
+  ok(['t.an.uniform-limit-continuous', 't.an.uniform-derivative', 't.an.weierstrass-m-test'].every(t => C(kb, 'c.an.uniform-convergence').relations.some(x => x.type === 'uses_theorem' && x.to === t)), '一様収束の概念 → 一様収束の 3 つの定理');
+  // 重複の検査
+  ok(duplicatesOf(K).length === 0, '重複なし（名前・別名・命題の文）');
+  mustFail('重複：同じ名前の定理', d => { const x = clone(T(d, 't.an.rolle')); x.id = 't.an.rolle-copy'; d.theorems.push(x); }, /重複/);
+  mustFail('重複：別名が他の項目の名前', d => { C(d, 'c.la.rank').aliases = ['次元定理']; }, /重複：名前・別名「次元定理」/);
+  mustFail('重複：同じ命題の文', d => { T(d, 't.la.steinitz').statement = T(d, 't.la.rank-nullity').statement; }, /重複：命題の文/);
+  // 監査
+  const A = auditKB(K);
+  ok(A.directUnregistered.length === 0 && A.indirectUnregistered.length === 0, '監査：未登録の根拠をもつ定理（直接・さかのぼり）0');
+  ok(Object.values(A.cycles).every(c => !c.length) && A.isolated.length === 0 && A.duplicates.length === 0, '監査：循環・孤立・重複なし');
+  ok(A.unreferencedInProofs.theorems.every(id => !K.theorems.some(t => proofRequires(t).includes(id))) && A.unreferencedInProofs.concepts.length + A.unreferencedInProofs.theorems.length > 0, '監査：証明で参照されていない項目の一覧');
+  ok(A.explanationNotes.every(n => n.text.length && /未登録/.test(n.text.join(''))), '監査：説明の中の「未登録」の事実を一覧に');
+  { const d = clone(kb); step(d, 't.an.triangle-inequality', 'S2').unregistered = [{ kind: 'identity', text: '試験用：未登録の基本公式を足す' }];
+    const Ad = auditKB(indexKB(d)); const dependents = K.theorems.filter(t => prerequisitesOf(K, t.id, 'proof').includes('t.an.triangle-inequality')).length;
+    ok(Ad.directUnregistered.length === 1 && Ad.indirectUnregistered.length === dependents && dependents > 10, `監査：未登録の根拠を 1 つ足すと、直接 1・さかのぼり ${dependents} 定理（依存関係を再計算）`); }
+  // 問題との関係の拡張
+  const added = K.links.filter(l => !K6.links.some(x => x.problem === l.problem && x.target === l.target && x.kind === l.kind));
+  ok(added.length >= 30 && added.every(l => l.basis === 'solution-read' && l.author === 'ai' && l.status === 'draft' && !l.reviewer && l.evidence.length >= 10 && ctx.problemIds.has(l.problem) && K.resolve(l.target)), `追加した問題との関係（${added.length}）：解答を読んだ根拠つき・AI 作成・未確認・公開中の問題`);
+  const p45 = J('tests/fixtures/kb-v2-phase5/concepts.json').records.concat(J('tests/fixtures/kb-v2-phase5/theorems.json').records).map(r => r.id);
+  const zero6 = p45.filter(id => !linksFor(K6, id).length), zero7 = p45.filter(id => !linksFor(K, id).length);
+  ok(zero7.length < zero6.length, `Phase 4・5 の項目で関係のないもの：${zero6.length} → ${zero7.length}`);
+  // 確認状態の区別
+  { const l = K.links[0]; ok(/未確認（AI）/.test(linkStatusHTML(l)) && /確認済み（山田 太郎）/.test(linkStatusHTML({ ...l, status: 'reviewed', reviewer: '山田 太郎' })), '関係の確認状態：未確認（AI）と確認済み（人）を区別');
+    const d = clone(kb); Object.assign(d.links[0], { status: 'reviewed', reviewer: '山田 太郎' });
+    const Kd = indexKB(d), h = problemKBHTML(Kd, d.links[0].problem);
+    ok(validateKB(d, ctx).ok && /data-status="reviewed"/.test(h) && /確認済み/.test(h), '問題の画面：確認済みの関係は印を変える');
+    ok(/未確認（AI）/.test(recordPageHTML(K, K.resolve(l.target).id, {})), '講義ページの関連問題に確認状態'); }
+  // 学習経路
+  for (const r of K.all) {
+    const P = learningPath(K, r.id, { level: (p) => idx.problems.find(e => e.id === p)?.lv ?? 9 });
+    ok(P.stages.map(s => s.key).join() === PATH_STAGES.map(s => s.key).join(), `${r.id}：学習経路は 7 段階（概念 → 定義 → 定理 → 証明 → 例題 → 演習 → 発展）`);
+    const math = new Set(prerequisitesOf(K, r.id, 'math'));
+    const st = Object.fromEntries(P.stages.map(s => [s.key, s.items]));
+    ok(st.definition.every(x => (x.basis === 'math') === math.has(x.id) && K.byId.get(x.id).type === 'concept'), `${r.id}：定義の習得で、数学的依存（math）と学ぶ順の推奨（recommended）を区別`);
+    ok(st.theorem.every(x => K.byId.get(x.id).type === 'theorem') && (r.type !== 'theorem' || st.theorem[0].id === r.id), `${r.id}：定理の理解`);
+    ok(st.proof.every(x => x.proofOf || st.theorem.some(t => proofRequires(K.byId.get(t.id)).includes(x.id))), `${r.id}：証明の理解は、定理の証明が直接使う定理と、その定理の証明`);
+    ok(st.example.every(x => EXAMPLE_KINDS.includes(x.kind)) && st.exercise.every(x => EXERCISE_KINDS.includes(x.kind)), `${r.id}：例題と演習問題を関係の種類で分ける`);
+    ok([...st.example, ...st.exercise].every(x => ctx.problemIds.has(x.problem) && linksFor(K, x.target).some(l => l.problem === x.problem && l.basis === 'solution-read')), `${r.id}：問題は解答を読んで確かめた関係だけ`);
+    const lvs = st.exercise.map(x => idx.problems.find(e => e.id === x.problem).lv);
+    ok(lvs.every((v, i) => !i || lvs[i - 1] <= v), `${r.id}：演習問題は難易度の低い順`);
+    ok(st.advanced.every(x => x.basis === 'recommended' && [r.id, ...st.theorem.map(t => t.id)].some(y => nextToLearn(K, y).includes(x.id))), `${r.id}：発展内容は学ぶ順でこれを直接の前提にする項目`);
+  }
+  { const h = learningPathHTML(K, 'c.la.eigenvalue', {});
+    ok((h.match(/role="tab"/g) || []).length === 7 && (h.match(/role="tabpanel"/g) || []).length === 7 && (h.match(/ hidden/g) || []).length === 6, '学習経路の画面：7 段階のタブで、最初の段階だけを表示');
+    ok(/数学的に必要/.test(h) && /推奨（学ぶ順）/.test(h) && /未確認（AI）/.test(h), '学習経路の画面：根拠の印と確認状態'); }
+  ok(learningPath(K, 'c.an.lhopital').target === 't.an.lhopital' && learningPath(K, 'c.la.nothing') === null, '学習経路：旧 ID は今の項目、無い ID は null');
 }
 
 // ---------------------------------------------------------------- 7. 検算（厳密な計算と数値計算を分ける）

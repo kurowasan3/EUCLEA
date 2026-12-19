@@ -14,7 +14,7 @@ import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { chromium, startServer, openPage, selfMode, root, UI_STATE } from './ui_screens.mjs';
-import { indexKB, edgesOf, linksForProblem, linksFor, proofRequires, proofFacts, inheritedUnregistered } from '../js/kb.js';
+import { indexKB, edgesOf, linksForProblem, linksFor, proofRequires, proofFacts, inheritedUnregistered, learningPath } from '../js/kb.js';
 import { mapIds } from '../js/kbview.js';
 
 const K = indexKB(JSON.parse(fs.readFileSync(path.join(root, 'data/kb.json'), 'utf8')));
@@ -38,12 +38,12 @@ try {
   for (const [vname, viewport] of [['スマートフォン', { width: 390, height: 844 }], ['PC', { width: 1280, height: 860 }]]) for (const scheme of ['light', 'dark']) {
     const tag = `${vname}・${scheme}`;
     const { ctx, page } = await openPage(browser, { viewport, scheme });
-    for (const [hash, h1] of [['#kb', '概念・定理'], ['#concept=c.la.eigenvalue', '固有値・固有ベクトル'], ['#theorem=t.an.lhopital', 'ロピタルの定理'], ['#theorem=t.de.picard-lindelof', T('t.de.picard-lindelof').name], ['#kmap', '知識マップ：学ぶ順'], ['#kmap=t.an.taylor', '知識マップ：学ぶ順（テイラー'], ['#kmap=view:math', '知識マップ：数学的依存'], ['#kmap=view:proof,t.an.evt', '知識マップ：証明の依存（最大値'], ['#kmap=view:areas', '知識マップ：分野別'], ['#concept=c.an.uniform-convergence', '一様収束'], ['#theorem=t.an.bolzano-weierstrass', T('t.an.bolzano-weierstrass').name], ['#theorem=t.de.picard-lindelof-vector', T('t.de.picard-lindelof-vector').name], ['#theorem=t.la.rank-nullity', '次元定理']]) {
+    for (const [hash, h1] of [['#kb', '概念・定理'], ['#concept=c.la.eigenvalue', '固有値・固有ベクトル'], ['#theorem=t.an.lhopital', 'ロピタルの定理'], ['#theorem=t.de.picard-lindelof', T('t.de.picard-lindelof').name], ['#kmap', '知識マップ：学ぶ順'], ['#kmap=t.an.taylor', '知識マップ：学ぶ順（テイラー'], ['#kmap=view:math', '知識マップ：数学的依存'], ['#kmap=view:proof,t.an.evt', '知識マップ：証明の依存（最大値'], ['#kmap=view:areas', '知識マップ：分野別'], ['#concept=c.an.uniform-convergence', '一様収束'], ['#theorem=t.an.bolzano-weierstrass', T('t.an.bolzano-weierstrass').name], ['#theorem=t.de.picard-lindelof-vector', T('t.de.picard-lindelof-vector').name], ['#theorem=t.la.rank-nullity', '次元定理'], ['#path=t.la.det-multiplicative', '行列式の乗法性の学習経路'], ['#path=c.an.continuity', T('c.an.continuity').name + 'の学習経路'], ['#theorem=t.la.det-characterization', T('t.la.det-characterization').name]]) {
       await page.goto(U + hash); await page.waitForTimeout(900);
       const m = await metrics(page);
       ok(m.h1.startsWith(h1), `${tag} ${hash}：見出し（${m.h1}）`);
       ok(m.hs <= 0, `${tag} ${hash}：画面全体が横にはみ出さない（${m.hs}px）`);
-      ok(m.kerr === 0 && !m.raw && (hash.startsWith('#kmap') || hash === '#kb' || m.katex > 3), `${tag} ${hash}：数式が描画される（${m.katex} 個、エラー ${m.kerr}）`);
+      ok(m.kerr === 0 && !m.raw && (hash.startsWith('#kmap') || hash.startsWith('#path') || hash === '#kb' || m.katex > 3), `${tag} ${hash}：数式が描画される（${m.katex} 個、エラー ${m.kerr}）`);
     }
     // ダーク：知識マップの枠と地・文字の色が違う
     await page.goto(U + '#kmap'); await page.waitForTimeout(700);
@@ -91,7 +91,8 @@ try {
     ok(await page.locator('.kb-facts tbody tr:not(.kb-fk)').count() === nFacts, `ベクトル値版：証明で使う知識の表（${nFacts} 行）`);
     ok(await page.locator('.kb-unreg li').count() === Fv.unregistered.length + inheritedUnregistered(K, pv.id).length, 'ベクトル値版：未登録の根拠の警告（直接・さかのぼった分）');
     ok(await page.locator('.kb-pchk-t tr').count() === 6 && /保証されません/.test(await page.locator('.kb-pchk').innerText()), '構造検査の表（6 行）と、正しさは保証しない旨');
-    ok(await page.locator('.kb-pchk-t tr[data-check="registered"] .kb-st.warn').count() === 1 && await page.locator('.kb-pchk-t .kb-st.fail').count() === 0, '未登録の根拠は「警告」、不合格なし');
+    const regSt = Fv.unregistered.length ? 'warn' : 'pass';
+    ok(await page.locator(`.kb-pchk-t tr[data-check="registered"] .kb-st.${regSt}`).count() === 1 && await page.locator('.kb-pchk-t .kb-st.fail').count() === 0, `根拠の登録は、未登録の根拠があれば「警告」、なければ「合格」（今は ${regSt}）。不合格なし`);
     await page.locator('#kb-S6 .kb-hlink[data-jump="kb-L3"]').click(); await page.waitForTimeout(800);
     const ltop = await page.evaluate(() => document.getElementById('kb-L3').getBoundingClientRect().top);
     ok(ltop > 0 && ltop < 844, `段 S6 から局所補題 L3（時間の反転）へ移動（top ${Math.round(ltop)}）`);
@@ -102,8 +103,25 @@ try {
     await page.locator(`.kb-facts a[href="#concept=c.la.norm"]`).first().click(); await page.waitForTimeout(800);
     ok(fr && await page.evaluate(() => location.hash) === '#concept=c.la.norm', '証明で使う知識の表から、依存する知識のページへ');
     await page.goto(U + '#theorem=t.la.eigen-char-eq'); await page.waitForTimeout(900);
-    ok(/さかのぼると/.test(await page.locator('.kb-unreg').innerText()) && /シュタイニッツ/.test(await page.locator('.kb-unreg').innerText()), '固有方程式：証明の依存をさかのぼった未登録の根拠（シュタイニッツの交換定理）');
+    const inhE = inheritedUnregistered(K, 't.la.eigen-char-eq');
+    ok(inhE.length ? /さかのぼると/.test(await page.locator('.kb-unreg').innerText()) : (await page.locator('.kb-unreg').count() === 0 && /すべて知識体系に登録されています/.test(await page.locator('.kb-sec[data-sec="proof"]').innerText())), `固有方程式：さかのぼった未登録の根拠の表示（データでは ${inhE.length} 件）`);
     ok(await page.locator('.kb-facts a[href="#theorem=t.la.injective-iff-invertible"]').count() === 1, '固有方程式：次元定理から出る「正方行列の単射・全射・正則」を証明で使う知識に');
+    // Phase 7：学習経路（7 段階を 1 つずつ）
+    const P = learningPath(K, 'c.la.eigenvalue');
+    await page.goto(U + '#concept=c.la.eigenvalue'); await page.waitForTimeout(800);
+    await page.locator('.kb-pathlink a').click(); await page.waitForTimeout(900);
+    ok(await page.evaluate(() => location.hash) === '#path=c.la.eigenvalue' && await page.locator('.kb-stage-t').count() === 7, '概念のページから学習経路へ（7 段階）');
+    ok(await page.locator('.kb-stage:not([hidden])').count() === 1 && await page.locator('#kb-stage-0').isVisible(), '最初は「概念の理解」の段階だけを表示');
+    for (let i = 0; i < 6; i++) await page.locator(`#kb-stage-${i} .kb-stage-nav button[data-stage="${i + 1}"]`).click();
+    await page.waitForTimeout(300);
+    ok(await page.locator('#kb-stage-6').isVisible() && await page.locator('.kb-stage-t[aria-selected="true"]').getAttribute('data-stage') === '6', '「次へ」で発展内容まで順に進める');
+    await page.locator('.kb-stage-t[data-stage="5"]').click(); await page.waitForTimeout(300);
+    ok(await page.locator('#kb-stage-5 .kb-pi').count() === P.stages[5].items.length && await page.locator('#kb-stage-5 .kb-ls.draft').count() === P.stages[5].items.length, `演習問題（${P.stages[5].items.length}）：段階のタブで移動、関係はすべて「未確認（AI）」`);
+    await page.locator('.kb-stage-t[data-stage="1"]').click(); await page.waitForTimeout(300);
+    ok(await page.locator('#kb-stage-1 .kb-pb.math').count() === P.stages[1].items.filter(x => x.basis === 'math').length && await page.locator('#kb-stage-1 .kb-pb.rec').count() === P.stages[1].items.filter(x => x.basis === 'recommended').length, '定義の習得：数学的依存と推奨（学ぶ順）を区別して表示');
+    if (P.stages[5].items.length) { await page.locator('.kb-stage-t[data-stage="5"]').click(); await page.locator('#kb-stage-5 .kb-prow').first().click(); await page.waitForTimeout(1500); ok(await page.locator('.qhtml').count() >= 1, '学習経路の演習問題から演習を始められる'); }
+    await page.goto(U + '#path=c.an.lhopital'); await page.waitForTimeout(800);
+    ok(await page.evaluate(() => location.hash) === '#path=t.an.lhopital', '学習経路：旧 ID は今の ID へ');
     // 旧 ID・種類の違うハッシュは今のページへ
     await page.goto(U + '#concept=c.an.lhopital'); await page.waitForTimeout(800);
     ok(await page.evaluate(() => location.hash) === '#theorem=t.an.lhopital' && (await page.locator('h1').innerText()) === T('t.an.lhopital').name, '旧 ID（#concept=c.an.lhopital）は今のページ（#theorem=t.an.lhopital）へ');
@@ -170,7 +188,7 @@ try {
     const firstPre = T(edgesOf(K, 'learn').find(e => e.from === 't.an.lhopital').to).name;
     ok((await page.locator('#kbsheet h2').innerText()) === firstPre, `説明の中の前提から、別の説明へ（${firstPre}）`);
     const preR = K.all.find(r => r.name === firstPre);
-    ok((await page.locator('#kbsheet a[target="_blank"]').getAttribute('href')) === `#${preR.type}=${preR.id}`, '全体のページ（講義ページ）は新しいタブ');
+    ok((await page.locator('#kbsheet a[target="_blank"]').first().getAttribute('href')) === `#${preR.type}=${preR.id}`, '全体のページ（講義ページ）は新しいタブ');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     ok(await page.locator('#kbsheet').count() === 0, 'Esc で閉じる');
     await page.locator('.rx-kbref').first().click(); await page.waitForTimeout(500);
@@ -194,10 +212,11 @@ try {
     await page.locator('#conf button').nth(1).click(); await page.click('#reveal');
     await page.waitForSelector('.kb-pkb .kb-chip', { timeout: 8000 }).catch(() => {});
     ok(ls.length >= 1 && await page.locator('.kb-pkb .kb-chip').count() === ls.length, `${pid}：関係する概念・定理のチップ（${ls.length}）`);
-    ok(/人の確認はまだ/.test(await page.locator('.kb-pkb').innerText()), '関係は AI によるもので未確認と表示');
+    ok(/人の確認はまだ/.test(await page.locator('.kb-pkb').innerText()) && await page.locator('.kb-pkb .kb-chip[data-status="draft"]').count() === ls.length, '関係は AI によるもので未確認と表示（チップごとに確認状態）');
     const h0 = await page.evaluate(() => location.hash);
     await page.locator('.kb-pkb .kb-chip[data-kb="t.de.gronwall"]').click(); await page.waitForTimeout(700);
     ok(/グロンウォール/.test(await page.locator('#kbsheet h2').innerText()) && await page.evaluate(() => location.hash) === h0, 'チップからグロンウォールの不等式の説明を重ねて開き、画面は移らない');
+    ok(await page.locator('#kbsheet a[href="#path=t.de.gronwall"]').count() === 1, '重ねた説明から学習経路へ（新しいタブ）');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
@@ -273,6 +292,8 @@ try {
     ok(await page.locator('.kb-step').count() === T('t.de.gronwall').proof.steps.length && await page.locator('.kb-sec[data-sec="figures"] svg, .kb-sec .katex').count() > 3, 'dist・オフライン：定理の講義ページ（証明の段・数式）');
     await page.goto(D + '#theorem=t.de.picard-lindelof-vector').catch(() => {}); await page.waitForTimeout(1200);
     ok(await page.locator('.kb-pchk-t tr').count() === 6 && await page.locator('.kb-lemmas .kb-step').count() === 3 && await page.locator('.kb-ode').count() === 1, 'dist・オフライン：ベクトル値版（構造検査・局所補題・方程式の型）');
+    await page.goto(D + '#path=t.la.rank-nullity').catch(() => {}); await page.waitForTimeout(1200);
+    ok(await page.locator('.kb-stage-t').count() === 7 && await page.locator('.kb-stage:not([hidden])').count() === 1, 'dist・オフライン：学習経路');
     await page.goto(D + '#concept=c.de.lipschitz').catch(() => {}); await page.waitForTimeout(1000);
     ok(/リプシッツ/.test(await page.locator('h1').innerText()) && await page.locator('.katex').count() > 3, 'dist・オフライン：概念のページと数式');
     ok(errs.length === 0, `dist（CSP）：エラー・CSP 違反なし ${errs.join(' / ')}`);
