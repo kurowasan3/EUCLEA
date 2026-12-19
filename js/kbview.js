@@ -2,7 +2,7 @@
 //   HTML の文字列を作る（DOM を使わない）。数式は $…$ のまま出し、表示の側で KaTeX にする。
 //   docs/design/MATHEMATICAL_LEARNING_DESIGN.md §3・§5。
 
-import { AREAS, AREA_NAME, RELATIONS, CHECK_MODES, THEOREM_KINDS, STATEMENT_CLASSES, STEP_ROLES, LINK_KINDS, LINK_BASIS, GRAPHS,
+import { AREAS, AREA_NAME, RELATIONS, CHECK_MODES, FACT_KINDS, UNREGISTERED_KINDS, PROOF_CHECKS, ODE_VALUED, ODE_FIELDS, proofReport, proofSummary, proofFacts, inheritedUnregistered, THEOREM_KINDS, STATEMENT_CLASSES, STEP_ROLES, LINK_KINDS, LINK_BASIS, GRAPHS,
   relationsOf, prerequisitesOf, nextToLearn, edgesOf, layers, learningOrder, checkedExamples, theoremsAbout, linksFor, linksForProblem, proofRequires } from './kb.js';
 import { standaloneBlockHTML } from './rich.js';
 
@@ -51,31 +51,96 @@ function exampleList(items, K, cls = '') {
   return items && items.length ? `<ul class="kb-ex ${cls}">${items.map(x => `<li>${kbText(x.text, K)}${ck(x)}</li>`).join('')}</ul>` : '';
 }
 function statementHTML(K, r) {
+  const cps = r.conclusionParts || [];
   return `<section class="kb-thm" aria-label="命題"><p class="kb-def-t">${esc(kindLabel(r))}</p><p>${kbText(r.statement, K)}</p></section>
     <p class="kb-def-t">仮定（適用条件）</p>
     <ol class="kb-hyp">${(r.hypotheses || []).map(h => `<li id="kb-${esc(h.id)}"><span class="kb-hid">${esc(h.id)}</span><span>${kbText(h.text, K)}</span></li>`).join('')}</ol>
-    <p class="kb-def-t">結論</p><p class="kb-concl">${kbText(r.conclusion, K)}</p>`;
+    <p class="kb-def-t">結論</p><p class="kb-concl">${kbText(r.conclusion, K)}</p>
+    ${cps.length ? `<ol class="kb-hyp kb-cps">${cps.map(c => `<li id="kb-${esc(c.id)}"><span class="kb-hid">${esc(c.id)}</span><span>${kbText(c.text, K)}</span></li>`).join('')}</ol>` : ''}
+    ${odeHTML(K, r)}`;
+}
+// 微分方程式の定理：定義域・値域・初期条件・連続性・リプシッツ条件・存在・一意性の対応表
+function odeHTML(K, r) {
+  const o = r.ode;
+  if (!o) return '';
+  const textOf = (ref) => { const h = (r.hypotheses || []).find(x => x.id === ref) || (r.conclusionParts || []).find(x => x.id === ref); return h ? kbText(h.text, K) : ''; };
+  const rows = Object.entries(ODE_FIELDS).filter(([k]) => o[k]);
+  return `<p class="kb-def-t">方程式の型：${esc(ODE_VALUED[o.valued] || '')}</p>
+    ${rows.length ? `<table class="kb-ode"><caption class="small muted">仮定（H）・結論（C）のどれが何に当たるか</caption><tbody>${rows.map(([k, label]) => `<tr><th scope="row">${esc(label)}</th><td><button type="button" class="kb-hlink" data-jump="kb-${esc(o[k])}">${esc(o[k])}</button></td><td>${textOf(o[k])}</td></tr>`).join('')}</tbody></table>` : ''}`;
+}
+// 証明の構造検査（6 つ）。合格でも「数学的に正しい」とは書かない
+const ST_LABEL = { pass: '合格', warn: '警告', fail: '不合格' };
+export function proofCheckHTML(K, r) {
+  const R = proofReport(r, K), sm = proofSummary(R);
+  return `<section class="kb-pchk" aria-label="証明の構造検査">
+    <p class="kb-def-t">証明の構造検査（自動）</p>
+    <p class="small"><strong>構造検査は、参照・つながりの形・根拠の登録を確かめるだけで、各段の推論が正しいかは確かめていません。</strong>すべて合格でも、証明が数学的に正しいことは保証されません（人による確認はまだ）。</p>
+    <table class="kb-pchk-t"><tbody>${Object.entries(PROOF_CHECKS).map(([k, c]) => `<tr class="${R[k].status}" data-check="${k}"><th scope="row">${esc(c.name)}</th><td><span class="kb-st ${R[k].status}">${ST_LABEL[R[k].status]}</span></td><td class="small">${esc(c.desc)}${R[k].msgs.length ? `<ul>${R[k].msgs.map(m => `<li>${kbText(m.replace(/^[a-z]\.[a-z]{2}\.[a-z0-9.\-]+：/, ''), K)}</li>`).join('')}</ul>` : ''}</td></tr>`).join('')}</tbody></table>
+    <p class="small muted">合格 ${sm.pass}・警告 ${sm.warn}・不合格 ${sm.fail}。未使用の仮定と未登録の根拠は警告で、証明の誤りとは区別する。</p>
+  </section>`;
+}
+// 証明で使う知識（種類ごと、使う段つき）と、未登録の根拠の警告
+export function proofFactsHTML(K, r) {
+  const F = proofFacts(K, r), inh = inheritedUnregistered(K, r.id);
+  const jumps = (steps) => steps.map(x => `<button type="button" class="kb-hlink" data-jump="kb-${esc(x)}">${esc(x)}</button>`).join(' ');
+  const row = (name, steps, extra = '') => `<tr><td>${name}${extra}</td><td class="kb-fsteps">${jumps(steps)}</td></tr>`;
+  const sec = (kind, rows) => rows.length ? `<tr class="kb-fk"><th colspan="2" scope="rowgroup">${esc(FACT_KINDS[kind] || '未登録の根拠')}（${rows.length}）</th></tr>${rows.join('')}` : '';
+  const body = [
+    sec('definition', F.definition.map(x => row(link(K, x.id), x.steps))),
+    sec('theorem', F.theorem.map(x => row(link(K, x.id), x.steps, ` <span class="muted small">${esc(kindLabel(K.byId.get(x.id)))}</span>`))),
+    sec('identity', F.identity.map(x => row(link(K, x.id), x.steps))),
+    sec('local_lemma', F.local_lemma.map(x => row(`<button type="button" class="kb-hlink" data-jump="kb-${esc(x.id)}">${esc(x.id)}</button> ${kbText(x.lemma.statement, K)}`, x.steps))),
+  ].join('');
+  const warn = F.unregistered.length || inh.length ? `<div class="kb-unreg" role="note">
+      ${F.unregistered.length ? `<p><strong>未登録の根拠が ${F.unregistered.length} 件あります。</strong>この証明は、知識体系にまだ登録していない次の事実を使っています。</p>
+      <ul>${F.unregistered.map(x => `<li><span class="kb-tag">${esc(UNREGISTERED_KINDS[x.kind] || '')}</span> ${kbText(x.text, K)} <span class="kb-fsteps">${jumps(x.steps)}</span></li>`).join('')}</ul>` : ''}
+      ${inh.length ? `<p class="small">証明で使う定理・補題をさかのぼると、さらに ${inh.length} 件の未登録の根拠があります：</p>
+      <ul class="small">${inh.map(x => `<li>${link(K, x.via)}：${kbText(x.text, K)}</li>`).join('')}</ul>` : ''}
+    </div>` : '<p class="small muted">この証明で使う事実は、さかのぼっても、すべて知識体系に登録されています（推論の正しさとは別）。</p>';
+  return `<p class="kb-def-t" id="kb-facts">証明で使う知識</p>
+    ${body ? `<table class="kb-facts"><thead><tr><th scope="col">定義・定理・基本公式・補助命題</th><th scope="col">使う段</th></tr></thead><tbody>${body}</tbody></table>` : ''}
+    ${warn}
+    <p class="small"><a href="#kmap=view:proof,${encodeURIComponent(r.id)}">証明の依存の図で、必要な知識をさかのぼる ›</a></p>`;
+}
+function lemmasHTML(K, r) {
+  const ls = (r.proof || {}).lemmas || [];
+  return ls.length ? `<p class="kb-def-t">証明の中で使う補助命題</p><ol class="kb-steps kb-lemmas">${ls.map(l => `<li id="kb-${esc(l.id)}" class="kb-step lemma">
+      <p class="kb-step-h"><span class="kb-sid">${esc(l.id)}</span><span class="kb-role">補助命題</span></p>
+      <p>${kbText(l.statement, K)}</p>
+      <p class="small"><span class="kb-basis-k">理由</span>${kbText(l.justification, K)}</p>
+      ${basisHTML(K, l)}
+      <p class="kb-auto small">自動検証：なし（人が確かめる論理）</p></li>`).join('')}</ol>` : '';
+}
+const jumpBtn = (id, label) => `<button type="button" class="kb-hlink" data-jump="kb-${esc(id)}">${esc(label || id)}</button>`;
+function basisHTML(K, s) {
+  const items = [
+    ...(s.from || []).map(f => jumpBtn(f, f)),
+    ...(s.hypotheses || []).map(h => jumpBtn(h, `仮定 ${h}`)),
+    ...(s.lemmas || []).map(l => jumpBtn(l, `補助命題 ${l}`)),
+    ...(s.uses || []).map(u => link(K, u)),
+  ];
+  const un = (s.unregistered || []).map(x => `<span class="kb-unreg-i">未登録の${esc(UNREGISTERED_KINDS[x.kind] || '根拠')}：${kbText(x.text, K)}</span>`);
+  return items.length || un.length ? `<p class="kb-basis small"><span class="kb-basis-k">根拠</span>${items.join('、')}${un.length ? `${items.length ? '、' : ''}${un.join('、')}` : ''}</p>` : '';
 }
 // 構造化された証明
 export function proofHTML(K, r) {
   const p = r.proof || {}, steps = p.steps || [];
   if (!steps.length) return '';
   const legacy = p.structure === 'legacy';
-  const jump = (id, label) => `<button type="button" class="kb-hlink" data-jump="kb-${esc(id)}">${esc(label || id)}</button>`;
   return `${r.proofIdea ? `<p class="kb-def-t">証明の要点</p><p>${kbText(r.proofIdea, K)}</p>` : ''}
     ${legacy ? '<p class="small muted">旧形式のデータから読み替えた証明です。各段の仮定・前の段とのつながりは整理されていません。</p>' : ''}
+    ${proofFactsHTML(K, r)}
+    ${lemmasHTML(K, r)}
+    <p class="kb-def-t">証明</p>
     <p class="small muted">各段の論理（「…から…が言える」）は自動では確かめていません。根拠に挙げた定理・仮定・前の段と照らして読んでください。</p>
     <ol class="kb-steps">${steps.map(s => `<li id="kb-${esc(s.id)}" class="kb-step ${esc(s.role || '')}">
       <p class="kb-step-h"><span class="kb-sid">${esc(s.id)}</span><span class="kb-role">${esc(STEP_ROLES[s.role] || '')}</span></p>
       <p>${kbText(s.text, K)}</p>${s.tex ? `<div class="rx-dm">\\[${esc(s.tex)}\\]</div>` : ''}
-      ${(s.hypotheses || []).length || (s.uses || []).length || (s.from || []).length ? `<p class="kb-basis small"><span class="kb-basis-k">根拠</span>${[
-        ...(s.from || []).map(f => jump(f, f)),
-        ...(s.hypotheses || []).map(h => jump(h, `仮定 ${h}`)),
-        ...(s.uses || []).map(u => link(K, u)),
-      ].join('、')}</p>` : ''}
+      ${basisHTML(K, s)}
       ${s.note ? `<p class="kb-note small">補足：${kbText(s.note, K)}</p>` : ''}
       <p class="kb-auto small">${s.check ? `${ckBadge(r, s.check)} この段の計算だけを検算（${esc(s.check)}）で確かめた。論理のつながりは自動では確かめていない` : '自動検証：なし（人が確かめる論理）'}</p>
-    </li>`).join('')}</ol><p class="rx-qed" aria-label="証明終わり">□</p>`;
+    </li>`).join('')}</ol><p class="rx-qed" aria-label="証明終わり">□</p>
+    ${proofCheckHTML(K, r)}`;
 }
 function figuresHTML(r) {
   const fs = r.figures || [];
