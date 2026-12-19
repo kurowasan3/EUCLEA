@@ -1,726 +1,1068 @@
 {
- "schema": "euclea.kb/2",
- "note": "問題と概念・定理の関係。解答の本文を読んで、その概念・定理を実際に使う箇所（evidence）を確かめたものだけ（basis: solution-read）。題名の一致だけでは登録しない。docs/design/MATHEMATICAL_LEARNING_DESIGN.md §4",
- "links": [
-  {
-   "problem": "AN-01-009",
-   "target": "c.an.supremum",
-   "kind": "definition_understanding",
-   "evidence": "問題文で上限の定義 (i)(ii) を与え、集合の上限・下限を求める。有理数の範囲で上限がない例も扱う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-001",
-   "target": "c.an.sequence-limit",
-   "kind": "definition_understanding",
-   "evidence": "問題文で ε-N の定義を与え、ε=1/100 の N と、任意の ε に対する N を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-009",
-   "target": "c.an.function-limit",
-   "kind": "conceptual_understanding",
-   "evidence": "2変数の極限が近づき方によって変わるかを調べる（1変数の関数の極限を2変数に広げた形）",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-014",
-   "target": "c.an.continuity",
-   "kind": "definition_understanding",
-   "evidence": "一様連続の ε-δ の定義を与え、連続だが一様連続でない sin(1/x) を扱う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-001",
-   "target": "c.an.partial-derivative",
-   "kind": "calculation",
-   "evidence": "(1) で f_x(2,1)・f_y(2,1) を計算する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-003",
-   "target": "c.an.partial-derivative",
-   "kind": "counterexample",
-   "evidence": "(1) で原点の偏微分係数が 0 になることを確かめ、方向微分が線形でなく全微分可能でないことを示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-014",
-   "target": "c.an.partial-derivative",
-   "kind": "counterexample",
-   "evidence": "原点での2階偏微分係数を差分商の極限で計算し、f_xy(0,0) ≠ f_yx(0,0) となる例",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-001",
-   "target": "c.an.critical-point",
-   "kind": "calculation",
-   "evidence": "(2) で f_x = f_y = 0 を連立して臨界点 (0,0)・(1,1) を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-001",
-   "target": "c.an.hessian",
-   "kind": "calculation",
-   "evidence": "(3) で f_xx・f_yy・f_xy を求め、D = 36 − 9 = 27 を計算する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-012",
-   "target": "c.an.hessian",
-   "kind": "calculation",
-   "evidence": "2変数のテイラー展開の2次の項に f_xx・f_xy・f_yy の原点での値を使う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-001",
-   "target": "t.an.second-derivative-test",
-   "kind": "theorem_application",
-   "evidence": "(3) で D > 0 かつ f_xx > 0 から (1,1) を極小と判定する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-011",
-   "target": "c.an.indeterminate-form",
-   "kind": "calculation",
-   "evidence": "∞−∞・0^0・1^∞ 型を通分・対数で 0/0 型に直してから計算する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-002",
-   "target": "c.an.indeterminate-form",
-   "kind": "calculation",
-   "evidence": "(2) の 0/0 型の極限を、展開の4次の係数を拾って求める（解答はロピタルの定理を4回使う代わりと述べる）",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-011",
-   "target": "t.an.lhopital",
-   "kind": "theorem_application",
-   "evidence": "(1) で通分した 0/0 型にロピタルの定理を4回くり返して 1/3 を得る",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-010",
-   "target": "t.an.ivt",
-   "kind": "theorem_application",
-   "evidence": "(1) で f(0) < 0 < f(1) と連続性から中間値の定理で解の存在を示し、二分法をくり返す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-2183",
-   "target": "t.an.ivt",
-   "kind": "proof",
-   "evidence": "多項式について二分法と実数の連続性で中間値の定理を証明し、有理数の範囲で成り立たない例を挙げる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-2183",
-   "target": "c.an.supremum",
-   "kind": "conceptual_understanding",
-   "evidence": "(3) で証明のどこで実数の連続性を使ったかを指摘させる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-02-010",
-   "target": "t.an.evt",
-   "kind": "conceptual_understanding",
-   "evidence": "(3) で「有界な閉集合上の連続関数は最大値をとる」を使う（平面の集合の版で、この定理を2次元に広げた形）",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-012",
-   "target": "t.an.mvt",
-   "kind": "calculation",
-   "evidence": "(1) で x^3 の [0,2] での c を平均値の定理の等式 3c^2 = 4 から求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-2667",
-   "target": "t.an.mvt",
-   "kind": "calculation",
-   "evidence": "(1) で x^3・e^x の θ を計算し、(2) で θ(h) → 1/2 を示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-2667",
-   "target": "t.an.mvt",
-   "kind": "counterexample",
-   "evidence": "(3) で |x|・a = −1・h = 2 では θ が存在せず、微分可能性の仮定が破れていることを述べる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-110",
-   "target": "t.an.cauchy-mvt",
-   "kind": "proof",
-   "evidence": "(1) でコーシーの平均値の定理の行列式の形を示し、(2) で sin・cos に適用する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-015",
-   "target": "t.an.taylor",
-   "kind": "theorem_application",
-   "evidence": "問題文でラグランジュ剰余のテイラーの定理を与え、log 1.1 の近似の誤差を剰余項で評価する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-084",
-   "target": "t.an.taylor",
-   "kind": "theorem_application",
-   "evidence": "(1) でテイラーの定理の剰余 e^ξ/2·(x/n)^2 から各項を評価する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-084",
-   "target": "t.an.weierstrass-m-test",
-   "kind": "theorem_application",
-   "evidence": "(1) で各項を e^a a^2/(2n^2) で押さえ、M 判定法で広義一様収束を示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-084",
-   "target": "t.an.uniform-derivative",
-   "kind": "theorem_application",
-   "evidence": "(3) で導関数の級数も広義一様収束することから項別微分が許されることを示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-019",
-   "target": "t.an.weierstrass-m-test",
-   "kind": "theorem_application",
-   "evidence": "(1) で各項を 1/(n^2 x) で押さえ、x ≥ δ で M 判定法を使う。(0,∞) では一様収束しないことも示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-019",
-   "target": "t.an.weierstrass-m-test",
-   "kind": "theorem_application",
-   "evidence": "(2) で |sin nx / n^3| ≤ 1/n^3 などから M 判定法で一様収束を示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-019",
-   "target": "t.an.uniform-derivative",
-   "kind": "theorem_application",
-   "evidence": "(2) で「各項が C^1・級数が収束・微分した級数が一様収束」から項別微分して f ∈ C^1 を示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-019",
-   "target": "t.an.uniform-limit-continuous",
-   "kind": "theorem_application",
-   "evidence": "(2) で「連続関数の一様収束極限は連続」を使う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-2665",
-   "target": "t.an.uniform-derivative",
-   "kind": "counterexample",
-   "evidence": "(1) で sin(kx)/√k が 0 に一様収束するのに f_k′(0) が発散する例、(2) で導関数が一様収束しない例",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-2665",
-   "target": "t.an.uniform-derivative",
-   "kind": "proof",
-   "evidence": "(3) で、導関数が一様収束すれば極限が微分可能で f′ = lim f_k′ となることを平均値の定理で示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-005",
-   "target": "c.an.uniform-convergence",
-   "kind": "counterexample",
-   "evidence": "n x e^{−n x^2} が各点で 0 に収束するが sup が発散して一様収束しない例。[δ,1] では一様収束する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-2665",
-   "target": "c.an.uniform-convergence",
-   "kind": "definition_understanding",
-   "evidence": "(1)(2) で一様収束を sup の評価で確かめる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-018",
-   "target": "c.an.riemann-integral",
-   "kind": "definition_understanding",
-   "evidence": "上和・下和で可積分性を定義し、ディリクレ関数（可積分でない）とトマエ関数（可積分）を調べる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-007",
-   "target": "t.de.gronwall",
-   "kind": "proof",
-   "evidence": "(4) で w = |y − z| に積分の不等式を立て、(e^{−Lx}W)′ ≤ 0 からグロンウォールの不等式を導いて一意性を示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-003",
-   "target": "c.sr.series",
-   "kind": "calculation",
-   "evidence": "(3) で Σ n^2/2^n の和を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-013",
-   "target": "c.sr.series",
-   "kind": "conceptual_understanding",
-   "evidence": "交代調和級数の和を求め、項の並べ替えで和が変わることを部分和で確かめる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-003",
-   "target": "c.sr.power-series",
-   "kind": "calculation",
-   "evidence": "(2) で Σ x^n = 1/(1−x) から Σ n^2 x^n を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-019",
-   "target": "c.sr.power-series",
-   "kind": "calculation",
-   "evidence": "(1) でべき級数 Σ (n!)^2/(2n)! x^n の収束半径を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-003",
-   "target": "c.sr.geometric-series",
-   "kind": "calculation",
-   "evidence": "(2) の出発点として等比級数 Σ x^n = 1/(1−x)（|x| < 1）を使う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-013",
-   "target": "c.sr.absolute-convergence",
-   "kind": "definition_understanding",
-   "evidence": "(2) で Σ (−1)^n/n^p が条件収束する p の範囲 0 < p ≤ 1 を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-019",
-   "target": "c.sr.radius-of-convergence",
-   "kind": "calculation",
-   "evidence": "(1) で係数の比 a_n/a_{n+1} → 4 から収束半径 4 を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-04-012",
-   "target": "c.sr.radius-of-convergence",
-   "kind": "calculation",
-   "evidence": "有理関数のテイラー展開の収束半径を、最も近い特異点までの距離として求める（複素数の範囲）",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-003",
-   "target": "t.sr.ratio-test",
-   "kind": "theorem_application",
-   "evidence": "(1) で b_{n+1}/b_n → 1/4 < 1 から比判定法で収束を示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-01-003",
-   "target": "t.sr.termwise-diff",
-   "kind": "theorem_application",
-   "evidence": "(2) で「べき級数は収束円の内部で項別微分できる」を使って Σ n x^n、Σ n^2 x^n を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-012",
-   "target": "c.la.matrix",
-   "kind": "conceptual_understanding",
-   "evidence": "線形写像の表現行列を、基底の像の係数を列に並べて作り、基底変換 B = P^{−1}AP を扱う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-001",
-   "target": "c.la.determinant",
-   "kind": "calculation",
-   "evidence": "(1) で3次の行列式を定義の6項から計算する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-009",
-   "target": "c.la.determinant",
-   "kind": "calculation",
-   "evidence": "ヴァンデルモンド行列式を基本変形と余因子展開で因数分解する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-001",
-   "target": "t.la.det-invertible",
-   "kind": "theorem_application",
-   "evidence": "(2) で「逆行列をもたない ⟺ det = 0」から t を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-011",
-   "target": "c.la.linear-independence",
-   "kind": "proof",
-   "evidence": "(1) で生成系の1次独立性を調べ、(4) で次元公式の証明に基底の1次独立性を使う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-002",
-   "target": "c.la.eigenvalue",
-   "kind": "calculation",
-   "evidence": "(1) で固有値 2, 5 を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-006",
-   "target": "c.la.eigenvalue",
-   "kind": "calculation",
-   "evidence": "(1) で実対称行列の固有値を求め、二次形式の最大・最小に使う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-002",
-   "target": "c.la.char-poly",
-   "kind": "calculation",
-   "evidence": "(1) で det(A − λE) = (λ−2)(λ−5) を計算する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-007",
-   "target": "c.la.char-poly",
-   "kind": "calculation",
-   "evidence": "(1) で同伴行列の特性多項式 x^4 − 2x^2 + 1 を因数分解し、最小多項式と比べる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-004",
-   "target": "c.la.char-poly",
-   "kind": "calculation",
-   "evidence": "特性多項式 det(xE − B) = (x − 2)^3 から固有値を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-002",
-   "target": "t.la.eigen-char-eq",
-   "kind": "theorem_application",
-   "evidence": "問題文で「固有値 ⟺ det(A − λE) = 0」を与え、(1) で固有値を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-002",
-   "target": "c.la.diagonalization",
-   "kind": "calculation",
-   "evidence": "(2) で固有ベクトルを並べた P で P^{−1}AP = diag(5, 2) とし、A^n = P D^n P^{−1} を計算する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-002",
-   "target": "t.la.distinct-diagonalizable",
-   "kind": "theorem_application",
-   "evidence": "(2) で相異なる固有値 5, 2 の固有ベクトルを並べた P で対角化する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-013",
-   "target": "c.la.diagonalization",
-   "kind": "conceptual_understanding",
-   "evidence": "固有空間の次元と重複度を比べて、対角化可能になるパラメータの値を決める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-004",
-   "target": "c.la.diagonalization",
-   "kind": "counterexample",
-   "evidence": "固有値 2 の固有空間が2次元で重複度 3 より小さく、対角化できない例",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-002",
-   "target": "c.la.matrix-power",
-   "kind": "calculation",
-   "evidence": "(2) で A^n の (1,1) 成分を対角化で求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-007",
-   "target": "c.la.matrix-power",
-   "kind": "calculation",
-   "evidence": "(3) で最小多項式による割り算の余りから C^{2026} を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-004",
-   "target": "c.la.jordan",
-   "kind": "calculation",
-   "evidence": "最小多項式と固有空間の次元からジョルダン標準形 J_2(2)⊕J_1(2) を決め、B^n を計算する",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AL-01-008",
-   "target": "c.la.jordan",
-   "kind": "calculation",
-   "evidence": "階数の列 rank N^k からジョルダン細胞の個数と大きさを決める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-001",
-   "target": "c.de.separable",
-   "kind": "calculation",
-   "evidence": "(1) で y′ = 2xy を変数分離して解く",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-ODE-2800",
-   "target": "c.de.separable",
-   "kind": "calculation",
-   "evidence": "∫dx/(x(1+x^2)) で変数分離し、解が存在する初期値の条件を求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-009",
-   "target": "c.de.linear-first-order",
-   "kind": "calculation",
-   "evidence": "問題文で y′ + P y = Q の形を与え、積分因子 e^{∫P} を掛けて解く",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-009",
-   "target": "t.de.linear-first-order-solution",
-   "kind": "theorem_application",
-   "evidence": "積分因子を掛けて (e^{∫P} y)′ = e^{∫P} Q とまとめ、初期値から定数を決める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-007",
-   "target": "c.de.ivp",
-   "kind": "conceptual_understanding",
-   "evidence": "初期値問題の逐次近似・厳密解・解が無数にある例を比べる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-ODE-1160",
-   "target": "c.de.ivp",
-   "kind": "conceptual_understanding",
-   "evidence": "(1) で解の最大存在区間（局所存在まで）、(2) で一意性が破れる例を扱う",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-007",
-   "target": "c.de.lipschitz",
-   "kind": "counterexample",
-   "evidence": "(3) で 3y^{2/3} が y = 0 の近くでリプシッツ条件をみたさないことと、解が無数にあることを結びつける",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-CAL-137",
-   "target": "c.de.lipschitz",
-   "kind": "counterexample",
-   "evidence": "√x が [0,1] で一様連続だがリプシッツ連続でないことを示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-007",
-   "target": "t.de.picard-lindelof",
-   "kind": "calculation",
-   "evidence": "(1) でピカールの逐次近似 φ_1, φ_2 を計算し、厳密解のテイラー展開と比べる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-007",
-   "target": "t.de.picard-lindelof",
-   "kind": "counterexample",
-   "evidence": "(3) でリプシッツ条件をみたさない 3y^{2/3} では一意性が破れることを示す",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-ODE-1160",
-   "target": "t.de.picard-lindelof",
-   "kind": "counterexample",
-   "evidence": "(2) で x′ = 3x^{2/3} の非一意性について、存在一意性定理のどの仮定が破れているかを述べる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-ODE-2805",
-   "target": "t.de.picard-lindelof",
-   "kind": "calculation",
-   "evidence": "x′ = 2tx と x′ = x^2 のピカール列を計算し、真の解のテイラー展開と比べる",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-004",
-   "target": "c.de.linear-system",
-   "kind": "calculation",
-   "evidence": "連立微分方程式 x′ = Ax の解を e^{tA} で求める",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-ODE-2801",
-   "target": "c.de.linear-system",
-   "kind": "calculation",
-   "evidence": "連立系 x′ = y, y′ = −2x − 2y の初期値問題を解く",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  },
-  {
-   "problem": "AN-05-004",
-   "target": "t.de.linear-system-eigen",
-   "kind": "counterexample",
-   "evidence": "固有値 1 が重根で対角化できず、A = I + N と分けて e^{tA} を計算する（固有ベクトルの解だけでは一般解にならない場合）",
-   "basis": "solution-read",
-   "author": "ai",
-   "status": "draft"
-  }
- ]
+  "schema": "euclea.kb/2",
+  "note": "問題と概念・定理の関係。解答の本文を読んで、その概念・定理を実際に使う箇所（evidence）を確かめたものだけ（basis: solution-read）。題名の一致だけでは登録しない。docs/design/MATHEMATICAL_LEARNING_DESIGN.md §4",
+  "links": [
+    {
+      "problem": "AN-01-009",
+      "target": "c.an.supremum",
+      "kind": "definition_understanding",
+      "evidence": "問題文で上限の定義 (i)(ii) を与え、集合の上限・下限を求める。有理数の範囲で上限がない例も扱う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-001",
+      "target": "c.an.sequence-limit",
+      "kind": "definition_understanding",
+      "evidence": "問題文で ε-N の定義を与え、ε=1/100 の N と、任意の ε に対する N を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-009",
+      "target": "c.an.function-limit",
+      "kind": "conceptual_understanding",
+      "evidence": "2変数の極限が近づき方によって変わるかを調べる（1変数の関数の極限を2変数に広げた形）",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-014",
+      "target": "c.an.continuity",
+      "kind": "definition_understanding",
+      "evidence": "一様連続の ε-δ の定義を与え、連続だが一様連続でない sin(1/x) を扱う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-001",
+      "target": "c.an.partial-derivative",
+      "kind": "calculation",
+      "evidence": "(1) で f_x(2,1)・f_y(2,1) を計算する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-003",
+      "target": "c.an.partial-derivative",
+      "kind": "counterexample",
+      "evidence": "(1) で原点の偏微分係数が 0 になることを確かめ、方向微分が線形でなく全微分可能でないことを示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-014",
+      "target": "c.an.partial-derivative",
+      "kind": "counterexample",
+      "evidence": "原点での2階偏微分係数を差分商の極限で計算し、f_xy(0,0) ≠ f_yx(0,0) となる例",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-001",
+      "target": "c.an.critical-point",
+      "kind": "calculation",
+      "evidence": "(2) で f_x = f_y = 0 を連立して臨界点 (0,0)・(1,1) を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-001",
+      "target": "c.an.hessian",
+      "kind": "calculation",
+      "evidence": "(3) で f_xx・f_yy・f_xy を求め、D = 36 − 9 = 27 を計算する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-012",
+      "target": "c.an.hessian",
+      "kind": "calculation",
+      "evidence": "2変数のテイラー展開の2次の項に f_xx・f_xy・f_yy の原点での値を使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-001",
+      "target": "t.an.second-derivative-test",
+      "kind": "theorem_application",
+      "evidence": "(3) で D > 0 かつ f_xx > 0 から (1,1) を極小と判定する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-011",
+      "target": "c.an.indeterminate-form",
+      "kind": "calculation",
+      "evidence": "∞−∞・0^0・1^∞ 型を通分・対数で 0/0 型に直してから計算する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-002",
+      "target": "c.an.indeterminate-form",
+      "kind": "calculation",
+      "evidence": "(2) の 0/0 型の極限を、展開の4次の係数を拾って求める（解答はロピタルの定理を4回使う代わりと述べる）",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-011",
+      "target": "t.an.lhopital",
+      "kind": "theorem_application",
+      "evidence": "(1) で通分した 0/0 型にロピタルの定理を4回くり返して 1/3 を得る",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-010",
+      "target": "t.an.ivt",
+      "kind": "theorem_application",
+      "evidence": "(1) で f(0) < 0 < f(1) と連続性から中間値の定理で解の存在を示し、二分法をくり返す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-2183",
+      "target": "t.an.ivt",
+      "kind": "proof",
+      "evidence": "多項式について二分法と実数の連続性で中間値の定理を証明し、有理数の範囲で成り立たない例を挙げる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-2183",
+      "target": "c.an.supremum",
+      "kind": "conceptual_understanding",
+      "evidence": "(3) で証明のどこで実数の連続性を使ったかを指摘させる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-010",
+      "target": "t.an.evt",
+      "kind": "conceptual_understanding",
+      "evidence": "(3) で「有界な閉集合上の連続関数は最大値をとる」を使う（平面の集合の版で、この定理を2次元に広げた形）",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-012",
+      "target": "t.an.mvt",
+      "kind": "calculation",
+      "evidence": "(1) で x^3 の [0,2] での c を平均値の定理の等式 3c^2 = 4 から求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-2667",
+      "target": "t.an.mvt",
+      "kind": "calculation",
+      "evidence": "(1) で x^3・e^x の θ を計算し、(2) で θ(h) → 1/2 を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-2667",
+      "target": "t.an.mvt",
+      "kind": "counterexample",
+      "evidence": "(3) で |x|・a = −1・h = 2 では θ が存在せず、微分可能性の仮定が破れていることを述べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-110",
+      "target": "t.an.cauchy-mvt",
+      "kind": "proof",
+      "evidence": "(1) でコーシーの平均値の定理の行列式の形を示し、(2) で sin・cos に適用する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-015",
+      "target": "t.an.taylor",
+      "kind": "theorem_application",
+      "evidence": "問題文でラグランジュ剰余のテイラーの定理を与え、log 1.1 の近似の誤差を剰余項で評価する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-084",
+      "target": "t.an.taylor",
+      "kind": "theorem_application",
+      "evidence": "(1) でテイラーの定理の剰余 e^ξ/2·(x/n)^2 から各項を評価する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-084",
+      "target": "t.an.weierstrass-m-test",
+      "kind": "theorem_application",
+      "evidence": "(1) で各項を e^a a^2/(2n^2) で押さえ、M 判定法で広義一様収束を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-084",
+      "target": "t.an.uniform-derivative",
+      "kind": "theorem_application",
+      "evidence": "(3) で導関数の級数も広義一様収束することから項別微分が許されることを示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-019",
+      "target": "t.an.weierstrass-m-test",
+      "kind": "theorem_application",
+      "evidence": "(1) で各項を 1/(n^2 x) で押さえ、x ≥ δ で M 判定法を使う。(0,∞) では一様収束しないことも示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-019",
+      "target": "t.an.weierstrass-m-test",
+      "kind": "theorem_application",
+      "evidence": "(2) で |sin nx / n^3| ≤ 1/n^3 などから M 判定法で一様収束を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-019",
+      "target": "t.an.uniform-derivative",
+      "kind": "theorem_application",
+      "evidence": "(2) で「各項が C^1・級数が収束・微分した級数が一様収束」から項別微分して f ∈ C^1 を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-019",
+      "target": "t.an.uniform-limit-continuous",
+      "kind": "theorem_application",
+      "evidence": "(2) で「連続関数の一様収束極限は連続」を使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-2665",
+      "target": "t.an.uniform-derivative",
+      "kind": "counterexample",
+      "evidence": "(1) で sin(kx)/√k が 0 に一様収束するのに f_k′(0) が発散する例、(2) で導関数が一様収束しない例",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-2665",
+      "target": "t.an.uniform-derivative",
+      "kind": "proof",
+      "evidence": "(3) で、導関数が一様収束すれば極限が微分可能で f′ = lim f_k′ となることを平均値の定理で示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-005",
+      "target": "c.an.uniform-convergence",
+      "kind": "counterexample",
+      "evidence": "n x e^{−n x^2} が各点で 0 に収束するが sup が発散して一様収束しない例。[δ,1] では一様収束する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-2665",
+      "target": "c.an.uniform-convergence",
+      "kind": "definition_understanding",
+      "evidence": "(1)(2) で一様収束を sup の評価で確かめる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-018",
+      "target": "c.an.riemann-integral",
+      "kind": "definition_understanding",
+      "evidence": "上和・下和で可積分性を定義し、ディリクレ関数（可積分でない）とトマエ関数（可積分）を調べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-007",
+      "target": "t.de.gronwall",
+      "kind": "proof",
+      "evidence": "(4) で w = |y − z| に積分の不等式を立て、(e^{−Lx}W)′ ≤ 0 からグロンウォールの不等式を導いて一意性を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-003",
+      "target": "c.sr.series",
+      "kind": "calculation",
+      "evidence": "(3) で Σ n^2/2^n の和を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-013",
+      "target": "c.sr.series",
+      "kind": "conceptual_understanding",
+      "evidence": "交代調和級数の和を求め、項の並べ替えで和が変わることを部分和で確かめる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-003",
+      "target": "c.sr.power-series",
+      "kind": "calculation",
+      "evidence": "(2) で Σ x^n = 1/(1−x) から Σ n^2 x^n を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-019",
+      "target": "c.sr.power-series",
+      "kind": "calculation",
+      "evidence": "(1) でべき級数 Σ (n!)^2/(2n)! x^n の収束半径を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-003",
+      "target": "c.sr.geometric-series",
+      "kind": "calculation",
+      "evidence": "(2) の出発点として等比級数 Σ x^n = 1/(1−x)（|x| < 1）を使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-013",
+      "target": "c.sr.absolute-convergence",
+      "kind": "definition_understanding",
+      "evidence": "(2) で Σ (−1)^n/n^p が条件収束する p の範囲 0 < p ≤ 1 を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-019",
+      "target": "c.sr.radius-of-convergence",
+      "kind": "calculation",
+      "evidence": "(1) で係数の比 a_n/a_{n+1} → 4 から収束半径 4 を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-04-012",
+      "target": "c.sr.radius-of-convergence",
+      "kind": "calculation",
+      "evidence": "有理関数のテイラー展開の収束半径を、最も近い特異点までの距離として求める（複素数の範囲）",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-003",
+      "target": "t.sr.ratio-test",
+      "kind": "theorem_application",
+      "evidence": "(1) で b_{n+1}/b_n → 1/4 < 1 から比判定法で収束を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-003",
+      "target": "t.sr.termwise-diff",
+      "kind": "theorem_application",
+      "evidence": "(2) で「べき級数は収束円の内部で項別微分できる」を使って Σ n x^n、Σ n^2 x^n を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-012",
+      "target": "c.la.matrix",
+      "kind": "conceptual_understanding",
+      "evidence": "線形写像の表現行列を、基底の像の係数を列に並べて作り、基底変換 B = P^{−1}AP を扱う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-001",
+      "target": "c.la.determinant",
+      "kind": "calculation",
+      "evidence": "(1) で3次の行列式を定義の6項から計算する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-009",
+      "target": "c.la.determinant",
+      "kind": "calculation",
+      "evidence": "ヴァンデルモンド行列式を基本変形と余因子展開で因数分解する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-001",
+      "target": "t.la.det-invertible",
+      "kind": "theorem_application",
+      "evidence": "(2) で「逆行列をもたない ⟺ det = 0」から t を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-011",
+      "target": "c.la.linear-independence",
+      "kind": "proof",
+      "evidence": "(1) で生成系の1次独立性を調べ、(4) で次元公式の証明に基底の1次独立性を使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-002",
+      "target": "c.la.eigenvalue",
+      "kind": "calculation",
+      "evidence": "(1) で固有値 2, 5 を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-006",
+      "target": "c.la.eigenvalue",
+      "kind": "calculation",
+      "evidence": "(1) で実対称行列の固有値を求め、二次形式の最大・最小に使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-002",
+      "target": "c.la.char-poly",
+      "kind": "calculation",
+      "evidence": "(1) で det(A − λE) = (λ−2)(λ−5) を計算する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-007",
+      "target": "c.la.char-poly",
+      "kind": "calculation",
+      "evidence": "(1) で同伴行列の特性多項式 x^4 − 2x^2 + 1 を因数分解し、最小多項式と比べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-004",
+      "target": "c.la.char-poly",
+      "kind": "calculation",
+      "evidence": "特性多項式 det(xE − B) = (x − 2)^3 から固有値を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-002",
+      "target": "t.la.eigen-char-eq",
+      "kind": "theorem_application",
+      "evidence": "問題文で「固有値 ⟺ det(A − λE) = 0」を与え、(1) で固有値を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-002",
+      "target": "c.la.diagonalization",
+      "kind": "calculation",
+      "evidence": "(2) で固有ベクトルを並べた P で P^{−1}AP = diag(5, 2) とし、A^n = P D^n P^{−1} を計算する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-002",
+      "target": "t.la.distinct-diagonalizable",
+      "kind": "theorem_application",
+      "evidence": "(2) で相異なる固有値 5, 2 の固有ベクトルを並べた P で対角化する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-013",
+      "target": "c.la.diagonalization",
+      "kind": "conceptual_understanding",
+      "evidence": "固有空間の次元と重複度を比べて、対角化可能になるパラメータの値を決める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-004",
+      "target": "c.la.diagonalization",
+      "kind": "counterexample",
+      "evidence": "固有値 2 の固有空間が2次元で重複度 3 より小さく、対角化できない例",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-002",
+      "target": "c.la.matrix-power",
+      "kind": "calculation",
+      "evidence": "(2) で A^n の (1,1) 成分を対角化で求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-007",
+      "target": "c.la.matrix-power",
+      "kind": "calculation",
+      "evidence": "(3) で最小多項式による割り算の余りから C^{2026} を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-004",
+      "target": "c.la.jordan",
+      "kind": "calculation",
+      "evidence": "最小多項式と固有空間の次元からジョルダン標準形 J_2(2)⊕J_1(2) を決め、B^n を計算する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-008",
+      "target": "c.la.jordan",
+      "kind": "calculation",
+      "evidence": "階数の列 rank N^k からジョルダン細胞の個数と大きさを決める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-001",
+      "target": "c.de.separable",
+      "kind": "calculation",
+      "evidence": "(1) で y′ = 2xy を変数分離して解く",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-ODE-2800",
+      "target": "c.de.separable",
+      "kind": "calculation",
+      "evidence": "∫dx/(x(1+x^2)) で変数分離し、解が存在する初期値の条件を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-009",
+      "target": "c.de.linear-first-order",
+      "kind": "calculation",
+      "evidence": "問題文で y′ + P y = Q の形を与え、積分因子 e^{∫P} を掛けて解く",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-009",
+      "target": "t.de.linear-first-order-solution",
+      "kind": "theorem_application",
+      "evidence": "積分因子を掛けて (e^{∫P} y)′ = e^{∫P} Q とまとめ、初期値から定数を決める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-007",
+      "target": "c.de.ivp",
+      "kind": "conceptual_understanding",
+      "evidence": "初期値問題の逐次近似・厳密解・解が無数にある例を比べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-ODE-1160",
+      "target": "c.de.ivp",
+      "kind": "conceptual_understanding",
+      "evidence": "(1) で解の最大存在区間（局所存在まで）、(2) で一意性が破れる例を扱う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-007",
+      "target": "c.de.lipschitz",
+      "kind": "counterexample",
+      "evidence": "(3) で 3y^{2/3} が y = 0 の近くでリプシッツ条件をみたさないことと、解が無数にあることを結びつける",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-137",
+      "target": "c.de.lipschitz",
+      "kind": "counterexample",
+      "evidence": "√x が [0,1] で一様連続だがリプシッツ連続でないことを示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-007",
+      "target": "t.de.picard-lindelof",
+      "kind": "calculation",
+      "evidence": "(1) でピカールの逐次近似 φ_1, φ_2 を計算し、厳密解のテイラー展開と比べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-007",
+      "target": "t.de.picard-lindelof",
+      "kind": "counterexample",
+      "evidence": "(3) でリプシッツ条件をみたさない 3y^{2/3} では一意性が破れることを示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-ODE-1160",
+      "target": "t.de.picard-lindelof",
+      "kind": "counterexample",
+      "evidence": "(2) で x′ = 3x^{2/3} の非一意性について、存在一意性定理のどの仮定が破れているかを述べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-ODE-2805",
+      "target": "t.de.picard-lindelof",
+      "kind": "calculation",
+      "evidence": "x′ = 2tx と x′ = x^2 のピカール列を計算し、真の解のテイラー展開と比べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-004",
+      "target": "c.de.linear-system",
+      "kind": "calculation",
+      "evidence": "連立微分方程式 x′ = Ax の解を e^{tA} で求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-ODE-2801",
+      "target": "c.de.linear-system",
+      "kind": "calculation",
+      "evidence": "連立系 x′ = y, y′ = −2x − 2y の初期値問題を解く",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-05-004",
+      "target": "t.de.linear-system-eigen",
+      "kind": "counterexample",
+      "evidence": "固有値 1 が重根で対角化できず、A = I + N と分けて e^{tA} を計算する（固有ベクトルの解だけでは一般解にならない場合）",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-014",
+      "target": "c.an.uniform-continuity",
+      "kind": "definition_understanding",
+      "evidence": "問題文で一様連続の定義（δ は x,y によらない）を与え、x^2（[0,1]）と √x（[0,∞)）で条件をみたす δ の上限を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-014",
+      "target": "c.an.uniform-continuity",
+      "kind": "counterexample",
+      "evidence": "(3) sin(1/x) は (0,1) 上で連続だが一様連続でないことを示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-051",
+      "target": "t.an.heine-cantor",
+      "kind": "theorem_application",
+      "evidence": "(3) の ⇐ で「コンパクト区間上の連続関数は一様連続」を使い、[0,1] への連続な延長から一様連続を出す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-051",
+      "target": "c.an.cauchy-sequence",
+      "kind": "conceptual_understanding",
+      "evidence": "(3) の ⇒ で、一様連続な関数はコーシー列をコーシー列に写すことを使い、端点での極限の存在を出す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-011",
+      "target": "t.an.heine-cantor",
+      "kind": "theorem_application",
+      "evidence": "(1) の解答の冒頭で、[0,1] 上の連続関数 f が一様連続であることを使って分点をとる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-06-011",
+      "target": "c.an.cauchy-sequence",
+      "kind": "counterexample",
+      "evidence": "(2) (C[0,1], ‖·‖₁) の具体的なコーシー列が、その空間の中で収束しない（完備でない）ことを示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-010",
+      "target": "t.an.evt-multi",
+      "kind": "theorem_application",
+      "evidence": "(3) で「有界な閉集合上の連続関数は最大値をとる（最大値定理）」を使い、閉円板②での最大値を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-010",
+      "target": "t.an.evt-multi",
+      "kind": "counterexample",
+      "evidence": "(3) の後半：開円板①では f は √5 に近づくが最大値をとらない（閉でない集合では最大値の定理が使えない例）",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-MVA-044",
+      "target": "t.an.evt-multi",
+      "kind": "theorem_application",
+      "evidence": "(1) で楕円体 E がコンパクト（有界閉集合）であることを示し、連続関数 f が最大値・最小値をとることを述べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-112",
+      "target": "c.an.derivative",
+      "kind": "definition_understanding",
+      "evidence": "(4) |f| の a での微分可能性を、差分商 |f(a+h)|/h の極限（h→±0）で調べる",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-112",
+      "target": "t.an.chain-rule",
+      "kind": "theorem_application",
+      "evidence": "(1) f が近傍で一定符号なので f=±√(f²) と書き、√ が正の値で微分可能なことと合成関数の微分を使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-1282",
+      "target": "c.an.derivative",
+      "kind": "definition_understanding",
+      "evidence": "(3) f(x)=x|x| で f''(0) が存在しないことを、導関数の定義（差分商の極限）で示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-MVA-082",
+      "target": "t.an.lhopital-infinity",
+      "kind": "theorem_application",
+      "evidence": "(2) で ∫_R^∞ e^{-x²}dx ∼ e^{-R²}/(2R) を、R→∞ でのロピタルの定理（0/0 型）で示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-101",
+      "target": "t.an.lhopital-infinity",
+      "kind": "theorem_application",
+      "evidence": "(3) x f(x)/x に x→∞ でロピタル型の議論（分母 x→∞、(xf)'=f+xf'→L）を使って f→L を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-02-011",
+      "target": "t.an.chain-rule-multi",
+      "kind": "calculation",
+      "evidence": "(1) g(t)=f(cos t, sin t) に連鎖律 g'=f_x dx/dt + f_y dy/dt を使って g'(π/4) を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-MVA-041",
+      "target": "t.an.chain-rule-multi",
+      "kind": "calculation",
+      "evidence": "(1) u(x,y)=v(r,θ) のラプラシアンを、連鎖律で極座標の式に直す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-MVA-041",
+      "target": "t.an.ftc",
+      "kind": "theorem_application",
+      "evidence": "(2) F(x)=∫_x^{x²} e^{xt}/t dt の微分で、上端・下端の微分（微分積分学の基本定理と合成関数の微分）を使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-06-005",
+      "target": "t.an.ftc",
+      "kind": "calculation",
+      "evidence": "(1) (Kf)(x)=∫_0^x y f(y)dy + x∫_x^1 f(y)dy を微分して (Kf)'=∫_x^1 f、(Kf)''=−f を出す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-109",
+      "target": "t.an.ftc",
+      "kind": "theorem_application",
+      "evidence": "(1) の解答で u_n(x)=u_n(0)+∫_0^x u_n' と書き、導関数の一様収束から u_n の一様収束を出す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-109",
+      "target": "t.an.uniform-derivative",
+      "kind": "proof",
+      "evidence": "(1) u_n' が一様収束し u_n(0) が収束すれば、u_n は一様収束し極限は C¹ で u'=lim u_n' であることを示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-CAL-109",
+      "target": "t.an.uniform-derivative",
+      "kind": "counterexample",
+      "evidence": "(2)(3) sin(nx)/√n は 0 に一様収束するが導関数は収束しない、√(x²+1/n) の極限 |x| は微分可能でない",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-06-018",
+      "target": "t.la.distinct-eigen-independent",
+      "kind": "theorem_application",
+      "evidence": "(4) v_k=f^k v は h の相異なる固有値 λ−2k の固有ベクトルなので、0 でない限り 1 次独立であることを使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-LIN-005",
+      "target": "t.la.distinct-diagonalizable",
+      "kind": "theorem_application",
+      "evidence": "(2) 固有空間がすべて 1 次元なので、固有値が相異なるときに対角化可能（α≠0,−1）と結論する",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-003",
+      "target": "t.la.rank-nullity",
+      "kind": "theorem_application",
+      "evidence": "(3) 次元定理より、斉次方程式 Ax=0 の解空間の次元は 4−rank A=2",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-012",
+      "target": "t.la.rank-nullity",
+      "kind": "theorem_application",
+      "evidence": "(2) rank T=2 と次元定理から dim Ker T=3−2=1 を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-012",
+      "target": "c.la.representation-matrix",
+      "kind": "definition_understanding",
+      "evidence": "(1)(3) 基底 (1,x,x²) と (1,x+1,(x+1)²) に関する T の表現行列の成分を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-012",
+      "target": "c.la.kernel-image",
+      "kind": "calculation",
+      "evidence": "(2) Ker T が定数関数全体であることを求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-LIN-019",
+      "target": "t.la.rank-nullity",
+      "kind": "proof",
+      "evidence": "(1) A を Im A^k に制限した写像に次元定理を使い、r_k=r_{k+1}+d_k を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-LIN-074",
+      "target": "t.la.rank-nullity",
+      "kind": "proof",
+      "evidence": "(1) f を Im f に制限した写像に次元定理を使い、rank f=rank f²+dim(Ker f∩Im f) を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-LIN-061",
+      "target": "t.la.rank-nullity",
+      "kind": "theorem_application",
+      "evidence": "(1) 差分作用素 Δ の核が定数であることと次元定理から、像が V_{n−1} であることを出す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-009",
+      "target": "t.la.cofactor-expansion",
+      "kind": "conceptual_understanding",
+      "evidence": "問題文で第 1 列に関する余因子展開とクラメルの公式を与え、ヴァンデルモンド行列式とクラメルの公式の計算に使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-LIN-030",
+      "target": "t.la.cofactor-expansion",
+      "kind": "calculation",
+      "evidence": "(1) 第 4 行で第 1 列を掃き出してから余因子展開し、det M(a)=a²−6a+1 を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-LIN-225",
+      "target": "t.la.cofactor-expansion",
+      "kind": "proof",
+      "evidence": "(1) 最後の列で余因子展開し、u=v_j なら同じ列が 2 本あって 0 になることから直交性を示す",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-LIN-225",
+      "target": "t.la.det-basic-properties",
+      "kind": "theorem_application",
+      "evidence": "(1) 同じ列が 2 本ある行列式は 0（交代性）を使う",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-004",
+      "target": "t.an.substitution",
+      "kind": "calculation",
+      "evidence": "(3) x=sin²θ と置換して B(p,q)=2∫_0^{π/2} sin^{2p−1}θ cos^{2q−1}θ dθ を導く",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AN-01-006",
+      "target": "t.an.substitution",
+      "kind": "calculation",
+      "evidence": "(3) x=tanθ と置換して ∫_0^{π/2} log cosθ dθ を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "AL-01-013",
+      "target": "c.la.basis-dimension",
+      "kind": "calculation",
+      "evidence": "(2) a≠0 のとき、固有値 1 の固有空間の次元を求める",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    },
+    {
+      "problem": "GE-TOP-040",
+      "target": "t.an.sequential-continuity",
+      "kind": "conceptual_understanding",
+      "evidence": "(1) 距離空間の写像で ε-δ 連続 ⟺ 点列連続を示す（実数の場合の「点列による連続性」の一般化と逆向き）",
+      "basis": "solution-read",
+      "author": "ai",
+      "status": "draft"
+    }
+  ]
 }

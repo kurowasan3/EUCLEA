@@ -2077,7 +2077,7 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "$D>0,\\ f_{xx}(p)>0$ のとき：$f_{xx}f_{yy}>f_{xy}^2\\ge0$ より $f_{yy}(p)>0$ で、$H_f(p)$ の固有値はともに正（積 $D>0$、和 $f_{xx}+f_{yy}>0$）。最小の固有値を $m>0$ とすると $Q_p(h)\\ge m|h|^2$。",
+            "text": "$D>0,\\ f_{xx}(p)>0$ のとき：$H_f(p)$ に L1 を使うと、小さい方の固有値 $m>0$ について $Q_p(h)\\ge m|h|^2$（一般の実対称行列のスペクトル定理は使わない）。",
             "uses": [
               "c.an.hessian",
               "c.la.eigenvalue",
@@ -2087,11 +2087,8 @@
               "H3"
             ],
             "from": [],
-            "unregistered": [
-              {
-                "kind": "theorem",
-                "text": "実対称行列は直交行列で対角化でき、最小の固有値 $m$ について $h^{\\mathsf T}Hh\\ge m\\|h\\|^2$（実対称行列のスペクトル定理）"
-              }
+            "lemmas": [
+              "L1"
             ]
           },
           {
@@ -2148,6 +2145,18 @@
               "S5",
               "S6"
             ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "$2\\times2$ 実対称行列 $H=\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$ で $a>0$、$ac-b^2>0$ のとき、小さい方の固有値 $m=\\frac{a+c-\\sqrt{(a-c)^2+4b^2}}2$ は正で、すべての $h\\in\\mathbb R^2$ で $h^{\\mathsf T}Hh\\ge m|h|^2$。",
+            "justification": "固有多項式 $\\lambda^2-(a+c)\\lambda+(ac-b^2)$ の判別式は $(a-c)^2+4b^2\\ge0$ なので固有値は実数で、積 $ac-b^2>0$・和 $a+c>0$（$c>b^2/a\\ge0$）よりどちらも正。$H'=H-mE$ について、$\\det H'=\\varphi_H(m)=0$ なので $(a-m)(c-m)=b^2\\ge0$、和 $(a-m)+(c-m)=\\sqrt{(a-c)^2+4b^2}\\ge0$ なので $a-m,\\ c-m\\ge0$。$a-m>0$ なら平方完成で $(a-m)\\,h^{\\mathsf T}H'h=((a-m)h_1+bh_2)^2\\ge0$。$a-m=0$ なら $b=0$ で $h^{\\mathsf T}H'h=(c-m)h_2^2\\ge0$。よって $h^{\\mathsf T}Hh-m|h|^2=h^{\\mathsf T}H'h\\ge0$。",
+            "uses": [
+              "c.la.char-poly",
+              "c.la.eigenvalue"
+            ],
+            "hypotheses": []
           }
         ]
       },
@@ -3492,18 +3501,13 @@
             "role": "claim",
             "text": "余因子展開により $A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$。",
             "uses": [
-              "c.la.determinant"
+              "c.la.determinant",
+              "t.la.cofactor-expansion"
             ],
             "hypotheses": [
               "H1"
             ],
-            "from": [],
-            "unregistered": [
-              {
-                "kind": "theorem",
-                "text": "余因子展開（$A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$）"
-              }
-            ]
+            "from": []
           },
           {
             "id": "S3",
@@ -4109,7 +4113,8 @@
             "text": "H2 より $V'=u\\le C+LV$。$e^{-L(t-t_0)}$ を掛けると $\\left(e^{-L(t-t_0)}V\\right)'\\le Ce^{-L(t-t_0)}$。",
             "uses": [
               "c.an.derivative",
-              "t.an.derivative-rules"
+              "t.an.derivative-rules",
+              "t.an.exp-properties"
             ],
             "hypotheses": [
               "H2"
@@ -4124,7 +4129,8 @@
             "text": "導関数が右辺以下の関数どうしの差は単調減少（平均値の定理）なので、$t_0$ から積分して $e^{-L(t-t_0)}V(t)\\le\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$（$L>0$。$L=0$ なら $u\\le C$ で明らか）。",
             "uses": [
               "t.an.mvt",
-              "t.an.derivative-rules"
+              "t.an.derivative-rules",
+              "t.an.exp-properties"
             ],
             "hypotheses": [],
             "from": [
@@ -4147,7 +4153,8 @@
       },
       "statement_uses": [
         "c.an.riemann-integral",
-        "c.an.continuity"
+        "c.an.continuity",
+        "c.an.exponential"
       ],
       "examples": [
         {
@@ -4272,10 +4279,11 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))\\,ds$ を考える。$f$ は実数値（H2）で、$x_k$ が連続でグラフが $R$（H1）に入れば、積分の性質から $|x_{k+1}(t)-x_0|\\le M|t-t_0|\\le Mh\\le b$ なので $x_{k+1}$ もそうなる。帰納法で、すべての $x_k$ は $[t_0-h,t_0+h]$ で連続で、グラフが $R$ に入る。",
+            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))\\,ds$ を考える。$f$ は実数値（H2）で、$x_k$ が連続でグラフが $R$（H1）に入れば、積分の性質から $|x_{k+1}(t)-x_0|\\le M|t-t_0|\\le Mh\\le b$ なので $x_{k+1}$ もそうなる。帰納法で、すべての $x_k$ は $[t_0-h,t_0+h]$ で連続で、グラフが $R$ に入る。（$M$ は、有界閉集合 $R$ の上の連続関数 $|f|$ の最大値で、多変数の最大値の定理により存在する）",
             "uses": [
               "c.an.continuity",
-              "t.an.integral-properties"
+              "t.an.integral-properties",
+              "t.an.evt-multi"
             ],
             "hypotheses": [
               "H1",
@@ -4284,12 +4292,6 @@
             ],
             "from": [
               "S1"
-            ],
-            "unregistered": [
-              {
-                "kind": "theorem",
-                "text": "有界閉集合（$R$）の上の連続関数は最大値をとる（多変数の最大値・最小値の定理。$M$ の存在）"
-              }
             ]
           },
           {
@@ -4372,17 +4374,12 @@
           {
             "id": "L1",
             "statement": "（時間の反転）$J$ の $t\\le t_0$ の部分で $u(t)\\le L\\int_t^{t_0}u$ なら、$v(s)=u(2t_0-s)$ は $s\\ge t_0$（$2t_0-s\\in J$）で $v(s)\\le L\\int_{t_0}^sv$ をみたす。",
-            "justification": "$\\int_t^{t_0}u(r)\\,dr$ で $r=2t_0-\\sigma$ と置き換えると $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_{t_0}^sv$（$s=2t_0-t$）。$v$ は連続で $v\\ge0$ なので、グロンウォールの不等式の仮定の形になる。",
+            "justification": "$\\int_t^{t_0}u(r)\\,dr$ で $r=2t_0-\\sigma$ と置換積分（$\\varphi(\\sigma)=2t_0-\\sigma$）で置き換えると $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_{t_0}^sv$（$s=2t_0-t$）。$v$ は連続で $v\\ge0$ なので、グロンウォールの不等式の仮定の形になる。",
             "uses": [
-              "t.an.integral-properties"
+              "t.an.integral-properties",
+              "t.an.substitution"
             ],
-            "hypotheses": [],
-            "unregistered": [
-              {
-                "kind": "identity",
-                "text": "1 次の変数変換 $r=2t_0-\\sigma$ による定積分の置換（向きの反転）"
-              }
-            ]
+            "hypotheses": []
           }
         ]
       },
@@ -4522,7 +4519,8 @@
             "uses": [
               "c.an.derivative",
               "t.an.derivative-rules",
-              "t.an.chain-rule"
+              "t.an.chain-rule",
+              "t.an.exp-properties"
             ],
             "hypotheses": [],
             "from": [
@@ -4552,7 +4550,8 @@
               "t.an.ftc",
               "c.de.linear-first-order",
               "t.an.derivative-rules",
-              "t.an.chain-rule"
+              "t.an.chain-rule",
+              "t.an.exp-properties"
             ],
             "hypotheses": [],
             "from": [
@@ -4575,7 +4574,8 @@
       "statement_uses": [
         "c.de.linear-first-order",
         "c.de.ivp",
-        "c.an.riemann-integral"
+        "c.an.riemann-integral",
+        "c.an.exponential"
       ],
       "examples": [
         {
@@ -4665,7 +4665,8 @@
             "uses": [
               "c.la.eigenvalue",
               "c.de.linear-system",
-              "t.an.derivative-rules"
+              "t.an.derivative-rules",
+              "t.an.exp-properties"
             ],
             "hypotheses": [
               "H1",
@@ -4721,7 +4722,8 @@
       "statement_uses": [
         "c.de.linear-system",
         "c.la.eigenvalue",
-        "c.la.linear-independence"
+        "c.la.linear-independence",
+        "c.an.exponential"
       ],
       "examples": [
         {
@@ -5183,18 +5185,18 @@
     },
     {
       "id": "t.an.derivative-rules",
-      "name": "微分の基本公式（和・積・べき・指数関数）",
+      "name": "微分の基本公式（和・積・べき）",
       "area": "an",
       "kind": "identity",
       "category": "微分",
-      "statement": "$f,g$ が $a$ で微分可能なら、$f+g$、$cf$、$fg$ も $a$ で微分可能で、$(f+g)'=f'+g'$、$(cf)'=cf'$、$(fg)'=f'g+fg'$（$a$ で）。また、整数 $k$ について $(t^k)'=kt^{k-1}$（$k<0$ なら $t\\ne0$ で）、$c\\in\\mathbb R$ について $(e^{ct})'=ce^{ct}$。",
+      "statement": "$f,g$ が $a$ で微分可能なら、$f+g$、$cf$、$fg$ も $a$ で微分可能で、$(f+g)'=f'+g'$、$(cf)'=cf'$、$(fg)'=f'g+fg'$（$a$ で）。また、整数 $k$ について $(t^k)'=kt^{k-1}$（$k<0$ なら $t\\ne0$ で）。指数関数の微分は {{t:t.an.exp-properties}}。",
       "hypotheses": [
         {
           "id": "H1",
           "text": "$f,g$ は $a$ を含む開区間で定義され、$a$ で微分可能"
         }
       ],
-      "conclusion": "$(f+g)'=f'+g'$、$(cf)'=cf'$、$(fg)'=f'g+fg'$、$(t^k)'=kt^{k-1}$、$(e^{ct})'=ce^{ct}$。",
+      "conclusion": "$(f+g)'=f'+g'$、$(cf)'=cf'$、$(fg)'=f'g+fg'$、$(t^k)'=kt^{k-1}$。",
       "intuition": "積の微分は、縦と横の長さが同時に変わる長方形の面積の増え方：$\\Delta(fg)\\approx f'g\\,\\Delta t+fg'\\,\\Delta t$。",
       "proofIdea": "差分商を分解して、極限の和・積の性質を使う。積では、$g$ の連続性（微分可能なら連続）が要る。",
       "proof": {
@@ -5241,31 +5243,13 @@
           },
           {
             "id": "S4",
-            "role": "claim",
-            "text": "（指数関数）$c\\ne0$ なら $\\frac{e^{c(t+h)}-e^{ct}}h=ce^{ct}\\cdot\\frac{e^{ch}-1}{ch}\\to ce^{ct}$。$c=0$ なら定数で、微分は $0$。",
-            "uses": [
-              "c.an.derivative",
-              "t.an.limit-laws"
-            ],
-            "hypotheses": [],
-            "from": [],
-            "unregistered": [
-              {
-                "kind": "identity",
-                "text": "指数関数の性質 $e^{x+y}=e^xe^y$ と $\\lim_{h\\to0}\\frac{e^h-1}h=1$（指数関数の定義による）"
-              }
-            ]
-          },
-          {
-            "id": "S5",
             "role": "conclusion",
-            "text": "S1〜S4 で各公式が示された。",
+            "text": "S1〜S3 で各公式が示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
               "S1",
-              "S3",
-              "S4"
+              "S3"
             ]
           }
         ]
@@ -5277,10 +5261,6 @@
         {
           "text": "$(x\\sin x)'=\\sin x+x\\cos x$。",
           "check": "pr"
-        },
-        {
-          "text": "$(e^{2t})'=2e^{2t}$。",
-          "check": "ex"
         }
       ],
       "failures": [
@@ -5304,14 +5284,6 @@
           "of": "x*sin(x)",
           "expect": "sin(x)+x*cos(x)",
           "claim": "(x sin x)′ = sin x + x cos x",
-          "mode": "numeric"
-        },
-        {
-          "id": "ex",
-          "type": "derivative",
-          "of": "exp(2*x)",
-          "expect": "2*exp(2*x)",
-          "claim": "(e^{2x})′ = 2e^{2x}",
           "mode": "numeric"
         },
         {
@@ -6156,21 +6128,16 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "S1 を繰り返す。$n$ 次元の空間の一次独立な組は $n$ 個以下なので、高々 $n-k$ 回で止まる。止まったとき、組は一次独立で $V$ を張るので基底。",
+            "text": "S1 を繰り返す。$V$ の基底（$n$ 個）は $V$ を張るので、交換定理より一次独立な組は $n$ 個以下で、高々 $n-k$ 回で止まる。止まったとき、組は一次独立で $V$ を張るので基底。",
             "uses": [
-              "c.la.basis-dimension"
+              "c.la.basis-dimension",
+              "t.la.steinitz"
             ],
             "hypotheses": [
               "H1"
             ],
             "from": [
               "S1"
-            ],
-            "unregistered": [
-              {
-                "kind": "theorem",
-                "text": "$n$ 次元の空間の一次独立な組は $n$ 個以下（シュタイニッツの交換定理）"
-              }
             ]
           },
           {
@@ -6272,22 +6239,17 @@
           {
             "id": "S1",
             "role": "setup",
-            "text": "$\\operatorname{Ker}T$ は $V$ の部分空間で（H2）、有限次元。その基底 $u_1,\\dots,u_k$ を、基底の延長の補題で $V$ の基底 $u_1,\\dots,u_k,w_1,\\dots,w_r$ に延長する（$k+r=\\dim V$）。",
+            "text": "$\\operatorname{Ker}T$ は $V$ の部分空間（H2）なので、部分空間の次元の補題より有限次元。その基底 $u_1,\\dots,u_k$ を、基底の延長の補題で $V$ の基底 $u_1,\\dots,u_k,w_1,\\dots,w_r$ に延長する（$k+r=\\dim V$）。",
             "uses": [
               "c.la.kernel-image",
-              "t.la.basis-extension"
+              "t.la.basis-extension",
+              "t.la.subspace-dimension"
             ],
             "hypotheses": [
               "H1",
               "H2"
             ],
-            "from": [],
-            "unregistered": [
-              {
-                "kind": "theorem",
-                "text": "有限次元の空間の部分空間は有限次元（基底をもつ）"
-              }
-            ]
+            "from": []
           },
           {
             "id": "S2",
@@ -6433,10 +6395,10 @@
           {
             "id": "S1",
             "role": "claim",
-            "text": "次元定理より $\\dim\\operatorname{Ker}A+\\operatorname{rank}A=n$。よって $\\operatorname{Ker}A=\\{0\\}\\iff\\operatorname{rank}A=n$。$\\operatorname{Im}A$ の基底（$n$ 個）を $K^n$ の基底に延長しても $n$ 個のままなので、$\\operatorname{rank}A=n\\iff\\operatorname{Im}A=K^n$。よって (a) $\\iff$ (b)。",
+            "text": "次元定理より $\\dim\\operatorname{Ker}A+\\operatorname{rank}A=n$。よって $\\operatorname{Ker}A=\\{0\\}\\iff\\operatorname{rank}A=n$。部分空間の次元の補題より、$\\operatorname{rank}A=\\dim\\operatorname{Im}A=n\\iff\\operatorname{Im}A=K^n$。よって (a) $\\iff$ (b)。",
             "uses": [
               "t.la.rank-nullity",
-              "t.la.basis-extension",
+              "t.la.subspace-dimension",
               "c.la.kernel-image"
             ],
             "hypotheses": [
@@ -6584,36 +6546,27 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "$D(b_1,\\dots,b_n)=\\det(Ab_1\\cdots Ab_n)$ は、行列式の多重線形性・交代性と $x\\mapsto Ax$ の線形性から、各 $b_j$ について線形で、2つの $b_j$ が等しければ $0$。",
+            "text": "$D(b_1,\\dots,b_n)=\\det(Ab_1\\cdots Ab_n)$ は、行列式の基本性質（各列について線形・2 つの列が等しければ $0$）と $x\\mapsto Ax$ の線形性から、各 $b_j$ について線形で、2 つの $b_j$ が等しければ $0$。",
             "uses": [
               "c.la.determinant",
-              "c.la.linear-map"
+              "c.la.linear-map",
+              "t.la.det-basic-properties"
             ],
             "hypotheses": [],
             "from": [
               "S1"
-            ],
-            "unregistered": [
-              {
-                "kind": "identity",
-                "text": "行列式は各列について線形で、2つの列が等しければ $0$（多重線形性・交代性。定義の式から出る）"
-              }
             ]
           },
           {
             "id": "S3",
             "role": "claim",
-            "text": "多重線形で交代的な関数は $D(B)=D(E)\\det B$ と書ける。",
-            "uses": [],
+            "text": "行列式の特徴づけより $D(B)=D(E)\\det B$。",
+            "uses": [
+              "t.la.det-characterization"
+            ],
             "hypotheses": [],
             "from": [
               "S2"
-            ],
-            "unregistered": [
-              {
-                "kind": "theorem",
-                "text": "列について多重線形・交代的な関数 $D$ は $D(B)=D(E)\\det B$（行列式の特徴づけ）"
-              }
             ]
           },
           {
@@ -6773,11 +6726,12 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))\\,ds$ を考える。$f$ は $\\mathbb R^n$ 値（H2）で、$x_k$ が連続でグラフが $R$（H1）に入れば、L1 から $\\|x_{k+1}(t)-x_0\\|\\le M|t-t_0|\\le Mh\\le b$ なので $x_{k+1}$ もそうなる。帰納法で、すべての $x_k$ は $[t_0-h,t_0+h]$ で連続で、グラフが $R$ に入る。",
+            "text": "逐次近似 $x_0(t)\\equiv x_0$、$x_{k+1}(t)=x_0+\\int_{t_0}^tf(s,x_k(s))\\,ds$ を考える。$f$ は $\\mathbb R^n$ 値（H2）で、$x_k$ が連続でグラフが $R$（H1）に入れば、L1 から $\\|x_{k+1}(t)-x_0\\|\\le M|t-t_0|\\le Mh\\le b$ なので $x_{k+1}$ もそうなる。帰納法で、すべての $x_k$ は $[t_0-h,t_0+h]$ で連続で、グラフが $R$ に入る。（$M$ は、有界閉集合 $R$ の上の連続関数 $\\|f\\|$ の最大値で、多変数の最大値の定理により存在する）",
             "uses": [
               "c.an.continuity",
               "t.an.integral-properties",
-              "c.la.norm"
+              "c.la.norm",
+              "t.an.evt-multi"
             ],
             "hypotheses": [
               "H1",
@@ -6789,12 +6743,6 @@
             ],
             "lemmas": [
               "L1"
-            ],
-            "unregistered": [
-              {
-                "kind": "theorem",
-                "text": "有界閉集合（$R$）の上の連続関数は最大値をとる（多変数の最大値・最小値の定理。$M$ の存在）"
-              }
             ]
           },
           {
@@ -6885,12 +6833,13 @@
           {
             "id": "L1",
             "statement": "連続な $g:[\\alpha,\\beta]\\to\\mathbb R^n$ について $\\left\\|\\int_\\alpha^\\beta g\\right\\|\\le\\int_\\alpha^\\beta\\|g\\|$（積分は成分ごと）。",
-            "justification": "リーマン和で $\\left\\|\\sum g(\\xi_i)\\Delta_i\\right\\|\\le\\sum\\|g(\\xi_i)\\|\\Delta_i$（ノルムの三角不等式）。分割を細かくして極限をとる：成分ごとのリーマン和はそれぞれの積分に、$\\|g\\|$（連続）のリーマン和は $\\int\\|g\\|$ に近づき、ノルムは連続なので左辺は $\\left\\|\\int g\\right\\|$ に近づく。",
+            "justification": "リーマン和で $\\left\\|\\sum g(\\xi_i)\\Delta_i\\right\\|\\le\\sum\\|g(\\xi_i)\\|\\Delta_i$（ノルムの三角不等式、コーシー＝シュワルツの不等式の定理）。分割を細かくして極限をとる：成分ごとのリーマン和はそれぞれの積分に、$\\|g\\|$（連続）のリーマン和は $\\int\\|g\\|$ に近づき、ノルムは連続なので左辺は $\\left\\|\\int g\\right\\|$ に近づく。",
             "uses": [
               "c.la.norm",
               "t.an.integral-properties",
               "c.an.riemann-integral",
-              "t.an.limit-laws"
+              "t.an.limit-laws",
+              "t.la.cauchy-schwarz"
             ],
             "hypotheses": []
           },
@@ -6908,17 +6857,12 @@
           {
             "id": "L3",
             "statement": "（時間の反転）$J$ の $t\\le t_0$ の部分で $u(t)\\le L\\int_t^{t_0}u$ なら、$v(s)=u(2t_0-s)$ は $s\\ge t_0$（$2t_0-s\\in J$）で $v(s)\\le L\\int_{t_0}^sv$ をみたす。",
-            "justification": "$\\int_t^{t_0}u(r)\\,dr$ で $r=2t_0-\\sigma$ と置き換えると $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_{t_0}^sv$（$s=2t_0-t$）。$v$ は連続で $v\\ge0$ なので、グロンウォールの不等式の仮定の形になる。",
+            "justification": "$\\int_t^{t_0}u(r)\\,dr$ で $r=2t_0-\\sigma$ と置換積分（$\\varphi(\\sigma)=2t_0-\\sigma$）で置き換えると $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_{t_0}^sv$（$s=2t_0-t$）。$v$ は連続で $v\\ge0$ なので、グロンウォールの不等式の仮定の形になる。",
             "uses": [
-              "t.an.integral-properties"
+              "t.an.integral-properties",
+              "t.an.substitution"
             ],
-            "hypotheses": [],
-            "unregistered": [
-              {
-                "kind": "identity",
-                "text": "1 次の変数変換 $r=2t_0-\\sigma$ による定積分の置換（向きの反転）"
-              }
-            ]
+            "hypotheses": []
           }
         ]
       },
@@ -6994,6 +6938,1446 @@
         "lipschitz": "H5",
         "existence": "C1",
         "uniqueness": "C2"
+      }
+    },
+    {
+      "id": "t.la.sign-multiplicative",
+      "name": "置換の符号の性質（乗法性・互換の符号・互換の積への分解）",
+      "area": "la",
+      "kind": "proposition",
+      "category": "行列式",
+      "statement": "$\\sigma,\\tau\\in S_n$ について (i) $\\operatorname{sgn}\\sigma=\\pm1$、$\\operatorname{sgn}(\\sigma\\tau)=\\operatorname{sgn}\\sigma\\operatorname{sgn}\\tau$、$\\operatorname{sgn}\\sigma^{-1}=\\operatorname{sgn}\\sigma$。(ii) 互換の符号は $-1$。(iii) $n\\ge2$ なら、すべての置換は互換の積で書ける（恒等置換は 0 個の積）。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$\\sigma,\\tau\\in S_n$（置換は $\\{1,\\dots,n\\}$ の全単射）。(iii) では $n\\ge2$"
+        }
+      ],
+      "conclusion": "(i) 符号は $\\pm1$ で乗法的、逆置換の符号は同じ。(ii) 互換の符号は $-1$。(iii) 置換は互換の積。",
+      "intuition": "符号は「逆転の数の偶奇」。並べ替えを続けて行えば、偶奇は足し算（符号は掛け算）になる。",
+      "proofIdea": "符号の積の式を、$\\tau$ で並べ替えた対に分ける。互換は、負になる因子の数を数える。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$\\sigma$ は全単射なので、分子 $\\sigma(j)-\\sigma(i)$（$i<j$）は、すべての対 $\\{p,q\\}$ の差 $\\pm(q-p)$ をちょうど1回ずつ動く。よって $|\\operatorname{sgn}\\sigma|=1$。",
+            "uses": [
+              "c.la.permutation"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$\\operatorname{sgn}(\\sigma\\tau)=\\prod_{i<j}\\frac{\\sigma(\\tau(j))-\\sigma(\\tau(i))}{\\tau(j)-\\tau(i)}\\cdot\\prod_{i<j}\\frac{\\tau(j)-\\tau(i)}{j-i}$。第1の積の各因子は $i,j$ を入れ替えても変わらないので、対 $\\{\\tau(i),\\tau(j)\\}$ について積をとり直すと $\\operatorname{sgn}\\sigma$。よって $\\operatorname{sgn}(\\sigma\\tau)=\\operatorname{sgn}\\sigma\\operatorname{sgn}\\tau$。$\\sigma\\sigma^{-1}=\\mathrm{id}$（符号 $1$）から $\\operatorname{sgn}\\sigma^{-1}=\\operatorname{sgn}\\sigma$（$\\pm1$ の逆数は自分）。",
+            "uses": [
+              "c.la.permutation"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "互換 $(k\\ l)$（$k<l$）の符号の積で負になる因子は、対 $(k,l)$ と、$k<m<l$ の対 $(k,m)$・$(m,l)$（$2(l-k-1)$ 個）。合計は奇数個なので符号は $-1$。",
+            "uses": [
+              "c.la.permutation"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$n$ についての帰納法。$\\sigma(n)=n$ なら $\\sigma$ は $S_{n-1}$ の置換とみなせる。$\\sigma(n)\\ne n$ なら $\\rho=(\\sigma(n)\\ n)\\sigma$ は $n$ を動かさないので、帰納法の仮定で互換の積、$\\sigma=(\\sigma(n)\\ n)\\rho$ も互換の積（$n=2$ では $S_2$ の元は恒等置換か互換）。",
+            "uses": [
+              "c.la.permutation"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "S2・S3・S4 で (i)〜(iii) が示された。特に、$\\sigma$ を $r$ 個の互換の積に書けば $\\operatorname{sgn}\\sigma=(-1)^r$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3",
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.permutation"
+      ],
+      "examples": [
+        {
+          "text": "$1\\to2\\to3\\to1$ は $(1\\ 3)(1\\ 2)$ と書け、符号は $(-1)^2=1$。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "全単射でない写像には符号が定まらない：$1\\mapsto1,\\ 2\\mapsto1$ では $\\frac{\\sigma(2)-\\sigma(1)}{2-1}=0$ で、$\\pm1$ にならない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "互換の積への分け方は一通りではない（$(1\\ 2)=(1\\ 3)(2\\ 3)(1\\ 3)$）。一意なのは個数の偶奇だけ。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.det-basic-properties",
+      "name": "行列式の基本性質（転置・多重線形性・交代性・正規化）",
+      "area": "la",
+      "kind": "proposition",
+      "category": "行列式",
+      "statement": "$n$ 次正方行列 $A$ について：(i) $\\det{}^tA=\\det A$。(ii) $\\det$ は各行・各列について線形。(iii) 2 つの行（列）を入れ替えると符号が変わり、2 つの行（列）が等しければ $\\det A=0$。(iv) $\\det E=1$。(v) ある行（列）の定数倍を別の行（列）に加えても値は変わらない。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列（$\\det$ はライプニッツの式 $\\det A=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}\\sigma\\,a_{1\\sigma(1)}\\cdots a_{n\\sigma(n)}$ で定義）"
+        }
+      ],
+      "conclusion": "(i) 転置で不変。(ii) 各行・各列について線形（多重線形性）。(iii) 入れ替えで符号が変わり、等しい行（列）があれば $0$（交代性）。(iv) $\\det E=1$（正規化）。(v) 行（列）の基本変形（加える操作）で不変。",
+      "intuition": "行列式は、列ベクトルが張る平行体の「向きつき体積」。1 辺を伸ばせば体積は比例し（線形）、2 辺が重なればつぶれて $0$（交代）、単位立方体の体積は $1$（正規化）。",
+      "proofIdea": "ライプニッツの式の各項が、各行・各列から 1 つずつ成分を選んだ積であることを使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "（iv）$\\det E$ では、$\\sigma=\\mathrm{id}$ の項だけが $0$ でなく、その値は $1$。",
+            "uses": [
+              "c.la.determinant"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "（i）$\\prod_ia_{\\sigma(i)i}=\\prod_ja_{j\\sigma^{-1}(j)}$（並べ替え）と $\\operatorname{sgn}\\sigma^{-1}=\\operatorname{sgn}\\sigma$ から、$\\det{}^tA=\\sum_\\sigma\\operatorname{sgn}\\sigma^{-1}\\prod_ja_{j\\sigma^{-1}(j)}$。$\\sigma\\mapsto\\sigma^{-1}$ は $S_n$ の全単射なので、これは $\\det A$。",
+            "uses": [
+              "c.la.determinant",
+              "t.la.sign-multiplicative"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（ii）各項は第 $i$ 行の成分 $a_{i\\sigma(i)}$ をちょうど 1 つ含むので、第 $i$ 行について線形。列については (i) で行に直す。",
+            "uses": [
+              "c.la.determinant"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "（iii）第 $k,l$ 行を入れ替えた行列 $A'$ では $a'_{i\\sigma(i)}=a_{\\tau(i)\\sigma(i)}$（$\\tau=(k\\ l)$）。$\\rho=\\sigma\\tau$ と置き換えると $\\det A'=\\sum_\\rho\\operatorname{sgn}(\\rho\\tau)\\prod_ia_{i\\rho(i)}=-\\det A$。第 $k,l$ 行が等しいとき、$\\sigma$ の項と $\\sigma\\tau$ の項は積が等しく符号が逆なので、対にして打ち消し合い $\\det A=0$（体の標数によらない）。列は (i) で行に直す。",
+            "uses": [
+              "c.la.determinant",
+              "t.la.sign-multiplicative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "（v）第 $k$ 行に第 $l$ 行の $c$ 倍を加えると、(ii) で $\\det A+c\\det A''$（$A''$ は第 $k$ 行を第 $l$ 行で置き換えた行列）。(iii) より $\\det A''=0$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S4"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "conclusion",
+            "text": "S1〜S5 で (i)〜(v) が示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S5"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.determinant",
+        "c.la.matrix"
+      ],
+      "examples": [
+        {
+          "text": "$\\det\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}=-2$、行を入れ替えて $\\det\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}=2$。",
+          "check": "sw"
+        }
+      ],
+      "failures": [
+        {
+          "text": "正方行列でないと行列式は定義されない（$2\\times3$ 行列にはライプニッツの式の和がない）。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$\\det(cA)=c\\det A$ ではない：各行が $c$ 倍されるので $c^n\\det A$（$\\det(2E_2)=4$）。",
+          "kind": "misconception",
+          "check": "ce"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "sw",
+          "type": "determinant",
+          "matrix": "3 4; 1 2",
+          "expect": "2",
+          "claim": "det[[3,4],[1,2]] = 2",
+          "mode": "exact"
+        },
+        {
+          "id": "ce",
+          "type": "determinant",
+          "matrix": "2 0; 0 2",
+          "expect": "4",
+          "claim": "det(2E₂) = 4",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.det-characterization",
+      "name": "行列式の特徴づけ（多重線形・交代的な関数の一意性）",
+      "area": "la",
+      "kind": "theorem",
+      "category": "行列式",
+      "statement": "$n$ 次正方行列の列の関数 $D$ が、各列について線形で、2 つの列が等しければ $0$ となるなら、すべての $B$ について $D(B)=D(E)\\det B$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$D$ は $n$ 次正方行列（$n$ 本の列ベクトル）の関数で、各列について線形（多重線形）"
+        },
+        {
+          "id": "H2",
+          "text": "$D$ は交代的：2 つの列が等しければ $D=0$"
+        }
+      ],
+      "conclusion": "$D(B)=D(E)\\det B$。特に $D(E)=1$ なら $D=\\det$。",
+      "intuition": "多重線形・交代的な関数は、単位立方体での値だけで決まる。体積を測る方法は、尺度を除いて行列式しかない。",
+      "proofIdea": "各列を標準基底で展開し、多重線形性で $n^n$ 項に分ける。交代性で重複のある項が消え、残りは置換ごとの項になる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$b_j=\\sum_ib_{ij}e_i$ と書き、H1 で各列を展開すると $D(B)=\\sum_{i_1,\\dots,i_n}b_{i_11}\\cdots b_{i_nn}\\,D(e_{i_1},\\dots,e_{i_n})$。",
+            "uses": [
+              "c.la.matrix"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$i_1,\\dots,i_n$ に重複があれば、H2 より $D(e_{i_1},\\dots,e_{i_n})=0$。残るのは $i_j=\\sigma(j)$（$\\sigma\\in S_n$）の項。",
+            "uses": [
+              "c.la.permutation"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$\\sigma$ を互換 $r$ 個の積に書くと、L1 より列の入れ替えのたびに符号が変わるので $D(e_{\\sigma(1)},\\dots,e_{\\sigma(n)})=(-1)^rD(E)=\\operatorname{sgn}\\sigma\\,D(E)$。",
+            "uses": [
+              "t.la.sign-multiplicative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "よって $D(B)=D(E)\\sum_\\sigma\\operatorname{sgn}\\sigma\\prod_jb_{\\sigma(j)j}$。$\\prod_jb_{\\sigma(j)j}=\\prod_ib_{i\\sigma^{-1}(i)}$、$\\operatorname{sgn}\\sigma=\\operatorname{sgn}\\sigma^{-1}$ で、$\\sigma\\mapsto\\sigma^{-1}$ と置き換えると和は $\\det B$（ライプニッツの式）。",
+            "uses": [
+              "c.la.determinant",
+              "t.la.sign-multiplicative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "$D(B)=D(E)\\det B$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "$D$ の 2 つの列を入れ替えると、値の符号が変わる。",
+            "justification": "第 $k,l$ 列に $x+y$ を入れると H2 より $0=D(\\dots,x+y,\\dots,x+y,\\dots)$。H1 で展開すると $D(\\dots,x,\\dots,x,\\dots)+D(\\dots,x,\\dots,y,\\dots)+D(\\dots,y,\\dots,x,\\dots)+D(\\dots,y,\\dots,y,\\dots)$ で、第 1・4 項は H2 で $0$。よって入れ替えると符号が変わる（逆向き「入れ替えで符号が変わるなら交代的」は標数 2 で成り立たないので使わない）。",
+            "uses": [],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.determinant",
+        "c.la.matrix"
+      ],
+      "examples": [
+        {
+          "text": "$D(B)=\\det(AB)$（$A$ は固定）は多重線形・交代的なので、$\\det(AB)=D(E)\\det B=\\det A\\det B$（行列式の乗法性）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "交代的でないと成り立たない：$D(B)=b_{11}b_{22}$（2 次）は各列について線形だが、$D(E)\\det B=b_{11}b_{22}-b_{12}b_{21}$ と一致しない。",
+          "violates": [
+            "H2"
+          ]
+        },
+        {
+          "text": "線形でないと成り立たない：$D(B)=(\\det B)^2$ は交代的だが、$D(E)\\det B=\\det B$ と一致しない。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.cofactor-expansion",
+      "name": "余因子展開と余因子行列",
+      "area": "la",
+      "kind": "theorem",
+      "category": "行列式",
+      "statement": "$n\\ge2$ 次正方行列 $A$ について、$A$ から第 $i$ 行・第 $j$ 列を除いた小行列を $A_{ij}$、余因子を $C_{ij}=(-1)^{i+j}\\det A_{ij}$、余因子行列を $\\operatorname{adj}A=(C_{ji})$ とする。(i) $\\det A=\\sum_ja_{ij}C_{ij}$（第 $i$ 行での展開）$=\\sum_ia_{ij}C_{ij}$（第 $j$ 列での展開）。(ii) $A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列で、$n\\ge2$"
+        }
+      ],
+      "conclusion": "(i) 行・列での余因子展開。(ii) $A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$。",
+      "intuition": "行列式を 1 つの行に沿って、成分 × その成分を除いた残りの行列式（符号つき）に分ける。",
+      "proofIdea": "展開する行を多重線形性で標準基底に分け、行と列の入れ替えで小行列の行列式に直す。(ii) は、別の行の余因子で展開すると等しい行が 2 つある行列式になることから。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "第 $i$ 行 $=\\sum_ja_{ij}e_j^{\\mathsf T}$ と多重線形性から $\\det A=\\sum_ja_{ij}\\det A^{(i,j)}$（$A^{(i,j)}$ は第 $i$ 行を $e_j^{\\mathsf T}$ で置き換えた行列）。",
+            "uses": [
+              "t.la.det-basic-properties"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$A^{(i,j)}$ の第 $i$ 行を隣との入れ替え $i-1$ 回で一番上へ、第 $j$ 列を $j-1$ 回で一番左へ移すと、符号は $(-1)^{i+j-2}$ 倍で、第 1 行が $e_1^{\\mathsf T}$、右下が $A_{ij}$ の行列になる。ライプニッツの式で $\\sigma(1)\\ne1$ の項は $0$ で、$\\sigma(1)=1$ の置換は $S_{n-1}$ の置換と符号を保って対応するので、行列式は $\\det A_{ij}$。よって $\\det A^{(i,j)}=C_{ij}$。",
+            "uses": [
+              "t.la.det-basic-properties",
+              "c.la.determinant",
+              "t.la.sign-multiplicative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "列での展開は、転置して行での展開に直す（転置で行列式は不変、$({}^tA)_{ji}={}^t(A_{ij})$）。",
+            "uses": [
+              "t.la.det-basic-properties"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "（ii）$(A\\operatorname{adj}A)_{ik}=\\sum_ja_{ij}C_{kj}$ は、$A$ の第 $k$ 行を第 $i$ 行で置き換えた行列を第 $k$ 行で展開したもの（S1・S2。第 $k$ 行の余因子は第 $k$ 行によらない）。$i=k$ なら $\\det A$、$i\\ne k$ なら等しい行が 2 つあるので $0$。$\\operatorname{adj}A\\,A$ は列での展開（S3）で同様。",
+            "uses": [
+              "t.la.det-basic-properties"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "(i)（S2・S3）と (ii)（S4）が示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.determinant",
+        "c.la.matrix"
+      ],
+      "examples": [
+        {
+          "text": "$\\det\\begin{pmatrix}2&0&1\\\\1&3&0\\\\0&1&4\\end{pmatrix}$ を第 1 行で展開：$2\\cdot12-0+1\\cdot1=25$。",
+          "check": "c3"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$1\\times1$ 行列では小行列が $0\\times0$ になり、そのままでは式が意味をもたない（$\\operatorname{adj}A=(1)$ と約束すれば (ii) は成り立つ）。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "展開する行の成分に、別の行の余因子を掛けて足すと $\\det A$ ではなく $0$ になる（S4）。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "c3",
+          "type": "determinant",
+          "matrix": "2 0 1; 1 3 0; 0 1 4",
+          "expect": "25",
+          "claim": "det[[2,0,1],[1,3,0],[0,1,4]] = 25",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.steinitz",
+      "name": "シュタイニッツの交換定理",
+      "area": "la",
+      "kind": "theorem",
+      "category": "ベクトル空間",
+      "statement": "ベクトル空間 $V$ が $w_1,\\dots,w_m$ で張られるとき、$V$ の一次独立な組 $v_1,\\dots,v_k$ について $k\\le m$。特に、有限次元の空間の基底の個数は、基底の取り方によらない。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$V$ は体 $K$ 上のベクトル空間で、$w_1,\\dots,w_m$ は $V$ を張る"
+        },
+        {
+          "id": "H2",
+          "text": "$v_1,\\dots,v_k\\in V$ は一次独立"
+        }
+      ],
+      "conclusion": "$k\\le m$。基底どうしの個数は等しい（次元が定まる）。",
+      "intuition": "張る組の 1 本を、一次独立な組の 1 本と取り替えても、全体を張ったままにできる。取り替えが続く限り、一次独立な組は張る組より多くなれない。",
+      "proofIdea": "$w$ を 1 本ずつ $v$ に取り替える帰納法（局所補題 L1）。$k>m$ なら、$m$ 回の取り替えで $v_1,\\dots,v_m$ が $V$ を張り、$v_{m+1}$ がその 1 次結合になって矛盾。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$0\\le r\\le\\min(k,m)$ について、命題 $P(r)$：「$w$ の番号を付け替えると、$v_1,\\dots,v_r,w_{r+1},\\dots,w_m$ が $V$ を張る」を考える。$P(0)$ は H1。",
+            "uses": [],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "L1 より $P(r)\\Rightarrow P(r+1)$（$r<\\min(k,m)$）。帰納法で $P(\\min(k,m))$ が成り立つ。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "contradiction",
+            "text": "$k>m$ と仮定すると $P(m)$ より $v_1,\\dots,v_m$ が $V$ を張り、$v_{m+1}$ はその 1 次結合で、$v_1,\\dots,v_{m+1}$ は一次従属。H2 に反する。",
+            "uses": [
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "よって $k\\le m$。2 つの基底は互いに一次独立で張るので、個数は互いに以下で、等しい。",
+            "uses": [
+              "c.la.basis-dimension"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S3"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "$P(r)$ が成り立ち $r<\\min(k,m)$ なら、$P(r+1)$ が成り立つ。",
+            "justification": "$P(r)$ より $v_{r+1}=\\sum_{i\\le r}a_iv_i+\\sum_{j>r}b_jw_j$ と書ける。すべての $b_j=0$ なら $v_1,\\dots,v_{r+1}$ が一次従属になり H2 に反するので、ある $b_j\\ne0$。番号を付け替えて $b_{r+1}\\ne0$ とすると $w_{r+1}=b_{r+1}^{-1}\\bigl(v_{r+1}-\\sum_{i\\le r}a_iv_i-\\sum_{j>r+1}b_jw_j\\bigr)$。よって $w_{r+1}$ は $v_1,\\dots,v_{r+1},w_{r+2},\\dots,w_m$ の 1 次結合で、この組も $V$ を張る。",
+            "uses": [
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [
+              "H2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.linear-independence",
+        "c.la.basis-dimension"
+      ],
+      "examples": [
+        {
+          "text": "$\\mathbb R^2$ は $(1,0),(0,1)$ で張られるので、一次独立な組は 2 個以下。3 個のベクトル $(1,0),(0,1),(1,1)$ は一次従属。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "張る組と比べなければ成り立たない：$w_1=(1,0)$ は $\\mathbb R^2$ を張らず、一次独立な $(1,0),(0,1)$ は 2 個ある。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.subspace-dimension",
+      "name": "部分空間の次元",
+      "area": "la",
+      "kind": "lemma",
+      "category": "ベクトル空間",
+      "statement": "有限次元のベクトル空間 $V$ の部分空間 $W$ は有限次元で $\\dim W\\le\\dim V$。$\\dim W=\\dim V$ なら $W=V$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$V$ は有限次元のベクトル空間（$\\dim V=n$）"
+        },
+        {
+          "id": "H2",
+          "text": "$W\\subset V$ は部分空間"
+        }
+      ],
+      "conclusion": "$W$ は有限次元で $\\dim W\\le n$。等号なら $W=V$。",
+      "intuition": "部分空間の中で独立な方向の数は、全体の方向の数を超えない。",
+      "proofIdea": "$W$ の中の一次独立な組は交換定理で $n$ 個以下なので、個数が最大のものをとれば $W$ の基底になる。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$V$ の基底（$n$ 個）は $V$ を張るので、交換定理より $W$ の一次独立な組は $n$ 個以下。",
+            "uses": [
+              "t.la.steinitz",
+              "c.la.basis-dimension"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "S1 より、$W$ の一次独立な組で個数が最大のもの $u_1,\\dots,u_k$（$k\\le n$。$W=\\{0\\}$ なら $k=0$）がとれる。$W$ を張らないなら、張る空間に入らない $w\\in W$ を加えた組も一次独立（$\\sum c_iu_i+cw=0$ で $c\\ne0$ なら $w$ が張る空間に入るので $c=0$、すると $c_i=0$）で、最大性に反する。よって $u_1,\\dots,u_k$ は $W$ の基底。",
+            "uses": [
+              "c.la.linear-independence",
+              "c.la.basis-dimension"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$k=n$ なら、$u_1,\\dots,u_n$ は $V$ の一次独立な組で、基底の延長の補題で延長しても $n$ 個を超えられない（S1 と同じく交換定理）ので、そのまま $V$ の基底。よって $W=V$。",
+            "uses": [
+              "t.la.basis-extension",
+              "t.la.steinitz"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$W$ は有限次元で $\\dim W=k\\le n$、等号なら $W=V$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.basis-dimension"
+      ],
+      "examples": [
+        {
+          "text": "$\\mathbb R^3$ の平面 $x+y+z=0$ は部分空間で、次元は $2\\le3$。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$V$ が無限次元なら、部分空間の次元は有限とは限らない（多項式全体の空間の部分空間「偶数次の項だけの多項式」は無限次元）。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.cauchy-schwarz",
+      "name": "コーシー＝シュワルツの不等式とノルムの三角不等式",
+      "area": "la",
+      "kind": "theorem",
+      "category": "ベクトル空間",
+      "statement": "$x,y\\in\\mathbb R^n$ について $|x\\cdot y|\\le\\|x\\|\\|y\\|$（コーシー＝シュワルツの不等式）、$\\|x+y\\|\\le\\|x\\|+\\|y\\|$（ノルムの三角不等式）。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$x,y\\in\\mathbb R^n$ で、$x\\cdot y=\\sum_ix_iy_i$（標準内積）、$\\|x\\|=\\sqrt{x\\cdot x}$（ユークリッドノルム）"
+        }
+      ],
+      "conclusion": "$|x\\cdot y|\\le\\|x\\|\\|y\\|$、$\\|x+y\\|\\le\\|x\\|+\\|y\\|$。",
+      "intuition": "2 つのベクトルの内積は、長さの積に $\\cos$ を掛けたもので、$|\\cos|\\le1$。",
+      "proofIdea": "$\\|x+ty\\|^2\\ge0$ が $t$ の 2 次式として常に成り立つことを使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$y=0$ なら両辺 $0$。$y\\ne0$ とし、実数 $t$ について $0\\le\\|x+ty\\|^2=\\|x\\|^2+2t\\,x\\cdot y+t^2\\|y\\|^2$。",
+            "uses": [
+              "c.la.norm"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$t=-\\frac{x\\cdot y}{\\|y\\|^2}$ を代入すると $\\|x\\|^2-\\frac{(x\\cdot y)^2}{\\|y\\|^2}\\ge0$。よって $(x\\cdot y)^2\\le\\|x\\|^2\\|y\\|^2$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$\\|x+y\\|^2=\\|x\\|^2+2x\\cdot y+\\|y\\|^2\\le\\|x\\|^2+2\\|x\\|\\|y\\|+\\|y\\|^2=(\\|x\\|+\\|y\\|)^2$（S2）。",
+            "uses": [
+              "c.la.norm"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "S2・S3 より結論を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S2",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.norm"
+      ],
+      "examples": [
+        {
+          "text": "$x=(1,2)$、$y=(3,4)$：$x\\cdot y=11\\le\\sqrt5\\cdot5\\approx11.18$。",
+          "check": "cs"
+        }
+      ],
+      "failures": [
+        {
+          "text": "内積から作ったノルムでない量には使えない：$\\|x\\|'=x_1^2+x_2^2$ では $x=y=(1,0)$ で $\\|x+y\\|'=4>\\|x\\|'+\\|y\\|'=2$。",
+          "violates": [
+            "H1"
+          ],
+          "check": "sq"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "cs",
+          "type": "value",
+          "expr": "sqrt(5)*5-11",
+          "at": {},
+          "expect": "0.18033988749894903",
+          "tol": 1e-9,
+          "claim": "√5·5 − 11 ≈ 0.18 > 0",
+          "mode": "numeric"
+        },
+        {
+          "id": "sq",
+          "type": "value",
+          "expr": "(1+1)^2-(1+1)",
+          "at": {},
+          "expect": "2",
+          "tol": 1e-12,
+          "claim": "4 − 2 = 2 > 0",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.evt-multi",
+      "name": "多変数の最大値・最小値の定理（有界閉集合）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "連続",
+      "statement": "$\\mathbb R^n$ の空でない有界閉集合 $K$ の上で連続な実数値関数 $f$ は、$K$ で最大値・最小値をとる。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$K\\subset\\mathbb R^n$ は空でない有界閉集合"
+        },
+        {
+          "id": "H2",
+          "text": "$f:K\\to\\mathbb R$ は連続：任意の $a\\in K$、$\\varepsilon>0$ に対し $\\delta>0$ があって、$x\\in K$、$\\|x-a\\|<\\delta$ なら $|f(x)-f(a)|<\\varepsilon$"
+        }
+      ],
+      "conclusion": "$f(c_1)=\\max_Kf$、$f(c_2)=\\min_Kf$ となる $c_1,c_2\\in K$ が存在する。",
+      "intuition": "1 変数の最大値の定理と同じ。有界閉集合では、値を大きくしていく点列が逃げ出せず、集まる先が集合の中にある。",
+      "proofIdea": "1 変数の版（$[a,b]$）と同じ証明。$\\mathbb R^n$ のボルツァーノ＝ワイエルシュトラス（成分ごと、局所補題 L1）と点列による連続性（L2）を使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$f$ が上に有界でないと仮定すると、$f(x_k)>k$ となる点列 $x_k\\in K$ がとれる。",
+            "uses": [],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "H1 より $(x_k)$ は有界なので、L1 より収束する部分列 $x_{k_l}\\to x_*$ がある。$K$ は閉（H1）なので $x_*\\in K$。",
+            "uses": [
+              "c.an.closed-bounded-set"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "contradiction",
+            "text": "L2 より $f(x_{k_l})\\to f(x_*)$ で有限の値に収束するが、$f(x_{k_l})>k_l\\to\\infty$ に反する。よって $f$ は上に有界。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ],
+            "lemmas": [
+              "L2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "上限 $M=\\sup_Kf$ がある（$K$ は空でない）。$f(y_k)>M-\\frac1k$ となる $y_k\\in K$ をとり、S2 と同様に収束部分列 $y_{k_l}\\to y_*\\in K$ をとると、L2 と極限の大小から $M\\ge f(y_*)=\\lim f(y_{k_l})\\ge M$。",
+            "uses": [
+              "c.an.supremum",
+              "t.an.limit-laws",
+              "c.an.closed-bounded-set"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S3"
+            ],
+            "lemmas": [
+              "L1",
+              "L2"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "よって最大値 $M=f(y_*)$ をとる。最小値は $-f$ に同じ議論を使う。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "（$\\mathbb R^n$ のボルツァーノ＝ワイエルシュトラス）$\\mathbb R^n$ の有界な点列は、収束する部分列をもつ。",
+            "justification": "各成分は $|x_{k,i}|\\le\\|x_k\\|\\le M$ で有界。第 1 成分にボルツァーノ＝ワイエルシュトラスの定理を使って収束部分列をとり、その中から第 2 成分が収束する部分列を…と $n$ 回くり返す。各成分が収束すれば、$\\|x-y\\|\\le\\sqrt n\\max_i|x_i-y_i|$ よりベクトルとしても収束する。",
+            "uses": [
+              "t.an.bolzano-weierstrass",
+              "c.la.norm"
+            ],
+            "hypotheses": []
+          },
+          {
+            "id": "L2",
+            "statement": "（点列による連続性）$x_k\\in K$、$x_k\\to a\\in K$ なら $f(x_k)\\to f(a)$。",
+            "justification": "1 変数の点列による連続性と同じ：$\\varepsilon>0$ に対する $\\delta$（H2）をとると、ある番号から先で $\\|x_k-a\\|<\\delta$ なので $|f(x_k)-f(a)|<\\varepsilon$。",
+            "uses": [
+              "c.an.sequence-limit"
+            ],
+            "hypotheses": [
+              "H2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.closed-bounded-set",
+        "c.an.continuity",
+        "c.la.norm"
+      ],
+      "examples": [
+        {
+          "text": "閉円板 $x^2+y^2\\le1$ の上で $f=x+2y$ は最大値 $\\sqrt5$ をとる（$(\\frac1{\\sqrt5},\\frac2{\\sqrt5})$ で）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "閉でない集合では成り立たない：開円板 $x^2+y^2<1$ の上で $f=x+2y$ は $\\sqrt5$ にいくらでも近づくが、最大値をとらない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "有界でない集合では成り立たない：$\\mathbb R^2$ の上で $f=x$ は上に有界でない。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "連続でないと成り立たない：閉円板で、原点で $0$、それ以外で $x^2+y^2$ の関数は最小値をとらない（下限 $0$）。",
+          "violates": [
+            "H2"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      },
+      "relations": [
+        {
+          "type": "learning_prerequisite",
+          "to": "t.an.evt"
+        }
+      ]
+    },
+    {
+      "id": "t.an.substitution",
+      "name": "定積分の置換積分",
+      "area": "an",
+      "kind": "theorem",
+      "category": "積分",
+      "statement": "$\\varphi:[\\alpha,\\beta]\\to\\mathbb R$ が $C^1$ 級（端点では片側の微分）、$f$ が $\\varphi([\\alpha,\\beta])$ を含む区間 $I$ で連続なら、$\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds$（向きのある積分：$\\int_b^a=-\\int_a^b$）。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$\\alpha<\\beta$ で、$\\varphi$ は $[\\alpha,\\beta]$ で微分可能（端点では片側）で、$\\varphi'$ は連続"
+        },
+        {
+          "id": "H2",
+          "text": "$f$ は $\\varphi([\\alpha,\\beta])$ を含む区間 $I$ で連続"
+        }
+      ],
+      "conclusion": "$\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds$。",
+      "intuition": "$x=\\varphi(s)$ で変数を替えると、小さな幅 $ds$ は $dx=\\varphi'(s)\\,ds$ に伸び縮みする。",
+      "proofIdea": "$f$ の原始関数 $F$ を作り、$F\\circ\\varphi$ を連鎖律で微分して、微分積分学の基本定理を両側で使う。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$c\\in I$ を固定し $F(x)=\\int_c^xf$（向きのある積分）とおく。H2 と微分積分学の基本定理（区間の加法性で $c$ の左右をつなぐ）より、$F$ は $I$ で微分可能で $F'=f$。",
+            "uses": [
+              "t.an.ftc",
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$G=F\\circ\\varphi$ は、連鎖律より $[\\alpha,\\beta]$ で微分可能で $G'(s)=f(\\varphi(s))\\varphi'(s)$。",
+            "uses": [
+              "t.an.chain-rule"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "$G'$ は連続（H1・H2）なので、微分積分学の基本定理より $\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds=G(\\beta)-G(\\alpha)$。",
+            "uses": [
+              "t.an.ftc",
+              "c.an.continuity"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "conclusion",
+            "text": "$G(\\beta)-G(\\alpha)=F(\\varphi(\\beta))-F(\\varphi(\\alpha))=\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f$（区間の加法性）。",
+            "uses": [
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S3"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.riemann-integral",
+        "c.an.derivative",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$\\int_0^1 2x\\,e^{x^2}dx$：$\\varphi(s)=s^2$ で $\\int_0^1e^x\\,dx=e-1$。"
+        },
+        {
+          "text": "$\\varphi(\\sigma)=2t_0-\\sigma$（1 次の変換）なら $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_t^{t_0}u(r)\\,dr$（向きが反転）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$\\varphi$ が区間で微分可能でないと使えない：$\\int_{-1}^1\\frac{dx}{1+x^2}=\\frac\\pi2$ に $x=\\frac1t$ を形式的に使うと $\\int_{-1}^1\\frac{-dt}{1+t^2}=-\\frac\\pi2$ になる（$t=0$ で $\\varphi$ が定義されない）。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.exp-properties",
+      "name": "指数関数の基本性質",
+      "area": "an",
+      "kind": "theorem",
+      "category": "級数",
+      "statement": "$e^x=\\sum\\frac{x^n}{n!}$ について：(i) すべての実数 $x$ で絶対収束し、微分可能で $(e^x)'=e^x$。(ii) $\\lim_{h\\to0}\\frac{e^h-1}h=1$。(iii) $e^{x+y}=e^xe^y$、$e^{-x}=\\frac1{e^x}$、$e^x>0$。(iv) $c\\in\\mathbb R$ について $(e^{ct})'=ce^{ct}$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$e^x$ はべき級数 $\\sum_{n\\ge0}\\frac{x^n}{n!}$ で定義する（$x,y,c$ は実数）"
+        }
+      ],
+      "conclusion": "(i) $(e^x)'=e^x$。(ii) $\\frac{e^h-1}h\\to1$。(iii) 指数法則と $e^x>0$。(iv) $(e^{ct})'=ce^{ct}$。",
+      "intuition": "$f'=f$、$f(0)=1$ の関数は 1 つしかなく、ずらしても（$f(x+y)$）定数倍にしかならない。",
+      "proofIdea": "比判定法で収束半径 $\\infty$、項別微分で $(e^x)'=e^x$。指数法則は $e^{x+y}e^{-x}$ の微分が $0$ であることから（平均値の定理）。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "$\\frac{|x|^{n+1}/(n+1)!}{|x|^n/n!}=\\frac{|x|}{n+1}\\to0$ なので、比判定法で $\\sum\\frac{|x|^n}{n!}$ はすべての $x$ で収束し、$e^x$ は絶対収束。収束半径は $\\infty$。",
+            "uses": [
+              "t.sr.ratio-test",
+              "t.sr.absolute-implies-convergence",
+              "c.sr.radius-of-convergence"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "項別微分の定理より $(e^x)'=\\sum_{n\\ge1}\\frac{nx^{n-1}}{n!}=\\sum_{m\\ge0}\\frac{x^m}{m!}=e^x$。",
+            "uses": [
+              "t.sr.termwise-diff"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（ii）$e^0=1$ なので、S2 の $x=0$ での微分係数の定義から $\\frac{e^h-1}h=\\frac{e^h-e^0}h\\to e^0=1$。",
+            "uses": [
+              "c.an.derivative"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "（iii）$y$ を固定し $g(x)=e^{x+y}e^{-x}$ とおくと、積の微分と連鎖律と S2 より $g'(x)=e^{x+y}e^{-x}-e^{x+y}e^{-x}=0$。平均値の定理より $g$ は定数で $g(x)=g(0)=e^y$。$y=0$ とすると $e^xe^{-x}=1$ なので $e^x\\ne0$、$e^{-x}=\\frac1{e^x}$。よって $e^{x+y}=e^ye^x$。",
+            "uses": [
+              "t.an.derivative-rules",
+              "t.an.chain-rule",
+              "t.an.mvt"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "$e^x=(e^{x/2})^2\\ge0$ で、S4 より $e^x\\ne0$ なので $e^x>0$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "claim",
+            "text": "（iv）連鎖律と S2 から $(e^{ct})'=ce^{ct}$。",
+            "uses": [
+              "t.an.chain-rule"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S7",
+            "role": "conclusion",
+            "text": "S2〜S6 で (i)〜(iv) が示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S5",
+              "S6"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.exponential"
+      ],
+      "examples": [
+        {
+          "text": "$(e^{2t})'=2e^{2t}$。",
+          "check": "ex"
+        },
+        {
+          "text": "$e^{1}e^{1}=e^{2}$。",
+          "check": "e2"
+        }
+      ],
+      "failures": [
+        {
+          "text": "底が $e$ でない指数関数では $(a^x)'=a^x$ にならない：$(2^x)'=2^x\\log2$。$(e^x)'=e^x$ は、べき級数で定義した $e^x$（H1）の性質。",
+          "violates": [
+            "H1"
+          ]
+        },
+        {
+          "text": "$e^{xy}=e^xe^y$ ではない（指数法則は和について）。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "ex",
+          "type": "derivative",
+          "of": "exp(2*x)",
+          "expect": "2*exp(2*x)",
+          "claim": "(e^{2x})′ = 2e^{2x}",
+          "mode": "numeric"
+        },
+        {
+          "id": "e2",
+          "type": "value",
+          "expr": "exp(1)*exp(1)-exp(2)",
+          "at": {},
+          "expect": "0",
+          "tol": 1e-9,
+          "claim": "e·e − e² = 0（数値）",
+          "mode": "numeric"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-19",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
       }
     }
   ]
