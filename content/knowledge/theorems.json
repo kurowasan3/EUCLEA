@@ -168,7 +168,7 @@
           {
             "id": "S3",
             "role": "case",
-            "text": "山頂が有限個のとき：最後の山頂より大きい $n_1$ をとる。$n_1$ は山頂でないので $a_{n_2}>a_{n_1}$ となる $n_2>n_1$ があり、$n_2$ も山頂でないので同様に $n_3$ が…と続け、単調増加な部分列が得られる。",
+            "text": "山頂が有限個のとき：最後の山頂より大きい $n_1$ をとる。$n_1$ は山頂でないので $a_{n_2}>a_{n_1}$ となる $n_2>n_1$ があり、$n_2$ も山頂でないので同様に $n_3$ が…と、番号を順に（帰納的に）選んでいくと、単調増加な部分列が得られる。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -1505,7 +1505,7 @@
           {
             "id": "S1",
             "role": "claim",
-            "text": "$a<x<y<b$ なら、$f,g$ は $[x,y]$ で連続・$(x,y)$ で微分可能で $g'\\ne0$ なので、コーシーの平均値の定理より $\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ となる $\\xi\\in(x,y)$ がある。",
+            "text": "$a<x<y<b$ なら、$f,g$ は $[x,y]$ で連続・$(x,y)$ で微分可能で $g'\\ne0$、L1 より $g(y)-g(x)\\ne0$ なので、コーシーの平均値の定理より $\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ となる $\\xi\\in(x,y)$ がある。",
             "uses": [
               "t.an.cauchy-mvt"
             ],
@@ -1513,7 +1513,10 @@
               "H1",
               "H2"
             ],
-            "from": []
+            "from": [],
+            "lemmas": [
+              "L1"
+            ]
           },
           {
             "id": "S2",
@@ -1530,7 +1533,7 @@
           {
             "id": "S3",
             "role": "case",
-            "text": "（$\\frac00$ 型）$a<y<a+\\delta$ を固定し、S1 で $x\\to a+0$ とすると $f(x),g(x)\\to0$ なので、$\\frac{f(y)}{g(y)}$ は $V$ の値の極限で、$V$ の閉包に入る。$V$ は任意なので $\\frac{f(y)}{g(y)}\\to L\\ (y\\to a+0)$。",
+            "text": "（$\\frac00$ 型）$a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。S1 で $x\\to a+0$ とすると $f(x),g(x)\\to0$ なので、$\\frac{f(y)}{g(y)}$ は $V$ の値の極限で、$V$ の閉包に入る。$L$ の任意の近傍 $W$ に対し閉包が $W$ に入る近傍 $V$ がとれるので、$\\frac{f(y)}{g(y)}\\to L\\ (y\\to a+0)$。",
             "uses": [
               "c.an.function-limit",
               "t.an.limit-laws"
@@ -1541,12 +1544,15 @@
             "from": [
               "S1",
               "S2"
+            ],
+            "lemmas": [
+              "L1"
             ]
           },
           {
             "id": "S4",
             "role": "case",
-            "text": "（$\\frac\\cdot\\infty$ 型）$a<x<y<a+\\delta$ で $y$ を固定する。$\\frac{f(x)}{g(x)}=\\frac{f(y)-f(x)}{g(y)-g(x)}\\left(1-\\frac{g(y)}{g(x)}\\right)+\\frac{f(y)}{g(x)}$ と書け、$x\\to a+0$ で $|g(x)|\\to\\infty$ より第2因子は $1$ に、最後の項は $0$ に近づく。第1因子は S1 で $V$ に入るので、$\\frac{f(x)}{g(x)}$ の値はやがて $V$ を少し広げた近傍に入る。",
+            "text": "（$\\frac\\cdot\\infty$ 型、$L$ が有限）$\\varepsilon>0$ に S2 で $V=(L-\\varepsilon,L+\\varepsilon)$ とし、$a<y<a+\\delta$ を固定する。$|g(x)|\\to\\infty$ なので $a$ の近くで $g(x)\\ne0$。$a<x<y$ で $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$（S1）として $\\frac{f(x)}{g(x)}-L=(Q(x)-L)\\left(1-\\frac{g(y)}{g(x)}\\right)-L\\frac{g(y)}{g(x)}+\\frac{f(y)}{g(x)}$。$x\\to a+0$ で $\\frac{g(y)}{g(x)}\\to0$、$\\frac{f(y)}{g(x)}\\to0$ なので、$x$ が $a$ に十分近ければ $\\left|1-\\frac{g(y)}{g(x)}\\right|\\le2$、$\\left|L\\frac{g(y)}{g(x)}\\right|\\le\\varepsilon$、$\\left|\\frac{f(y)}{g(x)}\\right|\\le\\varepsilon$ で、$\\left|\\frac{f(x)}{g(x)}-L\\right|\\le2\\varepsilon+\\varepsilon+\\varepsilon=4\\varepsilon$。$\\varepsilon$ は任意なので $\\frac{f(x)}{g(x)}\\to L$。",
             "uses": [
               "c.an.function-limit",
               "t.an.limit-laws"
@@ -1558,7 +1564,10 @@
               "S1",
               "S2"
             ],
-            "note": "$L=\\pm\\infty$ のときも、$V=(M,\\infty)$ として同じ評価をする。"
+            "note": "$L=+\\infty$ のとき：$M>0$ に対し S2 で $V=(2M+2,\\infty)$ とすると、$x$ が $a$ に十分近ければ $1-\\frac{g(y)}{g(x)}>\\frac12$、$\\left|\\frac{f(y)}{g(x)}\\right|<1$ なので $\\frac{f(x)}{g(x)}>(2M+2)\\cdot\\frac12-1=M$。$L=-\\infty$ は $f$ を $-f$ に替える。",
+            "lemmas": [
+              "L1"
+            ]
           },
           {
             "id": "S5",
@@ -1569,6 +1578,22 @@
             "from": [
               "S3",
               "S4"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "$g$ は $(a,b)$ で単射（$x\\ne y$ なら $g(x)\\ne g(y)$）。$\\frac00$ 型では、さらに $(a,b)$ で $g\\ne0$。",
+            "justification": "$a<x<y<b$ で $g(x)=g(y)$ なら、$g$ は $[x,y]$ で連続・$(x,y)$ で微分可能なので、ロルの定理で $g'(\\xi)=0$ となる $\\xi$ があり H2 に反する。$\\frac00$ 型で $g(y)=0$ なら、$g(a)=0$ と延ばすと H3 より $g$ は $[a,y]$ で連続で $g(a)=g(y)$、同じくロルの定理で矛盾。",
+            "uses": [
+              "t.an.rolle",
+              "t.an.differentiable-continuous"
+            ],
+            "hypotheses": [
+              "H1",
+              "H2",
+              "H3"
             ]
           }
         ]
@@ -2742,14 +2767,14 @@
       "area": "an",
       "kind": "theorem",
       "category": "積分",
-      "statement": "$a<b$、$f$ を $[a,b]$ で連続とする。$F(x)=\\int_a^xf(t)\\,dt$ は $[a,b]$ で微分可能で（端点では片側）、$F'=f$。さらに $G'=f$ をみたす任意の $G$ について $\\int_a^bf=G(b)-G(a)$。",
+      "statement": "$a<b$、$f$ を $[a,b]$ で連続とする。$F(x)=\\int_a^xf(t)\\,dt$ は $[a,b]$ で微分可能で（端点では片側）、$F'=f$。さらに、$[a,b]$ で連続で $(a,b)$ で $G'=f$ をみたす任意の $G$ について $\\int_a^bf=G(b)-G(a)$。",
       "hypotheses": [
         {
           "id": "H1",
           "text": "$a<b$ で、$f$ は閉区間 $[a,b]$ で連続"
         }
       ],
-      "conclusion": "$F(x)=\\int_a^xf$ は微分可能で $F'=f$。$G'=f$ なら $\\int_a^bf=G(b)-G(a)$。",
+      "conclusion": "$F'=f$（$[a,b]$ で。端点では片側）。$G$ が $[a,b]$ で連続、$(a,b)$ で $G'=f$ なら $\\int_a^bf=G(b)-G(a)$。",
       "intuition": "面積を右へ少し $h$ だけ伸ばすと、増える面積はほぼ高さ $f(x)$ × 幅 $h$。だから面積の増え方の速さは $f(x)$。",
       "proofIdea": "$\\frac{F(x+h)-F(x)}h-f(x)=\\frac1h\\int_x^{x+h}(f(t)-f(x))dt$ を連続性で押さえる。$G-F$ は導関数が $0$ なので定数（平均値の定理）。",
       "proof": {
@@ -2758,7 +2783,7 @@
           {
             "id": "S1",
             "role": "setup",
-            "text": "$x\\in[a,b]$、$h\\ne0$（$x+h\\in[a,b]$）について $\\frac{F(x+h)-F(x)}h-f(x)=\\frac1h\\int_x^{x+h}(f(t)-f(x))\\,dt$。",
+            "text": "$x\\in[a,b]$、$h\\ne0$（$x+h\\in[a,b]$）について、向きのある積分の加法性（$h<0$ でも成り立つ）から $\\frac{F(x+h)-F(x)}h-f(x)=\\frac1h\\int_x^{x+h}(f(t)-f(x))\\,dt$。",
             "uses": [
               "c.an.riemann-integral",
               "t.an.continuous-integrable",
@@ -2799,7 +2824,7 @@
           {
             "id": "S4",
             "role": "claim",
-            "text": "$G'=f$ なら $(G-F)'=0$。平均値の定理より $G-F$ は定数で、$G(b)-G(a)=F(b)-F(a)=\\int_a^bf$。",
+            "text": "$G$ が $[a,b]$ で連続、$(a,b)$ で $G'=f$ なら、$G-F$ は $[a,b]$ で連続、$(a,b)$ で $(G-F)'=0$。$[a,x]$ に平均値の定理を使うと $(G-F)(x)=(G-F)(a)$ で、$G-F$ は定数。よって $G(b)-G(a)=F(b)-F(a)=\\int_a^bf$。",
             "uses": [
               "t.an.mvt",
               "t.an.derivative-rules"
@@ -3499,7 +3524,7 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "余因子展開により $A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$。",
+            "text": "$n\\ge2$ なら、余因子展開により $A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$。$n=1$ なら $\\operatorname{adj}A=(1)$ と約束し、$A\\operatorname{adj}A=(a_{11})=(\\det A)E$ がそのまま成り立つ（余因子展開の定理は $n\\ge2$ で述べている）。",
             "uses": [
               "c.la.determinant",
               "t.la.cofactor-expansion"
@@ -4126,7 +4151,7 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "導関数が右辺以下の関数どうしの差は単調減少（平均値の定理）なので、$t_0$ から積分して $e^{-L(t-t_0)}V(t)\\le\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$（$L>0$。$L=0$ なら $u\\le C$ で明らか）。",
+            "text": "$L>0$ のとき、$w(t)=e^{-L(t-t_0)}V(t)$、$W(t)=\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$ とおくと $W'=Ce^{-L(t-t_0)}$ なので、S2 より $(w-W)'\\le0$。平均値の定理より $w-W$ は単調減少で、$w(t)-W(t)\\le w(t_0)-W(t_0)=0$。よって $e^{-L(t-t_0)}V(t)\\le\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$。$L=0$ なら H2 は $u\\le C$ で、結論そのもの。",
             "uses": [
               "t.an.mvt",
               "t.an.derivative-rules",
@@ -4691,7 +4716,7 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "任意の解 $x$ について、H3 より $x(0)=\\sum c_iv_i$ と書けて $y(0)=x(0)$。$T>0$ を任意にとると、$x,y$ は $[-T,T]$ で連続なので、各成分に最大値・最小値の定理を使って有界で、ある $b$ で $\\|x(t)-x(0)\\|,\\|y(t)-x(0)\\|\\le b$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、ベクトル値版のピカール＝リンデレフの定理の一意性（C2。$a=T$、$J=[-T,T]$）から $[-T,T]$ で $x=y$。$T$ は任意。",
+            "text": "任意の解 $x$ について、H3 より $x(0)=\\sum c_iv_i$ と書けて $y(0)=x(0)$。$T>0$ を任意にとると、$x,y$ は $[-T,T]$ で連続なので、各成分に最大値・最小値の定理を使って有界で、ある $b$ で $\\|x(t)-x(0)\\|,\\|y(t)-x(0)\\|\\le b$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。$a=T$、$J=[-T,T]$）から $[-T,T]$ で $x=y$。$T$ は任意。",
             "uses": [
               "t.de.picard-lindelof-vector",
               "c.la.norm",
@@ -4937,7 +4962,7 @@
       "area": "an",
       "kind": "proposition",
       "category": "極限",
-      "statement": "$a_n\\to\\alpha,\\ b_n\\to\\beta$（実数）とする。(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$。関数の極限（$x\\to a$、$x\\to\\infty$）についても同じ。",
+      "statement": "$a_n\\to\\alpha,\\ b_n\\to\\beta$（実数）とする。(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$。(iv) 収束する数列は有界。関数の極限（$x\\to a$、$x\\to\\infty$）についても同じ。",
       "hypotheses": [
         {
           "id": "H1",
@@ -4948,7 +4973,7 @@
           "text": "（(iii) のみ）すべての $n$ で $a_n\\le b_n$（関数なら $a$ の近くで $f\\le g$）"
         }
       ],
-      "conclusion": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) $\\alpha\\le\\beta$。関数の極限でも同じ。",
+      "conclusion": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) $\\alpha\\le\\beta$。(iv) 収束する数列は有界（関数の極限なら、$a$ の近くで有界）。関数の極限でも同じ。",
       "intuition": "極限は和・積・大小の関係と両立する。ただし $<$ は極限で $\\le$ に弱まる。",
       "proofIdea": "$\\varepsilon$ を分けて三角不等式で評価する。積は、収束する数列が有界であることを使う。",
       "proof": {
@@ -5023,10 +5048,11 @@
           {
             "id": "S6",
             "role": "conclusion",
-            "text": "(i)〜(iii) が、数列と関数の極限の両方で示された。",
+            "text": "(i)〜(iii)（S1・S3・S4）と (iv)（S2）が、数列と関数の極限の両方で示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
+              "S2",
               "S5"
             ]
           }
@@ -5939,7 +5965,7 @@
       "area": "an",
       "kind": "theorem",
       "category": "積分",
-      "statement": "$f,g$ を $[a,b]$（$a<b$）で連続な関数とする。(i) $\\int_a^b(\\alpha f+\\beta g)=\\alpha\\int_a^bf+\\beta\\int_a^bg$。(ii) $f\\le g$ なら $\\int_a^bf\\le\\int_a^bg$。特に $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$。(iii) $a<c<b$ なら $\\int_a^bf=\\int_a^cf+\\int_c^bf$。",
+      "statement": "$f,g$ を $[a,b]$（$a<b$）で連続な関数とする。(i) $\\int_a^b(\\alpha f+\\beta g)=\\alpha\\int_a^bf+\\beta\\int_a^bg$。(ii) $f\\le g$ なら $\\int_a^bf\\le\\int_a^bg$。特に $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$。(iii) $a<c<b$ なら $\\int_a^bf=\\int_a^cf+\\int_c^bf$。(iv) 向きのある積分（$\\int_q^p=-\\int_p^q$、$\\int_p^p=0$）について、$f$ が区間 $I$ で連続なら、$I$ の任意の $p,q,r$ で $\\int_p^qf=\\int_p^rf+\\int_r^qf$（大小の順によらない）。",
       "hypotheses": [
         {
           "id": "H1",
@@ -5948,9 +5974,13 @@
         {
           "id": "H2",
           "text": "（(iii) のみ）$a<c<b$"
+        },
+        {
+          "id": "H3",
+          "text": "（(iv) のみ）$f$ は区間 $I$ で連続で、$p,q,r\\in I$（向きのある積分の約束 $\\int_q^p=-\\int_p^q$、$\\int_p^p=0$ を使う）"
         }
       ],
-      "conclusion": "(i) 線形性、(ii) 単調性と $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$、(iii) 区間についての加法性。",
+      "conclusion": "(i) 線形性、(ii) 単調性と $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$、(iii) 区間についての加法性、(iv) 向きのある積分の加法性（$p,q,r$ の大小によらない）。",
       "intuition": "面積は、足し算・拡大・大小と両立し、区間を切って足しても変わらない。",
       "proofIdea": "リーマン和で同じ関係を確かめ、分割を細かくして極限をとる。",
       "proof": {
@@ -6022,14 +6052,27 @@
           },
           {
             "id": "S5",
+            "role": "claim",
+            "text": "（iv）$p,q,r$ のうち 2 つが等しければ、約束 $\\int_p^p=0$、$\\int_q^p=-\\int_p^q$ からそのまま成り立つ。相異なるときは、小さい順に $u<v<w$ と並べると (iii) より $\\int_u^w=\\int_u^v+\\int_v^w$（$[u,w]\\subset I$ で $f$ は連続、H3）。$p,q,r$ の並べ方 6 通りのそれぞれで、この式の項を移項して向きの約束で書き直すと $\\int_p^q=\\int_p^r+\\int_r^q$ になる。",
+            "uses": [],
+            "hypotheses": [
+              "H3"
+            ],
+            "from": [
+              "S4"
+            ]
+          },
+          {
+            "id": "S6",
             "role": "conclusion",
-            "text": "(i)〜(iii) が示された。",
+            "text": "(i)〜(iv) が示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
               "S2",
               "S3",
-              "S4"
+              "S4",
+              "S5"
             ]
           }
         ],
@@ -6946,11 +6989,11 @@
       "area": "la",
       "kind": "proposition",
       "category": "行列式",
-      "statement": "$\\sigma,\\tau\\in S_n$ について (i) $\\operatorname{sgn}\\sigma=\\pm1$、$\\operatorname{sgn}(\\sigma\\tau)=\\operatorname{sgn}\\sigma\\operatorname{sgn}\\tau$、$\\operatorname{sgn}\\sigma^{-1}=\\operatorname{sgn}\\sigma$。(ii) 互換の符号は $-1$。(iii) $n\\ge2$ なら、すべての置換は互換の積で書ける（恒等置換は 0 個の積）。",
+      "statement": "$\\sigma,\\tau\\in S_n$ について (i) $\\operatorname{sgn}\\sigma=\\pm1$、$\\operatorname{sgn}(\\sigma\\tau)=\\operatorname{sgn}\\sigma\\operatorname{sgn}\\tau$、$\\operatorname{sgn}\\sigma^{-1}=\\operatorname{sgn}\\sigma$。(ii) 互換の符号は $-1$。(iii) すべての置換は互換の積で書ける（恒等置換は 0 個の積。$n=1$ では $S_1$ は恒等置換だけ）。",
       "hypotheses": [
         {
           "id": "H1",
-          "text": "$\\sigma,\\tau\\in S_n$（置換は $\\{1,\\dots,n\\}$ の全単射）。(iii) では $n\\ge2$"
+          "text": "$\\sigma,\\tau\\in S_n$、$n\\ge1$（置換は $\\{1,\\dots,n\\}$ の全単射）"
         }
       ],
       "conclusion": "(i) 符号は $\\pm1$ で乗法的、逆置換の符号は同じ。(ii) 互換の符号は $-1$。(iii) 置換は互換の積。",
@@ -7000,7 +7043,7 @@
           {
             "id": "S4",
             "role": "claim",
-            "text": "$n$ についての帰納法。$\\sigma(n)=n$ なら $\\sigma$ は $S_{n-1}$ の置換とみなせる。$\\sigma(n)\\ne n$ なら $\\rho=(\\sigma(n)\\ n)\\sigma$ は $n$ を動かさないので、帰納法の仮定で互換の積、$\\sigma=(\\sigma(n)\\ n)\\rho$ も互換の積（$n=2$ では $S_2$ の元は恒等置換か互換）。",
+            "text": "$n$ についての帰納法。$n=1$ では $S_1$ は恒等置換だけで、0 個の互換の積。$n\\ge2$ で、$\\sigma(n)=n$ なら $\\sigma$ は $S_{n-1}$ の置換とみなせる。$\\sigma(n)\\ne n$ なら $\\rho=(\\sigma(n)\\ n)\\sigma$ は $n$ を動かさないので、帰納法の仮定で互換の積、$\\sigma=(\\sigma(n)\\ n)\\rho$ も互換の積。",
             "uses": [
               "c.la.permutation"
             ],
@@ -7078,7 +7121,7 @@
       "hypotheses": [
         {
           "id": "H1",
-          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列（$\\det$ はライプニッツの式 $\\det A=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}\\sigma\\,a_{1\\sigma(1)}\\cdots a_{n\\sigma(n)}$ で定義）"
+          "text": "$A$ は体 $K$ の成分の $n$ 次正方行列（$n\\ge1$）（$\\det$ はライプニッツの式 $\\det A=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}\\sigma\\,a_{1\\sigma(1)}\\cdots a_{n\\sigma(n)}$ で定義）"
         }
       ],
       "conclusion": "(i) 転置で不変。(ii) 各行・各列について線形（多重線形性）。(iii) 入れ替えで符号が変わり、等しい行（列）があれば $0$（交代性）。(iv) $\\det E=1$（正規化）。(v) 行（列）の基本変形（加える操作）で不変。",
@@ -7129,7 +7172,7 @@
           {
             "id": "S4",
             "role": "claim",
-            "text": "（iii）第 $k,l$ 行を入れ替えた行列 $A'$ では $a'_{i\\sigma(i)}=a_{\\tau(i)\\sigma(i)}$（$\\tau=(k\\ l)$）。$\\rho=\\sigma\\tau$ と置き換えると $\\det A'=\\sum_\\rho\\operatorname{sgn}(\\rho\\tau)\\prod_ia_{i\\rho(i)}=-\\det A$。第 $k,l$ 行が等しいとき、$\\sigma$ の項と $\\sigma\\tau$ の項は積が等しく符号が逆なので、対にして打ち消し合い $\\det A=0$（体の標数によらない）。列は (i) で行に直す。",
+            "text": "（iii）第 $k,l$ 行を入れ替えた行列 $A'$ では $a'_{i\\sigma(i)}=a_{\\tau(i)\\sigma(i)}$（$\\tau=(k\\ l)$）。$\\rho=\\sigma\\tau$ と置き換えると $\\det A'=\\sum_\\rho\\operatorname{sgn}(\\rho\\tau)\\prod_ia_{i\\rho(i)}=-\\det A$。第 $k,l$ 行が等しいとき：$\\sigma\\mapsto\\sigma\\tau$ は $S_n$ の上の、固定点のない（$\\sigma\\tau\\ne\\sigma$）対合なので、$S_n$ は $\\{\\sigma,\\sigma\\tau\\}$（$\\sigma(k)<\\sigma(l)$ の $\\sigma$ と相手）の組に重なりなく分かれる。各組の 2 項は、行が等しいので積が等しく、符号が逆なので打ち消し合い、$\\det A=0$（$-1=1$ となる標数 2 でも、組で消えるので成り立つ）。列は (i) で行に直す。",
             "uses": [
               "c.la.determinant",
               "t.la.sign-multiplicative"
@@ -7238,7 +7281,7 @@
       "hypotheses": [
         {
           "id": "H1",
-          "text": "$D$ は $n$ 次正方行列（$n$ 本の列ベクトル）の関数で、各列について線形（多重線形）"
+          "text": "$D$ は体 $K$ の成分の $n$ 次正方行列（$n\\ge1$。$n$ 本の列ベクトル）を変数とし、$K$ に値をとる関数で、各列について線形（多重線形）"
         },
         {
           "id": "H2",
@@ -7411,7 +7454,7 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "$A^{(i,j)}$ の第 $i$ 行を隣との入れ替え $i-1$ 回で一番上へ、第 $j$ 列を $j-1$ 回で一番左へ移すと、符号は $(-1)^{i+j-2}$ 倍で、第 1 行が $e_1^{\\mathsf T}$、右下が $A_{ij}$ の行列になる。ライプニッツの式で $\\sigma(1)\\ne1$ の項は $0$ で、$\\sigma(1)=1$ の置換は $S_{n-1}$ の置換と符号を保って対応するので、行列式は $\\det A_{ij}$。よって $\\det A^{(i,j)}=C_{ij}$。",
+            "text": "$A^{(i,j)}$ の第 $i$ 行を隣との入れ替え $i-1$ 回で一番上へ、第 $j$ 列を $j-1$ 回で一番左へ移すと、符号は $(-1)^{i+j-2}$ 倍で、第 1 行が $e_1^{\\mathsf T}$、右下が $A_{ij}$ の行列になる。ライプニッツの式で $\\sigma(1)\\ne1$ の項は $0$ で、$\\sigma(1)=1$ の置換は $\\{2,\\dots,n\\}$ の置換と対応し、符号の積の $1$ を含む因子 $\\frac{\\sigma(j)-1}{j-1}$（$j\\ge2$）はすべて正なので符号も等しいから、行列式は $\\det A_{ij}$。よって $\\det A^{(i,j)}=C_{ij}$。",
             "uses": [
               "t.la.det-basic-properties",
               "c.la.determinant",
@@ -7948,8 +7991,10 @@
           {
             "id": "S3",
             "role": "contradiction",
-            "text": "L2 より $f(x_{k_l})\\to f(x_*)$ で有限の値に収束するが、$f(x_{k_l})>k_l\\to\\infty$ に反する。よって $f$ は上に有界。",
-            "uses": [],
+            "text": "L2 より $f(x_{k_l})\\to f(x_*)$ で、収束する数列は有界（極限の基本性質 (iv)）だが、$f(x_{k_l})>k_l\\to\\infty$ に反する。よって $f$ は上に有界。",
+            "uses": [
+              "t.an.limit-laws"
+            ],
             "hypotheses": [],
             "from": [
               "S1",
@@ -8081,7 +8126,7 @@
       "area": "an",
       "kind": "theorem",
       "category": "積分",
-      "statement": "$\\varphi:[\\alpha,\\beta]\\to\\mathbb R$ が $C^1$ 級（端点では片側の微分）、$f$ が $\\varphi([\\alpha,\\beta])$ を含む区間 $I$ で連続なら、$\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds$（向きのある積分：$\\int_b^a=-\\int_a^b$）。",
+      "statement": "$\\varphi:[\\alpha,\\beta]\\to\\mathbb R$ が $C^1$ 級（端点では片側の微分）、$f$ が $\\varphi([\\alpha,\\beta])$ を含む開区間 $I$ で連続なら、$\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds$（向きのある積分：$\\int_q^p=-\\int_p^q$）。",
       "hypotheses": [
         {
           "id": "H1",
@@ -8089,7 +8134,7 @@
         },
         {
           "id": "H2",
-          "text": "$f$ は $\\varphi([\\alpha,\\beta])$ を含む区間 $I$ で連続"
+          "text": "$f$ は $\\varphi([\\alpha,\\beta])$ を含む**開**区間 $I$ で連続（$f$ が閉区間 $[m,M]=\\varphi([\\alpha,\\beta])$ でしか連続でない場合は、端の値で定数として $I$ の外へ連続に延ばせば、この形になる）"
         }
       ],
       "conclusion": "$\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds$。",
@@ -8101,7 +8146,7 @@
           {
             "id": "S1",
             "role": "setup",
-            "text": "$c\\in I$ を固定し $F(x)=\\int_c^xf$（向きのある積分）とおく。H2 と微分積分学の基本定理（区間の加法性で $c$ の左右をつなぐ）より、$F$ は $I$ で微分可能で $F'=f$。",
+            "text": "$c\\in I$ を固定し $F(x)=\\int_c^xf$（向きのある積分）とおく。$x\\in I$ に対し、$c,x$ を内部に含む閉区間 $[p,q]\\subset I$（$I$ は開区間）で微分積分学の基本定理を使い、向きのある積分の加法性 $F(x)=\\int_p^xf-\\int_p^cf$ で書き直すと、$F$ は $x$ で（両側で）微分可能で $F'(x)=f(x)$。",
             "uses": [
               "t.an.ftc",
               "t.an.integral-properties"
@@ -8114,12 +8159,14 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "$G=F\\circ\\varphi$ は、連鎖律より $[\\alpha,\\beta]$ で微分可能で $G'(s)=f(\\varphi(s))\\varphi'(s)$。",
+            "text": "$G=F\\circ\\varphi$ は $[\\alpha,\\beta]$ で連続（連続関数の合成）。$s\\in(\\alpha,\\beta)$ では $\\varphi$ は微分可能で、$\\varphi(s)$ は開区間 $I$ の点なので $F$ はそこで両側に微分可能。連鎖律より $G'(s)=f(\\varphi(s))\\varphi'(s)$。",
             "uses": [
-              "t.an.chain-rule"
+              "t.an.chain-rule",
+              "c.an.continuity"
             ],
             "hypotheses": [
-              "H1"
+              "H1",
+              "H2"
             ],
             "from": [
               "S1"
@@ -8128,7 +8175,7 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "$G'$ は連続（H1・H2）なので、微分積分学の基本定理より $\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds=G(\\beta)-G(\\alpha)$。",
+            "text": "$f(\\varphi(s))\\varphi'(s)$ は $[\\alpha,\\beta]$ で連続（H1・H2）、$G$ は $[\\alpha,\\beta]$ で連続で $(\\alpha,\\beta)$ で $G'=f(\\varphi)\\varphi'$（S2）なので、微分積分学の基本定理（後半）より $\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds=G(\\beta)-G(\\alpha)$。",
             "uses": [
               "t.an.ftc",
               "c.an.continuity"
@@ -8144,7 +8191,7 @@
           {
             "id": "S4",
             "role": "conclusion",
-            "text": "$G(\\beta)-G(\\alpha)=F(\\varphi(\\beta))-F(\\varphi(\\alpha))=\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f$（区間の加法性）。",
+            "text": "$G(\\beta)-G(\\alpha)=F(\\varphi(\\beta))-F(\\varphi(\\alpha))=\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f$（向きのある積分の加法性。$\\varphi(\\alpha)>\\varphi(\\beta)$ でもよい）。",
             "uses": [
               "t.an.integral-properties"
             ],
@@ -8175,6 +8222,10 @@
           "violates": [
             "H1"
           ]
+        },
+        {
+          "text": "区間 $I$ が閉区間のままで、$\\varphi(s)$ が $I$ の端点になる $s$ があると、$F$ はそこで片側にしか微分できず、連鎖律（両側の微分）はそのままでは使えない（例：$I=[0,1]$、$\\varphi(s)=s^2$ で $s=0$）。H2 で開区間にしているのはこのため。",
+          "kind": "misconception"
         }
       ],
       "techniques": [],
@@ -8264,7 +8315,7 @@
           {
             "id": "S4",
             "role": "claim",
-            "text": "（iii）$y$ を固定し $g(x)=e^{x+y}e^{-x}$ とおくと、積の微分と連鎖律と S2 より $g'(x)=e^{x+y}e^{-x}-e^{x+y}e^{-x}=0$。平均値の定理より $g$ は定数で $g(x)=g(0)=e^y$。$y=0$ とすると $e^xe^{-x}=1$ なので $e^x\\ne0$、$e^{-x}=\\frac1{e^x}$。よって $e^{x+y}=e^ye^x$。",
+            "text": "（iii）$y$ を固定し $g(x)=e^{x+y}e^{-x}$ とおくと、積の微分と連鎖律と S2 より $g'(x)=e^{x+y}e^{-x}-e^{x+y}e^{-x}=0$。平均値の定理より $g$ は定数で $g(x)=g(0)=e^ye^0=e^y$（$e^0=1$：級数は $n=0$ の項だけが残る。$0^0=1$ と約束）。$y=0$ とすると $e^xe^{-x}=1$ なので $e^x\\ne0$、$e^{-x}=\\frac1{e^x}$。よって $e^{x+y}=e^ye^x$。",
             "uses": [
               "t.an.derivative-rules",
               "t.an.chain-rule",
@@ -8373,6 +8424,271 @@
         "author": "ai",
         "created": "2026-12-19",
         "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.la.rank-row-echelon",
+      "name": "階数と階段形（行基本変形で階数を求める）",
+      "area": "la",
+      "kind": "theorem",
+      "category": "ベクトル空間",
+      "statement": "$m\\times n$ 行列 $A$ に行基本変形（2 つの行の入れ替え・ある行を $0$ でない定数倍・ある行の定数倍を別の行に加える）を有限回施して階段形 $R$ を得たとき、$\\operatorname{rank}A$ は $R$ の零でない行の数に等しい。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$A$ は体 $K$ の成分の $m\\times n$ 行列"
+        },
+        {
+          "id": "H2",
+          "text": "$R$ は $A$ に行基本変形を有限回施して得た階段形（零でない行は上にまとまり、各行の先頭の $0$ でない成分（主成分）の列番号は、下の行ほど真に大きい）"
+        }
+      ],
+      "conclusion": "$\\operatorname{rank}A=$（$R$ の零でない行の数）。",
+      "intuition": "行基本変形は連立方程式の同値変形なので、解（核）を変えない。核の次元が同じなら、次元定理で階数も同じ。階段形の階数は、主成分の数として数えられる。",
+      "proofIdea": "$R=PA$（$P$ は正則）から $\\operatorname{Ker}R=\\operatorname{Ker}A$、次元定理で $\\operatorname{rank}A=\\operatorname{rank}R$。階段形では、主成分のある列が一次独立で、すべての列が上 $r$ 成分の部分空間に入る。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "L1 より $R=PA$（$P$ は $m$ 次の正則行列）。",
+            "uses": [],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "$Rx=0\\iff PAx=0\\iff Ax=0$（$P^{-1}$ を左から掛ける）なので $\\operatorname{Ker}R=\\operatorname{Ker}A$。",
+            "uses": [
+              "c.la.kernel-image",
+              "c.la.matrix"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "次元定理より $\\operatorname{rank}A=n-\\dim\\operatorname{Ker}A=n-\\dim\\operatorname{Ker}R=\\operatorname{rank}R$。",
+            "uses": [
+              "t.la.rank-nullity"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": [
+              "S2"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "$R$ の零でない行を $r$ 本とする。$R$ の列はすべて、第 $r+1$ 成分以下が $0$ のベクトル全体（$r$ 次元の部分空間）に入るので、部分空間の次元の補題より $\\operatorname{rank}R\\le r$。一方、主成分のある $r$ 本の列は、主成分が真に右下へ並ぶので、$\\sum c_j(\\text{第 }p_j\\text{ 列})=0$ の第 $r$ 行・第 $r-1$ 行…と下から順に見ると $c_r=0,\\ c_{r-1}=0,\\dots$ で一次独立。交換定理より $\\operatorname{Im}R$ の基底は $r$ 個以上で、$\\operatorname{rank}R=r$。",
+            "uses": [
+              "c.la.rank",
+              "c.la.linear-independence",
+              "t.la.subspace-dimension",
+              "t.la.steinitz"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": []
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "$\\operatorname{rank}A=\\operatorname{rank}R=r$。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S4"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "行基本変形を有限回施すことは、ある正則行列 $P$ を左から掛けること（$R=PA$）と同じ。",
+            "justification": "各基本変形は、単位行列に同じ変形を施した基本行列を左から掛けることに等しい。逆の変形（入れ替え直す・$\\frac1c$ 倍・定数倍を引く）の基本行列が逆行列になるので、基本行列は正則。正則行列の積は正則（逆行列は逆順の積）。",
+            "uses": [
+              "c.la.matrix"
+            ],
+            "hypotheses": []
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.la.rank",
+        "c.la.matrix"
+      ],
+      "examples": [
+        {
+          "text": "$\\begin{pmatrix}1&2&3\\\\2&4&6\\\\1&0&1\\end{pmatrix}$ は、第 2 行 $-2\\times$ 第 1 行、第 3 行 $-$ 第 1 行で零でない行が 2 本の階段形になり、階数は $2$（行列式は $0$ で、階数 $3$ ではない）。",
+          "check": "r2"
+        }
+      ],
+      "failures": [
+        {
+          "text": "階段形でない行列の零でない行の数は階数とは限らない：$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ は零でない行が 2 本だが、階数は $1$（行列式 $0$）。",
+          "violates": [
+            "H2"
+          ],
+          "check": "d0"
+        }
+      ],
+      "techniques": [],
+      "checks": [
+        {
+          "id": "r2",
+          "type": "determinant",
+          "matrix": "1 2 3; 2 4 6; 1 0 1",
+          "expect": "0",
+          "claim": "det = 0（階数 < 3）",
+          "mode": "exact"
+        },
+        {
+          "id": "d0",
+          "type": "determinant",
+          "matrix": "1 2; 2 4",
+          "expect": "0",
+          "claim": "det[[1,2],[2,4]] = 0（階数 < 2）",
+          "mode": "exact"
+        }
+      ],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "線型代数入門",
+          "author": "齋藤正彦",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-20",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 8：数学的内容の監査）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.closed-set-equivalence",
+      "name": "閉集合の 2 つの定義の同値（点列・補集合）",
+      "area": "an",
+      "kind": "proposition",
+      "category": "連続",
+      "statement": "$K\\subset\\mathbb R^n$ について、$K$ が点列の意味で閉（$K$ の点列が $\\mathbb R^n$ で収束すれば、極限は $K$ に入る）$\\iff$ 補集合 $\\mathbb R^n\\setminus K$ が開集合（各点 $a$ に、ある $r>0$ があって開球 $B(a,r)=\\{x:\\|x-a\\|<r\\}$ が補集合に含まれる）。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$K\\subset\\mathbb R^n$ で、点列の極限・開球はどちらも $\\mathbb R^n$ のユークリッドノルムで考える"
+        }
+      ],
+      "conclusion": "点列の意味で閉 $\\iff$ 補集合が開集合。",
+      "intuition": "境界の点を含んでいれば、外へ逃げる点列の行き先も、外側の小さな球の中心も、すべて集合の側にある。",
+      "proofIdea": "どちらの向きも背理法で、開球の半径 $\\frac1k$ の点列を作る。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "claim",
+            "text": "（⇐）補集合が開集合とする。$K$ の点列 $x_k$ が $a$ に収束し $a\\notin K$ なら、ある $r>0$ で $B(a,r)\\subset\\mathbb R^n\\setminus K$。ある番号から先 $\\|x_k-a\\|<r$ なので $x_k\\notin K$ となり矛盾。よって $a\\in K$ で、$K$ は点列の意味で閉。",
+            "uses": [
+              "c.an.closed-bounded-set",
+              "c.an.sequence-limit",
+              "c.la.norm"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "（⇒）$K$ が点列の意味で閉とする。$a\\notin K$ で、どの $r>0$ でも $B(a,r)$ が $K$ と交わるなら、$x_k\\in K\\cap B(a,\\frac1k)$ をとると $x_k\\to a$ で、閉なので $a\\in K$ となり矛盾。よって補集合の各点に、$K$ と交わらない開球があり、補集合は開集合。",
+            "uses": [
+              "c.an.closed-bounded-set",
+              "c.an.sequence-limit",
+              "c.la.norm"
+            ],
+            "hypotheses": [
+              "H1"
+            ],
+            "from": []
+          },
+          {
+            "id": "S3",
+            "role": "conclusion",
+            "text": "S1・S2 より同値。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2"
+            ]
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.closed-bounded-set",
+        "c.la.norm"
+      ],
+      "examples": [
+        {
+          "text": "閉円板 $x^2+y^2\\le1$：補集合 $x^2+y^2>1$ の点 $P$ が原点から距離 $d>1$ なら、半径 $d-1$ の開球が補集合に入る。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "極限を $\\mathbb R^n$ でなく小さい集合の中だけでとると同値が崩れる：$K=(0,1]$ は、極限を $(0,\\infty)$ の中だけで考えれば「閉」だが、$\\mathbb R$ での補集合は $0$ のまわりで $K$ と交わり、開でない。",
+          "violates": [
+            "H1"
+          ]
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-20",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 8：数学的内容の監査）。教科書の記述との照合は未実施"
       },
       "review": {
         "status": "draft",

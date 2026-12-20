@@ -67,6 +67,9 @@ export const LINK_KINDS = {
   counterexample: '反例',
   conceptual_understanding: '概念の理解',
 };
+// 問題との関係の使われ方と根拠の場所（Phase 8）
+export const LINK_USAGE = { uses: '解答で使う', states: '問題文で与えられ、解答で使う', generalizes: '一般化した内容を扱う（この項目そのものは使わない）', illustrates: '例・反例として扱う' };
+export const EVIDENCE_IN = { statement: '問題文', solution: '解答', both: '問題文と解答' };
 export const LINK_BASIS = { 'solution-read': '解答の本文を読んで確かめた', 'v1-title-match': '題名から選んだ候補（未確定）' };
 const ID_RE = /^([ct])\.(an|sr|la|de)\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FORMER_RE = /^[ct]\.[a-z]{2}\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -256,6 +259,26 @@ export function proofReport(r, K) {
       else if (pos.get(f) >= i) fail('connection', `${at}：${s.id} の from「${f}」は後ろの段（または自分）を指しています`);
     }
   });
+  // 本文の中の参照（H#・S#・L#・C#）：存在し、段は前（または自分）を指す。{{t:ID}} の後ろ 40 文字以内の参照は、その定理の中を指す（警告）
+  const cids = new Set((r.conclusionParts || []).map(c => c.id));
+  const textRefs = (where, text, idx) => {
+    const plain = String(text || '').replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, (m) => ' '.repeat(m.length));
+    const xr = [...plain.matchAll(/\{\{t:([a-z0-9.\-]+)\}\}/g)].map(m => ({ id: m[1], end: m.index + m[0].length }));
+    for (const m of plain.matchAll(/(?<![A-Za-z_\\])([HSLC])(\d+)(?![0-9])/g)) {
+      const tok = m[1] + m[2];
+      const x = xr.filter(y => y.end <= m.index && m.index - y.end <= 40).pop();
+      if (x) {
+        const o = K.resolve(x.id), op = (o && o.proof) || {};
+        const ids = new Set(o && o.type === 'theorem' ? [...(o.hypotheses || []), ...(o.conclusionParts || []), ...(op.steps || []), ...(op.lemmas || [])].map(y => y.id) : []);
+        if (!ids.has(tok)) warn('refs', `${where}：本文の「${tok}」が ${x.id} にありません`);
+        continue;
+      }
+      const ok = m[1] === 'H' ? hids.has(tok) : m[1] === 'C' ? cids.has(tok) : m[1] === 'L' ? lids.has(tok) : pos.has(tok) && (idx < 0 || pos.get(tok) <= idx);
+      if (!ok) warn('refs', `${where}：本文の参照「${tok}」が、この定理の仮定・結論・段・局所補題にありません（後ろの段を指す場合を含む）${m[1] === 'C' ? '。他の定理の結論なら {{t:ID}} の後ろに書く' : ''}`);
+    }
+  };
+  steps.forEach((s, i) => textRefs(s.id, `${s.text} ${s.note || ''}`, i));
+  lemmas.forEach((l) => textRefs(`局所補題 ${l.id}`, `${l.statement} ${l.justification}`, -1));
   const cyc = proofCycleMembers(K).get(r.id);
   if (cyc) fail('cycles', `${at}：証明の依存が循環しています：${cyc.join(' → ')}`);
   if (p.structure === 'legacy') return R;
@@ -465,7 +488,7 @@ export function validateKB(kb0, ctx = {}) {
     }
     if (!(r.failures || []).some(f => f.violates)) W(`${at}：仮定が破れると成り立たない例（failures の violates）がありません`);
   }
-  const lk = new Set();
+  const lk = new Set(), lp = new Set();
   for (const l of K.links) {
     const at = `問題との関係 ${l.problem}→${l.target}`;
     if (!PROBLEM_ID.test(l.problem || '')) E(`${at}：問題IDでないもの`);
@@ -483,6 +506,12 @@ export function validateKB(kb0, ctx = {}) {
     const key = `${l.problem}>${l.target}>${l.kind}`;
     if (lk.has(key)) E(`${at}：重複（${l.kind}）`);
     lk.add(key);
+    if (l.secondaryKinds != null && (!Array.isArray(l.secondaryKinds) || l.secondaryKinds.some(k => !LINK_KINDS[k] || k === l.kind) || new Set(l.secondaryKinds).size !== l.secondaryKinds.length)) E(`${at}：secondaryKinds は kind 以外の関係の種類の配列（重複なし）`);
+    if (l.usage != null && !LINK_USAGE[l.usage]) E(`${at}：usage は ${Object.keys(LINK_USAGE).join('・')}`);
+    if (l.evidenceIn != null && !EVIDENCE_IN[l.evidenceIn]) E(`${at}：evidenceIn は ${Object.keys(EVIDENCE_IN).join('・')}`);
+    const r = K.resolve(l.target), pk = `${l.problem}>${r ? r.id : l.target}`;
+    if (lp.has(pk)) W(`${at}：同じ問題と項目の関係が複数あります（種類は 1 つの関係の secondaryKinds にまとめる）`);
+    lp.add(pk);
   }
   const G = graphCycles(K);
   for (const view of Object.keys(G)) {
@@ -586,6 +615,22 @@ export function checkedExamples(r) {
   return { checked: items.filter(x => x.check).length, total: items.length };
 }
 
+// 大きさの条件の食い違いの候補（Phase 8）：使う定理の仮定が n≥2 なのに、使う側が n≥2 を仮定せず、その段で n=1 にも触れていない
+const GE2 = /n\s*(\\ge|\\geq|≥)\s*2/, N1 = /n\s*=\s*1/;
+export function sizeConditionCandidates(K) {
+  const out = [];
+  for (const t of K.theorems) {
+    const own = (t.hypotheses || []).some(h => GE2.test(h.text));
+    if (own) continue;
+    for (const s of [...((t.proof || {}).steps || []), ...((t.proof || {}).lemmas || [])]) for (const u of s.uses || []) {
+      const x = K.byId.get(u);
+      if (!x || x.type !== 'theorem' || !(x.hypotheses || []).some(h => GE2.test(h.text))) continue;
+      if (N1.test(`${s.text || ''} ${s.justification || ''} ${s.note || ''}`)) continue;
+      out.push({ id: t.id, at: s.id, uses: u });
+    }
+  }
+  return out;
+}
 // ---------------------------------------------------------------- 知識体系の監査（docs/design/KNOWLEDGE_CLOSURE_DESIGN.md §4）
 export function auditKB(K) {
   const direct = [], indirect = [], facts = new Map();
@@ -623,41 +668,80 @@ export const PATH_STAGES = [
   { key: 'proof', name: '証明の理解' }, { key: 'example', name: '例題' }, { key: 'exercise', name: '演習問題' }, { key: 'advanced', name: '発展内容' },
 ];
 export const PATH_BASIS = {
-  target: '目標', statement: '命題に使う定義', math: '数学的に必要（定義・命題の依存）', recommended: '推奨（学ぶ順）',
-  about: 'この概念を扱う定理', proof: '証明で必要', link: '問題との関係',
+  target: '目標', statement: '命題に使う定義', math: '数学的に必要（定義・命題の依存）', proof: '証明を読むのに必要', indirect: '間接に必要（証明の依存をさかのぼると）', recommended: '推奨（学ぶ順）',
+  about: 'この概念を扱う定理', link: '問題との関係', application: '応用（他の分野の定理）', generalization: '一般化を扱う問題',
 };
 export const EXAMPLE_KINDS = ['definition_understanding', 'conceptual_understanding', 'calculation'];
 export const EXERCISE_KINDS = ['theorem_application', 'proof', 'counterexample'];
-// ctx.level(pid)：問題の難易度（小さいほどやさしい。無ければ順序は ID 順）
+// ctx.level(pid)：問題の難易度（作成時に付けた値。分からなければ undefined → 「難易度なし」として最後に置く。数を作らない）
+//   docs/design/KNOWLEDGE_CLOSURE_DESIGN.md §6、Phase 8 の修正（docs/audit/phase8-mathematical-verification.md）
 export function learningPath(K, id, ctx = {}) {
   const r = K.resolve(id);
   if (!r) return null;
   const S = Object.fromEntries(PATH_STAGES.map(s => [s.key, []]));
   const seen = new Set();
-  const put = (stage, item) => { const k = item.problem ? `p:${item.problem}:${item.target}` : `k:${item.id}`; if (seen.has(k)) return; seen.add(k); S[stage].push(item); };
+  // 重複は段ごとに除く（目標の概念は「概念の理解」と「定義の習得」の両方に出る）。問題は経路全体で 1 回
+  const put = (stage, item) => { const k = item.problem ? `p:${item.problem}` : `k:${stage}:${item.proofOf ? 'proof:' : ''}${item.id}`; if (seen.has(k)) return; seen.add(k); S[stage].push(item); };
   const order = (ids) => learningOrder(K, ids);
-  // 1. 概念の理解
+  const isC = (x) => K.byId.get(x)?.type === 'concept', isT = (x) => K.byId.get(x)?.type === 'theorem';
+  // 3 の定理：目標が定理ならそれ自身。概念なら、同じ分野でその概念を命題に使う・扱う定理（他の分野の定理は応用として発展へ）
+  let thms = [r.id], apps = [];
+  let later = [];
+  if (r.type === 'concept') {
+    // 中心の定理：概念から「扱うのに使う定理」（uses_theorem）として結んだもの。結んでいない概念では、命題に使う概念の中でこの概念がいちばん進んだもの
+    //   （命題の他の概念がこの概念を前提にしていれば、その定理は他の概念についての定理なので、発展（次に学ぶ）へ）
+    const curated = new Set((r.relations || []).filter(x => x.type === 'uses_theorem').map(x => x.to));
+    const central = (t) => curated.has(t) || !(K.byId.get(t).statement_uses || []).some(c => c !== r.id && prerequisitesOf(K, c, 'learn').includes(r.id));
+    const all = order(theoremsAbout(K, r.id));
+    thms = all.filter(t => K.byId.get(t).area === r.area && (curated.size ? curated.has(t) : central(t)));
+    apps = all.filter(t => K.byId.get(t).area !== r.area);
+    later = all.filter(t => !thms.includes(t) && !apps.includes(t));
+  }
+  // 4 の定理：3 の定理の証明が直接使う定理・補題
+  const direct = order(uniq(thms.flatMap(t => proofRequires(K.byId.get(t)))).filter(x => isT(x) && !thms.includes(x)));
+  // 2 の定義：3 の定理の命題・目標の定義に要るもの（math）、3 の定理の証明と 4 の定理の命題を読むのに要るもの（proof）、学ぶ順だけの前提（recommended）
+  const need = new Map();
+  const rank = { recommended: 0, indirect: 1, proof: 2, math: 3, target: 4, statement: 3 };
+  const addNeed = (c, basis, forId) => {
+    if (!isC(c)) return;
+    const e = need.get(c) || { basis, for: [] };
+    if (rank[basis] > rank[e.basis]) e.basis = basis;
+    if (forId && !e.for.includes(forId)) e.for.push(forId);
+    need.set(c, e);
+  };
+  const mathPre = (x) => prerequisitesOf(K, x, 'math');
+  if (r.type === 'concept') { addNeed(r.id, 'target'); for (const c of mathPre(r.id)) addNeed(c, 'math', r.id); }
+  for (const t of thms) for (const c of mathPre(t)) addNeed(c, 'math', t);
+  for (const t of thms) for (const u of proofRequires(K.byId.get(t))) for (const c of (isC(u) ? [u, ...mathPre(u)] : mathPre(u))) addNeed(c, 'proof', t);
+  // 学ぶ順の前提のうち、数学的依存・証明の依存をさかのぼって届くもの（間接に必要）と、学ぶ順の関係だけで届くもの（推奨）を分ける
+  const depEdges = [...edgesOf(K, 'math'), ...edgesOf(K, 'proof')], dep = new Set(), stack = [r.id, ...thms];
+  while (stack.length) { const x = stack.pop(); for (const e of depEdges) if (e.from === x && !dep.has(e.to)) { dep.add(e.to); stack.push(e.to); } }
+  for (const c of prerequisitesOf(K, r.id, 'learn')) if (isC(c) && !need.has(c)) addNeed(c, dep.has(c) ? 'indirect' : 'recommended');
+  for (const c of dep) if (isC(c) && !need.has(c)) addNeed(c, 'indirect');
+  // 1. 概念の理解（直観）
   if (r.type === 'concept') put('concept', { id: r.id, basis: 'target' });
   else for (const c of order((r.statement_uses || []).filter(x => K.byId.has(x)))) put('concept', { id: c, basis: 'statement' });
-  // 2. 定義の習得：数学的依存（定義・命題の依存）と、学ぶ順だけの前提を分ける
-  const mathPre = new Set(prerequisitesOf(K, r.id, 'math'));
-  const learnPre = prerequisitesOf(K, r.id, 'learn');
-  const proofPre = new Set(r.type === 'theorem' ? prerequisitesOf(K, r.id, 'proof') : []);
-  for (const c of learnPre.filter(x => K.byId.get(x).type === 'concept' && mathPre.has(x))) put('definition', { id: c, basis: 'math' });
-  for (const c of learnPre.filter(x => K.byId.get(x).type === 'concept' && !mathPre.has(x) && !proofPre.has(x))) put('definition', { id: c, basis: 'recommended' });
+  // 2. 定義の習得（前提が先の順。目標の概念の定義は、その前提の後）
+  for (const c of order([...need.keys()])) { const e = need.get(c); put('definition', { id: c, basis: e.basis, for: e.for }); }
   // 3. 定理の理解
-  const thms = r.type === 'theorem' ? [r.id] : order(theoremsAbout(K, r.id));
   for (const t of thms) put('theorem', { id: t, basis: r.type === 'theorem' ? 'target' : 'about' });
-  // 4. 証明の理解：定理の理解の段の定理が、証明で直接使う定理・補題（さかのぼった全体は「証明の依存の図」で）と、その定理自身の証明
-  const pp = order(uniq(thms.flatMap(t => proofRequires(K.byId.get(t)))).filter(x => K.byId.get(x)?.type === 'theorem' && !thms.includes(x)));
-  for (const t of pp) put('proof', { id: t, basis: 'proof', for: thms.filter(y => proofRequires(K.byId.get(y)).includes(t)) });
-  for (const t of thms) put('proof', { id: t, basis: 'target', proofOf: true });
-  // 5・6. 例題・演習問題：目標と定理の理解の段の定理への問題との関係（解答を読んで確かめたものだけ）
-  const lv = ctx.level || (() => 0);
+  // 4. 証明の理解：直接使う定理（さかのぼった数を添える）と、3 の定理の証明
+  for (const x of direct) put('proof', { id: x, basis: 'proof', direct: true, for: thms.filter(y => proofRequires(K.byId.get(y)).includes(x)), deeper: prerequisitesOf(K, x, 'proof').filter(isT).length });
+  for (const t of thms) put('proof', { id: t, basis: 'target', proofOf: true, deeper: prerequisitesOf(K, t, 'proof').filter(isT).length });
+  // 5・6. 例題・演習問題（解答を読んで確かめた関係。一般化を扱う問題は発展へ）。難易度は作成時の値の低い順、値が無い問題は最後
+  const lv = (p) => { const v = ctx.level ? ctx.level(p) : undefined; return typeof v === 'number' && Number.isFinite(v) ? v : null; };
   const links = uniq([r.id, ...thms]).flatMap(x => linksFor(K, x)).filter(l => l.basis === 'solution-read')
-    .sort((a, b) => lv(a.problem) - lv(b.problem) || a.problem.localeCompare(b.problem));
-  for (const l of links) put(EXERCISE_KINDS.includes(l.kind) ? 'exercise' : 'example', { problem: l.problem, target: K.resolve(l.target).id, kind: l.kind, evidence: l.evidence, status: l.status, reviewer: l.reviewer || null, basis: 'link' });
-  // 7. 発展内容：学ぶ順でこれ（と定理の理解の段の定理）を直接の前提にする項目
-  for (const x of order(uniq([r.id, ...thms].flatMap(y => nextToLearn(K, y))).filter(x => x !== r.id && !thms.includes(x)))) put('advanced', { id: x, basis: 'recommended' });
+    .sort((a, b) => { const la = lv(a.problem), lb = lv(b.problem); return (la === null) - (lb === null) || (la ?? 0) - (lb ?? 0) || a.problem.localeCompare(b.problem); });
+  const gen = [];
+  for (const l of links) {
+    const item = { problem: l.problem, target: K.resolve(l.target).id, kind: l.kind, secondaryKinds: l.secondaryKinds || [], usage: l.usage || null, evidence: l.evidence, status: l.status, reviewer: l.reviewer || null, basis: 'link', level: lv(l.problem), unrated: lv(l.problem) === null };
+    if (l.usage === 'generalizes') { gen.push({ ...item, basis: 'generalization' }); continue; }
+    put(EXERCISE_KINDS.includes(l.kind) ? 'exercise' : 'example', item);
+  }
+  // 7. 発展内容：学ぶ順でこれを直接の前提にする項目、他の分野の応用の定理（追加で要る定義を添える）、一般化を扱う問題
+  const shownDefs = new Set(need.keys());
+  for (const x of order(uniq([...[r.id, ...thms].flatMap(y => nextToLearn(K, y)), ...later]).filter(x => x !== r.id && !thms.includes(x) && !apps.includes(x)))) put('advanced', { id: x, basis: 'recommended' });
+  for (const t of apps) put('advanced', { id: t, basis: 'application', extra: order(mathPre(t).filter(c => isC(c) && !shownDefs.has(c))) });
+  for (const g of gen) put('advanced', g);
   return { target: r.id, stages: PATH_STAGES.map(s => ({ ...s, items: S[s.key] })) };
 }

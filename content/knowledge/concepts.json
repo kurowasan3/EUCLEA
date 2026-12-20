@@ -23,7 +23,12 @@
           "text": "有理数の範囲では $\\{x\\in\\mathbb Q: x^2<2\\}$ に上限がない（$\\sqrt2\\notin\\mathbb Q$）。"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "uses_theorem",
+          "to": "t.an.monotone-sequence"
+        }
+      ],
       "techniques": [
         "eps-delta-limit"
       ],
@@ -77,7 +82,20 @@
           "text": "$a_n=n$ は収束しない（$+\\infty$ に発散する）。"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "uses_theorem",
+          "to": "t.an.limit-laws"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.monotone-sequence"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.bolzano-weierstrass"
+        }
+      ],
       "techniques": [
         "eps-delta-limit"
       ],
@@ -155,6 +173,10 @@
         {
           "type": "related",
           "to": "c.an.sequence-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.limit-laws"
         }
       ],
       "techniques": [
@@ -230,6 +252,22 @@
         {
           "type": "learning_prerequisite",
           "to": "c.an.function-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.ivt"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.evt"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.sequential-continuity"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.differentiable-continuous"
         }
       ],
       "techniques": [
@@ -298,6 +336,26 @@
         {
           "type": "related",
           "to": "c.an.continuity"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.derivative-rules"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.chain-rule"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.rolle"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.mvt"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.differentiable-continuous"
         }
       ],
       "techniques": [
@@ -409,6 +467,10 @@
         {
           "type": "defines",
           "to": "c.an.function-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.chain-rule-multi"
         }
       ],
       "techniques": [
@@ -1012,6 +1074,18 @@
         {
           "type": "defines",
           "to": "c.an.sequence-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.sr.comparison"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.sr.ratio-test"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.sr.absolute-implies-convergence"
         }
       ],
       "techniques": [
@@ -1109,6 +1183,10 @@
         {
           "type": "defines",
           "to": "c.sr.series"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.sr.termwise-diff"
         }
       ],
       "techniques": [
@@ -1519,6 +1597,18 @@
         {
           "type": "related",
           "to": "c.la.determinant"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.steinitz"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.basis-extension"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.distinct-eigen-independent"
         }
       ],
       "techniques": [
@@ -1693,6 +1783,10 @@
         {
           "type": "related",
           "to": "c.la.eigenvalue"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.eigen-char-eq"
         }
       ],
       "techniques": [
@@ -2248,6 +2342,14 @@
         {
           "type": "defines",
           "to": "c.la.norm"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.de.picard-lindelof"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.de.picard-lindelof-vector"
         }
       ],
       "techniques": [
@@ -2459,6 +2561,18 @@
         {
           "type": "defines",
           "to": "c.la.linear-independence"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.steinitz"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.subspace-dimension"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.basis-extension"
         }
       ],
       "techniques": [],
@@ -2520,6 +2634,10 @@
         {
           "type": "defines",
           "to": "c.la.matrix"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.rank-nullity"
         }
       ],
       "techniques": [],
@@ -2570,6 +2688,10 @@
         {
           "type": "defines",
           "to": "c.la.linear-map"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.rank-nullity"
         }
       ],
       "techniques": [],
@@ -2613,7 +2735,7 @@
       "category": "ベクトル空間",
       "definition": "線形写像 $T$ の**階数** $\\operatorname{rank}T=\\dim\\operatorname{Im}T$。行列 $A$ の階数 $\\operatorname{rank}A$ は $x\\mapsto Ax$ の階数、すなわち $A$ の列ベクトルが張る空間の次元。",
       "intuition": "像の広がりの次元。情報がどれだけ生き残るか。",
-      "explanation": "行基本変形で階段形にしたときの零でない行の数に等しい（この一致は知識体系に未登録）。次元定理 {{t:t.la.rank-nullity}} で核の次元と結びつく。",
+      "explanation": "行基本変形で階段形にしたときの零でない行の数に等しい（{{t:t.la.rank-row-echelon}}）。次元定理 {{t:t.la.rank-nullity}} で核の次元と結びつく。",
       "examples": [
         {
           "text": "$\\operatorname{rank}\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}=1$。"
@@ -2635,6 +2757,14 @@
         {
           "type": "defines",
           "to": "c.la.basis-dimension"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.rank-nullity"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.rank-row-echelon"
         }
       ],
       "techniques": [],
@@ -2669,7 +2799,7 @@
       "category": "ベクトル空間",
       "definition": "有限次元のベクトル空間 $V,W$ の基底 $v_1,\\dots,v_n$、$w_1,\\dots,w_m$ を決める。線形写像 $T:V\\to W$ について $T(v_j)=\\sum_ia_{ij}w_i$ となる $m\\times n$ 行列 $A=(a_{ij})$ を、これらの基底に関する $T$ の**表現行列**という。$v=\\sum_jx_jv_j$ の座標を $x$ とすると、$T(v)$ の座標は $Ax$。",
       "intuition": "線形写像を、基底という座標系で読んだときの表。",
-      "explanation": "$K^n\\to K^m$ の $x\\mapsto Ax$ の、標準基底に関する表現行列は $A$ 自身。合成の表現行列が表現行列の積になること、基底を変えたときの変換 $P^{-1}AP$ は、知識体系に定理としては未登録。",
+      "explanation": "$K^n\\to K^m$ の $x\\mapsto Ax$ の、標準基底に関する表現行列は $A$ 自身。合成は定義から直ちに積になる：$S:U\\to V$ の表現行列を $B$（$S(u_k)=\\sum_jb_{jk}v_j$）、$T:V\\to W$ を $A$ とすると $(T\\circ S)(u_k)=\\sum_jb_{jk}T(v_j)=\\sum_i\\Bigl(\\sum_ja_{ij}b_{jk}\\Bigr)w_i$ で、$T\\circ S$ の表現行列は $AB$。基底を変えたときの変換 $P^{-1}AP$ も、恒等写像の表現行列 $P$ とこの計算から出る。",
       "examples": [
         {
           "text": "2 次以下の多項式の空間で、微分 $D$ の基底 $1,x,x^2$ に関する表現行列は $\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}$。3 回微分すると $0$ なので、この行列の 3 乗は零行列。",
@@ -2756,6 +2886,10 @@
         {
           "type": "defines",
           "to": "c.la.matrix"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.la.cauchy-schwarz"
         }
       ],
       "techniques": [],
@@ -2815,7 +2949,12 @@
           "text": "$1\\mapsto1,\\ 2\\mapsto1,\\ 3\\mapsto2$ は全単射でないので置換でない。"
         }
       ],
-      "relations": [],
+      "relations": [
+        {
+          "type": "uses_theorem",
+          "to": "t.la.sign-multiplicative"
+        }
+      ],
       "techniques": [],
       "checks": [],
       "verification": {
@@ -2848,7 +2987,7 @@
       "category": "連続",
       "definition": "$K\\subset\\mathbb R^n$ が**有界**であるとは、ある $M$ ですべての $x\\in K$ が $\\|x\\|\\le M$ となること。**閉**であるとは、$K$ の点列が $\\mathbb R^n$ のある点に収束するなら、その極限も $K$ に入ること（点列についての定義）。両方をみたす集合を有界閉集合という。",
       "intuition": "はみ出さず（有界）、境界も含んでいる（閉）集合。点列が逃げ出す先がない。",
-      "explanation": "「補集合が開集合」という閉集合の定義とこの点列による定義が同値であることは、知識体系に未登録（ここでは点列による定義を使う）。有界閉集合の上の連続関数は最大値・最小値をとる（{{t:t.an.evt-multi}}）。",
+      "explanation": "「補集合が開集合」という閉集合の定義とこの点列による定義は同値（{{t:t.an.closed-set-equivalence}}）。有界閉集合の上の連続関数は最大値・最小値をとる（{{t:t.an.evt-multi}}）。",
       "examples": [
         {
           "text": "閉円板 $x^2+y^2\\le1$、長方形 $[a,b]\\times[c,d]$、閉区間 $[a,b]$（$n=1$）。"
@@ -2870,6 +3009,14 @@
         {
           "type": "defines",
           "to": "c.an.sequence-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.evt-multi"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.closed-set-equivalence"
         }
       ],
       "techniques": [],
@@ -2904,7 +3051,7 @@
       "category": "級数",
       "definition": "実数 $x$ について $e^x=\\exp x=\\sum_{n=0}^\\infty\\frac{x^n}{n!}$（収束半径は $\\infty$）と定める。$e=e^1$。",
       "intuition": "「変化の速さが自分自身に等しい」関数。$f'=f$、$f(0)=1$ をみたす。",
-      "explanation": "指数法則 $e^{x+y}=e^xe^y$、$(e^x)'=e^x$、$\\frac{e^h-1}h\\to1$ は {{t:t.an.exp-properties}}。$a^x=e^{x\\log a}$ の $\\log$（逆関数）は知識体系に未登録。",
+      "explanation": "指数法則 $e^{x+y}=e^xe^y$、$(e^x)'=e^x$、$\\frac{e^h-1}h\\to1$ は {{t:t.an.exp-properties}}。対数関数と、一般の底の指数関数 $a^x=e^{x\\log a}$ は、この知識体系の範囲外（例として挙げるだけで、証明には使わない）。",
       "examples": [
         {
           "text": "$e^0=1$、$e\\approx2.718$。",
