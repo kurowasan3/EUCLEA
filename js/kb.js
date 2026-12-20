@@ -68,7 +68,7 @@ export const LINK_KINDS = {
   conceptual_understanding: '概念の理解',
 };
 // 問題との関係の使われ方と根拠の場所（Phase 8）
-export const LINK_USAGE = { uses: '解答で使う', states: '問題文で与えられ、解答で使う', generalizes: '一般化した内容を扱う（この項目そのものは使わない）', illustrates: '例・反例として扱う' };
+export const LINK_USAGE = { uses: '解答で使う', states: '問題文に出てくる（解答の本文で使うことは確かめていない）', generalizes: '一般化した内容を扱う（この項目そのものは使わない）', illustrates: '例・反例として扱う' };
 export const EVIDENCE_IN = { statement: '問題文', solution: '解答', both: '問題文と解答' };
 export const LINK_BASIS = { 'solution-read': '解答の本文を読んで確かめた', 'v1-title-match': '題名から選んだ候補（未確定）' };
 const ID_RE = /^([ct])\.(an|sr|la|de)\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -293,6 +293,9 @@ export function proofReport(r, K) {
   const reach = new Set([last.id]);
   for (let i = steps.length - 1; i >= 0; i--) if (reach.has(steps[i].id)) for (const f of steps[i].from || []) reach.add(f);
   for (const s of steps) if (!reach.has(s.id)) fail('connection', `${at}：${s.id} は結論に使われていません（from でつながっていない）`);
+  // 結論の部分（C#）と、それを示す段（shows）の対応。結論の部分があるのに示す段がない＝命題の一部が証明されていない可能性
+  for (const s of steps) for (const c of s.shows || []) if (!cids.has(c)) warn('conclusion', `${s.id} の shows「${c}」は結論の部分（C#）にありません`);
+  for (const c of r.conclusionParts || []) if (!steps.some(s => (s.shows || []).includes(c.id))) warn('conclusion', `結論の部分 ${c.id} を示す段（shows）がありません（命題のこの部分が証明されていない可能性）`);
   const usedH = new Set([...steps.flatMap(s => s.hypotheses || []), ...lemmas.flatMap(l => l.hypotheses || [])]);
   for (const h of hids) if (!usedH.has(h)) warn('hypotheses', `仮定 ${h} が証明のどの段でも使われていません（余分な仮定か、段に書き漏らした可能性）`);
   return R;
@@ -498,6 +501,8 @@ export function validateKB(kb0, ctx = {}) {
     if (l.basis === 'solution-read') {
       if (!LINK_KINDS[l.kind]) E(`${at}：kind は ${Object.keys(LINK_KINDS).join('・')}`);
       if (!l.evidence || String(l.evidence).length < 10) E(`${at}：evidence（解答のどこで使うか）がありません`);
+      if (l.usage === 'uses' && l.evidenceIn === 'statement') W(`${at}：usage が「解答で使う」なのに、根拠の場所が問題文だけ（解答で使うなら evidenceIn は solution か both、確かめられないなら usage は states）`);
+      if (l.usage === 'states' && l.evidenceIn && l.evidenceIn !== 'statement') W(`${at}：usage が「問題文に出てくる（解答では確かめていない）」なのに、根拠の場所に解答を含む`);
     }
     if (!legacy && l.basis === 'v1-title-match') E(`${at}：v2 のデータに題名だけで選んだ関係（v1-title-match）は書けません`);
     if (!['ai', 'human'].includes(l.author)) E(`${at}：author は ai か human`);
@@ -631,6 +636,18 @@ export function sizeConditionCandidates(K) {
   }
   return out;
 }
+// 命題が複数の部分からなりそうなのに、結論の部分（C#）を分けていない定理の候補（Phase 9、V9-05）。文の形からの機械的な候補
+const MULTI = [[/\((?:i|ii|iii)\)|（(?:i|ii|iii)）/, '(i)(ii)… と並ぶ'], [/特に/, '「特に」'], [/同様/, '「同様」'], [/さらに/, '「さらに」']];
+export function multiPartCandidates(K) {
+  const out = [];
+  for (const t of K.theorems) {
+    if ((t.conclusionParts || []).length) continue;
+    const plain = String(t.statement || '').replace(/\$[^$]*\$/g, (m) => m.replace(/特に|同様|さらに/g, ''));
+    const why = MULTI.filter(([re]) => re.test(plain)).map(([, w]) => w);
+    if (why.length) out.push({ id: t.id, why });
+  }
+  return out;
+}
 // ---------------------------------------------------------------- 知識体系の監査（docs/design/KNOWLEDGE_CLOSURE_DESIGN.md §4）
 export function auditKB(K) {
   const direct = [], indirect = [], facts = new Map();
@@ -714,15 +731,17 @@ export function learningPath(K, id, ctx = {}) {
   for (const t of thms) for (const c of mathPre(t)) addNeed(c, 'math', t);
   for (const t of thms) for (const u of proofRequires(K.byId.get(t))) for (const c of (isC(u) ? [u, ...mathPre(u)] : mathPre(u))) addNeed(c, 'proof', t);
   // 学ぶ順の前提のうち、数学的依存・証明の依存をさかのぼって届くもの（間接に必要）と、学ぶ順の関係だけで届くもの（推奨）を分ける
-  const depEdges = [...edgesOf(K, 'math'), ...edgesOf(K, 'proof')], dep = new Set(), stack = [r.id, ...thms];
-  while (stack.length) { const x = stack.pop(); for (const e of depEdges) if (e.from === x && !dep.has(e.to)) { dep.add(e.to); stack.push(e.to); } }
+  //   幅優先でさかのぼり、間接に必要な定義には「どの項目からどう辿って必要になるか」（最短の経路）を添える
+  const depEdges = [...edgesOf(K, 'math'), ...edgesOf(K, 'proof')], start = [r.id, ...thms], dep = new Set(), par = new Map(), queue = [...start];
+  for (let qi = 0; qi < queue.length; qi++) { const x = queue[qi]; for (const e of depEdges) if (e.from === x && !dep.has(e.to)) { dep.add(e.to); if (!start.includes(e.to)) par.set(e.to, x); queue.push(e.to); } }
+  const chainTo = (c) => { const out = []; let y = par.get(c); while (y !== undefined && !out.includes(y)) { out.unshift(y); y = par.get(y); } return out; };
   for (const c of prerequisitesOf(K, r.id, 'learn')) if (isC(c) && !need.has(c)) addNeed(c, dep.has(c) ? 'indirect' : 'recommended');
   for (const c of dep) if (isC(c) && !need.has(c)) addNeed(c, 'indirect');
   // 1. 概念の理解（直観）
   if (r.type === 'concept') put('concept', { id: r.id, basis: 'target' });
   else for (const c of order((r.statement_uses || []).filter(x => K.byId.has(x)))) put('concept', { id: c, basis: 'statement' });
   // 2. 定義の習得（前提が先の順。目標の概念の定義は、その前提の後）
-  for (const c of order([...need.keys()])) { const e = need.get(c); put('definition', { id: c, basis: e.basis, for: e.for }); }
+  for (const c of order([...need.keys()])) { const e = need.get(c); put('definition', { id: c, basis: e.basis, for: e.for, ...(e.basis === 'indirect' ? { via: chainTo(c) } : {}) }); }
   // 3. 定理の理解
   for (const t of thms) put('theorem', { id: t, basis: r.type === 'theorem' ? 'target' : 'about' });
   // 4. 証明の理解：直接使う定理（さかのぼった数を添える）と、3 の定理の証明

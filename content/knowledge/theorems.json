@@ -1498,7 +1498,7 @@
       ],
       "conclusion": "$\\lim_{x\\to a+0}\\dfrac{f(x)}{g(x)}=L$。（左側も同様。両側で成り立てば両側極限も $L$。$x\\to\\pm\\infty$ は別の定理「ロピタルの定理（無限遠点）」。）",
       "intuition": "$f,g$ がともに $0$ から動き出すとき（または $g$ が爆発するとき）、比 $\\frac fg$ を決めるのは、それぞれの「動き出す速さ」の比 $\\frac{f'}{g'}$。",
-      "proofIdea": "$a<x<y<b$ でコーシーの平均値の定理を使い、$\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ とする。$\\frac00$ 型では $x\\to a+0$ として $\\frac{f(y)}{g(y)}$ を、$\\frac\\cdot\\infty$ 型では $y$ を固定して $x\\to a+0$ とし、$\\frac fg$ を $\\frac{f'}{g'}$ の値で挟む。",
+      "proofIdea": "$a<x<y<b$ でコーシーの平均値の定理を使い、$\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ とする。$\\frac00$ 型では $x\\to a+0$ として $\\frac{f(y)}{g(y)}$ を、$\\frac\\cdot\\infty$ 型では $y$ を固定して $x\\to a+0$ とし、$\\frac fg$ を $\\frac{f'}{g'}$ の値で挟む。左側極限は $x\\mapsto-x$ で右側極限に直す。",
       "proof": {
         "structure": "steps",
         "steps": [
@@ -1521,7 +1521,7 @@
           {
             "id": "S2",
             "role": "setup",
-            "text": "$L$ の任意の近傍 $V$（$L=\\pm\\infty$ なら $(M,\\infty)$ などの形）に対し、H4 より $\\delta>0$ があって、$a<\\xi<a+\\delta$ なら $\\frac{f'(\\xi)}{g'(\\xi)}\\in V$。",
+            "text": "$L$ の近傍として、$L$ が有限なら $V=(L-\\varepsilon,L+\\varepsilon)$（$\\varepsilon>0$）、$L=+\\infty$ なら $V=(M,\\infty)$、$L=-\\infty$ なら $V=(-\\infty,-M)$（$M\\in\\mathbb R$）をとる。H4 より、それぞれの $V$ に $\\delta$（$0<\\delta\\le b-a$）があって、$a<\\xi<a+\\delta$ なら $\\frac{f'(\\xi)}{g'(\\xi)}\\in V$。",
             "uses": [
               "c.an.function-limit"
             ],
@@ -1533,7 +1533,7 @@
           {
             "id": "S3",
             "role": "case",
-            "text": "（$\\frac00$ 型）$a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。S1 で $x\\to a+0$ とすると $f(x),g(x)\\to0$ なので、$\\frac{f(y)}{g(y)}$ は $V$ の値の極限で、$V$ の閉包に入る。$L$ の任意の近傍 $W$ に対し閉包が $W$ に入る近傍 $V$ がとれるので、$\\frac{f(y)}{g(y)}\\to L\\ (y\\to a+0)$。",
+            "text": "（$\\frac00$ 型）S2 の $V$ と $\\delta$ に対し $a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。$a<x<y$ なら S1 の $\\xi$ は $(x,y)\\subset(a,a+\\delta)$ にあるので $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$。$x\\to a+0$ とすると、H3 と $g(y)\\ne0$ から $Q(x)\\to\\frac{f(y)}{g(y)}$。極限は不等式を保つ（$<$ は $\\le$ になる）ので、$L$ が有限なら $\\left|\\frac{f(y)}{g(y)}-L\\right|\\le\\varepsilon$、$L=+\\infty$ なら $\\frac{f(y)}{g(y)}\\ge M$、$L=-\\infty$ なら $\\frac{f(y)}{g(y)}\\le-M$。これが $(a,a+\\delta)$ のすべての $y$ で成り立ち、$\\varepsilon>0$ と $M$ は任意なので、$\\lim_{y\\to a+0}\\frac{f(y)}{g(y)}=L$。",
             "uses": [
               "c.an.function-limit",
               "t.an.limit-laws"
@@ -1547,6 +1547,9 @@
             ],
             "lemmas": [
               "L1"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -1564,20 +1567,41 @@
               "S1",
               "S2"
             ],
-            "note": "$L=+\\infty$ のとき：$M>0$ に対し S2 で $V=(2M+2,\\infty)$ とすると、$x$ が $a$ に十分近ければ $1-\\frac{g(y)}{g(x)}>\\frac12$、$\\left|\\frac{f(y)}{g(x)}\\right|<1$ なので $\\frac{f(x)}{g(x)}>(2M+2)\\cdot\\frac12-1=M$。$L=-\\infty$ は $f$ を $-f$ に替える。",
+            "note": "$L=+\\infty$ のとき：$M>0$ に対し S2 で $V=(2M+2,\\infty)$ とすると、$x$ が $a$ に十分近ければ $1-\\frac{g(y)}{g(x)}>\\frac12$、$\\left|\\frac{f(y)}{g(x)}\\right|<1$ なので、$\\frac{f(x)}{g(x)}=Q(x)\\left(1-\\frac{g(y)}{g(x)}\\right)+\\frac{f(y)}{g(x)}>(2M+2)\\cdot\\frac12-1=M$（$Q(x)>2M+2>0$ なので、$\\frac12$ より大きい数を掛けても不等式の向きは変わらない）。$L=-\\infty$ は $f$ を $-f$ に替える。",
             "lemmas": [
               "L1"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
             "id": "S5",
-            "role": "conclusion",
-            "text": "どちらの型でも $\\lim_{x\\to a+0}\\frac{f(x)}{g(x)}=L$。",
-            "uses": [],
+            "role": "case",
+            "text": "（左側極限・両側極限）$(c,a)$ で同じ形の仮定が成り立つとき、$\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおくと、$\\tilde f,\\tilde g$ は $(-a,-c)$ で微分可能で $\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$（連鎖律）。$x\\to-a+0$ は $-x\\to a-0$ と同じなので、$\\tilde f,\\tilde g$ は点 $-a$ の右側で H1〜H4 をみたし、S3・S4 より $\\lim_{x\\to-a+0}\\frac{\\tilde f(x)}{\\tilde g(x)}=L$、すなわち $\\lim_{x\\to a-0}\\frac{f(x)}{g(x)}=L$。右側極限と左側極限がともに $L$ なら、両側極限も $L$。",
+            "uses": [
+              "t.an.chain-rule",
+              "c.an.function-limit"
+            ],
             "hypotheses": [],
             "from": [
               "S3",
               "S4"
+            ],
+            "shows": [
+              "C3"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "conclusion",
+            "text": "S3（$\\frac00$ 型）・S4（$\\frac\\cdot\\infty$ 型）で右側極限について、S5 で左側極限・両側極限について結論を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S3",
+              "S4",
+              "S5"
             ]
           }
         ],
@@ -1736,7 +1760,21 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "（$\\frac00$ 型・右側極限）H3 の前半のとき $\\lim_{x\\to a+0}\\frac{f(x)}{g(x)}=L$"
+        },
+        {
+          "id": "C2",
+          "text": "（$\\frac{\\cdot}{\\infty}$ 型・右側極限）H3 の後半のとき $\\lim_{x\\to a+0}\\frac{f(x)}{g(x)}=L$"
+        },
+        {
+          "id": "C3",
+          "text": "（左側極限・両側極限）左側の区間 $(c,a)$ で H1〜H4 と同じ形の仮定が成り立てば $\\lim_{x\\to a-0}\\frac{f(x)}{g(x)}=L$。両側で成り立てば $\\lim_{x\\to a}\\frac{f(x)}{g(x)}=L$"
+        }
+      ]
     },
     {
       "id": "t.an.lhopital-infinity",
@@ -1814,7 +1852,7 @@
           },
           {
             "id": "S4",
-            "role": "conclusion",
+            "role": "claim",
             "text": "$\\frac{f(x)}{g(x)}=\\frac{F(1/x)}{G(1/x)}$ なので、$x\\to\\infty$ で $L$ に近づく。",
             "uses": [
               "c.an.function-limit"
@@ -1822,6 +1860,36 @@
             "hypotheses": [],
             "from": [
               "S3"
+            ],
+            "shows": [
+              "C1"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "case",
+            "text": "（$x\\to-\\infty$）$(-\\infty,-c)$ で同じ形の仮定が成り立つとき、$\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ は $(c,\\infty)$ で微分可能で $\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$（連鎖律）なので H1〜H4 をみたす。S4 より $\\frac{\\tilde f(x)}{\\tilde g(x)}\\to L\\ (x\\to\\infty)$ で、$\\frac{f(x)}{g(x)}=\\frac{\\tilde f(-x)}{\\tilde g(-x)}$ なので $x\\to-\\infty$ で $L$ に近づく。",
+            "uses": [
+              "t.an.chain-rule",
+              "c.an.function-limit"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ],
+            "shows": [
+              "C2"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "conclusion",
+            "text": "S4（$x\\to\\infty$）・S5（$x\\to-\\infty$）より結論を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4",
+              "S5"
             ]
           }
         ]
@@ -1899,7 +1967,17 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "$\\lim_{x\\to\\infty}\\frac{f(x)}{g(x)}=L$"
+        },
+        {
+          "id": "C2",
+          "text": "（$x\\to-\\infty$）区間 $(-\\infty,-c)$ で H1〜H4 と同じ形の仮定が成り立てば $\\lim_{x\\to-\\infty}\\frac{f(x)}{g(x)}=L$"
+        }
+      ]
     },
     {
       "id": "t.an.taylor",
@@ -2819,6 +2897,9 @@
             "hypotheses": [],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -2832,7 +2913,11 @@
             "hypotheses": [],
             "from": [
               "S3"
-            ]
+            ],
+            "shows": [
+              "C2"
+            ],
+            "note": "端点 $a,b$ では $G$ の微分可能性を使わない。{{t:t.an.mvt}}を $[a,x]$（$a<x\\le b$）で使うのに必要なのは、$[a,x]$ での連続性と $(a,x)$ での微分可能性だけで、$x=b$ とすれば端点を含む等式になる（別に極限をとる操作は要らない。端点への極限は $G$ の連続性に含まれている）。"
           },
           {
             "id": "S5",
@@ -2900,7 +2985,17 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "$F(x)=\\int_a^xf(t)\\,dt$ は $[a,b]$ で微分可能で（端点では片側）、$F'=f$"
+        },
+        {
+          "id": "C2",
+          "text": "$[a,b]$ で連続で $(a,b)$ で $G'=f$ をみたす任意の $G$ について $\\int_a^bf=G(b)-G(a)$"
+        }
+      ]
     },
     {
       "id": "t.sr.comparison",
@@ -4362,6 +4457,9 @@
             "from": [
               "S1",
               "S4"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -4381,6 +4479,9 @@
             ],
             "lemmas": [
               "L1"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -6013,6 +6114,9 @@
             ],
             "lemmas": [
               "L1"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -6030,6 +6134,9 @@
             ],
             "lemmas": [
               "L1"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -6048,6 +6155,9 @@
             ],
             "lemmas": [
               "L1"
+            ],
+            "shows": [
+              "C3"
             ]
           },
           {
@@ -6060,6 +6170,9 @@
             ],
             "from": [
               "S4"
+            ],
+            "shows": [
+              "C4"
             ]
           },
           {
@@ -6131,7 +6244,25 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "(i) 線形性"
+        },
+        {
+          "id": "C2",
+          "text": "(ii) 単調性と $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$"
+        },
+        {
+          "id": "C3",
+          "text": "(iii) 区間についての加法性（$a<c<b$）"
+        },
+        {
+          "id": "C4",
+          "text": "(iv) 向きのある積分の加法性（$p,q,r$ の大小によらない）"
+        }
+      ]
     },
     {
       "id": "t.la.basis-extension",
@@ -6838,6 +6969,9 @@
             ],
             "lemmas": [
               "L1"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -6858,6 +6992,9 @@
             "lemmas": [
               "L1",
               "L3"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -8186,7 +8323,8 @@
             ],
             "from": [
               "S2"
-            ]
+            ],
+            "note": "開区間 $(\\alpha,\\beta)$ での $G'=f(\\varphi)\\varphi'$ から端点を含む等式へは、{{t:t.an.ftc}}の結論 C2 が、$G$ の $[\\alpha,\\beta]$ での連続性（S2）だけで移す（{{t:t.an.ftc}}の S4 の補足）。"
           },
           {
             "id": "S4",
@@ -8199,7 +8337,8 @@
             "from": [
               "S1",
               "S3"
-            ]
+            ],
+            "note": "$\\varphi$ の単調性は使わない（$\\varphi(\\alpha)>\\varphi(\\beta)$ の場合や、$\\varphi$ が行き来する場合も含む）。$s$ の向きを逆にした $\\int_\\beta^\\alpha$ でも、両辺に $-1$ を掛ければ同じ式になる。"
           }
         ]
       },
@@ -8246,6 +8385,198 @@
         "author": "ai",
         "created": "2026-12-19",
         "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 7：知識体系の閉包）。教科書の記述との照合は未実施"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "t.an.leibniz-integral-rule",
+      "name": "積分記号下の微分（ライプニッツの公式）",
+      "area": "an",
+      "kind": "theorem",
+      "category": "積分",
+      "statement": "$c<d$、$p<q$ とし、$f(x,t)$ と $\\frac{\\partial f}{\\partial x}(x,t)$ が長方形 $R=[c,d]\\times[p,q]$ で連続とする。$a,b:[c,d]\\to[p,q]$ が微分可能（端点では片側）なら、$F(x)=\\int_{a(x)}^{b(x)}f(x,t)\\,dt$（向きのある積分）は $[c,d]$ で微分可能で $F'(x)=f(x,b(x))\\,b'(x)-f(x,a(x))\\,a'(x)+\\int_{a(x)}^{b(x)}\\frac{\\partial f}{\\partial x}(x,t)\\,dt$。特に積分区間が固定（$a,b$ が定数）なら $F'(x)=\\int_a^b\\frac{\\partial f}{\\partial x}(x,t)\\,dt$。",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "text": "$c<d$、$p<q$ で、$f$ は長方形 $R=[c,d]\\times[p,q]$ で（2 変数の関数として）連続"
+        },
+        {
+          "id": "H2",
+          "text": "偏導関数 $\\frac{\\partial f}{\\partial x}$ が $R$ の各点で存在し（$x=c,d$ では片側）、$R$ で連続"
+        },
+        {
+          "id": "H3",
+          "text": "$a,b$ は $[c,d]$ から $[p,q]$ への関数で、$[c,d]$ で微分可能（端点では片側）"
+        }
+      ],
+      "conclusion": "$F'(x)=f(x,b(x))\\,b'(x)-f(x,a(x))\\,a'(x)+\\int_{a(x)}^{b(x)}\\frac{\\partial f}{\\partial x}(x,t)\\,dt$（固定区間では端の項が消える）。",
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "（積分区間が固定）$a,b$ が定数なら $F'(x)=\\int_a^b\\frac{\\partial f}{\\partial x}(x,t)\\,dt$"
+        },
+        {
+          "id": "C2",
+          "text": "（積分区間が変わる）$F'(x)=f(x,b(x))\\,b'(x)-f(x,a(x))\\,a'(x)+\\int_{a(x)}^{b(x)}\\frac{\\partial f}{\\partial x}(x,t)\\,dt$"
+        }
+      ],
+      "intuition": "$x$ を少し動かすと、$F$ は「被積分関数が変わる分」と「積分の端が動く分」の 2 通りに変わる。前者が $\\int\\frac{\\partial f}{\\partial x}$、後者が端での値 × 端の速さ $f(x,b(x))b'(x)$（下端は符号が逆）。",
+      "proofIdea": "差 $F(x+h)-F(x)$ を、向きのある積分の加法性で「区間を固定した差」と「端の動いた分」に分ける。前者は $x$ についての平均値の定理と $\\frac{\\partial f}{\\partial x}$ の一様連続性（長方形の上。局所補題 L1）で、後者は $f$ の連続性で評価する。",
+      "proof": {
+        "structure": "steps",
+        "steps": [
+          {
+            "id": "S1",
+            "role": "setup",
+            "text": "$x\\in[c,d]$、$h\\ne0$（$x+h\\in[c,d]$）とする。$t\\mapsto f(x,t)$、$t\\mapsto\\frac{\\partial f}{\\partial x}(x,t)$ は $[p,q]$ で連続なので積分できる。向きのある積分の加法性（$[p,q]$ の中で、端の大小によらない）より、下の等式が成り立つ（第 1 項は区間を固定した差、第 2・3 項は端の動いた分）。",
+            "tex": "F(x+h)-F(x)=\\int_{a(x)}^{b(x)}\\bigl(f(x+h,t)-f(x,t)\\bigr)dt+\\int_{b(x)}^{b(x+h)}f(x+h,t)\\,dt-\\int_{a(x)}^{a(x+h)}f(x+h,t)\\,dt",
+            "uses": [
+              "c.an.riemann-integral",
+              "t.an.continuous-integrable",
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [
+              "H1",
+              "H3"
+            ],
+            "from": []
+          },
+          {
+            "id": "S2",
+            "role": "claim",
+            "text": "（区間を固定した差）各 $t$ で $x\\mapsto f(x,t)$ に平均値の定理を使うと、$\\frac{f(x+h,t)-f(x,t)}h=\\frac{\\partial f}{\\partial x}(x+\\theta h,t)$ となる $\\theta\\in(0,1)$（$t$ による）がある。L1 を $\\frac{\\partial f}{\\partial x}$ に使うと、$\\varepsilon>0$ に $\\delta>0$ があって、$|h|<\\delta$ なら すべての $t$ で $\\left|\\frac{\\partial f}{\\partial x}(x+\\theta h,t)-\\frac{\\partial f}{\\partial x}(x,t)\\right|<\\varepsilon$。これを $a(x)$ から $b(x)$ まで積分して評価すると、下の不等式（$h\\to0$ で第 1 項は $\\int_{a(x)}^{b(x)}\\frac{\\partial f}{\\partial x}(x,t)\\,dt$ に近づく）。",
+            "tex": "\\left|\\frac1h\\int_{a(x)}^{b(x)}\\bigl(f(x+h,t)-f(x,t)\\bigr)dt-\\int_{a(x)}^{b(x)}\\frac{\\partial f}{\\partial x}(x,t)\\,dt\\right|\\le\\varepsilon\\,|b(x)-a(x)|\\le\\varepsilon(q-p)",
+            "uses": [
+              "c.an.partial-derivative",
+              "t.an.mvt",
+              "t.an.integral-properties"
+            ],
+            "hypotheses": [
+              "H2"
+            ],
+            "from": [
+              "S1"
+            ],
+            "lemmas": [
+              "L1"
+            ]
+          },
+          {
+            "id": "S3",
+            "role": "claim",
+            "text": "（端の動いた分）$u=b(x)$、$k=b(x+h)-b(x)$ とおくと 下の等式が成り立ち、右辺は $\\frac{|k|}{|h|}$ と、$t$ が $u$ と $u+k$ の間を動くときの $|f(x+h,t)-f(x,u)|$ の上限との積以下。$h\\to0$ のとき、$b$ は $x$ で微分可能なので $k\\to0$、$\\frac kh\\to b'(x)$、$f$ は点 $(x,u)$ で連続（H1）なので上限は $0$ に近づく。よって $\\frac1h\\int_{b(x)}^{b(x+h)}f(x+h,t)\\,dt\\to f(x,b(x))\\,b'(x)$。下端 $a$ についても同じで、$\\frac1h\\int_{a(x)}^{a(x+h)}f(x+h,t)\\,dt\\to f(x,a(x))\\,a'(x)$。",
+            "tex": "\\left|\\frac1h\\int_u^{u+k}f(x+h,t)\\,dt-f(x,u)\\frac kh\\right|=\\frac1{|h|}\\left|\\int_u^{u+k}\\bigl(f(x+h,t)-f(x,u)\\bigr)dt\\right|",
+            "uses": [
+              "c.an.continuity",
+              "c.an.derivative",
+              "t.an.differentiable-continuous",
+              "t.an.integral-properties",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [
+              "H1",
+              "H3"
+            ],
+            "from": [
+              "S1"
+            ]
+          },
+          {
+            "id": "S4",
+            "role": "claim",
+            "text": "S1 の等式を $h$ で割り、S2・S3 で $h\\to0$ とすると、$F$ は $x$ で微分可能で C2 の式が成り立つ（$x=c,d$ では $h$ の符号が片方だけで、片側の微分）。",
+            "uses": [
+              "c.an.derivative",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "shows": [
+              "C2"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "conclusion",
+            "text": "$a,b$ が定数なら $a'=b'=0$ で端の 2 項が消え、C1 を得る。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ],
+            "shows": [
+              "C1"
+            ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "長方形 $R=[c,d]\\times[p,q]$ で連続な関数 $g(x,t)$ は $R$ で一様連続：任意の $\\varepsilon>0$ に $\\delta>0$ があって、$R$ の 2 点が $|x-x'|<\\delta$ かつ $|t-t'|<\\delta$ なら $|g(x,t)-g(x',t')|<\\varepsilon$。",
+            "justification": "そうでないとすると、ある $\\varepsilon>0$ と $R$ の点 $P_n=(x_n,t_n)$、$Q_n=(x_n',t_n')$ で、座標の差がどちらも $\\frac1n$ 未満なのに $|g(P_n)-g(Q_n)|\\ge\\varepsilon$ となるものがある。$(x_n)$ は有界なので収束する部分列があり、その部分列の $(t_n)$ からさらに収束する部分列をとる（ボルツァーノ＝ワイエルシュトラス）。極限 $P=(x^*,t^*)$ は、$c\\le x_n\\le d$、$p\\le t_n\\le q$ の極限なので $R$ に入る。$Q_n$ の同じ部分列も $P$ に近づく。$g$ は $P$ で連続なので $g(P_n)$ と $g(Q_n)$ はどちらも $g(P)$ に近づき、$|g(P_n)-g(Q_n)|\\ge\\varepsilon$ に反する。",
+            "uses": [
+              "t.an.bolzano-weierstrass",
+              "c.an.continuity",
+              "c.an.uniform-continuity",
+              "t.an.limit-laws"
+            ],
+            "hypotheses": []
+          }
+        ]
+      },
+      "statement_uses": [
+        "c.an.partial-derivative",
+        "c.an.riemann-integral",
+        "c.an.derivative",
+        "c.an.continuity"
+      ],
+      "examples": [
+        {
+          "text": "$F(x)=\\int_x^{x^2}\\frac{e^{xt}}t\\,dt$（$x>0$）：$R=[\\frac12,2]\\times[\\frac14,4]$ で $f=\\frac{e^{xt}}t$、$\\frac{\\partial f}{\\partial x}=e^{xt}$ は連続、$a(x)=x$、$b(x)=x^2$ の値は $[\\frac14,4]$ に入る。$F'(x)=\\frac{e^{x^3}}{x^2}\\cdot2x-\\frac{e^{x^2}}x+\\int_x^{x^2}e^{xt}\\,dt$ で、$F'(1)=2e-e+0=e$。"
+        },
+        {
+          "text": "固定区間：$F(x)=\\int_0^1e^{xt}\\,dt$ なら $F'(x)=\\int_0^1te^{xt}\\,dt$。$x=0$ で $F'(0)=\\frac12$（$F(x)=\\frac{e^x-1}x$ を直接微分した値と一致）。"
+        }
+      ],
+      "failures": [
+        {
+          "text": "$f(x,t)=\\frac{x^3}{t^2}e^{-x^2/t}$（$t>0$）、$f(x,0)=0$ を $[0,1]$ で積分すると、$u=\\frac{x^2}t$ と置換して $F(x)=xe^{-x^2}$ で $F'(0)=1$。ところが各 $t$ で $\\frac{\\partial f}{\\partial x}(0,t)=0$ なので $\\int_0^1\\frac{\\partial f}{\\partial x}(0,t)\\,dt=0$。$f$ は点 $(0,0)$ の近くで有界でなく（$f(x,x^2)=\\frac{e^{-1}}x$）、$f$・$\\frac{\\partial f}{\\partial x}$ とも $R$ で連続でない。",
+          "violates": [
+            "H1",
+            "H2"
+          ]
+        },
+        {
+          "text": "積分の端が $x$ によるのに、端の項を忘れて $F'(x)=\\int_{a(x)}^{b(x)}\\frac{\\partial f}{\\partial x}\\,dt$ とする。上の例では $F'(1)=0$ になってしまう（正しくは $e$）。",
+          "kind": "misconception"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "needs-proof"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-21",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 9：問題 AN-MVA-041 の解答が使う事実の登録、V8-29）。教科書の記述との照合は未実施"
       },
       "review": {
         "status": "draft",
