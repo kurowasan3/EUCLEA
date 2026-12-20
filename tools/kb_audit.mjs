@@ -53,7 +53,9 @@ const sizesTable = (cols) => ['| 段階 | ' + cols.map(c => `${c[0]}（平均・
   ...PATH_STAGES.map(st => `| ${st.name} | ${cols.map(([, z]) => `${(z[st.key].reduce((a, b) => a + b, 0) / z[st.key].length).toFixed(1)}・${Math.max(...z[st.key])}`).join(' | ')} |`)];
 // 記録の状態：ある Phase の終わりの状態は、それより後の Phase で書いた history（変更前の状態）から戻す
 const statusAt = (f, ph) => { const h = (f.history || []).filter(x => x.phase > ph).sort((a, b) => a.phase - b.phase)[0]; return h ? h.from : f.status; };
-const sel = (pfx, ph) => FND.findings.filter(f => !pfx || f.id.startsWith(pfx + '-')).map(f => ({ ...f, status: ph ? statusAt(f, ph) : f.status }));
+// ある Phase の終わりの集計には、その Phase までに見つけた記録（ID の V 番号がその Phase 以下）だけを入れる
+const foundIn = (f) => +f.id.match(/^V(\d+)-/)[1];
+const sel = (pfx, ph) => FND.findings.filter(f => (!pfx || f.id.startsWith(pfx + '-')) && (!ph || foundIn(f) <= ph)).map(f => ({ ...f, status: ph ? statusAt(f, ph) : f.status }));
 const COUNT = { 'kb.concepts': K.concepts.length, 'kb.theorems': K.theorems.length, 'kb.links': K.links.length,
   'kb8.concepts': K8.concepts.length, 'kb8.theorems': K8.theorems.length, 'kb8.links': K8.links.length, 'kb7.concepts': K7.concepts.length, 'kb7.theorems': K7.theorems.length, 'kb7.links': K7.links.length,
   'kb9.concepts': K9.concepts.length, 'kb9.theorems': K9.theorems.length, 'kb9.links': K9.links.length }, IDS = {};

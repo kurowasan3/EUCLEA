@@ -496,11 +496,19 @@
       "where": "statement",
       "category": "check",
       "severity": "minor",
-      "status": "open",
+      "status": "fixed",
       "summary": "命題が複数の部分（(i)(ii)…・「特に」・「同様」）からなるのに、結論の部分を分けていない定理が残っている",
       "detail": "候補は監査の文書に自動で出す（文の形からの機械的な候補で、すべてが分けるべきものとは限らない）。Phase 9 では再検証した定理だけを分けた。",
-      "fix": "未対応。次に、候補の定理の証明を読み、どの段がどの部分を示すかを書く。",
-      "test": "tools/kb_audit.mjs：候補の一覧"
+      "fix": "Phase 10 で残りの 9 定理に結論の部分と shows を書いた（V10-11）。",
+      "test": "tests/kb.test.mjs（6f）：候補 0",
+      "history": [
+        {
+          "phase": 10,
+          "from": "open",
+          "to": "fixed",
+          "reason": "残りの 9 定理の結論を分けた（V10-11）"
+        }
+      ]
     },
     {
       "id": "V9-06",
@@ -657,6 +665,78 @@
       "detail": "Phase 10-A の C-4。$[x,y]\\subset(a,b)$ で、$(a,b)$ の各点で微分可能なので連続。根拠 `t.an.differentiable-continuous` は L1 の根拠にだけあった。",
       "fix": "S1 の本文に連続性の理由を書き、uses に `t.an.differentiable-continuous` を足した。あわせて S3 に「極限の商の性質」を書いた（V10-01）。",
       "test": "tests/kb.test.mjs（6f）"
+    },
+    {
+      "id": "V10-07",
+      "target": "t.de.linear-system-eigen",
+      "where": "statement・H4・S3",
+      "category": "hypothesis",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "「すべての解」の定義域が書かれておらず、S3 は $\\mathbb R$ 全体で定義された解（$x(0)$ と $[-T,T]$）を暗に仮定していた",
+      "detail": "Phase 10-A の A 表（scope_issue）。結論は正しいが、$0$ を含まない区間の解には S3 がそのままは使えなかった。",
+      "fix": "仮定 H4（1 点でない区間 $J$ 上の解）を足し、S3 を任意の $t_0\\in J$ で書き直した：$x(t_0)$ を基底で展開して係数に $e^{-\\lambda_it_0}$ を掛け、$t_0$ を含む $J$ の有界閉区間ごとにピカールの一意性（区間 $I\\subset[t_0-a,t_0+a]$、$b=B+1$）を使う。$n$ 個の一次独立なベクトルが基底になることの根拠（基底の延長）を足した。",
+      "test": "tests/kb.test.mjs（6f）"
+    },
+    {
+      "id": "V10-08",
+      "target": "t.la.steinitz",
+      "where": "S4・S5",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "「基底の個数は取り方によらない」で、もう一方の基底が無限個のベクトルからなる場合に触れていなかった",
+      "detail": "Phase 10-A の A 表。知識体系の基底の定義は有限個のベクトルの組なので、定義の上では起こらない。そのことと、無限個の一次独立な集まりが張らない理由（$m+1$ 個を取り出す）を書いていなかった。",
+      "fix": "前半（$k\\le m$）を S4、基底の個数を S5 に分け、S5 に基底の定義が有限であることと、無限個の集まりの $m+1$ 個に S4 を使うと矛盾することを書いた。",
+      "test": "tests/kb.test.mjs（6f）"
+    },
+    {
+      "id": "V10-09",
+      "target": "t.an.limit-laws",
+      "where": "S6（旧 S5）",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "関数の極限の段が「置き換えて同じ評価」の一文だけで、$\\delta$ の最小・「$a$ の近くで有界」を書かず、from に S2（有界性）がなかった",
+      "detail": "Phase 10-A の A 表。数列の版を uses に足すことは、同じ定理の中の段なのでできない（自分自身への辺になる）。段どうしのつながりは from で表す。",
+      "fix": "段を (a) 2 つの範囲の共通部分（$\\delta$ の最小、$K$ の最大）、(b) 有界性が「$a$ の近くで」になる理由、(c) 大小、(d) 商に分けて書き、from に S2・S5 を足した。",
+      "test": "tests/kb.test.mjs（6f）"
+    },
+    {
+      "id": "V10-10",
+      "target": "t.an.lhopital-infinity",
+      "where": "failures",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "適用できない例の文の前半（「…扱う誤りはない（∞/∞ 型）が」）が意味をなさなかった",
+      "detail": "Phase 10-A の C-7。後半の例（分母が $1$ に近づく）は H3 をみたさない例として正しい。",
+      "fix": "前半を削り、分母が $0$ にも絶対値 $\\infty$ にもならないことと H3 の関係、微分した比 $1$ と実際の極限 $0$ が違うことを書いた。",
+      "test": "tests/kb.test.mjs（6f）"
+    },
+    {
+      "id": "V10-11",
+      "target": "(9 定理)",
+      "where": "conclusionParts・shows",
+      "category": "check",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "V9-05 の残り 9 定理の結論を部分（C#）に分け、示す段（shows）を書いた",
+      "detail": "Phase 10-A の A 表の「分割」に従った。各部分は命題の文の部分に対応し、示す段は Phase 10-A で読み直した段。1 つの部分を 2 つの段で示すもの（置換の符号 (i)、指数関数 (i)・(iii)）、1 つの段が 2 つの部分を示すもの（基底の延長 S2）がある。shows は段と部分の対応の記録で、段の推論の正しさは保証しない。",
+      "fix": "9 定理に conclusionParts と shows。V9-05 を修正に変えた。",
+      "test": "tests/kb.test.mjs（6f）：9 定理の対応表、命題が複数の部分からなりそうな定理の候補 0"
+    },
+    {
+      "id": "V10-12",
+      "target": "(6 定理と 2 定理)",
+      "where": "証明全体",
+      "category": "omission",
+      "severity": "minor",
+      "status": "noissue",
+      "summary": "基底の延長・次元定理・置換の符号・行列式の基本性質・余因子展開・指数関数と、コーシーの平均値の定理・連鎖律は、独立に組み立てた証明と一致し、変更しない",
+      "detail": "Phase 10-A の A 表・C-4・C-7（confirmed）。同じ AI が書いたので完全に独立な監査ではない。",
+      "fix": "推論は変えない（結論の部分と shows だけ、V10-11）。",
+      "test": ""
     }
   ]
 }

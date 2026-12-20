@@ -575,7 +575,10 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   ok(['t.an.lhopital', 't.an.lhopital-infinity', 't.an.ftc', 't.an.integral-properties', 't.an.leibniz-integral-rule', 't.de.picard-lindelof', 't.de.picard-lindelof-vector'].every(id => (K.byId.get(id).conclusionParts || []).length >= 2), '再検証した定理とピカールの 2 定理は、結論の部分を分けた');
   // V9-05：文の形からの候補。Phase 8 のデータでは再検証した定理も候補に入り、今は入らない
   const mp8 = multiPartCandidates(K8).map(x => x.id), mp = multiPartCandidates(K).map(x => x.id);
-  ok(['t.an.lhopital', 't.an.lhopital-infinity', 't.an.ftc', 't.an.integral-properties'].every(id => mp8.includes(id) && !mp.includes(id)) && mp.length > 0 && F['V9-05'].status === 'open', `命題が複数の部分からなる定理の候補：Phase 8 で ${mp8.length} → 今 ${mp.length}（残りは未対応、V9-05）`);
+  // Phase 9 の終わり（tests/fixtures/kb-v2-phase9）の状態で確かめる。Phase 10 で残りを分け、V9-05 を閉じた（6f）
+  { const K9e = indexKB({ schema: KB_SCHEMA, concepts: J('tests/fixtures/kb-v2-phase9/concepts.json').records, theorems: J('tests/fixtures/kb-v2-phase9/theorems.json').records, links: J('tests/fixtures/kb-v2-phase9/problem-links.json').links });
+    const mp9 = multiPartCandidates(K9e).map(x => x.id), F9e = Object.fromEntries(J('tests/fixtures/kb-v2-phase9/verification-findings.json').findings.map(f => [f.id, f]));
+    ok(['t.an.lhopital', 't.an.lhopital-infinity', 't.an.ftc', 't.an.integral-properties'].every(id => mp8.includes(id) && !mp9.includes(id)) && mp9.length > 0 && F9e['V9-05'].status === 'open', `命題が複数の部分からなる定理の候補：Phase 8 で ${mp8.length} → Phase 9 の終わりで ${mp9.length}（残りは未対応、V9-05）`); }
   ok(multiPartCandidates({ theorems: [{ id: 't.x', statement: '$\\特に x$ のとき' }] }).length === 0, '候補の検出は数式の中の「特に」を数えない');
   // V9-07：積分記号下の微分
   const lb = K.byId.get('t.an.leibniz-integral-rule');
@@ -599,7 +602,7 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   // 監査の記録：Phase 8 の終わりの状態は history から戻せて、保存した Phase 8 の記録と一致する
   const statusAt8 = (f) => { const h = (f.history || []).filter(x => x.phase > 8).sort((a, b) => a.phase - b.phase)[0]; return h ? h.from : f.status; };
   ok(F8.findings.every(f => F[f.id] && statusAt8(F[f.id]) === f.status), 'Phase 8 の記録の状態は、history から戻すと保存した Phase 8 の記録と一致する');
-  ok(FND.findings.filter(f => f.history).every(f => f.history.every(h => h.phase === 9 && h.from && h.to === f.status && h.reason)), 'history の形（Phase・変更前・変更後・理由）');
+  ok(FND.findings.filter(f => f.history).every(f => f.history.every(h => h.phase >= 9 && h.from && h.to && h.reason) && f.history.at(-1).to === f.status), 'history の形（Phase・変更前・変更後・理由。最後の変更後が今の状態）');
   ok(F['V8-29'].status === 'fixed' && F['V8-31'].status === 'noissue' && F8.findings.find(f => f.id === 'V8-29').status === 'open', 'V8-29 は Phase 9 で修正、V8-31 は「問題なし」に分けた');
   const cnt8 = (st) => F8.findings.filter(f => f.status === st).length;
   ok(cnt8('fixed') === 29 && cnt8('wontfix') === 3 && cnt8('open') === 1 && F8.findings.filter(f => f.severity === 'major').length === 8, 'Phase 8 の終わりの記録は 修正 29・修正しない 3・未解決 1、重いもの 8（Phase 8 の完了報告の「28・4・1」と文書の「9 件」は誤り：V9-10）');
@@ -671,7 +674,36 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
     ok(JSON.stringify(lh.conclusionParts) === JSON.stringify(K9.byId.get('t.an.lhopital').conclusionParts) && JSON.stringify(li.conclusionParts) === JSON.stringify(K9.byId.get('t.an.lhopital-infinity').conclusionParts) && lh.statement === K9.byId.get('t.an.lhopital').statement, 'V10-05：命題・結論の部分は Phase 9 と同じ'); }
   // ---- D-6（V10-06）
   ok(S('t.an.lhopital', 'S1').uses.includes('t.an.differentiable-continuous') && /\$\[x,y\]\$ で連続（微分可能なら連続）/.test(S('t.an.lhopital', 'S1').text), 'V10-06：S1 は [x,y] での連続性を「微分可能なら連続」から得て、根拠に挙げる');
-  // PHASE10-STAGE4
+  // ---- D-7（V10-07）：固有ベクトル解の定義域
+  { const e = T('t.de.linear-system-eigen'), s3 = S('t.de.linear-system-eigen', 'S3');
+    ok(e.hypotheses.some(h => h.id === 'H4' && /1 点でない区間 \$J\$/.test(h.text)) && /t_0\\in J/.test(s3.text) && /e\^\{-\\lambda_it_0\}/.test(s3.text) && /I\\subset\[t_0-a,t_0\+a\]/.test(s3.text) && s3.hypotheses.includes('H4'),
+      'V10-07：後半は 1 点でない区間 J 上の解（H4）で、S3 は任意の t₀∈J で係数を e^{−λᵢt₀} 倍し、t₀ を含む有界閉区間ごとにピカールの一意性を使う');
+    ok(s3.uses.includes('t.la.basis-extension') && s3.uses.includes('t.de.picard-lindelof-vector') && e.failures.some(f => (f.violates || []).includes('H4')), 'V10-07：n 個の一次独立なベクトルが基底になる根拠（基底の延長）と、H4 が破れる例'); }
+  // ---- D-8（V10-08）：シュタイニッツ
+  { const s5 = S('t.la.steinitz', 'S5');
+    ok(s5 && /有限個のベクトルの組/.test(s5.text) && /m\+1/.test(s5.text) && /無限個/.test(s5.text) && s5.from.includes('S4') && S('t.la.steinitz', 'S4').shows.includes('C1') && s5.shows.includes('C2'), 'V10-08：基底の個数（S5）は、基底の定義が有限であることと、無限個の集まりの m+1 個に前半（S4）を使うことを書く'); }
+  // ---- D-9（V10-09）：関数の極限の段
+  { const s6 = S('t.an.limit-laws', 'S6');
+    ok(/\\delta=\\min\(\\delta_1,\\delta_2\)/.test(s6.text) && /K=\\max\(K_1,K_2\)/.test(s6.text) && /\$a\$ の近くで有界/.test(s6.text) && /\(d\)（商/.test(s6.text), 'V10-09：関数の極限の段は、δ の最小・K の最大、有界性が「a の近く」になる理由、大小、商を書く');
+    ok(['S1', 'S2', 'S3', 'S4', 'S5'].every(x => s6.from.includes(x)) && !s6.uses.includes('t.an.limit-laws'), 'V10-09：from に S2（有界性）・S5（商）。同じ定理を uses には入れない（自分への辺になる）'); }
+  // ---- D-10（V10-11）：9 定理の結論の部分と shows（Phase 10-A の A 表）
+  { const MAP = {
+      't.de.linear-system-eigen': 'C1<S1 C2<S3', 't.an.limit-laws': 'C1<S1 C2<S3 C3<S4 C4<S2 C5<S5 C6<S6', 't.la.basis-extension': 'C1<S2 C2<S2', 't.la.rank-nullity': 'C1<S4 C2<S5',
+      't.la.sign-multiplicative': 'C1<S1/S2 C2<S3 C3<S4', 't.la.det-basic-properties': 'C1<S2 C2<S3 C3<S4 C4<S1 C5<S5', 't.la.cofactor-expansion': 'C1<S2 C2<S3 C3<S4',
+      't.la.steinitz': 'C1<S4 C2<S5', 't.an.exp-properties': 'C1<S1/S2 C2<S3 C3<S4/S5 C4<S6' };
+    const got = (t) => t.conclusionParts.map(c => `${c.id}<${t.proof.steps.filter(x => (x.shows || []).includes(c.id)).map(x => x.id).join('/')}`).join(' ');
+    for (const [id, want] of Object.entries(MAP)) ok(got(T(id)) === want && T(id).conclusionParts.every(c => c.text && c.text.length > 8), `V10-11：${id} の結論の部分と示す段（${want}）`);
+    ok(multiPartCandidates(K).length === 0 && multiPartCandidates(K9).length === 9 && F['V9-05'].status === 'fixed' && F['V9-05'].history.some(h => h.phase === 10 && h.from === 'open'), 'V10-11：命題が複数の部分からなりそうなのに分けていない定理の候補 9 → 0、V9-05 を修正に（history つき）'); }
+  // ---- D-11（V10-10）
+  { const f = T('t.an.lhopital-infinity').failures.find(x => JSON.stringify(x.violates) === '["H3"]');
+    ok(f && !/誤りはない/.test(f.text) && /0\$ にも、絶対値が \$\\infty\$ にもならない/.test(f.text) && /\\frac01=0/.test(f.text), 'V10-10：無限遠のロピタルの H3 が破れる例の文'); }
+  // ---- 監査の記録
+  { const statusAt = (f, ph) => { const h = (f.history || []).filter(x => x.phase > ph).sort((a, b) => a.phase - b.phase)[0]; return h ? h.from : f.status; };
+    const F9 = J('tests/fixtures/kb-v2-phase9/verification-findings.json');
+    ok(F9.findings.every(f => F[f.id] && statusAt(F[f.id], 9) === f.status), 'Phase 9 の記録の状態は、history から戻すと保存した Phase 9 の記録と一致する');
+    const v10 = FND.findings.filter(f => f.id.startsWith('V10-'));
+    ok(v10.length === 12 && v10.every(f => f.status !== 'fixed' || f.test) && v10.every(f => !f.reviewed), `Phase 10 の記録（${v10.length} 件）：修正したものには確かめるテスト、人の確認はまだ`);
+    ok(FND.findings.every(f => (f.history || []).every(h => [9, 10].includes(h.phase) && h.from && h.to && h.reason)), 'history の形（Phase・変更前・変更後・理由）'); }
 }
 
 // ---------------------------------------------------------------- 7. 検算（厳密な計算と数値計算を分ける）

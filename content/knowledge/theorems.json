@@ -1966,7 +1966,7 @@
           "check": "xs"
         },
         {
-          "text": "$\\lim_{x\\to\\infty}\\frac{x+1}{x+2}$ を、分子・分母が $\\infty$ でないかのように扱う誤りはない（$\\frac\\infty\\infty$ 型）が、$\\lim_{x\\to\\infty}\\frac{1/x}{1+1/x}$ は分母が $0$ にも $\\infty$ にもならないので H3 をみたさない（値は代入で $0$）。",
+          "text": "$\\lim_{x\\to\\infty}\\frac{1/x}{1+1/x}$ には使えない：分子 $\\frac1x$ は $0$ に近づくが、分母 $1+\\frac1x$ は $1$ に近づき、$0$ にも、絶対値が $\\infty$ にもならないので、H3（$\\frac00$ 型、または $|g|\\to\\infty$）をみたさない。分子・分母を微分すると $\\frac{-1/x^2}{-1/x^2}=1$ だが、実際の極限は極限の商の性質から $\\frac01=0$。",
           "violates": [
             "H3"
           ]
@@ -4816,7 +4816,7 @@
       "area": "de",
       "kind": "proposition",
       "category": "線形",
-      "statement": "$A$ を実数の成分の $n$ 次正方行列とし、$\\lambda\\in\\mathbb R$ を $A$ の固有値、$v$ をそれに属する固有ベクトルとすると、$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の解である。さらに $A$ が実数の範囲で $n$ 個の一次独立な固有ベクトル $v_1,\\dots,v_n$（固有値 $\\lambda_i$）をもてば、すべての解は $x(t)=\\sum_ic_ie^{\\lambda_it}v_i$ と書ける。",
+      "statement": "$A$ を実数の成分の $n$ 次正方行列とし、$\\lambda\\in\\mathbb R$ を $A$ の固有値、$v$ をそれに属する固有ベクトルとすると、$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の（$\\mathbb R$ 上の）解である。さらに $A$ が実数の範囲で $n$ 個の一次独立な固有ベクトル $v_1,\\dots,v_n$（固有値 $\\lambda_i$）をもてば、1 点でない区間 $J$ で定義された $x'=Ax$ のどの解も、$J$ 上で $x(t)=\\sum_ic_ie^{\\lambda_it}v_i$（$c_i$ は定数）と書ける。",
       "hypotheses": [
         {
           "id": "H1",
@@ -4829,9 +4829,13 @@
         {
           "id": "H3",
           "text": "（後半のみ）$A$ は実数の範囲で $n$ 個の一次独立な固有ベクトル $v_1,\\dots,v_n$ をもつ（固有値 $\\lambda_1,\\dots,\\lambda_n$）"
+        },
+        {
+          "id": "H4",
+          "text": "（後半のみ）$x$ は 1 点でない区間 $J$ で定義された解：$J$ の各点で微分可能（端点では片側）で $x'(t)=Ax(t)$"
         }
       ],
-      "conclusion": "$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の解。H3 のもとで、すべての解は $\\sum_ic_ie^{\\lambda_it}v_i$ の形。",
+      "conclusion": "$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の解。H3 のもとで、区間 $J$ 上のどの解も $J$ 上で $\\sum_ic_ie^{\\lambda_it}v_i$ の形。",
       "intuition": "固有ベクトルの方向では $A$ は $\\lambda$ 倍するだけなので、その方向の成分は1変数の $x'=\\lambda x$ と同じく $e^{\\lambda t}$ 倍で動く。",
       "proofIdea": "$(e^{\\lambda t}v)'=\\lambda e^{\\lambda t}v=A(e^{\\lambda t}v)$。一般解は、初期値を固有ベクトルで展開し、解の一意性（ピカール＝リンデレフ）を使う。",
       "proof": {
@@ -4851,7 +4855,10 @@
               "H1",
               "H2"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C1"
+            ]
           },
           {
             "id": "S2",
@@ -4870,19 +4877,25 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "任意の解 $x$ について、H3 より $x(0)=\\sum c_iv_i$ と書けて $y(0)=x(0)$。$T>0$ を任意にとると、$x,y$ は $[-T,T]$ で連続なので、各成分に最大値・最小値の定理を使って有界で、ある $b$ で $\\|x(t)-x(0)\\|,\\|y(t)-x(0)\\|\\le b$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。$a=T$、$J=[-T,T]$）から $[-T,T]$ で $x=y$。$T$ は任意。",
+            "text": "$t_0\\in J$ をとる。$v_1,\\dots,v_n$ は $\\mathbb R^n$（次元 $n$）の $n$ 個の一次独立なベクトルなので、基底の延長で付け加えるベクトルはなく、$\\mathbb R^n$ の基底。よって $x(t_0)=\\sum d_iv_i$ と書ける。$c_i=d_ie^{-\\lambda_it_0}$、$y(t)=\\sum c_ie^{\\lambda_it}v_i$ とおくと、S2 より $y$ は $\\mathbb R$ 上の解で $y(t_0)=x(t_0)$。$J$ の中の、$t_0$ を含む 1 点でない有界閉区間 $I=[\\alpha,\\beta]$ を任意にとる。$x,y$ は $I$ で連続なので、各成分に最大値・最小値の定理を使って、ある $B$ で $I$ 上 $\\|x(t)-x(t_0)\\|,\\|y(t)-x(t_0)\\|\\le B$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）から $I$ 上で $x=y$。$J$ のどの点も、そのような $I$（$t_0$ とその点を両端に含む区間）に入るので、$J$ 上で $x=y$。",
             "uses": [
               "t.de.picard-lindelof-vector",
               "c.la.norm",
               "t.an.evt",
-              "c.la.linear-independence"
+              "c.la.linear-independence",
+              "t.la.basis-extension",
+              "c.la.basis-dimension"
             ],
             "hypotheses": [
               "H1",
-              "H3"
+              "H3",
+              "H4"
             ],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -4923,6 +4936,12 @@
             "H3"
           ],
           "check": "nd"
+        },
+        {
+          "text": "$J$ が 1 点 $\\{t_0\\}$ だけなら「解」に微分の意味がなく、一意性も言えない（H4 は 1 点でない区間を仮定する）。",
+          "violates": [
+            "H4"
+          ]
         }
       ],
       "techniques": [
@@ -4991,7 +5010,17 @@
       },
       "ode": {
         "valued": "vector"
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "$x(t)=e^{\\lambda t}v$ は $x'=Ax$ の（$\\mathbb R$ 上の）解"
+        },
+        {
+          "id": "C2",
+          "text": "（H3・H4 のもとで）区間 $J$ 上の解 $x$ は、$J$ 上で $x(t)=\\sum_ic_ie^{\\lambda_it}v_i$ と書ける（$c_i$ は定数）"
+        }
+      ]
     },
     {
       "id": "t.an.triangle-inequality",
@@ -5148,7 +5177,10 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C1"
+            ]
           },
           {
             "id": "S2",
@@ -5161,7 +5193,10 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C4"
+            ]
           },
           {
             "id": "S3",
@@ -5174,6 +5209,9 @@
             "from": [
               "S1",
               "S2"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -5187,7 +5225,10 @@
               "H1",
               "H2"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C3"
+            ]
           },
           {
             "id": "S5",
@@ -5203,22 +5244,30 @@
             ],
             "from": [
               "S3"
+            ],
+            "shows": [
+              "C5"
             ]
           },
           {
             "id": "S6",
             "role": "claim",
-            "text": "関数の極限では、「$n\\ge N$」を「$0<|x-a|<\\delta$」（片側なら $0<\\pm(x-a)<\\delta$、$x\\to\\pm\\infty$ なら $\\pm x>K$）に置き換えて、S1〜S5 と同じ評価をする（商は、$g$ が $0$ にならない $a$ の近くの範囲で）。",
+            "text": "（関数の極限）近づく先は $x\\to a$、片側 $x\\to a\\pm0$、$x\\to\\pm\\infty$ のどれかとし、数列の「$n\\ge N$」の代わりに、それぞれ「$0<|x-a|<\\delta$」「$0<\\pm(x-a)<\\delta$」「$\\pm x>K$」の範囲を使う（定義は {{c:c.an.function-limit}}・{{c:c.an.infinite-limit}}。極限の値は実数）。(a) 2 つの条件 $|f(x)-\\alpha|<\\varepsilon_1$、$|g(x)-\\beta|<\\varepsilon_2$ が、それぞれ $\\delta_1$、$\\delta_2$ の範囲で成り立てば、$\\delta=\\min(\\delta_1,\\delta_2)$ の範囲（$x\\to\\pm\\infty$ なら $K=\\max(K_1,K_2)$）で両方が成り立つ。これが S1 で 2 つの番号の大きいほうをとったことに当たり、和・定数倍が出る。(b)（有界性、S2 の代わり）$\\varepsilon=1$ に対する範囲で $|g(x)|\\le|\\beta|+1$（三角不等式）。数列と違い、その範囲の外では有界とは限らないので、(iv) は「$a$ の近くで有界」で、積の評価（S3）はこの範囲の中で行う。(c)（大小、S4 の代わり）$\\alpha>\\beta$ なら、$\\varepsilon=\\frac{\\alpha-\\beta}2$ に対する 2 つの範囲の共通部分で $f(x)>g(x)$。H2 の範囲との共通部分にも定義域の点がある（$f,g$ は $a$ の近くで定義されている）ので矛盾。(d)（商、S5 の代わり）$\\varepsilon=\\frac{|\\beta|}2$ に対する範囲で $|g(x)|>\\frac{|\\beta|}2$ なので $g\\ne0$、その範囲で S5 と同じ評価。数列の版（S1〜S5）とは「範囲のとり方」だけが違い、評価の式は同じ。",
             "uses": [
               "c.an.function-limit",
-              "c.an.infinite-limit"
+              "c.an.infinite-limit",
+              "t.an.triangle-inequality"
             ],
             "hypotheses": [],
             "from": [
               "S1",
+              "S2",
               "S3",
               "S4",
               "S5"
+            ],
+            "shows": [
+              "C6"
             ]
           },
           {
@@ -5285,7 +5334,33 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$"
+        },
+        {
+          "id": "C2",
+          "text": "(ii) $a_nb_n\\to\\alpha\\beta$"
+        },
+        {
+          "id": "C3",
+          "text": "(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$"
+        },
+        {
+          "id": "C4",
+          "text": "(iv) 収束する数列は有界"
+        },
+        {
+          "id": "C5",
+          "text": "(v) $\\beta\\ne0$ なら、ある番号から先で $b_n\\ne0$ で $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$"
+        },
+        {
+          "id": "C6",
+          "text": "関数の極限（両側・片側・$x\\to\\pm\\infty$、値は実数）でも (i)〜(v) が成り立つ（(iv) は「$a$ の近くで有界」、(v) は「$a$ の近くで $g\\ne0$」）"
+        }
+      ]
     },
     {
       "id": "t.an.differentiable-continuous",
@@ -6394,6 +6469,10 @@
             ],
             "from": [
               "S1"
+            ],
+            "shows": [
+              "C1",
+              "C2"
             ]
           },
           {
@@ -6467,7 +6546,17 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "$v_1,\\dots,v_k$ にベクトルを付け加えて $V$ の基底にできる"
+        },
+        {
+          "id": "C2",
+          "text": "$k\\le\\dim V$"
+        }
+      ]
     },
     {
       "id": "t.la.rank-nullity",
@@ -6549,6 +6638,9 @@
             "from": [
               "S2",
               "S3"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -6561,6 +6653,9 @@
             "hypotheses": [],
             "from": [
               "S4"
+            ],
+            "shows": [
+              "C2"
             ]
           }
         ]
@@ -6627,7 +6722,17 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "$\\dim\\operatorname{Ker}T+\\dim\\operatorname{Im}T=\\dim V$"
+        },
+        {
+          "id": "C2",
+          "text": "$m\\times n$ 行列 $A$ について $\\dim\\operatorname{Ker}A+\\operatorname{rank}A=n$"
+        }
+      ]
     },
     {
       "id": "t.la.injective-iff-invertible",
@@ -7231,7 +7336,10 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C1"
+            ]
           },
           {
             "id": "S2",
@@ -7245,6 +7353,9 @@
             ],
             "from": [
               "S1"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -7257,6 +7368,9 @@
             "hypotheses": [],
             "from": [
               "S1"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -7269,7 +7383,10 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C3"
+            ]
           },
           {
             "id": "S5",
@@ -7328,7 +7445,21 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "(i) $\\operatorname{sgn}\\sigma=\\pm1$、$\\operatorname{sgn}(\\sigma\\tau)=\\operatorname{sgn}\\sigma\\operatorname{sgn}\\tau$、$\\operatorname{sgn}\\sigma^{-1}=\\operatorname{sgn}\\sigma$"
+        },
+        {
+          "id": "C2",
+          "text": "(ii) 互換の符号は $-1$"
+        },
+        {
+          "id": "C3",
+          "text": "(iii) すべての置換は互換の積で書ける（恒等置換は 0 個の積）"
+        }
+      ]
     },
     {
       "id": "t.la.det-basic-properties",
@@ -7359,7 +7490,10 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C4"
+            ]
           },
           {
             "id": "S2",
@@ -7372,7 +7506,10 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C1"
+            ]
           },
           {
             "id": "S3",
@@ -7386,6 +7523,9 @@
             ],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -7399,6 +7539,9 @@
             "hypotheses": [],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C3"
             ]
           },
           {
@@ -7410,6 +7553,9 @@
             "from": [
               "S3",
               "S4"
+            ],
+            "shows": [
+              "C5"
             ]
           },
           {
@@ -7488,7 +7634,29 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "(i) $\\det{}^tA=\\det A$"
+        },
+        {
+          "id": "C2",
+          "text": "(ii) $\\det$ は各行・各列について線形"
+        },
+        {
+          "id": "C3",
+          "text": "(iii) 2 つの行（列）を入れ替えると符号が変わり、2 つの行（列）が等しければ $\\det A=0$"
+        },
+        {
+          "id": "C4",
+          "text": "(iv) $\\det E=1$"
+        },
+        {
+          "id": "C5",
+          "text": "(v) ある行（列）の定数倍を別の行（列）に加えても値は変わらない"
+        }
+      ]
     },
     {
       "id": "t.la.det-characterization",
@@ -7682,6 +7850,9 @@
             "hypotheses": [],
             "from": [
               "S1"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -7694,6 +7865,9 @@
             "hypotheses": [],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -7707,6 +7881,9 @@
             "from": [
               "S2",
               "S3"
+            ],
+            "shows": [
+              "C3"
             ]
           },
           {
@@ -7775,7 +7952,21 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "第 $i$ 行での展開 $\\det A=\\sum_ja_{ij}C_{ij}$"
+        },
+        {
+          "id": "C2",
+          "text": "第 $j$ 列での展開 $\\det A=\\sum_ia_{ij}C_{ij}$"
+        },
+        {
+          "id": "C3",
+          "text": "$A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$"
+        }
+      ]
     },
     {
       "id": "t.la.steinitz",
@@ -7839,14 +8030,42 @@
           },
           {
             "id": "S4",
-            "role": "conclusion",
-            "text": "よって $k\\le m$。2 つの基底は互いに一次独立で張るので、個数は互いに以下で、等しい。",
-            "uses": [
-              "c.la.basis-dimension"
-            ],
+            "role": "claim",
+            "text": "よって $k\\le m$。",
+            "uses": [],
             "hypotheses": [],
             "from": [
               "S3"
+            ],
+            "shows": [
+              "C1"
+            ]
+          },
+          {
+            "id": "S5",
+            "role": "claim",
+            "text": "（基底の個数）$V$ が $m$ 個のベクトル $w_1,\\dots,w_m$ からなる基底をもつとする。基底の定義（{{c:c.la.basis-dimension}}）は有限個のベクトルの組なので、別の基底 $u_1,\\dots,u_{m'}$ も有限個。$u$ は一次独立で $w$ は $V$ を張るので、S4 より $m'\\le m$。役割を入れ替えて（$w$ は一次独立、$u$ は張る）$m\\le m'$。よって $m=m'$。なお、無限個のベクトルの集まり（どの有限個も一次独立なもの）が $V$ を張ることはない：その中の相異なる $m+1$ 個は一次独立なので、S4 より $m+1\\le m$ となり矛盾する。",
+            "uses": [
+              "c.la.basis-dimension",
+              "c.la.linear-independence"
+            ],
+            "hypotheses": [],
+            "from": [
+              "S4"
+            ],
+            "shows": [
+              "C2"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "conclusion",
+            "text": "S4（$k\\le m$）と S5（基底の個数）が示された。",
+            "uses": [],
+            "hypotheses": [],
+            "from": [
+              "S4",
+              "S5"
             ]
           }
         ],
@@ -7904,7 +8123,17 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "$V$ を張る $m$ 個のベクトルがあれば、一次独立な組の個数 $k$ は $k\\le m$"
+        },
+        {
+          "id": "C2",
+          "text": "有限次元の空間の基底の個数は、基底の取り方によらない（次元が定まる）"
+        }
+      ]
     },
     {
       "id": "t.la.subspace-dimension",
@@ -8703,7 +8932,10 @@
             "hypotheses": [
               "H1"
             ],
-            "from": []
+            "from": [],
+            "shows": [
+              "C1"
+            ]
           },
           {
             "id": "S2",
@@ -8717,6 +8949,9 @@
             ],
             "from": [
               "S1"
+            ],
+            "shows": [
+              "C1"
             ]
           },
           {
@@ -8729,6 +8964,9 @@
             "hypotheses": [],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C2"
             ]
           },
           {
@@ -8743,6 +8981,9 @@
             "hypotheses": [],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C3"
             ]
           },
           {
@@ -8753,6 +8994,9 @@
             "hypotheses": [],
             "from": [
               "S4"
+            ],
+            "shows": [
+              "C3"
             ]
           },
           {
@@ -8765,6 +9009,9 @@
             "hypotheses": [],
             "from": [
               "S2"
+            ],
+            "shows": [
+              "C4"
             ]
           },
           {
@@ -8848,7 +9095,25 @@
         "status": "draft",
         "reviewer": null,
         "reviewed": null
-      }
+      },
+      "conclusionParts": [
+        {
+          "id": "C1",
+          "text": "(i) すべての実数 $x$ で絶対収束し、微分可能で $(e^x)'=e^x$"
+        },
+        {
+          "id": "C2",
+          "text": "(ii) $\\lim_{h\\to0}\\frac{e^h-1}h=1$"
+        },
+        {
+          "id": "C3",
+          "text": "(iii) $e^{x+y}=e^xe^y$、$e^{-x}=\\frac1{e^x}$、$e^x>0$"
+        },
+        {
+          "id": "C4",
+          "text": "(iv) $c\\in\\mathbb R$ について $(e^{ct})'=ce^{ct}$"
+        }
+      ]
     },
     {
       "id": "t.la.rank-row-echelon",
