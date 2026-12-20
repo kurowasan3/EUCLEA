@@ -65,6 +65,21 @@ try {
       ok(r.dark && r.ov <= 0 && r.kerr === 0, `ダーク・390px：${h} は横にはみ出さず、数式の誤りなし`);
     }
     await ctx.close(); }
+  // ---------------------------------------------------------------- Phase 10：新しい概念・局所補題・例の表示（スマートフォン幅・ダーク）
+  { const { ctx, page } = await openPage(browser, { viewport: { width: 390, height: 844 }, scheme: 'dark' });
+    const il = K.byId.get('c.an.infinite-limit');
+    await page.goto(U + '#concept=c.an.infinite-limit'); await page.waitForTimeout(900);
+    const r = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent || '', ov: document.documentElement.scrollWidth - innerWidth, kerr: document.querySelectorAll('.katex-error').length, txt: document.querySelector('#view').innerText }));
+    ok(r.h1 === il.name && r.ov <= 0 && r.kerr === 0 && ['(1)（有限の点で', '(2)（', '(3)（', '(4)（'].every(x => r.txt.includes(x)), `新しい概念「${il.name}」：4 つの場合を表示、はみ出さず数式の誤りなし`);
+    await page.goto(U + '#theorem=t.an.lhopital-infinity'); await page.waitForTimeout(900);
+    const li = T('t.an.lhopital-infinity');
+    ok(await page.locator('.kb-lemmas .kb-step').count() === li.proof.lemmas.length && await page.locator('#kb-L1 .kb-used .kb-hlink').count() === li.proof.steps.filter(x => (x.lemmas || []).includes('L1')).length, `無限遠のロピタル：局所補題（${li.proof.lemmas.length}）と、それを使う段`);
+    await page.goto(U + '#theorem=t.an.leibniz-integral-rule'); await page.waitForTimeout(900);
+    const lb = T('t.an.leibniz-integral-rule');
+    ok(await page.locator('.kb-viol').count() === lb.failures.filter(f => f.violates).length && await page.evaluate(() => document.querySelectorAll('.katex-error').length) === 0, `ライプニッツ：適用できない例（${lb.failures.filter(f => f.violates).length}）すべてに破れている仮定、数式の誤りなし`);
+    await page.goto(U + '#theorem=t.an.limit-laws'); await page.waitForTimeout(900);
+    ok(await page.locator('.kb-cps li').count() === T('t.an.limit-laws').conclusionParts.length && await page.locator('#kb-C5 .kb-used .kb-hlink[data-jump="kb-S5"]').count() === 1, '極限の基本性質：結論の部分（6）と、商（C5）を示す段 S5');
+    await ctx.close(); }
   // ---------------------------------------------------------------- 2. 画面の操作
   {
     const { ctx, page } = await openPage(browser, { viewport: { width: 390, height: 844 } });
