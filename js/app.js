@@ -554,7 +554,7 @@ function renderPath(id) {
   const r = KB.K.resolve(id);
   if (!r) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その概念・定理は見つかりません。</p><a class="btn" href="#kb">概念・定理の一覧へ</a>'; return; }
   if (r.id !== id) history.replaceState(null, '', `#path=${encodeURIComponent(r.id)}`);
-  view.innerHTML = learningPathHTML(KB.K, r.id, { ...kbCtx(), level: (p) => entryById.get(p)?.lv ?? 9 });
+  view.innerHTML = learningPathHTML(KB.K, r.id, { ...kbCtx(), level: (p) => entryById.get(p)?.lv });   // 難易度が無ければ undefined（数を作らない。学習経路では「難易度なし」として最後に置く）
   document.title = `${r.name}の学習経路｜EUCLEA`;
   math(view);
   const show = (i) => {
@@ -3154,7 +3154,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.12.0（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.13.0（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>

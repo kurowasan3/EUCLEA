@@ -118,8 +118,21 @@ try {
     await page.locator('.kb-stage-t[data-stage="5"]').click(); await page.waitForTimeout(300);
     ok(await page.locator('#kb-stage-5 .kb-pi').count() === P.stages[5].items.length && await page.locator('#kb-stage-5 .kb-ls.draft').count() === P.stages[5].items.length, `演習問題（${P.stages[5].items.length}）：段階のタブで移動、関係はすべて「未確認（AI）」`);
     await page.locator('.kb-stage-t[data-stage="1"]').click(); await page.waitForTimeout(300);
-    ok(await page.locator('#kb-stage-1 .kb-pb.math').count() === P.stages[1].items.filter(x => x.basis === 'math').length && await page.locator('#kb-stage-1 .kb-pb.rec').count() === P.stages[1].items.filter(x => x.basis === 'recommended').length, '定義の習得：数学的依存と推奨（学ぶ順）を区別して表示');
+    ok(await page.locator('#kb-stage-1 .kb-def-t:has(.kb-pb.math) + ol .kb-pi').count() === P.stages[1].items.filter(x => x.basis === 'math').length && await page.locator('#kb-stage-1 .kb-def-t:has(.kb-pb.rec) + ol .kb-pi').count() === P.stages[1].items.filter(x => x.basis === 'recommended').length, '定義の習得：数学的依存と推奨（学ぶ順）を見出しで分けて表示');
     if (P.stages[5].items.length) { await page.locator('.kb-stage-t[data-stage="5"]').click(); await page.locator('#kb-stage-5 .kb-prow').first().click(); await page.waitForTimeout(1500); ok(await page.locator('.qhtml').count() >= 1, '学習経路の演習問題から演習を始められる'); }
+    // Phase 8：定義の習得は根拠ごとの見出し、証明の理解は「直接」とさかのぼった数、問題は作成時の難易度
+    const PT = learningPath(K, 't.de.linear-system-eigen', { level: (p) => JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.find(e => e.id === p)?.lv });
+    await page.goto(U + '#path=t.de.linear-system-eigen'); await page.waitForTimeout(900);
+    await page.locator('.kb-stage-t[data-stage="1"]').click(); await page.waitForTimeout(300);
+    const heads = await page.locator('#kb-stage-1 .kb-def-t').allInnerTexts();
+    ok(heads.some(h => /数学的に必要/.test(h)) && heads.some(h => /証明を読むのに必要/.test(h)) && await page.locator('#kb-stage-1 .kb-pi').count() === PT.stages[1].items.length, `定義の習得：根拠ごとの見出し（${heads.length}）で ${PT.stages[1].items.length} 件`);
+    await page.locator('.kb-stage-t[data-stage="3"]').click(); await page.waitForTimeout(300);
+    ok(await page.locator('#kb-stage-3 .kb-pb.dir').count() === PT.stages[3].items.filter(x => x.direct).length && /さらに \d+ 件/.test(await page.locator('#kb-stage-3').innerText()), '証明の理解：「直接」の印と、さかのぼった数');
+    const pex = [...PT.stages[4].items, ...PT.stages[5].items];
+    if (pex.length) { const st = PT.stages[5].items.length ? 5 : 4; await page.locator(`.kb-stage-t[data-stage="${st}"]`).click(); await page.waitForTimeout(300);
+      ok(/作成時の値/.test(await page.locator(`#kb-stage-${st}`).innerText()) && await page.locator(`#kb-stage-${st} .kb-lv`).count() === PT.stages[st].items.length, '例題・演習：難易度は「作成時の値」と表示'); }
+    await page.goto(U + '#concept=c.an.uniform-continuity'); await page.waitForTimeout(800);
+    ok(await page.locator('.kb-sec[data-sec="problems"] .kb-lu').count() >= 1 && /根拠：/.test(await page.locator('.kb-sec[data-sec="problems"]').innerText()), '講義ページの関連問題：使われ方と根拠の場所');
     await page.goto(U + '#path=c.an.lhopital'); await page.waitForTimeout(800);
     ok(await page.evaluate(() => location.hash) === '#path=t.an.lhopital', '学習経路：旧 ID は今の ID へ');
     // 旧 ID・種類の違うハッシュは今のページへ

@@ -2,7 +2,7 @@
 //   HTML の文字列を作る（DOM を使わない）。数式は $…$ のまま出し、表示の側で KaTeX にする。
 //   docs/design/MATHEMATICAL_LEARNING_DESIGN.md §3・§5。
 
-import { AREAS, AREA_NAME, RELATIONS, CHECK_MODES, PATH_STAGES, PATH_BASIS, learningPath, FACT_KINDS, UNREGISTERED_KINDS, PROOF_CHECKS, ODE_VALUED, ODE_FIELDS, proofReport, proofSummary, proofFacts, inheritedUnregistered, THEOREM_KINDS, STATEMENT_CLASSES, STEP_ROLES, LINK_KINDS, LINK_BASIS, GRAPHS,
+import { AREAS, AREA_NAME, RELATIONS, CHECK_MODES, PATH_STAGES, PATH_BASIS, learningPath, LINK_USAGE, EVIDENCE_IN, FACT_KINDS, UNREGISTERED_KINDS, PROOF_CHECKS, ODE_VALUED, ODE_FIELDS, proofReport, proofSummary, proofFacts, inheritedUnregistered, THEOREM_KINDS, STATEMENT_CLASSES, STEP_ROLES, LINK_KINDS, LINK_BASIS, GRAPHS,
   relationsOf, prerequisitesOf, nextToLearn, edgesOf, layers, learningOrder, checkedExamples, theoremsAbout, linksFor, linksForProblem, proofRequires } from './kb.js';
 import { standaloneBlockHTML } from './rich.js';
 
@@ -153,6 +153,14 @@ export function linkStatusHTML(l) {
     ? `<span class="kb-ls ok" title="人が確認した関係">確認済み（${esc(l.reviewer)}）</span>`
     : `<span class="kb-ls draft" title="AI が解答を読んで付けた関係。人の確認はまだ">未確認（AI）</span>`;
 }
+// 関係の使われ方・根拠の場所・ほかの種類
+export function linkMetaHTML(l) {
+  const parts = [];
+  if (l.usage) parts.push(`<span class="kb-lu ${esc(l.usage)}">${esc(LINK_USAGE[l.usage])}</span>`);
+  if (l.evidenceIn) parts.push(`<span class="small muted">根拠：${esc(EVIDENCE_IN[l.evidenceIn])}</span>`);
+  if ((l.secondaryKinds || []).length) parts.push(`<span class="small muted">ほかに：${l.secondaryKinds.map(k => esc(LINK_KINDS[k])).join('・')}</span>`);
+  return parts.join(' ');
+}
 function problemsHTML(K, r, ctx) {
   const ls = linksFor(K, r.id);
   const ok = ls.filter(l => l.basis === 'solution-read'), cand = ls.filter(l => l.basis !== 'solution-read');
@@ -161,7 +169,7 @@ function problemsHTML(K, r, ctx) {
   let h = '';
   for (const [kind, label] of Object.entries(LINK_KINDS)) {
     const g = ok.filter(l => l.kind === kind);
-    if (g.length) h += `<p class="kb-def-t">${esc(label)}</p><div class="kb-plist">${g.map(l => row(l.problem, `<br><span class="small muted">${esc(l.evidence)}</span> ${linkStatusHTML(l)}`)).join('')}</div>`;
+    if (g.length) h += `<p class="kb-def-t">${esc(label)}</p><div class="kb-plist">${g.map(l => row(l.problem, `<br><span class="small muted">${esc(l.evidence)}</span> ${linkMetaHTML(l)} ${linkStatusHTML(l)}`)).join('')}</div>`;
   }
   if (cand.length) h += `<p class="kb-def-t">候補（${esc(LINK_BASIS['v1-title-match'])}）</p><div class="kb-plist">${cand.map(l => row(l.problem)).join('')}</div>`;
   if (rich.length) h += `<p class="kb-def-t">この${r.type === 'theorem' ? '定理' : '概念'}を使う詳しい解説</p><div class="kb-plist">${rich.map(p => row(p)).join('')}</div>`;
@@ -414,32 +422,52 @@ export function mapLegendHTML(view = 'learn') {
 }
 
 // ---------------------------------------------------------------- 学習経路（7 段階を 1 つずつ）
-const BASIS_CLS = { target: 'tgt', statement: 'math', math: 'math', recommended: 'rec', about: 'about', proof: 'prf', link: 'lnk' };
+const BASIS_CLS = { target: 'tgt', statement: 'math', math: 'math', indirect: 'ind', recommended: 'rec', about: 'about', proof: 'prf', link: 'lnk', application: 'app', generalization: 'gen' };
+const LEVEL_NAME = ['基礎', '標準', '演習', '院試', '院試難関'];
 export function learningPathHTML(K, id, ctx = {}) {
   const P = learningPath(K, id, ctx);
   if (!P) return '';
   const r = K.byId.get(P.target);
-  const item = (x) => {
+  const nm = (x) => esc(K.byId.get(x).name);
+  const forText = (ids) => !ids || !ids.length ? '' : `${ids.slice(0, 2).map(nm).join('・')}${ids.length > 2 ? ` ほか ${ids.length - 2}` : ''}`;
+  const lvText = (x) => x.unrated ? '<span class="kb-lv none">難易度なし</span>' : `<span class="kb-lv" title="問題を作ったときに付けた難易度（人の確認はまだ）">難易度 ${x.level}${LEVEL_NAME[x.level] ? `（${LEVEL_NAME[x.level]}）` : ''}・作成時の値</span>`;
+  const item = (x, inGroup = false) => {
     if (x.problem) {
       const t = K.byId.get(x.target);
-      return `<li class="kb-pi"><a class="kb-prow" href="#ids=${esc(x.problem)}"><span class="kb-pid">${esc(x.problem)}</span><span>${esc(ctx.problemTitle ? ctx.problemTitle(x.problem) : '')}<br><span class="small muted">${esc(LINK_KINDS[x.kind] || '')}：${esc(t.name)}。${esc(x.evidence)}</span></span><span class="muted small">解く ›</span></a>${linkStatusHTML(x)}</li>`;
+      return `<li class="kb-pi"><a class="kb-prow" href="#ids=${esc(x.problem)}"><span class="kb-pid">${esc(x.problem)}</span><span>${esc(ctx.problemTitle ? ctx.problemTitle(x.problem) : '')}<br><span class="small muted">${esc(LINK_KINDS[x.kind] || '')}：${esc(t.name)}。${esc(x.evidence)}</span></span><span class="muted small">解く ›</span></a>${lvText(x)} ${linkMetaHTML(x)} ${linkStatusHTML(x)}${x.basis === 'generalization' ? ' <span class="kb-pb gen">一般化を扱う問題</span>' : ''}</li>`;
     }
     const y = K.byId.get(x.id);
-    const sub = x.proofOf ? '証明を読む' : x.for && x.for.length ? `${x.for.map(f => K.byId.get(f).name).join('・')}の証明で使う` : '';
-    return `<li class="kb-pi"><a href="${hrefOf(y)}${x.proofOf ? '' : ''}">${esc(y.name)}</a> <span class="muted small">${esc(kindLabel(y))}</span>
-      <span class="kb-pb ${BASIS_CLS[x.basis] || ''}">${esc(PATH_BASIS[x.basis] || '')}</span>${sub ? ` <span class="small muted">${esc(sub)}</span>` : ''}
-      ${y.intuition && (x.basis === 'target' || x.basis === 'statement') ? `<p class="small">${kbText(y.intuition, K)}</p>` : ''}</li>`;
+    let sub = '';
+    if (x.proofOf) sub = `この定理の証明を読む${x.deeper ? `（証明の依存をさかのぼると定理・補題 ${x.deeper} 件）` : ''}`;
+    else if (x.direct) sub = `${forText(x.for)}の証明が直接使う${x.deeper ? `。この定理の証明はさらに ${x.deeper} 件の定理・補題に依存（図で確認）` : ''}`;
+    else if (x.basis === 'math' && x.for && x.for.some(f => f !== P.target)) sub = `${forText(x.for.filter(f => f !== P.target))}の命題に必要`;
+    else if (x.basis === 'proof' && x.for && x.for.length && !(inGroup && x.for.every(f => f === P.target))) sub = `${forText(x.for)}の証明（とそこで使う定理の命題）を読むのに必要`;
+    else if (x.basis === 'application' && x.extra && x.extra.length) sub = `追加で要る定義：${x.extra.map(nm).join('・')}`;
+    return `<li class="kb-pi"><a href="${hrefOf(y)}">${esc(y.name)}</a> <span class="muted small">${esc(kindLabel(y))}</span>
+      ${inGroup ? '' : `<span class="kb-pb ${BASIS_CLS[x.basis] || ''}">${esc(PATH_BASIS[x.basis] || '')}</span>`}${x.direct ? ' <span class="kb-pb dir">直接</span>' : ''}${sub ? ` <span class="small muted">${sub}</span>` : ''}
+      ${y.intuition && (x.basis === 'target' || x.basis === 'statement') && P.stages[0].items.includes(x) ? `<p class="small">${kbText(y.intuition, K)}</p>` : ''}</li>`;
+  };
+  const groups = (items) => {   // 定義の習得：根拠ごとに見出しを分ける（数学的依存と学ぶ順の推奨を混ぜない）
+    const order = [['math', '数学的に必要（定義・命題の依存）'], ['proof', '証明を読むのに必要'], ['indirect', '間接に必要（証明で使う定理の証明を、さらにさかのぼると要る）'], ['recommended', '推奨（学ぶ順の関係だけ。依存関係では必要でない）'], ['target', '目標の定義']];
+    return order.map(([b, label]) => {
+      const g = items.filter(x => (b === 'math' ? ['math', 'statement'] : [b]).includes(x.basis));
+      if (!g.length) return '';
+      const body = `<ol class="kb-pitems">${g.map(x => item(x, true)).join('')}</ol>`;
+      const head = `<span class="kb-pb ${BASIS_CLS[b]}">${esc(label)}</span>（${g.length}）`;
+      return b === 'indirect' ? `<details class="kb-ind"><summary class="kb-def-t">${head}</summary>${body}</details>` : `<p class="kb-def-t">${head}</p>${body}`;
+    }).join('');
   };
   const empty = { example: 'この項目に結びついた例題（定義の理解・概念の理解・計算）は、まだありません。', exercise: 'この項目に結びついた演習問題（定理の適用・証明・反例）は、まだありません。' };
   return `<div class="fade-in kb-page kb-pathpage" data-path="${esc(r.id)}">
     <a class="back" href="${hrefOf(r)}">‹ ${esc(r.name)}</a>
     <div class="kicker">学習経路・${esc(AREA_NAME[r.area])}</div>
     <h1>${esc(r.name)}の学習経路</h1>
-    <p class="small">知識体系のデータ（関係・証明の依存・問題との関係）から作った順序です。<span class="kb-pb math">数学的に必要</span>・<span class="kb-pb prf">証明で必要</span>は依存関係、<span class="kb-pb rec">推奨（学ぶ順）</span>は学ぶ順の提案で、区別して表示します。項目・関係はすべて AI が作成し、人の確認はまだです。</p>
+    <p class="small">知識体系のデータ（関係・証明の依存・問題との関係）から作った順序です。<span class="kb-pb math">数学的に必要</span>・<span class="kb-pb prf">証明を読むのに必要</span>は依存関係、<span class="kb-pb rec">推奨（学ぶ順）</span>は学ぶ順の提案で、区別して表示します。項目・関係はすべて AI が作成し、人の確認はまだです。</p>
     <ol class="kb-steps-nav" role="tablist" aria-label="学習経路の段階">${P.stages.map((s, i) => `<li><button type="button" role="tab" class="kb-stage-t" data-stage="${i}" aria-selected="${i === 0}" aria-controls="kb-stage-${i}"><span class="kb-secn">${i + 1}</span>${esc(s.name)}<span class="kb-cnt">${s.items.length}</span></button></li>`).join('')}</ol>
     ${P.stages.map((s, i) => `<section class="kb-stage" id="kb-stage-${i}" role="tabpanel" data-key="${s.key}" ${i ? 'hidden' : ''}>
       <h2><span class="kb-secn">${i + 1}</span>${esc(s.name)}</h2>
-      ${s.items.length ? `<ol class="kb-pitems">${s.items.map(item).join('')}</ol>` : `<p class="small muted">${esc(empty[s.key] || 'この段階に当たる項目は、データにはありません。')}</p>`}
+      ${s.key === 'definition' && s.items.length ? `<p class="small muted">前提が先の順。グループの中も、前提の項目が先です。</p>${groups(s.items)}` : s.items.length ? `<ol class="kb-pitems">${s.items.map(item).join('')}</ol>` : `<p class="small muted">${esc(empty[s.key] || 'この段階に当たる項目は、データにはありません。')}</p>`}
+      ${['example', 'exercise'].includes(s.key) && s.items.length ? '<p class="small muted">難易度は問題を作ったときに付けた値（0 基礎〜4 院試難関、人の確認はまだ）の低い順。値の無い問題は最後に置きます。</p>' : ''}
       ${s.key === 'proof' ? `<p class="small"><a href="#kmap=view:proof,${encodeURIComponent(r.type === 'theorem' ? r.id : (P.stages[2].items[0] || {}).id || r.id)}">証明の依存をさかのぼった全体（図）›</a></p>` : ''}
       ${s.key === 'definition' ? `<p class="small"><a href="#kmap=view:math,${encodeURIComponent(r.id)}">数学的依存の図 ›</a>　<a href="#kmap=view:learn,${encodeURIComponent(r.id)}">学ぶ順の図 ›</a></p>` : ''}
       <p class="kb-stage-nav">${i ? `<button type="button" class="btn small" data-stage="${i - 1}">‹ ${esc(P.stages[i - 1].name)}</button>` : ''} ${i < P.stages.length - 1 ? `<button type="button" class="btn small primary" data-stage="${i + 1}">${esc(P.stages[i + 1].name)} ›</button>` : ''}</p>
