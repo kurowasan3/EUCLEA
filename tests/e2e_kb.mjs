@@ -57,6 +57,14 @@ try {
     await ctx.close();
   }
 
+  // ---------------------------------------------------------------- Phase 9：ダークモードのスマートフォン幅で、証明の表示がはみ出さない
+  { const { ctx, page } = await openPage(browser, { viewport: { width: 390, height: 844 }, scheme: 'dark' });
+    for (const h of ['#theorem=t.an.lhopital', '#theorem=t.an.leibniz-integral-rule', '#theorem=t.an.mvt', '#path=t.an.substitution']) {
+      await page.goto(U + h); await page.waitForTimeout(900);
+      const r = await page.evaluate(() => ({ ov: document.documentElement.scrollWidth - window.innerWidth, dark: matchMedia('(prefers-color-scheme: dark)').matches, kerr: document.querySelectorAll('.katex-error').length }));
+      ok(r.dark && r.ov <= 0 && r.kerr === 0, `ダーク・390px：${h} は横にはみ出さず、数式の誤りなし`);
+    }
+    await ctx.close(); }
   // ---------------------------------------------------------------- 2. 画面の操作
   {
     const { ctx, page } = await openPage(browser, { viewport: { width: 390, height: 844 } });
@@ -138,6 +146,29 @@ try {
     // 旧 ID・種類の違うハッシュは今のページへ
     await page.goto(U + '#concept=c.an.lhopital'); await page.waitForTimeout(800);
     ok(await page.evaluate(() => location.hash) === '#theorem=t.an.lhopital' && (await page.locator('h1').innerText()) === T('t.an.lhopital').name, '旧 ID（#concept=c.an.lhopital）は今のページ（#theorem=t.an.lhopital）へ');
+    // Phase 9：仮定・結論の部分・段の対応、直接と間接の定理、使われ方ごとの問題、間接に必要な定義の経路
+    { const lh = T('t.an.lhopital');
+      await page.goto(U + '#theorem=t.an.lhopital'); await page.waitForTimeout(900);
+      ok(await page.locator('.kb-cps li .kb-used .kb-hlink').count() === lh.conclusionParts.length && await page.locator('.kb-step .kb-shows').count() === lh.proof.steps.filter(s => (s.shows || []).length).length, `ロピタル：結論の部分（${lh.conclusionParts.length}）ごとに示す段、段の「示す」`);
+      await page.locator('#kb-C3 .kb-hlink[data-jump="kb-S5"]').click(); await page.waitForTimeout(800);
+      const t5 = await page.evaluate(() => document.getElementById('kb-S5').getBoundingClientRect().top);
+      ok(t5 > 0 && t5 < 844 && await page.evaluate(() => location.hash) === '#theorem=t.an.lhopital', `結論の部分 C3 から示す段 S5 へ移動（top ${Math.round(t5)}）`);
+      ok(await page.locator('#kb-H3 .kb-used .kb-hlink').count() === lh.proof.steps.filter(s => (s.hypotheses || []).includes('H3')).length + lh.proof.lemmas.filter(l => (l.hypotheses || []).includes('H3')).length, '仮定 H3 を使う段・補助命題をすべて表示');
+      ok(await page.locator('#kb-S1 .kb-later .kb-hlink').count() === lh.proof.steps.filter(s => (s.from || []).includes('S1')).length && await page.locator('#kb-L1 .kb-used .kb-hlink').count() === lh.proof.steps.filter(s => (s.lemmas || []).includes('L1')).length, '段の「この段を使う」と、補助命題を使う段');
+      ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'ロピタル：390px 幅で横にはみ出さない');
+      const lb = T('t.an.leibniz-integral-rule'), dT = proofRequires(lb).filter(x => x.startsWith('t.'));
+      await page.goto(U + '#theorem=t.an.leibniz-integral-rule'); await page.waitForTimeout(900);
+      ok(await page.locator('.kb-sec[data-sec="theorems"] > .kb-tbrief, .kb-sec[data-sec="theorems"] .kb-tbrief').count() === dT.length && await page.locator('.kb-sec[data-sec="theorems"] details.kb-indt').count() === 1 && !(await page.locator('.kb-sec[data-sec="theorems"] details.kb-indt').evaluate(d => d.open)), `積分記号下の微分：直接使う定理（${dT.length}）と、さかのぼって使う定理（折りたたみ）`);
+      await page.goto(U + '#theorem=t.an.mvt'); await page.waitForTimeout(900);
+      const us = K.links.filter(l => K.resolve(l.target).id === 't.an.mvt'), heads9 = await page.locator('.kb-sec[data-sec="problems"] .kb-uh').allInnerTexts();
+      ok(heads9.length === new Set(us.map(l => l.usage)).size && await page.locator('.kb-sec[data-sec="problems"] .kb-plist[data-usage="uses"] .kb-prow').count() === us.filter(l => l.usage === 'uses').length && await page.locator('.kb-sec[data-sec="problems"] .kb-lk').count() === us.length, `平均値の定理：関連する問題を使われ方ごとに分け（${heads9.length}）、種類は行ごと`);
+      const PS = learningPath(K, 't.an.substitution'), ind = PS.stages[1].items.filter(x => x.basis === 'indirect');
+      await page.goto(U + '#path=t.an.substitution'); await page.waitForTimeout(900);
+      await page.locator('.kb-stage-t[data-stage="1"]').click(); await page.waitForTimeout(300);
+      if (ind.length) { ok(!(await page.locator('#kb-stage-1 details.kb-ind').evaluate(d => d.open)), '間接に必要な定義は初めは折りたたむ');
+        await page.locator('#kb-stage-1 details.kb-ind summary').click(); await page.waitForTimeout(300);
+        const vias = await page.locator('#kb-stage-1 details.kb-ind .kb-via').allInnerTexts();
+        ok(vias.length === ind.length && vias.every(t => /必要になる経路：.+→ この定義/.test(t)), `開くと、間接に必要な定義（${ind.length}）ごとに必要になる経路`); } }
     await page.goto(U + '#concept=c.la.nothing'); await page.waitForTimeout(600);
     ok(/見つかりません/.test(await page.locator('#view').innerText()), '無い ID は「見つかりません」');
     // 一覧の絞り込み

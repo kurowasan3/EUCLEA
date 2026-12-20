@@ -50,13 +50,21 @@ const ck = (x) => (x.check ? ' ' + ckBadge(CUR, x.check) : '');
 function exampleList(items, K, cls = '') {
   return items && items.length ? `<ul class="kb-ex ${cls}">${items.map(x => `<li>${kbText(x.text, K)}${ck(x)}</li>`).join('')}</ul>` : '';
 }
+// 段・補助命題への移動ボタンの並び（「使う段：S1・S3」など）
+const stepJumps = (ids) => ids.map(x => `<button type="button" class="kb-hlink" data-jump="kb-${esc(x)}">${esc(x)}</button>`).join('・');
 function statementHTML(K, r) {
-  const cps = r.conclusionParts || [];
+  const cps = r.conclusionParts || [], p = r.proof || {}, steps = p.steps || [], lemmas = p.lemmas || [];
+  const usesH = (h) => [...lemmas.filter(l => (l.hypotheses || []).includes(h)), ...steps.filter(s => (s.hypotheses || []).includes(h))].map(x => x.id);
+  const showsC = (c) => steps.filter(s => (s.shows || []).includes(c)).map(s => s.id);
+  const defs = (r.statement_uses || []).map(id => K.byId.get(id)).filter(Boolean);
   return `<section class="kb-thm" aria-label="命題"><p class="kb-def-t">${esc(kindLabel(r))}</p><p>${kbText(r.statement, K)}</p></section>
-    <p class="kb-def-t">仮定（適用条件）</p>
-    <ol class="kb-hyp">${(r.hypotheses || []).map(h => `<li id="kb-${esc(h.id)}"><span class="kb-hid">${esc(h.id)}</span><span>${kbText(h.text, K)}</span></li>`).join('')}</ol>
-    <p class="kb-def-t">結論</p><p class="kb-concl">${kbText(r.conclusion, K)}</p>
-    ${cps.length ? `<ol class="kb-hyp kb-cps">${cps.map(c => `<li id="kb-${esc(c.id)}"><span class="kb-hid">${esc(c.id)}</span><span>${kbText(c.text, K)}</span></li>`).join('')}</ol>` : ''}
+    ${defs.length ? `<p class="kb-def-t">記号・用語（命題を読むのに使う定義）</p><p class="chips kb-sdefs">${defs.map(x => chip(x)).join('')}</p>` : ''}
+    <div class="kb-hc">
+    <div class="kb-hc-h"><p class="kb-def-t">仮定（適用条件）</p>
+    <ol class="kb-hyp">${(r.hypotheses || []).map(h => { const u = usesH(h.id); return `<li id="kb-${esc(h.id)}"><span class="kb-hid">${esc(h.id)}</span><span>${kbText(h.text, K)}${u.length ? `<span class="kb-used small">使う段：${stepJumps(u)}</span>` : ''}</span></li>`; }).join('')}</ol></div>
+    <div class="kb-hc-c"><p class="kb-def-t">結論</p><p class="kb-concl">${kbText(r.conclusion, K)}</p>
+    ${cps.length ? `<ol class="kb-hyp kb-cps">${cps.map(c => { const sh = showsC(c.id); return `<li id="kb-${esc(c.id)}"><span class="kb-hid">${esc(c.id)}</span><span>${kbText(c.text, K)}<span class="kb-used small">${sh.length ? `示す段：${stepJumps(sh)}` : '<span class="kb-nosh">示す段の記録なし</span>'}</span></span></li>`; }).join('')}</ol>` : ''}</div>
+    </div>
     ${odeHTML(K, r)}`;
 }
 // 微分方程式の定理：定義域・値域・初期条件・連続性・リプシッツ条件・存在・一意性の対応表
@@ -104,8 +112,9 @@ export function proofFactsHTML(K, r) {
 }
 function lemmasHTML(K, r) {
   const ls = (r.proof || {}).lemmas || [];
+  const usedIn = (id) => ((r.proof || {}).steps || []).filter(s => (s.lemmas || []).includes(id)).map(s => s.id);
   return ls.length ? `<p class="kb-def-t">証明の中で使う補助命題</p><ol class="kb-steps kb-lemmas">${ls.map(l => `<li id="kb-${esc(l.id)}" class="kb-step lemma">
-      <p class="kb-step-h"><span class="kb-sid">${esc(l.id)}</span><span class="kb-role">補助命題</span></p>
+      <p class="kb-step-h"><span class="kb-sid">${esc(l.id)}</span><span class="kb-role">補助命題</span>${usedIn(l.id).length ? `<span class="kb-used small">使う段：${stepJumps(usedIn(l.id))}</span>` : ''}</p>
       <p>${kbText(l.statement, K)}</p>
       <p class="small"><span class="kb-basis-k">理由</span>${kbText(l.justification, K)}</p>
       ${basisHTML(K, l)}
@@ -113,14 +122,14 @@ function lemmasHTML(K, r) {
 }
 const jumpBtn = (id, label) => `<button type="button" class="kb-hlink" data-jump="kb-${esc(id)}">${esc(label || id)}</button>`;
 function basisHTML(K, s) {
-  const items = [
-    ...(s.from || []).map(f => jumpBtn(f, f)),
-    ...(s.hypotheses || []).map(h => jumpBtn(h, `仮定 ${h}`)),
-    ...(s.lemmas || []).map(l => jumpBtn(l, `補助命題 ${l}`)),
-    ...(s.uses || []).map(u => link(K, u)),
-  ];
-  const un = (s.unregistered || []).map(x => `<span class="kb-unreg-i">未登録の${esc(UNREGISTERED_KINDS[x.kind] || '根拠')}：${kbText(x.text, K)}</span>`);
-  return items.length || un.length ? `<p class="kb-basis small"><span class="kb-basis-k">根拠</span>${items.join('、')}${un.length ? `${items.length ? '、' : ''}${un.join('、')}` : ''}</p>` : '';
+  const groups = [
+    ['前の段', (s.from || []).map(f => jumpBtn(f, f))],
+    ['仮定', (s.hypotheses || []).map(h => jumpBtn(h, h))],
+    ['補助命題', (s.lemmas || []).map(l => jumpBtn(l, l))],
+    ['定義・定理', (s.uses || []).map(u => link(K, u))],
+    ['未登録', (s.unregistered || []).map(x => `<span class="kb-unreg-i">${esc(UNREGISTERED_KINDS[x.kind] || '根拠')}：${kbText(x.text, K)}</span>`)],
+  ].filter(([, v]) => v.length);
+  return groups.length ? `<p class="kb-basis small"><span class="kb-basis-k">根拠</span>${groups.map(([k, v]) => `<span class="kb-bg"><span class="kb-bgk">${k}</span>${v.join('、')}</span>`).join('')}</p>` : '';
 }
 // 構造化された証明
 export function proofHTML(K, r) {
@@ -133,13 +142,14 @@ export function proofHTML(K, r) {
     ${lemmasHTML(K, r)}
     <p class="kb-def-t">証明</p>
     <p class="small muted">各段の論理（「…から…が言える」）は自動では確かめていません。根拠に挙げた定理・仮定・前の段と照らして読んでください。</p>
-    <ol class="kb-steps">${steps.map(s => `<li id="kb-${esc(s.id)}" class="kb-step ${esc(s.role || '')}">
-      <p class="kb-step-h"><span class="kb-sid">${esc(s.id)}</span><span class="kb-role">${esc(STEP_ROLES[s.role] || '')}</span></p>
+    <p class="small muted">各段の「根拠」はその段で使うもの（前の段・仮定・補助命題・定義と定理）、「示す」は命題の結論のどの部分を示すか、「この段を使う」は後のどの段がこの段の結果を使うかです。</p>
+    <ol class="kb-steps">${steps.map(s => { const later = steps.filter(x => (x.from || []).includes(s.id)).map(x => x.id); return `<li id="kb-${esc(s.id)}" class="kb-step ${esc(s.role || '')}">
+      <p class="kb-step-h"><span class="kb-sid">${esc(s.id)}</span><span class="kb-role">${esc(STEP_ROLES[s.role] || '')}</span>${(s.shows || []).length ? `<span class="kb-shows">示す：${stepJumps(s.shows)}</span>` : ''}</p>
       <p>${kbText(s.text, K)}</p>${s.tex ? `<div class="rx-dm">\\[${esc(s.tex)}\\]</div>` : ''}
-      ${basisHTML(K, s)}
+      ${basisHTML(K, s)}${later.length ? `<p class="kb-later small"><span class="kb-basis-k">この段を使う</span>${stepJumps(later)}</p>` : ''}
       ${s.note ? `<p class="kb-note small">補足：${kbText(s.note, K)}</p>` : ''}
       <p class="kb-auto small">${s.check ? `${ckBadge(r, s.check)} この段の計算だけを検算（${esc(s.check)}）で確かめた。論理のつながりは自動では確かめていない` : '自動検証：なし（人が確かめる論理）'}</p>
-    </li>`).join('')}</ol><p class="rx-qed" aria-label="証明終わり">□</p>
+    </li>`; }).join('')}</ol><p class="rx-qed" aria-label="証明終わり">□</p>
     ${proofCheckHTML(K, r)}`;
 }
 function figuresHTML(r) {
@@ -154,9 +164,9 @@ export function linkStatusHTML(l) {
     : `<span class="kb-ls draft" title="AI が解答を読んで付けた関係。人の確認はまだ">未確認（AI）</span>`;
 }
 // 関係の使われ方・根拠の場所・ほかの種類
-export function linkMetaHTML(l) {
+export function linkMetaHTML(l, { usage = true } = {}) {
   const parts = [];
-  if (l.usage) parts.push(`<span class="kb-lu ${esc(l.usage)}">${esc(LINK_USAGE[l.usage])}</span>`);
+  if (l.usage && usage) parts.push(`<span class="kb-lu ${esc(l.usage)}">${esc(LINK_USAGE[l.usage])}</span>`);
   if (l.evidenceIn) parts.push(`<span class="small muted">根拠：${esc(EVIDENCE_IN[l.evidenceIn])}</span>`);
   if ((l.secondaryKinds || []).length) parts.push(`<span class="small muted">ほかに：${l.secondaryKinds.map(k => esc(LINK_KINDS[k])).join('・')}</span>`);
   return parts.join(' ');
@@ -167,11 +177,13 @@ function problemsHTML(K, r, ctx) {
   const rich = (ctx.richUsage && ctx.richUsage.get(r.id)) || [];
   const row = (p, extra = '') => { const th = ctx.problemTitle ? ctx.problemTitle(p) : ''; return `<a class="kb-prow" href="#ids=${esc(p)}"><span class="kb-pid">${esc(p)}</span><span>${esc(th || '')}${extra}</span><span class="muted small">解く ›</span></a>`; };
   let h = '';
-  for (const [kind, label] of Object.entries(LINK_KINDS)) {
-    const g = ok.filter(l => l.kind === kind);
-    if (g.length) h += `<p class="kb-def-t">${esc(label)}</p><div class="kb-plist">${g.map(l => row(l.problem, `<br><span class="small muted">${esc(l.evidence)}</span> ${linkMetaHTML(l)} ${linkStatusHTML(l)}`)).join('')}</div>`;
+  // 使われ方ごとに分ける：解答で使う問題と、問題文に出てくるだけ（解答では確かめていない）・一般化・例/反例の問題を混ぜない。種類は行ごとに
+  const kOrder = Object.keys(LINK_KINDS);
+  for (const [u, label] of Object.entries(LINK_USAGE)) {
+    const g = ok.filter(l => (l.usage || 'uses') === u).sort((a, b) => kOrder.indexOf(a.kind) - kOrder.indexOf(b.kind) || a.problem.localeCompare(b.problem));
+    if (g.length) h += `<p class="kb-def-t kb-uh"><span class="kb-lu ${esc(u)}">${esc(label)}</span>（${g.length}）</p><div class="kb-plist" data-usage="${esc(u)}">${g.map(l => row(l.problem, `<br><span class="kb-lk">${esc(LINK_KINDS[l.kind] || '')}</span> <span class="small muted">${esc(l.evidence)}</span> ${linkMetaHTML(l, { usage: false })} ${linkStatusHTML(l)}`)).join('')}</div>`;
   }
-  if (cand.length) h += `<p class="kb-def-t">候補（${esc(LINK_BASIS['v1-title-match'])}）</p><div class="kb-plist">${cand.map(l => row(l.problem)).join('')}</div>`;
+  if (cand.length) h += `<p class="kb-def-t">候補（${esc(LINK_BASIS['v1-title-match'])}。題名に名前があるだけで、解答は読んでいない）</p><div class="kb-plist">${cand.map(l => row(l.problem)).join('')}</div>`;
   if (rich.length) h += `<p class="kb-def-t">この${r.type === 'theorem' ? '定理' : '概念'}を使う詳しい解説</p><div class="kb-plist">${rich.map(p => row(p)).join('')}</div>`;
   const nRev = ok.filter(l => l.status === 'reviewed').length;
   return h ? `${h}<p class="small muted">関係は、解答の本文を読んでその${r.type === 'theorem' ? '定理' : '概念'}を使う箇所を確かめたもの。確認済み ${nRev} 件・未確認（AI）${ok.length - nRev} 件。</p>` : '';
@@ -212,7 +224,9 @@ function lecture(K, r, ctx) {
     S.push(['counter', '反例・適用できない例', `${fails.length ? `<ul class="kb-ex non">${fails.map(f => `<li><span class="kb-viol">破れている仮定：${f.violates.map(v => `<button type="button" class="kb-hlink" data-jump="kb-${esc(v)}">${esc(v)}</button>`).join('・')}</span>${kbText(f.text, K)}${ck(f)}</li>`).join('')}</ul>` : ''}${mis.length ? `<p class="kb-def-t">誤解しやすい点</p><ul class="kb-ex mis">${mis.map(f => `<li>${kbText(f.text, K)}${ck(f)}</li>`).join('')}</ul>` : ''}`]);
     const usedT = proofRequires(r).map(id => K.byId.get(id)).filter(x => x && x.type === 'theorem');
     const usedBy = K.theorems.filter(t => proofRequires(t).includes(r.id));
-    S.push(['theorems', '定理', `${usedT.length ? `<p class="kb-def-t">証明で使う定理・補題</p>${usedT.map(t => theoremBrief(K, t)).join('')}` : ''}${usedBy.length ? `<p class="kb-def-t">この定理を証明で使う定理</p><p class="chips">${usedBy.map(t => chip(t)).join('')}</p>` : ''}`]);
+    const directT = new Set(usedT.map(t => t.id));
+    const indirectT = prerequisitesOf(K, r.id, 'proof').map(id => K.byId.get(id)).filter(x => x && x.type === 'theorem' && !directT.has(x.id));
+    S.push(['theorems', '定理', `${usedT.length ? `<p class="kb-def-t">証明で直接使う定理・補題（${usedT.length}）</p>${usedT.map(t => theoremBrief(K, t)).join('')}` : ''}${indirectT.length ? `<details class="kb-ind kb-indt"><summary class="kb-def-t">さかのぼって使う定理・補題（間接、${indirectT.length}）</summary><p class="small muted">直接使う定理の証明が、さらに使う定理・補題（証明の依存をさかのぼったもの）。</p><p class="chips">${indirectT.map(t => chip(t)).join('')}</p></details>` : ''}${usedBy.length ? `<p class="kb-def-t">この定理を証明で使う定理</p><p class="chips">${usedBy.map(t => chip(t)).join('')}</p>` : ''}`]);
     S.push(['proof', '証明', proofHTML(K, r)]);
   } else {
     S.push(['counter', '反例・当てはまらない例', exampleList(r.nonExamples, K, 'non')]);
@@ -280,12 +294,13 @@ export function kbSummaryHTML(K, id) {
     ${pre.length ? `<p class="kb-def-t">前提</p><p class="chips">${pre.map(x => `<button type="button" class="chip kb-chip ${x.type}" data-kb="${esc(x.id)}"><span class="kb-k">${kindLabel(x)}</span>${esc(x.name)}</button>`).join('')}</p>` : ''}
     <p><a class="btn small" href="${hrefOf(r)}" target="_blank" rel="noopener">講義のページを新しいタブで開く</a> <a class="btn small" href="#path=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">学習経路</a></p></div>`;
 }
+const USAGE_SHORT = { states: '問題文', generalizes: '一般化', illustrates: '例・反例' };
 // 問題の画面：この問題に関係する概念・定理（解答の本文を読んで確かめた関係だけ）
 export function problemKBHTML(K, pid) {
   const ls = linksForProblem(K, pid);
   if (!ls.length) return '';
   const nRev = ls.filter(l => l.status === 'reviewed').length;
-  return `<div class="kb-pkb"><p class="small muted">この問題に関係する概念・定理（押すと説明。${nRev === ls.length ? '人が確認した関係' : nRev ? `確認済み ${nRev} 件・未確認（AI）${ls.length - nRev} 件` : 'AI が解答を読んで付けた関係で、人の確認はまだ'}）</p><p class="chips">${ls.map(l => { const r = K.resolve(l.target); const rev = l.status === 'reviewed' && l.reviewer; return `<button type="button" class="chip kb-chip ${r.type} ${rev ? 'reviewed' : 'draft'}" data-kb="${esc(r.id)}" data-status="${rev ? 'reviewed' : 'draft'}" title="${esc(l.evidence)}（${rev ? `確認済み：${esc(l.reviewer)}` : '未確認（AI）'}）"><span class="kb-k">${esc(LINK_KINDS[l.kind] || '')}</span>${esc(r.name)}${rev ? ' <span class="kb-ls ok">確認済み</span>' : ''}</button>`; }).join('')}</p></div>`;
+  return `<div class="kb-pkb"><p class="small muted">この問題に関係する概念・定理（押すと説明。${nRev === ls.length ? '人が確認した関係' : nRev ? `確認済み ${nRev} 件・未確認（AI）${ls.length - nRev} 件` : 'AI が解答を読んで付けた関係で、人の確認はまだ'}）</p><p class="chips">${ls.map(l => { const r = K.resolve(l.target); const rev = l.status === 'reviewed' && l.reviewer; return `<button type="button" class="chip kb-chip ${r.type} ${rev ? 'reviewed' : 'draft'}" data-kb="${esc(r.id)}" data-status="${rev ? 'reviewed' : 'draft'}" data-usage="${esc(l.usage || 'uses')}" title="${esc(l.evidence)}（${esc(LINK_USAGE[l.usage || 'uses'])}。${rev ? `確認済み：${esc(l.reviewer)}` : '未確認（AI）'}）"><span class="kb-k">${esc(LINK_KINDS[l.kind] || '')}</span>${esc(r.name)}${l.usage && l.usage !== 'uses' ? ` <span class="kb-cu">${esc(USAGE_SHORT[l.usage] || '')}</span>` : ''}${rev ? ' <span class="kb-ls ok">確認済み</span>' : ''}</button>`; }).join('')}</p>${ls.some(l => l.usage && l.usage !== 'uses') ? `<p class="small muted">印のないものは解答で使う。${[...new Set(ls.filter(l => l.usage && l.usage !== 'uses').map(l => l.usage))].map(u => `「${esc(USAGE_SHORT[u])}」は${esc(LINK_USAGE[u])}`).join('。')}。</p>` : ''}</div>`;
 }
 
 // ---------------------------------------------------------------- 知識マップ
@@ -443,12 +458,13 @@ export function learningPathHTML(K, id, ctx = {}) {
     else if (x.basis === 'math' && x.for && x.for.some(f => f !== P.target)) sub = `${forText(x.for.filter(f => f !== P.target))}の命題に必要`;
     else if (x.basis === 'proof' && x.for && x.for.length && !(inGroup && x.for.every(f => f === P.target))) sub = `${forText(x.for)}の証明（とそこで使う定理の命題）を読むのに必要`;
     else if (x.basis === 'application' && x.extra && x.extra.length) sub = `追加で要る定義：${x.extra.map(nm).join('・')}`;
+    else if (x.basis === 'indirect' && x.via && x.via.length) sub = `<span class="kb-via">必要になる経路：${x.via.map(nm).join(' → ')} → この定義</span>`;
     return `<li class="kb-pi"><a href="${hrefOf(y)}">${esc(y.name)}</a> <span class="muted small">${esc(kindLabel(y))}</span>
       ${inGroup ? '' : `<span class="kb-pb ${BASIS_CLS[x.basis] || ''}">${esc(PATH_BASIS[x.basis] || '')}</span>`}${x.direct ? ' <span class="kb-pb dir">直接</span>' : ''}${sub ? ` <span class="small muted">${sub}</span>` : ''}
       ${y.intuition && (x.basis === 'target' || x.basis === 'statement') && P.stages[0].items.includes(x) ? `<p class="small">${kbText(y.intuition, K)}</p>` : ''}</li>`;
   };
   const groups = (items) => {   // 定義の習得：根拠ごとに見出しを分ける（数学的依存と学ぶ順の推奨を混ぜない）
-    const order = [['math', '数学的に必要（定義・命題の依存）'], ['proof', '証明を読むのに必要'], ['indirect', '間接に必要（証明で使う定理の証明を、さらにさかのぼると要る）'], ['recommended', '推奨（学ぶ順の関係だけ。依存関係では必要でない）'], ['target', '目標の定義']];
+    const order = [['math', '数学的に必要（定義・命題の依存）'], ['proof', '証明を読むのに必要'], ['indirect', '間接に必要（証明で使う定理の証明を、さらにさかのぼると要る。開くと経路を表示）'], ['recommended', '推奨（学ぶ順の関係だけ。依存関係では必要でない）'], ['target', '目標の定義']];
     return order.map(([b, label]) => {
       const g = items.filter(x => (b === 'math' ? ['math', 'statement'] : [b]).includes(x.basis));
       if (!g.length) return '';

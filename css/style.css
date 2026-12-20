@@ -1435,3 +1435,30 @@ button.kb-chip { font: inherit; cursor: pointer; }
 .kb-lu { display: inline-block; font-size: 11.5px; color: var(--ink-2); border-bottom: 1px dotted var(--line-strong); }
 .kb-pb.ind { border-style: dashed; border-color: var(--ink-3); }
 .kb-ind summary { cursor: pointer; }
+/* Phase 9：証明の表示（仮定・結論・段の対応）と、問題との関係の使われ方。色はテーマの変数だけを使う（ダークモードでも同じ対比） */
+.kb-hc { display: grid; gap: 10px; margin: 6px 0; }
+@media (min-width: 760px) { .kb-hc { grid-template-columns: 1fr 1fr; align-items: start; } }
+.kb-hc-h, .kb-hc-c { min-width: 0; }
+.kb-hc-h > .kb-def-t { border-left: 3px solid var(--key); padding-left: 6px; }
+.kb-hc-c > .kb-def-t { border-left: 3px solid var(--primary); padding-left: 6px; }
+.kb-hc-c .kb-concl { border-color: var(--primary); }
+.kb-used { display: block; margin-top: 2px; color: var(--ink-3); }
+.kb-nosh { color: var(--warn-ink); }
+.kb-shows { font-size: 12px; color: var(--primary); border: 1px solid var(--primary); border-radius: 4px; padding: 0 5px; margin-left: auto; white-space: nowrap; }
+.kb-step-h { flex-wrap: wrap; }
+.kb-basis { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.kb-bg { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; min-width: 0; overflow-wrap: anywhere; }
+.kb-bgk { font-size: 11px; color: var(--ink-3); }
+.kb-bgk::after { content: '：'; }
+.kb-later { margin-top: 2px; color: var(--ink-3); }
+.kb-indt { margin: 8px 0; }
+.kb-lk { display: inline-block; font-size: 11px; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 5px; }
+.kb-uh .kb-lu { font-size: 13px; font-weight: 700; color: var(--ink); }
+.kb-lu.states, .kb-lu.generalizes, .kb-lu.illustrates { border-bottom-style: dashed; }
+.kb-cu { font-size: 11px; color: var(--ink-3); border: 1px dashed var(--line-strong); border-radius: 4px; padding: 0 4px; }
+.kb-via { display: block; overflow-wrap: anywhere; }
+.kb-sdefs { margin-top: 2px; }
+.kb-ind > summary.kb-def-t { display: list-item; }
+.kb-bg { display: inline; margin-right: 10px; }
+/* 証明の段は grid の子なので、長い式（表示数式）が段の幅を広げないように min-width: 0（表示数式は .rx-dm の中で横に送る） */
+.kb-steps > .kb-step { min-width: 0; }

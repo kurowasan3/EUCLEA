@@ -606,6 +606,17 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   { const doc8 = fs.readFileSync(path.join(root, 'docs/audit/phase8-mathematical-verification.md'), 'utf8');
     ok(/重いもの（重）は次の <!--n:v8@8\.major-->8<!--\/n--> 件/.test(doc8) && /<!--ids:v8@8\.major-->/.test(doc8) && /<!--ids:v8@8\.notfixed-->/.test(doc8), 'Phase 8 の文書の件数・ID の一覧は目印で囲み、tools/kb_audit.mjs が監査の記録と照合する'); }
   ok(FND.findings.filter(f => f.id.startsWith('V9-')).every(f => f.status !== 'fixed' || f.test), 'Phase 9 の記録：修正したものには確かめるテスト');
+  // 証明の表示：仮定を使う段・結論の部分を示す段・段の「示す」「この段を使う」・補助命題を使う段・直接と間接の定理
+  { const h = recordPageHTML(K, 't.an.lhopital', {});
+    ok(['C1', 'C2', 'C3'].every(c => new RegExp(`id="kb-${c}"[\\s\\S]*?示す段：<button[^>]*data-jump="kb-S`).test(h)) && /class="kb-shows">示す：/.test(h) && /この段を使う/.test(h), '講義：結論の部分ごとに示す段、段ごとに示す部分と、この段を使う後の段');
+    ok(/id="kb-H2"[\s\S]*?使う段：/.test(h) && /id="kb-L1"[\s\S]*?使う段：/.test(h), '講義：仮定・補助命題を使う段');
+    ok(/記号・用語（命題を読むのに使う定義）/.test(h) && /<span class="kb-bgk">前の段<\/span>/.test(h) && /<span class="kb-bgk">定義・定理<\/span>/.test(h), '講義：命題を読むのに使う定義、段の根拠の種類分け');
+    const hl = recordPageHTML(K, 't.an.leibniz-integral-rule', {});
+    ok(/証明で直接使う定理・補題（\d+）/.test(hl) && /さかのぼって使う定理・補題（間接、\d+）/.test(hl), '講義：証明で直接使う定理と、さかのぼって使う定理（間接、折りたたみ）を分ける'); }
+  { const h = recordPageHTML(K, 't.an.mvt', { problemTitle: () => '' });
+    ok(/data-usage="uses"/.test(h) && /data-usage="illustrates"/.test(h) && !/data-usage="uses"[\s\S]*?kb-lu uses/.test(h.replace(/kb-uh"><span class="kb-lu uses/g, '')), '講義の関連問題：使われ方ごとに分ける（解答で使う・例/反例）');
+    const hp = problemKBHTML(K, 'AN-CAL-2183');
+    ok(/data-usage="states"/.test(hp) && /<span class="kb-cu">問題文<\/span>/.test(hp) && /「問題文」は問題文に出てくる（解答の本文で使うことは確かめていない）/.test(hp), '問題の画面：問題文に出てくるだけの関係には印と説明'); }
   ok(K.all.every(x => x.provenance.author === 'ai' && x.review.status === 'draft') && K.links.every(l => l.status === 'draft' && !l.reviewer) && FND.findings.every(f => !f.reviewed), 'Phase 9 の後も、項目・関係・監査の記録はすべて AI 作成・未確認');
 }
 
