@@ -1523,7 +1523,8 @@
             "role": "setup",
             "text": "$L$ の近傍として、$L$ が有限なら $V=(L-\\varepsilon,L+\\varepsilon)$（$\\varepsilon>0$）、$L=+\\infty$ なら $V=(M,\\infty)$、$L=-\\infty$ なら $V=(-\\infty,-M)$（$M\\in\\mathbb R$）をとる。H4 より、それぞれの $V$ に $\\delta$（$0<\\delta\\le b-a$）があって、$a<\\xi<a+\\delta$ なら $\\frac{f'(\\xi)}{g'(\\xi)}\\in V$。",
             "uses": [
-              "c.an.function-limit"
+              "c.an.function-limit",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [
               "H4"
@@ -1536,7 +1537,8 @@
             "text": "（$\\frac00$ 型）S2 の $V$ と $\\delta$ に対し $a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。$a<x<y$ なら S1 の $\\xi$ は $(x,y)\\subset(a,a+\\delta)$ にあるので $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$。$x\\to a+0$ とすると、H3 と $g(y)\\ne0$ から $Q(x)\\to\\frac{f(y)}{g(y)}$。極限は不等式を保つ（$<$ は $\\le$ になる）ので、$L$ が有限なら $\\left|\\frac{f(y)}{g(y)}-L\\right|\\le\\varepsilon$、$L=+\\infty$ なら $\\frac{f(y)}{g(y)}\\ge M$、$L=-\\infty$ なら $\\frac{f(y)}{g(y)}\\le-M$。これが $(a,a+\\delta)$ のすべての $y$ で成り立ち、$\\varepsilon>0$ と $M$ は任意なので、$\\lim_{y\\to a+0}\\frac{f(y)}{g(y)}=L$。",
             "uses": [
               "c.an.function-limit",
-              "t.an.limit-laws"
+              "t.an.limit-laws",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [
               "H3"
@@ -1558,7 +1560,8 @@
             "text": "（$\\frac\\cdot\\infty$ 型、$L$ が有限）$\\varepsilon>0$ に S2 で $V=(L-\\varepsilon,L+\\varepsilon)$ とし、$a<y<a+\\delta$ を固定する。$|g(x)|\\to\\infty$ なので $a$ の近くで $g(x)\\ne0$。$a<x<y$ で $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$（S1）として $\\frac{f(x)}{g(x)}-L=(Q(x)-L)\\left(1-\\frac{g(y)}{g(x)}\\right)-L\\frac{g(y)}{g(x)}+\\frac{f(y)}{g(x)}$。$x\\to a+0$ で $\\frac{g(y)}{g(x)}\\to0$、$\\frac{f(y)}{g(x)}\\to0$ なので、$x$ が $a$ に十分近ければ $\\left|1-\\frac{g(y)}{g(x)}\\right|\\le2$、$\\left|L\\frac{g(y)}{g(x)}\\right|\\le\\varepsilon$、$\\left|\\frac{f(y)}{g(x)}\\right|\\le\\varepsilon$ で、$\\left|\\frac{f(x)}{g(x)}-L\\right|\\le2\\varepsilon+\\varepsilon+\\varepsilon=4\\varepsilon$。$\\varepsilon$ は任意なので $\\frac{f(x)}{g(x)}\\to L$。",
             "uses": [
               "c.an.function-limit",
-              "t.an.limit-laws"
+              "t.an.limit-laws",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [
               "H3"
@@ -1624,7 +1627,8 @@
       },
       "statement_uses": [
         "c.an.function-limit",
-        "c.an.derivative"
+        "c.an.derivative",
+        "c.an.infinite-limit"
       ],
       "examples": [
         {
@@ -1827,7 +1831,8 @@
             "role": "claim",
             "text": "$t\\to0+0$ のとき $x=1/t\\to\\infty$ なので、H3 から $F,G\\to0$ または $|G|\\to\\infty$、H4 から $\\frac{F'(t)}{G'(t)}=\\frac{f'(1/t)}{g'(1/t)}\\to L$。",
             "uses": [
-              "c.an.function-limit"
+              "c.an.function-limit",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [
               "H3",
@@ -1855,7 +1860,8 @@
             "role": "claim",
             "text": "$\\frac{f(x)}{g(x)}=\\frac{F(1/x)}{G(1/x)}$ なので、$x\\to\\infty$ で $L$ に近づく。",
             "uses": [
-              "c.an.function-limit"
+              "c.an.function-limit",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [],
             "from": [
@@ -1896,7 +1902,8 @@
       },
       "statement_uses": [
         "c.an.function-limit",
-        "c.an.derivative"
+        "c.an.derivative",
+        "c.an.infinite-limit"
       ],
       "examples": [
         {
@@ -5059,11 +5066,11 @@
     },
     {
       "id": "t.an.limit-laws",
-      "name": "極限の基本性質（和・積・大小）",
+      "name": "極限の基本性質（和・積・商・大小）",
       "area": "an",
       "kind": "proposition",
       "category": "極限",
-      "statement": "$a_n\\to\\alpha,\\ b_n\\to\\beta$（実数）とする。(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$。(iv) 収束する数列は有界。関数の極限（$x\\to a$、$x\\to\\infty$）についても同じ。",
+      "statement": "$a_n\\to\\alpha,\\ b_n\\to\\beta$（実数）とする。(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$。(iv) 収束する数列は有界。(v) $\\beta\\ne0$ なら、ある番号から先で $b_n\\ne0$ で、$\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。関数の極限（$x\\to a$、片側極限 $x\\to a\\pm0$、$x\\to\\pm\\infty$。極限の値は実数）についても同じで、(iv) は「$a$ の近くで有界」、(v) は「$a$ の近くで $g\\ne0$」になる。",
       "hypotheses": [
         {
           "id": "H1",
@@ -5072,11 +5079,15 @@
         {
           "id": "H2",
           "text": "（(iii) のみ）すべての $n$ で $a_n\\le b_n$（関数なら $a$ の近くで $f\\le g$）"
+        },
+        {
+          "id": "H3",
+          "text": "（(v) のみ）$\\beta\\ne0$（関数なら $g(x)\\to\\beta\\ne0$）"
         }
       ],
-      "conclusion": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) $\\alpha\\le\\beta$。(iv) 収束する数列は有界（関数の極限なら、$a$ の近くで有界）。関数の極限でも同じ。",
+      "conclusion": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) $\\alpha\\le\\beta$。(iv) 収束する数列は有界（関数の極限なら、$a$ の近くで有界）。(v) $\\beta\\ne0$ なら $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。関数の極限でも同じ。",
       "intuition": "極限は和・積・大小の関係と両立する。ただし $<$ は極限で $\\le$ に弱まる。",
-      "proofIdea": "$\\varepsilon$ を分けて三角不等式で評価する。積は、収束する数列が有界であることを使う。",
+      "proofIdea": "$\\varepsilon$ を分けて三角不等式で評価する。積は、収束する数列が有界であることを使う。商は、分母が $|\\beta|/2$ より大きくなる範囲で逆数の差を評価し、積に直す。",
       "proof": {
         "structure": "steps",
         "steps": [
@@ -5135,33 +5146,52 @@
           {
             "id": "S5",
             "role": "claim",
-            "text": "関数の極限では、「$n\\ge N$」を「$0<|x-a|<\\delta$」（$x\\to\\infty$ なら「$x>M$」）に置き換えて、S1〜S4 と同じ評価をする。",
+            "text": "（商）H3 のもとで、$\\varepsilon=\\frac{|\\beta|}2>0$ に対する $N_1$ をとると、$n\\ge N_1$ で $|b_n-\\beta|<\\frac{|\\beta|}2$。三角不等式より $|b_n|\\ge|\\beta|-|b_n-\\beta|>\\frac{|\\beta|}2>0$ なので、$n\\ge N_1$ で $b_n\\ne0$（数列 $\\frac{a_n}{b_n}$ は $n\\ge N_1$ で定義され、最初の有限個の項は極限に関係しない）。このとき $\\left|\\frac1{b_n}-\\frac1\\beta\\right|=\\frac{|\\beta-b_n|}{|b_n||\\beta|}\\le\\frac{2|b_n-\\beta|}{|\\beta|^2}$（$|b_n|>\\frac{|\\beta|}2$ を使う）。右辺は $0$ に近づくので $\\frac1{b_n}\\to\\frac1\\beta$。(ii)（S3）を $a_n$ と $\\frac1{b_n}$ に使って $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。",
             "uses": [
-              "c.an.function-limit"
+              "c.an.sequence-limit",
+              "t.an.triangle-inequality"
+            ],
+            "hypotheses": [
+              "H1",
+              "H3"
+            ],
+            "from": [
+              "S3"
+            ]
+          },
+          {
+            "id": "S6",
+            "role": "claim",
+            "text": "関数の極限では、「$n\\ge N$」を「$0<|x-a|<\\delta$」（片側なら $0<\\pm(x-a)<\\delta$、$x\\to\\pm\\infty$ なら $\\pm x>K$）に置き換えて、S1〜S5 と同じ評価をする（商は、$g$ が $0$ にならない $a$ の近くの範囲で）。",
+            "uses": [
+              "c.an.function-limit",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [],
             "from": [
               "S1",
               "S3",
-              "S4"
+              "S4",
+              "S5"
             ]
           },
           {
-            "id": "S6",
+            "id": "S7",
             "role": "conclusion",
-            "text": "(i)〜(iii)（S1・S3・S4）と (iv)（S2）が、数列と関数の極限の両方で示された。",
+            "text": "(i)〜(iii)・(v)（S1・S3・S4・S5）と (iv)（S2）が、数列と関数の極限の両方で示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
               "S2",
-              "S5"
+              "S6"
             ]
           }
         ]
       },
       "statement_uses": [
         "c.an.sequence-limit",
-        "c.an.function-limit"
+        "c.an.function-limit",
+        "c.an.infinite-limit"
       ],
       "examples": [
         {
@@ -5178,6 +5208,12 @@
         {
           "text": "$a_n<b_n$ でも $\\alpha<\\beta$ とは限らない：$a_n=0<b_n=\\frac1n$ だが、極限はどちらも $0$。",
           "kind": "misconception"
+        },
+        {
+          "text": "分母の極限が $0$ だと商の性質は使えない：$a_n=\\frac1n\\to0$、$b_n=\\frac1{n^2}\\to0$ で $\\frac{a_n}{b_n}=n$ は発散する。$b_n=\\frac{(-1)^n}n$ なら $\\frac{a_n}{b_n}=(-1)^n$ で、極限をもたない。",
+          "violates": [
+            "H3"
+          ]
         }
       ],
       "techniques": [],

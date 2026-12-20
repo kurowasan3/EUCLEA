@@ -151,9 +151,9 @@
       "name": "関数の極限（ε-δ 論法）",
       "area": "an",
       "category": "極限",
-      "definition": "$f$ が点 $a$ のまわり（$a$ 自身を除いてよい）で定義されているとする。$\\lim_{x\\to a}f(x)=L$ とは、任意の $\\varepsilon>0$ に対して、ある $\\delta>0$ が存在し、$0<|x-a|<\\delta$ をみたす定義域の $x$ について $|f(x)-L|<\\varepsilon$ となること。",
+      "definition": "$f$ を実数値関数、$a,L\\in\\mathbb R$ とする。\n(1)（両側の極限）$f$ が $a$ を除いた $a$ のまわり（ある $r>0$ で $0<|x-a|<r$ の範囲）で定義されているとき、$\\lim_{x\\to a}f(x)=L$ とは、任意の $\\varepsilon>0$ に対して、ある $\\delta>0$ が存在し、$0<|x-a|<\\delta$ をみたす定義域の $x$ について $|f(x)-L|<\\varepsilon$ となること。\n(2)（片側極限）$f$ がある区間 $(a,a+r)$ で定義されているとき、$\\lim_{x\\to a+0}f(x)=L$ とは、任意の $\\varepsilon>0$ に対して、ある $\\delta>0$ が存在し、$a<x<a+\\delta$ をみたす定義域の $x$ について $|f(x)-L|<\\varepsilon$ となること。左側極限 $\\lim_{x\\to a-0}f(x)=L$ は $(a-r,a)$ で定義され、条件を $a-\\delta<x<a$ に替える。",
       "intuition": "$x$ を $a$ に十分近づければ（$a$ そのものは見ない）、$f(x)$ を $L$ にいくらでも近づけられる。",
-      "explanation": "$x=a$ での値 $f(a)$ は極限に関係しない（定義されていなくてもよい）。片側極限 $x\\to a+0$・$x\\to a-0$ も同様に定義し、極限が存在するのは両側の極限が存在して等しいとき。",
+      "explanation": "$x=a$ での値 $f(a)$ は極限に関係しない（定義されていなくてもよい）。(1) の極限が存在する $\\iff$ (2) の右側・左側の極限がともに存在して等しい（$\\delta$ は 2 つの小さいほう）。極限の値が $\\pm\\infty$ の場合や、$x\\to\\pm\\infty$ の極限は {{c:c.an.infinite-limit}} で、同じ形（近傍の言葉）で定義する。",
       "examples": [
         {
           "text": "$\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{x}=1$（$x=0$ では定義されていない）。",
@@ -218,7 +218,69 @@
       "provenance": {
         "author": "ai",
         "created": "2026-12-19",
-        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施"
+        "method": "AI（Claude）が標準的な大学数学の内容から作成。教科書の記述との照合は未実施。Phase 10 で片側極限を定義に入れた"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "c.an.infinite-limit",
+      "name": "無限大への発散と無限遠での極限",
+      "area": "an",
+      "category": "極限",
+      "definition": "$f$ を実数値関数、$a,L\\in\\mathbb R$ とする。\n(1)（有限の点で $\\pm\\infty$ に発散）$f$ が $a$ を除いた $a$ のまわりで定義されているとき、$\\lim_{x\\to a}f(x)=+\\infty$ とは、任意の $M\\in\\mathbb R$ に対して、ある $\\delta>0$ が存在し、$0<|x-a|<\\delta$ をみたす定義域の $x$ について $f(x)>M$ となること。$\\lim_{x\\to a}f(x)=-\\infty$ は、条件を $f(x)<M$ に替える。片側（$x\\to a\\pm0$）は {{c:c.an.function-limit}} の (2) と同じく、$x$ の範囲を $a<x<a+\\delta$（$a-\\delta<x<a$）に替える。\n(2)（$x\\to+\\infty$ での極限）$f$ がある区間 $(c,\\infty)$ で定義されているとき、$\\lim_{x\\to+\\infty}f(x)=L$ とは、任意の $\\varepsilon>0$ に対して、ある $K$ が存在し、$x>K$ をみたす定義域の $x$ について $|f(x)-L|<\\varepsilon$ となること。$\\lim_{x\\to+\\infty}f(x)=+\\infty$（$-\\infty$）は、「任意の $M$ に対してある $K$ が存在し、$x>K$ なら $f(x)>M$（$f(x)<M$）」。\n(3)（$x\\to-\\infty$ での極限）$f$ がある区間 $(-\\infty,c)$ で定義されているとき、(2) の「$x>K$」を「$x<K$」に替える。\n(4)（$|g(x)|\\to\\infty$）関数 $|g|$ が (1)〜(3) の意味で $+\\infty$ に発散すること。$g\\to+\\infty$ と $g\\to-\\infty$ はそれぞれ $|g|\\to\\infty$ を導くが、逆は成り立たない。",
+      "intuition": "「いくらでも大きくなる」「$x$ をいくらでも大きくすると近づく」を、$\\varepsilon$ の代わりに大きい数 $M$、$\\delta$ の代わりに大きい数 $K$ で書く。",
+      "explanation": "$\\mathbb R\\cup\\{\\pm\\infty\\}$ の近傍を、有限の点 $p$ では $(p-\\varepsilon,p+\\varepsilon)$、$+\\infty$ では $(M,\\infty)$、$-\\infty$ では $(-\\infty,M)$ とすると、{{c:c.an.function-limit}} とこの定義のすべての場合は「値の側の任意の近傍 $V$ に対して、近づく先の（$a$ を除いた・片側の）近傍 $U$ があり、$U$ に入る定義域の $x$ で $f(x)\\in V$」の形になる。$g\\to+\\infty$、$g\\to-\\infty$、$|g|\\to\\infty$ は別の条件で、{{t:t.an.lhopital}}の H3 は $|g|\\to\\infty$ だけを仮定する（符号は仮定しない）。",
+      "examples": [
+        {
+          "text": "$\\lim_{x\\to0}\\frac1{x^2}=+\\infty$：$M>0$ に $\\delta=\\frac1{\\sqrt M}$ とすると、$0<|x|<\\delta$ で $\\frac1{x^2}>M$。"
+        },
+        {
+          "text": "$\\lim_{x\\to+\\infty}e^{-x}=0$、$\\lim_{x\\to-\\infty}e^{-x}=+\\infty$。"
+        },
+        {
+          "text": "$\\lim_{x\\to0+0}\\frac1x=+\\infty$、$\\lim_{x\\to0-0}\\frac1x=-\\infty$（片側では符号が決まる）。"
+        }
+      ],
+      "nonExamples": [
+        {
+          "text": "$g(x)=\\frac1x$ は $x\\to0$（両側）で $|g(x)|\\to\\infty$ だが、$+\\infty$ にも $-\\infty$ にも発散しない（右と左で符号が違う）。"
+        },
+        {
+          "text": "$x\\sin x$ は $x\\to+\\infty$ で極限をもたず、$\\pm\\infty$ にも発散しない（$x=2n\\pi$ で $0$、$x=2n\\pi+\\frac\\pi2$ で大きくなる）。$|x\\sin x|\\to\\infty$ でもない。"
+        }
+      ],
+      "relations": [
+        {
+          "type": "extends",
+          "to": "c.an.function-limit"
+        },
+        {
+          "type": "uses_theorem",
+          "to": "t.an.lhopital-infinity"
+        }
+      ],
+      "techniques": [],
+      "checks": [],
+      "verification": {
+        "statement": "definition"
+      },
+      "sources": [
+        {
+          "title": "解析入門 I",
+          "author": "杉浦光夫",
+          "publisher": "東京大学出版会",
+          "locator": null,
+          "checked": false
+        }
+      ],
+      "provenance": {
+        "author": "ai",
+        "created": "2026-12-21",
+        "method": "AI（Claude）が標準的な大学数学の内容から作成（Phase 10：独立検証に基づく修正）。教科書の記述との照合は未実施（Phase 10-A の C-6：広い意味の極限の定義がなかった）"
       },
       "review": {
         "status": "draft",

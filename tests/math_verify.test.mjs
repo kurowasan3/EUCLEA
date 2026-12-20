@@ -192,5 +192,15 @@ for (const [name, phi, dphi, al, be, f] of subCases) ok(Math.abs(simpson(f, phi(
   ok([0.2, 0.3].every(x => Math.abs(Fb(x) - x * Math.exp(-x * x)) < 1e-6), '適用できない例：F(x)=x e^{−x²}（x=0.2・0.3、数値）');
   ok(Math.abs((Fb(0.05) - 0) / 0.05 - 1) < 0.01 && simpson(t => 0, 0, 1) === 0, "適用できない例：F'(0)=1 だが ∫∂f/∂x(0,t)dt=0（公式が外れる、数値）"); }
 
+// ================================================================ Phase 10：独立検証に基づく修正（docs/audit/phase10-proof-fixes.md）
+// ---------------------------------------------------------------- 商の極限（t.an.limit-laws S5）：|g−β|<|β|/2 なら |g|>|β|/2 で |1/g−1/β| ≤ 2|g−β|/β²
+{ let good = true, wrong = true;
+  for (let i = 0; i < 5000; i++) { const be = (rnd() < 0.5 ? -1 : 1) * (0.01 + rnd() * 10), g = be + (rnd() - 0.5) * Math.abs(be) * 0.999;
+    good &&= Math.abs(g) > Math.abs(be) / 2 && Math.abs(1 / g - 1 / be) <= 2 * Math.abs(g - be) / (be * be) * (1 + 1e-12);
+    const g2 = be + (rnd() < 0.5 ? -1 : 1) * Math.abs(be) * (0.6 + rnd() * 0.39);   // 範囲の外（|g−β|>|β|/2）では評価は成り立つとは限らない
+    if (Math.abs(1 / g2 - 1 / be) > 2 * Math.abs(g2 - be) / (be * be)) wrong = false; }
+  ok(good, '商の極限：|g−β|<|β|/2 の範囲で |g|>|β|/2 と |1/g−1/β| ≤ 2|g−β|/β²（無作為な 5000 組、数値）');
+  ok(!wrong, '商の極限：範囲の外では評価が成り立たない値がある（近傍の条件が要ることの確かめ）'); }
+
 console.log(`${n - bad}/${n} 件通過（数値による確かめ。証明ではない）`);
 process.exitCode = bad ? 1 : 0;

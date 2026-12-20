@@ -1,8 +1,8 @@
 {
   "schema": "euclea.verify/1",
-  "phase": 9,
-  "version": "v0.14.0",
-  "note": "Phase 8（数学的内容と学習経路の監査）・Phase 9（再検証と証明の表示）で見つけた問題の記録。ID の V8-・V9- が見つけた Phase。すべて AI（Claude）による監査で、人による確認はまだ（reviewed: false）。category：proof-gap＝証明の不備（推論が成り立たない・飛躍）、hypothesis＝仮定・条件の不足や食い違い、omission＝説明の省略（推論は成り立つが、使う事実や議論を書いていない）、unregistered＝未登録の事実、reference＝本文の参照の誤り、link＝問題との関係、path＝学習経路。status：fixed＝修正した、open＝未解決、wontfix＝修正しない（理由を書く）、noissue＝確かめて問題がなかった（変更なし、または推論を変えない補足だけ）。Phase 9 で状態を変えた記録には history（変更前の状態・Phase・理由）を書く。check＝検査の不足（検査で見つけられなかった型の問題）、record＝監査の記録・報告の誤り。",
+  "phase": 10,
+  "version": "v0.15.0",
+  "note": "Phase 8（数学的内容と学習経路の監査）・Phase 9（再検証と証明の表示）・Phase 10（独立検証に基づく修正）で見つけた問題の記録。ID の V8-・V9-・V10- が見つけた Phase。すべて AI（Claude）による監査で、人による確認はまだ（reviewed: false）。category：proof-gap＝証明の不備（推論が成り立たない・飛躍）、hypothesis＝仮定・条件の不足や食い違い、omission＝説明の省略（推論は成り立つが、使う事実や議論を書いていない）、unregistered＝未登録の事実、reference＝本文の参照の誤り、link＝問題との関係、path＝学習経路。status：fixed＝修正した、open＝未解決、wontfix＝修正しない（理由を書く）、noissue＝確かめて問題がなかった（変更なし、または推論を変えない補足だけ）。Phase 9 で状態を変えた記録には history（変更前の状態・Phase・理由）を書く。check＝検査の不足（検査で見つけられなかった型の問題）、record＝監査の記録・報告の誤り。",
   "findings": [
     {
       "id": "V8-01",
@@ -585,6 +585,30 @@
       "detail": "states の 7 件と、usage が「解答で使う」なのに根拠の場所が問題文だけの 4 件を、問題文と解答の本文で読み直した。states の多くは「この定理を証明せよ」「述べよ」という問題で、解答の本文（要約）にはその部分が書かれていない。表示は「解答で使う」と読めるので、確かめた以上のことを示していた。逆に「解答で使う」4 件のうち 3 件は解答でも使っていて、根拠の場所の誤り（キーワードで探して見つからなかった）。",
       "fix": "states の表示を「問題文に出てくる（解答の本文で使うことは確かめていない）」に直し、5 件を「解答で使う・根拠は両方」に、1 件（AN-CAL-2183 → 上限）を states に直した。使われ方と根拠の場所の食い違い（uses なのに問題文だけ、states なのに解答を含む）を検査の警告にした（今のデータは警告 0 をテストで求める。古いデータも読めるように誤りにはしない）。講義ページの関連する問題は使われ方ごとに分けて表示する。",
       "test": "tests/kb.test.mjs：食い違いが無いこと・食い違いを作ると警告・Phase 8 のデータで 4 件見つかる。tests/e2e_kb.mjs：使われ方ごとの見出し"
+    },
+    {
+      "id": "V10-01",
+      "target": "t.an.limit-laws",
+      "where": "statement・S5",
+      "category": "unregistered",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "商の極限（$g\\to\\beta\\ne0$ なら $f/g\\to\\alpha/\\beta$）がどこにも登録されていなかったが、ロピタル S3 と微分の基本公式 S3 が使っていた",
+      "detail": "Phase 10-A の C-6。ロピタル S3 は $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\to\\frac{f(y)}{g(y)}$（分母 $\\to g(y)\\ne0$）、微分の基本公式 S3 は $\\frac{-1}{t(t+h)}\\to-\\frac1{t^2}$ で使う。どちらも uses に `t.an.limit-laws` を挙げていたが、その命題に商はなかった（根拠の登録漏れ）。",
+      "fix": "(v) を足し、仮定 H3（$\\beta\\ne0$）と段 S5 を足した：$|b_n-\\beta|<\\frac{|\\beta|}2$ の範囲で $|b_n|>\\frac{|\\beta|}2$（分母が $0$ でない）、$\\left|\\frac1{b_n}-\\frac1\\beta\\right|\\le\\frac{2|b_n-\\beta|}{|\\beta|^2}$ で逆数の極限、(ii) で商。$\\beta=0$ で成り立たない例（violates H3）。関数の極限の段（S6）も商を含める。",
+      "test": "tests/kb.test.mjs（6f）：(v)・H3・段・例と、ロピタル S3・微分の基本公式 S3 がこの定理を根拠にすること。tests/math_verify.test.mjs：逆数の差の評価（無作為な値）"
+    },
+    {
+      "id": "V10-02",
+      "target": "c.an.function-limit",
+      "where": "definition・(新規) c.an.infinite-limit",
+      "category": "unregistered",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "極限の値が $\\pm\\infty$ の場合・$x\\to\\pm\\infty$ の極限・$|g|\\to\\infty$ が定義されていなかった（ロピタルの 2 定理の命題が使う）",
+      "detail": "Phase 10-A の C-6。`c.an.function-limit` の定義は「有限の点で有限の値」だけで、片側極限は説明の文にあった。ロピタルの H3（$|g|\\to\\infty$）・H4（$L=\\pm\\infty$）・無限遠の版の命題は、定義のない言葉を使っていた。",
+      "fix": "`c.an.function-limit` の定義を (1) 両側・(2) 片側に分けて書いた（有限の値だけ。今までの定義は変えない）。新しい概念 `c.an.infinite-limit`（無限大への発散と無限遠での極限）に、(1) 有限の点で $\\pm\\infty$ に発散（片側を含む）・(2) $x\\to+\\infty$・(3) $x\\to-\\infty$・(4) $|g|\\to\\infty$ を、定義域・範囲・量化を分けて書いた。$g\\to+\\infty$・$g\\to-\\infty$・$|g|\\to\\infty$ の違いを例で示す（$\\frac1x$ は $x\\to0$ で $|g|\\to\\infty$ だが $\\pm\\infty$ でない）。一つの概念に詰め込まず、有限の値の極限と分けたのは、ε-δ の定義（既存の概念）の意味を変えないため。新しい概念は既存の概念を発展させたもの（extends）で、循環はない。ロピタルの 2 定理・極限の基本性質の命題が使う定義に足した。",
+      "test": "tests/kb.test.mjs（6f）：定義の 4 つの場合、3 つの発散の区別、ロピタルの命題が使う定義、循環なし"
     }
   ]
 }

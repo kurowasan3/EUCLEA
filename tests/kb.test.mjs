@@ -620,6 +620,34 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   ok(K.all.every(x => x.provenance.author === 'ai' && x.review.status === 'draft') && K.links.every(l => l.status === 'draft' && !l.reviewer) && FND.findings.every(f => !f.reviewed), 'Phase 9 の後も、項目・関係・監査の記録はすべて AI 作成・未確認');
 }
 
+// ---------------------------------------------------------------- 6f. Phase 10：独立検証（docs/audit/phase10a-independent-verification.md）に基づく修正
+{
+  const fx = (d) => ({ schema: KB_SCHEMA, concepts: J(`${d}/concepts.json`).records, theorems: J(`${d}/theorems.json`).records, links: J(`${d}/problem-links.json`).links });
+  const p9 = fx('tests/fixtures/kb-v2-phase9'), r9 = validateKB(p9, ctx), K9 = indexKB(p9);
+  const FND = J('content/knowledge/verification-findings.json'), F = Object.fromEntries(FND.findings.map(f => [f.id, f]));
+  const T = (id) => K.byId.get(id), S = (id, sid) => T(id).proof.steps.find(x => x.id === sid);
+  ok(r9.ok && r9.warnings.length === 0 && K9.all.every(x => K.byId.has(x.id)), `Phase 9 のデータもそのまま検査を通り、項目の ID はすべて残る ${r9.errors.slice(0, 2).join(' / ')}`);
+  // ---- D-3（V10-01）：商の極限
+  const ll = T('t.an.limit-laws');
+  ok(/\(v\)/.test(ll.statement) && ll.hypotheses.some(h => h.id === 'H3' && /\\beta\\ne0/.test(h.text)), 'V10-01：極限の基本性質に (v) 商と仮定 H3（β≠0）');
+  { const q = S('t.an.limit-laws', 'S5');
+    ok(q && /\\frac\{\|\\beta\|\}2/.test(q.text) && /b_n\\ne0/.test(q.text) && /\\frac\{2\|b_n-\\beta\|\}\{\|\\beta\|\^2\}/.test(q.text) && q.hypotheses.includes('H3') && q.from.includes('S3') && q.uses.includes('t.an.triangle-inequality'),
+      'V10-01：商の段は |b_n−β|<|β|/2 の範囲で分母が 0 でないこと、逆数の差の評価 2|b_n−β|/|β|²、積（S3）への帰着を書く'); }
+  ok(ll.failures.some(f => (f.violates || []).includes('H3')), 'V10-01：分母の極限が 0 の例（violates H3）');
+  ok(S('t.an.lhopital', 'S3').uses.includes('t.an.limit-laws') && T('t.an.derivative-rules').proof.steps.find(x => x.id === 'S3').uses.includes('t.an.limit-laws'), 'V10-01：ロピタル S3・微分の基本公式 S3 は、商の性質を含む極限の基本性質を根拠にする');
+  ok(proofSummary(proofReport(ll, K)).fail === 0 && proofSummary(proofReport(ll, K)).warn === 0, 'V10-01：極限の基本性質の構造検査（推論の正しさとは別）');
+  // ---- D-4（V10-02）：極限の定義
+  const fl = K.byId.get('c.an.function-limit'), il = K.byId.get('c.an.infinite-limit');
+  ok(/\(1\)（両側の極限）/.test(fl.definition) && /\(2\)（片側極限）/.test(fl.definition) && /a<x<a\+\\delta/.test(fl.definition), 'V10-02：関数の極限の定義に、両側と片側（範囲 a<x<a+δ）を分けて書く');
+  ok(il && ['(1)（有限の点で', '(2)（$x\\to+\\infty$', '(3)（$x\\to-\\infty$', '(4)（$|g(x)|\\to\\infty$'].every(x => il.definition.includes(x)), 'V10-02：無限大への発散と無限遠での極限を 4 つの場合に分けて定義');
+  ok(/f\(x\)>M/.test(il.definition) && /f\(x\)<M/.test(il.definition) && /x>K/.test(il.definition) && /x<K/.test(il.definition) && /逆は成り立たない/.test(il.definition), 'V10-02：+∞・−∞・x→+∞・x→−∞ の量化と、|g|→∞ は ±∞ を導かないこと');
+  ok(il.nonExamples.some(e => /\\frac1x/.test(e.text) && /\|g\(x\)\|\\to\\infty/.test(e.text)), 'V10-02：1/x は x→0 で |g|→∞ だが ±∞ でない例');
+  ok(['t.an.lhopital', 't.an.lhopital-infinity', 't.an.limit-laws'].every(id => T(id).statement_uses.includes('c.an.infinite-limit')), 'V10-02：ロピタルの 2 定理と極限の基本性質の命題は、広い意味の極限の定義を使う');
+  ok(il.relations.some(r => r.type === 'extends' && r.to === 'c.an.function-limit') && !prerequisitesOf(K, 'c.an.function-limit', 'learn').includes('c.an.infinite-limit'), 'V10-02：新しい概念は関数の極限を発展させたもので、循環しない');
+  ok(il.provenance.author === 'ai' && il.review.status === 'draft', 'V10-02：新しい概念は AI 作成・未確認');
+  // PHASE10-STAGE2
+}
+
 // ---------------------------------------------------------------- 7. 検算（厳密な計算と数値計算を分ける）
 let nChecks = 0; const modes = {};
 for (const r of K.all) for (const c of r.checks || []) {
