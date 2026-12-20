@@ -1,0 +1,430 @@
+{
+  "schema": "euclea.verify/1",
+  "phase": 8,
+  "version": "v0.13.0",
+  "note": "Phase 8（数学的内容と学習経路の監査）で見つけた問題の記録。すべて AI（Claude）による監査で、人による確認はまだ（reviewed: false）。category：proof-gap＝証明の不備（推論が成り立たない・飛躍）、hypothesis＝仮定・条件の不足や食い違い、omission＝説明の省略（推論は成り立つが、使う事実や議論を書いていない）、unregistered＝未登録の事実、reference＝本文の参照の誤り、link＝問題との関係、path＝学習経路。status：fixed＝修正した、open＝未解決、wontfix＝修正しない（理由を書く）。",
+  "findings": [
+    {
+      "id": "V8-01",
+      "target": "t.an.substitution",
+      "where": "S2",
+      "category": "proof-gap",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "置換積分の S2 で、φ(s) が区間 I の端点になる s において両側の連鎖律を使っていた",
+      "detail": "H2 の区間 I が閉区間のとき、例えば I=[0,1]、φ(s)=s²（s∈[−1,1]）では φ(0)=0 が I の端点で、F(x)=∫_c^x f はそこで片側にしか微分できない。連鎖律（t.an.chain-rule）の仮定 H2（b を含む開区間で微分可能）が満たされず、段の推論が成り立たない。命題そのものは正しい。",
+      "fix": "H2 を「φ([α,β]) を含む開区間 I で連続」にし（閉区間の場合は定数で延ばす旨を書いた）、S2 は (α,β) の点だけで連鎖律を使い、S3 は微積分の基本定理の後半（[a,b] で連続・(a,b) で G'=f）で結ぶ形に直した。",
+      "test": "tests/math_verify.test.mjs：置換積分の仮定と段、数値での確かめ（φ が単調でない場合を含む）"
+    },
+    {
+      "id": "V8-02",
+      "target": "t.an.ftc",
+      "where": "statement・S4",
+      "category": "hypothesis",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "基本定理の後半が G に [a,b] 全体（端点を含む）での微分可能性を要求していて、置換積分から使えなかった",
+      "detail": "S4 の証明（平均値の定理）は、G が [a,b] で連続・(a,b) で G'=f なら成り立つ。仮定が必要以上に強く、V8-01 の修正で使う形と合わなかった。",
+      "fix": "後半の仮定を「[a,b] で連続、(a,b) で G'=f」に弱め、S4 を [a,x] への平均値の定理で書き直した。",
+      "test": "tests/math_verify.test.mjs：基本定理の命題の形"
+    },
+    {
+      "id": "V8-03",
+      "target": "t.an.integral-properties",
+      "where": "statement",
+      "category": "omission",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "向きのある積分の加法性（p,q,r の大小によらない）を、基本定理 S1（h<0）・置換積分 S1/S4 が使っていたが、どこにも述べていなかった",
+      "detail": "登録してあったのは a<c<b の場合（iii）だけで、∫_p^q=∫_p^r+∫_r^q を任意の順で使う段の根拠が書かれていなかった。",
+      "fix": "定積分の基本性質に (iv) と段 S5（(iii) と向きの約束からの場合分け）を足した。",
+      "test": "tests/math_verify.test.mjs：6 通りの並びでの数値の確かめ、命題に (iv) があること"
+    },
+    {
+      "id": "V8-04",
+      "target": "t.an.lhopital",
+      "where": "S4",
+      "category": "proof-gap",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "∞ 型の評価が「やがて V を少し広げた近傍に入る」だけで、評価になっていなかった",
+      "detail": "Phase 5 の確認リストで挙げていた点。商 Q が V に入ることから f/g が L に近づくことを示す ε の評価が書かれていなかった。",
+      "fix": "f/g − L = (Q−L)(1−g(y)/g(x)) − L g(y)/g(x) + f(y)/g(x) と分けて、x が a に近いとき 4ε 以下になる評価を書いた。L=±∞ の場合は補足に書いた。",
+      "test": "tests/math_verify.test.mjs：S4 の評価式、∞ 型の例の数値"
+    },
+    {
+      "id": "V8-05",
+      "target": "t.an.lhopital",
+      "where": "S1・S3",
+      "category": "omission",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "g(y)−g(x) と g(y) で割っているのに、0 でないことを示していなかった",
+      "detail": "どちらも g'≠0 とロルの定理から出るが、書かれていなかった（0 で割る可能性は証明の正しさに直接かかわる）。",
+      "fix": "局所補題 L1（g は単射、0/0 型では g≠0。ロルの定理から）を足し、S1・S3・S4 から参照した。",
+      "test": "tests/kb.test.mjs・tests/math_verify.test.mjs：L1 があり、S1・S3・S4 から使う"
+    },
+    {
+      "id": "V8-06",
+      "target": "t.an.limit-laws",
+      "where": "statement",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "「収束する数列は有界」を証明の中（S2）で示していたが命題に書かず、多変数の最大値の定理 S3 が根拠なしで使っていた",
+      "detail": "",
+      "fix": "極限の基本性質の命題・結論に (iv) を足し、t.an.evt-multi の S3 から参照した。",
+      "test": "tests/math_verify.test.mjs"
+    },
+    {
+      "id": "V8-07",
+      "target": "t.an.exp-properties",
+      "where": "S4",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "e^0=1 を断りなく使っていた",
+      "detail": "",
+      "fix": "級数の定義（n=0 の項だけが残る、0^0=1 の約束）から出ることを書いた。",
+      "test": "tests/math_verify.test.mjs"
+    },
+    {
+      "id": "V8-08",
+      "target": "t.la.det-basic-properties",
+      "where": "S4",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "等しい 2 行で項が打ち消し合う議論で、σ と στ の組分けが重なりなく全体を覆うことを書いていなかった",
+      "detail": "議論そのものは正しい（標数 2 でも組で消える）。σ↦στ が固定点のない対合であることを明示していなかった。",
+      "fix": "固定点のない対合であることと、σ(k)<σ(l) の σ を代表にする組分けを書いた。仮定に n≥1 を書いた。",
+      "test": "tests/math_verify.test.mjs：S_n（n≤4）の全数での確かめ"
+    },
+    {
+      "id": "V8-09",
+      "target": "t.la.cofactor-expansion",
+      "where": "S2",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "σ(1)=1 の置換と {2,…,n} の置換の符号が等しい理由を書いていなかった",
+      "detail": "符号 (−1)^{i+j} の導き方（隣との入れ替え i−1 回・j−1 回）は正しい。",
+      "fix": "1 を含む因子 (σ(j)−1)/(j−1) がすべて正であることを書いた。",
+      "test": "tests/math_verify.test.mjs：すべての行・列での展開と符号（誤った符号を検出できることも確かめる）"
+    },
+    {
+      "id": "V8-10",
+      "target": "t.la.det-characterization",
+      "where": "H1",
+      "category": "hypothesis",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "D の値域（体 K）と行列の大きさ（n≥1）を仮定に書いていなかった",
+      "detail": "",
+      "fix": "H1 に書いた。",
+      "test": "tests/math_verify.test.mjs"
+    },
+    {
+      "id": "V8-11",
+      "target": "t.de.linear-system-eigen",
+      "where": "S3",
+      "category": "reference",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "本文の「C2」が、この定理ではなくベクトル値版ピカール＝リンデレフの定理の結論を指していた",
+      "detail": "この定理に C2 はなく、読む人にも検査にも参照先が分からなかった。",
+      "fix": "{{t:t.de.picard-lindelof-vector}} の後ろに書く形にし、本文の参照（H#・S#・L#・C#）を検査する仕組み（他の定理の後ろでは、その定理の中を探す）を足した。",
+      "test": "tests/kb.test.mjs：本文の参照の検査（Phase 7 のデータでは 1 件、今は 0 件）"
+    },
+    {
+      "id": "V8-12",
+      "target": "t.de.gronwall",
+      "where": "S3",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "「積分して」と書いていたが、実際の議論は 2 つの関数の差の単調性（平均値の定理）だった",
+      "detail": "推論は正しい。",
+      "fix": "比べる関数 W(t) を明示して書き直した。",
+      "test": "tests/math_verify.test.mjs"
+    },
+    {
+      "id": "V8-13",
+      "target": "t.an.monotone-subsequence",
+      "where": "S3",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "部分列を「同様に…と続け」て作る部分が、帰納的な選び方であることを書いていなかった",
+      "detail": "",
+      "fix": "番号を順に（帰納的に）選ぶことを書いた。",
+      "test": "tests/math_verify.test.mjs"
+    },
+    {
+      "id": "V8-14",
+      "target": "t.la.det-invertible",
+      "where": "S2",
+      "category": "hypothesis",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "定理は n≥1 で述べているのに、S2 は n≥2 でしか述べていない余因子展開を使い、n=1 の場合が抜けていた",
+      "detail": "n=1 では余因子行列を (1) と約束すれば A adj A=(det A)E はそのまま成り立つが、書かれていなかった。行列の大きさの条件を、使う定理の仮定と照らして見つけた。",
+      "fix": "S2 で n≥2 と n=1 を分けた。使う定理の仮定が n≥2 なのに使う側が n≥2 を仮定せず n=1 にも触れていない段を、監査で見つける仕組みを足した。",
+      "test": "tests/kb.test.mjs：大きさの条件の食い違いの候補（Phase 7 のデータでは 5 件。うち 1 件がこの V8-14、4 件が V8-32。今は 0 件）。tests/math_verify.test.mjs：n=1 の数値",
+      "before": {
+        "sizeConditionCandidates": 5
+      },
+      "after": {
+        "sizeConditionCandidates": 0
+      }
+    },
+    {
+      "id": "V8-32",
+      "target": "t.la.sign-multiplicative",
+      "where": "statement (iii)・S4",
+      "category": "hypothesis",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "「すべての置換は互換の積」を n≥2 に限って述べていたため、行列式の特徴づけ・基本性質の n=1 の場合が形の上で覆われていなかった",
+      "detail": "n=1 では S_1 は恒等置換だけで、0 個の積として主張は成り立つ。大きさの条件の検査（V8-14 で足したもの）が、t.la.det-characterization S3・S4 と t.la.det-basic-properties S2・S4 を候補として挙げた。後者 2 つは (i)(ii)（すべての n で成り立つ）しか使わないが、仮定の書き方が (iii) だけの制限を定理全体に見せていた。",
+      "fix": "(iii) を n≥1 で述べ、仮定から n≥2 を外し、S4 の帰納法の出発点を n=1 にした。",
+      "before": {
+        "sizeConditionCandidates": 5
+      },
+      "after": {
+        "sizeConditionCandidates": 0
+      },
+      "test": "tests/kb.test.mjs：大きさの条件の食い違いの候補"
+    },
+    {
+      "id": "V8-15",
+      "target": "c.la.rank",
+      "where": "explanation",
+      "category": "unregistered",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "「階数＝階段形の零でない行の数」を説明の中で未登録として述べていた",
+      "detail": "問題の解答（AL-01-003 など）は、行基本変形で階数を求めている。知識体系の定理なしでは、この関係の根拠が辿れない。",
+      "fix": "定理 t.la.rank-row-echelon として登録した（次元定理・部分空間の次元・交換定理から証明。階段形への変形ができること自体は仮定にし、主張しない）。AL-01-003 への関係を足した。",
+      "test": "tests/math_verify.test.mjs：ランダムな行列で、階段形の零でない行の数と階数（小行列式による）を比べる"
+    },
+    {
+      "id": "V8-16",
+      "target": "c.la.representation-matrix",
+      "where": "explanation",
+      "category": "unregistered",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "「合成の表現行列は積」を説明の中で未登録として述べていた",
+      "detail": "定義から 1 行の計算で出て、どの証明も使っていない。",
+      "fix": "登録せず、説明にその計算を書いた（定義から直ちに従う性質として扱う）。",
+      "test": "tests/kb.test.mjs：説明に「未登録」が残らない"
+    },
+    {
+      "id": "V8-17",
+      "target": "c.an.closed-bounded-set",
+      "where": "explanation",
+      "category": "unregistered",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "閉集合の 2 つの定義（点列・補集合が開）の同値を、説明の中で未登録として述べていた",
+      "detail": "問題 AN-02-010 は補集合による定義を使い、知識体系の多変数の最大値の定理は点列による定義で述べている。関係の正しさがこの同値に依存していた。",
+      "fix": "命題 t.an.closed-set-equivalence として登録し、AN-02-010 の関係の根拠に書き添えた。",
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-18",
+      "target": "c.an.exponential",
+      "where": "explanation",
+      "category": "unregistered",
+      "severity": "minor",
+      "status": "wontfix",
+      "summary": "対数関数（a^x=e^{x log a}）は知識体系にない",
+      "detail": "どの証明も使っていない。指数関数の説明・例で触れるだけ。",
+      "fix": "登録しない（範囲外）。説明を「範囲外で、例として挙げるだけ・証明には使わない」と書き直した。",
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-19",
+      "target": "(学習経路)",
+      "where": "js/kb.js learningPath",
+      "category": "path",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "学習経路に、定理の命題・証明を読むのに要る定義が欠けていた",
+      "detail": "「定義の習得」は目標の前提だけを集め、証明だけで要る概念を落とし、概念が目標のときは他の分野の定理まで「定理の理解」に入れていた。95 項目のうち 62 項目の経路で、延べ 321 個の必要な定義が経路のどこにもなかった。修正の途中で、目標の概念自身の定義が「定義の習得」から落ちる誤り（「概念の理解」と重複として除いていた）を、この検査で見つけて直した（重複は段ごとに除く）。",
+      "fix": "定義の習得に、3 の定理の命題に要る定義（数学的に必要）と、証明・証明で使う定理の命題を読むのに要る定義（証明を読むのに必要）を足した。概念が目標のときの定理は、概念から結んだ中心の定理（uses_theorem。結んでいない概念は、命題の中でこの概念がいちばん進んでいる定理）にし、他の分野の定理は発展（応用）に、追加で要る定義を添えて移した。中心の定理を結んでいなかった 18 の概念に uses_theorem を足した（AI の判断）。",
+      "before": {
+        "targetsWithMissing": 62,
+        "missingTotal": 321
+      },
+      "after": {
+        "targetsWithMissing": 0,
+        "missingTotal": 0
+      },
+      "test": "tests/kb.test.mjs：全項目の経路で、必要な定義がすべて定義の習得にあり、前提が先の順"
+    },
+    {
+      "id": "V8-20",
+      "target": "(学習経路)",
+      "where": "js/app.js renderPath",
+      "category": "path",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "難易度の無い問題に 9 という数を作って並べていた",
+      "detail": "今のデータでは関係のある 68 問すべてに作成時の難易度（0〜4、人の確認はまだ）があり、実害は出ていなかった。",
+      "fix": "難易度が無ければ「難易度なし」として最後に置き、数を作らない。難易度は「作成時の値・人の確認はまだ」と表示する。",
+      "test": "tests/kb.test.mjs：難易度の無い問題が最後に置かれ、数が作られない"
+    },
+    {
+      "id": "V8-21",
+      "target": "(学習経路)",
+      "where": "証明の理解",
+      "category": "path",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "証明の理解の段で、直接の依存だけを出していることと、さかのぼった依存の数が示されていなかった",
+      "detail": "",
+      "fix": "「直接」の印と、さかのぼった定理・補題の数、図へのリンクを出す。",
+      "test": "tests/kb.test.mjs・tests/e2e_kb.mjs"
+    },
+    {
+      "id": "V8-33",
+      "target": "(学習経路)",
+      "where": "定義の習得",
+      "category": "path",
+      "severity": "major",
+      "status": "fixed",
+      "summary": "証明の依存をさかのぼると要る（間接に必要な）定義を「推奨（学ぶ順。数学的には必要でない）」として表示していた",
+      "detail": "V8-19 の修正の後、画面を確かめて見つけた。例えば線形連立方程式の解の経路で、ピカール＝リンデレフの定理の証明が使うリーマン積分・一様収束・コーシー列が「数学的には必要でない」と表示されていた。直接と間接の依存の混同。",
+      "fix": "学ぶ順の前提を、数学的依存・証明の依存の辺をさかのぼって届くもの（間接に必要。見出しを分け、折りたたんで表示）と、学ぶ順の関係だけで届くもの（推奨）に分けた。",
+      "test": "tests/kb.test.mjs：「推奨」の項目は依存の辺で届かず、「間接に必要」の項目は届く。tests/e2e_kb.mjs"
+    },
+    {
+      "id": "V8-22",
+      "target": "(問題との関係)",
+      "where": "problem-links.json",
+      "category": "link",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "同じ問題と同じ項目の関係が、種類違いで 6 組に分かれていた",
+      "detail": "学習経路は先頭の 1 つしか使わず、もう一方の種類が黙って消えていた。",
+      "fix": "1 つの関係にまとめ、主な種類（演習の種類を優先）と secondaryKinds にした。同じ組の関係が複数あれば警告する検査を足した。",
+      "before": {
+        "duplicatePairs": 6
+      },
+      "after": {
+        "duplicatePairs": 0
+      },
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-23",
+      "target": "t.an.evt",
+      "where": "AN-02-010",
+      "category": "link",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "1 変数の最大値の定理を、平面の問題に「2 次元に広げた形」として結んでいた",
+      "detail": "Phase 7 で多変数の版を登録したので、そちらの関係と重複していた。",
+      "fix": "取り除いた。",
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-24",
+      "target": "c.la.matrix",
+      "where": "AL-01-012",
+      "category": "link",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "表現行列の問題を、一般的な「行列」の概念に結んでいた",
+      "detail": "表現行列の概念への関係と重複していた。",
+      "fix": "取り除いた。",
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-25",
+      "target": "c.an.continuity",
+      "where": "AN-01-014",
+      "category": "link",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "連続性の関係の種類が「定義の理解」だったが、問題は一様連続との対比",
+      "detail": "",
+      "fix": "「概念の理解」に直し、根拠の文を書き直した。",
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-26",
+      "target": "(問題との関係)",
+      "where": "problem-links.json",
+      "category": "link",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "一般化を扱う問題（2 変数の極限、距離空間の点列連続、関数空間のコーシー列、複素の収束半径）を、項目そのものを使う問題と区別していなかった",
+      "detail": "",
+      "fix": "usage を generalizes にし、学習経路では例題・演習でなく発展に置く。",
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-27",
+      "target": "(問題との関係)",
+      "where": "problem-links.json",
+      "category": "link",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "関係の根拠が問題文と解答のどちらにあるか、項目を使っているのか名前を挙げているだけかを記録していなかった",
+      "detail": "",
+      "fix": "すべての関係に evidenceIn（問題文・解答・両方）と usage（使う・問題文で与えられて使う・一般化・例/反例）を書いた。根拠の場所はキーワードで調べ、見つからなかった 14 件は本文を読んで決めた。",
+      "test": "tests/kb.test.mjs：キーワードが見つかる関係では、根拠の場所が検出と一致"
+    },
+    {
+      "id": "V8-28",
+      "target": "(問題との関係)",
+      "where": "problem-links.json",
+      "category": "link",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "解答で使っているのに結んでいなかった関係",
+      "detail": "AL-01-003（行基本変形で階数を求める）、AN-MVA-041 (2)（上端 x² の合成関数の微分）。",
+      "fix": "2 件を足した（AI 作成・未確認）。",
+      "test": "tests/kb.test.mjs"
+    },
+    {
+      "id": "V8-29",
+      "target": "(問題 AN-MVA-041)",
+      "where": "解答 (2)",
+      "category": "unregistered",
+      "severity": "minor",
+      "status": "open",
+      "summary": "積分記号下の微分（被積分関数がパラメータを含む場合）は知識体系にない",
+      "detail": "問題の解答は使うが、知識体系のどの証明も使わない。",
+      "fix": "未対応。登録するなら、一様連続性（ハイネ＝カントール）と平均値の定理から証明できる。",
+      "test": ""
+    },
+    {
+      "id": "V8-30",
+      "target": "(全体)",
+      "where": "証明の段の本文",
+      "category": "omission",
+      "severity": "minor",
+      "status": "wontfix",
+      "summary": "段の本文で暗黙に使う初等的な事実（体の演算・不等式の変形・数学的帰納法・集合と写像の論理）は根拠として登録しない",
+      "detail": "「同様に」「帰納法で」などの語を含む 38 の段を読み、推論が成り立つことを確かめた。証明の正しさに大事な事実（0 で割らないこと、向きのある積分、収束列の有界性）が隠れていた所は V8-03・05・06 で明示した。それ以外は説明の省略として扱う。",
+      "fix": "登録しない（方針）。",
+      "test": ""
+    },
+    {
+      "id": "V8-31",
+      "target": "t.an.second-derivative-test",
+      "where": "L1",
+      "category": "omission",
+      "severity": "minor",
+      "status": "wontfix",
+      "summary": "2×2 の局所補題を見直し、推論は成り立つと判断した（修正なし）",
+      "detail": "固有値の実数性（判別式）、和と積からの正値性、H−mE の行列式 0・対角和 ≥0 からの非負性、平方完成。数値でも確かめた。",
+      "fix": "なし。",
+      "test": "tests/math_verify.test.mjs：ランダムな正定値行列で Q(h) ≥ m|h|²"
+    }
+  ]
+}
