@@ -201,6 +201,16 @@ for (const [name, phi, dphi, al, be, f] of subCases) ok(Math.abs(simpson(f, phi(
     if (Math.abs(1 / g2 - 1 / be) > 2 * Math.abs(g2 - be) / (be * be)) wrong = false; }
   ok(good, '商の極限：|g−β|<|β|/2 の範囲で |g|>|β|/2 と |1/g−1/β| ≤ 2|g−β|/β²（無作為な 5000 組、数値）');
   ok(!wrong, '商の極限：範囲の外では評価が成り立たない値がある（近傍の条件が要ることの確かめ）'); }
+// ---------------------------------------------------------------- 積分記号下の微分：H2（∂f/∂x の連続性）だけを破る例（t.an.leibniz-integral-rule の failures）
+{ const beta = (s) => (s >= 0 && s <= 1 ? s * s * (1 - s) ** 2 : 0), dbeta = (s) => (s >= 0 && s <= 1 ? 2 * s * (1 - s) * (1 - 2 * s) : 0);
+  const f = (x, t) => (x === 0 ? 0 : Math.sign(x) * Math.sqrt(Math.abs(x)) * beta(t / Math.sqrt(Math.abs(x)) - 1));
+  ok(Math.abs(simpson(beta, 0, 1, 2000) - 1 / 30) < 1e-12, '例：∫₀¹ β = B(3,3) = 1/30（数値）');
+  ok([0.25, 0.01, 1e-4, -1e-3, -0.2].every(x => Math.abs(simpson(t => f(x, t), 0, 1, 400000) - x / 30) < 1e-9), '例：F(x)=∫₀¹ f(x,t)dt = x/30（|x|≤1/4 の 5 点、数値）');
+  ok([0, 1e-3, 0.05, 0.5, 1].every(t => [1e-2, 1e-4, 1e-6, 1e-8].filter(h => Math.sqrt(h) < t / 2 || t === 0).every(h => f(h, t) / h === 0 && f(-h, t) / -h === 0)), '例：各 t で、|h| が小さければ差分商 f(h,t)/h は 0（∂f/∂x(0,t)=0）');
+  const dfx = (x, t) => { const s = t / Math.sqrt(x) - 1; return (beta(s) - (s + 1) * dbeta(s)) / (2 * Math.sqrt(x)); };
+  ok([1e-2, 1e-4, 1e-6].every(x => Math.abs(dfx(x, 1.5 * Math.sqrt(x)) - 1 / (32 * Math.sqrt(x))) < 1e-9 && Math.abs((f(x * (1 + 1e-7), 1.5 * Math.sqrt(x)) - f(x * (1 - 1e-7), 1.5 * Math.sqrt(x))) / (2e-7 * x) - dfx(x, 1.5 * Math.sqrt(x))) < 1e-3 * dfx(x, 1.5 * Math.sqrt(x))),
+    '例：∂f/∂x は t=(3/2)√x で 1/(32√x)（式と差分が一致し、x→0 で有界でない）');
+  ok(Math.max(...[1e-2, 1e-4, 1e-6].map(x => Math.max(...Array.from({ length: 50 }, (_, i) => Math.abs(f(x, i / 49)))) / Math.sqrt(x))) <= 1 / 16 + 1e-15, '例：|f| ≤ √|x|/16（f は (0,0) で連続）'); }
 
 console.log(`${n - bad}/${n} 件通過（数値による確かめ。証明ではない）`);
 process.exitCode = bad ? 1 : 0;

@@ -609,6 +609,30 @@
       "detail": "Phase 10-A の C-6。`c.an.function-limit` の定義は「有限の点で有限の値」だけで、片側極限は説明の文にあった。ロピタルの H3（$|g|\\to\\infty$）・H4（$L=\\pm\\infty$）・無限遠の版の命題は、定義のない言葉を使っていた。",
       "fix": "`c.an.function-limit` の定義を (1) 両側・(2) 片側に分けて書いた（有限の値だけ。今までの定義は変えない）。新しい概念 `c.an.infinite-limit`（無限大への発散と無限遠での極限）に、(1) 有限の点で $\\pm\\infty$ に発散（片側を含む）・(2) $x\\to+\\infty$・(3) $x\\to-\\infty$・(4) $|g|\\to\\infty$ を、定義域・範囲・量化を分けて書いた。$g\\to+\\infty$・$g\\to-\\infty$・$|g|\\to\\infty$ の違いを例で示す（$\\frac1x$ は $x\\to0$ で $|g|\\to\\infty$ だが $\\pm\\infty$ でない）。一つの概念に詰め込まず、有限の値の極限と分けたのは、ε-δ の定義（既存の概念）の意味を変えないため。新しい概念は既存の概念を発展させたもの（extends）で、循環はない。ロピタルの 2 定理・極限の基本性質の命題が使う定義に足した。",
       "test": "tests/kb.test.mjs（6f）：定義の 4 つの場合、3 つの発散の区別、ロピタルの命題が使う定義、循環なし"
+    },
+    {
+      "id": "V10-03",
+      "target": "t.an.leibniz-integral-rule",
+      "where": "S3",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "S3 の「$f$ は点 $(x,u)$ で連続なので上限は $0$ に近づく」が、$|k|<\\eta$ を得る $h$ の条件と $(x+h,t)\\in R$ を書いていなかった",
+      "detail": "Phase 10-A の B-3。推論は成り立つ。点での連続性の $\\eta$、$b$ の連続性による $|k|<\\eta$（$h$ に別の条件 $h_0$）、間の $t$ が $[p,q]$ に入ることの 3 点が省かれていた。",
+      "fix": "S3 を (1)〜(3) に分けて書き、$|h|<\\min(\\eta,h_0)$ を明示した。長方形全体での一様連続性（L1）は使わないことと、$\\eta$ が $t$ によらない理由を書いた。命題・仮定・段のつながりは変えない。",
+      "test": "tests/kb.test.mjs（6f）：S3 の本文に η・h₀・min・(x+h,t)∈R と「L1 は使わない」"
+    },
+    {
+      "id": "V10-04",
+      "target": "t.an.leibniz-integral-rule",
+      "where": "failures",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "適用できない例が H1・H2 を同時に破るものだけで、偏導関数の連続性（H2）がなぜ要るかを単独では示していなかった",
+      "detail": "Phase 10-A の B-4。新しい例は H2 の「連続」だけを破る。解析的に確かめたこと：(a) $|f|\\le\\sqrt{|x|}/16$ で $f$ は連続。(b) $x\\ne0$ では $\\beta\\in C^1$ と $\\sqrt{|x|}$ の微分可能性から $\\partial_xf$ が存在。$x=0$ では $t>0$ を固定すると $\\sqrt{|h|}<t/2$ で $t/\\sqrt{|h|}-1>1$ なので $f(h,t)=0$、$t=0$ では $\\beta(-1)=0$。よって $\\partial_xf(0,t)=0$。(c) $x>0$ で $\\partial_xf=\\frac{\\beta(s)-(s+1)\\beta'(s)}{2\\sqrt x}$（$s=t/\\sqrt x-1$）、$\\beta'(\\frac12)=0$、$\\beta(\\frac12)=\\frac1{16}$ なので $t=\\frac32\\sqrt x$ で $\\frac1{32\\sqrt x}\\to\\infty$。(d) $|x|\\le\\frac14$ で $2\\sqrt{|x|}\\le1$ なので、置換 $t=\\sqrt{|x|}(s+1)$ で $F(x)=\\operatorname{sgn}x\\sqrt{|x|}\\cdot\\sqrt{|x|}\\int_0^1\\beta=\\frac x{30}$（$\\int_0^1s^2(1-s)^2ds=B(3,3)=\\frac1{30}$）。(e) $F'(0)=\\frac1{30}\\ne0=\\int_0^1\\partial_xf(0,t)dt$。",
+      "fix": "上の例を violates H2 で足した（既存の例は残す）。",
+      "test": "tests/math_verify.test.mjs：F(x)/x=1/30、各 t で差分商が 0、t=(3/2)√x での ∂f/∂x が 1/(32√x)（数値。解析的な計算は detail）"
     }
   ]
 }

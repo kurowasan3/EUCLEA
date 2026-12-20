@@ -8504,7 +8504,7 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "（端の動いた分）$u=b(x)$、$k=b(x+h)-b(x)$ とおくと 下の等式が成り立ち、右辺は $\\frac{|k|}{|h|}$ と、$t$ が $u$ と $u+k$ の間を動くときの $|f(x+h,t)-f(x,u)|$ の上限との積以下。$h\\to0$ のとき、$b$ は $x$ で微分可能なので $k\\to0$、$\\frac kh\\to b'(x)$、$f$ は点 $(x,u)$ で連続（H1）なので上限は $0$ に近づく。よって $\\frac1h\\int_{b(x)}^{b(x+h)}f(x+h,t)\\,dt\\to f(x,b(x))\\,b'(x)$。下端 $a$ についても同じで、$\\frac1h\\int_{a(x)}^{a(x+h)}f(x+h,t)\\,dt\\to f(x,a(x))\\,a'(x)$。",
+            "text": "（端の動いた分）$u=b(x)$、$k=b(x+h)-b(x)$ とおくと下の等式が成り立ち（$\\int_u^{u+k}f(x,u)\\,dt=kf(x,u)$）、その絶対値は、$\\frac{|k|}{|h|}$ と、$t$ が $u$ と $u+k$ の間を動くときの $|f(x+h,t)-f(x,u)|$ の上限との積以下（$k=0$ なら $0$）。この上限が $h\\to0$ で $0$ に近づくことは、点 $(x,u)$ での連続性だけから出る（長方形全体での一様連続性 L1 は使わない）。(1) $f$ は点 $(x,u)\\in R$ で連続（H1）なので、$\\varepsilon>0$ に $\\eta>0$ があって、$R$ の点 $(s,t)$ が $|s-x|<\\eta$ かつ $|t-u|<\\eta$ なら $|f(s,t)-f(x,u)|<\\varepsilon$。(2) $b$ は $x$ で微分可能なので $x$ で連続（端点では片側）で、$h_0>0$ があって、$|h|<h_0$（かつ $x+h\\in[c,d]$）なら $|k|=|b(x+h)-b(x)|<\\eta$。(3) $|h|<\\min(\\eta,h_0)$ とする。$u$ と $u+k$ の間の $t$ は $|t-u|\\le|k|<\\eta$ をみたす。$u=b(x)$ と $u+k=b(x+h)$ はどちらも $[p,q]$ に入るので（H3）、間の $t$ も $[p,q]$ に入り、$x+h\\in[c,d]$ なので $(x+h,t)\\in R$。(1) より、そのような $t$ すべてで $|f(x+h,t)-f(x,u)|<\\varepsilon$ で、上限は $\\varepsilon$ 以下。$t$ の動く区間は $h$ とともに 1 点 $u$ に縮むので、1 点 $(x,u)$ のまわりの近傍だけで評価できる（$\\eta$ は $t$ によらない）。さらに $\\frac kh\\to b'(x)$ なので $\\frac{|k|}{|h|}$ は $h$ が $0$ の近くで有界で、積は $0$ に近づく。よって $\\frac1h\\int_{b(x)}^{b(x+h)}f(x+h,t)\\,dt\\to f(x,b(x))\\,b'(x)$。下端 $a$ についても同じで、$\\frac1h\\int_{a(x)}^{a(x+h)}f(x+h,t)\\,dt\\to f(x,a(x))\\,a'(x)$。",
             "tex": "\\left|\\frac1h\\int_u^{u+k}f(x+h,t)\\,dt-f(x,u)\\frac kh\\right|=\\frac1{|h|}\\left|\\int_u^{u+k}\\bigl(f(x+h,t)-f(x,u)\\bigr)dt\\right|",
             "uses": [
               "c.an.continuity",
@@ -8587,6 +8587,12 @@
           "text": "$f(x,t)=\\frac{x^3}{t^2}e^{-x^2/t}$（$t>0$）、$f(x,0)=0$ を $[0,1]$ で積分すると、$u=\\frac{x^2}t$ と置換して $F(x)=xe^{-x^2}$ で $F'(0)=1$。ところが各 $t$ で $\\frac{\\partial f}{\\partial x}(0,t)=0$ なので $\\int_0^1\\frac{\\partial f}{\\partial x}(0,t)\\,dt=0$。$f$ は点 $(0,0)$ の近くで有界でなく（$f(x,x^2)=\\frac{e^{-1}}x$）、$f$・$\\frac{\\partial f}{\\partial x}$ とも $R$ で連続でない。",
           "violates": [
             "H1",
+            "H2"
+          ]
+        },
+        {
+          "text": "$\\frac{\\partial f}{\\partial x}$ の連続性（H2 の後半）だけが破れる例：$R=[-\\frac14,\\frac14]\\times[0,1]$、$\\beta(s)=s^2(1-s)^2$（$0\\le s\\le1$、外では $0$。$\\mathbb R$ で $C^1$ 級）とし、$f(x,t)=\\operatorname{sgn}x\\,\\sqrt{|x|}\\,\\beta\\!\\left(\\frac t{\\sqrt{|x|}}-1\\right)$（$x\\ne0$）、$f(0,t)=0$。$|f|\\le\\frac{\\sqrt{|x|}}{16}$ なので $f$ は $R$ で連続（H1 はみたす）。$x\\ne0$ では $x$ で微分でき、$x=0$ では $t>0$ を固定すると $|h|<\\frac{t^2}4$ で $\\frac{f(h,t)}h=0$、$t=0$ でも $0$ なので、$\\frac{\\partial f}{\\partial x}(0,t)=0$（すべての点で存在する）。$s=\\frac t{\\sqrt x}-1$ とおくと $x>0$ で $\\frac{\\partial f}{\\partial x}=\\frac{\\beta(s)-(s+1)\\beta'(s)}{2\\sqrt x}$ で、$t=\\frac32\\sqrt x$（$s=\\frac12$）では $\\frac1{32\\sqrt x}$ なので、$(0,0)$ の近くで有界でなく連続でない。$|x|\\le\\frac14$ では $t$ の動く範囲 $[\\sqrt{|x|},2\\sqrt{|x|}]$ が $[0,1]$ に入るので、$t=\\sqrt{|x|}(s+1)$ と置換して $F(x)=x\\int_0^1\\beta=\\frac x{30}$、$F'(0)=\\frac1{30}$。ところが $\\int_0^1\\frac{\\partial f}{\\partial x}(0,t)\\,dt=0$。差分商 $\\frac{f(h,t)}h$ は各 $t$ で $0$ に収束するが、$t$ について一様でない（$t=\\frac32\\sqrt h$ での値は $\\frac1{16\\sqrt h}$）。",
+          "violates": [
             "H2"
           ]
         },

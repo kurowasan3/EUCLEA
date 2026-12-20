@@ -645,7 +645,19 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   ok(['t.an.lhopital', 't.an.lhopital-infinity', 't.an.limit-laws'].every(id => T(id).statement_uses.includes('c.an.infinite-limit')), 'V10-02：ロピタルの 2 定理と極限の基本性質の命題は、広い意味の極限の定義を使う');
   ok(il.relations.some(r => r.type === 'extends' && r.to === 'c.an.function-limit') && !prerequisitesOf(K, 'c.an.function-limit', 'learn').includes('c.an.infinite-limit'), 'V10-02：新しい概念は関数の極限を発展させたもので、循環しない');
   ok(il.provenance.author === 'ai' && il.review.status === 'draft', 'V10-02：新しい概念は AI 作成・未確認');
-  // PHASE10-STAGE2
+  // ---- D-1（V10-03）：ライプニッツ S3
+  { const s3 = S('t.an.leibniz-integral-rule', 'S3');
+    ok(/\\eta>0/.test(s3.text) && /h_0>0/.test(s3.text) && /\\min\(\\eta,h_0\)/.test(s3.text) && /\(x\+h,t\)\\in R/.test(s3.text) && /一様連続性 L1 は使わない/.test(s3.text),
+      'V10-03：S3 は点 (x,u) での連続性の η、b の連続性による |k|<η（h_0）、|h|<min(η,h_0)、(x+h,t)∈R を書き、L1（一様連続性）を使わないと明記');
+    ok(!(s3.lemmas || []).includes('L1') && s3.uses.includes('t.an.differentiable-continuous') && s3.hypotheses.includes('H1') && s3.hypotheses.includes('H3'), 'V10-03：S3 は L1 を使わず、微分可能なら連続（b の連続性）・H1・H3 を根拠にする');
+    const p9s3 = K9.byId.get('t.an.leibniz-integral-rule').proof.steps.find(x => x.id === 'S3');
+    ok(JSON.stringify([s3.uses, s3.from, s3.hypotheses, s3.tex]) === JSON.stringify([p9s3.uses, p9s3.from, p9s3.hypotheses, p9s3.tex]), 'V10-03：S3 の根拠・つながり・式は Phase 9 と同じ（説明だけを補った）'); }
+  // ---- D-2（V10-04）：H2 だけを破る例
+  { const lb = T('t.an.leibniz-integral-rule'), lb9 = K9.byId.get('t.an.leibniz-integral-rule');
+    const h2 = lb.failures.filter(f => JSON.stringify(f.violates) === '["H2"]');
+    ok(h2.length === 1 && /\\operatorname\{sgn\}x/.test(h2[0].text) && /\\frac x\{30\}/.test(h2[0].text) && /\\frac1\{32\\sqrt x\}/.test(h2[0].text), 'V10-04：偏導関数の連続性だけを破る例（F(x)=x/30、∂f/∂x は t=(3/2)√x で 1/(32√x)）');
+    ok(lb9.failures.every(f => lb.failures.some(g => g.text === f.text)), 'V10-04：既存の例は残す'); }
+  // PHASE10-STAGE3
 }
 
 // ---------------------------------------------------------------- 7. 検算（厳密な計算と数値計算を分ける）
