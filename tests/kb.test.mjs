@@ -657,7 +657,21 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
     const h2 = lb.failures.filter(f => JSON.stringify(f.violates) === '["H2"]');
     ok(h2.length === 1 && /\\operatorname\{sgn\}x/.test(h2[0].text) && /\\frac x\{30\}/.test(h2[0].text) && /\\frac1\{32\\sqrt x\}/.test(h2[0].text), 'V10-04：偏導関数の連続性だけを破る例（F(x)=x/30、∂f/∂x は t=(3/2)√x で 1/(32√x)）');
     ok(lb9.failures.every(f => lb.failures.some(g => g.text === f.text)), 'V10-04：既存の例は残す'); }
-  // PHASE10-STAGE3
+  // ---- D-5（V10-05）：極限の変数変換を局所補題にし、連鎖律と分ける
+  { const lh = T('t.an.lhopital'), li = T('t.an.lhopital-infinity');
+    const L2 = lh.proof.lemmas.find(l => l.id === 'L2'), I1 = li.proof.lemmas.find(l => l.id === 'L1'), I2 = li.proof.lemmas.find(l => l.id === 'L2');
+    ok(L2 && /\\lim_\{u\\to a-0\}H\(u\)=L\\iff\\lim_\{x\\to-a\+0\}H\(-x\)=L/.test(L2.statement) && /\(-a,-c\)/.test(L2.statement) && /全単射/.test(L2.justification), 'V10-05：有限の点の版 L2（x↦−x、片側極限の同値。定義域と区間の対応）');
+    ok(I1 && /\\lim_\{x\\to\+\\infty\}H\(x\)=L\\iff\\lim_\{t\\to0\+0\}H\\!\\left\(\\frac1t\\right\)=L/.test(I1.statement) && /\(0,\\frac1c\)/.test(I1.statement) && /\(⇒\)/.test(I1.justification) && /\(⇐\)/.test(I1.justification), 'V10-05：無限遠の版 L1（x=1/t、両向きを定義から）');
+    ok(I2 && /\\lim_\{x\\to-\\infty\}H\(x\)=L\\iff\\lim_\{x\\to\+\\infty\}H\(-x\)=L/.test(I2.statement), 'V10-05：無限遠の版 L2（x↦−x で −∞ を +∞ に）');
+    ok([L2, I1, I2].every(l => !l.uses.includes('t.an.chain-rule') && /微分.*使わない/.test(l.justification)), 'V10-05：極限の変数変換の局所補題は連鎖律を使わない（連鎖律から導いたように書かない）');
+    const s5 = S('t.an.lhopital', 'S5'), i5 = S('t.an.lhopital-infinity', 'S5'), i2 = S('t.an.lhopital-infinity', 'S2'), i4 = S('t.an.lhopital-infinity', 'S4');
+    ok(s5.uses.includes('t.an.chain-rule') && s5.lemmas.includes('L2') && /【微分】/.test(s5.text) && /【極限】/.test(s5.text), 'V10-05：有限の点 S5 は【微分】連鎖律と【極限】L2 を分けて使う');
+    ok(i5.uses.includes('t.an.chain-rule') && i5.lemmas.includes('L2') && i2.lemmas.includes('L1') && i4.lemmas.includes('L1') && /【微分】/.test(S('t.an.lhopital-infinity', 'S1').text), 'V10-05：無限遠の版は S1（微分）・S2/S4（L1）・S5（微分と L2）');
+    ok([lh, li].every(t => proofSummary(proofReport(t, K)).fail === 0 && proofSummary(proofReport(t, K)).warn === 0), 'V10-05：ロピタルの 2 定理の構造検査（推論の正しさとは別）');
+    ok(JSON.stringify(lh.conclusionParts) === JSON.stringify(K9.byId.get('t.an.lhopital').conclusionParts) && JSON.stringify(li.conclusionParts) === JSON.stringify(K9.byId.get('t.an.lhopital-infinity').conclusionParts) && lh.statement === K9.byId.get('t.an.lhopital').statement, 'V10-05：命題・結論の部分は Phase 9 と同じ'); }
+  // ---- D-6（V10-06）
+  ok(S('t.an.lhopital', 'S1').uses.includes('t.an.differentiable-continuous') && /\$\[x,y\]\$ で連続（微分可能なら連続）/.test(S('t.an.lhopital', 'S1').text), 'V10-06：S1 は [x,y] での連続性を「微分可能なら連続」から得て、根拠に挙げる');
+  // PHASE10-STAGE4
 }
 
 // ---------------------------------------------------------------- 7. 検算（厳密な計算と数値計算を分ける）

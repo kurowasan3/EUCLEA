@@ -1505,9 +1505,10 @@
           {
             "id": "S1",
             "role": "claim",
-            "text": "$a<x<y<b$ なら、$f,g$ は $[x,y]$ で連続・$(x,y)$ で微分可能で $g'\\ne0$、L1 より $g(y)-g(x)\\ne0$ なので、コーシーの平均値の定理より $\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ となる $\\xi\\in(x,y)$ がある。",
+            "text": "$a<x<y<b$ なら、$f,g$ は $(a,b)$ で微分可能なので $[x,y]$ で連続（微分可能なら連続）、$(x,y)$ で微分可能で $g'\\ne0$。コーシーの平均値の定理より $g(y)-g(x)\\ne0$ で、$\\frac{f(y)-f(x)}{g(y)-g(x)}=\\frac{f'(\\xi)}{g'(\\xi)}$ となる $\\xi\\in(x,y)$ がある（L1 の単射性からも $g(y)\\ne g(x)$）。",
             "uses": [
-              "t.an.cauchy-mvt"
+              "t.an.cauchy-mvt",
+              "t.an.differentiable-continuous"
             ],
             "hypotheses": [
               "H1",
@@ -1534,7 +1535,7 @@
           {
             "id": "S3",
             "role": "case",
-            "text": "（$\\frac00$ 型）S2 の $V$ と $\\delta$ に対し $a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。$a<x<y$ なら S1 の $\\xi$ は $(x,y)\\subset(a,a+\\delta)$ にあるので $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$。$x\\to a+0$ とすると、H3 と $g(y)\\ne0$ から $Q(x)\\to\\frac{f(y)}{g(y)}$。極限は不等式を保つ（$<$ は $\\le$ になる）ので、$L$ が有限なら $\\left|\\frac{f(y)}{g(y)}-L\\right|\\le\\varepsilon$、$L=+\\infty$ なら $\\frac{f(y)}{g(y)}\\ge M$、$L=-\\infty$ なら $\\frac{f(y)}{g(y)}\\le-M$。これが $(a,a+\\delta)$ のすべての $y$ で成り立ち、$\\varepsilon>0$ と $M$ は任意なので、$\\lim_{y\\to a+0}\\frac{f(y)}{g(y)}=L$。",
+            "text": "（$\\frac00$ 型）S2 の $V$ と $\\delta$ に対し $a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。$a<x<y$ なら S1 の $\\xi$ は $(x,y)\\subset(a,a+\\delta)$ にあるので $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$。$x\\to a+0$ とすると、H3 と $g(y)\\ne0$ から、極限の商の性質で $Q(x)\\to\\frac{f(y)}{g(y)}$（分子 $\\to f(y)$、分母 $\\to g(y)\\ne0$）。極限は不等式を保つ（$<$ は $\\le$ になる）ので、$L$ が有限なら $\\left|\\frac{f(y)}{g(y)}-L\\right|\\le\\varepsilon$、$L=+\\infty$ なら $\\frac{f(y)}{g(y)}\\ge M$、$L=-\\infty$ なら $\\frac{f(y)}{g(y)}\\le-M$。これが $(a,a+\\delta)$ のすべての $y$ で成り立ち、$\\varepsilon>0$ と $M$ は任意なので、$\\lim_{y\\to a+0}\\frac{f(y)}{g(y)}=L$。",
             "uses": [
               "c.an.function-limit",
               "t.an.limit-laws",
@@ -1581,10 +1582,11 @@
           {
             "id": "S5",
             "role": "case",
-            "text": "（左側極限・両側極限）$(c,a)$ で同じ形の仮定が成り立つとき、$\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおくと、$\\tilde f,\\tilde g$ は $(-a,-c)$ で微分可能で $\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$（連鎖律）。$x\\to-a+0$ は $-x\\to a-0$ と同じなので、$\\tilde f,\\tilde g$ は点 $-a$ の右側で H1〜H4 をみたし、S3・S4 より $\\lim_{x\\to-a+0}\\frac{\\tilde f(x)}{\\tilde g(x)}=L$、すなわち $\\lim_{x\\to a-0}\\frac{f(x)}{g(x)}=L$。右側極限と左側極限がともに $L$ なら、両側極限も $L$。",
+            "text": "（左側極限・両側極限）$(c,a)$ で同じ形の仮定が成り立つとし、$x\\in(-a,-c)$ で $\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおく。【微分】$x\\mapsto-x$ は微分可能で導関数は $-1$、$f,g$ は開区間 $(c,a)$ の点 $-x$ で微分可能なので、連鎖律より $\\tilde f'(x)=-f'(-x)$、$\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$。よって $\\tilde f,\\tilde g$ は H1・H2 を点 $-a$ の右側（区間 $(-a,-c)$）でみたす。【極限】L2 を $H=f$、$g$、$|g|$、$\\frac{f'}{g'}$ に使うと、左側の H3・H4 は、点 $-a$ の右側での $\\tilde f,\\tilde g$ の H3・H4 と同値。S3・S4 より $\\lim_{x\\to-a+0}\\frac{\\tilde f(x)}{\\tilde g(x)}=L$ で、L2 を $H=\\frac fg$ に使って $\\lim_{u\\to a-0}\\frac{f(u)}{g(u)}=L$。右側極限と左側極限がともに $L$ なら、それぞれの $\\delta$ の小さいほうをとって、両側極限も $L$。",
             "uses": [
               "t.an.chain-rule",
-              "c.an.function-limit"
+              "c.an.function-limit",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [],
             "from": [
@@ -1593,6 +1595,9 @@
             ],
             "shows": [
               "C3"
+            ],
+            "lemmas": [
+              "L2"
             ]
           },
           {
@@ -1622,6 +1627,16 @@
               "H2",
               "H3"
             ]
+          },
+          {
+            "id": "L2",
+            "statement": "（極限の変数変換 $x\\mapsto-x$）$c<a$ とし、$H$ を $(c,a)$ で定義された関数、$L\\in\\mathbb R\\cup\\{\\pm\\infty\\}$ とする。$\\lim_{u\\to a-0}H(u)=L\\iff\\lim_{x\\to-a+0}H(-x)=L$（右辺の関数 $x\\mapsto H(-x)$ は $(-a,-c)$ で定義される）。",
+            "justification": "$x\\mapsto-x$ は $(-a,-c)$ を $(c,a)$ に移す全単射で、$\\delta>0$ について $-a<x<-a+\\delta\\iff a-\\delta<-x<a$。$L$ の近傍 $V$（$L$ が有限なら $(L-\\varepsilon,L+\\varepsilon)$、$+\\infty$ なら $(M,\\infty)$、$-\\infty$ なら $(-\\infty,M)$）を任意にとる。「$a-\\delta<u<a$ の $u$ で $H(u)\\in V$」と「$-a<x<-a+\\delta$ の $x$ で $H(-x)\\in V$」は、$u=-x$ と置けば同じ条件なので、同じ $\\delta$ で一方が成り立てば他方も成り立つ。片側極限・無限大への発散の定義はどちらも「任意の $V$ にこのような $\\delta$ がある」なので、両辺は同値。微分（連鎖律）は使わない。",
+            "uses": [
+              "c.an.function-limit",
+              "c.an.infinite-limit"
+            ],
+            "hypotheses": []
           }
         ]
       },
@@ -1814,7 +1829,7 @@
           {
             "id": "S1",
             "role": "setup",
-            "text": "$F(t)=f(1/t),\\ G(t)=g(1/t)$ とおく。H1 より $F,G$ は $(0,1/c)$ で微分可能で、$F'(t)=-\\frac{f'(1/t)}{t^2}$、$G'(t)=-\\frac{g'(1/t)}{t^2}\\ne0$（H2）。",
+            "text": "$F(t)=f(\\frac1t),\\ G(t)=g(\\frac1t)$（$t\\in(0,\\frac1c)$）とおく。【微分】$t\\mapsto\\frac1t$ は微分可能で導関数は $-\\frac1{t^2}$、$f,g$ は開区間 $(c,\\infty)$ の点 $\\frac1t$ で微分可能（H1）なので、連鎖律より $F'(t)=-\\frac{f'(1/t)}{t^2}$、$G'(t)=-\\frac{g'(1/t)}{t^2}\\ne0$（H2）。",
             "uses": [
               "c.an.derivative",
               "t.an.chain-rule",
@@ -1829,7 +1844,7 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "$t\\to0+0$ のとき $x=1/t\\to\\infty$ なので、H3 から $F,G\\to0$ または $|G|\\to\\infty$、H4 から $\\frac{F'(t)}{G'(t)}=\\frac{f'(1/t)}{g'(1/t)}\\to L$。",
+            "text": "【極限】L1 を $H=f$、$g$、$|g|$ に使うと、H3 は「$t\\to0+0$ で $F,G\\to0$、または $|G|\\to\\infty$」と同値。S1 より $\\frac{F'(t)}{G'(t)}=\\frac{f'(1/t)}{g'(1/t)}$（$-\\frac1{t^2}\\ne0$ が約分できる）なので、L1 を $H=\\frac{f'}{g'}$ に使うと、H4 は $\\frac{F'(t)}{G'(t)}\\to L\\ (t\\to0+0)$ と同値。",
             "uses": [
               "c.an.function-limit",
               "c.an.infinite-limit"
@@ -1840,6 +1855,9 @@
             ],
             "from": [
               "S1"
+            ],
+            "lemmas": [
+              "L1"
             ]
           },
           {
@@ -1858,7 +1876,7 @@
           {
             "id": "S4",
             "role": "claim",
-            "text": "$\\frac{f(x)}{g(x)}=\\frac{F(1/x)}{G(1/x)}$ なので、$x\\to\\infty$ で $L$ に近づく。",
+            "text": "$\\frac{F(t)}{G(t)}=\\frac{f(1/t)}{g(1/t)}$ なので、S3 と L1（$H=\\frac fg$）から $\\lim_{x\\to+\\infty}\\frac{f(x)}{g(x)}=L$。",
             "uses": [
               "c.an.function-limit",
               "c.an.infinite-limit"
@@ -1869,15 +1887,19 @@
             ],
             "shows": [
               "C1"
+            ],
+            "lemmas": [
+              "L1"
             ]
           },
           {
             "id": "S5",
             "role": "case",
-            "text": "（$x\\to-\\infty$）$(-\\infty,-c)$ で同じ形の仮定が成り立つとき、$\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ は $(c,\\infty)$ で微分可能で $\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$（連鎖律）なので H1〜H4 をみたす。S4 より $\\frac{\\tilde f(x)}{\\tilde g(x)}\\to L\\ (x\\to\\infty)$ で、$\\frac{f(x)}{g(x)}=\\frac{\\tilde f(-x)}{\\tilde g(-x)}$ なので $x\\to-\\infty$ で $L$ に近づく。",
+            "text": "（$x\\to-\\infty$）$(-\\infty,-c)$ で同じ形の仮定が成り立つとし、$x\\in(c,\\infty)$ で $\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおく。【微分】連鎖律より $\\tilde f'(x)=-f'(-x)$、$\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$ なので、$\\tilde f,\\tilde g$ は H1・H2 をみたす。【極限】L2 を $H=f$、$g$、$|g|$、$\\frac{f'}{g'}$ に使うと、$x\\to-\\infty$ での H3・H4 は、$\\tilde f,\\tilde g$ の $x\\to+\\infty$ での H3・H4 と同値。S4 より $\\frac{\\tilde f(x)}{\\tilde g(x)}\\to L\\ (x\\to+\\infty)$ で、L2 を $H=\\frac fg$ に使って $\\lim_{x\\to-\\infty}\\frac{f(x)}{g(x)}=L$。",
             "uses": [
               "t.an.chain-rule",
-              "c.an.function-limit"
+              "c.an.function-limit",
+              "c.an.infinite-limit"
             ],
             "hypotheses": [],
             "from": [
@@ -1885,6 +1907,9 @@
             ],
             "shows": [
               "C2"
+            ],
+            "lemmas": [
+              "L2"
             ]
           },
           {
@@ -1897,6 +1922,27 @@
               "S4",
               "S5"
             ]
+          }
+        ],
+        "lemmas": [
+          {
+            "id": "L1",
+            "statement": "（極限の変数変換 $x=\\frac1t$）$c>0$ とし、$H$ を $(c,\\infty)$ で定義された関数、$L\\in\\mathbb R\\cup\\{\\pm\\infty\\}$ とする。$\\lim_{x\\to+\\infty}H(x)=L\\iff\\lim_{t\\to0+0}H\\!\\left(\\frac1t\\right)=L$（右辺の関数は $(0,\\frac1c)$ で定義される）。",
+            "justification": "$t\\mapsto\\frac1t$ は $(0,\\frac1c)$ を $(c,\\infty)$ に移す全単射（$c>0$ なので $\\frac1c$ は有限）。$L$ の近傍 $V$ を任意にとる。(⇒) $x>K$ の $x$ で $H(x)\\in V$ となる $K$ があれば、$K'=\\max(K,c,1)$ でも成り立ち、$0<t<\\frac1{K'}$ なら $\\frac1t>K'$ なので $H(\\frac1t)\\in V$。(⇐) $0<t<\\delta$ の $t$ で $H(\\frac1t)\\in V$ となる $\\delta$ があれば（$\\delta\\le\\frac1c$ としてよい）、$x>\\frac1\\delta$ なら $0<\\frac1x<\\delta$ なので $H(x)=H\\!\\left(\\frac1{1/x}\\right)\\in V$。微分（連鎖律）は使わない。",
+            "uses": [
+              "c.an.function-limit",
+              "c.an.infinite-limit"
+            ],
+            "hypotheses": []
+          },
+          {
+            "id": "L2",
+            "statement": "（極限の変数変換 $x\\mapsto-x$）$H$ を $(-\\infty,-c)$ で定義された関数、$L\\in\\mathbb R\\cup\\{\\pm\\infty\\}$ とする。$\\lim_{x\\to-\\infty}H(x)=L\\iff\\lim_{x\\to+\\infty}H(-x)=L$（右辺の関数は $(c,\\infty)$ で定義される）。",
+            "justification": "$x\\mapsto-x$ は $(c,\\infty)$ を $(-\\infty,-c)$ に移す全単射で、$K$ について $x>K\\iff-x<-K$。$L$ の近傍 $V$ について、「$u<-K$ の $u$ で $H(u)\\in V$」と「$x>K$ の $x$ で $H(-x)\\in V$」は $u=-x$ と置けば同じ条件なので、両辺の定義（$x\\to\\pm\\infty$ の極限）は同値。微分は使わない。",
+            "uses": [
+              "c.an.infinite-limit"
+            ],
+            "hypotheses": []
           }
         ]
       },

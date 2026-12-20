@@ -633,6 +633,30 @@
       "detail": "Phase 10-A の B-4。新しい例は H2 の「連続」だけを破る。解析的に確かめたこと：(a) $|f|\\le\\sqrt{|x|}/16$ で $f$ は連続。(b) $x\\ne0$ では $\\beta\\in C^1$ と $\\sqrt{|x|}$ の微分可能性から $\\partial_xf$ が存在。$x=0$ では $t>0$ を固定すると $\\sqrt{|h|}<t/2$ で $t/\\sqrt{|h|}-1>1$ なので $f(h,t)=0$、$t=0$ では $\\beta(-1)=0$。よって $\\partial_xf(0,t)=0$。(c) $x>0$ で $\\partial_xf=\\frac{\\beta(s)-(s+1)\\beta'(s)}{2\\sqrt x}$（$s=t/\\sqrt x-1$）、$\\beta'(\\frac12)=0$、$\\beta(\\frac12)=\\frac1{16}$ なので $t=\\frac32\\sqrt x$ で $\\frac1{32\\sqrt x}\\to\\infty$。(d) $|x|\\le\\frac14$ で $2\\sqrt{|x|}\\le1$ なので、置換 $t=\\sqrt{|x|}(s+1)$ で $F(x)=\\operatorname{sgn}x\\sqrt{|x|}\\cdot\\sqrt{|x|}\\int_0^1\\beta=\\frac x{30}$（$\\int_0^1s^2(1-s)^2ds=B(3,3)=\\frac1{30}$）。(e) $F'(0)=\\frac1{30}\\ne0=\\int_0^1\\partial_xf(0,t)dt$。",
       "fix": "上の例を violates H2 で足した（既存の例は残す）。",
       "test": "tests/math_verify.test.mjs：F(x)/x=1/30、各 t で差分商が 0、t=(3/2)√x での ∂f/∂x が 1/(32√x)（数値。解析的な計算は detail）"
+    },
+    {
+      "id": "V10-05",
+      "target": "t.an.lhopital",
+      "where": "S5（と t.an.lhopital-infinity の S1・S2・S4・S5）",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "左側極限・無限遠への帰着で、極限の変数変換（$x\\mapsto-x$、$x=1/t$）を示さず「同じ」とだけ書き、連鎖律と区別していなかった",
+      "detail": "Phase 10-A の C-5。連鎖律は導関数の比を移す事実、極限の変数変換は極限（H3・H4・結論）を移す事実で、別のもの。推論は成り立っていた（変数変換は区間の全単射と近傍の対応だけで、定義から直接出る）。",
+      "fix": "有限の点の版に局所補題 L2（$x\\mapsto-x$：$\\lim_{u\\to a-0}H=L\\iff\\lim_{x\\to-a+0}H(-x)=L$）、無限遠の版に L1（$x=1/t$）・L2（$x\\mapsto-x$）を足し、定義域・区間の対応・近傍の条件を書いた。段は【微分】（連鎖律）と【極限】（局所補題）に分け、局所補題は連鎖律を使わない。",
+      "test": "tests/kb.test.mjs（6f）：局所補題があり段から使われ、局所補題の根拠に連鎖律がない"
+    },
+    {
+      "id": "V10-06",
+      "target": "t.an.lhopital",
+      "where": "S1",
+      "category": "reference",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "S1 でコーシーの平均値の定理を使うための $[x,y]$ での連続性を「微分可能なら連続」から得ていたが、その根拠を段に挙げていなかった",
+      "detail": "Phase 10-A の C-4。$[x,y]\\subset(a,b)$ で、$(a,b)$ の各点で微分可能なので連続。根拠 `t.an.differentiable-continuous` は L1 の根拠にだけあった。",
+      "fix": "S1 の本文に連続性の理由を書き、uses に `t.an.differentiable-continuous` を足した。あわせて S3 に「極限の商の性質」を書いた（V10-01）。",
+      "test": "tests/kb.test.mjs（6f）"
     }
   ]
 }
