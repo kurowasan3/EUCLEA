@@ -133,5 +133,64 @@ for (const [name, phi, dphi, al, be, f] of subCases) ok(Math.abs(simpson(f, phi(
   for (const [p, q, r] of perms(3).map(o => o.map(i => pts[i]))) all &&= Math.abs(simpson(f, p, q) - (simpson(f, p, r) + simpson(f, r, q))) < 1e-10;
   ok(all, '向きのある積分の加法性：p,q,r の 6 通りの並び（数値）'); }
 
+// ================================================================ Phase 9：再検証（docs/audit/phase9-proof-presentation.md）
+// ---------------------------------------------------------------- 置換積分：f が φ の値域 [m,M] でしか連続でない場合を、端の値で定数として延ばす（H2 の補足）
+{ const f0 = (x) => Math.sqrt(Math.max(0, 1 - x * x));   // [−1,1] でだけ意味のある式。φ=sin の [0,π] での値域は [0,1]
+  const fx = (x) => f0(Math.min(1, Math.max(0, x)));     // [0,1] の外へ端の値で延ばした関数（開区間 I=(−1,2) で連続）
+  const lhs = simpson(fx, Math.sin(0), Math.sin(Math.PI)), rhs = simpson(s => fx(Math.sin(s)) * Math.cos(s), 0, Math.PI);
+  ok(Math.abs(lhs) < 1e-12 && Math.abs(rhs) < 1e-9, '置換積分：φ=sin（[0,π]、行って戻る）・f は値域でだけ連続（延ばして）両辺 0（数値）');
+  const r2 = simpson(s => fx(Math.sin(s)) * Math.cos(s), 0, Math.PI / 2), l2 = simpson(fx, 0, 1);
+  ok(Math.abs(r2 - Math.PI / 4) < 1e-6 && Math.abs(l2 - Math.PI / 4) < 1e-4, '置換積分：同じ f で [0,π/2]（値域の端 1 で f の微分がない）両辺 π/4（数値）');
+  ok(Math.abs(simpson(s => fx(Math.sin(s)) * Math.cos(s), Math.PI / 2, 0) + r2) < 1e-12, '置換積分：s の向きを逆にすると両辺の符号が変わる（数値）'); }
+
+// ---------------------------------------------------------------- ロピタルの定理：場合ごと（数値で、f/g と f'/g' が同じ値に近づく）
+{ const near = (F, xs) => xs.map(F);
+  const close = (a, b, tol) => Math.abs(a - b) < tol;
+  // 0/0 型・右側・L 有限：sin x / x
+  const r1 = near(x => Math.sin(x) / x, [1e-3, 1e-4]), d1 = near(x => Math.cos(x) / 1, [1e-3, 1e-4]);
+  ok(r1.every(v => close(v, 1, 1e-6)) && d1.every(v => close(v, 1, 1e-6)), "ロピタル C1：0/0 型・右側・L=1（sin x / x）（数値）");
+  // 0/0 型・L=+∞：x / x²（f'/g' = 1/(2x)）
+  ok(near(x => x / (x * x), [1e-3, 1e-5]).every((v, i) => v > [500, 50000][i]) && near(x => 1 / (2 * x), [1e-3, 1e-5]).every((v, i) => v > [400, 40000][i]), 'ロピタル C1：0/0 型・L=+∞（x/x²）どちらも大きくなる（数値）');
+  // ∞ 型・f は発散しない：f=5+x、g=1/x（|g|→∞）。f/g = 5x+x² → 0、f'/g' = −x² → 0
+  ok(near(x => (5 + x) / (1 / x), [1e-4, 1e-6]).every(v => close(v, 0, 1e-3)) && near(x => 1 / (-1 / (x * x)), [1e-4, 1e-6]).every(v => close(v, 0, 1e-3)), 'ロピタル C2：∞ 型（分子は発散しない。H3 は |g|→∞ だけ）（数値）');
+  // ∞ 型・L=−∞：f = −1/x²、g = 1/x：f/g = −1/x → −∞、f'/g' = (2/x³)/(−1/x²) = −2/x → −∞
+  ok(near(x => (-1 / (x * x)) / (1 / x), [1e-3, 1e-5]).every((v, i) => v < -[500, 50000][i]) && near(x => (2 / x ** 3) / (-1 / (x * x)), [1e-3, 1e-5]).every((v, i) => v < -[500, 50000][i]), 'ロピタル C2：∞ 型・L=−∞（数値）');
+  // 左側極限：x→0−0 で sin x / x（S5 の x↦−x）
+  ok(near(x => Math.sin(x) / x, [-1e-3, -1e-4]).every(v => close(v, 1, 1e-6)), 'ロピタル C3：左側極限（数値）');
+  // S4 の分解：f(x)/g(x) − L = (Q−L)(1−r) − L r + f(y)/g(x)（r = g(y)/g(x)、f(x) = f(y) − Q(g(y)−g(x))）
+  let idOK = true, wrongOK = true, bound = true, inf = true;
+  for (let i = 0; i < 2000; i++) {
+    const L = (rnd() - 0.5) * 20, Q = L + (rnd() - 0.5) * 2, gy = (rnd() - 0.5) * 10, gx = (rnd() < 0.5 ? -1 : 1) * (1 + rnd() * 1e3), fy = (rnd() - 0.5) * 10;
+    const fx = fy - Q * (gy - gx), r = gy / gx;
+    const lhs = fx / gx - L, rhs = (Q - L) * (1 - r) - L * r + fy / gx;
+    idOK &&= Math.abs(lhs - rhs) < 1e-9 * (1 + Math.abs(lhs));
+    wrongOK &&= !(Math.abs(lhs - ((Q - L) * (1 + r) - L * r + fy / gx)) < 1e-9) || Math.abs(r) < 1e-12;   // 符号を誤った分解は一般に合わない
+    const eps = Math.abs(Q - L) * 1.0001 + 1e-12;   // |Q−L| < ε
+    if (Math.abs(r) <= 1 && Math.abs(L * r) <= eps && Math.abs(fy / gx) <= eps) bound &&= Math.abs(lhs) < 4 * eps;
+    const M = rnd() * 50, Q2 = 2 * M + 2 + rnd() * 10;   // L=+∞ の補足：Q > 2M+2、1−r > 1/2、|f(y)/g(x)| < 1 なら f(x)/g(x) > M
+    const fx2 = fy - Q2 * (gy - gx);
+    if (1 - r > 0.5 && Math.abs(fy / gx) < 1) inf &&= fx2 / gx > M;
+  }
+  ok(idOK, 'ロピタル S4：f/g − L の分解は恒等式（無作為な 2000 組、数値）');
+  ok(wrongOK, 'ロピタル S4：符号を誤った分解は合わない（この検査が誤りを見つけられることの確かめ）');
+  ok(bound, 'ロピタル S4：|Q−L|<ε・|r|≤1・|Lr|≤ε・|f(y)/g(x)|≤ε なら |f/g−L|<4ε（無作為、数値）');
+  ok(inf, 'ロピタル S4 の補足（L=+∞）：Q>2M+2・1−r>1/2・|f(y)/g(x)|<1 なら f/g>M（無作為、数値）'); }
+
+// ---------------------------------------------------------------- 積分記号下の微分（t.an.leibniz-integral-rule、問題 AN-MVA-041 (2)）
+{ const Fint = (x) => simpson(t => Math.exp(x * t) / t, x, x * x, 4000);
+  const formula = (x) => Math.exp(x ** 3) / (x * x) * 2 * x - Math.exp(x * x) / x + simpson(t => Math.exp(x * t), x, x * x, 4000);
+  const noEnds = (x) => simpson(t => Math.exp(x * t), x, x * x, 4000);
+  const diff = (F, x, h = 1e-4) => (F(x + h) - F(x - h)) / (2 * h);
+  ok(Math.abs(diff(Fint, 1) - Math.E) < 1e-6 && Math.abs(formula(1) - Math.E) < 1e-12, "ライプニッツ C2：AN-MVA-041 の F'(1)=e（差分と公式、数値）");
+  ok([0.7, 1.3, 1.6].every(x => Math.abs(diff(Fint, x) - formula(x)) < 1e-5 * (1 + Math.abs(formula(x)))), 'ライプニッツ C2：x=0.7・1.3・1.6 で差分と公式が一致（数値）');
+  ok(Math.abs(noEnds(1) - Math.E) > 1, 'ライプニッツ：端の項を忘れた式は合わない（F\'(1) が 0 になる。誤りを見つけられることの確かめ）');
+  const G = (x) => simpson(t => Math.exp(x * t), 0, 1, 2000), dG = (x) => simpson(t => t * Math.exp(x * t), 0, 1, 2000);
+  ok(Math.abs(diff(G, 0) - 0.5) < 1e-7 && Math.abs(dG(0) - 0.5) < 1e-12, "ライプニッツ C1：固定区間 ∫₀¹ e^{xt}dt の x=0 での微分 1/2（数値）");
+  // 適用できない例：f = x³/t² e^{−x²/t}（f・∂f/∂x が (0,0) で連続でない）。F(x)=x e^{−x²} なので F'(0)=1、∫ ∂f/∂x(0,t) dt = 0
+  const fbad = (x, t) => (t === 0 ? 0 : (x ** 3 / (t * t)) * Math.exp(-(x * x) / t));
+  const Fb = (x) => simpson(t => fbad(x, t), 0, 1, 200000);
+  ok([0.2, 0.3].every(x => Math.abs(Fb(x) - x * Math.exp(-x * x)) < 1e-6), '適用できない例：F(x)=x e^{−x²}（x=0.2・0.3、数値）');
+  ok(Math.abs((Fb(0.05) - 0) / 0.05 - 1) < 0.01 && simpson(t => 0, 0, 1) === 0, "適用できない例：F'(0)=1 だが ∫∂f/∂x(0,t)dt=0（公式が外れる、数値）"); }
+
 console.log(`${n - bad}/${n} 件通過（数値による確かめ。証明ではない）`);
 process.exitCode = bad ? 1 : 0;
