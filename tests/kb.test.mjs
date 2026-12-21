@@ -740,7 +740,19 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
     ok(/K=\\max\\left\(1,\\ \|g\(y\)\|,\\ \\frac\{\|L\|\|g\(y\)\|\}\\varepsilon,\\ \\frac\{\|f\(y\)\|\}\\varepsilon\\right\)/.test(s4.text) && /a<x<\\min\(y,a\+\\eta\)/.test(s4.text) && /K=\\max\(1,\\ 2\|g\(y\)\|,\\ \|f\(y\)\|\)/.test(s4.note), 'N4：3 つの不等式を同時にみたす K と x の範囲、L=+∞ の補足の K');
     ok(s4.text.includes('(Q(x)-L)\\left(1-\\frac{g(y)}{g(x)}\\right)-L\\frac{g(y)}{g(x)}+\\frac{f(y)}{g(x)}') && /4\\varepsilon/.test(s4.text) && JSON.stringify([s4.uses, s4.from, s4.hypotheses, s4.lemmas, s4.shows]) === JSON.stringify([s4o.uses, s4o.from, s4o.hypotheses, s4o.lemmas, s4o.shows]),
       'N4：分解の式・4ε の評価・根拠・段のつながりは変えない'); }
-  // PHASE10D-STAGE4
+  // ---- N6（V10-18）
+  { const s5 = S('t.la.det-basic-properties', 'S5');
+    ok(/列について/.test(s5.text) && /\{\}\^tB\$ は \$\{\}\^tA\$ の第 \$k\$ 行に第 \$l\$ 行の \$c\$ 倍を加えたもの/.test(s5.text) && /\\det B=\\det\{\}\^tB=\\det\{\}\^tA=\\det A/.test(s5.text) && s5.from.join() === 'S2,S3,S4' && s5.shows.join() === 'C5',
+      'N6：(v) の列の場合を、転置で行の場合に直し (i)（S2）で戻す順で書く'); }
+  // ---- N7（V10-19）
+  { const s2 = S('t.de.linear-system-eigen', 'S2'), s3 = S('t.de.linear-system-eigen', 'S3'), s3o = S10('t.de.linear-system-eigen', 'S3');
+    ok(/微分の線形性（和と定数倍）/.test(s2.text) && /行列の積の線形性/.test(s2.text) && ['t.an.derivative-rules', 'c.la.matrix'].every(x => s2.uses.includes(x)), 'N7：S2 は微分の線形性（derivative-rules）と行列の積の線形性（c.la.matrix）を分けて使う');
+    ok(s3.uses.includes('t.an.differentiable-continuous') && /端点では片側の微分なので/.test(s3.text), 'N7：S3 は「微分可能なら連続」を根拠にし、J の端点（片側の微分）の扱いを書く');
+    ok(s3.text.includes('{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）') && s3o.text.includes('{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）'),
+      'N7：ピカールの一意性の当てはめ（10-C で確かめた条件）は変えない'); }
+  // ---- 全体：命題・結論の部分は変えていない（N5 の文言を除く）
+  ok(K.theorems.filter(t => t.id !== 't.an.limit-laws').every(t => { const o = K10.byId.get(t.id); return t.statement === o.statement && JSON.stringify(t.conclusionParts || []) === JSON.stringify(o.conclusionParts || []) && JSON.stringify(t.hypotheses) === JSON.stringify(o.hypotheses); }),
+    '極限の基本性質（N5 の文言）を除き、すべての定理の命題・仮定・結論の部分は 3ef9154 と同じ');
   ok(FND.findings.filter(f => /^V10-1[3-9]$/.test(f.id)).every(f => f.status === 'fixed' && f.test && /Phase 10-C の N\d/.test(f.detail) && !f.reviewed), 'Phase 10-D の記録：10-C の指摘に対応し、修正したものにはテスト、人の確認はまだ');
 }
 

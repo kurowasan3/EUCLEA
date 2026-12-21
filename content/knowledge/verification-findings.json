@@ -797,6 +797,30 @@
       "detail": "Phase 10-C の N4（Phase 10 より前からある）。推論は成り立っていた。",
       "fix": "$y$ を固定したまま $x\\to a+0$ とすること、$|g(x)|\\to\\infty$ の定義（任意の $K$ に $\\eta$）、$\\frac1{g(x)}$・$\\frac{g(y)}{g(x)}$・$\\frac{f(y)}{g(x)}$ の評価を分けて書き、既存の 4ε の評価が要る 3 つの不等式を同時にみたす $K=\\max(1,|g(y)|,\\frac{|L||g(y)|}\\varepsilon,\\frac{|f(y)|}\\varepsilon)$ を明示した。$L=+\\infty$ の補足も $K=\\max(1,2|g(y)|,|f(y)|)$ で書いた。段の順序・分解の式・4ε の評価は変えない。局所補題（D-5）は変えない。",
       "test": "tests/kb.test.mjs（6g）。tests/math_verify.test.mjs：この K で 3 つの不等式が成り立つこと（無作為な値、数値）"
+    },
+    {
+      "id": "V10-18",
+      "target": "t.la.det-basic-properties",
+      "where": "S5",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "(v) の列の場合を書いていなかった（C5 は行と列を含む）",
+      "detail": "Phase 10-C の N6（Phase 10 より前からある）。",
+      "fix": "列の操作は転置すると行の操作になることを書き、行の場合を ${}^tA$ に使ってから (i) で戻す順を明示した。from に S2（(i)）を足した。新しい定理は足さない。",
+      "test": "tests/kb.test.mjs（6g）"
+    },
+    {
+      "id": "V10-19",
+      "target": "t.de.linear-system-eigen",
+      "where": "S2・S3",
+      "category": "reference",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "S2 の「線形結合も解」（微分の線形性と行列の積の線形性）と、S3 の「$x,y$ は $I$ で連続」（微分可能なら連続）の根拠を挙げていなかった",
+      "detail": "Phase 10-C の N7。S2 は 2 つの線形性を使う：微分の線形性（`t.an.derivative-rules` の和・定数倍。成分ごと）と、行列の積の線形性（`c.la.matrix`）。S3 の `t.an.differentiable-continuous` は「$a$ を含む開区間で定義され $a$ で微分可能」が仮定なので、区間 $J$ の内点にはそのまま使えるが、$J$ の端点（片側の微分）には同じ議論を当てはめる必要がある。$y$ は $\\mathbb R$ 上で定義されるのでそのまま使える。",
+      "fix": "S2 を書き直して 2 つの線形性を分け、uses に `t.an.derivative-rules`・`t.an.exp-properties`・`c.la.matrix` を足した。S3 に連続性の理由（端点では片側）を書き、uses に `t.an.differentiable-continuous` を足した。ピカールの一意性の当てはめは変えない。",
+      "test": "tests/kb.test.mjs（6g）"
     }
   ]
 }
