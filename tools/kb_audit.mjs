@@ -140,6 +140,7 @@ const DOCS = [
   ['docs/audit/phase8-mathematical-verification.md', '<!-- 自動生成ここから（node tools/kb_audit.mjs） -->', '<!-- 自動生成ここまで -->', blockText],
   ['docs/audit/phase9-proof-presentation.md', '<!-- 自動生成ここから（node tools/kb_audit.mjs・phase9） -->', '<!-- 自動生成ここまで（phase9） -->', b9Text],
   ['docs/audit/phase10-proof-fixes.md', '<!-- 自動生成ここから（node tools/kb_audit.mjs・phase10） -->', '<!-- 自動生成ここまで（phase10） -->', b10Text],
+  ['docs/audit/phase10d-fixes.md', null, null, null],
   ['README.md', null, null, null],
 ];
 const idTokens = (s) => { const out = []; for (const m of s.matchAll(/V(\d+)-(\d+)((?:・\d+)*)/g)) { out.push(`V${m[1]}-${m[2]}`); for (const x of m[3].split('・').filter(Boolean)) out.push(`V${m[1]}-${x}`); } return out; };
