@@ -684,7 +684,7 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
     ok(s5 && /有限個のベクトルの組/.test(s5.text) && /m\+1/.test(s5.text) && /無限個/.test(s5.text) && s5.from.includes('S4') && S('t.la.steinitz', 'S4').shows.includes('C1') && s5.shows.includes('C2'), 'V10-08：基底の個数（S5）は、基底の定義が有限であることと、無限個の集まりの m+1 個に前半（S4）を使うことを書く'); }
   // ---- D-9（V10-09）：関数の極限の段
   { const s6 = S('t.an.limit-laws', 'S6');
-    ok(/\\delta=\\min\(\\delta_1,\\delta_2\)/.test(s6.text) && /K=\\max\(K_1,K_2\)/.test(s6.text) && /\$a\$ の近くで有界/.test(s6.text) && /\(d\)（商/.test(s6.text), 'V10-09：関数の極限の段は、δ の最小・K の最大、有界性が「a の近く」になる理由、大小、商を書く');
+    ok(/\\delta=\\min\(\\delta_1,\\delta_2\)/.test(s6.text) && /K=\\max\(K_1,K_2\)/.test(s6.text) && /近づく先の近く（.*）で有界/.test(s6.text) && /\(d\)（商/.test(s6.text), 'V10-09：関数の極限の段は、δ の最小・K の最大、有界性が「近づく先の近く」になる理由（10-D の N5 で「a の近く」から書き替え）、大小、商を書く');
     ok(['S1', 'S2', 'S3', 'S4', 'S5'].every(x => s6.from.includes(x)) && !s6.uses.includes('t.an.limit-laws'), 'V10-09：from に S2（有界性）・S5（商）。同じ定理を uses には入れない（自分への辺になる）'); }
   // ---- D-10（V10-11）：9 定理の結論の部分と shows（Phase 10-A の A 表）
   { const MAP = {
@@ -725,7 +725,15 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   { const d = T('c.an.indeterminate-form');
     ok(d.relations.some(r => r.type === 'defines' && r.to === 'c.an.infinite-limit') && d.definition === K10.byId.get('c.an.indeterminate-form').definition, 'N2：不定形 → 無限大の極限（defines）。定義の本文は変えない');
     ok(['math', 'learn'].every(v => edgesOf(K, v).some(e => e.from === 'c.an.indeterminate-form' && e.to === 'c.an.infinite-limit')) && Object.values(auditKB(K).cycles).flat().length === 0, 'N2：数学的依存・学ぶ順の両方のグラフに辺があり、循環しない'); }
-  // PHASE10D-STAGE2
+  // ---- N3（V10-15）
+  { const s5 = S('t.an.limit-laws', 'S5');
+    ok(s5.from.join() === 'S1,S3' && /定数倍の性質（S1）/.test(s5.text) && !s5.uses.includes('t.an.limit-laws'), 'N3：S5 は S1（定数倍）を使うことを本文に書き、from に S1。同じ定理は uses に入れない'); }
+  // ---- N5（V10-16）
+  { const ll = T('t.an.limit-laws'), all = [ll.statement, ll.conclusion, ...ll.hypotheses.map(h => h.text), ...ll.conclusionParts.map(c => c.text), S('t.an.limit-laws', 'S6').text].join('\n');
+    ok(!/\$a\$ の近くで有界/.test(all) && !/\$a\$ の近くで \$g\\ne0\$/.test(all) && /x\\to\+\\infty\$ なら \$x\$ が十分大きい範囲/.test(ll.statement) && /x\\to-\\infty\$ なら \$x\$ が十分小さい範囲/.test(ll.statement) && /近づく先の近く/.test(S('t.an.limit-laws', 'S6').text),
+      'N5：「a の近くで有界」を「近づく先の近く」（x→a・片側・x→+∞・x→−∞ の範囲）に替えた（命題・仮定・結論・証明で同じ範囲）');
+    ok(S('t.an.limit-laws', 'S6').from.join() === S10('t.an.limit-laws', 'S6').from.join() && ll.conclusionParts.length === 6, 'N5：段のつながりと結論の部分は変えない'); }
+  // PHASE10D-STAGE3
   ok(FND.findings.filter(f => /^V10-1[3-9]$/.test(f.id)).every(f => f.status === 'fixed' && f.test && /Phase 10-C の N\d/.test(f.detail) && !f.reviewed), 'Phase 10-D の記録：10-C の指摘に対応し、修正したものにはテスト、人の確認はまだ');
 }
 

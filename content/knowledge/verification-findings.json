@@ -761,6 +761,30 @@
       "detail": "Phase 10-C の N2。関係の種類 `defines`（定義に使う概念）は、数学的な依存と学ぶ順の両方のグラフに入る。不定形の定義が無限大の極限を使うので、この種類が合う（`learning_prerequisite` は学ぶ順だけで、定義の依存を表さない）。",
       "fix": "`defines` → `c.an.infinite-limit` を足した。不定形の定義の本文は変えない。`c.an.infinite-limit` は不定形に依存しないので循環しない。",
       "test": "tests/kb.test.mjs（6g）：関係があり、数学的依存・学ぶ順のグラフで不定形 → 無限大の極限の辺があり、循環がない"
+    },
+    {
+      "id": "V10-15",
+      "target": "t.an.limit-laws",
+      "where": "S5",
+      "category": "reference",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "S5 の「右辺は $0$ に近づく」は定数倍の性質（S1）を使うが、from は S3 だけだった",
+      "detail": "Phase 10-C の N3。右辺 $\\frac{2|b_n-\\beta|}{|\\beta|^2}$ は $|b_n-\\beta|\\to0$ の定数倍で、$0$ に近づくことは S1（定数倍）から出る。ε で直接示すこともできる（$|b_n-\\beta|<\\frac{\\varepsilon|\\beta|^2}2$ となる番号をとる）が、本文は「右辺が $0$ に近づく」と書いているので S1 を使っている。左辺が右辺以下で $0$ に近づくことは極限の定義から出る。",
+      "fix": "本文に S1（定数倍）を使うことと、左辺を挟む ε の議論を書き、from に S1 を足した。同じ定理は uses に入れない。",
+      "test": "tests/kb.test.mjs（6g）"
+    },
+    {
+      "id": "V10-16",
+      "target": "t.an.limit-laws",
+      "where": "statement・H2・C6・S6",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "関数の極限の (iv)「$a$ の近くで有界」を $x\\to\\pm\\infty$ にもそのまま使っていた",
+      "detail": "Phase 10-C の N5。$x\\to+\\infty$ では「$x$ が十分大きい範囲」、$x\\to-\\infty$ では「$x$ が十分小さい範囲」と読む必要があった。証明（S6）が使う範囲（$\\pm x>K$）とは一致していた。",
+      "fix": "命題・H2・結論・C6・S6 の「$a$ の近く」を「近づく先の近く」とし、$x\\to a$・片側・$x\\to+\\infty$・$x\\to-\\infty$ のそれぞれの範囲を書いた。数学的な主張は変えない。",
+      "test": "tests/kb.test.mjs（6g）：「$a$ の近くで有界」が残っていない、4 つの範囲が書かれている"
     }
   ]
 }

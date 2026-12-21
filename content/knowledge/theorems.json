@@ -5145,7 +5145,7 @@
       "area": "an",
       "kind": "proposition",
       "category": "極限",
-      "statement": "$a_n\\to\\alpha,\\ b_n\\to\\beta$（実数）とする。(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$。(iv) 収束する数列は有界。(v) $\\beta\\ne0$ なら、ある番号から先で $b_n\\ne0$ で、$\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。関数の極限（$x\\to a$、片側極限 $x\\to a\\pm0$、$x\\to\\pm\\infty$。極限の値は実数）についても同じで、(iv) は「$a$ の近くで有界」、(v) は「$a$ の近くで $g\\ne0$」になる。",
+      "statement": "$a_n\\to\\alpha,\\ b_n\\to\\beta$（実数）とする。(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) すべての $n$ で $a_n\\le b_n$ なら $\\alpha\\le\\beta$。(iv) 収束する数列は有界。(v) $\\beta\\ne0$ なら、ある番号から先で $b_n\\ne0$ で、$\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。関数の極限（$x\\to a$、片側極限 $x\\to a\\pm0$、$x\\to\\pm\\infty$。極限の値は実数）についても同じで、(iv) は「近づく先の近く（$x\\to a$ なら $a$ の十分小さい近傍、片側極限なら片側の十分小さい近傍、$x\\to+\\infty$ なら $x$ が十分大きい範囲、$x\\to-\\infty$ なら $x$ が十分小さい範囲）で有界」、(v) は「その範囲で $g\\ne0$」になる。",
       "hypotheses": [
         {
           "id": "H1",
@@ -5153,14 +5153,14 @@
         },
         {
           "id": "H2",
-          "text": "（(iii) のみ）すべての $n$ で $a_n\\le b_n$（関数なら $a$ の近くで $f\\le g$）"
+          "text": "（(iii) のみ）すべての $n$ で $a_n\\le b_n$（関数なら近づく先の近くで $f\\le g$）"
         },
         {
           "id": "H3",
           "text": "（(v) のみ）$\\beta\\ne0$（関数なら $g(x)\\to\\beta\\ne0$）"
         }
       ],
-      "conclusion": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) $\\alpha\\le\\beta$。(iv) 収束する数列は有界（関数の極限なら、$a$ の近くで有界）。(v) $\\beta\\ne0$ なら $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。関数の極限でも同じ。",
+      "conclusion": "(i) $a_n+b_n\\to\\alpha+\\beta$、$ca_n\\to c\\alpha$。(ii) $a_nb_n\\to\\alpha\\beta$。(iii) $\\alpha\\le\\beta$。(iv) 収束する数列は有界（関数の極限なら、近づく先の近くで有界）。(v) $\\beta\\ne0$ なら $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。関数の極限でも同じ。",
       "intuition": "極限は和・積・大小の関係と両立する。ただし $<$ は極限で $\\le$ に弱まる。",
       "proofIdea": "$\\varepsilon$ を分けて三角不等式で評価する。積は、収束する数列が有界であることを使う。商は、分母が $|\\beta|/2$ より大きくなる範囲で逆数の差を評価し、積に直す。",
       "proof": {
@@ -5233,7 +5233,7 @@
           {
             "id": "S5",
             "role": "claim",
-            "text": "（商）H3 のもとで、$\\varepsilon=\\frac{|\\beta|}2>0$ に対する $N_1$ をとると、$n\\ge N_1$ で $|b_n-\\beta|<\\frac{|\\beta|}2$。三角不等式より $|b_n|\\ge|\\beta|-|b_n-\\beta|>\\frac{|\\beta|}2>0$ なので、$n\\ge N_1$ で $b_n\\ne0$（数列 $\\frac{a_n}{b_n}$ は $n\\ge N_1$ で定義され、最初の有限個の項は極限に関係しない）。このとき $\\left|\\frac1{b_n}-\\frac1\\beta\\right|=\\frac{|\\beta-b_n|}{|b_n||\\beta|}\\le\\frac{2|b_n-\\beta|}{|\\beta|^2}$（$|b_n|>\\frac{|\\beta|}2$ を使う）。右辺は $0$ に近づくので $\\frac1{b_n}\\to\\frac1\\beta$。(ii)（S3）を $a_n$ と $\\frac1{b_n}$ に使って $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。",
+            "text": "（商）H3 のもとで、$\\varepsilon=\\frac{|\\beta|}2>0$ に対する $N_1$ をとると、$n\\ge N_1$ で $|b_n-\\beta|<\\frac{|\\beta|}2$。三角不等式より $|b_n|\\ge|\\beta|-|b_n-\\beta|>\\frac{|\\beta|}2>0$ なので、$n\\ge N_1$ で $b_n\\ne0$（数列 $\\frac{a_n}{b_n}$ は $n\\ge N_1$ で定義され、最初の有限個の項は極限に関係しない）。このとき $\\left|\\frac1{b_n}-\\frac1\\beta\\right|=\\frac{|\\beta-b_n|}{|b_n||\\beta|}\\le\\frac{2|b_n-\\beta|}{|\\beta|^2}$（$|b_n|>\\frac{|\\beta|}2$ を使う）。右辺は $|b_n-\\beta|\\to0$（H1）の定数 $\\frac2{|\\beta|^2}$ 倍なので、定数倍の性質（S1）より $0$ に近づく。左辺はそれ以下なので、任意の $\\varepsilon>0$ に対し、右辺が $\\varepsilon$ 未満になる番号（と $N_1$ の大きいほう）から先で左辺も $\\varepsilon$ 未満で、$\\frac1{b_n}\\to\\frac1\\beta$。(ii)（S3）を $a_n$ と $\\frac1{b_n}$ に使って $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。",
             "uses": [
               "c.an.sequence-limit",
               "t.an.triangle-inequality"
@@ -5243,6 +5243,7 @@
               "H3"
             ],
             "from": [
+              "S1",
               "S3"
             ],
             "shows": [
@@ -5252,7 +5253,7 @@
           {
             "id": "S6",
             "role": "claim",
-            "text": "（関数の極限）近づく先は $x\\to a$、片側 $x\\to a\\pm0$、$x\\to\\pm\\infty$ のどれかとし、数列の「$n\\ge N$」の代わりに、それぞれ「$0<|x-a|<\\delta$」「$0<\\pm(x-a)<\\delta$」「$\\pm x>K$」の範囲を使う（定義は {{c:c.an.function-limit}}・{{c:c.an.infinite-limit}}。極限の値は実数）。(a) 2 つの条件 $|f(x)-\\alpha|<\\varepsilon_1$、$|g(x)-\\beta|<\\varepsilon_2$ が、それぞれ $\\delta_1$、$\\delta_2$ の範囲で成り立てば、$\\delta=\\min(\\delta_1,\\delta_2)$ の範囲（$x\\to\\pm\\infty$ なら $K=\\max(K_1,K_2)$）で両方が成り立つ。これが S1 で 2 つの番号の大きいほうをとったことに当たり、和・定数倍が出る。(b)（有界性、S2 の代わり）$\\varepsilon=1$ に対する範囲で $|g(x)|\\le|\\beta|+1$（三角不等式）。数列と違い、その範囲の外では有界とは限らないので、(iv) は「$a$ の近くで有界」で、積の評価（S3）はこの範囲の中で行う。(c)（大小、S4 の代わり）$\\alpha>\\beta$ なら、$\\varepsilon=\\frac{\\alpha-\\beta}2$ に対する 2 つの範囲の共通部分で $f(x)>g(x)$。H2 の範囲との共通部分にも定義域の点がある（$f,g$ は $a$ の近くで定義されている）ので矛盾。(d)（商、S5 の代わり）$\\varepsilon=\\frac{|\\beta|}2$ に対する範囲で $|g(x)|>\\frac{|\\beta|}2$ なので $g\\ne0$、その範囲で S5 と同じ評価。数列の版（S1〜S5）とは「範囲のとり方」だけが違い、評価の式は同じ。",
+            "text": "（関数の極限）近づく先は $x\\to a$、片側 $x\\to a\\pm0$、$x\\to\\pm\\infty$ のどれかとし、数列の「$n\\ge N$」の代わりに、それぞれ「$0<|x-a|<\\delta$」「$0<\\pm(x-a)<\\delta$」「$\\pm x>K$」の範囲を使う（定義は {{c:c.an.function-limit}}・{{c:c.an.infinite-limit}}。極限の値は実数）。(a) 2 つの条件 $|f(x)-\\alpha|<\\varepsilon_1$、$|g(x)-\\beta|<\\varepsilon_2$ が、それぞれ $\\delta_1$、$\\delta_2$ の範囲で成り立てば、$\\delta=\\min(\\delta_1,\\delta_2)$ の範囲（$x\\to\\pm\\infty$ なら $K=\\max(K_1,K_2)$）で両方が成り立つ。これが S1 で 2 つの番号の大きいほうをとったことに当たり、和・定数倍が出る。(b)（有界性、S2 の代わり）$\\varepsilon=1$ に対する範囲で $|g(x)|\\le|\\beta|+1$（三角不等式）。数列と違い、その範囲の外では有界とは限らないので、(iv) は「近づく先の近く（$x\\to a$ なら $a$ の十分小さい近傍、片側極限なら片側の十分小さい近傍、$x\\to+\\infty$ なら $x$ が十分大きい範囲、$x\\to-\\infty$ なら $x$ が十分小さい範囲）で有界」で、積の評価（S3）はこの範囲の中で行う。(c)（大小、S4 の代わり）$\\alpha>\\beta$ なら、$\\varepsilon=\\frac{\\alpha-\\beta}2$ に対する 2 つの範囲の共通部分で $f(x)>g(x)$。H2 の範囲との共通部分にも定義域の点がある（$f,g$ は近づく先の近くで定義されている）ので矛盾。(d)（商、S5 の代わり）$\\varepsilon=\\frac{|\\beta|}2$ に対する範囲で $|g(x)|>\\frac{|\\beta|}2$ なので $g\\ne0$、その範囲で S5 と同じ評価。数列の版（S1〜S5）とは「範囲のとり方」だけが違い、評価の式は同じ。",
             "uses": [
               "c.an.function-limit",
               "c.an.infinite-limit",
@@ -5358,7 +5359,7 @@
         },
         {
           "id": "C6",
-          "text": "関数の極限（両側・片側・$x\\to\\pm\\infty$、値は実数）でも (i)〜(v) が成り立つ（(iv) は「$a$ の近くで有界」、(v) は「$a$ の近くで $g\\ne0$」）"
+          "text": "関数の極限（両側・片側・$x\\to\\pm\\infty$、値は実数）でも (i)〜(v) が成り立つ（(iv) は「近づく先の近くで有界」、(v) は「その範囲で $g\\ne0$」）"
         }
       ]
     },
