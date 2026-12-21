@@ -785,6 +785,18 @@
       "detail": "Phase 10-C の N5。$x\\to+\\infty$ では「$x$ が十分大きい範囲」、$x\\to-\\infty$ では「$x$ が十分小さい範囲」と読む必要があった。証明（S6）が使う範囲（$\\pm x>K$）とは一致していた。",
       "fix": "命題・H2・結論・C6・S6 の「$a$ の近く」を「近づく先の近く」とし、$x\\to a$・片側・$x\\to+\\infty$・$x\\to-\\infty$ のそれぞれの範囲を書いた。数学的な主張は変えない。",
       "test": "tests/kb.test.mjs（6g）：「$a$ の近くで有界」が残っていない、4 つの範囲が書かれている"
+    },
+    {
+      "id": "V10-17",
+      "target": "t.an.lhopital",
+      "where": "S4",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "S4 で、$|g(x)|\\to\\infty$ から $\\frac{g(y)}{g(x)}\\to0$・$\\frac{f(y)}{g(x)}\\to0$ を出す部分（$\\frac1{g(x)}\\to0$）を書いていなかった",
+      "detail": "Phase 10-C の N4（Phase 10 より前からある）。推論は成り立っていた。",
+      "fix": "$y$ を固定したまま $x\\to a+0$ とすること、$|g(x)|\\to\\infty$ の定義（任意の $K$ に $\\eta$）、$\\frac1{g(x)}$・$\\frac{g(y)}{g(x)}$・$\\frac{f(y)}{g(x)}$ の評価を分けて書き、既存の 4ε の評価が要る 3 つの不等式を同時にみたす $K=\\max(1,|g(y)|,\\frac{|L||g(y)|}\\varepsilon,\\frac{|f(y)|}\\varepsilon)$ を明示した。$L=+\\infty$ の補足も $K=\\max(1,2|g(y)|,|f(y)|)$ で書いた。段の順序・分解の式・4ε の評価は変えない。局所補題（D-5）は変えない。",
+      "test": "tests/kb.test.mjs（6g）。tests/math_verify.test.mjs：この K で 3 つの不等式が成り立つこと（無作為な値、数値）"
     }
   ]
 }

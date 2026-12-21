@@ -733,7 +733,14 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
     ok(!/\$a\$ の近くで有界/.test(all) && !/\$a\$ の近くで \$g\\ne0\$/.test(all) && /x\\to\+\\infty\$ なら \$x\$ が十分大きい範囲/.test(ll.statement) && /x\\to-\\infty\$ なら \$x\$ が十分小さい範囲/.test(ll.statement) && /近づく先の近く/.test(S('t.an.limit-laws', 'S6').text),
       'N5：「a の近くで有界」を「近づく先の近く」（x→a・片側・x→+∞・x→−∞ の範囲）に替えた（命題・仮定・結論・証明で同じ範囲）');
     ok(S('t.an.limit-laws', 'S6').from.join() === S10('t.an.limit-laws', 'S6').from.join() && ll.conclusionParts.length === 6, 'N5：段のつながりと結論の部分は変えない'); }
-  // PHASE10D-STAGE3
+  // ---- N4（V10-17）
+  { const s4 = S('t.an.lhopital', 'S4'), s4o = S10('t.an.lhopital', 'S4');
+    ok(/\$y\$ は固定したまま/.test(s4.text) && /任意の \$K>0\$ に \$\\eta>0\$/.test(s4.text) && /\\left\|\\frac1\{g\(x\)\}\\right\|<\\frac1K/.test(s4.text) && /\\left\|\\frac\{g\(y\)\}\{g\(x\)\}\\right\|<\\frac\{\|g\(y\)\|\}K/.test(s4.text) && /\\left\|\\frac\{f\(y\)\}\{g\(x\)\}\\right\|<\\frac\{\|f\(y\)\|\}K/.test(s4.text),
+      'N4：y を固定、|g(x)|→∞ の定義（任意の K に η）、1/g(x)・g(y)/g(x)・f(y)/g(x) の評価を分けて書く');
+    ok(/K=\\max\\left\(1,\\ \|g\(y\)\|,\\ \\frac\{\|L\|\|g\(y\)\|\}\\varepsilon,\\ \\frac\{\|f\(y\)\|\}\\varepsilon\\right\)/.test(s4.text) && /a<x<\\min\(y,a\+\\eta\)/.test(s4.text) && /K=\\max\(1,\\ 2\|g\(y\)\|,\\ \|f\(y\)\|\)/.test(s4.note), 'N4：3 つの不等式を同時にみたす K と x の範囲、L=+∞ の補足の K');
+    ok(s4.text.includes('(Q(x)-L)\\left(1-\\frac{g(y)}{g(x)}\\right)-L\\frac{g(y)}{g(x)}+\\frac{f(y)}{g(x)}') && /4\\varepsilon/.test(s4.text) && JSON.stringify([s4.uses, s4.from, s4.hypotheses, s4.lemmas, s4.shows]) === JSON.stringify([s4o.uses, s4o.from, s4o.hypotheses, s4o.lemmas, s4o.shows]),
+      'N4：分解の式・4ε の評価・根拠・段のつながりは変えない'); }
+  // PHASE10D-STAGE4
   ok(FND.findings.filter(f => /^V10-1[3-9]$/.test(f.id)).every(f => f.status === 'fixed' && f.test && /Phase 10-C の N\d/.test(f.detail) && !f.reviewed), 'Phase 10-D の記録：10-C の指摘に対応し、修正したものにはテスト、人の確認はまだ');
 }
 

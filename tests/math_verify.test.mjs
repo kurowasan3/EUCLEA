@@ -211,6 +211,17 @@ for (const [name, phi, dphi, al, be, f] of subCases) ok(Math.abs(simpson(f, phi(
   ok([1e-2, 1e-4, 1e-6].every(x => Math.abs(dfx(x, 1.5 * Math.sqrt(x)) - 1 / (32 * Math.sqrt(x))) < 1e-9 && Math.abs((f(x * (1 + 1e-7), 1.5 * Math.sqrt(x)) - f(x * (1 - 1e-7), 1.5 * Math.sqrt(x))) / (2e-7 * x) - dfx(x, 1.5 * Math.sqrt(x))) < 1e-3 * dfx(x, 1.5 * Math.sqrt(x))),
     '例：∂f/∂x は t=(3/2)√x で 1/(32√x)（式と差分が一致し、x→0 で有界でない）');
   ok(Math.max(...[1e-2, 1e-4, 1e-6].map(x => Math.max(...Array.from({ length: 50 }, (_, i) => Math.abs(f(x, i / 49)))) / Math.sqrt(x))) <= 1 / 16 + 1e-15, '例：|f| ≤ √|x|/16（f は (0,0) で連続）'); }
+// ---------------------------------------------------------------- ロピタル S4（10-D の N4）：K=max(1,|g(y)|,|L||g(y)|/ε,|f(y)|/ε) で |g(x)|>K なら 3 つの不等式が同時に成り立つ
+{ let good = true, inf = true;
+  for (let i = 0; i < 5000; i++) {
+    const gy = (rnd() - 0.5) * 20, fy = (rnd() - 0.5) * 20, L = (rnd() - 0.5) * 20, eps = 1e-3 + rnd();
+    const K = Math.max(1, Math.abs(gy), Math.abs(L) * Math.abs(gy) / eps, Math.abs(fy) / eps), gx = (rnd() < 0.5 ? -1 : 1) * K * (1 + 1e-9 + rnd() * 10);
+    good &&= Math.abs(1 / gx) < 1 / K && Math.abs(1 - gy / gx) <= 2 && Math.abs(L * gy / gx) <= eps && Math.abs(fy / gx) <= eps;
+    const K2 = Math.max(1, 2 * Math.abs(gy), Math.abs(fy)), gx2 = (rnd() < 0.5 ? -1 : 1) * K2 * (1 + 1e-9 + rnd() * 10);
+    inf &&= 1 - gy / gx2 > 0.5 && Math.abs(fy / gx2) <= 1;
+  }
+  ok(good, 'ロピタル S4：この K で |g(x)|>K なら |1−g(y)/g(x)|≤2・|L g(y)/g(x)|≤ε・|f(y)/g(x)|≤ε（無作為な 5000 組、数値）');
+  ok(inf, 'ロピタル S4 の補足：K=max(1,2|g(y)|,|f(y)|) で |g(x)|>K なら 1−g(y)/g(x)>1/2・|f(y)/g(x)|≤1（数値）'); }
 
 console.log(`${n - bad}/${n} 件通過（数値による確かめ。証明ではない）`);
 process.exitCode = bad ? 1 : 0;
