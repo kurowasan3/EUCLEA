@@ -4863,7 +4863,7 @@
           {
             "id": "S2",
             "role": "claim",
-            "text": "$y(t)=\\sum_ic_ie^{\\lambda_it}v_i$ とする。各成分は $e^{\\lambda_it}$ の定数倍の和なので、微分の線形性（和と定数倍）から $y'(t)=\\sum_ic_i\\lambda_ie^{\\lambda_it}v_i$。一方、行列の積の線形性から $Ay(t)=\\sum_ic_ie^{\\lambda_it}Av_i$ で、S1（$Av_i=\\lambda_iv_i$）より $y'=Ay$。よって $y$ は $\\mathbb R$ 上の解。",
+            "text": "$y(t)=\\sum_ic_ie^{\\lambda_it}v_i$ とする。各成分は $e^{\\lambda_it}$ の定数倍の和なので、微分の線形性（和と定数倍）と、指数関数の微分 $(e^{\\lambda_it})'=\\lambda_ie^{\\lambda_it}$（{{t:t.an.exp-properties}}の (iv)、結論の C4）から $y'(t)=\\sum_ic_i\\lambda_ie^{\\lambda_it}v_i$。一方、行列の積の線形性から $Ay(t)=\\sum_ic_ie^{\\lambda_it}Av_i$ で、S1（$Av_i=\\lambda_iv_i$）より $y'=Ay$。よって $y$ は $\\mathbb R$ 上の解。",
             "uses": [
               "c.de.linear-system",
               "t.an.derivative-rules",
@@ -4880,7 +4880,7 @@
           {
             "id": "S3",
             "role": "claim",
-            "text": "$t_0\\in J$ をとる。$v_1,\\dots,v_n$ は $\\mathbb R^n$（次元 $n$）の $n$ 個の一次独立なベクトルなので、基底の延長で付け加えるベクトルはなく、$\\mathbb R^n$ の基底。よって $x(t_0)=\\sum d_iv_i$ と書ける。$c_i=d_ie^{-\\lambda_it_0}$、$y(t)=\\sum c_ie^{\\lambda_it}v_i$ とおくと、S2 より $y$ は $\\mathbb R$ 上の解で $y(t_0)=x(t_0)$。$J$ の中の、$t_0$ を含む 1 点でない有界閉区間 $I=[\\alpha,\\beta]$ を任意にとる。$x,y$ は $I$ で連続（各成分について、微分可能なら連続。$J$ の端点では片側の微分なので、同じ議論 $x(t_0+h)-x(t_0)=h\\cdot\\frac{x(t_0+h)-x(t_0)}h\\to0$ で片側の連続）なので、各成分に最大値・最小値の定理を使って、ある $B$ で $I$ 上 $\\|x(t)-x(t_0)\\|,\\|y(t)-x(t_0)\\|\\le B$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）から $I$ 上で $x=y$。$J$ のどの点も、そのような $I$（$t_0$ とその点を両端に含む区間）に入るので、$J$ 上で $x=y$。",
+            "text": "$t_0\\in J$ をとる。$v_1,\\dots,v_n$ は $\\mathbb R^n$（次元 $n$）の $n$ 個の一次独立なベクトルなので、基底の延長で付け加えるベクトルはなく、$\\mathbb R^n$ の基底。よって $x(t_0)=\\sum d_iv_i$ と書ける。$c_i=d_ie^{-\\lambda_it_0}$、$y(t)=\\sum c_ie^{\\lambda_it}v_i$ とおくと、S2 より $y$ は $\\mathbb R$ 上の解で $y(t_0)=x(t_0)$。$J$ の中の、$t_0$ を含む 1 点でない有界閉区間 $I=[\\alpha,\\beta]$ を任意にとる。$x,y$ は $I$ で連続である。$y$ は $\\mathbb R$ 上で微分可能なので、各成分に「微分可能なら連続」を使う。$x$ は、$J$ の内点では同じく「微分可能なら連続」。$J$ に属する端点 $s$ では、H4 の仮定は片側の微分可能性（端点では片側）なので、$h$ を $s+h\\in J$ となる向きだけに限ると、差分商 $\\frac{x(s+h)-x(s)}h$ は $h\\to0$ で有限の $x'(s)$ に近づく（H4）。極限をもつので $0$ の近くで有界で（極限の基本性質の (iv)、片側）、$x(s+h)-x(s)=h\\cdot\\frac{x(s+h)-x(s)}h\\to0\\cdot x'(s)=0$（積の極限 (ii)、各成分ごと）。よって $x$ は $s$ で片側に連続（$J$ の外は考えない）。こうして $x,y$ は $I$ で連続なので、各成分に最大値・最小値の定理を使って、ある $B$ で $I$ 上 $\\|x(t)-x(t_0)\\|,\\|y(t)-x(t_0)\\|\\le B$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）から $I$ 上で $x=y$。$J$ のどの点も、そのような $I$（$t_0$ とその点を両端に含む区間）に入るので、$J$ 上で $x=y$。",
             "uses": [
               "t.de.picard-lindelof-vector",
               "c.la.norm",
@@ -4888,7 +4888,8 @@
               "c.la.linear-independence",
               "t.la.basis-extension",
               "c.la.basis-dimension",
-              "t.an.differentiable-continuous"
+              "t.an.differentiable-continuous",
+              "t.an.limit-laws"
             ],
             "hypotheses": [
               "H1",

@@ -821,6 +821,30 @@
       "detail": "Phase 10-C の N7。S2 は 2 つの線形性を使う：微分の線形性（`t.an.derivative-rules` の和・定数倍。成分ごと）と、行列の積の線形性（`c.la.matrix`）。S3 の `t.an.differentiable-continuous` は「$a$ を含む開区間で定義され $a$ で微分可能」が仮定なので、区間 $J$ の内点にはそのまま使えるが、$J$ の端点（片側の微分）には同じ議論を当てはめる必要がある。$y$ は $\\mathbb R$ 上で定義されるのでそのまま使える。",
       "fix": "S2 を書き直して 2 つの線形性を分け、uses に `t.an.derivative-rules`・`t.an.exp-properties`・`c.la.matrix` を足した。S3 に連続性の理由（端点では片側）を書き、uses に `t.an.differentiable-continuous` を足した。ピカールの一意性の当てはめは変えない。",
       "test": "tests/kb.test.mjs（6g）"
+    },
+    {
+      "id": "V10-20",
+      "target": "t.de.linear-system-eigen",
+      "where": "S3",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "10-D（N7）で S3 に書いた端点の連続性の式が、初期時刻と同じ文字 $t_0$ を端点に使っていた",
+      "detail": "Phase 10-D の後の確認で見つけた。$t_0$ は S3 の冒頭で初期時刻を表す。推論は成り立つが、初期時刻での連続性と読める書き方だった。端点での連続性に使う仮定は H4 の「$J$ の各点で微分可能（端点では片側）」：$J$ に属する端点 $s$ では、片側の差分商が有限の $x'(s)$ に近づく。内点だけの微分可能性を仮定しているのではないので、追加の仮定は要らない。",
+      "fix": "端点を $s$ とし、$h$ を $s+h\\in J$ の向きに限り、差分商が極限 $x'(s)$（H4）をもつので $0$ の近くで有界（極限の基本性質 (iv)）、$x(s+h)-x(s)=h\\cdot$（差分商）$\\to0$（積の極限）と書いた。uses に `t.an.limit-laws`。$y$ は $\\mathbb R$ 上で微分可能なので「微分可能なら連続」をそのまま使う。ピカールの一意性の当てはめは変えない。",
+      "test": "tests/kb.test.mjs（6g）：S3 の端点の式に $t_0$ がなく $s$ で書かれ、H4 を根拠にする"
+    },
+    {
+      "id": "V10-21",
+      "target": "t.de.linear-system-eigen",
+      "where": "S2",
+      "category": "reference",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "S2 は指数関数の微分 $(e^{\\lambda_it})'=\\lambda_ie^{\\lambda_it}$ を使うが、本文にその根拠を書いていなかった（uses には 10-D で `t.an.exp-properties` を足していた）",
+      "detail": "Phase 10-D の後の確認で見つけた。$y'$ の係数 $\\lambda_i$ はこの公式から出る。",
+      "fix": "本文に $(e^{\\lambda_it})'=\\lambda_ie^{\\lambda_it}$（`t.an.exp-properties` の (iv)、C4）を書いた。微分の線形性・行列の積の線形性の説明は変えない。",
+      "test": "tests/kb.test.mjs（6g）"
     }
   ]
 }

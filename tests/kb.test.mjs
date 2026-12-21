@@ -747,7 +747,12 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   // ---- N7（V10-19）
   { const s2 = S('t.de.linear-system-eigen', 'S2'), s3 = S('t.de.linear-system-eigen', 'S3'), s3o = S10('t.de.linear-system-eigen', 'S3');
     ok(/微分の線形性（和と定数倍）/.test(s2.text) && /行列の積の線形性/.test(s2.text) && ['t.an.derivative-rules', 'c.la.matrix'].every(x => s2.uses.includes(x)), 'N7：S2 は微分の線形性（derivative-rules）と行列の積の線形性（c.la.matrix）を分けて使う');
-    ok(s3.uses.includes('t.an.differentiable-continuous') && /端点では片側の微分なので/.test(s3.text), 'N7：S3 は「微分可能なら連続」を根拠にし、J の端点（片側の微分）の扱いを書く');
+    ok(s3.uses.includes('t.an.differentiable-continuous') && /\$J\$ に属する端点 \$s\$ では、H4 の仮定は片側の微分可能性/.test(s3.text), 'N7：S3 は「微分可能なら連続」を根拠にし、J の端点（片側の微分、H4）の扱いを書く（10-D の追加修正で文言を書き替え）');
+    // 10-D の追加修正（V10-20・V10-21）：端点の記号と、指数関数の微分の根拠
+    ok(!s3.text.includes('x(t_0+h)') && s3.text.includes('x(s+h)-x(s)=h\\cdot\\frac{x(s+h)-x(s)}h\\to0\\cdot x\'(s)=0') && /\$s\+h\\in J\$ となる向きだけ/.test(s3.text) && /0\$ の近くで有界/.test(s3.text) && s3.uses.includes('t.an.limit-laws'),
+      'V10-20：端点は初期時刻 t₀ と別の文字 s で書き、h を s+h∈J の向きに限り、差分商が x\'(s)（H4）に近づくので有界、積の極限で 0');
+    ok(s2.text.includes("(e^{\\lambda_it})'=\\lambda_ie^{\\lambda_it}") && s2.text.includes('{{t:t.an.exp-properties}}の (iv)') && /微分の線形性（和と定数倍）/.test(s2.text) && /行列の積の線形性/.test(s2.text) && s2.uses.includes('t.an.exp-properties'),
+      'V10-21：S2 は指数関数の微分（exp-properties の (iv)）を本文で根拠にし、2 つの線形性の説明は残す');
     ok(s3.text.includes('{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）') && s3o.text.includes('{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）'),
       'N7：ピカールの一意性の当てはめ（10-C で確かめた条件）は変えない'); }
   // ---- 全体：命題・結論の部分は変えていない（N5 の文言を除く）
