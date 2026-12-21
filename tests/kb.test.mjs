@@ -701,9 +701,32 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   { const statusAt = (f, ph) => { const h = (f.history || []).filter(x => x.phase > ph).sort((a, b) => a.phase - b.phase)[0]; return h ? h.from : f.status; };
     const F9 = J('tests/fixtures/kb-v2-phase9/verification-findings.json');
     ok(F9.findings.every(f => F[f.id] && statusAt(F[f.id], 9) === f.status), 'Phase 9 の記録の状態は、history から戻すと保存した Phase 9 の記録と一致する');
-    const v10 = FND.findings.filter(f => f.id.startsWith('V10-'));
+    const v10 = FND.findings.filter(f => f.id.startsWith('V10-') && +f.id.split('-')[1] <= 12);   // Phase 10-B の記録（10-D の V10-13〜 は 6g）
     ok(v10.length === 12 && v10.every(f => f.status !== 'fixed' || f.test) && v10.every(f => !f.reviewed), `Phase 10 の記録（${v10.length} 件）：修正したものには確かめるテスト、人の確認はまだ`);
     ok(FND.findings.every(f => (f.history || []).every(h => [9, 10].includes(h.phase) && h.from && h.to && h.reason)), 'history の形（Phase・変更前・変更後・理由）'); }
+}
+
+// ---------------------------------------------------------------- 6g. Phase 10-D：Phase 10-C の監査（docs/audit/phase10c-audit.md）の指摘 N1〜N7
+{
+  const fx = (d) => ({ schema: KB_SCHEMA, concepts: J(`${d}/concepts.json`).records, theorems: J(`${d}/theorems.json`).records, links: J(`${d}/problem-links.json`).links });
+  const p10 = fx('tests/fixtures/kb-v2-phase10'), r10 = validateKB(p10, ctx), K10 = indexKB(p10);
+  const FND = J('content/knowledge/verification-findings.json'), F = Object.fromEntries(FND.findings.map(f => [f.id, f]));
+  const T = (id) => K.byId.get(id), S = (id, sid) => T(id).proof.steps.find(x => x.id === sid), S10 = (id, sid) => K10.byId.get(id).proof.steps.find(x => x.id === sid);
+  ok(r10.ok && r10.warnings.length === 0 && K10.all.every(x => K.byId.has(x.id)) && K10.all.length === K.all.length, 'Phase 10-B（3ef9154）のデータもそのまま検査を通り、項目は増減しない');
+  // 変えないもの：D-2 の例・D-4 の定義の本文・D-5 の局所補題
+  ok(JSON.stringify(T('t.an.leibniz-integral-rule').failures) === JSON.stringify(K10.byId.get('t.an.leibniz-integral-rule').failures), 'D-2 の例（ライプニッツの failures）は変えない');
+  ok(['c.an.function-limit', 'c.an.infinite-limit'].every(id => T(id).definition === K10.byId.get(id).definition && T(id).explanation === K10.byId.get(id).explanation), 'D-4 の極限の定義の本文は変えない');
+  ok(['t.an.lhopital', 't.an.lhopital-infinity'].every(id => JSON.stringify(T(id).proof.lemmas) === JSON.stringify(K10.byId.get(id).proof.lemmas)), 'D-5 の局所補題（ロピタルの 2 定理）は変えない');
+  // ---- N1（V10-13）
+  { const c = T('c.an.continuity'), c10 = K10.byId.get('c.an.continuity'), first = (d) => d.split('。')[0];
+    ok(first(c.definition) === first(c10.definition) && /\(a\)/.test(c.definition) && /\(b\)/.test(c.definition) && /\(c\) 一般に、\$a\$ が \$D\$ の集積点/.test(c.definition) && /孤立点/.test(c.definition) && !/\$a\$ が定義域の集積点なら、これは/.test(c.definition),
+      'N1：連続性の定義の文は変えず、極限との関係を (a) 両側・(b) 端点のような点（片側）・(c) 一般の集積点（定義域の点だけで近づく）に分け、孤立点を書く'); }
+  // ---- N2（V10-14）
+  { const d = T('c.an.indeterminate-form');
+    ok(d.relations.some(r => r.type === 'defines' && r.to === 'c.an.infinite-limit') && d.definition === K10.byId.get('c.an.indeterminate-form').definition, 'N2：不定形 → 無限大の極限（defines）。定義の本文は変えない');
+    ok(['math', 'learn'].every(v => edgesOf(K, v).some(e => e.from === 'c.an.indeterminate-form' && e.to === 'c.an.infinite-limit')) && Object.values(auditKB(K).cycles).flat().length === 0, 'N2：数学的依存・学ぶ順の両方のグラフに辺があり、循環しない'); }
+  // PHASE10D-STAGE2
+  ok(FND.findings.filter(f => /^V10-1[3-9]$/.test(f.id)).every(f => f.status === 'fixed' && f.test && /Phase 10-C の N\d/.test(f.detail) && !f.reviewed), 'Phase 10-D の記録：10-C の指摘に対応し、修正したものにはテスト、人の確認はまだ');
 }
 
 // ---------------------------------------------------------------- 7. 検算（厳密な計算と数値計算を分ける）

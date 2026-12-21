@@ -2,7 +2,7 @@
   "schema": "euclea.verify/1",
   "phase": 10,
   "version": "v0.15.0",
-  "note": "Phase 8（数学的内容と学習経路の監査）・Phase 9（再検証と証明の表示）・Phase 10（独立検証に基づく修正）で見つけた問題の記録。ID の V8-・V9-・V10- が見つけた Phase。すべて AI（Claude）による監査で、人による確認はまだ（reviewed: false）。category：proof-gap＝証明の不備（推論が成り立たない・飛躍）、hypothesis＝仮定・条件の不足や食い違い、omission＝説明の省略（推論は成り立つが、使う事実や議論を書いていない）、unregistered＝未登録の事実、reference＝本文の参照の誤り、link＝問題との関係、path＝学習経路。status：fixed＝修正した、open＝未解決、wontfix＝修正しない（理由を書く）、noissue＝確かめて問題がなかった（変更なし、または推論を変えない補足だけ）。Phase 9 で状態を変えた記録には history（変更前の状態・Phase・理由）を書く。check＝検査の不足（検査で見つけられなかった型の問題）、record＝監査の記録・報告の誤り。",
+  "note": "Phase 8（数学的内容と学習経路の監査）・Phase 9（再検証と証明の表示）・Phase 10（独立検証に基づく修正。10-D は 10-C の監査の指摘 N1〜N7 の修正）で見つけた問題の記録。ID の V8-・V9-・V10- が見つけた Phase。すべて AI（Claude）による監査で、人による確認はまだ（reviewed: false）。category：proof-gap＝証明の不備（推論が成り立たない・飛躍）、hypothesis＝仮定・条件の不足や食い違い、omission＝説明の省略（推論は成り立つが、使う事実や議論を書いていない）、unregistered＝未登録の事実、reference＝本文の参照の誤り、link＝問題との関係、path＝学習経路。status：fixed＝修正した、open＝未解決、wontfix＝修正しない（理由を書く）、noissue＝確かめて問題がなかった（変更なし、または推論を変えない補足だけ）。Phase 9 で状態を変えた記録には history（変更前の状態・Phase・理由）を書く。check＝検査の不足（検査で見つけられなかった型の問題）、record＝監査の記録・報告の誤り。",
   "findings": [
     {
       "id": "V8-01",
@@ -737,6 +737,30 @@
       "detail": "Phase 10-A の A 表・C-4・C-7（confirmed）。同じ AI が書いたので完全に独立な監査ではない。",
       "fix": "推論は変えない（結論の部分と shows だけ、V10-11）。",
       "test": ""
+    },
+    {
+      "id": "V10-13",
+      "target": "c.an.continuity",
+      "where": "definition",
+      "category": "omission",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "「$a$ が定義域の集積点なら $\\lim_{x\\to a}f(x)=f(a)$ と同じ」が、両側極限の定義（$a$ を除いたまわり全体で定義）を使えない区間の端点も含んでいた",
+      "detail": "Phase 10-C の N1（Phase 10 より前からある）。連続性の定義（ε-δ、$|x-a|<\\delta$ をみたす定義域の $x$）は変わらない。",
+      "fix": "極限との関係を (a) 両側のまわりで定義（両側極限）、(b) 区間の端点（片側極限）、(c) 一般の集積点（定義域の点だけで近づく極限、(a)・(b) はその特別な場合）に分け、孤立点では必ず連続であることを書いた。定義の文そのものは変えない。",
+      "test": "tests/kb.test.mjs（6g）：定義の最初の文が Phase 10 と同じで、(a)〜(c) と孤立点の文がある"
+    },
+    {
+      "id": "V10-14",
+      "target": "c.an.indeterminate-form",
+      "where": "relations",
+      "category": "reference",
+      "severity": "minor",
+      "status": "fixed",
+      "summary": "不定形の定義は $\\frac\\infty\\infty$・$0\\cdot\\infty$・$\\infty-\\infty$ などを挙げるのに、無限大への発散の定義（`c.an.infinite-limit`）を参照していなかった",
+      "detail": "Phase 10-C の N2。関係の種類 `defines`（定義に使う概念）は、数学的な依存と学ぶ順の両方のグラフに入る。不定形の定義が無限大の極限を使うので、この種類が合う（`learning_prerequisite` は学ぶ順だけで、定義の依存を表さない）。",
+      "fix": "`defines` → `c.an.infinite-limit` を足した。不定形の定義の本文は変えない。`c.an.infinite-limit` は不定形に依存しないので循環しない。",
+      "test": "tests/kb.test.mjs（6g）：関係があり、数学的依存・学ぶ順のグラフで不定形 → 無限大の極限の辺があり、循環がない"
     }
   ]
 }
