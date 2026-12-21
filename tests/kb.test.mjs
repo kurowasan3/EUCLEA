@@ -721,6 +721,10 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   { const c = T('c.an.continuity'), c10 = K10.byId.get('c.an.continuity'), first = (d) => d.split('。')[0];
     ok(first(c.definition) === first(c10.definition) && /\(a\)/.test(c.definition) && /\(b\)/.test(c.definition) && /\(c\) 一般に、\$a\$ が \$D\$ の集積点/.test(c.definition) && /孤立点/.test(c.definition) && !/\$a\$ が定義域の集積点なら、これは/.test(c.definition),
       'N1：連続性の定義の文は変えず、極限との関係を (a) 両側・(b) 端点のような点（片側）・(c) 一般の集積点（定義域の点だけで近づく）に分け、孤立点を書く'); }
+  // 10-D の追加修正（V10-22）：孤立点では連続だが極限は考えない
+  { const c = T('c.an.continuity');
+    ok(/孤立点では極限を考えない/.test(c.definition) && /集積点であることを前提とする/.test(c.definition) && /「極限が \$f\(a\)\$ に等しい」という言い換えは使えない/.test(c.definition) && /\(a\)/.test(c.definition) && /\(c\) 一般に/.test(c.definition),
+      'V10-22：孤立点では連続だが、極限は集積点を前提とするので考えない（(a)〜(c) は残す）'); }
   // ---- N2（V10-14）
   { const d = T('c.an.indeterminate-form');
     ok(d.relations.some(r => r.type === 'defines' && r.to === 'c.an.infinite-limit') && d.definition === K10.byId.get('c.an.indeterminate-form').definition, 'N2：不定形 → 無限大の極限（defines）。定義の本文は変えない');
