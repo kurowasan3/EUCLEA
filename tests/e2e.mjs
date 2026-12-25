@@ -77,7 +77,7 @@ try {
     ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     // コースの切り替え：検定コースでは難易度が 易・標準・難 の3つになり、その級の問題だけになる
-    ok(await page.locator('.course-tabs button').count() === 4, 'コースのタブが4つ（大学数学・数検1級・統計検定・アクチュアリー）');
+    ok((await page.locator('.course-tabs button').allInnerTexts()).join() === '大学数学,大学院,数検1級,統計検定,アクチュアリー', 'コースのタブが5つ（大学数学・大学院・数検1級・統計検定・アクチュアリー。v0.16 で大学院を足した）');
     await page.click('.course-tabs button[data-c="stat"]'); await page.waitForTimeout(600);
     await page.click('#lvopen'); await page.waitForTimeout(300);
     ok(await page.locator('#lv button').count() === 3 && (await page.locator('#lv').innerText()).includes('易'), '検定コース：難易度が 易・標準・難 の3つ');
