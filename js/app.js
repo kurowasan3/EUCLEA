@@ -38,7 +38,7 @@ import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, EXAM_LEVELS, COURSES, courseById, courseFieldKeys, courseOfField, levelNameOf, levelNamesFor, lvPass,
   FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
-  subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadRich, loadKB,
+  subjectsWithFields, fieldGroups, hasGroups, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques, loadRich, loadKB,
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
@@ -1188,7 +1188,7 @@ async function renderSearch(q) {
   $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const v = $('#sq').value.trim(); searchShown = 30; location.hash = '#search=' + encodeURIComponent(v); });
   const box = $('#sres');
   const fkey = sfieldKey();
-  const fieldSel = `<select id="sfield" aria-label="分野で絞り込む"><option value="">分野：すべて</option>${subjectsWithFields().map(sb => `<optgroup label="${esc(subjLabel(sb.name))}">${sb.fields.map(f => `<option value="${esc(f.key)}" ${fkey === f.key ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  const fieldSel = `<select id="sfield" aria-label="分野で絞り込む"><option value="">分野：すべて</option>${subjectsWithFields().map(sb => fieldGroups(sb.fields).map(g => `<optgroup label="${esc(subjLabel(sb.name) + (g.name ? '・' + g.name : ''))}">${g.fields.map(f => `<option value="${esc(f.key)}" ${fkey === f.key ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('')).join('')}</select>`;
   const tools = `<div class="sres-tools">${fieldSel}<select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <select id="srv" aria-label="確認状況で絞り込む">${Object.entries(RFILTERS).map(([k, v]) => `<option value="${k}" ${rfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <select id="ssort" aria-label="並べ方">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${sortKey() === k ? 'selected' : ''}>${v}順</option>`).join('')}</select>
@@ -2868,7 +2868,7 @@ function strengthHTML() {
   const weak = judged.filter(x => x.score < 0.5).slice(-3).reverse();
   // 科目が3つ以上（大学数学）なら科目ごと、検定は分野ごとのレーダー図
   const radar = subs.length >= 3 ? radarSVG(subs.map(s => ({ label: SUBJ_SHORT[s.name] || s.name, ...strength(s.fields.map(f => f.key)) })))
-    : radarSVG(fs.map(x => ({ label: x.f.name.length > 7 ? x.f.name.slice(0, 6) + '…' : x.f.name, score: x.score })));
+    : fs.length >= 3 ? radarSVG(fs.map(x => ({ label: x.f.name.length > 7 ? x.f.name.slice(0, 6) + '…' : x.f.name, score: x.score }))) : '';
   const name = (x) => esc(x.f.name);
   return `
     <h2>得意・苦手</h2>
@@ -2927,7 +2927,7 @@ function renderMap() {
       <p class="muted" style="margin:8px 2px 0">${total ? `これまで ${total}回解答、うち自力で完答 ${solo}回。` : 'まだ記録がありません。'}過信が多いときは、解き終えたら検算する習慣を。</p>
       ${subjectsWithFields(state.practice.course).map(sub => `
         <h2>${esc(sub.name)}</h2>
-        ${sub.fields.map(f => {
+        ${fieldGroups(sub.fields).map(g => `${g.name ? `<h3 class="grp-h">${esc(g.name)}</h3>` : ''}${g.fields.map(f => {
           const st = fieldStats([f.key]);
           const rate = st.tried ? st.full / st.tried : 0;
           return `<button class="card-row" data-f="${esc(f.key)}">
@@ -2936,7 +2936,7 @@ function renderMap() {
             <span class="chip ${st.due ? 'st-due' : st.tried ? 'st-learning' : 'st-new'}">${st.due ? '復習' : st.tried ? '学習中' : '未着手'}</span>
             <span class="bar"><div style="width:${Math.round(st.solved / Math.max(1, st.total) * 100)}%;background:${rate >= 0.7 ? 'var(--good)' : 'var(--accent)'}"></div></span>
           </button>`;
-        }).join('')}`).join('')}
+        }).join('')}`).join('')}`).join('')}
     </div>`;
   mapTabs.bind();
   $$('.card-row, .tile').forEach(b => b.addEventListener('click', () => {
@@ -3013,12 +3013,17 @@ function renderSubject(sub) {
         <button class="subj-row" data-s="${esc(sub.name)}" ${subAll.length ? '' : 'disabled'}>
           <b>${esc(subjLabel(sub.name))}をまとめて</b><span>${solved(subAll)} / ${subAll.length}</span><i>始める ›</i>
         </button>
-        ${sub.fields.map(f => {
+        ${fieldGroups(sub.fields).map(g => {
+          const gAll = g.name ? pool({ fields: g.fields.map(f => f.key), levels: LVP() }) : null;
+          const head = g.name ? `<button class="grp-row" data-g="${esc(g.fields.map(f => f.key).join(','))}" ${gAll.length ? '' : 'disabled'}>
+            <b>${esc(g.name)}</b><span>${solved(gAll)} / ${gAll.length}</span><i>まとめて ›</i></button>` : '';
+          return head + g.fields.map(f => {
           const list = pool({ fields: [f.key], levels: LVP() }), d = solved(list);
-          return `<div class="unit-wrap"><button class="unit-row" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
+          return `<div class="unit-wrap${g.name ? ' in-grp' : ''}"><button class="unit-row" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
             <span class="nm">${esc(f.name)}</span><span class="ct">${d} / ${list.length}</span>
             <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span>
           </button><a class="unit-link" href="#units=${esc(f.key)}" aria-label="${esc(f.name)}の単元別の進み具合">単元別 ›</a></div>`;
+          }).join('');
         }).join('')}
       </div>
       <div class="btn-row"><a class="btn ghost" href="#practice">複数の分野を組み合わせて選ぶ</a></div>
@@ -3030,6 +3035,7 @@ function renderSubject(sub) {
       if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
     };
     $$('.unit-row').forEach(b => b.addEventListener('click', () => go([b.dataset.f])));
+    $$('.grp-row').forEach(b => b.addEventListener('click', () => go(b.dataset.g.split(','))));
     $('.subj-row').addEventListener('click', () => go(sub.fields.map(f => f.key)));
   };
   draw();
@@ -3053,9 +3059,12 @@ function renderPractice(arg = '') {
         <div class="btn-row" style="margin-top:4px"><button class="btn ghost" id="all">すべて選択</button><button class="btn ghost" id="none">すべて解除</button></div>
         ${subjectsWithFields(pr.course).map(sub => {
           const allOn = sub.fields.every(f => fields.has(f.key));
+          const togHTML = (f) => `<button class="tog ${fields.has(f.key) ? 'on' : ''}" data-f="${esc(f.key)}">${esc(f.name)}<small>${pool({ fields: [f.key], levels: LVP() }).length}</small></button>`;
           return `<div class="subject">
             <button class="subj ${allOn ? 'on' : ''}" data-s="${esc(sub.name)}">${esc(sub.name)}</button>
-            <div class="toggles">${sub.fields.map(f => `<button class="tog ${fields.has(f.key) ? 'on' : ''}" data-f="${esc(f.key)}">${esc(f.name)}<small>${pool({ fields: [f.key], levels: LVP() }).length}</small></button>`).join('')}</div>
+            ${hasGroups(sub.fields) ? fieldGroups(sub.fields).map(g => `<div class="grp">${g.name ? `<button class="grp-tog ${g.fields.every(f => fields.has(f.key)) ? 'on' : ''}" data-g="${esc(g.fields.map(f => f.key).join(','))}">${esc(g.name)}</button>` : ''}
+              <div class="toggles">${g.fields.map(togHTML).join('')}</div></div>`).join('')
+            : `<div class="toggles">${sub.fields.map(togHTML).join('')}</div>`}
           </div>`;
         }).join('')}
         <button class="btn primary block" id="go" style="margin-top:20px" ${n ? '' : 'disabled'}>${n ? `始める（該当 ${n}問から ${Math.min(n, pr.size)}問）` : '該当する問題がありません'}</button>
@@ -3063,6 +3072,11 @@ function renderPractice(arg = '') {
     bar.bind();
     const persist = () => { pr.fields = [...fields]; save(); draw(); };
     $$('.tog[data-f]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.f; fields.has(k) ? fields.delete(k) : fields.add(k); persist(); }));
+    $$('.grp-tog').forEach(b => b.addEventListener('click', () => {
+      const ks = b.dataset.g.split(','), allOn = ks.every(k => fields.has(k));
+      ks.forEach(k => allOn ? fields.delete(k) : fields.add(k));
+      persist();
+    }));
     $$('.subj').forEach(b => b.addEventListener('click', () => {
       const ks = FIELDS.filter(f => f.subject === b.dataset.s).map(f => f.key);
       const allOn = ks.every(k => fields.has(k));
@@ -3154,7 +3168,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.15.1（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.16.0（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
