@@ -10,10 +10,12 @@ export const EXAM_LEVELS = { 1: '易', 2: '標準', 3: '難' };
 // 頻出度（難易度とは別。1=低 2=中 3=高。付いていない問題は 2）
 export const VALUES = { 1: '低', 2: '中', 3: '高' };
 export const valueOf = (e) => (e && e.v) || 2;
-export const SUBJECT_ORDER = ['解析', '代数', '幾何', 'その他', '数学検定1級', '統計検定2級', '統計検定準1級', '統計検定1級', 'アクチュアリー数学', '生保数理', '損保数理', '年金数理', '会計・経済・投資理論'];
+export const SUBJECT_ORDER = ['解析', '代数', '幾何', 'その他', '代数幾何学', '数学検定1級', '統計検定2級', '統計検定準1級', '統計検定1級', 'アクチュアリー数学', '生保数理', '損保数理', '年金数理', '会計・経済・投資理論'];
 // コース（ホームのタブ）→ 科目。演習・今日の学習・復習・定着度は選んだコースの中で行う。記録はコースをまたいで共通
 export const COURSES = [
   { id: 'univ', name: '大学数学', short: '大学数学', subjects: ['解析', '代数', '幾何', 'その他'] },
+  // 大学院の分野（学部の科目とは別のタブ。難易度は大学数学と同じ5段階）
+  { id: 'grad', name: '大学院', short: '大学院', subjects: ['代数幾何学'] },
   { id: 'suken1', name: '数学検定1級', short: '数検1級', subjects: ['数学検定1級'], exam: true },
   // 統計検定は2級・準1級・1級を1つのコースに（級は科目として並ぶ）。v0.4 までの stat2・statp1・stat1 はこのコースに読み替える
   { id: 'stat', name: '統計検定', short: '統計検定', subjects: ['統計検定2級', '統計検定準1級', '統計検定1級'], exam: true, former: ['stat2', 'statp1', 'stat1'] },
@@ -166,6 +168,17 @@ export function getProblem(id) {
 
 export const subjectsWithFields = (courseId = null) =>
   SUBJECT_ORDER.filter(s => !courseId || courseById(courseId).subjects.includes(s)).map(s => ({ name: s, fields: FIELDS.filter(f => f.subject === s) })).filter(x => x.fields.length);
+// 科目の中の大区分（taxonomy.json の group。例：幾何 → 集合と位相・古典・現代幾何学・微分幾何学・位相幾何学）。
+// 続いて並ぶ同じ group の分野を1つにまとめる。group の無い分野は name: null の区分になる（見出しを出さない）
+export const fieldGroups = (fields) => {
+  const out = [];
+  for (const f of fields) {
+    const g = f.group || null, last = out[out.length - 1];
+    if (last && last.name === g) last.fields.push(f); else out.push({ name: g, fields: [f] });
+  }
+  return out;
+};
+export const hasGroups = (fields) => fields.some(f => f.group);
 
 // 難易度の絞り込み：levels は配列（そのまま）か、{ univ: [...], exam: [...] }（大学数学の問題と検定の問題で別の選択）
 export function lvPass(levels) {

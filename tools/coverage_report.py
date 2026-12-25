@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 COURSES = [  # js/catalog.js の COURSES と同じ（検査で照合する）
     ('univ', '大学数学', ['解析', '代数', '幾何', 'その他']),
+    ('grad', '大学院', ['代数幾何学']),
     ('suken1', '数学検定1級', ['数学検定1級']),
     ('stat', '統計検定', ['統計検定2級', '統計検定準1級', '統計検定1級']),
     ('actuary', 'アクチュアリー（1次）', ['アクチュアリー数学', '生保数理', '損保数理', '年金数理', '会計・経済・投資理論']),
@@ -101,7 +102,7 @@ def main():
 
     # ---- 問題ごとの属性 ----
     def lvname(p):
-        return EXAM_LEVELS.get(p['level'], str(p['level'])) if course_of[p['field']] != 'univ' else UNIV_LEVELS[p['level']]
+        return EXAM_LEVELS.get(p['level'], str(p['level'])) if course_of[p['field']] not in ('univ', 'grad') else UNIV_LEVELS[p['level']]
 
     rstate = RS.states(probs, RS.load_human(ROOT))
     syl0 = load('content/syllabus.json')
@@ -234,7 +235,7 @@ def main():
     near = []
     groups = collections.defaultdict(list)
     for i in sorted(probs):
-        groups[per[i]['field'] if per[i]['course'] == 'univ' else per[i]['course']].append(i)
+        groups[per[i]['field'] if per[i]['course'] in ('univ', 'grad') else per[i]['course']].append(i)
     for g in sorted(groups):
         ids = groups[g]
         for a in range(len(ids)):
@@ -268,6 +269,7 @@ def main():
     expect = [
         (f'収録数は {tot:,}問', '総数（公開）'),
         (f'計{cnt["univ"]:,}問', '大学数学'),
+        (f'計{cnt["grad"]:,}問', '大学院'),
         (f'計{cnt["suken1"] + cnt["stat"]}問', '数検・統計検定'),
         (f'計{cnt["actuary"]}問', 'アクチュアリー'),
         (f'院試類題 {adapted:,}問', '院試類題'),

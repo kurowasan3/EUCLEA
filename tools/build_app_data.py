@@ -332,7 +332,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         index.append(e)
         bodies.setdefault(chunk_of(p['id'], p['field']), {})[p['id']] = b
     used = {e['f'] for e in index}
-    fields = [{'key': f['key'], 'subject': f['subject'], 'name': f['name']}
+    fields = [{'key': f['key'], 'subject': f['subject'], 'name': f['name'], **({'group': f['group']} if f.get('group') else {})}
               for f in sorted(tax['fields'], key=lambda f: f['order']) if f['key'] in used]
     hashes = {key: body_hash(items) for key, items in sorted(bodies.items())}
     idx = {'format': FORMAT, 'dataVersion': version, 'generated': meta['generated'], 'source': meta['source'],
