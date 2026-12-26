@@ -3156,23 +3156,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "対角作用素 $(Tx)_n=y_nx_n$：$y_n\\to0$ でコンパクト，$\\ell^2$ では単位球の像がコンパクト（反射性），$c_0$ では像が閉でない（$x=(1,1,\\dots)$）",
-  "topic": "対角作用素 $(Tx)_n=y_nx_n$：$y_n\\to0$ でコンパクト，$\\ell^2$ では単位球の像がコンパクト（反射性），$c_0$ では像が閉でない（$x=(1,1,\\dots)$）",
+  "theme": "対角作用素による単位球の像",
+  "topic": "対角作用素による単位球の像",
   "statement": {
-   "tex": "$y=(y_n)$，$y_n\\to0$，$y_n\\ne0$ とし，$(Tx)_n=y_nx_n$ とする．\n\\begin{enumerate}\n  \\item $T$ は $\\ell^2$ と $c_0$ のどちらでもコンパクトであることを示せ．\n  \\item $\\ell^2$ では単位閉球 $U$ の像 $T(U)$ がコンパクト（閉）であることを示せ（弱コンパクト性）．\n  \\item $c_0$ で $y_n=\\frac1n$ のとき，$z=(\\frac1n)$ は $T(U)$ の閉包に属するが $T(U)$ に属さないことを示せ．\n\\end{enumerate}"
+   "tex": "$y_n\\ne0$，$y_n\\to0$ とし，数列 $x=(x_n)$ に対し $(Tx)_n=y_nx_n$ とする．$X$ を $\\ell^2$ または $c_0$（$0$ に収束する数列の空間，ノルムは $\\max|x_n|$）とし，$U=\\{x\\in X\\mid\\|x\\|\\le1\\}$ とおく．\n\\begin{enumerate}\n\\item $X=\\ell^2$ でも $X=c_0$ でも，$T:X\\to X$ はコンパクト作用素であることを示せ．\n\\item $X=\\ell^2$ のとき，$T(U)$ はコンパクトであることを示せ．\n\\item $X=c_0$，$y_n=\\dfrac1n$ のとき，$T(U)$ はコンパクトかどうかを調べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 有限階数作用素のノルム極限　(2) 証明　(3) $T(1,\\dots,1,0,\\dots)\\to z$，$Tx=z$ なら $x=(1,1,\\dots)\\notin c_0$"
+   "tex": "(1)(2) 証明 (3) コンパクトでない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $U$ は弱コンパクト，$T$ は弱連続かつコンパクトで弱収束列をノルム収束列に移す．"
+    "tex": "(1) $T_Nx=(y_1x_1,\\dots,y_Nx_N,0,0,\\dots)$ とおく．$T_N$ は有界で，像が有限次元だから，コンパクト作用素である．$\\varepsilon_N=\\sup_{n>N}|y_n|$ とすると，$\\ell^2$ でも $c_0$ でも，$\\|(T-T_N)x\\|\\le\\varepsilon_N\\|x\\|$ で，$\\varepsilon_N\\to0$．コンパクト作用素のノルムでの極限はコンパクトなので，$T$ はコンパクト作用素である．\n\n(2) (1) から $T(U)$ の閉包はコンパクトなので，$T(U)$ が閉であることを示せばよい．$x^{(k)}\\in U$，$Tx^{(k)}\\to z$（$k\\to\\infty$）とする．各成分も収束するので，$x_n=\\frac{z_n}{y_n}$ とおくと，$x_n^{(k)}\\to x_n$．どの $N$ でも\n\\[\\sum_{n=1}^N|x_n|^2=\\lim_{k\\to\\infty}\\sum_{n=1}^N|x_n^{(k)}|^2\\le1.\\]\n$N\\to\\infty$ として，$x=(x_n)\\in\\ell^2$，$\\|x\\|\\le1$．よって $x\\in U$ で，$Tx=z$ だから，$z\\in T(U)$．したがって，$T(U)$ は閉で，コンパクトである．\n\n(3) $z=\\left(\\frac1n\\right)\\in c_0$ とし，$x^{(k)}$ を，はじめの $k$ 項が $1$，残りが $0$ の数列とする．$x^{(k)}\\in U$ で，$\\|Tx^{(k)}-z\\|=\\frac1{k+1}\\to0$ なので，$z$ は $T(U)$ の閉包に入る．一方，$Tx=z$ なら $x=(1,1,1,\\dots)$ で，これは $c_0$ に入らないから，$z\\notin T(U)$．よって，$T(U)$ は閉でなく，\\textbf{コンパクトでない}．"
    }
   ],
   "idea": {
-   "tex": "(2) $U$ は弱コンパクト，$T$ は弱連続かつコンパクトで弱収束列をノルム収束列に移す．"
+   "tex": "コンパクト作用素では $T(U)$ の閉包がコンパクトになるので，問題は $T(U)$ が閉かどうかである．$Tx=z$ となる $x$ は成分ごとに決まるので，その $x$ が $X$ に入り，ノルムが $1$ 以下になるかを見ればよい．"
   },
   "methods": [],
   "tags": [
@@ -5318,23 +5318,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "超関数の位数：ディラックコム $\\sum_k\\delta_k$ は位数 0，$\\varphi\\mapsto\\sum_k\\varphi^{(k)}(k)$ は超関数だが有限位数でない",
-  "topic": "超関数の位数：ディラックコム $\\sum_k\\delta_k$ は位数 0，$\\varphi\\mapsto\\sum_k\\varphi^{(k)}(k)$ は超関数だが有限位数でない",
+  "theme": "超関数の位数",
+  "topic": "超関数の位数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\langle T,\\varphi\\rangle=\\sum_{k\\in\\mathbb Z}\\varphi(k)$ が位数 0 の超関数であることを示せ．\n  \\item $\\langle S,\\varphi\\rangle=\\sum_{k\\ge0}\\varphi^{(k)}(k)$ が超関数であることを示せ．\n  \\item $S$ は（$\\mathbb R$ 全体で）有限位数でないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ の上の，台がコンパクトな $C^\\infty$ 級関数の全体を $\\mathcal D$ とする．線形汎関数 $T:\\mathcal D\\to\\mathbb C$ が超関数であるとは，各 $R>0$ に対し，整数 $m\\ge0$ と定数 $C$ があって，台が $[-R,R]$ に含まれるすべての $\\varphi\\in\\mathcal D$ で $|\\langle T,\\varphi\\rangle|\\le C\\displaystyle\\sum_{j=0}^m\\max|\\varphi^{(j)}|$ となることをいう．$m$ を $R$ によらずにとれるとき，$T$ は有限位数であるといい，そのような $m$ の最小値を位数という．\n\\begin{enumerate}\n\\item $\\langle T,\\varphi\\rangle=\\displaystyle\\sum_{k=-\\infty}^\\infty\\varphi(k)$ は超関数であることを示し，位数を求めよ．\n\\item $\\langle S,\\varphi\\rangle=\\displaystyle\\sum_{k=0}^\\infty\\varphi^{(k)}(k)$ は超関数であることを示せ．\n\\item $S$ は有限位数かどうかを調べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 下の解説"
+   "tex": "(1) 証明，位数 $0$ (2) 証明 (3) 有限位数でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1)(2) 台が $[-R,R]$ の $\\varphi$ では和が有限で，有限個の導関数で評価．\n(3) 位数 $m$ なら $|\\langle S,\\varphi\\rangle|\\le C\\sum_{j\\le m}\\|\\varphi^{(j)}\\|_\\infty$（台が近傍）．$k>m$ の点 $k$ の近くで $\\varphi^{(k)}(k)$ だけ大きく下位の導関数が小さい $\\varphi$ を作る．"
+    "tex": "(1) 台が $[-R,R]$ に含まれるとき，$\\varphi(k)\\ne0$ となる整数 $k$ は $2R+1$ 個以下なので，$|\\langle T,\\varphi\\rangle|\\le(2R+1)\\max|\\varphi|$．$m=0$ をどの $R$ でも使えるので，$T$ は超関数で，位数は $\\boldsymbol0$ である．\n\n(2) 台が $[-R,R]$ に含まれるとき，$k>R$ の項は $0$ である．$m$ を $R$ 以下の最大の整数とすると\n\\[|\\langle S,\\varphi\\rangle|\\le\\sum_{k=0}^m|\\varphi^{(k)}(k)|\\le\\sum_{j=0}^m\\max|\\varphi^{(j)}|.\\]\nよって，$S$ は超関数である．\n\n(3) $S$ が有限位数とし，(どの $R$ でも使える) $m$ をとる．$k=m+1$，$R=k+1$ とし，対応する定数を $C$ とする．\n\n台が $\\left(-\\frac12,\\frac12\\right)$ に含まれ，$\\psi^{(k)}(0)=1$ となる $\\psi\\in\\mathcal D$ を1つ選ぶ（$0$ の近くで $1$ に等しい関数に $\\frac{x^k}{k!}$ を掛ければよい）．$0<\\varepsilon<1$ に対し\n\\[\\varphi_\\varepsilon(x)=\\varepsilon^m\\psi\\left(\\frac{x-k}\\varepsilon\\right)\\]\nとおく．台は $\\left(k-\\frac12,k+\\frac12\\right)$ に含まれるので，$\\langle S,\\varphi_\\varepsilon\\rangle$ には第 $k$ 項だけが残り\n\\[\\langle S,\\varphi_\\varepsilon\\rangle=\\varphi_\\varepsilon^{(k)}(k)=\\varepsilon^{m-k}\\psi^{(k)}(0)=\\frac1\\varepsilon.\\]\n一方，$j\\le m$ では $\\max|\\varphi_\\varepsilon^{(j)}|=\\varepsilon^{m-j}\\max|\\psi^{(j)}|\\le\\max|\\psi^{(j)}|$．よって，$\\frac1\\varepsilon\\le C\\sum_{j=0}^m\\max|\\psi^{(j)}|$ がすべての $0<\\varepsilon<1$ で成り立つことになるが，$\\varepsilon\\to0$ で左辺は $\\infty$ に発散するので，矛盾する．したがって，$S$ は\\textbf{有限位数でない}．"
    }
   ],
   "idea": {
-   "tex": "(1)(2) 台が $[-R,R]$ の $\\varphi$ では和が有限で，有限個の導関数で評価．\n(3) 位数 $m$ なら $|\\langle S,\\varphi\\rangle|\\le C\\sum_{j\\le m}\\|\\varphi^{(j)}\\|_\\infty$（台が近傍）．$k>m$ の点 $k$ の近くで $\\varphi^{(k)}(k)$ だけ大きく下位の導関数が小さい $\\varphi$ を作る．"
+   "tex": "台を決めれば，和は有限個の項だけになる．台が広がると，$S$ には高い階数の微分係数が次々に現れる．ある点のまわりで，低い階数の微分係数は小さいまま，高い階数の微分係数だけが大きい関数を作ればよい．"
   },
   "methods": [],
   "tags": [
@@ -10676,23 +10676,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "レゾルベント恒等式をディリクレ問題で具体的に確かめ，グリーン関数の対角積分を $\\cot$ で閉じた形にする",
-  "topic": "レゾルベント恒等式をディリクレ問題で具体的に確かめ，グリーン関数の対角積分を $\\cot$ で閉じた形にする",
+  "theme": "グリーン関数のパラメーターによる変化",
+  "topic": "グリーン関数のパラメーターによる変化",
   "statement": {
-   "tex": "$[0,1]$ 上で $x''-lx=u$，$x(0)=x(1)=0$ の解を $x=\\int_0^1G(t,\\tau,l)u(\\tau)\\,d\\tau$ と書く．$l,m$ はいずれも固有値でないとする．\n\\begin{enumerate}\n\\item 一般に $G(t,\\tau,l)-G(t,\\tau,m)=(l-m)\\int_0^1G(t,s,m)G(s,\\tau,l)\\,ds$ を示し，$\\partial_lG(t,\\tau,l)=\\int_0^1G(t,s,l)G(s,\\tau,l)\\,ds$ を導け．\n\\item $l=-k^2$（$0<k<\\pi$）のとき $G(t,\\tau,l)$ を求め，$\\int_0^1G(t,t,l)\\,dt=\\dfrac{k\\cot k-1}{2k^2}$ を示せ．\n\\item (2) を $\\sum_j\\dfrac{1}{\\lambda_j-l}$ と比べて $l$ について展開し，$l=0$ での 1 次の係数から $\\int_0^1\\!\\!\\int_0^1G(t,s,0)^2\\,ds\\,dt$ を求めよ．\n\\end{enumerate}"
+   "tex": "$[0,1]$ の上で，$x''-lx=u$，$x(0)=x(1)=0$ を考える（$l$ は実数）．$u=0$ のときの解が $0$ だけであるような $l$ の全体を $\\Lambda$ とする．$l\\in\\Lambda$ なら，連続関数 $u$ に対する解は $x(t)=\\displaystyle\\int_0^1G(t,\\tau,l)u(\\tau)\\,d\\tau$ と書け，$G$ は $(t,\\tau,l)$（$l\\in\\Lambda$）の連続関数で，$G(t,\\tau,l)=G(\\tau,t,l)$ であることを用いてよい．\n\\begin{enumerate}\n\\item $l,m\\in\\Lambda$ に対し $G(t,\\tau,l)-G(t,\\tau,m)=(l-m)\\displaystyle\\int_0^1G(t,s,m)G(s,\\tau,l)\\,ds$ を示し，$\\dfrac{\\partial G}{\\partial l}(t,\\tau,l)=\\displaystyle\\int_0^1G(t,s,l)G(s,\\tau,l)\\,ds$ を導け．\n\\item $l=-k^2$（$0<k<\\pi$）のとき，$G(t,\\tau,l)$ と $\\displaystyle\\int_0^1G(t,t,l)\\,dt$ を求めよ．\n\\item (1) と (2) を用いて，$\\displaystyle\\int_0^1\\!\\!\\int_0^1G(t,s,0)^2ds\\,dt$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $R_l=(L-l)^{-1}$ とすると $R_l-R_m=R_m\\bigl((L-m)-(L-l)\\bigr)R_l=(l-m)R_mR_l$ で，核で書けば主張の式．$m\\to l$ とすれば $\\partial_lG=\\int G(t,s,l)G(s,\\tau,l)\\,ds$．　(2) $G(t,\\tau,l)=\\dfrac{\\sin k\\tau\\,\\sin k(t-1)}{k\\sin k}$ $(\\tau\\le t)$，$t,\\tau$ を入れ替えたもの $(\\tau\\ge t)$．$\\int_0^1\\dfrac{\\sin kt\\sin k(t-1)}{k\\sin k}\\,dt=\\dfrac{k\\cot k-1}{2k^2}$．　(3) 展開 $\\dfrac{k\\cot k-1}{2k^2}=-\\dfrac16-\\dfrac{k^2}{90}-\\dfrac{k^4}{945}-\\dotsb=-\\dfrac16+\\dfrac{l}{90}-\\dotsb$．$\\sum\\frac{1}{\\lambda_j-l}$ の $l$ 微分は $\\sum\\frac{1}{(\\lambda_j-l)^2}$ で，(1) と $G$ の対称性から $l=0$ でこれは $\\iint G(t,s,0)^2=\\dfrac{1}{90}$．"
+   "tex": "(1) 証明 (2) $\\tau\\le t$ で $G=\\dfrac{\\sin k\\tau\\sin k(t-1)}{k\\sin k}$，$\\tau\\ge t$ では $t$ と $\\tau$ を入れかえた式，$\\displaystyle\\int_0^1G(t,t,l)\\,dt=\\frac{k\\cot k-1}{2k^2}$ (3) $\\dfrac1{90}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "恒等式は作用素の差 $(L-m)-(L-l)=l-m$ から．対角積分はトレースで，$\\cot$ の部分分数展開に一致する．"
+    "tex": "(1) $u$ を連続関数とし，$l$ についての解を $x$ とする．$x''-mx=u+(l-m)x$ なので，$m$ についての解の公式から\n\\[x(t)=\\int_0^1G(t,s,m)u(s)\\,ds+(l-m)\\int_0^1G(t,s,m)x(s)\\,ds.\\]\n$x(s)=\\int_0^1G(s,\\tau,l)u(\\tau)\\,d\\tau$ を両辺に入れると\n\\[\\int_0^1\\left\\{G(t,\\tau,l)-G(t,\\tau,m)-(l-m)\\int_0^1G(t,s,m)G(s,\\tau,l)\\,ds\\right\\}u(\\tau)\\,d\\tau=0.\\]\n$u$ は任意の連続関数で，$\\{\\ \\}$ の中は $\\tau$ の連続関数だから，$\\{\\ \\}$ の中は $0$ である．これが示す等式である．\n\n$u=0$ のとき $0$ 以外の解があるのは $l=-n^2\\pi^2$（$n=1,2,\\dots$）のときだけなので，$m$ に十分近い $l$ はすべて $\\Lambda$ に入る．両辺を $l-m$ で割り，$m$ を固定して $l\\to m$ とする．$G$ は連続なので，右辺の被積分関数は $s$ について一様に収束し\n\\[\\frac{\\partial G}{\\partial l}(t,\\tau,m)=\\int_0^1G(t,s,m)G(s,\\tau,m)\\,ds.\\]\n\n(2) $x''+k^2x=u$ である．$\\tau$ を固定すると，$G$ は $t\\ne\\tau$ で $x''+k^2x=0$ をみたし，$t=0,1$ で $0$，$t=\\tau$ で連続で，$\\frac{\\partial G}{\\partial t}$ は $t=\\tau$ で $1$ だけ増える．よって，定数 $A$ により，$t\\le\\tau$ で $G=A\\sin kt\\sin k(\\tau-1)$，$t\\ge\\tau$ で $G=A\\sin k\\tau\\sin k(t-1)$ と書け，微分係数の差は\n\\[Ak\\{\\sin k\\tau\\cos k(\\tau-1)-\\cos k\\tau\\sin k(\\tau-1)\\}=Ak\\sin k=1.\\]\nしたがって，$\\tau\\le t$ のとき\n\\[\\boldsymbol{G(t,\\tau,l)=\\frac{\\sin k\\tau\\sin k(t-1)}{k\\sin k}}\\]\nで，$\\tau\\ge t$ のときは $t$ と $\\tau$ を入れかえた式である．また\n\\[\\int_0^1G(t,t,l)\\,dt=\\frac1{2k\\sin k}\\int_0^1\\{\\cos k-\\cos k(2t-1)\\}dt=\\frac1{2k\\sin k}\\left(\\cos k-\\frac{\\sin k}k\\right)=\\boldsymbol{\\frac{k\\cot k-1}{2k^2}}.\\]\n\n(3) $l=0$ は $\\Lambda$ に入る．$g(l)=\\int_0^1G(t,t,l)\\,dt$ とおく．(1) で $\\tau=t$ として $t$ で積分すると，右辺は $t,s,l$ の連続関数の積分なので，$0$ の近くで\n\\[g'(l)=\\int_0^1\\!\\!\\int_0^1G(t,s,l)G(s,t,l)\\,ds\\,dt,\\qquad g'(0)=\\int_0^1\\!\\!\\int_0^1G(t,s,0)^2ds\\,dt.\\]\n$g'(0)$ を (2) から求める．$\\cos k=1-\\frac{k^2}2+\\frac{k^4}{24}-\\cdots$，$\\frac{\\sin k}k=1-\\frac{k^2}6+\\frac{k^4}{120}-\\cdots$ の商をとると\n\\[k\\cot k=1-\\frac{k^2}3-\\frac{k^4}{45}+O(k^6).\\]\nよって，$l=-k^2<0$ で $g(l)=-\\frac16-\\frac{k^2}{90}+O(k^4)=-\\frac16+\\frac l{90}+O(l^2)$ となり，$g'(0)=\\boldsymbol{\\frac1{90}}$．これが求める積分の値である．"
    }
   ],
   "idea": {
-   "tex": "恒等式は作用素の差 $(L-m)-(L-l)=l-m$ から．対角積分はトレースで，$\\cot$ の部分分数展開に一致する．"
+   "tex": "$l$ の方程式の解は，$m$ の方程式の右辺を $(l-m)x$ だけ変えたものの解とみなせる．(1) の式で $\\tau=t$ として積分すると，$G^2$ の積分が，対角線での積分の $l$ についての微分になる．"
   },
   "methods": [],
   "tags": [

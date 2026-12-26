@@ -3856,23 +3856,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "ポアソン過程の移動窓計数の共分散と時間積分の分散",
-  "topic": "ポアソン過程の移動窓計数の共分散と時間積分の分散",
+  "theme": "ポアソン過程の移動する窓の中の個数",
+  "topic": "ポアソン過程の移動する窓の中の個数",
   "statement": {
-   "tex": "$\\{N(t)\\}$ をパラメーター $\\lambda$ のポアソン過程，$L>0$ とし，$X(t)=N(t+L)-N(t)$ とおく．\n\\begin{enumerate}\n\\item $\\mathrm{Cov}\\{X(s),X(t)\\}=\\lambda(L-|t-s|)^{+}$ を示し，$\\lambda=3,\\ L=2$ のとき $\\mathrm{Cov}\\{X(0),X(1)\\}$ を求めよ．\n\\item $\\mathrm{Cov}\\{X(s),N(t)\\}$ $(s\\ge0,\\ t>0)$ を求めよ．\n\\item $T\\ge L$ のとき $V\\left(\\int_0^TX(t)\\,dt\\right)=\\lambda\\left(L^2T-\\dfrac{L^3}{3}\\right)$ を示し，$\\lambda=3,\\ L=2,\\ T=5$ の値を求めよ．\n\\end{enumerate}"
+   "tex": "$\\{N(t)\\}_{t\\ge0}$ を強度 $\\lambda$ のポアソン過程，$L>0$ とし，$X(t)=N(t+L)-N(t)$ とおく．$a^+=\\max(a,0)$ とする．\n\\begin{enumerate}\n\\item $s,t\\ge0$ のとき，$\\operatorname{Cov}(X(s),X(t))$ を求めよ．\n\\item $s\\ge0$，$t>0$ のとき，$\\operatorname{Cov}(X(s),N(t))$ を求めよ．\n\\item $T\\ge L$ のとき，$\\displaystyle\\int_0^TX(t)\\,dt$ の分散を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 区間 $(s,s+L]$ と $(t,t+L]$ の重なりの長さに $\\lambda$ を掛けたもの．数値は $3$．　(2) $\\lambda\\min\\{L,(t-s)^{+}\\}$．　(3) $\\int_0^T\\!\\int_0^T\\lambda(L-|t-s|)^{+}dsdt=2\\lambda\\int_0^L(L-u)(T-u)du=\\lambda(L^2T-L^3/3)$，値は $52$．"
+   "tex": "(1) $\\lambda(L-|t-s|)^+$ (2) $\\lambda\\min(L,(t-s)^+)$ (3) $\\lambda\\left(L^2T-\\dfrac{L^3}3\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ポアソン過程の区間計数の共分散は重なりの長さの $\\lambda$ 倍．積分の分散は共分散関数の2重積分．"
+    "tex": "区間 $I$ に入る点の個数を $N(I)$ と書く．$I,J$ を有界な区間とし，$N(I)=N(I\\cap J)+N(I\\setminus J)$，$N(J)=N(I\\cap J)+N(J\\setminus I)$ と分ける．交わらない集合の個数は独立で，$V(N(I\\cap J))=\\lambda|I\\cap J|$ なので\n\\[\\operatorname{Cov}(N(I),N(J))=\\lambda|I\\cap J|\\qquad(|\\cdot|\\text{ は長さ}).\\]\nこれを（＊）とする．\n\n(1) $X(s)=N((s,s+L])$，$X(t)=N((t,t+L])$ で，2つの区間の重なりの長さは $(L-|t-s|)^+$ だから，（＊）から $\\boldsymbol{\\operatorname{Cov}(X(s),X(t))=\\lambda(L-|t-s|)^+}$．\n\n(2) $N(t)=N((0,t])$ で，$(s,s+L]\\cap(0,t]$ の長さは，$t\\le s$ なら $0$，$s<t$ なら $\\min(L,t-s)$．よって $\\boldsymbol{\\operatorname{Cov}(X(s),N(t))=\\lambda\\min(L,(t-s)^+)}$．\n\n(3) $E[X(t)^2]$ は $t$ によらない有限の値なので，フビニの定理により，期待値と積分の順序を交換できて\n\\[V\\left(\\int_0^TX(t)\\,dt\\right)=\\int_0^T\\!\\!\\int_0^T\\operatorname{Cov}(X(s),X(t))\\,ds\\,dt=\\lambda\\int_0^T\\!\\!\\int_0^T(L-|t-s|)^+ds\\,dt.\\]\n対称性から $t>s$ の部分の2倍で，$u=t-s$ とおくと，$u$ を決めたとき $s$ は $0$ から $T-u$ まで動く．$T\\ge L$ なので\n\\[2\\lambda\\int_0^L(L-u)(T-u)\\,du=2\\lambda\\left(L^2T-\\frac{(L+T)L^2}2+\\frac{L^3}3\\right)=\\boldsymbol{\\lambda\\left(L^2T-\\frac{L^3}3\\right)}.\\]"
    }
   ],
   "idea": {
-   "tex": "ポアソン過程の区間計数の共分散は重なりの長さの $\\lambda$ 倍．積分の分散は共分散関数の2重積分．"
+   "tex": "個数を，重なる区間と重ならない区間に分ける．交わらない区間の個数は独立なので，共分散には重なりの部分の分散だけが残る．積分の分散は，共分散の2重積分になる．"
   },
   "methods": [],
   "tags": [
@@ -6723,23 +6723,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "亜臨界分枝過程の生存確率の漸近 $1-\\varphi_n(0)\\sim cm^n$ の定数とヤグロムの条件付き極限",
-  "topic": "亜臨界分枝過程の生存確率の漸近 $1-\\varphi_n(0)\\sim cm^n$ の定数とヤグロムの条件付き極限",
+  "theme": "絶滅する分枝過程の，生存を条件とする極限",
+  "topic": "絶滅する分枝過程の，生存を条件とする極限",
   "statement": {
-   "tex": "子孫分布 $\\Pr\\{\\xi=k\\}=\\tfrac23(\\tfrac13)^k$（$k\\ge0$），すなわち $\\varphi(s)=\\dfrac{2}{3-s}$ の分枝過程（$X(0)=1$）を考える．\n\\begin{enumerate}\n\\item $m$ を求め，$\\varphi(s)=s$ の根 $1,2$ を用いた共役化で $\\varphi_n(0)=\\dfrac{2^{n+1}-2}{2^{n+1}-1}$ を示せ．\n\\item $1-\\varphi_n(0)\\sim c\\,m^n$ の定数 $c$ を求めよ．\n\\item 生存を条件とする分布の母関数 $E[s^{X(n)}\\mid X(n)>0]=\\dfrac{\\varphi_n(s)-\\varphi_n(0)}{1-\\varphi_n(0)}$ の $n\\to\\infty$ での極限を求め，極限分布を答えよ．\n\\end{enumerate}"
+   "tex": "1個体の子の数 $\\xi$ の分布が $P(\\xi=k)=\\frac23\\left(\\frac13\\right)^k$（$k=0,1,2,\\dots$）である分枝過程を考え，第 $n$ 世代の個体数を $X(n)$，$X(0)=1$ とする．$\\varphi(s)=E[s^\\xi]$ とし，$\\varphi_n(s)=E[s^{X(n)}]$（$0\\le s\\le1$）は，$\\varphi$ を $n$ 回合成したものであることを用いてよい．\n\\begin{enumerate}\n\\item $m=E[\\xi]$ と $\\varphi(s)$ を求めよ．また，$s\\ne1$ のとき，$\\dfrac{\\varphi(s)-2}{\\varphi(s)-1}$ を $\\dfrac{s-2}{s-1}$ で表し，$\\varphi_n(s)$ を求めよ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}\\frac{P(X(n)>0)}{m^n}$ を求めよ．\n\\item $j=1,2,3,\\dots$ に対し，$\\displaystyle\\lim_{n\\to\\infty}P(X(n)=j\\mid X(n)>0)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $m=\\tfrac12$．$\\frac{\\varphi(s)-2}{\\varphi(s)-1}=2\\cdot\\frac{s-2}{s-1}$ より $\\frac{\\varphi_n(0)-2}{\\varphi_n(0)-1}=2^{n+1}$，解いて $\\frac{2^{n+1}-2}{2^{n+1}-1}$．　(2) $1-\\varphi_n(0)=\\frac1{2^{n+1}-1}\\sim\\tfrac12\\cdot2^{-n}$ で $c=\\tfrac12$．　(3) $\\frac{2^ns}{(2^{n+1}-1)-(2^n-1)s}\\to\\frac{s}{2-s}$，すなわち $\\Pr\\{=j\\}=2^{-j}$（$j\\ge1$）の幾何分布．"
+   "tex": "(1) $m=\\frac12$，$\\varphi(s)=\\dfrac2{3-s}$，$\\dfrac{\\varphi(s)-2}{\\varphi(s)-1}=2\\cdot\\dfrac{s-2}{s-1}$，$\\varphi_n(s)=1-\\dfrac{1-s}{2^n(2-s)-(1-s)}$ (2) $\\dfrac12$ (3) $\\dfrac1{2^j}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "二つの不動点 $1,2$ を用いた一次分数共役化で $\\varphi_n$ が閉じた形になり，生存確率と条件付き分布が直接読める．"
+    "tex": "(1) $\\varphi(s)=\\frac23\\sum_{k\\ge0}\\left(\\frac s3\\right)^k=\\boldsymbol{\\frac2{3-s}}$，$m=\\varphi'(1)=\\frac2{(3-1)^2}=\\boldsymbol{\\frac12}$．\n\\[\\varphi(s)-2=\\frac{2(s-2)}{3-s},\\qquad\\varphi(s)-1=\\frac{s-1}{3-s}\\]\nなので，$\\boldsymbol{\\frac{\\varphi(s)-2}{\\varphi(s)-1}=2\\cdot\\frac{s-2}{s-1}}$．$0\\le s<1$ なら $\\varphi(s)<1$ だから，くり返し使えて\n\\[\\frac{\\varphi_n(s)-2}{\\varphi_n(s)-1}=2^n\\cdot\\frac{s-2}{s-1}.\\]\n左辺は $1+\\frac1{1-\\varphi_n(s)}$，右辺は $\\frac{2^n(2-s)}{1-s}$ なので\n\\[1-\\varphi_n(s)=\\frac{1-s}{2^n(2-s)-(1-s)},\\]\nすなわち $\\boldsymbol{\\varphi_n(s)=1-\\frac{1-s}{2^n(2-s)-(1-s)}}$（$s=1$ でも成り立つ）．\n\n(2) $P(X(n)>0)=1-\\varphi_n(0)=\\frac1{2^{n+1}-1}$ なので\n\\[\\frac{P(X(n)>0)}{m^n}=\\frac{2^n}{2^{n+1}-1}\\to\\boldsymbol{\\frac12}.\\]\n\n(3) $0\\le s\\le1$ で，$X(n)>0$ を条件とする母関数は\n\\[E[s^{X(n)}\\mid X(n)>0]=\\frac{\\varphi_n(s)-\\varphi_n(0)}{1-\\varphi_n(0)}=1-\\frac{1-\\varphi_n(s)}{1-\\varphi_n(0)}=1-\\frac{(2^{n+1}-1)(1-s)}{2^n(2-s)-(1-s)}.\\]\n$n\\to\\infty$ で，これは\n\\[1-\\frac{2(1-s)}{2-s}=\\frac s{2-s}=\\sum_{j=1}^\\infty\\frac{s^j}{2^j}\\]\nに収束する．母関数が $0\\le s\\le1$ の各点で，確率分布の母関数に収束するので，連続性定理から，各 $j$ での確率も収束し\n\\[\\lim_{n\\to\\infty}P(X(n)=j\\mid X(n)>0)=\\boldsymbol{\\frac1{2^j}}\\qquad(j=1,2,3,\\dots).\\]"
    }
   ],
   "idea": {
-   "tex": "二つの不動点 $1,2$ を用いた一次分数共役化で $\\varphi_n$ が閉じた形になり，生存確率と条件付き分布が直接読める．"
+   "tex": "$\\varphi$ は1次分数変換で，$1$ と $2$ が固定点である．$\\frac{s-2}{s-1}$ を新しい変数にとると，$\\varphi$ を施すことが $2$ 倍することに変わるので，$n$ 回の合成が $2^n$ 倍になる．"
   },
   "methods": [],
   "tags": [

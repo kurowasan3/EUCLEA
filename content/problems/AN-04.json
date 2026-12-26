@@ -1458,23 +1458,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "$x^ne^{-|x|}$ の稠密性：帯領域での正則性",
-  "topic": "$x^ne^{-|x|}$ の稠密性：帯領域での正則性",
+  "theme": "$x^ne^{-|x|}$ の張る空間",
+  "topic": "$x^ne^{-|x|}$ の張る空間",
   "statement": {
-   "tex": "$g\\in L^2(\\mathbb R)$ が全ての $n\\geqq0$ に対し $\\displaystyle\\int_{\\mathbb R}x^ne^{-|x|}g(x)\\,dx=0$ を満たすとする．\n\\begin{enumerate}\n  \\item $F(z)=\\displaystyle\\int_{\\mathbb R}e^{-|x|+zx}g(x)\\,dx$ は帯 $|\\mathrm{Re}\\,z|<1$ で正則であることを示し，$F^{(n)}(0)$ を求めよ．\n  \\item $g=0$ a.e. を示し，$\\{x^ne^{-|x|}\\}$ の張る空間が $L^2(\\mathbb R)$ で稠密であることを結論せよ．\n\\end{enumerate}"
+   "tex": "$g\\in L^2(\\mathbb R)$ が，すべての $n=0,1,2,\\dots$ に対し $\\displaystyle\\int_{\\mathbb R}x^ne^{-|x|}g(x)\\,dx=0$ をみたすとする．\n\\begin{enumerate}\n\\item $F(z)=\\displaystyle\\int_{\\mathbb R}e^{zx-|x|}g(x)\\,dx$ は，帯 $S=\\{|\\operatorname{Re}z|<1\\}$ で正則であることを示し，$F^{(n)}(0)$ を求めよ．\n\\item ほとんどすべての $x$ で $g(x)=0$ であることを示せ．\n\\item 関数 $x^ne^{-|x|}$（$n=0,1,2,\\dots$）の（有限個の）1次結合の全体は，$L^2(\\mathbb R)$ で稠密であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $F^{(n)}(0)=\\int x^ne^{-|x|}g=0$　(2) 証明"
+   "tex": "(1) 証明，$F^{(n)}(0)=0$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|e^{-|x|+zx}|\\leqq e^{-(1-|\\mathrm{Re}z|)|x|}$ で，$|\\mathrm{Re}z|\\leqq1-\\delta$ では $|x|^ke^{-\\delta|x|}\\in L^2$ と $g\\in L^2$ からシュワルツで微分と積分を交換できる．$F^{(n)}(0)=\\int x^ne^{-|x|}g$．\n\n(2) $F$ は帯で正則（連結）で $0$ における全微分係数が $0$ なので一致の定理より $F\\equiv0$．特に $F(i\\xi)=\\int e^{i\\xi x}e^{-|x|}g(x)dx=0$（全 $\\xi$）．$h=e^{-|x|}g\\in L^1\\cap L^2$ のフーリエ変換が $0$ なので $h=0$，よって $g=0$ a.e．直交補空間が $0$ なので稠密．"
+    "tex": "(1) $0<\\delta<1$ とし，$|\\operatorname{Re}z|\\le1-\\delta$ とする．$|e^{zx-|x|}|\\le e^{-\\delta|x|}$ なので，$k=0,1$ について\n\\[\\left|\\frac{\\partial^k}{\\partial z^k}e^{zx-|x|}g(x)\\right|=|x|^k|e^{zx-|x|}||g(x)|\\le|x|^ke^{-\\delta|x|}|g(x)|.\\]\n$|x|^ke^{-\\delta|x|}\\in L^2(\\mathbb R)$，$g\\in L^2(\\mathbb R)$ だから，コーシー・シュワルツの不等式により，右辺は $z$ によらない可積分関数である．よって，積分記号の中で $z$ について微分でき，$F$ は $|\\operatorname{Re}z|<1-\\delta$ で正則である．$\\delta$ は任意なので，$F$ は $S$ で正則である．$k\\ge2$ でも同じ評価が成り立つので\n\\[F^{(n)}(0)=\\int_{\\mathbb R}x^ne^{-|x|}g(x)\\,dx=\\boldsymbol0.\\]\n\n(2) $F$ の $0$ でのテイラー係数はすべて $0$ なので，$F$ は $0$ の近くで $0$ である．$S$ は連結だから，一致の定理により，$S$ 全体で $F=0$．$z=-i\\xi$（$\\xi\\in\\mathbb R$）とすると\n\\[\\int_{\\mathbb R}e^{-i\\xi x}e^{-|x|}g(x)\\,dx=0\\qquad(\\xi\\in\\mathbb R).\\]\n$h(x)=e^{-|x|}g(x)$ は可積分で，フーリエ変換が恒等的に $0$ なので，フーリエ変換の一意性から，ほとんどすべての $x$ で $h(x)=0$．$e^{-|x|}>0$ だから，$g(x)=0$ (a.e.) である．\n\n(3) $e^{-|x|}x^n\\in L^2(\\mathbb R)$ で，その1次結合の全体を $V$ とする．$g_0\\in L^2(\\mathbb R)$ が $V$ と直交するなら，$g=\\overline{g_0}$ は問題の仮定をみたすので，(2) から $g_0=0$．よって，$V$ の直交補空間は $\\{0\\}$ で，$V$ は $L^2(\\mathbb R)$ で稠密である．"
    }
   ],
   "idea": {
-   "tex": "(1) $|e^{-|x|+zx}|\\leqq e^{-(1-|\\mathrm{Re}z|)|x|}$ で，$|\\mathrm{Re}z|\\leqq1-\\delta$ では $|x|^ke^{-\\delta|x|}\\in L^2$ と $g\\in L^2$ からシュワルツで微分と積分を交換できる．$F^{(n)}(0)=\\int x^ne^{-|x|}g$．\n\n(2) $F$ は帯で正則（連結）で $0$ における全微分係数が $0$ なので一致の定理より $F\\equiv0$．特に $F(i\\xi)=\\int e^{i\\xi x}e^{-|x|}g(x)dx=0$（全 $\\xi$）．$h=e^{-|x|}g\\in L^1\\cap L^2$ のフーリエ変換が $0$ なので $h=0$，よって $g=0$ a.e．直交補空間が $0$ なので稠密．"
+   "tex": "「すべての $n$ で積分が $0$」という可算個の条件を，1つの正則関数の微分係数がすべて $0$ という条件に読みかえる．すると一致の定理が使え，虚軸の上での値から $g$ のフーリエ変換の情報が得られる．"
   },
   "methods": [],
   "tags": [
@@ -17908,23 +17908,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "各点で何らかのテイラー係数が 0 なら多項式（ベールのカテゴリー定理：$E_n=\\{f^{(n)}=0\\}$ のどれかが内点をもつ）",
-  "topic": "各点で何らかのテイラー係数が 0 なら多項式（ベールのカテゴリー定理：$E_n=\\{f^{(n)}=0\\}$ のどれかが内点をもつ）",
+  "theme": "各点でどれかの微分係数が $0$ になる正則関数",
+  "topic": "各点でどれかの微分係数が $0$ になる正則関数",
   "statement": {
-   "tex": "$f$ を $|z|<R$ で正則とし，各 $a$ で $f^{(n)}(a)=0$ となる $n$ が存在するとする．\n\\begin{enumerate}\n  \\item $E_n=\\{a:f^{(n)}(a)=0\\}$ が閉集合であることを示せ．\n  \\item ベールの定理で，ある $E_n$ が開集合を含むことを導き，$f$ が多項式であることを示せ．\n  \\item 「各点で」を「可算個の点で」に弱めると成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$0<R\\le\\infty$ とし，$f$ を $D=\\{|z|<R\\}$（$R=\\infty$ なら $D=\\mathbb C$）で正則な関数とし，$n=0,1,2,\\dots$ に対し $E_n=\\{a\\in D\\mid f^{(n)}(a)=0\\}$ とおく（$f^{(0)}=f$）．\n\\begin{enumerate}\n\\item $E_n$ は $D$ の閉集合であることを示せ．\n\\item 各 $a\\in D$ に対し，$f^{(n)}(a)=0$ となる $n$ があるとする．$f$ は多項式であることを示せ．\n\\item (2) の仮定を「$D$ の可算無限個の点 $a$ のそれぞれに対し，$f^{(n)}(a)=0$ となる $n$ がある」に弱めると，結論が成り立たないことを，$R=\\infty$ として例を挙げて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $\\sin z$：可算個の点 $k\\pi$ で $f(a)=0$ だが多項式でない"
+   "tex": "(1)(2) 証明 (3) 例：$f(z)=\\sin z$，$a=k\\pi$（$k$ は整数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 開集合上で $f^{(n)}\\equiv0$，一致の定理で全体で $f^{(n)}\\equiv0$．"
+    "tex": "(1) $f^{(n)}$ は $D$ で連続なので，$E_n=(f^{(n)})^{-1}(0)$ は $D$ の閉集合である．\n\n(2) $0<r<R$ とし，$K=\\{|z|\\le r\\}$ とする．$K$ は $\\mathbb C$ の閉集合だから完備な距離空間で，仮定から\n\\[K=\\bigcup_{n=0}^\\infty(E_n\\cap K).\\]\n$E_n\\cap K$ は $K$ の閉集合なので，ベールの範疇定理により，ある $N$ で，$E_N\\cap K$ は $K$ の中で内点をもつ．すなわち，$a\\in K$ と $\\varepsilon>0$ があって，$K\\cap\\{|z-a|<\\varepsilon\\}\\subset E_N$．この左辺は，$|a|=r$ のときも，$\\mathbb C$ の空でない開集合 $\\{|z|<r\\}\\cap\\{|z-a|<\\varepsilon\\}$ を含む．\n\nよって，$f^{(N)}$ は $D$ のある開集合の上で $0$ である．$f^{(N)}$ は連結な $D$ で正則だから，一致の定理により，$D$ 全体で $f^{(N)}=0$．$0$ でのテイラー展開を見ると，$N$ 次以上の係数はすべて $0$ なので，$f$ は多項式である．\n\n(3) $\\boldsymbol{f(z)=\\sin z}$ は，可算無限個の点 $a=k\\pi$（$k$ は整数）で $f(a)=0$ となるので，弱めた仮定をみたす（$n=0$ でよい）．しかし，$\\sin z$ は恒等的に $0$ でなく，零点を無限個もつので，多項式でない．"
    }
   ],
   "idea": {
-   "tex": "(2) 開集合上で $f^{(n)}\\equiv0$，一致の定理で全体で $f^{(n)}\\equiv0$．"
+   "tex": "点ごとに違う $n$ を，1つの $n$ にそろえたい．$E_n$ は可算個で，合わせて円板を覆うので，ベールの範疇定理により，どれか1つは内点をもつ．あとは一致の定理で，全体に広がる．"
   },
   "methods": [],
   "tags": [
@@ -30128,23 +30128,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$F(z)=((1+\\sqrt z)/(1-\\sqrt z))^2$ は $\\Delta\\setminus[0,1)\\to\\mathbb U$；$F(4\\sqrt3-7)=e^{i\\pi/3}$，$w\\mapsto-1/w$ に対応する自己同型は $4\\sqrt3-7\\mapsto-1/3$，固定点 $2\\sqrt2-3$",
-  "topic": "$F(z)=((1+\\sqrt z)/(1-\\sqrt z))^2$ は $\\Delta\\setminus[0,1)\\to\\mathbb U$；$F(4\\sqrt3-7)=e^{i\\pi/3}$，$w\\mapsto-1/w$ に対応する自己同型は $4\\sqrt3-7\\mapsto-1/3$，固定点 $2\\sqrt2-3$",
+  "theme": "切れ込みのある円板の自己同型",
+  "topic": "切れ込みのある円板の自己同型",
   "statement": {
-   "tex": "$\\Omega_0=\\Delta\\setminus[0,1)$，$\\sqrt z$ は $\\arg z\\in(0,2\\pi)$ の分枝とし，$F(z)=\\left(\\dfrac{1+\\sqrt z}{1-\\sqrt z}\\right)^2$ とおく．\n\\begin{enumerate}\n  \\item $F$ が $\\Omega_0$ から $\\mathbb U$ への等角写像であることを示し，$F(4\\sqrt3-7)$ を求めよ．\n  \\item $\\sigma=F^{-1}\\circ(w\\mapsto-1/w)\\circ F\\in\\mathrm{Aut}(\\Omega_0)$ の固定点を求めよ．\n  \\item $\\sigma(4\\sqrt3-7)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$\\Delta=\\{|z|<1\\}$，$\\mathbb U=\\{\\operatorname{Im}w>0\\}$，$\\Omega=\\Delta\\setminus[0,1)$ とする．$\\Omega$ の上で，$\\sqrt z$ を，$0<\\arg z<2\\pi$ として $\\sqrt{|z|}e^{\\frac i2\\arg z}$ と定め，$F(z)=\\left(\\dfrac{1+\\sqrt z}{1-\\sqrt z}\\right)^2$ とおく．\n\\begin{enumerate}\n\\item $F$ は $\\Omega$ から $\\mathbb U$ への1対1の等角写像であることを示し，$F(4\\sqrt3-7)$ を求めよ．\n\\item $\\sigma(z)=F^{-1}\\left(-\\dfrac1{F(z)}\\right)$ で定まる $\\sigma:\\Omega\\to\\Omega$ の固定点をすべて求めよ．\n\\item $\\sigma(4\\sqrt3-7)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\sqrt{\\cdot}$ で上半円板，$\\frac{1+w}{1-w}$ で第 1 象限，2 乗で $\\mathbb U$；$F(4\\sqrt3-7)=e^{i\\pi/3}$　(2) $F^{-1}(i)=2\\sqrt2-3$　(3) $-\\tfrac13$"
+   "tex": "(1) 証明，$e^{\\pi i/3}$ (2) $2\\sqrt2-3$ (3) $-\\dfrac13$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$z=-t$（$0<t<1$）なら $\\sqrt z=i\\sqrt t$，$\\sqrt t=\\tan\\varphi$ として $F(z)=e^{4i\\varphi}$．$4\\sqrt3-7=-(2-\\sqrt3)^2$ で $\\varphi=\\pi/12$．$-1/e^{i\\pi/3}=e^{2\\pi i/3}$ は $\\varphi=\\pi/6$，$t=1/3$．"
+    "tex": "(1) $\\zeta=\\sqrt z$ は，$\\Omega$ を上半円板 $\\{|\\zeta|<1,\\ \\operatorname{Im}\\zeta>0\\}$ に1対1に等角に写す．\n\n$\\eta=\\frac{1+\\zeta}{1-\\zeta}$ は，$\\zeta=\\frac{\\eta-1}{\\eta+1}$ と解けるので1対1で\n\\[\\operatorname{Re}\\eta=\\frac{1-|\\zeta|^2}{|1-\\zeta|^2},\\qquad\\operatorname{Im}\\eta=\\frac{2\\operatorname{Im}\\zeta}{|1-\\zeta|^2}.\\]\nよって，$\\zeta$ が上半円板に入ることと，$\\eta$ が第1象限（$\\operatorname{Re}\\eta>0$，$\\operatorname{Im}\\eta>0$）に入ることは同値で，上半円板は第1象限の全体に写る．最後に，$w=\\eta^2$ は第1象限を $\\mathbb U$ に1対1に等角に写す．合成して，$F$ は $\\Omega$ から $\\mathbb U$ への1対1の等角写像である．\n\n$z=-\\tan^2\\varphi$（$0<\\varphi<\\frac\\pi4$）とすると，$\\arg z=\\pi$ なので $\\sqrt z=i\\tan\\varphi$ で\n\\[F(z)=\\left(\\frac{\\cos\\varphi+i\\sin\\varphi}{\\cos\\varphi-i\\sin\\varphi}\\right)^2=e^{4i\\varphi}.\\]\nこれを（＊）とする．$4\\sqrt3-7=-(2-\\sqrt3)^2=-\\tan^2\\frac\\pi{12}$ なので，$F(4\\sqrt3-7)=\\boldsymbol{e^{\\pi i/3}}$．\n\n(2) $\\sigma(z)=z$ は，$w=F(z)$ について $w=-\\frac1w$，すなわち $w^2=-1$ と同値で，$\\mathbb U$ では $w=i=e^{\\pi i/2}$ だけである．（＊）で $\\varphi=\\frac\\pi8$ とすると，$\\tan\\frac\\pi8=\\sqrt2-1$ なので，固定点は $-(\\sqrt2-1)^2=\\boldsymbol{2\\sqrt2-3}$ だけである．\n\n(3) $w=e^{\\pi i/3}$ のとき，$-\\frac1w=-e^{-\\pi i/3}=e^{2\\pi i/3}$．（＊）で $4\\varphi=\\frac{2\\pi}3$，$\\varphi=\\frac\\pi6$ とすると，$\\sigma(4\\sqrt3-7)=-\\tan^2\\frac\\pi6=\\boldsymbol{-\\frac13}$．"
    }
   ],
   "idea": {
-   "tex": "$z=-t$（$0<t<1$）なら $\\sqrt z=i\\sqrt t$，$\\sqrt t=\\tan\\varphi$ として $F(z)=e^{4i\\varphi}$．$4\\sqrt3-7=-(2-\\sqrt3)^2$ で $\\varphi=\\pi/12$．$-1/e^{i\\pi/3}=e^{2\\pi i/3}$ は $\\varphi=\\pi/6$，$t=1/3$．"
+   "tex": "平方根で半円板に，1次分数変換で第1象限に，2乗で上半平面に写す．負の実数 $z=-\\tan^2\\varphi$ は，単位円の上の点 $e^{4i\\varphi}$ に写るので，偏角だけの計算になる．"
   },
   "methods": [],
   "tags": [
