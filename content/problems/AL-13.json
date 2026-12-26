@@ -2295,8 +2295,8 @@
   "field": "AL-13",
   "level": 3,
   "minutes": 30,
-  "theme": "立方体の回転群 S_4 の面・辺上の置換表現の既約分解",
-  "topic": "立方体の回転群 S_4 の面・辺上の置換表現の既約分解",
+  "theme": "立方体の面と辺への置換表現",
+  "topic": "立方体の面と辺への置換表現",
   "statement": {
    "tex": "立方体の回転群を $S_4$ と同一視し，共役類 $e,(12),(12)(34),(123),(1234)$ をそれぞれ恒等，辺軸 $180^\\circ$，面軸 $180^\\circ$，頂点軸 $120^\\circ$，面軸 $90^\\circ$ 回転に対応させる．\n\\begin{enumerate}\n\\item 6 個の面への作用による置換表現の指標を求め，既約分解せよ．\n\\item 12 本の辺への作用による置換表現を既約分解せよ．\n\\item (1) の分解に現れる 3 次元表現が回転の幾何的表現 $\\mathbb{R}^3\\otimes\\mathbb{C}$ であることを指標で確かめよ．\n\\end{enumerate}"
   },
@@ -2307,11 +2307,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "置換表現の指標は固定点の個数．内積で重複度を求める．"
+    "tex": "共役類 $e,(12),(12)(34),(123),(1234)$ の元の個数は $1,6,3,8,6$ である．$S_4$ の既約指標を，この順に\n\\[1=(1,1,1,1,1),\\quad\\varepsilon=(1,-1,1,1,-1),\\quad W=(2,0,2,-1,0),\\]\n\\[V=(3,1,-1,0,-1),\\quad V\\otimes\\varepsilon=(3,-1,-1,0,1)\\]\nとする．指標の値はすべて実数なので，内積は $\\langle\\chi,\\psi\\rangle=\\frac1{24}\\sum(\\text{元の個数})\\chi\\psi$ である．\n\n(1) 面を固定するのは，その面の中心を通る軸のまわりの回転だけである．面軸の回転（$180^\\circ$，$90^\\circ$）は2つの面を固定し，辺軸と頂点軸の回転は面を固定しない．よって指標は $\\chi=(6,0,2,0,2)$．内積の $24$ 倍は\n\n・$1$：$6+3\\cdot2+6\\cdot2=24$．\n\n・$\\varepsilon$：$6+3\\cdot2-6\\cdot2=0$．\n\n・$W$：$12+3\\cdot2\\cdot2=24$．\n\n・$V$：$18-3\\cdot2-6\\cdot2=0$．\n\n・$V\\otimes\\varepsilon$：$18-3\\cdot2+6\\cdot2=24$．\n\nよって $\\boldsymbol{1\\oplus W\\oplus(V\\otimes\\varepsilon)}$（次元は $1+2+3=6$）．\n\n(2) 辺を（向きを逆にする場合も含めて）それ自身に移す，恒等でない回転は，その辺の中点を通る軸の $180^\\circ$ 回転だけで，その回転は軸の両端の2本の辺を固定する．よって指標は $(12,2,0,0,0)$．内積の $24$ 倍は\n\n・$1$：$12+6\\cdot2=24$．　・$\\varepsilon$：$12-6\\cdot2=0$．　・$W$：$24$．\n\n・$V$：$36+6\\cdot2=48$．　・$V\\otimes\\varepsilon$：$36-6\\cdot2=24$．\n\nよって $\\boldsymbol{1\\oplus W\\oplus2V\\oplus(V\\otimes\\varepsilon)}$（次元は $1+2+6+3=12$）．\n\n(3) 角 $\\theta$ の回転の跡は $1+2\\cos\\theta$ なので，$0^\\circ,180^\\circ,180^\\circ,120^\\circ,90^\\circ$ の順に $3,-1,-1,0,1$．これは $V\\otimes\\varepsilon$ の指標と一致する．指標が等しい表現は同型なので，(1) に現れる3次元表現は回転の幾何的表現である．"
    }
   ],
   "idea": {
-   "tex": "置換表現の指標は固定点の個数．内積で重複度を求める．"
+   "tex": "置換表現の指標は，固定される元の個数である．既約指標との内積をとれば，重複度が求まる．"
   },
   "methods": [],
   "tags": [
@@ -2624,23 +2624,23 @@
   "field": "AL-13",
   "level": 3,
   "minutes": 30,
-  "theme": "誘導指標のノルムと指数の比較を S_4 で計算",
-  "topic": "誘導指標のノルムと指数の比較を S_4 で計算",
+  "theme": "誘導指標の分解と部分群の指数",
+  "topic": "誘導指標の分解と部分群の指数",
   "statement": {
-   "tex": "有限群 $G$，部分群 $H$，$H$ の既約指標 $\\psi$ に対し $\\psi^G=\\sum d_i\\chi_i$ とすると $\\sum d_i^2\\le[G:H]$ である．\n\\begin{enumerate}\n\\item Frobenius 相互律を用いてこの不等式を示せ．\n\\item $G=S_4$，$H=S_3$（点 4 の固定群）とし，$\\psi$ を符号指標，2 次元既約指標とするときそれぞれ $\\sum d_i^2$ を求めよ．\n\\item $H=D_4$（位数 8），$\\psi=1$ のとき $\\sum d_i^2$ を求めよ．また等号 $\\sum d_i^2=[G:H]$ が成り立つ例を 1 つ挙げよ．\n\\end{enumerate}"
+   "tex": "有限群 $G$ とその部分群 $H$，$H$ の既約指標 $\\psi$ に対し，誘導指標を $\\psi^G=\\sum d_i\\chi_i$（$\\chi_i$ は $G$ の相異なる既約指標）とすると，$\\sum d_i^2\\le[G:H]$ である．\n\\begin{enumerate}\n\\item フロベニウスの相互律を用いて，この不等式を示せ．\n\\item $G=S_4$，$H=S_3$（点 $4$ の固定群）とし，$\\psi$ を符号指標，2次元既約指標とするとき，それぞれ $\\sum d_i^2$ を求めよ．\n\\item $G=S_4$，$H=D_4$（位数 $8$），$\\psi=1$ のとき $\\sum d_i^2$ を求めよ．また，等号 $\\sum d_i^2=[G:H]$ が成り立つ例を1つ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\sum d_i^2=\\langle\\psi^G,\\psi^G\\rangle=\\langle\\psi,\\psi^G|_H\\rangle\\le\\psi^G(1)/\\psi(1)=[G:H]$．　(2) 符号：$2$（$\\operatorname{sgn}+\\operatorname{std}\\otimes\\operatorname{sgn}$）．2 次元：$3$（$\\deg8=3+3+2$）．いずれも $<4$．　(3) $2<3$．$H=\\{1\\}$ なら $\\sum(\\dim\\chi_i)^2=|G|$ で等号．"
+   "tex": "(1) 証明 (2) 符号指標：$2$，2次元既約指標：$3$（$[G:H]=4$） (3) $2$（$[G:H]=3$）．等号の例は $H=\\{1\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\psi^G|_H$ における $\\psi$ の重複度は次数比以下．"
+    "tex": "(1) $\\chi_i$ は正規直交系なので $\\sum d_i^2=\\langle\\psi^G,\\psi^G\\rangle_G$．フロベニウスの相互律により，これは $\\langle\\psi,\\psi^G|_H\\rangle_H$，すなわち $\\psi^G|_H$ の中の $\\psi$ の重複度 $m$ に等しい．$\\psi^G|_H$ の次数は $\\psi^G(1)=[G:H]\\psi(1)$ で，$m\\psi(1)$ 以上だから，$m\\le[G:H]$．\n\n(2) $S_4$ の既約指標を $1,\\varepsilon,W$（2次元），$V$（標準，3次元），$V\\otimes\\varepsilon$，$S_3$ の既約指標を $1,\\varepsilon,\\rho$（2次元）とする．$S_3$ の共役類 $e,(12),(123)$ での値は $V=(3,1,0)$，$W=(2,0,-1)$，$\\rho=(2,0,-1)$ なので，制限は\n\\[1\\mapsto1,\\quad\\varepsilon\\mapsto\\varepsilon,\\quad W\\mapsto\\rho,\\quad V\\mapsto1+\\rho,\\quad V\\otimes\\varepsilon\\mapsto\\varepsilon+\\rho.\\]\n相互律により，$\\psi^G$ の中の $\\chi_i$ の重複度は，$\\chi_i|_H$ の中の $\\psi$ の重複度である．よって\n\\[\\varepsilon^G=\\varepsilon+V\\otimes\\varepsilon,\\qquad\\rho^G=W+V+V\\otimes\\varepsilon\\]\nで（次数は $4$ と $8$），$\\sum d_i^2$ は $\\boldsymbol2$ と $\\boldsymbol3$．どちらも $[G:H]=4$ より小さい．\n\n(3) $1^G$ は $G/H$（3点）への置換指標である．$D_4$ は $\\{1,2,3,4\\}$ を2組に分ける3通りの分け方の1つの固定群なので，$G/H$ への作用は，$S_4$ の，3通りの分け方への作用である．これは全射 $S_4\\to S_3$ と，$S_3$ の3点への作用の合成である．$S_3$ の3点への置換指標は $1+\\rho$ で，$\\rho$ を $S_4$ に引き戻すと2次元の既約指標 $W$ になるから，$1^G=1+W$．よって $\\sum d_i^2=\\boldsymbol2<3$．\n\n等号の例：$H=\\{1\\}$，$\\psi=1$ とすると，$\\psi^G$ は正則指標で，$d_i=\\chi_i(1)$．$\\sum\\chi_i(1)^2=|G|=[G:H]$ となる．"
    }
   ],
   "idea": {
-   "tex": "$\\psi^G|_H$ における $\\psi$ の重複度は次数比以下．"
+   "tex": "$\\sum d_i^2$ は $\\langle\\psi^G,\\psi^G\\rangle$ に等しく，相互律で「$\\psi^G$ を $H$ に制限したときの $\\psi$ の重複度」に変わる．重複度は次元を比べて押さえられる．誘導の分解も，相互律により，既約表現の制限を見れば求まる．"
   },
   "methods": [],
   "tags": [

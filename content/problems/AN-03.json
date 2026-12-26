@@ -5123,23 +5123,23 @@
   "field": "AN-03",
   "level": 3,
   "minutes": 30,
-  "theme": "導関数が有界なら有界変動（全変動 $\\le M$），$x^2\\sin\\frac1x$ は有界変動だが $x^2\\sin\\frac1{x^2}$ は有界変動でない，a.e. 微分可能ではカントール関数が反例",
-  "topic": "導関数が有界なら有界変動（全変動 $\\le M$），$x^2\\sin\\frac1x$ は有界変動だが $x^2\\sin\\frac1{x^2}$ は有界変動でない，a.e. 微分可能ではカントール関数が反例",
+  "theme": "導関数の有界性と有界変動",
+  "topic": "導関数の有界性と有界変動",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f$ が $[0,1]$ 上至る所微分可能で $|f'|\\le M$ なら，全変動は $M$ 以下であることを示せ．\n  \\item $f$ が a.e. 微分可能で $|f'|\\le M$（a.e.）でも全変動が有限とは限らないか．$M$ 以下とは限らない例を挙げよ．\n  \\item $x^2\\sin\\frac1x$ と $x^2\\sin\\frac1{x^2}$（$x=0$ で 0）は $[0,1]$ 上有界変動か．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $f$ が $[0,1]$ のすべての点で微分可能で $|f'|\\le M$ なら，$f$ の全変動は $M$ 以下であることを示せ．\n\\item 仮定を「ほとんどすべての点で微分可能で，そこで $|f'|\\le M$」に弱める．全変動が無限大になる $f$ の例と，連続で全変動が有限だが $M$ より大きい $f$ の例を挙げよ．\n\\item $f(0)=g(0)=0$，$x\\ne0$ で $f(x)=x^2\\sin\\frac1x$，$g(x)=x^2\\sin\\frac1{x^2}$ とする．$f,g$ がそれぞれ $[0,1]$ で有界変動かどうかを判定せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) カントール関数（$f'=0$ a.e.，全変動 1）　(3) 前者は有界変動，後者は有界変動でない"
+   "tex": "(1) 証明 (2) 例：$\\frac1{n+1}<x\\le\\frac1n$ で $(-1)^n$，$f(0)=0$／カントール関数（$M=0$，全変動 $1$） (3) $f$ は有界変動，$g$ は有界変動でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 平均値の定理．\n(3) 前者は導関数が有界．後者は $x_k=(\\frac\\pi2+k\\pi)^{-1/2}$ で値が $\\pm x_k^2$ をとり，$\\sum x_k^2=\\sum\\frac1{\\pi/2+k\\pi}=\\infty$．"
+    "tex": "(1) 分点 $0=x_0<x_1<\\dots<x_n=1$ をとる．平均値の定理により $|f(x_i)-f(x_{i-1})|=|f'(c_i)|(x_i-x_{i-1})\\le M(x_i-x_{i-1})$ となる $c_i$ がある．加えて $\\sum|f(x_i)-f(x_{i-1})|\\le M$．分点について上限をとれば，全変動は $M$ 以下である．\n\n(2) \\textbf{全変動が無限大の例}　$\\frac1{n+1}<x\\le\\frac1n$（$n\\ge1$）で $f(x)=(-1)^n$，$f(0)=0$ とする．$0$ と $\\frac1n$（$n\\ge1$）以外の点の近くで $f$ は定数なので，ほとんどすべての点で $f'=0$．しかし，点 $\\frac1n$ での値は $(-1)^n$ だから，$1,\\frac12,\\dots,\\frac1N$ を分点に含めると変動は $2(N-1)$ 以上で，全変動は無限大である．\n\n\\textbf{連続な例}　カントール関数 $c$ は連続で単調増加で，カントール集合（測度 $0$）の補集合の各点の近くで定数なので，ほとんどすべての点で $c'=0$．$M=0$ として仮定をみたすが，全変動は $c(1)-c(0)=1>0$ である．（一般の $M\\ge0$ に対しては，$(M+1)c$ をとればよい．）\n\n(3) $f$ について：$x\\ne0$ で $f'(x)=2x\\sin\\frac1x-\\cos\\frac1x$，$x=0$ では $\\left|\\frac{f(x)}x\\right|\\le|x|$ から $f'(0)=0$．よって $[0,1]$ のすべての点で $|f'|\\le3$ で，(1) により\\textbf{有界変動}である．\n\n$g$ について：$x_k=\\left(\\frac\\pi2+k\\pi\\right)^{-1/2}$（$k=0,1,2,\\dots$）とおくと，$x_k\\in(0,1)$ で，$k$ とともに減少し，$g(x_k)=(-1)^kx_k^2$．よって $|g(x_k)-g(x_{k+1})|=x_k^2+x_{k+1}^2\\ge x_k^2=\\frac1{\\pi/2+k\\pi}$．$\\sum_k\\frac1{\\pi/2+k\\pi}=\\infty$ なので，\\textbf{有界変動でない}．$g$ はすべての点で微分可能だが，$g'$ が $0$ の近くで有界でないので，(1) は使えない．"
    }
   ],
   "idea": {
-   "tex": "(1) 平均値の定理．\n(3) 前者は導関数が有界．後者は $x_k=(\\frac\\pi2+k\\pi)^{-1/2}$ で値が $\\pm x_k^2$ をとり，$\\sum x_k^2=\\sum\\frac1{\\pi/2+k\\pi}=\\infty$．"
+   "tex": "平均値の定理は，すべての点での微分可能性を使う．測度 $0$ の集合での変化は導関数に現れないので，「ほとんどすべての点」では全変動を押さえられない．"
   },
   "methods": [],
   "tags": [
@@ -17813,23 +17813,23 @@
   "field": "AN-03",
   "level": 3,
   "minutes": 30,
-  "theme": "連続関数列の上限は下半連続：$\\min(1,k|x|)$ と逆向きのベールの定理",
-  "topic": "連続関数列の上限は下半連続：$\\min(1,k|x|)$ と逆向きのベールの定理",
+  "theme": "下半連続関数と連続関数列の上限",
+  "topic": "下半連続関数と連続関数列の上限",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 連続関数列 $\\{f_k\\}$ に対し $\\sup_kf_k$ は下半連続，$\\inf_kf_k$ は上半連続であることを示せ．\n\\item $\\sup_k\\min(1,k|x|)$ と $\\inf_k\\max(0,1-k|x|)$ を求め，それぞれ連続でないことを確かめよ．\n\\item 下に有界な下半連続関数 $f$ に対し $f_k(x)=\\inf_y\\bigl(f(y)+k|x-y|\\bigr)$ は連続で $f_k\\uparrow f$ となることを示し，$f=\\mathbf{1}_{\\mathbf{R}\\setminus\\{0\\}}$ のとき $f_k$ を求めよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ 上の実数値関数を考える．$f$ が下半連続であるとは，すべての実数 $t$ で $\\{x\\mid f(x)>t\\}$ が開集合であること，上半連続であるとは $-f$ が下半連続であることをいう．\n\\begin{enumerate}\n\\item 連続関数の列 $(f_k)$ について，$\\sup_kf_k$ がすべての点で有限なら下半連続，$\\inf_kf_k$ がすべての点で有限なら上半連続であることを示せ．\n\\item $\\sup_{k\\ge1}\\min(1,k|x|)$ と $\\inf_{k\\ge1}\\max(0,1-k|x|)$ を求め，どちらも連続でないことを確かめよ．\n\\item $f$ を下に有界な下半連続関数とし，$f_k(x)=\\inf_{y\\in\\mathbb R}\\bigl(f(y)+k|x-y|\\bigr)$（$k=1,2,\\dots$）とおく．$f_k$ が連続で，$k$ について増加し，各点で $f$ に収束することを示せ．\n\\item $f(0)=0$，$x\\ne0$ で $f(x)=1$ のとき，(3) の $f_k$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\{\\sup f_k>t\\}=\\bigcup_k\\{f_k>t\\}$ は開集合．$\\inf$ は符号を変えて同様．　(2) $\\sup_k\\min(1,k|x|)=\\mathbf{1}_{\\mathbf{R}\\setminus\\{0\\}}$，$\\inf_k\\max(0,1-k|x|)=\\mathbf{1}_{\\{0\\}}$．　(3) $f_k$ は $k$-リプシッツで $k$ について増加，$f_k\\le f$．$f(x)>t$ なら近傍で $f>t$ となり十分大きな $k$ で $f_k(x)>t$．例では $f_k(x)=\\min(1,k|x|)$．"
+   "tex": "(1) 証明 (2) $x\\ne0$ で $1$，$x=0$ で $0$ となる関数／$x=0$ で $1$，$x\\ne0$ で $0$ となる関数 (3) 証明 (4) $f_k(x)=\\min(1,k|x|)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "開集合の和は開．下半連続関数はリプシッツ関数の増加列で近似できる（ベールの定理）．"
+    "tex": "(1) $\\sup_kf_k(x)>t$ は，ある $k$ で $f_k(x)>t$ となることと同値なので，$\\{\\sup_kf_k>t\\}=\\bigcup_k\\{f_k>t\\}$．$f_k$ は連続だから右辺は開集合の和で，開集合である．$\\inf_kf_k=-\\sup_k(-f_k)$ なので，$\\inf$ は上半連続である．\n\n(2) $x\\ne0$ なら，$k\\ge\\frac1{|x|}$ で $\\min(1,k|x|)=1$，$\\max(0,1-k|x|)=0$．$x=0$ では，どの $k$ でも，それぞれ $0$，$1$．よって，前者は $\\boldsymbol{x\\ne0}$ \\textbf{で} $\\boldsymbol1$，$\\boldsymbol{x=0}$ \\textbf{で} $\\boldsymbol0$，後者はその逆で，どちらも $x=0$ で不連続である．\n\n(3) $f\\ge m$ とする．$f_k(x)\\ge m$ で，$y=x$ とすると $f_k(x)\\le f(x)$ だから，$f_k$ は有限の値をとる．$k$ を大きくすると $f(y)+k|x-y|$ は減らないので，$f_k\\le f_{k+1}$．\n\n\\textbf{連続性}　$|x-y|\\le|x'-y|+|x-x'|$ から $f(y)+k|x-y|\\le f(y)+k|x'-y|+k|x-x'|$．$y$ について下限をとって $f_k(x)\\le f_k(x')+k|x-x'|$．$x$ と $x'$ を入れかえた式と合わせて $|f_k(x)-f_k(x')|\\le k|x-x'|$ となり，$f_k$ は連続である．\n\n\\textbf{収束}　$x$ を固定し，$t<f(x)$ とする．$f$ は下半連続なので，$|y-x|<\\delta$ で $f(y)>t$ となる $\\delta>0$ がある．$k\\ge\\frac{t-m}\\delta$ となる $k$ をとると\n\n・$|y-x|<\\delta$ では $f(y)+k|x-y|\\ge f(y)>t$，\n\n・$|y-x|\\ge\\delta$ では $f(y)+k|x-y|\\ge m+k\\delta\\ge t$．\n\nよって $t\\le f_k(x)\\le f(x)$．$t<f(x)$ は任意なので，$f_k(x)\\to f(x)$．\n\n(4) $\\{f>t\\}$ は，$t<0$ で $\\mathbb R$，$0\\le t<1$ で $\\mathbb R\\setminus\\{0\\}$，$t\\ge1$ で空集合なので，$f$ は下半連続で，下に有界である．$y=0$ とすると $f(y)+k|x-y|=k|x|$，$y\\ne0$ とすると $1+k|x-y|\\ge1$ で，$x\\ne0$ なら $y=x$ で $1$ になる．よって $x\\ne0$ で $f_k(x)=\\min(1,k|x|)$．$x=0$ では $y=0$ で $0$ となるので $f_k(0)=0$．まとめて $\\boldsymbol{f_k(x)=\\min(1,k|x|)}$．(2) の前者の関数列 $\\min(1,k|x|)$ が，(3) の一般の構成から得られたことになる．"
    }
   ],
   "idea": {
-   "tex": "開集合の和は開．下半連続関数はリプシッツ関数の増加列で近似できる（ベールの定理）．"
+   "tex": "$f_k$ は，傾き $k$ の円すい形の関数で $f$ を下から近似したものである．$x$ の近くでは下半連続性が，遠くでは罰則 $k|x-y|$ が，値の下がりすぎを防ぐ．"
   },
   "methods": [],
   "tags": [
@@ -19599,23 +19599,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$F$ 可測集合族はボレル集合族を含む σ 代数：カントール関数ではルベーグ可測性と食い違う",
-  "topic": "$F$ 可測集合族はボレル集合族を含む σ 代数：カントール関数ではルベーグ可測性と食い違う",
+  "theme": "スティルチェス測度の可測集合とルベーグ可測集合",
+  "topic": "スティルチェス測度の可測集合とルベーグ可測集合",
   "statement": {
-   "tex": "連続単調増加関数 $F$ について，$\\mu_F^*([-k,k]\\cap E)=\\mu_{F*}([-k,k]\\cap E)$ $(k=1,2,\\dots)$ をみたす $E$ を $F$ 可測といい，その全体を $\\mathcal{B}_F$ とする．\n\\begin{enumerate}\n\\item $\\mathcal{B}_F$ は可算和・可算共通部分・補集合で閉じ，ボレル集合をすべて含むことを示せ．\n\\item $c$ をカントール関数（$\\mathbf{R}$ に延長）とする．$\\mu_c^*((\\tfrac13,\\tfrac23))=0$ を用いて，$(\\tfrac13,\\tfrac23)$ のどんな部分集合も $\\mathcal{B}_c$ に属することを示し，$\\mathcal{B}_c$ がルベーグ可測集合族に含まれないことを導け．\n\\item 逆に，ルベーグ可測だが $c$ 可測でない集合がカントール集合 $C$ の部分集合として存在することを示せ（$c$ は $C$ から $[0,1]$ への全射で，高々可算個の点を除き単射であることを用いよ）．\n\\end{enumerate}"
+   "tex": "$F:\\mathbb R\\to\\mathbb R$ を連続な単調増加関数とする．$E\\subset\\mathbb R$ に対し\n\\[\\mu_F^*(E)=\\inf\\Bigl\\{\\sum_j(F(b_j)-F(a_j))\\Bigm|E\\subset\\bigcup_{j=1}^\\infty(a_j,b_j)\\Bigr\\}\\]\nとおき，有界な $E$ に対し $\\mu_{F*}(E)=\\sup\\{\\mu_F^*(K)\\mid K\\subset E,\\ K\\text{ はコンパクト}\\}$ とおく．$\\mu_F^*$ が外測度で，そのカラテオドリの意味の可測集合の全体 $\\mathcal M_F$ が，ボレル集合をすべて含む $\\sigma$ 代数であること，$\\mu_F^*$ を $\\mathcal M_F$ に制限した $\\mu_F$ が，$\\mu_F((a,b))=F(b)-F(a)$ をみたす完備な測度であることは用いてよい．\n\nすべての $k=1,2,\\dots$ で $\\mu_F^*([-k,k]\\cap E)=\\mu_{F*}([-k,k]\\cap E)$ となる $E$ の全体を $\\mathcal B_F$ とする．\n\\begin{enumerate}\n\\item $\\mathcal B_F=\\mathcal M_F$ を示せ．とくに，$\\mathcal B_F$ はボレル集合をすべて含む $\\sigma$ 代数である．\n\\item $c$ をカントール関数（$x<0$ で $0$，$x>1$ で $1$ と延長する）とする．$\\mathcal B_c$ に入るが，ルベーグ可測でない集合があることを示せ．\n\\item 逆に，ルベーグ可測だが $\\mathcal B_c$ に入らない集合があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) カラテオドリの議論と同様に，有限和・補集合で閉じ，可算加法性で可算和に拡がる．開区間が $F$ 可測（区間の内外測度が一致）なので，それが生成するボレル集合族を含む．　(2) 外測度 $0$ の集合の部分集合 $Z$ は $\\mu_c^*(Z)=0\\le\\mu_{c*}(Z)$ で可測．$(\\tfrac13,\\tfrac23)$ に含まれるヴィタリ型の非可測集合をとれば $c$ 可測だがルベーグ可測でない．　(3) $V\\subset[0,1]$ をルベーグ非可測とし $Z=c^{-1}(V)\\cap C$ とおく．$Z\\subset C$ で $\\mu(C)=0$ ゆえルベーグ可測．$\\mu_c$ は $c$ による像測度がルベーグ測度となるので，$Z$ が $c$ 可測なら $V$（から可算集合を除いたもの）がルベーグ可測となり矛盾．"
+   "tex": "(1) 証明 (2) $\\left(\\frac13,\\frac23\\right)$ に含まれるルベーグ非可測集合 (3) $V\\subset[0,1]$ をルベーグ非可測集合，$C$ をカントール集合として $C\\cap c^{-1}(V)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "零集合の部分集合は完備性で可測になる．$\\mu_c$ とルベーグ測度は互いに特異で，零集合の位置が入れ替わる．"
+    "tex": "(1) $E\\cap[-k,k]\\in\\mathcal M_F$ がすべての $k$ で成り立つことは $E\\in\\mathcal M_F$ と同値なので，有界な $E$ について「$\\mu_F^*(E)=\\mu_{F*}(E)\\iff E\\in\\mathcal M_F$」を示せばよい．$K\\subset E$ なら $\\mu_F^*(K)\\le\\mu_F^*(E)$ だから，つねに $\\mu_{F*}(E)\\le\\mu_F^*(E)<\\infty$ である．\n\n\\textbf{（⇒）}　$E$ を含む開集合 $G_n$ とコンパクト集合 $K_n\\subset E$ を，$\\mu_F(G_n)\\to\\mu_F^*(E)$，$\\mu_F(K_n)\\to\\mu_F^*(E)$ となるようにとる（外測度の定義の開区間の和を $G_n$ とする）．$A=\\bigcup_nK_n$，$B=\\bigcap_nG_n$ はボレル集合で，$A\\subset E\\subset B$，$\\mu_F(A)=\\mu_F(B)=\\mu_F^*(E)<\\infty$．よって $\\mu_F(B\\setminus A)=0$．$E\\setminus A\\subset B\\setminus A$ で，$\\mu_F$ は完備だから $E\\setminus A\\in\\mathcal M_F$．したがって $E=A\\cup(E\\setminus A)\\in\\mathcal M_F$．\n\n\\textbf{（⇐）}　$E\\in\\mathcal M_F$ とし，$E$ を含む有界閉区間 $J$ をとる．$\\varepsilon>0$ に対し，$J\\setminus E$ を含む開集合 $G$ で，$\\mu_F(G)<\\mu_F(J\\setminus E)+\\varepsilon$ となるものがある．$K=J\\setminus G$ はコンパクトで，$K\\subset E$．\n\\[\\mu_F(K)\\ge\\mu_F(J)-\\mu_F(G)>\\mu_F(J)-\\mu_F(J\\setminus E)-\\varepsilon=\\mu_F(E)-\\varepsilon.\\]\nよって $\\mu_{F*}(E)\\ge\\mu_F(E)$ で，等号が成り立つ．\n\n(2) $c$ は $\\left(\\frac13,\\frac23\\right)$ で定数なので，$\\mu_c\\left(\\left(\\frac13,\\frac23\\right)\\right)=0$．$\\mu_c$ は完備だから，$\\left(\\frac13,\\frac23\\right)$ の部分集合はすべて $\\mathcal M_c=\\mathcal B_c$ に入る．一方，ルベーグ測度が正の集合は，ルベーグ非可測な部分集合を含む（ヴィタリ）．よって $\\left(\\frac13,\\frac23\\right)$ に含まれる非可測集合が求める例である．\n\n(3) $\\lambda$ をルベーグ測度とする．\n\n\\textbf{準備}　ボレル集合 $B\\subset[0,1]$ について $\\mu_c(c^{-1}(B))=\\lambda(B)$ である．実際，$0<s<t<1$ のとき，$c$ は連続な単調増加関数なので $c^{-1}((s,t))$ は開区間 $(a,b)$ で，$c(a)=s$，$c(b)=t$ だから，測度は $t-s$．また，$c^{-1}(\\{0\\})=(-\\infty,0]$ と $c^{-1}(\\{1\\})=[1,\\infty)$ の測度は $0$ である．有限測度は開区間での値で決まるので，すべてのボレル集合で等しい．また，$C$ の補集合は $c$ が定数の開区間の可算個の和なので，$\\mu_c(\\mathbb R\\setminus C)=0$，$\\mu_c(C)=1$．\n\n\\textbf{例}　$V\\subset[0,1]$ をルベーグ非可測集合とし，$Z=C\\cap c^{-1}(V)$ とおく．$\\lambda(C)=0$ なので，$Z$ はルベーグ可測である．$Z\\in\\mathcal B_c=\\mathcal M_c$ と仮定して矛盾を導く．\n\n$Z$ と $C\\setminus Z=C\\cap c^{-1}([0,1]\\setminus V)$ は $\\mathcal M_c$ に入り有界なので，(1) により，コンパクト集合の列 $K_n\\subset Z$，$L_n\\subset C\\setminus Z$ で，$\\mu_c\\bigl(\\bigcup K_n\\bigr)=\\mu_c(Z)$，$\\mu_c\\bigl(\\bigcup L_n\\bigr)=\\mu_c(C\\setminus Z)$ となるものがある．$V_0=\\bigcup c(K_n)$，$V_1=\\bigcup c(L_n)$ は，コンパクト集合の可算個の和なのでボレル集合で，$V_0\\subset V$，$V_1\\subset[0,1]\\setminus V$．準備により\n\\[\\lambda(V_0)=\\mu_c(c^{-1}(V_0))\\ge\\mu_c\\Bigl(\\bigcup K_n\\Bigr)=\\mu_c(Z),\\qquad\\lambda(V_1)\\ge\\mu_c(C\\setminus Z).\\]\n加えると $\\lambda(V_0)+\\lambda(V_1)\\ge\\mu_c(C)=1$．$V_0$ と $V_1$ は $[0,1]$ の交わらない部分集合だから，$\\lambda([0,1]\\setminus(V_0\\cup V_1))=0$．$V\\setminus V_0$ はこの零集合に含まれるので，$V$ はルベーグ可測になり，矛盾する．よって $Z\\notin\\mathcal B_c$．"
    }
   ],
   "idea": {
-   "tex": "零集合の部分集合は完備性で可測になる．$\\mu_c$ とルベーグ測度は互いに特異で，零集合の位置が入れ替わる．"
+   "tex": "内測度と外測度が一致することは，内側のコンパクト集合の列と外側の開集合の列で，測度 $0$ の差まではさめることを意味する．カントール関数の測度では，零集合の位置がルベーグ測度と入れかわる：$C$ の外は $\\mu_c$ で測度 $0$，$C$ はルベーグ測度で $0$ になる．"
   },
   "methods": [],
   "tags": [

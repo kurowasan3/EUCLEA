@@ -4143,23 +4143,23 @@
   "field": "AN-06",
   "level": 3,
   "minutes": 30,
-  "theme": "$f_n\\to f$（$L^p$ 強），$g_n\\rightharpoonup g$（$L^q$ 弱）なら $\\int f_ng_n\\to\\int fg$，両方弱では $\\sin nx$ が反例",
-  "topic": "$f_n\\to f$（$L^p$ 強），$g_n\\rightharpoonup g$（$L^q$ 弱）なら $\\int f_ng_n\\to\\int fg$，両方弱では $\\sin nx$ が反例",
+  "theme": "積の積分と強収束・弱収束",
+  "topic": "積の積分と強収束・弱収束",
   "statement": {
-   "tex": "$1<p<\\infty$，$\\frac1p+\\frac1q=1$ とする．\n\\begin{enumerate}\n  \\item $f_n,g_n$ がそれぞれ $L^p,L^q$ のコーシー列なら $f_ng_n$ が $L^1$ で収束することを示せ．\n  \\item $f_n\\to f$ が $L^p$ で強収束，$g_n\\to g$ が $L^q$ で弱収束なら $\\int f_ng_n\\to\\int fg$ を示せ．\n  \\item 両方とも弱収束では成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$1<p<\\infty$，$\\frac1p+\\frac1q=1$ とし，測度空間 $(X,\\mu)$ 上の $L^p,L^q$ を考える．$L^p$ の双対空間は $L^q$，$L^q$ の双対空間は $L^p$ であることを用いてよい．\n\\begin{enumerate}\n\\item $(f_n),(g_n)$ がそれぞれ $L^p,L^q$ のコーシー列なら，$(f_ng_n)$ が $L^1$ で収束することを示せ．\n\\item $f_n\\to f$ が $L^p$ で強収束し，$g_n\\to g$ が $L^q$ で弱収束するなら，$\\int f_ng_n\\,d\\mu\\to\\int fg\\,d\\mu$ となることを示せ．\n\\item $f_n\\to f$，$g_n\\to g$ がどちらも弱収束のときは，(2) の結論が成り立たないことを例で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $[0,2\\pi]$ 上 $f_n=g_n=\\sin nx$：弱収束で 0 だが $\\int f_ng_n=\\pi$"
+   "tex": "(1)(2) 証明 (3) 例：$[0,2\\pi]$ で $f_n=g_n=\\sin nx$．どちらも $0$ に弱収束するが $\\int f_ng_n=\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1)(2) $f_ng_n-fg=(f_n-f)g_n+f(g_n-g)$，弱収束列は有界．"
+    "tex": "(1) $L^p,L^q$ は完備なので，$f_n\\to f$（$L^p$），$g_n\\to g$（$L^q$）となる $f,g$ がある．収束列は有界だから $\\|g_n\\|_q\\le C$．$f_ng_n-fg=(f_n-f)g_n+f(g_n-g)$ とヘルダーの不等式から\n\\[\\|f_ng_n-fg\\|_1\\le C\\|f_n-f\\|_p+\\|f\\|_p\\|g_n-g\\|_q\\to0.\\]\n\n(2) 弱収束列は，一様有界性の原理により有界である：$\\|g_n\\|_q\\le C$．(1) と同じ分け方で\n\\[\\Bigl|\\int f_ng_n\\,d\\mu-\\int fg\\,d\\mu\\Bigr|\\le C\\|f_n-f\\|_p+\\Bigl|\\int f(g_n-g)\\,d\\mu\\Bigr|.\\]\n第1項は $0$ に近づく．$f\\in L^p$ は $L^q$ の有界線形汎関数 $h\\mapsto\\int fh\\,d\\mu$ を定めるので，$g_n$ の弱収束から第2項も $0$ に近づく．\n\n(3) $X=[0,2\\pi]$ で $f_n=g_n=\\sin nx$ とする．$[0,2\\pi]$ の測度は有限なので，$h\\in L^p$ または $L^q$ なら $h\\in L^1$ で，リーマン＝ルベーグの補題により $\\int_0^{2\\pi}h\\sin nx\\,dx\\to0$．よって，$f_n$ は $L^p$ で，$g_n$ は $L^q$ で $0$ に弱収束する．しかし $\\int_0^{2\\pi}f_ng_n\\,dx=\\int_0^{2\\pi}\\sin^2nx\\,dx=\\pi$ で，$0$ に近づかない．"
    }
   ],
   "idea": {
-   "tex": "(1)(2) $f_ng_n-fg=(f_n-f)g_n+f(g_n-g)$，弱収束列は有界．"
+   "tex": "積の差を $(f_n-f)g_n+f(g_n-g)$ と分ける．前の項には $f_n$ の強収束と $g_n$ の有界性，後の項には $g_n$ の弱収束だけが要る．"
   },
   "methods": [],
   "tags": [
@@ -22379,23 +22379,23 @@
   "field": "AN-06",
   "level": 3,
   "minutes": 35,
-  "theme": "フォン・ノイマンの公式 $\\mathcal{D}(A^*)=\\mathcal{D}(A)\\dotplus W_+\\dotplus W_-$ の具体的分解",
-  "topic": "フォン・ノイマンの公式 $\\mathcal{D}(A^*)=\\mathcal{D}(A)\\dotplus W_+\\dotplus W_-$ の具体的分解",
+  "theme": "閉対称作用素の随伴の定義域の分解",
+  "topic": "閉対称作用素の随伴の定義域の分解",
   "statement": {
-   "tex": "閉対称作用素 $A$ について $W_\\pm=\\mathcal{R}(A\\pm iI)^\\perp$ とする．\n\\begin{enumerate}\n\\item $W_\\pm=\\{x\\in\\mathcal{D}(A^*):A^*x=\\pm ix\\}$ を示し，$x\\in\\mathcal{D}(A^*)$ が $x=x_0+x_++x_-$（$x_0\\in\\mathcal{D}(A)$，$x_\\pm\\in W_\\pm$）と一意に表され $A^*x=Ax_0+ix_+-ix_-$ となることを示せ．\n\\item $H=L^2(0,1)$，$A=-i\\,d/dx$（$\\mathcal{D}=H^1_0$）について $W_\\pm$ を求めよ．\n\\item $x=1$（定数関数）を (1) のように分解せよ．\n\\end{enumerate}"
+   "tex": "$H$ を複素ヒルベルト空間（内積は第1変数について線形）とし，$A$ を稠密な定義域 $\\mathcal D(A)$ をもつ閉対称作用素とする．$W_\\pm=\\mathcal R(A\\pm iI)^\\perp$ とおく．\n\\begin{enumerate}\n\\item $W_\\pm=\\{x\\in\\mathcal D(A^*)\\mid A^*x=\\pm ix\\}$ を示せ．\n\\item $\\mathcal R(A+iI)$ が閉であることを示し，任意の $x\\in\\mathcal D(A^*)$ が $x=x_0+x_++x_-$（$x_0\\in\\mathcal D(A)$，$x_\\pm\\in W_\\pm$）とただ1通りに表され，$A^*x=Ax_0+ix_+-ix_-$ となることを示せ．\n\\item $H=L^2(0,1)$，$A=-i\\frac d{dx}$，$\\mathcal D(A)=H^1_0(0,1)$ とする．$A$ が閉対称作用素で，$A^*=-i\\frac d{dx}$，$\\mathcal D(A^*)=H^1(0,1)$ であることは用いてよい．$W_\\pm$ を求め，定数関数 $1$ を (2) のように分解せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x\\perp\\mathcal{R}(A+iI)\\iff(x,Ay)=(ix,y)\\ (\\forall y)\\iff A^*x=ix$．分解は $(A^*+iI)x$ を $\\mathcal{R}(A+iI)\\oplus W_+$ に分けて得る．一意性は $A\\pm iI$ を施して直交性を使う．　(2) $W_+=\\mathrm{span}\\{e^{-x}\\}$，$W_-=\\mathrm{span}\\{e^{x}\\}$．　(3) $x_+=\\frac{e}{e+1}e^{-x}$，$x_-=\\frac1{e+1}e^{x}$，$x_0=1-x_+-x_-$（$x_0(0)=x_0(1)=0$）．実際 $Ax_0+ix_+-ix_-=0=A^*1$．"
+   "tex": "(1)(2) 証明 (3) $W_+$ は $e^{-x}$，$W_-$ は $e^x$ で張られる．$x_+=\\frac e{e+1}e^{-x}$，$x_-=\\frac1{e+1}e^x$，$x_0=1-x_+-x_-$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "不足空間は $A^*u=\\pm iu$ の解．$x_0$ の境界条件から係数を決める．"
+    "tex": "(1) $x\\in\\mathcal R(A\\pm iI)^\\perp$ は，すべての $y\\in\\mathcal D(A)$ で $(x,Ay)+(x,\\pm iy)=0$，すなわち $(x,Ay)=\\pm i(x,y)=(\\pm ix,y)$ となることである（$(x,iy)=-i(x,y)$）．これは，随伴作用素の定義により，$x\\in\\mathcal D(A^*)$ かつ $A^*x=\\pm ix$ と同値である．\n\n(2) \\textbf{値域は閉}　$A$ は対称なので $(Ay,y)$ は実数で，$y\\in\\mathcal D(A)$ について\n\\[\\|(A+iI)y\\|^2=\\|Ay\\|^2+\\|y\\|^2.\\qquad(\\ast)\\]\n$(A+iI)y_n\\to z$ とすると，$(\\ast)$ から $(y_n)$ と $(Ay_n)$ はコーシー列で，$y_n\\to y$，$Ay_n\\to u$ となる．$A$ は閉なので $y\\in\\mathcal D(A)$，$Ay=u$．よって $z=(A+iI)y$ で，値域は閉である．したがって $H=\\mathcal R(A+iI)\\oplus W_+$．\n\n\\textbf{存在}　$x\\in\\mathcal D(A^*)$ に対し，$(A^*+iI)x=(A+iI)x_0+w$（$x_0\\in\\mathcal D(A)$，$w\\in W_+$）と分ける．$x_+=\\frac w{2i}\\in W_+$ とおくと，$(A^*+iI)x_+=2ix_+=w$．$A$ は対称だから $A\\subset A^*$ で，$x_-=x-x_0-x_+\\in\\mathcal D(A^*)$ は\n\\[(A^*+iI)x_-=(A^*+iI)x-(A+iI)x_0-w=0\\]\nをみたす．(1) により $x_-\\in W_-$．\n\n\\textbf{一意性}　差をとり，$x_0+x_++x_-=0$ なら3つとも $0$ であることを示せばよい．$A^*+iI$ を施すと $(A+iI)x_0+2ix_+=0$．2つの項は直交するので，どちらも $0$．$(\\ast)$ から $x_0=0$，また $x_+=0$ で，$x_-=0$．\n\n最後の式は，$A^*x_0=Ax_0$，$A^*x_\\pm=\\pm ix_\\pm$ から従う．\n\n(3) (1) により，$W_+$ は $-iu'=iu$，すなわち $u'=-u$ の解で，$\\boldsymbol{e^{-x}}$ の定数倍である．$W_-$ は $u'=u$ の解で，$\\boldsymbol{e^x}$ の定数倍である．\n\n$x_+=\\alpha e^{-x}$，$x_-=\\beta e^x$ とする．$x_0=1-x_+-x_-$ が $H^1_0(0,1)$ に入る条件は，$x=0,1$ で $0$ になること，すなわち $\\alpha+\\beta=1$，$\\alpha e^{-1}+\\beta e=1$．解いて $\\alpha=\\frac e{e+1}$，$\\beta=\\frac1{e+1}$．よって\n\\[x_+=\\boldsymbol{\\frac e{e+1}e^{-x}},\\qquad x_-=\\boldsymbol{\\frac1{e+1}e^x},\\qquad x_0=1-x_+-x_-.\\]"
    }
   ],
   "idea": {
-   "tex": "不足空間は $A^*u=\\pm iu$ の解．$x_0$ の境界条件から係数を決める．"
+   "tex": "$A^*+iI$ は，$W_-$ の元を消し，$W_+$ の元を $2i$ 倍する．そこで $(A^*+iI)x$ を直交分解すれば，$x_0$ と $x_+$ が決まり，残りが $W_-$ に入る．"
   },
   "methods": [],
   "tags": [

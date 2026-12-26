@@ -922,7 +922,7 @@
   "theme": "一様分布の端点の最尤推定と不偏化",
   "topic": "一様分布の端点の最尤推定と不偏化",
   "statement": {
-   "tex": "$X_1,\\dots,X_n$ を区間 $(0,\\theta)$ 上の一様分布からの無作為標本とし（$\\theta>0$ は未知），$M=\\max_i X_i$ とおく．\n\\begin{enumerate}\n\\item $\\theta$ の最尤推定量が $M$ であることを示し，$E[M]$ を求めよ．\n\\item $M$ の平均二乗誤差 $E[(M-\\theta)^2]$ を求めよ．\n\\item 不偏推定量 $\\frac{n+1}{n}M$ の分散を求めよ．\n\\item $cM$ の形の推定量のうち平均二乗誤差を最小にする $c$ と，そのときの平均二乗誤差を求めよ．\n\\end{enumerate}"
+   "tex": "$X_1,\\dots,X_n$ を区間 $(0,\\theta]$ 上の一様分布からの無作為標本とし（$\\theta>0$ は未知），$M=\\max_i X_i$ とおく．\n\\begin{enumerate}\n\\item $\\theta$ の最尤推定量が $M$ であることを示し，$E[M]$ を求めよ．\n\\item $M$ の平均二乗誤差 $E[(M-\\theta)^2]$ を求めよ．\n\\item 不偏推定量 $\\frac{n+1}{n}M$ の分散を求めよ．\n\\item $cM$ の形の推定量のうち平均二乗誤差を最小にする $c$ と，そのときの平均二乗誤差を求めよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $E[M]=\\frac{n\\theta}{n+1}$\n(2) $\\frac{2\\theta^2}{(n+1)(n+2)}$\n(3) $\\frac{\\theta^2}{n(n+2)}$\n(4) $c=\\frac{n+2}{n+1}$，最小値 $\\frac{\\theta^2}{(n+1)^2}$"
@@ -931,11 +931,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "方針：尤度は $\\theta$ の単調関数になるので微分せずに最大化する．$M$ の分布は $P(M\\le m)=(m/\\theta)^n$ から求まる．\n\n(1) 尤度は $L(\\theta)=\\theta^{-n}\\mathbf 1[\\theta\\ge M]$．$\\theta\\ge M$ の範囲で $\\theta^{-n}$ は減少するから最大点は $\\hat\\theta=M$．$M$ の密度は $f_M(m)=nm^{n-1}/\\theta^n$（$0<m<\\theta$）なので\n\\[ E[M]=\\int_0^\\theta \\frac{nm^n}{\\theta^n}dm=\\boldsymbol{\\frac{n\\theta}{n+1}}. \\]\n\n(2) $E[M^2]=\\dfrac{n\\theta^2}{n+2}$．よって\n\\[ E[(M-\\theta)^2]=\\frac{n\\theta^2}{n+2}-\\frac{2n\\theta^2}{n+1}+\\theta^2=\\boldsymbol{\\frac{2\\theta^2}{(n+1)(n+2)}}. \\]\n\n(3) $V[M]=\\dfrac{n\\theta^2}{n+2}-\\dfrac{n^2\\theta^2}{(n+1)^2}=\\dfrac{n\\theta^2}{(n+1)^2(n+2)}$ だから\n\\[ V\\!\\left[\\tfrac{n+1}{n}M\\right]=\\frac{(n+1)^2}{n^2}V[M]=\\boldsymbol{\\frac{\\theta^2}{n(n+2)}}. \\]\n\n(4) $g(c)=c^2E[M^2]-2c\\theta E[M]+\\theta^2$ を最小化して $c=\\dfrac{\\theta E[M]}{E[M^2]}=\\boldsymbol{\\dfrac{n+2}{n+1}}$，最小値は $\\theta^2-\\dfrac{\\theta^2E[M]^2}{E[M^2]}=\\boldsymbol{\\dfrac{\\theta^2}{(n+1)^2}}$．\n\nいずれの推定量も誤差が $O(1/n^2)$ で減る．正則条件（台が $\\theta$ によらない）が破れているので，クラメール＝ラオの $O(1/n)$ の限界は当てはまらない．"
+    "tex": "方針：尤度は $\\theta$ の単調関数になるので微分せずに最大化する．$M$ の分布は $P(M\\le m)=(m/\\theta)^n$ から求まる．\n\n(1) 区間は右端 $\\theta$ を含むので，標本が得られる条件は $0<X_i\\le\\theta$ で，尤度は $L(\\theta)=\\theta^{-n}\\mathbf 1[\\theta\\ge M]$．（右端を含まない $(0,\\theta)$ とすると条件は $\\theta>M$ になり，最大値が達成されない．）$\\theta\\ge M$ の範囲で $\\theta^{-n}$ は減少するから最大点は $\\hat\\theta=M$．$M$ の密度は $f_M(m)=nm^{n-1}/\\theta^n$（$0<m<\\theta$）なので\n\\[ E[M]=\\int_0^\\theta \\frac{nm^n}{\\theta^n}dm=\\boldsymbol{\\frac{n\\theta}{n+1}}. \\]\n\n(2) $E[M^2]=\\dfrac{n\\theta^2}{n+2}$．よって\n\\[ E[(M-\\theta)^2]=\\frac{n\\theta^2}{n+2}-\\frac{2n\\theta^2}{n+1}+\\theta^2=\\boldsymbol{\\frac{2\\theta^2}{(n+1)(n+2)}}. \\]\n\n(3) $V[M]=\\dfrac{n\\theta^2}{n+2}-\\dfrac{n^2\\theta^2}{(n+1)^2}=\\dfrac{n\\theta^2}{(n+1)^2(n+2)}$ だから\n\\[ V\\!\\left[\\tfrac{n+1}{n}M\\right]=\\frac{(n+1)^2}{n^2}V[M]=\\boldsymbol{\\frac{\\theta^2}{n(n+2)}}. \\]\n\n(4) $g(c)=c^2E[M^2]-2c\\theta E[M]+\\theta^2$ を最小化して $c=\\dfrac{\\theta E[M]}{E[M^2]}=\\boldsymbol{\\dfrac{n+2}{n+1}}$，最小値は $\\theta^2-\\dfrac{\\theta^2E[M]^2}{E[M^2]}=\\boldsymbol{\\dfrac{\\theta^2}{(n+1)^2}}$．\n\nいずれの推定量も平均二乗誤差が $O(1/n^2)$ で減る．正則条件（台が $\\theta$ によらない）が破れているので，クラメール＝ラオの $O(1/n)$ の限界は当てはまらない．"
    }
   ],
   "idea": {
-   "tex": "台が母数に依存する模型では尤度最大点は端点 $M$ になり，誤差は $1/n^2$ のオーダーで減る．"
+   "tex": "この模型では台の右端が $\\theta$ なので，尤度は $\\theta\\ge M$ で単調に減少し，最大点は端点 $M$ になる．平均二乗誤差は $1/n^2$ のオーダーで減る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -3997,23 +3997,23 @@
   "field": "OT-20",
   "level": 3,
   "minutes": 35,
-  "theme": "無相関と独立の差異と 2 次元正規分布の象限確率",
-  "topic": "無相関と独立の差異と 2 次元正規分布の象限確率",
+  "theme": "無相関と独立の違い，2次元正規分布の象限の確率",
+  "topic": "無相関と独立の違い，2次元正規分布の象限の確率",
   "statement": {
    "tex": "$(X,Y)$ を相関係数 $\\rho\\in(-1,1)$ の標準 2 次元正規分布とする．\n\\begin{enumerate}\n  \\item $Z\\sim N(0,1)$ と独立な $S$（$P(S=\\pm1)=\\frac12$）について $V=SZ$ とおくと，$V\\sim N(0,1)$，$\\mathrm{Cov}(Z,V)=0$ だが $Z,V$ は独立でないことを示せ．\n  \\item $U=X+aY$，$V=X+bY$ が無相関となる条件を求め，そのとき独立であることを同時特性関数を計算して示せ．$\\rho=\\frac12$，$a=2$ のときの $b$ を求めよ．\n  \\item $P(X>0,\\ Y>0)=\\frac14+\\frac{\\arcsin\\rho}{2\\pi}$ を示し，$\\rho=\\frac12$ のときの値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $|Z|=|V|$ なので $P(|Z|<1,|V|>1)=0\\neq P(|Z|<1)P(|V|>1)$　(2) $1+(a+b)\\rho+ab=0$；特性関数が積に分解；$b=-\\frac45$　(3) $Y=\\rho X+\\sqrt{1-\\rho^2}W$ と極座標で角度を計算；$\\frac13$"
+   "tex": "(1) 証明 (2) $1+(a+b)\\rho+ab=0$，$b=-\\frac45$ (3) $\\frac13$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $(U,V)$ は 2 次元正規で特性関数は $\\exp(-\\frac12(\\sigma_U^2s^2+2\\mathrm{Cov}\\,st+\\sigma_V^2t^2))$．(3) 象限 $\\{x>0,\\rho x+\\sqrt{1-\\rho^2}w>0\\}$ は角度 $\\frac\\pi2+\\arcsin\\rho$ の扇形．"
+    "tex": "(1) $S$ と $Z$ は独立で，$-Z$ も $N(0,1)$ に従うので，$P(V\\le v)=\\frac12P(Z\\le v)+\\frac12P(-Z\\le v)=P(Z\\le v)$．よって $V\\sim N(0,1)$．$E(Z)=0$，$E(S)=0$ で，独立性から\n\\[\\operatorname{Cov}(Z,V)=E(SZ^2)=E(S)E(Z^2)=0.\\]\n一方，$|V|=|Z|$ なので $P(|Z|<1,\\ |V|>1)=0$ だが，$P(|Z|<1)P(|V|>1)>0$．よって独立でない．\n\n(2) 分散を $\\operatorname{Var}$ と書く．$\\operatorname{Var}(X)=\\operatorname{Var}(Y)=1$，$\\operatorname{Cov}(X,Y)=\\rho$ なので\n\\[\\operatorname{Cov}(U,V)=1+(a+b)\\rho+ab.\\]\n無相関の条件は $\\boldsymbol{1+(a+b)\\rho+ab=0}$．\n\n$(X,Y)$ の同時特性関数は $E(e^{i(pX+qY)})=\\exp\\left(-\\frac12(p^2+2\\rho pq+q^2)\\right)$ である．$sU+tV=(s+t)X+(as+bt)Y$ なので，$p=s+t$，$q=as+bt$ とする．指数の2次式は $\\operatorname{Var}(sU+tV)$ に等しく\n\\[p^2+2\\rho pq+q^2=s^2\\operatorname{Var}(U)+2st\\operatorname{Cov}(U,V)+t^2\\operatorname{Var}(V).\\]\n$\\operatorname{Cov}(U,V)=0$ なら\n\\[E(e^{i(sU+tV)})=e^{-\\frac12s^2\\operatorname{Var}(U)}\\,e^{-\\frac12t^2\\operatorname{Var}(V)}=E(e^{isU})E(e^{itV}).\\]\n同時特性関数が周辺の特性関数の積なので，特性関数の一意性により，$U$ と $V$ は独立である．\n\n$\\rho=\\frac12$，$a=2$ では $1+\\frac{2+b}2+2b=0$，すなわち $2+\\frac52b=0$ で，$\\boldsymbol{b=-\\frac45}$．\n\n(3) $W=\\frac{Y-\\rho X}{\\sqrt{1-\\rho^2}}$ とおくと，$(X,W)$ は2次元正規分布に従い，$\\operatorname{Var}(W)=\\frac{1-2\\rho^2+\\rho^2}{1-\\rho^2}=1$，$\\operatorname{Cov}(X,W)=0$．よって $X,W$ は独立な標準正規変数で，$(X,W)$ の密度は回転で変わらない．したがって，極座標の角 $\\varphi$ は一様分布に従う．\n\n$\\rho=\\sin\\alpha$（$\\alpha=\\arcsin\\rho\\in\\left(-\\frac\\pi2,\\frac\\pi2\\right)$）とおくと，$\\sqrt{1-\\rho^2}=\\cos\\alpha$ で，$(X,W)=r(\\cos\\varphi,\\sin\\varphi)$ のとき\n\\[Y=r(\\sin\\alpha\\cos\\varphi+\\cos\\alpha\\sin\\varphi)=r\\sin(\\varphi+\\alpha).\\]\n$X>0$ は $-\\frac\\pi2<\\varphi<\\frac\\pi2$ で，このとき $-\\pi<\\varphi+\\alpha<\\pi$ だから，$Y>0$ は $\\varphi>-\\alpha$ と同値である．よって条件は $-\\alpha<\\varphi<\\frac\\pi2$ で，角の幅は $\\frac\\pi2+\\alpha$．\n\\[P(X>0,\\ Y>0)=\\frac{\\frac\\pi2+\\arcsin\\rho}{2\\pi}=\\frac14+\\frac{\\arcsin\\rho}{2\\pi}.\\]\n$\\rho=\\frac12$ では $\\arcsin\\frac12=\\frac\\pi6$ なので，$\\frac14+\\frac1{12}=\\boldsymbol{\\frac13}$．"
    }
   ],
   "idea": {
-   "tex": "(2) $(U,V)$ は 2 次元正規で特性関数は $\\exp(-\\frac12(\\sigma_U^2s^2+2\\mathrm{Cov}\\,st+\\sigma_V^2t^2))$．(3) 象限 $\\{x>0,\\rho x+\\sqrt{1-\\rho^2}w>0\\}$ は角度 $\\frac\\pi2+\\arcsin\\rho$ の扇形．"
+   "tex": "一般には，無相関から独立は出ない．2次元正規分布では，同時特性関数の指数が2次式なので，共分散が $0$ なら積に分かれる．象限の確率は，独立な2つの正規変数に直すと，扇形の角度になる．"
   },
   "methods": [],
   "tags": [
@@ -8274,23 +8274,23 @@
   "field": "OT-20",
   "level": 3,
   "minutes": 30,
-  "theme": "一様寿命の平衡分布で始めた再生過程が定常で U(t)=t/μ となることを確認する",
-  "topic": "一様寿命の平衡分布で始めた再生過程が定常で U(t)=t/μ となることを確認する",
+  "theme": "一様分布の寿命と再生過程の始め方",
+  "topic": "一様分布の寿命と再生過程の始め方",
   "statement": {
-   "tex": "寿命分布を区間 $[0,2]$ 上の一様分布 $F$（$\\mu=1$）とする．\n\\begin{enumerate}\n\\item 平衡分布 $G(x)=\\frac1\\mu\\int_0^x[1-F(\\tau)]\\,d\\tau$ を求め，その平均（定常状態での年齢の平均）を求めよ．\n\\item $K=G$ とした遅延再生過程で $\\hat K(s)/(1-\\hat F(s))$ を計算し，$U(t)=t$ を確かめよ．\n\\item $K=F$（遅延なし）のときは $U(t)-t$ が $t\\to\\infty$ でどんな定数に近づくか求め，(2) との差の意味を述べよ．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ を独立な正の確率変数とし，$X_1$ の分布関数を $K$，$X_2,X_3,\\dots$ の分布関数を $F$ とする．$S_n=X_1+\\dots+X_n$ とし，時刻 $t$ までの再生の回数の期待値を $U(t)=\\sum_{n\\ge1}P(S_n\\le t)$ とする．分布関数や $U$ について $\\hat U(s)=\\int_{[0,\\infty)}e^{-sx}\\,dU(x)$（$s>0$）とおく．$F$ は区間 $[0,2]$ 上の一様分布とし，その平均を $\\mu=1$ とする．\n\\begin{enumerate}\n\\item $G(x)=\\frac1\\mu\\int_0^x(1-F(\\tau))\\,d\\tau$ を求め，$G$ を分布関数とする分布の平均を求めよ．\n\\item $\\hat U(s)=\\frac{\\hat K(s)}{1-\\hat F(s)}$ を示し，$K=G$ のとき $U(t)=t$ であることを示せ．\n\\item $K=F$ のとき，$U(t)-t$ の $t\\to\\infty$ での極限を求めよ．次の再生定理（key renewal theorem．$F$ が格子分布でないので成り立つ）を用いてよい：$M(t)=1+U(t)$（$K=F$ のとき）とし，$g\\ge0$ が $[0,\\infty)$ で単調減少で積分可能なら，$\\int_{[0,t]}g(t-x)\\,dM(x)\\to\\frac1\\mu\\int_0^\\infty g(x)\\,dx$．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0\\le x\\le2$ で $G(x)=x-\\frac{x^2}{4}$（$x>2$ で $1$），平均 $\\int_0^2x\\left(1-\\frac x2\\right)dx=\\frac23$（$=\\mu_2/(2\\mu)$）．　(2) $\\hat F(s)=\\frac{1-e^{-2s}}{2s}$，$\\hat K(s)=\\frac{1-\\hat F(s)}{s}$ だから $\\hat U(s)=\\frac1s$，よって $U(t)=t$．　(3) $\\mu_2=\\frac43$ より $\\frac{\\mu_2}{2\\mu^2}-1=-\\frac13$．遅延なしでは時刻 $0$ で新品から始まるため，定常状態に比べて再生が平均 $\\frac13$ 回だけ遅れる．"
+   "tex": "(1) $0\\le x\\le2$ で $G(x)=x-\\frac{x^2}4$，$x>2$ で $1$．平均 $\\frac23$ (2) 証明 (3) $-\\frac13$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\hat G(s)=(1-\\hat F(s))/(\\mu s)$ を用いれば $\\hat U=\\hat G/(1-\\hat F)=1/(\\mu s)$ が直ちに出る．"
+    "tex": "(1) $0\\le\\tau\\le2$ で $1-F(\\tau)=1-\\frac\\tau2$，$\\tau>2$ で $0$ なので，$0\\le x\\le2$ で $\\boldsymbol{G(x)=x-\\frac{x^2}4}$，$x>2$ で $\\boldsymbol{G(x)=1}$．密度は $1-\\frac x2$ だから，平均は $\\int_0^2x\\left(1-\\frac x2\\right)dx=2-\\frac43=\\boldsymbol{\\frac23}$．\n\n(2) 独立性から $E(e^{-sS_n})=\\hat K(s)\\hat F(s)^{n-1}$ で，$0<\\hat F(s)<1$ なので\n\\[\\hat U(s)=\\sum_{n\\ge1}\\hat K(s)\\hat F(s)^{n-1}=\\frac{\\hat K(s)}{1-\\hat F(s)}.\\]\n$\\hat F(s)=\\int_0^2\\frac{e^{-sx}}2\\,dx=\\frac{1-e^{-2s}}{2s}$．$G$ については，部分積分により\n\\[\\hat G(s)=\\int_0^2e^{-sx}\\left(1-\\frac x2\\right)dx=\\frac1s-\\frac1{2s}\\int_0^2e^{-sx}\\,dx=\\frac{1-\\hat F(s)}s.\\]\nよって $K=G$ のとき $\\hat U(s)=\\frac1s=\\int_0^\\infty e^{-st}\\,dt$ で，これは $U(t)=t$ の変換である．$P(S_n\\le t)\\le e^{st}E(e^{-sS_n})$ から $U(t)\\le e^{st}\\hat U(s)<\\infty$ である．変換の一意性から $U(t)=t$．\n\n(3) $K=F$ のとき，$M=1+U$ の変換は（$n=0$ の項 $1$ を加えて）$1+\\frac{\\hat F}{1-\\hat F}=\\frac1{1-\\hat F}$．(2) から $\\hat G\\cdot\\frac1{1-\\hat F}=\\frac1s$ なので，$G$ と $M$ のたたみ込みは\n\\[\\int_{[0,t]}G(t-x)\\,dM(x)=t.\\]\n$\\int_{[0,t]}dM(x)=M(t)$ から，これを引くと\n\\[M(t)-t=\\int_{[0,t]}(1-G(t-x))\\,dM(x).\\]\n$1-G$ は $0$ 以上で単調減少，積分可能で，$\\int_0^\\infty(1-G(x))\\,dx$ は $G$ の平均 $\\frac23$ に等しい．再生定理により $M(t)-t\\to\\frac23$．よって\n\\[U(t)-t\\to\\frac23-1=\\boldsymbol{-\\frac13}.\\]\n\n\\textbf{意味}　$K=G$ は，ずっと前から動いている過程を時刻 $0$ から見始めることに当たり，再生の回数の期待値は，はじめから $t$ に比例する．$K=F$ は，時刻 $0$ で新品に取りかえて始めることに当たる．最初の再生までの平均が $\\frac23$ でなく $1$ なので，再生の回数は，長い目で見て平均 $\\frac13$ 回少なくなる．"
    }
   ],
   "idea": {
-   "tex": "$\\hat G(s)=(1-\\hat F(s))/(\\mu s)$ を用いれば $\\hat U=\\hat G/(1-\\hat F)=1/(\\mu s)$ が直ちに出る．"
+   "tex": "$K=G$ とすると，変換の分母 $1-\\hat F$ がちょうど約分される．$K=F$ の場合は，この結果を使って $U(t)-t$ を $1-G$ の積分で表し，再生定理を使う．"
   },
   "methods": [],
   "tags": [
@@ -10674,20 +10674,20 @@
   "theme": "白色雑音の重み付き有限移動平均の相関とスペクトル密度",
   "topic": "白色雑音の重み付き有限移動平均の相関とスペクトル密度",
   "statement": {
-   "tex": "$\\{Y(n)\\}$ を $E\\{Y(n+l)\\overline{Y(l)}\\}=\\delta_{n0}$ の離散白色雑音とする．\n\\begin{enumerate}\n\\item $X(n)=Y(n)+2Y(n+1)+Y(n+2)$ の相関関数 $R(n)=E\\{X(n+l)\\overline{X(l)}\\}$ を求めよ．\n\\item $R(n)=\\int_{-\\pi}^{\\pi}e^{in\\lambda}f(\\lambda)d\\lambda$ となるスペクトル密度 $f$ を求め，$\\int f=R(0)$ を確かめよ．\n\\item 単純平均 $X_m(n)=m^{-1/2}\\sum_{k=0}^{m-1}Y(n+k)$ の相関関数 $R_m(n)=\\frac{m-|n|}{m}$（$|n|\\le m$）について $\\sum_nR_m(n)$ を求め，$f_m(0)$ との関係を述べよ．\n\\end{enumerate}"
+   "tex": "$\\{Y(n)\\}$ を $E\\{Y(n+l)\\overline{Y(l)}\\}=\\delta_{n0}$ の離散白色雑音とする．\n\\begin{enumerate}\n\\item $X(n)=Y(n)+2Y(n+1)+Y(n+2)$ の相関関数 $R(n)=E\\{X(n+l)\\overline{X(l)}\\}$ を求めよ．\n\\item $R(n)=\\int_{-\\pi}^{\\pi}e^{in\\lambda}f(\\lambda)\\,d\\lambda$ となるスペクトル密度 $f$ を求め，$\\int_{-\\pi}^\\pi f\\,d\\lambda=R(0)$ を確かめよ．\n\\item 等しい重みの移動和を $\\sqrt m$ で割った $X_m(n)=m^{-1/2}\\sum_{k=0}^{m-1}Y(n+k)$ の相関関数は，$|n|\\le m$ で $R_m(n)=\\frac{m-|n|}m$，$|n|>m$ で $0$ である．$\\sum_nR_m(n)$ を求め，スペクトル密度 $f_m$ の値 $f_m(0)$ との関係を述べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $R(0)=6$，$R(\\pm1)=4$，$R(\\pm2)=1$，$|n|\\ge3$ で $0$．　(2) $f(\\lambda)=\\frac{1}{2\\pi}|1+2e^{i\\lambda}+e^{2i\\lambda}|^2=\\dfrac{8\\cos^4(\\lambda/2)}{\\pi}$，$\\int_{-\\pi}^{\\pi}f=6$．　(3) $\\sum_nR_m(n)=m$，$f_m(0)=\\frac{1}{2\\pi}\\sum_nR_m(n)=\\dfrac{m}{2\\pi}$．"
+   "tex": "(1) $R(0)=6$，$R(\\pm1)=4$，$R(\\pm2)=1$，$|n|\\ge3$ で $0$ (2) $f(\\lambda)=\\frac8\\pi\\cos^4\\frac\\lambda2$ (3) $\\sum_nR_m(n)=m$，$f_m(0)=\\frac m{2\\pi}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "共通する添字の個数（重みつき）を数える．スペクトル密度は伝達関数の絶対値二乗に白色雑音の密度 $\\frac{1}{2\\pi}$ を掛けたもの．"
+    "tex": "(1) $a_0=1$，$a_1=2$，$a_2=1$ とすると $X(n)=\\sum_ja_jY(n+j)$．$E\\{Y(n+l+j)\\overline{Y(l+k)}\\}$ は，$k=n+j$ のとき $1$，ほかは $0$ なので\n\\[R(n)=\\sum_{j,k}a_ja_kE\\{Y(n+l+j)\\overline{Y(l+k)}\\}=\\sum_ja_ja_{j+n}\\]\n（添字が $0,1,2$ の外の $a$ は $0$）．よって\n\\[\\boldsymbol{R(0)=1+4+1=6,\\quad R(\\pm1)=1\\cdot2+2\\cdot1=4,\\quad R(\\pm2)=1\\cdot1=1},\\]\n$|n|\\ge3$ で $\\boldsymbol0$．\n\n(2) $f(\\lambda)=\\frac1{2\\pi}\\sum_nR(n)e^{-in\\lambda}$ とおく．有限和なので項別に積分でき，$\\int_{-\\pi}^\\pi e^{i(n-k)\\lambda}\\,d\\lambda$ は $k=n$ で $2\\pi$，ほかは $0$ だから，$\\int_{-\\pi}^\\pi e^{in\\lambda}f(\\lambda)\\,d\\lambda=R(n)$ となる．\n\\[f(\\lambda)=\\frac{6+8\\cos\\lambda+2\\cos2\\lambda}{2\\pi}=\\frac{(2+2\\cos\\lambda)^2}{2\\pi}=\\frac{(4\\cos^2\\frac\\lambda2)^2}{2\\pi}=\\boldsymbol{\\frac8\\pi\\cos^4\\frac\\lambda2}.\\]\n（$2\\cos2\\lambda=4\\cos^2\\lambda-2$ を使った．）$f\\ge0$ である．\n\n$\\cos\\lambda,\\cos2\\lambda$ の $[-\\pi,\\pi]$ での積分は $0$ なので，$\\int_{-\\pi}^\\pi f\\,d\\lambda=\\frac{6\\cdot2\\pi}{2\\pi}=6=R(0)$．\n\n(3) $|n|\\le m$ について\n\\[\\sum_nR_m(n)=1+2\\sum_{n=1}^{m-1}\\frac{m-n}m=1+\\frac2m\\cdot\\frac{(m-1)m}2=\\boldsymbol m.\\]\n(2) と同じく $f_m(\\lambda)=\\frac1{2\\pi}\\sum_nR_m(n)e^{-in\\lambda}$ なので，$\\lambda=0$ として\n\\[f_m(0)=\\frac1{2\\pi}\\sum_nR_m(n)=\\boldsymbol{\\frac m{2\\pi}}.\\]\n相関関数の和は，スペクトル密度の $\\lambda=0$ での値の $2\\pi$ 倍である．また，$f_m(\\lambda)=\\frac1{2\\pi m}\\Bigl|\\sum_{k=0}^{m-1}e^{ik\\lambda}\\Bigr|^2=\\frac1{2\\pi m}\\left(\\frac{\\sin(m\\lambda/2)}{\\sin(\\lambda/2)}\\right)^2$ なので，$\\delta\\le|\\lambda|\\le\\pi$ では $f_m(\\lambda)\\le\\frac1{2\\pi m\\sin^2(\\delta/2)}\\to0$．$\\int f_m\\,d\\lambda=R_m(0)=1$ だから，$m$ を大きくすると，スペクトルは $\\lambda=0$ の近くに集まる．"
    }
   ],
   "idea": {
-   "tex": "共通する添字の個数（重みつき）を数える．スペクトル密度は伝達関数の絶対値二乗に白色雑音の密度 $\\frac{1}{2\\pi}$ を掛けたもの．"
+   "tex": "白色雑音では，添字が同じ項どうしの積だけが残る．相関関数が有限個を除いて $0$ なので，スペクトル密度は有限のフーリエ級数になる．"
   },
   "methods": [],
   "tags": [

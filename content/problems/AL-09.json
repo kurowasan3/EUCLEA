@@ -7677,23 +7677,23 @@
   "field": "AL-09",
   "level": 3,
   "minutes": 30,
-  "theme": "共役類の個数で群を決定：2 個なら $\\mathbb Z/2$，3 個なら $\\mathbb Z/3$ と $S_3$（類等式 $1=\\frac1{|G|}+\\frac1a+\\frac1b$）",
-  "topic": "共役類の個数で群を決定：2 個なら $\\mathbb Z/2$，3 個なら $\\mathbb Z/3$ と $S_3$（類等式 $1=\\frac1{|G|}+\\frac1a+\\frac1b$）",
+  "theme": "共役類の個数が少ない有限群",
+  "topic": "共役類の個数が少ない有限群",
   "statement": {
    "tex": "\\begin{enumerate}\n  \\item 共役類がちょうど 2 個の有限群をすべて求めよ．\n  \\item 共役類がちょうど 3 個の有限群をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb Z/2$　(2) $\\mathbb Z/3$，$S_3$"
+   "tex": "(1) $\\mathbb Z/2$ (2) $\\mathbb Z/3$，$S_3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "類等式を中心化群の位数 $c_i$ で $1=\\sum\\frac1{c_i}$，$c_1=|G|$ が最大．(2) $(c_i)=(3,3,3)$ または $(6,3,2)$．"
+    "tex": "$G$ の共役類の代表の中心化群の位数を $c_1=|G|$（単位元），$c_2,\\dots,c_r$ とする．共役類の元の個数は $|G|/c_i$ なので，$|G|=\\sum|G|/c_i$，すなわち $\\sum_{i=1}^r\\frac1{c_i}=1$．\n\n(1) $r=2$ なら，単位元以外の $|G|-1$ 個の元が1つの共役類になる．共役類の元の個数は $|G|$ の約数だから，$|G|-1$ は $|G|$ を割り，$|G|-(|G|-1)=1$ も割る．よって $|G|=2$ で，$G\\cong\\boldsymbol{\\mathbb Z/2}$．これは共役類をちょうど2個もつ．\n\n(2) $n=|G|$ とし，残りの中心化群の位数を $p\\ge q$ とする．$n\\ge p\\ge q$ で，$\\frac1n+\\frac1p+\\frac1q=1$．$\\frac3q\\ge1$ なので $q\\le3$ で，$q\\ge2$ である．\n\n・$q=3$：$\\frac1n+\\frac1p=\\frac23$ で $n\\ge p\\ge3$ だから，$n=p=3$．\n\n・$q=2$：$\\frac1n+\\frac1p=\\frac12$，すなわち $(n-2)(p-2)=4$．$n\\ge p$ から $(n,p)=(4,4),(6,3)$．\n\n$n=3$ なら $G\\cong\\mathbb Z/3$ で，可換なので共役類は3個ある．\n\n$n=4$ のとき，位数 $4$ の群は可換だから共役類は4個で，条件に反する．\n\n$n=6$ のとき，$G$ が可換なら共役類は6個になるので，$G$ は非可換である．位数 $6$ の非可換群は $S_3$ だけで，$S_3$ の共役類は，単位元，互換，3次の巡回置換の3個である．\n\nよって $\\boldsymbol{\\mathbb Z/3}$ と $\\boldsymbol{S_3}$．"
    }
   ],
   "idea": {
-   "tex": "類等式を中心化群の位数 $c_i$ で $1=\\sum\\frac1{c_i}$，$c_1=|G|$ が最大．(2) $(c_i)=(3,3,3)$ または $(6,3,2)$．"
+   "tex": "類等式を $|G|$ で割ると，「単位分数の和が $1$」という方程式になる．解は有限個なので，そのそれぞれが群で実現されるかを調べる．"
   },
   "methods": [],
   "tags": [
@@ -12941,23 +12941,23 @@
   "field": "AL-09",
   "level": 2,
   "minutes": 25,
-  "theme": "位数 $175=5^2\\cdot7$ と $245=5\\cdot7^2$ の群は可換で，それぞれ 2 種類",
-  "topic": "位数 $175=5^2\\cdot7$ と $245=5\\cdot7^2$ の群は可換で，それぞれ 2 種類",
+  "theme": "位数 $175$ と $245$ の群",
+  "topic": "位数 $175$ と $245$ の群",
   "statement": {
    "tex": "\\begin{enumerate}\n  \\item 位数 175 の群は $\\mathbb Z/7\\times\\mathbb Z/25$ か $\\mathbb Z/7\\times(\\mathbb Z/5)^2$ に同型であることを示せ．\n  \\item 位数 245 の群を分類せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathbb Z/5\\times\\mathbb Z/49$，$\\mathbb Z/5\\times(\\mathbb Z/7)^2$"
+   "tex": "(1) 証明 (2) $\\mathbb Z/5\\times\\mathbb Z/49$ と $\\mathbb Z/5\\times(\\mathbb Z/7)^2$ の2種類"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $n_7\\mid5$，$\\equiv1\\pmod7$ で 1；$n_5\\mid49$，$\\equiv1\\pmod5$ で 1．直積で，位数 $p^2$ の群は可換．"
+    "tex": "\\textbf{共通の準備}　$|G|$ が2つの素数 $p,q$ だけで割れるとし，シロー $p$ 部分群 $P$ とシロー $q$ 部分群 $Q$ がどちらもただ1つとする．このとき $P,Q$ は正規で，$P\\cap Q=\\{1\\}$．$x\\in P$，$y\\in Q$ に対し，$xyx^{-1}y^{-1}$ は $P$ にも $Q$ にも入るので $1$ である．よって $P$ と $Q$ の元は可換で，$|P||Q|=|G|$ だから $G\\cong P\\times Q$．\n\nまた，位数が素数の平方 $p^2$ の群は可換で，$\\mathbb Z/p^2$ か $(\\mathbb Z/p)^2$ に同型である．\n\n(1) $175=5^2\\cdot7$．シロー $7$ 部分群の個数 $n_7$ は $25$ の約数 $1,5,25$ で，$7$ で割った余りは $1,5,4$．$n_7\\equiv1\\pmod7$ だから $n_7=1$．$n_5$ は $7$ の約数 $1,7$ で，$7\\equiv2\\pmod5$ だから $n_5=1$．準備により，$G$ は位数 $7$ の群と位数 $25$ の群の直積で，$\\mathbb Z/7\\times\\mathbb Z/25$ か $\\mathbb Z/7\\times(\\mathbb Z/5)^2$ に同型である．\n\n(2) $245=5\\cdot7^2$．$n_7$ は $5$ の約数 $1,5$ で，$5\\not\\equiv1\\pmod7$ だから $n_7=1$．$n_5$ は $49$ の約数 $1,7,49$ で，$5$ で割った余りは $1,2,4$ だから $n_5=1$．よって $G$ は $\\boldsymbol{\\mathbb Z/5\\times\\mathbb Z/49}$ か $\\boldsymbol{\\mathbb Z/5\\times(\\mathbb Z/7)^2}$ に同型である．前者は位数 $49$ の元をもち，後者はもたないので，2つは同型でない．"
    }
   ],
   "idea": {
-   "tex": "(2) $n_7\\mid5$，$\\equiv1\\pmod7$ で 1；$n_5\\mid49$，$\\equiv1\\pmod5$ で 1．直積で，位数 $p^2$ の群は可換．"
+   "tex": "シロー部分群がどちらもただ1つなら，どちらも正規で，群はその直積になる．位数 $p^2$ の群は可換なので，分類が終わる．"
   },
   "methods": [],
   "tags": [
@@ -14727,23 +14727,23 @@
   "field": "AL-09",
   "level": 3,
   "minutes": 30,
-  "theme": "位数 $3p$ の群の分類：$p\\equiv1\\pmod3$ なら 2 種（$57=3\\cdot19$ で $\\mathbb Z/57$ と $\\mathbb Z/19\\rtimes\\mathbb Z/3$），$p\\not\\equiv1$ なら巡回のみ（$51=3\\cdot17$）",
-  "topic": "位数 $3p$ の群の分類：$p\\equiv1\\pmod3$ なら 2 種（$57=3\\cdot19$ で $\\mathbb Z/57$ と $\\mathbb Z/19\\rtimes\\mathbb Z/3$），$p\\not\\equiv1$ なら巡回のみ（$51=3\\cdot17$）",
+  "theme": "位数 $3p$ の群",
+  "topic": "位数 $3p$ の群",
   "statement": {
    "tex": "$p>3$ を素数とする．\n\\begin{enumerate}\n  \\item 位数 $3p$ の群でシロー $p$ 部分群が正規であることを示せ．\n  \\item 位数 57 の群を同型を除いて分類せよ．\n  \\item 位数 51 の群はすべて巡回群であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $n_p\\mid3$，$n_p\\equiv1\\pmod p$　(2) $\\mathbb Z/57$，$\\mathbb Z/19\\rtimes\\mathbb Z/3$　(3) $17\\not\\equiv1\\pmod3$"
+   "tex": "(1) 証明 (2) $\\mathbb Z/57$ と，非可換な $\\mathbb Z/19\\rtimes\\mathbb Z/3$ の2種類 (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\mathrm{Aut}(\\mathbb Z/19)\\cong\\mathbb Z/18$ は位数 3 の元をもち，非自明な作用は（生成元の取り替えで）1 通り．\n(3) 作用は自明，あるいは $n_3\\mid17$，$n_3\\equiv1\\pmod3$ から $n_3=1$．"
+    "tex": "(1) シロー $p$ 部分群の個数 $n_p$ は $3$ の約数で，$n_p\\equiv1\\pmod p$．$n_p=3$ なら $p\\mid2$ となり，$p>3$ に反する．よって $n_p=1$ で，シロー $p$ 部分群は正規である．\n\n(2) $57=3\\cdot19$．(1) により，位数 $19$ の部分群 $P\\cong\\mathbb Z/19$ は正規である．位数 $3$ の部分群 $\\langle t\\rangle$ をとると，$P\\cap\\langle t\\rangle=\\{1\\}$ で $G=P\\rtimes\\langle t\\rangle$．$t$ の共役による作用は，準同型 $\\varphi:\\langle t\\rangle\\to\\operatorname{Aut}(\\mathbb Z/19)\\cong(\\mathbb Z/19)^\\times$ で決まる．\n\n$(\\mathbb Z/19)^\\times$ は位数 $18$ の巡回群なので，位数が $3$ の約数である元は，ただ1つの位数 $3$ の部分群 $\\{1,7,11\\}$ の元である（$7^2=49\\equiv11$，$7^3\\equiv77\\equiv1$）．\n\n・$\\varphi(t)=1$：$G\\cong\\mathbb Z/19\\times\\mathbb Z/3\\cong\\boldsymbol{\\mathbb Z/57}$．\n\n・$\\varphi(t)=7$ または $11$：$11\\equiv7^2$ なので，$\\varphi(t)=11$ のとき，生成元を $t'=t^2$ に取りかえると $\\varphi(t')=11^2\\equiv7$ となる．よってどちらの場合も同じ群になる．逆に，$7^3\\equiv1\\pmod{19}$ なので，$t\\mapsto(a\\mapsto7a)$ は準同型 $\\mathbb Z/3\\to\\operatorname{Aut}(\\mathbb Z/19)$ を定め，この半直積 $\\boldsymbol{\\mathbb Z/19\\rtimes\\mathbb Z/3}$ は実際に存在する．作用が自明でないので非可換で，$\\mathbb Z/57$ と同型でない．\n\n(3) $51=3\\cdot17$．(2) と同じ記号で，$\\varphi:\\langle t\\rangle\\to(\\mathbb Z/17)^\\times$ の像の位数は，$3$ と $16$ の公約数なので $1$ である．よって作用は自明で，$G\\cong\\mathbb Z/17\\times\\mathbb Z/3\\cong\\mathbb Z/51$ となり，巡回群である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\mathrm{Aut}(\\mathbb Z/19)\\cong\\mathbb Z/18$ は位数 3 の元をもち，非自明な作用は（生成元の取り替えで）1 通り．\n(3) 作用は自明，あるいは $n_3\\mid17$，$n_3\\equiv1\\pmod3$ から $n_3=1$．"
+   "tex": "正規なシロー $p$ 部分群への，位数 $3$ の群の作用を調べる．$\\operatorname{Aut}(\\mathbb Z/p)$ の位数は $p-1$ なので，非自明な作用があるかどうかは $3\\mid p-1$ で決まる．"
   },
   "methods": [],
   "tags": [

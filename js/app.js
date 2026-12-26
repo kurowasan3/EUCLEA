@@ -1529,6 +1529,8 @@ function solutionSections(html) {
     const tag = m[1] && m[1].toLowerCase();
     if (tag && /^(div|ol|ul|li|table|tr|td|span|details|p)$/.test(tag) && !tok.endsWith('/>')) depth += tok[1] === '/' ? -1 : 1;
     cur += tok;
+    // 別行立ての数式や表のすぐ後の「(2) …」も行頭とみなす（データでは枠の直後の改行が省かれている）。「(2) により」のような参照は除く
+    if (tag && depth === 0 && tok[1] === '/' && /^\s*\(\d+\)(?!\s*(?:により|によれば|によって|より|から|の|を|と|に|で|は|が|も|，|、|．))/.test(html.slice(m.index + tok.length))) { lines.push({ sep, html: cur }); cur = ''; sep = 'br'; }
   }
   lines.push({ sep, html: cur });
   const secs = []; let sec = null, next = 1;
@@ -1578,7 +1580,7 @@ function solutionSections(html) {
 // 大学で習う用語が出てきたら、高校の言葉で説明を添える
 const GLOSSARY = [
   ['有界', 'ある定数 $M$ があって，すべてについて $|\\text{値}|\\leqq M$ となること（ある範囲からはみ出さないこと）。「上に有界」は ある定数以下、「下に有界」は ある定数以上 に収まること。'],
-  ['上限', '（大学の用語として）値の全体以上になる数のうち最小のもの。最大値がなくても決まる。例：$0<x<1$ の上限は $1$。'],
+  ['上限', '（大学の用語として）値の全体以上になる数のうち最小のもの。最大値がなくても決まる。例：$0\\lt x\\lt1$ の上限は $1$。'],
   ['下限', '（大学の用語として）値の全体以下になる数のうち最大のもの。例：$x>0$ の下限は $0$。'],
   ['単射', '異なるものには異なる値が対応すること（$x\\neq x\'\\Rightarrow f(x)\\neq f(x\')$）。'],
   ['全単射', '「異なるものには異なる値」かつ「どの値も必ず現れる」こと。1対1の対応。'],

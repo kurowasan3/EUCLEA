@@ -3534,23 +3534,23 @@
   "field": "AN-07",
   "level": 3,
   "minutes": 30,
-  "theme": "断熱境界（ノイマン条件）の熱方程式 $u(x,0)=x$：余弦級数 $\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac{4}{k^2\\pi^2}\\cos k\\pi x\\,e^{-k^2\\pi^2t}$",
-  "topic": "断熱境界（ノイマン条件）の熱方程式 $u(x,0)=x$：余弦級数 $\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac{4}{k^2\\pi^2}\\cos k\\pi x\\,e^{-k^2\\pi^2t}$",
+  "theme": "両端が断熱された棒の熱方程式",
+  "topic": "両端が断熱された棒の熱方程式",
   "statement": {
-   "tex": "$u_t=u_{xx}$（$0\\le x\\le1$，$t\\ge0$），$u_x(0,t)=u_x(1,t)=0$，$u(x,0)=x$ を考える．\n\\begin{enumerate}\n  \\item 変数分離 $u=\\xi(x)\\tau(t)$ で境界条件をみたす解をすべて求めよ．\n  \\item $\\int_0^1\\cos(n\\pi x)\\cos(m\\pi x)dx$ を求め，初期条件をみたす解を余弦級数で表せ．\n  \\item $\\int_0^1u(x,t)dx$ が時間によらないことを示し，$t\\to\\infty$ での極限と収束の速さを答えよ．\n\\end{enumerate}"
+   "tex": "$u_t=u_{xx}$（$0<x<1$，$t>0$），$u_x(0,t)=u_x(1,t)=0$（$t>0$），$u(x,0)=x$（$0\\le x\\le1$）を考える．\n\\begin{enumerate}\n\\item 方程式と境界条件をみたす $u=\\xi(x)\\tau(t)$ の形の，恒等的に $0$ でない解をすべて求めよ．\n\\item $m,n\\ge0$ に対し $\\int_0^1\\cos(n\\pi x)\\cos(m\\pi x)\\,dx$ を求め，問題の解を余弦級数で表せ．得た級数が，$t>0$ で方程式と境界条件をみたし，$t\\to+0$ で $x$ に一様収束することを確かめよ．\n\\item (2) で得た $u$ について，$\\int_0^1u(x,t)\\,dx$ が $t$ によらないことを示し，すべての $t\\ge0$，$0\\le x\\le1$ で $\\left|u(x,t)-\\frac12\\right|\\le\\frac12e^{-\\pi^2t}$ となることを示せ．$\\sum_{k\\,\\text{奇数}}\\frac1{k^2}=\\frac{\\pi^2}8$ は用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\xi''=-\\mu\\xi$，$\\tau'=-\\mu\\tau$ で，境界条件から $\\mu=k^2\\pi^2$，$\\xi=\\cos k\\pi x$（$k=0,1,2,\\dots$），$u_k=e^{-k^2\\pi^2t}\\cos k\\pi x$．　(2) $n=m=0$ で $1$，$n=m\\ge1$ で $\\frac12$，$n\\ne m$ で $0$．$x=\\frac12+\\sum_{k\\ge1}\\frac{2((-1)^k-1)}{k^2\\pi^2}\\cos k\\pi x$ より $u=\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac4{k^2\\pi^2}\\cos(k\\pi x)e^{-k^2\\pi^2t}$．　(3) $\\frac{d}{dt}\\int u=\\int u_{xx}=[u_x]_0^1=0$．$u\\to\\frac12$ で，誤差は $O(e^{-\\pi^2t})$．"
+   "tex": "(1) $e^{-k^2\\pi^2t}\\cos k\\pi x$（$k=0,1,2,\\dots$）の定数倍 (2) $n=m=0$ で $1$，$n=m\\ge1$ で $\\frac12$，$n\\ne m$ で $0$．$u=\\frac12-\\sum_{k\\,\\text{奇数}}\\frac4{k^2\\pi^2}e^{-k^2\\pi^2t}\\cos k\\pi x$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ノイマン条件では定数モード（$k=0$）が残り，それが保存される平均値になる．"
+    "tex": "(1) $\\xi\\tau'=\\xi''\\tau$ である．$\\tau(t_0)\\ne0$ となる $t_0$ をとると，$\\xi''=-\\mu\\xi$（$\\mu$ は定数）．これを戻すと，$\\xi$ は恒等的に $0$ ではないから $\\tau'=-\\mu\\tau$．境界条件は $\\xi'(0)=\\xi'(1)=0$．$-\\xi''=\\mu\\xi$ に $\\bar\\xi$ を掛けて積分し，部分積分すると $\\mu\\int_0^1|\\xi|^2=\\int_0^1|\\xi'|^2$ なので，$\\mu\\ge0$．\n\n$\\mu=0$ なら $\\xi$ は1次式で，$\\xi'(0)=0$ から定数．$\\mu>0$ なら $\\xi=a\\cos\\sqrt\\mu x+b\\sin\\sqrt\\mu x$ で，$\\xi'(0)=0$ から $b=0$，$\\xi'(1)=0$ から $\\sin\\sqrt\\mu=0$，すなわち $\\mu=k^2\\pi^2$（$k\\ge1$）．よって，解は $\\boldsymbol{e^{-k^2\\pi^2t}\\cos k\\pi x}$（$k=0,1,2,\\dots$）の定数倍である．\n\n(2) $\\cos n\\pi x\\cos m\\pi x=\\frac12\\bigl(\\cos(n+m)\\pi x+\\cos(n-m)\\pi x\\bigr)$ を積分して，$n=m=0$ で $1$，$n=m\\ge1$ で $\\frac12$，$n\\ne m$ で $0$．\n\n$x$ の余弦係数は，定数項が $\\int_0^1x\\,dx=\\frac12$，$k\\ge1$ では，部分積分により\n\\[2\\int_0^1x\\cos k\\pi x\\,dx=\\frac{2\\bigl((-1)^k-1\\bigr)}{k^2\\pi^2}\\]\nで，$k$ が偶数なら $0$，奇数なら $-\\frac4{k^2\\pi^2}$．よって\n\\[u(x,t)=\\boldsymbol{\\frac12-\\sum_{k\\,\\text{奇数}}\\frac4{k^2\\pi^2}e^{-k^2\\pi^2t}\\cos k\\pi x}.\\]\n\n\\textbf{確認}　$\\sum\\frac1{k^2}<\\infty$ なので，級数は $0\\le x\\le1$，$t\\ge0$ で一様収束し，$u$ は連続である．$x$ を偶関数として周期 $2$ で延長した関数は連続で，そのフーリエ級数が一様収束するから，$t=0$ での和は $x$ に等しい．有界閉集合の上の連続関数は一様連続なので，$t\\to+0$ で $u(x,t)$ は $x$ に一様収束する．$t\\ge t_0>0$ では，項別に何回微分した級数も，各項の絶対値が（定数）$\\times k^me^{-k^2\\pi^2t_0}$（$m$ は微分の回数で決まる）以下で，$\\sum_kk^me^{-k^2\\pi^2t_0}<\\infty$ だから一様収束する．よって項別に何回でも微分できる．よって $t>0$ で方程式と境界条件をみたす．\n\n(3) 一様収束するので項別に積分でき，$\\int_0^1\\cos k\\pi x\\,dx=0$（$k\\ge1$）だから，$\\int_0^1u\\,dx=\\frac12$ で，$t$ によらない．（方程式からも，$t>0$ で $\\frac d{dt}\\int_0^1u\\,dx=\\int_0^1u_{xx}\\,dx=[u_x]_0^1=0$ と分かる．）\n\n$k\\ge1$ なら $e^{-k^2\\pi^2t}\\le e^{-\\pi^2t}$ なので\n\\[\\Bigl|u-\\frac12\\Bigr|\\le e^{-\\pi^2t}\\sum_{k\\,\\text{奇数}}\\frac4{k^2\\pi^2}=e^{-\\pi^2t}\\cdot\\frac4{\\pi^2}\\cdot\\frac{\\pi^2}8=\\frac12e^{-\\pi^2t}.\\]\n$t\\to\\infty$ で，温度は全体の平均 $\\frac12$ に一様に近づく．"
    }
   ],
   "idea": {
-   "tex": "ノイマン条件では定数モード（$k=0$）が残り，それが保存される平均値になる．"
+   "tex": "断熱の条件では，定数のモード（$k=0$）が減衰しない．それが保存される平均の温度で，ほかのモードは $e^{-\\pi^2t}$ と同じか，それより速く減衰する．"
   },
   "methods": [],
   "tags": [

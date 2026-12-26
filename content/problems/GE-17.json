@@ -8743,23 +8743,23 @@
   "field": "GE-17",
   "level": 2,
   "minutes": 25,
-  "theme": "概複素構造：偶数次元性，対角計量の場合の具体形，RP^2 は概複素でない",
-  "topic": "概複素構造：偶数次元性，対角計量の場合の具体形，RP^2 は概複素でない",
+  "theme": "接空間の複素構造と向き",
+  "topic": "接空間の複素構造と向き",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 概複素構造をもつ多様体は偶数次元であることを示せ．\n\\item 向き付けられた曲面上の計量 $E\\,dx^2+G\\,dy^2$ に対し，向きを保つ $90^\\circ$ 回転 $J$ を $\\partial_x,\\partial_y$ で表し，$J^2=-1$，$J$ が計量を保つこと，計量の共形変換で $J$ が不変であることを確かめよ．\n\\item $\\mathbb{RP}^2$ は概複素構造をもたないことを示せ．\n\\end{enumerate}"
+   "tex": "多様体 $M$ の概複素構造とは，各接空間 $T_xM$ の線形変換 $J_x$ で，$J_x^2=-1$ をみたし，$x$ について滑らかなものをいう．\n\\begin{enumerate}\n\\item 概複素構造をもつ多様体の次元は偶数であることを示せ．\n\\item 向き付けられた曲面の，正の向きの座標 $(x,y)$ で，計量が $E\\,dx^2+G\\,dy^2$ と書けるとする．向きを保つ $90^\\circ$ 回転 $J$ を $\\partial_x,\\partial_y$ で表し，$J^2=-1$ であること，$J$ が計量を保つこと，計量を正の関数倍しても $J$ が変わらないことを確かめよ．\n\\item 実射影平面 $\\mathbb{RP}^2$ は概複素構造をもたないことを示せ．$\\mathbb{RP}^2$ が向き付け不能であることは用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(\\det J)^2=\\det(-1)=(-1)^n$ より $n$ は偶数．　(2) $J\\partial_x=\\sqrt{E/G}\\,\\partial_y$，$J\\partial_y=-\\sqrt{G/E}\\,\\partial_x$．行列計算で $J^2=-1$，$J^Tg\\,J=g$．$E,G$ を $\\lambda E,\\lambda G$ にしても比 $E/G$ は不変．　(3) 概複素多様体は（複素ベクトル束として）向き付け可能だが $\\mathbb{RP}^2$ は向き付け不能．"
+   "tex": "(1) 証明 (2) $J\\partial_x=\\sqrt{E/G}\\,\\partial_y$，$J\\partial_y=-\\sqrt{G/E}\\,\\partial_x$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "行列式と，曲面では $J$ が共形構造だけで決まること．"
+    "tex": "(1) $n=\\dim M$ とする．$J_x$ は $n$ 次元実ベクトル空間の線形変換なので，$(\\det J_x)^2=\\det(J_x^2)=\\det(-1)=(-1)^n$．左辺は実数の2乗で $0$ 以上だから，$n$ は偶数である．\n\n(2) $\\partial_x$ と $\\partial_y$ は直交し，長さは $\\sqrt E,\\sqrt G$ である．$J\\partial_x$ は，$\\partial_y$ の向きで長さ $\\sqrt E$ のベクトル，$J\\partial_y$ は，$-\\partial_x$ の向きで長さ $\\sqrt G$ のベクトルなので\n\\[\\boldsymbol{J\\partial_x=\\sqrt{\\tfrac EG}\\,\\partial_y,\\qquad J\\partial_y=-\\sqrt{\\tfrac GE}\\,\\partial_x}.\\]\n$J^2\\partial_x=\\sqrt{\\frac EG}\\cdot\\left(-\\sqrt{\\frac GE}\\right)\\partial_x=-\\partial_x$ で，$J^2\\partial_y=-\\partial_y$ も同じである．$|J\\partial_x|^2=\\frac EG\\cdot G=E$，$|J\\partial_y|^2=\\frac GE\\cdot E=G$，$J\\partial_x$ と $J\\partial_y$ は直交するので，$J$ は計量を保つ．計量を $\\lambda>0$ 倍すると $E,G$ は $\\lambda E,\\lambda G$ になり，比 $\\frac EG$ が変わらないので，$J$ も変わらない．\n\n(3) 曲面 $M$ が概複素構造 $J$ をもつとして，$M$ が向き付け可能であることを示す．\n\n$e\\in T_xM$，$e\\ne0$ とする．$Je=\\lambda e$（$\\lambda$ は実数）なら $-e=J^2e=\\lambda^2e$ となって矛盾するので，$(e,Je)$ は $T_xM$ の基底である．別の $e'=ae+bJe\\ne0$ について $Je'=-be+aJe$ なので，$(e,Je)$ から $(e',Je')$ への基底の変換の行列式は $a^2+b^2>0$．よって，$(e,Je)$ の定める $T_xM$ の向きは，$e$ の選び方によらない．\n\n各点の近くで，$0$ にならない滑らかなベクトル場 $e$ をとると，$(e,Je)$ は滑らかな基底なので，この向きは点について連続に変わる．よって $M$ は向き付け可能である．$\\mathbb{RP}^2$ は向き付け不能なので，概複素構造をもたない．"
    }
   ],
   "idea": {
-   "tex": "行列式と，曲面では $J$ が共形構造だけで決まること．"
+   "tex": "曲面では，$0$ でないベクトル $e$ に対し，$(e,Je)$ は必ず基底になり，その向きは $e$ の選び方によらない．つまり $J$ は向きを定める．"
   },
   "methods": [],
   "tags": [

@@ -7200,23 +7200,23 @@
   "field": "GE-19",
   "level": 3,
   "minutes": 30,
-  "theme": "滑らかな位相的埋め込みと滑らかな埋め込みの違い：カスプ $t\\mapsto(t^3,t^2)$ は同相写像だがはめ込みでない，コンパクトからの単射はめ込みは埋め込み",
-  "topic": "滑らかな位相的埋め込みと滑らかな埋め込みの違い：カスプ $t\\mapsto(t^3,t^2)$ は同相写像だがはめ込みでない，コンパクトからの単射はめ込みは埋め込み",
+  "theme": "滑らかな埋め込みの条件",
+  "topic": "滑らかな埋め込みの条件",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 滑らかな埋め込みが位相的埋め込みであることを示せ．\n  \\item $\\gamma(t)=(t^3,t^2)$ が滑らかで像への同相写像だが，滑らかな埋め込みでないことを示せ．\n  \\item コンパクト多様体からの単射はめ込みが埋め込みであることを示せ．\n\\end{enumerate}"
+   "tex": "滑らかな写像 $f:M\\to N$ が\\textbf{滑らかな埋め込み}であるとは，$f$ がはめ込み（各点で微分が単射）で，$M$ から像 $f(M)$（$N$ の相対位相を入れる）への同相写像であることをいう．多様体はハウスドルフとする．\n\\begin{enumerate}\n\\item $f$ が滑らかな埋め込みなら，$f(M)$ は $N$ の部分多様体で，$f:M\\to f(M)$ は微分同相写像であることを示せ．\n\\item $\\gamma:\\mathbb R\\to\\mathbb R^2$，$\\gamma(t)=(t^3,t^2)$ が，滑らかで，像への同相写像だが，滑らかな埋め込みでないことを示せ．\n\\item $M$ がコンパクトなら，単射なはめ込み $f:M\\to N$ は滑らかな埋め込みであることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 定義　(2) $\\gamma'(0)=0$　(3) コンパクトからハウスドルフへの連続単射は像への同相"
+   "tex": "(1)(2)(3) 証明（(2) では $\\gamma^{\\prime}(0)=0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 逆写像 $(x,y)\\mapsto x^{1/3}$ は連続．"
+    "tex": "(1) $m=\\dim M$，$n=\\dim N$ とし，$p\\in M$ をとる．$f$ ははめ込みなので，逆関数の定理から，$p$ のまわりの座標 $(U,\\varphi)$ と $f(p)$ のまわりの座標 $(V,\\psi)$ で，$f(U)\\subset V$，$\\psi\\circ f\\circ\\varphi^{-1}(u)=(u,0)$ となるものがある．\n\n$f$ は像への同相写像だから，$f(U)$ は $f(M)$ の開集合で，$N$ の開集合 $W$ により $f(U)=f(M)\\cap W$ と書ける．$W'=W\\cap\\psi^{-1}\\bigl(\\varphi(U)\\times\\mathbb R^{n-m}\\bigr)$ とおくと，$W'$ は $f(p)$ を含む開集合である．このとき\n\\[f(M)\\cap W'=\\{v\\in W'\\mid\\psi(v)\\text{ の後ろの }n-m\\text{ 成分が }0\\}\\]\nが成り立つ．実際，左辺は $f(U)$ に含まれるので，後ろの成分は $0$ である．逆に，$v\\in W'$ で $\\psi(v)=(u,0)$ なら，$u\\in\\varphi(U)$ だから $v=f(\\varphi^{-1}(u))\\in f(M)$．\n\nよって $f(M)$ は部分多様体で，$u$ がその座標になる．この座標で $f$ は $u\\mapsto u$ と表されるので，$f$ も逆写像も滑らかである．\n\n(2) 成分が多項式なので $\\gamma$ は滑らかである．$(x,y)\\mapsto x^{1/3}$ は $\\mathbb R^2$ で連続で，$\\gamma(t)$ を $t$ に移すから，$\\gamma$ は単射で，逆写像は連続である．よって $\\gamma$ は像への同相写像である．しかし $\\gamma'(t)=(3t^2,2t)$ は $t=0$ で $0$ なので，$\\gamma$ ははめ込みでなく，滑らかな埋め込みでない．\n\n(3) $f$ が像への同相写像であることを示せばよい．$f$ は連続な全単射 $M\\to f(M)$ である．$M$ の閉集合 $F$ はコンパクトなので，$f(F)$ はコンパクトで，$N$ はハウスドルフだから $f(F)$ は閉集合である．よって $f$ は閉集合を $f(M)$ の閉集合に移し，逆写像は連続である．"
    }
   ],
   "idea": {
-   "tex": "(2) 逆写像 $(x,y)\\mapsto x^{1/3}$ は連続．"
+   "tex": "はめ込みは，局所的には座標平面の標準的な包含 $u\\mapsto(u,0)$ になる．像への同相であることは，$M$ の離れた部分の像が近くに戻ってこないことを保証する．"
   },
   "methods": [],
   "tags": [
@@ -11054,23 +11054,23 @@
   "field": "GE-19",
   "level": 2,
   "minutes": 25,
-  "theme": "コホモロジー類上の積分の不変性と，閉 1 形式の境界上の積分 $0$；$T^2$ の対角曲線や $\\mathbb R^2\\setminus\\{0\\}$ の単位円は $d\\theta$ の積分 $2\\pi$ で境界でない",
-  "topic": "コホモロジー類上の積分の不変性と，閉 1 形式の境界上の積分 $0$；$T^2$ の対角曲線や $\\mathbb R^2\\setminus\\{0\\}$ の単位円は $d\\theta$ の積分 $2\\pi$ で境界でない",
+  "theme": "閉形式の積分とコホモロジー類",
+  "topic": "閉形式の積分とコホモロジー類",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 閉多様体 $M^m$ 上で $\\int_M\\omega$ が $[\\omega]\\in H^m_{dR}(M)$ のみに依存することを示せ．\n  \\item 閉 1 形式 $\\omega$ と曲面 $S$ で $\\partial S=\\gamma$ のとき $\\int_\\gamma\\omega=0$ を示せ．\n  \\item $T^2$ 上の $d\\theta_1$ と曲線 $t\\mapsto(t,t)$（$0\\le t\\le2\\pi$），および $\\mathbb R^2\\setminus\\{0\\}$ の $d\\theta$ と単位円について積分を計算し，いずれの曲線も曲面の境界でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $M$ を境界のない，向き付けられたコンパクトな $m$ 次元多様体，$\\omega$ を $M$ の $m$ 次微分形式とする．$\\int_M\\omega$ が，ド・ラームコホモロジー類 $[\\omega]\\in H^m_{dR}(M)$ だけで決まることを示せ．\n\\item $N$ を多様体，$S\\subset N$ を，境界 $\\gamma=\\partial S$ をもつ向き付けられたコンパクトな曲面とし，$\\gamma$ には $S$ から定まる向きを入れる．$N$ の閉 $1$ 形式 $\\omega$ について $\\int_\\gamma\\omega=0$ を示せ．\n\\item $T^2=(\\mathbb R/2\\pi\\mathbb Z)^2$ の座標を $(\\theta_1,\\theta_2)$ とする．$T^2$ の曲線 $t\\mapsto(t,t)$（$0\\le t\\le2\\pi$）上の $d\\theta_1$ の積分と，$\\mathbb R^2\\setminus\\{0\\}$ の反時計回りの単位円上の $\\omega_0=\\frac{x\\,dy-y\\,dx}{x^2+y^2}$ の積分を求めよ．また，それぞれ $N=T^2$，$N=\\mathbb R^2\\setminus\\{0\\}$ とするとき，どちらの曲線も，(2) のような曲面 $S\\subset N$ の境界にならないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\int(\\omega+d\\eta)=\\int\\omega$（ストークス，$\\partial M=\\emptyset$）　(2) $\\int_\\gamma\\omega=\\int_Sd\\omega=0$　(3) ともに $2\\pi\\neq0$"
+   "tex": "(1)(2) 証明 (3) どちらも $2\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ストークスの定理．非零の積分は境界でないことの証拠．"
+    "tex": "(1) $m$ 次元多様体の $m$ 次形式は $d\\omega=0$ をみたすので，類 $[\\omega]$ が定まる．$[\\omega]=[\\omega']$ なら，$\\omega'-\\omega=d\\eta$ となる $m-1$ 次形式 $\\eta$ がある．$M$ は向き付けられたコンパクトな多様体で，$\\partial M=\\emptyset$ だから，ストークスの定理により\n\\[\\int_M\\omega'-\\int_M\\omega=\\int_Md\\eta=\\int_{\\partial M}\\eta=0.\\]\n\n(2) $S$ はコンパクトで向き付けられているので，ストークスの定理により $\\int_\\gamma\\omega=\\int_{\\partial S}\\omega=\\int_Sd\\omega=0$（$\\omega$ は閉形式なので $d\\omega=0$）．\n\n(3) \\textbf{トーラスの曲線}　$\\theta_1=t$ なので，$\\int d\\theta_1=\\int_0^{2\\pi}dt=\\boldsymbol{2\\pi}$．\n\n\\textbf{単位円}　$(x,y)=(\\cos t,\\sin t)$ とすると，$x\\,dy-y\\,dx=(\\cos^2t+\\sin^2t)\\,dt=dt$，$x^2+y^2=1$ なので，積分は $\\boldsymbol{2\\pi}$．\n\n\\textbf{境界にならないこと}　$d\\theta_1$ は，局所的に関数 $\\theta_1$ の微分なので閉形式である．$\\omega_0$ も，原点を除く各点の近くで，偏角の微分に等しいので閉形式である．どちらの曲線も，もし (2) のような曲面の境界なら，(2) により積分は（どちらの向きでも）$0$ になる．$2\\pi\\ne0$ なので，境界にならない．\n\n単位円は，$\\mathbb R^2$ の中では円板の境界である．$\\mathbb R^2\\setminus\\{0\\}$ では，その円板が使えない．$\\omega_0$ の積分は，この違いを検出している．"
    }
   ],
   "idea": {
-   "tex": "ストークスの定理．非零の積分は境界でないことの証拠．"
+   "tex": "ストークスの定理で，完全形式の積分は境界での積分に，境界での積分は $d\\omega$ の積分に変わる．積分が $0$ でない閉形式があれば，その曲線は境界ではない．"
   },
   "methods": [],
   "tags": [

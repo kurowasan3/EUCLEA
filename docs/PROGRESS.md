@@ -14,17 +14,18 @@
 ## 済んだこと
 
 - 全数の集計と、標本 164問の判定（`tools/quality_audit.py`、`docs/audit/quality-audit*`）。
-- 新規 14問（[設計の記録](audit/quality-new-problems.md)）、改訂 40問（標本で見つけた誤り 8問を含む。`docs/audit/quality-revised.json` に理由）。
+- 新規 14問（[設計の記録](audit/quality-new-problems.md)）、改訂 70問（標本で見つけた誤り 8問を含む。`docs/audit/quality-revised.json` に理由）。
 - 解法カード 2枚（`counterexample-design`、`finite-to-infinite-compactness`）。
 - 画面：要点だけの解説に断り書き、答えを明かす疑いのある題名を解く前の一覧で隠す。
 - 難易度4の条件（[収録計画 §3-4](EUCLEA_COVERAGE_PLAN.md)）、[問題の作り方](problem-guide.md) への追記。
 - `tests/e2e_modes.mjs` が、空白を含むフォルダで 404 になる不具合の修正。
 - `tests/server_guard.test.mjs` が、時刻の重なり（同じミリ秒）でまれに失敗する不具合の修正。
+- 画面：別行立ての数式の直後の小問「(2)」が、前の小問の枠に入ってしまう不具合を修正（検定のコースを含む 161問の表示。文章は変えていない）。用語「上限」の説明が途中で切れる不具合も修正。
 
 ## 済んでいないこと
 
-- 解説が要点だけの類題 6,118問。
-- 標本で「改訂」と判定した残り：難易度4 が 1問、難易度2・3 が 29問。「発展化」が 8問。
+- 解説が要点だけの類題 6,089問。
+- 標本で判定した分の残り：「発展化」が 8問（「改訂」はすべて直した）。
 - 改善後の標本を、別の判定者が採点すること。
 
 ## テスト
@@ -35,15 +36,14 @@
 
 ## 人の確認が必要なもの
 
-- 新規 14問・改訂 40問の数学的確認（人による確認は全体で 0問）。
+- 新規 14問・改訂 70問の数学的確認（人による確認は全体で 0問）。
 - [ロードマップ](EUCLEA_QUALITY_ROADMAP.md) の「人の判断を待つもの」。
-- 管理表（xlsx）への反映：`docs/audit/quality-sheet-rows.csv`（54問）。**写す前に古い管理表から取り込むと、改訂が元に戻る。** 解法カード 2枚と `content/units_ai.json` も手元の管理表にはない。
+- 管理表（xlsx）への反映：`docs/audit/quality-sheet-rows.csv`（84問）。**写す前に古い管理表から取り込むと、改訂が元に戻る。** 解法カード 2枚と `content/units_ai.json` も手元の管理表にはない。
 
 ## 次の作業
 
-1. AN-REA-2598：内測度・外測度の定義を問題文に入れ、可測集合族が σ 代数であることの証明を書く。標本で「改訂」と判定した難易度4の最後の1問。
-2. 標本で「改訂」と判定した難易度2・3 の 29問（ID と理由は `docs/audit/quality-audit-judgments.json` の `action` が `revise` で、`docs/audit/quality-revised.json` にないもの）。
-3. ロードマップの段3：難易度4の類題を分野ごとに 10〜20問ずつ。
+1. 標本で「発展化」と判定した 8問（`docs/audit/quality-audit-judgments.json` の `action`）。
+2. ロードマップの段3：難易度4の類題を分野ごとに 10〜20問ずつ。解説が要点だけの類題 6,089問が対象。
 
 手順：
 

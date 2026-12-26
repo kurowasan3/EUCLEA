@@ -14148,23 +14148,23 @@
   "field": "AN-04",
   "level": 3,
   "minutes": 25,
-  "theme": "ルーシェ：$z^5+3z^3+7$ の零点はすべて $1<|z|<2$ にある",
-  "topic": "ルーシェ：$z^5+3z^3+7$ の零点はすべて $1<|z|<2$ にある",
+  "theme": "多項式の零点の存在範囲",
+  "topic": "多項式の零点の存在範囲",
   "statement": {
    "tex": "\\begin{enumerate}\n  \\item $z^7-2z^2+8$ の零点がすべて $1<|z|<2$ にあることを示せ．\n  \\item $z^5+3z^3+7$ の零点がすべて $1<|z|<2$ にあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $|z|\\le1$：$|z^5+3z^3|\\le4<7$；$|z|=2$：$32>24+7$"
+   "tex": "(1)(2) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|z|\\le1$：$|z^7-2z^2|\\le3<8$；$|z|=2$：$128>8+8$．"
+    "tex": "\\textbf{ルーシェの定理}　$g,h$ が $|z|\\le R$ を含む開集合で正則で，$|z|=R$ の上で $|h|<|g|$ なら，$g$ と $g+h$ は $|z|<R$ に，重複度をこめて同じ個数の零点をもつ．\n\n(1) $f(z)=z^7-2z^2+8$ とする．\n\n・$|z|\\le1$ では $|z^7-2z^2|\\le1+2=3<8$ なので，$|f(z)|\\ge8-3>0$．零点はない．\n\n・$|z|=2$ の上では $|{-2z^2}+8|\\le8+8=16<128=|z^7|$．$g=z^7$，$h=-2z^2+8$ にルーシェの定理を使うと，$f$ は $|z|<2$ に，$z^7$ と同じ7個の零点をもつ．\n\n$f$ は7次式なので，零点は重複度をこめて7個しかない．よって，すべての零点が $|z|<2$ にあり，$|z|\\le1$ にはないから，$1<|z|<2$ にある．\n\n(2) $f(z)=z^5+3z^3+7$ とする．\n\n・$|z|\\le1$ では $|z^5+3z^3|\\le4<7$ なので，零点はない．\n\n・$|z|=2$ の上では $|3z^3+7|\\le24+7=31<32=|z^5|$．ルーシェの定理により，$|z|<2$ に5個の零点をもつ．\n\n5次式の零点は5個なので，すべて $1<|z|<2$ にある．"
    }
   ],
   "idea": {
-   "tex": "(1) $|z|\\le1$：$|z^7-2z^2|\\le3<8$；$|z|=2$：$128>8+8$．"
+   "tex": "小さい円の内側では定数項が，大きい円の上では最高次の項が，ほかの項の和より大きい．前者は零点がないことを，後者はルーシェの定理で零点の個数を与える．"
   },
   "methods": [],
   "tags": [
@@ -19036,23 +19036,23 @@
   "field": "AN-04",
   "level": 3,
   "minutes": 30,
-  "theme": "ゼータ関数 $\\sum n^{-z}$ は $\\mathrm{Re}z>1$ で正則，$|\\zeta(z)-1|\\le\\zeta(\\sigma)-1$ から $\\mathrm{Re}z\\ge2$ で $\\mathrm{Re}\\zeta\\ge2-\\frac{\\pi^2}6>0$",
-  "topic": "ゼータ関数 $\\sum n^{-z}$ は $\\mathrm{Re}z>1$ で正則，$|\\zeta(z)-1|\\le\\zeta(\\sigma)-1$ から $\\mathrm{Re}z\\ge2$ で $\\mathrm{Re}\\zeta\\ge2-\\frac{\\pi^2}6>0$",
+  "theme": "ゼータ関数の正則性と零点のない範囲",
+  "topic": "ゼータ関数の正則性と零点のない範囲",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\zeta(z)=\\sum n^{-z}$ が $\\mathrm{Re}z>1$ で正則であることを示せ．\n  \\item $\\mathrm{Re}z=\\sigma>1$ で $|\\zeta(z)-1|\\le\\zeta(\\sigma)-1$ を示せ．\n  \\item $\\mathrm{Re}z\\ge2$ で $\\mathrm{Re}\\zeta(z)>0$，特に $\\zeta(z)\\ne0$ を示せ．\n\\end{enumerate}"
+   "tex": "$n^{-z}=e^{-z\\log n}$ とし，$\\zeta(z)=\\sum_{n=1}^\\infty n^{-z}$ とする．$\\zeta(2)=\\frac{\\pi^2}6$ は用いてよい．\n\\begin{enumerate}\n\\item $\\zeta(z)$ が $\\operatorname{Re}z>1$ で正則であることを示せ．\n\\item $\\operatorname{Re}z=\\sigma>1$ のとき $|\\zeta(z)-1|\\le\\zeta(\\sigma)-1$ を示せ．\n\\item $\\operatorname{Re}z\\ge2$ で $\\operatorname{Re}\\zeta(z)>0$ であり，とくに $\\zeta(z)\\ne0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $\\mathrm{Re}\\zeta\\ge1-(\\zeta(2)-1)=2-\\frac{\\pi^2}6\\approx0.355$"
+   "tex": "(1)(2)(3) 証明（$\\operatorname{Re}\\zeta(z)\\ge2-\\frac{\\pi^2}6>0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|n^{-z}|=n^{-\\sigma}$ で $\\sigma\\ge\\sigma_0>1$ 上一様収束．"
+    "tex": "$z=\\sigma+i\\tau$ とすると $|n^{-z}|=|e^{-\\sigma\\log n}||e^{-i\\tau\\log n}|=n^{-\\sigma}$ である．\n\n(1) $\\sigma_0>1$ を固定する．$\\operatorname{Re}z\\ge\\sigma_0$ では $|n^{-z}|\\le n^{-\\sigma_0}$ で，$\\sum n^{-\\sigma_0}<\\infty$ だから，ワイエルシュトラスの $M$ 判定法により，級数は $\\operatorname{Re}z\\ge\\sigma_0$ で一様収束する．$\\operatorname{Re}z>1$ のコンパクト集合は，ある $\\sigma_0>1$ の $\\operatorname{Re}z\\ge\\sigma_0$ に含まれるので，級数は広義一様収束する．各項 $e^{-z\\log n}$ は正則で，正則関数列の広義一様収束の極限は正則である（ワイエルシュトラスの定理）から，$\\zeta$ は $\\operatorname{Re}z>1$ で正則である．\n\n(2) $n=1$ の項は $1$ なので，$|\\zeta(z)-1|=\\Bigl|\\sum_{n\\ge2}n^{-z}\\Bigr|\\le\\sum_{n\\ge2}n^{-\\sigma}=\\zeta(\\sigma)-1$．\n\n(3) $\\sigma\\ge2$ なら，各項が $\\sigma$ について減少するので $\\zeta(\\sigma)\\le\\zeta(2)=\\frac{\\pi^2}6$．$\\operatorname{Re}w\\ge1-|w-1|$ と (2) から\n\\[\\operatorname{Re}\\zeta(z)\\ge1-(\\zeta(\\sigma)-1)\\ge2-\\frac{\\pi^2}6.\\]\n$\\pi^2<12$ なので，右辺は正である．よって $\\zeta(z)\\ne0$．"
    }
   ],
   "idea": {
-   "tex": "(1) $|n^{-z}|=n^{-\\sigma}$ で $\\sigma\\ge\\sigma_0>1$ 上一様収束．"
+   "tex": "$|n^{-z}|$ は $z$ の実部だけで決まるので，複素数の級数を，実数の級数 $\\zeta(\\sigma)$ で押さえられる．"
   },
   "methods": [],
   "tags": [

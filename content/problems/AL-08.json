@@ -21492,23 +21492,23 @@
   "field": "AL-08",
   "level": 2,
   "minutes": 25,
-  "theme": "フレドホルムの択一：$\\mathrm{Ker}T^*=(\\mathrm{Im}T)^\\perp$ で $Ax=b$ 可解 $\\iff b\\perp\\mathrm{Ker}A^*$，$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ で $2b_1=b_2$",
-  "topic": "フレドホルムの択一：$\\mathrm{Ker}T^*=(\\mathrm{Im}T)^\\perp$ で $Ax=b$ 可解 $\\iff b\\perp\\mathrm{Ker}A^*$，$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ で $2b_1=b_2$",
+  "theme": "随伴写像の核・像と連立1次方程式",
+  "topic": "随伴写像の核・像と連立1次方程式",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathrm{Im}(T^*)=\\mathrm{Ker}(T)^\\perp$ と $\\mathrm{Ker}(T^*)=\\mathrm{Im}(T)^\\perp$ を示せ．\n  \\item $Ax=b$ が解をもつ $\\iff b\\perp\\mathrm{Ker}A^*$ を示せ．\n  \\item $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ で可解条件を求めよ．\n\\end{enumerate}"
+   "tex": "$V,W$ を有限次元の複素内積空間，$T:V\\to W$ を線形写像，$T^*:W\\to V$ をその随伴写像（$\\langle Tv,w\\rangle=\\langle v,T^*w\\rangle$）とする．\n\\begin{enumerate}\n\\item $\\operatorname{Ker}(T^*)=\\operatorname{Im}(T)^\\perp$ と $\\operatorname{Im}(T^*)=\\operatorname{Ker}(T)^\\perp$ を示せ．\n\\item $A$ を $m\\times n$ 複素行列，$b\\in\\mathbb C^m$ とし，$A^*$ を $A$ の共役転置とする．$\\mathbb C^n,\\mathbb C^m$ には標準内積を入れる．$Ax=b$ が解をもつための必要十分条件は，$b$ が $\\operatorname{Ker}A^*$ のすべての元と直交することであることを示せ．\n\\item $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ のとき，$Ax=b$ が解をもつための $b=\\begin{pmatrix}b_1\\\\b_2\\end{pmatrix}$ の条件を (2) を用いて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $\\mathrm{Ker}A^{\\mathsf T}=\\mathrm{span}(2,-1)$ で $2b_1-b_2=0$"
+   "tex": "(1)(2) 証明 (3) $2b_1=b_2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\langle Tv,w\\rangle=\\langle v,T^*w\\rangle$．"
+    "tex": "(1) $w\\in W$ について\n\\[w\\in\\operatorname{Im}(T)^\\perp\\iff\\langle Tv,w\\rangle=0\\ (\\forall v\\in V)\\iff\\langle v,T^*w\\rangle=0\\ (\\forall v\\in V)\\iff T^*w=0.\\]\n最後は，$v=T^*w$ とすれば分かる．よって $\\operatorname{Ker}(T^*)=\\operatorname{Im}(T)^\\perp$．\n\nこれを $T^*$ に使うと，$(T^*)^*=T$ なので $\\operatorname{Ker}(T)=\\operatorname{Im}(T^*)^\\perp$．両辺の直交補空間をとる．有限次元の内積空間の部分空間 $U$ では $(U^\\perp)^\\perp=U$ だから，$\\operatorname{Ker}(T)^\\perp=\\operatorname{Im}(T^*)$．\n\n(2) $T(x)=Ax$ とすると，$T^*$ の行列は $A^*$ である．$Ax=b$ が解をもつのは $b\\in\\operatorname{Im}(T)$ のときで，(1) から $\\operatorname{Im}(T)=(\\operatorname{Im}(T)^\\perp)^\\perp=(\\operatorname{Ker}A^*)^\\perp$．よって，$b$ が $\\operatorname{Ker}A^*$ と直交することと同値である．\n\n(3) $A^*=A$ で，$\\operatorname{Ker}A^*$ は $x_1+2x_2=0$ の解の全体，すなわち $\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ の張る空間である．$b$ がこれと直交する条件は $\\boldsymbol{2b_1-b_2=0}$．実際このとき，方程式は $x_1+2x_2=b_1$ だけになり，解をもつ．\n\n\\textbf{仮定の役割}　無限次元のヒルベルト空間では，$(U^\\perp)^\\perp$ は $U$ の閉包になる．よって，有界線形写像について (2) と同じ判定が成り立つのは，像が閉であるときに限る．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\langle Tv,w\\rangle=\\langle v,T^*w\\rangle$．"
+   "tex": "像に入るかどうかは直接には調べにくいが，像の直交補空間は $T^*$ の核なので，方程式を解いて求められる．有限次元では，直交補空間を2回とると元に戻る．"
   },
   "methods": [],
   "tags": [
