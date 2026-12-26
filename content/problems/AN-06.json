@@ -2216,23 +2216,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "ヴォルテラ作用素 $T$：レゾルベント $(I-\\lambda T)^{-1}$ の明示式，スペクトル $\\{0\\}$，$\\|T\\|_{L^2[0,1]}=\\frac2\\pi$",
-  "topic": "ヴォルテラ作用素 $T$：レゾルベント $(I-\\lambda T)^{-1}$ の明示式，スペクトル $\\{0\\}$，$\\|T\\|_{L^2[0,1]}=\\frac2\\pi$",
+  "theme": "ヴォルテラ作用素のスペクトルとノルム",
+  "topic": "ヴォルテラ作用素のスペクトルとノルム",
   "statement": {
-   "tex": "$H=L^2([0,1])$ 上で $Tf(x)=\\int_0^xf(t)dt$ とする．\n\\begin{enumerate}\n  \\item 任意の $\\lambda\\in\\mathbb C$ に対し $(I-\\lambda T)u=f$ の解を $u(x)=f(x)+\\lambda\\int_0^xe^{\\lambda(x-t)}f(t)dt$ で与え，$I-\\lambda T$ が全単射であることを示せ．\n  \\item $T$ のスペクトルが $\\{0\\}$ であることを示せ．\n  \\item $T^*T$ の固有値問題を微分方程式に帰着させて $\\|T\\|=\\frac2\\pi$ を示せ．\n\\end{enumerate}"
+   "tex": "$H=L^2([0,1])$（複素数値）の上で，$Tf(x)=\\displaystyle\\int_0^xf(t)\\,dt$ とする．$T$ がコンパクト作用素であることは用いてよい．\n\\begin{enumerate}\n\\item 任意の $\\lambda\\in\\mathbb C$ に対し，$I-\\lambda T$ は全単射で，$(I-\\lambda T)u=f$ の解は $u(x)=f(x)+\\lambda\\displaystyle\\int_0^xe^{\\lambda(x-t)}f(t)\\,dt$ であることを示せ．\n\\item $T$ のスペクトルを求めよ．\n\\item $T^*T$ の固有値をすべて求め，$\\|T\\|$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\|T\\|=\\frac2\\pi$"
+   "tex": "(1) 証明 (2) $\\{0\\}$ (3) 固有値は $\\frac4{(2k+1)^2\\pi^2}$（$k=0,1,2,\\dots$），$\\|T\\|=\\frac2\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $v=Tu$ とおくと $v'-\\lambda v=f$，$v(0)=0$．一意に解ける．\n(2) $\\mu\\neq0$ で $T-\\mu=-\\mu(I-\\mu^{-1}T)$ は可逆．$0$ は $T$ が全射でない（像は連続関数）のでスペクトルに属する．\n(3) $T^*g(x)=\\int_x^1g$．$T^*Tf=\\nu f$ を微分すると $\\nu f''=-f$，$f'(0)=0$（$x=1$ で $T^*Tf=0$ から $f(1)=0$）．$f=\\cos\\frac{(2k+1)\\pi x}2$，$\\nu=\\frac4{(2k+1)^2\\pi^2}$．最大 $\\frac4{\\pi^2}$．"
+    "tex": "(1) \\textbf{解であること}　$v(x)=\\int_0^xe^{\\lambda(x-t)}f(t)\\,dt=e^{\\lambda x}\\int_0^xe^{-\\lambda t}f(t)\\,dt$ とおく．$v$ は絶対連続で，$v(0)=0$，$v'=\\lambda v+f$ (a.e.)．$u=f+\\lambda v$ とおくと $u=v'$ なので，$Tu=v$ で，$u-\\lambda Tu=f$．\n\n\\textbf{ただ1つであること}　$u=\\lambda Tu$ とし，$v=Tu$ とおく．$v$ は絶対連続で $v(0)=0$，$v'=u=\\lambda v$ (a.e.) だから，$(e^{-\\lambda x}v)'=0$ (a.e.)．よって $e^{-\\lambda x}v$ は定数 $0$ で，$v=0$，$u=\\lambda v=0$．\n\nしたがって，$I-\\lambda T$ は全単射である．\n\n(2) $\\mu\\ne0$ なら $T-\\mu I=-\\mu(I-\\mu^{-1}T)$ で，(1) から全単射である．$H$ は完備だから，開写像定理により逆写像は有界で，$\\mu$ はスペクトルに入らない．$\\mu=0$ では，$T$ の像は連続関数だけからなるので，$T$ は全射でなく，$0$ はスペクトルに入る．よって，スペクトルは $\\boldsymbol{\\{0\\}}$ である．\n\n(3) $\\langle Tf,g\\rangle=\\int_0^1\\int_0^xf(t)\\overline{g(x)}\\,dtdx$ の積分の順序を交換して，$T^*g(t)=\\int_t^1g(x)\\,dx$．よって\n\\[T^*Tf(x)=\\int_x^1\\left(\\int_0^yf(t)\\,dt\\right)dy.\\]\n$T^*Tf=\\nu f$，$f\\ne0$ とする．$\\nu\\|f\\|^2=\\|Tf\\|^2$ で，$Tf=0$ なら $f=0$ だから，$\\nu>0$ である．$f=\\frac1\\nu T^*Tf$ なので $f$ は連続で，くり返すと $C^2$ 級である．微分して\n\\[\\nu f'(x)=-\\int_0^xf(t)\\,dt,\\qquad\\nu f''=-f,\\qquad f'(0)=0,\\qquad f(1)=0.\\]\n$\\omega=\\frac1{\\sqrt\\nu}$ とおくと，$f''=-\\omega^2f$，$f'(0)=0$ から，$f$ は $\\cos\\omega x$ の定数倍で，$f(1)=0$ から $\\cos\\omega=0$，$\\omega=\\frac{(2k+1)\\pi}2$（$k=0,1,2,\\dots$）．逆に，このとき $f=\\cos\\omega x$ は\n\\[T^*Tf(x)=\\int_x^1\\frac{\\sin\\omega y}\\omega\\,dy=\\frac{\\cos\\omega x-\\cos\\omega}{\\omega^2}=\\frac1{\\omega^2}f(x)\\]\nをみたす．よって，固有値は $\\boldsymbol{\\frac4{(2k+1)^2\\pi^2}}$（$k=0,1,2,\\dots$）である．\n\n$T^*T$ はコンパクトな自己共役作用素で，固有値は $0$ 以上だから，$\\|T\\|^2=\\|T^*T\\|$ は最大の固有値 $\\frac4{\\pi^2}$ に等しい．したがって $\\|T\\|=\\boldsymbol{\\frac2\\pi}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $v=Tu$ とおくと $v'-\\lambda v=f$，$v(0)=0$．一意に解ける．\n(2) $\\mu\\neq0$ で $T-\\mu=-\\mu(I-\\mu^{-1}T)$ は可逆．$0$ は $T$ が全射でない（像は連続関数）のでスペクトルに属する．\n(3) $T^*g(x)=\\int_x^1g$．$T^*Tf=\\nu f$ を微分すると $\\nu f''=-f$，$f'(0)=0$（$x=1$ で $T^*Tf=0$ から $f(1)=0$）．$f=\\cos\\frac{(2k+1)\\pi x}2$，$\\nu=\\frac4{(2k+1)^2\\pi^2}$．最大 $\\frac4{\\pi^2}$．"
+   "tex": "$v=Tu$ とおくと，積分方程式が，初期条件 $v(0)=0$ の1階の微分方程式になる．$T^*T$ の固有値の式も，2回微分すると，境界条件のついた2階の微分方程式になり，三角関数で解ける．"
   },
   "methods": [],
   "tags": [
@@ -3109,10 +3109,10 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "超関数のフーリエ変換：直線上の測度 $\\delta(x)\\otimes1$ の変換は $1\\otimes\\delta(\\eta)$，$-1$ 次同次関数 $\\frac1{|x|}$（$\\mathbb R^2$）の変換は $\\frac1{|\\xi|}$",
-  "topic": "超関数のフーリエ変換：直線上の測度 $\\delta(x)\\otimes1$ の変換は $1\\otimes\\delta(\\eta)$，$-1$ 次同次関数 $\\frac1{|x|}$（$\\mathbb R^2$）の変換は $\\frac1{|\\xi|}$",
+  "theme": "緩増加超関数のフーリエ変換の計算",
+  "topic": "緩増加超関数のフーリエ変換の計算",
   "statement": {
-   "tex": "$\\mathbb R^2$ 上で $\\hat\\psi(\\xi,\\eta)=\\iint\\psi(x,y)e^{-2\\pi i(x\\xi+y\\eta)}dxdy$ とする．\n\\begin{enumerate}\n  \\item $\\langle T,\\psi\\rangle=\\int\\psi(0,y)dy$ のフーリエ変換は $\\langle\\hat T,\\psi\\rangle=\\int\\psi(\\xi,0)d\\xi$ であることを示せ．\n  \\item $f$ が $-1$ 次同次で局所可積分なら緩増加超関数を定め，$\\hat f$ も $-1$ 次同次であることを示せ．\n  \\item $\\int e^{-\\pi t|x|^2}dt$ 型の表示 $\\frac1{|x|}=\\int_0^\\infty e^{-\\pi s^2|x|^2}\\,2ds$ とガウス関数の変換を用いて $\\widehat{1/|x|}=\\frac1{|\\xi|}$ を示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R^2$ の急減少関数 $\\psi$ に対し $\\hat\\psi(\\xi)=\\int_{\\mathbb R^2}\\psi(x)e^{-2\\pi ix\\cdot\\xi}dx$ とし，緩増加超関数 $T$ のフーリエ変換を $\\langle\\hat T,\\psi\\rangle=\\langle T,\\hat\\psi\\rangle$ で定める．$\\lambda>0$ に対し $\\psi_\\lambda(x)=\\psi\\left(\\frac x\\lambda\\right)$ とおき，$T$ が $a$ 次同次であるとは，すべての $\\psi$ と $\\lambda>0$ で $\\langle T,\\psi_\\lambda\\rangle=\\lambda^{a+2}\\langle T,\\psi\\rangle$ となることをいう．\n\\begin{enumerate}\n\\item $\\langle T,\\psi\\rangle=\\int_{\\mathbb R}\\psi(0,y)\\,dy$ のフーリエ変換は，$\\langle\\hat T,\\psi\\rangle=\\int_{\\mathbb R}\\psi(\\xi,0)\\,d\\xi$ であることを示せ．\n\\item $\\mathbb R^2\\setminus\\{0\\}$ の上の可測関数 $f$ が，$f(\\lambda x)=\\lambda^{-1}f(x)$（$\\lambda>0$）をみたし，$\\mathbb R^2$ で局所可積分（原点の近くでも可積分）であるとする．$\\langle f,\\psi\\rangle=\\int f\\psi\\,dx$ が $-1$ 次同次の緩増加超関数を定め，$\\hat f$ も $-1$ 次同次であることを示せ．\n\\item $\\displaystyle\\frac1{|x|}=2\\int_0^\\infty e^{-\\pi s^2|x|^2}ds$ を用いて，$\\frac1{|x|}$ のフーリエ変換が $\\frac1{|\\xi|}$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1)(2)(3) 証明"
@@ -3121,11 +3121,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\langle\\hat T,\\psi\\rangle=\\langle T,\\hat\\psi\\rangle=\\int\\hat\\psi(0,y)dy=\\int\\psi(\\xi,0)d\\xi$（1 変数のフーリエ反転）．\n(3) $\\widehat{e^{-\\pi s^2|x|^2}}=s^{-2}e^{-\\pi|\\xi|^2/s^2}$，$\\int_0^\\infty2s^{-2}e^{-\\pi|\\xi|^2/s^2}ds=\\frac1{|\\xi|}$（$u=1/s$）．"
+    "tex": "(1) $\\varphi(y)=\\int_{\\mathbb R}\\psi(x,y)\\,dx$ とおくと，$\\varphi$ は1変数の急減少関数で\n\\[\\hat\\psi(0,\\eta)=\\iint\\psi(x,y)e^{-2\\pi iy\\eta}dxdy=\\hat\\varphi(\\eta).\\]\n1変数のフーリエ反転公式から\n\\[\\langle\\hat T,\\psi\\rangle=\\int_{\\mathbb R}\\hat\\psi(0,\\eta)\\,d\\eta=\\int_{\\mathbb R}\\hat\\varphi(\\eta)\\,d\\eta=\\varphi(0)=\\int_{\\mathbb R}\\psi(x,0)\\,dx.\\]\n\n(2) \\textbf{緩増加超関数であること}　極座標 $x=r\\omega$（$|\\omega|=1$）で $f(r\\omega)=\\frac{f(\\omega)}r$ なので\n\\[\\int_{|x|<1}|f|\\,dx=\\int_0^1\\int_{S^1}\\frac{|f(\\omega)|}r\\,r\\,d\\omega dr=\\int_{S^1}|f(\\omega)|\\,d\\omega=:M.\\]\n局所可積分だから $M<\\infty$．よって\n\\[\\int|f\\psi|\\,dx=\\int_0^\\infty\\int_{S^1}|f(\\omega)||\\psi(r\\omega)|\\,d\\omega dr\\le M\\int_0^\\infty\\frac{dr}{1+r^2}\\cdot\\sup_x(1+|x|^2)|\\psi(x)|.\\]\n右辺は，急減少関数の空間の半ノルムの定数倍なので，$\\psi\\mapsto\\langle f,\\psi\\rangle$ は緩増加超関数である．\n\n\\textbf{同次性}　$x=\\lambda y$ とおくと，$\\langle f,\\psi_\\lambda\\rangle=\\lambda^2\\int f(\\lambda y)\\psi(y)\\,dy=\\lambda\\langle f,\\psi\\rangle$ で，$-1$ 次同次である．\n\n\\textbf{フーリエ変換}　同じ変数変換で $\\widehat{\\psi_\\lambda}(\\xi)=\\lambda^2\\hat\\psi(\\lambda\\xi)=\\lambda^2(\\hat\\psi)_{1/\\lambda}(\\xi)$．よって\n\\[\\langle\\hat f,\\psi_\\lambda\\rangle=\\langle f,\\widehat{\\psi_\\lambda}\\rangle=\\lambda^2\\langle f,(\\hat\\psi)_{1/\\lambda}\\rangle=\\lambda^2\\cdot\\frac1\\lambda\\langle f,\\hat\\psi\\rangle=\\lambda\\langle\\hat f,\\psi\\rangle\\]\nなので，$\\hat f$ も $-1$ 次同次である．\n\n(3) $\\mathbb R^2$ で，$e^{-\\pi s^2|x|^2}$ のフーリエ変換は $s^{-2}e^{-\\pi|\\xi|^2/s^2}$ である．$\\frac{|\\hat\\psi(x)|}{|x|}$ は可積分なので，フビニの定理により\n\\[\\left\\langle\\frac1{|x|},\\hat\\psi\\right\\rangle=2\\int_0^\\infty\\left(\\int e^{-\\pi s^2|x|^2}\\hat\\psi(x)\\,dx\\right)ds=2\\int_0^\\infty\\left(\\int s^{-2}e^{-\\pi|\\xi|^2/s^2}\\psi(\\xi)\\,d\\xi\\right)ds.\\]\n2つ目の等号は，$\\int g\\hat\\psi=\\int\\hat g\\psi$ による．$u=\\frac1s$ とおくと $\\frac{ds}{s^2}=-du$ だから\n\\[2\\int_0^\\infty s^{-2}e^{-\\pi|\\xi|^2/s^2}ds=2\\int_0^\\infty e^{-\\pi u^2|\\xi|^2}du=\\frac1{|\\xi|}.\\]\n被積分関数の絶対値の積分は $\\int\\frac{|\\psi(\\xi)|}{|\\xi|}d\\xi<\\infty$ なので，再び順序を交換して\n\\[\\left\\langle\\frac1{|x|},\\hat\\psi\\right\\rangle=\\int\\frac{\\psi(\\xi)}{|\\xi|}\\,d\\xi.\\]\nよって，$\\frac1{|x|}$ のフーリエ変換は $\\frac1{|\\xi|}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\langle\\hat T,\\psi\\rangle=\\langle T,\\hat\\psi\\rangle=\\int\\hat\\psi(0,y)dy=\\int\\psi(\\xi,0)d\\xi$（1 変数のフーリエ反転）．\n(3) $\\widehat{e^{-\\pi s^2|x|^2}}=s^{-2}e^{-\\pi|\\xi|^2/s^2}$，$\\int_0^\\infty2s^{-2}e^{-\\pi|\\xi|^2/s^2}ds=\\frac1{|\\xi|}$（$u=1/s$）．"
+   "tex": "超関数のフーリエ変換は，テスト関数の方に移して計算する．(3) では，$\\frac1{|x|}$ をガウス関数の重ね合わせとみる．ガウス関数の変換はガウス関数なので，重ね合わせ方だけが変わり，変数 $s$ を $\\frac1s$ に変えると，もとの形に戻る．"
   },
   "methods": [],
   "tags": [
@@ -3814,23 +3814,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "各点冪零なら一様冪零（ベールの範疇定理），完備でない $c_{00}$ の左シフトは反例",
-  "topic": "各点冪零なら一様冪零（ベールの範疇定理），完備でない $c_{00}$ の左シフトは反例",
+  "theme": "各点で冪零な作用素と完備性",
+  "topic": "各点で冪零な作用素と完備性",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item バナッハ空間 $V$ 上の有界作用素 $T$ が，各 $v$ についてある $n$ で $T^nv=0$ をみたすなら，ある $N$ で $T^N=0$ であることを示せ．\n  \\item 有限個を除いて 0 の数列全体 $c_{00}$（$\\ell^\\infty$ ノルム）上の左シフト $S(v)_i=v_{i+1}$ は各点冪零だが冪零でないことを示せ．\n  \\item (1) の証明で完備性をどこで用いたか述べよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item バナッハ空間 $V$ の上の有界線形作用素 $T$ が，「各 $v\\in V$ に対し，$T^nv=0$ となる $n$ がある」をみたすとする．このとき，$T^N=0$ となる $N$ があることを示せ．\n\\item 有限個を除いて $0$ である数列の全体 $c_{00}$ に，ノルム $\\|v\\|=\\max_i|v_i|$ を入れる．$(Sv)_i=v_{i+1}$ で定まる $S$ は，$c_{00}$ の上の有界線形作用素で，(1) の仮定の条件をみたすが，どの $N$ でも $S^N\\ne0$ であることを示せ．\n\\item (2) の $S$ について，$\\operatorname{Ker}S^n$ がどの $n$ でも内点をもたないことを示し，$c_{00}$ が完備でないことを導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $V=\\bigcup_n\\ker T^n$ に対するベールの範疇定理"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\ker T^n$ は閉部分空間の増加列で，和が $V$．ある $\\ker T^N$ が内点をもつので $\\ker T^N=V$．\n(2) $v$ の台が $\\{1,\\ldots,m\\}$ なら $S^mv=0$．$S^Ne_{N+1}=e_1\\ne0$．"
+    "tex": "(1) $T^n$ は連続なので，$V_n=\\operatorname{Ker}T^n$ は閉部分空間で，仮定から $V=\\bigcup_{n\\ge1}V_n$．$V$ は完備だから，ベールの範疇定理により，ある $V_N$ が内点をもつ．\n\n内点 $v_0$ と $r>0$ をとり，$\\|w\\|<r$ なら $v_0+w\\in V_N$ とする．$v_0\\in V_N$ なので，$w=(v_0+w)-v_0\\in V_N$．任意の $v\\ne0$ について，$\\frac r{2\\|v\\|}v\\in V_N$ だから $v\\in V_N$．よって $V_N=V$，すなわち $T^N=0$．\n\n(2) $\\|Sv\\|\\le\\|v\\|$ なので $S$ は有界で，$Sv\\in c_{00}$ である．$v\\in c_{00}$ とし，$i>m$ で $v_i=0$ とすると，$(S^mv)_i=v_{i+m}=0$ がすべての $i\\ge1$ で成り立ち，$S^mv=0$．よって，(1) の仮定の条件をみたす．\n\n第 $j$ 成分だけが $1$ の数列を $e_j$ とすると，$S^Ne_{N+1}=e_1\\ne0$ なので，どの $N$ でも $S^N\\ne0$．\n\n(3) $\\operatorname{Ker}S^n$ が内点をもつとすると，(1) の後半と同じ議論で（ここでは完備性を使わない），$\\operatorname{Ker}S^n=c_{00}$，すなわち $S^n=0$ となり，(2) に反する．よって，$\\operatorname{Ker}S^n$ は内点をもたない閉部分空間である．\n\n(2) から $c_{00}=\\bigcup_n\\operatorname{Ker}S^n$ なので，$c_{00}$ は，内点をもたない可算個の閉集合の和である．$c_{00}$ が完備なら，これはベールの範疇定理に反する．よって，$c_{00}$ は完備でない．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\ker T^n$ は閉部分空間の増加列で，和が $V$．ある $\\ker T^N$ が内点をもつので $\\ker T^N=V$．\n(2) $v$ の台が $\\{1,\\ldots,m\\}$ なら $S^mv=0$．$S^Ne_{N+1}=e_1\\ne0$．"
+   "tex": "$n$ は $v$ によって変わるが，$\\operatorname{Ker}T^n$ は可算個の閉部分空間で，合わせると $V$ 全体になる．ベールの範疇定理により，その1つが内点をもつ．内点をもつ部分空間は全体しかないので，$n$ を共通にとれる．"
   },
   "methods": [],
   "tags": [
@@ -15517,23 +15517,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "有界な逆をもつ作用素は閉部分空間を閉部分空間に写す．不完備空間で逆が非有界な場合の反例",
-  "topic": "有界な逆をもつ作用素は閉部分空間を閉部分空間に写す．不完備空間で逆が非有界な場合の反例",
+  "theme": "有界作用素による閉部分空間の像",
+  "topic": "有界作用素による閉部分空間の像",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $T:V\\to V_1$ が有界で有界な逆をもつならば，$V$ の閉部分空間の像は閉であることを示せ．\n\\item $l^2$ 上の $T=\\mathrm{diag}(1,\\tfrac12,\\tfrac13,\\dots)$ は $l^2$ 自身を閉でない部分空間に写すことを示せ．\n\\item $V=V_1=c_{00}$（$l^2$ ノルム）とし同じ $T$ を考えると $T$ は全単射だが $T^{-1}$ は非有界である．$\\mathrm{K}=\\{x\\in c_{00};\\ \\sum\\xi_n/n=0\\}$ は閉だが，$T\\mathrm{K}=\\{z\\in c_{00};\\ \\sum z_n=0\\}$ は $c_{00}$ で閉でないことを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $V,V_1$ をノルム空間，$T:V\\to V_1$ を全単射な有界線形作用素とし，$T^{-1}$ も有界とする．$V$ の閉部分空間の $T$ による像は，$V_1$ の閉部分空間であることを示せ．\n\\item $\\ell^2$ の上の作用素 $T(\\xi_n)=\\left(\\frac{\\xi_n}n\\right)$ の像 $T(\\ell^2)$ は，$\\ell^2$ の閉部分空間でないことを示せ．\n\\item $c_{00}$ を，有限個を除いて $0$ である数列の全体に $\\ell^2$ のノルムを入れた空間とする．(2) と同じ式の $T:c_{00}\\to c_{00}$ が全単射で，$T^{-1}$ が有界でないことを示せ．また，$K=\\left\\{(\\xi_n)\\in c_{00}\\mid\\sum\\frac{\\xi_n}n=0\\right\\}$ は $c_{00}$ の閉部分空間だが，$T(K)$ は閉でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $Tx_n\\to y$ なら $x_n=T^{-1}Tx_n$ は基本列で $x_n\\to T^{-1}y$，$\\mathrm{K}$ の閉性から $T^{-1}y\\in\\mathrm{K}$．　(2) 値域は $(1/n)$ を含まず閉包は $l^2$．　(3) $\\mathrm{K}$ は連続汎関数 $x\\mapsto(x,(1/n))$ の核で閉．$z=Tx$ とすると $\\xi_n=nz_n$ で条件は $\\sum z_n=0$．汎関数 $z\\mapsto\\sum z_n$ は $c_{00}$ 上非有界なので核は稠密で（[2-A.2] と同様），$e_1$ を含まないから閉でない．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "逆が有界なら基本列が引き戻せる．逆が非有界だと，連続汎関数の核が非有界汎関数の核に写る．"
+    "tex": "(1) $K$ を $V$ の閉部分空間とする．$T(K)$ は部分空間で，$T(K)=(T^{-1})^{-1}(K)$ は，連続写像 $T^{-1}:V_1\\to V$ による閉集合 $K$ の逆像だから，閉集合である．\n\n(2) $e_n=T(ne_n)$ なので，$T(\\ell^2)$ は $c_{00}$ を含み，$\\ell^2$ で稠密である．閉部分空間なら $T(\\ell^2)=\\ell^2$ のはずだが，$\\left(\\frac1n\\right)\\in\\ell^2$ は像に入らない．実際，$T(\\xi_n)=\\left(\\frac1n\\right)$ なら $\\xi_n=1$ で，$(1,1,1,\\dots)\\notin\\ell^2$．よって，$T(\\ell^2)$ は閉でない．\n\n(3) $(z_n)\\in c_{00}$ に対し，$T(\\xi_n)=(z_n)$ の解は $\\xi_n=nz_n$ だけで，これは $c_{00}$ に入るので，$T$ は全単射である．$T^{-1}e_n=ne_n$，$\\|e_n\\|=1$ だから，$T^{-1}$ は有界でない．\n\n$\\left(\\frac1n\\right)\\in\\ell^2$ なので，コーシー・シュワルツの不等式により，$(\\xi_n)\\mapsto\\sum\\frac{\\xi_n}n$ は $c_{00}$ の上の連続な線形汎関数である．$K$ はその核だから，閉部分空間である．\n\n$z=T\\xi$ とすると $z_n=\\frac{\\xi_n}n$ なので，$T(K)=\\{z\\in c_{00}\\mid\\sum z_n=0\\}$．\n\\[z^{(m)}=e_1-\\frac1m(e_2+e_3+\\cdots+e_{m+1})\\]\nとおくと，成分の和は $1-m\\cdot\\frac1m=0$ なので $z^{(m)}\\in T(K)$．$\\|z^{(m)}-e_1\\|=\\frac1m\\sqrt m=\\frac1{\\sqrt m}\\to0$ だから，$z^{(m)}\\to e_1$．しかし，$e_1$ の成分の和は $1$ なので，$e_1\\notin T(K)$．よって，$T(K)$ は閉でない．"
    }
   ],
   "idea": {
-   "tex": "逆が有界なら基本列が引き戻せる．逆が非有界だと，連続汎関数の核が非有界汎関数の核に写る．"
+   "tex": "$T$ による像は，$T^{-1}$ による逆像と同じものなので，$T^{-1}$ が連続なら，閉集合の像は閉集合になる．$T^{-1}$ が連続でないときに何が起こるかは，$\\sum z_n$ のように，$\\ell^2$ のノルムでは押さえられない量を見ると分かる．"
   },
   "methods": [],
   "tags": [
@@ -16927,23 +16927,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "強収束するエルミット列と弱収束列の積の弱収束．非エルミットでの反例と逆順の積",
-  "topic": "強収束するエルミット列と弱収束列の積の弱収束．非エルミットでの反例と逆順の積",
+  "theme": "作用素列の積の弱収束",
+  "topic": "作用素列の積の弱収束",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $A_n$ はエルミットで $A_n\\to A$（強），$T_n\\to T$（弱）とすると $A_nT_n\\to AT$（弱）を示せ．\n\\item 非エルミットな $A_n=S^{*n}$（$\\to O$ 強）と $T_n=S^n$（$\\to O$ 弱）では $A_nT_n=I$ となり，(1) の結論が成り立たないことを示せ．\n\\item 逆順の積 $T_nA_n$ は，$A_n$ がエルミットでなくても $A_n\\to A$（強），$T_n\\to T$（弱）なら $TA$ に弱収束することを示せ．\n\\end{enumerate}"
+   "tex": "$H$ をヒルベルト空間とし，有界線形作用素の列について，「強収束」はすべての $x\\in H$ で $A_nx\\to Ax$ となること，「弱収束」はすべての $x,y\\in H$ で $\\langle T_nx,y\\rangle\\to\\langle Tx,y\\rangle$ となることをいう．$A_n$ は $A$ に強収束，$T_n$ は $T$ に弱収束するとする．\n\\begin{enumerate}\n\\item すべての $A_n$ が自己共役なら，$A_nT_n$ は $AT$ に弱収束することを示せ．\n\\item $H=\\ell^2$，$S(\\xi_1,\\xi_2,\\dots)=(0,\\xi_1,\\xi_2,\\dots)$ とし，$A_n=(S^*)^n$，$T_n=S^n$ とする．$A_n$ は $0$ に強収束，$T_n$ は $0$ に弱収束するが，$A_nT_n$ は $0$ に弱収束しないことを示せ．\n\\item $A_n$ が自己共役でなくても，$T_nA_n$ は $TA$ に弱収束することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(A_nT_nx,y)=(T_nx,Ay)+(T_nx,(A_n-A)y)$，第 2 項は $\\sup\\|T_n\\|\\|x\\|\\|(A_n-A)y\\|\\to0$．　(2) $S^{*n}S^n=I\\ne O$．　(3) $(T_nA_nx,y)=(T_nAx,y)+(T_n(A_n-A)x,y)$，第 2 項は $\\sup\\|T_n\\|\\|(A_n-A)x\\|\\|y\\|\\to0$．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "強収束する因子を内積の適切な側に置けるかどうかで決まる．エルミット性は $A_n$ を右側へ移すために使う．"
+    "tex": "\\textbf{準備}　各 $x$ について，$\\langle T_nx,y\\rangle$ はすべての $y$ で収束するので有界である．一様有界性の原理を2回使うと，$\\sup_n\\|T_nx\\|<\\infty$，続いて $M=\\sup_n\\|T_n\\|<\\infty$ が分かる．\n\n(1) $A_n$ は自己共役で，$\\langle Ax,y\\rangle=\\lim\\langle A_nx,y\\rangle=\\lim\\langle x,A_ny\\rangle=\\langle x,Ay\\rangle$ だから，$A$ も自己共役である．$x,y\\in H$ について\n\\[\\langle A_nT_nx,y\\rangle=\\langle T_nx,A_ny\\rangle=\\langle T_nx,Ay\\rangle+\\langle T_nx,(A_n-A)y\\rangle.\\]\n第1項は $\\langle Tx,Ay\\rangle=\\langle ATx,y\\rangle$ に収束する．第2項の絶対値は $M\\|x\\|\\|(A_n-A)y\\|$ 以下で，$A_n$ の強収束から $0$ に近づく．よって，$A_nT_n$ は $AT$ に弱収束する．\n\n(2) $S^*(\\xi_1,\\xi_2,\\dots)=(\\xi_2,\\xi_3,\\dots)$ なので\n\\[\\|(S^*)^nx\\|^2=\\sum_{k>n}|\\xi_k|^2\\to0\\]\nで，$A_n$ は $0$ に強収束する．また，$|\\langle S^nx,y\\rangle|=|\\langle x,(S^*)^ny\\rangle|\\le\\|x\\|\\|(S^*)^ny\\|\\to0$ なので，$T_n$ は $0$ に弱収束する．\n\n一方，$S^*S=I$ なので，$A_nT_n=(S^*)^nS^n=I$．$x\\ne0$ なら $\\langle A_nT_nx,x\\rangle=\\|x\\|^2\\ne0$ だから，$A_nT_n$ は $0$ に弱収束しない．\n\n(3) $x,y\\in H$ について\n\\[\\langle T_nA_nx,y\\rangle=\\langle T_n(Ax),y\\rangle+\\langle T_n(A_n-A)x,y\\rangle.\\]\n第1項は $\\langle TAx,y\\rangle$ に収束し，第2項の絶対値は $M\\|(A_n-A)x\\|\\|y\\|$ 以下で，$0$ に近づく．よって，$T_nA_n$ は $TA$ に弱収束する．"
    }
   ],
   "idea": {
-   "tex": "強収束する因子を内積の適切な側に置けるかどうかで決まる．エルミット性は $A_n$ を右側へ移すために使う．"
+   "tex": "内積 $\\langle T_nx,y_n\\rangle$ は，$x$ が動かず，$y_n$ がノルム収束すれば収束する．$A_n$ が自己共役なら，$A_n$ を右側の $y$ に移してこの形にできる．自己共役でないと，移したときに出てくる $A_n^*$ が強収束するとは限らない．"
   },
   "methods": [],
   "tags": [
@@ -23789,23 +23789,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "自然写像による有界閉集合の像の閉性と核の次元：有限次元でも非有界集合では破綻する例",
-  "topic": "自然写像による有界閉集合の像の閉性と核の次元：有限次元でも非有界集合では破綻する例",
+  "theme": "商空間への写像と閉集合の像",
+  "topic": "商空間への写像と閉集合の像",
   "statement": {
-   "tex": "$X$ をノルム空間，$N$ を閉部分空間，$\\pi:X\\to X/N$ を自然写像とする．\n\\begin{enumerate}\n\\item $X=\\mathbf{R}^2$，$N=\\{(0,s)\\}$，$A=\\{(t,1/t);\\ t>0\\}$ とすると $A$ は閉だが $\\pi(A)$ は閉でないことを示せ（有界性の仮定は外せない）．\n\\item $X=\\ell^2$，$N=\\overline{\\mathrm{span}}\\{e_{2},e_4,e_6,\\dots\\}$，$A=\\{e_1/n+e_{2n};\\ n\\ge1\\}$ とする．$A$ は有界閉集合だが $\\pi(A)$ は閉でないことを示せ．\n\\item $N$ が有限次元なら，任意の有界閉集合 $A$ に対し $\\pi(A)$ は閉であることを示せ．\n\\end{enumerate}"
+   "tex": "$X$ をノルム空間，$N$ を閉部分空間，$\\pi:X\\to X/N$ を自然な写像とし，$X/N$ のノルムを $\\|\\pi(x)\\|=\\inf_{y\\in N}\\|x-y\\|$ とする．\n\\begin{enumerate}\n\\item $X=\\mathbb R^2$（ユークリッドのノルムを入れる），$N=\\{(0,s)\\mid s\\in\\mathbb R\\}$，$A=\\{(t,\\frac1t)\\mid t>0\\}$ とする．$A$ は閉集合だが，$\\pi(A)$ は閉集合でないことを示せ．\n\\item $X=\\ell^2$ とし，$N$ を $e_2,e_4,e_6,\\dots$ で生成される閉部分空間，$A=\\{\\frac1ne_1+e_{2n}\\mid n\\ge1\\}$ とする．$A$ は有界な閉集合だが，$\\pi(A)$ は閉集合でないことを示せ．\n\\item $N$ が有限次元なら，$X$ の任意の有界な閉集合 $A$ に対し，$\\pi(A)$ は閉集合であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\pi(A)$ は第 1 座標の像 $(0,\\infty)$ と同一視され，$0$ は閉包に入るが像に入らない　(2) $\\|e_1/n+e_{2n}\\|\\le\\sqrt2$．相異なる 2 点の距離は $\\sqrt{(1/n-1/m)^2+2}\\ge\\sqrt2$ なので $A$ に集積点はなく閉．$\\|\\pi(e_1/n+e_{2n})\\|=\\|\\pi(e_1)\\|/n=1/n\\to0$ だが，$\\pi(x)=0$ なら $x\\in N$ で $A\\cap N=\\emptyset$ なので $0\\notin\\pi(A)$　(3) $\\pi x_n\\to\\bar x$ なら $x_n'\\in\\pi x_n$ を収束するようにとれ，$y_n=x_n-x_n'\\in N$ は有界．有限次元なので収束部分列 $y_{n(k)}\\to y$，$x_{n(k)}\\to x\\in A$，$\\pi x=\\bar x$"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "有限次元の核ではボルツァノ・ワイエルシュトラスで代表元の差を収束させられる．無限次元では正規直交系に沿って逃げられる．"
+    "tex": "(1) $A$ は $\\{(x,y)\\mid x>0,\\ xy=1\\}=\\{(x,y)\\mid x\\ge0,\\ xy=1\\}$ と書けるので，閉集合である．$\\|\\pi(x,y)\\|=|x|$ だから，$\\left\\|\\pi\\left(\\frac1n,n\\right)\\right\\|=\\frac1n\\to0$ で，$0$ は $\\pi(A)$ の閉包に入る．一方，$A$ の点の第1成分は正なので，$0\\notin\\pi(A)$．よって，$\\pi(A)$ は閉集合でない．\n\n(2) $x_n=\\frac1ne_1+e_{2n}$ とおく．$\\|x_n\\|^2=\\frac1{n^2}+1\\le2$ なので，$A$ は有界である．$n\\ne m$ なら\n\\[\\|x_n-x_m\\|^2=\\left(\\frac1n-\\frac1m\\right)^2+2\\ge2.\\]\nよって，$A$ の点からなる収束する点列は，ある番号から先で一定になり，極限は $A$ に入る．したがって，$A$ は閉集合である．\n\n$e_{2n}\\in N$ で，$e_1$ は $N$ と直交するので，$\\|\\pi(x_n)\\|=\\left\\|\\frac1ne_1\\right\\|=\\frac1n\\to0$．よって，$0$ は $\\pi(A)$ の閉包に入る．しかし，$x_n$ の第1成分は $\\frac1n\\ne0$ なので $x_n\\notin N$ で，$0\\notin\\pi(A)$．したがって，$\\pi(A)$ は閉集合でない．\n\n(3) $x_n\\in A$，$\\pi(x_n)\\to\\xi\\in X/N$ とし，$\\xi=\\pi(x)$ となる $x\\in X$ をとる．$\\|\\pi(x_n-x)\\|\\to0$ なので，商ノルムの定義から，$y_n\\in N$ を\n\\[\\|x_n-x-y_n\\|\\le\\|\\pi(x_n-x)\\|+\\frac1n\\to0\\]\nとなるように選べる．$A$ は有界なので $(x_n)$ は有界で，$(y_n)$ も有界である．$N$ は有限次元だから，$(y_n)$ は $y\\in N$ に収束する部分列 $(y_{n_k})$ をもつ．このとき $x_{n_k}\\to x+y$ で，$A$ は閉集合だから $x+y\\in A$．$\\pi(x+y)=\\pi(x)=\\xi$ なので，$\\xi\\in\\pi(A)$．よって，$\\pi(A)$ は閉集合である．"
    }
   ],
   "idea": {
-   "tex": "有限次元の核ではボルツァノ・ワイエルシュトラスで代表元の差を収束させられる．無限次元では正規直交系に沿って逃げられる．"
+   "tex": "$\\pi(x_n)$ が収束しても，$x_n$ 自身は $N$ の方向に動きまわることができる．$N$ の方向の成分から収束する部分列が取り出せれば $x_n$ も収束するが，それには，有界であることと，$N$ が有限次元であることの両方が要る．"
   },
   "methods": [],
   "tags": [
@@ -27314,23 +27314,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "弱コンパクト集合の張る空間が全体なら回帰的であることを示し，$(c_0)$ の弱コンパクト集合 $\\{0\\}\\cup\\{e_n\\}$ が $(c_0)$ を張らないことを確かめる",
-  "topic": "弱コンパクト集合の張る空間が全体なら回帰的であることを示し，$(c_0)$ の弱コンパクト集合 $\\{0\\}\\cup\\{e_n\\}$ が $(c_0)$ を張らないことを確かめる",
+  "theme": "弱コンパクト集合の1次結合とバナッハ空間",
+  "topic": "弱コンパクト集合の1次結合とバナッハ空間",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item バナッハ空間 $X$ が弱コンパクト集合 $A$ の一次結合全体に等しいならば，$B_n=K_nA+\\dots+K_nA$（$n$ 個，$K_n=\\{|\\xi|\\le n\\}$）を用いて $X$ が回帰的であることを示せ．\n\\item $(c_0)$ の $A=\\{0\\}\\cup\\{e_n\\}$ が弱コンパクトであることを示し，$\\mathrm{span}(A)=c_{00}$ を確かめよ．\n\\item (1) を用いて，$(c_0)$ の任意の弱コンパクト集合の一次結合全体は $(c_0)$ に等しくならないことを結論せよ．\n\\end{enumerate}"
+   "tex": "バナッハ空間が回帰的であることと，閉単位球が弱コンパクトであることが同値であることを用いてよい．\n\\begin{enumerate}\n\\item バナッハ空間 $X$ が，ある弱コンパクト集合 $A$ の元の（有限個の）1次結合の全体に等しいなら，$X$ は回帰的であることを示せ．\n\\item $c_0$ の部分集合 $A=\\{0\\}\\cup\\{e_n\\mid n\\ge1\\}$ が弱コンパクトであることを示し，$A$ の元の1次結合の全体を求めよ．\n\\item $c_0$ は，どの弱コンパクト集合についても，その元の1次結合の全体には等しくならないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $B_n$ は弱コンパクト集合の連続像で弱コンパクト，特に閉．$X=\\bigcup_nB_n$ でベールの定理よりある $B_n$ が球 $\\bar U(x_0;r)$ を含む．$B_n$ は対称凸でないが $B_{2n}\\supset B_n-B_n\\supset\\bar U(0;r)$ で，単位閉球は弱コンパクト集合の弱閉部分集合となり弱コンパクト，前問より回帰的．　(2) $e_n\\to0$ 弱（$\\eta\\in(l^1)$ で $\\eta_n\\to0$）．　(3) $(c_0)$ は回帰的でない．"
+   "tex": "(1) 証明 (2) 証明，有限個を除いて $0$ の数列の全体 $c_{00}$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ベールの定理で一つの $B_n$ が球を含み，単位球の弱コンパクト性を得る．"
+    "tex": "(1) $X\\ne\\{0\\}$ としてよい．係数の体を $\\mathbb K$ とし\n\\[B_n=\\Bigl\\{\\sum_{i=1}^n\\xi_ia_i\\ \\Bigm|\\ \\xi_i\\in\\mathbb K,\\ |\\xi_i|\\le n,\\ a_i\\in A\\Bigr\\}\\]\nとおく．$X$ に弱位相を入れると，和とスカラー倍は連続なので，$B_n$ は，コンパクト集合 $\\{|\\xi|\\le n\\}^n\\times A^n$ の連続写像による像で，弱コンパクトである．弱位相はハウスドルフなので，$B_n$ は弱閉，したがってノルムについても閉である．\n\nどの $x\\in X$ も有限個の1次結合で書けるので，係数 $0$ の項を加えて項数を増やせば，$n$ が大きいとき $x\\in B_n$．よって $X=\\bigcup_nB_n$．$X$ は完備だから，ベールの範疇定理により，ある $B_n$ が閉球 $\\{x\\mid\\|x-x_0\\|\\le r\\}$（$r>0$）を含む．\n\n$\\|y\\|\\le r$ なら $y=(x_0+y)-x_0\\in B_n-B_n\\subset B_{2n}$．よって，閉球 $\\{\\|y\\|\\le r\\}$ は，弱コンパクト集合 $B_{2n}$ に含まれる．閉球は凸な閉集合なので弱閉で，弱コンパクトである．$\\frac1r$ 倍して，閉単位球も弱コンパクトである．したがって，$X$ は回帰的である．\n\n(2) $(c_0)^*=\\ell^1$ である．$\\eta=(\\eta_n)\\in\\ell^1$ に対し $\\langle e_n,\\eta\\rangle=\\eta_n\\to0$ なので，$e_n$ は $0$ に弱収束する．$A$ を弱開集合の族で覆うと，$0$ を含む1つが有限個を除くすべての $e_n$ を含み，残りの有限個は有限個の開集合で覆えるので，$A$ は弱コンパクトである．$A$ の元の1次結合の全体は，$e_n$ の有限個の1次結合の全体，すなわち $\\boldsymbol{c_{00}}$ である．\n\n(3) そのような弱コンパクト集合があれば，(1) から $c_0$ は回帰的である．しかし，$(c_0)^{**}=(\\ell^1)^*=\\ell^\\infty$ で，自然な埋め込み $c_0\\to\\ell^\\infty$ の像は $(1,1,1,\\dots)$ を含まないので，$c_0$ は回帰的でない．これは矛盾である．"
    }
   ],
   "idea": {
-   "tex": "ベールの定理で一つの $B_n$ が球を含み，単位球の弱コンパクト性を得る．"
+   "tex": "1次結合を，項の個数と係数の大きさで区切ると，$X$ が可算個の弱コンパクト集合の和になる．ベールの定理により，その1つが球を含むので，単位球が弱コンパクトになる．"
   },
   "methods": [],
   "tags": [

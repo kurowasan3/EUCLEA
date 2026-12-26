@@ -4654,23 +4654,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "フルヴィッツの定理と応用：非消滅性・単葉性は広義一様極限で保たれる（定数を除く）",
-  "topic": "フルヴィッツの定理と応用：非消滅性・単葉性は広義一様極限で保たれる（定数を除く）",
+  "theme": "正則関数列の極限の零点と単射性",
+  "topic": "正則関数列の極限の零点と単射性",
   "statement": {
-   "tex": "領域 $D\\subset\\mathbb C$ 上の正則関数列 $f_n$ が $f$ に広義一様収束するとする．\n\\begin{enumerate}\n  \\item 各 $f_n$ が $D$ で零点をもたなければ，$f$ も零点をもたないか $f\\equiv0$ であることを示せ．\n  \\item 各 $f_n$ が単射ならば，$f$ は単射か定数であることを示せ．\n  \\item 整関数 $f_n$ が零点をもたず多項式 $p$ に広義一様収束するとき，$p$ は定数であることを導け．$f_n(z)=\\frac zn$ は (2) で定数となる例であることも確かめよ．\n\\end{enumerate}"
+   "tex": "$D\\subset\\mathbb C$ を領域とし，$D$ の上の正則関数の列 $(f_n)$ が $f$ に広義一様収束するとする．\n\\begin{enumerate}\n\\item どの $f_n$ も $D$ に零点をもたなければ，$f$ は零点をもたないか，恒等的に $0$ であることを示せ．\n\\item どの $f_n$ も単射なら，$f$ は単射か，定数であることを示せ．また，$f$ が定数になる例を挙げよ．\n\\item $D=\\mathbb C$ とし，零点をもたない整関数 $f_n$ が，多項式 $p$ に広義一様収束するとする．$p$ は定数であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明"
+   "tex": "(1)(2)(3) 証明（(2) の例：$f_n(z)=\\frac zn$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f\\not\\equiv0$ で $f(z_0)=0$ なら孤立零点．小円周上で $|f|\\ge\\delta>0$，$\\frac1{2\\pi i}\\oint\\frac{f_n'}{f_n}\\to\\frac1{2\\pi i}\\oint\\frac{f'}f\\ge1$ だが左辺は $0$．\n(2) $f(a)=f(b)$，$a\\neq b$，$f$ 非定数とする．$g_n=f_n-f_n(a)$ は $D\\setminus\\{a\\}$ で零点なし，$g_n\\to f-f(a)$ は $b$ で零点．(1) を $D\\setminus\\{a\\}$ に適用して矛盾．\n(3) 非定数多項式は零点をもつ．"
+    "tex": "$f$ は正則関数の広義一様収束の極限なので正則で，$f_n'$ も $f'$ に広義一様収束する．\n\n(1) $f$ が恒等的に $0$ でなく，$f(z_0)=0$ とする．零点は孤立しているので，$|z-z_0|\\le r$ が $D$ に含まれ，この円板の中の $f$ の零点が $z_0$ だけである $r>0$ がある．円周 $C$：$|z-z_0|=r$ の上で $|f|\\ge\\delta>0$ とすると，$n$ が大きければ $C$ の上で $|f_n|\\ge\\frac\\delta2$ となるので，$\\frac{f_n'}{f_n}$ は $C$ の上で $\\frac{f'}f$ に一様収束する．よって\n\\[\\frac1{2\\pi i}\\int_C\\frac{f_n'}{f_n}dz\\to\\frac1{2\\pi i}\\int_C\\frac{f'}fdz.\\]\n偏角の原理により，左辺は $C$ の内部の $f_n$ の零点の個数で $0$，右辺は $f$ の零点の個数（重複度をこめる）で $1$ 以上である．これは矛盾である．\n\n(2) $f$ が定数でなく，$f(a)=f(b)$，$a\\ne b$ とする．$D'=D\\setminus\\{a\\}$ は領域である．$g_n(z)=f_n(z)-f_n(a)$ は，$f_n$ が単射なので $D'$ に零点をもたず，$f(z)-f(a)$ に広義一様収束する．極限は $b\\in D'$ で $0$ になるので，(1) から，$D'$ で恒等的に $f(z)=f(a)$．よって $f$ は定数となり，矛盾する．\n\n例：$\\boldsymbol{f_n(z)=\\frac zn}$ は $\\mathbb C$ で単射で，定数 $0$ に広義一様収束する．\n\n(3) (1) により，$p$ は零点をもたないか，恒等的に $0$ である．定数でない多項式は，代数学の基本定理により零点をもつので，$p$ は定数である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f\\not\\equiv0$ で $f(z_0)=0$ なら孤立零点．小円周上で $|f|\\ge\\delta>0$，$\\frac1{2\\pi i}\\oint\\frac{f_n'}{f_n}\\to\\frac1{2\\pi i}\\oint\\frac{f'}f\\ge1$ だが左辺は $0$．\n(2) $f(a)=f(b)$，$a\\neq b$，$f$ 非定数とする．$g_n=f_n-f_n(a)$ は $D\\setminus\\{a\\}$ で零点なし，$g_n\\to f-f(a)$ は $b$ で零点．(1) を $D\\setminus\\{a\\}$ に適用して矛盾．\n(3) 非定数多項式は零点をもつ．"
+   "tex": "零点の個数は，偏角の原理により周回積分で表され，積分は一様収束で極限に移る．零点の個数は整数なので，極限で急に増えることはない．単射であることは，$f_n(z)-f_n(a)$ が $a$ のほかに零点をもたないことと言いかえられる．"
   },
   "methods": [],
   "tags": [
@@ -4701,10 +4701,10 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "穴あき円板上の $L^p$ 正則関数：$p\\ge2$ で除去可能，$1\\le p<2$ では高々 1 位の極（$\\frac1z\\in L^p\\iff p<2$）",
-  "topic": "穴あき円板上の $L^p$ 正則関数：$p\\ge2$ で除去可能，$1\\le p<2$ では高々 1 位の極（$\\frac1z\\in L^p\\iff p<2$）",
+  "theme": "穴あき円板の上の $L^p$ 正則関数",
+  "topic": "穴あき円板の上の $L^p$ 正則関数",
   "statement": {
-   "tex": "$D^*=\\{0<|z|<1\\}$ 上の正則関数 $f(z)=\\sum_{n\\in\\mathbb Z}a_nz^n$ を考える．\n\\begin{enumerate}\n  \\item $0<r<1$ に対し $\\displaystyle\\iint_{r<|z|<1}|f|^2dxdy=\\sum_{n\\neq-1}\\frac{\\pi|a_n|^2}{n+1}(1-r^{2n+2})+2\\pi|a_{-1}|^2\\log\\frac1r$ を示せ．\n  \\item $f\\in L^2(D^*)$ ならば $0$ は除去可能特異点であることを示せ．\n  \\item $\\frac1z\\in L^p(D^*)\\iff p<2$ を示し，$f\\in L^p(D^*)$（$1\\le p<2$）ならば $0$ は高々 1 位の極であることを示せ．\n\\end{enumerate}"
+   "tex": "$D^*=\\{0<|z|<1\\}$ の上の正則関数 $f(z)=\\sum_{n\\in\\mathbb Z}a_nz^n$ を考える．\n\\begin{enumerate}\n\\item $0<r<1$ に対し，$\\displaystyle\\iint_{r<|z|<1}|f|^2dxdy=\\sum_{n\\ne-1}\\frac{\\pi|a_n|^2}{n+1}(1-r^{2n+2})+2\\pi|a_{-1}|^2\\log\\frac1r$ を示せ（両辺が $\\infty$ の場合も含む）．\n\\item $f\\in L^2(D^*)$ なら，$0$ は除去可能な特異点であることを示せ．\n\\item $p\\ge1$ とする．$\\frac1z\\in L^p(D^*)$ となるのは $p<2$ のときに限ることを示せ．また，$1\\le p<2$ で $f\\in L^p(D^*)$ なら，$0$ は除去可能な特異点か1位の極であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1)(2)(3) 証明"
@@ -4713,11 +4713,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 極座標でのパーセヴァル：$\\int_0^{2\\pi}|f(\\rho e^{i\\theta})|^2d\\theta=2\\pi\\sum|a_n|^2\\rho^{2n}$ を $\\rho\\,d\\rho$ で積分．\n(2) $n\\le-1$ の項は $r\\to0$ で発散するので $a_n=0$．\n(3) $\\iint|z|^{-p}=2\\pi\\int_0^1\\rho^{1-p}d\\rho$．$L^p$ の場合：$|a_n|\\le\\frac1{2\\pi}\\int|f|\\rho^{-n-1}d\\theta$ を $\\rho\\in(r,2r)$ で平均しヘルダーで $|a_n|\\le Cr^{-n-1-2/p}\\|f\\|_p$．$n\\le-2$ では $-n-1-2/p>0$ で $r\\to0$ により $a_n=0$．"
+    "tex": "$z=\\rho e^{i\\theta}$ とする．\n\n(1) $0<\\rho<1$ を決めると，ローラン級数は円周 $|z|=\\rho$ の上で一様収束するので，パーセヴァルの等式から\n\\[\\int_0^{2\\pi}|f(\\rho e^{i\\theta})|^2d\\theta=2\\pi\\sum_{n\\in\\mathbb Z}|a_n|^2\\rho^{2n}.\\]\n両辺に $\\rho$ を掛けて $r<\\rho<1$ で積分する．右辺の各項は $0$ 以上なので，項別に積分してよい．\n\\[\\int_r^1\\rho^{2n+1}d\\rho=\\begin{cases}\\dfrac{1-r^{2n+2}}{2(n+1)}&(n\\ne-1)\\\\\\log\\dfrac1r&(n=-1)\\end{cases}\\]\nから，示す等式が得られる．\n\n(2) (1) の右辺の各項は $0$ 以上なので，どの項も $\\iint_{D^*}|f|^2dxdy<\\infty$ 以下である．$r\\to0$ とすると，$\\log\\frac1r\\to\\infty$ から $a_{-1}=0$．$n\\le-2$ では $\\frac{1-r^{2n+2}}{n+1}=\\frac{r^{2n+2}-1}{|n+1|}\\to\\infty$ から $a_n=0$．よって，$f$ のローラン級数に負のべきの項はなく，$0$ は除去可能な特異点である．\n\n(3) $\\iint_{D^*}|z|^{-p}dxdy=2\\pi\\int_0^1\\rho^{1-p}d\\rho$ が有限なのは，$1-p>-1$，すなわち $p<2$ のときに限る．\n\n$f\\in L^p(D^*)$，$1\\le p<2$，$n\\le-2$ とし，$a_n=0$ を示す．係数の公式から\n\\[a_n\\rho^n=\\frac1{2\\pi}\\int_0^{2\\pi}f(\\rho e^{i\\theta})e^{-in\\theta}d\\theta.\\]\n$0<r<\\frac12$ とし，$A_r=\\{r<|z|<2r\\}$ とする．絶対値をとり，$\\rho$ を掛けて $r<\\rho<2r$ で積分すると\n\\[|a_n|\\int_r^{2r}\\rho^{n+1}d\\rho\\le\\frac1{2\\pi}\\iint_{A_r}|f|\\,dxdy\\le\\frac1{2\\pi}(3\\pi r^2)^{1-1/p}\\left(\\iint_{A_r}|f|^pdxdy\\right)^{1/p}.\\]\n最後はヘルダーの不等式である（$A_r$ の面積は $3\\pi r^2$）．左辺の積分は，$\\rho=rs$ とおくと $r^{n+2}\\int_1^2s^{n+1}ds$ なので，$r$ によらない定数 $C$ で\n\\[|a_n|\\le C\\,r^{-n-2/p}\\left(\\iint_{A_r}|f|^pdxdy\\right)^{1/p}.\\]\n$n\\le-2$，$p\\ge1$ から $-n-\\frac2p\\ge2-2=0$ なので，$r^{-n-2/p}\\le1$．また，$|f|^p$ は $D^*$ で可積分で，$A_r$ は $r\\to0$ で $0$ に縮むから，積分は $0$ に近づく．よって $a_n=0$．\n\nしたがって，負のべきの項は $\\frac{a_{-1}}z$ だけで，$0$ は，$a_{-1}=0$ なら除去可能な特異点，$a_{-1}\\ne0$ なら1位の極である．"
    }
   ],
   "idea": {
-   "tex": "(1) 極座標でのパーセヴァル：$\\int_0^{2\\pi}|f(\\rho e^{i\\theta})|^2d\\theta=2\\pi\\sum|a_n|^2\\rho^{2n}$ を $\\rho\\,d\\rho$ で積分．\n(2) $n\\le-1$ の項は $r\\to0$ で発散するので $a_n=0$．\n(3) $\\iint|z|^{-p}=2\\pi\\int_0^1\\rho^{1-p}d\\rho$．$L^p$ の場合：$|a_n|\\le\\frac1{2\\pi}\\int|f|\\rho^{-n-1}d\\theta$ を $\\rho\\in(r,2r)$ で平均しヘルダーで $|a_n|\\le Cr^{-n-1-2/p}\\|f\\|_p$．$n\\le-2$ では $-n-1-2/p>0$ で $r\\to0$ により $a_n=0$．"
+   "tex": "(1) では，$z^n$ が円周の上で直交するので，係数ごとの和に分かれる．(3) では直交性が使えないが，係数 $a_n$ を小さい円環の上の積分で表し，ヘルダーの不等式で評価すれば，積分が有限であることから，負の番号の係数が消える．"
   },
   "methods": [],
   "tags": [
@@ -5312,23 +5312,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "コーシー型積分 $F(z)=\\int_0^1\\frac{f(x)}{x-z}dx$：$f=1$ で $\\log\\frac{z-1}z$，跳び $F(t+i0)-F(t-i0)=2\\pi if(t)$（ソホツキー＝プレメリ），$f=x$ の場合",
-  "topic": "コーシー型積分 $F(z)=\\int_0^1\\frac{f(x)}{x-z}dx$：$f=1$ で $\\log\\frac{z-1}z$，跳び $F(t+i0)-F(t-i0)=2\\pi if(t)$（ソホツキー＝プレメリ），$f=x$ の場合",
+  "theme": "コーシー型積分の線分での跳び",
+  "topic": "コーシー型積分の線分での跳び",
   "statement": {
-   "tex": "整関数 $f$ に対し $F(z)=\\int_0^1\\frac{f(x)}{x-z}dx$（$z\\notin[0,1]$）とする．\n\\begin{enumerate}\n  \\item $f\\equiv1$ のとき $F(z)=\\log\\frac{z-1}z$（$\\mathbb C\\setminus[0,1]$ で $\\infty$ で $0$ となる枝）を示し，$0<t<1$ で $F(t+i0)-F(t-i0)$ を求めよ．\n  \\item 一般の $f$ で $F(t+i0)-F(t-i0)=2\\pi if(t)$ を示せ（$f(x)-f(t)$ と $f(t)$ に分けよ）．\n  \\item $f(x)=x$ のとき $F$ を求めよ．\n  \\item $f\\not\\equiv0$ なら $F$ は $(0,1)$ の点を越えて正則に延長できないことを示せ．\n\\end{enumerate}"
+   "tex": "整関数 $f$ に対し $F(z)=\\displaystyle\\int_0^1\\frac{f(x)}{x-z}dx$（$z\\in\\mathbb C\\setminus[0,1]$）とし，$0<t<1$ に対し，$F(t\\pm i0)=\\lim_{\\eta\\to+0}F(t\\pm i\\eta)$ と書く．\n\\begin{enumerate}\n\\item $f=1$ のとき，$F(z)=\\log\\frac{z-1}z$（主値）であることを示し，$F(t+i0)-F(t-i0)$ を求めよ．\n\\item 一般の $f$ について，$F(t+i0)-F(t-i0)=2\\pi if(t)$ を示せ．\n\\item $f(x)=x$ のとき，$F$ を求めよ．\n\\item $f$ が恒等的には $0$ でないとする．$t_0\\in(0,1)$ の近傍 $U$ で正則な関数で，$U\\setminus[0,1]$ の上で $F$ に等しいものは存在しないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2\\pi i$　(2) 証明　(3) $F=1+z\\log\\frac{z-1}z$　(4) 跳びが $2\\pi if\\neq0$（零点は離散）"
+   "tex": "(1) 証明，$2\\pi i$ (2) 証明 (3) $F(z)=1+z\\log\\frac{z-1}z$（主値） (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\frac{f(x)-f(t)}{x-t}$ は正則で跳びなし．\n(3) $\\frac x{x-z}=1+\\frac z{x-z}$．"
+    "tex": "(1) $\\frac{z-1}z=1-\\frac1z$ が $0$ 以下の実数になるのは，$\\frac1z\\ge1$，すなわち $0<z\\le1$ のときだけなので，$G(z)=\\log\\frac{z-1}z$（主値）は $\\mathbb C\\setminus[0,1]$ で正則である．\n\\[F'(z)=\\int_0^1\\frac{dx}{(x-z)^2}=\\left[-\\frac1{x-z}\\right]_0^1=\\frac1{z-1}-\\frac1z=G'(z)\\]\nで，$|z|\\to\\infty$ のとき $F,G$ はどちらも $0$ に近づく．$\\mathbb C\\setminus[0,1]$ は連結だから，$F=G$．\n\n$z=t\\pm i\\eta$ とすると，$1-\\frac1z$ の虚部は $\\pm\\frac\\eta{|z|^2}$ で，$\\eta\\to+0$ のとき $1-\\frac1z\\to1-\\frac1t<0$．よって，偏角は $\\pm\\pi$ に近づき，$F(t\\pm i0)=\\log\\frac{1-t}t\\pm\\pi i$．したがって $F(t+i0)-F(t-i0)=\\boldsymbol{2\\pi i}$．\n\n(2) $F(z)=\\int_0^1\\frac{f(x)-f(t)}{x-z}dx+f(t)\\int_0^1\\frac{dx}{x-z}$ と分ける．$[0,1]$ で $|f'|\\le L$ とすると，$|f(x)-f(t)|\\le L|x-t|$．$z=t\\pm i\\eta$ では $|x-z|\\ge|x-t|$ なので\n\\[\\left|\\frac{f(x)-f(t)}{x-z}\\right|\\le L.\\]\nよって，優収束定理により，第1項は，どちらの側から近づいても $\\int_0^1\\frac{f(x)-f(t)}{x-t}dx$ に収束し，差は $0$ である．第2項の差は，(1) から $2\\pi if(t)$．したがって $F(t+i0)-F(t-i0)=2\\pi if(t)$．\n\n(3) $\\frac x{x-z}=1+\\frac z{x-z}$ なので，(1) から\n\\[F(z)=1+z\\int_0^1\\frac{dx}{x-z}=\\boldsymbol{1+z\\log\\frac{z-1}z}.\\]\n\n(4) そのような正則関数 $G$ があるとする．$G$ は $U$ で連続なので，$t\\in U\\cap(0,1)$ では $F(t+i0)=G(t)=F(t-i0)$．(2) から $f(t)=0$ となり，$f$ は $t_0$ を含むある区間の上で $0$ である．一致の定理により $f$ は恒等的に $0$ となり，仮定に反する．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\frac{f(x)-f(t)}{x-t}$ は正則で跳びなし．\n(3) $\\frac x{x-z}=1+\\frac z{x-z}$．"
+   "tex": "$f(x)$ を $f(x)-f(t)$ と $f(t)$ に分けると，前の部分は $x=t$ で分子が $0$ になるので，上から近づいても下から近づいても同じ極限になる．跳びは $f(t)$ の部分だけから生じ，$f=1$ の場合に帰着する．"
   },
   "methods": [],
   "tags": [
@@ -9824,23 +9824,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "零点のない整関数の一次関係とフェルマー型関数方程式",
-  "topic": "零点のない整関数の一次関係とフェルマー型関数方程式",
+  "theme": "零点のない整関数と $f^n+g^n=1$",
+  "topic": "零点のない整関数と $f^n+g^n=1$",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 零点のない整関数 $p$ で $1-p$ も零点をもたないものは定数であることを示せ．\n\\item 零点のない非定数整関数 $p,q,r$ が $p+q+r=0$ をみたせば，互いに定数倍であることを示せ．\n\\item $f^n+g^n=1$ をみたす整関数 $f,g$ は，$n\\ge3$ なら定数に限ることを示し，$n=2$ では非定数解があることを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 整関数 $p$ と $1-p$ がどちらも零点をもたないなら，$p$ は定数であることを示せ．ピカールの小定理を用いてよい．\n\\item 零点のない整関数 $p,q,r$ が $p+q+r=0$ をみたせば，$\\frac pr$，$\\frac qr$ は定数であることを示せ．\n\\item $n\\ge3$ のとき，$f^n+g^n=1$ をみたす整関数 $f,g$ は，どちらも定数であることを示せ．また，$n=2$ では定数でない解があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $p$ は $0,1$ を取らないのでピカールの小定理で定数．　(2) $P=-p/r$ は零点のない整関数で $1-P=(r+p)/r=-q/r$ も零点をもたない．(1) より $P$ は定数，すなわち $p,r$ は定数倍．同様に $q,r$ も．　(3) $\\zeta_1,\\dots,\\zeta_n$ を $x^n=-1$ の根とすると $1=\\prod_k(f-\\zeta_kg)$ で各因子は零点のない整関数．$n\\ge3$ なら $3$ つの一次式 $f-\\zeta_kg$（$k=1,2,3$）は互いに比例しない $2$ 変数一次形式なので，すべて $0$ でない係数で一次関係をもつ．(2)（定数の場合は (1)）より $f-\\zeta_1g$ と $f-\\zeta_2g$ は定数倍で，$f=cg$ となり $(c^n+1)g^n=1$ から $g$ は定数．$n=2$：$f=\\cos z$，$g=\\sin z$．"
+   "tex": "(1)(2)(3) 証明（$n=2$ の解の例：$f=\\cos z$，$g=\\sin z$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "零点のない整関数の比も零点のない整関数で，ピカールの小定理に帰着する．"
+    "tex": "(1) $p$ は値 $0$ と $1$ をとらない．定数でない整関数がとらない値は高々1つ（ピカールの小定理）なので，$p$ は定数である．\n\n(2) $P=-\\frac pr$ とおく．$p,r$ は零点をもたないので，$P$ は零点のない整関数である．また\n\\[1-P=\\frac{r+p}r=-\\frac qr\\]\nも零点をもたない．(1) から $P$ は定数で，$\\frac pr=-P$，$\\frac qr=P-1$ は定数である．\n\n(3) $x^n=-1$ の相異なる根を $\\zeta_1,\\dots,\\zeta_n$ とすると，$X^n+Y^n=\\prod_{k=1}^n(X-\\zeta_kY)$ なので\n\\[1=f^n+g^n=\\prod_{k=1}^n(f-\\zeta_kg).\\]\nよって，$L_k=f-\\zeta_kg$ は，どれも零点のない整関数である．\n\n$n\\ge3$ とする．1次式 $X-\\zeta_kY$（$k=1,2,3$）は2次元の空間の3つの元なので，すべては $0$ でない $a_1,a_2,a_3$ で $\\sum a_k(X-\\zeta_kY)=0$ となる．どの2つも比例しないので，$a_k$ の1つが $0$ なら残りも $0$ になる．よって，$a_1,a_2,a_3$ はすべて $0$ でない．$a_1L_1+a_2L_2+a_3L_3=0$ で，各 $a_kL_k$ は零点のない整関数だから，(2) により $\\frac{L_1}{L_2}$，$\\frac{L_3}{L_2}$ は定数である（(2) の $r$ を $a_2L_2$ とする）．\n\n$L_1=cL_2$（$c$ は $0$ でない定数）とすると，$(1-c)f=(\\zeta_1-c\\zeta_2)g$．\n\n・$c=1$ のとき：$\\zeta_1\\ne\\zeta_2$ なので $g=0$．$f^n=1$ で，$f$ は連続だから定数である．\n\n・$c\\ne1$ のとき：$f=dg$（$d$ は定数）と書け，$(d^n+1)g^n=1$．よって $g^n$ は定数で，$g$ は連続だから定数，$f=dg$ も定数である．\n\n$n=2$ では，$f=\\cos z$，$g=\\sin z$ が，定数でない解である．"
    }
   ],
   "idea": {
-   "tex": "零点のない整関数の比も零点のない整関数で，ピカールの小定理に帰着する．"
+   "tex": "$f^n+g^n$ を1次式の積に分解すると，積が $1$ なので，どの因子も零点をもたない．因子が3つ以上あれば，2変数の1次式の間には必ず1次関係があり，零点のない整関数の和が $0$ という形になる．"
   },
   "methods": [],
   "tags": [
@@ -16451,23 +16451,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\cos$ による帯の写像：$\\{0<\\mathrm{Re}z<\\frac\\pi2\\}\\to$ 右半平面$\\setminus[1,\\infty)$，$\\sqrt{\\cos(z/2)}$ で $\\{0<\\mathrm{Re}z<\\pi\\}\\to\\{|\\arg w|<\\frac\\pi4\\}\\setminus[1,\\infty)$",
-  "topic": "$\\cos$ による帯の写像：$\\{0<\\mathrm{Re}z<\\frac\\pi2\\}\\to$ 右半平面$\\setminus[1,\\infty)$，$\\sqrt{\\cos(z/2)}$ で $\\{0<\\mathrm{Re}z<\\pi\\}\\to\\{|\\arg w|<\\frac\\pi4\\}\\setminus[1,\\infty)$",
+  "theme": "$\\cos z$ による帯の等角写像",
+  "topic": "$\\cos z$ による帯の等角写像",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\cos z$ が帯 $\\{0<\\mathrm{Re}z<\\frac\\pi2\\}$ を右半平面から $[1,\\infty)$ を除いた領域に等角に写すことを示せ．\n  \\item 帯 $D=\\{0<\\mathrm{Re}z<\\pi\\}$ を $D'=\\{|\\arg w|<\\frac\\pi4\\}\\setminus[1,\\infty)$ に写す等角写像を構成せよ．\n  \\item 帯 $\\{0<\\mathrm{Im}z<\\pi\\}$ を扇形 $\\{|\\arg w|<\\frac\\pi4\\}$ に写す等角写像を構成せよ．\n\\end{enumerate}"
+   "tex": "平方根は主値とする．\n\\begin{enumerate}\n\\item $\\cos z$ が，帯 $S=\\{0<\\operatorname{Re}z<\\frac\\pi2\\}$ を，右半平面から $[1,\\infty)$ を除いた領域 $\\Omega$ に，等角に1対1に写すことを示せ．\n\\item 帯 $\\{0<\\operatorname{Re}z<\\pi\\}$ を，$\\{|\\arg w|<\\frac\\pi4\\}\\setminus[1,\\infty)$ に1対1に写す等角写像を1つ構成せよ．\n\\item 帯 $\\{0<\\operatorname{Im}z<\\pi\\}$ を，扇形 $\\{|\\arg w|<\\frac\\pi4\\}$ に1対1に写す等角写像を1つ構成せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $w=\\sqrt{\\cos(z/2)}$（主値）　(3) $w=e^{(z-i\\pi/2)/2}$"
+   "tex": "(1) 証明 (2) 例：$w=\\sqrt{\\cos\\frac z2}$ (3) 例：$w=e^{(z-i\\pi/2)/2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\cos(x+iy)=\\cos x\\cosh y-i\\sin x\\sinh y$，実部が正．境界 $\\mathrm{Re}z=0$ は $[1,\\infty)$，$\\mathrm{Re}z=\\frac\\pi2$ は虚軸に写る．\n(2) $z\\mapsto\\frac z2$，$\\cos$，$\\sqrt{\\ }$ の合成．"
+    "tex": "$z=x+iy$ とすると，$\\cos z=\\cos x\\cosh y-i\\sin x\\sinh y$ である．\n\n(1) \\textbf{像が領域に入ること}　$z\\in S$ なら $\\operatorname{Re}\\cos z=\\cos x\\cosh y>0$．$\\cos z$ が実数なら $\\sin x\\sinh y=0$ で，$\\sin x>0$ から $y=0$，$\\cos z=\\cos x<1$．よって $\\cos z\\in\\Omega$．\n\n\\textbf{単射}　$z,z'\\in S$，$\\cos z=\\cos z'$ なら，$z'=z+2k\\pi$ か $z'=-z+2k\\pi$（$k$ は整数）である．前者では，実部の差の絶対値が $\\frac\\pi2$ より小さいので $k=0$，$z'=z$．後者では $z+z'=2k\\pi$ だが，実部の和は $0$ と $\\pi$ の間にあり，$2k\\pi$ にならない．\n\n\\textbf{全射}　$w\\in\\Omega$ とする．$\\cos z=w$ は解をもち（$e^{iz}$ の2次方程式の解は $0$ でない），$z$ を $\\pm z+2k\\pi$ に取りかえて，$0\\le x\\le\\pi$ としてよい．$x=0$ なら $w=\\cosh y\\ge1$，$\\frac\\pi2\\le x\\le\\pi$ なら $\\operatorname{Re}w=\\cos x\\cosh y\\le0$ となり，どちらも $w\\in\\Omega$ に反する．よって $0<x<\\frac\\pi2$ で，$z\\in S$．\n\n$\\cos z$ は正則で単射なので，微分係数は $0$ にならず，等角である．\n\n(2) $z\\mapsto\\frac z2$ は，帯 $\\{0<\\operatorname{Re}z<\\pi\\}$ を $S$ に写す．続けて，(1) により $\\cos$ は $S$ を $\\Omega$ に写す．主値の平方根は，右半平面 $\\{|\\arg\\zeta|<\\frac\\pi2\\}$ を $\\{|\\arg w|<\\frac\\pi4\\}$ に1対1に等角に写し，$[1,\\infty)$ を $[1,\\infty)$ に写すので，$\\Omega$ を $\\{|\\arg w|<\\frac\\pi4\\}\\setminus[1,\\infty)$ に写す．よって，合成 $\\boldsymbol{w=\\sqrt{\\cos\\frac z2}}$ が求める写像の1つである．\n\n(3) $\\zeta=\\frac12\\left(z-\\frac{i\\pi}2\\right)$ は，帯 $\\{0<\\operatorname{Im}z<\\pi\\}$ を $\\{|\\operatorname{Im}\\zeta|<\\frac\\pi4\\}$ に写す．$e^\\zeta$ の偏角は $\\operatorname{Im}\\zeta$，絶対値は $e^{\\operatorname{Re}\\zeta}$ なので，$e^\\zeta$ はこの帯を扇形 $\\{|\\arg w|<\\frac\\pi4\\}$ に1対1に等角に写す．よって，$\\boldsymbol{w=e^{(z-i\\pi/2)/2}}$ が求める写像の1つである．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\cos(x+iy)=\\cos x\\cosh y-i\\sin x\\sinh y$，実部が正．境界 $\\mathrm{Re}z=0$ は $[1,\\infty)$，$\\mathrm{Re}z=\\frac\\pi2$ は虚軸に写る．\n(2) $z\\mapsto\\frac z2$，$\\cos$，$\\sqrt{\\ }$ の合成．"
+   "tex": "$\\cos z=\\cos z^{\\prime}$ となるのは $z^{\\prime}=\\pm z+2k\\pi$ のときだけなので，単射であることは帯の幅から分かる．像を調べるときも，方程式 $\\cos z=w$ の解を，この対称性で帯の中に移せばよい．(2)(3) は，簡単な写像を順に合成する．"
   },
   "methods": [],
   "tags": [
@@ -27026,23 +27026,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "整数点で消える指数型整関数：$\\sin\\pi z$ の特徴付けと鋭さ",
-  "topic": "整数点で消える指数型整関数：$\\sin\\pi z$ の特徴付けと鋭さ",
+  "theme": "すべての整数で $0$ になる整関数",
+  "topic": "すべての整数で $0$ になる整関数",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 整関数 $f$ が全ての整数で $0$ をとり $|f(z)|\\le e^{\\pi|\\mathrm{Im}\\,z|}$ を満たすなら $f=c\\sin\\pi z$ であることを示せ（$f/\\sin\\pi z$ にフラグメン・リンデレーフ型の評価を使え）．\n\\item $\\sup_z|\\sin\\pi z|e^{-\\pi|\\mathrm{Im}\\,z|}=1$ を示し，(1) で $|c|\\le1$ が必要十分であることを示せ．\n\\item 指数 $\\pi$ を $2\\pi$ に変えると結論が成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 整関数 $f$ が，すべての整数で $0$ になり，$|f(z)|\\le e^{\\pi|\\operatorname{Im}z|}$ をみたすなら，$f(z)=c\\sin\\pi z$（$c$ は定数）であることを示せ．\n\\item $c\\sin\\pi z$ が (1) の条件をみたすための，定数 $c$ の条件を求めよ．\n\\item (1) の評価を $|f(z)|\\le e^{2\\pi|\\operatorname{Im}z|}$ に変えると，結論が成り立たないことを，例を挙げて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $g=f/\\sin\\pi z$ は整関数．$|\\sin\\pi z|\\ge c_0e^{\\pi|y|}$ が整数から距離 $\\frac14$ 以上の点で成り立つので，そこでは $|g|\\le1/c_0$．最大値原理で $g$ は有界，リウヴィルより定数．　(2) $|\\sin\\pi(x+iy)|^2=\\sin^2\\pi x+\\sinh^2\\pi y\\le\\cosh^2\\pi y\\le e^{2\\pi|y|}$，等号は $y=0,\\ x=\\frac12$．よって $|c|\\le1$ で条件が成立．　(3) $\\sin2\\pi z$ は整数で $0$，$|\\sin2\\pi z|\\le e^{2\\pi|y|}$ だが $\\sin\\pi z$ の定数倍でない．"
+   "tex": "(1) 証明 (2) $|c|\\le1$ (3) 例：$f(z)=\\sin2\\pi z$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "零点で割った商が有界な整関数になることを示す．型（指数）が零点密度を制限する．"
+    "tex": "$z=x+iy$ とすると，$|\\sin\\pi z|^2=\\sin^2\\pi x+\\sinh^2\\pi y$ である．\n\n(1) $\\sin\\pi z$ の零点は整数だけで，すべて1位である．$f$ は整数で $0$ になるので，$g(z)=\\frac{f(z)}{\\sin\\pi z}$ は整関数である．整数 $n$ に対し，$Q_n$ を，$|x-n|<\\frac14$，$|y|<\\frac14$ で定まる正方形とする．\n\n\\textbf{正方形の外での評価}　どの $Q_n$ にも入らない $z$ をとる．\n\n・$|y|\\ge\\frac14$ のとき：\n\\[|\\sin\\pi z|\\ge\\sinh\\pi|y|=\\frac{1-e^{-2\\pi|y|}}2e^{\\pi|y|}\\ge\\frac{1-e^{-\\pi/2}}2e^{\\pi|y|}.\\]\n\n・$|y|<\\frac14$ のとき：$x$ はどの整数からも $\\frac14$ 以上離れているので，$|\\sin\\pi z|\\ge|\\sin\\pi x|\\ge\\frac1{\\sqrt2}\\ge\\frac{e^{-\\pi/4}}{\\sqrt2}e^{\\pi|y|}$．\n\nよって，$n$ によらない定数 $c_0>0$ で $|\\sin\\pi z|\\ge c_0e^{\\pi|y|}$ となり，$|g(z)|\\le\\frac1{c_0}$．\n\n\\textbf{正方形の中での評価}　$Q_n$ の周の点は，どの正方形にも入らないので，そこで $|g|\\le\\frac1{c_0}$．最大値の原理により，$Q_n$ の中でも $|g|\\le\\frac1{c_0}$．\n\nしたがって $g$ は有界な整関数で，リウヴィルの定理により定数 $c$ である．よって $f(z)=c\\sin\\pi z$．\n\n(2) $\\sin^2\\pi x+\\sinh^2\\pi y\\le1+\\sinh^2\\pi y=\\cosh^2\\pi y\\le e^{2\\pi|y|}$ なので，$|\\sin\\pi z|\\le e^{\\pi|y|}$．よって，$|c|\\le1$ なら条件をみたす．逆に，条件をみたせば，$z=\\frac12$ で $|c|=\\left|c\\sin\\frac\\pi2\\right|\\le e^0=1$．したがって，条件は $\\boldsymbol{|c|\\le1}$ である．\n\n(3) $\\boldsymbol{f(z)=\\sin2\\pi z}$ は，すべての整数で $0$ になり，(2) と同じ計算で $|\\sin2\\pi z|\\le e^{2\\pi|y|}$ をみたす．しかし，$z=\\frac14$ で値が $1$，$z=\\frac12$ で値が $0$ となる．$c\\sin\\pi z$ が $z=\\frac12$ で $0$ なら $c=0$ なので，$\\sin2\\pi z$ は $c\\sin\\pi z$ の形でない．"
    }
   ],
   "idea": {
-   "tex": "零点で割った商が有界な整関数になることを示す．型（指数）が零点密度を制限する．"
+   "tex": "$\\frac f{\\sin\\pi z}$ は，零点が打ち消し合うので整関数になる．これが有界なら，リウヴィルの定理で定数である．分母は整数の近くで小さくなるが，そこでは最大値の原理を使って，まわりの値で押さえればよい．"
   },
   "methods": [],
   "tags": [
@@ -28013,23 +28013,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "|z| の冪で上下から挟まれた正則関数の存在と決定",
-  "topic": "|z| の冪で上下から挟まれた正則関数の存在と決定",
+  "theme": "$|z|$ のべきではさまれた正則関数",
+  "topic": "$|z|$ のべきではさまれた正則関数",
   "statement": {
    "tex": "$A=\\{0<|z|<1\\}$，$\\mathbb{D}=\\{|z|<1\\}$ とする．\n\\begin{enumerate}\n\\item $A$ 上正則で $|z|^{-1/3}\\le|f(z)|\\le|z|^{-2/3}$ を満たす $f$ は存在しないことを示せ．\n\\item $A$ 上正則で $|z|^{-3/2}\\le|f(z)|\\le|z|^{-5/2}$ を満たす $f$ を一つ与えよ．\n\\item $\\mathbb{D}$ 上正則で $|z|^{5/2}\\le|g(z)|\\le|z|^{3/2}$ を満たす $g$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $|zf|\\le|z|^{1/3}\\to0$ なので $f$ の特異点は高々 1 位の極で，$zf$ は除去可能で $0$ を値にとる．よって $f$ は $0$ で除去可能（有界）となり下界 $|z|^{-1/3}\\to\\infty$ に反する．　(2) $f=z^{-2}$．　(3) $g(0)=0$ で $g=z^ku$，$u(0)\\ne0$．$k=1$ なら $|u|\\le|z|^{1/2}\\to0$ で矛盾，$k\\ge3$ なら下界に反する．$k=2$ で $|z|^{1/2}\\le|u|\\le|z|^{-1/2}$，$|z|\\to1$ で $|u|\\to1$ なので最大値原理を $u,1/u$ に適用し $|u|\\equiv1$．$g=cz^2,\\ |c|=1$．"
+   "tex": "(1) 証明 (2) 例：$f(z)=z^{-2}$ (3) $g(z)=cz^2$（$|c|=1$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "上下界の指数の間に整数があるかで極・零点の位数が決まる．"
+    "tex": "(1) そのような $f$ があるとする．$|zf(z)|\\le|z|^{1/3}\\to0$（$z\\to0$）なので，$zf(z)$ は $0$ で除去可能な特異点をもち，$0$ での値は $0$ である．よって $zf(z)=zh(z)$ となる，$0$ の近くで正則な $h$ があり，$f=h$ は $0$ の近くで有界である．これは $|f(z)|\\ge|z|^{-1/3}\\to\\infty$ に反する．\n\n(2) $0<|z|<1$ では $|z|^{-3/2}\\le|z|^{-2}\\le|z|^{-5/2}$ なので，$\\boldsymbol{f(z)=z^{-2}}$ がみたす．\n\n(3) $z\\ne0$ では $|g(z)|\\ge|z|^{5/2}>0$ なので，$g$ は $0$ 以外に零点をもたず，恒等的に $0$ でもない．$g(0)=0$ だから，$g(z)=z^ku(z)$（$k\\ge1$，$u(0)\\ne0$，$u$ は $\\mathbb D$ で正則）と書ける．$z\\to0$ で $|g(z)|$ は $|u(0)||z|^k$ と同じ程度なので，上からの評価から $k\\ge\\frac32$，下からの評価から $k\\le\\frac52$．よって $k=2$ で\n\\[|z|^{1/2}\\le|u(z)|\\le|z|^{-1/2}\\qquad(0<|z|<1).\\]\n$u$ は $\\mathbb D$ に零点をもたないので，$\\frac1u$ も正則である．$0<r<1$ とし，$|z|\\le r$ で最大値の原理を使うと，$|u(z)|\\le r^{-1/2}$，$\\left|\\frac1{u(z)}\\right|\\le r^{-1/2}$．$z$ を止めて $r\\to1$ とすると，$|u(z)|\\le1$，$|u(z)|\\ge1$．よって $|u|=1$ で，絶対値が一定の正則関数は定数だから，$u=c$，$|c|=1$．\n\n逆に，$|c|=1$ なら $|cz^2|=|z|^2$ で，$|z|^{5/2}\\le|z|^2\\le|z|^{3/2}$ が成り立つ．したがって，$\\boldsymbol{g(z)=cz^2}$（$|c|=1$）である．"
    }
   ],
   "idea": {
-   "tex": "上下界の指数の間に整数があるかで極・零点の位数が決まる．"
+   "tex": "正則関数の，極や零点の位数は整数である．上下の評価の指数の間に整数がなければ，そのような関数はなく，あれば，位数がその整数に決まる．残りの因子は，円板の縁での評価から最大値の原理で決まる．"
   },
   "methods": [],
   "tags": [
