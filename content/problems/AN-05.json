@@ -2383,23 +2383,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "オスグッド型条件 $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(1+|x|^2)$ による大域存在と $(\\log)^2$ での爆発",
-  "topic": "オスグッド型条件 $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(1+|x|^2)$ による大域存在と $(\\log)^2$ での爆発",
+  "theme": "解がすべての時刻で定義されるための条件",
+  "topic": "解がすべての時刻で定義されるための条件",
   "statement": {
-   "tex": "$F:\\mathbb R^n\\to\\mathbb R^n$ を $C^1$ 級とし，$\\dot x=F(x)$ を考える．\n\\begin{enumerate}\n  \\item $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(e+|x|^2)$ ならば，すべての解が $t\\ge0$ で定義されることを示せ．\n  \\item 1 次元で $F(x)=(1+x^2)\\bigl(\\log(e+x^2)\\bigr)^2/x$（$x\\ge1$ 付近で）型の増大をもつと，有限時間で爆発する解があることを示せ．\n  \\item 一般に $\\dot r=\\phi(r)$（$\\phi>0$ 増加）が有限時間で爆発しないための条件 $\\int^\\infty\\frac{dr}{\\phi(r)}=\\infty$ を導き，(1)(2) と照合せよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $F:\\mathbb R^n\\to\\mathbb R^n$ を $C^1$ 級とし，ある定数 $C>0$ があって，すべての $x\\in\\mathbb R^n$ で $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(e+|x|^2)$ が成り立つとする．$\\dot x=F(x)$ のすべての解は，$t\\ge0$ の全体で定義されることを示せ．\n\\item $\\phi$ を $[r_0,\\infty)$ の上の正の $C^1$ 級関数とする．$\\dot r=\\phi(r)$，$r(0)=r_0$ の解が $t\\ge0$ の全体で定義されるための必要十分条件は，$\\displaystyle\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}=\\infty$ であることを示せ．\n\\item (1) の条件の $\\log(e+|x|^2)$ を $\\{\\log(e+|x|^2)\\}^2$ に変えると，結論は成り立たないことを，$n=1$ の例を挙げて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $u=|x|^2$ について $\\phi(u)\\sim u\\log u$ なら $\\int\\frac{du}{u\\log u}=\\infty$（大域），$u(\\log u)^2$ なら有限（爆発）"
+   "tex": "(1)(2) 証明 (3) 例：$F(x)=x\\{\\log(e+x^2)\\}^2$，$x(0)=1$ の解は有限の時刻で発散する"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $u=1+|x|^2$ とすると $\\dot u\\le2Cu\\log(e+u)$．$\\int^\\infty\\frac{du}{u\\log u}=\\infty$ なので比較により $u$ は有限時間で発散しない．\n(2) $u=1+x^2$ に対し $\\dot u=2(1+x^2)(\\log(e+x^2))^2\\sim2u(\\log u)^2$．$\\int^\\infty\\frac{du}{u(\\log u)^2}<\\infty$．\n(3) 爆発時刻 $=\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}$．"
+    "tex": "$C^1$ 級の方程式では，解が有限の時刻 $T$ までしか延長できないなら，$t\\to T-0$ で $|x(t)|$ は有界でない．\n\n(1) $u=1+|x|^2\\ge1$ とおく．$e+|x|^2=e-1+u\\le(e-1)u+u=eu$ なので\n\\[\\dot u=2\\langle x,F(x)\\rangle\\le2Cu\\log(eu)=2Cu(1+\\log u).\\]\n$w=1+\\log u\\ge1$ とおくと，$\\dot w=\\frac{\\dot u}u\\le2Cw$．よって $\\frac d{dt}(e^{-2Ct}w)\\le0$ で，$w(t)\\le w(0)e^{2Ct}$．有限の時刻では $w$，したがって $|x|$ は有界なので，解は $t\\ge0$ の全体で定義される．\n\n(2) $\\Phi(r)=\\int_{r_0}^r\\frac{d\\rho}{\\phi(\\rho)}$ とおく．$\\Phi$ は増加関数で，解は，$\\frac d{dt}\\Phi(r(t))=\\frac{\\dot r}{\\phi(r)}=1$ から，$\\Phi(r(t))=t$ をみたす．$M=\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}$ とおくと，$\\Phi$ は $[r_0,\\infty)$ から $[0,M)$ への全単射なので，$r(t)=\\Phi^{-1}(t)$ は $0\\le t<M$ で定義される．$M=\\infty$ なら，$t\\ge0$ の全体で定義される．$M<\\infty$ なら，$t\\to M-0$ で $r(t)\\to\\infty$ となり，$M$ をこえて延長できない．\n\n(3) $\\boldsymbol{F(x)=x\\{\\log(e+x^2)\\}^2}$ とすると，$F$ は $C^1$ 級で，$xF(x)=x^2\\{\\log(e+x^2)\\}^2\\le(1+x^2)\\{\\log(e+x^2)\\}^2$ なので，変えた条件をみたす．\n\n$r\\ge e$ では $\\log(e+r^2)\\ge2\\log r$ なので\n\\[\\int_1^\\infty\\frac{dr}{F(r)}\\le\\int_1^e\\frac{dr}{F(r)}+\\int_e^\\infty\\frac{dr}{4r(\\log r)^2}=\\int_1^e\\frac{dr}{F(r)}+\\frac14<\\infty.\\]\n$F$ は $[1,\\infty)$ で正なので，(2) から，$x(0)=1$ の解は，有限の時刻で発散し，$t\\ge0$ の全体では定義されない．"
    }
   ],
   "idea": {
-   "tex": "(1) $u=1+|x|^2$ とすると $\\dot u\\le2Cu\\log(e+u)$．$\\int^\\infty\\frac{du}{u\\log u}=\\infty$ なので比較により $u$ は有限時間で発散しない．\n(2) $u=1+x^2$ に対し $\\dot u=2(1+x^2)(\\log(e+x^2))^2\\sim2u(\\log u)^2$．$\\int^\\infty\\frac{du}{u(\\log u)^2}<\\infty$．\n(3) 爆発時刻 $=\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}$．"
+   "tex": "解が途中で定義されなくなるのは，$|x|$ が発散するときだけである．$|x|^2$ の増える速さを見て，$1+\\log(1+|x|^2)$ を新しい変数にとると，(1) の条件は，指数関数以下でしか増えないことを表す．"
   },
   "methods": [],
   "tags": [
@@ -5532,23 +5532,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "有理関数係数の二階方程式：基本解・特解・有界解",
-  "topic": "有理関数係数の二階方程式：基本解・特解・有界解",
+  "theme": "変数変換で定数係数になる微分方程式",
+  "topic": "変数変換で定数係数になる微分方程式",
   "statement": {
-   "tex": "$t>1$ で $y''+\\dfrac{2t}{t^2-1}y'-\\dfrac{4}{(t^2-1)^2}y=g(t)$ を考える．\n\\begin{enumerate}\n\\item $g=0$ のとき $y_1=\\frac{t+1}{t-1}$，$y_2=\\frac{t-1}{t+1}$ が基本解であることを確かめ，ロンスキアンを求めよ．\n\\item $g\\equiv1$ の特解を求めよ．\n\\item $g\\equiv1$ で，$t\\to1^+$ で有界かつ $y(3)=0$ を満たす解を求めよ．\n\\end{enumerate}"
+   "tex": "$t>1$ で，微分方程式 $y''+\\dfrac{2t}{t^2-1}y'-\\dfrac4{(t^2-1)^2}y=g(t)$ を考える．\n\\begin{enumerate}\n\\item $s=\\dfrac12\\log\\dfrac{t-1}{t+1}$ とおいて，$y$ を $s$ の関数とみた微分方程式を求めよ．また，$g=0$ のときの一般解を求めよ．\n\\item $g(t)=1$ のときの一般解を求めよ．\n\\item $g(t)=1$ のとき，$t\\to1+0$ で有界で，$y(3)=0$ をみたす解を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 代入で確認．$W=y_1y_2'-y_1'y_2=\\frac{4}{t^2-1}$．　(2) $y_p=\\frac{t^2-1}{6}$．　(3) $y_1$ は $t\\to1^+$ で発散するので $y=\\frac{t^2-1}6+C\\frac{t-1}{t+1}$，$y(3)=0$ より $C=-\\frac83$．"
+   "tex": "(1) $\\dfrac{d^2y}{ds^2}-4y=(t^2-1)^2g(t)$，$y=C_1\\dfrac{t+1}{t-1}+C_2\\dfrac{t-1}{t+1}$ (2) $y=\\dfrac{t^2-1}6+C_1\\dfrac{t+1}{t-1}+C_2\\dfrac{t-1}{t+1}$ (3) $y=\\dfrac{t^2-1}6-\\dfrac{8(t-1)}{3(t+1)}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sigma=\\int\\frac{dt}{t^2-1}$ とおくと方程式は $y_{\\sigma\\sigma}-4y=(t^2-1)^2g$ となり，基本解は $e^{\\pm2\\sigma}$．"
+    "tex": "(1) $\\frac{ds}{dt}=\\frac12\\left(\\frac1{t-1}-\\frac1{t+1}\\right)=\\frac1{t^2-1}$ なので，$\\frac{dy}{ds}=(t^2-1)y'$．もう一度 $s$ で微分して\n\\[\\frac{d^2y}{ds^2}=(t^2-1)\\{(t^2-1)y'\\}'=(t^2-1)^2\\left(y''+\\frac{2t}{t^2-1}y'\\right).\\]\nよって，方程式の両辺に $(t^2-1)^2$ を掛けて\n\\[\\boldsymbol{\\frac{d^2y}{ds^2}-4y=(t^2-1)^2g(t)}.\\]\n（$e^{2s}=\\frac{t-1}{t+1}$ から $t=\\frac{1+e^{2s}}{1-e^{2s}}$，$(t^2-1)^2=\\frac{16e^{4s}}{(1-e^{2s})^4}$ なので，右辺は $s$ だけでも書ける．）\n\n$g=0$ のとき，一般解は $y=C_1e^{-2s}+C_2e^{2s}$．$e^{2s}=\\frac{t-1}{t+1}$ なので\n\\[\\boldsymbol{y=C_1\\frac{t+1}{t-1}+C_2\\frac{t-1}{t+1}}.\\]\n\n(2) $y=A(t^2-1)$ とすると，$\\{(t^2-1)y'\\}'=A(2t^3-2t)'=A(6t^2-2)$ なので\n\\[\\frac{d^2y}{ds^2}-4y=A(t^2-1)(6t^2-2-4)=6A(t^2-1)^2.\\]\n$A=\\frac16$ とすれば，$g=1$ の解になる．よって，一般解は\n\\[\\boldsymbol{y=\\frac{t^2-1}6+C_1\\frac{t+1}{t-1}+C_2\\frac{t-1}{t+1}}.\\]\n\n(3) $t\\to1+0$ のとき，$\\frac{t+1}{t-1}\\to\\infty$ で，ほかの2項は $0$ に収束するので，有界である条件は $C_1=0$ である．$y(3)=\\frac86+\\frac{C_2}2=0$ から $C_2=-\\frac83$．したがって\n\\[\\boldsymbol{y=\\frac{t^2-1}6-\\frac{8(t-1)}{3(t+1)}}.\\]"
    }
   ],
   "idea": {
-   "tex": "$\\sigma=\\int\\frac{dt}{t^2-1}$ とおくと方程式は $y_{\\sigma\\sigma}-4y=(t^2-1)^2g$ となり，基本解は $e^{\\pm2\\sigma}$．"
+   "tex": "左辺のはじめの2項は $\\frac1{t^2-1}\\{(t^2-1)y'\\}'$ とまとまる．$(t^2-1)\\frac d{dt}$ を新しい変数での微分とみなせるように $s$ をとると，定数係数の方程式に変わる．"
   },
   "methods": [],
   "tags": [

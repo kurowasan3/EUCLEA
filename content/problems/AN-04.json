@@ -11140,23 +11140,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "実部の片側増大条件から整関数が一次式になること",
-  "topic": "実部の片側増大条件から整関数が一次式になること",
+  "theme": "実部の増大度と整関数",
+  "topic": "実部の増大度と整関数",
   "statement": {
-   "tex": "$f=\\sum_{n\\ge0}a_nz^n$ を整関数，$u=\\mathrm{Re}\\,f$，$A(r)=\\max_{|z|=r}u(z)$ とする．\n\\begin{enumerate}\n\\item $n\\ge1$ に対し $|a_n|r^n\\le 2A(r)-2\\,\\mathrm{Re}\\,f(0)$ を示せ．\n\\item すべての $z$ で $u(z)\\le 5+|z|^{3/2}$ ならば $f(z)=a_0+a_1z$ であることを示せ．\n\\item すべての $z$ で $u(z)\\le 5+|z|$ かつ $f(0)=0$ を満たす整関数をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$f(z)=\\displaystyle\\sum_{n=0}^\\infty a_nz^n$ を整関数，$u=\\operatorname{Re}f$ とし，$r>0$ に対し $A(r)=\\displaystyle\\max_{|z|=r}u(z)$ とおく．\n\\begin{enumerate}\n\\item $n\\ge1$，$r>0$ のとき，$|a_n|r^n\\le2A(r)-2\\operatorname{Re}a_0$ を示せ．\n\\item すべての $z$ で $u(z)\\le5+|z|^{3/2}$ なら，$f$ は $1$ 次以下の多項式であることを示せ．\n\\item すべての $z$ で $u(z)\\le5+|z|$ となり，$f(0)=0$ である整関数 $f$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a_nr^n=\\frac1\\pi\\int_0^{2\\pi}u(re^{i\\theta})e^{-in\\theta}d\\theta$，$2\\mathrm{Re}\\,a_0=\\frac1\\pi\\int_0^{2\\pi}u\\,d\\theta$．$A(r)-u\\ge0$ で $\\int A e^{-in\\theta}d\\theta=0$ より $|a_n|r^n=\\frac1\\pi\\left|\\int(A-u)e^{-in\\theta}\\right|\\le\\frac1\\pi\\int(A-u)=2A(r)-2\\mathrm{Re}\\,a_0$．　(2) $|a_n|\\le 2(5+r^{3/2}-\\mathrm{Re}\\,a_0)/r^n\\to0$（$n\\ge2$）．　(3) (1) から $f=az$．$\\max_{|z|=r}\\mathrm{Re}(az)=|a|r\\le5+r$ がすべての $r$ で成り立つことと $|a|\\le1$ は同値．答：$f(z)=az$，$|a|\\le1$．"
+   "tex": "(1)(2) 証明 (3) $f(z)=az$（$|a|\\le1$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "実部のフーリエ係数で $a_n$ を表し，$A(r)-u\\ge0$ を使うのがボレル・カラテオドリ型評価の要点．"
+    "tex": "(1) $|z|=r$ の上で，べき級数は一様に収束し\n\\[u(re^{i\\theta})=\\frac12\\sum_{k=0}^\\infty\\left(a_kr^ke^{ik\\theta}+\\overline{a_k}r^ke^{-ik\\theta}\\right).\\]\n$e^{-in\\theta}$（$n\\ge1$）を掛けて，また，そのまま，$0$ から $2\\pi$ まで項別に積分すると\n\\[a_nr^n=\\frac1\\pi\\int_0^{2\\pi}u(re^{i\\theta})e^{-in\\theta}d\\theta,\\qquad2\\operatorname{Re}a_0=\\frac1\\pi\\int_0^{2\\pi}u(re^{i\\theta})\\,d\\theta.\\]\n$n\\ge1$ では $\\int_0^{2\\pi}A(r)e^{-in\\theta}d\\theta=0$ で，$A(r)-u\\ge0$ だから\n\\[|a_n|r^n=\\frac1\\pi\\left|\\int_0^{2\\pi}\\{A(r)-u(re^{i\\theta})\\}e^{-in\\theta}d\\theta\\right|\\le\\frac1\\pi\\int_0^{2\\pi}\\{A(r)-u(re^{i\\theta})\\}d\\theta=2A(r)-2\\operatorname{Re}a_0.\\]\n\n(2) $A(r)\\le5+r^{3/2}$ なので，(1) から，$n\\ge2$ のとき\n\\[|a_n|\\le\\frac{2(5+r^{3/2}-\\operatorname{Re}a_0)}{r^n}\\to0\\qquad(r\\to\\infty).\\]\nよって，$n\\ge2$ で $a_n=0$ となり，$f(z)=a_0+a_1z$．\n\n(3) $f$ が条件をみたすとする．$A(r)\\le5+r$，$a_0=0$ なので，(2) と同じ計算で，$n\\ge2$ では $a_n=0$ となり，$f(z)=az$．\n\n逆に $f(z)=az$ とすると，$|z|=r$ での $\\operatorname{Re}(az)$ の最大値は $|a|r$ なので，条件は，すべての $r\\ge0$ で $|a|r\\le5+r$，すなわち $(|a|-1)r\\le5$ となることである．これは $|a|\\le1$ と同値である．したがって $\\boldsymbol{f(z)=az\\ (|a|\\le1)}$．"
    }
   ],
   "idea": {
-   "tex": "実部のフーリエ係数で $a_n$ を表し，$A(r)-u\\ge0$ を使うのがボレル・カラテオドリ型評価の要点．"
+   "tex": "仮定は $u$ の上からの評価だけで，$|u|$ の評価はない．係数を $u$ の積分で表したあと，積分の値を変えずに $u$ を $u-A(r)$ に置きかえると，符号が一定になり，絶対値の積分が計算できる．"
   },
   "methods": [],
   "tags": [
@@ -20775,23 +20775,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "レンズ $\\mathbb D\\cap\\{|z-1|<1\\}$ の等角写像：頂点 $e^{\\pm i\\pi/3}$ を $0,\\infty$ に送るメビウス変換で角 $\\frac{2\\pi}3$ の扇形，$\\frac32$ 乗で半平面，ケーリー変換で円板",
-  "topic": "レンズ $\\mathbb D\\cap\\{|z-1|<1\\}$ の等角写像：頂点 $e^{\\pm i\\pi/3}$ を $0,\\infty$ に送るメビウス変換で角 $\\frac{2\\pi}3$ の扇形，$\\frac32$ 乗で半平面，ケーリー変換で円板",
+  "theme": "2つの円板の共通部分の等角写像",
+  "topic": "2つの円板の共通部分の等角写像",
   "statement": {
-   "tex": "$L=\\{|z|<1\\}\\cap\\{|z-1|<1\\}$ を単位円板に写す等角写像を構成せよ．"
+   "tex": "$L=\\{|z|<1\\}\\cap\\{|z-1|<1\\}$，$\\alpha=e^{\\pi i/3}$ とする．\n\\begin{enumerate}\n\\item 1次分数変換 $w=\\dfrac{z-\\alpha}{z-\\overline\\alpha}$ による $L$ の像を求めよ．\n\\item $L$ を単位円板 $\\{|\\eta|<1\\}$ に1対1に等角に写し，$z=\\dfrac12$ を $0$ に写す写像 $\\eta=f(z)$ を1つ求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "$w=\\dfrac{z-e^{i\\pi/3}}{z-e^{-i\\pi/3}}$ で $\\{|\\arg w-\\pi|<\\frac\\pi3\\}$，$\\zeta=(-w)^{3/2}$ で右半平面，$\\dfrac{\\zeta-1}{\\zeta+1}$ で円板"
+   "tex": "(1) $\\left\\{w\\ne0\\mid\\frac{2\\pi}3<\\arg w<\\frac{4\\pi}3\\right\\}$ (2) 例：$\\zeta=\\left(\\dfrac{\\alpha-z}{z-\\overline\\alpha}\\right)^{3/2}$（主値）として $\\eta=\\dfrac{\\zeta-1}{\\zeta+1}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "2 円は角 $60^\\circ$ で交わり，レンズの頂点の内角は $\\frac{2\\pi}3$．メビウス変換で 2 円は原点を通る 2 本の半直線に写る．$z=\\frac12$ の像の偏角 $\\pi$ で扇形の向きを決める．"
+    "tex": "(1) $|\\alpha|=1$，$|\\alpha-1|=1$ なので，2つの円 $|z|=1$，$|z-1|=1$ は，2点 $\\alpha,\\overline\\alpha$ で交わる．$w$ は $\\alpha$ を $0$，$\\overline\\alpha$ を $\\infty$ に写すので，2つの円は，それぞれ原点を通る直線に写る．\n\n・$z=1$（円 $|z|=1$ の上）：$1-\\alpha=\\overline\\alpha$，$1-\\overline\\alpha=\\alpha$ なので，$w=\\frac{\\overline\\alpha}{\\alpha}=e^{-2\\pi i/3}$．\n\n・$z=0$（円 $|z-1|=1$ の上）：$w=\\frac{\\alpha}{\\overline\\alpha}=e^{2\\pi i/3}$．\n\n・$z=\\frac12$（$L$ の点）：$\\frac12-\\alpha=-\\frac{\\sqrt3}2i$，$\\frac12-\\overline\\alpha=\\frac{\\sqrt3}2i$ なので，$w=-1$．\n\n円板 $|z|<1$ は，$0$ と $e^{-2\\pi i/3}$ を通る直線で分けられる半平面のうち，$-1$ を含む方 $\\frac\\pi3<\\arg w<\\frac{4\\pi}3$ に写る．円板 $|z-1|<1$ は，$0$ と $e^{2\\pi i/3}$ を通る直線で分けられる半平面のうち，$-1$ を含む方 $\\frac{2\\pi}3<\\arg w<\\frac{5\\pi}3$ に写る．$L$ の像はこの2つの共通部分で\n\\[\\boldsymbol{\\frac{2\\pi}3<\\arg w<\\frac{4\\pi}3\\quad(w\\ne0)}.\\]\n\n(2) (1) から，$-w=\\frac{\\alpha-z}{z-\\overline\\alpha}$ は $L$ を扇形 $|\\arg(-w)|<\\frac\\pi3$ に1対1に等角に写す．この扇形で主値をとって $\\zeta=(-w)^{3/2}$ とすると，偏角は $\\frac32$ 倍になるので，$\\zeta$ は扇形を右半平面 $|\\arg\\zeta|<\\frac\\pi2$ に1対1に等角に写す．$\\eta=\\frac{\\zeta-1}{\\zeta+1}$ は，右半平面を単位円板に1対1に等角に写す（$\\operatorname{Re}\\zeta>0$ は $|\\zeta-1|<|\\zeta+1|$ と同値である）．$z=\\frac12$ では $-w=1$，$\\zeta=1$，$\\eta=0$．よって\n\\[\\boldsymbol{\\eta=\\frac{\\zeta-1}{\\zeta+1},\\qquad\\zeta=\\left(\\frac{\\alpha-z}{z-\\overline\\alpha}\\right)^{3/2}}\\]\nが求める写像の1つである．"
    }
   ],
   "idea": {
-   "tex": "2 円は角 $60^\\circ$ で交わり，レンズの頂点の内角は $\\frac{2\\pi}3$．メビウス変換で 2 円は原点を通る 2 本の半直線に写る．$z=\\frac12$ の像の偏角 $\\pi$ で扇形の向きを決める．"
+   "tex": "2つの円の交点を $0$ と $\\infty$ に写すと，どちらの円も原点を通る直線になり，角のある領域が扇形に変わる．扇形はべき乗で半平面に開くことができ，半平面は1次分数変換で円板になる．"
   },
   "methods": [],
   "tags": [

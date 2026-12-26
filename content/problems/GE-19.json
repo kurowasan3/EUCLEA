@@ -3158,23 +3158,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "行列群上のトレース関数の臨界点：$SL(2,\\mathbb R)$ では $\\pm I$，$SO(3)$ では $I$ と $\\pi$ 回転全体 $\\cong\\mathbb RP^2$（値 $3,-1$）",
-  "topic": "行列群上のトレース関数の臨界点：$SL(2,\\mathbb R)$ では $\\pm I$，$SO(3)$ では $I$ と $\\pi$ 回転全体 $\\cong\\mathbb RP^2$（値 $3,-1$）",
+  "theme": "行列の群の上のトレースの臨界点",
+  "topic": "行列の群の上のトレースの臨界点",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $G=SL(n,\\mathbb R)$ の $g$ での接空間は $\\{gX\\mid\\mathrm{tr}X=0\\}$ であることを示せ．\n  \\item $F(g)=\\mathrm{tr}\\,g$ の $SL(2,\\mathbb R)$ 上の臨界点は $\\pm I$ のみであることを示せ．\n  \\item $SO(3)$ 上で $F(g)=\\mathrm{tr}\\,g$ の臨界点は $g$ が対称のとき，すなわち $g=I$ または $\\pi$ 回転のときであることを示し，臨界値と臨界点集合を求めよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とする．多様体の上の $C^\\infty$ 級関数 $h$ の，微分 $dh$ が $0$ になる点を臨界点という．\n\\begin{enumerate}\n\\item $SL(n,\\mathbb R)$ の点 $g$ での接空間は，$\\{gX\\mid X\\text{ は }n\\text{ 次の実行列で，}\\operatorname{tr}X=0\\}$ であることを示せ．\n\\item $SL(n,\\mathbb R)$ の上の関数 $h(g)=\\operatorname{tr}g$ の臨界点をすべて求めよ．\n\\item $SO(3)$ の上の関数 $h(g)=\\operatorname{tr}g$ の臨界点の全体と，臨界点での値を求めよ．また，臨界点の全体は，1点と，$\\mathbb{RP}^2$ と同相な集合との和であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $g=I$（値 3）と $\\pi$ 回転全体 $\\cong\\mathbb RP^2$（値 $-1$）"
+   "tex": "(1) 証明 (2) $n$ が奇数なら $I$ だけ，偶数なら $\\pm I$ (3) $I$（値 $3$）と，角 $\\pi$ の回転の全体（値 $-1$），証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\det(g(I+tX))=1+t\\,\\mathrm{tr}X+O(t^2)$．\n(2) $\\mathrm{tr}(gX)=0\\ \\forall X\\ (\\mathrm{tr}X=0)\\iff g$ はスカラー，$\\det=1$ で $\\pm I$．\n(3) 接空間 $\\{gX\\mid X^T=-X\\}$，$\\mathrm{tr}(gX)=0\\ \\forall X\\iff g$ 対称．対称直交行列は固有値 $\\pm1$，$\\det=1$ から $I$ か固有値 $(1,-1,-1)$．"
+    "tex": "(1) $n$ 次の実行列の空間で，$g\\in SL(n,\\mathbb R)$ と行列 $X$ について\n\\[\\det(g+tgX)=\\det g\\cdot\\det(I+tX)=1+t\\operatorname{tr}X+O(t^2).\\]\nよって，$\\det$ の $g$ での微分は $gX\\mapsto\\operatorname{tr}X$ で，$0$ でない．$g$ は正則なので，すべての行列は $gX$ の形に書ける．したがって，$1$ は $\\det$ の正則値で，$SL(n,\\mathbb R)=\\det^{-1}(1)$ の接空間は微分の核 $\\{gX\\mid\\operatorname{tr}X=0\\}$ である．\n\n(2) $h$ は線形なので，$dh_g(gX)=\\operatorname{tr}(gX)$．(1) から，$g$ が臨界点であることは，$\\operatorname{tr}X=0$ となるすべての $X$ で $\\operatorname{tr}(gX)=0$ となることである．$E_{ij}$ を $(i,j)$ 成分だけが $1$ の行列とすると，$X=E_{ij}$（$i\\ne j$）で $g_{ji}=0$，$X=E_{ii}-E_{jj}$ で $g_{ii}=g_{jj}$．よって $g=cI$ で，$\\det g=c^n=1$．逆に，$g=cI$ なら $\\operatorname{tr}(gX)=c\\operatorname{tr}X=0$．したがって，臨界点は，$n$ が奇数なら $\\boldsymbol{g=I}$ だけ，偶数なら $\\boldsymbol{g=\\pm I}$ である．\n\n(3) $SO(3)$ の $g$ での接空間は，$\\{gX\\mid X^{\\mathsf T}=-X\\}$ である．$X=E_{ij}-E_{ji}$（$i<j$）は交代行列の空間の基底で，$\\operatorname{tr}(gX)=g_{ji}-g_{ij}$ なので，$g$ が臨界点であることは，$g$ が対称行列であることと同値である．\n\n対称な直交行列の固有値は $\\pm1$ で，直交行列で対角化でき，$\\det g=1$ だから，固有値は $1,1,1$ か $1,-1,-1$ である．前者は $g=I$．後者は，固有値 $1$ の単位固有ベクトルを $u$ とすると，$u$ を軸とする角 $\\pi$ の回転である．よって，臨界点は，$\\boldsymbol{g=I}$（値 $\\boldsymbol3$）と，角 $\\pi$ の回転の全体 $R$（値 $1-1-1=\\boldsymbol{-1}$）である．\n\n$u$ を軸とする角 $\\pi$ の回転は，$g=2uu^{\\mathsf T}-I$ と書ける．$u$ と $-u$ は同じ $g$ を与え，$g$ の固有値 $1$ の固有空間は $u$ の張る直線なので，$\\{\\pm u\\}\\mapsto2uu^{\\mathsf T}-I$ は $S^2/\\{\\pm1\\}=\\mathbb{RP}^2$ から $R$ への連続な全単射である．$\\mathbb{RP}^2$ はコンパクトで，$R$ はハウスドルフだから，これは同相写像である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\det(g(I+tX))=1+t\\,\\mathrm{tr}X+O(t^2)$．\n(2) $\\mathrm{tr}(gX)=0\\ \\forall X\\ (\\mathrm{tr}X=0)\\iff g$ はスカラー，$\\det=1$ で $\\pm I$．\n(3) 接空間 $\\{gX\\mid X^T=-X\\}$，$\\mathrm{tr}(gX)=0\\ \\forall X\\iff g$ 対称．対称直交行列は固有値 $\\pm1$，$\\det=1$ から $I$ か固有値 $(1,-1,-1)$．"
+   "tex": "接ベクトルを $gX$ と書くと，トレースの微分は $\\operatorname{tr}(gX)$ である．これが，許されるすべての $X$ で $0$ になることは，$g$ が $X$ の空間と「直交」することを表し，$g$ の形が決まる．"
   },
   "methods": [],
   "tags": [

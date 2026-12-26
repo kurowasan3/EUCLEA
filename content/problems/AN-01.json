@@ -3193,23 +3193,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sum_j\\frac{x}{1+j^2x^2}=\\frac\\pi2\\coth\\frac\\pi x-\\frac x2$ と一様収束の破れ",
-  "topic": "$\\sum_j\\frac{x}{1+j^2x^2}=\\frac\\pi2\\coth\\frac\\pi x-\\frac x2$ と一様収束の破れ",
+  "theme": "関数項級数の和と一様収束",
+  "topic": "関数項級数の和と一様収束",
   "statement": {
-   "tex": "$x>0$ に対し $f(x)=\\displaystyle\\sum_{j\\geqq1}\\frac{x}{1+j^2x^2}$ とする．\n\\begin{enumerate}\n  \\item $\\sum_{j\\in\\mathbb Z}\\frac1{j^2+a^2}=\\frac\\pi a\\coth\\pi a$ を既知として，$f(x)=\\dfrac\\pi2\\coth\\dfrac\\pi x-\\dfrac x2$ を示せ．\n  \\item $\\lim_{x\\to+0}f(x)$ と $\\lim_{x\\to\\infty}xf(x)$ を求めよ．\n  \\item 部分和 $f_n\\to f$ は $(0,\\infty)$ 上一様でないが，各 $\\delta>0$ に対し $[\\delta,\\infty)$ 上一様であることを示せ．\n\\end{enumerate}"
+   "tex": "$x>0$ に対し $f(x)=\\displaystyle\\sum_{j=1}^\\infty\\frac x{1+j^2x^2}$ とし，$f_n(x)$ をはじめの $n$ 項の和とする．$a>0$ で $\\displaystyle\\sum_{j=-\\infty}^\\infty\\frac1{j^2+a^2}=\\frac\\pi a\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $f(x)$ を，和の記号を使わずに表せ．\n\\item $\\displaystyle\\lim_{x\\to+0}f(x)$ と $\\displaystyle\\lim_{x\\to\\infty}xf(x)$ を求めよ．\n\\item $f_n$ は，$(0,\\infty)$ では $f$ に一様収束しないが，どの $\\delta>0$ についても，$[\\delta,\\infty)$ では一様収束することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\dfrac\\pi2$，$\\dfrac{\\pi^2}6$　(3) 証明"
+   "tex": "(1) $f(x)=\\dfrac\\pi2\\cdot\\dfrac{e^{\\pi/x}+e^{-\\pi/x}}{e^{\\pi/x}-e^{-\\pi/x}}-\\dfrac x2$ (2) $\\dfrac\\pi2$，$\\dfrac{\\pi^2}6$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $a=\\frac1x$ とすると $f=\\frac1x\\sum_{j\\geqq1}\\frac1{j^2+a^2}=\\frac1x\\cdot\\frac{\\pi a\\coth\\pi a-1}{2a^2}$．\n(2) $\\coth u\\to1$（$u\\to\\infty$），$\\coth u=\\frac1u+\\frac u3+\\cdots$（$u\\to0$）．\n(3) $f_n(x)\\to0$（$x\\to0$）なので $\\sup|f-f_n|\\geqq\\frac\\pi2$．$[\\delta,\\infty)$ では $\\sum_{j>n}\\frac{x}{1+j^2x^2}\\leqq\\sum_{j>n}\\frac1{j^2\\delta}$．"
+    "tex": "(1) $a=\\frac1x$ とおくと，$\\frac x{1+j^2x^2}=\\frac1x\\cdot\\frac1{j^2+a^2}$．与えられた和から $j=0$ の項 $\\frac1{a^2}$ を引いて $2$ で割ると\n\\[f(x)=\\frac1{2x}\\left(\\frac\\pi a\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\frac1{a^2}\\right)=\\boldsymbol{\\frac\\pi2\\cdot\\frac{e^{\\pi/x}+e^{-\\pi/x}}{e^{\\pi/x}-e^{-\\pi/x}}-\\frac x2}.\\]\n\n(2) $x\\to+0$ のとき $e^{-\\pi/x}\\to0$ で，$\\frac{e^{\\pi/x}+e^{-\\pi/x}}{e^{\\pi/x}-e^{-\\pi/x}}=\\frac{1+e^{-2\\pi/x}}{1-e^{-2\\pi/x}}\\to1$ だから，$f(x)\\to\\boldsymbol{\\frac\\pi2}$．\n\n$xf(x)=\\sum_{j=1}^\\infty\\frac{x^2}{1+j^2x^2}$ で，各項は $x\\to\\infty$ で $\\frac1{j^2}$ に収束し，$0<\\frac{x^2}{1+j^2x^2}\\le\\frac1{j^2}$，$\\sum\\frac1{j^2}<\\infty$．よって，この級数は $x$ について一様収束し，項別に極限をとれて，$xf(x)\\to\\sum_{j=1}^\\infty\\frac1{j^2}=\\boldsymbol{\\frac{\\pi^2}6}$．\n\n(3) $(0,\\infty)$ で一様収束するとすると，ある $n$ で，すべての $x>0$ について $|f(x)-f_n(x)|<1$ となる．$f_n$ は有限個の和なので，$x\\to+0$ で $f_n(x)\\to0$．$x\\to+0$ として，(2) から $\\frac\\pi2\\le1$ となり，矛盾する．よって，一様収束しない．\n\n$x\\ge\\delta$ では\n\\[0\\le f(x)-f_n(x)=\\sum_{j=n+1}^\\infty\\frac x{1+j^2x^2}\\le\\sum_{j=n+1}^\\infty\\frac1{j^2x}\\le\\frac1\\delta\\sum_{j=n+1}^\\infty\\frac1{j^2}.\\]\n右辺は $x$ によらず，$n\\to\\infty$ で $0$ に収束する．よって，$[\\delta,\\infty)$ では一様収束する．"
    }
   ],
   "idea": {
-   "tex": "(1) $a=\\frac1x$ とすると $f=\\frac1x\\sum_{j\\geqq1}\\frac1{j^2+a^2}=\\frac1x\\cdot\\frac{\\pi a\\coth\\pi a-1}{2a^2}$．\n(2) $\\coth u\\to1$（$u\\to\\infty$），$\\coth u=\\frac1u+\\frac u3+\\cdots$（$u\\to0$）．\n(3) $f_n(x)\\to0$（$x\\to0$）なので $\\sup|f-f_n|\\geqq\\frac\\pi2$．$[\\delta,\\infty)$ では $\\sum_{j>n}\\frac{x}{1+j^2x^2}\\leqq\\sum_{j>n}\\frac1{j^2\\delta}$．"
+   "tex": "各項は $x\\to+0$ で $0$ に近づくのに，和は $0$ に近づかない．$x$ が小さいと，多くの項が少しずつ寄与するからである．有限個の和 $f_n$ は $0$ に近づくので，差が残り，一様収束しない．"
   },
   "methods": [],
   "tags": [

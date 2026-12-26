@@ -9502,23 +9502,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 40,
-  "theme": "方程式 $\\nabla_\\mu v_\\nu=kg_{\\mu\\nu}+v_\\mu v_\\nu$ の解を $E^n$ と $S^n$ で具体的に求め，与えた法線方向をもつ全臍超曲面を構成する",
-  "topic": "方程式 $\\nabla_\\mu v_\\nu=kg_{\\mu\\nu}+v_\\mu v_\\nu$ の解を $E^n$ と $S^n$ で具体的に求め，与えた法線方向をもつ全臍超曲面を構成する",
+  "theme": "与えた法線方向をもつ全臍超曲面",
+  "topic": "与えた法線方向をもつ全臍超曲面",
   "statement": {
-   "tex": "曲率 $k$ の空間形では $\\nabla_\\mu v_\\nu=kg_{\\mu\\nu}+v_\\mu v_\\nu$ は完全積分可能で，解は $v=\\nabla f$ と書け，等位面 $f=$一定 は全臍超曲面になる．\n\\begin{enumerate}\n\\item $E^n$（$k=0$）で $v(p)=v_0$ となる解が $v=\\dfrac{v_0}{1-v_0\\cdot(x-p)}$ であることを確かめ，得られる超曲面を求めよ．\n\\item 単位球面 $S^n\\subset\\mathbb R^{n+1}$（$k=1$）で，$a\\in\\mathbb R^{n+1}$ に対し $\\varphi=a\\cdot x$ とおくと $v=-\\nabla\\varphi/\\varphi$ が解であることを示せ（$\\mathrm{Hess}\\,\\varphi=-\\varphi\\bar g$ を用いよ）．\n\\item 点 $p\\in S^n$ と $v_0\\in T_pS^n$（$v_0\\ne0$）が与えられたとき，$a=p-v_0$ とすれば $v(p)=v_0$ となることを示し，対応する超曲面 $S^n\\cap\\{a\\cdot x=1\\}$ の主曲率の絶対値が $1/|v_0|$ であることを確かめよ．\n\\end{enumerate}"
+   "tex": "リーマン多様体の上の関数 $f$ の勾配を $v=\\nabla f$ とし，定数 $k$ に対する方程式\n\\[\\langle\\nabla_Xv,Y\\rangle=k\\langle X,Y\\rangle+\\langle v,X\\rangle\\langle v,Y\\rangle\\qquad(X,Y\\text{ は接ベクトル})\\]\nを（＊）とする．\n\\begin{enumerate}\n\\item $\\mathbb R^n$（$k=0$）の点 $p$ とベクトル $v_0\\ne0$ に対し，$v(x)=\\dfrac{v_0}{1-v_0\\cdot(x-p)}$ は，$v_0\\cdot(x-p)<1$ で，（＊）の解であり，ある関数 $f$ の勾配であることを示せ．また，$f$ の等位面を求めよ．\n\\item $n\\ge2$ とする．単位球面 $S^n\\subset\\mathbb R^{n+1}$（$k=1$）で，$a\\in\\mathbb R^{n+1}$，$a\\ne0$ に対し $\\varphi(x)=a\\cdot x$ とおく．$\\varphi>0$ の部分で，$v=-\\nabla(\\log\\varphi)$ は（＊）の解であることを示せ．\n\\item $p\\in S^n$ と，$p$ での接ベクトル $v_0\\ne0$ が与えられたとき，(2) の解で $v(p)=v_0$ となるように $a$ を選べ．また，そのときの，$p$ を通る $\\varphi$ の等位面 $M$ は全臍であることを示し，主曲率の絶対値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $s=1-v_0\\cdot(x-p)$ とおくと $\\partial_\\mu v_\\nu=v_{0\\mu}v_{0\\nu}/s^2=v_\\mu v_\\nu$．$f=-\\log s$ で等位面は $v_0$ に垂直な超平面（全測地的，$k=0$ で $h=-\\frac k\\rho\\bar g=0$ と合う）．　(2) $\\nabla_\\mu v_\\nu=-\\frac{\\mathrm{Hess}\\varphi}{\\varphi}+\\frac{\\partial\\varphi\\partial\\varphi}{\\varphi^2}=\\bar g+v\\otimes v$．　(3) $p$ で $\\varphi=a\\cdot p=1$，$\\nabla\\varphi=a$ の接成分 $=-v_0$ より $v(p)=v_0$．$|a|^2=1+|v_0|^2$ で，超曲面は $a/|a|$ から角距離 $\\alpha$，$\\cos\\alpha=1/|a|$ の小球面．主曲率 $\\cot\\alpha=1/|v_0|$．"
+   "tex": "(1) 証明，$v_0$ に垂直な超平面 (2) 証明 (3) $a=p-v_0$，証明，主曲率の絶対値は $\\dfrac1{|v_0|}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$v=-\\nabla\\log\\varphi$ の形にすると方程式は $\\varphi$ のヘッセ方程式 $\\mathrm{Hess}\\,\\varphi=-k\\varphi g$ に帰着する．"
+    "tex": "(1) $s(x)=1-v_0\\cdot(x-p)>0$ とおくと，$v=\\frac{v_0}s$ で，$X(s)=-v_0\\cdot X$ だから\n\\[\\nabla_Xv=-\\frac{X(s)}{s^2}v_0=\\frac{(v_0\\cdot X)v_0}{s^2}=\\langle v,X\\rangle v.\\]\nよって，（＊）が $k=0$ で成り立つ．また，$f=-\\log s$ とすると，$\\nabla f=-\\frac{\\nabla s}s=\\frac{v_0}s=v$．$f$ の等位面は $s$ の等位面，すなわち\\textbf{$v_0$ に垂直な超平面}（の $s>0$ の部分）である．\n\n(2) $S^n$ の，長さ $1$ の速さの測地線は $\\gamma(t)=(\\cos t)x+(\\sin t)X$ で，$\\gamma''=-\\gamma$ だから，$\\frac{d^2}{dt^2}\\varphi(\\gamma(t))=-\\varphi(\\gamma(t))$．よって $\\operatorname{Hess}\\varphi(X,X)=-\\varphi(x)|X|^2$ で，$\\operatorname{Hess}\\varphi$ は対称だから\n\\[\\operatorname{Hess}\\varphi(X,Y)=-\\varphi\\langle X,Y\\rangle.\\]\nこれを（＊＊）とする．$v=-\\frac{\\nabla\\varphi}\\varphi$ なので\n\\[\\langle\\nabla_Xv,Y\\rangle=-\\frac{\\operatorname{Hess}\\varphi(X,Y)}\\varphi+\\frac{X(\\varphi)Y(\\varphi)}{\\varphi^2}=\\langle X,Y\\rangle+\\langle v,X\\rangle\\langle v,Y\\rangle\\]\nとなり，（＊）が $k=1$ で成り立つ．\n\n(3) $\\nabla\\varphi$ は $a$ の接成分 $a-\\varphi(x)x$ である．$\\boldsymbol{a=p-v_0}$ とすると，$v_0\\cdot p=0$ から $\\varphi(p)=1$，$\\nabla\\varphi(p)=p-v_0-p=-v_0$ なので，$v(p)=v_0$．\n\n$M=\\{x\\in S^n\\mid\\varphi(x)=1\\}$ の上では，$|\\nabla\\varphi|^2=|a|^2-\\varphi^2=(1+|v_0|^2)-1=|v_0|^2$ で，$0$ でない一定の値である．よって，$M$ は超曲面で，$N=\\frac{\\nabla\\varphi}{|v_0|}$ はその単位法ベクトル場である．$X,Y$ を $M$ の接ベクトルとすると，（＊＊）と $\\varphi=1$ から\n\\[\\langle\\nabla_XN,Y\\rangle=\\frac{\\operatorname{Hess}\\varphi(X,Y)}{|v_0|}=-\\frac1{|v_0|}\\langle X,Y\\rangle.\\]\nしたがって，$M$ は全臍で，主曲率の絶対値はすべて $\\boldsymbol{\\frac1{|v_0|}}$ である．"
    }
   ],
   "idea": {
-   "tex": "$v=-\\nabla\\log\\varphi$ の形にすると方程式は $\\varphi$ のヘッセ方程式 $\\mathrm{Hess}\\,\\varphi=-k\\varphi g$ に帰着する．"
+   "tex": "$v=-\\nabla(\\log\\varphi)$ とおくと，$v$ の2次の項が打ち消されて，$\\varphi$ の1次の方程式 $\\operatorname{Hess}\\varphi=-k\\varphi g$ に変わる．球面では，$\\mathbb R^{n+1}$ の1次関数の制限がこの方程式をみたす．"
   },
   "methods": [],
   "tags": [

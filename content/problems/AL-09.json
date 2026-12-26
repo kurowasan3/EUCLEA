@@ -12518,23 +12518,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$p$-群の自己同型群の位数の上界と，等号・不等号の例",
-  "topic": "$p$-群の自己同型群の位数の上界と，等号・不等号の例",
+  "theme": "$p$ 群の自己同型群の位数",
+  "topic": "$p$ 群の自己同型群の位数",
   "statement": {
-   "tex": "$d$ 元の極小生成系をもつ位数 $p^n$ の群 $G$ について，$|\\mathrm{Aut}(G)|$ は $p^{d(n-d)}\\prod_{i=0}^{d-1}(p^d-p^i)$ の約数である．\n\\begin{enumerate}\n\\item この上界が $\\mathrm{Aut}(G)\\to GL_d(\\mathbb{F}_p)=\\mathrm{Aut}(G/\\Phi(G))$ の核と像から得られることを説明せよ．\n\\item $G=\\mathbb{Z}/4\\times\\mathbb{Z}/2$，$D_4$，$Q_8$ について上界と $|\\mathrm{Aut}(G)|$ を比較せよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$G$ を位数 $p^n$ の群とし，$\\Phi$ をフラッティーニ部分群，$|G/\\Phi|=p^d$ とする．$G/\\Phi\\cong(\\mathbb Z/p\\mathbb Z)^d$ であること，また，$x_1,\\dots,x_d\\in G$ が $G$ を生成することは，$G/\\Phi$ での像が $G/\\Phi$ を生成することと同値であることを用いてよい．\n\\begin{enumerate}\n\\item $|\\operatorname{Aut}(G)|$ は $B=p^{d(n-d)}\\displaystyle\\prod_{i=0}^{d-1}(p^d-p^i)$ の約数であることを示せ．\n\\item $G$ が，$\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，位数 $8$ の二面体群 $D_4$，四元数群 $Q_8$ のそれぞれの場合に，$B$ と $|\\operatorname{Aut}(G)|$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $G/\\Phi$ は $(\\mathbb{Z}/p)^d$．核の元は生成元 $x_i$ を $x_i\\Phi$ 内に写すので高々 $|\\Phi|^d=p^{d(n-d)}$ 個．像は $GL_d(\\mathbb{F}_p)$ の部分群．　(2) 3 群とも $p=2$，$n=3$，$d=2$ で上界 $2^2\\cdot3\\cdot2=24$．$|\\mathrm{Aut}|$ はそれぞれ $8,8,24$．$Q_8$ でのみ等号．"
+   "tex": "(1) 証明 (2) $B$ はどれも $24$，$|\\operatorname{Aut}(G)|$ は順に $8,8,24$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "フラッティーニ商への制限写像．"
+    "tex": "(1) $\\Phi$ は自己同型で保たれるので，準同型 $\\rho:\\operatorname{Aut}(G)\\to\\operatorname{Aut}(G/\\Phi)\\cong GL_d(\\mathbb F_p)$ が定まる．\n\n\\textbf{像}　部分群なので，位数は $|GL_d(\\mathbb F_p)|=\\prod_{i=0}^{d-1}(p^d-p^i)$ の約数である．\n\n\\textbf{核}　$K=\\operatorname{Ker}\\rho$ とする．$G/\\Phi$ の基底の代表元 $x_1,\\dots,x_d$ をとり，$T=x_1\\Phi\\times\\cdots\\times x_d\\Phi$ とおく．$|T|=|\\Phi|^d=p^{d(n-d)}$．$\\sigma\\in K$ は各剰余類を保つので，$\\sigma\\cdot(y_1,\\dots,y_d)=(\\sigma(y_1),\\dots,\\sigma(y_d))$ により，$K$ は $T$ に作用する．$T$ のどの元 $(y_1,\\dots,y_d)$ も，$G/\\Phi$ での像が生成系なので $G$ を生成する．よって，これを動かさない $\\sigma$ は恒等写像に限る．したがって，$T$ は元の個数がどれも $|K|$ の軌道に分かれ，$|K|$ は $p^{d(n-d)}$ の約数である．\n\n$|\\operatorname{Aut}(G)|=|K|\\cdot|\\operatorname{Im}\\rho|$ なので，$|\\operatorname{Aut}(G)|$ は $B$ の約数である．\n\n(2) どの群も位数 $8$ で，巡回群でなく，2つの元で生成されるので，$p=2$，$n=3$，$d=2$ で\n\\[B=2^2(2^2-1)(2^2-2)=\\boldsymbol{24}.\\]\n\n\\textbf{アーベル群の場合}　$G=\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，$a=(1,0)$，$b=(0,1)$ とする．自己同型は，$a$ の行き先 $a'$（位数 $4$）と，$b$ の行き先 $b'$（位数 $2$ で $\\langle a'\\rangle$ に入らない）で決まり，逆に，そのような $a',b'$ は自己同型を定める．位数 $4$ の元は $(\\pm1,0),(\\pm1,1)$ の $4$ 個で，どれも2倍は $(2,0)$ である．$b'$ は残りの位数 $2$ の元 $(0,1),(2,1)$ の $2$ 個から選べる．よって $4\\cdot2=\\boldsymbol8$．\n\n\\textbf{二面体群の場合}　$D_4=\\langle r,s\\mid r^4=s^2=1,\\ srs=r^{-1}\\rangle$．位数 $4$ の元は $r,r^{-1}$ だけなので，$r$ の行き先は $2$ 通り．$s$ の行き先は，$\\langle r\\rangle$ に入らない元 $r^is$ の $4$ 通りで，どの組合せも関係式をみたし，$D_4$ を生成するので，自己同型を定める．よって $2\\cdot4=\\boldsymbol8$．\n\n\\textbf{四元数群の場合}　$Q_8=\\langle i,j\\mid i^4=1,\\ i^2=j^2,\\ jij^{-1}=i^{-1}\\rangle$．$i$ の行き先は位数 $4$ の元の $6$ 通り，$j$ の行き先 $j'$ は，$i$ の行き先 $i'$ について $\\pm i'$ でない位数 $4$ の元の $4$ 通り．このとき，$i'^2=j'^2=-1$，$j'i'j'^{-1}=-i'=i'^{-1}$ となり，$i',j'$ は $Q_8$ を生成するので，自己同型を定める．よって $6\\cdot4=\\boldsymbol{24}$．"
    }
   ],
   "idea": {
-   "tex": "フラッティーニ商への制限写像．"
+   "tex": "自己同型は，$G/\\Phi$ という $\\mathbb F_p$ 上のベクトル空間の線形変換を引き起こす．核の元は，生成元を同じ剰余類の中で動かすだけで，その動かし方の全体に，固定点なしに作用する．"
   },
   "methods": [],
   "tags": [

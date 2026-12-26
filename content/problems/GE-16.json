@@ -2827,23 +2827,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 45,
-  "theme": "エックマン＝ヒルトン論法：H 空間の基本群は可換，位相群 $SO(3)\\cong\\mathbb RP^3$ への適用",
-  "topic": "エックマン＝ヒルトン論法：H 空間の基本群は可換，位相群 $SO(3)\\cong\\mathbb RP^3$ への適用",
+  "theme": "積をもつ空間の基本群",
+  "topic": "積をもつ空間の基本群",
   "statement": {
-   "tex": "$X$ を，連続写像 $\\mu:X\\times X\\to X$ で $\\mu(x,e)=\\mu(e,x)=x$ を満たすもの（H 空間）とする．$e$ を基点とするループ $\\alpha,\\beta$ に対し $(\\alpha\\sharp\\beta)(t)=\\mu(\\alpha(t),\\beta(t))$ とする．\n\\begin{enumerate}\n  \\item $\\alpha\\sharp\\beta\\simeq\\alpha*\\beta$（$*$ は道の連結）を示せ．\n  \\item $\\alpha*\\beta\\simeq\\beta*\\alpha$ を示し，$\\pi_1(X,e)$ が可換であることを導け．\n  \\item 位相群 $SO(3)$ が $\\mathbb RP^3$ と同相であることを（単位四元数による 2 対 1 被覆 $S^3\\to SO(3)$ を用いて）説明し，(2) と $\\pi_1(\\mathbb RP^3)\\cong\\mathbb Z/2$ が整合することを確かめよ．\n\\end{enumerate}"
+   "tex": "$X$ を位相空間，$e\\in X$ とし，連続写像 $\\mu:X\\times X\\to X$ が，すべての $x\\in X$ で $\\mu(x,e)=\\mu(e,x)=x$ をみたすとする．$e$ を基点とする閉曲線 $\\alpha,\\beta:[0,1]\\to X$ に対し，$(\\alpha\\sharp\\beta)(t)=\\mu(\\alpha(t),\\beta(t))$ とし，$\\alpha$ に続けて $\\beta$ をたどる閉曲線を $\\alpha*\\beta$ とする．$\\simeq$ は，基点を止めたホモトピーで移り合うことを表す．\n\\begin{enumerate}\n\\item $\\alpha\\sharp\\beta\\simeq\\alpha*\\beta$ を示せ．\n\\item $\\pi_1(X,e)$ は可換群であることを示せ．\n\\item 長さ $1$ の四元数の群 $S^3$ の元 $q$ に対し，純虚四元数の空間 $\\mathbb R^3$ の回転 $v\\mapsto qv\\bar q$ を対応させる．これを用いて $SO(3)$ は $\\mathbb{RP}^3$ と同相であることを示し，$\\pi_1(SO(3))$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $S^3\\to SO(3)$，$q\\mapsto(v\\mapsto qv\\bar q)$ の核は $\\{\\pm1\\}$；$\\mathbb Z/2$ は可換で整合"
+   "tex": "(1)(2) 証明 (3) 証明，$\\pi_1(SO(3))\\cong\\mathbb Z/2\\mathbb Z$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\alpha*\\beta=(\\alpha*c_e)\\sharp(c_e*\\beta)$ と $\\alpha\\simeq\\alpha*c_e$，$\\beta\\simeq c_e*\\beta$ のホモトピーを $\\mu$ で合成．\n(2) 同様に $\\alpha\\sharp\\beta=(c_e*\\alpha)\\sharp(\\beta*c_e)\\simeq\\beta*\\alpha$．\n(3) $S^3/\\{\\pm1\\}=\\mathbb RP^3$．被覆の基本群の計算．"
+    "tex": "$c$ を，$e$ に止まる定値の閉曲線とする．\n\n(1) $\\alpha\\simeq\\alpha*c$，$\\beta\\simeq c*\\beta$ である．それぞれのホモトピーを $H_s,K_s$ とすると，$(s,t)\\mapsto\\mu(H_s(t),K_s(t))$ は連続で，$t=0,1$ では $\\mu(e,e)=e$ だから，$\\alpha\\sharp\\beta\\simeq(\\alpha*c)\\sharp(c*\\beta)$．右辺は\n\\[\\begin{cases}\\mu(\\alpha(2t),e)=\\alpha(2t)&\\left(0\\le t\\le\\frac12\\right)\\\\\\mu(e,\\beta(2t-1))=\\beta(2t-1)&\\left(\\frac12\\le t\\le1\\right)\\end{cases}\\]\nで，$\\alpha*\\beta$ に等しい．よって $\\alpha\\sharp\\beta\\simeq\\alpha*\\beta$．\n\n(2) (1) と同じく，$\\alpha\\simeq c*\\alpha$，$\\beta\\simeq\\beta*c$ から $\\alpha\\sharp\\beta\\simeq(c*\\alpha)\\sharp(\\beta*c)$．右辺は，$0\\le t\\le\\frac12$ で $\\mu(e,\\beta(2t))=\\beta(2t)$，$\\frac12\\le t\\le1$ で $\\mu(\\alpha(2t-1),e)=\\alpha(2t-1)$ だから，$\\beta*\\alpha$ に等しい．(1) と合わせて $\\alpha*\\beta\\simeq\\beta*\\alpha$ となり，$\\pi_1(X,e)$ は可換である．\n\n(3) $\\rho(q)v=qv\\bar q$ とする．$|qv\\bar q|=|v|$ で，$\\overline{qv\\bar q}=q\\bar v\\bar q=-qv\\bar q$ だから，$\\rho(q)$ は $\\mathbb R^3$ の直交変換である．$S^3$ は連結で $\\rho(1)=I$ なので $\\det\\rho(q)=1$ となり，$\\rho:S^3\\to SO(3)$ は連続な準同型である．\n\n\\textbf{全射}　$u$ を長さ $1$ の純虚四元数とし，$q=\\cos\\frac\\theta2+u\\sin\\frac\\theta2$ とする．$q$ は $u$ と交換するので $\\rho(q)u=u$．$v$ が $u$ に垂直なら，$uv=-vu=u\\times v$ なので $v\\bar q=qv$ となり\n\\[\\rho(q)v=q^2v=(\\cos\\theta+u\\sin\\theta)v=\\cos\\theta\\,v+\\sin\\theta\\,(u\\times v).\\]\nよって，$\\rho(q)$ は $u$ を軸とする角 $\\theta$ の回転である．$SO(3)$ の元はすべてこの形なので，$\\rho$ は全射である．\n\n\\textbf{核}　$\\rho(q)=I$ なら，$q$ はすべての純虚四元数と交換するので実数で，$|q|=1$ から $q=\\pm1$．\n\nしたがって，$\\rho$ は $S^3/\\{\\pm1\\}=\\mathbb{RP}^3$ から $SO(3)$ への連続な全単射を定める．$\\mathbb{RP}^3$ はコンパクト，$SO(3)$ はハウスドルフなので，これは同相写像である．$S^3$ は単連結で，$S^3\\to\\mathbb{RP}^3$ は2重被覆だから\n\\[\\pi_1(SO(3))\\cong\\pi_1(\\mathbb{RP}^3)\\cong\\boldsymbol{\\mathbb Z/2\\mathbb Z}.\\]\n（$SO(3)$ は群なので，(2) からも可換であることが分かる．）"
    }
   ],
   "idea": {
-   "tex": "(1) $\\alpha*\\beta=(\\alpha*c_e)\\sharp(c_e*\\beta)$ と $\\alpha\\simeq\\alpha*c_e$，$\\beta\\simeq c_e*\\beta$ のホモトピーを $\\mu$ で合成．\n(2) 同様に $\\alpha\\sharp\\beta=(c_e*\\alpha)\\sharp(\\beta*c_e)\\simeq\\beta*\\alpha$．\n(3) $S^3/\\{\\pm1\\}=\\mathbb RP^3$．被覆の基本群の計算．"
+   "tex": "定値の閉曲線を前か後につないで，$\\alpha$ と $\\beta$ が動く時間帯をずらす．一方が動いている間，もう一方が $e$ で止まっていれば，$\\mu$ による積は，つないだ道と同じになる．先に動かす方を入れかえると，可換性が出る．"
   },
   "methods": [],
   "tags": [
@@ -5083,23 +5083,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 35,
-  "theme": "一点和の普遍被覆：$\\mathbb RP^2\\vee\\mathbb RP^2$ は $\\pi_1=\\mathbb Z/2*\\mathbb Z/2$ で普遍被覆は球面の無限鎖，$\\mathbb RP^2\\vee S^2$ は球面に 2 つの球面を対蹠点で付けたもの，$S^1\\vee S^2$ は整数点に球面をもつ直線",
-  "topic": "一点和の普遍被覆：$\\mathbb RP^2\\vee\\mathbb RP^2$ は $\\pi_1=\\mathbb Z/2*\\mathbb Z/2$ で普遍被覆は球面の無限鎖，$\\mathbb RP^2\\vee S^2$ は球面に 2 つの球面を対蹠点で付けたもの，$S^1\\vee S^2$ は整数点に球面をもつ直線",
+  "theme": "一点和の普遍被覆",
+  "topic": "一点和の普遍被覆",
   "statement": {
-   "tex": "次の空間の基本群と普遍被覆を記述せよ．\n\\begin{enumerate}\n  \\item $\\mathbb RP^2\\vee\\mathbb RP^2$\n  \\item $\\mathbb RP^2\\vee S^2$\n  \\item $S^1\\vee S^2$\n\\end{enumerate}"
+   "tex": "次の空間の基本群を求め，普遍被覆とその被覆写像を1つ構成せよ．\n\\begin{enumerate}\n\\item $\\mathbb{RP}^2\\vee\\mathbb{RP}^2$\n\\item $\\mathbb{RP}^2\\vee S^2$\n\\item $S^1\\vee S^2$\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb Z/2*\\mathbb Z/2\\cong D_\\infty$，球面を 1 点ずつ鎖状につないだ両側無限の列　(2) $\\mathbb Z/2$，$S^2$ の対蹠点 2 点に $S^2$ を 1 つずつ付けたもの　(3) $\\mathbb Z$，$\\mathbb R$ の各整数点に $S^2$ を付けたもの"
+   "tex": "(1) $\\mathbb Z/2\\mathbb Z*\\mathbb Z/2\\mathbb Z$，球面 $S_n$（$n\\in\\mathbb Z$）を，$S_n$ の南極と $S_{n+1}$ の北極で次々につないだ列 (2) $\\mathbb Z/2\\mathbb Z$，球面の北極と南極に球面を1つずつ付けたもの (3) $\\mathbb Z$，数直線の各整数点に球面を1つずつ付けたもの"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ファン・カンペンで基本群．単連結な被覆を構成し，被覆変換群が基本群と一致することを確かめる．(1) 各 $\\mathbb RP^2$ の持ち上げは $S^2$，2 種類の基点の持ち上げが交互に現れる．"
+    "tex": "基本群は，ファン・カンペンの定理から，一点和の各部分の基本群の自由積である．$N,S$ を $S^2$ の北極と南極，$q:S^2\\to\\mathbb{RP}^2$ を対蹠点を同一視する写像とし，$\\mathbb{RP}^2$ の基点を $q(N)=q(S)$，$S^2$ の基点を $N$ とする．\n\n(1) $\\pi_1\\cong\\boldsymbol{\\mathbb Z/2\\mathbb Z*\\mathbb Z/2\\mathbb Z}$．\n\n$E$ を，球面 $S_n$（$n\\in\\mathbb Z$）を，$S_n$ の南極と $S_{n+1}$ の北極を同一視してつないだ列とする．$n$ が偶数なら1つ目の $\\mathbb{RP}^2$ へ，奇数なら2つ目の $\\mathbb{RP}^2$ へ，$S_n$ を $q$ で写して $p:E\\to\\mathbb{RP}^2\\vee\\mathbb{RP}^2$ を定める．つなぎ目は基点に写るので，$p$ は定まり，連続である．\n\n$p$ は被覆写像である．基点以外の点では，$q$ が被覆写像だからよい．基点の上の点は，ちょうどつなぎ目の全体で，どのつなぎ目でも，番号が偶数の球面と奇数の球面が1つずつ接している．よって，つなぎ目の近くの，2つの円板を1点で付けた近傍は，基点の近傍（同じ形）に同相に写る．\n\n$E$ は単連結である．有限個の球面をつないだ列は，ファン・カンペンの定理から単連結で，$E$ の中の閉曲線は，コンパクトだから有限個の球面の中に入る．よって，$E$ は普遍被覆である．\n\n(2) $\\pi_1\\cong\\mathbb Z/2\\mathbb Z*\\{1\\}\\cong\\boldsymbol{\\mathbb Z/2\\mathbb Z}$．\n\n球面 $S_0$ の北極に球面 $S_1$ の北極を，$S_0$ の南極に球面 $S_2$ の北極を付けた空間を $E$ とする．$S_0$ を $q$ で $\\mathbb{RP}^2$ へ，$S_1,S_2$ をそれぞれ恒等写像で $S^2$ へ写す．基点の上の点は2つのつなぎ目で，どちらでも，$\\mathbb{RP}^2$ に写る円板と $S^2$ に写る円板が1つずつ接している．よって，(1) と同じく被覆写像である．$E$ は3つの球面を順につないだものなので単連結で，普遍被覆である．\n\n(3) $\\pi_1\\cong\\mathbb Z*\\{1\\}\\cong\\boldsymbol{\\mathbb Z}$．\n\n数直線 $\\mathbb R$ の各整数点 $n$ に，球面 $S_n$ の北極を付けた空間を $E$ とする．$\\mathbb R$ を $t\\mapsto e^{2\\pi it}$ で $S^1$（基点は $1$）へ，$S_n$ を恒等写像で $S^2$ へ写す．基点の上の点は整数点で，そこでは，$S^1$ に写る区間と $S^2$ に写る円板が1つずつ接しているので，被覆写像である．有限個の球面を付けた線分は，ファン・カンペンの定理から単連結なので，(1) と同じ理由で $E$ は単連結で，普遍被覆である．"
    }
   ],
   "idea": {
-   "tex": "ファン・カンペンで基本群．単連結な被覆を構成し，被覆変換群が基本群と一致することを確かめる．(1) 各 $\\mathbb RP^2$ の持ち上げは $S^2$，2 種類の基点の持ち上げが交互に現れる．"
+   "tex": "一点和の基点の上にある点では，それぞれの空間の被覆が1つずつ，1点で接していなければならない．$\\mathbb{RP}^2$ の上では $S^2$，$S^1$ の上では $\\mathbb R$，$S^2$ の上では $S^2$ を，基点の上の点でつないでいく．"
   },
   "methods": [],
   "tags": [

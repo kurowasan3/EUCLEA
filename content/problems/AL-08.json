@@ -10258,23 +10258,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "和が恒等写像になる3つの射影 $p_1+p_2+p_3=I$ は互いに直交（トレース＝階数）",
-  "topic": "和が恒等写像になる3つの射影 $p_1+p_2+p_3=I$ は互いに直交（トレース＝階数）",
+  "theme": "和が恒等変換になる射影",
+  "topic": "和が恒等変換になる射影",
   "statement": {
-   "tex": "$V$ を $n$ 次元複素ベクトル空間とする．\n\\begin{enumerate}\n  \\item 射影 $p$（$p^2=p$）について $\\mathrm{tr}\\,p=\\mathrm{rank}\\,p$ を示せ．\n  \\item 射影 $p_1,p_2,p_3$ が $p_1+p_2+p_3=I$ を満たすなら，$V=\\mathrm{Im}p_1\\oplus\\mathrm{Im}p_2\\oplus\\mathrm{Im}p_3$ かつ $p_ip_j=0$（$i\\ne j$）を示せ．\n  \\item 射影 $p,q$ について，$p+q$ が射影 $\\iff pq=qp=0$ を示せ．\n  \\item 3つの相異なる固有値 $\\alpha,\\beta,\\gamma$ をもつ対角化可能な $f$ を $f=\\alpha p_1+\\beta p_2+\\gamma p_3$ と表すときの $p_i$ を $f$ の多項式で書け．\n\\end{enumerate}"
+   "tex": "$V$ を $n$ 次元の複素ベクトル空間とし，$V$ の線形変換 $p$ で $p^2=p$ をみたすものを射影という．\n\\begin{enumerate}\n\\item 射影 $p$ について，$\\operatorname{tr}p=\\operatorname{rank}p$ を示せ．\n\\item 射影 $p_1,p_2,p_3$ が $p_1+p_2+p_3=I$ をみたすなら，$i\\ne j$ のとき $p_ip_j=0$ であることを示せ．\n\\item 射影 $p,q$ について，$p+q$ が射影であることと，$pq=qp=0$ は同値であることを示せ．\n\\item 対角化可能な線形変換 $f$ の，異なる固有値の全体が $\\alpha,\\beta,\\gamma$ であるとする．$f=\\alpha p_1+\\beta p_2+\\gamma p_3$，$p_1+p_2+p_3=I$ となる射影 $p_1,p_2,p_3$ を，$f$ の多項式で1組表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $p_1=\\dfrac{(f-\\beta)(f-\\gamma)}{(\\alpha-\\beta)(\\alpha-\\gamma)}$ など"
+   "tex": "(1)(2)(3) 証明 (4) $p_1=\\dfrac{(f-\\beta I)(f-\\gamma I)}{(\\alpha-\\beta)(\\alpha-\\gamma)}$，$p_2=\\dfrac{(f-\\gamma I)(f-\\alpha I)}{(\\beta-\\gamma)(\\beta-\\alpha)}$，$p_3=\\dfrac{(f-\\alpha I)(f-\\beta I)}{(\\gamma-\\alpha)(\\gamma-\\beta)}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $p$ は固有値 $0,1$ で対角化可能．\n(2) トレースをとって $\\sum\\mathrm{rank}p_i=n$．$V=\\sum\\mathrm{Im}p_i$ なので直和．$p_j\\boldsymbol v=\\sum_ip_ip_j\\boldsymbol v$ の分解の一意性から $p_ip_j=0$．\n(3) $(p+q)^2=p+q\\iff pq+qp=0$．左右から $p$ を掛けて $pq=qp$，$2pq=0$．"
+    "tex": "(1) $v=p(v)+(v-p(v))$ で，$p(v-p(v))=0$ だから，$V=\\operatorname{Im}p+\\operatorname{Ker}p$．$v=p(u)$ が $\\operatorname{Ker}p$ にも入れば，$v=p(u)=p^2(u)=p(v)=0$ なので，和は直和である．$\\operatorname{Im}p$ の上で $p$ は恒等写像，$\\operatorname{Ker}p$ の上では $0$ なので，それぞれの基底を合わせた基底で，$p$ は，$1$ が $\\operatorname{rank}p$ 個，$0$ が残りの個数だけ並ぶ対角行列になる．よって $\\operatorname{tr}p=\\operatorname{rank}p$．\n\n(2) $V_i=\\operatorname{Im}p_i$ とする．$v=p_1(v)+p_2(v)+p_3(v)$ なので，$V=V_1+V_2+V_3$．また，(1) から\n\\[\\dim V_1+\\dim V_2+\\dim V_3=\\operatorname{tr}(p_1+p_2+p_3)=\\operatorname{tr}I=n=\\dim V.\\]\nよって，和は直和である．$v\\in V$ に対し，$w=p_j(v)\\in V_j$ を2通りに表すと\n\\[w=p_1(w)+p_2(w)+p_3(w),\\qquad w=w\\ (\\in V_j).\\]\n直和での表し方は1通りなので，$i\\ne j$ なら $p_i(w)=0$，すなわち $p_ip_j(v)=0$．よって $p_ip_j=0$．\n\n(3) $(p+q)^2=p+q+pq+qp$ なので，$p+q$ が射影であることは，$pq+qp=0$ と同値である．$pq=qp=0$ なら，これは成り立つ．\n\n逆に $pq+qp=0$ とする．左から $p$ を掛けて $pq+pqp=0$，右から $p$ を掛けて $pqp+qp=0$．よって $pq=-pqp=qp$ となり，$2pq=0$．したがって $pq=qp=0$．\n\n(4)\n\\[\\boldsymbol{p_1=\\frac{(f-\\beta I)(f-\\gamma I)}{(\\alpha-\\beta)(\\alpha-\\gamma)}},\\quad\\boldsymbol{p_2=\\frac{(f-\\gamma I)(f-\\alpha I)}{(\\beta-\\gamma)(\\beta-\\alpha)}},\\]\n\\[\\boldsymbol{p_3=\\frac{(f-\\alpha I)(f-\\beta I)}{(\\gamma-\\alpha)(\\gamma-\\beta)}}\\]\nとおく．$V$ は $\\alpha,\\beta,\\gamma$ の固有空間の直和である．$\\alpha$ の固有空間の上では，$f=\\alpha I$ なので，$p_1$ は恒等写像，$p_2,p_3$ は $0$ である．$\\beta,\\gamma$ の固有空間でも同じように，それぞれ $p_2,p_3$ だけが恒等写像で，残りは $0$ である．よって，どの固有空間の上でも $p_i^2=p_i$，$p_1+p_2+p_3=I$，$f=\\alpha p_1+\\beta p_2+\\gamma p_3$ が成り立ち，$V$ 全体でも成り立つ．"
    }
   ],
   "idea": {
-   "tex": "(1) $p$ は固有値 $0,1$ で対角化可能．\n(2) トレースをとって $\\sum\\mathrm{rank}p_i=n$．$V=\\sum\\mathrm{Im}p_i$ なので直和．$p_j\\boldsymbol v=\\sum_ip_ip_j\\boldsymbol v$ の分解の一意性から $p_ip_j=0$．\n(3) $(p+q)^2=p+q\\iff pq+qp=0$．左右から $p$ を掛けて $pq=qp$，$2pq=0$．"
+   "tex": "射影ではトレースと階数が等しいので，$p_1+p_2+p_3=I$ のトレースをとると，像の次元の和が $n$ になる．像の和が全体になることと合わせると直和で，分解の一意性から積が $0$ であることが分かる．"
   },
   "methods": [],
   "tags": [

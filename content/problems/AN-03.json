@@ -2538,23 +2538,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "$1_{\\mathbb Q}=\\lim\\lim\\cos^{2n}(\\pi m!x)$，トマエ関数，連続点がちょうど $\\mathbb Q$ の関数は存在しない",
-  "topic": "$1_{\\mathbb Q}=\\lim\\lim\\cos^{2n}(\\pi m!x)$，トマエ関数，連続点がちょうど $\\mathbb Q$ の関数は存在しない",
+  "theme": "有理数の全体と不連続関数",
+  "topic": "有理数の全体と不連続関数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\lim_{m\\to\\infty}\\lim_{n\\to\\infty}\\cos^{2n}(\\pi m!x)$ が $x\\in\\mathbb Q$ で $1$，$x\\notin\\mathbb Q$ で $0$ となることを示せ．\n  \\item トマエ関数 $T(x)=\\frac1q$（$x=\\frac pq$ 既約，$q\\geqq1$），$T(x)=0$（$x\\notin\\mathbb Q$）は無理数点で連続，有理数点で不連続であることを示せ．\n  \\item 任意の $f:\\mathbb R\\to\\mathbb R$ の連続点全体は可算個の開集合の共通部分（$G_\\delta$ 集合）であることを示し，ベールの定理を用いて，連続点全体がちょうど $\\mathbb Q$ となる関数は存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 各 $x\\in\\mathbb R$ に対し，$\\displaystyle\\lim_{m\\to\\infty}\\left(\\lim_{n\\to\\infty}\\{\\cos(\\pi m!x)\\}^{2n}\\right)$ を求めよ．\n\\item $x$ が有理数のとき，既約分数で $x=\\dfrac pq$（$q\\ge1$）と表して $T(x)=\\dfrac1q$，$x$ が無理数のとき $T(x)=0$ とする．$T:\\mathbb R\\to\\mathbb R$ が連続である点をすべて求めよ．\n\\item 連続である点の全体がちょうど $\\mathbb Q$ となる関数 $f:\\mathbb R\\to\\mathbb R$ は存在しないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明"
+   "tex": "(1) $x$ が有理数なら $1$，無理数なら $0$ (2) 無理数の全体 (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=\\frac pq$ なら $m\\geqq q$ で $m!x\\in\\mathbb Z$．無理数なら $|\\cos(\\pi m!x)|<1$．\n(2) 無理数 $x$ の近傍で分母 $\\leqq N$ の有理数は有限個なので除ける．有理数では無理数の列で $T=0$ に近づく．\n(3) $\\omega_f(x)=\\lim_{\\delta\\to0}\\sup_{|y-x|,|z-x|<\\delta}|f(y)-f(z)|$ とし，連続点 $=\\bigcap_k\\{\\omega_f<\\frac1k\\}$（各々開集合）．$\\mathbb Q=\\bigcap U_k$ なら $U_k$ は稠密開集合で，$\\bigcap U_k\\cap\\bigcap_{q\\in\\mathbb Q}(\\mathbb R\\setminus\\{q\\})=\\emptyset$ がベールの定理に反する．"
+    "tex": "(1) $x=\\frac pq$ なら，$m\\ge q$ で $m!x$ は整数だから，$\\cos^2(\\pi m!x)=1$ で，内側の極限は $1$．よって，値は $\\boldsymbol1$ である．$x$ が無理数なら，どの $m$ でも $m!x$ は整数でないので，$0\\le\\cos^2(\\pi m!x)<1$ で，内側の極限は $0$．よって，値は $\\boldsymbol0$ である．\n\n(2) \\textbf{有理数の点}　$x=\\frac pq$ に収束する無理数の列 $x_k$ をとると，$T(x_k)=0$ だが，$T(x)=\\frac1q\\ne0$．よって，$T$ は $x$ で連続でない．\n\n\\textbf{無理数の点}　$x$ を無理数，$\\varepsilon>0$ とし，$\\frac1M<\\varepsilon$ となる自然数 $M$ をとる．$(x-1,x+1)$ の中で，分母が $M$ 以下の有理数は有限個で，どれも $x$ と異なる．よって，$\\delta>0$ を小さくとれば，$(x-\\delta,x+\\delta)$ はそれらを含まない．$|y-x|<\\delta$ なら，$T(y)$ は $0$ か，$\\frac1M$ より小さい値なので，$|T(y)-T(x)|<\\varepsilon$．よって，$T$ は $x$ で連続である．\n\nしたがって，連続である点の全体は，\\textbf{無理数の全体}である．\n\n(3) $f:\\mathbb R\\to\\mathbb R$ と $k=1,2,\\dots$ に対し，$U_k$ を，「$x$ を含む開区間 $J$ で，すべての $y,z\\in J$ に対し $|f(y)-f(z)|\\le\\frac1k$ となるものがある」ような $x$ の全体とする．$x\\in U_k$ なら，その $J$ の点はすべて $U_k$ に入るので，$U_k$ は開集合である．\n\n$f$ が $x$ で連続であることは，すべての $k$ で $x\\in U_k$ となることと同値である．実際，連続なら，$|f(y)-f(x)|\\le\\frac1{2k}$ となる開区間をとればよい．逆に，$x\\in U_k$ なら，$x$ の近くで $|f(y)-f(x)|\\le\\frac1k$ となり，$k$ は任意なので連続である．よって，連続である点の全体は $\\bigcap_kU_k$ である．\n\nこれが $\\mathbb Q$ に等しいとする．$U_k\\supset\\mathbb Q$ なので，$U_k$ は稠密な開集合である．$\\mathbb R\\setminus\\{r\\}$（$r\\in\\mathbb Q$）も稠密な開集合で，これらは可算個である．ベールの範疇定理から，これらすべての共通部分は稠密で，とくに空でない．ところが\n\\[\\bigcap_kU_k\\cap\\bigcap_{r\\in\\mathbb Q}(\\mathbb R\\setminus\\{r\\})=\\mathbb Q\\setminus\\mathbb Q=\\emptyset\\]\nとなり，矛盾する．よって，そのような $f$ は存在しない．"
    }
   ],
   "idea": {
-   "tex": "(1) $x=\\frac pq$ なら $m\\geqq q$ で $m!x\\in\\mathbb Z$．無理数なら $|\\cos(\\pi m!x)|<1$．\n(2) 無理数 $x$ の近傍で分母 $\\leqq N$ の有理数は有限個なので除ける．有理数では無理数の列で $T=0$ に近づく．\n(3) $\\omega_f(x)=\\lim_{\\delta\\to0}\\sup_{|y-x|,|z-x|<\\delta}|f(y)-f(z)|$ とし，連続点 $=\\bigcap_k\\{\\omega_f<\\frac1k\\}$（各々開集合）．$\\mathbb Q=\\bigcap U_k$ なら $U_k$ は稠密開集合で，$\\bigcap U_k\\cap\\bigcap_{q\\in\\mathbb Q}(\\mathbb R\\setminus\\{q\\})=\\emptyset$ がベールの定理に反する．"
+   "tex": "(3) では，どんな関数でも，連続点の全体は可算個の開集合の共通部分になることを使う．$\\mathbb Q$ がこの形なら，可算個の稠密な開集合の共通部分が空になってしまい，ベールの範疇定理に反する．"
   },
   "methods": [],
   "tags": [
@@ -6862,23 +6862,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "閉包の境界が正測度となる開集合の構成",
-  "topic": "閉包の境界が正測度となる開集合の構成",
+  "theme": "閉包の境界の測度が正である開集合",
+  "topic": "閉包の境界の測度が正である開集合",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 第 $n$ 段で $2^{n-1}$ 個の中央開区間（長さ $4^{-n}$）を除く太いカントール集合 $C\\subset[0,1]$ の測度を求めよ．\n\\item $[0,1]\\setminus C$ の各成分区間 $(a,b)$ からその左半分 $(a,\\frac{a+b}2)$ を取り，その和集合を $O$ とする．$\\partial(\\overline O)\\supset C$ を示し，$\\partial(\\overline O)$ が正測度であることを示せ．\n\\item $O\\times(0,1)\\subset\\mathbb R^2$ は有限測度の開集合で，閉包の境界が正測度であることを示せ．\n\\end{enumerate}"
+   "tex": "閉区間 $[0,1]$ から始めて，第 $n$ 段（$n=1,2,\\dots$）で，残っている $2^{n-1}$ 個の閉区間のそれぞれから，中央の長さ $4^{-n}$ の開区間を除く．残った点の全体を $C$，除いた開区間の全体を $\\mathcal J$ とする．各 $(a,b)\\in\\mathcal J$ の左半分 $\\left(a,\\dfrac{a+b}2\\right)$ の和集合を $O$ とする．$m$ をルベーグ測度，$\\overline O$ を閉包，$\\partial$ を境界とする．\n\\begin{enumerate}\n\\item $m(C)$ と $m(O)$ を求めよ．\n\\item $C\\subset\\partial(\\overline O)$ を示せ．\n\\item $\\mathbb R^2$ の開集合 $V=O\\times(0,1)$ について，$\\partial(\\overline V)$ の（2次元の）測度は $\\dfrac12$ 以上であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 除去総量 $\\sum2^{n-1}4^{-n}=1/2$，測度 $1/2$．　(2) $C$ は $\\overline O$ に含まれる（各点の近くに成分区間がある）．$c\\in C$ の任意の近傍は右半分 $(\\frac{a+b}2,b)$ を含み，そこは $\\overline O$ の外．よって $c\\notin\\mathrm{int}\\,\\overline O$．測度 $\\ge1/2$．　(3) $\\partial(\\overline{O\\times(0,1)})\\supset C\\times[0,1]$ で測度 $\\ge1/2$．"
+   "tex": "(1) $m(C)=\\frac12$，$m(O)=\\frac14$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "成分区間を半分だけ使うと閉包が内点を持たない正測度集合を含む．"
+    "tex": "(1) 除いた区間は互いに交わらず，長さの和は $\\sum_{n=1}^\\infty2^{n-1}4^{-n}=\\frac12\\sum_{n=1}^\\infty2^{-n}=\\frac12$．よって $m(C)=1-\\frac12=\\boldsymbol{\\frac12}$．$O$ は，そのちょうど半分ずつを集めたものなので，$m(O)=\\boldsymbol{\\frac14}$．\n\n（第 $n$ 段のあとに残る閉区間の長さは，$2^{-n}\\left(1-\\sum_{k=1}^n2^{k-1}4^{-k}\\right)>2^{-n-1}>4^{-(n+1)}$ なので，次の段も実行できる．）\n\n(2) $c\\in C$，$\\varepsilon>0$ とする．第 $n$ 段のあとに残る $2^n$ 個の閉区間は長さが等しく，$2^{-n}$ 以下である．$2^{-n}<\\varepsilon$ となる $n$ をとり，$c$ を含む閉区間を $I$ とすると，$I\\subset(c-\\varepsilon,c+\\varepsilon)$．次の段で $I$ の中央から除く開区間を $(a,b)$ とすると，$(a,b)\\subset(c-\\varepsilon,c+\\varepsilon)$．\n\n・$\\left(a,\\frac{a+b}2\\right)\\subset O$ なので，$(c-\\varepsilon,c+\\varepsilon)$ は $O$ の点を含む．$\\varepsilon$ は任意なので，$c\\in\\overline O$．\n\n・$\\left(\\frac{a+b}2,b\\right)$ は開集合で，$O$ と交わらないから，$\\overline O$ とも交わらない．よって，$(c-\\varepsilon,c+\\varepsilon)$ は $\\overline O$ に含まれない．$\\varepsilon$ は任意なので，$c$ は $\\overline O$ の内点でない．\n\nしたがって $c\\in\\partial(\\overline O)$．\n\n(3) $\\overline V=\\overline O\\times[0,1]$ である．$c\\in C$，$0<y<1$ とする．(2) から $(c,y)\\in\\overline V$．また，$c$ のいくらでも近くに $\\overline O$ の外の点 $x$ があり，$(x,y)\\notin\\overline V$ なので，$(c,y)$ は $\\overline V$ の内点でない．よって $C\\times(0,1)\\subset\\partial(\\overline V)$ で，$\\partial(\\overline V)$ の測度は $m(C)\\cdot1=\\frac12$ 以上である．"
    }
   ],
   "idea": {
-   "tex": "成分区間を半分だけ使うと閉包が内点を持たない正測度集合を含む．"
+   "tex": "$C$ の点のいくらでも近くに，除いた区間が丸ごと入っている．その左半分は $O$ に入り，右半分は $O$ と交わらないので，$C$ の点は，$\\overline O$ の点でありながら内点にはなれない．"
   },
   "methods": [],
   "tags": [
