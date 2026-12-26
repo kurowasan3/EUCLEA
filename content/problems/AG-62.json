@@ -4143,23 +4143,23 @@
   "field": "AG-62",
   "level": 4,
   "minutes": 35,
-  "theme": "滑らかな2次超曲面上の直線族の次元",
-  "topic": "滑らかな2次超曲面上の直線族の次元",
+  "theme": "滑らかな2次超曲面に含まれる直線の族",
+  "topic": "滑らかな2次超曲面に含まれる直線の族",
   "statement": {
-   "tex": "$X\\subset\\mathbb{P}^n$ を $k$ 次元射影多様体とし，$F_1(X)$ を $X$ に含まれる直線全体とする．$\\dim F_1(X)\\le2k-2$ が成り立つ．\n\\begin{enumerate}\n\\item $Q\\subset\\mathbb{P}^{k+1}$ を滑らかな 2 次超曲面（$k\\ge2$）とする．$p\\in Q$ を通り $Q$ に含まれる直線全体は $(k-2)$ 次元の族をなすことを示せ．\n\\item 接続多様体 $\\{(p,L):p\\in L\\subset Q\\}$ を用いて $\\dim F_1(Q)=2k-3$ を示せ．\n\\item $k=2,3$ のとき $F_1(Q)$ を具体的に記述し，上界 $2k-2$ と比較せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb C$ 上で考える．$X\\subset\\mathbb P^n$ を $k$ 次元射影多様体とし，$X$ に含まれる直線全体のなす（グラスマン多様体の）閉部分集合を $F_1(X)$ とする．$\\dim F_1(X)\\le2k-2$ が成り立つことが知られている．$Q\\subset\\mathbb P^{k+1}$ を滑らかな2次超曲面（$k\\ge2$）とする．\n\\begin{enumerate}\n\\item $p\\in Q$ を通り $Q$ に含まれる直線の全体は，$\\mathbb P^{k-1}$ の滑らかな2次超曲面の点と1対1に対応し，$k-2$ 次元であることを示せ．\n\\item 接続多様体 $\\{(p,L)\\mid p\\in L\\subset Q\\}$ を用いて $\\dim F_1(Q)=2k-3$ を示せ．\n\\item $k=2,3$ のとき $F_1(Q)$ を具体的に記述し，上界 $2k-2$ と比較せよ．また，上界 $2k-2$ に等しくなる $X$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $p$ を通る $Q$ 上の直線は $T_pQ\\cap Q$ に含まれ，これは $p$ を頂点とする $Q^{k-2}$ 上の錐．よって $(k-2)$ 次元．　(2) 接続多様体の次元は $k+(k-2)$，各直線のファイバーは 1 次元なので $2k-3$．　(3) $k=2$：2 つの $\\mathbb{P}^1$ の非交和で次元 1 $<2$．$k=3$：$\\mathbb{P}^3$ で次元 3 $<4$．"
+   "tex": "(1)(2) 証明 (3) $k=2$：2つの $\\mathbb P^1$ の非交和で次元 $1<2$．$k=3$：$\\mathbb P^3$ で次元 $3<4$．等号の例は $X=\\mathbb P^k$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "点を通る直線の族と接続対応の次元計算．"
+    "tex": "$V=\\mathbb C^{k+2}$ とし，$Q=\\{[x]\\mid q(x)=0\\}$，$q(x)=B(x,x)$ とする（$B$ は対称双線形形式）．$Q$ が滑らかであることは，$B$ が非退化であることと同値である．\n\n(1) $p=[v]$，$q(v)=0$ とする．$w\\notin\\langle v\\rangle$ に対し，$p$ と $[w]$ を通る直線が $Q$ に含まれるのは\n\\[q(sv+tw)=2st\\,B(v,w)+t^2q(w)=0\\quad(\\text{すべての }s,t)\\]\nのとき，すなわち $B(v,w)=0$ かつ $q(w)=0$ のときである．\n\n$v^\\perp=\\{w\\mid B(v,w)=0\\}$ は $k+1$ 次元で，$q(v)=0$ から $v\\in v^\\perp$．$U=v^\\perp/\\langle v\\rangle$ は $k$ 次元で，$w\\in v^\\perp$ について $q(w+cv)=q(w)$ だから，$q$ は $U$ の上の2次形式 $\\bar q$ を定める．\n\n\\textbf{$\\bar q$ は非退化}　$w\\in v^\\perp$ が $v^\\perp$ のすべての元と直交するなら，$w\\in(v^\\perp)^\\perp=\\langle v\\rangle$（$B$ が非退化なので，直交補空間を2回とると元に戻る）．よって $U$ では $0$ である．\n\n$p$ を通る直線は $V/\\langle v\\rangle$ の1次元部分空間に対応するので，$p$ を通り $Q$ に含まれる直線は，$\\mathbb P(U)=\\mathbb P^{k-1}$ の滑らかな2次超曲面 $\\{\\bar q=0\\}$ の点と1対1に対応する．その次元は $k-2$ である（$k=2$ なら $\\mathbb P^1$ の2点）．\n\n(2) $I=\\{(p,L)\\mid p\\in L\\subset Q\\}$ とする．\n\n・$I\\to Q$，$(p,L)\\mapsto p$ は全射で，すべてのファイバーの次元は (1) により $k-2$．よって $\\dim I=k+(k-2)=2k-2$．\n\n・$I\\to F_1(Q)$，$(p,L)\\mapsto L$ は全射で，ファイバーは $L\\cong\\mathbb P^1$ だから1次元．よって $\\dim I=\\dim F_1(Q)+1$．\n\n（どちらでも，射影代数的集合の間の全射な射で，すべてのファイバーの次元が $d$ なら，次元の差が $d$ であることを使った．既約でないときは，既約成分ごとに考えればよい．）したがって $\\dim F_1(Q)=\\boldsymbol{2k-3}$．\n\n(3) \\textbf{$k=2$}　$\\mathbb P^3$ の滑らかな2次曲面は，座標変換で $x_0x_3=x_1x_2$ とでき，$\\mathbb P^1\\times\\mathbb P^1$ のセグレ埋め込みの像である．$\\{a\\}\\times\\mathbb P^1$ と $\\mathbb P^1\\times\\{b\\}$ は直線で，各点を1本ずつ通る．(1) により各点を通る直線はちょうど2本なので，直線はこれらですべてである．よって $F_1(Q)$ は2つの $\\mathbb P^1$ の非交和で，次元は $1<2$．\n\n\\textbf{$k=3$}　$F_1(Q)$ は $\\mathbb P^3$ である．これを示す．$W=\\mathbb C^4$ とし，$W$ の上の非退化な交代形式 $\\omega$ をとる．\n\n$\\wedge^2W$（6次元）の2次形式 $\\alpha\\mapsto\\alpha\\wedge\\alpha\\in\\wedge^4W\\cong\\mathbb C$ は非退化で，$\\mathbb P(\\wedge^2W)$ でのその零点の集合は，$W$ の2次元部分空間 $\\Lambda$ の全体 $G(2,4)$ である（$\\Lambda=\\langle a,b\\rangle$ に $[a\\wedge b]$ を対応させる）．$\\omega$ は $\\wedge^2W$ の上の1次形式とみなせ，その核 $V_0$ は5次元である．2次形式が $V_0$ の上でも非退化であることを確かめる．$W$ の基底 $e_1,\\dots,e_4$ を，$\\omega(e_1,e_2)=\\omega(e_3,e_4)=1$ で，ほかの $i<j$ では $\\omega(e_i,e_j)=0$ となるようにとる．$\\alpha=\\sum_{i<j}p_{ij}\\,e_i\\wedge e_j$ とすると\n\\[\\alpha\\wedge\\alpha=2(p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23})\\,e_1\\wedge e_2\\wedge e_3\\wedge e_4\\]\nで，$V_0$ は $p_{12}+p_{34}=0$ で定まる．$V_0$ の上では2次形式は $2(-p_{34}^2-p_{13}p_{24}+p_{14}p_{23})$ となり，5つの変数 $p_{34},p_{13},p_{24},p_{14},p_{23}$ について非退化である．$\\mathbb C$ 上の5変数の非退化2次形式は座標変換で互いに移り合うから\n\\[Q=G(2,4)\\cap\\mathbb P(V_0)=\\{\\Lambda\\subset W\\mid\\dim\\Lambda=2,\\ \\omega|_\\Lambda=0\\}\\]\nとしてよい．\n\n$G(2,4)$ に含まれる直線は，1次元の $\\ell$ と3次元の $H$（$\\ell\\subset H$）によって $\\{\\Lambda\\mid\\ell\\subset\\Lambda\\subset H\\}$ と表される（よく知られた事実）．これが $Q$ に含まれるのは，すべての $w\\in H$ について $\\omega(\\ell,w)=0$ となるとき，すなわち $H\\subset\\ell^\\perp$ のときである．$\\ell^\\perp$ は3次元なので $H=\\ell^\\perp$ であり，$\\omega$ は交代形式だから $\\ell\\subset\\ell^\\perp$ は必ず成り立つ．よって $Q$ の直線は $\\ell\\in\\mathbb P(W)=\\mathbb P^3$ と1対1に対応する（この対応は代数多様体の同型でもあるが，ここでは証明しない）．次元は $3<4$ で，(2) の $2\\cdot3-3$ と合う．\n\n\\textbf{等号の例}　$X=\\mathbb P^k$ なら，$F_1(X)$ は $\\mathbb C^{k+1}$ の2次元部分空間の全体で，次元は $2(k-1)=2k-2$．上界に等しい．滑らかな2次超曲面では，上界よりちょうど $1$ 小さい．"
    }
   ],
   "idea": {
-   "tex": "点を通る直線の族と接続対応の次元計算．"
+   "tex": "「直線が $Q$ に含まれる」を双線形形式で書くと，$p$ に対応するベクトル $v$ と直交する空間 $v^\\perp$ の問題になる．$v^\\perp/\\langle v\\rangle$ の上に，次元が2だけ小さい非退化な2次形式が現れる．"
   },
   "methods": [],
   "tags": [

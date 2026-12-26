@@ -7154,25 +7154,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-08",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "同伴行列は巡回的：$(x^2-1)^2$ の同伴行列のジョルダン形と可換な行列",
-  "topic": "同伴行列は巡回的：$(x^2-1)^2$ の同伴行列のジョルダン形と可換な行列",
+  "theme": "同伴行列と可換な行列",
+  "topic": "同伴行列と可換な行列",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&1\\\\-1&0&2&0\\end{pmatrix}$ とする．\n\\begin{enumerate}\n  \\item $A$ の固有多項式を求め，各固有空間が1次元であることを示せ．\n  \\item $A$ の最小多項式とジョルダン標準形を求めよ．\n  \\item $\\boldsymbol e_1$ が巡回ベクトル（$\\boldsymbol e_1,{}^tA\\boldsymbol e_1,\\dots$ が基底）であることを用いて，$A$ と可換な行列はすべて $A$ の多項式であることを示し，その全体の次元を求めよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&1\\\\-1&0&2&0\\end{pmatrix}$ を複素行列と考える．\n\\begin{enumerate}\n\\item $A$ の固有多項式を求め，各固有空間が1次元であることを示せ．\n\\item $A$ の最小多項式とジョルダン標準形を求めよ．\n\\item $B={}^tA$，$\\boldsymbol e_1={}^t(1,0,0,0)$ とする．$\\boldsymbol e_1,B\\boldsymbol e_1,B^2\\boldsymbol e_1,B^3\\boldsymbol e_1$ が $\\mathbb C^4$ の基底であることを示せ．\n\\item $A$ と可換な4次の複素正方行列は，$A$ の多項式に限ることを示せ．また，$A$ と可換な行列全体のなすベクトル空間の次元を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(x-1)^2(x+1)^2$；固有値 $1$：$(1,1,1,1)$，$-1$：$(1,-1,1,-1)$　(2) $(x-1)^2(x+1)^2$；$J_2(1)\\oplus J_2(-1)$　(3) 4次元"
+   "tex": "(1) $(x-1)^2(x+1)^2$，固有値 $1$ の固有空間は ${}^t(1,1,1,1)$，$-1$ の固有空間は ${}^t(1,-1,1,-1)$ で張られる (2) $(x-1)^2(x+1)^2$，$J_2(1)\\oplus J_2(-1)$ (3) 証明 (4) 証明，$4$ 次元"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 同伴行列の固有ベクトルは $(1,\\lambda,\\lambda^2,\\lambda^3)$ の形しかない（第1〜3行から決まる）．\n(2) 固有空間が1次元なので各固有値のジョルダン細胞は1個．\n(3) ${}^tA$ は $\\boldsymbol e_1$ を巡回ベクトルにもつ．$X$ が可換なら ${}^tX\\boldsymbol e_1=p({}^tA)\\boldsymbol e_1$ となる $p$（次数 $\\leqq3$）をとると ${}^tX=p({}^tA)$ が基底上で一致．"
+    "tex": "(1) $xI-A=\\begin{pmatrix}x&-1&0&0\\\\0&x&-1&0\\\\0&0&x&-1\\\\1&0&-2&x\\end{pmatrix}$ の第1列に，第2列の $x$ 倍，第3列の $x^2$ 倍，第4列の $x^3$ 倍を加えると，第1列は ${}^t(0,0,0,x^4-2x^2+1)$ になる．第1列で展開すると，残りの $3$ 次の小行列式は対角成分が $-1$ の下三角行列の行列式 $(-1)^3$ なので\n\\[\\det(xI-A)=(-1)^{4+1}(-1)^3(x^4-2x^2+1)=\\boldsymbol{(x-1)^2(x+1)^2}.\\]\n$A\\boldsymbol x=\\lambda\\boldsymbol x$ の第1〜3行は $x_2=\\lambda x_1$，$x_3=\\lambda x_2$，$x_4=\\lambda x_3$ なので，$\\boldsymbol x=x_1\\,{}^t(1,\\lambda,\\lambda^2,\\lambda^3)$．よって固有空間は1次元で，$\\lambda=1$ では ${}^t(1,1,1,1)$，$\\lambda=-1$ では ${}^t(1,-1,1,-1)$ で張られる．\n\n(2) 固有値 $\\lambda$ のジョルダン細胞の個数は，固有空間の次元に等しい．(1) により $\\lambda=\\pm1$ のそれぞれで1個で，その大きさは固有多項式での重複度 $2$ である．よって標準形は $\\boldsymbol{J_2(1)\\oplus J_2(-1)}$．最小多項式での $(x-\\lambda)$ の指数は $\\lambda$ の最大の細胞の大きさなので，最小多項式は $\\boldsymbol{(x-1)^2(x+1)^2}$．\n\n(3) $B={}^tA$ の第 $j$ 列は $A$ の第 $j$ 行である．$A$ の第1〜3行から $B\\boldsymbol e_1=\\boldsymbol e_2$，$B\\boldsymbol e_2=\\boldsymbol e_3$，$B\\boldsymbol e_3=\\boldsymbol e_4$．よって $\\boldsymbol e_1,B\\boldsymbol e_1,B^2\\boldsymbol e_1,B^3\\boldsymbol e_1$ は $\\boldsymbol e_1,\\boldsymbol e_2,\\boldsymbol e_3,\\boldsymbol e_4$ で，基底である．\n\n(4) $XA=AX$ とし，$Y={}^tX$ とおく．転置をとると $BY=YB$．(3) により，3次以下の多項式 $p$ で $Y\\boldsymbol e_1=p(B)\\boldsymbol e_1$ となるものがある．$k=0,1,2,3$ について\n\\[YB^k\\boldsymbol e_1=B^kY\\boldsymbol e_1=B^kp(B)\\boldsymbol e_1=p(B)B^k\\boldsymbol e_1.\\]\n$Y$ と $p(B)$ は基底の上で一致するので $Y=p(B)$．転置をとって $X=p(A)$．逆に，$A$ の多項式は $A$ と可換である．\n\nよって $A$ と可換な行列の全体は $\\{p(A)\\mid\\deg p\\le3\\}$ で，$I,A,A^2,A^3$ で張られる．最小多項式の次数が $4$ なので，$c_0I+c_1A+c_2A^2+c_3A^3=O$ となるのは $c_0=\\dots=c_3=0$ のときだけである．よって次元は $\\boldsymbol4$．\n\n\\textbf{仮定の役割}　この結論は，固有空間がどれも1次元であることに支えられている．例えば $A=I$ なら，すべての行列が可換（$16$ 次元）だが，$I$ の多項式はスカラー行列だけである．"
    }
   ],
   "idea": {
-   "tex": "(1) 同伴行列の固有ベクトルは $(1,\\lambda,\\lambda^2,\\lambda^3)$ の形しかない（第1〜3行から決まる）．\n(2) 固有空間が1次元なので各固有値のジョルダン細胞は1個．\n(3) ${}^tA$ は $\\boldsymbol e_1$ を巡回ベクトルにもつ．$X$ が可換なら ${}^tX\\boldsymbol e_1=p({}^tA)\\boldsymbol e_1$ となる $p$（次数 $\\leqq3$）をとると ${}^tX=p({}^tA)$ が基底上で一致．"
+   "tex": "巡回ベクトル $\\boldsymbol e_1$ があると，$B$ と可換な行列は $\\boldsymbol e_1$ の行き先だけで決まる．その行き先は $p(B)\\boldsymbol e_1$ の形に書けるので，行列そのものが $p(B)$ になる．"
   },
   "methods": [],
   "tags": [

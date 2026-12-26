@@ -11795,25 +11795,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-03",
-  "level": 4,
+  "level": 3,
   "minutes": 35,
-  "theme": "フビニの項別微分定理の応用：$s(x)=\\sum2^{-n}\\mathbf 1_{[q_n,1]}$ は狭義増加で $s'=0$ a.e.",
-  "topic": "フビニの項別微分定理の応用：$s(x)=\\sum2^{-n}\\mathbf 1_{[q_n,1]}$ は狭義増加で $s'=0$ a.e.",
+  "theme": "単調関数の級数の項別微分",
+  "topic": "単調関数の級数の項別微分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 単調増加関数の級数 $s=\\sum f_n$ が収束すれば $s'=\\sum f_n'$ a.e. を示せ．\n  \\item $\\{q_n\\}$ を $[0,1]$ の有理数の列挙とし $s(x)=\\sum2^{-n}\\mathbf 1_{[q_n,1]}(x)$ とする．$s$ は狭義増加で $s'=0$ a.e. であることを示せ．\n\\end{enumerate}"
+   "tex": "次の定理を使ってよい：単調増加関数 $g:[a,b]\\to\\mathbb R$ は，ほとんど至る所で微分可能で，$g'$ は可測，$g'\\ge0$，$\\displaystyle\\int_a^bg'\\,dx\\le g(b)-g(a)$ をみたす．\n\\begin{enumerate}\n\\item $f_n:[a,b]\\to\\mathbb R$（$n\\ge1$）は単調増加で，$s(x)=\\sum_{n=1}^\\infty f_n(x)$ が $[a,b]$ のすべての点で収束するとする．ほとんどすべての $x$ で $s'(x)=\\sum_{n=1}^\\infty f_n'(x)$ となることを示せ．\n\\item $[0,1]$ の有理数を $q_1,q_2,\\dots$ と番号づけ，$s(x)=\\sum_{n=1}^\\infty2^{-n}\\mathbf1_{[q_n,1]}(x)$ とする．$s$ は狭義単調増加だが，ほとんど至る所で $s'=0$ であることを示せ．\n\\item (1) の「単調増加」を除くと，級数が $[a,b]$ で一様収束し，各 $f_n$ が $C^1$ 級であっても，結論は成り立たないことを例で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) 各項の導関数は 0 a.e."
+   "tex": "(1)(2) 証明 (3) 例：$[0,\\pi]$ で，部分和が $\\frac{\\sin nx}n$ となる級数（$f_1=\\sin x$，$f_n=\\frac{\\sin nx}n-\\frac{\\sin(n-1)x}{n-1}$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 尾 $r_N=\\sum_{n>N}f_n$ に $\\int r_N'\\le r_N(b)-r_N(a)$ を使い，$\\sum_Nr_N(b)<\\infty$ となる部分列で $r_N'\\to0$ a.e.．\n(2) $x<y$ なら間に $q_n$ があり $s(y)-s(x)\\ge2^{-n}$．"
+    "tex": "(1) $r_N(x)=\\sum_{n>N}f_n(x)$ とおく．$s$ と $r_N$ は，単調増加関数の和の極限なので単調増加である．\n\n定理により，$s$，すべての $f_n$，すべての $r_N$ は，ほとんど至る所で微分可能である．微分できない点の集合は可算個の零集合の和で，零集合である．その外の点では，$s=\\sum_{n\\le N}f_n+r_N$ から\n\\[s'(x)=\\sum_{n\\le N}f_n'(x)+r_N'(x).\\qquad(\\ast)\\]\nよって，ほとんど至る所で $r_N'(x)\\to0$（$N\\to\\infty$）を示せばよい．\n\n$r_N=f_{N+1}+r_{N+1}$ で $f_{N+1}'\\ge0$ なので，$r_N'(x)\\ge r_{N+1}'(x)\\ge0$．したがって，極限 $\\rho(x)=\\lim_{N\\to\\infty}r_N'(x)\\ge0$ がある．$\\rho\\le r_N'$ だから，定理により，すべての $N$ について\n\\[0\\le\\int_a^b\\rho\\,dx\\le\\int_a^br_N'\\,dx\\le r_N(b)-r_N(a).\\]\n$s(a),s(b)$ の級数は収束するので，右辺は $N\\to\\infty$ で $0$ に近づく．よって $\\int_a^b\\rho\\,dx=0$ で，$\\rho\\ge0$ だから，ほとんど至る所で $\\rho=0$．\n\n(2) $f_n=2^{-n}\\mathbf1_{[q_n,1]}$ は単調増加で，$\\sum2^{-n}<\\infty$ から級数はすべての点で収束する．$f_n$ は $q_n$ 以外の点で微分可能で，$f_n'=0$．(1) により，ほとんど至る所で $s'=\\sum f_n'=0$．\n\n$x<y$ とすると，$x<q_n\\le y$ となる $n$ がある．$f_n(y)-f_n(x)=2^{-n}$ で，ほかの項の差は $0$ 以上だから，$s(y)-s(x)\\ge2^{-n}>0$．\n\nこの $s$ では $\\int_0^1s'\\,dx=0<s(1)-s(0)$ となり，定理の不等式は等号にならないことがある．\n\n(3) $[0,\\pi]$ で $F_n(x)=\\frac{\\sin nx}n$，$f_1=F_1$，$f_n=F_n-F_{n-1}$（$n\\ge2$）とする．部分和は $F_n$ で，$|F_n|\\le\\frac1n$ だから，級数は $s=0$ に一様収束する．各 $f_n$ は $C^\\infty$ 級である．一方，$\\sum_{n\\le N}f_n'(x)=F_N'(x)=\\cos Nx$ である．\n\n$0<x<\\pi$ のとき，$\\cos Nx$ は $s'(x)=0$ に収束しない．実際，$\\cos Nx\\to0$ とすると $\\cos2Nx=2\\cos^2Nx-1\\to-1$ となるが，$\\cos2Nx$ は $\\cos Nx$ の部分列なので $0$ に近づくはずで，矛盾する．よって，(1) の結論は $(0,\\pi)$ のどの点でも成り立たない．"
    }
   ],
   "idea": {
-   "tex": "(1) 尾 $r_N=\\sum_{n>N}f_n$ に $\\int r_N'\\le r_N(b)-r_N(a)$ を使い，$\\sum_Nr_N(b)<\\infty$ となる部分列で $r_N'\\to0$ a.e.．\n(2) $x<y$ なら間に $q_n$ があり $s(y)-s(x)\\ge2^{-n}$．"
+   "tex": "単調性があると，剰余の導関数は負にならず，番号について減少し，積分は剰余の増加量で押さえられる．この3つから，剰余の導関数はほとんど至る所で $0$ に近づく．"
   },
   "methods": [],
   "tags": [

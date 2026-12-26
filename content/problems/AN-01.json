@@ -5729,25 +5729,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-01",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "$\\int_1^Xt^{a-1}\\cos t\\,dt$ の $X,a$ に関する一様有界性（$|\\cdot|\\le3$）と $\\lim_n\\int_1^{e^n}t^{-1+1/n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}tdt$",
-  "topic": "$\\int_1^Xt^{a-1}\\cos t\\,dt$ の $X,a$ に関する一様有界性（$|\\cdot|\\le3$）と $\\lim_n\\int_1^{e^n}t^{-1+1/n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}tdt$",
+  "theme": "振動する積分の一様な評価と極限の交換",
+  "topic": "振動する積分の一様な評価と極限の交換",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $0<a\\le1$，$X\\ge1$ に対し $\\left|\\int_1^Xt^{a-1}\\cos t\\,dt\\right|\\le3$ を部分積分で示せ．\n  \\item $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^\\varepsilon}\\int_1^{2^n}t^{-1+\\frac1n}\\cos t\\,dt=0$（任意の $\\varepsilon>0$）を示せ．\n  \\item $\\displaystyle\\lim_{n\\to\\infty}\\int_1^{e^n}t^{-1+\\frac1n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}tdt$ を示せ．\n  \\item 対照的に $\\int_1^{e^n}t^{-1+\\frac1n}dt$ を求め，$n\\to\\infty$ で発散することを確かめよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $0\\le a\\le1$，$1\\le M\\le X$ に対し $\\displaystyle\\left|\\int_M^Xt^{a-1}\\cos t\\,dt\\right|\\le2M^{a-1}$ を示せ．\n\\item 任意の $\\varepsilon>0$ に対し $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^\\varepsilon}\\int_1^{2^n}t^{-1+\\frac1n}\\cos t\\,dt=0$ を示せ．\n\\item 広義積分 $\\displaystyle\\int_1^\\infty\\frac{\\cos t}t\\,dt$ が収束することと，$\\displaystyle\\lim_{n\\to\\infty}\\int_1^{e^n}t^{-1+\\frac1n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}t\\,dt$ を示せ．\n\\item $\\displaystyle\\int_1^{e^n}t^{-1+\\frac1n}\\,dt$ を求めよ．(3) の極限の交換を，$|t^{-1+\\frac1n}\\cos t|$ を可積分な関数で上から押さえる方法（優収束定理）で示せない理由を説明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $n(e-1)$"
+   "tex": "(1)(2)(3) 証明 (4) $n(e-1)$．$\\sup_n$ をとった優関数は $\\frac{|\\cos t|}t$ 以上で，$[1,\\infty)$ で可積分でないから"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int t^{a-1}\\cos t=[t^{a-1}\\sin t]_1^X+(1-a)\\int_1^Xt^{a-2}\\sin t$，第 1 項 $\\le2$，第 2 項 $\\le(1-a)\\int_1^\\infty t^{a-2}=1$．\n(3) $\\int_1^\\infty\\frac{\\cos t}t$ との差を $[1,M]$ と $[M,\\cdot]$ に分ける．$[1,M]$ では被積分関数が一様収束．裾は (1) と同じ部分積分で $\\frac2M+\\cdots$ と一様に小さい．\n(4) $n[t^{1/n}]_1^{e^n}=n(e-1)$．"
+    "tex": "(1) 部分積分により\n\\[\\int_M^Xt^{a-1}\\cos t\\,dt=X^{a-1}\\sin X-M^{a-1}\\sin M+(1-a)\\int_M^Xt^{a-2}\\sin t\\,dt.\\]\n$1-a\\ge0$ なので，最後の項の絶対値は $(1-a)\\int_M^Xt^{a-2}\\,dt=M^{a-1}-X^{a-1}$ 以下である（$a=1$ なら両方 $0$）．よって\n\\[\\left|\\int_M^Xt^{a-1}\\cos t\\,dt\\right|\\le X^{a-1}+M^{a-1}+(M^{a-1}-X^{a-1})=2M^{a-1}.\\]\n\n(2) $a=\\frac1n$，$M=1$，$X=2^n$ とすると，(1) により積分の絶対値は $n$ によらず $2$ 以下である．$n^{-\\varepsilon}\\cdot2\\to0$ だから，極限は $0$．\n\n(3) \\textbf{収束}　(1) で $a=0$ とすると，$1\\le M\\le X$ のとき $\\left|\\int_M^X\\frac{\\cos t}t\\,dt\\right|\\le\\frac2M$．$M\\to\\infty$ で右辺は $0$ に近づくので，コーシーの判定法により広義積分は収束する．また，$X\\to\\infty$ として $\\left|\\int_M^\\infty\\frac{\\cos t}t\\,dt\\right|\\le\\frac2M$．\n\n\\textbf{極限}　$M\\ge1$ を固定し，$e^n\\ge M$ となる $n$ を考える．\n\\begin{align*}\n&\\left|\\int_1^{e^n}t^{-1+\\frac1n}\\cos t\\,dt-\\int_1^\\infty\\frac{\\cos t}t\\,dt\\right|\\\\\n&\\le\\int_1^M\\frac{t^{1/n}-1}t\\,dt+\\left|\\int_M^{e^n}t^{-1+\\frac1n}\\cos t\\,dt\\right|+\\left|\\int_M^\\infty\\frac{\\cos t}t\\,dt\\right|\\\\\n&\\le(M^{1/n}-1)\\log M+2M^{-1+\\frac1n}+\\frac2M.\n\\end{align*}\n第1項では，$1\\le t\\le M$ で $0\\le t^{1/n}-1\\le M^{1/n}-1$ となることを，第2項では (1) を $a=\\frac1n$ で使った．$M$ を固定したまま $n\\to\\infty$ とすると $M^{1/n}\\to1$ なので，左辺の上極限は $\\frac4M$ 以下である．$M\\ge1$ は任意だから，上極限は $0$ であり，主張が示された．\n\n(4) $\\displaystyle\\int_1^{e^n}t^{-1+\\frac1n}\\,dt=\\Bigl[n\\,t^{1/n}\\Bigr]_1^{e^n}=\\boldsymbol{n(e-1)}$ で，$n\\to\\infty$ で発散する．\n\n優収束定理を使うには，すべての $n$ について $|t^{-1+\\frac1n}\\cos t|\\le g(t)$（$1\\le t\\le e^n$）となる可積分な $g$ が要る．各 $t$ で $n\\to\\infty$ とすると $g(t)\\ge\\frac{|\\cos t|}t$．しかし $|\\cos t|\\ge\\cos^2t=\\frac{1+\\cos2t}2$ で，$\\int_1^X\\frac{dt}{2t}\\to\\infty$，$\\int_1^X\\frac{\\cos2t}{2t}\\,dt$ は有界（(1) と同じ部分積分）だから，$\\int_1^\\infty\\frac{|\\cos t|}t\\,dt=\\infty$．よってそのような $g$ はない．\n\n(3) の収束は，関数の小ささではなく，符号の打ち消しによるものである．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int t^{a-1}\\cos t=[t^{a-1}\\sin t]_1^X+(1-a)\\int_1^Xt^{a-2}\\sin t$，第 1 項 $\\le2$，第 2 項 $\\le(1-a)\\int_1^\\infty t^{a-2}=1$．\n(3) $\\int_1^\\infty\\frac{\\cos t}t$ との差を $[1,M]$ と $[M,\\cdot]$ に分ける．$[1,M]$ では被積分関数が一様収束．裾は (1) と同じ部分積分で $\\frac2M+\\cdots$ と一様に小さい．\n(4) $n[t^{1/n}]_1^{e^n}=n(e-1)$．"
+   "tex": "絶対値をとると $\\int\\frac{dt}t$ の発散が残るが，部分積分をすると振動による打ち消しが $t^{a-2}$ という可積分な形に変わる．評価の定数が $a$ によらないことが，極限の交換を可能にする．"
   },
   "methods": [],
   "tags": [

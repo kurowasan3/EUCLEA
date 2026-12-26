@@ -3853,25 +3853,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-04",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "$\\frac{e^{iz}(1-iz)-1}{z^3}$ で $\\int_0^\\infty\\frac{\\sin x-x\\cos x}{x^3}dx=\\frac\\pi4$",
-  "topic": "$\\frac{e^{iz}(1-iz)-1}{z^3}$ で $\\int_0^\\infty\\frac{\\sin x-x\\cos x}{x^3}dx=\\frac\\pi4$",
+  "theme": "実軸上に極をもつ関数を使う実積分",
+  "topic": "実軸上に極をもつ関数を使う実積分",
   "statement": {
-   "tex": "$g(z)=\\dfrac{e^{iz}(1-iz)-1}{z^3}$ とする．\n\\begin{enumerate}\n  \\item 実数 $x$ で $\\mathrm{Im}\\bigl(e^{ix}(1-ix)\\bigr)=\\sin x-x\\cos x$ を示せ．\n  \\item $e^{iz}(1-iz)-1$ の原点での展開を求め，$g$ の原点での極の位数と留数を求めよ．\n  \\item 上半円 $C_R$ 上の積分が $R\\to\\infty$ で $0$ になることを示せ．\n  \\item 小半円 $C_\\varepsilon$ で原点を避けて，$\\displaystyle\\int_0^\\infty\\frac{\\sin x-x\\cos x}{x^3}dx=\\frac\\pi4$ を示せ．\n\\end{enumerate}"
+   "tex": "$g(z)=\\dfrac{e^{iz}(1-iz)-1}{z^3}$ とする．\n\\begin{enumerate}\n\\item 実数 $x\\ne0$ について $\\operatorname{Im}g(x)=\\dfrac{\\sin x-x\\cos x}{x^3}$ を示せ．\n\\item $g$ の原点での極の位数と留数を求めよ．\n\\item 上半平面の半円 $C_R:z=Re^{i\\theta}$（$0\\le\\theta\\le\\pi$）の上の積分が，$R\\to\\infty$ で $0$ に近づくことを示せ．\n\\item 広義積分 $\\displaystyle\\int_0^\\infty\\frac{\\sin x-x\\cos x}{x^3}\\,dx$ が収束することを示し，その値を求めよ．\n\\item $g$ の分子から $-1$ を除いた $g_0(z)=\\dfrac{e^{iz}(1-iz)}{z^3}$ では，原点は $3$ 位の極になる．それでも，$g_0$ を使って同じ値が得られることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\frac{z^2}2+\\frac{iz^3}3+\\cdots$；1位，留数 $\\frac12$　(3) 証明　(4) 証明"
+   "tex": "(1) 証明 (2) $1$ 位の極，留数 $\\frac12$ (3) 証明 (4) $\\frac\\pi4$ (5) 証明（$\\frac1{z^3}$ の小半円上の積分は $0$ で，$\\frac1{z^2}$ の項はない）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $e^{iz}(1-iz)=(1+iz-\\frac{z^2}2-\\frac{iz^3}6+\\cdots)(1-iz)$．\n(3) $|e^{iz}|\\leqq1$ で $|g|\\leqq\\frac{1+R}{R^3}+\\frac1{R^3}$．\n(4) 内部に極なし．小半円（時計回り）は $-\\pi i\\cdot\\frac12$．$\\mathrm{PV}\\int_{\\mathbb R}g=\\frac{\\pi i}2$，虚部をとって $\\int_{\\mathbb R}\\frac{\\sin x-x\\cos x}{x^3}=\\frac\\pi2$．"
+    "tex": "(1) $e^{ix}(1-ix)=(\\cos x+i\\sin x)(1-ix)$ の虚部は $\\sin x-x\\cos x$．$-1$ と $x^3$ は実数なので，主張が成り立つ．\n\n(2) $w=iz$ とおくと\n\\[e^w(1-w)=1+\\sum_{n\\ge1}\\Bigl(\\frac1{n!}-\\frac1{(n-1)!}\\Bigr)w^n=1-\\frac{w^2}2-\\frac{w^3}3-\\cdots\\]\nなので，$e^{iz}(1-iz)-1=\\dfrac{z^2}2+\\dfrac{iz^3}3+\\cdots$．よって $g(z)=\\dfrac1{2z}+\\dfrac i3+\\cdots$ となり，原点は $\\boldsymbol1$ \\textbf{位の極}で，留数は $\\boldsymbol{\\frac12}$．\n\n(3) 上半平面では $|e^{iz}|=e^{-\\operatorname{Im}z}\\le1$ なので，$C_R$ の上で $|g(z)|\\le\\dfrac{(1+R)+1}{R^3}$．弧の長さは $\\pi R$ だから，積分の絶対値は $\\dfrac{\\pi(R+2)}{R^2}\\to0$．\n\n(4) \\textbf{収束}　$\\varphi(x)=\\dfrac{\\sin x-x\\cos x}{x^3}$ とおく．(1)(2) から $x\\to0$ で $\\varphi(x)\\to\\frac13$ なので，$x=0$ の近くで有界である．$x\\ge1$ では $|\\varphi(x)|\\le\\dfrac{1+x}{x^3}\\le\\dfrac2{x^2}$ なので，積分は絶対収束する．\n\n\\textbf{値}　$0<\\varepsilon<R$ とし，$[-R,-\\varepsilon]$，上半平面の小半円 $C_\\varepsilon$（$-\\varepsilon$ から $\\varepsilon$ へ時計回り），$[\\varepsilon,R]$，$C_R$（反時計回り）をつないだ閉曲線を考える．$g$ は原点以外で正則なので，コーシーの積分定理により\n\\[\\int_{-R}^{-\\varepsilon}g\\,dx+\\int_{C_\\varepsilon}g\\,dz+\\int_\\varepsilon^Rg\\,dx+\\int_{C_R}g\\,dz=0.\\]\n原点の近くで $g(z)=\\dfrac1{2z}+h(z)$（$h$ は正則）と書ける．$C_\\varepsilon$ の上で $z=\\varepsilon e^{i\\theta}$，$\\theta$ は $\\pi$ から $0$ へ動くので\n\\[\\int_{C_\\varepsilon}\\frac{dz}{2z}=\\int_\\pi^0\\frac i2\\,d\\theta=-\\frac{\\pi i}2,\\qquad\\left|\\int_{C_\\varepsilon}h\\,dz\\right|\\le\\pi\\varepsilon\\max|h|\\to0.\\]\n虚部をとり，$\\varepsilon\\to0$，$R\\to\\infty$ とすると，(3) と $\\varphi$ の絶対収束から\n\\[\\int_{-\\infty}^\\infty\\varphi(x)\\,dx=\\frac\\pi2.\\]\n$\\varphi$ は，奇関数 $\\sin x-x\\cos x$ を奇関数 $x^3$ で割ったものなので偶関数である．よって求める値は $\\boldsymbol{\\dfrac\\pi4}$．\n\n(5) (2) の展開から $g_0(z)=\\dfrac1{z^3}+\\dfrac1{2z}+h(z)$ で，$\\dfrac1{z^2}$ の項はない．小半円の上で\n\\[\\int_{C_\\varepsilon}\\frac{dz}{z^3}=\\left[-\\frac1{2z^2}\\right]_{-\\varepsilon}^{\\varepsilon}=0\\]\nなので，$\\int_{C_\\varepsilon}g_0\\,dz\\to-\\dfrac{\\pi i}2$ は $g$ の場合と同じである．実軸の上では $g_0(x)-g(x)=\\dfrac1{x^3}$ が実数だから，虚部は変わらない．$C_R$ の上でも $|g_0|\\le\\dfrac{1+R}{R^3}$ で，積分は $0$ に近づく．よって (4) と同じ値 $\\dfrac\\pi4$ が得られる．\n\n\\textbf{注意}　$\\int_{C_\\varepsilon}g_0\\,dz$ 自身が収束したのは，$\\dfrac1{z^2}$ の項がないからである．一般に，$C_\\varepsilon$ の上での $z^{-m}$ の積分は，$m$ が $3$ 以上の奇数なら $0$，$m$ が偶数なら $\\dfrac{2\\varepsilon^{1-m}}{1-m}$ で，$\\varepsilon\\to0$ で発散する（$m=2$ なら $-\\dfrac2\\varepsilon$）．ただし，この値は実数なので，係数が実数なら虚部には現れない．虚部だけを使う計算では，実数係数の $\\dfrac1{z^2}$ の項があっても結果は変わらない．"
    }
   ],
   "idea": {
-   "tex": "(2) $e^{iz}(1-iz)=(1+iz-\\frac{z^2}2-\\frac{iz^3}6+\\cdots)(1-iz)$．\n(3) $|e^{iz}|\\leqq1$ で $|g|\\leqq\\frac{1+R}{R^3}+\\frac1{R^3}$．\n(4) 内部に極なし．小半円（時計回り）は $-\\pi i\\cdot\\frac12$．$\\mathrm{PV}\\int_{\\mathbb R}g=\\frac{\\pi i}2$，虚部をとって $\\int_{\\mathbb R}\\frac{\\sin x-x\\cos x}{x^3}=\\frac\\pi2$．"
+   "tex": "虚部だけが必要なので，実数の定数を足しても結果は変わらない．その自由度を使って $-1$ を加え，原点の極を1位に下げる．1位の極なら，小半円の積分は留数の半分で決まる．高い位数の極でどうなるかは，$z^{-m}$ の項を1つずつ積分すれば分かる．"
   },
   "methods": [],
   "tags": [

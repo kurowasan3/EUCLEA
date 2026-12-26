@@ -3304,25 +3304,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-09",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "位数 $50=2\\cdot5^2$ の群の分類：$\\mathbb Z/50,\\ \\mathbb Z/5\\times\\mathbb Z/10,\\ D_{25},\\ \\mathbb Z/5\\times D_5,\\ (\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$ の 5 種",
-  "topic": "位数 $50=2\\cdot5^2$ の群の分類：$\\mathbb Z/50,\\ \\mathbb Z/5\\times\\mathbb Z/10,\\ D_{25},\\ \\mathbb Z/5\\times D_5,\\ (\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$ の 5 種",
+  "theme": "位数 $50$ の群の分類",
+  "topic": "位数 $50$ の群の分類",
   "statement": {
-   "tex": "位数 50 の群を同型を除いてすべて決定せよ．とくに，シロー 5 部分群 $P$ への位数 2 の元の作用が $\\mathrm{Aut}(P)$ のどの共役類に属するかで場合分けせよ．"
+   "tex": "位数 $50$ の群を，同型を除いてすべて決定せよ．次の順に示せ．\n\\begin{enumerate}\n\\item シロー $5$ 部分群 $P$ は正規で，$G$ は $P$ と位数 $2$ の群の半直積であることを示す．\n\\item 位数 $2$ の元の $P$ への作用を，$\\operatorname{Aut}(P)$ の共役を除いてすべて求める．\n\\item 得られた群が互いに同型でないことを示す．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "5 種類：$\\mathbb Z/50$，$\\mathbb Z/5\\times\\mathbb Z/10$，$D_{25}$，$\\mathbb Z/5\\times D_5$，$(\\mathbb Z/5\\times\\mathbb Z/5)\\rtimes\\mathbb Z/2$（$-1$ 倍で作用）"
+   "tex": "5種類：$\\mathbb Z/50$，$\\mathbb Z/5\\times\\mathbb Z/10$，$D_{25}$，$\\mathbb Z/5\\times D_5$，$(\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$（$-1$ 倍で作用）．ここで $D_n$ は位数 $2n$ の二面体群"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$n_5=1$ で $G=P\\rtimes\\mathbb Z/2$．$P=\\mathbb Z/25$ のとき作用は自明か反転．$P=(\\mathbb Z/5)^2$ のとき位数 2 の作用は $GL_2(\\mathbb F_5)$ で $\\mathrm{diag}(1,1)$，$\\mathrm{diag}(1,-1)$，$\\mathrm{diag}(-1,-1)$ のいずれかと共役．"
+    "tex": "(1) シロー $5$ 部分群の個数 $n_5$ は $2$ の約数で $n_5\\equiv1\\pmod5$ なので，$n_5=1$．よって位数 $25$ の部分群 $P$ は正規である．位数 $2$ の元 $t$ をとると，$P\\cap\\langle t\\rangle=\\{1\\}$ で $|P||\\langle t\\rangle|=50$ だから，$G=P\\rtimes\\langle t\\rangle$．群の構造は，$P$ と，$\\varphi(x)=txt^{-1}$ で定まる $\\varphi\\in\\operatorname{Aut}(P)$（$\\varphi^2=1$）で決まる．\n\nまた，$\\psi\\in\\operatorname{Aut}(P)$ で $\\varphi$ を $\\psi\\varphi\\psi^{-1}$ に取りかえても，$(x,t^k)\\mapsto(\\psi(x),t^k)$ が半直積の同型を与える．したがって $\\varphi$ は共役を除いて考えればよい．\n\n(2) 位数が素数の平方の群は可換なので，$P\\cong\\mathbb Z/25$ または $(\\mathbb Z/5)^2$ である．\n\n\\textbf{$P=\\mathbb Z/25$}　$\\operatorname{Aut}(P)\\cong(\\mathbb Z/25)^\\times$ は位数 $20$ の巡回群で，位数 $2$ の元は $-1$ だけである．\n\n・$\\varphi=1$：$G\\cong\\mathbb Z/25\\times\\mathbb Z/2\\cong\\mathbb Z/50$．\n\n・$\\varphi=-1$：$G\\cong D_{25}$．\n\n\\textbf{$P=(\\mathbb Z/5)^2$}　$\\operatorname{Aut}(P)=GL_2(\\mathbb F_5)$．$\\varphi$ は $(x-1)(x+1)$ の根で，$\\mathbb F_5$ では $1\\ne-1$ だから，$\\varphi$ の最小多項式は異なる1次式の積である．よって $\\varphi$ は $\\mathbb F_5$ 上で対角化でき，対角成分は $\\pm1$．共役を除いて次の3つになる．\n\n・$\\operatorname{diag}(1,1)$：$G\\cong(\\mathbb Z/5)^2\\times\\mathbb Z/2\\cong\\mathbb Z/5\\times\\mathbb Z/10$．\n\n・$\\operatorname{diag}(1,-1)$：第1成分は $t$ と可換なので，$G\\cong\\mathbb Z/5\\times D_5$．\n\n・$\\operatorname{diag}(-1,-1)$：$G\\cong(\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$（$-1$ 倍で作用）．\n\n(3) $P$ は $G$ のただ1つのシロー $5$ 部分群なので，$P$ が巡回群かどうかは $G$ の同型類で決まる．よって $P$ が同じ型のものどうしを，中心 $Z(G)$ の位数で比べればよい．\n\n$\\varphi\\ne1$ のとき，$xt$（$x\\in P$）は $\\varphi$ で動く $P$ の元と可換でないから，中心は $P$ に含まれ，$Z(G)=\\{x\\in P\\mid\\varphi(x)=x\\}$ である．したがって位数は\n\n・$P=\\mathbb Z/25$：$\\varphi=1$ で $50$，$\\varphi=-1$ で $1$（$2x=0$ なら $x=0$）．\n\n・$P=(\\mathbb Z/5)^2$：$\\operatorname{diag}(1,1)$ で $50$，$\\operatorname{diag}(1,-1)$ で $5$，$\\operatorname{diag}(-1,-1)$ で $1$．\n\nそれぞれの中で位数がすべて異なるので，$\\boldsymbol5$ 種類は互いに同型でない．"
    }
   ],
   "idea": {
-   "tex": "$n_5=1$ で $G=P\\rtimes\\mathbb Z/2$．$P=\\mathbb Z/25$ のとき作用は自明か反転．$P=(\\mathbb Z/5)^2$ のとき位数 2 の作用は $GL_2(\\mathbb F_5)$ で $\\mathrm{diag}(1,1)$，$\\mathrm{diag}(1,-1)$，$\\mathrm{diag}(-1,-1)$ のいずれかと共役．"
+   "tex": "作用 $\\varphi$ は $\\varphi^2=1$ をみたす $P$ の自己同型である．$P=(\\mathbb Z/5)^2$ なら $\\varphi$ は $\\mathbb F_5$ 上の行列で，$x^2-1$ が異なる1次式の積になることから対角化できる．"
   },
   "methods": [],
   "tags": [

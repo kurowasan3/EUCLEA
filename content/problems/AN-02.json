@@ -2900,25 +2900,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-02",
-  "level": 4,
+  "level": 3,
   "minutes": 45,
-  "theme": "変数変換 $x=\\frac{\\sin\\theta}{\\cos\\varphi},\\ y=\\frac{\\sin\\varphi}{\\cos\\theta}$ で $\\sum\\frac1{(2n+1)^2}=\\frac{\\pi^2}8$",
-  "topic": "変数変換 $x=\\frac{\\sin\\theta}{\\cos\\varphi},\\ y=\\frac{\\sin\\varphi}{\\cos\\theta}$ で $\\sum\\frac1{(2n+1)^2}=\\frac{\\pi^2}8$",
+  "theme": "三角形の上の変数変換と重積分",
+  "topic": "三角形の上の変数変換と重積分",
   "statement": {
-   "tex": "三角形 $T=\\{(\\theta,\\varphi)\\mid\\theta,\\varphi>0,\\ \\theta+\\varphi<\\pi/2\\}$ 上で $\\Phi(\\theta,\\varphi)=\\left(\\dfrac{\\sin\\theta}{\\cos\\varphi},\\dfrac{\\sin\\varphi}{\\cos\\theta}\\right)$ とする．\n\\begin{enumerate}\n  \\item $\\Phi$ のヤコビアンが $1-x^2y^2$（$(x,y)=\\Phi(\\theta,\\varphi)$）であることを示せ．\n  \\item $\\Phi$ は $T$ から $(0,1)^2$ への全単射であることを示せ．\n  \\item $\\displaystyle\\iint_{(0,1)^2}\\frac{dxdy}{1-x^2y^2}=\\frac{\\pi^2}8$ を示せ．\n  \\item 左辺を級数展開して $\\displaystyle\\sum_{n\\geqq0}\\frac1{(2n+1)^2}=\\frac{\\pi^2}8$ を導き，$\\displaystyle\\sum_{n\\geqq1}\\frac1{n^2}=\\frac{\\pi^2}6$ を示せ．\n\\end{enumerate}"
+   "tex": "三角形 $T=\\{(\\theta,\\varphi)\\mid\\theta,\\varphi>0,\\ \\theta+\\varphi<\\pi/2\\}$ の上で $\\Phi(\\theta,\\varphi)=\\left(\\dfrac{\\sin\\theta}{\\cos\\varphi},\\dfrac{\\sin\\varphi}{\\cos\\theta}\\right)$ とする．\n\\begin{enumerate}\n\\item $\\Phi$ のヤコビアンが $1-x^2y^2$（$(x,y)=\\Phi(\\theta,\\varphi)$）であることを示せ．\n\\item $\\Phi$ は $T$ から $(0,1)^2$ への全単射であることを示せ．\n\\item $\\displaystyle\\iint_{(0,1)^2}\\frac{dxdy}{1-x^2y^2}$ を求めよ．\n\\item (3) の積分を級数で表して $\\displaystyle\\sum_{n\\ge0}\\frac1{(2n+1)^2}$ の値を求め，$\\displaystyle\\sum_{n\\ge1}\\frac1{n^2}$ の値を導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\mathrm{area}(T)=\\frac{\\pi^2}8$　(4) $\\sum\\frac1{n^2}=\\frac43\\sum\\frac1{(2n+1)^2}=\\frac{\\pi^2}6$"
+   "tex": "(1)(2) 証明 (3) $\\frac{\\pi^2}8$ (4) $\\frac{\\pi^2}8$，$\\frac{\\pi^2}6$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\det\\begin{pmatrix}\\frac{\\cos\\theta}{\\cos\\varphi}&\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\varphi}\\\\\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\theta}&\\frac{\\cos\\varphi}{\\cos\\theta}\\end{pmatrix}=1-\\tan^2\\theta\\tan^2\\varphi=1-x^2y^2$．\n(2) $\\theta+\\varphi<\\frac\\pi2\\iff\\sin\\theta<\\cos\\varphi$ かつ $\\sin\\varphi<\\cos\\theta$ なので像は $(0,1)^2$ に入る．逆写像 $\\theta=\\arctan\\left(x\\sqrt{\\frac{1-y^2}{1-x^2}}\\right)$，$\\varphi=\\arctan\\left(y\\sqrt{\\frac{1-x^2}{1-y^2}}\\right)$ が存在する．\n(3) 変数変換公式で $\\iint_T1\\,d\\theta d\\varphi$．\n(4) $\\frac1{1-x^2y^2}=\\sum(xy)^{2n}$ を項別積分（単調収束）．$\\sum\\frac1{n^2}=\\sum_{\\text{奇}}+\\frac14\\sum\\frac1{n^2}$．"
+    "tex": "(1) $\\dfrac{\\partial(x,y)}{\\partial(\\theta,\\varphi)}=\\det\\begin{pmatrix}\\dfrac{\\cos\\theta}{\\cos\\varphi}&\\dfrac{\\sin\\theta\\sin\\varphi}{\\cos^2\\varphi}\\\\\\dfrac{\\sin\\theta\\sin\\varphi}{\\cos^2\\theta}&\\dfrac{\\cos\\varphi}{\\cos\\theta}\\end{pmatrix}=1-\\tan^2\\theta\\tan^2\\varphi$．$xy=\\tan\\theta\\tan\\varphi$ なので，これは $1-x^2y^2$ に等しい．\n\n(2) \\textbf{像は $(0,1)^2$ に入る}　$(\\theta,\\varphi)\\in T$ なら $0<\\theta<\\frac\\pi2-\\varphi<\\frac\\pi2$ なので，$0<\\sin\\theta<\\sin(\\frac\\pi2-\\varphi)=\\cos\\varphi$．よって $0<x<1$．$y$ も，$\\theta$ と $\\varphi$ を入れかえて $0<y<1$．\n\n\\textbf{単射}　$(x,y)=\\Phi(\\theta,\\varphi)$ とすると $\\sin\\theta=x\\cos\\varphi$，$\\sin\\varphi=y\\cos\\theta$．2乗すると\n\\[\\sin^2\\theta=x^2(1-\\sin^2\\varphi),\\qquad\\sin^2\\varphi=y^2(1-\\sin^2\\theta).\\]\n$x^2y^2\\ne1$ なので，この連立1次方程式はただ1つの解をもち\n\\[\\sin^2\\theta=\\frac{x^2(1-y^2)}{1-x^2y^2},\\qquad\\sin^2\\varphi=\\frac{y^2(1-x^2)}{1-x^2y^2}.\\qquad(\\ast)\\]\n$\\theta,\\varphi\\in(0,\\frac\\pi2)$ なので，$\\theta,\\varphi$ は $(x,y)$ から決まる．\n\n\\textbf{全射}　$(x,y)\\in(0,1)^2$ とする．$(\\ast)$ の右辺は正で，$1$ から引くとそれぞれ $\\dfrac{1-x^2}{1-x^2y^2}>0$，$\\dfrac{1-y^2}{1-x^2y^2}>0$ なので，どちらも $(0,1)$ に入る．よって $(\\ast)$ をみたす $\\theta,\\varphi\\in(0,\\frac\\pi2)$ がある．このとき $x^2\\cos^2\\varphi=\\dfrac{x^2(1-y^2)}{1-x^2y^2}=\\sin^2\\theta$ で，両辺の平方根をとって $\\sin\\theta=x\\cos\\varphi$．同じように $\\sin\\varphi=y\\cos\\theta$．さらに $\\sin\\theta=x\\cos\\varphi<\\cos\\varphi=\\sin(\\frac\\pi2-\\varphi)$ から $\\theta<\\frac\\pi2-\\varphi$．よって $(\\theta,\\varphi)\\in T$ で，$\\Phi(\\theta,\\varphi)=(x,y)$．\n\n(3) $\\Phi$ は $C^1$ 級の全単射で，ヤコビアン $1-x^2y^2$ は正だから，逆写像も $C^1$ 級である．正の関数についての変数変換の公式により\n\\[\\iint_{(0,1)^2}\\frac{dxdy}{1-x^2y^2}=\\iint_T\\frac{1-x^2y^2}{1-x^2y^2}\\,d\\theta d\\varphi=(T\\text{ の面積})=\\frac12\\Bigl(\\frac\\pi2\\Bigr)^2=\\boldsymbol{\\frac{\\pi^2}8}.\\]\n\n(4) $(0,1)^2$ の上で $\\dfrac1{1-x^2y^2}=\\sum_{n\\ge0}x^{2n}y^{2n}$．各項は正なので，単調収束定理により項別に積分できて\n\\[\\frac{\\pi^2}8=\\sum_{n\\ge0}\\int_0^1x^{2n}dx\\int_0^1y^{2n}dy=\\sum_{n\\ge0}\\frac1{(2n+1)^2}.\\]\n$S=\\sum_{n\\ge1}\\frac1{n^2}$ は収束し，偶数の項の和は $\\sum\\frac1{(2n)^2}=\\frac S4$ なので，$S=\\dfrac{\\pi^2}8+\\dfrac S4$．よって $S=\\boldsymbol{\\dfrac{\\pi^2}6}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\det\\begin{pmatrix}\\frac{\\cos\\theta}{\\cos\\varphi}&\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\varphi}\\\\\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\theta}&\\frac{\\cos\\varphi}{\\cos\\theta}\\end{pmatrix}=1-\\tan^2\\theta\\tan^2\\varphi=1-x^2y^2$．\n(2) $\\theta+\\varphi<\\frac\\pi2\\iff\\sin\\theta<\\cos\\varphi$ かつ $\\sin\\varphi<\\cos\\theta$ なので像は $(0,1)^2$ に入る．逆写像 $\\theta=\\arctan\\left(x\\sqrt{\\frac{1-y^2}{1-x^2}}\\right)$，$\\varphi=\\arctan\\left(y\\sqrt{\\frac{1-x^2}{1-y^2}}\\right)$ が存在する．\n(3) 変数変換公式で $\\iint_T1\\,d\\theta d\\varphi$．\n(4) $\\frac1{1-x^2y^2}=\\sum(xy)^{2n}$ を項別積分（単調収束）．$\\sum\\frac1{n^2}=\\sum_{\\text{奇}}+\\frac14\\sum\\frac1{n^2}$．"
+   "tex": "$xy=\\tan\\theta\\tan\\varphi$ なので，ヤコビアンがちょうど被積分関数の分母になり，積分は三角形の面積になる．全単射であることは，$\\sin\\theta=x\\cos\\varphi$，$\\sin\\varphi=y\\cos\\theta$ を $\\sin^2\\theta,\\sin^2\\varphi$ の連立1次方程式とみて解くと分かる．"
   },
   "methods": [],
   "tags": [
@@ -4639,25 +4639,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-02",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "平面 $x+y+z=0$ 上に制限した2次形式の最大・最小と固有値の交互性",
-  "topic": "平面 $x+y+z=0$ 上に制限した2次形式の最大・最小と固有値の交互性",
+  "theme": "平面に制限した2次形式の最大・最小と固有値",
+  "topic": "平面に制限した2次形式の最大・最小と固有値",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}2&1&-2\\\\1&2&-2\\\\-2&-2&1\\end{pmatrix}$，$Q(\\boldsymbol x)={}^t\\boldsymbol xA\\boldsymbol x$ とする．\n\\begin{enumerate}\n  \\item $A$ の固有値と固有ベクトルを求め，単位球面上の $Q$ の最大値・最小値を求めよ．\n  \\item 平面 $\\Pi=\\{x+y+z=0\\}$ と単位球面の交わり上での $Q$ の最大値・最小値と，それをとる点を求めよ．\n  \\item (2) の最大値・最小値を $\\mu_1\\leqq\\mu_2$，$A$ の固有値を $\\lambda_1\\leqq\\lambda_2\\leqq\\lambda_3$ とするとき $\\lambda_1\\leqq\\mu_1\\leqq\\lambda_2\\leqq\\mu_2\\leqq\\lambda_3$ を確かめ，一般にこの交互性が成り立つ理由を述べよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}2&1&-2\\\\1&2&-2\\\\-2&-2&1\\end{pmatrix}$，$Q(\\boldsymbol x)={}^t\\boldsymbol xA\\boldsymbol x$ とする．\n\\begin{enumerate}\n\\item $A$ の固有値と固有ベクトルを求め，単位球面の上での $Q$ の最大値・最小値を求めよ．\n\\item 平面 $\\Pi=\\{x+y+z=0\\}$ と単位球面の交わりの上での $Q$ の最大値・最小値と，それをとる点を求めよ．\n\\item 一般に，3次の実対称行列 $A$ の固有値を $\\lambda_1\\le\\lambda_2\\le\\lambda_3$ とし，原点を通る平面 $\\Pi$ と単位球面の交わりの上での $Q$ の最小値を $\\mu_1$，最大値を $\\mu_2$ とする．$\\lambda_1\\le\\mu_1\\le\\lambda_2\\le\\mu_2\\le\\lambda_3$ を証明し，(1)(2) の値で確かめよ．\n\\item (3) で，$\\mu_1=\\lambda_1$ かつ $\\mu_2=\\lambda_3$ となる平面 $\\Pi$ が必ず存在することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-1$：$(1,1,2)$，$1$：$(-1,1,0)$，$5$：$(-1,-1,1)$；最大 $5$，最小 $-1$　(2) 最小 $1$（$\\pm\\frac1{\\sqrt2}(-1,1,0)$），最大 $\\frac{13}3$（$\\pm\\frac1{\\sqrt6}(1,1,-2)$）　(3) $-1\\leqq1\\leqq1\\leqq\\frac{13}3\\leqq5$"
+   "tex": "(1) $-1$：${}^t(1,1,2)$，$1$：${}^t(-1,1,0)$，$5$：${}^t(-1,-1,1)$．最大値 $5$，最小値 $-1$ (2) 最小値 $1$（$\\pm\\frac1{\\sqrt2}(1,-1,0)$），最大値 $\\frac{13}3$（$\\pm\\frac1{\\sqrt6}(1,1,-2)$） (3) 証明，$-1\\le1\\le1\\le\\frac{13}3\\le5$ (4) 証明（$\\lambda_1,\\lambda_3$ の固有ベクトルが張る平面）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\Pi$ の正規直交基底 $\\frac1{\\sqrt2}(1,-1,0)$，$\\frac1{\\sqrt6}(1,1,-2)$ で $Q$ の $2\\times2$ 行列を作る：$\\mathrm{diag}(1,\\frac{13}3)$．\n(3) クーラン–フィッシャーのミニマックス原理：2次元部分空間への制限の固有値は元の固有値と交互に並ぶ．"
+    "tex": "(1) $A\\,{}^t(1,1,2)=-{}^t(1,1,2)$，$A\\,{}^t(-1,1,0)={}^t(-1,1,0)$，$A\\,{}^t(-1,-1,1)=5\\,{}^t(-1,-1,1)$ が直接の計算で分かる．3つの値が異なるので，固有値は $\\boldsymbol{-1,1,5}$ ですべてである（固有値の和 $5$ は $A$ の対角成分の和に等しい）．\n\n固有ベクトルを正規化した正規直交基底 $\\boldsymbol v_1,\\boldsymbol v_2,\\boldsymbol v_3$（固有値 $-1,1,5$ の順）で $\\boldsymbol x=\\sum c_i\\boldsymbol v_i$ と書くと，$\\sum c_i^2=1$ のとき $Q(\\boldsymbol x)=-c_1^2+c_2^2+5c_3^2$．よって最大値は $\\boldsymbol5$，最小値は $\\boldsymbol{-1}$．\n\n(2) $\\Pi$ の正規直交基底 $\\boldsymbol u_1=\\frac1{\\sqrt2}{}^t(1,-1,0)$，$\\boldsymbol u_2=\\frac1{\\sqrt6}{}^t(1,1,-2)$ をとる．$A\\boldsymbol u_1=\\boldsymbol u_1$，$A\\,{}^t(1,1,-2)={}^t(7,7,-6)$ なので\n\\[Q(\\boldsymbol u_1)=1,\\qquad Q(\\boldsymbol u_2)=\\frac{7+7+12}6=\\frac{13}3,\\qquad{}^t\\boldsymbol u_1A\\boldsymbol u_2=0.\\]\n$\\boldsymbol x=s\\boldsymbol u_1+t\\boldsymbol u_2$（$s^2+t^2=1$）では $Q(\\boldsymbol x)=s^2+\\frac{13}3t^2$．よって最小値は $\\boldsymbol1$（$t=0$，点 $\\pm\\boldsymbol u_1$），最大値は $\\boldsymbol{\\frac{13}3}$（$s=0$，点 $\\pm\\boldsymbol u_2$）．\n\n(3) $\\boldsymbol v_1,\\boldsymbol v_2,\\boldsymbol v_3$ を $\\lambda_1,\\lambda_2,\\lambda_3$ に対する固有ベクトルからなる正規直交基底とする．(1) と同じ計算で，単位ベクトル $\\boldsymbol x=\\sum c_i\\boldsymbol v_i$ について $Q(\\boldsymbol x)=\\sum\\lambda_ic_i^2$．\n\n\\textbf{両端}　$\\lambda_1\\le Q(\\boldsymbol x)\\le\\lambda_3$ がすべての単位ベクトルで成り立つので，$\\lambda_1\\le\\mu_1$，$\\mu_2\\le\\lambda_3$．\n\n\\textbf{$\\mu_1\\le\\lambda_2$}　$\\Pi$ と $\\langle\\boldsymbol v_1,\\boldsymbol v_2\\rangle$ はどちらも2次元なので，共通部分の次元は $2+2-3=1$ 以上である．そこから単位ベクトル $\\boldsymbol x=c_1\\boldsymbol v_1+c_2\\boldsymbol v_2$ をとると，$\\mu_1\\le Q(\\boldsymbol x)=\\lambda_1c_1^2+\\lambda_2c_2^2\\le\\lambda_2$．\n\n\\textbf{$\\lambda_2\\le\\mu_2$}　$\\Pi$ と $\\langle\\boldsymbol v_2,\\boldsymbol v_3\\rangle$ の共通部分から単位ベクトル $\\boldsymbol x$ をとると，$\\mu_2\\ge Q(\\boldsymbol x)=\\lambda_2c_2^2+\\lambda_3c_3^2\\ge\\lambda_2$．\n\n(1)(2) の値では $-1\\le1\\le1\\le\\frac{13}3\\le5$ となり，確かに成り立つ．\n\n(4) $\\Pi=\\langle\\boldsymbol v_1,\\boldsymbol v_3\\rangle$ とすると，$\\boldsymbol v_1,\\boldsymbol v_3\\in\\Pi$ なので $\\mu_1\\le\\lambda_1$，$\\mu_2\\ge\\lambda_3$．(3) と合わせて等号が成り立つ．\n\n\\textbf{一般化}　$n$ 次の実対称行列 $A$ の固有値を $\\lambda_1\\le\\dots\\le\\lambda_n$ とする．$n-1$ 次元の部分空間の正規直交基底を並べた $n\\times(n-1)$ 行列を $U$ とし，${}^tUAU$ の固有値を $\\mu_1\\le\\dots\\le\\mu_{n-1}$ とすると，$\\lambda_i\\le\\mu_i\\le\\lambda_{i+1}$（$1\\le i\\le n-1$）が成り立つ．部分空間の次元を数える同じ考え方で示せるが，ここでは証明を省く．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\Pi$ の正規直交基底 $\\frac1{\\sqrt2}(1,-1,0)$，$\\frac1{\\sqrt6}(1,1,-2)$ で $Q$ の $2\\times2$ 行列を作る：$\\mathrm{diag}(1,\\frac{13}3)$．\n(3) クーラン–フィッシャーのミニマックス原理：2次元部分空間への制限の固有値は元の固有値と交互に並ぶ．"
+   "tex": "3次元空間の中で，2つの平面は必ず $\\boldsymbol0$ 以外の共通のベクトルをもつ．$\\Pi$ と「2つの固有ベクトルが張る平面」の共通のベクトルで $Q$ の値を見ると，$\\lambda_2$ との大小が分かる．"
   },
   "methods": [],
   "tags": [

@@ -3342,25 +3342,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "GE-16",
-  "level": 4,
+  "level": 3,
   "minutes": 45,
-  "theme": "トーラスの線形写像のレフシェッツ数 $L(f_A)=\\det(I-A)$ と周期点の個数 $|\\det(I-A^n)|$：猫写像 $\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ で 1, 5, 16",
-  "topic": "トーラスの線形写像のレフシェッツ数 $L(f_A)=\\det(I-A)$ と周期点の個数 $|\\det(I-A^n)|$：猫写像 $\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ で 1, 5, 16",
+  "theme": "トーラスの線形写像の不動点とレフシェッツ数",
+  "topic": "トーラスの線形写像の不動点とレフシェッツ数",
   "statement": {
-   "tex": "$A\\in M_2(\\mathbb Z)$，$\\det(I-A)\\ne0$ とし，$f_A:T^2\\to T^2$ を誘導写像とする．\n\\begin{enumerate}\n  \\item $f_A^*$ の $H^0,H^1,H^2$ 上の作用を求め，レフシェッツ数 $L(f_A)=\\det(I-A)$ を示せ．\n  \\item $f_A$ の不動点の個数は $|\\det(I-A)|$ であることを直接示せ（$(A-I)x\\in\\mathbb Z^2$）．\n  \\item $A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ のとき，$f_A^n$ の不動点の個数を $n=1,2,3$ について求めよ．\n  \\item $A=-I$ のとき不動点を列挙し，各不動点の指数を求めよ．\n\\end{enumerate}"
+   "tex": "$A\\in M_2(\\mathbb Z)$ は $\\det(I-A)\\ne0$ をみたすとし，$f_A:T^2\\to T^2$（$T^2=\\mathbb R^2/\\mathbb Z^2$）を $x\\mapsto Ax$ が誘導する写像とする．レフシェッツ数を $L(f)=\\sum_i(-1)^i\\operatorname{tr}\\bigl(f^*|H^i(T^2;\\mathbb R)\\bigr)$ で定める．\n\\begin{enumerate}\n\\item $f_A^*$ の $H^0,H^1,H^2$ への作用を求め，$L(f_A)=\\det(I-A)$ を示せ．\n\\item $f_A$ の不動点の個数が $|\\det(I-A)|$ であることを，レフシェッツの不動点定理を使わずに示せ．\n\\item 不動点 $x_0$ の指数を，$x_0$ のまわりの局所座標 $u$ で $u\\mapsto u-f_A(u)$ が $0$ のまわりで定める写像度とする．各不動点の指数を求め，指数の和が $L(f_A)$ に等しいことを確かめよ．\n\\item $A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ のとき，$f_A^n$ の不動点の個数を $n=1,2,3$ について求めよ．また，$A=-I$ のときの不動点をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1,A^T,\\det A$；$L=1-\\mathrm{tr}A+\\det A=\\det(I-A)$　(2) 証明　(3) $1,5,16$（$|2-\\mathrm{tr}A^n|$，$\\mathrm{tr}A^n=3,7,18$）　(4) 4 点 $(0,0),(\\frac12,0),(0,\\frac12),(\\frac12,\\frac12)$，各指数 $+1$（$\\det(I-A)=4$）"
+   "tex": "(1) $1$，${}^tA$，$\\det A$ (2) 証明 (3) どの不動点でも $\\det(I-A)$ の符号 (4) $1,5,16$．$A=-I$ では $(0,0),(\\frac12,0),(0,\\frac12),(\\frac12,\\frac12)$ の $4$ 点"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $x\\in[0,1)^2$ で $(A-I)x\\in\\mathbb Z^2$，$(A-I)^{-1}\\mathbb Z^2/\\mathbb Z^2$ の位数 $|\\det(A-I)|$．\n(3) $\\det A^n=1$ で $\\det(I-A^n)=2-\\mathrm{tr}A^n$．\n(4) 指数は $\\mathrm{sgn}\\det(I-A)$．"
+    "tex": "(1) $H^0$ は定数関数で，$f_A^*$ は恒等写像である．$H^1$ の基底は $dx_1,dx_2$ の類で，$f_A^*dx_i=\\sum_ja_{ij}dx_j$ だから，この基底での行列は ${}^tA$．$H^2$ の基底は $dx_1\\wedge dx_2$ の類で，\n\\[f_A^*(dx_1\\wedge dx_2)=(a_{11}dx_1+a_{12}dx_2)\\wedge(a_{21}dx_1+a_{22}dx_2)=\\det A\\;dx_1\\wedge dx_2.\\]\nよって $L(f_A)=1-\\operatorname{tr}A+\\det A$．2次の行列では $\\det(I-A)=1-\\operatorname{tr}A+\\det A$ なので，$L(f_A)=\\det(I-A)$．\n\n(2) $B=A-I$ とおく．$x\\in\\mathbb R^2$ の類が不動点であるのは，$Ax-x=Bx\\in\\mathbb Z^2$ のとき，すなわち $x\\in B^{-1}\\mathbb Z^2$ のときである（$\\det B\\ne0$）．よって不動点の集合は $B^{-1}\\mathbb Z^2/\\mathbb Z^2$ で，$B$ を掛けると $\\mathbb Z^2/B\\mathbb Z^2$ と1対1に対応する．\n\nこの剰余群の位数が $|\\det B|$ であることを示す．単因子の定理により，整数を成分とし行列式が $\\pm1$ の行列 $U,V$ で，$B=U\\begin{pmatrix}d_1&0\\\\0&d_2\\end{pmatrix}V$ と書ける（$d_1,d_2$ は整数）．$V\\mathbb Z^2=\\mathbb Z^2$，$U\\mathbb Z^2=\\mathbb Z^2$ なので，$\\mathbb Z^2/B\\mathbb Z^2\\cong\\mathbb Z/d_1\\times\\mathbb Z/d_2$．位数は $|d_1d_2|=|\\det B|=|\\det(I-A)|$．\n\n(3) $x_0$ のまわりの座標 $u=x-x_0$ で，$f_A$ は $u\\mapsto Au$ と表される（$Ax_0-x_0\\in\\mathbb Z^2$ なので）．よって $u-f_A(u)=(I-A)u$ は可逆な線形写像で，$0$ のまわりの写像度は $\\det(I-A)$ の符号 $\\varepsilon$ である．\n\n不動点は $|\\det(I-A)|$ 個で，どの指数も $\\varepsilon$ だから，和は $\\varepsilon\\,|\\det(I-A)|=\\det(I-A)=L(f_A)$．\n\n(4) $f_A^n=f_{A^n}$ である．$\\det A=1$ だから $\\det(I-A^n)=2-\\operatorname{tr}A^n$．$A^2=\\begin{pmatrix}5&3\\\\3&2\\end{pmatrix}$，$A^3=\\begin{pmatrix}13&8\\\\8&5\\end{pmatrix}$ なので，$\\operatorname{tr}A^n=3,7,18$ で，$\\det(I-A^n)=-1,-5,-16$．どれも $0$ でないから (2) が使えて，不動点の個数は $\\boldsymbol{1,5,16}$．（指数はすべて $-1$ である．）\n\n$A=-I$ では，不動点の条件は $2x\\in\\mathbb Z^2$ なので，$(0,0),(\\frac12,0),(0,\\frac12),(\\frac12,\\frac12)$ の $\\boldsymbol4$ 点．$\\det(I-A)=\\det(2I)=4$ と合う．"
    }
   ],
   "idea": {
-   "tex": "(2) $x\\in[0,1)^2$ で $(A-I)x\\in\\mathbb Z^2$，$(A-I)^{-1}\\mathbb Z^2/\\mathbb Z^2$ の位数 $|\\det(A-I)|$．\n(3) $\\det A^n=1$ で $\\det(I-A^n)=2-\\mathrm{tr}A^n$．\n(4) 指数は $\\mathrm{sgn}\\det(I-A)$．"
+   "tex": "不動点は $(A-I)x\\in\\mathbb Z^2$ の解なので，個数は格子 $\\mathbb Z^2$ の中の部分格子 $(A-I)\\mathbb Z^2$ の指数になる．個数には絶対値がつき，レフシェッツ数には符号がつく．その差が，不動点の指数である．"
   },
   "methods": [],
   "tags": [
