@@ -3736,23 +3736,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "標数 2 の微分 $D=y\\partial_x$ on $k[x,y]$：$D^2=0$，$\\ker D=k[x^2,y]$，$\\mathrm{Im}D=y\\,k[x^2,y]$，ホモロジー $\\ker D/\\mathrm{Im}D\\cong k[x^2]$",
-  "topic": "標数 2 の微分 $D=y\\partial_x$ on $k[x,y]$：$D^2=0$，$\\ker D=k[x^2,y]$，$\\mathrm{Im}D=y\\,k[x^2,y]$，ホモロジー $\\ker D/\\mathrm{Im}D\\cong k[x^2]$",
+  "theme": "標数 $p$ の多項式環の微分",
+  "topic": "標数 $p$ の多項式環の微分",
   "statement": {
-   "tex": "$k$ を標数 2 の体とし，$k[x,y]$ の $k$ 線形微分 $D$ を $D(x)=y$，$D(y)=0$ で定める．\n\\begin{enumerate}\n  \\item $D(x^ay^b)=ax^{a-1}y^{b+1}$ を示し，$D^2=0$ を示せ．\n  \\item $\\ker D$ と $\\mathrm{Im}D$ を求めよ．\n  \\item $\\ker D$ は環で $\\mathrm{Im}D$ はそのイデアルであることを示し，$H=\\ker D/\\mathrm{Im}D$ の環構造を決定せよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$k$ を標数 $p$ の体とし，$A=k[x,y]$ の $k$ 線形な微分 $D$（$D(fg)=fD(g)+D(f)g$ をみたす写像）を，$D(x)=y$，$D(y)=0$ で定める．\n\\begin{enumerate}\n\\item $D^p=0$ を示せ．\n\\item $D$ の核 $Z$ と，$D^{p-1}$ の像 $B$ を求めよ．\n\\item $Z$ は $A$ の部分環，$B$ は $Z$ のイデアルであることを示し，$Z/B$ がどのような環か答えよ．\n\\item $Z/B$ が整域であるような $p$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\ker D=k[x^2,y]$，$\\mathrm{Im}D=y\\,k[x^2,y]$　(3) $H\\cong k[x^2]$"
+   "tex": "(1) 証明 (2) $Z=k[x^p,y]$，$B=y^{p-1}k[x^p,y]$ (3) 証明，$Z/B\\cong k[s,t]/(t^{p-1})$（$s,t$ は変数） (4) $p=2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $D^2(x^ay^b)=a(a-1)x^{a-2}y^{b+2}=0$（$a(a-1)$ は偶数）．\n(2) $a$ 奇数の単項式の像は $x^{a-1}y^{b+1}$．\n(3) ライプニッツ則で $D(fg)=fDg$（$f\\in\\ker D$）．"
+    "tex": "(1) 積の規則から，$D(x^a)=ax^{a-1}y$（$a\\ge1$）で，$D(y)=0$ だから $D(x^ay^b)=ax^{a-1}y^{b+1}$．くり返して\n\\[D^p(x^ay^b)=a(a-1)\\cdots(a-p+1)x^{a-p}y^{b+p}\\]\n（$a<p$ なら $0$）．連続する $p$ 個の整数の積は $p$ の倍数なので，これは $0$ である．単項式は $A$ の基底なので $D^p=0$．\n\n(2) $S=k[x^p,y]$ とおく．$D(x^p)=px^{p-1}y=0$，$D(y)=0$ なので，$S$ の元 $g$ では $D(g)=0$ で，積の規則から $D(gf)=gD(f)$（$f\\in A$）．よって，$D$ は $S$ 線形である．$A$ の元は，$f=\\sum_{a=0}^{p-1}g_ax^a$（$g_a\\in S$）とただ1通りに表され\n\\[D(f)=\\sum_{a=1}^{p-1}ag_ay\\,x^{a-1},\\qquad D^{p-1}(f)=(p-1)!\\,g_{p-1}y^{p-1}.\\]\n$1\\le a\\le p-1$ では，$a$ は $k$ で $0$ でないので，$D(f)=0$ となるのは，$g_1=\\cdots=g_{p-1}=0$，すなわち $f\\in S$ のときである．よって $\\boldsymbol{Z=k[x^p,y]}$．また，$(p-1)!$ は $k$ で $0$ でなく，$g_{p-1}$ は $S$ の任意の元だから，$\\boldsymbol{B=y^{p-1}k[x^p,y]}$．\n\n(3) $f,g\\in Z$ なら，$D(f-g)=0$，$D(fg)=fD(g)+D(f)g=0$ で，$1\\in Z$ だから，$Z$ は部分環である．(2) から，$B$ は $y^{p-1}$ が生成する $Z$ のイデアルである．$x^p,y$ は $k$ 上代数的に独立なので，$Z$ は，$s=x^p$，$t=y$ を変数とする多項式環で，$\\boldsymbol{Z/B\\cong k[s,t]/(t^{p-1})}$．\n\n(4) $p\\ge3$ なら，$t\\ne0$，$t^{p-1}=0$ なので，整域でない．$p=2$ なら $Z/B\\cong k[s,t]/(t)\\cong k[s]$ で，整域である．よって $\\boldsymbol{p=2}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $D^2(x^ay^b)=a(a-1)x^{a-2}y^{b+2}=0$（$a(a-1)$ は偶数）．\n(2) $a$ 奇数の単項式の像は $x^{a-1}y^{b+1}$．\n(3) ライプニッツ則で $D(fg)=fDg$（$f\\in\\ker D$）．"
+   "tex": "$D$ は $x^p$ と $y$ を定数のように扱うので，$k[x^p,y]$ の上の線形写像になる．$A$ は $k[x^p,y]$ の上で $1,x,\\dots,x^{p-1}$ を基底にもつので，この $p$ 個の行き先だけを調べればよい．"
   },
   "methods": [],
   "tags": [
@@ -24510,23 +24510,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Z[2^{1/2},2^{1/4},2^{1/8},\\dots]$ は非ネーター：$I=I^2$ となるイデアル",
-  "topic": "$\\mathbb Z[2^{1/2},2^{1/4},2^{1/8},\\dots]$ は非ネーター：$I=I^2$ となるイデアル",
+  "theme": "2のべき根をすべて加えた環",
+  "topic": "2のべき根をすべて加えた環",
   "statement": {
-   "tex": "$R=\\bigcup_{k\\ge1}\\mathbb Z[2^{1/2^k}]\\subset\\mathbb R$ とする．\n\\begin{enumerate}\n  \\item イデアルの列 $(2^{1/2})\\subseteq(2^{1/4})\\subseteq\\dots$ が真に増加することを示せ．\n  \\item $I=(2^{1/2^k}:k\\ge1)$ について $I=I^2$ を示し，$I$ が有限生成でないことを示せ．\n  \\item $\\mathbb Z[2^{1/3},3^{1/3}]$ がネーター環であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\alpha_k=2^{1/2^k}$（正の実数，$k=0,1,2,\\dots$）とし，$R=\\displaystyle\\bigcup_{k\\ge1}\\mathbb Z[\\alpha_k]\\subset\\mathbb R$ とする．$\\alpha_k=\\alpha_{k+1}^2$ なので，$R$ は $\\mathbb R$ の部分環である．$I$ を，$\\alpha_1,\\alpha_2,\\dots$ が生成する $R$ のイデアルとする．\n\\begin{enumerate}\n\\item $\\alpha_k^{-1}\\notin R$（$k\\ge0$）を示し，単項イデアルの列 $(\\alpha_1)\\subset(\\alpha_2)\\subset(\\alpha_3)\\subset\\cdots$ は，真に増加することを示せ．\n\\item $I^2=I$ であり，$I$ は有限生成でないことを示せ．\n\\item $R/I$ を求め，$I$ は極大イデアルであることを示せ．\n\\item $\\mathbb Z[2^{1/3},3^{1/3}]$ はネーター環であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 2 進付値の延長 $v$ で $v(2^{1/2^k})=2^{-k}$．$2^{1/2^{k+1}}=2^{1/2^k}r$ なら $v(r)<0$ だが $r$ は $\\mathbb Z$ 上整で $v(r)\\ge0$，矛盾．　(2) $2^{1/2^k}=(2^{1/2^{k+1}})^2$．有限生成なら (1) の列が停止する．　(3) $\\mathbb Z$ 上有限生成なのでヒルベルトの基底定理．"
+   "tex": "(1)(2)(4) 証明 (3) $R/I\\cong\\mathbb Z/2\\mathbb Z$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "整元の付値は非負．$I=I^2$ と有限生成なら中山の補題からも矛盾を導ける．"
+    "tex": "(1) $\\alpha_k$ は $x^{2^k}-2=0$ の解なので，$\\mathbb Z$ の上で整で，$R$ の元はすべて $\\mathbb Z$ の上で整である．$\\alpha_k^{-1}\\in R$ とすると，$(\\alpha_k^{-1})^{2^k}=\\frac12\\in R$ も整となるが，整な有理数は整数だけなので矛盾する．よって $\\alpha_k^{-1}\\notin R$．\n\n$\\alpha_k=\\alpha_{k+1}^2$ なので $(\\alpha_k)\\subset(\\alpha_{k+1})$．等しいとすると，$\\alpha_{k+1}=\\alpha_kr$（$r\\in R$）で，$r=\\frac{\\alpha_{k+1}}{\\alpha_{k+1}^2}=\\alpha_{k+1}^{-1}$．これは $R$ に入らないので矛盾する．よって，列は真に増加する．\n\n(2) $I^2\\subset I$ は明らかである．$\\alpha_k=\\alpha_{k+1}\\cdot\\alpha_{k+1}\\in I^2$ なので，$I\\subset I^2$．よって $I^2=I$．\n\n(1) の包含から，$I=\\bigcup_k(\\alpha_k)$ である．$I$ が有限生成なら，有限個の生成元はすべて，ある $(\\alpha_k)$ に入るので，$I=(\\alpha_k)$．すると $(\\alpha_{k+1})\\subset I=(\\alpha_k)$ となり，(1) に反する．よって，$I$ は有限生成でない．\n\n(3) $R$ の元は，ある $k$ について $\\alpha_k$ の整数係数の多項式で書けるので，$I$ を法として，その定数項と合同である．よって，$\\mathbb Z\\to R/I$ は全射である．$2=\\alpha_1^2\\in I$ なので，核は $2\\mathbb Z$ を含む．また，$1\\in I$ とすると，ある $k$ について $1\\in(\\alpha_k)$，すなわち $\\alpha_k^{-1}\\in R$ となり，(1) に反する．よって $I\\ne R$ で，核は $2\\mathbb Z$ を含み $\\mathbb Z$ と異なるので，$2\\mathbb Z$ である．したがって $\\boldsymbol{R/I\\cong\\mathbb Z/2\\mathbb Z}$ で，これは体だから，$I$ は極大イデアルである．\n\n(4) $\\mathbb Z[2^{1/3},3^{1/3}]$ は，$\\mathbb Z[x,y]$ から，$x\\mapsto2^{1/3}$，$y\\mapsto3^{1/3}$ で定まる環準同型の像なので，$\\mathbb Z[x,y]$ の剰余環と同型である．$\\mathbb Z$ はネーター環なので，ヒルベルトの基底定理から $\\mathbb Z[x,y]$ はネーター環で，その剰余環もネーター環である．"
    }
   ],
   "idea": {
-   "tex": "整元の付値は非負．$I=I^2$ と有限生成なら中山の補題からも矛盾を導ける．"
+   "tex": "$R$ の元はすべて $\\mathbb Z$ の上で整である．$\\alpha_k$ の逆数が $R$ に入れば，そのべきである $\\frac12$ も整になり，有理数で整なものは整数だけであることに反する．"
   },
   "methods": [],
   "tags": [

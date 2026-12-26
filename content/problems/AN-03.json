@@ -12032,23 +12032,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "切り口が可測でも可測とは限らない：$f=\\mathbf 1_{V\\times[0,1]}$（$V$ 非可測），フビニの反例 $\\frac{x^2-y^2}{(x^2+y^2)^2}$ で反復積分 $\\pm\\frac\\pi4$",
-  "topic": "切り口が可測でも可測とは限らない：$f=\\mathbf 1_{V\\times[0,1]}$（$V$ 非可測），フビニの反例 $\\frac{x^2-y^2}{(x^2+y^2)^2}$ で反復積分 $\\pm\\frac\\pi4$",
+  "theme": "切り口の可測性と反復積分",
+  "topic": "切り口の可測性と反復積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 各 $x_0$ で $y\\mapsto f(x_0,y)$ が可測だが $f$ が $[0,1]^2$ で可測でない例を構成せよ．\n  \\item $f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ の $[0,1]^2$ での 2 つの反復積分を求め，一致しないことを示せ．\n  \\item (2) でフビニの定理のどの仮定が破れているか述べよ．\n\\end{enumerate}"
+   "tex": "以下，可測はルベーグ可測の意味とし，$[0,1]$ には可測でない部分集合があることを用いてよい．\n\\begin{enumerate}\n\\item $[0,1]^2$ の上の有界な関数 $f$ で，どの $x\\in[0,1]$ についても $y\\mapsto f(x,y)$ は可測だが，$f$ は可測でないものの例を挙げよ．\n\\item $[0,1]^2$ の上の関数 $f$ が，どの $x$ についても $y\\mapsto f(x,y)$ は可測で，どの $y$ についても $x\\mapsto f(x,y)$ は連続であるとする．$f$ は可測であることを示せ．\n\\item $f(x,y)=\\dfrac{x^2-y^2}{(x^2+y^2)^2}$（$(x,y)\\ne(0,0)$）とする．$\\displaystyle\\int_0^1\\left(\\int_0^1f(x,y)\\,dy\\right)dx$ と $\\displaystyle\\int_0^1\\left(\\int_0^1f(x,y)\\,dx\\right)dy$ を求めよ．\n\\item (3) の $f$ について，フビニの定理のどの仮定がみたされていないか，計算によって確かめよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $V$ を非可測集合として $f=\\mathbf 1_{V\\times[0,1]}$　(2) $\\frac\\pi4$ と $-\\frac\\pi4$　(3) $|f|$ が可積分でない"
+   "tex": "(1) 例：可測でない $V\\subset[0,1]$ をとり，$x\\in V$ なら $f(x,y)=1$，$x\\notin V$ なら $f(x,y)=0$ (2) 証明 (3) 順に $\\dfrac\\pi4$，$-\\dfrac\\pi4$ (4) $|f|$ が $[0,1]^2$ で可積分でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y$ 方向の切り口は定数関数．$f$ が可測なら $x$ 方向の切り口 $\\mathbf 1_V$ がほとんどすべての $y$ で可測となり矛盾．\n(2) $\\int_0^1\\frac{x^2-y^2}{(x^2+y^2)^2}dy=\\frac1{1+x^2}$．"
+    "tex": "(1) $V\\subset[0,1]$ を可測でない集合とし，$\\boldsymbol{x\\in V}$ なら $\\boldsymbol{f(x,y)=1}$，$\\boldsymbol{x\\notin V}$ なら $\\boldsymbol{f(x,y)=0}$ とする．$x$ を決めると，$y$ の定数関数なので可測である．$f$ が可測なら，フビニの定理から，ほとんどすべての $y$ で $x\\mapsto f(x,y)$ は可測になる．しかし，これはどの $y$ でも $V$ の定義関数で，可測でない．よって，$f$ は可測でない．\n\n(2) $f_n(x,y)=f\\left(\\frac jn,y\\right)$（$\\frac jn\\le x<\\frac{j+1}n$，$j=0,1,\\dots,n-1$），$f_n(1,y)=f(1,y)$ とする．$g(y)=f\\left(\\frac jn,y\\right)$ は可測なので，$f_n$ は，帯 $\\left[\\frac jn,\\frac{j+1}n\\right)\\times[0,1]$ の上で $(x,y)$ の可測関数である（$\\{g>c\\}$ が可測なら，区間との直積も可測である）．直線 $x=1$ の上でも同様で，$f_n$ は $[0,1]^2$ で可測である．$x$ と，$f_n$ で使う $\\frac jn$ の差は $\\frac1n$ 以下なので，$x$ についての連続性から，すべての点で $f_n(x,y)\\to f(x,y)$．可測関数の列の極限なので，$f$ は可測である．\n\n(3) $\\frac{\\partial}{\\partial y}\\left(\\frac y{x^2+y^2}\\right)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ なので，$x>0$ で\n\\[\\int_0^1f(x,y)\\,dy=\\frac1{x^2+1},\\qquad\\int_0^1\\frac{dx}{1+x^2}=\\boldsymbol{\\frac\\pi4}.\\]\n$f(y,x)=-f(x,y)$ なので，積分の順序を入れかえたものは $\\boldsymbol{-\\frac\\pi4}$ である．\n\n(4) $f$ は，原点を除いて連続なので可測である．$x>0$ で，$0\\le y\\le x$ では $f\\ge0$ だから\n\\[\\int_0^1|f(x,y)|\\,dy\\ge\\int_0^xf(x,y)\\,dy=\\left[\\frac y{x^2+y^2}\\right]_0^x=\\frac1{2x}.\\]\n$\\int_0^1\\frac{dx}{2x}=\\infty$ なので，$|f|$ の積分は $\\infty$ である．よって，フビニの定理の仮定のうち，$\\boldsymbol{|f|}$ \\textbf{が可積分であること}がみたされていない．"
    }
   ],
   "idea": {
-   "tex": "(1) $y$ 方向の切り口は定数関数．$f$ が可測なら $x$ 方向の切り口 $\\mathbf 1_V$ がほとんどすべての $y$ で可測となり矛盾．\n(2) $\\int_0^1\\frac{x^2-y^2}{(x^2+y^2)^2}dy=\\frac1{1+x^2}$．"
+   "tex": "(2) では，$x$ を $\\frac1n$ きざみの値に置きかえた関数を考える．この関数は，帯状の部分ごとに $y$ だけの関数なので可測で，$x$ についての連続性から，$n\\to\\infty$ で $f$ に収束する．"
   },
   "methods": [],
   "tags": [
@@ -13254,23 +13254,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "凝集点：非可算集合 $E$ の凝集点全体は空でない完全集合，$E$ から凝集点を除くと可算，両側が非可算となる境界 $\\alpha,\\beta$",
-  "topic": "凝集点：非可算集合 $E$ の凝集点全体は空でない完全集合，$E$ から凝集点を除くと可算，両側が非可算となる境界 $\\alpha,\\beta$",
+  "theme": "非可算集合の凝集点",
+  "topic": "非可算集合の凝集点",
   "statement": {
-   "tex": "$E\\subset\\mathbb R$ を有界な非可算集合とする．\n\\begin{enumerate}\n  \\item $x$ の任意の近傍が $E$ の非可算個の点を含むとき $x$ を凝集点という．$E$ に属し凝集点でない点は可算個であることを示せ．\n  \\item 凝集点全体 $K$ の $\\inf=\\alpha$，$\\sup=\\beta$ とする．$\\gamma\\in(\\alpha,\\beta)$ なら $\\{x\\in E:x<\\gamma\\}$，$\\{x\\in E:x>\\gamma\\}$ がともに非可算であることを示せ．\n  \\item $\\gamma\\notin[\\alpha,\\beta]$ では一方が可算であることを示せ．\n\\end{enumerate}"
+   "tex": "$E\\subset\\mathbb R$ を有界な非可算集合とする．点 $x\\in\\mathbb R$ のどの近傍も $E$ の点を非可算個含むとき，$x$ を $E$ の凝集点といい，凝集点の全体を $K$ とする．（可算集合には有限集合も含める．）\n\\begin{enumerate}\n\\item $E\\setminus K$ は可算集合であることを示せ．\n\\item $K$ は，空でない閉集合で，孤立点をもたないことを示せ．\n\\item $K$ の最小値を $\\alpha$，最大値を $\\beta$ とする．$\\{x\\in E\\mid x<\\gamma\\}$ と $\\{x\\in E\\mid x>\\gamma\\}$ がどちらも非可算集合であるような実数 $\\gamma$ の範囲を求めよ．\n\\item $E$ が閉集合なら，$E$ は，孤立点をもたない閉集合と，可算集合の和集合であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 有理端点の区間で $E$ との共通部分が可算なもの全体の和"
+   "tex": "(1)(2)(4) 証明 (3) $\\alpha<\\gamma<\\beta$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\gamma>\\alpha$ なら $(-\\infty,\\gamma)$ は凝集点を含み，その近傍で非可算．"
+    "tex": "(1) $x\\in E\\setminus K$ なら，$x$ のある近傍は $E$ の点を可算個しか含まないので，端点が有理数の開区間 $J$ で，$x\\in J$，$J\\cap E$ が可算であるものがある．端点が有理数の開区間は可算個なので，$E\\setminus K$ は，可算個の可算集合 $J\\cap E$ の和に含まれ，可算である．\n\n(2) $E$ は非可算で，$E\\setminus K$ は可算なので，$E\\cap K$ は非可算で，$K$ は空でない．\n\n$x\\notin K$ なら，$x$ の開近傍 $U$ で，$U\\cap E$ が可算なものがある．$U$ のどの点も，$U$ を近傍にもつので凝集点でない．よって $U\\cap K=\\emptyset$ で，$K$ の補集合は開集合，$K$ は閉集合である．\n\n$x\\in K$ とし，$U$ を $x$ の近傍とする．$U\\cap E$ は非可算で，(1) から $E\\setminus K$ は可算なので，$U\\cap E\\cap K$ は非可算である．よって，$U$ は $x$ と異なる $K$ の点を含み，$x$ は孤立点でない．\n\n(3) $E$ は有界なので，$K$ も有界である（$E$ を含む閉区間の外の点は凝集点でない）．$K$ は空でない有界な閉集合だから，最小値 $\\alpha$，最大値 $\\beta$ があり，孤立点をもたないので $\\alpha<\\beta$ である．\n\n・$\\gamma>\\alpha$ なら，$(-\\infty,\\gamma)$ は凝集点 $\\alpha$ の近傍なので，$\\{x\\in E\\mid x<\\gamma\\}$ は非可算である．\n\n・$\\gamma\\le\\alpha$ なら，$\\{x\\in E\\mid x<\\gamma\\}$ は $K$ の点を含まないので，$E\\setminus K$ に含まれ，(1) から可算である．\n\nよって，$\\{x\\in E\\mid x<\\gamma\\}$ が非可算であることは $\\gamma>\\alpha$ と同値である．同じように，$\\{x\\in E\\mid x>\\gamma\\}$ が非可算であることは $\\gamma<\\beta$ と同値である．したがって，求める範囲は $\\boldsymbol{\\alpha<\\gamma<\\beta}$．\n\n(4) $x\\in K$ なら，$x$ のどの近傍も $E$ の点を含むので，$x$ は $E$ の閉包に属し，$E$ は閉集合だから $x\\in E$．よって $K\\subset E$ で，$E=K\\cup(E\\setminus K)$．(2) から $K$ は孤立点をもたない閉集合，(1) から $E\\setminus K$ は可算集合である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\gamma>\\alpha$ なら $(-\\infty,\\gamma)$ は凝集点を含み，その近傍で非可算．"
+   "tex": "端点が有理数の開区間は可算個しかない．凝集点でない $E$ の点は，$E$ の点を可算個しか含まないこのような区間に入るので，可算個の可算集合で覆われる．"
   },
   "methods": [],
   "tags": [

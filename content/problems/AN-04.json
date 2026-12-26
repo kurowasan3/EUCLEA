@@ -18848,23 +18848,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\sum\\frac1{z^2-n^2}$ は $\\mathbb C\\setminus\\mathbb Z$ で正則で $\\frac{\\pi\\cot\\pi z}{2z}-\\frac1{2z^2}$ に等しい",
-  "topic": "$\\sum\\frac1{z^2-n^2}$ は $\\mathbb C\\setminus\\mathbb Z$ で正則で $\\frac{\\pi\\cot\\pi z}{2z}-\\frac1{2z^2}$ に等しい",
+  "theme": "余接関数の部分分数展開",
+  "topic": "余接関数の部分分数展開",
   "statement": {
-   "tex": "$F(z)=\\sum_{n\\ge1}\\frac1{z^2-n^2}$ とする．\n\\begin{enumerate}\n  \\item $F$ が $z\\ne\\pm1,\\pm2,\\dots$ で正則であることを示せ．\n  \\item $F(z)=\\frac{\\pi\\cot\\pi z}{2z}-\\frac1{2z^2}$ を示せ．\n  \\item $z=i$ を代入して $\\sum\\frac1{n^2+1}$ を再び求めよ．\n\\end{enumerate}"
+   "tex": "$F(z)=\\displaystyle\\sum_{n=1}^\\infty\\frac1{z^2-n^2}$ とする．\n\\begin{enumerate}\n\\item $F$ は，$z\\ne\\pm1,\\pm2,\\dots$ で正則であることを示せ．\n\\item $z$ が整数でないとき，$F(z)=\\dfrac{\\pi\\cot\\pi z}{2z}-\\dfrac1{2z^2}$ であることを示せ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2+1}$ を求めよ．\n\\item $\\sin\\pi z=\\pi z\\displaystyle\\prod_{n=1}^\\infty\\left(1-\\frac{z^2}{n^2}\\right)$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $-F(i)=\\frac{\\pi\\coth\\pi-1}2$"
+   "tex": "(1)(2)(4) 証明 (3) $\\dfrac12\\left(\\pi\\cdot\\dfrac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}-1\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 有界集合上で $|z^2-n^2|\\ge\\frac{n^2}2$（$n$ 大）でワイエルシュトラスの M 判定．(2) 両辺の差は整関数で有界かつ 0 に収束．"
+    "tex": "(1) $R>0$ とする．$|z|\\le R$，$n\\ge2R$ なら，$|z^2-n^2|\\ge n^2-R^2\\ge\\frac34n^2$ なので，$n\\ge2R$ の項の和は，$|z|\\le R$ で一様に絶対収束し，正則である．残りの有限個の項は，$z\\ne\\pm1,\\pm2,\\dots$ で正則なので，$F$ もそうである．\n\n(2) $S(z)=\\frac1z+2zF(z)$ とおく．$\\frac{2z}{z^2-n^2}=\\frac1{z-n}+\\frac1{z+n}$ なので，$S(z)=\\lim_{N\\to\\infty}\\sum_{n=-N}^N\\frac1{z-n}$．$z$ を $z+1$ に変えると，和は $\\frac1{z+1+N}-\\frac1{z-N}$ だけ変わり，これは $0$ に収束するので，$S(z+1)=S(z)$．\n\n$G(z)=\\pi\\cot\\pi z-S(z)$ とおく．$\\pi\\cot\\pi z$ も周期 $1$ で，$z=0$ の近くで $\\frac1z+O(z)$ の形である．$S(z)$ も，$z=0$ の近くで $\\frac1z$ と正則関数の和だから，$G$ は $z=0$ で正則，周期性からすべての整数で正則で，整関数である．\n\n$G$ が有界であることを示す．周期性から，$z=x+iy$，$0\\le x\\le1$ で考えればよい．$|y|\\le1$ の部分はコンパクトなので，$G$ は有界である．$|y|\\ge1$ では\n\\[|\\cot\\pi z|=\\left|\\frac{e^{2\\pi iz}+1}{e^{2\\pi iz}-1}\\right|\\le\\frac{1+e^{-2\\pi|y|}}{1-e^{-2\\pi|y|}}\\le\\frac{1+e^{-2\\pi}}{1-e^{-2\\pi}}.\\]\nまた，$n\\ge1$ で $|z-n|^2\\ge(n-1)^2+y^2$，$|z+n|^2\\ge(n-1)^2+y^2$ なので，$|z^2-n^2|\\ge(n-1)^2+y^2$．よって\n\\[|S(z)|\\le\\frac1{|y|}+2(1+|y|)\\left(\\frac1{y^2}+\\sum_{m=1}^\\infty\\frac1{m^2+y^2}\\right)\\le\\frac1{|y|}+2(1+|y|)\\left(\\frac1{y^2}+\\frac\\pi{2|y|}\\right)\\]\n（和を $\\int_0^\\infty\\frac{dt}{t^2+y^2}=\\frac\\pi{2|y|}$ で抑えた）で，$|y|\\ge1$ で有界である．\n\nリウビルの定理から $G$ は定数で，$\\pi\\cot\\pi z$ と $S(z)$ は奇関数なので，$G=0$．よって $\\pi\\cot\\pi z=\\frac1z+2zF(z)$ で，$2z$ で割って示す式を得る．\n\n(3) $z=i$ とすると $F(i)=-\\sum_{n=1}^\\infty\\frac1{n^2+1}$．$\\cot\\pi i=-i\\cdot\\frac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}$ なので，(2) の右辺は $-\\frac\\pi2\\cdot\\frac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}+\\frac12$．よって\n\\[\\sum_{n=1}^\\infty\\frac1{n^2+1}=\\boldsymbol{\\frac12\\left(\\pi\\cdot\\frac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}-1\\right)}.\\]\n\n(4) 右辺を $P(z)$ とおく．$\\sum\\frac{|z|^2}{n^2}$ は $|z|\\le R$ で一様収束するので，無限積は整関数に収束し，$P$ の零点は整数だけである．対数微分を項別に計算して，$z$ が整数でないとき\n\\[\\frac{P'(z)}{P(z)}=\\frac1z+\\sum_{n=1}^\\infty\\frac{2z}{z^2-n^2}=S(z)=\\pi\\cot\\pi z=\\frac{(\\sin\\pi z)'}{\\sin\\pi z}.\\]\nよって，$\\frac{\\sin\\pi z}{P(z)}$ の導関数は $0$ で，整数を除いた連結な領域で定数である．$z\\to0$ とすると $\\frac{\\sin\\pi z}{\\pi z}\\cdot\\frac{\\pi z}{P(z)}\\to1$ なので，$\\sin\\pi z=P(z)$．"
    }
   ],
   "idea": {
-   "tex": "(1) 有界集合上で $|z^2-n^2|\\ge\\frac{n^2}2$（$n$ 大）でワイエルシュトラスの M 判定．(2) 両辺の差は整関数で有界かつ 0 に収束．"
+   "tex": "(2) の両辺に $2z$ を掛けると，どちらも周期 $1$ で，同じ点に同じ形の極をもつ関数になる．差は極をもたない周期関数なので，虚部が大きいところで有界と分かれば，リウビルの定理で定数になる．"
   },
   "methods": [],
   "tags": [
@@ -25334,23 +25334,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "楕円関数の基本性質：零点数＝極数（$\\oint\\frac{f'}f=0$），留数の和 0 で 1 位の極 1 つの楕円関数はない，$\\wp$ の零点の和は 0（格子を法として）",
-  "topic": "楕円関数の基本性質：零点数＝極数（$\\oint\\frac{f'}f=0$），留数の和 0 で 1 位の極 1 つの楕円関数はない，$\\wp$ の零点の和は 0（格子を法として）",
+  "theme": "楕円関数の零点と極",
+  "topic": "楕円関数の零点と極",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 楕円関数の零点と極の個数（重複込み）が等しいことを示せ．\n  \\item 基本領域に 1 位の極を 1 つだけもつ楕円関数がないことを示せ．\n  \\item 原題の結果から $\\wp$ の 2 つの零点の和を求めよ．\n\\end{enumerate}"
+   "tex": "$\\omega_1,\\omega_2$ を $\\mathbb R$ 上1次独立な複素数，$L=\\mathbb Z\\omega_1+\\mathbb Z\\omega_2$ とする．$L$ の元を周期とする $\\mathbb C$ 上の有理型関数を楕円関数という．$f$ を定数でない楕円関数とし，零点と極は，$L$ を法として，重複を込めて数える．\n\\begin{enumerate}\n\\item $f$ の零点の個数と極の個数は等しいことを示せ．\n\\item $f$ の極が，$L$ を法として1つだけで，それが1位であることはないことを示せ．\n\\item $f$ の零点を $a_1,\\dots,a_n$，極を $b_1,\\dots,b_n$ とすると，$(a_1+\\cdots+a_n)-(b_1+\\cdots+b_n)\\in L$ であることを示せ．\n\\item $\\wp$ を，$L$ の点だけに2位の極をもち，ほかでは正則な，偶関数の楕円関数とする．$a\\notin L$ のとき，$\\wp(z)=\\wp(a)$ となる $z$ をすべて求めよ．また，$\\wp'(z)=0$ となる $z$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 平行四辺形の対辺で積分が打ち消す　(2) 留数の和 0　(3) 0（格子を法）"
+   "tex": "(1)(2)(3) 証明 (4) $\\wp(z)=\\wp(a)$ となるのは $z\\in a+L$ または $z\\in-a+L$．$\\wp^\\prime(z)=0$ となるのは $2z\\in L$，$z\\notin L$ のとき"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $\\wp$ は 0 に 2 位の極．"
+    "tex": "$f$ の零点と極は $L$ を法として有限個なので，頂点が $c,c+\\omega_1,c+\\omega_1+\\omega_2,c+\\omega_2$ の平行四辺形 $\\Pi$ を，周の上に零点も極もないようにとれる．$\\frac{\\omega_2}{\\omega_1}$ の虚部は正としてよく，このとき，この順に周を回ると正の向きになる．\n\n(1) $g=\\frac{f'}f$ も楕円関数である．$g(z+\\omega_2)=g(z)$ なので，$c$ から $c+\\omega_1$ への辺と，$c+\\omega_1+\\omega_2$ から $c+\\omega_2$ への辺の積分は打ち消し合う．残りの2辺も同じなので，$\\int_{\\partial\\Pi}\\frac{f'}fdz=0$．偏角の原理から，左辺は，零点の個数と極の個数の差の $2\\pi i$ 倍だから，2つの個数は等しい．\n\n(2) (1) と同じ理由で $\\int_{\\partial\\Pi}f\\,dz=0$ なので，$\\Pi$ の中の留数の和は $0$ である．極が1位のもの1つだけなら，留数の和はその点の留数で，$0$ でないから矛盾する．\n\n(3) 零点と極の代表を $\\Pi$ の中にとる（代表をとりかえても，差は $L$ の元しか変わらない）．留数の計算から\n\\[\\frac1{2\\pi i}\\int_{\\partial\\Pi}z\\frac{f'(z)}{f(z)}dz=\\sum a_j-\\sum b_j.\\]\n$c$ から $c+\\omega_1$ への辺と，その向かいの辺の積分の和は\n\\[\\int_c^{c+\\omega_1}\\{z-(z+\\omega_2)\\}\\frac{f'(z)}{f(z)}dz=-\\omega_2\\int_c^{c+\\omega_1}\\frac{f'(z)}{f(z)}dz.\\]\n$f(c+\\omega_1)=f(c)$ なので，辺に沿った $\\log f$ の変化は $2\\pi i$ の整数倍で，これは $2\\pi i\\omega_2$ の整数倍である．残りの2辺の和も，同じように $2\\pi i\\omega_1$ の整数倍になる．よって，$\\sum a_j-\\sum b_j\\in L$．\n\n(4) $h(z)=\\wp(z)-\\wp(a)$ は，$L$ を法として2位の極を1つだけもつので，(1) から零点は2個である．$\\wp$ は偶関数なので，$a$ と $-a$ は零点である．\n\n・$2a\\notin L$ のとき：$a$ と $-a$ は $L$ を法として異なるので，零点はこの2つだけである．\n\n・$2a\\in L$ のとき：$\\wp'$ は奇関数で $L$ を周期とするので，$\\wp'(a)=\\wp'(a-2a)=\\wp'(-a)=-\\wp'(a)$，すなわち $\\wp'(a)=0$．よって，$a$ は $h$ の2位以上の零点で，零点は $a$ だけである．\n\nどちらの場合も，$\\wp(z)=\\wp(a)$ となるのは，$\\boldsymbol{z\\in a+L}$ または $\\boldsymbol{z\\in-a+L}$ のときである．\n\n$\\wp'$ は $L$ の点だけに3位の極をもつので，(1) から零点は $3$ 個である．上で示したように，$2z\\in L$，$z\\notin L$ となる点は零点で，$L$ を法として $\\frac{\\omega_1}2,\\frac{\\omega_2}2,\\frac{\\omega_1+\\omega_2}2$ の $3$ 個ある．よって，$\\wp'(z)=0$ となるのは，$\\boldsymbol{2z\\in L}$ かつ $\\boldsymbol{z\\notin L}$ のときである．"
    }
   ],
   "idea": {
-   "tex": "(3) $\\wp$ は 0 に 2 位の極．"
+   "tex": "周期平行四辺形の周に沿って $f$，$\\frac{f'}f$，$z\\frac{f'}f$ を積分する．向かい合う辺の積分は，前の2つでは打ち消し合い，最後のものでは周期の整数倍の $2\\pi i$ 倍だけが残る．"
   },
   "methods": [],
   "tags": [

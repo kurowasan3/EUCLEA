@@ -1684,23 +1684,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\zeta_{13}$ の長さ4のガウス周期と3次の巡回体",
-  "topic": "$\\zeta_{13}$ の長さ4のガウス周期と3次の巡回体",
+  "theme": "1の13乗根の和とガロア群",
+  "topic": "1の13乗根の和とガロア群",
   "statement": {
-   "tex": "$\\zeta=e^{2\\pi i/13}$，$\\eta=\\zeta+\\zeta^5+\\zeta^8+\\zeta^{12}$ とする．\n\\begin{enumerate}\n  \\item $\\{1,5,8,12\\}$ が $(\\mathbb Z/13)^\\times$ の部分群であることを示し，$[\\mathbb Q(\\eta):\\mathbb Q]$ と $\\mathrm{Gal}(\\mathbb Q(\\eta)/\\mathbb Q)$ を求めよ．\n  \\item $\\eta$ の最小多項式を求めよ．\n\\end{enumerate}"
+   "tex": "$\\zeta=e^{2\\pi i/13}$，$\\eta=\\zeta+\\zeta^5+\\zeta^8+\\zeta^{12}$ とする．$\\zeta,\\zeta^2,\\dots,\\zeta^{12}$ が $\\mathbb Q$ 上1次独立であることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb Q(\\eta)$ は $\\mathbb Q$ のガロア拡大であることを示し，そのガロア群を求めよ．\n\\item $\\eta$ の $\\mathbb Q$ 上の最小多項式 $f(x)$ を求めよ．\n\\item $13$ と異なる素数 $p$ について，$f(x)$ を $p$ を法としてみた多項式が，$p$ 個の元からなる体 $\\mathbb F_p$ に解をもつための必要十分条件を，$p$ を $13$ で割った余りで表せ．$f(x)$ の判別式が $169$ であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 位数4の巡回部分群 $\\langle5\\rangle$，次数3，$\\mathbb Z/3$　(2) $x^3+x^2-4x+1$"
+   "tex": "(1) 証明，位数 $3$ の巡回群 (2) $f(x)=x^3+x^2-4x+1$ (3) $p$ を $13$ で割った余りが $1,5,8,12$ のどれかであること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $5^2=25\\equiv12$，$5^3\\equiv60\\equiv8$，$5^4\\equiv1$．$\\eta$ はこの部分群 $H$ の固定体の元で，$\\mathbb Q(\\eta)=\\mathbb Q(\\zeta)^H$（ガウス周期は固定体を生成）．$[\\,]=12/4=3$，商群 $\\cong\\mathbb Z/3$．\n(2) 3つの周期 $\\eta_0=\\eta$，$\\eta_1=\\sigma_2\\eta$，$\\eta_2=\\sigma_4\\eta$ について和 $=\\sum_{k=1}^{12}\\zeta^k=-1$．積の和と積を計算（$\\eta_i\\eta_j$ を $\\zeta$ の冪に展開して周期で表す）すると $\\sum\\eta_i\\eta_j=-4$，$\\eta_0\\eta_1\\eta_2=-1$．よって $x^3+x^2-4x+1$．"
+    "tex": "$13$ を法として $5^2\\equiv12$，$5^3\\equiv8$，$5^4\\equiv1$ なので，$H=\\{1,5,8,12\\}$ は，$(\\mathbb Z/13\\mathbb Z)^\\times$（位数 $12$ の巡回群）の位数 $4$ の部分群である．$2H=\\{2,10,3,11\\}$，$4H=\\{4,7,6,9\\}$ で\n\\[\\eta_0=\\eta,\\quad\\eta_1=\\zeta^2+\\zeta^3+\\zeta^{10}+\\zeta^{11},\\quad\\eta_2=\\zeta^4+\\zeta^6+\\zeta^7+\\zeta^9\\]\nとおく．$\\mathbb Q(\\zeta)$ のガロア群は，$\\sigma_a:\\zeta\\mapsto\\zeta^a$ により $(\\mathbb Z/13\\mathbb Z)^\\times$ と同型である．$8\\in H$ なので，$\\sigma_2$ は $\\eta_0\\to\\eta_1\\to\\eta_2\\to\\eta_0$ と移す．\n\n(1) $\\mathbb Q(\\zeta)$ のガロア群は可換なので，部分体 $\\mathbb Q(\\eta)$ は $\\mathbb Q$ のガロア拡大である．$\\sigma_a(\\eta)$ は，$\\zeta^{ah}$（$h\\in H$）の和で，$\\zeta,\\dots,\\zeta^{12}$ は1次独立だから，$\\sigma_a(\\eta)=\\eta$ となるのは $aH=H$，すなわち $a\\in H$ のときだけである．よって，$\\mathbb Q(\\eta)$ に対応する部分群は $H$ で，ガロア群は $(\\mathbb Z/13\\mathbb Z)^\\times/H$，すなわち\\textbf{位数3の巡回群}である．\n\n(2) (1) から，$\\eta$ の共役は $\\eta_0,\\eta_1,\\eta_2$ である．$\\eta_0+\\eta_1+\\eta_2=\\sum_{k=1}^{12}\\zeta^k=-1$．\n\n$\\eta_0\\eta_1=\\sum_{h,u\\in H}\\zeta^{h}\\zeta^{2hu}=\\sum_{u\\in H}\\sum_{h\\in H}\\zeta^{h(1+2u)}$ で，$u=1,5,8,12$ のとき $1+2u\\equiv3,11,4,12$ だから\n\\[\\eta_0\\eta_1=\\eta_0+2\\eta_1+\\eta_2.\\]\n$\\sigma_2$ をくり返し使うと $\\eta_1\\eta_2=\\eta_1+2\\eta_2+\\eta_0$，$\\eta_2\\eta_0=\\eta_2+2\\eta_0+\\eta_1$．よって，2つずつの積の和は $4(\\eta_0+\\eta_1+\\eta_2)=-4$．\n\n同じように，$\\eta_0^2=\\sum_{u\\in H}\\sum_{h\\in H}\\zeta^{h(1+u)}$ で，$1+u\\equiv2,6,9,0$ だから，$\\eta_0^2=\\eta_1+2\\eta_2+4$．$\\sigma_4$ を使って $\\eta_2^2=\\eta_0+2\\eta_1+4$．したがって\n\\[\\eta_0\\eta_1\\eta_2=(\\eta_0+2\\eta_1+\\eta_2)\\eta_2=(\\eta_2+2\\eta_0+\\eta_1)+2(\\eta_1+2\\eta_2+\\eta_0)+(\\eta_0+2\\eta_1+4)=5(\\eta_0+\\eta_1+\\eta_2)+4=-1.\\]\nよって，$f(x)=(x-\\eta_0)(x-\\eta_1)(x-\\eta_2)=\\boldsymbol{x^3+x^2-4x+1}$．\n\n(3) $\\overline{\\mathbb F}$ を $\\mathbb F_p$ の代数閉包とし，$z\\in\\overline{\\mathbb F}$ を $1$ の原始 $13$ 乗根とする（$p\\ne13$ だから，このような $z$ が存在する）．$1+z+\\cdots+z^{12}=0$ なので，$\\zeta\\mapsto z$ により環準同型 $\\mathbb Z[\\zeta]\\to\\overline{\\mathbb F}$ が定まる．$\\eta_0,\\eta_1,\\eta_2$ の像を $e_0,e_1,e_2$ とすると，$p$ を法として $f(x)=(x-e_0)(x-e_1)(x-e_2)$ である．判別式 $169=13^2$ は $p$ の倍数でないので，$e_0,e_1,e_2$ は互いに異なる．\n\n$\\overline{\\mathbb F}$ の元 $w$ が $\\mathbb F_p$ に属することは，$w^p=w$ と同値である．$p$ 乗する写像は和と積を保ち，$z$ を $z^p$ に写すので，$e_0,e_1,e_2$ を，$\\sigma_p$ が $\\eta_0,\\eta_1,\\eta_2$ を移すのと同じように移す．$p\\in H$（$13$ を法として）なら，3つとも動かないので，$f(x)$ の解はすべて $\\mathbb F_p$ に属する．$p\\notin H$ なら，3つは巡回して移り，互いに異なるので，どれも $\\mathbb F_p$ に属さない．\n\nよって，条件は，$p$ を $13$ で割った余りが $\\boldsymbol{1,5,8,12}$ のどれかであることである．"
    }
   ],
   "idea": {
-   "tex": "(1) $5^2=25\\equiv12$，$5^3\\equiv60\\equiv8$，$5^4\\equiv1$．$\\eta$ はこの部分群 $H$ の固定体の元で，$\\mathbb Q(\\eta)=\\mathbb Q(\\zeta)^H$（ガウス周期は固定体を生成）．$[\\,]=12/4=3$，商群 $\\cong\\mathbb Z/3$．\n(2) 3つの周期 $\\eta_0=\\eta$，$\\eta_1=\\sigma_2\\eta$，$\\eta_2=\\sigma_4\\eta$ について和 $=\\sum_{k=1}^{12}\\zeta^k=-1$．積の和と積を計算（$\\eta_i\\eta_j$ を $\\zeta$ の冪に展開して周期で表す）すると $\\sum\\eta_i\\eta_j=-4$，$\\eta_0\\eta_1\\eta_2=-1$．よって $x^3+x^2-4x+1$．"
+   "tex": "$\\{1,5,8,12\\}$ は，$13$ を法とする掛け算で閉じている．$\\eta$ と，$\\zeta$ を $\\zeta^2,\\zeta^4$ に変えたものの3つは，掛け合わせても，この3つと整数の和で表される．"
   },
   "methods": [],
   "tags": [

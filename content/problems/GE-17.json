@@ -5876,23 +5876,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 35,
-  "theme": "ナイエンハイス括弧の双線型性と関数倍の単位テンソルの寄与",
-  "topic": "ナイエンハイス括弧の双線型性と関数倍の単位テンソルの寄与",
+  "theme": "ナイエンハイス括弧",
+  "topic": "ナイエンハイス括弧",
   "statement": {
-   "tex": "$(1,1)$ 次テンソル場 $h,k$ に対し，原題の $\\{h,k\\}(X,Y)$ を考える．\n\\begin{enumerate}\n\\item $\\{h,k\\}=\\{k,h\\}$ と $\\{h+k,h+k\\}=\\{h,h\\}+2\\{h,k\\}+\\{k,k\\}$ を示せ．\n\\item 関数 $g$ と単位テンソル $I$ について $\\{h,gI\\}(X,Y)=\\frac12\\bigl[(hX\\,g)Y-(hY\\,g)X-(Xg)hY+(Yg)hX\\bigr]$ を示し，$\\{h,I\\}=0$，$\\{gI,gI\\}=0$ を導け．\n\\item $\\mathbb{R}^2$ で $h=\\mathrm{diag}(y,x)$，$g=x$ のとき $\\{h+xI,h+xI\\}(\\partial_x,\\partial_y)$ を求めよ．また定数 $c$ なら $N(h+cI)=N(h)$ であることを確かめよ．\n\\end{enumerate}"
+   "tex": "多様体の上の $(1,1)$ 型テンソル場 $h,k$（各点の接空間の線形変換の場）とベクトル場 $X,Y$ に対し\n\\[\\{h,k\\}(X,Y)=\\frac12\\bigl([hX,kY]+[kX,hY]+hk[X,Y]+kh[X,Y]-h[X,kY]-h[kX,Y]-k[X,hY]-k[hX,Y]\\bigr)\\]\nと定める．$I$ を恒等変換の場とする．関数 $g$ について $[X,gY]=g[X,Y]+(Xg)Y$ である．\n\\begin{enumerate}\n\\item 関数 $\\varphi$ に対し，$\\{h,k\\}(\\varphi X,Y)=\\varphi\\{h,k\\}(X,Y)$ を示せ．\n\\item 関数 $g$ に対し，$\\{h,gI\\}(X,Y)=\\dfrac12\\{(hX\\,g)Y-(hY\\,g)X-(Xg)hY+(Yg)hX\\}$ を示せ．\n\\item $\\{gI,gI\\}=0$ と，定数 $c$ について $\\{h+cI,h+cI\\}=\\{h,h\\}$ を示せ．\n\\item $\\mathbb R^2$ の座標を $x,y$ とし，$h\\dfrac{\\partial}{\\partial x}=y\\dfrac{\\partial}{\\partial x}$，$h\\dfrac{\\partial}{\\partial y}=x\\dfrac{\\partial}{\\partial y}$ とする．$\\{h+xI,h+xI\\}\\left(\\dfrac{\\partial}{\\partial x},\\dfrac{\\partial}{\\partial y}\\right)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 定義式は $h,k$ について対称で，各項が $h,k$ のそれぞれについて線形だから展開できる．　(2) $[hX,gY]=g[hX,Y]+(hXg)Y$ などで展開すると $g$ を含む項が相殺して与式．$g=1$ で $0$，$h=gI$ とおくと 4 項が打ち消し合い $0$．　(3) $\\{h,h\\}(\\partial_x,\\partial_y)=(y-x)(\\partial_x+\\partial_y)$，$\\{h,xI\\}(\\partial_x,\\partial_y)=\\frac12(y-x)\\partial_y$ より $\\{h+xI,h+xI\\}(\\partial_x,\\partial_y)=(y-x)\\partial_x+2(y-x)\\partial_y$．$c$ 定数なら $dc=0$ で $\\{h,cI\\}=0$，よって $N(h+cI)=N(h)$．"
+   "tex": "(1)(2)(3) 証明 (4) $(y-x)\\dfrac{\\partial}{\\partial x}+2(y-x)\\dfrac{\\partial}{\\partial y}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) は $[X,gY]=g[X,Y]+(Xg)Y$ の繰り返し．(3) は (1)(2) と前問の $N(h)$ から．"
+    "tex": "(1) $[\\varphi X,Y]=\\varphi[X,Y]-(Y\\varphi)X$ を各項に使う．$2\\{h,k\\}(\\varphi X,Y)$ と $2\\varphi\\{h,k\\}(X,Y)$ の差は，$\\varphi$ の微分を含む項の和で，定義の項の順に\n\\[-(kY\\varphi)hX-(hY\\varphi)kX-(Y\\varphi)hkX-(Y\\varphi)khX+(kY\\varphi)hX+(Y\\varphi)hkX+(hY\\varphi)kX+(Y\\varphi)khX=0.\\]\n\n(2) $k=gI$ とすると\n\\[[hX,gY]=g[hX,Y]+(hX\\,g)Y,\\qquad[gX,hY]=g[X,hY]-(hY\\,g)X,\\]\n\\[-h[X,gY]=-gh[X,Y]-(Xg)hY,\\qquad-h[gX,Y]=-gh[X,Y]+(Yg)hX.\\]\n残りの項は，$hk[X,Y]+kh[X,Y]=2gh[X,Y]$，$-k[X,hY]-k[hX,Y]=-g[X,hY]-g[hX,Y]$．すべて加えると，$g$ を微分しない項は打ち消し合い，示す式の右辺の $2$ 倍が残る．\n\n(3) (2) で $h=gI$ とすると\n\\[2\\{gI,gI\\}(X,Y)=g(Xg)Y-g(Yg)X-g(Xg)Y+g(Yg)X=0.\\]\n定義から，$\\{h,k\\}$ は $h,k$ のそれぞれについて（定数係数で）線形で，$\\{h,k\\}=\\{k,h\\}$ である．よって\n\\[\\{h+gI,h+gI\\}=\\{h,h\\}+2\\{h,gI\\}+\\{gI,gI\\}=\\{h,h\\}+2\\{h,gI\\}.\\]\n$g=c$ が定数なら，(2) から $\\{h,cI\\}=0$ なので，$\\{h+cI,h+cI\\}=\\{h,h\\}$．\n\n(4) $X=\\frac{\\partial}{\\partial x}$，$Y=\\frac{\\partial}{\\partial y}$ とすると，$[X,Y]=0$，$hX=yX$，$hY=xY$．\n\\[\\{h,h\\}(X,Y)=[yX,xY]-h[X,xY]-h[yX,Y]=(yY-xX)-xY+yX=(y-x)(X+Y).\\]\n（$[X,xY]=Y$，$[yX,Y]=-X$，$[yX,xY]=yY-xX$ を使った．）また，(2) で $g=x$ とすると，$hX\\,g=y$，$hY\\,g=0$，$Xg=1$，$Yg=0$ なので，$2\\{h,xI\\}(X,Y)=yY-xY=(y-x)Y$．よって，(3) の途中の式から\n\\[\\{h+xI,h+xI\\}(X,Y)=(y-x)(X+Y)+(y-x)Y=\\boldsymbol{(y-x)\\frac{\\partial}{\\partial x}+2(y-x)\\frac{\\partial}{\\partial y}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(2) は $[X,gY]=g[X,Y]+(Xg)Y$ の繰り返し．(3) は (1)(2) と前問の $N(h)$ から．"
+   "tex": "関数を括弧の外に出すたびに，その関数の微分を含む項が現れる．(1) では，これらがすべて打ち消し合うことを確かめる．(4) は，対称性と線形性で，$h$ だけの項と，(2) の形の項に分けて計算する．"
   },
   "methods": [],
   "tags": [

@@ -2453,23 +2453,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 40,
-  "theme": "$S^2$ の自己写像の不動点：回転の極での微分と指数和 $=2$，不動点なし ⇒ 対蹠写像にホモトピック",
-  "topic": "$S^2$ の自己写像の不動点：回転の極での微分と指数和 $=2$，不動点なし ⇒ 対蹠写像にホモトピック",
+  "theme": "球面の自己写像の不動点",
+  "topic": "球面の自己写像の不動点",
   "statement": {
-   "tex": "$S^2\\subset\\mathbb R^3$ を単位球面とする．\n\\begin{enumerate}\n  \\item $z$ 軸まわりの角 $\\theta$（$0<\\theta<2\\pi$）の回転 $\\varphi_\\theta$ の不動点をすべて求め，各不動点 $p$ で $d(\\varphi_\\theta)_p$ の固有値と $\\mathrm{sgn}\\det(E-d(\\varphi_\\theta)_p)$ を求めよ．その和はいくらか．\n  \\item 連続写像 $\\varphi:S^2\\to S^2$ が不動点をもたなければ，$H(p,s)=\\dfrac{(1-s)\\varphi(p)-sp}{|(1-s)\\varphi(p)-sp|}$ が $\\varphi$ と対蹠写像 $-\\mathrm{id}$ のホモトピーを与えることを示せ．\n  \\item (2) と写像度を用いて，写像度 $1$ の $\\varphi:S^2\\to S^2$ は必ず不動点をもつことを示せ（$\\deg(-\\mathrm{id}_{S^2})=-1$ は既知としてよい）．\n\\end{enumerate}"
+   "tex": "$S^2\\subset\\mathbb R^3$ を単位球面とする．連続写像 $\\varphi:S^2\\to S^2$ の写像度 $\\deg\\varphi$ は，ホモトピーで変わらず，$\\deg(\\varphi\\circ\\psi)=\\deg\\varphi\\deg\\psi$，恒等写像では $1$，対蹠写像 $p\\mapsto-p$ では $-1$ であることを用いてよい．\n\\begin{enumerate}\n\\item $z$ 軸のまわりの角 $\\theta$（$0<\\theta<2\\pi$）の回転 $\\rho$ の不動点をすべて求めよ．また，各不動点 $p$ での微分 $d\\rho_p$（$p$ での接平面の線形変換）について，$\\det(I-d\\rho_p)$ を求めよ．\n\\item 連続写像 $\\varphi:S^2\\to S^2$ が不動点をもたなければ，$\\varphi$ は対蹠写像とホモトピックであることを示せ．\n\\item $\\varphi:S^2\\to S^2$ を連続写像とする．$\\varphi$ と $\\varphi\\circ\\varphi$ の少なくとも一方は，不動点をもつことを示せ．\n\\item $\\varphi\\circ\\varphi$ が不動点をもち，$\\varphi$ が不動点をもたないような，対蹠写像以外の $\\varphi$ の例を1つ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 北極・南極；固有値 $e^{\\pm i\\theta}$；符号はともに $+1$，和 $2$（$=\\chi(S^2)$）　(2)(3) 証明"
+   "tex": "(1) 不動点は $(0,0,1)$ と $(0,0,-1)$，どちらでも $2-2\\cos\\theta$ (2)(3) 証明 (4) 例：$(x,y,z)\\mapsto(-y,x,-z)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 不動点は $(0,0,\\pm1)$．接平面は $xy$ 平面で $d\\varphi$ は角 $\\theta$ の回転．$\\det(E-R_\\theta)=2-2\\cos\\theta>0$．\n(2) 分母が $0$ なら $(1-s)\\varphi(p)=sp$，ノルムから $s=\\frac12$，$\\varphi(p)=p$ で矛盾．\n(3) ホモトピー不変性で $\\deg\\varphi=-1$．"
+    "tex": "(1) $\\rho$ で動かない点は $z$ 軸の上の点だけなので，不動点は $\\boldsymbol{(0,0,1)}$ と $\\boldsymbol{(0,0,-1)}$ である．$\\rho$ は線形変換なので，微分は $\\rho$ の接平面への制限である．どちらの点の接平面も $xy$ 平面と平行で，$d\\rho_p$ は，基底 $(1,0,0),(0,1,0)$ について $\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$．よって\n\\[\\det(I-d\\rho_p)=(1-\\cos\\theta)^2+\\sin^2\\theta=\\boldsymbol{2-2\\cos\\theta}.\\]\n\n(2) $0\\le s\\le1$ に対し，$v(p,s)=(1-s)\\varphi(p)-sp$ とおく．$v(p,s)=0$ とすると，$(1-s)\\varphi(p)=sp$ で，長さを比べて $1-s=s$，$s=\\frac12$．すると $\\varphi(p)=p$ となり，仮定に反する．よって $v(p,s)\\ne0$ で，$H(p,s)=\\frac{v(p,s)}{|v(p,s)|}$ は $S^2$ への連続写像である．$H(p,0)=\\varphi(p)$，$H(p,1)=-p$ なので，$\\varphi$ は対蹠写像とホモトピックである．\n\n(3) $\\varphi$ が不動点をもたないとする．(2) から $\\deg\\varphi=-1$ なので，$\\deg(\\varphi\\circ\\varphi)=(-1)^2=1$．$\\varphi\\circ\\varphi$ も不動点をもたなければ，(2) から $\\deg(\\varphi\\circ\\varphi)=-1$ となり，矛盾する．よって，$\\varphi\\circ\\varphi$ は不動点をもつ．\n\n(4) $\\boldsymbol{\\varphi(x,y,z)=(-y,x,-z)}$ とする．$\\varphi(x,y,z)=(x,y,z)$ なら，$x=-y$，$y=x$，$z=-z$ から $x=y=z=0$ となり，$S^2$ の点でないので，不動点はない．$\\varphi\\circ\\varphi(x,y,z)=(-x,-y,z)$ は，$(0,0,\\pm1)$ を不動点にもつ．"
    }
   ],
   "idea": {
-   "tex": "(1) 不動点は $(0,0,\\pm1)$．接平面は $xy$ 平面で $d\\varphi$ は角 $\\theta$ の回転．$\\det(E-R_\\theta)=2-2\\cos\\theta>0$．\n(2) 分母が $0$ なら $(1-s)\\varphi(p)=sp$，ノルムから $s=\\frac12$，$\\varphi(p)=p$ で矛盾．\n(3) ホモトピー不変性で $\\deg\\varphi=-1$．"
+   "tex": "$\\varphi(p)\\ne p$ なら，$\\varphi(p)$ と $-p$ を結ぶ線分は原点を通らない．したがって，線分に沿って動かしてから球面に戻せば，$\\varphi$ を対蹠写像まで変形できる．"
   },
   "methods": [],
   "tags": [

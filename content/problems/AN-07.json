@@ -4145,23 +4145,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 35,
-  "theme": "ベクトル値楕円型系の記号行列の逆",
-  "topic": "ベクトル値楕円型系の記号行列の逆",
+  "theme": "ベクトル値の楕円型方程式とフーリエ変換",
+  "topic": "ベクトル値の楕円型方程式とフーリエ変換",
   "statement": {
-   "tex": "$\\mathbb{R}^3$ 上で $-\\Delta u-\\nabla(\\nabla\\cdot u)+u=f$（$f$ は各成分シュワルツ）を考える．\n\\begin{enumerate}\n\\item 記号行列 $M(\\xi)$ を求め，その逆が $M^{-1}=\\frac{I}{1+4\\pi^2|\\xi|^2}-\\frac{4\\pi^2\\xi\\xi^T}{(1+4\\pi^2|\\xi|^2)(1+8\\pi^2|\\xi|^2)}$ であることを示せ．\n\\item 解 $u$ の各成分がシュワルツであることを示せ．\n\\item 符号を変えた $-\\Delta u+\\nabla(\\nabla\\cdot u)+u=f$ の記号行列の逆を求め，$\\xi=0$ で滑らかであることを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\mathcal S$ を，$\\mathbb R^3$ の上の急減少関数の空間とし，$\\widehat f(\\xi)=\\displaystyle\\int_{\\mathbb R^3}f(x)e^{-2\\pi ix\\cdot\\xi}dx$ とする．$\\lambda$ を実数の定数とし，成分がすべて $\\mathcal S$ に属するベクトル値関数 $f$ に対し，$u=(u_1,u_2,u_3)$ についての方程式\n\\[-\\Delta u+\\lambda\\nabla(\\operatorname{div}u)+u=f\\]\nを考える．$\\xi$ は縦ベクトルとし，$I$ を3次の単位行列とする．\n\\begin{enumerate}\n\\item 成分が $\\mathcal S$ に属する $u$ が解であることは，$M(\\xi)\\widehat u(\\xi)=\\widehat f(\\xi)$ と同値であるような行列 $M(\\xi)$ を求め，その固有値を求めよ．\n\\item $M(\\xi)$ がすべての $\\xi$ で正則であるような $\\lambda$ の範囲を求め，そのときの $M(\\xi)^{-1}$ を求めよ．\n\\item (2) の範囲の $\\lambda$ では，どの $f$ に対しても，成分が $\\mathcal S$ に属する解 $u$ がただ1つあることを示せ．\n\\item $\\lambda$ が (2) の範囲にないとき，成分が $\\mathcal S$ に属する解をもたない $f$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $M=(1+4\\pi^2|\\xi|^2)I+4\\pi^2\\xi\\xi^T$，$\\xi$ 方向の固有値 $1+8\\pi^2|\\xi|^2$，直交方向 $1+4\\pi^2|\\xi|^2$．　(2) $M^{-1}$ の成分は滑らかで全導関数が多項式増大なので $\\hat u=M^{-1}\\hat f\\in\\mathcal{S}$．　(3) $M^{-1}=\\frac{I+4\\pi^2\\xi\\xi^T}{1+4\\pi^2|\\xi|^2}$，多項式の有理式で分母は正．"
+   "tex": "(1) $M(\\xi)=(1+4\\pi^2|\\xi|^2)I-4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}$，固有値は $1+4\\pi^2|\\xi|^2$（重複度 $2$）と $1+4\\pi^2(1-\\lambda)|\\xi|^2$ (2) $\\lambda\\le1$，$M(\\xi)^{-1}=\\dfrac1{1+4\\pi^2|\\xi|^2}\\biggl(I+\\dfrac{4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}}{1+4\\pi^2(1-\\lambda)|\\xi|^2}\\biggr)$ (3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\xi\\xi^T/|\\xi|^2$ は原点で特異だが，係数を合わせると打ち消し合う．"
+    "tex": "(1) $\\frac{\\partial}{\\partial x_j}$ は，フーリエ変換で $2\\pi i\\xi_j$ を掛けることに変わる．よって，$-\\Delta u$ は $4\\pi^2|\\xi|^2\\widehat u$ に，$\\nabla(\\operatorname{div}u)$ は $(2\\pi i)^2\\xi(\\xi^{\\mathsf T}\\widehat u)=-4\\pi^2\\xi\\xi^{\\mathsf T}\\widehat u$ に変わる．フーリエ変換は $\\mathcal S$ で1対1なので，方程式は $M(\\xi)\\widehat u=\\widehat f$ と同値で\n\\[\\boldsymbol{M(\\xi)=(1+4\\pi^2|\\xi|^2)I-4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}}.\\]\n$\\xi\\ne0$ とする．$\\xi\\xi^{\\mathsf T}$ は，$\\xi$ を $|\\xi|^2$ 倍し，$\\xi$ に直交するベクトルを $0$ に写すので，固有値は，直交する方向で $\\boldsymbol{1+4\\pi^2|\\xi|^2}$（重複度 $2$），$\\xi$ の方向で $\\boldsymbol{1+4\\pi^2(1-\\lambda)|\\xi|^2}$．$\\xi=0$ では $M=I$ で，同じ式が成り立つ．\n\n(2) 1つ目の固有値は正である．2つ目は，$\\lambda\\le1$ なら $1$ 以上で，$\\lambda>1$ なら $4\\pi^2|\\xi|^2=\\frac1{\\lambda-1}$ となる $\\xi$ で $0$ になる．よって $\\boldsymbol{\\lambda\\le1}$．このとき\n\\[\\boldsymbol{M(\\xi)^{-1}=\\frac1{1+4\\pi^2|\\xi|^2}\\left(I+\\frac{4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}}{1+4\\pi^2(1-\\lambda)|\\xi|^2}\\right)}\\]\nである．実際，右辺は $\\xi$ に直交するベクトルを $\\frac1{1+4\\pi^2|\\xi|^2}$ 倍し，$\\xi$ を\n\\[\\frac1{1+4\\pi^2|\\xi|^2}\\cdot\\frac{1+4\\pi^2(1-\\lambda)|\\xi|^2+4\\pi^2\\lambda|\\xi|^2}{1+4\\pi^2(1-\\lambda)|\\xi|^2}=\\frac1{1+4\\pi^2(1-\\lambda)|\\xi|^2}\\]\n倍するので，$M(\\xi)$ の逆行列である．\n\n(3) $M(\\xi)^{-1}$ の成分は，分母が $1$ 以上の多項式である有理式なので，何回でも微分でき，どの偏導関数も，多項式で抑えられる．よって，$M(\\xi)^{-1}\\widehat f(\\xi)$ の成分は $\\mathcal S$ に属し，その逆フーリエ変換 $u$ の成分も $\\mathcal S$ に属する．(1) から $u$ は解である．また，解 $u$ では $\\widehat u=M^{-1}\\widehat f$ となるので，解はただ1つである．\n\n(4) $\\lambda>1$ とし，$4\\pi^2r^2=\\frac1{\\lambda-1}$ となる $r>0$ をとり，$\\xi_0=(r,0,0)^{\\mathsf T}$ とする．$M(\\xi_0)$ は対称行列で $M(\\xi_0)\\xi_0=0$ なので，$\\xi_0^{\\mathsf T}M(\\xi_0)=0$．解 $u$ があれば\n\\[\\xi_0^{\\mathsf T}\\widehat f(\\xi_0)=\\xi_0^{\\mathsf T}M(\\xi_0)\\widehat u(\\xi_0)=0.\\]\n$f(x)=(e^{-\\pi|x|^2},0,0)^{\\mathsf T}$ とすると，$\\widehat f(\\xi)=(e^{-\\pi|\\xi|^2},0,0)^{\\mathsf T}$ で，$\\xi_0^{\\mathsf T}\\widehat f(\\xi_0)=re^{-\\pi r^2}\\ne0$．よって，この $f$ に対して，成分が $\\mathcal S$ に属する解はない．"
    }
   ],
   "idea": {
-   "tex": "$\\xi\\xi^T/|\\xi|^2$ は原点で特異だが，係数を合わせると打ち消し合う．"
+   "tex": "フーリエ変換すると，方程式は $\\xi$ ごとの連立1次方程式になる．$\\xi\\xi^{\\mathsf T}$ は $\\xi$ の方向だけに働くので，$\\xi$ の方向と，それに直交する方向に分ければ，固有値も逆行列もすぐに分かる．"
   },
   "methods": [],
   "tags": [
