@@ -293,6 +293,9 @@ function relTime(t) {
 }
 
 const view = $('#view');
+// 演習の画面（上の段 .player-top がある）かどうかを body の in-player で示す。上部の帯「EUCLEA」を隠し、× の段を固定するのに使う。
+// CSS の :has() だけで決めると、iOS のホーム画面アプリで ::before の表示が切り替わらないことがある（Lemma で起きた）
+new MutationObserver(() => document.body.classList.toggle('in-player', !!view.querySelector('.player-top'))).observe(view, { childList: true, subtree: true });
 
 // 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（入試問題＋内蔵の練習問題）。内訳が要る所ではこれを使う
 function countLabel() {

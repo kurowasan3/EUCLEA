@@ -61,6 +61,31 @@ try {
     }
   }
 
+  // 演習中の ×（中断）：ページをどこまで送っても、上部の帯に隠れず押せる（iPhone のホーム画面アプリと同じ上の余白 59px でも）
+  for (const inset of [0, 59]) for (const id of ['problem', 'solution']) {
+    const { ctx, page } = await openPage(browser);
+    const cdp = await ctx.newCDPSession(page);
+    if (inset) await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: inset, bottom: 34 } });
+    await SCREENS.find(s => s.id === id).go(page, U);
+    for (const y of [0, 60, 400, 99999]) {
+      const r = await page.evaluate(async (y) => {
+        scrollTo(0, y); await new Promise(f => requestAnimationFrame(() => requestAnimationFrame(f)));
+        const q = document.querySelector('#quit'), b = q.getBoundingClientRect(), bar = getComputedStyle(document.body, '::before');
+        const cover = bar.display === 'none' ? 0 : bar.boxSizing === 'border-box' ? parseFloat(bar.height) : parseFloat(bar.height) + parseFloat(bar.paddingTop);
+        const at = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return { top: b.top, cover, y: scrollY, hit: !!at && q.contains(at) };
+      }, y);
+      if (!r.hit || r.top < r.cover || r.top < inset) bad(`${id}（上の余白 ${inset}・送り ${Math.round(r.y)}）：× が隠れる（× の上端 ${r.top}・帯の下端 ${r.cover}）`);
+    }
+    await page.evaluate(() => scrollTo(0, 99999));
+    const p = await page.evaluate(() => { const b = document.querySelector('#quit').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
+    page.on('dialog', d => d.accept());
+    if (p[1] > 0) { await page.mouse.click(...p); await page.waitForTimeout(400); }
+    if (await page.locator('#quit').count()) bad(`${id}（上の余白 ${inset}）：下まで送ったあとの × で演習を終えられない`);
+    if (await page.evaluate(() => document.body.classList.contains('in-player'))) bad(`${id}：演習を終えても in-player が残る`);
+    await ctx.close();
+  }
+
   // フォーカスリング：Tab で順にたどり、フォーカスした物に見える印（outline 2px 以上、または box-shadow）があるか
   for (const sc of SCREENS.filter(s => ['home', 'problem', 'search', 'solution'].includes(s.id))) {
     const { ctx, page } = await openPage(browser);
