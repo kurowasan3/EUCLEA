@@ -4195,23 +4195,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "2平面の共通部分と「両方に適合する正規直交基底」の存在条件",
-  "topic": "2平面の共通部分と「両方に適合する正規直交基底」の存在条件",
+  "theme": "4次元空間の2つの平面と正規直交基底",
+  "topic": "4次元空間の2つの平面と正規直交基底",
   "statement": {
-   "tex": "実数 $t$ に対し $\\mathbb R^4$ の\n$a=(1,t,0,1)^T,\\ b=(0,1,1,0)^T,\\ c=(1,0,-1,t)^T,\\ d=(t,1,0,-1)^T$，\n$V_1=\\langle a,b\\rangle$，$V_2=\\langle c,d\\rangle$ とする．\n\\begin{enumerate}\n  \\item $V_1\\cap V_2\\ne\\{0\\}$ となる $t$ を求め，そのときの共通部分の基底 $v_1$ を求めよ．\n  \\item (1) の各 $t$ について，正規直交基底 $\\{v_1,v_2,v_3,v_4\\}$ で $\\{v_1,v_2\\}$ が $V_1$ の，$\\{v_1,v_3\\}$ が $V_2$ の基底となるものが存在するかを判定せよ．\n  \\item 存在する場合にそのような基底を1組求めよ．\n\\end{enumerate}"
+   "tex": "実数 $t$ に対し，$\\mathbb R^4$ のベクトル\n\\[a=(1,t,0,1)^T,\\quad b=(0,1,1,0)^T,\\quad c=(1,0,-1,t)^T,\\quad d=(t,1,0,-1)^T\\]\nをとり，$V_1=\\langle a,b\\rangle$，$V_2=\\langle c,d\\rangle$ とする．\n\\begin{enumerate}\n\\item $V_1\\cap V_2\\ne\\{0\\}$ となる $t$ をすべて求め，それぞれの場合に共通部分の基底 $u$ を求めよ．\n\\item (1) の各 $t$ について，$\\mathbb R^4$ の正規直交基底 $\\{v_1,v_2,v_3,v_4\\}$ で，$\\{v_1,v_2\\}$ が $V_1$ の，$\\{v_1,v_3\\}$ が $V_2$ の基底となるものが存在するかを判定せよ．\n\\item 存在する場合に，そのような基底を1組求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t=-1,0,1$；$v_1\\propto(1,-1,0,1),\\ (1,-1,-1,1),\\ (1,0,-1,1)$　(2) $t=0$ のときのみ存在　(3) $\\frac12(1,-1,-1,1),\\ \\frac12(1,1,1,1),\\ \\frac12(1,1,-1,-1),\\ \\frac12(1,-1,1,-1)$"
+   "tex": "(1) $t=-1,0,1$．$u$ は順に $(1,-1,0,1)^T$，$(1,-1,-1,1)^T$，$(1,0,-1,1)^T$ (2) $t=0$ のときだけ存在 (3) $\\frac12(1,-1,-1,1)^T$，$\\frac12(1,1,1,1)^T$，$\\frac12(1,1,-1,-1)^T$，$\\frac12(1,-1,1,-1)^T$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\det(a,b,c,d)=-t(t-1)(t+1)$．\n(2) 必要十分条件は $V_1$ 内の $v_1^\\perp$ 方向 $w_2$ と $V_2$ 内の $v_1^\\perp$ 方向 $w_3$ が直交すること．$t=\\pm1$ では $w_2\\cdot w_3=\\mp9\\ne0$（例：$t=1$ で $w_2=(1,3,2,1)$，$w_3=(3,3,0,-3)$）．$t=0$：$w_2\\propto(1,1,1,1)$，$w_3\\propto(1,1,-1,-1)$ で直交．\n(3) $v_4$ は残りの直交補空間．"
+    "tex": "ベクトルは横に並べて書く．$a,b$ も $c,d$ も，$t$ によらず1次独立なので，$V_1,V_2$ は2次元である．\n\n(1) $xa+yb=zc+wd$ とおき，成分を比べると\n\\[x=z+tw,\\quad tx+y=w,\\quad y=-z,\\quad x=tz-w.\\]\n第1式と第4式から $(t-1)z=(t+1)w$．第1式と第3式を第2式に代入して $(t-1)z+(t^2-1)w=0$．この2つから\n\\[(t+1)w+(t^2-1)w=t(t+1)w=0.\\]\n\n・$t\\ne0,-1$ のとき：$w=0$ で，$(t-1)z=0$．$z\\ne0$ の解があるのは $t=1$ のときだけである．\n\n・$t=0$ のとき：$-z=w$．　・$t=-1$ のとき：$z=0$ で，$w$ は任意．\n\nよって $\\boldsymbol{t=-1,0,1}$ で，どの場合も $(z,w)$ は定数倍を除いて1つなので，共通部分は1次元である．基底 $u$ は\n\\[t=-1:\\ -d=\\boldsymbol{(1,-1,0,1)},\\quad t=0:\\ c-d=\\boldsymbol{(1,-1,-1,1)},\\quad t=1:\\ c=\\boldsymbol{(1,0,-1,1)}.\\]\n\n(2) 条件をみたす基底があれば，$v_1\\in V_1\\cap V_2$ なので $v_1=\\pm\\frac u{|u|}$ で，$v_2$ は $V_1$ の中で $v_1$ と直交する方向，$v_3$ は $V_2$ の中で $v_1$ と直交する方向である．$V_1,V_2$ は2次元なので，これらの方向は定数倍を除いて1つに決まる．それぞれの方向のベクトルを $w_2,w_3$ とすると，$w_2\\cdot w_3=0$ が必要である．逆に，$w_2\\cdot w_3=0$ なら，$u,w_2,w_3$ を長さ $1$ にし，3つと直交する単位ベクトル $v_4$ を加えればよい．\n\n・$t=-1$：$a=(1,-1,0,1)=u$，$b\\cdot u=-1$，$u\\cdot u=3$ なので，$w_2=a+3b=(1,2,3,1)$．$c=(1,0,-1,-1)$ は $c\\cdot u=0$ なので，$w_3=c$．$w_2\\cdot w_3=1-3-1=-3\\ne0$．\n\n・$t=0$：$a\\cdot u=2$，$b\\cdot u=-2$ なので，$w_2=a+b=(1,1,1,1)$．$c\\cdot u=2$，$d\\cdot u=-2$ なので，$w_3=c+d=(1,1,-1,-1)$．$w_2\\cdot w_3=0$．\n\n・$t=1$：$a=(1,1,0,1)$，$a\\cdot u=2$，$b\\cdot u=-1$ なので，$w_2=a+2b=(1,3,2,1)$．$d=(1,1,0,-1)$ は $d\\cdot u=0$ なので，$w_3=d$．$w_2\\cdot w_3=1+3-1=3\\ne0$．\n\nよって，存在するのは $\\boldsymbol{t=0}$ \\textbf{のときだけ}である．\n\n(3) $t=0$ とする．$u,w_2,w_3$ はどれも長さ $2$ である．$(1,-1,1,-1)$ は3つのすべてと直交し，長さは $2$．よって\n\\[\\boldsymbol{v_1=\\tfrac12(1,-1,-1,1),\\quad v_2=\\tfrac12(1,1,1,1),\\quad v_3=\\tfrac12(1,1,-1,-1),\\quad v_4=\\tfrac12(1,-1,1,-1)}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\det(a,b,c,d)=-t(t-1)(t+1)$．\n(2) 必要十分条件は $V_1$ 内の $v_1^\\perp$ 方向 $w_2$ と $V_2$ 内の $v_1^\\perp$ 方向 $w_3$ が直交すること．$t=\\pm1$ では $w_2\\cdot w_3=\\mp9\\ne0$（例：$t=1$ で $w_2=(1,3,2,1)$，$w_3=(3,3,0,-3)$）．$t=0$：$w_2\\propto(1,1,1,1)$，$w_3\\propto(1,1,-1,-1)$ で直交．\n(3) $v_4$ は残りの直交補空間．"
+   "tex": "共通部分が直線なら，$v_1$ は符号を除いて決まり，$V_1$ の中で $v_1$ と直交する方向も，$V_2$ の中で直交する方向も，1つに決まってしまう．選べる余地がないので，その2つの方向が直交するかどうかを調べればよい．"
   },
   "methods": [],
   "tags": [
@@ -4900,23 +4900,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$A^3={}^tA$ を満たす実行列の固有値と正規性",
-  "topic": "$A^3={}^tA$ を満たす実行列の固有値と正規性",
+  "theme": "$A^3={}^tA$ をみたす実行列",
+  "topic": "$A^3={}^tA$ をみたす実行列",
   "statement": {
-   "tex": "実 $n$ 次行列 $A$ が $A^3={}^tA$ を満たすとする．\n\\begin{enumerate}\n  \\item $A$ は正規行列であることを示せ．\n  \\item $A$ の固有値 $\\alpha$ は $\\alpha^3=\\bar\\alpha$ を満たすことを示し，$\\alpha\\in\\{0,\\pm1,\\pm i\\}$ を導け．\n  \\item $n=3$，$A$ 正則，$A\\ne E$ のとき，$A$ の固有値の組として可能なものをすべて求め，それぞれの例を挙げよ．\n\\end{enumerate}"
+   "tex": "実 $n$ 次行列 $A$ が $A^3={}^tA$ をみたすとする．\n\\begin{enumerate}\n\\item $A{}^tA={}^tAA$ を示せ．\n\\item $A$ の固有値 $\\alpha$ は $\\alpha^3=\\bar\\alpha$ をみたすことを示し，$\\alpha$ のとりうる値をすべて挙げよ．\n\\item $n=3$ で，$A$ が正則，$A\\ne E$ のとき，$A$ の固有値の組として可能なものをすべて求め，それぞれの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\{1,1,-1\\},\\{1,-1,-1\\},\\{-1,-1,-1\\},\\{1,i,-i\\},\\{-1,i,-i\\}$；例：対角行列や $\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&\\pm1\\end{pmatrix}$"
+   "tex": "(1) 証明 (2) $0,1,-1,i,-i$ (3) $\\{1,1,-1\\}$，$\\{1,-1,-1\\}$，$\\{-1,-1,-1\\}$，$\\{1,i,-i\\}$，$\\{-1,i,-i\\}$（例は解説）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ${}^tA=A^3$ は $A$ と可換．\n(2) $A$ はユニタリ対角化でき，固有ベクトル $v$ で ${}^tAv=\\bar\\alpha v$（正規行列の性質）．一方 $A^3v=\\alpha^3v$．$|\\alpha|^3=|\\alpha|$，$|\\alpha|=1$ なら $\\alpha^4=\\alpha\\bar\\alpha=1$．\n(3) 正則なので $0$ は除く．実行列なので $\\pm i$ は対で現れる．$\\{1,1,1\\}$ は正規で $A=E$ になるので除く．$90^\\circ$ 回転は $R^3=R^{-1}={}^tR$．"
+    "tex": "(1) ${}^tA=A^3$ なので，$A{}^tA=A^4={}^tAA$．\n\n(2) $v\\ne0$ を複素ベクトルとし，$Av=\\alpha v$ とする．まず ${}^tAv=\\bar\\alpha v$ を示す．$B=A-\\alpha E$ とおくと，$A$ は実行列なので $B^*={}^tA-\\bar\\alpha E$ で，(1) から $BB^*=B^*B$．よって\n\\[\\|B^*v\\|^2=\\langle BB^*v,v\\rangle=\\langle B^*Bv,v\\rangle=\\|Bv\\|^2=0\\]\nとなり，${}^tAv=\\bar\\alpha v$．\n\n一方，${}^tAv=A^3v=\\alpha^3v$ なので，$\\alpha^3=\\bar\\alpha$．絶対値をとると $|\\alpha|^3=|\\alpha|$ で，$|\\alpha|=0$ または $1$．$|\\alpha|=1$ なら $\\alpha^4=\\alpha\\bar\\alpha=1$ である．よって，$\\alpha$ は $\\boldsymbol{0,1,-1,i,-i}$ のどれかである．どれも $\\alpha^3=\\bar\\alpha$ をみたし，(3) の例と零行列で，実際に固有値として現れる．\n\n(3) $A$ は正則なので $0$ は固有値でない．$A$ は実行列だから，$i$ と $-i$ は同じ重複度で現れる．$n=3$ なので，$i,-i$ は1つずつ現れるか，まったく現れない．\n\n・$i,-i$ が現れるとき：残りは $1$ か $-1$ で，$\\{1,i,-i\\}$，$\\{-1,i,-i\\}$．\n\n・現れないとき：$\\{1,1,1\\}$，$\\{1,1,-1\\}$，$\\{1,-1,-1\\}$，$\\{-1,-1,-1\\}$．\n\n(1) により $A$ は正規行列で，ユニタリ行列で対角化できる．固有値が $\\{1,1,1\\}$ なら $A=E$ となるので，これは除く．残りの5つは，次の例で実現される．\n\n・$\\operatorname{diag}(1,1,-1)$，$\\operatorname{diag}(1,-1,-1)$，$\\operatorname{diag}(-1,-1,-1)$．対角成分が $\\pm1$ なので $A^3=A={}^tA$．\n\n・$\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&\\varepsilon\\end{pmatrix}$（$\\varepsilon=\\pm1$）．左上の2次の部分 $J$ は $J^2=-E$ をみたすので，$J^3=-J={}^tJ$ である．\n\nよって，$\\boldsymbol{\\{1,1,-1\\},\\ \\{1,-1,-1\\},\\ \\{-1,-1,-1\\},\\ \\{1,i,-i\\},\\ \\{-1,i,-i\\}}$ の5つである．"
    }
   ],
   "idea": {
-   "tex": "(1) ${}^tA=A^3$ は $A$ と可換．\n(2) $A$ はユニタリ対角化でき，固有ベクトル $v$ で ${}^tAv=\\bar\\alpha v$（正規行列の性質）．一方 $A^3v=\\alpha^3v$．$|\\alpha|^3=|\\alpha|$，$|\\alpha|=1$ なら $\\alpha^4=\\alpha\\bar\\alpha=1$．\n(3) 正則なので $0$ は除く．実行列なので $\\pm i$ は対で現れる．$\\{1,1,1\\}$ は正規で $A=E$ になるので除く．$90^\\circ$ 回転は $R^3=R^{-1}={}^tR$．"
+   "tex": "${}^tA$ が $A$ の多項式なので，$A$ と可換である．すると $A$ の固有ベクトルは ${}^tA$ の固有ベクトルでもあり，行列の等式が固有値の等式になる．"
   },
   "methods": [],
   "tags": [
@@ -11057,8 +11057,8 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "反可換な対合 $F^2=G^2=I$，$FG=-GF$ の標準形とクリフォード関係",
-  "topic": "反可換な対合 $F^2=G^2=I$，$FG=-GF$ の標準形とクリフォード関係",
+  "theme": "$F^2=G^2=I$，$FG=-GF$ をみたす線形変換",
+  "topic": "$F^2=G^2=I$，$FG=-GF$ をみたす線形変換",
   "statement": {
    "tex": "$V$ を有限次元実ベクトル空間，$F,G$ を $F^2=G^2=I$，$FG=-GF$ を満たす線形変換とする．\n\\begin{enumerate}\n  \\item $F$ の固有値 $\\pm1$ の固有空間を $W_\\pm$ とすると $V=W_+\\oplus W_-$ で，$G$ は $W_+$ と $W_-$ を入れ替えることを示せ．\n  \\item $\\dim V$ は偶数で $\\dim W_+=\\dim W_-$ を示せ．\n  \\item 適当な基底で $F=\\begin{pmatrix}E_m&O\\\\O&-E_m\\end{pmatrix}$，$G=\\begin{pmatrix}O&E_m\\\\E_m&O\\end{pmatrix}$ と表せることを示せ．\n  \\item $H=FG$ について $H^2=-I$ を示し，$F,G,H$ が互いに反可換であることを確かめよ．\n\\end{enumerate}"
   },
@@ -11069,11 +11069,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol v=\\frac{\\boldsymbol v+F\\boldsymbol v}2+\\frac{\\boldsymbol v-F\\boldsymbol v}2$．$F(G\\boldsymbol w)=-GF\\boldsymbol w=-G\\boldsymbol w$（$\\boldsymbol w\\in W_+$）．\n(2) $G$ は全単射で $W_+\\to W_-$ に同型を与える．\n(3) $W_+$ の基底 $\\boldsymbol w_i$ と $G\\boldsymbol w_i$．\n(4) $(FG)^2=FGFG=-F^2G^2=-I$．$FH=FFG=G$，$HF=FGF=-F^2G=-G$．"
+    "tex": "(1) $v\\in V$ に対し $v_\\pm=\\frac12(v\\pm Fv)$ とおくと，$v=v_++v_-$．$F^2=I$ から $Fv_\\pm=\\frac12(Fv\\pm v)=\\pm v_\\pm$ なので，$v_\\pm\\in W_\\pm$．また，$w\\in W_+\\cap W_-$ なら $w=Fw=-w$ で，$w=0$．よって $V=W_+\\oplus W_-$．\n\n$w\\in W_\\pm$ なら $F(Gw)=-G(Fw)=\\mp Gw$ なので，$G(W_+)\\subset W_-$，$G(W_-)\\subset W_+$．後の式に $G$ を施すと，$G^2=I$ から $W_-\\subset G(W_+)$．よって $G(W_+)=W_-$ で，同様に $G(W_-)=W_+$．\n\n(2) $G^2=I$ なので $G$ は単射である．(1) から，$G$ を $W_+$ に制限したものは，$W_+$ から $W_-$ への同型写像なので，$\\dim W_+=\\dim W_-$．この値を $m$ とすると，$\\dim V=\\dim W_++\\dim W_-=2m$ は偶数である．\n\n(3) $W_+$ の基底 $w_1,\\dots,w_m$ をとる．(2) から $Gw_1,\\dots,Gw_m$ は $W_-$ の基底で，(1) から $w_1,\\dots,w_m,Gw_1,\\dots,Gw_m$ は $V$ の基底である．この基底について\n\\[Fw_i=w_i,\\quad F(Gw_i)=-Gw_i,\\quad G(w_i)=Gw_i,\\quad G(Gw_i)=w_i\\]\nなので，表現行列は $F=\\begin{pmatrix}E_m&O\\\\O&-E_m\\end{pmatrix}$，$G=\\begin{pmatrix}O&E_m\\\\E_m&O\\end{pmatrix}$ となる．\n\n(4) $GF=-FG$ を使う．\n\\[H^2=F(GF)G=-F(FG)G=-F^2G^2=-I.\\]\n$F$ と $G$ は仮定から反可換である．また\n\n・$FH=F^2G=G$，$HF=F(GF)=-F^2G=-G$ なので，$FH=-HF$．\n\n・$HG=FG^2=F$，$GH=(GF)G=-FG^2=-F$ なので，$GH=-HG$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\boldsymbol v=\\frac{\\boldsymbol v+F\\boldsymbol v}2+\\frac{\\boldsymbol v-F\\boldsymbol v}2$．$F(G\\boldsymbol w)=-GF\\boldsymbol w=-G\\boldsymbol w$（$\\boldsymbol w\\in W_+$）．\n(2) $G$ は全単射で $W_+\\to W_-$ に同型を与える．\n(3) $W_+$ の基底 $\\boldsymbol w_i$ と $G\\boldsymbol w_i$．\n(4) $(FG)^2=FGFG=-F^2G^2=-I$．$FH=FFG=G$，$HF=FGF=-F^2G=-G$．"
+   "tex": "反可換なら，$G$ は $F$ の固有値 $1$ の固有ベクトルを，固有値 $-1$ の固有ベクトルに移す．そこで，片方の固有空間の基底を選び，もう片方の基底を $G$ で作れば，$F$ と $G$ が同時に簡単な形になる．"
   },
   "methods": [],
   "tags": [
@@ -20364,23 +20364,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "$T^p=I$ の固有値重複度：$\\mathrm{tr}T=0$ なら $p\\mid\\dim V$，$\\mathrm{tr}T=-1$ なら $\\dim V\\equiv-1\\pmod p$，$p=4$ では $\\mathrm{diag}(1,-1)$ が反例",
-  "topic": "$T^p=I$ の固有値重複度：$\\mathrm{tr}T=0$ なら $p\\mid\\dim V$，$\\mathrm{tr}T=-1$ なら $\\dim V\\equiv-1\\pmod p$，$p=4$ では $\\mathrm{diag}(1,-1)$ が反例",
+  "theme": "$T^p=I$ をみたす変換のトレースと次元",
+  "topic": "$T^p=I$ をみたす変換のトレースと次元",
   "statement": {
-   "tex": "$T^p=I$（$p$ 素数），$V$ は複素ベクトル空間とする．\n\\begin{enumerate}\n  \\item $\\mathrm{tr}T=0$ なら $p\\mid\\dim V$ を示せ．\n  \\item $\\mathrm{tr}T=-1$ なら $\\dim V\\equiv-1\\pmod p$ を示せ．\n  \\item $T^4=I$，$\\mathrm{tr}T=0$ でも $4\\nmid\\dim V$ の例を挙げよ．\n\\end{enumerate}"
+   "tex": "$V$ を有限次元の複素ベクトル空間，$T$ を $V$ の線形変換とする．(1)(2) では，$p$ を素数とし，$T^p=I$ とする．多項式 $1+x+\\cdots+x^{p-1}$ が $\\mathbb Q$ 上既約であることは用いてよい．\n\\begin{enumerate}\n\\item $\\operatorname{tr}T=0$ なら，$\\dim V$ は $p$ の倍数であることを示せ．\n\\item $\\operatorname{tr}T=-1$ なら，$\\dim V\\equiv-1\\pmod p$ であることを示せ．\n\\item $T^4=I$，$\\operatorname{tr}T=0$ でも，$\\dim V$ が $4$ の倍数とは限らない．例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $\\mathrm{diag}(1,-1)$"
+   "tex": "(1)(2) 証明 (3) $V=\\mathbb C^2$，$T=\\operatorname{diag}(1,-1)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1)(2) 固有値 $\\zeta^k$ の重複度 $m_k$ で $\\sum m_k\\zeta^k=c$．$\\zeta$ の最小多項式が $1+x+\\dots+x^{p-1}$ なので $m_0-c=m_1=\\dots=m_{p-1}$．"
+    "tex": "(1)(2) $x^p-1$ は重根をもたず，$T$ を代入すると $0$ なので，$T$ は対角化できる．$\\zeta=e^{2\\pi i/p}$ とし，固有値 $\\zeta^k$（$0\\le k\\le p-1$）の重複度を $m_k\\ge0$ とすると\n\\[\\dim V=\\sum_{k=0}^{p-1}m_k,\\qquad\\operatorname{tr}T=\\sum_{k=0}^{p-1}m_k\\zeta^k.\\]\n\n$\\operatorname{tr}T=c$（$c$ は整数）とし，$g(x)=(m_0-c)+m_1x+\\cdots+m_{p-1}x^{p-1}$ とおくと，$g(\\zeta)=0$．$\\Phi(x)=1+x+\\cdots+x^{p-1}$ は $\\mathbb Q$ 上既約で，$\\Phi(\\zeta)=0$ だから，$\\zeta$ の $\\mathbb Q$ 上の最小多項式である．よって $\\Phi$ は $g$ を割る．$g$ の次数は $p-1$ 以下なので，$g$ は $\\Phi$ の定数倍で，係数がすべて等しい．\n\\[m_0-c=m_1=\\cdots=m_{p-1}.\\]\nこの値を $m$ とすると，$m=m_1$ は整数で，$\\dim V=(m+c)+(p-1)m=pm+c$．\n\n$c=0$ なら $\\dim V=pm$ は $p$ の倍数，$c=-1$ なら $\\dim V=pm-1\\equiv-1\\pmod p$ である．\n\n(3) $\\boldsymbol{V=\\mathbb C^2,\\ T=\\operatorname{diag}(1,-1)}$ とすると，$T^2=I$ から $T^4=I$ で，$\\operatorname{tr}T=0$，$\\dim V=2$ は $4$ の倍数でない．$4$ は素数でなく，1の4乗根の間には，全部の和が $0$ という関係のほかに，$1+(-1)=0$ という関係があるからである．"
    }
   ],
   "idea": {
-   "tex": "(1)(2) 固有値 $\\zeta^k$ の重複度 $m_k$ で $\\sum m_k\\zeta^k=c$．$\\zeta$ の最小多項式が $1+x+\\dots+x^{p-1}$ なので $m_0-c=m_1=\\dots=m_{p-1}$．"
+   "tex": "トレースは，1の $p$ 乗根を重複度の回数だけ足したものである．素数 $p$ では，1の $p$ 乗根の間の有理数係数の1次関係は「全部の和が $0$」の定数倍しかないので，トレースの値から重複度がほとんど決まる．"
   },
   "methods": [],
   "tags": [
@@ -30894,23 +30894,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "曲率作用素の固有値から断面曲率を評価し，複素射影平面で評価が最良でないことを見る",
-  "topic": "曲率作用素の固有値から断面曲率を評価し，複素射影平面で評価が最良でないことを見る",
+  "theme": "曲率から作る2次形式と断面曲率の評価",
+  "topic": "曲率から作る2次形式と断面曲率の評価",
   "statement": {
-   "tex": "交代テンソル $t^{\\lambda\\mu}\\ne0$ について $Q(t)=-\\dfrac{R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}}{t_{\\alpha\\beta}t^{\\alpha\\beta}}$ とおく．\n\\begin{enumerate}\n\\item 正規直交な $X,Y$ に対し $t=X\\wedge Y$（$t^{\\lambda\\mu}=\\xi^\\lambda\\eta^\\mu-\\eta^\\lambda\\xi^\\mu$）とすれば $Q(t)=2\\rho(X,Y)$ を示し，$a\\le Q\\le b$ なら $\\tfrac a2\\le\\rho\\le\\tfrac b2$ を導け．\n\\item 正則断面曲率 4 の $\\mathbb{C}P^2$ の曲率（$Je_1=e_2,Je_3=e_4$，$\\rho(X,Y)=1+3\\langle X,JY\\rangle^2$）について，$e_i\\wedge e_j$ を基底とする 6 次行列を作り，$Q$ のとりうる値の範囲を求めよ．\n\\item (2) の評価から得られる $\\rho$ の範囲を真の範囲 $[1,4]$ と比べ，分解可能でない $t$ が最良値を与えることを説明せよ．\n\\end{enumerate}"
+   "tex": "$n$ 次元（$n\\ge2$）の実内積空間で，正規直交基底に関する成分を考え，同じ添字が2回現れるときは和をとる．曲率テンソルの成分 $R_{\\lambda\\mu\\nu\\omega}$ は，$\\lambda,\\mu$ の入れかえと $\\nu,\\omega$ の入れかえで符号が変わり，組 $(\\lambda\\mu)$ と $(\\nu\\omega)$ の入れかえで変わらない．正規直交な $X,Y$ の断面曲率を $\\rho(X,Y)=-R(X,Y,X,Y)$ とする．交代テンソル $t^{\\lambda\\mu}\\ne0$ について $Q(t)=-\\dfrac{R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}}{t^{\\lambda\\mu}t^{\\lambda\\mu}}$ とおく．\n\\begin{enumerate}\n\\item 正規直交な $X=(\\xi^\\lambda),Y=(\\eta^\\mu)$ に対し $t^{\\lambda\\mu}=\\xi^\\lambda\\eta^\\mu-\\eta^\\lambda\\xi^\\mu$（$t=X\\wedge Y$ と書く）とすると，$Q(t)=2\\rho(X,Y)$ であることを示せ．また，すべての $t$ で $a\\le Q(t)\\le b$ なら $\\frac a2\\le\\rho\\le\\frac b2$ であることを導け．\n\\item $n=4$，$Je_1=e_2$，$Je_2=-e_1$，$Je_3=e_4$，$Je_4=-e_3$ とし，曲率が \\[-R(X,Y,Z,W)=\\langle X,Z\\rangle\\langle Y,W\\rangle-\\langle X,W\\rangle\\langle Y,Z\\rangle+\\langle X,JZ\\rangle\\langle Y,JW\\rangle-\\langle X,JW\\rangle\\langle Y,JZ\\rangle+2\\langle X,JY\\rangle\\langle Z,JW\\rangle\\] で与えられるとする（複素射影平面の曲率）．$Q$ のとりうる値の範囲を求めよ．\n\\item (2) の曲率で，断面曲率 $\\rho$ のとりうる値の範囲を求め，(1)(2) から得られる評価と比べよ．また，$Q$ の最大値と最小値を与える $t$ は，どちらも $X\\wedge Y$ の形に書けないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t_{\\lambda\\mu}t^{\\lambda\\mu}=2$，$R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}=4R(X,Y,X,Y)$ より $Q=-2R(X,Y,X,Y)=2\\rho$．　(2) $Q$ の値域は行列 $-4(R_{pq})/2$ の固有値の範囲で，固有値は $12$（1 重），$4$（3 重），$0$（2 重）．$0\\le Q\\le12$．　(3) $0\\le\\rho\\le6$ しか出ず，$[1,4]$ より粗い．最大値 12 は $t=e_1\\wedge e_2+e_3\\wedge e_4$（ケーラー形式，分解不可能）で達成され，分解可能な $t$ では $Q\\le8$．"
+   "tex": "(1) 証明 (2) $0\\le Q\\le12$ (3) $1\\le\\rho\\le4$（(1)(2) から得られるのは $0\\le\\rho\\le6$），証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$Q$ は 2 ベクトル空間上の曲率作用素のレイリー商で，分解可能な 2 ベクトルに制限したものが断面曲率．"
+    "tex": "(1) 分母は $t^{\\lambda\\mu}t^{\\lambda\\mu}=2|X|^2|Y|^2-2\\langle X,Y\\rangle^2=2$．分子は，$R$ の交代性から\n\\[R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}=4R_{\\lambda\\mu\\nu\\omega}\\xi^\\lambda\\eta^\\mu\\xi^\\nu\\eta^\\omega=4R(X,Y,X,Y)=-4\\rho(X,Y).\\]\nよって $Q(t)=\\frac{4\\rho(X,Y)}2=2\\rho(X,Y)$．$a\\le Q\\le b$ なら $a\\le2\\rho\\le b$ なので，$\\frac a2\\le\\rho\\le\\frac b2$．\n\n(2) $K=-R$ とおく．$i<j$ の成分 $t^{ij}$ だけで書くと，分子の和は $i<j$，$k<l$ の和の4倍，分母は $i<j$ の和の2倍だから\n\\[Q(t)=\\frac{2\\sum_{i<j,\\,k<l}K_{ijkl}t^{ij}t^{kl}}{\\sum_{i<j}(t^{ij})^2}.\\]\nよって，$Q$ の値の範囲は，6次対称行列 $(K_{ijkl})$ の固有値の最小値から最大値までの，2倍である．\n\n$\\langle e_i,Je_j\\rangle$ で $0$ でないのは，$\\langle e_1,Je_2\\rangle=\\langle e_3,Je_4\\rangle=-1$，$\\langle e_2,Je_1\\rangle=\\langle e_4,Je_3\\rangle=1$ だけである．与えられた式に代入すると\n\\[K_{1212}=K_{3434}=4,\\quad K_{1234}=2,\\quad K_{1313}=K_{2424}=1,\\quad K_{1324}=1,\\quad K_{1414}=K_{2323}=1,\\quad K_{1423}=-1\\]\nで，ほかの成分（対称性で移り合うものを除く）は $0$ である．基底を $\\{e_1\\wedge e_2,e_3\\wedge e_4\\}$，$\\{e_1\\wedge e_3,e_2\\wedge e_4\\}$，$\\{e_1\\wedge e_4,e_2\\wedge e_3\\}$ に分けると，行列は3つのブロック\n\\[\\begin{pmatrix}4&2\\\\2&4\\end{pmatrix},\\quad\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\quad\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\\]\nに分かれ，固有値は順に $6,2$，$2,0$，$2,0$ である．したがって，$Q$ の範囲は $\\boldsymbol{0\\le Q\\le12}$．\n\n(3) 正規直交な $X,Y$ について，(2) の式から\n\\[\\rho(X,Y)=1-\\langle X,JY\\rangle\\langle Y,JX\\rangle+2\\langle X,JY\\rangle^2=1+3\\langle X,JY\\rangle^2\\]\nである（$\\langle Y,JX\\rangle=-\\langle X,JY\\rangle$，$\\langle X,JX\\rangle=0$ を使った）．$X,JY$ は単位ベクトルなので $1\\le\\rho\\le4$．$(X,Y)=(e_1,e_3)$ で $1$，$(e_1,e_2)$ で $4$ となり，$X=e_1$，$Y=\\cos\\theta\\,e_2+\\sin\\theta\\,e_3$ とすると $\\rho=1+3\\cos^2\\theta$ がその間のすべての値をとる．よって，範囲は $\\boldsymbol{1\\le\\rho\\le4}$．\n\n(1)(2) から得られるのは $0\\le\\rho\\le6$ で，これより広い．\n\n$t=X\\wedge Y$（$X,Y$ は1次独立）の形なら，$X,Y$ を，張る平面の正規直交基底に取りかえても $t$ は定数倍になるだけで，$Q(t)$ は変わらない．よって，(1) から $Q(t)=2\\rho$ は $2$ 以上 $8$ 以下である．したがって，$Q(t)=12$ や $Q(t)=0$ となる $t$ は，$X\\wedge Y$ の形に書けない．たとえば，最大値を与えるのは $e_1\\wedge e_2+e_3\\wedge e_4$ の定数倍である．"
    }
   ],
   "idea": {
-   "tex": "$Q$ は 2 ベクトル空間上の曲率作用素のレイリー商で，分解可能な 2 ベクトルに制限したものが断面曲率．"
+   "tex": "$Q$ は，交代テンソルの空間の上の2次形式を長さの2乗で割ったものなので，値の範囲は対称行列の固有値で決まる．断面曲率は，$Q$ を $X\\wedge Y$ の形のものだけに制限した値なので，固有値による評価は最良とは限らない．"
   },
   "methods": [],
   "tags": [

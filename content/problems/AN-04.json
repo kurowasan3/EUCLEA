@@ -3526,10 +3526,10 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "扇形の積分路で $\\int_0^\\infty\\cos(x^3)dx=\\Gamma(\\frac43)\\cos\\frac\\pi6$",
-  "topic": "扇形の積分路で $\\int_0^\\infty\\cos(x^3)dx=\\Gamma(\\frac43)\\cos\\frac\\pi6$",
+  "theme": "扇形の積分路と $\\cos(x^3)$ の広義積分",
+  "topic": "扇形の積分路と $\\cos(x^3)$ の広義積分",
   "statement": {
-   "tex": "$p>1$ とし，$0$，$R$，$Re^{i\\pi/(2p)}$ を結ぶ扇形の周を $\\Gamma_R$ とする．\n\\begin{enumerate}\n  \\item $\\int_{\\Gamma_R}e^{-z^p}dz=0$ を示せ（$z^p$ は主値）．\n  \\item 円弧部分の積分が $R\\to\\infty$ で $0$ になることを示せ（$\\sin\\theta\\geqq\\frac{2\\theta}\\pi$ を用いてよい）．\n  \\item $\\displaystyle\\int_0^\\infty e^{-ix^p}dx=e^{-i\\pi/(2p)}\\Gamma\\left(1+\\frac1p\\right)$ を示し，$\\displaystyle\\int_0^\\infty\\cos(x^3)dx$，$\\displaystyle\\int_0^\\infty\\sin(x^3)dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$p>1$ とし，$0$，$R$，$Re^{i\\pi/(2p)}$ を結ぶ扇形の周を反時計回りにまわる閉曲線を $\\Gamma_R$ とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_{\\Gamma_R}e^{-z^p}dz=0$ を示せ（$z^p$ は主値で，$z=0$ では $0$ とする）．\n\\item 円弧の部分の積分が，$R\\to\\infty$ で $0$ に近づくことを示せ．$0\\le\\theta\\le\\frac\\pi2$ で $\\sin\\theta\\ge\\frac{2\\theta}\\pi$ であることは用いてよい．\n\\item $\\displaystyle\\int_0^\\infty e^{-ix^p}dx=e^{-i\\pi/(2p)}\\Gamma\\left(1+\\frac1p\\right)$ を示し，$\\displaystyle\\int_0^\\infty\\cos(x^3)dx$，$\\displaystyle\\int_0^\\infty\\sin(x^3)dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1)(2) 証明　(3) $\\int_0^\\infty\\cos x^3dx=\\frac{\\sqrt3}2\\Gamma\\left(\\frac43\\right)$，$\\int_0^\\infty\\sin x^3dx=\\frac12\\Gamma\\left(\\frac43\\right)$"
@@ -3538,11 +3538,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) コーシーの積分定理．\n(2) $|e^{-z^p}|=e^{-R^p\\cos(p\\theta)}$，$0\\leqq p\\theta\\leqq\\frac\\pi2$．$\\int_0^{\\pi/(2p)}e^{-R^p\\cos p\\theta}R\\,d\\theta\\leqq\\frac{\\pi}{2pR^{p-1}}\\to0$．\n(3) 斜辺 $z=re^{i\\pi/(2p)}$ で $z^p=ir^p$．$\\int_0^\\infty e^{-x^p}dx=\\Gamma(1+\\frac1p)$．"
+    "tex": "扇形では $0\\le\\arg z\\le\\frac\\pi{2p}<\\frac\\pi2$ なので，主値の $z^p$ は，原点を除いて扇形を含む開集合で正則で，$z\\to0$ で $z^p\\to0$ である．\n\n(1) 半径 $r$ の円弧で原点のまわりを切り取った図形の周では，コーシーの定理により，$e^{-z^p}$ の積分は $0$ である．扇形の中では $\\operatorname{Re}z^p\\ge0$ なので $|e^{-z^p}|\\le1$ で，切り取った円弧と，扇形の2辺の長さ $r$ の部分の積分は，$r\\to0$ で $0$ に近づく．よって $\\int_{\\Gamma_R}e^{-z^p}dz=0$．\n\n(2) 円弧 $z=Re^{i\\theta}$（$0\\le\\theta\\le\\frac\\pi{2p}$）では $|e^{-z^p}|=e^{-R^p\\cos p\\theta}$．$\\varphi=\\frac\\pi2-p\\theta$ とおくと，$\\cos p\\theta=\\sin\\varphi\\ge\\frac{2\\varphi}\\pi$ なので\n\\[\\left|\\int_{\\text{円弧}}e^{-z^p}dz\\right|\\le\\int_0^{\\pi/(2p)}e^{-R^p\\cos p\\theta}R\\,d\\theta\\le\\frac Rp\\int_0^{\\pi/2}e^{-2R^p\\varphi/\\pi}d\\varphi\\le\\frac Rp\\cdot\\frac\\pi{2R^p}=\\frac\\pi{2pR^{p-1}}.\\]\n$p>1$ だから，$R\\to\\infty$ で $0$ に近づく．\n\n(3) 斜辺では $z=re^{i\\pi/(2p)}$，$z^p=ir^p$ なので，(1) は\n\\[\\int_0^Re^{-x^p}dx+\\int_{\\text{円弧}}e^{-z^p}dz-e^{i\\pi/(2p)}\\int_0^Re^{-ir^p}dr=0\\]\nとなる．$R\\to\\infty$ とすると，第1項は $u=x^p$ とおいて\n\\[\\int_0^\\infty e^{-x^p}dx=\\frac1p\\int_0^\\infty u^{1/p-1}e^{-u}du=\\frac1p\\Gamma\\left(\\frac1p\\right)=\\Gamma\\left(1+\\frac1p\\right)\\]\nに，第2項は (2) により $0$ に収束する．よって第3項の積分も収束し\n\\[\\int_0^\\infty e^{-ix^p}dx=e^{-i\\pi/(2p)}\\Gamma\\left(1+\\frac1p\\right).\\]\n\n$p=3$ とすると，左辺の実部は $\\int_0^\\infty\\cos(x^3)dx$，虚部は $-\\int_0^\\infty\\sin(x^3)dx$ で，$e^{-i\\pi/6}=\\frac{\\sqrt3}2-\\frac i2$ だから\n\\[\\int_0^\\infty\\cos(x^3)dx=\\boldsymbol{\\frac{\\sqrt3}2\\Gamma\\left(\\frac43\\right)},\\qquad\\int_0^\\infty\\sin(x^3)dx=\\boldsymbol{\\frac12\\Gamma\\left(\\frac43\\right)}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) コーシーの積分定理．\n(2) $|e^{-z^p}|=e^{-R^p\\cos(p\\theta)}$，$0\\leqq p\\theta\\leqq\\frac\\pi2$．$\\int_0^{\\pi/(2p)}e^{-R^p\\cos p\\theta}R\\,d\\theta\\leqq\\frac{\\pi}{2pR^{p-1}}\\to0$．\n(3) 斜辺 $z=re^{i\\pi/(2p)}$ で $z^p=ir^p$．$\\int_0^\\infty e^{-x^p}dx=\\Gamma(1+\\frac1p)$．"
+   "tex": "$e^{-ix^p}$ は振動するだけで，絶対値が小さくならない．積分する向きを $\\frac\\pi{2p}$ だけ回すと，$z^p$ が $ir^p$ から実数 $x^p$ に変わり，ガンマ関数で計算できる積分になる．"
   },
   "methods": [],
   "tags": [
@@ -5453,23 +5453,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "$q$ 差分方程式 $y(qz)=(1-z)y(z)$ の解 $\\prod_{k\\ge0}(1-q^kz)^{-1}=\\sum\\frac{z^n}{(q;q)_n}$（オイラー），極 $q^{-k}$，一般解は $q$ 周期関数倍",
-  "topic": "$q$ 差分方程式 $y(qz)=(1-z)y(z)$ の解 $\\prod_{k\\ge0}(1-q^kz)^{-1}=\\sum\\frac{z^n}{(q;q)_n}$（オイラー），極 $q^{-k}$，一般解は $q$ 周期関数倍",
+  "theme": "$q$ 差分方程式 $y(qz)=(1-z)y(z)$",
+  "topic": "$q$ 差分方程式 $y(qz)=(1-z)y(z)$",
   "statement": {
-   "tex": "$0<q<1$ とする．\n\\begin{enumerate}\n  \\item $y(z)=\\prod_{k\\ge0}(1-q^kz)^{-1}$ は $\\mathbb C$ 上有理型で $y(qz)=(1-z)y(z)$ をみたすことを示し，極を求めよ．\n  \\item $y=\\sum c_nz^n$ とおき，$c_n=\\frac{c_{n-1}}{1-q^n}$ を導いて $y=\\sum_n\\frac{z^n}{(1-q)\\cdots(1-q^n)}$（$|z|<1$）を示せ．\n  \\item $\\mathbb C^*$ 上の有理型解はすべて $y(z)g(z)$（$g(qz)=g(z)$）の形であることを示せ．\n\\end{enumerate}"
+   "tex": "$0<q<1$ とする．\n\\begin{enumerate}\n\\item $y(z)=\\prod_{k\\ge0}(1-q^kz)^{-1}$ は $\\mathbb C$ 上の有理型関数で，$y(qz)=(1-z)y(z)$ をみたすことを示し，極とその位数を求めよ．\n\\item $|z|<1$ で $\\displaystyle y(z)=1+\\sum_{n\\ge1}\\frac{z^n}{(1-q)(1-q^2)\\cdots(1-q^n)}$ となることを示せ．\n\\item $\\mathbb C\\setminus\\{0\\}$ 上の有理型関数で $w(qz)=(1-z)w(z)$ をみたすものは，$g(qz)=g(z)$ をみたす $\\mathbb C\\setminus\\{0\\}$ 上の有理型関数 $g$ を用いて $w=yg$ と書けるもの全体であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 極 $z=q^{-k}$（1 位）　(2) 証明　(3) 証明"
+   "tex": "(1) 極は $z=q^{-k}$（$k=0,1,2,\\dots$）で，すべて1位 (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sum|q^kz|<\\infty$ で広義一様収束．\n(2) $c_nq^n=c_n-c_{n-1}$．\n(3) 比 $g=\\tilde y/y$ が $g(qz)=g(z)$．"
+    "tex": "(1) $P(z)=\\prod_{k\\ge0}(1-q^kz)$ とおく．$|z|\\le R$ で $\\sum_kq^k|z|\\le\\frac R{1-q}<\\infty$ なので，この無限積は広義一様に収束し，$P$ は $\\mathbb C$ 全体で正則で，零点は各因子の零点 $z=q^{-k}$ だけである．$q^{-k}$ は互いに異なり，どの因子でも1位なので，$P$ の零点はすべて1位である．よって $y=\\frac1P$ は $\\mathbb C$ 上の有理型関数で，極は $\\boldsymbol{z=q^{-k}}$（$k=0,1,2,\\dots$），\\textbf{すべて1位}である．\n\n最初の因子を取り出すと\n\\[P(z)=(1-z)\\prod_{k\\ge1}(1-q^kz)=(1-z)P(qz)\\]\nなので，逆数をとって $y(qz)=(1-z)y(z)$．\n\n(2) $0$ に最も近い極は $z=1$ なので，$|z|<1$ で $y(z)=\\sum_{n\\ge0}c_nz^n$ と展開でき，$c_0=y(0)=1$．$|z|<1$ なら $|qz|<1$ だから，$y(qz)=(1-z)y(z)$ の $z^n$（$n\\ge1$）の係数を比べて\n\\[c_nq^n=c_n-c_{n-1},\\qquad c_n=\\frac{c_{n-1}}{1-q^n}.\\]\n$c_0=1$ から $c_n=\\frac1{(1-q)(1-q^2)\\cdots(1-q^n)}$ となる．\n\n(3) $w$ が条件をみたすとする．$g=\\frac wy=wP$ は $\\mathbb C\\setminus\\{0\\}$ 上の有理型関数で\n\\[g(qz)=\\frac{w(qz)}{y(qz)}=\\frac{(1-z)w(z)}{(1-z)y(z)}=g(z).\\]\nよって $w=yg$．\n\n逆に，$g(qz)=g(z)$ をみたす有理型関数 $g$ について $w=yg$ とおくと，$w(qz)=(1-z)y(z)g(z)=(1-z)w(z)$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\sum|q^kz|<\\infty$ で広義一様収束．\n(2) $c_nq^n=c_n-c_{n-1}$．\n(3) 比 $g=\\tilde y/y$ が $g(qz)=g(z)$．"
+   "tex": "無限積の最初の因子を取り出すと，残りは $z$ を $qz$ に変えた積である．これが方程式そのもので，べき級数の係数の漸化式にもなる．同じ1次の方程式の2つの解の比をとると，方程式の係数が消える．"
   },
   "methods": [],
   "tags": [
@@ -5547,23 +5547,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "$F(z)=z^{-1/3}(z+1)^{-2/3}$ の解析接続と負実軸上の跳び：$(-1,0)$ で $i\\sqrt3\\xi^{-1/3}(1-\\xi)^{-2/3}$，$(-\\infty,-1)$ で跳びなし，$B(\\frac23,\\frac13)=\\frac{2\\pi}{\\sqrt3}$ との整合",
-  "topic": "$F(z)=z^{-1/3}(z+1)^{-2/3}$ の解析接続と負実軸上の跳び：$(-1,0)$ で $i\\sqrt3\\xi^{-1/3}(1-\\xi)^{-2/3}$，$(-\\infty,-1)$ で跳びなし，$B(\\frac23,\\frac13)=\\frac{2\\pi}{\\sqrt3}$ との整合",
+  "theme": "負の実軸での跳びとベータ関数の値",
+  "topic": "負の実軸での跳びとベータ関数の値",
   "statement": {
-   "tex": "$x>0$ で $f(x)=x^{-1/3}(x+1)^{-2/3}$ とし，$\\mathbb C\\setminus(-\\infty,0]$ への解析接続を $F$ とする．\n\\begin{enumerate}\n  \\item $g(\\xi)=\\lim_{\\eta\\to+0}\\{F(-\\xi-i\\eta)-F(-\\xi+i\\eta)\\}$ を $0<\\xi<1$ と $\\xi>1$ で求めよ．\n  \\item $F$ は実は $\\mathbb C\\setminus[-1,0]$ で正則であることを示せ．\n  \\item 大きな円周上の積分と (1) を用いて $\\int_0^1\\xi^{-1/3}(1-\\xi)^{-2/3}d\\xi=\\frac{2\\pi}{\\sqrt3}$ を導け．\n\\end{enumerate}"
+   "tex": "$x>0$ で $f(x)=x^{-1/3}(x+1)^{-2/3}$ とし，$\\mathbb C\\setminus(-\\infty,0]$ への解析接続を $F$ とする．\n\\begin{enumerate}\n\\item $g(\\xi)=\\lim_{\\eta\\to+0}\\{F(-\\xi-i\\eta)-F(-\\xi+i\\eta)\\}$ を，$0<\\xi<1$ と $\\xi>1$ で求めよ．\n\\item $F$ が $\\mathbb C\\setminus[-1,0]$ まで解析接続できることを示せ．\n\\item $|z|=R$（$R>1$）の上の積分と (1) を用いて，$\\displaystyle\\int_0^1\\xi^{-1/3}(1-\\xi)^{-2/3}d\\xi=\\frac{2\\pi}{\\sqrt3}$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0<\\xi<1$：$i\\sqrt3\\,\\xi^{-1/3}(1-\\xi)^{-2/3}$；$\\xi>1$：$0$　(2) 跳びがないので解析的に接続　(3) $F\\sim\\frac1z$ で $\\oint F=2\\pi i=\\int_0^1g$"
+   "tex": "(1) $0<\\xi<1$ で $i\\sqrt3\\,\\xi^{-1/3}(1-\\xi)^{-2/3}$，$\\xi>1$ で $0$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $z=\\xi e^{\\pm i\\pi}$：$z^{-1/3}=\\xi^{-1/3}e^{\\mp i\\pi/3}$．$\\xi>1$ では $(z+1)^{-2/3}$ も $e^{\\mp2i\\pi/3}$ で積の位相 $e^{\\mp i\\pi}=-1$ が両側で一致．\n(3) 線分を囲む周回積分を跳びの積分に縮める．"
+    "tex": "べきはすべて主値とすると，$\\mathbb C\\setminus(-\\infty,0]$ で $F(z)=z^{-1/3}(z+1)^{-2/3}$ である．\n\n(1) $z=-\\xi\\pm i\\eta$ で $\\eta\\to+0$ とすると，$\\arg z\\to\\pm\\pi$ なので $z^{-1/3}\\to\\xi^{-1/3}e^{\\mp i\\pi/3}$．\n\n・$0<\\xi<1$：$(z+1)^{-2/3}\\to(1-\\xi)^{-2/3}$．よって\n\\[g(\\xi)=\\xi^{-1/3}(1-\\xi)^{-2/3}(e^{i\\pi/3}-e^{-i\\pi/3})=\\boldsymbol{i\\sqrt3\\,\\xi^{-1/3}(1-\\xi)^{-2/3}}.\\]\n\n・$\\xi>1$：$\\arg(z+1)\\to\\pm\\pi$ なので $(z+1)^{-2/3}\\to(\\xi-1)^{-2/3}e^{\\mp2i\\pi/3}$．$F$ の極限は，上からも下からも $\\xi^{-1/3}(\\xi-1)^{-2/3}e^{\\mp i\\pi}=-\\xi^{-1/3}(\\xi-1)^{-2/3}$ なので，$g(\\xi)=\\boldsymbol0$．\n\n(2) $G(z)=\\frac1z\\left(1+\\frac1z\\right)^{-2/3}$（主値）とおく．$z\\ne0$ で $1+\\frac1z$ が $0$ 以下の実数になるのは，$\\frac1z\\le-1$，すなわち $-1\\le z<0$ のときだけなので，$G$ は $\\mathbb C\\setminus[-1,0]$ で正則である．$x>0$ では\n\\[G(x)=\\frac1x\\cdot\\frac{(x+1)^{-2/3}}{x^{-2/3}}=x^{-1/3}(x+1)^{-2/3}=f(x)\\]\nだから，一致の定理により，$\\mathbb C\\setminus(-\\infty,0]$ で $G=F$．よって $G$ が $F$ の解析接続である．以下，$G$ も $F$ と書く．\n\n(3) $|z|>1$ で $F(z)=\\frac1z\\left(1-\\frac2{3z}+\\cdots\\right)$ と展開できるので，$\\frac1z$ の係数は $1$ で，反時計回りに $\\int_{|z|=R}F\\,dz=2\\pi i$．\n\n$F$ は $\\mathbb C\\setminus[-1,0]$ で正則なので，この円を，$[-1,0]$ を囲む次の閉曲線に縮めても，積分は変わらない．小さい $r>0$ をとり，$[-1+r,-r]$ の下側を左から右へ，$0$ を中心とする半径 $r$ の円周，$[-1+r,-r]$ の上側を右から左へ，$-1$ を中心とする半径 $r$ の円周の順にまわる曲線である．（線分の両側では，$F$ はそれぞれの側からの極限の値をとる．$F$ は $[-1+r,-r]$ の各側まで連続に広がるので，少し離れた曲線の極限として，コーシーの定理が使える．）\n\n円周の寄与は，$0$ のまわりで $O(r^{-1/3}\\cdot r)$，$-1$ のまわりで $O(r^{-2/3}\\cdot r)$ なので，$r\\to0$ で $0$ に近づく．線分の両側の寄与は，$z=-\\xi$ とおくと\n\\[\\int_r^{1-r}\\{F(-\\xi-i0)-F(-\\xi+i0)\\}\\,d\\xi=\\int_r^{1-r}g(\\xi)\\,d\\xi.\\]\n$r\\to0$ として\n\\[2\\pi i=\\int_0^1g(\\xi)\\,d\\xi=i\\sqrt3\\int_0^1\\xi^{-1/3}(1-\\xi)^{-2/3}d\\xi.\\]\nよって $\\int_0^1\\xi^{-1/3}(1-\\xi)^{-2/3}d\\xi=\\frac{2\\pi}{\\sqrt3}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $z=\\xi e^{\\pm i\\pi}$：$z^{-1/3}=\\xi^{-1/3}e^{\\mp i\\pi/3}$．$\\xi>1$ では $(z+1)^{-2/3}$ も $e^{\\mp2i\\pi/3}$ で積の位相 $e^{\\mp i\\pi}=-1$ が両側で一致．\n(3) 線分を囲む周回積分を跳びの積分に縮める．"
+   "tex": "指数の和が $-1$ なので，$F$ は $\\frac1z\\left(1+\\frac1z\\right)^{-2/3}$ とまとめられ，無限遠で $\\frac1z$ のようにふるまう．大きい円の積分はすぐ求まり，その円を線分 $[-1,0]$ まで縮めると，跳びの積分になる．"
   },
   "methods": [],
   "tags": [
@@ -26321,23 +26321,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "帯領域の Phragmén-Lindelöf 原理と増大条件の必要性",
-  "topic": "帯領域の Phragmén-Lindelöf 原理と増大条件の必要性",
+  "theme": "帯領域での最大値の原理と増大条件",
+  "topic": "帯領域での最大値の原理と増大条件",
   "statement": {
-   "tex": "$S=\\{z\\in\\mathbb C:|\\mathrm{Im}\\,z|\\leqq\\pi/2\\}$ とする．$f$ は $S$ で連続，内部で正則とする．\n\\begin{enumerate}\n  \\item 任意の $\\varepsilon>0$ について $|f(z)|=O(e^{\\varepsilon|\\mathrm{Re}\\,z|})$ であり，境界上で $|f|\\leqq M$ なら $S$ 全体で $|f|\\leqq M$ であることを示せ．\n  \\item $f(z)=\\exp(e^z)$ は境界上で $|f|=1$ だが $S$ 上で非有界であることを示し，(1) の増大条件が外せないことを確認せよ．\n  \\item $\\exp(e^{cz})$（$0<c<1$）の境界での振る舞いを調べ，(2) の例が増大度の点で限界的であることを説明せよ．\n\\end{enumerate}"
+   "tex": "$S=\\{z\\in\\mathbb C:|\\operatorname{Im}z|\\le\\frac\\pi2\\}$ とし，$f$ は $S$ で連続，内部で正則とする．$M\\ge0$ を定数とする．\n\\begin{enumerate}\n\\item 任意の $\\varepsilon>0$ について，$|\\operatorname{Re}z|\\to\\infty$ のとき $|f(z)|=O(e^{\\varepsilon|\\operatorname{Re}z|})$ であり，境界上で $|f|\\le M$ なら，$S$ 全体で $|f|\\le M$ であることを示せ．\n\\item $f(z)=\\exp(e^z)$ は，境界上で $|f|=1$ だが，$S$ で有界でないことを示せ．\n\\item $0<c<1$ とする．$\\exp(e^{cz})$ が $S$ の境界上で有界でないことを示せ．また，(1) の増大条件を $|f(z)|=O(\\exp(e^{c|\\operatorname{Re}z|}))$ に弱めても結論が成り立つことを示し，$c=1$ では成り立たないことを確かめよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $g_\\delta(z)=f(z)/\\cosh(\\delta z)$ 型（$0<\\delta<1$）の補助関数で最大値原理，$\\delta\\to0$　(2) $\\mathrm{Im}\\,z=\\pm\\pi/2$ で $e^z=\\pm ie^x$ は純虚数，$f(x)=e^{e^x}\\to\\infty$　(3) 境界で $|\\exp(e^{cz})|=\\exp(e^{cx}\\cos(c\\pi/2))$ は非有界；一般に $O(\\exp(e^{c|x|}))$（$c<1$）の増大なら定理が成立し，$c=1$ が境界"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|\\cosh(\\delta z)|\\geqq\\cosh(\\delta x)\\cos(\\delta\\pi/2)$ が指数的に増大し，$e^{\\varepsilon|x|}$ を上回る．"
+    "tex": "$z=x+iy$ と書く．\n\n(1) $0<\\delta<1$ とする．$|\\cosh\\delta z|^2=\\cosh^2\\delta x-\\sin^2\\delta y\\ge\\cosh^2\\delta x\\,(1-\\sin^2\\delta y)$ なので，$S$ で\n\\[|\\cosh\\delta z|\\ge\\cosh\\delta x\\cos\\delta y\\ge\\cosh\\delta x\\cos\\frac{\\delta\\pi}2>0.\\]\n$g(z)=\\frac{f(z)}{\\cosh\\delta z}$ は $S$ で連続，内部で正則である．境界上では $|g|\\le M_\\delta$，ただし $M_\\delta=\\frac M{\\cos(\\delta\\pi/2)}$．また，仮定で $\\varepsilon=\\frac\\delta2$ とすると，$|x|\\to\\infty$ で，$g(z)$ は $y$ について一様に $0$ に近づく．\n\n$z_0\\in S$ と $\\eta>0$ をとる．$X>|\\operatorname{Re}z_0|$ を大きくとれば，長方形 $|x|\\le X$，$|y|\\le\\frac\\pi2$ の左右の辺で $|g|\\le\\eta$ となる．最大値の原理により，長方形の中で $|g|\\le\\max(M_\\delta,\\eta)$．$\\eta$ は任意なので $|g(z_0)|\\le M_\\delta$，すなわち\n\\[|f(z_0)|\\le\\frac{M|\\cosh\\delta z_0|}{\\cos(\\delta\\pi/2)}.\\]\n$\\delta\\to0$ とすると，$|f(z_0)|\\le M$．\n\n(2) 境界 $z=x\\pm\\frac{i\\pi}2$ では $e^z=\\pm ie^x$ は純虚数なので，$|f(z)|=e^{\\operatorname{Re}e^z}=1$．一方，実数 $x\\to\\infty$ で $f(x)=e^{e^x}\\to\\infty$ なので，有界でない．\n\n(3) 境界 $z=x\\pm\\frac{i\\pi}2$ では $\\operatorname{Re}e^{cz}=e^{cx}\\cos\\frac{c\\pi}2$ で，$0<c<1$ から $\\cos\\frac{c\\pi}2>0$．よって $|\\exp(e^{cz})|=\\exp\\left(e^{cx}\\cos\\frac{c\\pi}2\\right)$ は，$x\\to\\infty$ で有界でない．\n\n\\textbf{増大条件を弱めた場合}　$f$ が境界上で $|f|\\le M$，$|f(z)|=O(\\exp(e^{c|x|}))$ とする．$c<d<1$ となる $d$ をとり，$\\delta>0$ に対し $g(z)=f(z)\\exp(-\\delta\\cosh dz)$ とおく．$S$ では\n\\[\\operatorname{Re}\\cosh dz=\\cosh dx\\cos dy\\ge\\cosh dx\\cos\\frac{d\\pi}2>0\\]\nなので，$|g|\\le|f|$ で，境界上で $|g|\\le M$．また，$\\cosh dx\\ge\\frac12e^{d|x|}$ だから，$|x|$ が大きいとき，ある定数 $K$ で\n\\[|g(z)|\\le K\\exp\\left(e^{c|x|}-\\frac\\delta2\\cos\\frac{d\\pi}2\\,e^{d|x|}\\right).\\]\n$d>c$ なので，右辺は $|x|\\to\\infty$ で $0$ に近づく．(1) と同じく，長方形で最大値の原理を使うと，$S$ で $|g|\\le M$，すなわち $|f(z)|\\le M|\\exp(\\delta\\cosh dz)|$．$z$ を止めて $\\delta\\to0$ とすると，$|f(z)|\\le M$．\n\n\\textbf{c が 1 の場合}　(2) の $f$ は $|f(z)|\\le\\exp(|e^z|)\\le\\exp(e^{|x|})$ で，境界上で $|f|=1$ だが，有界でない．よって，$c=1$ では結論が成り立たない．"
    }
   ],
   "idea": {
-   "tex": "$|\\cosh(\\delta z)|\\geqq\\cosh(\\delta x)\\cos(\\delta\\pi/2)$ が指数的に増大し，$e^{\\varepsilon|x|}$ を上回る．"
+   "tex": "領域が有界でないので，最大値の原理は直接使えない．無限遠で $f$ より速く小さくなる補助の関数を掛けて，長方形の上の最大値の原理に帰着させ，最後に補助の関数を $1$ に近づける．どこまで速い増大を許せるかは，どれだけ速く小さくなる補助の関数が作れるかで決まる．"
   },
   "methods": [],
   "tags": [

@@ -3854,23 +3854,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "リプシッツ写像は可測集合を可測集合に写すが，連続狭義単調写像 $x+g(x)$（$g$ はカントール関数）は写さない",
-  "topic": "リプシッツ写像は可測集合を可測集合に写すが，連続狭義単調写像 $x+g(x)$（$g$ はカントール関数）は写さない",
+  "theme": "連続写像による可測集合の像",
+  "topic": "連続写像による可測集合の像",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item リプシッツ写像 $f:\\mathbb R\\to\\mathbb R$ は零集合を零集合に，$F_\\sigma$ 集合を $F_\\sigma$ 集合に写すことを示し，可測集合の像が可測であることを導け．\n  \\item $g$ をカントール関数，$h(x)=x+g(x)$ とする．$h$ は $[0,1]$ から $[0,2]$ への同相写像で，カントール集合 $C$ の像の測度が 1 であることを示せ．\n  \\item 可測集合を非可測集合に写す連続写像が存在することを示せ．\n\\end{enumerate}"
+   "tex": "測度はすべてルベーグ測度とする．測度が正の可測集合は，非可測な部分集合をもつことを用いてよい．\n\\begin{enumerate}\n\\item リプシッツ写像 $f:\\mathbb R\\to\\mathbb R$ は，測度 $0$ の集合を測度 $0$ の集合に，$F_\\sigma$ 集合を $F_\\sigma$ 集合に写すことを示し，可測集合の像が可測であることを導け．\n\\item $g$ をカントール関数，$C$ をカントール集合とし，$h(x)=x+g(x)$ とする．$h$ は $[0,1]$ から $[0,2]$ への同相写像で，$h(C)$ の測度が $1$ であることを示せ．\n\\item 可測集合を非可測集合に写す連続写像 $\\mathbb R\\to\\mathbb R$ が存在することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $h([0,1]\\setminus C)$ は長さの和 1 の区間の和　(3) $h(C)$ 内の非可測集合 $E$ に対し $h^{-1}(E)\\subset C$ は零集合（可測）だが像 $E$ は非可測"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 可測集合は $F_\\sigma$ と零集合の和．零集合の被覆区間の像は長さ $C$ 倍以下．コンパクト集合の連続像はコンパクト．\n(2) $g$ は各除外区間上で定数なので，$h$ はその区間を同じ長さの区間に写す．"
+    "tex": "測度を $\\lambda$ と書く．\n\n(1) $|f(x)-f(y)|\\le L|x-y|$ とする．\n\n\\textbf{測度0の集合}　$\\lambda(N)=0$ とし，$\\varepsilon>0$ とする．$N$ は，長さの和が $\\varepsilon$ より小さい可算個の区間 $I_k$ で覆える．$f(I_k)$ の2点の距離は $L|I_k|$ 以下なので，$f(I_k)$ は長さ $L|I_k|$ の閉区間に含まれる．よって $f(N)$ は，長さの和が $L\\varepsilon$ 以下の可算個の区間で覆える．$\\varepsilon$ は任意なので，$\\lambda(f(N))=0$．\n\n\\textbf{エフシグマ集合}　閉集合 $F$ は，コンパクト集合 $F\\cap[-n,n]$ の可算個の和である．よって，$F_\\sigma$ 集合はコンパクト集合の可算個の和 $\\bigcup K_n$ で，$f(\\bigcup K_n)=\\bigcup f(K_n)$．$f$ は連続なので $f(K_n)$ はコンパクト，とくに閉集合である．\n\n\\textbf{可測集合}　可測集合 $A$ は，$F_\\sigma$ 集合 $F$ と測度 $0$ の集合 $N$ で $A=F\\cup N$ と書ける．$f(A)=f(F)\\cup f(N)$ は，$F_\\sigma$ 集合と測度 $0$ の集合の和なので可測である．\n\n(2) $g$ は連続で，減少せず，$g(0)=0$，$g(1)=1$ である．よって $h$ は連続で狭義単調増加，$h(0)=0$，$h(1)=2$ だから，中間値の定理により $[0,1]$ から $[0,2]$ への全単射である．$[0,1]$ はコンパクトなので，逆写像も連続で，$h$ は同相写像である．\n\n$[0,1]\\setminus C$ は，互いに交わらない可算個の開区間 $I_k$ の和で，$\\sum|I_k|=1$．$g$ は各 $I_k$ で定数なので，$h(I_k)$ は $I_k$ を平行移動した区間で，長さは $|I_k|$．$h$ は単射だから，$h(I_k)$ は互いに交わらない．よって\n\\[\\lambda(h(C))=\\lambda([0,2])-\\sum_k|h(I_k)|=2-1=1.\\]\n\n(3) $h$ を，$x<0$ では $h(x)=x$，$x>1$ では $h(x)=x+1$ として，$\\mathbb R$ 全体に広げる．$h$ は $\\mathbb R$ から $\\mathbb R$ への連続な全単射である．$h(C)$ はコンパクトなので可測で，(2) から $\\lambda(h(C))=1>0$ だから，$h(C)$ は非可測な部分集合 $E$ をもつ．$A=h^{-1}(E)$ とおくと，$A\\subset C$ で $\\lambda(C)=0$ だから，$A$ は測度 $0$ の集合で，可測である．一方，$h(A)=E$ は非可測である．"
    }
   ],
   "idea": {
-   "tex": "(1) 可測集合は $F_\\sigma$ と零集合の和．零集合の被覆区間の像は長さ $C$ 倍以下．コンパクト集合の連続像はコンパクト．\n(2) $g$ は各除外区間上で定数なので，$h$ はその区間を同じ長さの区間に写す．"
+   "tex": "可測集合は，$F_\\sigma$ 集合と測度 $0$ の集合の和に分けられる．連続写像は $F_\\sigma$ 集合の方は保つので，問題になるのは測度 $0$ の集合の像だけである．カントール関数を使うと，測度 $0$ の集合を正の測度の集合に引き伸ばせる．"
   },
   "methods": [],
   "tags": [
@@ -8084,23 +8084,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "ヒルベルト変換の具体計算と $L^2$ 等長性・$L^\\infty$ 非有界性",
-  "topic": "ヒルベルト変換の具体計算と $L^2$ 等長性・$L^\\infty$ 非有界性",
+  "theme": "ヒルベルト変換の計算と有界性",
+  "topic": "ヒルベルト変換の計算と有界性",
   "statement": {
-   "tex": "$Hf(x)=\\displaystyle\\lim_{\\varepsilon\\to0}\\int_{|x-y|>\\varepsilon}\\frac{f(y)}{x-y}\\,dy$ とする．\n\\begin{enumerate}\n\\item $f(x)=\\dfrac1{1+x^2}$ に対し $Hf(x)=\\dfrac{\\pi x}{1+x^2}$ を留数計算で示せ．\n\\item (1) について $\\|Hf\\|_2=\\pi\\|f\\|_2$ を直接計算で確かめ，フーリエ変換で一般に $\\|Hf\\|_2=\\pi\\|f\\|_2$ となる理由を述べよ．\n\\item $f=\\mathbf{1}_{[-1,1]}$ に対し $Hf(x)=\\log\\left|\\dfrac{x+1}{x-1}\\right|$ を示し，$H$ が $L^\\infty$ 上で有界でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "$\\varepsilon>0$ と $f\\in L^2(\\mathbb R)$ に対し，$H_\\varepsilon f(x)=\\displaystyle\\int_{|x-y|>\\varepsilon}\\frac{f(y)}{x-y}\\,dy$ とし，$\\varepsilon\\to0$ での極限（各点での極限，または $L^2$ での極限）を $Hf$ と書く．\n\\begin{enumerate}\n\\item $f(x)=\\dfrac1{1+x^2}$ のとき，各点 $x$ で $Hf(x)=\\dfrac{\\pi x}{1+x^2}$ となることを示せ．\n\\item すべての $f\\in L^2(\\mathbb R)$ で，$H_\\varepsilon f$ が $L^2$ で収束し，極限が $\\|Hf\\|_2=\\pi\\|f\\|_2$ をみたすことを示せ．また，(1) の $f$ についてこの等式を直接計算で確かめよ．$\\displaystyle\\int_0^\\infty\\frac{\\sin u}u\\,du=\\frac\\pi2$ は用いてよい．\n\\item $f=\\mathbf 1_{[-1,1]}$ のとき，$x\\ne\\pm1$ で $Hf(x)=\\log\\left|\\dfrac{x+1}{x-1}\\right|$ となることを示し，$\\|Hf\\|_\\infty\\le C\\|f\\|_\\infty$ がすべての $f\\in L^2\\cap L^\\infty$ で成り立つような定数 $C$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $F(y)=\\frac{i}{y+i}$ は上半平面で正則かつ減衰し $\\operatorname{Re}F=\\frac1{1+y^2}$．上半平面の半円で閉じると $\\mathrm{p.v.}\\int\\frac{F(y)}{y-x}dy=\\pi iF(x)$．核が実なので $Hf=\\operatorname{Re}(-\\pi iF(x))=\\pi\\operatorname{Im}F(x)=\\frac{\\pi x}{1+x^2}$．　(2) $\\|f\\|_2^2=\\pi/2$，$\\|Hf\\|_2^2=\\pi^2\\cdot\\pi/2$．$\\widehat{Hf}(\\xi)=-\\pi i\\operatorname{sgn}(\\xi)\\hat f(\\xi)$．　(3) 直接積分．$x\\to\\pm1$ で発散するので有界関数の像が非有界．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$1/x$ の主値超関数のフーリエ変換は $-\\pi i\\operatorname{sgn}\\xi$．"
+    "tex": "(1) $F(z)=\\frac i{z+i}$ は，$\\operatorname{Im}z\\ge0$ を含む開集合で正則で，実数 $y$ では $F(y)=\\frac{1+iy}{1+y^2}$ だから，$\\operatorname{Re}F(y)=f(y)$．\n\n$x$ を実数とし，$[-R,x-\\varepsilon]$，$x$ を中心とする上半平面の小半円（時計回り），$[x+\\varepsilon,R]$，上半平面の大半円（反時計回り）をつないだ閉曲線で $\\frac{F(z)}{z-x}$ を積分すると，コーシーの定理により $0$ である．大半円では被積分関数が $O(R^{-2})$ なので，$R\\to\\infty$ で寄与は $0$ に近づく．小半円の寄与は，$\\varepsilon\\to0$ で $-\\pi iF(x)$ に近づく．よって\n\\[\\lim_{\\varepsilon\\to0}\\int_{|y-x|>\\varepsilon}\\frac{F(y)}{y-x}\\,dy=\\pi iF(x).\\]\n実部をとり，$\\frac1{x-y}=-\\frac1{y-x}$ に注意すると\n\\[Hf(x)=\\operatorname{Re}(-\\pi iF(x))=\\pi\\operatorname{Im}F(x)=\\frac{\\pi x}{1+x^2}.\\]\n\n(2) $\\hat f(\\xi)=\\int f(x)e^{-ix\\xi}dx$（$L^2$ に広げたもの）とする．$|x|>\\varepsilon$ で $k_\\varepsilon(x)=\\frac1x$，ほかで $0$ とすると，$k_\\varepsilon\\in L^2$ で $H_\\varepsilon f=k_\\varepsilon*f$．\n\n\\textbf{核のフーリエ変換}　$\\xi\\ne0$ のとき，$\\varepsilon<|x|<N$ での積分は\n\\[\\int_{\\varepsilon<|x|<N}\\frac{e^{-ix\\xi}}x\\,dx=-2i\\int_\\varepsilon^N\\frac{\\sin x\\xi}x\\,dx=-2i\\operatorname{sgn}(\\xi)\\int_{\\varepsilon|\\xi|}^{N|\\xi|}\\frac{\\sin u}u\\,du.\\]\n$N\\to\\infty$ とすると，左辺は $L^2$ で $\\widehat{k_\\varepsilon}$ に，右辺は各点で収束するので，$S(a)=\\int_a^\\infty\\frac{\\sin u}u\\,du$ として，$\\widehat{k_\\varepsilon}(\\xi)=-2i\\operatorname{sgn}(\\xi)S(\\varepsilon|\\xi|)$ (a.e.)．$S$ は $[0,\\infty)$ で連続で，無限遠で $0$ に近づくから有界であり，$S(0)=\\frac\\pi2$．\n\n\\textbf{収束と等式}　$k_\\varepsilon,f\\in L^2$ なので，$k_\\varepsilon*f$ は $\\widehat{k_\\varepsilon}\\hat f\\in L^1$ の逆フーリエ変換である．$\\widehat{k_\\varepsilon}$ は有界なので $\\widehat{k_\\varepsilon}\\hat f\\in L^2$ で，$H_\\varepsilon f\\in L^2$，$\\widehat{H_\\varepsilon f}=\\widehat{k_\\varepsilon}\\hat f$．$\\varepsilon\\to0$ で $\\widehat{k_\\varepsilon}(\\xi)\\to-\\pi i\\operatorname{sgn}(\\xi)$ となり，$|\\widehat{k_\\varepsilon}\\hat f|$ は $|\\hat f|$ の定数倍以下だから，優収束定理により，$\\widehat{H_\\varepsilon f}$ は $-\\pi i\\operatorname{sgn}(\\xi)\\hat f(\\xi)$ に $L^2$ で収束する．プランシュレルの定理により $H_\\varepsilon f$ も $L^2$ で収束し，極限 $Hf$ は $\\widehat{Hf}(\\xi)=-\\pi i\\operatorname{sgn}(\\xi)\\hat f(\\xi)$ をみたす．$|{-\\pi i}\\operatorname{sgn}(\\xi)|=\\pi$（$\\xi\\ne0$）なので，$\\|Hf\\|_2=\\pi\\|f\\|_2$．\n\n（$L^2$ で収束すれば，部分列はほとんどすべての点で収束するので，各点での極限があるときは，2つの意味の $Hf$ は a.e. で一致する．）\n\n\\textbf{確かめ}　$\\int_{-\\infty}^\\infty\\frac{dx}{(1+x^2)^2}=\\frac\\pi2$ なので $\\|f\\|_2^2=\\frac\\pi2$．また\n\\[\\|Hf\\|_2^2=\\pi^2\\int_{-\\infty}^\\infty\\frac{x^2}{(1+x^2)^2}\\,dx=\\pi^2\\left(\\int_{-\\infty}^\\infty\\frac{dx}{1+x^2}-\\frac\\pi2\\right)=\\pi^2\\cdot\\frac\\pi2=\\pi^2\\|f\\|_2^2.\\]\n\n(3) $|x|>1$ のとき，$\\varepsilon$ が小さければ\n\\[H_\\varepsilon f(x)=\\int_{-1}^1\\frac{dy}{x-y}=\\log|x+1|-\\log|x-1|.\\]\n$|x|<1$ のとき，$\\varepsilon<1-|x|$ なら\n\\[H_\\varepsilon f(x)=\\int_{-1}^{x-\\varepsilon}\\frac{dy}{x-y}-\\int_{x+\\varepsilon}^1\\frac{dy}{y-x}=\\log\\frac{x+1}\\varepsilon-\\log\\frac{1-x}\\varepsilon=\\log\\frac{x+1}{1-x}.\\]\nどちらも $\\log\\left|\\frac{x+1}{x-1}\\right|$ に等しい．\n\n$f\\in L^2\\cap L^\\infty$，$\\|f\\|_\\infty=1$ だが，$x\\to1$ で $Hf(x)\\to\\infty$（(2) の注意から，$L^2$ での極限も a.e. でこの関数に等しい）なので，$\\|Hf\\|_\\infty=\\infty$．よって，条件をみたす定数 $C$ はない．"
    }
   ],
   "idea": {
-   "tex": "$1/x$ の主値超関数のフーリエ変換は $-\\pi i\\operatorname{sgn}\\xi$．"
+   "tex": "(1) では，$f$ を，上半平面で正則な関数の実部とみて，極を避ける積分路を使う．(2) では，たたみ込みをフーリエ変換で掛け算に直すと，$H$ が絶対値 $\\pi$ の数を掛ける操作になる．(3) は，跳びのある関数では打ち消しが起こらないことを見る．"
   },
   "methods": [],
   "tags": [
@@ -11844,23 +11844,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "絶対連続関数の合成は絶対連続とは限らない：$\\sqrt x$ と $x^2\\sin^2\\frac1x$ はともに AC だが合成 $|x\\sin\\frac1x|$ は有界変動でない",
-  "topic": "絶対連続関数の合成は絶対連続とは限らない：$\\sqrt x$ と $x^2\\sin^2\\frac1x$ はともに AC だが合成 $|x\\sin\\frac1x|$ は有界変動でない",
+  "theme": "絶対連続関数の合成",
+  "topic": "絶対連続関数の合成",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 絶対連続の定義を述べ，$x\\sin\\frac1x$ が 0 を含むどの区間でも絶対連続でないことを示せ．\n  \\item $g(x)=\\sqrt x$，$h(x)=x^2\\sin^2\\frac1x$ がともに $[0,1]$ で絶対連続であることを示せ．\n  \\item $g\\circ h$ が絶対連続でないことを示せ．\n  \\item $g$ がリプシッツなら $g\\circ h$ は絶対連続であることを示せ．\n\\end{enumerate}"
+   "tex": "$x\\sin\\frac1x$ と $x^2\\sin^2\\frac1x$ は，$x=0$ での値を $0$ とする．\n\\begin{enumerate}\n\\item 有界閉区間の上の関数が絶対連続であることの定義を述べ，$x\\sin\\frac1x$ が，$0$ を含むどの区間 $[a,b]$（$a<b$）でも絶対連続でないことを示せ．\n\\item $g(x)=\\sqrt x$ と $h(x)=x^2\\sin^2\\frac1x$ が，ともに $[0,1]$ で絶対連続であることを示せ．\n\\item $g\\circ h$ が $[0,1]$ で絶対連続でないことを示せ．\n\\item $h$ が $[a,b]$ で絶対連続で，$g$ が $h$ の値域を含む区間でリプシッツ連続なら，$g\\circ h$ は $[a,b]$ で絶対連続であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $g\\circ h=|x\\sin\\frac1x|$ は有界変動でない"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $h\\in C^1$．(4) $\\sum|g(h(b_k))-g(h(a_k))|\\le L\\sum|h(b_k)-h(a_k)|$．"
+    "tex": "(1) \\textbf{定義}　$f$ が $[a,b]$ で絶対連続であるとは，任意の $\\varepsilon>0$ に対し $\\delta>0$ があって，$[a,b]$ の中の互いに重ならない有限個の区間 $[a_k,b_k]$ が $\\sum(b_k-a_k)<\\delta$ をみたせば，$\\sum|f(b_k)-f(a_k)|<\\varepsilon$ となることをいう．\n\n$f(x)=x\\sin\\frac1x$ は偶関数で，$0$ を含む区間は $[0,c]$ か $[-c,0]$（$c>0$）を含み，絶対連続なら部分区間でも絶対連続なので，$[0,c]$ で定義がみたされないことを示せばよい．$x_n=\\frac1{(n+1/2)\\pi}$ とすると，$f(x_n)=(-1)^nx_n$ なので\n\\[|f(x_n)-f(x_{n+1})|=x_n+x_{n+1}\\ge x_n.\\]\n$\\delta>0$ に対し，$x_N<\\min(\\delta,c)$ となる $N$ をとる．区間 $[x_{n+1},x_n]$（$N\\le n\\le M$）は $[0,c]$ の中で互いに重ならず，長さの和は $x_N$ より小さいので $\\delta$ より小さい．一方，変化の和は $\\sum_{n=N}^Mx_n$ 以上で，$\\sum x_n=\\infty$ だから，$M$ を大きくとれば $1$ を超える．よって $\\varepsilon=1$ に対する $\\delta$ がなく，絶対連続でない．\n\n(2) $\\sqrt x=\\int_0^x\\frac{dt}{2\\sqrt t}$ で，$\\frac1{2\\sqrt t}$ は $[0,1]$ で可積分だから，$g$ は絶対連続である．\n\n$x>0$ では $h'(x)=2x\\sin^2\\frac1x-\\sin\\frac2x$ なので，$(0,1]$ で $|h'(x)|\\le3$．$h$ は $[0,1]$ で連続だから，平均値の定理により $|h(x)-h(y)|\\le3|x-y|$（$x,y\\in[0,1]$）．リプシッツ連続なので，定義で $\\delta=\\frac\\varepsilon3$ とすればよく，$h$ は絶対連続である．\n\n（$h'(0)=0$ だが，$h'$ は $x\\to0$ で極限をもたないので，$h$ は $C^1$ 級ではない．）\n\n(3) $(g\\circ h)(x)=\\left|x\\sin\\frac1x\\right|$ である．$x_n=\\frac1{(n+1/2)\\pi}$，$y_n=\\frac1{(n+1)\\pi}$ とすると，$x_{n+1}<y_n<x_n$ で，$(g\\circ h)(x_n)=x_n$，$(g\\circ h)(y_n)=0$．区間 $[y_n,x_n]$ は互いに重ならず，$n\\ge N$ についての長さの和は $x_N$ 以下で，いくらでも小さくできる．変化の和 $\\sum_{n\\ge N}x_n$ は発散するので，(1) と同じ理由で，$g\\circ h$ は絶対連続でない．\n\n(4) $|g(u)-g(v)|\\le L|u-v|$（$L>0$）とする．$\\varepsilon>0$ に対し，$h$ の絶対連続性で，$\\frac\\varepsilon L$ に対する $\\delta$ をとる．互いに重ならない区間 $[a_k,b_k]$ の長さの和が $\\delta$ より小さければ\n\\[\\sum|g(h(b_k))-g(h(a_k))|\\le L\\sum|h(b_k)-h(a_k)|<\\varepsilon.\\]\nよって $g\\circ h$ は絶対連続である．"
    }
   ],
   "idea": {
-   "tex": "(2) $h\\in C^1$．(4) $\\sum|g(h(b_k))-g(h(a_k))|\\le L\\sum|h(b_k)-h(a_k)|$．"
+   "tex": "絶対連続でないことを示すには，長さの和がいくらでも小さく，値の変化の和が大きい区間の列を作ればよい．$\\sqrt x$ は，原点の近くで小さい変化を大きく拡大するので，絶対連続性を壊す．リプシッツ連続なら，拡大の倍率に上限がある．"
   },
   "methods": [],
   "tags": [
@@ -15416,23 +15416,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "Σ^1_2 の可算還元性と Π^1_2 の可算分離性",
-  "topic": "Σ^1_2 の可算還元性と Π^1_2 の可算分離性",
+  "theme": "$\\Sigma^1_2$ 集合の列の分け方",
+  "topic": "$\\Sigma^1_2$ 集合の列の分け方",
   "statement": {
-   "tex": "$\\Sigma^1_2$ 集合の一意化定理（$\\Sigma^1_2$ 一意化）を仮定し，$X=\\mathcal{N}$ とする．\n\\begin{enumerate}\n\\item $\\Sigma^1_2$ 集合の列 $E_0,E_1,\\dots\\subseteq X$ に対し，互いに素な $\\Sigma^1_2$ 集合 $G_n\\subseteq E_n$ で $\\bigcup_nG_n=\\bigcup_nE_n$ を満たすものが存在することを示せ．\n\\item $\\Pi^1_2$ 集合の列 $F_0,F_1,\\dots$ が $\\bigcap_nF_n=\\emptyset$ を満たせば，$\\Delta^1_2$ 集合 $D_n\\supseteq F_n$ で $\\bigcap_nD_n=\\emptyset$ となるものが存在することを示せ．\n\\item (1) で列が有限 ($E_0,E_1$) の場合に，$G_0,G_1$ が $\\Delta^1_2$ になるための十分条件を 1 つ挙げ，証明せよ．\n\\end{enumerate}"
+   "tex": "$X=\\mathbb N^{\\mathbb N}$ とし，$X$ と $X\\times X$ の $\\Sigma^1_2$ 集合（実数の母数を許すもの）を考える．閉集合が $\\Sigma^1_2$ であること，$\\Sigma^1_2$ 集合の族が，可算個の和，有限個の共通部分，$X$，$X\\times X$ の間の連続写像による逆像で閉じていることと，次の一意化定理を用いてよい：$S\\subset X\\times X$ が $\\Sigma^1_2$ なら，$\\Sigma^1_2$ 集合 $U\\subset S$ で，$(x,y)\\in S$ となる $y$ がある各 $x$ に対し，$(x,y)\\in U$ となる $y$ がちょうど1つあるものが存在する．$\\Pi^1_2$ 集合は $\\Sigma^1_2$ 集合の補集合，$\\Delta^1_2$ 集合は $\\Sigma^1_2$ かつ $\\Pi^1_2$ である集合とする．\n\\begin{enumerate}\n\\item $\\Sigma^1_2$ 集合の列 $E_0,E_1,\\dots\\subset X$ に対し，互いに交わらない $\\Sigma^1_2$ 集合 $G_n\\subset E_n$ で，$\\bigcup_nG_n=\\bigcup_nE_n$ をみたすものが存在することを示せ．\n\\item $\\Pi^1_2$ 集合の列 $F_0,F_1,\\dots\\subset X$ が $\\bigcap_nF_n=\\emptyset$ をみたせば，$\\Delta^1_2$ 集合 $D_n\\supset F_n$ で，$\\bigcap_nD_n=\\emptyset$ となるものが存在することを示せ．\n\\item 2つの $\\Sigma^1_2$ 集合 $E_0,E_1$ に対し，互いに交わらない $\\Sigma^1_2$ 集合 $G_0\\subset E_0$，$G_1\\subset E_1$ が $G_0\\cup G_1=E_0\\cup E_1$ をみたすとする．$G_0,G_1$ がともに $\\Delta^1_2$ であるための必要十分条件は，$E_0\\cup E_1$ が $\\Delta^1_2$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S=\\{(x,n)\\mid x\\in E_n\\}\\subseteq X\\times\\mathbb{N}$ は $\\Sigma^1_2$．$\\mathbb{N}$ を $\\mathcal{N}$ の閉部分集合とみて $S$ の $\\Sigma^1_2$ 一意化 $U$ をとり，$G_n=\\{x\\mid(x,n)\\in U\\}$ とおけばよい．　(2) $E_n=X\\setminus F_n$ は $\\Sigma^1_2$ で $\\bigcup E_n=X$．(1) の $G_n$ は $X$ の分割で，$X\\setminus G_n=\\bigcup_{m\\ne n}G_m$ が $\\Sigma^1_2$ なので $G_n\\in\\Delta^1_2$．$D_n=X\\setminus G_n$ とすれば $F_n\\subseteq D_n$（$G_n\\subseteq E_n$ より），$\\bigcap D_n=X\\setminus\\bigcup G_n=\\emptyset$．　(3) 例えば $E_0\\cup E_1=X$．このとき $G_0=X\\setminus G_1$ なので両者とも $\\Sigma^1_2$ かつ $\\Pi^1_2$．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "添字を座標に加えた集合を一意化すると，各点が 1 つの添字に割り当てられ還元が得られる．"
+    "tex": "(1) $n\\in\\mathbb N$ に対し，$\\bar n=(n,0,0,\\dots)\\in X$ とおき\n\\[S=\\bigcup_n(E_n\\times\\{\\bar n\\})\\subset X\\times X\\]\nとする．$E_n\\times X$ は射影による $E_n$ の逆像なので $\\Sigma^1_2$，$X\\times\\{\\bar n\\}$ は閉集合なので $\\Sigma^1_2$ で，$E_n\\times\\{\\bar n\\}$ はその共通部分だから $\\Sigma^1_2$．よって $S$ は $\\Sigma^1_2$ である．\n\n$S$ に一意化定理を使って $U$ をとり，$G_n=\\{x\\in X\\mid(x,\\bar n)\\in U\\}$ とおく．\n\n・$G_n$ は，連続写像 $x\\mapsto(x,\\bar n)$ による $U$ の逆像なので $\\Sigma^1_2$．\n\n・$U\\subset S$ なので，$x\\in G_n$ なら $(x,\\bar n)\\in S$，すなわち $x\\in E_n$．よって $G_n\\subset E_n$．\n\n・各 $x$ に対し $(x,y)\\in U$ となる $y$ は高々1つなので，$G_n$ は互いに交わらない．\n\n・$x\\in\\bigcup E_n$ なら，$(x,y)\\in S$ となる $y$ があるから，$(x,y)\\in U$ となる $y$ がある．$U\\subset S$ なので $y=\\bar n$ の形で，$x\\in G_n$．よって $\\bigcup G_n=\\bigcup E_n$．\n\n(2) $E_n=X\\setminus F_n$ は $\\Sigma^1_2$ で，$\\bigcap F_n=\\emptyset$ から $\\bigcup E_n=X$．(1) の $G_n$ をとると，$X$ は互いに交わらない $G_n$ の和である．よって $X\\setminus G_n=\\bigcup_{m\\ne n}G_m$ は $\\Sigma^1_2$ で，$G_n$ は $\\Delta^1_2$ である．\n\n$D_n=X\\setminus G_n$ とおくと，$D_n$ も $\\Delta^1_2$．$G_n\\subset E_n$ から $D_n\\supset X\\setminus E_n=F_n$．また $\\bigcap D_n=X\\setminus\\bigcup G_n=\\emptyset$．\n\n(3) $E=E_0\\cup E_1=G_0\\cup G_1$ とおく．\n\n\\textbf{十分性}　$E$ が $\\Delta^1_2$ なら，$X\\setminus E$ は $\\Sigma^1_2$．$G_0,G_1$ は交わらないので，$X\\setminus G_0=(X\\setminus E)\\cup G_1$ は $\\Sigma^1_2$ で，$G_0$ は $\\Delta^1_2$．$G_1$ も同様である．\n\n\\textbf{必要性}　$G_0,G_1$ が $\\Delta^1_2$ なら，$E=G_0\\cup G_1$ は $\\Sigma^1_2$，$X\\setminus E=(X\\setminus G_0)\\cap(X\\setminus G_1)$ も $\\Sigma^1_2$ なので，$E$ は $\\Delta^1_2$ である．"
    }
   ],
   "idea": {
-   "tex": "添字を座標に加えた集合を一意化すると，各点が 1 つの添字に割り当てられ還元が得られる．"
+   "tex": "添字 $n$ を座標に加えて，列を1つの集合にまとめる．それを一意化すると，各点に添字が1つだけ割り当てられる．全体が互いに交わらない $\\Sigma^1_2$ 集合に分かれれば，1つの補集合は残りの和なので，$\\Delta^1_2$ になる．"
   },
   "methods": [],
   "tags": [

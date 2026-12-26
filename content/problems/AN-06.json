@@ -4848,23 +4848,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "$T^*T$ がコンパクトなら $T$ もコンパクト（$\\|Tx\\|^2=(T^*Tx,x)$），自己共役で $T^2$ コンパクトでも同様，非正規では $T(x,y)=(y,0)$ が $T^2=0$ でも非コンパクト",
-  "topic": "$T^*T$ がコンパクトなら $T$ もコンパクト（$\\|Tx\\|^2=(T^*Tx,x)$），自己共役で $T^2$ コンパクトでも同様，非正規では $T(x,y)=(y,0)$ が $T^2=0$ でも非コンパクト",
+  "theme": "$T^*T$ のコンパクト性と $T$ のコンパクト性",
+  "topic": "$T^*T$ のコンパクト性と $T$ のコンパクト性",
   "statement": {
-   "tex": "$H$ を無限次元ヒルベルト空間とする．\n\\begin{enumerate}\n  \\item $T^*T$ がコンパクトなら $T$ はコンパクトであることを示せ．\n  \\item $T$ が自己共役で $T^2$ がコンパクトなら $T$ はコンパクトであることを示せ．\n  \\item 自己共役でなければ，$T^2=0$ でも $T$ がコンパクトとは限らない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$H$ をヒルベルト空間，$T$ を $H$ の有界線形作用素とする．$T$ がコンパクトであるとは，$H$ の任意の有界な点列 $(x_n)$ について，$(Tx_n)$ が収束する部分列をもつことをいう．\n\\begin{enumerate}\n\\item $T^*T$ がコンパクトなら，$T$ もコンパクトであることを示せ．\n\\item $T$ が自己共役で $T^2$ がコンパクトなら，$T$ もコンパクトであることを示せ．\n\\item $T^2$ がコンパクトでも，$T$ がコンパクトとは限らない．そのような $H$ と $T$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 下の解説　(3) $H=\\ell^2\\oplus\\ell^2$，$T(x,y)=(y,0)$"
+   "tex": "(1)(2) 証明 (3) 例：$H=\\ell^2\\oplus\\ell^2$，$T(x,y)=(y,0)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 弱収束 $x_n\\rightharpoonup0$ で $\\|Tx_n\\|^2=(T^*Tx_n,x_n)\\le\\|T^*Tx_n\\|\\|x_n\\|\\to0$．\n(2) $T^*T=T^2$．\n(3) $T^2=0$ だが $T$ は $0\\oplus\\ell^2$ 上で等長．"
+    "tex": "(1) $\\|x_n\\|\\le M$ とする．$T^*T$ はコンパクトなので，$(T^*Tx_n)$ は収束する部分列をもつ．部分列を改めて $(x_n)$ と書くと\n\\[\\|Tx_n-Tx_m\\|^2=\\langle T^*T(x_n-x_m),x_n-x_m\\rangle\\le2M\\,\\|T^*Tx_n-T^*Tx_m\\|.\\]\n$(T^*Tx_n)$ はコーシー列なので，右辺は $n,m\\to\\infty$ で $0$ に近づく．よって $(Tx_n)$ もコーシー列で，$H$ は完備だから収束する．したがって $T$ はコンパクトである．\n\n(2) $T^*=T$ なので $T^*T=T^2$．これがコンパクトだから，(1) により $T$ はコンパクトである．\n\n(3) $\\boldsymbol{H=\\ell^2\\oplus\\ell^2,\\ T(x,y)=(y,0)}$ とする．$\\|T(x,y)\\|=\\|y\\|\\le\\|(x,y)\\|$ なので $T$ は有界で，$T^2(x,y)=T(y,0)=(0,0)$ から，$T^2=0$ はコンパクトである．\n\n$\\ell^2$ の標準的な正規直交基底 $(e_n)$ をとると，$(0,e_n)$ は有界な点列で，$T(0,e_n)=(e_n,0)$．$n\\ne m$ なら $\\|(e_n,0)-(e_m,0)\\|=\\sqrt2$ なので，どの部分列もコーシー列でなく，収束しない．よって $T$ はコンパクトでない．"
    }
   ],
   "idea": {
-   "tex": "(1) 弱収束 $x_n\\rightharpoonup0$ で $\\|Tx_n\\|^2=(T^*Tx_n,x_n)\\le\\|T^*Tx_n\\|\\|x_n\\|\\to0$．\n(2) $T^*T=T^2$．\n(3) $T^2=0$ だが $T$ は $0\\oplus\\ell^2$ 上で等長．"
+   "tex": "$\\|Tx\\|^2=\\langle T^*Tx,x\\rangle$ なので，$T^*Tx$ が小さければ $Tx$ も小さい．点列の差にこの式を使うと，$(T^*Tx_n)$ の収束から $(Tx_n)$ の収束が出る．$T^2$ には $T^*T$ のような関係がないので，自己共役でなければ同じことは言えない．"
   },
   "methods": [],
   "tags": [
@@ -6305,23 +6305,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "ハーディ不等式の最良定数と埋め込みの非コンパクト性",
-  "topic": "ハーディ不等式の最良定数と埋め込みの非コンパクト性",
+  "theme": "重みつきの不等式の最良定数と埋め込み",
+  "topic": "重みつきの不等式の最良定数と埋め込み",
   "statement": {
-   "tex": "$[0,1]$ 上の滑らかな関数で $1$ の近傍で $0$ となるもの全体を $\\mathcal D$ とし，$\\|f\\|_H^2=\\int_0^1s^2|f'(s)|^2ds$，$\\|f\\|_L^2=\\int_0^1|f|^2ds$ とする．\n\\begin{enumerate}\n\\item $\\|f\\|_L\\le2\\|f\\|_H$ $(f\\in\\mathcal D)$ を示せ．\n\\item $f_\\varepsilon(s)=s^{-1/2+\\varepsilon}-1$（端の切り落としは無視してよい）に対し $\\|f_\\varepsilon\\|_L^2/\\|f_\\varepsilon\\|_H^2$ を求め，定数 2 が最良であることを示せ．\n\\item 包含 $H\\to L$ がコンパクトでないことを示せ．\n\\end{enumerate}"
+   "tex": "$L=L^2(0,1)$（実数値）とする．$(0,1]$ 上の実数値関数 $f$ で，任意の $0<a<1$ について $[a,1]$ で絶対連続，$f(1)=0$，$\\|f\\|_H^2=\\int_0^1s^2f'(s)^2ds<\\infty$ をみたすものの全体を $H$ とする．\n\\begin{enumerate}\n\\item $f\\in H$ なら $f\\in L$ で，$\\|f\\|_L\\le2\\|f\\|_H$ であることを示せ．\n\\item $0<\\varepsilon<\\frac12$ とし，$f_\\varepsilon(s)=s^{-1/2+\\varepsilon}-1$ とする．$\\dfrac{\\|f_\\varepsilon\\|_L^2}{\\|f_\\varepsilon\\|_H^2}$ を求め，(1) の定数 $2$ をこれより小さくできないことを示せ．\n\\item 包含写像 $H\\to L$ がコンパクトでないこと，すなわち，$H$ のノルムで有界な列で，$L$ で収束する部分列をもたないものがあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\int f^2=[sf^2]_0^1-2\\int sff'\\le2\\|f\\|_L\\|f\\|_H$（境界項は $0$ か負）．　(2) $\\|f_\\varepsilon\\|_H^2=\\dfrac{(1-2\\varepsilon)^2}{8\\varepsilon}$，$\\|f_\\varepsilon\\|_L^2=\\dfrac{(1-2\\varepsilon)^2}{2\\varepsilon(1+2\\varepsilon)}$，比は $\\dfrac{4}{1+2\\varepsilon}\\to4$．　(3) $g_\\varepsilon=f_\\varepsilon/\\|f_\\varepsilon\\|_H$ は $H$ で有界，$L$ で弱く $0$ に収束するがノルムは $\\to2$ に近づき，$L$ で収束部分列を持たない．"
+   "tex": "(1) 証明 (2) $\\dfrac4{1+2\\varepsilon}$，証明 (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "スケーリング $s^{-1/2}$ の近くで不等式がほぼ等号となり，質量が原点に集中する．"
+    "tex": "(1) $0<a<1$ とする．$f$ は $[a,1]$ で絶対連続なので部分積分ができ，$f(1)=0$ から\n\\[\\int_a^1f^2ds=\\bigl[sf^2\\bigr]_a^1-2\\int_a^1sff'ds=-af(a)^2-2\\int_a^1f\\cdot sf'\\,ds\\le2\\left(\\int_a^1f^2ds\\right)^{1/2}\\|f\\|_H.\\]\n左辺は有限だから，$\\left(\\int_a^1f^2ds\\right)^{1/2}\\le2\\|f\\|_H$．$a\\to0$ として，$f\\in L$，$\\|f\\|_L\\le2\\|f\\|_H$．\n\n(2) $f_\\varepsilon(1)=0$，$f_\\varepsilon'(s)=-\\left(\\frac12-\\varepsilon\\right)s^{-3/2+\\varepsilon}$ なので\n\\[\\|f_\\varepsilon\\|_H^2=\\left(\\frac12-\\varepsilon\\right)^2\\int_0^1s^{-1+2\\varepsilon}ds=\\frac{(1-2\\varepsilon)^2}{8\\varepsilon}<\\infty\\]\nで，$f_\\varepsilon\\in H$．また\n\\[\\|f_\\varepsilon\\|_L^2=\\int_0^1\\left(s^{-1+2\\varepsilon}-2s^{-1/2+\\varepsilon}+1\\right)ds=\\frac1{2\\varepsilon}-\\frac4{1+2\\varepsilon}+1=\\frac{(1-2\\varepsilon)^2}{2\\varepsilon(1+2\\varepsilon)}.\\]\nよって\n\\[\\frac{\\|f_\\varepsilon\\|_L^2}{\\|f_\\varepsilon\\|_H^2}=\\boldsymbol{\\frac4{1+2\\varepsilon}}.\\]\n$\\|f\\|_L\\le C\\|f\\|_H$ がすべての $f\\in H$ で成り立つなら，$C^2\\ge\\frac4{1+2\\varepsilon}$．$\\varepsilon\\to0$ として $C\\ge2$．よって，$2$ より小さくできない．\n\n(3) $\\varepsilon_n\\to0$ とし，$g_n=\\frac{f_{\\varepsilon_n}}{\\|f_{\\varepsilon_n}\\|_H}$ とおく．$\\|g_n\\|_H=1$ で，(2) から $\\|g_n\\|_L\\to2$．\n\n各 $s\\in(0,1]$ で $f_{\\varepsilon_n}(s)\\to s^{-1/2}-1$ は有限で，$\\|f_{\\varepsilon_n}\\|_H\\to\\infty$ なので，$g_n(s)\\to0$．\n\nある部分列が $L$ で $g$ に収束するとする．さらに部分列をとれば，ほとんどすべての点で $g$ に収束するので，$g=0$ (a.e.)．しかし，$\\|g\\|_L=\\lim\\|g_n\\|_L=2$ で，矛盾する．よって，$(g_n)$ は $L$ で収束する部分列をもたない．"
    }
   ],
   "idea": {
-   "tex": "スケーリング $s^{-1/2}$ の近くで不等式がほぼ等号となり，質量が原点に集中する．"
+   "tex": "(1) は $f^2=(s)^{\\prime}f^2$ とみて部分積分する．等号に近いのは，変数の拡大縮小で釣り合う $s^{-1/2}$ に近い関数で，$L$ に入るように指数を少しずらして使う．その列は質量が原点に集まるので，$L$ で収束できない．"
   },
   "methods": [],
   "tags": [
@@ -9924,23 +9924,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "ロバン係数と強圧性：$\\beta\\ge0$，$\\beta\\not\\equiv0$ なら強圧的（フリードリクス型），$\\beta\\equiv0$ のノイマン問題は $\\int f+\\int g=0$ が必要で解は定数差で一意",
-  "topic": "ロバン係数と強圧性：$\\beta\\ge0$，$\\beta\\not\\equiv0$ なら強圧的（フリードリクス型），$\\beta\\equiv0$ のノイマン問題は $\\int f+\\int g=0$ が必要で解は定数差で一意",
+  "theme": "ロバン境界条件とノイマン境界条件",
+  "topic": "ロバン境界条件とノイマン境界条件",
   "statement": {
-   "tex": "$-\\Delta u=f$，$\\partial_\\nu u+\\beta u=g$ を $B_1$ で考える．\n\\begin{enumerate}\n  \\item $\\beta\\ge0$ が正の測度の集合で正なら $\\int|\\nabla u|^2+\\int_\\partial\\beta u^2$ が $H^1$ ノルムと同値であることを示せ．\n  \\item $\\beta\\equiv0$ で解が存在する条件を求めよ．\n  \\item $\\beta\\equiv0$ での一意性の範囲を述べよ．\n\\end{enumerate}"
+   "tex": "$B$ を $\\mathbb R^N$（$N\\ge2$）の単位開球とし，関数は実数値とする．$f\\in L^2(B)$，$g\\in L^2(\\partial B)$ とし，$\\beta\\in L^\\infty(\\partial B)$ は $\\beta\\ge0$ をみたすとする．$-\\Delta u=f$（$B$ 内），$\\partial_\\nu u+\\beta u=g$（$\\partial B$ 上）の弱解とは，$u\\in H^1(B)$ で，すべての $v\\in H^1(B)$ について\n\\[\\int_B\\nabla u\\cdot\\nabla v\\,dx+\\int_{\\partial B}\\beta uv\\,dS=\\int_Bfv\\,dx+\\int_{\\partial B}gv\\,dS\\]\nをみたすものをいう．\n\\begin{enumerate}\n\\item $\\beta$ が，$\\partial B$ の測度が正の集合の上で正なら，$\\left(\\int_B|\\nabla u|^2dx+\\int_{\\partial B}\\beta u^2dS\\right)^{1/2}$ が $H^1(B)$ のノルムと同値であることを示せ．\n\\item $\\beta=0$ のとき，弱解が存在するための必要十分条件を $f,g$ で表し，証明せよ．\n\\item $\\beta=0$ で弱解が存在するとき，弱解の全体を，1つの弱解 $u_0$ を用いて表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 背理法とレリッヒのコンパクト性　(2) $\\int f+\\int_\\partial g=0$　(3) 定数の差を除いて一意"
+   "tex": "(1) 証明 (2) $\\int_Bf\\,dx+\\int_{\\partial B}g\\,dS=0$ (3) $u_0+c$（$c$ は定数）の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 逆なら $\\nabla u_k\\to0$，$u_k\\to c$，境界項から $c=0$ でノルム 1 と矛盾．"
+    "tex": "トレース $H^1(B)\\to L^2(\\partial B)$ は有界である．また，$H^1(B)$ で有界な列は，$L^2(B)$ で収束する部分列をもつ（レリッヒの定理）．$E(u)=\\int_B|\\nabla u|^2dx+\\int_{\\partial B}\\beta u^2dS$ とおく．\n\n(1) トレースの有界性から $E(u)\\le C\\|u\\|_{H^1}^2$．\n\n逆向きの不等式 $\\|u\\|_{H^1}^2\\le C'E(u)$ が，どの $C'$ でも成り立たないとする．すると，$\\|u_k\\|_{H^1}=1$，$E(u_k)\\to0$ となる列 $(u_k)$ がある．部分列をとり，$u_k\\to u$（$L^2(B)$）としてよい．$\\beta\\ge0$ から $\\int_B|\\nabla u_k|^2dx\\le E(u_k)\\to0$ なので，$\\nabla u=0$ で，$u_k\\to u$ は $H^1(B)$ での収束である．$B$ は連結だから，$u$ は定数 $c$ に等しい．トレースの連続性から\n\\[c^2\\int_{\\partial B}\\beta\\,dS=\\lim_{k\\to\\infty}\\int_{\\partial B}\\beta u_k^2dS=0.\\]\n仮定から $\\int_{\\partial B}\\beta\\,dS>0$ なので，$c=0$．これは $\\|u\\|_{H^1}=\\lim\\|u_k\\|_{H^1}=1$ に反する．よって，2つのノルムは同値である．\n\n(2) \\textbf{必要性}　弱解があれば，定義で $v=1$ として，$\\int_Bf\\,dx+\\int_{\\partial B}g\\,dS=0$．\n\n\\textbf{十分性}　この条件を仮定する．$V=\\{v\\in H^1(B)\\mid\\int_Bv\\,dx=0\\}$ は $H^1(B)$ の閉部分空間である．$V$ では $\\left(\\int_B|\\nabla v|^2dx\\right)^{1/2}$ が $H^1$ のノルムと同値である．実際，(1) と同じ議論で，$\\|u_k\\|_{H^1}=1$，$\\nabla u_k\\to0$ となる $V$ の列の極限は定数 $c$ で，$\\int_Bc\\,dx=0$ から $c=0$ となり，矛盾する．\n\nよって，$V$ は内積 $\\int_B\\nabla u\\cdot\\nabla v\\,dx$ でヒルベルト空間になる．$v\\mapsto\\int_Bfv\\,dx+\\int_{\\partial B}gv\\,dS$ は $V$ の上の有界線形汎関数なので，リースの表現定理により，すべての $v\\in V$ で\n\\[\\int_B\\nabla u\\cdot\\nabla v\\,dx=\\int_Bfv\\,dx+\\int_{\\partial B}gv\\,dS\\]\nとなる $u\\in V$ がある．一般の $v\\in H^1(B)$ は，平均値 $m$ を用いて $v=(v-m)+m$，$v-m\\in V$ と書ける．$v$ を定数 $m$ とすると，左辺は $0$，右辺も条件から $0$ なので，等式はすべての $v\\in H^1(B)$ で成り立つ．よって $u$ は弱解である．\n\nしたがって，必要十分条件は $\\boldsymbol{\\int_Bf\\,dx+\\int_{\\partial B}g\\,dS=0}$．\n\n(3) $u$ も弱解なら，$w=u-u_0$ は，すべての $v$ で $\\int_B\\nabla w\\cdot\\nabla v\\,dx=0$ をみたす．$v=w$ として $\\nabla w=0$ なので，$w$ は定数である．逆に，定数 $c$ を加えても勾配は変わらないので，$u_0+c$ は弱解である．よって，弱解の全体は $\\boldsymbol{u_0+c}$（$c$ は定数）である．"
    }
   ],
   "idea": {
-   "tex": "(1) 逆なら $\\nabla u_k\\to0$，$u_k\\to c$，境界項から $c=0$ でノルム 1 と矛盾．"
+   "tex": "勾配の積分だけでは，定数関数を区別できない．$\\beta$ が正の部分をもてば，境界の項が定数を止める．$\\beta=0$ なら定数の自由度が残り，そのことが，解が存在するための条件と，解の不定さの両方に現れる．"
   },
   "methods": [],
   "tags": [
@@ -26891,23 +26891,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "ゴールドスタインの定理を $(c_0)\\subset(l^\\infty)$ で点列により確かめ，$(l^1)$ ではバナッハ極限に点列で近づけないことを示す",
-  "topic": "ゴールドスタインの定理を $(c_0)\\subset(l^\\infty)$ で点列により確かめ，$(l^1)$ ではバナッハ極限に点列で近づけないことを示す",
+  "theme": "第二共役の単位球の，もとの空間の元による近似",
+  "topic": "第二共役の単位球の，もとの空間の元による近似",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $(c_0)$ の単位球の点列 $s_n=e_1+\\dots+e_n$ が $(l^\\infty)=(c_0)^{**}$ で $(1,1,\\dots)$ に $\\sigma((l^\\infty),(l^1))$ 収束することを示せ．\n\\item 一般のノルム空間で $X$ の単位球が $X^{**}$ の単位球で *弱稠密であることを分離定理で示せ．\n\\item $X=(l^1)$ で $\\mathrm{LIM}\\in(l^\\infty)^*=X^{**}$（バナッハ極限，$\\|\\mathrm{LIM}\\|=1$）に *弱収束する $X$ の点列は存在しないことを，$(l^1)$ の弱点列完備性を用いて示せ．\n\\end{enumerate}"
+   "tex": "ノルム空間 $X$ を，自然な埋め込みで第二共役 $X^{**}$ の部分空間とみなす．$X^{**}$ の*弱位相とは，$\\sigma(X^{**},X^*)$ のことである．\n\\begin{enumerate}\n\\item $c_0$ の点列 $s_n=e_1+\\cdots+e_n$ が，$\\ell^\\infty=(c_0)^{**}$ で，$(1,1,1,\\dots)$ に*弱収束することを示せ．\n\\item $X$ の閉単位球が，$X^{**}$ の閉単位球の中で*弱稠密であることを，凸集合の分離定理を用いて示せ．\n\\item $\\mathrm{LIM}\\in(\\ell^\\infty)^*=(\\ell^1)^{**}$ を，収束する数列には極限の値を対応させ，$\\|\\mathrm{LIM}\\|=1$ をみたす汎関数の1つとする（存在は，ハーン・バナッハの定理から分かる）．$\\ell^1$ の点列で，$\\mathrm{LIM}$ に*弱収束するものは存在しないことを示せ．$\\ell^1$ の弱コーシー列が弱収束することは用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\eta\\in(l^1)$ に対し $\\langle s_n,\\eta\\rangle=\\sum_{k\\le n}\\eta_k\\to\\sum\\eta_k$．　(2) $F$ が閉包の外なら *弱連続汎関数 $f\\in X^*$ で $\\mathrm{Re}F(f)>1\\ge\\sup_{\\|x\\|\\le1}\\mathrm{Re}f(x)=\\|f\\|$，$\\|F\\|\\le1$ と矛盾．　(3) $x_n\\to\\mathrm{LIM}$ なら $(x_n)$ は $(l^1)$ で弱コーシー，弱点列完備性で $x\\in(l^1)$ に弱収束し $\\mathrm{LIM}=x$．$\\mathrm{LIM}$ は $(c_0)$ を零化するので $x_k=\\mathrm{LIM}(e_k)=0$，$x=0$ だが $\\mathrm{LIM}(1,1,\\dots)=1$ で矛盾．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "第二共役の点は一般に網でしか近似できない．点列で近似できると $X$ の中に落ちる．"
+    "tex": "(1) $(c_0)^*=\\ell^1$ である．$\\eta=(\\eta_k)\\in\\ell^1$ に対し\n\\[\\langle s_n,\\eta\\rangle=\\sum_{k=1}^n\\eta_k\\to\\sum_{k=1}^\\infty\\eta_k=\\langle(1,1,1,\\dots),\\eta\\rangle\\]\nなので，*弱収束する．（$\\|s_n\\|=1$ だから，$s_n$ は $c_0$ の単位球の元である．）\n\n(2) $B$ を $X$ の閉単位球，$K$ を $X^{**}$ での $B$ の*弱閉包とする．$K$ は凸集合の閉包なので，凸である．$\\|F\\|\\le1$ となる $F\\in X^{**}$ で，$F\\notin K$ となるものがあるとする．\n\n$X^{**}$ に*弱位相を入れると局所凸空間で，その連続線形汎関数は，$f\\in X^*$ による $G\\mapsto G(f)$ の形のものに限る．閉凸集合 $K$ と点 $F$ に分離定理を使うと，$f\\in X^*$ と実数 $\\alpha$ で\n\\[\\operatorname{Re}F(f)>\\alpha\\ge\\operatorname{Re}G(f)\\qquad(G\\in K)\\]\nとなるものがある．とくに $x\\in B$ について $\\operatorname{Re}f(x)\\le\\alpha$ で，$x$ に絶対値 $1$ の数を掛けても $B$ の元だから，$\\|f\\|=\\sup_{x\\in B}|f(x)|\\le\\alpha$．よって $|F(f)|\\ge\\operatorname{Re}F(f)>\\|f\\|$ となり，$\\|F\\|\\le1$ に反する．したがって，$X^{**}$ の閉単位球は $K$ に含まれる．\n\n(3) $x_n\\in\\ell^1$ が $\\mathrm{LIM}$ に*弱収束するとする．すなわち，すべての $\\eta\\in\\ell^\\infty=(\\ell^1)^*$ について $\\langle x_n,\\eta\\rangle\\to\\mathrm{LIM}(\\eta)$．すると，各 $\\eta$ で $\\langle x_n,\\eta\\rangle$ は収束するので，$(x_n)$ は $\\ell^1$ の弱コーシー列である．仮定により，ある $x=(x^{(k)})\\in\\ell^1$ に弱収束し，$\\langle x,\\eta\\rangle=\\mathrm{LIM}(\\eta)$ がすべての $\\eta\\in\\ell^\\infty$ で成り立つ．\n\n$\\eta=e_k$ とすると，$e_k$ は $0$ に収束する数列なので $x^{(k)}=\\mathrm{LIM}(e_k)=0$．よって $x=0$．一方，$\\eta=(1,1,1,\\dots)$ とすると $\\langle x,\\eta\\rangle=\\mathrm{LIM}(\\eta)=1$ で，矛盾する．\n\n(2) により $\\mathrm{LIM}$ は $\\ell^1$ の単位球の*弱閉包に入るが，(3) により，点列では近づけない．"
    }
   ],
   "idea": {
-   "tex": "第二共役の点は一般に網でしか近似できない．点列で近似できると $X$ の中に落ちる．"
+   "tex": "(2) は，近似できない元があれば，それを分離する汎関数が $X^*$ の元になり，ノルムの条件に反することを見る．ただし，近似に使えるのは一般には点列でなく有向点族である．(3) では，$\\ell^1$ の特別な性質のために，点列の*弱極限が $\\ell^1$ の外に出られない．"
   },
   "methods": [],
   "tags": [

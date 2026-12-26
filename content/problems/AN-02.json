@@ -5439,23 +5439,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 35,
-  "theme": "$z$ の存在条件の射影 $\\Omega=\\{xy>0,\\ x^2-xy+y^2<1\\}$ と，楕円の一部の面積 $\\frac{4\\pi}{3\\sqrt3}$",
-  "topic": "$z$ の存在条件の射影 $\\Omega=\\{xy>0,\\ x^2-xy+y^2<1\\}$ と，楕円の一部の面積 $\\frac{4\\pi}{3\\sqrt3}$",
+  "theme": "$z$ が存在する範囲と，その面積",
+  "topic": "$z$ が存在する範囲と，その面積",
   "statement": {
-   "tex": "次の条件をみたす実数 $z$ が存在するような点 $(x,y)$ の集合を $\\Omega$ とする．\n\\[0<z+xy<1,\\qquad 0<z-(x-y)^2<xy.\\]\n\\begin{enumerate}\n  \\item $\\Omega$ を $x,y$ の不等式で表し，図示せよ．\n  \\item 単位円を楕円 $x^2-xy+y^2=1$ に写す線形変換の行列 $X$ を一つ求め，$|\\det X|$ を求めよ．\n  \\item $\\Omega$ の面積を求めよ．\n\\end{enumerate}"
+   "tex": "次の条件をみたす実数 $z$ が存在するような点 $(x,y)$ の集合を $\\Omega$ とする．\\[0<z+xy<1,\\qquad0<z-(x-y)^2<xy.\\]\n\\begin{enumerate}\n\\item $\\Omega$ を $x,y$ の不等式で表し，図示せよ．\n\\item 単位円を楕円 $x^2-xy+y^2=1$ に写す線形変換の行列 $X$ を1つ求め，$|\\det X|$ を求めよ．\n\\item $\\Omega$ の面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\Omega=\\{xy>0,\\ x^2-xy+y^2<1\\}$（第 1・第 3 象限にある楕円内部）　(2) 例：$X=\\begin{pmatrix}1&\\frac1{\\sqrt3}\\\\1&-\\frac1{\\sqrt3}\\end{pmatrix}$，$|\\det X|=\\frac2{\\sqrt3}$　(3) $\\dfrac{4\\pi}{3\\sqrt3}$"
+   "tex": "(1) $xy>0$ かつ $x^2-xy+y^2<1$（図の説明は解説） (2) 例：$X=\\begin{pmatrix}1&\\frac1{\\sqrt3}\\\\1&-\\frac1{\\sqrt3}\\end{pmatrix}$，$|\\det X|=\\frac2{\\sqrt3}$ (3) $\\dfrac{4\\pi}{3\\sqrt3}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 区間 $(\\max(-xy,(x-y)^2),\\ \\min(1-xy,(x-y)^2+xy))$ が空でない条件．$xy>0$ と $(x-y)^2<1-xy$．\n(2) 楕円は $(1,1)$ 方向の半径 $\\sqrt2$，$(1,-1)$ 方向の半径 $\\sqrt{2/3}$．\n(3) 極座標で $r^2(1-\\sin\\theta\\cos\\theta)<1$．$\\int_0^{\\pi}\\frac{d\\varphi}{1-\\frac12\\sin\\varphi}=\\frac{8\\pi}{3\\sqrt3}$ から 1 象限分は $\\frac{2\\pi}{3\\sqrt3}$．楕円全体 $\\frac{2\\pi}{\\sqrt3}$ のうち $\\frac23$．"
+    "tex": "(1) 条件は，$z$ が2つの開区間\n\\[(-xy,\\ 1-xy),\\qquad((x-y)^2,\\ (x-y)^2+xy)\\]\nの両方に入ることである．そのような $z$ があるための必要十分条件は，2つの下端のそれぞれが，2つの上端のどちらよりも小さいことである．\n\n・$-xy<1-xy$：つねに成り立つ．\n\n・$(x-y)^2<(x-y)^2+xy$：$xy>0$．\n\n・$(x-y)^2<1-xy$：$x^2-xy+y^2<1$．\n\n・$-xy<(x-y)^2+xy$：$x^2+y^2>0$ となり，$xy>0$ なら成り立つ．\n\nよって，$\\Omega$ は $\\boldsymbol{xy>0,\\ x^2-xy+y^2<1}$ で表される．図は，楕円 $x^2-xy+y^2=1$ の内部のうち，第1象限と第3象限にある部分で，境界は含まない．この楕円は，直線 $y=x$ の方向に長軸をもち，$(\\pm1,0)$，$(0,\\pm1)$，$\\pm(1,1)$ を通る．\n\n(2) $x=u+\\frac v{\\sqrt3}$，$y=u-\\frac v{\\sqrt3}$ とおくと\n\\[x^2-xy+y^2=(x-y)^2+xy=\\frac{4v^2}3+u^2-\\frac{v^2}3=u^2+v^2.\\]\nよって，$\\boldsymbol{X=\\begin{pmatrix}1&\\frac1{\\sqrt3}\\\\1&-\\frac1{\\sqrt3}\\end{pmatrix}}$ とすれば，$X$ は円 $u^2+v^2=1$ を楕円に写す．$\\det X=-\\frac2{\\sqrt3}$ なので，$|\\det X|=\\boldsymbol{\\frac2{\\sqrt3}}$．\n\n(3) (2) の変換で，$xy=u^2-\\frac{v^2}3$ だから，$xy>0$ は $|v|<\\sqrt3|u|$ となる．これは，$(u,v)$ の偏角が $-\\frac\\pi3$ と $\\frac\\pi3$ の間か，$\\frac{2\\pi}3$ と $\\frac{4\\pi}3$ の間にあることである．よって，$\\Omega$ に対応するのは，単位円の内部にある，中心角 $\\frac{2\\pi}3$ の扇形2つで，その面積は $2\\cdot\\frac12\\cdot\\frac{2\\pi}3=\\frac{2\\pi}3$．面積は $X$ で $|\\det X|$ 倍になるので，$\\Omega$ の面積は\n\\[\\frac2{\\sqrt3}\\cdot\\frac{2\\pi}3=\\boldsymbol{\\frac{4\\pi}{3\\sqrt3}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 区間 $(\\max(-xy,(x-y)^2),\\ \\min(1-xy,(x-y)^2+xy))$ が空でない条件．$xy>0$ と $(x-y)^2<1-xy$．\n(2) 楕円は $(1,1)$ 方向の半径 $\\sqrt2$，$(1,-1)$ 方向の半径 $\\sqrt{2/3}$．\n(3) 極座標で $r^2(1-\\sin\\theta\\cos\\theta)<1$．$\\int_0^{\\pi}\\frac{d\\varphi}{1-\\frac12\\sin\\varphi}=\\frac{8\\pi}{3\\sqrt3}$ から 1 象限分は $\\frac{2\\pi}{3\\sqrt3}$．楕円全体 $\\frac{2\\pi}{\\sqrt3}$ のうち $\\frac23$．"
+   "tex": "$z$ についての条件は，2つの開区間に同時に入ることなので，$z$ を消すと，下端がどれも上端より小さいという条件になる．面積は，楕円を円に戻す線形変換で，扇形の面積に帰着する．"
   },
   "methods": [],
   "tags": [
