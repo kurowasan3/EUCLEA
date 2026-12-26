@@ -4230,23 +4230,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$X=\\{p:\\int|f|^p<\\infty\\}$ は区間，$\\mathbb R$ 上では $0\\notin X$ なので $[-2,\\infty)$ は不可能，$[0,1]$ 上で $X=(-\\frac12,3)$ の例",
-  "topic": "$X=\\{p:\\int|f|^p<\\infty\\}$ は区間，$\\mathbb R$ 上では $0\\notin X$ なので $[-2,\\infty)$ は不可能，$[0,1]$ 上で $X=(-\\frac12,3)$ の例",
+  "theme": "$|f|^p$ が可積分になる $p$ の範囲",
+  "topic": "$|f|^p$ が可積分になる $p$ の範囲",
   "statement": {
-   "tex": "可測関数 $f$ に対し $X=\\{p\\in\\mathbb R:\\int|f|^pd\\mu<\\infty\\}$ とする．\n\\begin{enumerate}\n  \\item $X$ が区間であることを示せ．\n  \\item $\\mu$ が $\\mathbb R$ 上のルベーグ測度なら $0\\notin X$ であり，$X=[-2,\\infty)$ となる $f$ は存在しないことを示せ．\n  \\item $[0,1]$ 上で $X=(-\\frac12,3)$ となる $f$ を構成せよ．\n\\end{enumerate}"
+   "tex": "測度空間 $(S,\\mu)$ の上の可測関数 $f$ は，どの点でも $0<|f|<\\infty$ とし，$X=\\left\\{p\\in\\mathbb R\\ \\middle|\\ \\int_S|f|^pd\\mu<\\infty\\right\\}$ とおく．\n\\begin{enumerate}\n\\item $X$ は区間（空集合や1点の場合を含む）であることを示せ．\n\\item $S=\\mathbb R$，$\\mu$ がルベーグ測度のとき，$X=[-2,\\infty)$ となる $f$ は存在しないことを示せ．\n\\item $S=[0,1]$，$\\mu$ がルベーグ測度のとき，$X=\\left(-\\frac12,3\\right)$ となる $f$ を1つ作れ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) 例：$f=x^{-1/3}$（$0<x<\\frac12$），$f=(x-\\frac34)^2$（$\\frac12\\le x<1$）"
+   "tex": "(1)(2) 証明 (3) 例：$0<x<\\frac12$ で $f=x^{-1/3}$，$\\frac12\\le x\\le1$，$x\\ne\\frac34$ で $f=\\left(x-\\frac34\\right)^2$，$f(0)=f\\left(\\frac34\\right)=1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $p=(1-t)p_1+tp_2$ で $|f|^p\\le\\max(|f|^{p_1},|f|^{p_2})$．\n(2) $|f|^0=1$ は $\\mathbb R$ 上可積分でない．区間なので負と正の両方は含めない．\n(3) $x^{-p/3}$ は $p<3$ で可積分，$|x-\\frac34|^{2p}$ は $p>-\\frac12$ で可積分．"
+    "tex": "(1) $p_1,p_2\\in X$，$p_1\\le p\\le p_2$ とする．$|f|\\ge1$ となる点では $|f|^p\\le|f|^{p_2}$，$|f|<1$ となる点では $|f|^p\\le|f|^{p_1}$ なので，つねに $|f|^p\\le|f|^{p_1}+|f|^{p_2}$．右辺は可積分だから $p\\in X$．よって，$X$ は区間である．\n\n(2) $|f|^0=1$ で，$\\int_{\\mathbb R}1\\,dx=\\infty$ なので，$0\\notin X$．$0\\in[-2,\\infty)$ だから，$X=[-2,\\infty)$ となることはない．\n\n(3)\n\\[\\boldsymbol{f(x)=\\begin{cases}x^{-1/3}&\\left(0<x<\\frac12\\right)\\\\\\left(x-\\frac34\\right)^2&\\left(\\frac12\\le x\\le1,\\ x\\ne\\frac34\\right)\\\\1&\\left(x=0,\\frac34\\right)\\end{cases}}\\]\nとおく．どの点でも $0<|f|<\\infty$ で，$x=0,\\frac34$ の2点は積分に影響しない．\n\n・$\\int_0^{1/2}|f|^pdx=\\int_0^{1/2}x^{-p/3}dx$ が有限なのは，$-\\frac p3>-1$，すなわち $p<3$ のときに限る．\n\n・$\\int_{1/2}^1|f|^pdx=2\\int_0^{1/4}y^{2p}dy$ が有限なのは，$2p>-1$，すなわち $p>-\\frac12$ のときに限る．\n\n$\\int_0^1|f|^pdx$ が有限なのは，両方が有限のときなので，$X=\\left(-\\frac12,3\\right)$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $p=(1-t)p_1+tp_2$ で $|f|^p\\le\\max(|f|^{p_1},|f|^{p_2})$．\n(2) $|f|^0=1$ は $\\mathbb R$ 上可積分でない．区間なので負と正の両方は含めない．\n(3) $x^{-p/3}$ は $p<3$ で可積分，$|x-\\frac34|^{2p}$ は $p>-\\frac12$ で可積分．"
+   "tex": "$|f|^p$ は $p$ について指数関数なので，間の $p$ での値は，両端の値の大きい方以下になる．$p$ の上限は $f$ が大きくなる点での発散の速さ，下限は $f$ が $0$ に近づく点での速さで決まるので，別々の場所で調節すればよい．"
   },
   "methods": [],
   "tags": [

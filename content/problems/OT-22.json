@@ -2199,23 +2199,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "各変数がちょうど 1 つの規則をもつ項書き換え：合流性と，無限展開木の一致 $\\approx$ の双模倣による判定",
-  "topic": "各変数がちょうど 1 つの規則をもつ項書き換え：合流性と，無限展開木の一致 $\\approx$ の双模倣による判定",
+  "theme": "変数を置きかえる規則と，展開の一致の判定",
+  "topic": "変数を置きかえる規則と，展開の一致の判定",
   "statement": {
-   "tex": "定数 $c$，2 引数関数記号 $f$，変数 $x,y,p,q,u,v,w$ と規則 $x\\to f(y,x)$，$y\\to c$，$p\\to f(y,q)$，$q\\to c$，$u\\to f(v,w)$，$v\\to c$，$w\\to f(y,u)$ を考える．項中の変数の 1 か所を規則の右辺で置き換える関係を $\\Rightarrow$ とする．$\\alpha\\approx\\beta$ を「$\\alpha,\\beta$ から書き換えで得られる項のどの位置でも，両方で関数記号・定数が現れていればそれらは一致する」と定める．\n\\begin{enumerate}\n  \\item 各変数の規則がちょうど 1 つであることから，$\\alpha\\Leftrightarrow^*\\beta$ なら共通の $\\delta$ に $\\alpha\\Rightarrow^*\\delta$，$\\beta\\Rightarrow^*\\delta$ となることを示せ．\n  \\item $x\\approx u$ であること，$x\\not\\approx p$ であることを示せ．\n  \\item 変数の組の関係 $\\{(x,u),(x,w),(y,v),(y,y)\\}$ が「対応する規則の右辺の先頭記号が一致し，引数の組が再び関係に入る」性質（双模倣）をもつことを確かめ，この方法で $\\approx$ を判定する算法の概略を述べよ．\n\\end{enumerate}"
+   "tex": "定数 $c$，2変数の関数記号 $f$，変数 $x,y,p,q,u,v,w$ と規則\n\\[x\\to f(y,x),\\quad y\\to c,\\quad p\\to f(y,q),\\quad q\\to c,\\quad u\\to f(v,w),\\quad v\\to c,\\quad w\\to f(y,u)\\]\nを考える．項の中の変数の1か所を，その変数の規則の右辺で置きかえる関係を $\\Rightarrow$，その（$0$ 回以上の）くり返しを $\\Rightarrow^*$，$\\Rightarrow$ と逆向きの $\\Rightarrow$ を合わせてくり返す関係を $\\Leftrightarrow^*$ とする．項の中の位置を，左の引数（$L$），右の引数（$R$）に進む列で表す．$\\alpha\\approx\\beta$ とは，$\\alpha\\Rightarrow^*\\alpha'$，$\\beta\\Rightarrow^*\\beta'$ である任意の $\\alpha',\\beta'$ について，$\\alpha'$ と $\\beta'$ の同じ位置に $f$ か $c$ がともに現れていれば，それらが一致することをいう．\n\\begin{enumerate}\n\\item $\\alpha\\Leftrightarrow^*\\beta$ なら，$\\alpha\\Rightarrow^*\\delta$，$\\beta\\Rightarrow^*\\delta$ となる $\\delta$ があることを示せ．\n\\item 変数の組の集合 $B=\\{(x,u),(x,w),(y,v),(y,y)\\}$ は，「$(\\alpha,\\beta)\\in B$ なら，$\\alpha,\\beta$ の規則の右辺は，ともに $c$ であるか，ともに $f(\\cdot,\\cdot)$ の形で，左の引数の組も右の引数の組も $B$ に入る」という性質をもつことを確かめ，これを用いて $x\\approx u$ を示せ．また，$x\\approx p$ でないことを示せ．\n\\item 与えられた2つの変数 $\\alpha,\\beta$ について，$\\alpha\\approx\\beta$ かどうかを有限回の操作で判定する方法を述べ，正しいことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 異なる位置の書き換えは互いに独立で，同じ位置なら同じ規則しか適用できないので，1 歩の分岐は高々 1 歩ずつで合流する（強合流性）．これを $\\Leftrightarrow^*$ の長さに関して帰納的に用いる．　(2) $x,u$ の無限展開はともに $f(c,f(c,f(c,\\dots)))$ で一致．$p=f(c,c)$ に対し $x$ の右の子は $f$ なので位置 $R$ で $c\\ne f$．　(3) $(x,u)$：$f(y,x)$ と $f(v,w)$ で先頭一致，$(y,v),(x,w)\\in$ 関係．$(x,w)$：$f(y,x)$ と $f(y,u)$ で $(y,y),(x,u)$．$(y,v),(y,y)$：ともに $c$．算法：判定したい組から始め，規則を 1 段展開して先頭記号を比べ，引数の組を集合に加える．変数の組は有限個なので必ず停止し，矛盾がなければ $\\approx$．"
+   "tex": "(1)(2) 証明 (3) 組 $(\\alpha,\\beta)$ から始めて，規則で1段ずつ展開し，先頭の記号を比べながら，現れる引数の組を集めていく"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "規則系は正則な無限木を定め，$\\approx$ はその木の一致（双模倣）として有限の組の探索で判定できる．"
+    "tex": "(1) $\\alpha\\Rightarrow\\beta$，$\\alpha\\Rightarrow\\gamma$ とする．同じ位置の変数の置きかえなら，規則は1つなので $\\beta=\\gamma$．異なる位置なら，変数は項の末端にあって互いに影響しないので，もう一方の置きかえをそれぞれに行うと，同じ項 $\\delta$ になる．どちらの場合も，$\\beta,\\gamma$ から $1$ 回以下の置きかえで共通の $\\delta$ に着く．\n\nこれをくり返し使うと，$\\alpha\\Rightarrow^*\\beta$（$m$ 回），$\\alpha\\Rightarrow^*\\gamma$（$n$ 回）のとき，$m\\times n$ のます目を1つずつ埋めることができ，$\\beta\\Rightarrow^*\\delta$，$\\gamma\\Rightarrow^*\\delta$ となる $\\delta$ がある．これを（＊）とする．\n\n$\\alpha\\Leftrightarrow^*\\beta$ の長さ $k$ についての帰納法で示す．$k=0$ なら明らか．長さ $k-1$ で $\\alpha\\Leftrightarrow^*\\beta_1$ とし，$\\alpha\\Rightarrow^*\\delta_1$，$\\beta_1\\Rightarrow^*\\delta_1$ とする．$\\beta\\Rightarrow\\beta_1$ なら，$\\delta=\\delta_1$ でよい．$\\beta_1\\Rightarrow\\beta$ なら，$\\beta_1$ に（＊）を使って，$\\delta_1\\Rightarrow^*\\delta$，$\\beta\\Rightarrow^*\\delta$ となる $\\delta$ をとればよい．\n\n\\textbf{展開の木}　$f$ と $c$ は置きかえで変わらないので，一度現れた位置に残り続ける．（＊）により，$\\alpha$ から得られるどの2つの項でも，同じ位置に現れた記号は一致する．よって，$\\alpha$ から置きかえで現れる記号を，位置ごとに記録した木 $T_\\alpha$ が定まり，$\\alpha\\approx\\beta$ は，$T_\\alpha$ と $T_\\beta$ の両方に記号がある位置で，記号が一致することと同値である．どの規則の右辺も $c$ か $f(\\cdot,\\cdot)$ なので，変数は必ず記号に展開される．\n\n(2) \\textbf{性質の確認}\n\n・$(x,u)$：$f(y,x)$ と $f(v,w)$ で，引数の組は $(y,v)$，$(x,w)$．\n\n・$(x,w)$：$f(y,x)$ と $f(y,u)$ で，引数の組は $(y,y)$，$(x,u)$．\n\n・$(y,v)$，$(y,y)$：右辺はともに $c$．\n\n\\textbf{一致すること}　$(\\alpha,\\beta)\\in B$ なら，どの位置でも $T_\\alpha$ と $T_\\beta$ は一致することを，位置の列の長さについての帰納法で示す．長さ $0$ では，右辺の先頭の記号が同じなので一致する．長さが $1$ 以上のとき，右辺がともに $c$ なら，その位置はどちらの木にもない．ともに $f$ の形なら，最初の $L$ か $R$ で引数に進み，引数の組は $B$ に入るので，帰納法の仮定から一致する．よって，$x\\approx u$．\n\n$x\\approx p$ でないこと：$x\\Rightarrow f(y,x)\\Rightarrow f(y,f(y,x))$，$p\\Rightarrow f(y,q)\\Rightarrow f(y,c)$ なので，位置 $R$ の記号は，$T_x$ で $f$，$T_p$ で $c$ となり，一致しない．\n\n(3) \\textbf{方法}　組の集合 $S$ を $\\{(\\alpha,\\beta)\\}$ から始める．$S$ のまだ調べていない組について，2つの変数の規則の右辺を比べる．先頭の記号が異なれば，「$\\approx$ でない」と答えて終わる．ともに $c$ なら何もしない．ともに $f$ の形なら，左の引数の組と右の引数の組を $S$ に加える．調べていない組がなくなれば，「$\\approx$ である」と答える．\n\n\\textbf{終わること}　この規則の右辺の引数はすべて変数で，変数の組は $7^2$ 個しかないので，有限回で終わる．\n\n\\textbf{正しいこと}　$S$ に入る組は，$T_\\alpha$ と $T_\\beta$ の同じ位置から始まる部分を表す．よって，先頭の記号が異なる組があれば，その位置で記号が異なり，$\\alpha\\approx\\beta$ でない．「$\\approx$ である」と答えたときは，$S$ が (2) の性質をもつので，(2) と同じ帰納法により $\\alpha\\approx\\beta$ である．"
    }
   ],
   "idea": {
-   "tex": "規則系は正則な無限木を定め，$\\approx$ はその木の一致（双模倣）として有限の組の探索で判定できる．"
+   "tex": "変数ごとに規則が1つしかないので，置きかえの順番は結果に影響しない．各変数は1つの（無限かもしれない）木に展開され，$\\approx$ はその木の一致である．木が無限でも，変数の組は有限個しかないので，同じ組が再び現れたら調べ直さなくてよい．"
   },
   "methods": [],
   "tags": [
@@ -4784,23 +4784,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "対角線集合によるボレル階層の真の増大と Δ^0_{ξ+1} の新しい元",
-  "topic": "対角線集合によるボレル階層の真の増大と Δ^0_{ξ+1} の新しい元",
+  "theme": "普遍集合とボレル階層",
+  "topic": "普遍集合とボレル階層",
   "statement": {
-   "tex": "$\\mathcal{N}=\\mathbf{N}^{\\mathbf{N}}$ とし，各 $1\\le\\xi<\\omega_1$ に対し $\\Sigma^0_\\xi$ に属す $\\mathcal{N}\\times\\mathcal{N}$ の集合 $U^\\xi$ で $\\mathcal{N}$ の $\\Sigma^0_\\xi$ 集合の普遍集合となるものが存在することを認める．\n\\begin{enumerate}\n\\item $D_\\xi=\\{y\\mid (y,y)\\notin U^\\xi\\}$ は $\\Pi^0_\\xi$ に属すが $\\Sigma^0_\\xi$ に属さないことを示せ．\n\\item $C_\\xi=\\{0^\\frown y\\mid y\\in D_\\xi\\}\\cup\\{1^\\frown y\\mid y\\notin D_\\xi\\}$（$i^\\frown y$ は先頭に $i$ を付けた列）は $\\Delta^0_{\\xi+1}$ に属すが，$\\Sigma^0_\\xi$ にも $\\Pi^0_\\xi$ にも属さないことを示せ．\n\\item 以上から $\\Sigma^0_\\xi\\cup\\Pi^0_\\xi\\subsetneq\\Delta^0_{\\xi+1}$ を結論せよ．\n\\end{enumerate}"
+   "tex": "$\\mathcal N=\\mathbb N^{\\mathbb N}$ とし，$1\\le\\xi<\\omega_1$ とする．$\\mathbf{\\Sigma}^0_\\xi$ 集合 $U\\subset\\mathcal N\\times\\mathcal N$ で，$\\mathcal N$ の $\\mathbf{\\Sigma}^0_\\xi$ 集合がちょうど $U_y=\\{x\\mid(y,x)\\in U\\}$（$y\\in\\mathcal N$）の形の集合の全体になるもの（普遍集合）が存在することを認める．また，$1\\le\\eta<\\omega_1$ であるすべての $\\eta$ について，$\\mathbf{\\Sigma}^0_\\eta$，$\\mathbf{\\Pi}^0_\\eta$ が連続写像による逆像，有限個の和と共通部分で閉じていること，$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi\\subset\\mathbf{\\Delta}^0_{\\xi+1}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $D=\\{y\\in\\mathcal N\\mid(y,y)\\notin U\\}$ は，$\\mathbf{\\Pi}^0_\\xi$ に属すが，$\\mathbf{\\Sigma}^0_\\xi$ には属さないことを示せ．\n\\item $i\\in\\mathbb N$ と $y\\in\\mathcal N$ に対し，$y$ の先頭に $i$ をつけた列を $iy$ と書く．$C=\\{0y\\mid y\\in D\\}\\cup\\{1y\\mid y\\notin D\\}$ は，$\\mathbf{\\Delta}^0_{\\xi+1}$ に属すことを示せ．\n\\item $C$ は $\\mathbf{\\Sigma}^0_\\xi$ にも $\\mathbf{\\Pi}^0_\\xi$ にも属さないことを示し，$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi\\subsetneq\\mathbf{\\Delta}^0_{\\xi+1}$ を導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y\\mapsto(y,y)$ は連続で $\\Sigma^0_\\xi$ は連続逆像で閉じるので $D_\\xi\\in\\Pi^0_\\xi$．$D_\\xi\\in\\Sigma^0_\\xi$ なら $D_\\xi=U^\\xi_{y_0}$ となる $y_0$ があり $y_0\\in D_\\xi\\iff(y_0,y_0)\\in U^\\xi\\iff y_0\\notin D_\\xi$ で矛盾．　(2) $N_i=\\{z\\mid z(0)=i\\}$ は閉開で，$z\\mapsto z^-$（先頭を除く）は連続．$C_\\xi=(N_0\\cap\\{z\\mid z^-\\in D_\\xi\\})\\cup(N_1\\cap\\{z\\mid z^-\\notin D_\\xi\\})$ は $\\Sigma^0_{\\xi+1}$ かつ $\\Pi^0_{\\xi+1}$．$C_\\xi\\in\\Sigma^0_\\xi$ なら連続写像 $y\\mapsto0^\\frown y$ による逆像 $D_\\xi\\in\\Sigma^0_\\xi$ で (1) に反する．$C_\\xi\\in\\Pi^0_\\xi$ なら $y\\mapsto1^\\frown y$ による逆像 $\\mathcal{N}\\setminus D_\\xi\\in\\Pi^0_\\xi$，すなわち $D_\\xi\\in\\Sigma^0_\\xi$ で矛盾．　(3) $\\Sigma^0_\\xi\\cup\\Pi^0_\\xi\\subseteq\\Delta^0_{\\xi+1}$ は既知で，$C_\\xi$ が真の包含を与える．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "普遍集合の対角線で各類の非自己双対性を示し，閉開分割による「貼り合わせ」で両側に属さない集合を作る．"
+    "tex": "(1) $y\\mapsto(y,y)$ は連続なので，$\\{y\\mid(y,y)\\in U\\}$ は $\\mathbf{\\Sigma}^0_\\xi$ に属し，その補集合 $D$ は $\\mathbf{\\Pi}^0_\\xi$ に属す．\n\n$D$ が $\\mathbf{\\Sigma}^0_\\xi$ に属すとすると，$D=U_{y_0}$ となる $y_0$ がある．このとき\n\\[y_0\\in D\\iff(y_0,y_0)\\in U\\iff y_0\\notin D\\]\nとなって矛盾する．最初の同値は $D=U_{y_0}$，次の同値は $D$ の定義による．\n\n(2) $N_i=\\{z\\in\\mathcal N\\mid z(0)=i\\}$ は開かつ閉である．$z$ から先頭の項を除いた列を $s(z)$ とすると，$s:\\mathcal N\\to\\mathcal N$ は連続で\n\\[C=\\left(N_0\\cap s^{-1}(D)\\right)\\cup\\left(N_1\\cap s^{-1}(\\mathcal N\\setminus D)\\right).\\]\n$D$ と $\\mathcal N\\setminus D$ は，どちらも $\\mathbf{\\Delta}^0_{\\xi+1}$ に属す．$\\mathbf{\\Sigma}^0_{\\xi+1}$ も $\\mathbf{\\Pi}^0_{\\xi+1}$ も，連続写像による逆像，有限個の和と共通部分で閉じていて，開かつ閉の集合 $N_0,N_1$ を含むので，$C$ は両方に属す．よって，$C$ は $\\mathbf{\\Delta}^0_{\\xi+1}$ に属す．\n\n(3) $e_i(y)=iy$ とおくと，$e_i:\\mathcal N\\to\\mathcal N$ は連続で，$e_0^{-1}(C)=D$，$e_1^{-1}(C)=\\mathcal N\\setminus D$ である．\n\n・$C$ が $\\mathbf{\\Sigma}^0_\\xi$ に属すなら，$D=e_0^{-1}(C)$ も $\\mathbf{\\Sigma}^0_\\xi$ に属し，(1) に反する．\n\n・$C$ が $\\mathbf{\\Pi}^0_\\xi$ に属すなら，$\\mathcal N\\setminus D=e_1^{-1}(C)$ も $\\mathbf{\\Pi}^0_\\xi$ に属し，$D$ は $\\mathbf{\\Sigma}^0_\\xi$ に属すことになって，(1) に反する．\n\nよって，$C$ は $\\mathbf{\\Delta}^0_{\\xi+1}$ に属すが，$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi$ には属さない．$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi\\subset\\mathbf{\\Delta}^0_{\\xi+1}$ なので，これは真の包含である．"
    }
   ],
   "idea": {
-   "tex": "普遍集合の対角線で各類の非自己双対性を示し，閉開分割による「貼り合わせ」で両側に属さない集合を作る．"
+   "tex": "(1) は，自分自身を添字とする元を見る対角線論法である．$D$ は片方の類にしか入らないので，$D$ と補集合を，互いに離れた2つの場所に並べて置くと，どちらの類にも入らない集合ができる．"
   },
   "methods": [],
   "tags": [

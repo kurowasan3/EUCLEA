@@ -2497,23 +2497,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 45,
-  "theme": "コーシー列の同値類による完備化 $\\overline Y$ の完成と具体例",
-  "topic": "コーシー列の同値類による完備化 $\\overline Y$ の完成と具体例",
+  "theme": "コーシー列の同値類による完備化",
+  "topic": "コーシー列の同値類による完備化",
   "statement": {
-   "tex": "距離空間 $(X,d)$ のコーシー列全体を $Y$，$\\lim d(a_n,b_n)=0$ による同値関係での商を $\\overline Y$，$\\bar d([a],[b])=\\lim d(a_n,b_n)$ とする（well-defined は既知とする）．\n\\begin{enumerate}\n  \\item $\\bar d$ が $\\overline Y$ 上の距離であることを示せ．\n  \\item $\\iota(x)=[(x,x,\\dots)]$ は等長写像で，$\\iota(X)$ は $\\overline Y$ で稠密であることを示せ．\n  \\item $(\\overline Y,\\bar d)$ が完備であることを示せ．\n  \\item $X=\\mathbb N$，$d(m,n)=\\left|\\frac1m-\\frac1n\\right|$ のとき，$\\overline Y$ は $X$ に1点を加えたものと等長であることを示せ．\n\\end{enumerate}"
+   "tex": "距離空間 $(X,d)$ のコーシー列の全体を $Y$ とし，$a=(a_n)$，$b=(b_n)\\in Y$ について，$\\lim_{n\\to\\infty}d(a_n,b_n)=0$ のとき $a\\sim b$ とする．$\\overline Y=Y/\\!\\sim$ とし，$a$ の類を $[a]$ と書く．$\\bar d([a],[b])=\\lim_{n\\to\\infty}d(a_n,b_n)$ が，極限の存在も含めて矛盾なく定まることは用いてよい．\n\\begin{enumerate}\n\\item $\\bar d$ は $\\overline Y$ の距離であることを示せ．\n\\item $\\iota(x)=[(x,x,x,\\dots)]$ で定まる $\\iota:X\\to\\overline Y$ は，距離を保ち，$\\iota(X)$ は $\\overline Y$ で稠密であることを示せ．\n\\item $(\\overline Y,\\bar d)$ は完備であることを示せ．\n\\item $X=\\{1,2,3,\\dots\\}$，$d(m,n)=\\left|\\dfrac1m-\\dfrac1n\\right|$ のとき，$\\overline Y$ は，$\\mathbb R$ の部分集合 $\\{0\\}\\cup\\left\\{\\frac1n\\mid n=1,2,3,\\dots\\right\\}$ と等長であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3)(4) 証明；(4) の追加点は $(1,2,3,\\dots)$ の類で，$\\{0\\}\\cup\\{\\frac1n\\}\\subset\\mathbb R$ と等長"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 三角不等式は極限をとる．$\\bar d=0$ は同値．\n(2) $[a]$ に対し $\\bar d(\\iota(a_N),[a])=\\lim_nd(a_N,a_n)\\leqq\\varepsilon$（$N$ 大）．\n(3) コーシー列 $\\xi_k\\in\\overline Y$ に対し $\\bar d(\\iota(x_k),\\xi_k)<\\frac1k$ となる $x_k$ をとると $(x_k)$ は $X$ のコーシー列で，その類に $\\xi_k$ が収束．\n(4) $n\\mapsto\\frac1n$ で $X$ は $\\{\\frac1n\\}\\subset\\mathbb R$ と等長．"
+    "tex": "(1) $\\bar d\\ge0$ と対称性は明らかである．$\\bar d([a],[b])=0$ は $a\\sim b$，すなわち $[a]=[b]$ と同値である．$d(a_n,c_n)\\le d(a_n,b_n)+d(b_n,c_n)$ で $n\\to\\infty$ とすると，三角不等式が得られる．\n\n(2) $\\bar d(\\iota(x),\\iota(y))=\\lim d(x,y)=d(x,y)$ なので，$\\iota$ は距離を保つ．$[a]\\in\\overline Y$，$\\varepsilon>0$ とする．$a$ はコーシー列なので，$n,m\\ge N$ なら $d(a_n,a_m)\\le\\varepsilon$ となる $N$ がある．よって $\\bar d(\\iota(a_N),[a])=\\lim_{n\\to\\infty}d(a_N,a_n)\\le\\varepsilon$ で，$\\iota(X)$ は稠密である．\n\n(3) $(\\xi_k)$ を $\\overline Y$ のコーシー列とする．(2) から，$\\bar d(\\iota(x_k),\\xi_k)<\\frac1k$ となる $x_k\\in X$ がある．\n\\[d(x_k,x_l)=\\bar d(\\iota(x_k),\\iota(x_l))\\le\\frac1k+\\bar d(\\xi_k,\\xi_l)+\\frac1l\\]\nなので，$(x_k)$ は $X$ のコーシー列である．$\\xi=[(x_l)_l]\\in\\overline Y$ とおくと\n\\[\\bar d(\\xi_k,\\xi)\\le\\bar d(\\xi_k,\\iota(x_k))+\\bar d(\\iota(x_k),\\xi)\\le\\frac1k+\\lim_{l\\to\\infty}d(x_k,x_l).\\]\n$(x_l)$ はコーシー列なので，右辺は $k\\to\\infty$ で $0$ に近づく．よって $\\xi_k\\to\\xi$ で，$\\overline Y$ は完備である．\n\n(4) $K=\\{0\\}\\cup\\left\\{\\frac1n\\mid n\\ge1\\right\\}$ とおく．$a=(a_n)$ が $X$ のコーシー列であることは，$\\left(\\frac1{a_n}\\right)$ が $\\mathbb R$ のコーシー列であることと同じなので，$\\Phi([a])=\\lim_{n\\to\\infty}\\frac1{a_n}$ とおく．\n\\[\\bar d([a],[b])=\\lim_{n\\to\\infty}\\left|\\frac1{a_n}-\\frac1{b_n}\\right|=|\\Phi([a])-\\Phi([b])|\\]\nなので，$\\Phi$ は矛盾なく定まり，距離を保つ．$K$ は $\\mathbb R$ の閉集合だから，$\\Phi$ の値は $K$ に入る．$\\Phi(\\iota(m))=\\frac1m$ で，$a=(1,2,3,\\dots)$ はコーシー列で $\\Phi([a])=0$ だから，$\\Phi$ は $K$ への全射である．よって，$\\overline Y$ は $K$ と等長である．"
    }
   ],
   "idea": {
-   "tex": "(1) 三角不等式は極限をとる．$\\bar d=0$ は同値．\n(2) $[a]$ に対し $\\bar d(\\iota(a_N),[a])=\\lim_nd(a_N,a_n)\\leqq\\varepsilon$（$N$ 大）．\n(3) コーシー列 $\\xi_k\\in\\overline Y$ に対し $\\bar d(\\iota(x_k),\\xi_k)<\\frac1k$ となる $x_k$ をとると $(x_k)$ は $X$ のコーシー列で，その類に $\\xi_k$ が収束．\n(4) $n\\mapsto\\frac1n$ で $X$ は $\\{\\frac1n\\}\\subset\\mathbb R$ と等長．"
+   "tex": "(3) では，$\\overline Y$ の点の列を，$X$ の点の列でおきかえる．稠密性から，$k$ 番目の点を誤差 $\\frac1k$ 以内で $X$ の点に取りかえると，その点の列自身がコーシー列になり，その類が極限になる．"
   },
   "methods": [],
   "tags": [
@@ -3955,23 +3955,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 45,
-  "theme": "2 進ソレノイド $\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$：$\\mathbb Z$ は離散，$\\Sigma$ はコンパクト連結，$\\mathbb R$ の像は稠密だが $\\Sigma$ は弧状連結でない",
-  "topic": "2 進ソレノイド $\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$：$\\mathbb Z$ は離散，$\\Sigma$ はコンパクト連結，$\\mathbb R$ の像は稠密だが $\\Sigma$ は弧状連結でない",
+  "theme": "実数直線と2進整数から作る商空間",
+  "topic": "実数直線と2進整数から作る商空間",
   "statement": {
-   "tex": "$\\mathbb Z_2$ を 2 進整数環とし，$\\mathbb Z$ を $\\mathbb R\\times\\mathbb Z_2$ に対角に埋め込み $\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$ とする．\n\\begin{enumerate}\n  \\item $\\mathbb Z$ は離散部分群であることを示せ．\n  \\item $[0,1]\\times\\mathbb Z_2$ の像が $\\Sigma$ 全体であることを示し，$\\Sigma$ がコンパクトであることを示せ．\n  \\item $\\mathbb R\\times\\{0\\}$ の像が稠密であることを示し，$\\Sigma$ が連結であることを導け．\n  \\item $\\mathbb R\\times\\{0\\}$ の像の弧状連結成分が $\\Sigma$ 全体でないことを説明せよ．\n\\end{enumerate}"
+   "tex": "2進整数環を $\\mathbb Z_2$ とする．整数 $n$ を $(n,n)$ とみなして $\\mathbb Z$ を位相群 $\\mathbb R\\times\\mathbb Z_2$ の部分群と考え，$\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$，$\\pi:\\mathbb R\\times\\mathbb Z_2\\to\\Sigma$ を商写像とする．$\\mathbb Z_2$ がコンパクトで完全不連結なこと，$\\mathbb Z$ が $\\mathbb Z_2$ で稠密なことを用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb Z$ は $\\mathbb R\\times\\mathbb Z_2$ の離散部分群で，$\\pi$ は被覆写像であることを示せ．\n\\item $\\pi([0,1]\\times\\mathbb Z_2)=\\Sigma$ を示し，$\\Sigma$ がコンパクトであることを示せ．\n\\item $\\pi(\\mathbb R\\times\\{0\\})$ が $\\Sigma$ で稠密であることを示し，$\\Sigma$ が連結であることを示せ．\n\\item $\\Sigma$ が弧状連結でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb R$ 成分で離散　(2) 証明　(3) $\\mathbb Z$ は $\\mathbb Z_2$ で稠密　(4) 弧状連結成分は $\\mathbb R$ の像（非可算個の成分）"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $(t,a)$ の近くに $(t+n,0)\\sim(t,-n)$ で $-n\\to a$．\n(4) 道は $\\mathbb R$ 成分に持ち上がり $\\mathbb Z_2$ 成分は連続で $\\mathbb Z_2$ が完全不連結なので一定．"
+    "tex": "(1) $W=\\left(-\\frac14,\\frac14\\right)\\times\\mathbb Z_2$ は $0$ の開近傍で，$W$ に入る $(n,n)$ は $n=0$ だけなので，$\\mathbb Z$ は離散部分群である．\n\n$z=(t,a)\\in\\mathbb R\\times\\mathbb Z_2$ とし，$W_z=z+W$ とおく．$n\\ne n'$ なら，$W_z+(n,n)$ と $W_z+(n',n')$ は，$\\mathbb R$ 成分が離れているので交わらない．$\\pi$ は連続な開写像で，$\\pi^{-1}(\\pi(W_z))$ は，互いに交わらない開集合 $W_z+(n,n)$（$n\\in\\mathbb Z$）の和であり，$\\pi$ はそのそれぞれを $\\pi(W_z)$ に同相に写す．よって，$\\pi$ は被覆写像である．\n\n(2) $(t,a)$ に対し，$n$ を $t$ 以下の最大の整数とすると，$(t,a)-(n,n)\\in[0,1]\\times\\mathbb Z_2$．よって，$\\pi([0,1]\\times\\mathbb Z_2)=\\Sigma$．$[0,1]\\times\\mathbb Z_2$ はコンパクトなので，連続写像による像 $\\Sigma$ もコンパクトである．\n\n(3) $(t,a)\\in\\mathbb R\\times\\mathbb Z_2$ とする．$\\mathbb Z$ は $\\mathbb Z_2$ で稠密なので，$\\mathbb Z_2$ の中で $n_k\\to a$ となる整数の列 $(n_k)$ がある．\n\\[\\pi(t-n_k,0)=\\pi(t-n_k+n_k,\\,n_k)=\\pi(t,n_k)\\to\\pi(t,a)\\]\nなので，$\\pi(\\mathbb R\\times\\{0\\})$ は稠密である．これは連結集合 $\\mathbb R$ の連続像だから連結で，連結集合の閉包は連結なので，$\\Sigma$ は連結である．\n\n(4) $\\gamma:[0,1]\\to\\Sigma$ を，$\\gamma(0)=\\pi(0,0)$ である道とする．$\\pi$ は被覆写像なので，$\\gamma$ は $\\tilde\\gamma(0)=(0,0)$ となる道 $\\tilde\\gamma:[0,1]\\to\\mathbb R\\times\\mathbb Z_2$ に持ち上がる．$\\tilde\\gamma$ の $\\mathbb Z_2$ 成分は，連結な $[0,1]$ から完全不連結な $\\mathbb Z_2$ への連続写像なので，定数 $0$ である．よって $\\gamma(1)\\in\\pi(\\mathbb R\\times\\{0\\})$ で，$\\pi(0,0)$ から道で行ける点は，$\\pi(\\mathbb R\\times\\{0\\})$ に入る．\n\n$a\\in\\mathbb Z_2$ について，$\\pi(0,a)\\in\\pi(\\mathbb R\\times\\{0\\})$ とすると，$(0,a)=(t,0)+(n,n)$ となる $t\\in\\mathbb R$，$n\\in\\mathbb Z$ があり，$a=n\\in\\mathbb Z$．$\\mathbb Z_2$ では $4^k\\to0$ なので，$a=\\sum_{k=0}^\\infty4^k$ は収束し，$(1-4)a=1$，すなわち $3a=-1$ をみたす．$3a=-1$ となる整数はないので，この $a$ は $\\mathbb Z$ に入らない．このとき，$\\pi(0,0)$ と $\\pi(0,a)$ を結ぶ道はない．よって，$\\Sigma$ は弧状連結でない．"
    }
   ],
   "idea": {
-   "tex": "(3) $(t,a)$ の近くに $(t+n,0)\\sim(t,-n)$ で $-n\\to a$．\n(4) 道は $\\mathbb R$ 成分に持ち上がり $\\mathbb Z_2$ 成分は連続で $\\mathbb Z_2$ が完全不連結なので一定．"
+   "tex": "$\\Sigma$ は，局所的には区間と $\\mathbb Z_2$ の積に見える．$\\mathbb Z_2$ の方向には道で動けないので，1点から道で行けるのは $\\mathbb R$ の像だけである．それでも，$\\mathbb Z$ が $\\mathbb Z_2$ で稠密なので，この像は $\\Sigma$ の中で稠密に巻きつく．"
   },
   "methods": [],
   "tags": [

@@ -2103,23 +2103,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$u=x+y,\\ v=xy$ による2対1変換と $\\iint(x-y)^2$",
-  "topic": "$u=x+y,\\ v=xy$ による2対1変換と $\\iint(x-y)^2$",
+  "theme": "$x+y$ と $xy$ を変数にとる重積分",
+  "topic": "$x+y$ と $xy$ を変数にとる重積分",
   "statement": {
-   "tex": "$D=\\{(x,y)\\mid2\\leqq x+y\\leqq3,\\ 0\\leqq xy\\leqq1\\}$ とし，$F(x,y)=(x+y,xy)=(u,v)$ とする．\n\\begin{enumerate}\n  \\item $F$ のヤコビ行列式を求め，$F$ が $D$ から $E=[2,3]\\times[0,1]$ への2対1写像（対角線上を除く）であることを説明せよ．\n  \\item $\\displaystyle\\iint_D(x-y)^2dxdy$ を求めよ．\n  \\item $\\varphi=\\frac{1+\\sqrt5}2$ として，(2) の値を $\\varphi$ を用いて表せ．\n\\end{enumerate}"
+   "tex": "$D=\\{(x,y)\\mid2\\le x+y\\le3,\\ 0\\le xy\\le1\\}$，$E=[2,3]\\times[0,1]$ とし，$F(x,y)=(x+y,xy)=(u,v)$ とする．\n\\begin{enumerate}\n\\item $F$ のヤコビ行列式 $\\dfrac{\\partial(u,v)}{\\partial(x,y)}$ を求めよ．また，$E$ の点 $(u,v)$ のうち，$(2,1)$ 以外の点には，$F$ で写る $D$ の点がちょうど2つあることを示せ．\n\\item $I=\\displaystyle\\iint_D(x-y)^2dxdy$ を，$u$ だけの積分で表せ．\n\\item $I$ の値を，$\\varphi=\\dfrac{1+\\sqrt5}2$ を用いて表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac{\\partial(u,v)}{\\partial(x,y)}=x-y$　(2)(3) $\\dfrac{65}{12}+\\dfrac{\\sqrt5}4-4\\log\\varphi\\approx4.0508$"
+   "tex": "(1) $x-y$，証明 (2) $\\displaystyle\\frac13\\int_2^3\\left\\{u^3-(u^2-4)^{3/2}\\right\\}du$ (3) $\\dfrac{65}{12}+\\dfrac{\\sqrt5}4-4\\log\\varphi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x,y$ は $t^2-ut+v=0$ の2根で，$u^2-4v\\geqq4-4=0$ より実．$x$ と $y$ の入れ替えで2対1．\n(2) $|x-y|=\\sqrt{u^2-4v}$．$\\iint_D(x-y)^2dxdy=2\\iint_E\\frac{u^2-4v}{\\sqrt{u^2-4v}}dudv=2\\int_2^3\\int_0^1\\sqrt{u^2-4v}\\,dvdu=2\\int_2^3\\frac{u^3-(u^2-4)^{3/2}}6du$．\n$\\int_2^3(u^2-4)^{3/2}du$ は $u=2\\cosh s$ で計算し，$\\frac{65}{12}+\\frac{\\sqrt5}4+\\log\\frac4{(3+\\sqrt5)^2}$．\n(3) $\\frac{3+\\sqrt5}2=\\varphi^2$．"
+    "tex": "(1) $\\frac{\\partial(u,v)}{\\partial(x,y)}=\\begin{vmatrix}1&1\\\\y&x\\end{vmatrix}=\\boldsymbol{x-y}$．\n\n$F(x,y)=(u,v)$ は，$x,y$ が $t^2-ut+v=0$ の2つの解であることと同値である．$E$ では $u^2-4v\\ge4-4=0$ で，等号は $u=2$，$v=1$ のときだけである．よって，$(u,v)\\ne(2,1)$ なら，相異なる実数解 $\\alpha,\\beta$ があり，$F$ で写る点は $(\\alpha,\\beta)$，$(\\beta,\\alpha)$ のちょうど2つである．$(u,v)\\in E$ だから，どちらも $D$ に入る．\n\n(2) 被積分関数も $D$ も $x,y$ の入れかえで変わらないので，$I$ は，$D$ の $x>y$ の部分での積分の2倍である．そこでは $F$ は1対1で，ヤコビ行列式は $x-y=\\sqrt{u^2-4v}>0$ だから，$dxdy=\\frac{dudv}{\\sqrt{u^2-4v}}$．\n\\[I=2\\iint_E\\frac{u^2-4v}{\\sqrt{u^2-4v}}\\,dudv=2\\int_2^3\\int_0^1\\sqrt{u^2-4v}\\,dvdu=2\\int_2^3\\left[-\\frac{(u^2-4v)^{3/2}}6\\right]_{v=0}^{v=1}du.\\]\n$u>0$ なので\n\\[\\boldsymbol{I=\\frac13\\int_2^3\\left\\{u^3-(u^2-4)^{3/2}\\right\\}du}.\\]\n\n(3) $\\int_2^3u^3du=\\frac{65}4$．$J=\\int_2^3(u^2-4)^{3/2}du$，$K=\\int_2^3\\sqrt{u^2-4}\\,du$ とおく．部分積分から\n\\[J=\\left[u(u^2-4)^{3/2}\\right]_2^3-3\\int_2^3u^2\\sqrt{u^2-4}\\,du=15\\sqrt5-3(J+4K),\\]\n\\[K=\\left[u\\sqrt{u^2-4}\\right]_2^3-\\int_2^3\\frac{u^2}{\\sqrt{u^2-4}}du=3\\sqrt5-K-4\\int_2^3\\frac{du}{\\sqrt{u^2-4}}.\\]\n最後の積分は $\\left[\\log(u+\\sqrt{u^2-4})\\right]_2^3=\\log\\frac{3+\\sqrt5}2=\\log\\varphi^2=2\\log\\varphi$．よって $K=\\frac{3\\sqrt5}2-4\\log\\varphi$ で\n\\[J=\\frac{15\\sqrt5-12K}4=-\\frac{3\\sqrt5}4+12\\log\\varphi.\\]\nしたがって $I=\\frac13\\left(\\frac{65}4-J\\right)=\\boldsymbol{\\frac{65}{12}+\\frac{\\sqrt5}4-4\\log\\varphi}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $x,y$ は $t^2-ut+v=0$ の2根で，$u^2-4v\\geqq4-4=0$ より実．$x$ と $y$ の入れ替えで2対1．\n(2) $|x-y|=\\sqrt{u^2-4v}$．$\\iint_D(x-y)^2dxdy=2\\iint_E\\frac{u^2-4v}{\\sqrt{u^2-4v}}dudv=2\\int_2^3\\int_0^1\\sqrt{u^2-4v}\\,dvdu=2\\int_2^3\\frac{u^3-(u^2-4)^{3/2}}6du$．\n$\\int_2^3(u^2-4)^{3/2}du$ は $u=2\\cosh s$ で計算し，$\\frac{65}{12}+\\frac{\\sqrt5}4+\\log\\frac4{(3+\\sqrt5)^2}$．\n(3) $\\frac{3+\\sqrt5}2=\\varphi^2$．"
+   "tex": "$x,y$ は，和が $u$，積が $v$ の2数なので，2次方程式の2つの解である．$x$ と $y$ の入れかえで同じ $(u,v)$ になるので，$D$ の積分は，$x>y$ の部分の積分の2倍になる．"
   },
   "methods": [],
   "tags": [
@@ -4500,23 +4500,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "0次同次 $f=g(y/x)$ の特徴づけと異方的な積分 $\\iint\\frac{dxdy}{1+|x|^p+|y|^q}$ の収束条件",
-  "topic": "0次同次 $f=g(y/x)$ の特徴づけと異方的な積分 $\\iint\\frac{dxdy}{1+|x|^p+|y|^q}$ の収束条件",
+  "theme": "オイラーの関係式と，異方的な広義積分",
+  "topic": "オイラーの関係式と，異方的な広義積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f(x,y)=e^{2x+3y}$ の原点での2次近似多項式を求めよ．\n  \\item $x>0$ で定義された $C^1$ 級関数 $f$ について，$f(x,y)=g\\left(\\frac yx\\right)$ と書けること $\\iff xf_x+yf_y=0$，を示せ．\n  \\item $p,q>0$ とする．$\\displaystyle\\iint_{\\mathbb R^2}\\frac{dxdy}{1+|x|^p+|y|^q}$ が収束する $\\iff\\frac1p+\\frac1q<1$ を示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $f(x,y)=e^{2x+3y}$ の，原点での2次までのテイラー多項式を求めよ．\n\\item $f$ を $\\{(x,y)\\mid x>0\\}$ で $C^1$ 級の関数とする．$f(x,y)=g\\left(\\dfrac yx\\right)$ となる $C^1$ 級関数 $g:\\mathbb R\\to\\mathbb R$ があることと，$xf_x+yf_y=0$ がつねに成り立つことは同値であることを示せ．\n\\item $p,q>0$ とする．$\\displaystyle\\iint_{\\mathbb R^2}\\frac{dxdy}{1+|x|^p+|y|^q}$ が収束するための，$p,q$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1+2x+3y+2x^2+6xy+\\frac92y^2$　(2) 証明　(3) 証明"
+   "tex": "(1) $1+2x+3y+2x^2+6xy+\\frac92y^2$ (2) 証明 (3) $\\dfrac1p+\\dfrac1q<1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $e^u=1+u+\\frac{u^2}2$，$u=2x+3y$．\n(2) $\\Rightarrow$：直接計算．$\\Leftarrow$：$s=x$，$t=\\frac yx$ とおくと $xf_x+yf_y=s\\,\\partial_s$．\n(3) 第1象限で $x=u^{2/p}$，$y=v^{2/q}$ とおくと $dxdy=\\frac4{pq}u^{\\frac2p-1}v^{\\frac2q-1}dudv$，分母 $1+u^2+v^2$．極座標で $\\int^\\infty\\rho^{\\frac2p+\\frac2q-2}\\cdot\\frac{\\rho}{\\rho^2}d\\rho$ 型，収束 $\\iff\\frac2p+\\frac2q-2<0$．"
+    "tex": "(1) $s=2x+3y$ とすると，$e^s=1+s+\\frac{s^2}2+\\cdots$ なので，$\\boldsymbol{1+2x+3y+2x^2+6xy+\\frac92y^2}$．\n\n(2) $f(x,y)=g\\left(\\frac yx\\right)$ なら，$f_x=-\\frac y{x^2}g'\\left(\\frac yx\\right)$，$f_y=\\frac1xg'\\left(\\frac yx\\right)$ なので，$xf_x+yf_y=0$．\n\n逆に，$xf_x+yf_y=0$ とする．$x>0$ と $y$ を決め，$s>0$ に対し $h(s)=f(sx,sy)$ とおくと\n\\[h'(s)=xf_x(sx,sy)+yf_y(sx,sy)=\\frac1s\\left\\{(sx)f_x(sx,sy)+(sy)f_y(sx,sy)\\right\\}=0.\\]\nよって $h$ は定数で，$s=1$ と $s=\\frac1x$ を比べて $f(x,y)=f\\left(1,\\frac yx\\right)$．$g(t)=f(1,t)$ とおくと，$g$ は $C^1$ 級で，$f(x,y)=g\\left(\\frac yx\\right)$．\n\n(3) 被積分関数は正で，対称性から，第1象限での積分を調べればよい．$x=X^{2/p}$，$y=Y^{2/q}$（$X,Y>0$）とおくと，$dxdy=\\frac4{pq}X^{\\frac2p-1}Y^{\\frac2q-1}dXdY$．続けて $X=\\rho\\cos\\theta$，$Y=\\rho\\sin\\theta$ とおくと，積分は\n\\[\\frac4{pq}\\int_0^{\\pi/2}(\\cos\\theta)^{\\frac2p-1}(\\sin\\theta)^{\\frac2q-1}d\\theta\\cdot\\int_0^\\infty\\frac{\\rho^{\\frac2p+\\frac2q-1}}{1+\\rho^2}d\\rho.\\]\n\n・$\\theta$ の積分：指数 $\\frac2p-1$，$\\frac2q-1$ は $-1$ より大きいので，正の有限の値である．\n\n・$\\rho$ の積分の $0$ の近く：指数 $\\frac2p+\\frac2q-1$ は $-1$ より大きいので，収束する．\n\n・$\\rho$ の積分の $\\infty$ の近く：被積分関数は $\\rho^{\\frac2p+\\frac2q-3}$ と同じ程度なので，収束するのは $\\frac2p+\\frac2q-3<-1$ のときに限る．\n\nよって，条件は $\\boldsymbol{\\frac1p+\\frac1q<1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $e^u=1+u+\\frac{u^2}2$，$u=2x+3y$．\n(2) $\\Rightarrow$：直接計算．$\\Leftarrow$：$s=x$，$t=\\frac yx$ とおくと $xf_x+yf_y=s\\,\\partial_s$．\n(3) 第1象限で $x=u^{2/p}$，$y=v^{2/q}$ とおくと $dxdy=\\frac4{pq}u^{\\frac2p-1}v^{\\frac2q-1}dudv$，分母 $1+u^2+v^2$．極座標で $\\int^\\infty\\rho^{\\frac2p+\\frac2q-2}\\cdot\\frac{\\rho}{\\rho^2}d\\rho$ 型，収束 $\\iff\\frac2p+\\frac2q-2<0$．"
+   "tex": "(2) の条件は，原点から出る半直線に沿って $f$ が変わらないことを表す．(3) では，$|x|^p$ と $|y|^q$ がどちらも2乗になるように変数を取りかえると，極座標が使えて，半径だけの積分の収束に帰着する．"
   },
   "methods": [],
   "tags": [

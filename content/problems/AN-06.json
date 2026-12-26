@@ -8702,23 +8702,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "主値超関数 $\\mathrm{p.v.}\\frac1x$：$(\\log|x|)'=\\mathrm{p.v.}\\frac1x$，$x\\cdot\\mathrm{p.v.}\\frac1x=1$，$xT=1$ の解は $\\mathrm{p.v.}\\frac1x+c\\delta$",
-  "topic": "主値超関数 $\\mathrm{p.v.}\\frac1x$：$(\\log|x|)'=\\mathrm{p.v.}\\frac1x$，$x\\cdot\\mathrm{p.v.}\\frac1x=1$，$xT=1$ の解は $\\mathrm{p.v.}\\frac1x+c\\delta$",
+  "theme": "$\\frac1x$ の主値と，超関数の割り算",
+  "topic": "$\\frac1x$ の主値と，超関数の割り算",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 超関数の意味で $(\\log|x|)'=\\mathrm{p.v.}\\frac1x$ を示せ．\n  \\item $x\\cdot\\mathrm{p.v.}\\frac1x=1$ を示せ．\n  \\item $xT=1$ を満たす超関数 $T$ をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ の上の，台がコンパクトな $C^\\infty$ 級関数の全体を $\\mathcal D$ とし，超関数 $\\mathrm{p.v.}\\frac1x$ を\n\\[\\left\\langle\\mathrm{p.v.}\\frac1x,\\varphi\\right\\rangle=\\lim_{\\varepsilon\\to+0}\\int_{|x|>\\varepsilon}\\frac{\\varphi(x)}xdx\\qquad(\\varphi\\in\\mathcal D)\\]\nで定める．\n\\begin{enumerate}\n\\item 超関数の意味で $(\\log|x|)'=\\mathrm{p.v.}\\dfrac1x$ であることを示せ．\n\\item $x\\cdot\\mathrm{p.v.}\\dfrac1x=1$ を示せ．\n\\item $xT=1$ をみたす超関数 $T$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\varepsilon$ 近傍を除いて部分積分，境界項 $\\log\\varepsilon(\\varphi(\\varepsilon)-\\varphi(-\\varepsilon))\\to0$　(2) $\\int\\varphi$　(3) $\\mathrm{p.v.}\\frac1x+c\\delta$"
+   "tex": "(1)(2) 証明 (3) $T=\\mathrm{p.v.}\\frac1x+c\\,\\delta$（$c$ は複素数の定数，$\\delta$ はディラックのデルタ）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $xS=0$ の解は $c\\delta$．"
+    "tex": "(1) $\\log|x|$ は局所可積分なので，超関数を定める．$\\varphi\\in\\mathcal D$ とすると\n\\[\\langle(\\log|x|)',\\varphi\\rangle=-\\int_{-\\infty}^\\infty\\log|x|\\,\\varphi'(x)\\,dx=-\\lim_{\\varepsilon\\to+0}\\int_{|x|>\\varepsilon}\\log|x|\\,\\varphi'(x)\\,dx.\\]\n$x>\\varepsilon$ と $x<-\\varepsilon$ で部分積分すると\n\\[-\\int_{|x|>\\varepsilon}\\log|x|\\,\\varphi'(x)\\,dx=\\log\\varepsilon\\,(\\varphi(\\varepsilon)-\\varphi(-\\varepsilon))+\\int_{|x|>\\varepsilon}\\frac{\\varphi(x)}xdx.\\]\n平均値の定理から $|\\varphi(\\varepsilon)-\\varphi(-\\varepsilon)|\\le2\\varepsilon\\max|\\varphi'|$ で，$\\varepsilon\\log\\varepsilon\\to0$ だから，右辺の第1項は $0$ に近づく．よって $(\\log|x|)'=\\mathrm{p.v.}\\frac1x$．（とくに，定義の極限は存在する．）\n\n(2) $\\varphi\\in\\mathcal D$ について\n\\[\\left\\langle x\\cdot\\mathrm{p.v.}\\frac1x,\\varphi\\right\\rangle=\\left\\langle\\mathrm{p.v.}\\frac1x,x\\varphi\\right\\rangle=\\lim_{\\varepsilon\\to+0}\\int_{|x|>\\varepsilon}\\varphi(x)\\,dx=\\int_{-\\infty}^\\infty\\varphi(x)\\,dx=\\langle1,\\varphi\\rangle.\\]\n\n(3) $T$ が解なら，$S=T-\\mathrm{p.v.}\\frac1x$ は，(2) から $xS=0$ をみたす．$\\chi(0)=1$ となる $\\chi\\in\\mathcal D$ を1つ決める．$\\varphi\\in\\mathcal D$ に対し，$g=\\varphi-\\varphi(0)\\chi$ は $g(0)=0$ をみたすので\n\\[g(x)=\\int_0^1\\frac d{ds}g(sx)\\,ds=x\\psi(x),\\qquad\\psi(x)=\\int_0^1g'(sx)\\,ds.\\]\n$\\psi$ は $C^\\infty$ 級で，$x\\ne0$ では $\\psi=\\frac gx$ だから，台はコンパクトである．よって $\\psi\\in\\mathcal D$ で，$\\langle S,g\\rangle=\\langle S,x\\psi\\rangle=\\langle xS,\\psi\\rangle=0$．したがって\n\\[\\langle S,\\varphi\\rangle=\\varphi(0)\\langle S,\\chi\\rangle=c\\,\\varphi(0),\\qquad c=\\langle S,\\chi\\rangle\\]\nで，$S=c\\,\\delta$．逆に，$\\langle x\\delta,\\varphi\\rangle=0\\cdot\\varphi(0)=0$ なので，$T=\\mathrm{p.v.}\\frac1x+c\\,\\delta$ は解である．\n\nよって，解は $\\boldsymbol{T=\\mathrm{p.v.}\\frac1x+c\\,\\delta}$（$c$ は任意の複素数）である．"
    }
   ],
   "idea": {
-   "tex": "(3) $xS=0$ の解は $c\\delta$．"
+   "tex": "方程式 $xT=1$ の解は，1つの解と，$xS=0$ の解の和である．$xS=0$ は，$S$ が $x\\psi$ の形の関数に作用すると $0$ になることを表す．$x\\psi$ と書けるのは，原点で $0$ になる関数なので，$S$ は $\\varphi(0)$ だけで決まる．"
   },
   "methods": [],
   "tags": [

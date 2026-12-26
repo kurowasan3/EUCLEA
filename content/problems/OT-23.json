@@ -5369,23 +5369,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 35,
-  "theme": "べき乗法が失敗する例：$\\begin{pmatrix}4&1&0\\\\0.5&0&0.5\\\\0&1&-4\\end{pmatrix}$ のゲルシュゴリン円板は互いに素で固有値 $0,\\pm\\sqrt{17}$，絶対値最大が 2 つで振動，シフトで回避",
-  "topic": "べき乗法が失敗する例：$\\begin{pmatrix}4&1&0\\\\0.5&0&0.5\\\\0&1&-4\\end{pmatrix}$ のゲルシュゴリン円板は互いに素で固有値 $0,\\pm\\sqrt{17}$，絶対値最大が 2 つで振動，シフトで回避",
+  "theme": "べき乗法が収束する条件",
+  "topic": "べき乗法が収束する条件",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}4&1&0\\\\0.5&0&0.5\\\\0&1&-4\\end{pmatrix}$ とする．\n\\begin{enumerate}\n  \\item ゲルシュゴリン円板を求め，各円板に固有値がちょうど 1 つあり実数であることを示せ．\n  \\item 固有値を求めよ．\n  \\item べき乗法の挙動を述べ，収束させる工夫を挙げよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}4&1&0\\\\\\frac12&0&\\frac12\\\\0&1&-4\\end{pmatrix}$ とする．$\\mathbf{x}_0\\in\\mathbb R^3$ から始めて $\\mathbf{x}_{k+1}=\\dfrac{A\\mathbf{x}_k}{\\|A\\mathbf{x}_k\\|}$ とくり返す方法をべき乗法という（$\\|\\cdot\\|$ はユークリッドのノルム）．\n\\begin{enumerate}\n\\item $A$ のゲルシュゴリン円板（行についてのもの）を求め，各円板に固有値がちょうど1つずつあり，それが実数であることを示せ．互いに交わらない円板には，固有値がちょうど1つずつあることを用いてよい．\n\\item $A$ の固有値を求めよ．\n\\item $A$ の固有値を $\\lambda_1>\\lambda_2>\\lambda_3$，対応する固有ベクトルを $\\mathbf{v}_1,\\mathbf{v}_2,\\mathbf{v}_3$ とし，$\\mathbf{x}_0=a\\mathbf{v}_1+b\\mathbf{v}_2+c\\mathbf{v}_3$，$a\\ne0$，$c\\ne0$ とする．$A$ についてのべき乗法では $\\mathbf{x}_k$ が収束しないこと，$A$ の代わりに $A+E$（$E$ は単位行列）を使うと $\\mathbf{x}_k$ が収束することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 中心 $4,0,-4$，半径 1；共役な組は同じ円板に入る　(2) $0,\\pm\\sqrt{17}$　(3) 絶対値最大が $\\pm\\sqrt{17}$ で収束しない；$A+I$ に適用"
+   "tex": "(1) 中心 $4,0,-4$，半径 $1$，証明 (2) $0,\\pm\\sqrt{17}$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 特性多項式 $-\\lambda^3+17\\lambda$．"
+    "tex": "(1) 対角成分を中心，その行のほかの成分の絶対値の和を半径とするので，円板は $\\boldsymbol{|z-4|\\le1}$，$\\boldsymbol{|z|\\le1}$，$\\boldsymbol{|z+4|\\le1}$ である．これらは互いに交わらないので，固有値がちょうど1つずつある．$A$ は実行列だから，$\\lambda$ が固有値なら $\\bar\\lambda$ も固有値である．円板の中心は実数なので，$\\bar\\lambda$ は $\\lambda$ と同じ円板に入る．固有値は1つだけなので $\\bar\\lambda=\\lambda$，すなわち実数である．\n\n(2)\n\\[\\det(A-\\lambda E)=(4-\\lambda)\\left(\\lambda^2+4\\lambda-\\frac12\\right)+\\frac12(4+\\lambda)=-\\lambda^3+17\\lambda\\]\nなので，固有値は $\\boldsymbol{0,\\ \\pm\\sqrt{17}}$ である．\n\n(3) $\\lambda_1=\\sqrt{17}$，$\\lambda_2=0$，$\\lambda_3=-\\sqrt{17}$ である．$\\mathbf{x}_k$ は，$A^k\\mathbf{x}_0$ を長さ $1$ にしたものである．\n\n\\textbf{もとの行列の場合}　$k\\ge1$ では\n\\[A^k\\mathbf{x}_0=(\\sqrt{17})^k\\left(a\\mathbf{v}_1+(-1)^kc\\mathbf{v}_3\\right).\\]\n$\\mathbf{p}=a\\mathbf{v}_1+c\\mathbf{v}_3$，$\\mathbf{q}=a\\mathbf{v}_1-c\\mathbf{v}_3$ とおくと，$k$ が偶数なら $\\mathbf{x}_k=\\frac{\\mathbf{p}}{\\|\\mathbf{p}\\|}$，奇数なら $\\mathbf{x}_k=\\frac{\\mathbf{q}}{\\|\\mathbf{q}\\|}$．$\\mathbf{v}_1,\\mathbf{v}_3$ は1次独立で $a,c\\ne0$ だから，$\\mathbf{p}$ と $\\mathbf{q}$ は平行でない．よって，$\\mathbf{x}_k$ は2つの異なる値を交互にとり，収束しない．\n\n\\textbf{単位行列を加えた場合}　$A+E$ は同じ固有ベクトルをもち，固有値は $\\mu_1=1+\\sqrt{17}$，$\\mu_2=1$，$\\mu_3=1-\\sqrt{17}$．$|\\mu_2|,|\\mu_3|<\\mu_1$ なので\n\\[\\frac1{\\mu_1^k}(A+E)^k\\mathbf{x}_0=a\\mathbf{v}_1+b\\left(\\frac{\\mu_2}{\\mu_1}\\right)^k\\mathbf{v}_2+c\\left(\\frac{\\mu_3}{\\mu_1}\\right)^k\\mathbf{v}_3\\to a\\mathbf{v}_1\\ne\\mathbf0.\\]\n$\\mu_1>0$ だから，長さを $1$ にすると，$\\mathbf{x}_k\\to\\frac{a\\mathbf{v}_1}{\\|a\\mathbf{v}_1\\|}$ で収束する．"
    }
   ],
   "idea": {
-   "tex": "(2) 特性多項式 $-\\lambda^3+17\\lambda$．"
+   "tex": "べき乗法では，絶対値が最大の固有値の成分だけが残る．$A$ では $\\sqrt{17}$ と $-\\sqrt{17}$ の絶対値が等しいので，2つの成分が残り，片方の符号が毎回変わる．$A+E$ にすると，固有値がすべて $1$ ずれて，絶対値の等しい状態が崩れる．"
   },
   "methods": [],
   "tags": [
@@ -5651,23 +5651,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 35,
-  "theme": "小さな $n$ のルベーグ定数：$P^2=P$ から $\\|P\\|\\ge1$，チェビシェフ 3 点 $0,\\pm\\frac{\\sqrt3}2$ では $\\Lambda=\\frac53$（$x=\\pm1$）で等間隔 $\\frac54$ より大きい",
-  "topic": "小さな $n$ のルベーグ定数：$P^2=P$ から $\\|P\\|\\ge1$，チェビシェフ 3 点 $0,\\pm\\frac{\\sqrt3}2$ では $\\Lambda=\\frac53$（$x=\\pm1$）で等間隔 $\\frac54$ より大きい",
+  "theme": "3点での2次補間のルベーグ定数",
+  "topic": "3点での2次補間のルベーグ定数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $P^2=P$ を示し，$P\\ne0$ なら $\\|P\\|\\ge1$ を導け．\n  \\item 節点 $0,\\pm\\frac{\\sqrt3}2$ の 2 次補間のルベーグ定数を求めよ．\n  \\item 節点 $-1,0,1$ のルベーグ定数 $\\frac54$ と比較し，$n$ が大きいときの結論と矛盾しない理由を述べよ．\n\\end{enumerate}"
+   "tex": "$C[-1,1]$ に最大値ノルム $\\|f\\|=\\max|f(x)|$ を入れる．相異なる3点 $x_0,x_1,x_2\\in[-1,1]$ に対し，$f$ と3点で一致する2次以下の多項式を $Pf$ とする．$\\ell_i$ を，$x_i$ で $1$，ほかの2点で $0$ となる2次式とすると，$Pf=\\sum_if(x_i)\\ell_i$ である．作用素ノルム $\\|P\\|$ をルベーグ定数といい，$\\|P\\|=\\displaystyle\\max_{-1\\le x\\le1}\\sum_i|\\ell_i(x)|$ であることを用いてよい．\n\\begin{enumerate}\n\\item $P^2=P$ を示し，$\\|P\\|\\ge1$ を導け．\n\\item $0<s\\le1$ とし，3点が $-s,0,s$ のときのルベーグ定数を $\\Lambda(s)$ とする．$\\Lambda(s)$ を求めよ．\n\\item 3点を，$[-1,1]$ を等分する $-1,0,1$ にとった場合と，チェビシェフ多項式 $T_3(x)=4x^3-3x$ の零点にとった場合の，ルベーグ定数を比べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\|P\\|=\\|P^2\\|\\le\\|P\\|^2$　(2) $\\frac53$　(3) 漸近的な比較であり小さい $n$ では逆転しうる"
+   "tex": "(1) 証明 (2) $\\Lambda(s)=\\max\\left(\\dfrac54,\\ \\dfrac2{s^2}-1\\right)$ (3) 等分点では $\\frac54$，チェビシェフの零点では $\\frac53$ で，等分点の方が小さい"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $[\\frac{\\sqrt3}2,1]$ で $\\sum|\\ell_i|=\\frac83x^2-1$，$[0,\\frac{\\sqrt3}2]$ では最大 $\\frac54$．"
+    "tex": "(1) $Pf$ は2次以下の多項式で，$P(Pf)$ は $Pf$ と3点で一致する2次以下の多項式だから，$P(Pf)=Pf$．よって $P^2=P$．$P1=1$ なので $P\\ne0$ で，$\\|P\\|=\\|P^2\\|\\le\\|P\\|^2$ から $\\|P\\|\\ge1$．\n\n(2) 節点 $0,\\pm s$ に対応する2次式は\n\\[\\ell_0(x)=1-\\frac{x^2}{s^2}\\ (\\text{節点 }0),\\qquad\\ell_\\pm(x)=\\frac{x(x\\pm s)}{2s^2}\\ (\\text{節点 }\\pm s).\\]\n$\\ell_0(-x)=\\ell_0(x)$，$\\ell_+(-x)=\\ell_-(x)$ なので，$L(x)=|\\ell_0|+|\\ell_+|+|\\ell_-|$ は偶関数で，$0\\le x\\le1$ で調べればよい．\n\n・$0\\le x\\le s$ のとき：$\\ell_0\\ge0$，$\\ell_+\\ge0$，$\\ell_-\\le0$ なので\n\\[L(x)=1-\\frac{x^2}{s^2}+\\frac{x(x+s)}{2s^2}-\\frac{x(x-s)}{2s^2}=1+\\frac xs-\\frac{x^2}{s^2}=\\frac54-\\left(\\frac xs-\\frac12\\right)^2.\\]\n最大値は，$x=\\frac s2$ での $\\frac54$．\n\n・$s\\le x\\le1$ のとき：$\\ell_0\\le0$，$\\ell_\\pm\\ge0$ なので\n\\[L(x)=\\frac{x^2}{s^2}-1+\\frac{x(x+s)}{2s^2}+\\frac{x(x-s)}{2s^2}=\\frac{2x^2}{s^2}-1.\\]\n最大値は，$x=1$ での $\\frac2{s^2}-1$．\n\nよって $\\boldsymbol{\\Lambda(s)=\\max\\left(\\frac54,\\ \\frac2{s^2}-1\\right)}$．\n\n(3) 等分点では $s=1$ で，$\\frac2{s^2}-1=1$ だから，$\\Lambda(1)=\\boldsymbol{\\frac54}$．$T_3(x)=x(4x^2-3)$ の零点は $0,\\pm\\frac{\\sqrt3}2$ なので，$s^2=\\frac34$ で，$\\frac2{s^2}-1=\\frac53$．よって $\\Lambda\\left(\\frac{\\sqrt3}2\\right)=\\boldsymbol{\\frac53}$．したがって，3点の場合は，\\textbf{等分点の方がルベーグ定数が小さい}．\n\n節点の個数を増やすと，等分点のルベーグ定数は指数関数的に，チェビシェフの零点では対数の程度で増えることが知られている．この問題は，個数が少ないときには大小が逆になりうることを示している．"
    }
   ],
   "idea": {
-   "tex": "(2) $[\\frac{\\sqrt3}2,1]$ で $\\sum|\\ell_i|=\\frac83x^2-1$，$[0,\\frac{\\sqrt3}2]$ では最大 $\\frac54$．"
+   "tex": "$\\ell_i$ の符号は，節点を境に変わるので，区間を節点で分けて，絶対値を外す．節点の内側では，$x$ を $s$ で割れば $s$ によらない形になり，外側では端の $x=1$ で最大になる．"
   },
   "methods": [],
   "tags": [

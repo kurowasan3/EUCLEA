@@ -1402,23 +1402,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb Z/2$ の不変式環：$(X,Y)\\mapsto(-X,-Y)$ の不変式は $X^2,XY,Y^2$（関係式付き，多項式環でない），不変体 $\\mathbb C(X^2,\\frac YX)$，モリーン級数 $\\frac{1+t^2}{(1-t^2)^2}$",
-  "topic": "$\\mathbb Z/2$ の不変式環：$(X,Y)\\mapsto(-X,-Y)$ の不変式は $X^2,XY,Y^2$（関係式付き，多項式環でない），不変体 $\\mathbb C(X^2,\\frac YX)$，モリーン級数 $\\frac{1+t^2}{(1-t^2)^2}$",
+  "theme": "符号を変える作用の不変式環と不変体",
+  "topic": "符号を変える作用の不変式環と不変体",
   "statement": {
-   "tex": "$G=\\{\\pm1\\}$ が $\\mathbb C[X,Y]$ に $(X,Y)\\mapsto(-X,-Y)$ で作用する．\n\\begin{enumerate}\n  \\item 不変式環 $\\mathbb C[X,Y]^G$ は $u=X^2,v=XY,w=Y^2$ で生成され，$v^2=uw$ をみたすことを示せ．\n  \\item $\\mathbb C[X,Y]^G$ は多項式環と同型でないことを示せ．\n  \\item モリーン級数 $\\frac1{|G|}\\sum_g\\frac1{\\det(1-tg)}$ を計算し，次数 $d$ の不変式の次元と一致することを確かめよ．\n  \\item 不変体 $\\mathbb C(X,Y)^G=\\mathbb C(X^2,\\frac YX)$ を示せ．\n\\end{enumerate}"
+   "tex": "$G=\\{\\pm1\\}$ が $\\mathbb C[X,Y]$ と $\\mathbb C(X,Y)$ に $(X,Y)\\mapsto(-X,-Y)$ で作用するとし，$R=\\mathbb C[X,Y]^G$ とする．\n\\begin{enumerate}\n\\item $R$ は，$u=X^2$，$v=XY$，$w=Y^2$ で $\\mathbb C$ 上生成されることを示せ．\n\\item $R$ は，$\\mathbb C$ 上の多項式環（変数の個数は任意）と，$\\mathbb C$ 代数として同型でないことを示せ．\n\\item $\\displaystyle\\frac12\\sum_{g\\in G}\\frac1{\\det(1-tg)}$ を計算し，$t^d$ の係数が，$R$ の $d$ 次の斉次式の空間の次元に等しいことを確かめよ．\n\\item $\\mathbb C(X,Y)^G=\\mathbb C\\left(X^2,\\dfrac YX\\right)$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\frac{1+t^2}{(1-t^2)^2}$；偶数次 $d$ で $d+1$，奇数次で $0$　(4) 証明"
+   "tex": "(1)(2) 証明 (3) $\\dfrac{1+t^2}{(1-t^2)^2}$，証明 (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 不変な単項式は偶数次．\n(2) 極大イデアル $(u,v,w)$ の $\\mathfrak m/\\mathfrak m^2$ が 3 次元だが次元（超越次数）は 2．\n(3) $\\frac12\\left(\\frac1{(1-t)^2}+\\frac1{(1+t)^2}\\right)$．\n(4) $[\\mathbb C(X,Y):\\mathbb C(X^2,Y/X)]=2$ で不変体を含む．"
+    "tex": "$-1$ は，$d$ 次の単項式を $(-1)^d$ 倍するので，$R$ は，偶数次の単項式の1次結合の全体である．\n\n(1) $u,v,w\\in R$ である．$X^iY^j$（$i+j$ は偶数）は，$i,j$ がともに偶数なら $u^{i/2}w^{j/2}$，ともに奇数なら $u^{(i-1)/2}vw^{(j-1)/2}$ と書ける．よって，$R=\\mathbb C[u,v,w]$．\n\n(2) $R$ が $n$ 変数の多項式環 $S$ と同型とする．$R$ の商体は $u,w$ という代数的に独立な2元を含み，$\\mathbb C(X,Y)$ に含まれるので，超越次数は $2$ で，$n=2$ である．$\\mathbb C$ は代数閉体だから，$S=\\mathbb C[s,t]$ のどの極大イデアルも $\\mathfrak n=(s-a,t-b)$ の形で，$\\mathfrak n/\\mathfrak n^2$ は $\\mathbb C$ 上2次元である．\n\n一方，$\\mathfrak m=(u,v,w)$ は，$R$ の定数項が $0$ の元の全体で，$R/\\mathfrak m=\\mathbb C$ だから極大イデアルである．$\\mathfrak m$ の元には2次以上の項しかないので，$\\mathfrak m^2$ の元には4次以上の項しかない．$u,v,w$ は1次独立な2次式だから，$\\mathfrak m/\\mathfrak m^2$ の中でも1次独立で，$\\dim\\mathfrak m/\\mathfrak m^2\\ge3$．これは矛盾である．\n\n(3) $\\det(1-t)=(1-t)^2$，$\\det(1+t)=(1+t)^2$ なので\n\\[\\frac12\\left(\\frac1{(1-t)^2}+\\frac1{(1+t)^2}\\right)=\\frac{(1+t)^2+(1-t)^2}{2(1-t^2)^2}=\\boldsymbol{\\frac{1+t^2}{(1-t^2)^2}}.\\]\n$\\frac1{(1-t)^2}=\\sum_d(d+1)t^d$，$\\frac1{(1+t)^2}=\\sum_d(-1)^d(d+1)t^d$ だから，$t^d$ の係数は，$d$ が偶数なら $d+1$，奇数なら $0$ である．$R$ の $d$ 次の斉次式の空間は，$d$ が偶数なら $X^d,X^{d-1}Y,\\dots,Y^d$ を基底とする $d+1$ 次元で，奇数なら $0$ なので，一致する．\n\n(4) $K=\\mathbb C\\left(X^2,\\frac YX\\right)$，$L=\\mathbb C(X,Y)$ とおく．$X^2$ と $\\frac YX$ は不変なので，$K\\subset L^G\\subset L$．$Y=X\\cdot\\frac YX$ だから $L=K(X)$ で，$X$ は $K$ 係数の2次方程式 $T^2-X^2=0$ をみたすので，$[L:K]\\le2$．アルティンの定理から $[L:L^G]=|G|=2$．よって $[L^G:K]\\le1$ で，$L^G=K$．"
    }
   ],
   "idea": {
-   "tex": "(1) 不変な単項式は偶数次．\n(2) 極大イデアル $(u,v,w)$ の $\\mathfrak m/\\mathfrak m^2$ が 3 次元だが次元（超越次数）は 2．\n(3) $\\frac12\\left(\\frac1{(1-t)^2}+\\frac1{(1+t)^2}\\right)$．\n(4) $[\\mathbb C(X,Y):\\mathbb C(X^2,Y/X)]=2$ で不変体を含む．"
+   "tex": "不変な多項式は，偶数次の単項式だけからなるものである．多項式環では，どの極大イデアルでも，生成に必要な元の個数が変数の個数に等しい．$R$ は2変数分の大きさしかないのに，生成元が3つ要る点がある．"
   },
   "methods": [],
   "tags": [
@@ -1590,23 +1590,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "$V^{\\otimes3}$ の $S_3$ 分解：$\\dim\\mathrm{Sym}^3V=\\binom{d+2}3$，$\\dim\\Lambda^3V=\\binom d3$，標準表現の重複度 $\\frac{d^3-\\binom{d+2}3-\\binom d3}2$；$d=2$ で $4+0+2\\cdot2$",
-  "topic": "$V^{\\otimes3}$ の $S_3$ 分解：$\\dim\\mathrm{Sym}^3V=\\binom{d+2}3$，$\\dim\\Lambda^3V=\\binom d3$，標準表現の重複度 $\\frac{d^3-\\binom{d+2}3-\\binom d3}2$；$d=2$ で $4+0+2\\cdot2$",
+  "theme": "$V^{\\otimes3}$ への3次対称群の作用",
+  "topic": "$V^{\\otimes3}$ への3次対称群の作用",
   "statement": {
-   "tex": "$\\dim V=d$ とし，$S_3$ が $V^{\\otimes3}$ に因子の置換で作用する．\n\\begin{enumerate}\n  \\item 互換 $T_1=(12)$，$T_2=(23)$ について $T_iS=a_iS$（$i=1,2$）となる非零 $S$ が存在する $(a_1,a_2)$ をすべて求めよ（$(1,-1)$ は不可能であることを $(T_1T_2)^3=1$ から示せ）．\n  \\item $\\mathrm{Sym}^3V$，$\\Lambda^3V$ の次元を求めよ．\n  \\item $S_3$ の 2 次元既約表現の重複度を求め，$d=2,3$ で値を答えよ．\n\\end{enumerate}"
+   "tex": "$V$ を $d$ 次元（$d\\ge1$）の複素ベクトル空間とし，$S_3$ が $V^{\\otimes3}$ に，3つの因子の置換で作用するとする．互換 $(1\\ 2)$，$(2\\ 3)$ の作用を $T_1,T_2$ とする．$S_3$ の既約表現は，自明表現，符号表現，2次元の既約表現の3つであることを用いてよい．\n\\begin{enumerate}\n\\item $T_1S=a_1S$，$T_2S=a_2S$ となる $S\\in V^{\\otimes3}$，$S\\ne0$ があるような複素数の組 $(a_1,a_2)$ を，$d$ の値で場合を分けて，すべて求めよ．\n\\item $(a_1,a_2)=(1,1)$ となる $S$ と $0$ の全体を $\\operatorname{Sym}^3V$，$(-1,-1)$ となる $S$ と $0$ の全体を $\\Lambda^3V$ とする．それぞれの次元を求めよ．\n\\item $V^{\\otimes3}$ を既約表現の直和に分けたとき，2次元の既約表現が現れる回数 $m$ を $d$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(1,1)$ は常に，$(-1,-1)$ は $d\\ge3$ のとき　(2) $\\binom{d+2}3$，$\\binom d3$　(3) $\\frac{d^3-\\binom{d+2}3-\\binom d3}2$；$d=2$ で 2，$d=3$ で 8"
+   "tex": "(1) $d\\le2$ なら $(1,1)$ だけ，$d\\ge3$ なら $(1,1)$ と $(-1,-1)$ (2) $\\binom{d+2}3$，$\\binom d3$ (3) $m=\\dfrac{d(d^2-1)}3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $T_1v=v$，$T_2v=-v$ なら $T_1T_2v=-v$，位数 3 の元なので $-v=v$．\n(3) 次元の比較：$d^3=\\binom{d+2}3+\\binom d3+2m$．"
+    "tex": "$V$ の基底を $e_1,\\dots,e_d$ とすると，$e_{ijk}=e_i\\otimes e_j\\otimes e_k$ は $V^{\\otimes3}$ の基底で，$S_3$ はこの基底を置換する．$S=\\sum c_{ijk}e_{ijk}$ と書く．\n\n(1) $T_i^2=1$ から $a_i=\\pm1$．$(1\\ 2)(2\\ 3)$ は位数3なので $(T_1T_2)^3=1$，したがって $(a_1a_2)^3=1$．$a_1a_2=\\pm1$ だから $a_1a_2=1$ で，$(a_1,a_2)$ は $(1,1)$ か $(-1,-1)$ である．\n\n$(1,1)$：$S=e_{111}$ がみたすので，つねにある．\n\n$(-1,-1)$：$T_1,T_2$ は $S_3$ の作用を生成するので，$c_{ijk}$ は，添字のどの2つを入れかえても符号が変わる．よって，$i,j,k$ に同じものがあれば $c_{ijk}=0$．$d\\le2$ なら必ず同じものがあるので，$S=0$．$d\\ge3$ なら，$(1,2,3)$ の置換に符号をつけた和 $\\sum_\\sigma\\operatorname{sgn}(\\sigma)e_{\\sigma(1)}\\otimes e_{\\sigma(2)}\\otimes e_{\\sigma(3)}\\ne0$ がみたす．\n\nしたがって，$\\boldsymbol{d\\le2}$ なら $\\boldsymbol{(1,1)}$ だけ，$\\boldsymbol{d\\ge3}$ なら $\\boldsymbol{(1,1)}$ と $\\boldsymbol{(-1,-1)}$ である．\n\n(2) $\\operatorname{Sym}^3V$ の元は，$c_{ijk}$ が添字の順序によらないものなので，$i\\le j\\le k$ での値で決まり，その値は任意にとれる．よって，次元は，$d$ 個から重複を許して3個を選ぶ組合せの数 $\\boldsymbol{\\binom{d+2}3}$ である．$\\Lambda^3V$ の元は，(1) から，$i<j<k$ での値で決まり，その値は任意にとれる．よって，次元は $\\boldsymbol{\\binom d3}$ である（$d\\le2$ では $0$）．\n\n(3) 有限群の複素表現は既約表現の直和に分かれる．自明表現の部分の全体は，$T_1S=T_2S=S$ となる $S$ の全体 $\\operatorname{Sym}^3V$，符号表現の部分の全体は $\\Lambda^3V$ である．残りは2次元の既約表現 $m$ 個なので\n\\[d^3=\\binom{d+2}3+\\binom d3+2m.\\]\n$\\binom{d+2}3+\\binom d3=\\frac{(d^3+3d^2+2d)+(d^3-3d^2+2d)}6=\\frac{d^3+2d}3$ だから\n\\[m=\\frac12\\left(d^3-\\frac{d^3+2d}3\\right)=\\boldsymbol{\\frac{d(d^2-1)}3}.\\]\nたとえば，$d=2$ で $m=2$，$d=3$ で $m=8$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $T_1v=v$，$T_2v=-v$ なら $T_1T_2v=-v$，位数 3 の元なので $-v=v$．\n(3) 次元の比較：$d^3=\\binom{d+2}3+\\binom d3+2m$．"
+   "tex": "$T_1,T_2$ の関係式 $(T_1T_2)^3=1$ が，固有値の組を制限する．対称なテンソルと交代的なテンソルは，基底の添字の選び方で数えられ，残りの次元が2次元の表現の分になる．"
   },
   "methods": [],
   "tags": [

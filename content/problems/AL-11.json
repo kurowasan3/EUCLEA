@@ -1734,23 +1734,23 @@
   "field": "AL-11",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\Phi_n(a)$ の素因数は $n$ の約数か $\\equiv1\\pmod n$：$a^4+1$，$a^4-a^2+1$ から $1\\bmod8$，$1\\bmod12$ の素数の無限性",
-  "topic": "$\\Phi_n(a)$ の素因数は $n$ の約数か $\\equiv1\\pmod n$：$a^4+1$，$a^4-a^2+1$ から $1\\bmod8$，$1\\bmod12$ の素数の無限性",
+  "theme": "$a^4+1$ と $a^4-a^2+1$ の素因数",
+  "topic": "$a^4+1$ と $a^4-a^2+1$ の素因数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 素数 $q$ が $a^4+1$ を割るなら $q=2$ または $q\\equiv1\\pmod8$ であることを示せ．\n  \\item $q\\equiv1\\pmod8$ をみたす素数が無限に存在することを示せ．\n  \\item $\\Phi_{12}(a)=a^4-a^2+1$ について同様の主張を示し，$q\\equiv1\\pmod{12}$ の素数の無限性を導け．\n\\end{enumerate}"
+   "tex": "$a$ は整数，$q$ は素数とする．\n\\begin{enumerate}\n\\item $q$ が $a^4+1$ を割り切るなら，$q=2$ または $q\\equiv1\\pmod8$ であることを示せ．\n\\item $q\\equiv1\\pmod8$ をみたす素数 $q$ は無限に存在することを示せ．\n\\item $q$ が $a^4-a^2+1$ を割り切り，$q\\ne2,3$ なら，$q\\equiv1\\pmod{12}$ であることを示せ．また，$q\\equiv1\\pmod{12}$ をみたす素数 $q$ は無限に存在することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a$ の $\\bmod q$ での位数は 8　(3) $\\Phi_{12}(a)$ の素因数 $q\\nmid12$ なら $a$ の位数は 12"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $q_1,\\ldots,q_k$ に対し $(2q_1\\cdots q_k)^4+1$ の素因数を考える．\n(3) $q\\mid\\Phi_{12}(a)$ かつ $q\\nmid12$ なら $x^{12}-1$ は $\\bmod q$ で重根なし．"
+    "tex": "$q$ が $a$ を割り切らないとき，$q$ を法とした $a$ の位数 $d$ は $q-1$ の約数で，$a^n\\equiv1\\pmod q$ となるのは $d$ が $n$ を割り切るときに限る．\n\n(1) $q\\ne2$ とする．$a^4\\equiv-1\\pmod q$ なので，$q$ は $a$ を割り切らない．$a^8\\equiv1$ から，位数 $d$ は $8$ の約数である．$q\\ne2$ より $a^4\\equiv-1\\not\\equiv1$ なので，$d$ は $4$ の約数でない．よって $d=8$ で，$8$ は $q-1$ を割り切る．\n\n(2) $q\\equiv1\\pmod8$ をみたす素数が $q_1,\\dots,q_k$ だけだとする（$k=0$ でもよい）．$N=(2q_1\\cdots q_k)^4+1$ は $1$ より大きいので，素因数 $q$ をもつ．$N$ は奇数だから $q\\ne2$ で，(1) から $q\\equiv1\\pmod8$．よって，$q$ は $q_1,\\dots,q_k$ のどれかである．しかし，$N$ を $q_i$ で割った余りは $1$ なので，矛盾する．\n\n(3) $a^6+1=(a^2+1)(a^4-a^2+1)$ なので，$a^6\\equiv-1\\pmod q$．よって，$q$ は $a$ を割り切らず，$a^{12}\\equiv1$ から，位数 $d$ は $12$ の約数である．$q\\ne2$ より $a^6\\equiv-1\\not\\equiv1$ なので，$d$ は $6$ の約数でなく，$d=4$ または $d=12$．\n\n$d=4$ とすると，$a^4\\equiv1$，$a^2\\not\\equiv1$ から $a^2\\equiv-1$ で，$a^4-a^2+1\\equiv3\\pmod q$．これが $0$ に合同なので $q=3$ となり，仮定に反する．よって $d=12$ で，$12$ は $q-1$ を割り切る．\n\n$q\\equiv1\\pmod{12}$ をみたす素数が $q_1,\\dots,q_k$ だけだとする（$k=0$ でもよい）．$a=6q_1\\cdots q_k$，$N=a^4-a^2+1=a^2(a^2-1)+1$ とおくと，$N>1$ で，$N$ を $2,3,q_1,\\dots,q_k$ のどれで割っても余りは $1$ である．$N$ の素因数 $q$ は $2,3$ でないので，上で示したことから $q\\equiv1\\pmod{12}$ だが，$q_1,\\dots,q_k$ のどれでもなく，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(2) $q_1,\\ldots,q_k$ に対し $(2q_1\\cdots q_k)^4+1$ の素因数を考える．\n(3) $q\\mid\\Phi_{12}(a)$ かつ $q\\nmid12$ なら $x^{12}-1$ は $\\bmod q$ で重根なし．"
+   "tex": "$q$ を法とした $a$ の位数は，フェルマーの小定理により $q-1$ の約数である．$a^4\\equiv-1$ なら位数は $8$ に決まる．無限にあることは，有限個だとして，どれでも割り切れない $a^4+1$ の形の数を作って矛盾を導く．"
   },
   "methods": [],
   "tags": [
@@ -4319,23 +4319,23 @@
   "field": "AL-11",
   "level": 4,
   "minutes": 35,
-  "theme": "アルティン・シュライアー多項式とトレース：$\\mathbb F_q$ 上 $x^p-x-a$ は $\\mathrm{Tr}(a)\\ne0$ で既約，$\\mathbb F_4$ 上 $x^2+x+1$ は可約，$x^2+x+\\omega$ は既約",
-  "topic": "アルティン・シュライアー多項式とトレース：$\\mathbb F_q$ 上 $x^p-x-a$ は $\\mathrm{Tr}(a)\\ne0$ で既約，$\\mathbb F_4$ 上 $x^2+x+1$ は可約，$x^2+x+\\omega$ は既約",
+  "theme": "$x^p-x-a$ の既約性とトレース",
+  "topic": "$x^p-x-a$ の既約性とトレース",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb F_p$ 上 $x^p-x+a$（$a\\ne0$）の根 $\\alpha$ に対しフロベニウスが $\\alpha\\mapsto\\alpha-a$ で作用することを示せ．\n  \\item $\\mathbb F_4=\\mathbb F_2(\\omega)$ 上 $x^2+x+1$ と $x^2+x+\\omega$ の既約性を判定せよ．\n  \\item 判定に使える $\\mathrm{Tr}_{\\mathbb F_q/\\mathbb F_p}$ の条件を述べよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$q=p^m$ とし，$a\\in\\mathbb F_q$ に対し $\\operatorname{Tr}(a)=a+a^p+a^{p^2}+\\cdots+a^{p^{m-1}}$ とおく（$\\operatorname{Tr}(a)\\in\\mathbb F_p$ である）．\n\\begin{enumerate}\n\\item $a\\in\\mathbb F_p$，$a\\ne0$ とし，$x^p-x-a$ の1つの解を $\\alpha$ とする．$\\alpha^p$ を求め，$x^p-x-a$ が $\\mathbb F_p$ 上既約であることを示せ．\n\\item $\\mathbb F_4=\\{0,1,\\omega,\\omega+1\\}$（$\\omega^2=\\omega+1$）とする．$x^2+x+1$ と $x^2+x+\\omega$ が $\\mathbb F_4$ 上既約かどうかを，それぞれ調べよ．\n\\item $a\\in\\mathbb F_q$ とする．$x^p-x-a$ が $\\mathbb F_q$ 上既約であるための条件を，$\\operatorname{Tr}(a)$ を用いて述べ，証明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\alpha^p=\\alpha-a$　(2) 可約（根 $\\omega$），既約　(3) $\\mathrm{Tr}(a)\\ne0$ で既約"
+   "tex": "(1) $\\alpha^p=\\alpha+a$，証明 (2) $x^2+x+1$ は可約，$x^2+x+\\omega$ は既約 (3) $\\operatorname{Tr}(a)\\ne0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\mathrm{Tr}(1)=0$，$\\mathrm{Tr}(\\omega)=\\omega+\\omega^2=1$．"
+    "tex": "$\\mathbb F_q$ の上の既約多項式の解の全体は，1つの解に $q$ 乗写像をくり返して得られる元の全体である．\n\n(1) $\\alpha^p-\\alpha-a=0$ から，$\\boldsymbol{\\alpha^p=\\alpha+a}$．$a\\in\\mathbb F_p$ なので $a^p=a$ で，$p$ 乗を $j$ 回くり返すと $\\alpha+ja$ になる．$a\\ne0$ だから，$\\alpha,\\alpha+a,\\dots,\\alpha+(p-1)a$ は相異なる $p$ 個の元で，すべて $\\alpha$ の $\\mathbb F_p$ 上の最小多項式の解である．よって，最小多項式の次数は $p$ 以上で，$x^p-x-a$ の約数だから，これに等しい．したがって，$x^p-x-a$ は既約である．\n\n(2) $t\\in\\mathbb F_4$ での $t^2+t$ の値は，$t=0,1$ で $0$，$t=\\omega,\\omega+1$ で $1$ である．$x^2+x+1$ は $x=\\omega$ を解にもつので，\\textbf{可約}である．$x^2+x+\\omega=0$ は $t^2+t=\\omega$ となる $t\\in\\mathbb F_4$ がないので，$\\mathbb F_4$ に解をもたない．2次式だから，\\textbf{既約}である．\n\n(3) 条件は $\\boldsymbol{\\operatorname{Tr}(a)\\ne0}$ である．$\\alpha$ を $x^p-x-a$ の解とする．$\\alpha^p=\\alpha+a$ をくり返し $p$ 乗すると\n\\[\\alpha^{p^2}=\\alpha+a+a^p,\\quad\\dots,\\quad\\alpha^q=\\alpha^{p^m}=\\alpha+\\operatorname{Tr}(a).\\]\n$c=\\operatorname{Tr}(a)\\in\\mathbb F_p$ とおく．\n\n・$c\\ne0$ のとき：$c^q=c$ なので，$q$ 乗を $j$ 回くり返すと $\\alpha+jc$ になる．これらは $j=0,1,\\dots,p-1$ で相異なるので，(1) と同じ議論で，$\\alpha$ の $\\mathbb F_q$ 上の最小多項式の次数は $p$ で，$x^p-x-a$ は既約である．\n\n・$c=0$ のとき：$\\alpha^q=\\alpha$ なので $\\alpha\\in\\mathbb F_q$．よって，$x^p-x-a$ は1次の因数 $x-\\alpha$ をもち，既約でない．\n\nなお，(2) では $x^2+x+1=x^2-x-1$，$x^2+x+\\omega=x^2-x-\\omega$ で，$\\operatorname{Tr}(1)=1+1=0$，$\\operatorname{Tr}(\\omega)=\\omega+\\omega^2=1$ となり，結果と合う．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\mathrm{Tr}(1)=0$，$\\mathrm{Tr}(\\omega)=\\omega+\\omega^2=1$．"
+   "tex": "$\\alpha$ が解なら，$\\alpha+1$ も解である．そこで，解の全体は $\\alpha+j$（$j\\in\\mathbb F_p$）となる．$q$ 乗写像は解を定数だけずらし，そのずれがちょうど $\\operatorname{Tr}(a)$ になる．ずれが $0$ でなければ，すべての解が移り合う．"
   },
   "methods": [],
   "tags": [

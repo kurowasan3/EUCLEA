@@ -1465,23 +1465,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 35,
-  "theme": "周期熱方程式の解析性と後退問題の非可解性",
-  "topic": "周期熱方程式の解析性と後退問題の非可解性",
+  "theme": "周期的な熱方程式の解の滑らかさと，時間を戻す問題",
+  "topic": "周期的な熱方程式の解の滑らかさと，時間を戻す問題",
   "statement": {
-   "tex": "$u\\in C^2(\\mathbb R\\times[0,\\infty))$ は $u_t=u_{xx}$，$u(x+2\\pi,t)=u(x,t)$ をみたすとする．\n\\begin{enumerate}\n  \\item $u(x,0)=\\cos3x+\\sin x$ のとき $u(x,t)$ を求めよ．\n  \\item 一般に $t>0$ で $x\\mapsto u(x,t)$ は整関数に拡張でき，$|u(x+iy,t)|\\leqq C\\sum_ke^{-k^2t+|k||y|}$ と評価されることを示せ．\n  \\item $\\delta>0$ とし，$[−\\delta,0]$ 上で熱方程式をみたし $v(x,0)=|\\sin x|$ となる周期的な解 $v$ は存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "以下，関数は $x$ について周期 $2\\pi$ をもつ実数値関数とする．\n\\begin{enumerate}\n\\item $u_t=u_{xx}$（$t\\ge0$），$u(x,0)=\\cos3x+\\sin x$ をみたす $C^2$ 級の解 $u$ を1つ求めよ．\n\\item $u$ を，$\\mathbb R\\times[0,\\infty)$ で $C^2$ 級で $u_t=u_{xx}$ をみたす関数とする．$t>0$ のとき，$x\\mapsto u(x,t)$ は $\\mathbb C$ 全体で正則な関数に拡張でき，$C=\\max_x|u(x,0)|$ として，$|u(x+iy,t)|\\le C\\displaystyle\\sum_{k=-\\infty}^\\infty e^{-k^2t+|k||y|}$ であることを示せ．\n\\item $\\delta>0$ とする．$\\mathbb R\\times[-\\delta,0]$ で連続，$\\mathbb R\\times[-\\delta,0)$ で $C^2$ 級で $v_t=v_{xx}$ をみたし，$v(x,0)=|\\sin x|$ となる関数 $v$ は存在しないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u=e^{-9t}\\cos3x+e^{-t}\\sin x$　(2) 証明　(3) 証明"
+   "tex": "(1) $u=e^{-9t}\\cos3x+e^{-t}\\sin x$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 各 Fourier モードは $e^{-k^2t}$ で減衰する．\n\n(2) $u(x,t)=\\sum_kc_k(t)e^{ikx}$，$c_k(t)=c_k(0)e^{-k^2t}$，$|c_k(0)|\\leqq C=\\max|u(\\cdot,0)|$（一様性は解の Fourier 係数の微分方程式 $c_k'=-k^2c_k$ から）．$x$ を $z=x+iy$ に置き換えた級数は $\\sum Ce^{-k^2t+|k||y|}$ で優越され，$t>0$ なら任意の有界集合上で一様収束するので整関数．\n\n(3) $v$ が存在すれば，$t=-\\delta$ から時刻 $\\delta$ 進んだ時刻0での $v(\\cdot,0)$ は (2) より実解析的．しかし $|\\sin x|$ は $x=0$ で微分可能でない．矛盾．"
+    "tex": "(1) $\\cos kx$，$\\sin kx$ に $e^{-k^2t}$ を掛けたものは $u_t=u_{xx}$ をみたすので，$\\boldsymbol{u=e^{-9t}\\cos3x+e^{-t}\\sin x}$．\n\n(2) $c_k(t)=\\frac1{2\\pi}\\int_0^{2\\pi}u(x,t)e^{-ikx}dx$ とおく．積分記号の中で $t$ について微分し，$u_t=u_{xx}$ と周期性を使って2回部分積分すると\n\\[c_k'(t)=\\frac1{2\\pi}\\int_0^{2\\pi}u_{xx}(x,t)e^{-ikx}dx=-k^2c_k(t).\\]\nよって $c_k(t)=c_k(0)e^{-k^2t}$ で，$|c_k(0)|\\le C$．$u(\\cdot,t)$ は $C^2$ 級なので，フーリエ級数の和に等しく\n\\[u(x,t)=\\sum_{k=-\\infty}^\\infty c_k(0)e^{-k^2t}e^{ikx}.\\]\n$t>0$ とし，$x$ を $z=x+iy$ に置きかえる．$|e^{ikz}|=e^{-ky}\\le e^{|k||y|}$ なので，各項の絶対値は $Ce^{-k^2t+|k||y|}$ 以下である．$|y|\\le M$ なら，これは $Ce^{-k^2t+|k|M}$ 以下で，その和は有限だから，級数は $|y|\\le M$ で一様収束する．各項は正則なので，和は $\\mathbb C$ 全体で正則で，示す評価が成り立つ．\n\n(3) そのような $v$ があるとする．$-\\delta\\le t<0$ で，(2) と同じ計算により，$v$ のフーリエ係数は $c_k(t)=c_k(-\\delta)e^{-k^2(t+\\delta)}$．$v$ は $\\mathbb R\\times[-\\delta,0]$ で連続なので，$t\\to-0$ として\n\\[c_k(0)=c_k(-\\delta)e^{-k^2\\delta}.\\]\n$|c_k(-\\delta)|$ は $k$ によらない定数以下なので，$\\sum|k||c_k(0)|<\\infty$．よって，$v(x,0)=\\sum c_k(0)e^{ikx}$ は，項別に微分した級数も一様収束し，$x$ について $C^1$ 級である．しかし，$v(x,0)=|\\sin x|$ は $x=0$ で微分できないので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(1) 各 Fourier モードは $e^{-k^2t}$ で減衰する．\n\n(2) $u(x,t)=\\sum_kc_k(t)e^{ikx}$，$c_k(t)=c_k(0)e^{-k^2t}$，$|c_k(0)|\\leqq C=\\max|u(\\cdot,0)|$（一様性は解の Fourier 係数の微分方程式 $c_k'=-k^2c_k$ から）．$x$ を $z=x+iy$ に置き換えた級数は $\\sum Ce^{-k^2t+|k||y|}$ で優越され，$t>0$ なら任意の有界集合上で一様収束するので整関数．\n\n(3) $v$ が存在すれば，$t=-\\delta$ から時刻 $\\delta$ 進んだ時刻0での $v(\\cdot,0)$ は (2) より実解析的．しかし $|\\sin x|$ は $x=0$ で微分可能でない．矛盾．"
+   "tex": "フーリエ係数は $e^{-k^2t}$ 倍になるので，少しでも時間がたつと，係数は急速に小さくなり，解はきわめて滑らかになる．逆に，滑らかでない関数を「時刻 $0$ の状態」にもつような過去は存在しない．"
   },
   "methods": [],
   "tags": [
@@ -2171,23 +2171,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "正弦級数による熱方程式の解：$t\\to\\infty$ の漸近とギブス現象",
-  "topic": "正弦級数による熱方程式の解：$t\\to\\infty$ の漸近とギブス現象",
+  "theme": "正弦級数で表された熱方程式の解の極限",
+  "topic": "正弦級数で表された熱方程式の解の極限",
   "statement": {
-   "tex": "実数列 $\\{a_k\\}$ が有界であるとし，$u(x,t)=\\displaystyle\\sum_{k\\geqq1}a_k\\sin kx\\,e^{-k^2t}$（$t>0$）とする．\n\\begin{enumerate}\n  \\item $u$ は $\\mathbb R\\times(0,\\infty)$ 上 $C^\\infty$ 級で $u_t=u_{xx}$ を満たすことを示せ．\n  \\item $e^tu(x,t)\\to a_1\\sin x$（$t\\to\\infty$）が $x$ について一様であることを示せ．\n  \\item $a_k=\\frac{2(-1)^{k+1}}k$ のとき，$t\\to+0$ で $u(x,t)\\to x$（$|x|<\\pi$）が成り立つが，$(-\\pi,\\pi)$ 上一様ではないことを示せ．\n\\end{enumerate}"
+   "tex": "実数列 $(a_k)$ は有界で，$|a_k|\\le M$ とし，$u(x,t)=\\displaystyle\\sum_{k=1}^\\infty a_ke^{-k^2t}\\sin kx$（$t>0$）とおく．\n\\begin{enumerate}\n\\item $u$ は $\\mathbb R\\times(0,\\infty)$ で $C^\\infty$ 級で，$u_t=u_{xx}$ をみたすことを示せ．\n\\item $t\\to\\infty$ のとき，$e^tu(x,t)$ は $a_1\\sin x$ に，$x$ について一様に収束することを示せ．\n\\item $a_k=\\dfrac{2(-1)^{k+1}}k$ とする．$|x|<\\pi$ で $\\displaystyle\\lim_{t\\to+0}u(x,t)=x$ であることを示し，この収束が $|x|<\\pi$ で一様かどうかを調べよ．$|x|<\\pi$ で $x=\\displaystyle\\sum_{k=1}^\\infty\\frac{2(-1)^{k+1}}k\\sin kx$ であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明"
+   "tex": "(1)(2) 証明 (3) 証明，一様でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t\\geqq t_0>0$ で項別微分した級数は $\\sum|a_k|k^me^{-k^2t_0}<\\infty$ で優級数をもつ．\n(2) $|e^tu-a_1\\sin x|\\leqq\\sum_{k\\geqq2}|a_k|e^{-(k^2-1)t}\\leqq M\\sum_{k\\geqq2}e^{-(k^2-1)t}\\to0$．\n(3) $x=\\sum\\frac{2(-1)^{k+1}}k\\sin kx$（$|x|<\\pi$ のフーリエ級数）とアーベル型の総和法．一様収束なら極限は $[-\\pi,\\pi]$ で連続に延び，$x=\\pm\\pi$ では $u=0$ なので $\\lim_{x\\to\\pi}x=0$ となり矛盾．"
+    "tex": "(1) $t_0>0$ とする．$t\\ge t_0$ で，各項を $x$ で $i$ 回，$t$ で $j$ 回微分したものの絶対値は $Mk^{i+2j}e^{-k^2t_0}$ 以下で，その和は有限である．よって，項別に微分した級数はすべて一様収束し，$u$ は $t>t_0$ で $C^\\infty$ 級で，項別に微分できる．$t_0$ は任意なので，$t>0$ で $C^\\infty$ 級である．各項は $u_t=u_{xx}$ をみたすので，$u$ もみたす．\n\n(2) $k\\ge2$ なら $k^2-1=(k-1)(k+1)\\ge3(k-1)$ なので\n\\[|e^tu(x,t)-a_1\\sin x|\\le M\\sum_{k=2}^\\infty e^{-(k^2-1)t}\\le M\\sum_{k=2}^\\infty e^{-3(k-1)t}=\\frac{Me^{-3t}}{1-e^{-3t}}.\\]\n右辺は $x$ によらず，$t\\to\\infty$ で $0$ に近づくので，収束は一様である．\n\n(3) \\textbf{各点での収束}　$|x|<\\pi$ とし，$b_k=\\frac{2(-1)^{k+1}}k\\sin kx$，$r_n=\\sum_{k=n}^\\infty b_k$ とおく．$\\sum b_k$ は $x$ に収束するので，$r_n\\to0$．$\\varepsilon>0$ とし，$n\\ge N$ で $|r_n|\\le\\varepsilon$ とする．$t\\ge0$ のとき，$b_k=r_k-r_{k+1}$ を使って\n\\[\\sum_{k=N}^mb_ke^{-k^2t}=r_Ne^{-N^2t}-r_{m+1}e^{-m^2t}-\\sum_{k=N+1}^mr_k\\left(e^{-(k-1)^2t}-e^{-k^2t}\\right).\\]\n$e^{-k^2t}$ は $k$ について減少するので，右辺の絶対値は $\\varepsilon\\left(e^{-N^2t}+e^{-m^2t}+e^{-N^2t}-e^{-m^2t}\\right)\\le2\\varepsilon$．よって，級数 $\\sum b_ke^{-k^2t}$ は $t\\ge0$ で一様収束し，和は $t$ の連続関数である．したがって，$\\lim_{t\\to+0}u(x,t)=\\sum b_k=x$．\n\n\\textbf{一様かどうか}　$t>0$ を決めると，$u(x,t)$ は $x$ の連続関数で，$u(\\pi,t)=0$．よって\n\\[\\sup_{|x|<\\pi}|u(x,t)-x|\\ge\\lim_{x\\to\\pi-0}|u(x,t)-x|=|0-\\pi|=\\pi.\\]\nこれがすべての $t>0$ で成り立つので，収束は\\textbf{一様でない}．"
    }
   ],
   "idea": {
-   "tex": "(1) $t\\geqq t_0>0$ で項別微分した級数は $\\sum|a_k|k^me^{-k^2t_0}<\\infty$ で優級数をもつ．\n(2) $|e^tu-a_1\\sin x|\\leqq\\sum_{k\\geqq2}|a_k|e^{-(k^2-1)t}\\leqq M\\sum_{k\\geqq2}e^{-(k^2-1)t}\\to0$．\n(3) $x=\\sum\\frac{2(-1)^{k+1}}k\\sin kx$（$|x|<\\pi$ のフーリエ級数）とアーベル型の総和法．一様収束なら極限は $[-\\pi,\\pi]$ で連続に延び，$x=\\pm\\pi$ では $u=0$ なので $\\lim_{x\\to\\pi}x=0$ となり矛盾．"
+   "tex": "$t>0$ では，因子 $e^{-k^2t}$ のおかげで，何回微分しても級数は一様収束する．$t\\to\\infty$ では一番遅く減る $k=1$ の項だけが残る．$t\\to0$ では一様な評価がなくなり，端の $x=\\pm\\pi$ で値が $0$ に固定されていることが，一様収束を妨げる．"
   },
   "methods": [],
   "tags": [
