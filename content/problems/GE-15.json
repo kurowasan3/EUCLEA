@@ -1055,6 +1055,64 @@
   }
  },
  {
+  "id": "GE-02-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-15",
+  "level": 4,
+  "minutes": 40,
+  "theme": "距離を保つ写像はアフィン写像か",
+  "topic": "距離を保つ写像はアフィン写像か",
+  "statement": {
+   "tex": "実ノルム空間 $U,V$ の間の写像 $F:U\\to V$ が\\textbf{距離を保つ}とは，$\\|F(x)-F(y)\\|=\\|x-y\\|$（$x,y\\in U$）となることをいう．$F$ の全射性や連続性・線形性は仮定しない．$F$ が\\textbf{アフィン}であるとは，$F((1-\\lambda)x+\\lambda y)=(1-\\lambda)F(x)+\\lambda F(y)$（$x,y\\in U$，$\\lambda\\in\\mathbb{R}$）となることをいう．ノルム空間 $V$ が\\textbf{狭義凸}であるとは，$\\|p\\|=\\|q\\|=1$，$p\\ne q$ ならば $\\left\\|\\frac{p+q}2\\right\\|<1$ となることをいう．\n\\begin{enumerate}\n\\item ノルムが内積から定まるとき，$V$ は狭義凸であることを示せ．\n\\item $\\mathbb{R}^2$ にノルム $\\|(x,y)\\|=\\max(|x|,|y|)$ を入れる．距離を保つがアフィンでない写像 $f:\\mathbb{R}\\to\\mathbb{R}^2$ を1つ作れ．\n\\item ノルム空間 $V$ について，次の2つが同値であることを示せ．\n（ア）$V$ は狭義凸である．　（イ）距離を保つ写像 $f:\\mathbb{R}\\to V$ はすべてアフィンである．\n\\item $V$ が狭義凸ならば，任意の実ノルム空間 $U$ からの，距離を保つ写像 $F:U\\to V$ はすべてアフィンであることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（中線定理） (2) 例：$f(t)=(t,\\sin t)$ (3) 証明 (4) 証明（各直線に (3) を使う）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　ユークリッド空間の等長変換がアフィン写像になることの証明には，ふつう内積を使う．どの性質が本当に必要なのかを問う問題である．鍵は，中点が\\textbf{距離だけの言葉で一意に決まるか}どうかにある．中点が決まらない空間では「折れ曲がった最短路」が存在し，それが反例になる．\n\n(1) 中線定理（ノルムを内積で書いて展開すれば得られる）により，$\\|p\\|=\\|q\\|=1$，$p\\ne q$ のとき\n\\[\\Bigl\\|\\frac{p+q}2\\Bigr\\|^2=\\frac{\\|p\\|^2+\\|q\\|^2}2-\\Bigl\\|\\frac{p-q}2\\Bigr\\|^2=1-\\Bigl\\|\\frac{p-q}2\\Bigr\\|^2<1.\\]\n\n(2) $f(t)=(t,\\sin t)$ とする．平均値の定理から $|\\sin s-\\sin t|\\le|s-t|$ なので\n\\[\\|f(s)-f(t)\\|=\\max(|s-t|,|\\sin s-\\sin t|)=|s-t|.\\]\n$f(0)=(0,0)$，$f(\\pi)=(\\pi,0)$，$f(\\frac\\pi2)=(\\frac\\pi2,1)$ で，$f(\\frac\\pi2)$ は $f(0)$ と $f(\\pi)$ の中点でないから，$f$ はアフィンでない．\n\n(3) （ア）$\\Rightarrow$（イ）　$f:\\mathbb{R}\\to V$ は距離を保つとし，$s<t$，$m=\\frac{s+t}2$，$r=\\frac{t-s}2>0$ とする．$p=f(m)-f(s)$，$q=f(t)-f(m)$ とおくと\n\\[\\|p\\|=m-s=r,\\quad\\|q\\|=t-m=r,\\quad\\|p+q\\|=\\|f(t)-f(s)\\|=2r.\\]\n$p\\ne q$ なら，$\\frac pr,\\frac qr$ に狭義凸性を使って $\\left\\|\\frac{p+q}{2r}\\right\\|<1$ となり，$\\|p+q\\|=2r$ に反する．よって $p=q$，すなわち $f(m)=\\frac{f(s)+f(t)}2$．\n\n$g(\\lambda)=f((1-\\lambda)s+\\lambda t)-(1-\\lambda)f(s)-\\lambda f(t)$（$\\lambda\\in\\mathbb{R}$）とおく．$g$ は連続で（$f$ は距離を保つので連続），$g(0)=g(1)=0$，$g\\left(\\frac{\\lambda+\\mu}2\\right)=\\frac{g(\\lambda)+g(\\mu)}2$ をみたす．$\\mu=0$ として $g(\\frac\\lambda2)=\\frac12g(\\lambda)$，これを使うと $g(\\lambda+\\mu)=2g\\left(\\frac{\\lambda+\\mu}2\\right)=g(\\lambda)+g(\\mu)$ となり，$g$ は加法的である．$g(1)=0$ と加法性から，整数 $k$ と自然数 $n$ について $n\\,g(\\frac kn)=g(k)=k\\,g(1)=0$，すなわち有理数で $g=0$．連続性から $g\\equiv0$．これは $s<t$ の場合のアフィン性の式である．$s>t$ の場合は $s$ と $t$，$\\lambda$ と $1-\\lambda$ を入れかえればよく，$s=t$ の場合は両辺とも $f(s)$ である．よって $f$ はアフィンである．\n\n（イ）$\\Rightarrow$（ア）　対偶を示す．$V$ が狭義凸でないとすると，$\\|u\\|=\\|v\\|=1$，$u\\ne v$，$\\left\\|\\frac{u+v}2\\right\\|=1$ となる $u,v$ がある（三角不等式から $\\left\\|\\frac{u+v}2\\right\\|\\le1$ なので，狭義凸でなければ等号になる組がある）．\n\n\\textbf{線分 $uv$ は単位球面に含まれる．} $\\varphi(\\lambda)=\\|(1-\\lambda)u+\\lambda v\\|$ は $[0,1]$ 上の凸関数で，$\\varphi(0)=\\varphi(1)=\\varphi(\\frac12)=1$，$\\varphi\\le1$．ある $\\lambda\\in[0,1]$ で $\\varphi(\\lambda)<1$ とすると，$\\frac12$ は $\\lambda$ と $1-\\lambda$ の中点なので $\\varphi(\\frac12)\\le\\frac{\\varphi(\\lambda)+\\varphi(1-\\lambda)}2<1$ となり矛盾する．よって $[0,1]$ 上で $\\varphi=1$．\n\nしたがって $\\alpha,\\beta\\ge0$，$\\alpha+\\beta>0$ に対し $\\|\\alpha u+\\beta v\\|=(\\alpha+\\beta)\\left\\|\\frac{\\alpha u+\\beta v}{\\alpha+\\beta}\\right\\|=\\alpha+\\beta$ である（$\\alpha=\\beta=0$ でも正しい）．\n\\[f(t)=\\begin{cases}tu&(t\\le0)\\\\tv&(t\\ge0)\\end{cases}\\]\nとする．$s,t$ が同符号（$0$ を含む）なら，差は $(t-s)u$ または $(t-s)v$ で，$\\|u\\|=\\|v\\|=1$ から $\\|f(t)-f(s)\\|=|t-s|$．$s<0<t$ なら $\\|f(t)-f(s)\\|=\\|tv+(-s)u\\|=t-s$．よって $f$ は距離を保つ．アフィンなら $f(0)=\\frac{f(-1)+f(1)}2$，すなわち $0=\\frac{v-u}2$ となるが，$u\\ne v$ なので矛盾する．よって（イ）は成り立たない．\n\n(4) $x,y\\in U$，$x\\ne y$ とし，$L=\\|y-x\\|$，$e=\\frac{y-x}L$ とする．$f(t)=F(x+te)$（$t\\in\\mathbb{R}$）は\n\\[\\|f(t)-f(s)\\|=\\|(t-s)e\\|=|t-s|\\]\nをみたすので，(3) により $f$ はアフィンである．$\\lambda\\in\\mathbb{R}$ に対し $(1-\\lambda)x+\\lambda y=x+\\lambda Le$ だから\n\\[F((1-\\lambda)x+\\lambda y)=f(\\lambda L)=(1-\\lambda)f(0)+\\lambda f(L)=(1-\\lambda)F(x)+\\lambda F(y).\\]\n$x=y$ のときは両辺とも $F(x)$ である．よって $F$ はアフィンである．\n\n\\textbf{関連}　$F$ が\\textbf{全射}なら，$V$ が狭義凸でなくても $F$ はアフィンになる（マズール＝ウラムの定理）．(2) の写像は全射でないので，この定理と矛盾しない．本問は，全射性を仮定しないときに必要になる条件が，行き先の空間の狭義凸性とちょうど一致することを示している．"
+   }
+  ],
+  "idea": {
+   "tex": "狭義凸な空間では，2点の中点は「両方から半分の距離にある点」として距離だけで決まる．距離だけで決まるものは，距離を保つ写像で保たれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：中線定理 ‖(p+q)/2‖²=1-‖(p-q)/2‖²<1．\n(2) 記述：f(t)=(t, sin t)．|sin s-sin t|≤|s-t| なので max は |s-t|．\n(3) 記述：(ア⇒イ) s<t の中点 m で p=f(m)-f(s)，q=f(t)-f(m) は長さ r，和の長さ 2r なので狭義凸性から p=q．中点を保つ連続写像はアフィン．(イ⇒ア) 狭義凸でなければ単位ベクトル u≠v で線分 uv が単位球面に含まれ，t≤0 で tu，t≥0 で tv とする写像が距離を保つがアフィンでない．\n(4) 記述：x≠y を通る直線を弧長で径数づけて F を制限すると (3) からアフィン．"
+  },
+  "technique_main": "affine-map-matrix",
+  "technique_support": [
+   "isometry-decomposition",
+   "convex-separation",
+   "counterexample-design"
+  ],
+  "methods": [],
+  "tags": [
+   "等長写像",
+   "アフィン写像",
+   "狭義凸",
+   "ノルム空間",
+   "中点",
+   "必要十分条件"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GE-LGE-001",
   "schema": "lemma.problem/1",
   "kind": "written",

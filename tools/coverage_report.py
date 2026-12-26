@@ -183,8 +183,10 @@ def main():
                 'priority': round(score, 1), 'note': u.get('note', ''),
             })
     unmapped = sorted(i for i in probs if i not in in_unit)
+    # AI の単元候補（content/units_ai.json）だけがある独自の問題も「未割り当て」として数え、人の割り当てを待つ。
     # 独自に作った問題は必ず単元に入れる。院試類題（provenance.rights = adapted）は単元の割り当てが済むまで「単元未割り当て」として数える
-    bad_unmapped = [i for i in unmapped if probs[i].get('provenance', {}).get('rights') != 'adapted']
+    ai_cand = json.loads((ROOT / 'content/units_ai.json').read_text(encoding='utf-8'))['candidates']
+    bad_unmapped = [i for i in unmapped if probs[i].get('provenance', {}).get('rights') != 'adapted' and i not in ai_cand]
     if bad_unmapped:
         errors.append(f'どの単元にも入っていない問題：{len(bad_unmapped)}問（{bad_unmapped[:5]}…）')
 

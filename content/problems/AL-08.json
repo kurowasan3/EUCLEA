@@ -1073,6 +1073,64 @@
   }
  },
  {
+  "id": "AL-01-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AL-08",
+  "level": 4,
+  "minutes": 40,
+  "theme": "交換関係 $AB-BA=A$ と冪零性：体・次元・位相の役割",
+  "topic": "交換関係 $AB-BA=A$ と冪零性：体・次元・位相の役割",
+  "statement": {
+   "tex": "$K$ を体，$V\\ne\\{0\\}$ を $K$ 上のベクトル空間とし，線形写像 $A,B:V\\to V$ が $AB-BA=A$ をみたすとする．$A$ が冪零（ある $k\\ge1$ で $A^k=0$）といえるかどうかが，$K$ や $V$ にどのように依存するかを調べる．\n\\begin{enumerate}\n\\item $\\dim V<\\infty$ とする．$K$ の標数が $0$ ならば $A$ は冪零であることを示せ．また，$K$ の標数が素数 $p$ で $\\dim V<p$ のときも $A$ は冪零であることを示せ．\n\\item $K$ の標数が $5$ のとき，$A$ が冪零でないような $A,B$ が存在する $\\dim V$ の最小値を求めよ．\n\\item $V$ を複素バナッハ空間（無限次元でもよい），$A,B$ を有界線形作用素とする．$A$ は冪零であることを示せ．\n\\item $K$ の標数が $0$ で $\\dim V=\\infty$ のとき，$A$ が単射（したがって冪零でない）となる例を作れ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) $5$ (3) 証明（$k>2\\|B\\|$ なら $A^k=0$） (4) 例：$V=K[x]$，$(Af)(x)=xf(x)$，$(Bf)(x)=-xf'(x)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　まず，すべての場合に共通の関係を出す．$k\\ge1$ について\n\\[A^kB-BA^k=kA^k.\\qquad(\\text{ア})\\]\n$k=1$ は仮定．$k$ で正しいとすると\n\\[A^{k+1}B-BA^{k+1}=A(A^kB-BA^k)+(AB-BA)A^k=kA^{k+1}+A^{k+1}=(k+1)A^{k+1}.\\]\n（ア）は，線形写像 $\\Phi(X)=XB-BX$ について $\\Phi(A^k)=kA^k$ となることを意味する．この $k$ が「$K$ の元として」「作用素の固有値として」どう振る舞うかが鍵になる．\n\n(1) $n=\\dim V$ とし，$W=A^nV$ とおく．$V\\supset AV\\supset A^2V\\supset\\cdots$ の次元は，等号が1度起こればその先ずっと等しく，等号が起こらないうちは毎回1以上減る．よって $A^nV=A^{n+1}V$，すなわち $AW=W$ で，$W$ は有限次元だから $A|_W:W\\to W$ は可逆である．（ア）より $BA^n=A^n(B-n)$ なので，$BW=A^n(B-n)V\\subset W$．よって $B$ も $W$ を $W$ に写す．\n\n$W$ への制限を同じ記号で書く．$AB-BA=A$ の右から $A^{-1}$ を掛けると $ABA^{-1}-B=1_W$．トレースをとると，$\\operatorname{tr}(ABA^{-1})=\\operatorname{tr}B$ なので\n\\[0=\\operatorname{tr}(1_W)=(\\dim W)\\cdot1_K.\\]\n標数 $0$ ならば $\\dim W=0$．標数 $p$ ならば $\\dim W$ は $p$ の倍数で，$\\dim W\\le\\dim V<p$ から $\\dim W=0$．いずれも $A^n=0$ となり，$A$ は冪零である．\n\n(2) (1) により $\\dim V<5$ なら $A$ は冪零なので，$5$ 次元の例を作ればよい．$K$ を標数 $5$ の体，$e_0,\\dots,e_4$ を $V=K^5$ の基底とし，添字を $\\bmod5$ で考えて\n\\[Ae_i=e_{i+1},\\qquad Be_i=-i\\,e_i\\]\nと定める．$i$ は $\\bmod5$ の類だが，$K$ の標数が $5$ なので $-i\\in K$ は類だけで決まり，$B$ は矛盾なく定まる．\n\\[(AB-BA)e_i=-i\\,e_{i+1}+(i+1)e_{i+1}=e_{i+1}=Ae_i.\\]\n$A^5=1$ なので $A$ は冪零でない．よって最小値は $\\boldsymbol{5}$．\n\n(3) （ア）の両辺のノルムをとると\n\\[k\\|A^k\\|=\\|A^kB-BA^k\\|\\le2\\|B\\|\\,\\|A^k\\|.\\]\n$k>2\\|B\\|$ となる自然数 $k$ をとる．もし $\\|A^k\\|\\ne0$ なら $k\\le2\\|B\\|$ となって矛盾する．よって $A^k=0$．有限次元の場合と違ってトレースは使えないが，有界作用素 $\\Phi$（$\\|\\Phi\\|\\le2\\|B\\|$）の固有値の絶対値は $2\\|B\\|$ をこえられない，という事実が代わりになっている．\n\n(4) $V=K[x]$ とし，$(Af)(x)=xf(x)$，$(Bf)(x)=-xf'(x)$ とする．\n\\[(AB-BA)f=x(-xf')+x(xf)'=-x^2f'+xf+x^2f'=xf=Af.\\]\n$xf=0$ なら $f=0$ なので $A$ は単射で，$A^k\\ne0$（$k\\ge1$）である．\n\n\\textbf{仮定の役割の比較}　この例の基底 $1,x,x^2,\\dots$ を並べると，(2) の例の「$\\bmod5$ で輪になった添字」をほどいて一直線に延ばしたものになっている．標数 $5$ では $5=0$ なので輪を閉じることができ，標数 $0$ では閉じられないので，無限に延ばすほかない．(3) からわかるように，$K=\\mathbb{C}$ のとき，(4) の $V$ にどのようなノルムを入れて完備化しても，$A,B$ がともに有界作用素に延びることはない（延びれば $A^k=0$ となるはずである）．$Bx^m=-mx^m$ の固有値 $-m$ が有界でないことが，その現れである．"
+   }
+  ],
+  "idea": {
+   "tex": "$A^kB-BA^k=kA^k$ は「$A^k$ が $X\\mapsto XB-BX$ の固有値 $k$ の固有ベクトルである」ことを表す．固有値 $k$ が $K$ の中で区別できるか，作用素ノルムで制限されるかが，冪零性を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：n=dim V とすると W=A^n V は A,B で不変で，A は W 上で可逆．W 上で ABA^{-1}-B=1 のトレースをとると dim W=0（K の元として）．標数 0 または dim V<p なら W=0．\n(2) 5\n(3) 記述：A^kB-BA^k=kA^k より k‖A^k‖≤2‖B‖‖A^k‖．k>2‖B‖ なら A^k=0．\n(4) 記述：V=K[x]，A は x 倍，B=-x d/dx．(AB-BA)f=-x²f'+x(xf)'=xf．"
+  },
+  "technique_main": "la-jordan-nilpotent-split",
+  "technique_support": [
+   "la-annihilating-polynomial",
+   "counterexample-design",
+   "holder-operator-norm"
+  ],
+  "methods": [],
+  "tags": [
+   "交換子",
+   "冪零行列",
+   "トレース",
+   "標数",
+   "不変部分空間",
+   "作用素ノルム"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AL-LIN-001",
   "schema": "lemma.problem/1",
   "kind": "written",

@@ -2,9 +2,10 @@
 //   node tests/e2e_modes.mjs [問題ID]      SHOTS=フォルダ を付けるとスクリーンショットを保存
 import http from 'http'; import fs from 'fs'; import path from 'path';
 import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');   // 空白を含むフォルダでも動くように
 const out = process.env.SHOTS || null;
 const SHOT = !!out;
 let failed = 0;

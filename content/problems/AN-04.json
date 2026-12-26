@@ -1063,6 +1063,64 @@
   }
  },
  {
+  "id": "AN-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 4,
+  "minutes": 35,
+  "theme": "円周上の関数の多項式による近似：一様収束と各点収束",
+  "topic": "円周上の関数の多項式による近似：一様収束と各点収束",
+  "statement": {
+   "tex": "$T=\\{z\\in\\mathbb{C}\\mid|z|=1\\}$ とし，$T$ 上の複素数値連続関数 $f$ に対し $\\|f\\|=\\max_{z\\in T}|f(z)|$ とおく．「多項式」は $z$ の多項式（係数は複素数）を指し，$\\bar z$ は含まない．線積分 $\\oint_T$ は正の向きに1周するものとする．次の定理は証明なしに用いてよい．\n\n・フェイェールの定理：$T$ 上の連続関数のフーリエ級数の部分和の相加平均は，その関数に $T$ 上一様収束する．\n\n・ルンゲの定理：$K\\subset\\mathbb{C}$ がコンパクトで $\\mathbb{C}\\setminus K$ が連結ならば，$K$ を含むある開集合の上の正則関数は，$K$ 上で多項式によって一様に近似できる．\n\\begin{enumerate}\n\\item 連続関数 $f:T\\to\\mathbb{C}$ が $T$ 上で多項式列の一様収束極限になるための必要十分条件は，$\\displaystyle\\oint_Tf(z)z^n\\,dz=0$（$n=0,1,2,\\dots$）であることを示せ．\n\\item $f(z)=\\bar z$ のとき，$\\displaystyle\\inf_p\\|f-p\\|$（$p$ は多項式全体を動く）を求めよ．\n\\item 多項式の列 $(p_n)$ で，$T$ の\\textbf{すべての点} $z$ で $p_n(z)\\to\\bar z$ となるものは存在するか．存在するなら構成し，しないなら証明せよ．\n\\item $T$ のすべての点 $z$ で $p_n(z)\\to\\bar z$ となる多項式の列 $(p_n)$ について，$\\displaystyle\\sup_n\\|p_n\\|$ は有限でありうるか．理由をつけて答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) $1$ (3) 存在する（1点の近くを除いた弧 $K_n$ の上で $\\frac1z$ をルンゲの定理で近似する） (4) ありえない（つねに $\\sup_n\\|p_n\\|=\\infty$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　$T$ の上では $\\bar z=\\frac1z$ である．多項式 $p$ は平面全体で正則なのでコーシーの積分定理により $\\oint_Tp(z)z^n\\,dz=0$（$n\\ge0$）だが，$\\oint_T\\frac{dz}z=2\\pi i\\ne0$．この積分の値が近似の障害になる．障害が極限で保たれるかどうかは，収束の種類で決まる．\n\n(1) \\textbf{必要性}　多項式列 $p_k$ が $f$ に $T$ 上一様収束するとする．$T$ の長さは $2\\pi$ で，$T$ 上 $|z^n|=1$ だから\n\\[\\Bigl|\\oint_Tf(z)z^n\\,dz-\\oint_Tp_k(z)z^n\\,dz\\Bigr|\\le2\\pi\\|f-p_k\\|\\to0.\\]\n$p_k(z)z^n$ は多項式で，$\\mathbb{C}$ 上で正則なのでコーシーの積分定理により $\\oint_Tp_kz^n\\,dz=0$．よって $\\oint_Tfz^n\\,dz=0$．\n\n\\textbf{十分性}　$f$ のフーリエ係数を $c_k=\\dfrac1{2\\pi}\\displaystyle\\int_0^{2\\pi}f(e^{i\\theta})e^{-ik\\theta}\\,d\\theta$ とする．$m\\ge1$ のとき，$z=e^{i\\theta}$，$dz=iz\\,d\\theta$ により\n\\[c_{-m}=\\frac1{2\\pi}\\int_0^{2\\pi}f(e^{i\\theta})e^{im\\theta}\\,d\\theta=\\frac1{2\\pi i}\\oint_Tf(z)z^{m-1}\\,dz=0.\\]\nフーリエ級数の部分和の相加平均は\n\\[\\sigma_N(z)=\\sum_{k=-N}^N\\Bigl(1-\\frac{|k|}{N+1}\\Bigr)c_kz^k=\\sum_{k=0}^N\\Bigl(1-\\frac k{N+1}\\Bigr)c_kz^k\\]\nとなり，$z$ の多項式である．フェイェールの定理により $\\sigma_N\\to f$（$T$ 上一様）．\n\n(2) $p=0$ とすると $\\|\\bar z\\|=1$ なので，下限は $1$ 以下である．逆に，任意の多項式 $p$ に対し\n\\[2\\pi=\\Bigl|\\oint_T\\frac{dz}z-\\oint_Tp(z)\\,dz\\Bigr|=\\Bigl|\\oint_T(\\bar z-p(z))\\,dz\\Bigr|\\le2\\pi\\|\\bar z-p\\|\\]\nだから $\\|\\bar z-p\\|\\ge1$．よって $\\inf_p\\|f-p\\|=\\boldsymbol{1}$（$p=0$ で達する）．どんな多項式も，$\\bar z$ の一様近似としては零多項式より良くはならない．\n\n(3) \\textbf{存在する．} $n=1,2,\\dots$ に対し $K_n=\\{e^{i\\theta}\\mid\\frac1n\\le\\theta\\le2\\pi\\}$ とおく．$K_n$ は円周から開いた弧 $\\{e^{i\\theta}\\mid0<\\theta<\\frac1n\\}$ を除いたコンパクト集合である．除いた弧を通って円の内側と外側を行き来できるので，$\\mathbb{C}\\setminus K_n$ は連結である．$\\frac1z$ は $K_n$ を含む開集合 $\\mathbb{C}\\setminus\\{0\\}$ で正則だから，ルンゲの定理により\n\\[\\Bigl|p_n(z)-\\frac1z\\Bigr|<\\frac1n\\qquad(z\\in K_n)\\]\nをみたす多項式 $p_n$ がある．$z\\in T$ を $z=e^{i\\theta}$（$0<\\theta\\le2\\pi$）と書くと，$n\\ge\\frac1\\theta$ ならば $z\\in K_n$ なので $|p_n(z)-\\bar z|<\\frac1n$．よって $T$ のすべての点で $p_n(z)\\to\\bar z$．\n\n(1) と両立するのは，$K_n$ が $n$ とともに変わり，どの $n$ でも近似の悪い弧が残るからである．円周全体 $T$ は補集合が連結でないので，ルンゲの定理を $K=T$ に使うことはできない．\n\n(4) \\textbf{$\\sup_n\\|p_n\\|=\\infty$ である．} $\\|p_n\\|\\le M$（$n$ は任意）となる $M$ があったとする．$\\theta\\mapsto p_n(e^{i\\theta})ie^{i\\theta}$ は絶対値が $M$ 以下で，$\\bar zi z=i$ に各点収束するから，優収束定理（優関数は定数 $M$）により\n\\[0=\\oint_Tp_n(z)\\,dz=\\int_0^{2\\pi}p_n(e^{i\\theta})ie^{i\\theta}\\,d\\theta\\longrightarrow\\int_0^{2\\pi}i\\,d\\theta=2\\pi i\\]\nとなって矛盾する．同じ議論を部分列に使えば，$(p_n)$ のどの部分列も有界でないので，実は $\\|p_n\\|\\to\\infty$ である．\n\n\\textbf{得られたこと}　一様収束と「有界な各点収束」は積分を保ち，単なる各点収束は保たない．(3) の列では，$\\bar z$ と一致できない分の「積分 $2\\pi i$」が，縮んでいく弧の上の大きな値に押し込められている．"
+   }
+  ],
+  "idea": {
+   "tex": "一様極限では「$\\oint p\\,dz=0$」という障害が保たれるので $\\bar z=\\frac1z$ には近づけない．各点収束はこの障害を保たないが，その代わりに列は必ず非有界になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：必要性はコーシーの積分定理と一様収束での積分の交換．十分性は，条件が負の番号のフーリエ係数がすべて 0 であることと同じで，フェイェールの平均が z の多項式になることから．\n(2) 1\n(3) 記述：存在する．K_n={e^{iθ}:1/n≤θ≤2π} は補集合が連結な弧なので，ルンゲの定理で |p_n-1/z|<1/n（K_n 上）となる多項式がとれ，T の各点はやがて K_n に入る．\n(4) 記述：sup‖p_n‖=∞．有界なら優収束定理で 0=∮p_n dz→∮(1/z)dz=2πi となり矛盾．"
+  },
+  "technique_main": "cauchy-integral-formula",
+  "technique_support": [
+   "counterexample-design",
+   "fourier-parseval",
+   "dominated-convergence"
+  ],
+  "methods": [],
+  "tags": [
+   "コーシーの積分定理",
+   "多項式近似",
+   "ルンゲの定理",
+   "一様収束",
+   "各点収束",
+   "フェイェールの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-CPX-001",
   "schema": "lemma.problem/1",
   "kind": "written",

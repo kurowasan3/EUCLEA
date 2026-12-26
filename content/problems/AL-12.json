@@ -5726,23 +5726,23 @@
   "field": "AL-12",
   "level": 3,
   "minutes": 25,
-  "theme": "5次ガロア拡大で α と 3α（または 2α）が共役になるときの標数",
-  "topic": "5次ガロア拡大で α と 3α（または 2α）が共役になるときの標数",
+  "theme": "素数次ガロア拡大で $\\alpha$ とその整数倍が共役になる条件",
+  "topic": "素数次ガロア拡大で $\\alpha$ とその整数倍が共役になる条件",
   "statement": {
-   "tex": "$L/K$ を 5 次ガロア拡大，$\\alpha\\in L\\setminus K$ とする．\n\\begin{enumerate}\n\\item $\\alpha$ と $3\\alpha$ が $K$ 上共役であるとき，体の標数と $\\alpha$ の定義多項式を求めよ．\n\\item $3\\alpha$ を $2\\alpha$ に替えると標数はどうなるか．\n\\item 一般に $L/K$ が素数 $n$ 次のガロア拡大で，$\\alpha\\notin K$ と $c\\alpha$（$c\\in\\mathbf{Z}$）が共役なら，標数 $p$ は $p\\mid c^n-1$ かつ $c$ の法 $p$ での位数が $n$ となることを示せ．\n\\end{enumerate}"
+   "tex": "$L/K$ をガロア拡大とし，$L$ の2元が $K$ 上\\textbf{共役}であるとは，$\\operatorname{Gal}(L/K)$ のある元で互いに移ることをいう．\n\\begin{enumerate}\n\\item $[L:K]=5$，$\\alpha\\in L\\setminus K$ とし，$\\alpha$ と $3\\alpha$ は $K$ 上共役で $3\\alpha\\ne\\alpha$ とする．$K$ の標数を求め，$\\alpha$ の $K$ 上の最小多項式が $X^5-\\alpha^5$ であることを示せ．\n\\item (1) の $3\\alpha$ を $2\\alpha$ に替えると，標数はいくつになるか．\n\\item $n$ を\\textbf{奇}素数，$[L:K]=n$，$\\alpha\\in L\\setminus K$，$c$ を整数とし，$\\alpha$ と $c\\alpha$ は $K$ 上共役で $c\\alpha\\ne\\alpha$ とする．$K$ の標数 $p$ は正で，$c$ の法 $p$ での位数はちょうど $n$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\sigma(\\alpha)=3\\alpha$ として $\\alpha=3^5\\alpha$，$242\\alpha=0$．$242=2\\cdot11^2$ で，標数 2 では $3\\alpha=\\alpha$ となり $\\alpha\\in K$ に反するから標数 11（$3$ の法 11 の位数は 5）．定義多項式 $X^5-\\alpha^5$．　(2) $31\\alpha=0$ より標数 31（$2^5=32\\equiv1$）．定義多項式 $X^5-\\alpha^5$．　(3) $\\sigma^n=1$ から $(c^n-1)\\alpha=0$，また $\\sigma$ が非自明なら共役 $c^k\\alpha$ が $n$ 個相異なるので位数は $n$．"
+   "tex": "(1) 標数 $11$ (2) 標数 $31$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "共役 $\\alpha,c\\alpha,c^2\\alpha,\\dots$ が巡回すること．積 $\\prod(X-c^k\\alpha)=X^n-\\alpha^n$．"
+    "tex": "\\textbf{方針}　まず (3) を一般に示し，(1)(2) はその特別な場合として数値を決める．\n\n\\textbf{共通の準備}　$n$ を素数，$[L:K]=n$，$\\sigma(\\alpha)=c\\alpha\\ne\\alpha$（$\\sigma\\in\\operatorname{Gal}(L/K)$）とする．$c$ は素体の元として $\\sigma$ で固定されるから $\\sigma^k(\\alpha)=c^k\\alpha$．$\\operatorname{Gal}(L/K)$ は素数位数 $n$ で $\\sigma\\ne1$ だから，$\\sigma$ はこれを生成する．$\\alpha\\notin K$ と $[L:K]$ が素数であることから $L=K(\\alpha)$．したがって $\\sigma^k(\\alpha)=\\alpha$ となるのは $\\sigma^k=1$，すなわち $n\\mid k$ のときに限る．$\\alpha\\ne0$ なので\n\\[c^k=1\\ (K\\text{ の中で})\\iff n\\mid k.\\qquad(\\text{ア})\\]\n\n(3) $K$ の標数が $0$ なら，（ア）から整数として $c^n=1$．$n$ は奇数なので $c=1$ となり，$c\\alpha\\ne\\alpha$ に反する．よって標数は素数 $p$ で，（ア）は「$c^k\\equiv1\\pmod p\\iff n\\mid k$」，すなわち $c$ の法 $p$ での位数がちょうど $n$ であることを意味する．とくに $p\\mid c^n-1$ である．\n\n(1) (3) により $p\\mid3^5-1=242=2\\cdot11^2$．$p=2$ なら $3\\alpha=\\alpha$ となり仮定に反するので $p=\\boldsymbol{11}$（$3^5=243=22\\cdot11+1$ で，$3$ の法 $11$ の位数は確かに $5$）．\n\n$\\alpha$ の共役は $\\sigma^k(\\alpha)=3^k\\alpha$（$k=0,\\dots,4$）の $5$ 個で，互いに異なる．$1,3,3^2,3^3,3^4$ は $\\mathbb F_{11}$ における $X^5-1$ の相異なる $5$ 根なので，$\\prod_{k=0}^4(X-3^k)=X^5-1$．$X$ を $X/\\alpha$ に替えて $\\alpha^5$ を掛けると，最小多項式は\n\\[\\prod_{k=0}^4(X-3^k\\alpha)=\\boldsymbol{X^5-\\alpha^5}\\]\nとなる．係数は $K$ に属するので $\\alpha^5\\in K$ である．\n\nこのような拡大は実際にある．$K=\\mathbb F_{11}(t)$（有理関数体），$\\alpha=\\sqrt[5]t$，$L=K(\\alpha)$ とすると，$X^5-t$ は既約で，$\\mathbb F_{11}$ は $1$ の原始5乗根 $3$ を含むので $L/K$ は5次ガロア拡大であり，$\\alpha\\mapsto3\\alpha$ がその自己同型を定める．\n\n(2) $\\alpha\\ne0$ なので $2\\alpha\\ne\\alpha$ はつねに成り立つ．(3) により $p\\mid2^5-1=31$ なので，標数は $\\boldsymbol{31}$（$K=\\mathbb F_{31}(t)$，$\\alpha=\\sqrt[5]t$ が例になる）．\n\n\\textbf{仮定について}　$c\\alpha\\ne\\alpha$ を仮定しないと，$c\\equiv1\\pmod p$ のとき $\\alpha$ と $c\\alpha=\\alpha$ は自明に共役で，何も結論できない．また $n=2$ では，標数 $0$ でも $\\alpha=\\sqrt2$，$c=-1$ が例になるので，(3) の「$n$ は奇数」は外せない．得られた拡大は，$1$ の $n$ 乗根を含む体の上で $n$ 乗根を添加するクンマー拡大である．"
    }
   ],
   "idea": {
-   "tex": "共役 $\\alpha,c\\alpha,c^2\\alpha,\\dots$ が巡回すること．積 $\\prod(X-c^k\\alpha)=X^n-\\alpha^n$．"
+   "tex": "$\\sigma(\\alpha)=c\\alpha$ なら $\\sigma^k(\\alpha)=c^k\\alpha$ である．$\\sigma^n=1$ から $(c^n-1)\\alpha=0$ となり，整数 $c^n-1$ が $K$ で $0$ にならなければならない．"
   },
   "methods": [],
   "tags": [
@@ -5760,7 +5760,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false

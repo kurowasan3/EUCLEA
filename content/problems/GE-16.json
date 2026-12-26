@@ -1066,6 +1066,63 @@
   }
  },
  {
+  "id": "GE-03-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-16",
+  "level": 4,
+  "minutes": 40,
+  "theme": "無限次元の球体：不動点定理・レトラクト・可縮性",
+  "topic": "無限次元の球体：不動点定理・レトラクト・可縮性",
+  "statement": {
+   "tex": "$\\ell^2$ を，$\\sum_{i\\ge1}x_i^2<\\infty$ となる実数列 $x=(x_1,x_2,\\dots)$ のなすヒルベルト空間（ノルム $\\|x\\|=(\\sum x_i^2)^{1/2}$）とし，$B=\\{x\\mid\\|x\\|\\le1\\}$，$S=\\{x\\mid\\|x\\|=1\\}$ とおく．$\\mathbb{R}^n$ の空でないコンパクト凸集合からそれ自身への連続写像が不動点をもつこと（ブラウワーの不動点定理）は用いてよい．\n\\begin{enumerate}\n\\item $f(x)=\\left(\\sqrt{1-\\|x\\|^2},\\,x_1,\\,x_2,\\,\\dots\\right)$ は $B$ から $B$ への連続写像で，不動点をもたないことを示せ．\n\\item 連続写像 $r:B\\to S$ で，$S$ の各点 $x$ で $r(x)=x$ となるものが存在することを示せ．\n\\item $S$ は可縮であることを示せ．\n\\item 連続写像 $g:B\\to B$ の像 $g(B)$ の閉包がコンパクトならば，$g$ は不動点をもつことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) 証明（$f(x)$ から $x$ へ向かう半直線と $S$ の交点を $r(x)$ とする） (3) 証明（$h(x,t)=r((1-t)x+te_1)$） (4) 証明（像を有限次元の凸集合で近似し，極限をとる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　有限次元のブラウワーの不動点定理は，球体がコンパクトであることに支えられている．$\\ell^2$ の球体 $B$ はコンパクトでなく（標準基底 $e_1,e_2,\\dots$ は互いの距離が $\\sqrt2$ で収束部分列をもたない），座標を1つずつ「ずらす」余地がある．(1)→(2)→(3) と前の結果を使って進み，(4) ではどのような仮定で不動点が戻るかを調べる．\n\n(1) $\\|f(x)\\|^2=(1-\\|x\\|^2)+\\|x\\|^2=1$ なので $f(B)\\subset S\\subset B$．座標をずらす写像は線形で長さを保ち，$x\\mapsto\\sqrt{1-\\|x\\|^2}$ は $B$ 上で連続だから，$f$ は連続である．\n\n$f(x)=x$ とすると，$\\|x\\|=\\|f(x)\\|=1$．第1成分から $x_1=\\sqrt{1-\\|x\\|^2}=0$，第 $i+1$ 成分から $x_{i+1}=x_i$（$i\\ge1$）なので，帰納法によりすべての $x_i=0$．よって $x=0$ となり $\\|x\\|=1$ に反する．\n\n(2) $x\\in B$ に対し $v(x)=x-f(x)$ とおくと，(1) から $v(x)\\ne0$．$\\|x+\\tau v\\|^2=1$，すなわち\n\\[\\|v\\|^2\\tau^2+2\\langle x,v\\rangle\\tau+\\|x\\|^2-1=0\\]\nの大きい方の解を\n\\[\\tau(x)=\\frac{-\\langle x,v\\rangle+\\sqrt{\\langle x,v\\rangle^2+\\|v\\|^2(1-\\|x\\|^2)}}{\\|v\\|^2}\\]\nとする．$\\|x\\|\\le1$ なので根号の中は $0$ 以上で，$v(x)$ は連続で $0$ にならないから，$\\tau$ は $B$ 上で連続である．$r(x)=x+\\tau(x)v(x)$ とおけば，$r:B\\to S$ は連続になる．\n\n$\\|x\\|=1$ のとき，$\\langle x,v\\rangle=1-\\langle x,f(x)\\rangle\\ge1-\\|x\\|\\|f(x)\\|=0$ なので，$\\tau(x)=\\dfrac{-\\langle x,v\\rangle+|\\langle x,v\\rangle|}{\\|v\\|^2}=0$．よって $r(x)=x$．\n\n(3) $e_1=(1,0,0,\\dots)\\in S$ とする．$B$ は凸なので，$x\\in S$，$t\\in[0,1]$ に対し $(1-t)x+te_1\\in B$．そこで\n\\[h:S\\times[0,1]\\to S,\\qquad h(x,t)=r\\bigl((1-t)x+te_1\\bigr)\\]\nとおくと $h$ は連続で，(2) より $h(x,0)=r(x)=x$，$h(x,1)=r(e_1)=e_1$．よって $S$ の恒等写像は定値写像にホモトピックで，$S$ は可縮である．\n\n(4) $K=\\overline{g(B)}$ とおく．$B$ は閉集合なので $K\\subset B$ で，仮定により $K$ はコンパクトである．自然数 $m$ を固定する．$K$ は全有界なので，有限個の点 $y_1,\\dots,y_N\\in K$ を，どの $y\\in K$ にも $\\|y-y_i\\|<\\frac1m$ となる $y_i$ があるようにとれる．$y\\in K$ に対し\n\\[\\lambda_i(y)=\\max\\Bigl(0,\\tfrac1m-\\|y-y_i\\|\\Bigr),\\qquad\\varphi_m(y)=\\frac{\\sum_i\\lambda_i(y)y_i}{\\sum_i\\lambda_i(y)}\\]\nとおく．分母は正なので $\\varphi_m$ は連続である．$\\lambda_i(y)>0$ となる $i$ では $\\|y_i-y\\|<\\frac1m$ であり，$\\varphi_m(y)-y$ は，そのような $y_i-y$ の重みつき平均だから\n\\[\\|\\varphi_m(y)-y\\|<\\frac1m\\qquad(y\\in K).\\]\n\n$C_m$ を $y_1,\\dots,y_N$ の凸包とする．$C_m$ は有限次元部分空間の中のコンパクト凸集合で，$B$ が凸なので $C_m\\subset B$．$\\varphi_m\\circ g$ は $C_m$ を $C_m$ に写す連続写像だから，ブラウワーの不動点定理（$C_m$ の張る有限次元空間を $\\mathbb{R}^n$ と同一視する）により $\\varphi_m(g(x_m))=x_m$ となる $x_m\\in C_m$ がある．よって\n\\[\\|x_m-g(x_m)\\|=\\|\\varphi_m(g(x_m))-g(x_m)\\|<\\frac1m.\\]\n\n$g(x_m)\\in K$ で $K$ はコンパクトなので，部分列をとって $g(x_{m_k})\\to y\\in K\\subset B$ とできる．上の不等式から $x_{m_k}\\to y$ でもあり，$g$ の連続性から $g(x_{m_k})\\to g(y)$．極限の一意性により $g(y)=y$．\n\n\\textbf{まとめ}　(1) の $f$ の像の閉包はコンパクトでない（$f(e_i)=(0,\\dots,0,1,0,\\dots)=e_{i+1}$ は収束部分列をもたない）ので，(4) とは矛盾しない．有限次元の球面 $S^{n-1}$ はホモロジー群が自明でないので可縮でなく，(3) は無限次元に特有の現象である．(4) はシャウダーの不動点定理の一つの形で，常微分方程式の解の存在証明などに使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "有限次元では「不動点定理」「球面が球体のレトラクトでないこと」「球面が可縮でないこと」はどれも正しく，互いに導き合う．無限次元ではずらし写像のために3つとも崩れ，コンパクト性を写像の側に仮定すると不動点定理だけが回復する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：‖f(x)‖=1 なので不動点は ‖x‖=1 をみたし，x_1=0，x_2=x_1=0，… から x=0 となって矛盾．\n(2) 記述：r(x)=x+τ(x)(x-f(x))，τ(x)≥0 は ‖r(x)‖=1 の2次方程式の大きい方の解．x-f(x)≠0 なので τ は連続で，‖x‖=1 なら <x,x-f(x)>≥0 より τ=0．\n(3) 記述：h(x,t)=r((1-t)x+te_1) は恒等写像から定値写像へのホモトピー．\n(4) 記述：g(B) の閉包 K の有限 1/m 網 y_i を使い φ_m(y)=Σλ_i(y)y_i/Σλ_i とすると |φ_m(y)-y|<1/m．φ_m∘g は y_i の凸包をそれ自身に写すので不動点 x_m をもち，g(x_m) の収束部分列の極限が g の不動点．"
+  },
+  "technique_main": "functoriality-retraction",
+  "technique_support": [
+   "finite-to-infinite-compactness",
+   "counterexample-design"
+  ],
+  "methods": [],
+  "tags": [
+   "ブラウワーの不動点定理",
+   "レトラクト",
+   "可縮",
+   "シャウダーの不動点定理",
+   "ヒルベルト空間",
+   "コンパクト性"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GE-ATP-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -4368,23 +4425,23 @@
   "field": "GE-16",
   "level": 3,
   "minutes": 30,
-  "theme": "$f(x)\\ne-x$ なら $\\deg f=1$，$f(x)\\ne x$ なら $\\deg f=(-1)^{k+1}$，非全射なら次数 0",
-  "topic": "$f(x)\\ne-x$ なら $\\deg f=1$，$f(x)\\ne x$ なら $\\deg f=(-1)^{k+1}$，非全射なら次数 0",
+  "theme": "不動点・対蹠点をもたない球面の自己写像の写像度",
+  "topic": "不動点・対蹠点をもたない球面の自己写像の写像度",
   "statement": {
-   "tex": "$f:S^k\\to S^k$ を連続写像とする．\n\\begin{enumerate}\n  \\item $f$ が全射でなければ $f_*=0$ を示せ．\n  \\item すべての $x$ で $f(x)\\ne-x$ なら $\\deg f=1$ を示せ．\n  \\item すべての $x$ で $f(x)\\ne x$ なら $\\deg f=(-1)^{k+1}$ を示せ．\n\\end{enumerate}"
+   "tex": "$k\\ge1$ とし，$f:S^k\\to S^k$ を連続写像とする．$f$ の写像度 $\\deg f$ は，$f_*:H_k(S^k;\\mathbb Z)\\to H_k(S^k;\\mathbb Z)$（$H_k(S^k;\\mathbb Z)\\cong\\mathbb Z$）が $\\deg f$ 倍写像となる整数である．$\\mathbb R^{k+1}$ の1つの座標の符号を変える鏡映の $S^k$ への制限の写像度が $-1$ であることは用いてよい．\n\\begin{enumerate}\n\\item $f$ が全射でなければ $\\deg f=0$ であることを示せ．\n\\item すべての $x$ で $f(x)\\ne-x$ ならば $\\deg f=1$ であることを示せ．\n\\item すべての $x$ で $f(x)\\ne x$ ならば $\\deg f=(-1)^{k+1}$ であることを示せ．\n\\item $\\deg f$ が $1$ でも $(-1)^{k+1}$ でもなければ，$f(x)=x$ となる点と $f(y)=-y$ となる点がともに存在することを示せ．また，逆は成り立つか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) 直線ホモトピー $\\frac{(1-t)f(x)+tx}{\\|\\cdot\\|}$ で恒等写像と　(3) 対蹠写像とホモトピック"
+   "tex": "(1)(2)(3) 証明 (4) 前半は証明．逆は成り立たない．例：$k$ が偶数なら $x_1$ の符号を変える鏡映，$k\\ge3$ が奇数なら $x_1,x_2$ の符号を変える写像，$k=1$ なら $\\theta\\mapsto\\theta+\\pi\\sin\\theta$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $S^k\\setminus\\{pt\\}\\cong\\mathbb R^k$ を経由する．\n(3) $\\frac{(1-t)f(x)-tx}{\\|\\cdot\\|}$．"
+    "tex": "(1) $p\\notin f(S^k)$ とすると，$f$ は $S^k\\to S^k\\setminus\\{p\\}\\hookrightarrow S^k$ と分解する．$S^k\\setminus\\{p\\}\\cong\\mathbb R^k$ は可縮なので $H_k(S^k\\setminus\\{p\\})=0$（$k\\ge1$）．よって $f_*:H_k(S^k)\\to H_k(S^k)$ は $0$ で，$\\deg f=0$．\n\n(2) $x\\in S^k$，$t\\in[0,1]$ に対し $v=(1-t)f(x)+tx$ とおく．$v=0$ なら $(1-t)f(x)=-tx$ で，両辺の長さから $1-t=t$，$t=\\frac12$，したがって $f(x)=-x$ となって仮定に反する．よって $v\\ne0$ で，\n\\[F(x,t)=\\frac{(1-t)f(x)+tx}{\\|(1-t)f(x)+tx\\|}\\]\nは $f$ から恒等写像へのホモトピーである．写像度はホモトピー不変だから $\\deg f=\\deg(\\mathrm{id})=1$．\n\n(3) $g(x)=-f(x)$ とおくと，すべての $x$ で $g(x)\\ne-x$ なので，(2) により $\\deg g=1$．対蹠写像 $a(x)=-x$ は $k+1$ 個の座標の鏡映の合成なので $\\deg a=(-1)^{k+1}$．$f=a\\circ g$ だから $\\deg f=\\deg a\\cdot\\deg g=(-1)^{k+1}$．\n\n(4) $f(x)=x$ となる点がなければ (3) により $\\deg f=(-1)^{k+1}$，$f(y)=-y$ となる点がなければ (2) により $\\deg f=1$．対偶をとれば前半が得られる．\n\n\\textbf{逆は成り立たない．} $f(x_1,x_2,\\dots,x_{k+1})=(-x_1,x_2,\\dots,x_{k+1})$ は，$x_1=0$ の点を固定し，$(\\pm1,0,\\dots,0)$ を対蹠点に移すが，$\\deg f=-1$ である．$k$ が偶数なら $(-1)^{k+1}=-1$ に等しいので反例になる．$k$ が奇数のときは，2つの座標 $x_1,x_2$ の符号を変える写像を考えると，$k\\ge3$ では $x_1=x_2=0$ の点を固定し，$(1,0,\\dots,0)$ を対蹠点に移し，$\\deg f=(-1)^2=1$ なので反例になる．$k=1$ のときは，$S^1$ の点を角度で表して $f(\\theta)=\\theta+\\pi\\sin\\theta$ とすると，$t\\mapsto\\theta+t\\pi\\sin\\theta$（$0\\le t\\le1$）により恒等写像とホモトピックなので $\\deg f=1$ であり，$f(0)=0$，$f(\\frac\\pi2)=\\frac{3\\pi}2=\\frac\\pi2+\\pi$ だから固定点も対蹠点に移る点ももつ．"
    }
   ],
   "idea": {
-   "tex": "(1) $S^k\\setminus\\{pt\\}\\cong\\mathbb R^k$ を経由する．\n(3) $\\frac{(1-t)f(x)-tx}{\\|\\cdot\\|}$．"
+   "tex": "$f(x)$ と $\\pm x$ を結ぶ線分が原点を通らなければ，線分を球面に射影してホモトピーが作れる．原点を通るのは，2点がちょうど対蹠点のときだけである．"
   },
   "methods": [],
   "tags": [
@@ -10994,25 +11051,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "GE-16",
-  "level": 4,
+  "level": 3,
   "minutes": 35,
-  "theme": "自明な絡み目とホップ絡み目の補空間：$H_1$ はどちらも $\\mathbb Z^2$ で区別できず，$\\pi_1$ は $F_2$ と $\\mathbb Z^2$，ホップの補空間は $T^2\\times I$",
-  "topic": "自明な絡み目とホップ絡み目の補空間：$H_1$ はどちらも $\\mathbb Z^2$ で区別できず，$\\pi_1$ は $F_2$ と $\\mathbb Z^2$，ホップの補空間は $T^2\\times I$",
+  "theme": "2成分絡み目の補空間の $H_1$ と基本群",
+  "topic": "2成分絡み目の補空間の $H_1$ と基本群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 両方の補空間の $H_1$ を求めよ．\n  \\item 両方の基本群を求めよ．\n  \\item 絡み数との関係を述べよ．\n\\end{enumerate}"
+   "tex": "$S^3=\\{(z_1,z_2)\\in\\mathbb C^2\\mid|z_1|^2+|z_2|^2=1\\}$ の中の次の2つの絡み目を考える．\n\n・$L_0$：互いに交わらない2つの（丸い）閉球体 $B_1,B_2$ の内部に1つずつ置いた，結ばれていない円周 $K_1,K_2$ の和（自明な2成分絡み目）\n\n・$L_1$：$K_1=\\{z_1=0\\}$ と $K_2=\\{z_2=0\\}$ の和（ホップ絡み目）\n\n結ばれていない円周 $K$ について $S^3\\setminus K$ は $S^1\\times\\mathbb R^2$ と同相であることを用いてよい．\n\\begin{enumerate}\n\\item $S^3\\setminus L_0$ と $S^3\\setminus L_1$ の基本群を求めよ．\n\\item それぞれの1次元ホモロジー群 $H_1$ を求めよ．$H_1$ だけで2つの補空間を区別できるか．\n\\item 絡み数 $\\operatorname{lk}(K_1,K_2)$ を，$K_2$ の定める $H_1(S^3\\setminus K_1)\\cong\\mathbb Z$ の元（符号は問わない）とする．$L_0$ と $L_1$ の絡み数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) どちらも $\\mathbb Z^2$　(2) $F_2$，$\\mathbb Z^2$　(3) 絡み数 0 と 1"
+   "tex": "(1) $L_0$：階数 $2$ の自由群 $F_2$，$L_1$：$\\mathbb Z^2$ (2) どちらも $\\mathbb Z^2$．区別できない (3) $L_0$：$0$，$L_1$：$\\pm1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) ホップ絡み目の補空間（$S^3$ 内）は $T^2\\times(0,1)$．"
+    "tex": "(1) \\textbf{自明な絡み目}　$B_1$ の内部と外部を分ける球面 $\\Sigma=\\partial B_1$ をとり，$S^3$ を $\\Sigma$ で2つの球体に分ける．$K_1$ は一方の球体 $B$ に，$K_2$ は他方の球体 $B'$ に入る．$U$，$U'$ を $B\\setminus K_1$，$B'\\setminus K_2$ を $\\Sigma$ の外側へ少し広げた開集合とすると，$U\\cap U'$ は $\\Sigma\\times(-\\varepsilon,\\varepsilon)$ と同相で単連結である．ファン・カンペンの定理により\n\\[\\pi_1(S^3\\setminus L_0)\\cong\\pi_1(U)*\\pi_1(U').\\]\n$\\pi_1(U)$ を求める．$S^3\\setminus K_1$ は $U$ と，$B'$ を少し広げた開球体（単連結）の和で，共通部分は単連結なので，ふたたびファン・カンペンの定理により $\\pi_1(U)\\cong\\pi_1(S^3\\setminus K_1)\\cong\\pi_1(S^1\\times\\mathbb R^2)=\\mathbb Z$．$U'$ も同じ理由（$K_2$ と $B$ に役割を替える）で $\\mathbb Z$．よって $\\pi_1(S^3\\setminus L_0)\\cong\\mathbb Z*\\mathbb Z=\\boldsymbol{F_2}$．\n\n\\textbf{ホップ絡み目}　$S^3\\setminus L_1=\\{(z_1,z_2)\\in S^3\\mid z_1\\ne0,z_2\\ne0\\}$ であり，\n\\[(z_1,z_2)\\mapsto\\left(\\frac{z_1}{|z_1|},\\frac{z_2}{|z_2|},|z_1|^2\\right)\\in S^1\\times S^1\\times(0,1)\\]\nは同相写像である（逆写像は $(u,v,s)\\mapsto(\\sqrt s\\,u,\\sqrt{1-s}\\,v)$）．よって $\\pi_1(S^3\\setminus L_1)\\cong\\pi_1(T^2)=\\boldsymbol{\\mathbb Z^2}$．\n\n(2) 弧状連結な空間の $H_1$ は $\\pi_1$ のアーベル化である．$F_2$ のアーベル化は $\\mathbb Z^2$，$\\mathbb Z^2$ のアーベル化は $\\mathbb Z^2$ なので，どちらも $\\boldsymbol{\\mathbb Z^2}$ で，$H_1$ では区別できない．基本群は，$F_2$ が非可換，$\\mathbb Z^2$ が可換なので同型でなく，2つの補空間は同相でない（ホモトピー同値でもない）．\n\n(3) \\textbf{$L_0$}　$K_2$ は，$K_1$ と交わらない球体 $B_2$ の中にある．$B_2$ は可縮なので $K_2$ は $S^3\\setminus K_1$ の中で1点に縮められ，$H_1$ の元としては $0$．よって絡み数は $\\boldsymbol0$．\n\n\\textbf{$L_1$}　$K_1=\\{z_1=0\\}$ なので，$S^3\\setminus K_1=\\{z_1\\ne0\\}$ は $(z_1,z_2)\\mapsto\\left(\\frac{z_1}{|z_1|},\\frac{z_2}{|z_1|}\\right)$ によって $S^1\\times\\mathbb C$ と同相であり，$H_1(S^3\\setminus K_1)\\cong\\mathbb Z$ の同型は $p:(z_1,z_2)\\mapsto\\frac{z_1}{|z_1|}\\in S^1$ で与えられる．$K_2=\\{(e^{i\\theta},0)\\}$ は $p$ で $S^1$ をちょうど1周するので，生成元に対応する．よって絡み数は $\\boldsymbol{\\pm1}$（符号は向きの選び方による）．\n\n\\textbf{意味}　群としての $H_1(S^3\\setminus L)$ は成分の個数だけで決まり，絡み方を見ない．絡み数は，片方の補空間の $H_1$ の中での\\textbf{もう片方の成分の位置}という，群そのものより細かい情報である．"
    }
   ],
   "idea": {
-   "tex": "(2) ホップ絡み目の補空間（$S^3$ 内）は $T^2\\times(0,1)$．"
+   "tex": "補空間を，自明な絡み目では球面で2つに切り分け，ホップ絡み目では偏角を使って $T^2\\times(0,1)$ と見る．$H_1$ は成分の個数しか見ないが，$\\pi_1$ や，片方の補空間の中でのもう片方の位置は絡み方を見る．"
   },
   "methods": [],
   "tags": [
@@ -11030,7 +11087,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false

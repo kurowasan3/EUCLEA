@@ -1062,6 +1062,64 @@
   }
  },
  {
+  "id": "AN-06-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-06",
+  "level": 4,
+  "minutes": 40,
+  "theme": "正規直交列の像によるコンパクト性の判定",
+  "topic": "正規直交列の像によるコンパクト性の判定",
+  "statement": {
+   "tex": "$H$ を無限次元の可分なヒルベルト空間，$T:H\\to H$ を有界線形作用素とする．$T$ がコンパクトとは，有界列 $(x_n)$ に対し $(Tx_n)$ がつねに収束する部分列をもつことをいう．コンパクト作用素の列の作用素ノルムでの極限はコンパクトであることは用いてよい．\n\\begin{enumerate}\n\\item $T$ がコンパクトであることと，「すべての正規直交列 $(e_n)_{n\\ge1}$ に対し $\\|Te_n\\|\\to0$」であることは同値であることを示せ．\n\\item 「ある正規直交\\textbf{基底} $(e_n)$ に対し $\\|Te_n\\|\\to0$」だけでは，$T$ はコンパクトとは限らない．例を作れ．\n\\item ある正規直交基底 $(e_n)$ に対し $\\sum_n\\|Te_n\\|^2<\\infty$ ならば，$T$ はコンパクトであることを示せ．\n\\item 正の数 $p$ に対し，次の命題 $\\mathrm{C}(p)$ を考える．\n$\\mathrm{C}(p)$：有界線形作用素 $T$ が，ある正規直交基底 $(e_n)$ に対し $\\sum_n\\|Te_n\\|^p<\\infty$ をみたすならば，$T$ はコンパクトである．\n$\\mathrm{C}(p)$ が正しい $p$ の最大値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) 例：基底を $2^k$ 個ずつの組に分け，各組の正規化した和 $v_k$ が張る閉部分空間への直交射影 (3) 証明 (4) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　無限次元では，正規直交列は「遠くへ逃げる」列の典型である．コンパクトな $T$ はそれをすべて $0$ に近づける．(1) はその逆も正しいことを，(2)〜(4) は「すべての」を「ある基底」に弱めたときに何が足りないかを問う．\n\n(1) （$\\Rightarrow$）$T$ がコンパクトで，正規直交列 $(e_n)$ について $\\|Te_n\\|\\not\\to0$ とする．部分列をとって $\\|Te_{n_k}\\|\\ge\\varepsilon>0$ とし，さらに部分列をとって $Te_{n_k}\\to y$ とできる．$\\|y\\|\\ge\\varepsilon$ である．任意の $z\\in H$ に対し，ベッセルの不等式 $\\sum_n|\\langle e_n,T^*z\\rangle|^2\\le\\|T^*z\\|^2$ から $\\langle e_n,T^*z\\rangle\\to0$．よって\n\\[\\langle y,z\\rangle=\\lim_k\\langle Te_{n_k},z\\rangle=\\lim_k\\langle e_{n_k},T^*z\\rangle=0\\]\nがすべての $z$ で成り立ち，$y=0$．これは $\\|y\\|\\ge\\varepsilon$ に反する．\n\n（$\\Leftarrow$）すべての正規直交列で $\\|Te_n\\|\\to0$ とする．まず次を示す．\n\n\\textbf{主張}　任意の $\\varepsilon>0$ に対し，有限次元部分空間 $F$ で，$x\\in F^\\perp$ ならば $\\|Tx\\|\\le\\varepsilon\\|x\\|$ となるものがある．\n\n（証明）そのような $F$ がないとする．$F_0=\\{0\\}$ から始め，$F_n$ を $e_1,\\dots,e_n$ の張る空間とすると，$F_n$ は主張の性質をもたないので，単位ベクトル $e_{n+1}\\in F_n^\\perp$ で $\\|Te_{n+1}\\|>\\varepsilon$ となるものがある．こうして得られる $(e_n)$ は正規直交列で $\\|Te_n\\|>\\varepsilon$ だから，仮定に反する．\n\n$F$ への直交射影を $P$ とすると，$x-Px\\in F^\\perp$ なので $\\|(T-TP)x\\|\\le\\varepsilon\\|x-Px\\|\\le\\varepsilon\\|x\\|$，すなわち $\\|T-TP\\|\\le\\varepsilon$．$TP$ は像が有限次元の有界作用素だからコンパクトである．$\\varepsilon$ は任意なので，$T$ はコンパクト作用素の作用素ノルムでの極限であり，コンパクトである．\n\n(2) $H$ の正規直交基底を，第 $k$ 組（$k=0,1,2,\\dots$）が $2^k$ 個のベクトル $e_{k,1},\\dots,e_{k,2^k}$ からなるように組分けする．\n\\[v_k=2^{-k/2}\\sum_{j=1}^{2^k}e_{k,j}\\]\nとおくと $\\|v_k\\|=1$ で，異なる組は直交するので $(v_k)$ は正規直交列である．$T$ を $(v_k)$ の張る閉部分空間への直交射影 $Tx=\\sum_k\\langle x,v_k\\rangle v_k$ とする．$\\langle e_{k,j},v_k\\rangle=2^{-k/2}$ なので\n\\[Te_{k,j}=2^{-k/2}v_k,\\qquad\\|Te_{k,j}\\|=2^{-k/2}.\\]\n各組は有限個だから，基底を1列に並べると $\\|Te_n\\|\\to0$．しかし $Tv_k=v_k$，$\\|Tv_k\\|=1$ なので，(1) により $T$ はコンパクトでない．\n\n(3) $e_1,\\dots,e_N$ の張る空間への直交射影を $P_N$ とする．$x=\\sum_n\\langle x,e_n\\rangle e_n$ に対し，$T$ の連続性とコーシー＝シュワルツの不等式，パーセバルの等式により\n\\[\\|(T-TP_N)x\\|=\\Bigl\\|\\sum_{n>N}\\langle x,e_n\\rangle Te_n\\Bigr\\|\\le\\sum_{n>N}|\\langle x,e_n\\rangle|\\,\\|Te_n\\|\\le\\|x\\|\\Bigl(\\sum_{n>N}\\|Te_n\\|^2\\Bigr)^{1/2}.\\]\n仮定から右辺の係数は $N\\to\\infty$ で $0$ に近づくので $\\|T-TP_N\\|\\to0$．$TP_N$ は有限階だから $T$ はコンパクトである．\n\n(4) \\textbf{$p\\le2$ のとき正しい．} $\\sum\\|Te_n\\|^p<\\infty$ なら $\\|Te_n\\|\\to0$ なので，有限個を除いて $\\|Te_n\\|\\le1$．このとき $\\|Te_n\\|^2\\le\\|Te_n\\|^p$ だから $\\sum\\|Te_n\\|^2<\\infty$ となり，(3) が使える．\n\n\\textbf{$p>2$ のとき正しくない．} (2) の $T$ では\n\\[\\sum_n\\|Te_n\\|^p=\\sum_{k=0}^\\infty2^k\\cdot2^{-kp/2}=\\sum_{k=0}^\\infty2^{(1-p/2)k}<\\infty\\qquad(p>2)\\]\nだが $T$ はコンパクトでない．よって最大値は $\\boldsymbol{2}$．\n\n\\textbf{補足}　$\\sum_n\\|Te_n\\|^2<\\infty$ をみたす作用素をヒルベルト＝シュミット作用素という．$\\sum_n\\|Te_n\\|^2=\\sum_{n,m}|\\langle Te_n,f_m\\rangle|^2=\\sum_m\\|T^*f_m\\|^2$（$(f_m)$ は任意の正規直交基底）なので，2乗和の値は基底によらない．「ある基底で」の条件が「すべての基底で」の条件と同じになるのは $p=2$ の特別な性質で，(4) の境目が $2$ になる理由でもある．"
+   }
+  ],
+  "idea": {
+   "tex": "コンパクト性は「どの方向へ逃げる正規直交列も $T$ で小さくなる」ことである．1つの基底では，基底の多数のベクトルに薄く広がった方向を見落とす．見落としが起こる境目が2乗和の収束である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：(⇒) 正規直交列は 0 に弱収束し，コンパクト作用素は弱収束列を強収束列に写す．(⇐) 有限次元部分空間 F で ‖T|F^⊥‖≤ε となるものがなければ，‖Te_n‖>ε の正規直交列が帰納的に作れて矛盾．よって T は有限階作用素の極限．\n(2) 記述：基底を 2^k 個ずつの組に分け v_k を組の和の 2^{-k/2} 倍とし，T を v_k たちの張る閉部分空間への直交射影とする．‖Te‖=2^{-k/2}→0 だが Tv_k=v_k．\n(3) 記述：最初の N 個への射影 P_N に対し，コーシー＝シュワルツで ‖T-TP_N‖²≤Σ_{n>N}‖Te_n‖²→0．\n(4) 2"
+  },
+  "technique_main": "hilbert-projection-riesz",
+  "technique_support": [
+   "counterexample-design",
+   "operator-spectrum",
+   "holder-operator-norm"
+  ],
+  "methods": [],
+  "tags": [
+   "コンパクト作用素",
+   "正規直交基底",
+   "ヒルベルト＝シュミット作用素",
+   "弱収束",
+   "反例",
+   "有限階作用素"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-FUN-001",
   "schema": "lemma.problem/1",
   "kind": "written",

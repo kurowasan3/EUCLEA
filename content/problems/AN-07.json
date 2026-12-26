@@ -1066,6 +1066,63 @@
   }
  },
  {
+  "id": "AN-07-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "薄い領域でのディリクレ問題の一意性と次元",
+  "topic": "薄い領域でのディリクレ問題の一意性と次元",
+  "statement": {
+   "tex": "$d>0$ とし，$\\Omega\\subset\\mathbb{R}^n$ を帯 $\\{x\\mid0<x_1<d\\}$ に含まれる有界領域とする．$n\\ge2$ のときは境界 $\\partial\\Omega$ は $C^1$ 級とし，$n=1$ のときは $\\Omega=(0,d)$ とする．$u\\in C^2(\\overline\\Omega)$ は実数値で $\\partial\\Omega$ 上 $u=0$ とし，$c$ は $\\overline\\Omega$ 上の実数値連続関数とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_\\Omega\\Bigl(\\frac{\\partial u}{\\partial x_1}\\Bigr)^2dx\\ge\\frac{\\pi^2}{d^2}\\int_\\Omega u^2\\,dx$ を示せ．\n\\item $\\overline\\Omega$ 上で $c(x)<\\dfrac{\\pi^2}{d^2}$ とする．$\\Delta u+c(x)u=0$（$\\Omega$ 内）ならば $u\\equiv0$ であることを示せ．\n\\item $n=1$ のとき，(2) の仮定を $c(x)\\le\\dfrac{\\pi^2}{d^2}$ に弱めると結論は成り立つか．\n\\item $n\\ge2$ のとき，(2) の仮定を $c(x)\\le\\dfrac{\\pi^2}{d^2}$ に弱めると結論は成り立つか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) 証明 (3) 成り立たない．$c=\\frac{\\pi^2}{d^2}$，$u=\\sin\\frac{\\pi x_1}d$ (4) 成り立つ（証明）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{方針}　$c>0$ のとき，$\\Delta u+cu=0$ には最大値原理がそのままでは使えない．そこで $u$ を掛けて積分し，$\\int|\\nabla u|^2$ と $\\int u^2$ の比較に直す．領域の情報のうち使うのは「$x_1$ 方向に幅 $d$ 以下」ということだけである．(3)(4) は等号が成り立つ場合の分析になる．\n\n(1) \\textbf{1変数の不等式}　$0<\\ell\\le d$，$g\\in C^1[0,\\ell]$，$g(0)=g(\\ell)=0$ とする．$\\varphi(s)=\\sin\\frac{\\pi s}\\ell$ は $(0,\\ell)$ で正なので，$g=\\varphi h$ と書ける（$h\\in C^1(0,\\ell)$）．$\\varphi''=-\\frac{\\pi^2}{\\ell^2}\\varphi$ を用いると\n\\[g'^2-\\frac{\\pi^2}{\\ell^2}g^2=(\\varphi'h+\\varphi h')^2+\\varphi\\varphi''h^2=\\varphi^2h'^2+(\\varphi\\varphi'h^2)'.\\]\n$\\varphi\\varphi'h^2=\\varphi'\\dfrac{g^2}\\varphi$ である．$s\\to0$ のとき，$g(0)=0$ と $g\\in C^1$ から $|g(s)|\\le Cs$，また $\\varphi(s)/s\\to\\frac\\pi\\ell$ なので，この値は $0$ に近づく．$s\\to\\ell$ でも同様に，$|g(s)|\\le C(\\ell-s)$ と $\\varphi(s)/(\\ell-s)\\to\\frac\\pi\\ell$ から $0$ に近づく．$[\\eta,\\ell-\\eta]$ で積分して $\\eta\\to0$ とすると\n\\[\\int_0^\\ell g'^2\\,ds-\\frac{\\pi^2}{\\ell^2}\\int_0^\\ell g^2\\,ds=\\int_0^\\ell\\varphi^2h'^2\\,ds\\ge0,\\]\nよって $\\displaystyle\\int_0^\\ell g'^2\\,ds\\ge\\frac{\\pi^2}{\\ell^2}\\int_0^\\ell g^2\\,ds\\ge\\frac{\\pi^2}{d^2}\\int_0^\\ell g^2\\,ds$．\n\n\\textbf{領域への適用}　$n=1$ なら $\\ell=d$ とした上の不等式そのものである．$n\\ge2$ とし，$x'=(x_2,\\dots,x_n)$ を固定する．切り口 $\\Omega_{x'}=\\{x_1\\mid(x_1,x')\\in\\Omega\\}$ は $(0,d)$ の開集合なので，互いに交わらない高々可算個の開区間 $(\\alpha,\\beta)$ の和である．端点 $(\\alpha,x'),(\\beta,x')$ は $\\Omega$ に属さず $\\overline\\Omega$ に属するので $\\partial\\Omega$ の点で，そこで $u=0$．$\\beta-\\alpha\\le d$ だから，各区間で1変数の不等式が使える．区間について和をとり，$x'$ について積分すれば（被積分関数は有界なのでフビニの定理が使える）結論を得る．\n\n(2) $\\partial\\Omega$ 上 $u=0$ なので，グリーンの公式（$n=1$ なら部分積分）により\n\\[\\int_\\Omega|\\nabla u|^2dx=\\int_{\\partial\\Omega}u\\frac{\\partial u}{\\partial\\nu}dS-\\int_\\Omega u\\Delta u\\,dx=\\int_\\Omega c\\,u^2\\,dx.\\qquad(\\text{ア})\\]\n$|\\nabla u|^2\\ge(\\partial u/\\partial x_1)^2$ と (1) から $\\displaystyle\\int_\\Omega\\Bigl(\\frac{\\pi^2}{d^2}-c(x)\\Bigr)u^2\\,dx\\le0$．被積分関数は連続で $0$ 以上だから恒等的に $0$ であり，$\\frac{\\pi^2}{d^2}-c>0$ なので $u\\equiv0$．\n\n(3) \\textbf{成り立たない．} $c\\equiv\\frac{\\pi^2}{d^2}$，$u(x_1)=\\sin\\frac{\\pi x_1}d$ は $u''+cu=0$，$u(0)=u(d)=0$ をみたし，$u\\not\\equiv0$ である．したがって (2) の定数 $\\frac{\\pi^2}{d^2}$ は，$n=1$ ではこれ以上大きくできず，等号も許されない．\n\n(4) \\textbf{成り立つ．} （ア）は $c$ の大きさによらず正しい．$c\\le\\frac{\\pi^2}{d^2}$ と (1) から\n\\[\\int_\\Omega|\\nabla u|^2dx=\\int_\\Omega c\\,u^2\\,dx\\le\\frac{\\pi^2}{d^2}\\int_\\Omega u^2\\,dx\\le\\int_\\Omega\\Bigl(\\frac{\\partial u}{\\partial x_1}\\Bigr)^2dx.\\]\nよって $\\displaystyle\\int_\\Omega\\sum_{j=2}^n\\Bigl(\\frac{\\partial u}{\\partial x_j}\\Bigr)^2dx\\le0$ となり，連続性から $\\Omega$ 内で $\\dfrac{\\partial u}{\\partial x_j}=0$（$j=2,\\dots,n$）．\n\n任意の $q\\in\\Omega$ をとり，$q$ から $x_2$ 軸の正の向きに進む半直線を考える．$\\Omega$ は有界なので，半直線はいつか $\\Omega$ を出る．最初に $\\Omega$ を離れる点を $q^*$ とすると $q^*\\in\\partial\\Omega$ で，$q$ から $q^*$ の手前までの線分は $\\Omega$ に含まれる．この線分上で $\\partial u/\\partial x_2=0$ なので $u$ は一定で，連続性から $u(q)=u(q^*)=0$．よって $u\\equiv0$．\n\n\\textbf{次元の役割}　$n=1$ で等号を実現する $\\sin\\frac{\\pi x_1}d$ は，$n\\ge2$ では $x_2$ 方向の境界で $0$ になれない．領域が $x_2$ 方向にも有界であることが，境界の場合を救っている．実際，有界性を外して帯全体 $\\{0<x_1<d\\}$ を考えると，$u=\\sin\\frac{\\pi x_1}d$ が $c=\\frac{\\pi^2}{d^2}$ の解になって (4) は崩れる．なお定数 $\\frac{\\pi^2}{d^2}$ は，$n\\ge2$ でも領域によらない定数としては改良できない．境界に角のある領域も許せば，直方体 $(0,d)\\times(0,L)^{n-1}$ で $u=\\sin\\frac{\\pi x_1}d\\prod_{j=2}^n\\sin\\frac{\\pi x_j}L$ が $c=\\frac{\\pi^2}{d^2}+\\frac{(n-1)\\pi^2}{L^2}$ の解となり，$L\\to\\infty$ とすると $c\\to\\frac{\\pi^2}{d^2}$ となるからである（$C^1$ 級の境界をもつ領域に限っても同じ結論が，第1固有値の性質から得られるが，ここでは証明しない）．"
+   }
+  ],
+  "idea": {
+   "tex": "帯の幅だけで決まる不等式は $x_1$ 方向の微分だけを使っている．$n\\ge2$ では，等号の場合に残りの方向の微分がすべて $0$ にならなければならず，有界な領域ではそれが不可能になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：x_1 方向の切り口の各区間（長さ ℓ≤d，両端で u=0）で u=φh，φ=sin(πs/ℓ) とおくと u'^2-(π/ℓ)²u²=φ²h'²+(φφ'h²)'．積分して非負．\n(2) 記述：u を掛けて部分積分し ∫|∇u|²=∫cu²．(1) と合わせて ∫(π²/d²-c)u²≤0 から u=0．\n(3) 記述：成り立たない．c=π²/d²，u=sin(πx_1/d) が反例．\n(4) 記述：成り立つ．∫|∇u|²=∫cu²≤(π²/d²)∫u²≤∫(∂u/∂x_1)² より x_2,…,x_n 方向の微分がすべて 0．x_2 方向に境界まで進むと u=0．"
+  },
+  "technique_main": "energy-estimate-uniqueness",
+  "technique_support": [
+   "vector-integral-theorems",
+   "counterexample-design"
+  ],
+  "methods": [],
+  "tags": [
+   "エネルギー法",
+   "ポアンカレの不等式",
+   "最良定数",
+   "グリーンの公式",
+   "ディリクレ問題",
+   "一意性"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-PDE-001",
   "schema": "lemma.problem/1",
   "kind": "written",

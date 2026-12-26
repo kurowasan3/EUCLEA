@@ -1061,6 +1061,64 @@
   }
  },
  {
+  "id": "OT-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-23",
+  "level": 4,
+  "minutes": 40,
+  "theme": "切りかえのある線形反復の収束",
+  "topic": "切りかえのある線形反復の収束",
+  "statement": {
+   "tex": "$A_1,A_2$ を実 $d$ 次正方行列とする．各 $k=0,1,2,\\dots$ で $\\sigma(k)\\in\\{1,2\\}$ を任意に選び，\n\\[x_{k+1}=A_{\\sigma(k)}x_k\\]\nで $\\mathbb{R}^d$ の点列を定める．$\\rho(A)$ は $A$ のスペクトル半径（複素数の固有値の絶対値の最大値）を表す．$\\sigma(k)$ がつねに一定なら，$x_k$ がすべての初期値について $0$ に収束するための必要十分条件が $\\rho(A_{\\sigma})<1$ であることは，よく知られている．\n\\begin{enumerate}\n\\item $A_1=\\begin{pmatrix}0&2\\\\0&0\\end{pmatrix}$，$A_2=\\begin{pmatrix}0&0\\\\2&0\\end{pmatrix}$ について，$\\rho(A_1)$，$\\rho(A_2)$，$\\rho(A_1A_2)$ をこの順に求めよ．また，$x_k$ が $0$ に収束しないような $\\sigma$ と $x_0$ を1組挙げよ．\n\\item $A_1,A_2$ がともに対称行列で $\\rho(A_1)<1$，$\\rho(A_2)<1$ ならば，どのような $\\sigma$ と $x_0$ についても $x_k\\to0$ であることを示せ．\n\\item 次の2つが同値であることを示せ．\n（ア）どのような $\\sigma$ と $x_0$ についても $x_k\\to0$．\n（イ）$\\mathbb{R}^d$ のノルム $\\mathcal N$ と定数 $\\theta<1$ で，$\\mathcal N(A_ix)\\le\\theta\\,\\mathcal N(x)$（$i=1,2$，$x\\in\\mathbb{R}^d$）となるものがある．\n\\item $A_1,A_2$ が（ア）をみたすとする．ある $\\delta>0$ があって，各成分の差がすべて $\\delta$ 未満であるような行列 $A_1',A_2'$ に取りかえても（ア）が成り立つことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$，$0$，$4$．$\\sigma=2,1,2,1,\\dots$，$x_0=(1,0)^{\\mathsf T}$ で $x_{2j}=4^jx_0$ (2)(3)(4) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　(1) は「$\\rho(A_i)<1$ なら，縮小を繰り返すのだから収束する」という直感が誤りであることを示す．$\\rho(A)<1$ でも，1回の反復でベクトルは伸びうる．伸びる方向が2つの行列で違っていれば，切りかえで伸びだけをつなげられる．(3) では，$\\sigma$ ごとにばらばらな収束の速さを，すべての $\\sigma$ に共通の評価に直すことが中心になる．\n\n(1) $A_1^2=A_2^2=O$ なので固有値は $0$ だけで，$\\rho(A_1)=\\boldsymbol{0}$，$\\rho(A_2)=\\boldsymbol{0}$．$A_1A_2=\\begin{pmatrix}4&0\\\\0&0\\end{pmatrix}$ なので $\\rho(A_1A_2)=\\boldsymbol{4}$．$\\sigma=2,1,2,1,\\dots$，$x_0=\\begin{pmatrix}1\\\\0\\end{pmatrix}$ とすると，$x_{2j}=(A_1A_2)^jx_0=4^jx_0$ となり，$0$ に収束しない．\n\n(2) $|\\cdot|$ をユークリッドノルム，$\\|A\\|=\\max_{|x|=1}|Ax|$ とする．対称行列 $A$ は直交行列で対角化できるから，正規直交な固有ベクトル $u_i$（固有値 $\\lambda_i$）により $x=\\sum c_iu_i$ と書いて $|Ax|^2=\\sum\\lambda_i^2c_i^2\\le\\rho(A)^2|x|^2$．よって $\\|A\\|\\le\\rho(A)$．$\\theta=\\max(\\rho(A_1),\\rho(A_2))<1$ とすると $|x_{k+1}|\\le\\theta|x_k|$ なので，$|x_k|\\le\\theta^k|x_0|\\to0$．\n\n(3) （イ）$\\Rightarrow$（ア）　$\\mathcal N(x_k)\\le\\theta^k\\mathcal N(x_0)\\to0$．有限次元ではノルムはすべて同値なので $x_k\\to0$．\n\n（ア）$\\Rightarrow$（イ）　$1,2$ の有限列 $w=(w_0,\\dots,w_{k-1})$ を長さ $k$ の語とよび，$A_w=A_{w_{k-1}}\\cdots A_{w_0}$ とおく（長さ $0$ の語では単位行列）．$\\sigma$ の最初の $k$ 個からなる語を $\\sigma|_k$ とすると $x_k=A_{\\sigma|_k}x_0$ である．\n\n\\textbf{第1段（長さの一様な上限）}　次を示す．ある $L$ があって，長さ $L$ のどの語 $w$ についても，$w$ の最初の $j$ 個からなる語 $w'$ で $1\\le j\\le L$，$\\|A_{w'}\\|\\le\\frac12$ となるものがある．\n\n最初の $j$ 個（$1\\le j\\le k$）からなる語 $w'$ がすべて $\\|A_{w'}\\|>\\frac12$ をみたす長さ $k$ の語 $w$ を「悪い語」とよぶ．悪い語の最初の部分（長さ $1$ 以上）も悪い語である．$L$ が存在しないとすると，どの長さにも悪い語がある．悪い語は無限個あるので，$\\sigma(0)\\in\\{1,2\\}$ を，$\\sigma(0)$ で始まる悪い語が無限個あるように選べる．同じように，$\\sigma(0),\\dots,\\sigma(j)$ で始まる悪い語が無限個あるように $\\sigma(j)$ を順に選べる（続きの選び方が2通りしかないから）．こうして得た $\\sigma$ の最初の部分はすべて悪い語なので，すべての $k\\ge1$ で $\\|A_{\\sigma|_k}\\|>\\frac12$．ところが（ア）を $x_0=e_1,\\dots,e_d$（標準基底）に使うと，$A_{\\sigma|_k}$ の各列が $0$ に収束し，$\\|A_{\\sigma|_k}\\|\\to0$ となる．これは矛盾である．\n\n\\textbf{第2段（指数的な減衰）}　長さ $L$ 未満の語 $w$ についての $\\|A_w\\|$ の最大値を $C$ とする（語は有限個．長さ $0$ の語があるので $C\\ge1$）．長さ $k$ の語 $w$ を，先頭から，第1段の部分語（長さ $1$ 以上 $L$ 以下で，積のノルムが $\\frac12$ 以下）で次々に切り取り，残りの長さが $L$ 未満になったら止める．切り取った回数を $q$ とすると $qL+L>k$，すなわち $q>\\frac kL-1$ なので\n\\[\\|A_w\\|\\le C\\cdot2^{-q}\\le2C\\,\\eta^k,\\qquad\\eta=2^{-1/L}<1.\\]\n\n\\textbf{第3段（ノルムの構成）}　$\\theta=\\eta$ とし，\n\\[\\mathcal N(x)=\\sup_{k\\ge0}\\ \\max_{w\\text{ は長さ }k}\\ \\theta^{-k}|A_wx|\\]\nとおく．第2段により $\\mathcal N(x)\\le2C|x|<\\infty$，$k=0$ の項から $\\mathcal N(x)\\ge|x|$．ノルム $x\\mapsto\\theta^{-k}|A_wx|$ や半ノルムの上限なので，$\\mathcal N(\\lambda x)=|\\lambda|\\mathcal N(x)$ と三角不等式が成り立ち，$\\mathcal N(x)\\ge|x|$ から $\\mathcal N(x)=0$ なら $x=0$．よって $\\mathcal N$ はノルムである．$A_wA_i$ は，$i$ のあとに $w$ を並べた長さ $k+1$ の語の積だから\n\\[\\mathcal N(A_ix)=\\sup_{k,w}\\theta^{-k}|A_wA_ix|=\\theta\\sup_{k,w}\\theta^{-(k+1)}|A_wA_ix|\\le\\theta\\,\\mathcal N(x).\\]\nこれで（イ）が示された．\n\n(4) (3) により（イ）のノルム $\\mathcal N$ と $\\theta<1$ をとる．行列 $E$ に対し $\\|E\\|_{\\mathcal N}=\\max_{\\mathcal N(x)=1}\\mathcal N(Ex)$ とおくと，これは行列の空間（有限次元）のノルムなので，ある $M>0$ で $\\|E\\|_{\\mathcal N}\\le M\\max_{i,j}|E_{ij}|$ となる．$\\delta>0$ を $\\theta':=\\theta+M\\delta<1$ となるようにとる．$A_i'$ と $A_i$ の成分の差がすべて $\\delta$ 未満なら\n\\[\\mathcal N(A_i'x)\\le\\mathcal N(A_ix)+\\mathcal N((A_i'-A_i)x)\\le(\\theta+M\\delta)\\mathcal N(x)=\\theta'\\mathcal N(x).\\]\nよって $A_1',A_2'$ は（イ）をみたし，(3) により（ア）をみたす．\n\n\\textbf{得られたこと}　（ア）は「すべての無限列 $\\sigma$ について」の条件で，直接には確かめにくく，行列を少し動かしたときに保たれるかどうかも見えない．（イ）は1つのノルムについての不等式なので，(4) がすぐに出る．(2) は，対称行列ではユークリッドノルムが共通の $\\mathcal N$ になることを述べている．行列が3個以上の有限個でも，証明はそのまま通用する（語の続きの選び方が有限個であればよい）．"
+   }
+  ],
+  "idea": {
+   "tex": "1つの行列なら固有値だけで収束が決まるが，切りかえがあると，2つの行列を\\textbf{同時に}縮小にするノルムがあるかどうかで決まる．$\\sigma$ ごとの収束から $\\sigma$ によらない評価を引き出すところに，選択の列の空間のコンパクト性を使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0 ; 0 ; 4\n(2) 記述：対称行列ではユークリッドノルムの作用素ノルムが ρ に等しいので，θ=max(ρ(A_1),ρ(A_2))<1 として |x_k|≤θ^k|x_0|．\n(3) 記述：(イ⇒ア) N(x_k)≤θ^k N(x_0)．(ア⇒イ) どの σ でも積のノルムがいつか 1/2 以下になる．ケーニヒの補題から，その長さは σ によらず L 以下にとれ，長さ k の積のノルムは C'η^k 以下（η<1）．η≤θ<1 として N(x)=sup θ^{-k}|長さ k の積・x| とおく．\n(4) 記述：(イ) のノルムで A_i' の作用素ノルムは θ+（差の作用素ノルム）以下で，差が小さければ 1 未満．"
+  },
+  "technique_main": "iteration-convergence-rate",
+  "technique_support": [
+   "finite-to-infinite-compactness",
+   "counterexample-design",
+   "la-spectral-decomposition"
+  ],
+  "methods": [],
+  "tags": [
+   "スペクトル半径",
+   "反復法",
+   "作用素ノルム",
+   "縮小写像",
+   "コンパクト性",
+   "行列の積"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OT-APM-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -7238,23 +7296,23 @@
   "field": "OT-23",
   "level": 3,
   "minutes": 30,
-  "theme": "0 安定でない方法の誤差増幅：$x_{n+1}+4x_n-5x_{n-1}=h(4f_n+2f_{n-1})$ を $\\dot x=0$ に適用し $x_1=1+\\varepsilon$ とすると $x_n=1+\\frac\\varepsilon6(1-(-5)^n)$",
-  "topic": "0 安定でない方法の誤差増幅：$x_{n+1}+4x_n-5x_{n-1}=h(4f_n+2f_{n-1})$ を $\\dot x=0$ に適用し $x_1=1+\\varepsilon$ とすると $x_n=1+\\frac\\varepsilon6(1-(-5)^n)$",
+  "theme": "0 安定でない2段法の誤差の増幅",
+  "topic": "0 安定でない2段法の誤差の増幅",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 上の方法を $\\dot x=0$，$x_0=1$，$x_1=1+\\varepsilon$ に適用し $x_n$ を求めよ．\n  \\item $\\varepsilon=10^{-16}$ で $n=25$ の誤差を見積もれ．\n  \\item 3 次でも収束しない理由を述べよ．\n\\end{enumerate}"
+   "tex": "常微分方程式 $\\dot x=f(t,x)$ に対する刻み幅 $h$ の2段法\n\\[x_{n+1}+4x_n-5x_{n-1}=h\\,(4f_n+2f_{n-1}),\\qquad f_n=f(t_n,x_n),\\ t_n=nh\\]\nを考える．\n\\begin{enumerate}\n\\item この方法を $\\dot x=0$ に $x_0=1$，$x_1=1+\\varepsilon$ として適用したときの $x_n$ を求めよ．\n\\item $\\varepsilon=10^{-16}$ のとき，$n=25$ での誤差 $|x_{25}-1|$ を有効数字2桁で求めよ．\n\\item 滑らかな解 $x(t)$ を代入したときの両辺の差が $O(h^4)$ である（局所的には3次の精度をもつ）ことを示せ．それにもかかわらず，$h\\to0$ で数値解が真の解に収束しない例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1+\\frac\\varepsilon6(1-(-5)^n)$　(2) $\\frac{5^{25}}6\\times10^{-16}\\approx0.5$　(3) 根 $-5$ で 0 安定でない"
+   "tex": "(1) $1+\\frac\\varepsilon6(1-(-5)^n)$ (2) $\\frac{1+5^{25}}6\\times10^{-16}\\approx5.0$ (3) 証明．例：$\\dot x=0$，$x_0=1$，$x_1=1+h^4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 一般解 $A+B(-5)^n$．"
+    "tex": "\\textbf{方針}　局所的な精度（1歩の誤差）と，誤差が歩みを重ねてどう伝わるか（安定性）は別の問題である．(1)(2) で伝わり方を，(3) で局所的な精度を調べる．\n\n(1) $f=0$ なので $x_{n+1}+4x_n-5x_{n-1}=0$．特性方程式 $\\lambda^2+4\\lambda-5=(\\lambda-1)(\\lambda+5)=0$ の根は $1,-5$ なので，一般解は $x_n=A+B(-5)^n$．$A+B=1$，$A-5B=1+\\varepsilon$ から $B=-\\frac\\varepsilon6$，$A=1+\\frac\\varepsilon6$．よって\n\\[\\boldsymbol{x_n=1+\\frac\\varepsilon6\\bigl(1-(-5)^n\\bigr)}.\\]\n\n(2) $(-5)^{25}=-5^{25}$，$5^{25}=298023223876953125\\approx2.98\\times10^{17}$ なので\n\\[|x_{25}-1|=\\frac{1+5^{25}}6\\times10^{-16}\\approx4.97\\approx\\boldsymbol{5.0}.\\]\n倍精度の丸め誤差程度のずれが，$25$ 歩で真の値 $1$ より大きい誤差になる．\n\n(3) $x(t)$ を滑らかな解とし，$f(t_n,x(t_n))=x'(t_n)$ を使って\n\\[T=x(t_n+h)+4x(t_n)-5x(t_n-h)-h\\bigl(4x'(t_n)+2x'(t_n-h)\\bigr)\\]\nを $t_n$ のまわりでテイラー展開する．$x^{(j)}=x^{(j)}(t_n)$ と書くと，係数は\n\n・$x$：$1+4-5=0$\n\n・$hx'$：$1+5-4-2=0$\n\n・$h^2x''$：$\\frac12-\\frac52+2=0$\n\n・$h^3x^{(3)}$：$\\frac16+\\frac56-2\\cdot\\frac12=0$\n\nなので $T=O(h^4)$ である．（$h^4x^{(4)}$ の係数は $\\frac1{24}-\\frac5{24}+\\frac26=\\frac16\\ne0$．）\n\n\\textbf{収束しない例}　$\\dot x=0$，$x_0=1$，$x_1=1+h^4$ とする．真の解は $x=1$ で，出発値の誤差 $h^4$ は $h\\to0$ で $0$ に近づく．時刻 $t=1$，すなわち $n=\\frac1h$（$h=\\frac1n$）での誤差は，(1) により\n\\[|x_n-1|=\\frac{h^4}6\\bigl|1-(-5)^n\\bigr|\\ge\\frac{5^n-1}{6n^4}\\to\\infty\\qquad(n\\to\\infty).\\]\nよって収束しない．（$x_1=1$ と正確にとり，丸め誤差もなければ $x_n=1$ となって誤差は出ない．しかし方法の収束は，$h\\to0$ で真の値に近づく\\textbf{すべての}出発値について要求される．実際の計算では出発値の誤差や丸め誤差を避けられない．）\n\n\\textbf{意味}　線形多段法が収束するためには，局所的な精度に加えて，特性多項式の根の絶対値がすべて $1$ 以下で，絶対値 $1$ の根が単根であること（$0$ 安定性）が必要である．この方法は根 $-5$ のために $0$ 安定でなく，次数が高くても使えない．"
    }
   ],
   "idea": {
-   "tex": "(1) 一般解 $A+B(-5)^n$．"
+   "tex": "差分方程式の特性根 $1,-5$ のうち，$-5$ は微分方程式と関係のない余分な根である．わずかな誤差がこの根の成分として入ると，毎回 $5$ 倍になる．"
   },
   "methods": [],
   "tags": [
@@ -7272,7 +7330,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false
