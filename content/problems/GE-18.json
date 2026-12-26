@@ -2358,23 +2358,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "接バンドル上の標準 1 形式とその外微分の非退化性",
-  "topic": "接バンドル上の標準 1 形式とその外微分の非退化性",
+  "theme": "接バンドルの上の標準的な1次微分形式",
+  "topic": "接バンドルの上の標準的な1次微分形式",
   "statement": {
-   "tex": "リーマン空間 $(M,g)$ の接バンドル $TM$ 上で，成分 $\\theta_\\lambda=g_{\\lambda\\alpha}y^\\alpha$，$\\theta_{n+\\lambda}=0$ をもつ共変ベクトル場 $\\theta$ を考える（大域的に定まることは既知とする）．$W_{AB}=\\partial_A\\theta_B-\\partial_B\\theta_A$ とおく．\n\\begin{enumerate}\n\\item $M=\\mathbb{R}^2\\setminus\\{0\\}$，$g=dr^2+r^2d\\varphi^2$ とし，$TM$ の座標 $(r,\\varphi,y^1,y^2)$ で $\\theta$ を書け．\n\\item (1) の場合の $W_{AB}$ の行列と行列式を求めよ．\n\\item 一般に $(W_{AB})=\\begin{pmatrix}A&-g\\\\ g&0\\end{pmatrix}$（$A$ は交代行列）の形であることを示し，$\\det(W_{AB})=(\\det g)^2\\ne0$ を導け．\n\\end{enumerate}"
+   "tex": "$n$ 次元リーマン多様体 $(M,g)$ の局所座標を $x_1,\\dots,x_n$ とし，接ベクトル $\\sum u_i\\dfrac\\partial{\\partial x_i}$ の成分 $u_1,\\dots,u_n$ を合わせて，接バンドル $TM$ の局所座標を $(x_1,\\dots,x_n,u_1,\\dots,u_n)$ とする．$TM$ の1次微分形式を $\\theta=\\displaystyle\\sum_{i,j}g_{ij}u_j\\,dx_i$ とする．\n\\begin{enumerate}\n\\item $\\theta$ は局所座標のとり方によらず，$TM$ 全体で定まることを示せ．\n\\item $M=\\mathbb R^2\\setminus\\{0\\}$，$g=dr^2+r^2d\\varphi^2$ とし，$TM$ の座標を $(r,\\varphi,u,v)$（接ベクトルは $u\\,\\partial_r+v\\,\\partial_\\varphi$）とする．$\\theta$ と $d\\theta$ を求めよ．\n\\item 一般の $(M,g)$ で，$d\\theta$ は非退化であること，すなわち，$TM$ の各点で，すべての接ベクトル $\\eta$ に対し $d\\theta(\\xi,\\eta)=0$ となる接ベクトル $\\xi$ は $0$ だけであることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\theta=y^1dr+r^2y^2d\\varphi$．　(2) 順序 $(r,\\varphi,y^1,y^2)$ で $W=\\begin{pmatrix}0&2ry^2&-1&0\\\\ -2ry^2&0&0&-r^2\\\\ 1&0&0&0\\\\ 0&r^2&0&0\\end{pmatrix}$，$\\det W=r^4$．　(3) $W_{\\lambda,n+\\mu}=\\partial_\\lambda\\theta_{n+\\mu}-\\partial_{y^\\mu}\\theta_\\lambda=-g_{\\lambda\\mu}$，$W_{n+\\lambda,n+\\mu}=0$．$n\\times n$ ブロックで $\\det\\begin{pmatrix}A&B\\\\ C&0\\end{pmatrix}=(-1)^n\\det B\\det C$ より $\\det W=(-1)^n\\det(-g)\\det g=(\\det g)^2$．"
+   "tex": "(1) 証明 (2) $\\theta=u\\,dr+r^2v\\,d\\varphi$，$d\\theta=du\\wedge dr+r^2dv\\wedge d\\varphi+2rv\\,dr\\wedge d\\varphi$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\theta$ の成分が $y$ について 1 次であることから右下ブロックは零，非対角ブロックは $\\pm g$．"
+    "tex": "(1) $\\pi:TM\\to M$ を射影とする．$w\\in T_pM$ を $TM$ の点とみて，その点での $TM$ の接ベクトル $\\xi$ に対し\n\\[\\theta'_w(\\xi)=g_p(w,\\,d\\pi(\\xi))\\]\nと定める．これは座標を使っていない．局所座標で，$w=\\sum u_j\\frac\\partial{\\partial x_j}$，$d\\pi(\\xi)=\\sum dx_i(\\xi)\\frac\\partial{\\partial x_i}$ なので，$\\theta'(\\xi)=\\sum g_{ij}u_j\\,dx_i(\\xi)=\\theta(\\xi)$．よって，$\\theta$ は座標のとり方によらず，$TM$ 全体で定まる．\n\n(2) $g_{11}=1$，$g_{22}=r^2$，$g_{12}=0$ なので，$\\boldsymbol{\\theta=u\\,dr+r^2v\\,d\\varphi}$．外微分して\n\\[\\boldsymbol{d\\theta=du\\wedge dr+r^2\\,dv\\wedge d\\varphi+2rv\\,dr\\wedge d\\varphi}.\\]\n\n(3) $g_{ij}$ は $x$ だけの関数なので\n\\[d\\theta=\\sum_{i,j}g_{ij}\\,du_j\\wedge dx_i+\\sum_{i,j,k}\\frac{\\partial g_{ij}}{\\partial x_k}u_j\\,dx_k\\wedge dx_i.\\]\n$\\xi=\\sum a_i\\frac\\partial{\\partial x_i}+\\sum b_j\\frac\\partial{\\partial u_j}$ が，すべての $\\eta$ で $d\\theta(\\xi,\\eta)=0$ をみたすとする．\n\n$\\eta=\\frac\\partial{\\partial u_j}$ とすると，第2の和は $0$ なので，$d\\theta(\\xi,\\eta)=-\\sum_ig_{ij}a_i=0$（$j=1,\\dots,n$）．行列 $(g_{ij})$ は正則だから，$a_1=\\cdots=a_n=0$．\n\n次に，$\\eta=\\frac\\partial{\\partial x_i}$ とすると，$a_k=0$ から第2の和は $0$ で，$d\\theta(\\xi,\\eta)=\\sum_jg_{ij}b_j=0$（$i=1,\\dots,n$）．よって $b_1=\\cdots=b_n=0$．\n\nしたがって $\\xi=0$ で，$d\\theta$ は非退化である．"
    }
   ],
   "idea": {
-   "tex": "$\\theta$ の成分が $y$ について 1 次であることから右下ブロックは零，非対角ブロックは $\\pm g$．"
+   "tex": "$\\theta$ を，座標を使わずに「足もとへの射影と，計量による内積」で書けば，座標によらないことが分かる．$d\\theta$ は $du_j$ と $dx_i$ を $g_{ij}$ で組み合わせた形で，$g$ が正則なので退化しない．"
   },
   "methods": [],
   "tags": [

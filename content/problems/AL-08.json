@@ -10211,23 +10211,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathfrak{sl}_2$ 上の $F_A=\\mathrm{ad}_A$ の固有値 $0,\\pm2\\sqrt{-\\det A}$ とキリング形式",
-  "topic": "$\\mathfrak{sl}_2$ 上の $F_A=\\mathrm{ad}_A$ の固有値 $0,\\pm2\\sqrt{-\\det A}$ とキリング形式",
+  "theme": "トレースが0の2次行列と交換子",
+  "topic": "トレースが0の2次行列と交換子",
   "statement": {
-   "tex": "$V=\\{A\\in M_2(\\mathbb R)\\mid\\mathrm{tr}A=0\\}$，基底 $H=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，$E=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，$F=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ とし，$F_A(X)=AX-XA$ とする．\n\\begin{enumerate}\n  \\item $F_A$ の固有多項式が $\\lambda(\\lambda^2+4\\det A)$ であることを示せ．\n  \\item $A=\\begin{pmatrix}1&3\\\\1&-1\\end{pmatrix}$，$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ のときの $F_A$ の固有値を求めよ．\n  \\item $K(X,Y)=\\mathrm{tr}(F_XF_Y)$ について $K(X,Y)=4\\,\\mathrm{tr}(XY)$ を示し，基底 $H,E,F$ に関する $K$ の行列を求めよ．\n\\end{enumerate}"
+   "tex": "$V$ を，トレースが $0$ の2次の実行列の空間とし，$H=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，$E=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，$F=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ をその基底とする．$A\\in V$ に対し，$V$ の線形変換 $T_A$ を $T_A(X)=AX-XA$ で定める．\n\\begin{enumerate}\n\\item $T_A$ の固有多項式を，$\\det A$ を用いて表せ．\n\\item $T_A$ が（実数の範囲で）対角化可能であるための必要十分条件を，$A$ について求めよ．\n\\item $K(X,Y)=\\operatorname{tr}(T_XT_Y)$（$X,Y\\in V$）を，$\\operatorname{tr}(XY)$ を用いて表せ．また，2次形式 $K(X,X)$ の符号（正の固有値の個数と負の固有値の個数）を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $0,\\pm4$；$0,\\pm2i$　(3) $\\begin{pmatrix}8&0&0\\\\0&0&4\\\\0&4&0\\end{pmatrix}$"
+   "tex": "(1) $\\lambda(\\lambda^2+4\\det A)$ (2) $\\det A<0$ または $A=O$ (3) $K(X,Y)=4\\operatorname{tr}(XY)$，正が $2$ 個，負が $1$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ の固有値 $\\pm\\mu$（$\\mu^2=-\\det A=a^2+bc$）．$F_A$ の固有値は差 $0,\\pm2\\mu$．\n(2) $\\det A=-4$ と $1$．\n(3) 両辺とも双線形かつ対称で，基底上の値 $K(H,H)=8$，$K(E,F)=4$ などを比べる．"
+    "tex": "(1) $A=aH+bE+cF=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ とする．$HE-EH=2E$，$HF-FH=-2F$，$EF-FE=H$ なので\n\\[T_A(H)=-2bE+2cF,\\quad T_A(E)=-cH+2aE,\\quad T_A(F)=bH-2aF.\\]\n基底 $H,E,F$ についての表現行列の固有多項式は\n\\[\\begin{vmatrix}\\lambda&c&-b\\\\2b&\\lambda-2a&0\\\\-2c&0&\\lambda+2a\\end{vmatrix}=\\lambda(\\lambda^2-4a^2)-2bc(\\lambda+2a)-2bc(\\lambda-2a)=\\lambda\\{\\lambda^2-4(a^2+bc)\\}.\\]\n$\\det A=-(a^2+bc)$ なので，固有多項式は $\\boldsymbol{\\lambda(\\lambda^2+4\\det A)}$．\n\n(2) ・$\\det A<0$ のとき，固有値は $0,\\pm2\\sqrt{-\\det A}$ で，異なる3つの実数だから，対角化可能である．\n\n・$\\det A>0$ のとき，実数でない固有値をもつので，実数の範囲で対角化可能でない．\n\n・$\\det A=0$ のとき，固有値は $0$ だけなので，対角化可能なら $T_A=0$ である．(1) の表現行列から，$T_A=0$ は $a=b=c=0$，すなわち $A=O$ と同値である．\n\nよって，条件は $\\boldsymbol{\\det A<0}$ または $\\boldsymbol{A=O}$．\n\n(3) $T_A$ の（複素数の範囲での）固有値は $0,\\mu,-\\mu$（$\\mu^2=-4\\det A$）なので，$K(A,A)=\\operatorname{tr}(T_A^2)=2\\mu^2=-8\\det A$．一方，$\\operatorname{tr}(A^2)=2(a^2+bc)=-2\\det A$．よって，すべての $A\\in V$ で $K(A,A)=4\\operatorname{tr}(A^2)$．$K(X,Y)$ と $4\\operatorname{tr}(XY)$ はどちらも対称な双線形形式で，対称な双線形形式 $S$ は $S(X,Y)=\\frac12\\{S(X+Y,X+Y)-S(X,X)-S(Y,Y)\\}$ で決まるから，$\\boldsymbol{K(X,Y)=4\\operatorname{tr}(XY)}$．\n\n$X=aH+bE+cF$ とすると\n\\[K(X,X)=8(a^2+bc)=8a^2+2(b+c)^2-2(b-c)^2.\\]\nよって，正の固有値は $\\boldsymbol2$ 個，負の固有値は $\\boldsymbol1$ 個である．"
    }
   ],
   "idea": {
-   "tex": "(1) $A=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ の固有値 $\\pm\\mu$（$\\mu^2=-\\det A=a^2+bc$）．$F_A$ の固有値は差 $0,\\pm2\\mu$．\n(2) $\\det A=-4$ と $1$．\n(3) 両辺とも双線形かつ対称で，基底上の値 $K(H,H)=8$，$K(E,F)=4$ などを比べる．"
+   "tex": "基底の間の交換子 $HE-EH=2E$，$HF-FH=-2F$，$EF-FE=H$ から，$T_A$ の表現行列が書ける．$\\operatorname{tr}(T_A^2)$ は固有値の2乗の和なので，(1) から読み取れる．"
   },
   "methods": [],
   "tags": [

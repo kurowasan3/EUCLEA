@@ -3861,23 +3861,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "ノルムを達成する汎関数：$\\ell^1$ の元には $\\ell^\\infty$ の符号列，$c_0^*=\\ell^1$ の元がノルムを達成する $\\iff$ 有限台",
-  "topic": "ノルムを達成する汎関数：$\\ell^1$ の元には $\\ell^\\infty$ の符号列，$c_0^*=\\ell^1$ の元がノルムを達成する $\\iff$ 有限台",
+  "theme": "ノルムを達成する線形汎関数",
+  "topic": "ノルムを達成する線形汎関数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x=(2^{-n})_{n\\ge0}$ の符号を交互にした $x=((-\\frac12)^n)\\in\\ell^1$ に対し，$\\|f\\|_\\infty=1$，$f(x)=\\|x\\|_1$ となる $f\\in\\ell^\\infty$ を求めよ．\n  \\item $y\\in\\ell^1=c_0^*$，$\\|y\\|_1=1$ が $c_0$ の単位球上でノルムを達成する（$|\\sum y_nx_n|=1$ となる $\\|x\\|_\\infty\\le1$ の $x\\in c_0$ が存在する）ための必要十分条件は，$y$ が有限個を除いて 0 であることを示せ．\n\\end{enumerate}"
+   "tex": "$c_0$ を，$0$ に収束する複素数列の空間とし，ノルムを $\\|x\\|_\\infty=\\max|x_n|$ とする．$c_0$ の連続な線形汎関数は，$y\\in\\ell^1$ により $F_y(x)=\\displaystyle\\sum_{n=0}^\\infty y_nx_n$ とただ1通りに表され，$\\|F_y\\|=\\|y\\|_1$ である．\n\\begin{enumerate}\n\\item $\\ell^1$ の元 $x=\\left(\\left(-\\dfrac12\\right)^n\\right)_{n\\ge0}$ に対し，$\\|f\\|_\\infty=1$，$\\displaystyle\\sum_{n=0}^\\infty f_nx_n=\\|x\\|_1$ となる有界数列 $f=(f_n)$ をすべて求めよ．\n\\item $y\\in\\ell^1$，$y\\ne0$ とする．$|F_y(x)|=\\|y\\|_1$，$\\|x\\|_\\infty\\le1$ となる $x\\in c_0$ があるための必要十分条件は，$y_n\\ne0$ となる $n$ が有限個であることを示せ．\n\\item $c_0$ は回帰的でない（自然な写像 $c_0\\to c_0^{**}$ が全射でない）ことを，(2) とハーン・バナッハの定理を用いて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f=((-1)^n)$，$\\|x\\|_1=2$"
+   "tex": "(1) $f_n=(-1)^n$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 等号には $y_n\\ne0$ のすべての $n$ で $|x_n|=1$ が必要．$x\\in c_0$ なのでそのような $n$ は有限個．"
+    "tex": "(1) $\\|x\\|_1=\\sum2^{-n}=2$．$|f_n|\\le1$ なので，$\\operatorname{Re}(f_nx_n)\\le|x_n|$ で，和が $\\sum|x_n|$ に等しくなるのは，すべての $n$ で $\\operatorname{Re}(f_nx_n)=|x_n|$，すなわち $f_nx_n=|x_n|$ のときに限る．$x_n\\ne0$ なので $f_n=\\frac{|x_n|}{x_n}=(-1)^n$．逆に，これは条件をみたす．よって $\\boldsymbol{f_n=(-1)^n}$ だけである．\n\n(2) \\textbf{必要}　$x\\in c_0$，$\\|x\\|_\\infty\\le1$，$|F_y(x)|=\\|y\\|_1$ とする．\n\\[\\|y\\|_1=\\left|\\sum y_nx_n\\right|\\le\\sum|y_n||x_n|\\le\\sum|y_n|=\\|y\\|_1\\]\nなので，$\\sum|y_n|(1-|x_n|)=0$．各項は $0$ 以上だから，$y_n\\ne0$ となるすべての $n$ で $|x_n|=1$．$x_n\\to0$ なので，$|x_n|=1$ となる $n$ は有限個である．よって，$y_n\\ne0$ となる $n$ も有限個である．\n\n\\textbf{十分}　$y_n\\ne0$ となる $n$ が有限個なら，$y_n\\ne0$ で $x_n=\\frac{\\overline{y_n}}{|y_n|}$，$y_n=0$ で $x_n=0$ とすると，$x\\in c_0$，$\\|x\\|_\\infty=1$，$F_y(x)=\\sum|y_n|=\\|y\\|_1$．\n\n(3) $c_0$ が回帰的とする．$y=(2^{-n-1})_{n\\ge0}$ とすると，$\\|F_y\\|=\\|y\\|_1=1$．ハーン・バナッハの定理から，$c_0^*$ の連続な線形汎関数 $\\Lambda\\in c_0^{**}$ で，$\\|\\Lambda\\|=1$，$\\Lambda(F_y)=\\|F_y\\|=1$ となるものがある．回帰的なので，$\\Lambda(F)=F(x)$（$F\\in c_0^*$）となる $x\\in c_0$ があり，$\\|x\\|_\\infty=\\|\\Lambda\\|=1$．よって $F_y(x)=1=\\|y\\|_1$ となるが，$y_n$ はすべて $0$ でないので，(2) に反する．したがって，$c_0$ は回帰的でない．"
    }
   ],
   "idea": {
-   "tex": "(2) 等号には $y_n\\ne0$ のすべての $n$ で $|x_n|=1$ が必要．$x\\in c_0$ なのでそのような $n$ は有限個．"
+   "tex": "和の絶対値が $\\sum|y_n|$ に等しくなるには，$y_n\\ne0$ となるすべての $n$ で $|x_n|=1$ でなければならない．$0$ に収束する数列では，これは有限個の $n$ でしか起こらない．"
   },
   "methods": [],
   "tags": [
@@ -28395,23 +28395,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "円周上の偶関数の畳み込み平方根・立方根の存在と一意性",
-  "topic": "円周上の偶関数の畳み込み平方根・立方根の存在と一意性",
+  "theme": "畳み込みについての平方根と立方根",
+  "topic": "畳み込みについての平方根と立方根",
   "statement": {
-   "tex": "$E$ を $\\mathbb R/\\mathbb Z$ 上の滑らかな実数値偶関数の空間とし，$g^{*k}$ を $k$ 重の畳み込みとする．\n\\begin{enumerate}\n  \\item 任意の $f\\in E$ に対し $g^{*3}=f$ をみたす $g\\in E$ がただ一つ存在することを示せ．\n  \\item $g^{*2}=f$ が $E$ 内で解をもつためには $\\hat f(n)\\geqq0$（全 $n$）が必要であることを示し，$\\hat f(n)\\neq0$ となる $n\\geqq0$ が $N$ 個なら解はちょうど $2^N$ 個あることを示せ．\n  \\item $f(x)=1+\\cos2\\pi x$ に対し $g^{*3}=f$ の解と $g^{*2}=f$ の解をすべて求めよ．\n\\end{enumerate}"
+   "tex": "周期 $1$ の，実数値で $C^\\infty$ 級の偶関数の全体を $E$ とする．$f,g\\in E$ に対し $(f*g)(x)=\\displaystyle\\int_0^1f(x-y)g(y)\\,dy$，$\\widehat f(n)=\\displaystyle\\int_0^1f(x)e^{-2\\pi inx}dx$（$n$ は整数）とし，$g^{*k}$ を $g$ の $k$ 個の畳み込みとする．周期 $1$ の連続関数 $f$ が $C^\\infty$ 級であることは，どの $m\\ge0$ についても $|n|^m\\widehat f(n)$ が有界であることと同値であることを用いてよい．\n\\begin{enumerate}\n\\item $f\\in E$ に対し，$g^{*3}=f$ となる $g\\in E$ がただ1つあることを示せ．\n\\item $f\\in E$ に対し，$g^{*2}=f$ となる $g\\in E$ があるための必要十分条件は，すべての $n$ で $\\widehat f(n)\\ge0$ であることを示せ．また，このとき，$\\widehat f(n)\\ne0$ となる $n\\ge0$ がちょうど $N$ 個（有限）なら，$g$ は何個あるか．\n\\item $f(x)=1+\\cos2\\pi x$ のとき，$g^{*3}=f$ となる $g\\in E$ と，$g^{*2}=f$ となる $g\\in E$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\hat g(n)=\\hat f(n)^{1/3}$（実数の 3 乗根）；$|\\hat g(n)|=|\\hat f(n)|^{1/3}$ は急減少で $g$ は滑らか　(2) 偶実関数の Fourier 係数は実数で $\\hat g(n)^2=\\hat f(n)$；$\\hat g(n)=\\hat g(-n)$ の符号を各 $n\\geqq0$ で独立に選べる　(3) $g^{*3}=f$：$g=1+2^{2/3}\\cos2\\pi x$；$g^{*2}=f$：$g=\\pm1\\pm\\sqrt2\\cos2\\pi x$ の 4 個"
+   "tex": "(1) 証明 (2) 証明，$2^N$ 個 (3) $g^{*3}=f$：$g(x)=1+2^{2/3}\\cos2\\pi x$，$g^{*2}=f$：$g(x)=\\pm1\\pm\\sqrt2\\cos2\\pi x$（符号は任意の4個）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\widehat{g*h}=\\hat g\\hat h$．$\\hat f(0)=1$，$\\hat f(\\pm1)=\\frac12$ より 3 乗根は $2^{-1/3}$，平方根は $\\pm2^{-1/2}$．"
+    "tex": "$\\widehat{f*g}(n)=\\widehat f(n)\\widehat g(n)$ である．$f\\in E$ なら，偶関数で実数値なので，$\\widehat f(n)$ は実数で $\\widehat f(-n)=\\widehat f(n)$．逆に，実数列 $(c_n)$ が $c_{-n}=c_n$ をみたし，どの $m$ でも $|n|^mc_n$ が有界なら，$\\sum c_ne^{2\\pi inx}$ は，$c_n$ をフーリエ係数とする $E$ の元である．また，$E$ の元はフーリエ係数で決まる．\n\n(1) $g^{*3}=f$ は，すべての $n$ で $\\widehat g(n)^3=\\widehat f(n)$ となることと同値である．$\\widehat g(n)$ は実数なので，$\\widehat g(n)$ は $\\widehat f(n)$ の実数の3乗根にただ1つに決まる．逆に，それを $c_n$ とすると，$c_{-n}=c_n$ で，$|n|^m|c_n|=\\left(|n|^{3m}|\\widehat f(n)|\\right)^{1/3}$ は有界だから，$c_n$ をフーリエ係数とする $g\\in E$ がある．よって，$g$ はただ1つある．\n\n(2) $g^{*2}=f$ は，すべての $n$ で $\\widehat g(n)^2=\\widehat f(n)$ となることと同値である．$\\widehat g(n)$ は実数なので，$\\widehat f(n)\\ge0$ が必要である．\n\n逆に，すべての $n$ で $\\widehat f(n)\\ge0$ とする．$n\\ge0$ ごとに符号 $\\varepsilon_n=\\pm1$ を選び，$c_n=c_{-n}=\\varepsilon_n\\sqrt{\\widehat f(n)}$ とすると，$|n|^m|c_n|=\\left(|n|^{2m}\\widehat f(n)\\right)^{1/2}$ は有界なので，$c_n$ をフーリエ係数とする $g\\in E$ があり，$g^{*2}=f$．また，解はすべてこの形である．\n\n符号の選び方で $g$ が変わるのは，$\\widehat f(n)\\ne0$ となる $n\\ge0$ だけで，そこでは2通りずつを独立に選べる．よって，$g$ は $\\boldsymbol{2^N}$ 個ある．\n\n(3) $\\widehat f(0)=1$，$\\widehat f(\\pm1)=\\frac12$ で，ほかは $0$ である．\n\n$g^{*3}=f$：$\\widehat g(0)=1$，$\\widehat g(\\pm1)=2^{-1/3}$ なので，$\\boldsymbol{g(x)=1+2^{2/3}\\cos2\\pi x}$．\n\n$g^{*2}=f$：$\\widehat g(0)=\\pm1$，$\\widehat g(1)=\\widehat g(-1)=\\pm\\frac1{\\sqrt2}$ なので，$\\boldsymbol{g(x)=\\pm1\\pm\\sqrt2\\cos2\\pi x}$（符号は任意で，$4$ 個）．"
    }
   ],
   "idea": {
-   "tex": "$\\widehat{g*h}=\\hat g\\hat h$．$\\hat f(0)=1$，$\\hat f(\\pm1)=\\frac12$ より 3 乗根は $2^{-1/3}$，平方根は $\\pm2^{-1/2}$．"
+   "tex": "フーリエ係数をとると，畳み込みは積に変わり，方程式は，各 $n$ ごとの実数の方程式 $c^3=\\widehat f(n)$，$c^2=\\widehat f(n)$ に分かれる．解を集めた数列が滑らかな関数の係数になるかは，減り方で確かめる．"
   },
   "methods": [],
   "tags": [

@@ -1936,23 +1936,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "片側超曲面には余法1形式が大域的に取れない",
-  "topic": "片側超曲面には余法1形式が大域的に取れない",
+  "theme": "超曲面の接空間を核とする1次微分形式",
+  "topic": "超曲面の接空間を核とする1次微分形式",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 閉多様体 $M$ の閉超曲面 $N$ について，$N$ の近傍 $U$ 上で「$q\\in N$ で $\\theta_q\\ne0$，$\\ker\\theta_q=T_qN$」となる1形式 $\\theta$ が存在するならば，$N$ の法束は自明であることを示せ．\n  \\item $N=\\mathbb RP^1\\subset M=\\mathbb RP^2$ ではそのような $\\theta$ が存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$M$ を $2$ 次元以上の多様体，$N$ を $M$ のコンパクトな（境界のない）超曲面とする．$N$ の近傍で定義された1次微分形式 $\\theta$ で，$N$ の各点 $q$ で $\\theta_q$ の核が $T_qN$ に等しくなるものを，$N$ の定義形式とよぶ．$N$ の法束を，$q\\in N$ の上のファイバーが $T_qM/T_qN$ である直線束とする．\n\\begin{enumerate}\n\\item $N$ の定義形式があることと，$N$ の法束が自明であることは同値であることを示せ．\n\\item $M=\\mathbb{RP}^2$，$N=\\mathbb{RP}^1=\\{(x_1:x_2:x_3)\\in\\mathbb{RP}^2\\mid x_3=0\\}$ のとき，$N$ の定義形式は存在しないことを示せ．\n\\item $M$ が向き付け可能なとき，$N$ の定義形式があることと，$N$ が向き付け可能であることは同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "証明"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\theta|_N$ は $T_qM\\to\\mathbb R$ で $T_qN$ を核とするので，法束 $\\nu_q=T_qM/T_qN$ 上の至る所非零な線形形式 $\\nu\\to\\mathbb R$ を与え，$\\nu\\cong N\\times\\mathbb R$．\n(2) $\\mathbb RP^1$ の $\\mathbb RP^2$ における管状近傍はメビウスの帯で，法束は非自明（自明なら近傍が $S^1\\times(-1,1)$ で $\\mathbb RP^2\\setminus N$ が2成分になるが，$\\mathbb RP^2\\setminus\\mathbb RP^1$ は円板で連結）．(1) より $\\theta$ は存在しない．"
+    "tex": "(1) $\\theta$ を定義形式とする．$\\theta_q$ は $T_qN$ の上で $0$ なので，$T_qM/T_qN$ の上の1次関数を定め，核が $T_qN$ に等しいから，これは同型 $T_qM/T_qN\\to\\mathbb R$ である．$q$ について滑らかなので，法束は $N\\times\\mathbb R$ と同型で，自明である．\n\n逆に，法束が自明とする．管状近傍の定理から，$N$ の近傍は，$N\\times\\{0\\}$ を $N$ に対応させて $N\\times(-1,1)$ と微分同相である．$(-1,1)$ の座標を $t$ とし，$\\theta=dt$ とすると，$N$ の点での核は $T_qN$ なので，定義形式である．\n\n(2) $\\pi:S^2\\to\\mathbb{RP}^2$ を自然な2重被覆，$\\alpha(x)=-x$ とする．$\\pi\\circ\\alpha=\\pi$ である．定義形式 $\\theta$ があるとして，$\\widetilde\\theta=\\pi^*\\theta$ とおく．$\\widetilde\\theta$ は赤道 $C=\\{x_3=0\\}$ の近傍で定義され，$\\alpha^*\\widetilde\\theta=\\widetilde\\theta$．$\\pi$ は局所的に微分同相で，$\\pi(C)=N$ だから，$C$ の各点で $\\widetilde\\theta$ の核は $C$ の接線である．\n\n$q\\in C$ での $S^2$ の接ベクトルとして，$e_3=(0,0,1)$ をとる．$e_3$ は $C$ に接しないので，$h(q)=\\widetilde\\theta_q(e_3)$ は $0$ にならない連続関数である．$d\\alpha(e_3)=-e_3$（点 $-q$ での接ベクトル）なので\n\\[h(q)=(\\alpha^*\\widetilde\\theta)_q(e_3)=\\widetilde\\theta_{-q}(-e_3)=-h(-q).\\]\n$C$ は連結で，$h(q)$ と $h(-q)$ は符号が反対だから，中間値の定理により，$h$ は $C$ のどこかで $0$ になる．これは矛盾である．よって，定義形式は存在しない．\n\n(3) $M$ は $N$ の近傍に向きをもつ．$m=\\dim M$ とする．\n\n$N$ の定義形式 $\\theta$ があるとする．$q\\in N$ で，$\\theta_q(\\nu)>0$ となる $\\nu\\in T_qM$ をとり，$T_qN$ の基底 $e_1,\\dots,e_{m-1}$ が正であることを，$\\nu,e_1,\\dots,e_{m-1}$ が $M$ の正の基底であることと定める．$\\nu$ を選び直しても，差は $T_qN$ の元と正の定数倍だけなので，これは $\\nu$ によらず，$q$ について連続である．よって，$N$ は向き付け可能である．\n\n逆に，$N$ が向き付け可能とする．$N$ に向きを決め，$\\nu\\in T_qM/T_qN$（$\\nu\\ne0$）が正であることを，$T_qN$ の正の基底 $e_1,\\dots,e_{m-1}$ について $\\nu,e_1,\\dots,e_{m-1}$ が $M$ の正の基底であることと定める．これで法束の各ファイバーに，$q$ について連続に向きが付く．$M$ にリーマン計量を入れ，$N$ に垂直な長さ $1$ の正のベクトルを各点で選ぶと，$0$ にならない滑らかな切断になるので，法束は自明である．(1) から，定義形式がある．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\theta|_N$ は $T_qM\\to\\mathbb R$ で $T_qN$ を核とするので，法束 $\\nu_q=T_qM/T_qN$ 上の至る所非零な線形形式 $\\nu\\to\\mathbb R$ を与え，$\\nu\\cong N\\times\\mathbb R$．\n(2) $\\mathbb RP^1$ の $\\mathbb RP^2$ における管状近傍はメビウスの帯で，法束は非自明（自明なら近傍が $S^1\\times(-1,1)$ で $\\mathbb RP^2\\setminus N$ が2成分になるが，$\\mathbb RP^2\\setminus\\mathbb RP^1$ は円板で連結）．(1) より $\\theta$ は存在しない．"
+   "tex": "定義形式は，法束の各ファイバーに $0$ でない1次関数を連続に選ぶことと同じである．(2) では，球面に引き戻すと，赤道を半周して対蹠点に移ったときに符号が変わることになり，どこかで $0$ にならなければならない．"
   },
   "methods": [],
   "tags": [

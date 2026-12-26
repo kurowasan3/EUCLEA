@@ -8225,23 +8225,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$f\\in L^1[0,1]$ なら $\\int(\\frac{|f|}x)^\\alpha<\\infty$（$\\alpha<\\frac12$），$\\alpha=\\frac12$ では $f=\\frac1{x\\log^2(1/x)}$ が反例",
-  "topic": "$f\\in L^1[0,1]$ なら $\\int(\\frac{|f|}x)^\\alpha<\\infty$（$\\alpha<\\frac12$），$\\alpha=\\frac12$ では $f=\\frac1{x\\log^2(1/x)}$ が反例",
+  "theme": "可積分関数から作った関数の可積分性",
+  "topic": "可積分関数から作った関数の可積分性",
   "statement": {
-   "tex": "$f\\in L^1[0,1]$ とする．\n\\begin{enumerate}\n  \\item $xf\\in L^1$ を示せ．\n  \\item $0<\\alpha<\\frac12$ で $\\int_0^1\\left(\\frac{|f|}x\\right)^\\alpha dx<\\infty$ を示せ．\n  \\item $\\alpha=\\frac12$ では成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$f$ を $(0,1)$ の上の可積分関数，$\\alpha>0$ とし，$I_\\alpha(f)=\\displaystyle\\int_0^1\\left(\\frac{|f(x)|}x\\right)^\\alpha dx$ とおく．\n\\begin{enumerate}\n\\item $0<\\alpha<\\dfrac12$ のとき，$f$ によらない定数 $C_\\alpha$ があって，$I_\\alpha(f)\\le C_\\alpha\\left(\\displaystyle\\int_0^1|f(x)|\\,dx\\right)^\\alpha$ となることを示せ．\n\\item $I_{1/2}(f)=\\infty$ となる可積分関数 $f$ の例を挙げよ．\n\\item $0<\\alpha<\\dfrac12$ のとき，(1) の $C_\\alpha$ のうち最小のものを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $f=\\frac1{x\\log^2(e/x)}$（$\\in L^1$）で $\\left(\\frac fx\\right)^{1/2}=\\frac1{x\\log(e/x)}$ は可積分でない"
+   "tex": "(1) 証明 (2) 例：$f(x)=\\dfrac1{x\\left(\\log\\frac ex\\right)^2}$ (3) $\\left(\\dfrac{1-\\alpha}{1-2\\alpha}\\right)^{1-\\alpha}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) ヘルダー（指数 $\\frac1\\alpha$，$\\frac1{1-\\alpha}$）：$\\int|f|^\\alpha x^{-\\alpha}\\le\\|f\\|_1^\\alpha\\left(\\int x^{-\\frac\\alpha{1-\\alpha}}\\right)^{1-\\alpha}$，$\\frac\\alpha{1-\\alpha}<1$．"
+    "tex": "(1) $p=\\frac1\\alpha$，$q=\\frac1{1-\\alpha}$ とすると，$\\frac1p+\\frac1q=1$．ヘルダーの不等式から\n\\[I_\\alpha(f)=\\int_0^1|f|^\\alpha x^{-\\alpha}dx\\le\\left(\\int_0^1|f|\\,dx\\right)^\\alpha\\left(\\int_0^1x^{-\\frac\\alpha{1-\\alpha}}dx\\right)^{1-\\alpha}.\\]\n$\\alpha<\\frac12$ なので $\\frac\\alpha{1-\\alpha}<1$ で，最後の積分は $\\frac1{1-\\frac\\alpha{1-\\alpha}}=\\frac{1-\\alpha}{1-2\\alpha}$ に収束する．よって，$C_\\alpha=\\left(\\frac{1-\\alpha}{1-2\\alpha}\\right)^{1-\\alpha}$ とすればよい．\n\n(2) $\\boldsymbol{f(x)=\\frac1{x\\left(\\log\\frac ex\\right)^2}}$ とする．$s=\\log\\frac ex$ とおくと，$\\frac{dx}x=-ds$ で，$x$ が $0$ から $1$ まで動くとき $s$ は $\\infty$ から $1$ まで動くので\n\\[\\int_0^1f(x)\\,dx=\\int_1^\\infty\\frac{ds}{s^2}=1,\\qquad I_{1/2}(f)=\\int_0^1\\frac{dx}{x\\log\\frac ex}=\\int_1^\\infty\\frac{ds}s=\\infty.\\]\n\n(3) (1) から，$\\left(\\frac{1-\\alpha}{1-2\\alpha}\\right)^{1-\\alpha}$ は条件をみたす．$f(x)=x^{-\\frac\\alpha{1-\\alpha}}$ とすると，$f$ は可積分で，$\\int_0^1f\\,dx=\\frac{1-\\alpha}{1-2\\alpha}$．また\n\\[\\left(\\frac fx\\right)^\\alpha=x^{-\\alpha\\left(\\frac\\alpha{1-\\alpha}+1\\right)}=x^{-\\frac\\alpha{1-\\alpha}}\\]\nなので，$I_\\alpha(f)=\\frac{1-\\alpha}{1-2\\alpha}$．よって，$C_\\alpha$ が条件をみたすなら\n\\[C_\\alpha\\ge\\frac{I_\\alpha(f)}{\\left(\\int_0^1f\\,dx\\right)^\\alpha}=\\left(\\frac{1-\\alpha}{1-2\\alpha}\\right)^{1-\\alpha}.\\]\nしたがって，最小のものは $\\boldsymbol{\\left(\\frac{1-\\alpha}{1-2\\alpha}\\right)^{1-\\alpha}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) ヘルダー（指数 $\\frac1\\alpha$，$\\frac1{1-\\alpha}$）：$\\int|f|^\\alpha x^{-\\alpha}\\le\\|f\\|_1^\\alpha\\left(\\int x^{-\\frac\\alpha{1-\\alpha}}\\right)^{1-\\alpha}$，$\\frac\\alpha{1-\\alpha}<1$．"
+   "tex": "$|f|^\\alpha$ と $x^{-\\alpha}$ の積とみて，ヘルダーの不等式を使う．$x$ のべきが可積分である条件から，$\\alpha=\\frac12$ が境目になる．最小の定数は，ヘルダーの不等式で等号が成り立つ $f$ を探せば分かる．"
   },
   "methods": [],
   "tags": [
@@ -8366,23 +8366,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "正測度集合は密度 $\\alpha$ を超える区間をもつ，シュタインハウスの定理：$E-E$ は 0 の近傍を含む",
-  "topic": "正測度集合は密度 $\\alpha$ を超える区間をもつ，シュタインハウスの定理：$E-E$ は 0 の近傍を含む",
+  "theme": "測度が正の集合の差集合",
+  "topic": "測度が正の集合の差集合",
   "statement": {
-   "tex": "$E\\subset\\mathbb R$ を可測，$m(E)>0$ とする．\n\\begin{enumerate}\n  \\item 任意の $\\alpha\\in(0,1)$ に対し $m(E\\cap I)>\\alpha m(I)$ となる区間 $I$ が存在することを示せ．\n  \\item $E-E=\\{x-y:x,y\\in E\\}$ が 0 を内部に含むことを示せ．\n\\end{enumerate}"
+   "tex": "$m$ をルベーグ測度，$E\\subset\\mathbb R$ を可測集合で $m(E)>0$ とする．\n\\begin{enumerate}\n\\item $0<\\alpha<1$ となるどの $\\alpha$ に対しても，$m(E\\cap I)>\\alpha\\,m(I)$ となる有界な開区間 $I$ があることを示せ．\n\\item $E-E=\\{x-y\\mid x,y\\in E\\}$ は，$0$ を含むある開区間を含むことを示せ．\n\\item 加法群 $\\mathbb R$ の部分群 $G$ が可測で，$G\\ne\\mathbb R$ なら，$m(G)=0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\alpha=\\frac34$ の区間 $I$ をとり，$|t|<\\frac{m(I)}2$ なら $E\\cap I$ と $(E\\cap I)+t$ が交わる"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 開集合 $U\\supset E$ で $m(U)<\\frac1\\alpha m(E)$，$U$ を区間の和に分解．\n(2) $(E\\cap I)\\cup(E\\cap I+t)\\subset I\\cup(I+t)$ の測度比較．"
+    "tex": "(1) $E$ を $E\\cap(-R,R)$（$R$ は十分大きい）に変えて，$0<m(E)<\\infty$ としてよい．$\\frac{m(E)}\\alpha>m(E)$ なので，外側からの近似により，$E\\subset U$，$m(U)<\\frac{m(E)}\\alpha$ となる開集合 $U$ がある．$U$ は，互いに交わらない可算個の開区間 $I_j$ の和で，$m(U)<\\infty$ だから，どの $I_j$ も有界である．\n\nすべての $j$ で $m(E\\cap I_j)\\le\\alpha\\,m(I_j)$ とすると，和をとって $m(E)\\le\\alpha\\,m(U)<m(E)$ となり，矛盾する．よって，$m(E\\cap I_j)>\\alpha\\,m(I_j)$ となる $j$ がある．\n\n(2) (1) で $\\alpha=\\frac34$ として $I$ をとり，$F=E\\cap I$ とする．$|t|<\\frac12m(I)$ とする．$F$ と $F+t$ が交わらないとすると，どちらも $I\\cup(I+t)$ に含まれ，この集合の測度は $m(I)+|t|$ 以下なので\n\\[\\frac32m(I)<2m(F)=m(F\\cup(F+t))\\le m(I)+|t|<\\frac32m(I)\\]\nとなり，矛盾する．よって，$x=y+t$ となる $x,y\\in F\\subset E$ があり，$t=x-y\\in E-E$．したがって，$E-E$ は開区間 $\\left(-\\frac12m(I),\\frac12m(I)\\right)$ を含む．\n\n(3) $m(G)>0$ とする．$G$ は部分群なので $G-G=G$ で，(2) から，ある $\\varepsilon>0$ について $(-\\varepsilon,\\varepsilon)\\subset G$．任意の $x\\in\\mathbb R$ に対し，自然数 $n$ を $\\frac{|x|}n<\\varepsilon$ となるようにとると，$\\frac xn\\in G$ で，$x=n\\cdot\\frac xn\\in G$．よって $G=\\mathbb R$ となる．対偶をとって，$G\\ne\\mathbb R$ なら $m(G)=0$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 開集合 $U\\supset E$ で $m(U)<\\frac1\\alpha m(E)$，$U$ を区間の和に分解．\n(2) $(E\\cap I)\\cup(E\\cap I+t)\\subset I\\cup(I+t)$ の測度比較．"
+   "tex": "測度が正の集合は，ある区間をほとんど埋めつくす．その区間の中の部分を少しだけずらしても，2つがどちらも狭い範囲に収まるので，交わらずにはいられない．"
   },
   "methods": [],
   "tags": [

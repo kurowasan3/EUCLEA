@@ -8352,23 +8352,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "混合境界条件の x'' のグリーン関数，非同次問題の解と固有値近傍での極の留数",
-  "topic": "混合境界条件の x'' のグリーン関数，非同次問題の解と固有値近傍での極の留数",
+  "theme": "固有値の近くでの境界値問題の解",
+  "topic": "固有値の近くでの境界値問題の解",
   "statement": {
-   "tex": "$[0,1]$ 上で 2 回連続微分可能で $x(0)=0$，$x'(1)=0$ を満たす関数全体を $\\Gamma$ とし，$\\Gamma$ 上で $Lx=x''$ を考える．\n\\begin{enumerate}\n\\item $L$ の固有値 $l_n$ と，$\\int_0^1\\varphi_n^2dt=1$ と正規化した固有関数 $\\varphi_n$ を求めよ．\n\\item $l=-k^2$（$k>0$，$\\cos k\\neq0$）のとき $L-l$ のグリーン関数 $G(t,\\tau)$ を求め，それを用いて $x''+k^2x=1$ を満たす $x\\in\\Gamma$ を求めよ．\n\\item (2) の解を $x_k(t)$ とする．$\\lim_{k\\to+0}x_k(t)$ を求め，それが $x''=1$ の $\\Gamma$ における解であることを確かめよ．また $\\lim_{k\\to\\pi/2}\\bigl(k^2-\\frac{\\pi^2}{4}\\bigr)x_k(t)$ を求め，固有関数展開から説明せよ．\n\\end{enumerate}"
+   "tex": "$k>0$，$\\cos k\\ne0$ とし，$[0,1]$ の上の境界値問題 $x''+k^2x=u(t)$，$x(0)=0$，$x'(1)=0$（$u$ は連続関数）を考える．\n\\begin{enumerate}\n\\item $x''=lx$，$x(0)=0$，$x'(1)=0$ が恒等的に $0$ でない解をもつような実数 $l$ をすべて求めよ．\n\\item 解を $x(t)=\\displaystyle\\int_0^1G(t,\\tau)u(\\tau)\\,d\\tau$ と表す連続関数 $G(t,\\tau)$ を求めよ．また，$u=1$ のときの解 $x_k(t)$ を求めよ．\n\\item $\\displaystyle\\lim_{k\\to+0}x_k(t)$ と $\\displaystyle\\lim_{k\\to\\pi/2}\\left(k^2-\\frac{\\pi^2}4\\right)x_k(t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $l_n=-\\dfrac{(2n-1)^2\\pi^2}{4}$，$\\varphi_n=\\sqrt2\\sin\\dfrac{(2n-1)\\pi t}{2}$（$n=1,2,\\dots$）．$l\\ge0$ では非自明解はない．　(2) $x_1=\\sin kt$，$x_2=\\cos k(1-t)$，$W=x_1x_2'-x_1'x_2=-k\\cos k$．$G(t,\\tau)=-\\dfrac{\\sin(k\\min(t,\\tau))\\cos(k(1-\\max(t,\\tau)))}{k\\cos k}$．$x=\\int_0^1G(t,\\tau)\\,d\\tau=\\dfrac1{k^2}\\Bigl(1-\\dfrac{\\cos k(1-t)}{\\cos k}\\Bigr)$．　(3) $\\lim_{k\\to+0}x_k=\\dfrac{t^2}2-t$ で，$x''=1$，$x(0)=0$，$x'(1)=0$ を満たす．$\\lim_{k\\to\\pi/2}(k^2-\\frac{\\pi^2}4)x_k=\\dfrac4\\pi\\sin\\dfrac{\\pi t}2$．実際 $x=\\sum_n\\frac{\\langle1,\\varphi_n\\rangle}{l_n+k^2}\\varphi_n$，$\\langle1,\\varphi_1\\rangle=\\frac{2\\sqrt2}{\\pi}$ で，$n=1$ の項だけが極をもち，その係数は $\\frac{2\\sqrt2}{\\pi}\\cdot\\sqrt2\\sin\\frac{\\pi t}2$．"
+   "tex": "(1) $l=-\\dfrac{(2n-1)^2\\pi^2}4$（$n=1,2,\\dots$） (2) $\\tau\\le t$ で $G=-\\dfrac{\\sin k\\tau\\cos k(1-t)}{k\\cos k}$，$\\tau\\ge t$ で $G=-\\dfrac{\\sin kt\\cos k(1-\\tau)}{k\\cos k}$，$x_k(t)=\\dfrac1{k^2}\\left(1-\\dfrac{\\cos k(1-t)}{\\cos k}\\right)$ (3) $\\dfrac{t^2}2-t$，$\\dfrac4\\pi\\sin\\dfrac{\\pi t}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "左端・右端の条件をそれぞれ満たす解からグリーン関数を作る．$l$ が固有値 $l_1$ に近づくと解は $\\varphi_1$ 方向に $1/(l-l_1)$ 型で発散する．"
+    "tex": "(1) ・$l>0$ のとき，$x(0)=0$ から $x=C\\sinh\\sqrt l\\,t$ で，$x'(1)=C\\sqrt l\\cosh\\sqrt l=0$ から $C=0$．\n\n・$l=0$ のとき，$x=Ct$ で，$x'(1)=C=0$．\n\n・$l=-m^2$（$m>0$）のとき，$x=C\\sin mt$ で，$x'(1)=Cm\\cos m=0$．$C\\ne0$ となるのは $\\cos m=0$，すなわち $m=\\frac{(2n-1)\\pi}2$ のとき．\n\nよって $\\boldsymbol{l=-\\frac{(2n-1)^2\\pi^2}4\\ (n=1,2,\\dots)}$．\n\n(2) $\\tau$ を固定すると，$G$ は，$t\\ne\\tau$ で $x''+k^2x=0$ をみたし，$t=0$ で $G=0$，$t=1$ で $\\frac{\\partial G}{\\partial t}=0$，$t=\\tau$ で連続で，$\\frac{\\partial G}{\\partial t}$ は $t=\\tau$ で $1$ だけ増える．よって，定数 $A$ により，$t\\le\\tau$ で $G=A\\sin kt\\cos k(1-\\tau)$，$t\\ge\\tau$ で $G=A\\sin k\\tau\\cos k(1-t)$ と書け\n\\[Ak\\{\\sin k\\tau\\sin k(1-\\tau)-\\cos k\\tau\\cos k(1-\\tau)\\}=-Ak\\cos k=1.\\]\n$A=-\\frac1{k\\cos k}$ なので\n\\[\\boldsymbol{G(t,\\tau)=\\begin{cases}-\\dfrac{\\sin k\\tau\\cos k(1-t)}{k\\cos k}&(\\tau\\le t)\\\\-\\dfrac{\\sin kt\\cos k(1-\\tau)}{k\\cos k}&(\\tau\\ge t)\\end{cases}}\\]\n$u=1$ のとき\n\\[x_k(t)=-\\frac1{k\\cos k}\\left\\{\\cos k(1-t)\\cdot\\frac{1-\\cos kt}k+\\sin kt\\cdot\\frac{\\sin k(1-t)}k\\right\\}.\\]\n$\\cos kt\\cos k(1-t)-\\sin kt\\sin k(1-t)=\\cos k$ なので\n\\[\\boldsymbol{x_k(t)=\\frac1{k^2}\\left(1-\\frac{\\cos k(1-t)}{\\cos k}\\right)}.\\]\n\n(3) $k\\to+0$ のとき\n\\[x_k(t)=\\frac{\\cos k-\\cos k(1-t)}{k^2\\cos k}\\to-\\frac12+\\frac{(1-t)^2}2=\\boldsymbol{\\frac{t^2}2-t}.\\]\n（これは $x''=1$，$x(0)=0$，$x'(1)=0$ の解である．）\n\n$k\\to\\frac\\pi2$ のとき，$\\cos k=-\\sin\\left(k-\\frac\\pi2\\right)$ から $\\frac{k-\\frac\\pi2}{\\cos k}\\to-1$ なので，$\\frac{k^2-\\frac{\\pi^2}4}{\\cos k}\\to-\\pi$．よって\n\\[\\left(k^2-\\frac{\\pi^2}4\\right)x_k(t)\\to\\frac4{\\pi^2}\\cdot\\pi\\cos\\frac{\\pi(1-t)}2=\\boldsymbol{\\frac4\\pi\\sin\\frac{\\pi t}2}.\\]\n（これは，固有値 $-\\frac{\\pi^2}4$ の固有関数の定数倍である．）"
    }
   ],
   "idea": {
-   "tex": "左端・右端の条件をそれぞれ満たす解からグリーン関数を作る．$l$ が固有値 $l_1$ に近づくと解は $\\varphi_1$ 方向に $1/(l-l_1)$ 型で発散する．"
+   "tex": "グリーン関数は，左端の条件をみたす解と右端の条件をみたす解を，$t=\\tau$ でつないで作る．$-k^2$ が固有値に近づくと，解は，その固有関数の方向に発散する．(3) の後半は，その発散の係数を求めている．"
   },
   "methods": [],
   "tags": [

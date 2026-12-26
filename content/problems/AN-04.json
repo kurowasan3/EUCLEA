@@ -6957,23 +6957,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "$J(t)=\\int_0^\\delta\\frac{\\sqrt{r+t}-\\sqrt t}rdr$ の閉じた形と $\\sqrt t\\log t$ 項：$J=2\\sqrt{t+\\delta}-2\\sqrt t\\log(\\sqrt{t+\\delta}+\\sqrt t)+\\sqrt t\\log t-2\\sqrt t+2\\sqrt t\\log2$",
-  "topic": "$J(t)=\\int_0^\\delta\\frac{\\sqrt{r+t}-\\sqrt t}rdr$ の閉じた形と $\\sqrt t\\log t$ 項：$J=2\\sqrt{t+\\delta}-2\\sqrt t\\log(\\sqrt{t+\\delta}+\\sqrt t)+\\sqrt t\\log t-2\\sqrt t+2\\sqrt t\\log2$",
+  "theme": "対数の項をもつ積分の漸近展開",
+  "topic": "対数の項をもつ積分の漸近展開",
   "statement": {
-   "tex": "$\\delta>0$，$t>0$ に対し $J(t)=\\int_0^\\delta\\frac{\\sqrt{r+t}-\\sqrt t}rdr$ とする．\n\\begin{enumerate}\n  \\item $r=tu$，$w=\\sqrt{1+u}$ と置換して $J(t)=2\\sqrt{t+\\delta}-2\\sqrt t\\log(\\sqrt{t+\\delta}+\\sqrt t)+\\sqrt t\\log t-2\\sqrt t+2\\sqrt t\\log2$ を示せ．\n  \\item $t\\to+0$ で $J(t)=2\\sqrt\\delta+\\sqrt t\\log t+O(\\sqrt t)$ を示せ．\n  \\item 作用素 $L=t\\frac d{dt}-\\frac12$ について $L(\\sqrt t)=0$，$L(\\sqrt t\\log t)=\\sqrt t$ を示し，$L^2$ が $\\sqrt t$ と $\\sqrt t\\log t$ を消すことを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\delta>0$ を定数とし，$t>0$ に対し $J(t)=\\displaystyle\\int_0^\\delta\\frac{\\sqrt{r+t}-\\sqrt t}r\\,dr$ とおく．\n\\begin{enumerate}\n\\item $J(t)$ を，積分を使わずに表せ．\n\\item $t\\to+0$ のとき，$J(t)=c_0+c_1\\sqrt t\\log t+c_2\\sqrt t+O(t)$ となる定数 $c_0,c_1,c_2$ を求めよ．\n\\item $L=t\\dfrac d{dt}-\\dfrac12$ とおく．$t>0$ での微分方程式 $L(Ly)=0$ の一般解を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) 確認"
+   "tex": "(1) $J(t)=2\\sqrt{t+\\delta}-2\\sqrt t+2\\sqrt t\\log2+\\sqrt t\\log t-2\\sqrt t\\log(\\sqrt{t+\\delta}+\\sqrt t)$ (2) $c_0=2\\sqrt\\delta$，$c_1=1$，$c_2=2\\log2-2-\\log\\delta$ (3) $y=\\sqrt t\\,(C_1+C_2\\log t)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int\\frac{\\sqrt{1+u}-1}udu=2w-2\\log(w+1)$．$\\log(\\sqrt{1+\\delta/t}+1)=\\log(\\sqrt{t+\\delta}+\\sqrt t)-\\frac12\\log t$．"
+    "tex": "(1) $r=tu$ とおくと $J(t)=\\sqrt t\\int_0^{\\delta/t}\\frac{\\sqrt{1+u}-1}udu$．さらに $w=\\sqrt{1+u}$ とおくと，$u=w^2-1$，$du=2w\\,dw$ で，$W=\\sqrt{1+\\frac\\delta t}$ とすると\n\\[J(t)=\\sqrt t\\int_1^W\\frac{2w}{w+1}dw=\\sqrt t\\,\\{2(W-1)-2\\log(W+1)+2\\log2\\}.\\]\n$\\sqrt tW=\\sqrt{t+\\delta}$，$\\log(W+1)=\\log(\\sqrt{t+\\delta}+\\sqrt t)-\\frac12\\log t$ なので\n\\[\\boldsymbol{J(t)=2\\sqrt{t+\\delta}-2\\sqrt t+2\\sqrt t\\log2+\\sqrt t\\log t-2\\sqrt t\\log(\\sqrt{t+\\delta}+\\sqrt t)}.\\]\n\n(2) $t\\to+0$ のとき，$\\sqrt{t+\\delta}=\\sqrt\\delta+O(t)$．また，$\\sqrt{t+\\delta}+\\sqrt t=\\sqrt\\delta+O(\\sqrt t)$ なので\n\\[\\log(\\sqrt{t+\\delta}+\\sqrt t)=\\frac12\\log\\delta+O(\\sqrt t).\\]\n(1) に代入して\n\\[J(t)=2\\sqrt\\delta+\\sqrt t\\log t+(2\\log2-2-\\log\\delta)\\sqrt t+O(t).\\]\nよって $\\boldsymbol{c_0=2\\sqrt\\delta,\\ c_1=1,\\ c_2=2\\log2-2-\\log\\delta}$．（$t\\to+0$ で，$1,\\ \\sqrt t\\log t,\\ \\sqrt t,\\ t$ は順に小さくなるので，係数はただ1通りに決まる．）\n\n(3) $y=\\sqrt t\\,v(t)$ とおくと，$t\\frac{dy}{dt}=\\frac12\\sqrt t\\,v+\\sqrt t\\cdot t\\frac{dv}{dt}$ なので，$Ly=\\sqrt t\\cdot t\\frac{dv}{dt}$．もう一度使って\n\\[L(Ly)=\\sqrt t\\cdot t\\frac d{dt}\\left(t\\frac{dv}{dt}\\right).\\]\n$L(Ly)=0$ は $t\\frac{dv}{dt}=C_2$（定数）と同値で，$v=C_1+C_2\\log t$．よって $\\boldsymbol{y=\\sqrt t\\,(C_1+C_2\\log t)}$．（(2) の $\\sqrt t\\log t$ と $\\sqrt t$ の項は，どちらもこの方程式の解である．）"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int\\frac{\\sqrt{1+u}-1}udu=2w-2\\log(w+1)$．$\\log(\\sqrt{1+\\delta/t}+1)=\\log(\\sqrt{t+\\delta}+\\sqrt t)-\\frac12\\log t$．"
+   "tex": "被積分関数は $r$ と $t$ について同次なので，$r=tu$ とおくと，$t$ は，積分の前の因子 $\\sqrt t$ と積分の上端だけに残る．上端が無限大に近づくときの対数の発散が，$\\sqrt t\\log t$ という項を生む．"
   },
   "methods": [],
   "tags": [
@@ -26838,23 +26838,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$az^n+z+1=0$ の小さい根：ニュートンの恒等式による評価",
-  "topic": "$az^n+z+1=0$ の小さい根：ニュートンの恒等式による評価",
+  "theme": "$az^n+z+1=0$ の解の大きさ",
+  "topic": "$az^n+z+1=0$ の解の大きさ",
   "statement": {
-   "tex": "$a\\in\\mathbb{C}\\setminus\\{0\\}$，$n\\ge2$ とする．\n\\begin{enumerate}\n\\item $az^n+z+1=0$ は $|z|\\le n^{1/(n-1)}$ を満たす解をもつことを示せ（$w=1/z$ とおきニュートンの恒等式を使え）．\n\\item $n=2$ では評価 $2$ が最良であることを $a=\\frac14$ で確かめよ．\n\\item $0<|a|<2^{-n}$ ならば $|z|<2$ にちょうど $1$ つの解があることを示せ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ を整数，$a$ を $0$ でない複素数とする．\n\\begin{enumerate}\n\\item $n$ 次方程式 $w^n+w^{n-1}+a=0$ の解を，重複を含めて $w_1,\\dots,w_n$ とし，$p_k=w_1^k+\\cdots+w_n^k$ とおく．$1\\le k\\le n-1$ のとき，$p_k$ を求めよ．\n\\item $az^n+z+1=0$ は，$|z|\\le n^{\\frac1{n-1}}$ をみたす解をもつことを示せ．また，$n=2$ のとき，右辺をこれより小さい定数に変えられないことを示せ．\n\\item $0<|a|<2^{-n}$ のとき，$az^n+z+1=0$ は，$|z|<2$ にちょうど1つの解をもつことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $w$ は $w^n+w^{n-1}+a=0$ の根で，$w^{n-2},\\dots,w$ の係数が $0$．ニュートンの恒等式より冪和 $p_k=(-1)^k\\ (1\\le k\\le n-1)$．$1=|p_{n-1}|\\le n\\max|w_i|^{n-1}$ より $\\max|w_i|\\ge n^{-1/(n-1)}$．　(2) $\\frac{z^2}{4}+z+1=\\frac{(z+2)^2}{4}$ で根は $-2$ のみ．$2^{1/1}=2$ に一致．　(3) $|z|=2$ で $|z+1|\\ge1>|a|2^n=|az^n|$．ルーシェの定理から $z+1$ と同じく $1$ 個．"
+   "tex": "(1) $p_k=(-1)^k$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "逆数の根の冪和が係数の消滅から完全に決まることを使う．$n^{1/(n-1)}\\le2$ より原題の結論も従う．"
+    "tex": "(1) $e_j$ を $w_1,\\dots,w_n$ の $j$ 次の基本対称式とすると，方程式の係数から，$e_1=-1$，$2\\le j\\le n-1$ では $e_j=0$．ニュートンの恒等式\n\\[p_k=e_1p_{k-1}-e_2p_{k-2}+\\cdots+(-1)^{k-2}e_{k-1}p_1+(-1)^{k-1}ke_k\\qquad(1\\le k\\le n)\\]\nから，$p_1=e_1=-1$，$2\\le k\\le n-1$ では $p_k=e_1p_{k-1}=-p_{k-1}$．よって $\\boldsymbol{p_k=(-1)^k}$（$1\\le k\\le n-1$）．\n\n(2) $z=0$ は解でない．$az^n+z+1=0$ を $z^n$ で割り，$w=\\frac1z$ とおくと，$w^n+w^{n-1}+a=0$．$a\\ne0$ なので，この方程式の解は $0$ でなく，2つの方程式の解は $w=\\frac1z$ で対応する．(1) から\n\\[1=|p_{n-1}|\\le\\sum_{j=1}^n|w_j|^{n-1}\\le n\\max_j|w_j|^{n-1}\\]\nなので，$|w_j|\\ge n^{-\\frac1{n-1}}$ となる $j$ がある．$z=\\frac1{w_j}$ は，$|z|\\le n^{\\frac1{n-1}}$ をみたす解である．\n\n$n=2$ のとき，右辺は $2$ である．$a=\\frac14$ とすると，$\\frac14z^2+z+1=\\frac14(z+2)^2$ で，解は $z=-2$ だけだから，$2$ をこれより小さい定数に変えることはできない．\n\n(3) $|z|=2$ の上で\n\\[|az^n|=2^n|a|<1\\le|z|-1\\le|z+1|.\\]\nルーシェの定理から，$az^n+z+1$ の $|z|<2$ での零点の個数は，$z+1$ と同じ $1$ 個である．よって，$|z|<2$ にちょうど1つの解をもつ．"
    }
   ],
   "idea": {
-   "tex": "逆数の根の冪和が係数の消滅から完全に決まることを使う．$n^{1/(n-1)}\\le2$ より原題の結論も従う．"
+   "tex": "$w=\\frac1z$ とおくと，小さい解を探す問題が，大きい $w$ を探す問題に変わる．逆数の方程式には係数が $0$ の項が多く，解の累乗の和が $a$ によらずに決まるので，どれかの解は小さすぎることができない．"
   },
   "methods": [],
   "tags": [
