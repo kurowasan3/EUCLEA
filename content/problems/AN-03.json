@@ -6815,23 +6815,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "微分を表す符号付き測度と全変動のマルコフ下界",
-  "topic": "微分を表す符号付き測度と全変動のマルコフ下界",
+  "theme": "多項式の微分係数を表す符号付き測度",
+  "topic": "多項式の微分係数を表す符号付き測度",
   "statement": {
-   "tex": "$[0,1]$ 上の有限符号付きボレル測度 $\\mu$ で $\\int p\\,d\\mu=p'(0)$ を考える．\n\\begin{enumerate}\n\\item 次数 $\\le2$ のすべての多項式について成り立つ $\\mu=c_0\\delta_0+c_1\\delta_{1/2}+c_2\\delta_1$ を求め，正測度では不可能であることを示せ．\n\\item 次数 $\\le n$ で成り立つ $\\mu$ は全変動 $\\|\\mu\\|\\ge2n^2$ を満たすことを，マルコフの不等式 $|p'(0)|\\le2n^2\\sup_{[0,1]}|p|$（等号は $T_n(2x-1)$）から示せ．(1) の $\\mu$ は最良か．\n\\item すべての多項式で成り立つ $\\mu$ は存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$[0,1]$ の上の有限な符号付きボレル測度 $\\mu$ の全変動を $\\|\\mu\\|$ とする．連続関数 $g$ について $\\left|\\displaystyle\\int g\\,d\\mu\\right|\\le\\|\\mu\\|\\max_{[0,1]}|g|$ である．$\\delta_a$ を，点 $a$ に質量 $1$ をおいた測度とする．$n\\ge1$ に対し，$n$ 次以下のすべての実数係数の多項式 $p$ で\n\\[\\int_{[0,1]}p\\,d\\mu=p^\\prime(0)\\]\nが成り立つことを，条件 $(D_n)$ とよぶ．\n\\begin{enumerate}\n\\item $\\mu=c_0\\delta_0+c_1\\delta_{1/2}+c_2\\delta_1$ が $(D_2)$ をみたすように $c_0,c_1,c_2$ を定め，$\\|\\mu\\|$ を求めよ．\n\\item $(D_n)$ をみたす $\\mu$ は，$\\|\\mu\\|\\ge2n^2$ であることを示せ．$T_n(\\cos\\theta)=\\cos n\\theta$ で定まる $n$ 次の多項式 $T_n$ を用いてよい．また，(1) の $\\mu$ は，$(D_2)$ をみたすもののうち全変動が最小であることを示せ．\n\\item $(D_n)$ をみたす正の測度 $\\mu$ はないことを示せ．\n\\item すべての $n$ について $(D_n)$ をみたす $\\mu$ はないことを，$p(x)=(1-x)^n$ を用いて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mu=-3\\delta_0+4\\delta_{1/2}-\\delta_1$．正測度なら $p=1$ で $\\mu=0$ となり $p=x$ に矛盾．　(2) $|p'(0)|=|\\int p\\,d\\mu|\\le\\|\\mu\\|\\sup|p|$ に $p=T_n(2x-1)$ を代入．$n=2$ で $\\|\\mu\\|=8=2\\cdot2^2$，最良．　(3) 存在すれば (2) より $\\|\\mu\\|\\ge2n^2$ が全 $n$ で必要で矛盾．"
+   "tex": "(1) $c_0=-3$，$c_1=4$，$c_2=-1$，$\\|\\mu\\|=8$ (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "汎関数 $p\\mapsto p'(0)$ の上限ノルムに関するノルムがマルコフ定数 $2n^2$ で，$n\\to\\infty$ で発散する．"
+    "tex": "(1) $p=1,x,x^2$ で条件を書くと，$c_0+c_1+c_2=0$，$\\frac12c_1+c_2=1$，$\\frac14c_1+c_2=0$．これを解いて $\\boldsymbol{c_0=-3,\\ c_1=4,\\ c_2=-1}$．積分も微分も線形なので，2次以下のすべての多項式で成り立つ．$\\|\\mu\\|=3+4+1=\\boldsymbol8$．\n\n(2) $p(x)=T_n(2x-1)$ とする．$0\\le x\\le1$ では $-1\\le2x-1\\le1$ なので $|p(x)|\\le1$．$T_n(\\cos\\theta)=\\cos n\\theta$ を微分すると $T_n'(\\cos\\theta)=\\frac{n\\sin n\\theta}{\\sin\\theta}$ で，$\\theta\\to\\pi$ として $T_n'(-1)=(-1)^{n-1}n^2$．よって $|p'(0)|=2|T_n'(-1)|=2n^2$ で\n\\[2n^2=|p'(0)|=\\left|\\int p\\,d\\mu\\right|\\le\\|\\mu\\|.\\]\n$n=2$ では $\\|\\mu\\|\\ge8$ で，(1) の $\\mu$ はこの値をとるので，最小である．\n\n(3) $\\mu$ が正の測度で $(D_n)$ をみたすとする．$p=1$ とすると，$\\mu([0,1])=0$ なので $\\mu=0$．しかし，$p=x$ とすると $\\int x\\,d\\mu=1$ となり，矛盾する．\n\n(4) そのような $\\mu$ があるとする．$p(x)=(1-x)^n$ は $[0,1]$ で $0\\le p\\le1$，$p'(0)=-n$ なので，$n=|p'(0)|\\le\\|\\mu\\|$．$n$ は任意なので，$\\|\\mu\\|$ が有限であることに反する．"
    }
   ],
   "idea": {
-   "tex": "汎関数 $p\\mapsto p'(0)$ の上限ノルムに関するノルムがマルコフ定数 $2n^2$ で，$n\\to\\infty$ で発散する．"
+   "tex": "$[0,1]$ では絶対値が $1$ 以下なのに，$0$ での傾きが大きい多項式があれば，それを積分できる $\\mu$ の全変動は大きくなければならない．最も傾きが大きいのは，$T_n$ を $[0,1]$ に移したものである．"
   },
   "methods": [],
   "tags": [
@@ -27543,23 +27543,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "クロフトの補題：連続性があれば全 $a>0$ で $f(na)\\to L$ から $f(x)\\to L$；連続性なしでは $1_{\\{e^k\\}}$，有理数 $a$ のみでは隆起関数の反例",
-  "topic": "クロフトの補題：連続性があれば全 $a>0$ で $f(na)\\to L$ から $f(x)\\to L$；連続性なしでは $1_{\\{e^k\\}}$，有理数 $a$ のみでは隆起関数の反例",
+  "theme": "等間隔の点での極限と，連続な変数での極限",
+  "topic": "等間隔の点での極限と，連続な変数での極限",
   "statement": {
-   "tex": "$f:[0,\\infty)\\to\\mathbb R$ に対し，条件 (C)：すべての $a>0$ で $\\lim_{n\\to\\infty}f(na)=0$ を考える．\n\\begin{enumerate}\n  \\item $f$ が連続で (C) をみたせば $\\lim_{x\\to\\infty}f(x)=0$ であることを，ベールのカテゴリー定理を用いて示せ．\n  \\item 連続性を仮定しないと結論が成り立たないことを，$f=1_S$，$S=\\{e^k:k\\in\\mathbb N\\}$ で示せ．\n  \\item 連続であっても (C) を正の有理数 $a$ に限ると結論が成り立たない例を構成せよ．\n\\end{enumerate}"
+   "tex": "$[0,\\infty)$ の上の実数値関数 $f$ について，条件 (C)「すべての正の実数 $a$ について $\\displaystyle\\lim_{n\\to\\infty}f(na)=0$」（$n$ は正の整数）を考える．$e$ のべき $e^k$（$k$ は正の整数）が無理数であることを用いてよい．\n\\begin{enumerate}\n\\item $0<\\alpha<\\beta$ とする．ある $R$ があって，$x\\ge R$ となるすべての実数 $x$ は，$n\\alpha\\le x\\le n\\beta$ となる正の整数 $n$ をもつことを示せ．\n\\item $f$ が連続で (C) をみたせば，$\\displaystyle\\lim_{x\\to\\infty}f(x)=0$ であることを示せ．\n\\item (C) をみたすが，$x\\to\\infty$ で $f(x)$ が $0$ に収束しないような関数 $f$ の例を挙げよ．\n\\item $f$ が連続で，すべての正の有理数 $a$ について $\\displaystyle\\lim_{n\\to\\infty}f(na)=0$ であっても，$\\displaystyle\\lim_{x\\to\\infty}f(x)=0$ とは限らないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $E_N=\\{a\\ge1:|f(na)|\\le\\varepsilon\\ (n\\ge N)\\}$ は閉で和集合が $[1,\\infty)$，ある $E_N$ が区間 $[\\alpha,\\beta]$ を含み，$\\bigcup_n[n\\alpha,n\\beta]$ は十分先の半直線を覆う　(2) $na=e^k$，$ma=e^j$ なら $e^{k-j}\\in\\mathbb Q$ で $k=j$，各 $a$ で $S$ に当たるのは高々 1 回　(3) $x_k=k+\\sqrt2/10$ 付近に高さ 1 の隆起をおき，幅を $\\{m/q:q\\le k\\}$ を避けるほど小さくとる"
+   "tex": "(1)(2)(4) 証明 (3) 例：$x=e^k$（$k=1,2,\\dots$）のとき $f(x)=1$，それ以外で $f(x)=0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $a=p/q$ なら $na\\in\\tfrac1q\\mathbb Z$ で，$k\\ge q$ の隆起には当たらない．"
+    "tex": "(1) $n\\ge\\frac\\alpha{\\beta-\\alpha}$ なら，$n\\beta\\ge(n+1)\\alpha$ なので，区間 $[n\\alpha,n\\beta]$ と $[(n+1)\\alpha,(n+1)\\beta]$ はすきまなくつながる．よって，$n_0\\ge\\frac\\alpha{\\beta-\\alpha}$ となる正の整数 $n_0$ をとると，$n\\ge n_0$ の区間 $[n\\alpha,n\\beta]$ の和は $[n_0\\alpha,\\infty)$ である．$R=n_0\\alpha$ とすればよい．\n\n(2) $\\varepsilon>0$ とし，$N=1,2,\\dots$ に対し\n\\[E_N=\\{a\\in[1,2]\\mid n\\ge N\\text{ となるすべての整数 }n\\text{ で }|f(na)|\\le\\varepsilon\\}\\]\nとおく．$f$ は連続なので，$E_N$ は閉集合の共通部分で，閉集合である．(C) から，$[1,2]=\\bigcup_NE_N$．$[1,2]$ は完備距離空間なので，ベールの定理から，ある $E_N$ は $[1,2]$ の中で内点をもち，区間 $[\\alpha,\\beta]$（$1\\le\\alpha<\\beta\\le2$）を含む．\n\n(1) の $R$ をとり，$x\\ge\\max\\{R,2N\\}$ とする．$n\\alpha\\le x\\le n\\beta$ となる $n$ があり，$x\\le n\\beta\\le2n$ から $n\\ge N$．$a=\\frac xn\\in[\\alpha,\\beta]\\subset E_N$ なので，$|f(x)|=|f(na)|\\le\\varepsilon$．$\\varepsilon$ は任意なので，$\\lim_{x\\to\\infty}f(x)=0$．\n\n(3) $\\boldsymbol{x=e^k}$（$k=1,2,\\dots$）のとき $\\boldsymbol{f(x)=1}$，それ以外で $\\boldsymbol{f(x)=0}$ とする．$f(e^k)=1$ なので，$x\\to\\infty$ で $0$ に収束しない．$a>0$ とし，$na=e^k$，$n'a=e^j$，$k>j$ とすると，$\\frac n{n'}=e^{k-j}$ となり，$e^{k-j}$ が無理数であることに反する．よって，$f(na)=1$ となる $n$ は高々1つで，$f(na)\\to0$．したがって (C) をみたす．\n\n(4) $x_k=k+\\frac{\\sqrt2}{10}$（$k=1,2,\\dots$）とする．$x_k$ は無理数で，分母が $k$ 以下の有理数は，有界な範囲には有限個しかないので，$0<\\delta_k<\\frac1{10}$ を，区間 $J_k=(x_k-\\delta_k,x_k+\\delta_k)$ が，分母 $k$ 以下の有理数を含まないようにとれる．$k<x_k-\\delta_k$，$x_k+\\delta_k<k+1$ なので，$J_1,J_2,\\dots$ は互いに交わらない．$f$ を，$J_k$ の上では $f(x)=1-\\frac{|x-x_k|}{\\delta_k}$，どの $J_k$ にも属さない $x$ では $f(x)=0$ とする．$f$ は連続で，$f(x_k)=1$ だから，$x\\to\\infty$ で $0$ に収束しない．\n\n$a=\\frac pq$（$p,q$ は正の整数）とする．$na=\\frac{np}q$ は分母が $q$ 以下の有理数なので，$k\\ge q$ の $J_k$ には属さない．$n$ が十分大きければ $na>q+1$ で，$k<q$ の $J_k$ にも属さない．よって，$f(na)=0$ で，$\\lim_{n\\to\\infty}f(na)=0$ である．"
    }
   ],
   "idea": {
-   "tex": "(3) $a=p/q$ なら $na\\in\\tfrac1q\\mathbb Z$ で，$k\\ge q$ の隆起には当たらない．"
+   "tex": "(C) では，収束の速さが $a$ ごとに違っていてよい．ベールの定理を使うと，ある区間の $a$ については速さをそろえられ，その区間の整数倍が，遠くの点をすべて覆う．"
   },
   "methods": [],
   "tags": [

@@ -5648,23 +5648,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "3 次元でのコットン・テンソルの共形不変性とハイゼンベルク計量での値",
-  "topic": "3 次元でのコットン・テンソルの共形不変性とハイゼンベルク計量での値",
+  "theme": "3次元の計量の共形平坦性",
+  "topic": "3次元の計量の共形平坦性",
   "statement": {
-   "tex": "曲率の規約は $[\\nabla_\\lambda,\\nabla_\\mu]v^\\kappa=R_{\\lambda\\mu\\nu}{}^{\\kappa}v^\\nu$，$R_{\\mu\\nu}=R_{\\varepsilon\\mu\\nu}{}^{\\varepsilon}$（球面で正）とする．$L_{\\mu\\nu}=R_{\\mu\\nu}-\\frac{R}{2(n-1)}g_{\\mu\\nu}$，$C_{\\lambda\\mu\\nu}=\\nabla_\\lambda L_{\\mu\\nu}-\\nabla_\\mu L_{\\lambda\\nu}$ とする．\n\\begin{enumerate}\n\\item 変換則 $C^*_{\\lambda\\mu\\nu}=C_{\\lambda\\mu\\nu}+(n-2)C_{\\lambda\\mu\\nu}{}^{\\varepsilon}\\rho_\\varepsilon$（$g^*=e^{2\\rho}g$，右辺第 2 項の $C$ は共形曲率テンソル）を用いて，$n=3$ で $C_{\\lambda\\mu\\nu}$ が共形不変であることを示せ．\n\\item $g=dx^2+dy^2+(dz-x\\,dy)^2$ について $C_{xyz}$，$C_{zxy}$ を求め，$e^{2y}g$ でも同じ値になることを確かめよ．\n\\item $S^2(1)\\times\\mathbb{R}$（座標 $\\theta,\\varphi,t$）の $L_{\\mu\\nu}$ を求め，$C_{\\lambda\\mu\\nu}=0$ を示せ．\n\\end{enumerate}"
+   "tex": "$(M,g)$ を3次元リーマン多様体，$\\operatorname{Ric}$ をリッチテンソル（球面で正になる符号），$s$ をスカラー曲率とし\n\\[L=\\operatorname{Ric}-\\frac s4g,\\qquad C(X,Y,Z)=(\\nabla_XL)(Y,Z)-(\\nabla_YL)(X,Z)\\]\nとおく．3次元では，$g$ が局所的に平坦な計量と共形であることと，$C=0$ であることが同値である．このことを用いてよい．\n\\begin{enumerate}\n\\item $S^2\\times\\mathbb R$（$S^2$ は半径 $1$ の球面，計量は直積）の $L$ を求め，$C=0$ を示せ．\n\\item $S^2\\times\\mathbb R$ の計量に正の関数を掛けて，$\\mathbb R^3\\setminus\\{0\\}$ の平坦な計量が得られることを，具体的な写像で示せ．\n\\item $\\mathbb R^3$ の計量 $g=dx^2+dy^2+(dz-x\\,dy)^2$ について，$E_1=\\dfrac{\\partial}{\\partial x}$，$E_2=\\dfrac{\\partial}{\\partial y}+x\\dfrac{\\partial}{\\partial z}$，$E_3=\\dfrac{\\partial}{\\partial z}$ は正規直交で，$\\nabla_{E_1}E_2=-\\nabla_{E_2}E_1=\\frac12E_3$，$\\nabla_{E_1}E_3=\\nabla_{E_3}E_1=-\\frac12E_2$，$\\nabla_{E_2}E_3=\\nabla_{E_3}E_2=\\frac12E_1$，$\\nabla_{E_i}E_i=0$ であることを示せ．\n\\item (3) の $g$ は，局所的に平坦な計量と共形か．$\\operatorname{Ric}(E_1,E_1)=\\operatorname{Ric}(E_2,E_2)=-\\frac12$，$\\operatorname{Ric}(E_3,E_3)=\\frac12$，$\\operatorname{Ric}(E_i,E_j)=0$（$i\\ne j$）を用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 3 次元では共形曲率テンソルが恒等的に 0．　(2) $C_{xyz}=-1$，$C_{zxy}=\\frac12$（他に $C_{xyy}=\\frac32x$ など），$e^{2y}g$ でも同じ．　(3) $L=\\frac12(d\\theta^2+\\sin^2\\theta\\,d\\varphi^2)-\\frac12dt^2$ は平行なので $C=0$．"
+   "tex": "(1) $S^2$ の計量を $g_1$ として $L=\\dfrac12g_1-\\dfrac12dt^2$，証明 (2)(3) 証明 (4) 共形でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) では $L$ が平行テンソルなので共変微分がすべて 0．"
+    "tex": "(1) $S^2$ の計量を $g_1$ とすると，$g=g_1+dt^2$，$\\operatorname{Ric}=g_1$，$s=2$ なので，$L=g_1-\\frac12(g_1+dt^2)=\\boldsymbol{\\frac12g_1-\\frac12dt^2}$．直積計量では $\\nabla g_1=0$，$\\nabla(dt^2)=0$ なので，$\\nabla L=0$，よって $C=0$．\n\n(2) $\\Psi:S^2\\times\\mathbb R\\to\\mathbb R^3\\setminus\\{0\\}$，$\\Psi(p,t)=e^tp$ は微分同相写像である．$r=e^t$ とすると，$\\mathbb R^3$ の平坦な計量は $dr^2+r^2g_1$ なので\n\\[\\Psi^*(dr^2+r^2g_1)=e^{2t}dt^2+e^{2t}g_1=e^{2t}(g_1+dt^2).\\]\nよって，$S^2\\times\\mathbb R$ の計量に $e^{2t}$ を掛けると，平坦な計量になる．\n\n(3) $dx,dy,\\theta=dz-x\\,dy$ の $E_1,E_2,E_3$ での値は，$dx(E_1)=dy(E_2)=\\theta(E_3)=1$ で，ほかは $0$ なので，$E_1,E_2,E_3$ は正規直交である．$[E_1,E_2]=E_3$，$[E_1,E_3]=[E_2,E_3]=0$．正規直交な枠では\n\\[2g(\\nabla_{E_i}E_j,E_k)=g([E_i,E_j],E_k)-g([E_j,E_k],E_i)+g([E_k,E_i],E_j)\\]\nである．$i=1,j=2$ では，$k=3$ だけが残り $2g(\\nabla_{E_1}E_2,E_3)=1$．$i=2,j=1$ では $2g(\\nabla_{E_2}E_1,E_3)=-1$．$i=1,j=3$ では，$k=2$ だけが残り $2g(\\nabla_{E_1}E_3,E_2)=g([E_2,E_1],E_3)=-1$．$i=2,j=3$ では，$k=1$ だけが残り $2g(\\nabla_{E_2}E_3,E_1)=g([E_1,E_2],E_3)=1$．$[E_1,E_3]=[E_2,E_3]=0$ から $\\nabla_{E_3}E_1=\\nabla_{E_1}E_3$，$\\nabla_{E_3}E_2=\\nabla_{E_2}E_3$．$i=j$ では，右辺は $-2g([E_i,E_k],E_i)$ で，$[E_i,E_k]$ は $E_i$ の成分をもたないので $0$ である．よって，示す式が得られる．\n\n(4) $s=-\\frac12-\\frac12+\\frac12=-\\frac12$ なので，$L$ は対角的で，$L(E_1,E_1)=L(E_2,E_2)=-\\frac38$，$L(E_3,E_3)=\\frac58$．よって $L=-\\frac38g+\\theta\\otimes\\theta$ である．$\\nabla g=0$ と，$(\\nabla_X\\theta)(Y)=X(\\theta(Y))-\\theta(\\nabla_XY)$ から\n\\[(\\nabla_{E_1}L)(E_2,E_3)=(\\nabla_{E_1}\\theta)(E_2)=-\\theta\\left(\\tfrac12E_3\\right)=-\\frac12,\\qquad(\\nabla_{E_2}L)(E_1,E_3)=-\\theta\\left(-\\tfrac12E_3\\right)=\\frac12\\]\n（$(\\nabla_{E_i}\\theta)(E_3)=0$ を使った）．よって $C(E_1,E_2,E_3)=-\\frac12-\\frac12=-1\\ne0$ で，$g$ は，局所的に平坦な計量と\\textbf{共形でない}．"
    }
   ],
   "idea": {
-   "tex": "(3) では $L$ が平行テンソルなので共変微分がすべて 0．"
+   "tex": "$L$ が平行なテンソルだけで書ければ $C=0$ である．(3) の計量では，$L$ は計量の定数倍と $\\theta\\otimes\\theta$（$\\theta=dz-x\\,dy$）の和になるので，$\\theta$ の共変微分だけを計算すればよい．"
   },
   "methods": [],
   "tags": [

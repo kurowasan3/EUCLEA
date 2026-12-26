@@ -3722,23 +3722,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$SU(2)\\cong S^3$ 上の平方写像 $X\\mapsto X^2$：$I$ は正則値（逆像 $\\pm I$），$-I$ の逆像はトレース 0 の元全体（2 次元球面）で正則値でない，写像度 2",
-  "topic": "$SU(2)\\cong S^3$ 上の平方写像 $X\\mapsto X^2$：$I$ は正則値（逆像 $\\pm I$），$-I$ の逆像はトレース 0 の元全体（2 次元球面）で正則値でない，写像度 2",
+  "theme": "$SU(2)$ のべき乗の写像の写像度",
+  "topic": "$SU(2)$ のべき乗の写像の写像度",
   "statement": {
-   "tex": "$f:SU(2)\\to SU(2)$，$f(X)=X^2$ とする．\n\\begin{enumerate}\n  \\item $f^{-1}(I)=\\{\\pm I\\}$ と $f^{-1}(-I)=\\{X\\mid\\mathrm{tr}X=0\\}\\cong S^2$ を示せ．\n  \\item $\\pm I$ での微分 $df(H)=\\pm2H$（左移動で同一視）を示し，$I$ が正則値であることを示せ．\n  \\item $-I$ は正則値でないことを示せ．\n  \\item $f$ の写像度を求めよ．\n\\end{enumerate}"
+   "tex": "$SU(2)$ は，向きのついた3次元閉多様体（$S^3$ と微分同相）である．$k\\ge1$ に対し，$f_k:SU(2)\\to SU(2)$，$f_k(X)=X^k$ とする．$\\mathfrak g$ を，トレースが $0$ の2次の歪エルミート行列の全体（3次元の実ベクトル空間）とし，$X$ での接ベクトルを $XA$（$A\\in\\mathfrak g$）と表して，各点の接空間を $\\mathfrak g$ と同一視する．$SU(2)$ の向きは，この同一視が $\\mathfrak g$ の1つの向きと合うように決める．\n\\begin{enumerate}\n\\item $f_2^{-1}(I)$ と $f_2^{-1}(-I)$ を求めよ．\n\\item $f_k$ の $X$ での微分は，上の同一視のもとで，$A\\mapsto\\displaystyle\\sum_{j=0}^{k-1}X^{-j}AX^j$ であることを示せ．\n\\item $-I$ は $f_2$ の正則値でないことを示せ．\n\\item $f_k$ の写像度を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 固有値 $e^{\\pm i\\theta}$，$X^2=-I\\iff\\theta=\\frac\\pi2$　(2) 確認　(3) 逆像が 2 次元で余次元が合わない　(4) 2"
+   "tex": "(1) $f_2^{-1}(I)=\\{I,-I\\}$，$f_2^{-1}(-I)$ はトレースが $0$ の元の全体 (2)(3) 証明 (4) $k$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(4) 正則値 $I$ の逆像 2 点がともに符号 $+1$（$\\det(\\pm2\\,\\mathrm{id})>0$ on 3 次元）．"
+    "tex": "$X\\in SU(2)$ の固有値は $e^{i\\theta},e^{-i\\theta}$ で，$X$ はユニタリ行列で対角化できる．\n\n(1) $X^2=I$ なら $e^{2i\\theta}=1$ なので，固有値は $1,1$ か $-1,-1$ で，対角化できるから $X=\\pm I$．よって $\\boldsymbol{f_2^{-1}(I)=\\{I,-I\\}}$．$X^2=-I$ は，$e^{2i\\theta}=-1$，すなわち固有値が $i,-i$ であることと同値で，これは $\\operatorname{tr}X=2\\cos\\theta=0$ と同値である．よって，$f_2^{-1}(-I)$ は，\\textbf{トレースが0の元の全体}である．\n\n(2) $X_t=Xe^{tA}$ とすると，$t=0$ での速度は $XA$ である．積の微分から\n\\[\\frac d{dt}X_t^k\\Big|_{t=0}=\\sum_{i=1}^{k}X^iAX^{k-i}=X^k\\sum_{i=1}^kX^{-(k-i)}AX^{k-i}=X^k\\sum_{j=0}^{k-1}X^{-j}AX^j.\\]\nこれは，$X^k$ での接ベクトルで，$\\mathfrak g$ の元 $\\sum_{j=0}^{k-1}X^{-j}AX^j$ に対応する．\n\n(3) $X=\\begin{pmatrix}i&0\\\\0&-i\\end{pmatrix}$ とすると，$X^2=-I$．$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\in\\mathfrak g$ では，$X^{-1}AX=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}=-A$ なので，$A+X^{-1}AX=0$．よって，(2) から，$f_2$ の $X$ での微分は同型でなく，$-I$ は正則値でない．\n\n(4) $0<\\beta<\\pi$ とし，$D=\\begin{pmatrix}e^{i\\beta}&0\\\\0&e^{-i\\beta}\\end{pmatrix}$ とする．$X^k=D$ なら，$X$ は $D$ と交換し，$D$ の2つの固有値は異なるので，$X$ も対角行列である．$X=\\begin{pmatrix}e^{i\\theta}&0\\\\0&e^{-i\\theta}\\end{pmatrix}$ とすると，$k\\theta\\equiv\\beta\\pmod{2\\pi}$ で，$X$ はちょうど $k$ 個ある．\n\nこのような $X$ での微分を調べる．$\\mathfrak g$ の元は $A=\\begin{pmatrix}ia&w\\\\-\\overline w&-ia\\end{pmatrix}$（$a\\in\\mathbb R$，$w\\in\\mathbb C$）と書け，$X^{-j}AX^j$ は，$a$ を変えず，$w$ を $e^{-2ij\\theta}w$ に変える．よって，(2) の写像は，$a$ を $ka$ に，$w$ を $\\left(\\sum_{j=0}^{k-1}e^{-2ij\\theta}\\right)w$ に写す．$e^{2ik\\theta}=e^{2i\\beta}\\ne1$ なので，$e^{-2i\\theta}\\ne1$ で\n\\[\\sum_{j=0}^{k-1}e^{-2ij\\theta}=\\frac{1-e^{-2ik\\theta}}{1-e^{-2i\\theta}}\\ne0.\\]\n$0$ でない複素数 $\\gamma$ を掛ける写像の，実2次元の写像としての行列式は $|\\gamma|^2>0$ なので，微分の行列式は $k|\\gamma|^2>0$ である．したがって，$D$ は正則値で，逆像の $k$ 個の点での符号はすべて $+1$ だから，写像度は $\\boldsymbol k$ である．"
    }
   ],
   "idea": {
-   "tex": "(4) 正則値 $I$ の逆像 2 点がともに符号 $+1$（$\\det(\\pm2\\,\\mathrm{id})>0$ on 3 次元）．"
+   "tex": "対角行列 $D\\ne\\pm I$ をとると，$X^k=D$ の解はすべて対角行列で，$k$ 個ある．対角行列 $X$ では，(2) の写像は，対角成分の方向と，それに直交する平面に分かれ，平面では回転と拡大になるので，向きを保つ．"
   },
   "methods": [],
   "tags": [

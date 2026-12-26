@@ -7192,23 +7192,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 35,
-  "theme": "2 次元で W_λμν が射影不変であることの具体的検証",
-  "topic": "2 次元で W_λμν が射影不変であることの具体的検証",
+  "theme": "直線を測地線にもつ接続",
+  "topic": "直線を測地線にもつ接続",
   "statement": {
-   "tex": "曲率の規約は $[\\nabla_\\lambda,\\nabla_\\mu]v^\\kappa=R_{\\lambda\\mu\\nu}{}^{\\kappa}v^\\nu$，$R_{\\mu\\nu}=R_{\\varepsilon\\mu\\nu}{}^{\\varepsilon}$（球面で正）とする．リッチ・テンソルが対称な対称疑似接続について，$W_{\\lambda\\mu\\nu}=\\nabla_\\lambda R_{\\mu\\nu}-\\nabla_\\mu R_{\\lambda\\nu}$，射影曲率テンソル $W_{\\lambda\\mu\\nu}{}^{\\kappa}$ を前問と同様に定め，勾配 $\\psi_\\mu=\\partial_\\mu\\varphi$ による射影的対応 $\\Gamma^*=\\Gamma+\\psi_\\mu\\delta^\\lambda_\\nu+\\psi_\\nu\\delta^\\lambda_\\mu$ を考える．\n\\begin{enumerate}\n\\item $W^*_{\\lambda\\mu\\nu}=W_{\\lambda\\mu\\nu}+(n-1)W_{\\lambda\\mu\\nu}{}^{\\varepsilon}\\psi_\\varepsilon$ を導け．\n\\item $n=2$ では $W_{\\lambda\\mu\\nu}$ が射影不変であることを示せ．\n\\item $\\mathbb{R}^2$ の平坦接続と $\\varphi=x^2y$ から作った $\\Gamma^*$ のリッチ・テンソル $R^*_{\\mu\\nu}$ を求め，$W^*_{\\lambda\\mu\\nu}=0$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R^n$（$n\\ge2$）の座標を $x^1,\\dots,x^n$，$\\partial_\\mu=\\dfrac{\\partial}{\\partial x^\\mu}$ とし，同じ文字が上下にあるときは和をとる．$C^\\infty$ 級の実数値関数 $\\varphi$ に対し，$\\psi_\\mu=\\partial_\\mu\\varphi$ とし，接続係数が\n\\[\\Gamma^\\kappa_{\\mu\\nu}=\\psi_\\mu\\delta^\\kappa_\\nu+\\psi_\\nu\\delta^\\kappa_\\mu\\]\nである接続を $\\nabla$ とする．リッチテンソルを $R_{\\mu\\nu}=\\partial_\\kappa\\Gamma^\\kappa_{\\mu\\nu}-\\partial_\\mu\\Gamma^\\kappa_{\\kappa\\nu}+\\Gamma^\\kappa_{\\kappa\\varepsilon}\\Gamma^\\varepsilon_{\\mu\\nu}-\\Gamma^\\kappa_{\\mu\\varepsilon}\\Gamma^\\varepsilon_{\\kappa\\nu}$ とする．\n\\begin{enumerate}\n\\item $\\nabla$ の測地線は，径数を忘れれば，$\\mathbb R^n$ の直線の一部であることを示せ．\n\\item $R_{\\mu\\nu}=(n-1)e^\\varphi\\,\\partial_\\mu\\partial_\\nu(e^{-\\varphi})$ であることを示せ．\n\\item $\\nabla_\\lambda R_{\\mu\\nu}=\\nabla_\\mu R_{\\lambda\\nu}$ であることを示せ．\n\\item $n=2$，$(x^1,x^2)=(x,y)$，$\\varphi=-\\dfrac12\\log(1+x^2+y^2)$ のとき，$R_{\\mu\\nu}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $R^*_{\\mu\\nu}=R_{\\mu\\nu}-(n-1)\\psi_{\\mu\\nu}$（$\\psi_{\\mu\\nu}=\\nabla_\\mu\\psi_\\nu-\\psi_\\mu\\psi_\\nu$）と $\\nabla^*$ の式を代入し，リッチの公式で整理．　(2) 2 次元では $W_{\\lambda\\mu\\nu}{}^{\\kappa}=0$．　(3) $R^*_{11}=4x^2y^2-2y$，$R^*_{12}=R^*_{21}=2x^3y-2x$，$R^*_{22}=x^4$．$W^*=0$（平坦接続の $W=0$ と一致）．"
+   "tex": "(1)(2)(3) 証明 (4) $R_{11}=\\dfrac{1+y^2}{(1+x^2+y^2)^2}$，$R_{12}=R_{21}=-\\dfrac{xy}{(1+x^2+y^2)^2}$，$R_{22}=\\dfrac{1+x^2}{(1+x^2+y^2)^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) では $R^*_{\\mu\\nu}=-(\\partial_\\mu\\psi_\\nu-\\psi_\\mu\\psi_\\nu)$ を $\\nabla^*$ で微分して反対称化する．"
+    "tex": "(1) 測地線 $x^\\kappa(t)$ の方程式は，$t$ での微分を点で表すと\n\\[\\ddot x^\\kappa=-\\Gamma^\\kappa_{\\mu\\nu}\\dot x^\\mu\\dot x^\\nu=-2(\\psi_\\mu\\dot x^\\mu)\\dot x^\\kappa.\\]\n$\\psi_\\mu\\dot x^\\mu=\\frac d{dt}\\varphi(x(t))$ なので，$\\frac d{dt}\\bigl(e^{2\\varphi(x(t))}\\dot x^\\kappa\\bigr)=0$．よって，$\\dot x^\\kappa=e^{-2\\varphi(x(t))}a^\\kappa$（$a^\\kappa$ は定数）で，速度の向きは一定だから，測地線は直線の一部である．\n\n(2) $\\Gamma^\\kappa_{\\kappa\\nu}=\\psi_\\nu+n\\psi_\\nu=(n+1)\\psi_\\nu$，$\\partial_\\kappa\\Gamma^\\kappa_{\\mu\\nu}=\\partial_\\nu\\psi_\\mu+\\partial_\\mu\\psi_\\nu=2\\partial_\\mu\\psi_\\nu$（$\\partial_\\nu\\psi_\\mu=\\partial_\\mu\\psi_\\nu$ を使った）．また\n\\[\\Gamma^\\kappa_{\\kappa\\varepsilon}\\Gamma^\\varepsilon_{\\mu\\nu}=2(n+1)\\psi_\\mu\\psi_\\nu,\\qquad\\Gamma^\\kappa_{\\mu\\varepsilon}\\Gamma^\\varepsilon_{\\kappa\\nu}=(\\psi_\\mu\\delta^\\kappa_\\varepsilon+\\psi_\\varepsilon\\delta^\\kappa_\\mu)(\\psi_\\kappa\\delta^\\varepsilon_\\nu+\\psi_\\nu\\delta^\\varepsilon_\\kappa)=(n+3)\\psi_\\mu\\psi_\\nu.\\]\nよって\n\\[R_{\\mu\\nu}=2\\partial_\\mu\\psi_\\nu-(n+1)\\partial_\\mu\\psi_\\nu+(n-1)\\psi_\\mu\\psi_\\nu=(n-1)(\\psi_\\mu\\psi_\\nu-\\partial_\\mu\\psi_\\nu).\\]\n一方，$\\partial_\\mu\\partial_\\nu(e^{-\\varphi})=\\partial_\\mu(-\\psi_\\nu e^{-\\varphi})=e^{-\\varphi}(\\psi_\\mu\\psi_\\nu-\\partial_\\mu\\psi_\\nu)$ なので，示す式が得られる．\n\n(3) $R_{\\mu\\nu}$ は対称なので\n\\[\\nabla_\\lambda R_{\\mu\\nu}=\\partial_\\lambda R_{\\mu\\nu}-\\Gamma^\\varepsilon_{\\lambda\\mu}R_{\\varepsilon\\nu}-\\Gamma^\\varepsilon_{\\lambda\\nu}R_{\\mu\\varepsilon}=\\partial_\\lambda R_{\\mu\\nu}-2\\psi_\\lambda R_{\\mu\\nu}-\\psi_\\mu R_{\\lambda\\nu}-\\psi_\\nu R_{\\mu\\lambda}.\\]\n$\\lambda,\\mu$ を入れかえたものを引くと\n\\[\\nabla_\\lambda R_{\\mu\\nu}-\\nabla_\\mu R_{\\lambda\\nu}=\\partial_\\lambda R_{\\mu\\nu}-\\partial_\\mu R_{\\lambda\\nu}-\\psi_\\lambda R_{\\mu\\nu}+\\psi_\\mu R_{\\lambda\\nu}.\\]\n$F=e^{-\\varphi}$ とすると，(2) から $R_{\\mu\\nu}=(n-1)e^\\varphi\\partial_\\mu\\partial_\\nu F$ なので，$\\partial_\\lambda R_{\\mu\\nu}=\\psi_\\lambda R_{\\mu\\nu}+(n-1)e^\\varphi\\partial_\\lambda\\partial_\\mu\\partial_\\nu F$．最後の項は $\\lambda,\\mu$ について対称なので，上の式の右辺は $0$ である．\n\n(4) $F=e^{-\\varphi}=\\sqrt{1+x^2+y^2}$ である．$\\partial_xF=\\frac xF$，$\\partial_yF=\\frac yF$ から\n\\[\\partial_x^2F=\\frac1F-\\frac{x^2}{F^3}=\\frac{1+y^2}{F^3},\\quad\\partial_x\\partial_yF=-\\frac{xy}{F^3},\\quad\\partial_y^2F=\\frac{1+x^2}{F^3}.\\]\n$e^\\varphi=\\frac1F$，$n-1=1$ なので\n\\[\\boldsymbol{R_{11}=\\frac{1+y^2}{(1+x^2+y^2)^2},\\quad R_{12}=R_{21}=-\\frac{xy}{(1+x^2+y^2)^2},\\quad R_{22}=\\frac{1+x^2}{(1+x^2+y^2)^2}}.\\]\n（これは，単位球面を中心から平面に射影したときの，球面の計量である．）"
    }
   ],
   "idea": {
-   "tex": "(3) では $R^*_{\\mu\\nu}=-(\\partial_\\mu\\psi_\\nu-\\psi_\\mu\\psi_\\nu)$ を $\\nabla^*$ で微分して反対称化する．"
+   "tex": "$\\psi_\\mu$ の2次の項が現れるが，$e^{-\\varphi}$ を2回微分した式にまとめると消える．(3) でも，$R_{\\mu\\nu}$ を $e^\\varphi$ と $\\partial_\\mu\\partial_\\nu(e^{-\\varphi})$ の積のまま微分すると，偏微分の順序の交換だけで示せる．"
   },
   "methods": [],
   "tags": [

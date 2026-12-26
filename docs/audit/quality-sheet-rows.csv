@@ -918,6 +918,26 @@ $\alpha=\sqrt3+i$ とおく．$\alpha(\sqrt3-i)=4$ から $\sqrt3-i=\frac4\alpha
 (3) 部分群は $\{1\}$，位数 $2$ の $\langle\sigma\rangle,\langle\tau\rangle,\langle\sigma\tau\rangle$，全体の5個である．位数 $2$ の部分群の固定体は2次拡大で，$\sigma$ は $i$ を，$\tau$ は $\sqrt3$ を，$\sigma\tau$ は $\sqrt3\,i=\sqrt{-3}$ を固定するから，順に $\mathbb Q(i),\mathbb Q(\sqrt3),\mathbb Q(\sqrt{-3})$．これに $\mathbb Q$ と $\mathbb Q(\sqrt3,i)$ を加えた $\boldsymbol5$ 個がすべてである．
 
 $\zeta_{12}=\cos30^\circ+i\sin30^\circ=\frac{\sqrt3+i}2=\frac\alpha2$ なので，$\mathbb Q(\zeta_{12})=\mathbb Q(\alpha)=\mathbb Q(\sqrt3,i)$．",因数分解の可能性を1つずつ消す代わりに，根 $\alpha=\sqrt3+i$ の生成する体の次数を求める．次数が $4$ なら，$f$ は $\alpha$ の最小多項式で，既約である．,未,,,分解体、4次式、クラインの四元群、円分体,null,既約であることの根拠がなかった．題名に答えが書かれていた
+AL-GAL-640,改訂,AL-12,1の19乗根の和と素数,4,40,"$\zeta=e^{2\pi i/19}$ とし，$H$ を，$(\mathbb Z/19\mathbb Z)^\times$ の元の3乗の全体とする．$\eta=\displaystyle\sum_{h\in H}\zeta^h$ とし，$f(x)$ を $\eta$ の $\mathbb Q$ 上の最小多項式とする．$\zeta,\zeta^2,\dots,\zeta^{18}$ が $\mathbb Q$ 上1次独立であることを用いてよい．
+\begin{enumerate}
+\item $H$ を求め，$f(x)=x^3+x^2-6x-7$ であることを示せ．
+\item $p$ を $19$ と異なる素数とする．合同式 $f(x)\equiv0\pmod p$ が整数解をもつための必要十分条件は，$p$ が $19$ を法としてある整数の3乗と合同であることを示せ．$f(x)$ の判別式が $19^2$ であることを用いてよい．
+\item $100$ 未満の素数 $p$ で，$f(x)\equiv0\pmod p$ が整数解をもつものをすべて求めよ．
+\end{enumerate}","(1) $H=\{1,7,8,11,12,18\}$，証明 (2) 証明 (3) $7,11,19,31,37,83$","(1) $(\mathbb Z/19\mathbb Z)^\times$ は位数 $18$ の巡回群なので，3乗の全体 $H$ は位数 $6$ の部分群である．$1^3=1$，$2^3=8$，$3^3\equiv8$，$4^3\equiv7$，$5^3\equiv11$，$8^3=512\equiv18$，$10^3=1000\equiv12$ から，$\boldsymbol{H=\{1,7,8,11,12,18\}}$．ほかの剰余類は $2H=\{2,3,5,14,16,17\}$，$4H=\{4,6,9,10,13,15\}$ で，対応する $\zeta$ のべきの和を $\eta_0=\eta,\eta_1,\eta_2$ とする．$\sigma_a:\zeta\mapsto\zeta^a$ とすると，$\sigma_2$ は $\eta_0\to\eta_1\to\eta_2\to\eta_0$ と移す（$8\in H$）．$\zeta$ のべきの1次独立性から3つは異なり，$\eta$ の共役はこの3つなので，$f(x)=(x-\eta_0)(x-\eta_1)(x-\eta_2)$ である．
+
+$\eta_0+\eta_1+\eta_2=\sum_{k=1}^{18}\zeta^k=-1$．
+
+$\eta_0\eta_1=\sum_{u\in H}\sum_{h\in H}\zeta^{h(1+2u)}$ で，$u=1,7,8,11,12,18$ のとき $1+2u\equiv3,15,17,4,6,18$ だから，$\eta_0\eta_1=\eta_0+2\eta_1+3\eta_2$．$\sigma_2$ を使って，$\eta_1\eta_2=\eta_1+2\eta_2+3\eta_0$，$\eta_2\eta_0=\eta_2+2\eta_0+3\eta_1$．和は $6(\eta_0+\eta_1+\eta_2)=-6$．
+
+$\eta_0^2=\sum_{u\in H}\sum_{h\in H}\zeta^{h(1+u)}$ で，$1+u\equiv2,8,9,12,13,0$ だから，$\eta_0^2=\eta_1+2\eta_0+2\eta_2+6$．$\sigma_4$ を使って $\eta_2^2=\eta_0+2\eta_2+2\eta_1+6$．よって
+\[\eta_0\eta_1\eta_2=\eta_2\eta_0+2\eta_1\eta_2+3\eta_2^2=11(\eta_0+\eta_1+\eta_2)+18=7.\]
+したがって $f(x)=x^3+x^2-6x-7$．
+
+(2) $p$ 個の元からなる体を $\mathbb F_p$，その代数閉包を $\overline{\mathbb F}$ とし，$z\in\overline{\mathbb F}$ を $1$ の原始 $19$ 乗根とする（$p\ne19$ だから，このような $z$ が存在する）．$\zeta\mapsto z$ により環準同型 $\mathbb Z[\zeta]\to\overline{\mathbb F}$ が定まる．$\eta_0,\eta_1,\eta_2$ の像を $e_0,e_1,e_2$ とすると，$\overline{\mathbb F}$ で $f(x)=(x-e_0)(x-e_1)(x-e_2)$．判別式 $19^2$ は $p$ の倍数でないので，$e_0,e_1,e_2$ は互いに異なる．
+
+$w\in\overline{\mathbb F}$ が $\mathbb F_p$ に属することは，$w^p=w$ と同値である．$p$ 乗する写像は和と積を保ち，$z$ を $z^p$ に写すので，$e_0,e_1,e_2$ を，$\sigma_p$ が $\eta_0,\eta_1,\eta_2$ を移すのと同じように移す．$19$ を法として $p\in H$ なら，3つとも動かず，すべて $\mathbb F_p$ に属する．$p\notin H$ なら，3つは巡回して移るので，どれも $\mathbb F_p$ に属さない．よって，解をもつことは，$p$ が $19$ を法として $H$ の元，すなわち3乗と合同であることと同値である．
+
+(3) $p=19$ のとき，$f(6)=216+36-36-7=209=11\cdot19$ なので，解をもつ．$p\ne19$ のとき，(2) から，$19$ で割った余りが $1,7,8,11,12,18$ のどれかである素数を選べばよい．$100$ 未満で，余り $1$ は $1,20,39,58,77,96$，余り $7$ は $7,26,45,64,83$，余り $8$ は $8,27,46,65,84$，余り $11$ は $11,30,49,68,87$，余り $12$ は $12,31,50,69,88$，余り $18$ は $18,37,56,75,94$ で，このうち素数は $7,83,11,31,37$ である．よって，$\boldsymbol{7,11,19,31,37,83}$．",$\eta$ の共役は，$H$ の剰余類ごとの $\zeta$ のべきの和である．$p$ を法として考えると，$p$ 乗する写像が3つの共役を入れかえ，$p\in H$ のときだけ，どれも動かさない．,未,,,円分体、Gauss周期、素数の分解、3次巡回拡大,null,最小多項式の計算が結果だけだった．3次式の値の素因数を調べる問いを加えた．題名に問いの内容が書かれていた
 AL-GAL-643,改訂,AL-12,標数 $p$ への還元とガロア群,4,40,"整数係数でモニックな5次式 $h$ を素数 $p$ を法として既約因子に分解したとき，重複する因子がなく，因子の次数が $n_1,\dots,n_r$ なら，$h$ の $\mathbb Q$ 上のガロア群は，5つの解の置換として，長さ $n_1,\dots,n_r$ の互いに素な巡回置換の積となる元を含む．このことを用いてよい．
 \begin{enumerate}
 \item $p$ を素数，$F$ を標数 $p$ の体とし，$c\in F$ は，どの $a\in F$ についても $a^p-a$ と等しくないとする．$X^p-X-c$ は $F$ 上既約であることを示せ．また，解の1つを $x$ とするとき，$F(x)/F$ は位数 $p$ の巡回群をガロア群とするガロア拡大であることを示せ．
@@ -1009,6 +1029,22 @@ AL-GRP-053,改訂,AL-09,最小の素因数に対するシロー部分群,4,40,"$
 (4) シロー $p$ 部分群の個数は，$\frac{|G|}{|N|}$ に等しい．$|P|=p$ なので $P$ は巡回群で，(2) から $N=Z$．$|N|$ は $p$ の倍数で $pq$ の約数だから，$p$ か $pq$ である．
 
 $|N|=pq$ とすると，$Z=N=G$ で，$P$ の元はすべての元と交換する．位数 $q$ の元 $y$ と $P$ の生成元 $x$ は交換し，$G$ は $x,y$ で生成される（位数が $p$ の倍数かつ $q$ の倍数になる）ので，$G$ は可換となり，仮定に反する．よって $|N|=p$ で，個数は $\frac{pq}p=\boldsymbol q$ である．",巡回群の自己同型群の位数は $p^{k-1}(p-1)$ で，その素因数は $p$ 以下である．一方，$|N/Z|$ の素因数は $p$ より大きいものしかあり得ないので，両方をみたすには $1$ でなければならない．,未,,,シロー部分群、正規化群、中心化群、正則表現,null,(1) の位数の議論と，(3) の置換の符号の計算が短かった．題名に答えが書かれていた
+AL-GRP-056,改訂,AL-09,べき乗の写像が準同型になる群,4,40,"\begin{enumerate}
+\item 群 $G$ のすべての元 $a,b$ が $(ab)^2=a^2b^2$ をみたせば，$G$ は可換であることを示せ．
+\item 群 $G$ のすべての元 $a,b$ が $(ab)^3=a^3b^3$ をみたすとする．すべての $a,b\in G$ について，$(ba)^2=a^2b^2$ と，$a^3b=ba^3$ が成り立つことを示せ．
+\item 有限群 $G$ で，$g\mapsto g^3$ が $G$ の自己同型なら，$G$ は可換であることを示せ．
+\item すべての元 $a,b$ が $(ab)^3=a^3b^3$ をみたすが，可換でない有限群の例を挙げよ．
+\end{enumerate}",(1)(2)(3) 証明 (4) 例：$3$ 個の元からなる体 $\mathbb F_3$ の元を成分とし，対角成分が $1$ の3次の上三角行列の全体,"(1) $abab=a^2b^2$ の左から $a^{-1}$，右から $b^{-1}$ を掛けると $ba=ab$．
+
+(2) $a(ba)(ba)b=(ab)^3=a^3b^3$ の左から $a^{-1}$，右から $b^{-1}$ を掛けると，$(ba)^2=a^2b^2$．これを（＊）とする．（＊）で $a,b$ を入れかえると $(ab)^2=b^2a^2$ なので
+\[(ab)^4=(b^2a^2)^2=(a^2)^2(b^2)^2=a^4b^4\]
+（2つ目の等号は，（＊）で $a,b$ を $a^2,b^2$ に変えたもの）．一方，$(ab)^4=(ab)(ab)^3=ab\,a^3b^3$．よって $a^4b^4=aba^3b^3$ で，左から $a^{-1}$，右から $b^{-3}$ を掛けて $a^3b=ba^3$．
+
+(3) $g\mapsto g^3$ は準同型なので，(2) が使える．$x,b\in G$ とする．$g\mapsto g^3$ は全射なので，$x=a^3$ となる $a$ がある．(2) から $xb=a^3b=ba^3=bx$．よって，$G$ は可換である．
+
+(4) $G$ を，$\boldsymbol{\mathbb F_3}$ の元を成分とし，対角成分が $1$ の3次の上三角行列の全体とする．$G$ は行列の積で群をなし，位数は $27$ である．$g\in G$ を $g=I+N$ と書くと，$N^3=O$ なので，$g^3=I+3N+3N^2+N^3=I$．よって，すべての $a,b$ で $(ab)^3=I=a^3b^3$．
+
+一方，$E_{ij}$ を，$(i,j)$ 成分だけが $1$ の行列とし，$a=I+E_{12}$，$b=I+E_{23}$ とすると，$ab=I+E_{12}+E_{23}+E_{13}$，$ba=I+E_{12}+E_{23}$ なので，$ab\ne ba$．よって，$G$ は可換でない．（$g\mapsto g^3$ は準同型だが，すべての元を $I$ に写すので自己同型でなく，(3) に反しない．）",$(ab)^3=a(ba)(ba)b$ と見て両端を消すと，$ba$ の2乗の式になる．これを2回使って $(ab)^4$ を2通りに計算すると，3乗がすべての元と交換することが分かる．,未,,,冪写像、可換性、ハイゼンベルク群、自己同型,null,(2) の式変形が一続きに書かれ，追いにくかった．題名に答えが書かれていた
 AL-GRP-069,改訂,AL-09,自己同型群が小さい有限群,4,35,"\begin{enumerate}
 \item 群 $G$ の自己同型が恒等写像だけなら，すべての $g\in G$ で $g^2=1$ であることを示せ．
 \item 自己同型群の位数が $2$ である有限群 $G$ を，同型を除いてすべて求めよ．
@@ -1574,6 +1610,25 @@ AL-LIN-287,改訂,AL-08,正則な実交代行列,4,35,"$A=(a_{ij})$ を，正則
 
 したがって
 \[\det A=X^2+Y^2+Z^2+2XZ-2XY-2YZ=(X-Y+Z)^2.\]",(2) では，$L^\omega$ が，$L$ の基底の個数だけの独立な1次方程式で定まることを見る．(3) では，対角成分が $0$ なので，行列式の展開に残るのは，どの番号も動かす置換だけである．,未,,,交代行列、シンプレクティック形式、パフィアン、ラグランジュ部分空間,null,(2) の次元の公式の証明と，(3) の行列式の展開が省かれていた．題名に答えが書かれていた
+AL-LIN-339,改訂,AL-08,べきが射影になる線形変換,4,35,"$V$ を体 $k$ の上の有限次元ベクトル空間（$V\ne0$），$T$ を $V$ の線形変換とする．$P^2=P$ をみたす線形変換 $P$ を射影という．
+\begin{enumerate}
+\item $k$ が有限体なら，$T^r$ が射影となる正の整数 $r$ があることを示せ．
+\item $k=\mathbb F_3$（3個の元からなる体），$T=\begin{pmatrix}2&1\\0&0\end{pmatrix}$ のとき，$T^r$ が射影となる正の整数 $r$ をすべて求めよ．
+\item $k=\mathbb C$ とする．$T^r$ が射影となる正の整数 $r$ があるための必要十分条件を，$T$ のジョルダン標準形を用いて述べよ．
+\item $k$ が有限体で，$T$ が正則なら，$T^r$ が恒等変換となる正の整数 $r$ があることを示せ．
+\end{enumerate}",(1)(4) 証明 (2) $r$ は正の偶数 (3) $0$ でない固有値がすべて $1$ のべき根で，そのジョルダン細胞がすべて1次であること（固有値 $0$ の細胞には条件がない）,"(1) $V$ の線形変換は有限個なので，$T,T^2,T^3,\dots$ の中に同じものがあり，$T^a=T^{a+m}$（$a,m\ge1$）と書ける．このとき，$i\ge a$ なら $T^i=T^{i+m}$，したがって $T^i=T^{i+jm}$（$j\ge0$）．$r$ を，$a$ 以上の $m$ の倍数とすると，$T^{2r}=T^{r+r}=T^r$ で，$T^r$ は射影である．
+
+(2) $\mathbb F_3$ では $2^2=1$ なので，$T^2=\begin{pmatrix}4&2\\0&0\end{pmatrix}=\begin{pmatrix}1&2\\0&0\end{pmatrix}$，$T^3=T^2T=\begin{pmatrix}2&1\\0&0\end{pmatrix}=T$．よって，$r$ が奇数なら $T^r=T$，偶数なら $T^r=T^2$ である．$T^2\ne T$ なので $T$ は射影でなく，$(T^2)^2=T^4=T^2$ なので $T^2$ は射影である．したがって，$r$ は\textbf{正の偶数}である．
+
+(3) $T^r$ が射影であることは，どのジョルダン細胞 $J$ についても $J^{2r}=J^r$ であることと同値である．
+
+・固有値 $0$ の細胞：$r$ が細胞の次数以上なら，$J^r=O$ で成り立つ．
+
+・固有値 $\lambda\ne0$ の細胞：$J$ は正則なので，条件は $J^r=I$ である．$J=\lambda I+N$（$N$ はべき零）の次数が $2$ 以上なら，$J^r$ の対角成分のすぐ上の成分は $r\lambda^{r-1}\ne0$ なので，$J^r\ne I$．次数が $1$ なら，条件は $\lambda^r=1$ である．
+
+よって，$T^r$ が射影となる $r$ があれば，\textbf{0でない固有値はすべて1のべき根で，その細胞はすべて1次}である．逆に，この条件がみたされれば，$\lambda^r=1$ がすべての $0$ でない固有値で成り立ち，$\dim V$ 以上である $r$ をとると，$T^r$ は射影である．
+
+(4) (1) の $r$ について，$T^{2r}=T^r$．$T^r$ は正則なので，その逆を掛けて，$T^r$ は恒等変換である．",有限体の上では線形変換が有限個しかないので，べきの列はやがてくり返す．くり返しの周期の倍数を選べば，2乗しても変わらないべきが見つかる．,未,,,有限体、射影、冪等、鳩の巣原理,null,複素数の場合は反例を1つ挙げるだけだった．必要十分条件を求める問いに改めた．題名に答えが書かれていた
 AL-LIN-353,改訂,AL-08,$T^p=I$ をみたす変換のトレースと次元,4,35,"$V$ を有限次元の複素ベクトル空間，$T$ を $V$ の線形変換とする．(1)(2) では，$p$ を素数とし，$T^p=I$ とする．多項式 $1+x+\cdots+x^{p-1}$ が $\mathbb Q$ 上既約であることは用いてよい．
 \begin{enumerate}
 \item $\operatorname{tr}T=0$ なら，$\dim V$ は $p$ の倍数であることを示せ．
@@ -2166,6 +2221,35 @@ $\tau(x^2-y^7)=\dim\mathbb C[x,y]/(x,y^6)=6$．$x^3-y^4$ では $(f,f_x,f_y)=(x^
 $R=R_f$ とする．$R/(f_x,f_y)R$ の極大イデアルは，どちらの例でも原点の $\mathfrak m=(x,y)R$ だけである．(2) により，同型があれば，$R/(f_x,f_y)R$ の同型を導くので，原点の $\mathfrak m$ は原点の $\mathfrak m$ に移り，$\dim\mathfrak m^2/\mathfrak m^3$ は等しくなるはずである．$f\in(x,y)^2$ なので
 \[\mathfrak m^2/\mathfrak m^3\cong(x,y)^2/\bigl((x,y)^3+(f)\bigr).\]
 $(x,y)^2/(x,y)^3$ は $x^2,xy,y^2$ の張る3次元の空間である．$f=x^2-y^7$ では $f\equiv x^2$ なので，次元は $3-1=2$．$f=x^3-y^4$ では $f\in(x,y)^3$ なので，次元は $3$．よって同型でない．","環だけから決まる量を見つけるのが要点である．$(f_x,f_y)$ は座標の選び方に依存するように見えるが，$R_f$ の中では微分加群から決まる．$\tau$ で区別できないときは，特異点での $\mathfrak m^2/\mathfrak m^3$ を見る．",未,,,平面曲線特異点、Tjurina数、重複度、局所環,null,Tjurina 数が同型で変わらないことと，既約性の理由がなかった．題名に答えが書かれていた
+AL-RNG-155,改訂,AL-10,$\mathbb Z[\sqrt{-5}]$ のイデアルの分解,4,35,"$R=\mathbb Z[\sqrt{-5}]$ とし，$N(a+b\sqrt{-5})=a^2+5b^2$（$a,b\in\mathbb Z$）とする．$N$ は積を保つ．また
+\[\mathfrak p=(2,1+\sqrt{-5}),\qquad\mathfrak q=(3,1+\sqrt{-5}),\qquad\mathfrak q'=(3,1-\sqrt{-5})\]
+とする．
+\begin{enumerate}
+\item $R/\mathfrak p$，$R/\mathfrak q$，$R/\mathfrak q^\prime$ を求め，$\mathfrak p,\mathfrak q,\mathfrak q^\prime$ は素イデアルであることを示せ．
+\item $\mathfrak p,\mathfrak q,\mathfrak q^\prime$ は，どれも単項イデアルでないことを示せ．
+\item $\mathfrak p^2$，$\mathfrak q\mathfrak q^\prime$，$\mathfrak p\mathfrak q$，$\mathfrak p\mathfrak q^\prime$ は，どれも単項イデアルであることを示し，それぞれの生成元を1つ求めよ．
+\item $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ は，$6$ を，それ以上分解できない元の積に2通りに分解したものであることを示し，2つの分解が，イデアルの分解としては同じものになることを説明せよ．
+\end{enumerate}",(1) $R/\mathfrak p\cong\mathbb Z/2\mathbb Z$，$R/\mathfrak q\cong R/\mathfrak q^\prime\cong\mathbb Z/3\mathbb Z$，証明 (2) 証明 (3) 順に $2$，$3$，$1+\sqrt{-5}$，$1-\sqrt{-5}$ (4) 証明，どちらも $\mathfrak p^2\mathfrak q\mathfrak q^\prime$,"(1) $R\cong\mathbb Z[X]/(X^2+5)$ なので
+\[R/\mathfrak p\cong\mathbb Z[X]/(X^2+5,2,1+X)\cong\mathbb Z/(6,2)=\boldsymbol{\mathbb Z/2\mathbb Z}\]
+（$X=-1$ とすると $X^2+5=6$）．同じように，$R/\mathfrak q\cong\mathbb Z/(6,3)=\boldsymbol{\mathbb Z/3\mathbb Z}$，$R/\mathfrak q'\cong\mathbb Z/(6,3)=\boldsymbol{\mathbb Z/3\mathbb Z}$（$X=1$ とする）．どれも体なので，3つは極大イデアルで，素イデアルである．
+
+(2) $a^2+5b^2=2$，$a^2+5b^2=3$ をみたす整数 $a,b$ はない．$\mathfrak p=(\alpha)$ とすると，$2=\alpha\beta$，$1+\sqrt{-5}=\alpha\gamma$ となる $\beta,\gamma\in R$ があり，$N(\alpha)$ は $N(2)=4$ と $N(1+\sqrt{-5})=6$ の公約数なので，$1$ か $2$ である．$2$ にはならないので $N(\alpha)=1$，$\alpha=\pm1$ となり，$\mathfrak p=R$ で，(1) に反する．$\mathfrak q=(\alpha)$ とすると，$N(\alpha)$ は $9$ と $6$ の公約数で，$1$ か $3$ だが，$3$ にはならないので，同じように $\mathfrak q=R$ となり矛盾する．$\mathfrak q'$ も同じである．
+
+(3) $\omega=1+\sqrt{-5}$，$\overline\omega=1-\sqrt{-5}$ とおくと，$\omega+\overline\omega=2$，$\omega\overline\omega=6$ である．また，$\overline\omega=2-\omega\in\mathfrak p$ なので，$\mathfrak p=(2,\overline\omega)$ でもある．
+
+・$\mathfrak p^2=(2,\omega)(2,\overline\omega)=(4,2\omega,2\overline\omega,6)$．生成元はすべて $2$ の倍数で，$6-4=2$ を含むので，$\mathfrak p^2=\boldsymbol{(2)}$．
+
+・$\mathfrak q\mathfrak q'=(3,\omega)(3,\overline\omega)=(9,3\omega,3\overline\omega,6)$．生成元はすべて $3$ の倍数で，$9-6=3$ を含むので，$\mathfrak q\mathfrak q'=\boldsymbol{(3)}$．
+
+・$\mathfrak p\mathfrak q=(2,\omega)(3,\omega)=(6,2\omega,3\omega,\omega^2)$．$6=\omega\overline\omega$ なので，生成元はすべて $\omega$ の倍数で，$3\omega-2\omega=\omega$ を含むので，$\mathfrak p\mathfrak q=\boldsymbol{(1+\sqrt{-5})}$．
+
+・$\mathfrak p\mathfrak q'=(2,\overline\omega)(3,\overline\omega)$ も，同じ計算で $\boldsymbol{(1-\sqrt{-5})}$．
+
+(4) $N(2)=4$，$N(3)=9$，$N(\omega)=N(\overline\omega)=6$ である．これらのどれかが，単元でない2つの元の積になるなら，その2つのノルムは $1$ より大きく，積が $4,9,6$ だから，ノルムが $2$ か $3$ の元があることになり，矛盾する．よって，4つの元はそれ以上分解できない．$R$ の単元は，ノルムが $1$ の $\pm1$ だけなので，$2$ は $\pm\omega,\pm\overline\omega$ と一致せず，2つの分解は本質的に異なる．
+
+(3) から，イデアルとしては
+\[(2)(3)=\mathfrak p^2\cdot\mathfrak q\mathfrak q',\qquad(\omega)(\overline\omega)=\mathfrak p\mathfrak q\cdot\mathfrak p\mathfrak q'\]
+で，どちらも同じ素イデアルの積 $\boldsymbol{\mathfrak p^2\mathfrak q\mathfrak q'}$ である．2通りの分解は，4つの素イデアルを2つずつまとめる，まとめ方の違いである．","ノルムが $2$ や $3$ の元はないので，$2,3$ などはそれ以上分解できず，$\mathfrak p$ なども単項でない．イデアルまで広げると，$2$ や $3$ はさらに分解でき，その組み合わせ方の違いが2通りの分解になる．",未,,,デデキント整域、素イデアル分解、単項イデアル、ノルム,null,イデアルの積の計算と，単項でないことの証明が短かった．イデアルの積が単項になる組を求める問いを加えた．題名に答えがすべて書かれていた
 AL-RNG-1579,改訂,AL-10,$\mathfrak a\mathfrak b=\mathfrak b$ をみたすイデアルと有限生成の仮定,4,35,"\begin{enumerate}
 \item $R=\mathbb Z/12\mathbb Z$，$\mathfrak a=\mathfrak b=(3)$ とする．$\mathfrak a\mathfrak b=\mathfrak b$ を確かめ，$(1-a)\mathfrak b=0$ をみたす $a\in\mathfrak a$ をすべて求めよ．
 \item 可換環 $R$ のイデアル $\mathfrak a$ と，有限生成イデアル $\mathfrak b$ について，$\mathfrak a\mathfrak b=\mathfrak b$ ならば，$(1-a)\mathfrak b=0$ をみたす $a\in\mathfrak a$ が存在することを示せ．
@@ -2291,6 +2375,26 @@ $D$ どうしは異なる点を選べば交わらないので $D^2=0$，同様�
 ・それ以外では，後者が前者の $\lambda$ 倍となる．第4成分から $x_3=0$，第3成分から $\lambda x_2=0$．$\lambda=0$ なら $x_0=x_1=0$，$x_2^2=x_0x_1=0$ となって不適．$x_2=0$ なら $x_0x_1=0$ と $x_0^3+x_1^3=0$ から $x_0=x_1=0$ となって不適．
 
 よって $C$ は滑らかで，(2) により種数は $4$ である．$C$ を含む2次曲面は $Q$ だけである（別の2次曲面 $Q'$ も $C$ を含むとすると，$Q$ は既約なので $Q\cap Q'$ は次数 $4$ の曲線となり，次数 $6$ の $C$ を含めない）．したがって，この $C$ は $\mathbb P^3$ の滑らかな2次曲面には含まれない．",曲面の上の曲線の種数は，曲面の標準因子と曲線自身の自己交点だけで決まる（随伴公式）．2次曲面が滑らかなら $\mathbb P^1\times\mathbb P^1$ なので，2通りの計算ができる．,未,,,随伴公式、種数、完全交叉、2次曲面,null,(3) は 2次曲面が滑らかでないと偽（2次錐の上の完全交叉がある）．仮定を足し，反例を解説に書いた
+AL-RNG-654,改訂,AG-62,空間内の4次曲線のヒルベルト関数,4,35,"$\mathbb C$ 上の既約な（被約な）曲線 $C\subset\mathbb P^3$ に対し，$S=\mathbb C[x_0,x_1,x_2,x_3]$ の，$C$ の上で $0$ になる $m$ 次同次式の全体を $I_m$ とし，$h_C(m)=\dim S_m-\dim I_m$（$S_m$ は $m$ 次同次式の全体）とする．$m$ が十分大きいとき，$h_C(m)$ は $m$ の1次式 $p_C(m)$ に等しい．
+\begin{enumerate}
+\item $h_C(1)=3$，$p_C(m)=4m+c$（$c$ は定数）なら，$c=-2$ であることを示せ．
+\item $C$ を，$[s:t]\mapsto[s^4:s^3t:st^3:t^4]$ の像とする．$h_C(m)$（$m\ge0$）を求めよ．
+\item $C$ を，共通因子をもたない2つの2次式 $q_1,q_2$ の共通零点とし，$C$ の上で $0$ になる多項式の全体は $(q_1,q_2)$ であるとする．$h_C(m)$（$m\ge1$）を求めよ．
+\item (2) の $C$ を含む2次曲面は，ただ1つであることを示し，(2) の $C$ の上で $0$ になる多項式の全体は，2つの多項式では生成されないことを示せ．
+\end{enumerate}",(1) 証明 (2) $h_C(0)=1$，$h_C(1)=4$，$m\ge2$ で $h_C(m)=4m+1$ (3) $h_C(m)=4m$ (4) 証明,"$\dim S_m=\binom{m+3}3$ である．
+
+(1) $h_C(1)=3$ なら $\dim I_1=1$ で，$C$ はただ1つの平面に含まれる．この平面を $\mathbb P^2$ とみると，$C$ は既約な平面曲線で，ある $d$ 次の既約な多項式 $F$ で定まり，$C$ の上で $0$ になる多項式は $F$ の倍数である．よって，$m\ge d$ では
+\[h_C(m)=\binom{m+2}2-\binom{m-d+2}2=dm+\frac{d(3-d)}2.\]
+これが $4m+c$ に等しいので，$d=4$，$c=-2$．
+
+(2) $S_m$ の元を $C$ に制限すると，$x_0,x_1,x_2,x_3$ に $s^4,s^3t,st^3,t^4$ を代入した式になり，核が $I_m$ である．よって，$h_C(m)$ は，像の次元，すなわち，現れる単項式 $s^{4m-j}t^j$ の個数で，$j$ は $\{0,1,3,4\}$ の $m$ 個の元の和になる数である．$m=0$ では $1$ 個，$m=1$ では $4$ 個．$m=2$ では，$0,1,2=1+1,3,4,5=1+4,6=3+3,7,8$ の $9$ 個である．$m$ で $0$ から $4m$ までのすべてが現れれば，$m+1$ では，$0$ または $4$ を加えて $0$ から $4m+4$ までのすべてが現れる．よって，$\boldsymbol{h_C(0)=1}$，$\boldsymbol{h_C(1)=4}$，$m\ge2$ で $\boldsymbol{h_C(m)=4m+1}$．
+
+(3) $I_m$ は，$a_1q_1+a_2q_2$（$a_1,a_2\in S_{m-2}$）の全体である（$m<2$ では $S_{m-2}=0$）．$a_1q_1+a_2q_2=0$ なら，$q_1,q_2$ は共通因子をもたないので，$a_1=bq_2$，$a_2=-bq_1$（$b\in S_{m-4}$）となる．よって，$\dim I_m=2\dim S_{m-2}-\dim S_{m-4}$ で，$m\ge1$ では，$\dim S_j=\frac{(j+3)(j+2)(j+1)}6$ が $j=m-2,m-4$ でも使える（$j=-1,-2,-3$ では $0$ になる）．ゆえに
+\[h_C(m)=\frac{(m+3)(m+2)(m+1)-2(m+1)m(m-1)+(m-1)(m-2)(m-3)}6=\boldsymbol{4m}.\]
+
+(4) (2) から $\dim I_2=10-9=1$ なので，$C$ を含む2次曲面はただ1つ（$x_0x_3-x_1x_2=0$）である．また，$\dim I_1=0$，$\dim I_3=20-13=7$．
+
+$C$ の上で $0$ になる多項式の全体 $I$ が2つの多項式で生成されるとする．このとき，$I$ を $(x_0,\dots,x_3)I$ で割った空間は，2つの生成元の像で張られるので，次元は $2$ 以下である．また，$I$ は同次式で生成されるので，この商空間は次数ごとの部分の直和である．一方，$I_1=0$，$\dim I_2=1$ で，$I_2$ の元に1次式を掛けて得られる $I_3$ の元の全体は $4$ 次元だから，この商空間の次元は，2次の部分だけで $1$，3次の部分だけで $7-4=3$ となり，合わせて $4$ 以上である．これは矛盾である．","(2) では，$m$ 次同次式を曲線の上に制限すると $s,t$ の $4m$ 次式になるので，どの単項式が現れるかを数えればよい．(3) では，$q_1,q_2$ の間の関係が自明なものだけであることを使う．",未,,,Hilbert多項式、Hilbert関数、空間曲線、種数,null,ヒルベルト関数の計算が値だけで，(1) の根拠も公式の引用だった．題名に問いの内容が書かれていた
 AL-RNG-681,改訂,AG-62,$\mathbb P^4$ の非退化な4次曲線,4,35,"代数閉体の上で，$C\subset\mathbb P^4$ を既約で非退化（どの超平面にも含まれない）な4次曲線とする．既約曲線 $C$ を含まない超平面と $C$ の交点の個数は，重複度をこめて $C$ の次数に等しいことを用いてよい．
 \begin{enumerate}
 \item $C$ の相異なる5点は1つの超平面に含まれず，相異なる4点は1つの平面に含まれないことを示せ．
@@ -2834,6 +2938,27 @@ $\sqrt tW=\sqrt{t+\delta}$，$\log(W+1)=\log(\sqrt{t+\delta}+\sqrt t)-\frac12\lo
 (3) $y=\sqrt t\,v(t)$ とおくと，$t\frac{dy}{dt}=\frac12\sqrt t\,v+\sqrt t\cdot t\frac{dv}{dt}$ なので，$Ly=\sqrt t\cdot t\frac{dv}{dt}$．もう一度使って
 \[L(Ly)=\sqrt t\cdot t\frac d{dt}\left(t\frac{dv}{dt}\right).\]
 $L(Ly)=0$ は $t\frac{dv}{dt}=C_2$（定数）と同値で，$v=C_1+C_2\log t$．よって $\boldsymbol{y=\sqrt t\,(C_1+C_2\log t)}$．（(2) の $\sqrt t\log t$ と $\sqrt t$ の項は，どちらもこの方程式の解である．）",被積分関数は $r$ と $t$ について同次なので，$r=tu$ とおくと，$t$ は，積分の前の因子 $\sqrt t$ と積分の上端だけに残る．上端が無限大に近づくときの対数の発散が，$\sqrt t\log t$ という項を生む．,未,,,パラメータ積分、対数特異性、漸近展開、オイラー作用素,null,置換積分の途中と，漸近展開の誤差の評価が省かれていた．題名に答えが書かれていた
+AN-CPX-1088,改訂,AN-04,零点を指定した関数の原点での値,4,35,"$f$ を，$|z|\le3$ を含む領域で正則で，$f(1)=f(-1)=f(2i)=0$ をみたす関数とし，$M$ を，$|z|=3$ での $|f(z)|$ の最大値とする．
+\begin{enumerate}
+\item $|a|<3$ のとき，$b_a(z)=\dfrac{3(z-a)}{9-\overline az}$ は $|z|\le3$ で正則で，$|z|=3$ で $|b_a(z)|=1$ であることを示せ．
+\item $|f(0)|\le\dfrac2{27}M$ を示せ．
+\item (2) で等号が成り立つような $f$ をすべて求めよ．
+\item $p(z)=(z^2-1)(z-2i)$ とし，$\mu$ を $|z|=3$ での $|p(z)|$ の最小値とする．$\mu$ を求めよ．また，$\dfrac fp$ に最大値の原理を使って得られる不等式 $|f(0)|\le cM$ の定数 $c$ を求め，$\dfrac2{27}$ と比べよ．
+\end{enumerate}",(1)(2) 証明 (3) $f(z)=C\cdot\dfrac{27(z^2-1)(z-2i)}{(81-z^2)(9+2iz)}$（$C$ は任意の複素数） (4) $\mu=10$，$c=\dfrac15$ で，$\dfrac2{27}$ より大きい,"(1) $a=0$ なら $b_0(z)=\frac z3$ で，明らかである．$a\ne0$ なら，分母が $0$ になるのは $z=\frac9{\overline a}$ で，その絶対値は $\frac9{|a|}>3$ なので，$|z|\le3$ で正則である．$|z|=3$ なら $9=z\overline z$ なので，$|9-\overline az|=|z||\overline z-\overline a|=3|z-a|$．よって $|b_a(z)|=1$．
+
+(2) $B=b_1b_{-1}b_{2i}$ とおく．$B$ の $|z|\le3$ での零点は $1,-1,2i$ だけで，どれも1位である．$f$ もこれらで $0$ なので，$g=\frac fB$ は $|z|\le3$ で正則で，$|z|=3$ では $|g|=|f|\le M$．最大値の原理から $|g(0)|\le M$ で
+\[|f(0)|\le|B(0)|M=\frac13\cdot\frac13\cdot\frac23M=\frac2{27}M.\]
+（$|b_a(0)|=\frac{|a|}3$ である．）
+
+(3) 等号が成り立つなら $|g(0)|=M$ で，これは $|z|\le3$ での $|g|$ の最大値だから，最大値の原理により $g$ は定数 $C$ である．よって
+\[\boldsymbol{f(z)=CB(z)=C\cdot\frac{27(z^2-1)(z-2i)}{(81-z^2)(9+2iz)}}.\]
+逆に，この $f$ では $M=|C|$，$|f(0)|=\frac2{27}|C|$ なので，等号が成り立つ．
+
+(4) $z=3e^{i\theta}$，$s=\sin\theta$ とすると，$|z^2-1|^2=82-18\cos2\theta=64+36s^2$，$|z-2i|^2=13-12s$．よって $|p(z)|^2=(64+36s^2)(13-12s)=k(s)$ で
+\[k'(s)=72s(13-12s)-12(64+36s^2)=-24(54s^2-39s+32).\]
+括弧の中の2次式の判別式は $39^2-4\cdot54\cdot32<0$ なので，$k'(s)<0$ で，$k$ は $-1\le s\le1$ で減少する．最小値は $k(1)=100\cdot1$ なので，$\boldsymbol{\mu=10}$（$z=3i$ のとき）．
+
+$\frac fp$ は $|z|\le3$ で正則で，$|z|=3$ では絶対値が $\frac M{10}$ 以下だから，$|f(0)|\le\frac{|p(0)|}{10}M=\frac2{10}M$．よって $\boldsymbol{c=\frac15}$ で，$\frac15>\frac2{27}$ なので，(2) より弱い評価である．",$f$ を，同じ零点をもつ関数で割ってから最大値の原理を使う．割る関数の絶対値が円周の上で一定なら，評価に無駄がなくなり，等号が成り立つ $f$ もある．,未,,,ブラシュケ積、最大値原理、シュワルツの補題、最良定数,null,(3) の最小値をとる点が $z=\pm3$ と誤っていた（正しくは $z=3i$）．最大値の原理を使う議論を補った．題名に方法と答えの形が書かれていた
 AN-CPX-1214,改訂,AN-04,零点のない整関数と $f^n+g^n=1$,4,35,"\begin{enumerate}
 \item 整関数 $p$ と $1-p$ がどちらも零点をもたないなら，$p$ は定数であることを示せ．ピカールの小定理を用いてよい．
 \item 零点のない整関数 $p,q,r$ が $p+q+r=0$ をみたせば，$\frac pr$，$\frac qr$ は定数であることを示せ．
@@ -3080,6 +3205,21 @@ $\delta\to0$ とすると，$|f(z_0)|\le M$．
 $d>c$ なので，右辺は $|x|\to\infty$ で $0$ に近づく．(1) と同じく，長方形で最大値の原理を使うと，$S$ で $|g|\le M$，すなわち $|f(z)|\le M|\exp(\delta\cosh dz)|$．$z$ を止めて $\delta\to0$ とすると，$|f(z)|\le M$．
 
 \textbf{c が 1 の場合}　(2) の $f$ は $|f(z)|\le\exp(|e^z|)\le\exp(e^{|x|})$ で，境界上で $|f|=1$ だが，有界でない．よって，$c=1$ では結論が成り立たない．",領域が有界でないので，最大値の原理は直接使えない．無限遠で $f$ より速く小さくなる補助の関数を掛けて，長方形の上の最大値の原理に帰着させ，最後に補助の関数を $1$ に近づける．どこまで速い増大を許せるかは，どれだけ速く小さくなる補助の関数が作れるかで決まる．,未,,,Phragmén-Lindelöf、最大値原理、帯領域、増大度,null,(1) の最大値原理の使い方と，(3) の「増大度の限界」の証明が書かれていなかった．(3) を示す内容がはっきりする形に改めた
+AN-CPX-647,改訂,AN-04,正則関数の列の極限と，値をとる回数,4,35,"$\Omega$ を $\mathbb C$ の領域，$q$ を正の整数とし，$f_1,f_2,\dots$ を $\Omega$ で正則な関数で，$\Omega$ のコンパクトな部分集合の上で $f$ に一様収束するものとする．関数 $g$ が値 $w$ を高々 $q$ 回とるとは，$g(z)=w$ の $\Omega$ での解の個数が，重複を込めて $q$ 以下であることとする．
+\begin{enumerate}
+\item $f$ は恒等的に $0$ でないとし，$z_0\in\Omega$ を $f$ の $k$ 位の零点（$k\ge1$）とする．$z_0$ を中心とするどのように小さい円板の中にも，$n$ が十分大きければ，$f_n$ は重複を込めて $k$ 個以上の零点をもつことを示せ．
+\item どの $f_n$ も，すべての値を高々 $q$ 回とるなら，$f$ は定数であるか，すべての値を高々 $q$ 回とることを示せ．
+\item どの $f_n$ も $\Omega$ で1対1なら，$f$ は定数であるか，$\Omega$ で1対1であることを示せ．
+\item $\Omega=\mathbb C$ とする．どの $f_n$ も，すべての値をちょうど $2$ 回とり，$f$ は定数でなく，すべての値をちょうど $1$ 回とるような例を挙げよ．
+\end{enumerate}",(1)(2)(3) 証明 (4) 例：$f_n(z)=z+\dfrac{z^2}n$，$f(z)=z$,"$f$ は，正則関数の広義一様収束の極限なので正則である．
+
+(1) $f$ の零点は孤立しているので，$r>0$ を任意に小さくとって，$|z-z_0|\le r$ が $\Omega$ に含まれ，そこでの $f$ の零点は $z_0$ だけであるようにできる．円周 $|z-z_0|=r$ の上で $|f|$ は正の最小値 $\delta$ をもつ．一様収束から，$n$ が十分大きければ，この円周の上で $|f_n-f|<\delta\le|f|$ である．ルーシェの定理から，$f_n=f+(f_n-f)$ と $f$ は，円の内部に，重複を込めて同じ個数，すなわち $k$ 個の零点をもつ．
+
+(2) $f$ は定数でなく，ある値 $w$ を，重複を込めて $q+1$ 回以上とるとする．$f(z)=w$ の解から，重複度の和が $q+1$ 以上になるように，有限個の $z_1,\dots,z_l$ を選ぶ．$f-w$ は恒等的に $0$ でないので，これらを中心とする，互いに交わらない小さい円板をとり，$f_n-w$ と $f-w$ に (1) を使うと，$n$ が十分大きいとき，$f_n-w$ は，これらの円板の中に，重複を込めて合わせて $q+1$ 個以上の零点をもつ．これは，$f_n$ が $w$ を高々 $q$ 回とることに反する．
+
+(3) $f_n$ は1対1なので，どの値についても解は1つ以下である．また，1対1の正則関数の導関数は $0$ にならないので（$f_n(z)-f_n(a)$ が $a$ で $k\ge2$ 位の零点をもてば，$a$ の近くで，$f_n(a)$ に近い値を $k$ 個の点でとる），重複を込めても高々1回である．$q=1$ として (2) を使うと，$f$ は定数であるか，すべての値を高々1回とる，すなわち1対1である．
+
+(4) $\boldsymbol{f_n(z)=z+\frac{z^2}n}$ とする．$|z|\le\rho$ で $|f_n(z)-z|\le\frac{\rho^2}n$ なので，$f_n$ は $\boldsymbol{f(z)=z}$ に広義一様収束する．$f_n(z)=w$ は $z$ の2次方程式なので，重複を込めてちょうど $2$ 個の解をもち，$f(z)=w$ の解は $1$ 個である．（$f_n(z)=w$ のもう1つの解は，$n\to\infty$ で限りなく遠くに離れていく．）",零点を囲む小さい円周の上では，$|f|$ は正の最小値をもち，$n$ が大きければ $|f_n-f|$ はそれより小さい．したがって，ルーシェの定理により，円の内部の零点の個数は変わらない．,未,,,Hurwitzの定理、単葉関数、偏角の原理、広義一様収束,null,フルビッツの定理の使い方（零点を囲む円板のとり方）が省かれていた．題名に方法が書かれていた
 AN-CPX-684,改訂,AN-04,$az^n+z+1=0$ の解の大きさ,4,35,"$n\ge2$ を整数，$a$ を $0$ でない複素数とする．
 \begin{enumerate}
 \item $n$ 次方程式 $w^n+w^{n-1}+a=0$ の解を，重複を含めて $w_1,\dots,w_n$ とし，$p_k=w_1^k+\cdots+w_n^k$ とおく．$1\le k\le n-1$ のとき，$p_k$ を求めよ．
@@ -3238,6 +3378,27 @@ $f$ を掛けて（$f$ は実数値としてよい）積分すると，$\frac1\l
 $f$ を実数値とし，$u=Tf$ とする．$u'(x)=\int_x^1f\,dy$ で，部分積分と $u(0)=u'(1)=0$ から
 \[\int_0^1\left(\int_x^1f(y)\,dy\right)^2dx=\int_0^1u'^2dx=-\int_0^1u''u\,dx=\int_0^1f\,Tf\,dx=\sum_k\lambda_ka_k^2\le\lambda_0\sum_ka_k^2=\frac4{\pi^2}\int_0^1f^2dx.\]
 $f=\sin\frac{\pi x}2$ で等号が成り立つので，$c$ の最小値は $\boldsymbol{\frac4{\pi^2}}$ である．",$Tf=u$ を2回微分すると $-u^{\prime\prime}=f$ となり，積分作用素の固有値問題が，境界条件の付いた微分方程式に変わる．固有値が分かれば，2乗の和もノルムも読み取れる．,未,,,ヒルベルト＝シュミット、グリーン関数、固有値、ゼータ値,null,固有値の決定で $\lambda\le0$ の場合や解の滑らかさが扱われず，(4) の根拠も短かった．題名に答えが書かれていた
+AN-FUN-039,改訂,AN-06,部分空間に制限した方程式による近似解,4,45,"$H$ をヒルベルト空間，$P_1,P_2,\dots$ を $H$ の閉部分空間 $H_1,H_2,\dots$ への直交射影とし，すべての $x\in H$ で $P_nx\to x$ とする．$K$ を $H$ の上の有界線形作用素，$I$ を恒等作用素とし，$y\in H$ に対する方程式 $(I-K)x=y$ と，その近似である $P_n(I-K)x_n=P_ny$，$x_n\in H_n$ を考える．
+\begin{enumerate}
+\item $\|K\|<1$ のとき，$H_n$ の上の作用素 $u\mapsto P_n(I-K)u$ は可逆で，その逆のノルムは $\dfrac1{1-\|K\|}$ 以下であることを示せ．
+\item $\|K\|<1$ のとき，$(I-K)x=y$ の解 $x$ と近似解 $x_n$ について，$\|x_n-x\|\le\dfrac2{1-\|K\|}\|x-P_nx\|$ を示し，$x_n\to x$ を示せ．
+\item $H=L^2(0,1)$，$Kx=\lambda\displaystyle\int_0^1x(t)\,dt$（右辺は定数関数，$|\lambda|<1$）のとき，$(I-K)x=y$ の解 $x$ を求めよ．
+\item $I-K$ は可逆だが，ある $n$ について，(1) の作用素が可逆でないような例を，$H=\mathbb C^2$ で挙げよ．
+\end{enumerate}","(1)(2) 証明 (3) $x(t)=y(t)+\dfrac\lambda{1-\lambda}\displaystyle\int_0^1y(s)\,ds$ (4) 例：$I-K=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，$H_1$ は $(1,0)$ の張る空間（$n\ge2$ では $H_n=H$）","(1) $u\in H_n$ なら $P_nu=u$ なので，$P_n(I-K)u=u-P_nKu$．$H_n$ の上の作用素 $K_n=P_nK$ は $\|K_n\|\le\|K\|<1$ をみたすので，$I-K_n$ は $H_n$ の上で可逆で，逆は $\sum_{j\ge0}K_n^j$（作用素ノルムで収束する）である．そのノルムは $\sum_{j\ge0}\|K\|^j=\frac1{1-\|K\|}$ 以下である．
+
+(2) $I-K$ も同じ理由で可逆なので，$x$ はただ1つある．$P_n(I-K)x=P_ny=P_n(I-K)x_n$ なので
+\[P_n(I-K)(x_n-P_nx)=P_n(I-K)(x-P_nx)=-P_nK(x-P_nx).\]
+最後の等号では，$P_n(x-P_nx)=0$ を使った．$x_n-P_nx\in H_n$ なので，(1) から
+\[\|x_n-P_nx\|\le\frac{\|K\|}{1-\|K\|}\|x-P_nx\|.\]
+したがって
+\[\|x_n-x\|\le\|x_n-P_nx\|+\|P_nx-x\|\le\left(\frac{\|K\|}{1-\|K\|}+1\right)\|x-P_nx\|=\frac1{1-\|K\|}\|x-P_nx\|\]
+で，とくに，示す不等式が成り立つ．$P_nx\to x$ なので $x_n\to x$．
+
+(3) $m=\int_0^1x(t)\,dt$ とおくと，方程式は $x-\lambda m=y$．両辺を $0$ から $1$ まで積分して $(1-\lambda)m=\int_0^1y(s)\,ds$．$\lambda\ne1$ なので
+\[\boldsymbol{x(t)=y(t)+\frac\lambda{1-\lambda}\int_0^1y(s)\,ds}.\]
+逆に，これは方程式をみたす．
+
+(4) $\boldsymbol{I-K=\begin{pmatrix}0&1\\1&0\end{pmatrix}}$，すなわち $K=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ とし，$H_1$ を $e_1=(1,0)$ の張る空間，$n\ge2$ では $H_n=H$ とする．$P_nx\to x$ がみたされ，$I-K$ は可逆である．しかし，$P_1(I-K)e_1=P_1(0,1)=0$ なので，$H_1$ の上の作用素 $P_1(I-K)$ は $0$ で，可逆でない．（$K$ の固有値は $0,2$ で，$\|K\|=2$ である．）",$H_n$ の上では，$P_n(I-K)=I-P_nK$ で，$\|P_nK\|\le\|K\|<1$ なので，もとの方程式と同じ理由で解ける．誤差は，$x_n$ と $P_nx$ の差に近似方程式を使って評価する．,未,,,ガラーキン法、射影法、ノイマン級数、誤差評価,null,誤差評価の途中の式と，$x_n\to x$ の結論が短かった．$\|K\|<1$ の仮定が必要であることを問う小問を加えた．題名に答えが書かれていた
 AN-FUN-044,改訂,AN-06,緩増加超関数のフーリエ変換の計算,4,45,"$\mathbb R^2$ の急減少関数 $\psi$ に対し $\hat\psi(\xi)=\int_{\mathbb R^2}\psi(x)e^{-2\pi ix\cdot\xi}dx$ とし，緩増加超関数 $T$ のフーリエ変換を $\langle\hat T,\psi\rangle=\langle T,\hat\psi\rangle$ で定める．$\lambda>0$ に対し $\psi_\lambda(x)=\psi\left(\frac x\lambda\right)$ とおき，$T$ が $a$ 次同次であるとは，すべての $\psi$ と $\lambda>0$ で $\langle T,\psi_\lambda\rangle=\lambda^{a+2}\langle T,\psi\rangle$ となることをいう．
 \begin{enumerate}
 \item $\langle T,\psi\rangle=\int_{\mathbb R}\psi(0,y)\,dy$ のフーリエ変換は，$\langle\hat T,\psi\rangle=\int_{\mathbb R}\psi(\xi,0)\,d\xi$ であることを示せ．
@@ -3485,6 +3646,34 @@ $u=0$ のとき $0$ 以外の解があるのは $l=-n^2\pi^2$（$n=1,2,\dots$）
 $g'(0)$ を (2) から求める．$\cos k=1-\frac{k^2}2+\frac{k^4}{24}-\cdots$，$\frac{\sin k}k=1-\frac{k^2}6+\frac{k^4}{120}-\cdots$ の商をとると
 \[k\cot k=1-\frac{k^2}3-\frac{k^4}{45}+O(k^6).\]
 よって，$l=-k^2<0$ で $g(l)=-\frac16-\frac{k^2}{90}+O(k^4)=-\frac16+\frac l{90}+O(l^2)$ となり，$g'(0)=\boldsymbol{\frac1{90}}$．これが求める積分の値である．",$l$ の方程式の解は，$m$ の方程式の右辺を $(l-m)x$ だけ変えたものの解とみなせる．(1) の式で $\tau=t$ として積分すると，$G^2$ の積分が，対角線での積分の $l$ についての微分になる．,未,,,レゾルベント恒等式、グリーン関数、トレース、部分分数展開,null,(1) の核の等式への移り方，(2) のグリーン関数の導出，(3) の展開が省かれていた
+AN-FUN-3124,改訂,AN-06,境界値問題のグリーン関数の極,4,40,"$[0,1]$ の上で，境界条件を付けた方程式 $x''-lx=u$（$l$ は複素数の定数，$u$ は連続関数）を考える．境界条件は，$x(0),x'(0),x(1),x'(1)$ についての，$l$ によらない2つの線形同次の条件とする．境界条件をみたす解がどの $u$ についてもただ1つあるとき，それを $x(t)=\displaystyle\int_0^1G(t,\tau,l)u(\tau)\,d\tau$ と書く．$G$ は $l$ の有理型関数で，その極は，$x''=lx$ が境界条件をみたす $0$ でない解をもつ $l$（固有値）だけにある．
+\begin{enumerate}
+\item 境界条件が $x(0)=x(1)=0$ のとき，$l=-\pi^2$ での $G(t,\tau,l)$ の留数を求めよ．
+\item 境界条件をみたすどの $x,y$ についても $\displaystyle\int_0^1x''\,\overline y\,dt=\int_0^1x\,\overline{y''}\,dt$ が成り立つとする．固有値は実数で，$G$ の極はすべて1位であることを示せ．
+\item 境界条件が $x(0)=0$，$x'(0)=x'(1)$ のとき，$l=-4\pi^2$ は固有値であることを示し，$u(t)=\cos2\pi t$ に対する解 $x$ を求め，$l\to-4\pi^2$ のとき $(l+4\pi^2)^2x(t)$ の極限を求めよ．また，この境界条件は (2) の条件をみたすか．
+\end{enumerate}",(1) $-2\sin\pi t\sin\pi\tau$ (2) 証明 (3) 証明，$l=-k^2$ として $x=\dfrac{\cos2\pi t-\cos kt+\cot\frac k2\sin kt}{k^2-4\pi^2}$，極限は $8\pi\sin2\pi t$，みたさない,"$\langle x,y\rangle=\int_0^1x\overline y\,dt$ とする．
+
+(1) $u=\sum_{j\ge1}u_j\sqrt2\sin j\pi t$，$u_j=\int_0^1u(\tau)\sqrt2\sin j\pi\tau\,d\tau$ と展開すると，$x=\sum_j\frac{u_j}{-j^2\pi^2-l}\sqrt2\sin j\pi t$ なので
+\[G(t,\tau,l)=-\sum_{j=1}^\infty\frac{2\sin j\pi t\sin j\pi\tau}{l+j^2\pi^2}.\]
+$l=-\pi^2$ で極をもつのは $j=1$ の項だけなので，留数は $\boldsymbol{-2\sin\pi t\sin\pi\tau}$．
+
+(2) $x''=\lambda x$，$x\ne0$ なら，$\lambda\|x\|^2=\langle x'',x\rangle=\langle x,x''\rangle=\overline\lambda\|x\|^2$ なので，$\lambda$ は実数である．
+
+$\operatorname{Im}l\ne0$ とし，$x$ を $x''-lx=u$ の解とする．$\langle x'',x\rangle=\langle x,x''\rangle$ は実数なので，$\langle u,x\rangle=\langle x'',x\rangle-l\|x\|^2$ の虚部をとって
+\[|\operatorname{Im}l|\,\|x\|^2=|\operatorname{Im}\langle u,x\rangle|\le\|u\|\|x\|,\qquad\text{すなわち}\quad\|x\|\le\frac{\|u\|}{|\operatorname{Im}l|}.\]
+固有値 $\lambda$ での $G$ の極の位数を $m$ とし，$(l-\lambda)^mG(t,\tau,l)\to g(t,\tau)$（$l\to\lambda$），$g\ne0$ とする．$G$ は，$(t,\tau,l)$ について連続で $l$ について整関数であるものを，$l$ だけの整関数で割った形に書ける（定数変化法の解に境界条件をあてはめると分かる）．よって，この収束は $(t,\tau)$ について一様で，$g$ は連続である．そこで，連続関数 $u,v$ を，$\int_0^1\!\int_0^1g(t,\tau)u(\tau)\overline{v(t)}\,d\tau dt\ne0$ となるように選べる．$l=\lambda+i\varepsilon$（$\varepsilon>0$）とすると
+\[\left|(i\varepsilon)^m\langle x,v\rangle\right|\le\varepsilon^m\cdot\frac{\|u\|}\varepsilon\|v\|=\varepsilon^{m-1}\|u\|\|v\|.\]
+$\varepsilon\to+0$ で，左辺は $0$ でない値に収束するので，$m-1\le0$．よって，極は1位である．
+
+(3) $x=\sin2\pi t$ は，$x''=-4\pi^2x$，$x(0)=0$，$x'(0)=x'(1)=2\pi$ をみたすので，$l=-4\pi^2$ は固有値である．
+
+$l=-k^2$ とする．$x''+k^2x=\cos2\pi t$ の解で $x(0)=0$ をみたすものは
+\[x=\frac{\cos2\pi t-\cos kt}{k^2-4\pi^2}+B\sin kt.\]
+$x'(0)=Bk$，$x'(1)=\frac{k\sin k}{k^2-4\pi^2}+Bk\cos k$ なので，$x'(0)=x'(1)$ から $B=\frac{\sin k}{(1-\cos k)(k^2-4\pi^2)}=\frac{\cot\frac k2}{k^2-4\pi^2}$．よって
+\[\boldsymbol{x=\frac{\cos2\pi t-\cos kt+\cot\frac k2\sin kt}{k^2-4\pi^2}}.\]
+$k=2\pi+\delta$，$\delta\to0$ とすると，$k^2-4\pi^2=4\pi\delta+\delta^2$，$l+4\pi^2=-(4\pi\delta+\delta^2)$，$\cot\frac k2=\cot\frac\delta2$ なので
+\[(l+4\pi^2)^2x=(4\pi\delta+\delta^2)\left(\cos2\pi t-\cos kt+\cot\frac\delta2\sin kt\right)\to4\pi\cdot2\sin2\pi t=\boldsymbol{8\pi\sin2\pi t}.\]
+極限は $0$ でないので，この境界条件では $G$ は $l=-4\pi^2$ で1位でない極をもつ．よって，(2) から，この境界条件は (2) の条件を\textbf{みたさない}．",対称な境界条件では，解の大きさは $\frac{\|u\|}{|\operatorname{Im}l|}$ 以下になる．実軸の上の極に真上から近づくと，この評価が2位以上の極を許さない．対称でなければ，この評価が使えず，高い位数の極が現れうる．,未,,,グリーン関数、留数、ジョルダン鎖、非自己共役境界条件,null,(2) がローラン展開の係数比較の概略だけだった．レゾルベントの評価による証明に改め，(3) の解を具体的に書いた．題名に答えが書かれていた
 AN-FUN-4364,改訂,AN-06,縮小作用素とユニタリ作用素,4,35,"$n$ 次の複素行列 $T$ が $\|T\|\le1$（作用素ノルム）をみたすとし，$R=(I-T^*T)^{1/2}$，$S=(I-TT^*)^{1/2}$ とおく（半正定値のエルミート行列としての平方根）．$2n$ 次の行列 $V=\begin{pmatrix}T&S\\-R&T^*\end{pmatrix}$ を考える．
 \begin{enumerate}
 \item $T=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ のとき，$R,S$ を求めよ．
@@ -3773,6 +3962,23 @@ $\theta,\varphi\in(0,\frac\pi2)$ なので，$\theta,\varphi$ は $(x,y)$ から
 (4) $(0,1)^2$ の上で $\dfrac1{1-x^2y^2}=\sum_{n\ge0}x^{2n}y^{2n}$．各項は正なので，単調収束定理により項別に積分できて
 \[\frac{\pi^2}8=\sum_{n\ge0}\int_0^1x^{2n}dx\int_0^1y^{2n}dy=\sum_{n\ge0}\frac1{(2n+1)^2}.\]
 $S=\sum_{n\ge1}\frac1{n^2}$ は収束し，偶数の項の和は $\sum\frac1{(2n)^2}=\frac S4$ なので，$S=\dfrac{\pi^2}8+\dfrac S4$．よって $S=\boldsymbol{\dfrac{\pi^2}6}$．","$xy=\tan\theta\tan\varphi$ なので，ヤコビアンがちょうど被積分関数の分母になり，積分は三角形の面積になる．全単射であることは，$\sin\theta=x\cos\varphi$，$\sin\varphi=y\cos\theta$ を $\sin^2\theta,\sin^2\varphi$ の連立1次方程式とみて解くと分かる．",未,,,変数変換、ヤコビアン、重積分、バーゼル問題,null,像が正方形に入ることと，逆写像の導き方が省かれていた
+AN-MVA-042,改訂,AN-02,回転体の上の広義積分,4,40,"$V=\{(x,y,z)\mid z>0,\ \sqrt{x^2+y^2}\le ze^{-z}\}$ とする．ガンマ関数を $\Gamma(p)=\displaystyle\int_0^\infty s^{p-1}e^{-s}ds$（$p>0$）とする．
+\begin{enumerate}
+\item 平面 $z=c$（$c>0$）による $V$ の切り口の面積が最大になる $c$ を求めよ．
+\item $\alpha,\beta$ を実数とする．$\displaystyle\iiint_V\frac{(x^2+y^2)^\alpha}{z^\beta}\,dx\,dy\,dz$ が収束するための $\alpha,\beta$ の条件を求め，そのときの値をガンマ関数で表せ．
+\item $V$ の体積と，$V$ の重心の座標を求めよ．
+\end{enumerate}","(1) $c=1$ (2) $\alpha>-1$ かつ $\beta<2\alpha+3$，値は $\dfrac\pi{\alpha+1}\cdot\dfrac{\Gamma(2\alpha+3-\beta)}{(2\alpha+2)^{2\alpha+3-\beta}}$ (3) 体積 $\dfrac\pi4$，重心 $\left(0,0,\dfrac32\right)$","(1) 切り口は半径 $r(c)=ce^{-c}$ の円板である．$r'(c)=(1-c)e^{-c}$ なので，$r$ は $c=1$ で最大になり，面積も最大になる．よって $\boldsymbol{c=1}$．
+
+(2) 被積分関数は $0$ 以上なので，フビニ・トネリの定理により，積分は（$\infty$ になる場合も含めて），円柱座標での
+\[\int_0^\infty z^{-\beta}\left(\int_0^{ze^{-z}}2\pi r^{2\alpha+1}dr\right)dz\]
+に等しい．内側の積分は，$2\alpha+1>-1$，すなわち $\alpha>-1$ のときだけ収束する．$\alpha\le-1$ なら，すべての $z>0$ で $\infty$ なので，全体も収束しない．
+
+$\alpha>-1$ のとき，内側は $\frac{2\pi}{2\alpha+2}(ze^{-z})^{2\alpha+2}$ なので，全体は
+\[\frac\pi{\alpha+1}\int_0^\infty z^{2\alpha+2-\beta}e^{-(2\alpha+2)z}dz.\]
+$2\alpha+2>0$ なので，$z\to\infty$ の側はつねに収束する．$z\to+0$ の側は，$2\alpha+2-\beta>-1$ のときだけ収束する．よって，条件は $\boldsymbol{\alpha>-1}$ かつ $\boldsymbol{\beta<2\alpha+3}$ である．$s=(2\alpha+2)z$ とおくと，値は
+\[\boldsymbol{\frac\pi{\alpha+1}\cdot\frac{\Gamma(2\alpha+3-\beta)}{(2\alpha+2)^{2\alpha+3-\beta}}}.\]
+
+(3) 体積は $\alpha=\beta=0$ の場合で，$\pi\cdot\frac{\Gamma(3)}{2^3}=\boldsymbol{\frac\pi4}$．$V$ は $z$ 軸のまわりの回転で変わらないので，重心は $z$ 軸の上にある．$\iiint_Vz\,dx\,dy\,dz$ は $\alpha=0$，$\beta=-1$ の場合で，$\pi\cdot\frac{\Gamma(4)}{2^4}=\frac{3\pi}8$．よって，重心の $z$ 座標は $\frac{3\pi/8}{\pi/4}=\frac32$ で，重心は $\boldsymbol{\left(0,0,\frac32\right)}$ である．",被積分関数は $0$ 以上なので，$z$ を決めた円板の上での積分と，$z$ での積分の順にくり返して計算してよい．収束するかどうかは，$z$ 軸の近くと，原点の近くの2か所で決まる．,未,,,広義積分、3重積分、円柱座標、ガンマ関数,null,収束する条件の必要性と，ガンマ関数への変換が短かった．重心を求める問いを加えた．題名に設定の式が並べてあった
 AN-MVA-047,改訂,AN-02,上半平面での境界値問題,4,40,"$y>0$ に対し $P_y(x)=\dfrac y{\pi(x^2+y^2)}$ とし，$\mathbb R$ の上の有界な連続関数 $f$ に対し，$y>0$ で $u(x,y)=\displaystyle\int_{-\infty}^\infty P_y(x-t)f(t)\,dt$ とおく．
 \begin{enumerate}
 \item $\displaystyle\int_{-\infty}^\infty P_y(x)\,dx=1$ と，どの $\delta>0$ についても $\displaystyle\lim_{y\to+0}\int_{|x|\ge\delta}P_y(x)\,dx=0$ であることを示せ．
@@ -4167,6 +4373,32 @@ $D[w]$ の係数を，$(\ast)$ を使って低い次数から比べる．
 \[A=\frac12(\alpha-1)(\beta-1)c_1=\frac12\cdot\frac12\cdot\left(-\frac12\right)\cdot\left(-\frac34\right)=\boldsymbol{\frac3{32}}.\]
 
 $z^{-1}$ の式には $c_2$ が現れない．$A=0$ とすると，この式は成り立たないので，対数の項が必要である．$c_2$ は自由に選べ（$F$ の定数倍を加える自由度），$c_3$ 以降は，$(\ast)$ の $r(r+2)$ が $r\ge1$ で $0$ でないので，順に決まる．(1)(2) では $(\alpha-1)(\beta-1)c_1=0$ となるので，対数の項が現れない．",方程式の左辺に $z^r$ を代入すると，$z^r$ と $z^{r-1}$ の2項だけになる．係数の漸化式は指数の差が $2$ の所で止まることがあり，そこで生じる食い違いを $\log z$ の項が埋める．,未,,,ガウスの方程式、指数差が整数、対数解、打ち切り,null,べき関数に方程式を施した結果の計算と，対数項の係数の条件の導出が書かれていなかった．題名に答えの一部が書かれていた
+AN-ODE-3368,改訂,AN-05,三角関数を係数にもつリッカチの微分方程式,4,40,"$0<\theta<\pi$ で，微分方程式
+\[\frac{du}{d\theta}+\frac{2}{\sin^2\theta}u^2-1=0\]
+を考える．$'$ は $\theta$ についての微分を表す．
+\begin{enumerate}
+\item $w$ が $w''=\dfrac2{\sin^2\theta}w$ をみたし，$w'\ne0$ なら，$u=\dfrac w{w'}$ はもとの方程式の解であることを示せ．また，$w_1=\cot\theta$ と $w_2=1-\theta\cot\theta$ は，この $w$ の方程式の1次独立な解であることを示せ．
+\item $0<\theta<\varepsilon$（$\varepsilon>0$）で定義されたもとの方程式の解は，どれも $\theta\to+0$ で $u\to0$ となることを示し，$\displaystyle\lim_{\theta\to+0}\frac u\theta$ がとりうる値をすべて求めよ．
+\item $\displaystyle\lim_{\theta\to+0}\frac u\theta>0$ となる解を求め，その解は $0<\theta<\pi$ の全体で定義され，正であることを示せ．
+\end{enumerate}",(1) 証明 (2) 証明，$-1$ と $\dfrac12$ (3) $u=\dfrac{\sin\theta(\sin\theta-\theta\cos\theta)}{\theta-\sin\theta\cos\theta}$，証明,"(1) $u'=\frac{w'^2-ww''}{w'^2}=1-\frac{2}{\sin^2\theta}\cdot\frac{w^2}{w'^2}=1-\frac2{\sin^2\theta}u^2$ なので，$u$ はもとの方程式の解である．
+
+$w_1'=-\frac1{\sin^2\theta}$，$w_1''=\frac{2\cos\theta}{\sin^3\theta}=\frac2{\sin^2\theta}w_1$．$w_2'=-\cot\theta+\frac\theta{\sin^2\theta}$ で
+\[w_2''=\frac1{\sin^2\theta}+\frac1{\sin^2\theta}-\frac{2\theta\cos\theta}{\sin^3\theta}=\frac2{\sin^2\theta}(1-\theta\cot\theta)=\frac2{\sin^2\theta}w_2.\]
+$\theta\to+0$ で，$w_1\to\infty$，$w_2\to0$ で，どちらも恒等的に $0$ でないので，1次独立である．
+
+(2) $u$ を，$0<\theta<\varepsilon$ での解とする．$\theta_0$ を1つとり，$w$ を，$w(\theta_0)=u(\theta_0)$，$w'(\theta_0)=1$ をみたす $w$ の方程式の解とする．$\theta_0$ の近くで，$\frac w{w'}$ は，$\theta_0$ で $u$ と同じ値をとる解なので，$u$ に一致する．$\frac w{w'}$ と $u$ は，$w'\ne0$ である限り一致し，$w'(\theta_1)=0$ となる点があれば，そこでは $w(\theta_1)\ne0$ なので $u$ が発散することになり，$u$ が $0<\theta<\varepsilon$ で定義されていることに反する．よって，$0<\theta<\varepsilon$ で $u=\frac w{w'}$ である．
+
+$w=c_1w_1+c_2w_2$ とおく．$\theta\to+0$ で，$w_1=\frac1\theta+O(\theta)$，$w_1'=-\frac1{\theta^2}+O(1)$．また，$\theta\cot\theta=1-\frac{\theta^2}3+O(\theta^4)$ から，$w_2=\frac{\theta^2}3+O(\theta^4)$，$w_2'=\frac{2\theta}3+O(\theta^3)$．
+
+・$c_1\ne0$ のとき，$\frac u\theta=\frac w{\theta w'}\to\frac{c_1}{-c_1}=-1$．
+
+・$c_1=0$ のとき，$c_2\ne0$ で，$\frac u\theta=\frac{w_2}{\theta w_2'}\to\frac{1/3}{2/3}=\frac12$．
+
+どちらの場合も $u\to0$ である．$c_1=1,c_2=0$ と $c_1=0,c_2=1$ の解があるので，とりうる値は $\boldsymbol{-1}$ と $\boldsymbol{\frac12}$ である．
+
+(3) (2) から，$c_1=0$ のときで，$u=\frac{w_2}{w_2'}$．分母と分子に $\sin^2\theta$ を掛けて
+\[\boldsymbol{u=\frac{\sin\theta(\sin\theta-\theta\cos\theta)}{\theta-\sin\theta\cos\theta}}.\]
+$0<\theta<\pi$ で，$(\theta-\sin\theta\cos\theta)'=2\sin^2\theta>0$，$(\sin\theta-\theta\cos\theta)'=\theta\sin\theta>0$ で，どちらの関数も $\theta=0$ で $0$ なので，$0<\theta<\pi$ で正である．よって，分母は $0$ にならず，$u$ は $0<\theta<\pi$ の全体で定義され，正である．",$u=\frac w{w'}$ とおくと，2次の項が消えて線形の方程式になる．線形の方程式の解は $\theta\to0$ で，$\frac1\theta$ のように発散するものと，$\theta^2$ のように小さくなるものに分かれ，$u$ のふるまいもそれで決まる．,未,,,リッカチ方程式、線形化、確定特異点、フックスの関係式,null,解の極限の計算が結果だけだった．変数変換の問いを，すべての解の $\theta\to0$ でのふるまいを調べる問いに替えた．題名に問いの答えの条件が書かれていた
 AN-ODE-3369,改訂,AN-05,無限遠点の不確定特異点と指数関数の因子,4,35,"$z=\infty$ の近くで $p(z)=\sum_{k\ge0}p_kz^{-k}$，$q(z)=\sum_{k\ge0}q_kz^{-k}$ とし，微分方程式 $w''+p(z)w'+q(z)w=0$ を考える．$\lambda^2+p_0\lambda+q_0=0$ は重解 $\lambda$ をもつとする．方程式 $v''+P(z)v'+Q(z)v=0$ について，$P,Q$ が $z^{-1}$ のべき級数で，$P$ に定数項がなく，$Q$ に定数項と $z^{-1}$ の項がないとき，$z=\infty$ は（高々）確定特異点であるという．
 \begin{enumerate}
 \item $w=e^{\lambda z}v$ とおく．$\lambda p_1+q_1=0$ なら，$z=\infty$ は $v$ の方程式の確定特異点であることを示せ．
@@ -4429,6 +4661,23 @@ $\hat f$ は可積分なので，反転公式 $f(x)=\frac1{2\pi}\int\hat f(\xi)e
 $f_\lambda(x)=f(\lambda x)$ とすると，$\hat f_\lambda(\xi)=\frac1\lambda\hat f\left(\frac\xi\lambda\right)$ なので
 \[\|\hat f_\lambda\|_{L^2}=\lambda^{-\frac12}\|\hat f\|_{L^2},\qquad\||\xi|^s\hat f_\lambda\|_{L^2}=\lambda^{s-\frac12}\||\xi|^s\hat f\|_{L^2},\qquad\|f_\lambda\|_{L^\infty}=\|f\|_{L^\infty}.\]
 よって，$1\le C''\lambda^{-\frac a2+\left(s-\frac12\right)b}$ がすべての $\lambda>0$ で成り立ち，$-\frac a2+\left(s-\frac12\right)b=0$．$a+b=1$ と合わせて $sb=\frac12$，すなわち $b=\frac1{2s}$，$a=1-\frac1{2s}$．",(1) は，定数関数と，狭い範囲に集中した関数を比べる．(2) では，低い周波数の部分は $\alpha$ で，高い周波数の部分は $\beta$ で押さえ，境目 $R$ を，2つの評価がつり合うように選ぶ．指数は，単位の取りかえで両辺が同じように変わることから決まる．,未,,,Jensenの不等式、エントロピー、Sobolev埋め込み、スケーリング,null,(1) の反例が極限の「$\approx$」だけで示され，(2) の最小値の計算と $L^\infty$ への移り方が省かれていた
+AN-REA-1085,改訂,AN-03,多項式の微分係数を表す符号付き測度,4,35,"$[0,1]$ の上の有限な符号付きボレル測度 $\mu$ の全変動を $\|\mu\|$ とする．連続関数 $g$ について $\left|\displaystyle\int g\,d\mu\right|\le\|\mu\|\max_{[0,1]}|g|$ である．$\delta_a$ を，点 $a$ に質量 $1$ をおいた測度とする．$n\ge1$ に対し，$n$ 次以下のすべての実数係数の多項式 $p$ で
+\[\int_{[0,1]}p\,d\mu=p^\prime(0)\]
+が成り立つことを，条件 $(D_n)$ とよぶ．
+\begin{enumerate}
+\item $\mu=c_0\delta_0+c_1\delta_{1/2}+c_2\delta_1$ が $(D_2)$ をみたすように $c_0,c_1,c_2$ を定め，$\|\mu\|$ を求めよ．
+\item $(D_n)$ をみたす $\mu$ は，$\|\mu\|\ge2n^2$ であることを示せ．$T_n(\cos\theta)=\cos n\theta$ で定まる $n$ 次の多項式 $T_n$ を用いてよい．また，(1) の $\mu$ は，$(D_2)$ をみたすもののうち全変動が最小であることを示せ．
+\item $(D_n)$ をみたす正の測度 $\mu$ はないことを示せ．
+\item すべての $n$ について $(D_n)$ をみたす $\mu$ はないことを，$p(x)=(1-x)^n$ を用いて示せ．
+\end{enumerate}",(1) $c_0=-3$，$c_1=4$，$c_2=-1$，$\|\mu\|=8$ (2)(3)(4) 証明,"(1) $p=1,x,x^2$ で条件を書くと，$c_0+c_1+c_2=0$，$\frac12c_1+c_2=1$，$\frac14c_1+c_2=0$．これを解いて $\boldsymbol{c_0=-3,\ c_1=4,\ c_2=-1}$．積分も微分も線形なので，2次以下のすべての多項式で成り立つ．$\|\mu\|=3+4+1=\boldsymbol8$．
+
+(2) $p(x)=T_n(2x-1)$ とする．$0\le x\le1$ では $-1\le2x-1\le1$ なので $|p(x)|\le1$．$T_n(\cos\theta)=\cos n\theta$ を微分すると $T_n'(\cos\theta)=\frac{n\sin n\theta}{\sin\theta}$ で，$\theta\to\pi$ として $T_n'(-1)=(-1)^{n-1}n^2$．よって $|p'(0)|=2|T_n'(-1)|=2n^2$ で
+\[2n^2=|p'(0)|=\left|\int p\,d\mu\right|\le\|\mu\|.\]
+$n=2$ では $\|\mu\|\ge8$ で，(1) の $\mu$ はこの値をとるので，最小である．
+
+(3) $\mu$ が正の測度で $(D_n)$ をみたすとする．$p=1$ とすると，$\mu([0,1])=0$ なので $\mu=0$．しかし，$p=x$ とすると $\int x\,d\mu=1$ となり，矛盾する．
+
+(4) そのような $\mu$ があるとする．$p(x)=(1-x)^n$ は $[0,1]$ で $0\le p\le1$，$p'(0)=-n$ なので，$n=|p'(0)|\le\|\mu\|$．$n$ は任意なので，$\|\mu\|$ が有限であることに反する．","$[0,1]$ では絶対値が $1$ 以下なのに，$0$ での傾きが大きい多項式があれば，それを積分できる $\mu$ の全変動は大きくなければならない．最も傾きが大きいのは，$T_n$ を $[0,1]$ に移したものである．",未,,,符号付き測度、マルコフ不等式、チェビシェフ多項式、有限差分,null,最良性と (3) の説明が短かった．(3) は，マルコフの不等式を使わない直接の証明に改めた
 AN-REA-1086,改訂,AN-03,閉包の境界の測度が正である開集合,4,35,"閉区間 $[0,1]$ から始めて，第 $n$ 段（$n=1,2,\dots$）で，残っている $2^{n-1}$ 個の閉区間のそれぞれから，中央の長さ $4^{-n}$ の開区間を除く．残った点の全体を $C$，除いた開区間の全体を $\mathcal J$ とする．各 $(a,b)\in\mathcal J$ の左半分 $\left(a,\dfrac{a+b}2\right)$ の和集合を $O$ とする．$m$ をルベーグ測度，$\overline O$ を閉包，$\partial$ を境界とする．
 \begin{enumerate}
 \item $m(C)$ と $m(O)$ を求めよ．
@@ -4783,6 +5032,25 @@ $p=2$ の反例：$f_n=\sqrt n\,\boldsymbol1_{(0,1/n)}$ とする．各 $x\in(0,
 (3) $|f_n-f|^2\le2|f_n|^2+2|f|^2$ なので，$h_n=2|f_n|^2+2|f|^2-|f_n-f|^2\ge0$ で，$h_n\to4|f|^2$ (a.e.)．ファトゥの補題と $\|f_n\|_2\to\|f\|_2$ から
 \[4\|f\|_2^2\le\liminf_{n\to\infty}\int h_n\,dx=4\|f\|_2^2-\limsup_{n\to\infty}\|f_n-f\|_2^2.\]
 $\|f\|_2<\infty$ だから，$\limsup\|f_n-f\|_2^2\le0$，すなわち $\|f_n-f\|_2\to0$．この議論は $X$ の測度によらない．",測度が有限なら，一様収束しない小さい集合の上の積分を，$L^2$ の有界性とヘルダーの不等式で押さえられる．(3) は，$0$ 以上になる組合せ $2|f_n|^2+2|f|^2-|f_n-f|^2$ にファトゥの補題を使う．,未,,,Lp収束、一様可積分性、弱収束、Radon-Riesz,null,(1) は定理の名前だけ，(3) は弱収束への言及だけで，証明が書かれていなかった
+AN-REA-920,改訂,AN-03,等間隔の点での極限と，連続な変数での極限,4,40,"$[0,\infty)$ の上の実数値関数 $f$ について，条件 (C)「すべての正の実数 $a$ について $\displaystyle\lim_{n\to\infty}f(na)=0$」（$n$ は正の整数）を考える．$e$ のべき $e^k$（$k$ は正の整数）が無理数であることを用いてよい．
+\begin{enumerate}
+\item $0<\alpha<\beta$ とする．ある $R$ があって，$x\ge R$ となるすべての実数 $x$ は，$n\alpha\le x\le n\beta$ となる正の整数 $n$ をもつことを示せ．
+\item $f$ が連続で (C) をみたせば，$\displaystyle\lim_{x\to\infty}f(x)=0$ であることを示せ．
+\item (C) をみたすが，$x\to\infty$ で $f(x)$ が $0$ に収束しないような関数 $f$ の例を挙げよ．
+\item $f$ が連続で，すべての正の有理数 $a$ について $\displaystyle\lim_{n\to\infty}f(na)=0$ であっても，$\displaystyle\lim_{x\to\infty}f(x)=0$ とは限らないことを示せ．
+\end{enumerate}","(1)(2)(4) 証明 (3) 例：$x=e^k$（$k=1,2,\dots$）のとき $f(x)=1$，それ以外で $f(x)=0$","(1) $n\ge\frac\alpha{\beta-\alpha}$ なら，$n\beta\ge(n+1)\alpha$ なので，区間 $[n\alpha,n\beta]$ と $[(n+1)\alpha,(n+1)\beta]$ はすきまなくつながる．よって，$n_0\ge\frac\alpha{\beta-\alpha}$ となる正の整数 $n_0$ をとると，$n\ge n_0$ の区間 $[n\alpha,n\beta]$ の和は $[n_0\alpha,\infty)$ である．$R=n_0\alpha$ とすればよい．
+
+(2) $\varepsilon>0$ とし，$N=1,2,\dots$ に対し
+\[E_N=\{a\in[1,2]\mid n\ge N\text{ となるすべての整数 }n\text{ で }|f(na)|\le\varepsilon\}\]
+とおく．$f$ は連続なので，$E_N$ は閉集合の共通部分で，閉集合である．(C) から，$[1,2]=\bigcup_NE_N$．$[1,2]$ は完備距離空間なので，ベールの定理から，ある $E_N$ は $[1,2]$ の中で内点をもち，区間 $[\alpha,\beta]$（$1\le\alpha<\beta\le2$）を含む．
+
+(1) の $R$ をとり，$x\ge\max\{R,2N\}$ とする．$n\alpha\le x\le n\beta$ となる $n$ があり，$x\le n\beta\le2n$ から $n\ge N$．$a=\frac xn\in[\alpha,\beta]\subset E_N$ なので，$|f(x)|=|f(na)|\le\varepsilon$．$\varepsilon$ は任意なので，$\lim_{x\to\infty}f(x)=0$．
+
+(3) $\boldsymbol{x=e^k}$（$k=1,2,\dots$）のとき $\boldsymbol{f(x)=1}$，それ以外で $\boldsymbol{f(x)=0}$ とする．$f(e^k)=1$ なので，$x\to\infty$ で $0$ に収束しない．$a>0$ とし，$na=e^k$，$n'a=e^j$，$k>j$ とすると，$\frac n{n'}=e^{k-j}$ となり，$e^{k-j}$ が無理数であることに反する．よって，$f(na)=1$ となる $n$ は高々1つで，$f(na)\to0$．したがって (C) をみたす．
+
+(4) $x_k=k+\frac{\sqrt2}{10}$（$k=1,2,\dots$）とする．$x_k$ は無理数で，分母が $k$ 以下の有理数は，有界な範囲には有限個しかないので，$0<\delta_k<\frac1{10}$ を，区間 $J_k=(x_k-\delta_k,x_k+\delta_k)$ が，分母 $k$ 以下の有理数を含まないようにとれる．$k<x_k-\delta_k$，$x_k+\delta_k<k+1$ なので，$J_1,J_2,\dots$ は互いに交わらない．$f$ を，$J_k$ の上では $f(x)=1-\frac{|x-x_k|}{\delta_k}$，どの $J_k$ にも属さない $x$ では $f(x)=0$ とする．$f$ は連続で，$f(x_k)=1$ だから，$x\to\infty$ で $0$ に収束しない．
+
+$a=\frac pq$（$p,q$ は正の整数）とする．$na=\frac{np}q$ は分母が $q$ 以下の有理数なので，$k\ge q$ の $J_k$ には属さない．$n$ が十分大きければ $na>q+1$ で，$k<q$ の $J_k$ にも属さない．よって，$f(na)=0$ で，$\lim_{n\to\infty}f(na)=0$ である．",(C) では，収束の速さが $a$ ごとに違っていてよい．ベールの定理を使うと，ある区間の $a$ については速さをそろえられ，その区間の整数倍が，遠くの点をすべて覆う．,未,,,ベールのカテゴリー定理、極限、反例、クロフトの補題,null,(1) の区間が半直線を覆うことと，(3) の構成の条件の確認が短かった．題名に答えと反例が書かれていた
 GE-04-008,改訂,GE-17,全絶対曲率の下界（チャーン＝ラショフ型不等式）,4,35,"$M\subset\mathbb{R}^3$ を種数 $g$ の滑らかに埋め込まれた連結な閉曲面とし，$K$ をガウス曲率，$K^{+}=\max(K,0)$，$K^{-}=\max(-K,0)$ とする．
 \begin{enumerate}
 \item 単位球面上の任意の単位ベクトル $\boldsymbol{a}$ に対し，高さ関数 $h(p)=\boldsymbol{a}\cdot p$ の最大点では $K\ge0$ かつ法線が $\pm\boldsymbol{a}$ であることを用いて，$\displaystyle\iint_M K^{+}\,dA\ge 4\pi$ を示せ．
@@ -5072,6 +5340,40 @@ $\langle a\smile b,[X]\rangle\ne0$ なので $d=0$．
 (3) $\boldsymbol{X=T^3}$ とすると，$H^1(T^3)\cong\mathbb Z^3$ は位数無限の元をもつので，(2) から，写像 $S^3\to T^3$ の写像度はすべて $0$ である．
 
 $\boldsymbol{X=\mathbb{RP}^3}$ とする．対蹠写像は $S^3$ の向きを保つので，$\mathbb{RP}^3$ は向き付け可能である．自然な写像 $S^3\to\mathbb{RP}^3$ は2重被覆で，1点の逆像の2点は，向きを保つ対蹠写像で移り合うので，その2点での局所的な写像度は等しい．よって，$\mathbb{RP}^3$ の向きを適当に選べば，写像度は $2$ である．（$H^1(\mathbb{RP}^3)=0$，$H^2(\mathbb{RP}^3)\cong\mathbb Z/2\mathbb Z$ で，(2) の仮定はみたされない．）",位数が無限のコホモロジー類は，あるホモロジー類の上で $0$ でない値をとる．そのホモロジー類をポアンカレの双対で $b$ に移すと，値はカップ積の値になる．カップ積は写像で引き戻せるので，写像度を制限する．,未,,,ポアンカレ双対、カップ積、普遍係数定理、ねじれ,null,(1) が「完全」という結論の引用だった．評価とキャップ積から示す証明に改め，写像度への応用を加えた．題名に問いの内容が書かれていた
+GE-ATP-1211,改訂,GE-16,正方形の4辺を貼り合わせた空間,4,35,"正方形（内部を含む）の4つの辺に，周を1周する向きに合わせて向きを付け，4辺を，向きを保って1つの辺に貼り合わせた空間を $X$ とする．
+\begin{enumerate}
+\item $\pi_1(X)$ と $H_k(X;\mathbb Z)$（$k\ge0$）を求めよ．
+\item $H_k(X\times X;\mathbb Z)$（$k\ge0$）を求めよ．
+\item $X$ の普遍被覆 $\widetilde X$ の整係数ホモロジー群を求め，$\pi_2(X)$ を求めよ．
+\item $X$ から $S^2$ への連続写像 $f$ が $H_2$ に引き起こす準同型は，つねに $0$ である．$X$ の1次元の部分（辺の像）を1点につぶす写像 $q:X\to S^2$ は，定値写像とホモトピックか．
+\end{enumerate}",(1) $\pi_1(X)\cong\mathbb Z/4\mathbb Z$，$H_0=\mathbb Z$，$H_1=\mathbb Z/4\mathbb Z$，ほかは $0$ (2) $H_0=\mathbb Z$，$H_1=(\mathbb Z/4\mathbb Z)^2$，$H_2=H_3=\mathbb Z/4\mathbb Z$，ほかは $0$ (3) $H_0=\mathbb Z$，$H_2=\mathbb Z^3$，ほかは $0$，$\pi_2(X)\cong\mathbb Z^3$ (4) ホモトピックでない,"辺の向きが1周する向きにそろっているので，4つの頂点はすべて同じ点になる．よって，$X$ は，$0$ 胞体，$1$ 胞体 $a$，$2$ 胞体 $e$ を1つずつもち，$e$ の境界は $a$ を $4$ 回まわる．
+
+(1) $\pi_1(X)=\langle a\mid a^4\rangle\cong\boldsymbol{\mathbb Z/4\mathbb Z}$．胞体の鎖複体は $\mathbb Z\xrightarrow{4}\mathbb Z\xrightarrow{0}\mathbb Z$ なので，$\boldsymbol{H_0=\mathbb Z}$，$\boldsymbol{H_1=\mathbb Z/4\mathbb Z}$，$k\ge2$ では $0$．
+
+(2) キネットの公式 $H_k(X\times X)\cong\bigoplus_{i+j=k}H_i\otimes H_j\oplus\bigoplus_{i+j=k-1}\operatorname{Tor}(H_i,H_j)$ を使う．$\operatorname{Tor}$ で $0$ でないのは $\operatorname{Tor}(H_1,H_1)\cong\mathbb Z/4\mathbb Z$ だけである．よって，$\boldsymbol{H_0=\mathbb Z}$，$\boldsymbol{H_1=(\mathbb Z/4\mathbb Z)^2}$，$H_2=H_1\otimes H_1=\boldsymbol{\mathbb Z/4\mathbb Z}$，$H_3=\operatorname{Tor}(H_1,H_1)=\boldsymbol{\mathbb Z/4\mathbb Z}$，$k\ge4$ では $0$．
+
+(3) $\widetilde X$ は $4$ 重被覆なので，$0,1,2$ 胞体を $4$ つずつもつ．1次元の部分は，円周の連結な $4$ 重被覆で，1つの円周 $C$ である．$2$ 胞体の境界は，$a$ を $4$ 回まわる道の持ち上げなので，$C$ をちょうど1周する．よって，$\widetilde X$ は，$C$ に $4$ 枚の円板を，境界の同相写像で貼ったものである．鎖複体から，$H_2$ は，$\mathbb Z^4\to H_1(C)\cong\mathbb Z$，$(n_1,\dots,n_4)\mapsto n_1+\cdots+n_4$（円板の向きをそろえた）の核なので，$\boldsymbol{H_0=\mathbb Z}$，$H_1=0$，$\boldsymbol{H_2=\mathbb Z^3}$，$k\ge3$ では $0$．$\widetilde X$ は単連結なので，フレビッチの定理から $\pi_2(X)\cong\pi_2(\widetilde X)\cong H_2(\widetilde X)\cong\boldsymbol{\mathbb Z^3}$．
+
+(4) $\mathbb Z/2\mathbb Z$ を係数とすると，胞体の鎖複体の境界準同型はすべて $0$ なので，$H_2(X;\mathbb Z/2\mathbb Z)\cong\mathbb Z/2\mathbb Z$ で，$2$ 胞体 $e$ が生成する．$q$ は $e$ の内部を，$S^2$ から1点を除いた部分に同相に写すので，$q_*:H_2(X;\mathbb Z/2\mathbb Z)\to H_2(S^2;\mathbb Z/2\mathbb Z)$ は同型である．定値写像の引き起こす準同型は $0$ なので，$q$ は定値写像と\textbf{ホモトピックでない}．",頂点はすべて1点になるので，$X$ は，円周に，$4$ 周する写像で円板を貼り付けた空間である．普遍被覆は，1つの円周に4枚の円板を貼ったものになる．整係数で見えない写像も，係数を変えると区別できる．,未,,,胞体複体、キネットの公式、基本群、Tor,null,(1) の結果をあてはめるだけの計算だった．普遍被覆と $\pi_2$ を求める問いを加えた
+GE-ATP-127,改訂,GE-16,自由群の指数3以下の部分群,4,40,"$n\ge2$ とし，$F$ を階数 $n$ の自由群とする．自由群の部分群は自由群であることを用いてよい．
+\begin{enumerate}
+\item $F$ の指数 $2$ の部分群の個数を求めよ．
+\item $F$ の指数 $3$ の部分群の個数と，そのうち正規部分群の個数を求めよ．
+\item $F$ の正規部分群 $N$ で，$F/N$ が3次対称群 $S_3$ と同型であるものの個数を求めよ．
+\item $F$ の指数 $k$ の部分群の階数を，$n$ と $k$ で表せ．
+\end{enumerate}",(1) $2^n-1$ 個 (2) $3\cdot6^{n-1}-3\cdot2^{n-1}+1$ 個，正規なものは $\dfrac{3^n-1}2$ 個 (3) $\dfrac{6^n-3\cdot2^n-3^n+3}6$ 個 (4) $k(n-1)+1$,"有限群 $Q$ に対し，準同型 $F\to Q$ は $|Q|^n$ 個ある．$F/N\cong Q$ となる正規部分群 $N$ は全射 $F\to Q$ の核で，2つの全射の核が一致するのは，$Q$ の自己同型で移り合うときである．したがって，このような $N$ の個数は，全射の個数を $|\operatorname{Aut}(Q)|$ で割ったものである．これを（＊）とする．
+
+(1) 指数 $2$ の部分群は正規で，商は $\mathbb Z/2\mathbb Z$ である．全射は $2^n-1$ 個，自己同型は1つなので，（＊）から $\boldsymbol{2^n-1}$ 個．
+
+(2) 指数 $3$ の部分群 $H$ に対し，$F/H$ の3つの剰余類に，$H$ を $1$ として $1,2,3$ の番号を付けると，像が $\{1,2,3\}$ に推移的に作用する準同型 $F\to S_3$ が得られ，$H$ は $1$ の固定部分群である．番号の付け方は $2$ 通りで，推移的なので異なる準同型を与える．逆に，推移的な準同型の，$1$ の固定部分群は指数 $3$ である．よって，$H$ の個数は，推移的な準同型の個数の半分である．
+
+準同型 $F\to S_3$ は $6^n$ 個ある．推移的でないものは，像が，1つの互換の生成する位数 $2$ の部分群に含まれるもので，自明なものが1個，自明でないものが $3(2^n-1)$ 個だから，推移的なものは $6^n-3\cdot2^n+2$ 個である．よって，指数 $3$ の部分群は
+\[\frac{6^n-3\cdot2^n+2}2=\boldsymbol{3\cdot6^{n-1}-3\cdot2^{n-1}+1}\ \text{個}.\]
+正規なものの商は $\mathbb Z/3\mathbb Z$ で，全射は $3^n-1$ 個，自己同型は $2$ 個なので，（＊）から $\boldsymbol{\frac{3^n-1}2}$ 個．
+
+(3) $S_3$ の部分群で推移的なものは，$S_3$ と，位数 $3$ の部分群 $A_3$ だけである．像が $A_3$ のものは $3^n-1$ 個なので，全射 $F\to S_3$ は，$6^n-3\cdot2^n+2-(3^n-1)$ 個である．$S_3$ の中心は自明で，自己同型は3つの互換の置換で決まるので，$S_3$ の自己同型はすべて内部自己同型で，$6$ 個ある．（＊）から，$\boldsymbol{\frac{6^n-3\cdot2^n-3^n+3}6}$ 個．
+
+(4) $F$ は，$n$ 個の円周を1点でつないだグラフ $\Gamma$ の基本群である．指数 $k$ の部分群は，$\Gamma$ の連結な $k$ 重被覆 $\Gamma'$ の基本群で，$\Gamma'$ は，頂点を $k$ 個，辺を $kn$ 本もつ．連結なグラフの基本群は，極大な木を1点につぶすと分かるように，階数が（辺の本数）$-$（頂点の個数）$+1$ の自由群である．よって，階数は $kn-k+1=\boldsymbol{k(n-1)+1}$ である．",自由群からの準同型は，$n$ 個の生成元の行き先を自由に選べる．部分群を，$3$ 点への推移的な作用や，全射準同型の核として表し，同じ部分群を与えるものの個数で割る．,未,,,自由群、被覆空間、部分群の指数、置換表現,null,改訂済みの GE-ATP-3915 と内容が重なるので，階数 $n$ の自由群に広げ，剰余群が $S_3$ となる部分群を数える問いに改めた．題名に答えが書かれていた
 GE-ATP-134,改訂,GE-16,2成分絡み目の補空間の $H_1$ と基本群,3,35,"$S^3=\{(z_1,z_2)\in\mathbb C^2\mid|z_1|^2+|z_2|^2=1\}$ の中の次の2つの絡み目を考える．
 
 ・$L_0$：互いに交わらない2つの（丸い）閉球体 $B_1,B_2$ の内部に1つずつ置いた，結ばれていない円周 $K_1,K_2$ の和（自明な2成分絡み目）
@@ -5394,6 +5696,21 @@ $f$ が不動点をもてば，$0$ でない $z$ と $\lambda\ne0$ で，各組�
 これらは実際に現れる．$a=1$ となる微分同相写像として恒等写像が，$n$ が偶数のとき $a=-1$ となるものとして，複素共役 $(z_j)\mapsto(\overline{z_j})$ がある（$\mathbb{CP}^1$ の向きを逆にするので $a=-1$，$(-1)^n=1$ なので向きを保つ）．横断性定理により，これらを少し動かして，$a$ を変えずに，グラフが対角線集合と横断的に交わる微分同相写像にできる．
 
 したがって，値は，$n$ が奇数なら $\boldsymbol{n+1}$，$n$ が偶数なら $\boldsymbol{n+1}$ と $\boldsymbol1$ である．",コホモロジー環の積の構造から，$f$ の作用は1つの整数 $a$ で決まる．$L(f)=0$ となるのは，$a$ が $1$ でない，$1$ の $n+1$ 乗根のときで，整数では $a=-1$ しか候補がない．,未,,,Lefschetzの不動点定理、複素射影空間、写像度、横断性,null,(1) の整数の議論と，(3) で挙げた値が実際に現れることの確認が省かれていた
+GE-ATP-684,改訂,GE-16,空間の対称積,4,35,"空間 $X$ と $n\ge1$ に対し，$X^n$ を，成分の並べかえによる $n$ 次対称群の作用で割った商空間を $\operatorname{Sym}^nX$ とし，$(x_1,\dots,x_n)$ の類を $\{x_1,\dots,x_n\}$ と書く（同じ点の重複を許す）．連結な有限胞体複体 $X$ と $n\ge2$ について，$\pi_1(\operatorname{Sym}^nX)\cong H_1(X;\mathbb Z)$ であることを用いてよい．
+\begin{enumerate}
+\item $S^1=\mathbb R/\mathbb Z$ とする．$\operatorname{Sym}^2S^1$ は，メビウスの帯（境界を含む）と同相であることを示せ．
+\item $\pi_1(\operatorname{Sym}^2(S^1\vee S^1))$ を求めよ．$S^1\vee S^1$ と $\operatorname{Sym}^2(S^1\vee S^1)$ はホモトピー同値か．
+\item $\operatorname{Sym}^nS^2$ は，複素射影空間 $\mathbb{CP}^n$ と同相であることを示せ．
+\item $\Delta:S^2\to\operatorname{Sym}^nS^2$，$\Delta(p)=\{p,p,\dots,p\}$ は，$H_2$ にどのような準同型を引き起こすか．
+\end{enumerate}",(1)(3) 証明 (2) $\mathbb Z^2$，ホモトピー同値でない (4) $\mathbb Z$ から $\mathbb Z$ への $n$ 倍写像（符号は生成元の選び方による）,"(1) 2点の組は，一方から正の向きに測った，もう一方までの長さ $d$（$0\le d\le1$）と，その弧の中点 $m\in\mathbb R/\mathbb Z$ で，$\left\{m-\frac d2,m+\frac d2\right\}$ と表される．組 $(m,d)$ と $(m',d')$ が同じ2点を表すのは，$(m',d')=(m,d)$ か，残りの弧をとった $(m',d')=\left(m+\frac12,1-d\right)$ のときだけである．よって，$\operatorname{Sym}^2S^1$ は，円柱 $\mathbb R/\mathbb Z\times[0,1]$ で $(m,d)$ と $\left(m+\frac12,1-d\right)$ を同一視した空間と，連続な全単射で対応する．どちらもコンパクトなハウスドルフ空間なので，同相である．この空間は，$\left[0,\frac12\right]\times[0,1]$ で $(0,d)$ と $\left(\frac12,1-d\right)$ を同一視したもの，すなわちメビウスの帯である．
+
+(2) $\pi_1(\operatorname{Sym}^2(S^1\vee S^1))\cong H_1(S^1\vee S^1;\mathbb Z)\cong\boldsymbol{\mathbb Z^2}$．$\pi_1(S^1\vee S^1)$ は階数 $2$ の自由群で，可換でないので，2つは\textbf{ホモトピー同値でない}．
+
+(3) $S^2=\mathbb{CP}^1$ の点を $p_i=[a_i:b_i]$ と書き，$\{p_1,\dots,p_n\}$ に，同次式
+\[\prod_{i=1}^n(b_is-a_it)=c_0s^n+c_1s^{n-1}t+\cdots+c_nt^n\]
+の係数の比 $[c_0:\cdots:c_n]\in\mathbb{CP}^n$ を対応させる．積は $0$ でなく，$a_i,b_i$ を定数倍しても係数の比は変わらず，並べかえても変わらないので，$\operatorname{Sym}^nS^2\to\mathbb{CP}^n$ が定まり，連続である．複素数を係数とする $0$ でない2変数の $n$ 次同次式は，1次式の積に，因子の順序と定数倍を除いてただ1通りに分解されるので，この写像は全単射である．コンパクト空間からハウスドルフ空間への連続な全単射なので，同相写像である．
+
+(4) (3) の同相で $\mathbb{CP}^n$ への写像とみると，$\Delta([a:b])$ は，$(bs-at)^n$ の係数の比で，$[a:b]$ の $n$ 次同次式を成分にもつ．$\mathbb{CP}^n$ の超平面 $c_0=0$ の逆像は $b^n=0$，すなわち1点 $[1:0]$ で，重複度は $n$ である．よって，$H^2(\mathbb{CP}^n)$ の生成元（超平面の類）は，$H^2(\mathbb{CP}^1)$ の生成元の $n$ 倍に引き戻される．したがって，$H_2(S^2)\cong\mathbb Z$ から $H_2(\operatorname{Sym}^nS^2)\cong\mathbb Z$ への準同型は，$\boldsymbol n$ \textbf{倍写像}である．",$S^2=\mathbb{CP}^1$ の順序のない $n$ 点の組は，それらを零点とする2変数の $n$ 次同次式と，定数倍を除いて1対1に対応する．同次式の係数が $\mathbb{CP}^n$ の座標になる．,未,,,対称積、基本群、メビウスの帯、複素射影空間,null,(1) の同相と (3) の同相の証明が一言だった．対角写像の次数を求める問いを加えた．題名に問いの内容が書かれていた
 GE-ATP-685,改訂,GE-16,球面への有限群の自由な作用,4,35,"単位元以外のどの元も固定点をもたない連続な作用を，自由な作用という．固定点をもたない連続写像 $g:S^n\to S^n$ のレフシェッツ数 $1+(-1)^n\deg g$ は $0$ であることを用いてよい．
 \begin{enumerate}
 \item $\zeta=e^{2\pi i/5}$ とする．$\mathbb Z/5\mathbb Z$ の生成元が，$S^3=\{(z_1,z_2)\in\mathbb C^2\mid|z_1|^2+|z_2|^2=1\}$ に $(z_1,z_2)\mapsto(\zeta z_1,\zeta z_2)$ で作用するとき，作用は自由であることを示し，商空間 $L$ の整係数ホモロジー群を求めよ．
@@ -5609,6 +5926,35 @@ $g=c$ が定数なら，(2) から $\{h,cI\}=0$ なので，$\{h+cI,h+cI\}=\{h,h
 \[\{h,h\}(X,Y)=[yX,xY]-h[X,xY]-h[yX,Y]=(yY-xX)-xY+yX=(y-x)(X+Y).\]
 （$[X,xY]=Y$，$[yX,Y]=-X$，$[yX,xY]=yY-xX$ を使った．）また，(2) で $g=x$ とすると，$hX\,g=y$，$hY\,g=0$，$Xg=1$，$Yg=0$ なので，$2\{h,xI\}(X,Y)=yY-xY=(y-x)Y$．よって，(3) の途中の式から
 \[\{h+xI,h+xI\}(X,Y)=(y-x)(X+Y)+(y-x)Y=\boldsymbol{(y-x)\frac{\partial}{\partial x}+2(y-x)\frac{\partial}{\partial y}}.\]",関数を括弧の外に出すたびに，その関数の微分を含む項が現れる．(1) では，これらがすべて打ち消し合うことを確かめる．(4) は，対称性と線形性で，$h$ だけの項と，(2) の形の項に分けて計算する．,未,,,ナイエンハイス・テンソル、双線型性、単位テンソル、括弧積,null,括弧の定義が別の問題の引用で，単独では読めなかった．テンソルであることを示す問いを加えた．題名に問いの内容が書かれていた
+GE-DGE-5657,改訂,GE-17,直線を測地線にもつ接続,4,35,"$\mathbb R^n$（$n\ge2$）の座標を $x^1,\dots,x^n$，$\partial_\mu=\dfrac{\partial}{\partial x^\mu}$ とし，同じ文字が上下にあるときは和をとる．$C^\infty$ 級の実数値関数 $\varphi$ に対し，$\psi_\mu=\partial_\mu\varphi$ とし，接続係数が
+\[\Gamma^\kappa_{\mu\nu}=\psi_\mu\delta^\kappa_\nu+\psi_\nu\delta^\kappa_\mu\]
+である接続を $\nabla$ とする．リッチテンソルを $R_{\mu\nu}=\partial_\kappa\Gamma^\kappa_{\mu\nu}-\partial_\mu\Gamma^\kappa_{\kappa\nu}+\Gamma^\kappa_{\kappa\varepsilon}\Gamma^\varepsilon_{\mu\nu}-\Gamma^\kappa_{\mu\varepsilon}\Gamma^\varepsilon_{\kappa\nu}$ とする．
+\begin{enumerate}
+\item $\nabla$ の測地線は，径数を忘れれば，$\mathbb R^n$ の直線の一部であることを示せ．
+\item $R_{\mu\nu}=(n-1)e^\varphi\,\partial_\mu\partial_\nu(e^{-\varphi})$ であることを示せ．
+\item $\nabla_\lambda R_{\mu\nu}=\nabla_\mu R_{\lambda\nu}$ であることを示せ．
+\item $n=2$，$(x^1,x^2)=(x,y)$，$\varphi=-\dfrac12\log(1+x^2+y^2)$ のとき，$R_{\mu\nu}$ を求めよ．
+\end{enumerate}",(1)(2)(3) 証明 (4) $R_{11}=\dfrac{1+y^2}{(1+x^2+y^2)^2}$，$R_{12}=R_{21}=-\dfrac{xy}{(1+x^2+y^2)^2}$，$R_{22}=\dfrac{1+x^2}{(1+x^2+y^2)^2}$,"(1) 測地線 $x^\kappa(t)$ の方程式は，$t$ での微分を点で表すと
+\[\ddot x^\kappa=-\Gamma^\kappa_{\mu\nu}\dot x^\mu\dot x^\nu=-2(\psi_\mu\dot x^\mu)\dot x^\kappa.\]
+$\psi_\mu\dot x^\mu=\frac d{dt}\varphi(x(t))$ なので，$\frac d{dt}\bigl(e^{2\varphi(x(t))}\dot x^\kappa\bigr)=0$．よって，$\dot x^\kappa=e^{-2\varphi(x(t))}a^\kappa$（$a^\kappa$ は定数）で，速度の向きは一定だから，測地線は直線の一部である．
+
+(2) $\Gamma^\kappa_{\kappa\nu}=\psi_\nu+n\psi_\nu=(n+1)\psi_\nu$，$\partial_\kappa\Gamma^\kappa_{\mu\nu}=\partial_\nu\psi_\mu+\partial_\mu\psi_\nu=2\partial_\mu\psi_\nu$（$\partial_\nu\psi_\mu=\partial_\mu\psi_\nu$ を使った）．また
+\[\Gamma^\kappa_{\kappa\varepsilon}\Gamma^\varepsilon_{\mu\nu}=2(n+1)\psi_\mu\psi_\nu,\qquad\Gamma^\kappa_{\mu\varepsilon}\Gamma^\varepsilon_{\kappa\nu}=(\psi_\mu\delta^\kappa_\varepsilon+\psi_\varepsilon\delta^\kappa_\mu)(\psi_\kappa\delta^\varepsilon_\nu+\psi_\nu\delta^\varepsilon_\kappa)=(n+3)\psi_\mu\psi_\nu.\]
+よって
+\[R_{\mu\nu}=2\partial_\mu\psi_\nu-(n+1)\partial_\mu\psi_\nu+(n-1)\psi_\mu\psi_\nu=(n-1)(\psi_\mu\psi_\nu-\partial_\mu\psi_\nu).\]
+一方，$\partial_\mu\partial_\nu(e^{-\varphi})=\partial_\mu(-\psi_\nu e^{-\varphi})=e^{-\varphi}(\psi_\mu\psi_\nu-\partial_\mu\psi_\nu)$ なので，示す式が得られる．
+
+(3) $R_{\mu\nu}$ は対称なので
+\[\nabla_\lambda R_{\mu\nu}=\partial_\lambda R_{\mu\nu}-\Gamma^\varepsilon_{\lambda\mu}R_{\varepsilon\nu}-\Gamma^\varepsilon_{\lambda\nu}R_{\mu\varepsilon}=\partial_\lambda R_{\mu\nu}-2\psi_\lambda R_{\mu\nu}-\psi_\mu R_{\lambda\nu}-\psi_\nu R_{\mu\lambda}.\]
+$\lambda,\mu$ を入れかえたものを引くと
+\[\nabla_\lambda R_{\mu\nu}-\nabla_\mu R_{\lambda\nu}=\partial_\lambda R_{\mu\nu}-\partial_\mu R_{\lambda\nu}-\psi_\lambda R_{\mu\nu}+\psi_\mu R_{\lambda\nu}.\]
+$F=e^{-\varphi}$ とすると，(2) から $R_{\mu\nu}=(n-1)e^\varphi\partial_\mu\partial_\nu F$ なので，$\partial_\lambda R_{\mu\nu}=\psi_\lambda R_{\mu\nu}+(n-1)e^\varphi\partial_\lambda\partial_\mu\partial_\nu F$．最後の項は $\lambda,\mu$ について対称なので，上の式の右辺は $0$ である．
+
+(4) $F=e^{-\varphi}=\sqrt{1+x^2+y^2}$ である．$\partial_xF=\frac xF$，$\partial_yF=\frac yF$ から
+\[\partial_x^2F=\frac1F-\frac{x^2}{F^3}=\frac{1+y^2}{F^3},\quad\partial_x\partial_yF=-\frac{xy}{F^3},\quad\partial_y^2F=\frac{1+x^2}{F^3}.\]
+$e^\varphi=\frac1F$，$n-1=1$ なので
+\[\boldsymbol{R_{11}=\frac{1+y^2}{(1+x^2+y^2)^2},\quad R_{12}=R_{21}=-\frac{xy}{(1+x^2+y^2)^2},\quad R_{22}=\frac{1+x^2}{(1+x^2+y^2)^2}}.\]
+（これは，単位球面を中心から平面に射影したときの，球面の計量である．）",$\psi_\mu$ の2次の項が現れるが，$e^{-\varphi}$ を2回微分した式にまとめると消える．(3) でも，$R_{\mu\nu}$ を $e^\varphi$ と $\partial_\mu\partial_\nu(e^{-\varphi})$ の積のまま微分すると，偏微分の順序の交換だけで示せる．,未,,,射影変換、射影曲率テンソル、リッチ・テンソル、2次元,null,「前問と同様に」など，単独では読めない引用があり，1つの例の計算にとどまっていた．平坦な接続から作られるすべての場合を扱う問いに改めた．題名に問いの内容が書かれていた
 GE-DGE-5803,改訂,GE-17,フレネ標構の帰納的な構成と4次元の曲線の曲率,4,40,"リーマン多様体の，弧長 $s$ で表された曲線に沿って考える．$\nabla$ は，曲線に沿うベクトル場の $s$ による共変微分（ユークリッド空間では普通の微分）とする．
 \begin{enumerate}
 \item 曲線に沿うベクトル場 $X_1,\dots,X_k$（$k\ge1$）が各点で正規直交系で，$\nabla X_i=\kappa_iX_{i+1}-\kappa_{i-1}X_{i-1}$（$i=1,\dots,k-1$，$\kappa_i>0$，$\kappa_0X_0=0$）をみたすとする．$V=\nabla X_k+\kappa_{k-1}X_{k-1}$ が $0$ にならないとき，$\kappa_k=|V|$，$X_{k+1}=\frac V{\kappa_k}$ とおくと，$X_1,\dots,X_{k+1}$ も正規直交系であることを示せ．
@@ -5772,6 +6118,27 @@ $\Phi:S\to S^2$ を $\Phi(p)=\frac p{|p|}$，$\Psi:S^2\to S$ を $\Psi(q)=g(q)^{
 どの場合も非退化なので，モース理論により
 \[\chi(S)=\sum(-1)^{\text{指数}}=6-12+8=\boldsymbol2.\]
 これは，(1) の $S\cong S^2$ と合う．",$f$ は原点からの距離の2乗なので，立方体に似た曲面 $S$ の，面の中心・辺の中点・頂点にあたる所が臨界点になる．指数は，ラグランジュの未定乗数を使った2次形式を，接平面に制限して調べる．,未,,,モース関数、ラグランジュ乗数、オイラー標数、臨界点,null,(2) の臨界点の求め方と，(3) の指数の計算がほとんど書かれていなかった．題名に答えが書かれていた
+GE-DTP-057,改訂,GE-19,$SU(2)$ のべき乗の写像の写像度,4,45,"$SU(2)$ は，向きのついた3次元閉多様体（$S^3$ と微分同相）である．$k\ge1$ に対し，$f_k:SU(2)\to SU(2)$，$f_k(X)=X^k$ とする．$\mathfrak g$ を，トレースが $0$ の2次の歪エルミート行列の全体（3次元の実ベクトル空間）とし，$X$ での接ベクトルを $XA$（$A\in\mathfrak g$）と表して，各点の接空間を $\mathfrak g$ と同一視する．$SU(2)$ の向きは，この同一視が $\mathfrak g$ の1つの向きと合うように決める．
+\begin{enumerate}
+\item $f_2^{-1}(I)$ と $f_2^{-1}(-I)$ を求めよ．
+\item $f_k$ の $X$ での微分は，上の同一視のもとで，$A\mapsto\displaystyle\sum_{j=0}^{k-1}X^{-j}AX^j$ であることを示せ．
+\item $-I$ は $f_2$ の正則値でないことを示せ．
+\item $f_k$ の写像度を求めよ．
+\end{enumerate}","(1) $f_2^{-1}(I)=\{I,-I\}$，$f_2^{-1}(-I)$ はトレースが $0$ の元の全体 (2)(3) 証明 (4) $k$","$X\in SU(2)$ の固有値は $e^{i\theta},e^{-i\theta}$ で，$X$ はユニタリ行列で対角化できる．
+
+(1) $X^2=I$ なら $e^{2i\theta}=1$ なので，固有値は $1,1$ か $-1,-1$ で，対角化できるから $X=\pm I$．よって $\boldsymbol{f_2^{-1}(I)=\{I,-I\}}$．$X^2=-I$ は，$e^{2i\theta}=-1$，すなわち固有値が $i,-i$ であることと同値で，これは $\operatorname{tr}X=2\cos\theta=0$ と同値である．よって，$f_2^{-1}(-I)$ は，\textbf{トレースが0の元の全体}である．
+
+(2) $X_t=Xe^{tA}$ とすると，$t=0$ での速度は $XA$ である．積の微分から
+\[\frac d{dt}X_t^k\Big|_{t=0}=\sum_{i=1}^{k}X^iAX^{k-i}=X^k\sum_{i=1}^kX^{-(k-i)}AX^{k-i}=X^k\sum_{j=0}^{k-1}X^{-j}AX^j.\]
+これは，$X^k$ での接ベクトルで，$\mathfrak g$ の元 $\sum_{j=0}^{k-1}X^{-j}AX^j$ に対応する．
+
+(3) $X=\begin{pmatrix}i&0\\0&-i\end{pmatrix}$ とすると，$X^2=-I$．$A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\in\mathfrak g$ では，$X^{-1}AX=\begin{pmatrix}0&-1\\1&0\end{pmatrix}=-A$ なので，$A+X^{-1}AX=0$．よって，(2) から，$f_2$ の $X$ での微分は同型でなく，$-I$ は正則値でない．
+
+(4) $0<\beta<\pi$ とし，$D=\begin{pmatrix}e^{i\beta}&0\\0&e^{-i\beta}\end{pmatrix}$ とする．$X^k=D$ なら，$X$ は $D$ と交換し，$D$ の2つの固有値は異なるので，$X$ も対角行列である．$X=\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}$ とすると，$k\theta\equiv\beta\pmod{2\pi}$ で，$X$ はちょうど $k$ 個ある．
+
+このような $X$ での微分を調べる．$\mathfrak g$ の元は $A=\begin{pmatrix}ia&w\\-\overline w&-ia\end{pmatrix}$（$a\in\mathbb R$，$w\in\mathbb C$）と書け，$X^{-j}AX^j$ は，$a$ を変えず，$w$ を $e^{-2ij\theta}w$ に変える．よって，(2) の写像は，$a$ を $ka$ に，$w$ を $\left(\sum_{j=0}^{k-1}e^{-2ij\theta}\right)w$ に写す．$e^{2ik\theta}=e^{2i\beta}\ne1$ なので，$e^{-2i\theta}\ne1$ で
+\[\sum_{j=0}^{k-1}e^{-2ij\theta}=\frac{1-e^{-2ik\theta}}{1-e^{-2i\theta}}\ne0.\]
+$0$ でない複素数 $\gamma$ を掛ける写像の，実2次元の写像としての行列式は $|\gamma|^2>0$ なので，微分の行列式は $k|\gamma|^2>0$ である．したがって，$D$ は正則値で，逆像の $k$ 個の点での符号はすべて $+1$ だから，写像度は $\boldsymbol k$ である．",対角行列 $D\ne\pm I$ をとると，$X^k=D$ の解はすべて対角行列で，$k$ 個ある．対角行列 $X$ では，(2) の写像は，対角成分の方向と，それに直交する平面に分かれ，平面では回転と拡大になるので，向きを保つ．,未,,,正則値、リー群、写像度、平方写像,null,2乗の写像だけの確認だった．微分の計算を一般のべきで行い，$k$ 乗の写像の写像度を求める問いに広げた．題名に答えがすべて書かれていた
 GE-DTP-083,改訂,GE-19,射影平面から4次元空間への写像,4,35,"\begin{enumerate}
 \item $f(x,y,z)=(x^2-y^2,\ xy,\ xz,\ yz)$ が，$S^2=\{x^2+y^2+z^2=1\}$ の対蹠点を同一視して，滑らかな写像 $\bar f:\mathbb{RP}^2\to\mathbb R^4$ を定めることを示せ．
 \item $\bar f$ がはめ込みであることを示せ．
@@ -5961,6 +6328,27 @@ GE-RIE-5652,改訂,GE-18,共形曲率テンソルのノルム,4,35,"$n\ge4$ と�
 $S^2(1)\times S^2(1)$ では $a=b=1$ なので $\|C\|=\boldsymbol{\frac4{\sqrt3}}$．$S^2(1)\times H^2(-k)$ では $a=1$，$b=-k$ なので $\|C\|=\boldsymbol{\frac{2|1-k|}{\sqrt3}}$．
 
 (3) $S^2(1)\times S^2(1)$ では $\|C\|\ne0$ なので，局所的に平坦な計量と\textbf{共形でない}．$S^2(1)\times H^2(-k)$ では，$C=0$ となるのは $k=1$ のときだけなので，$\boldsymbol{k=1}$ のときだけ，局所的に平坦な計量と共形である．",(1) は，ノルムに現れる $g$ と $g^{-1}$ の個数を数えるだけである．(2) では，曲面の直積の曲率テンソルは，それぞれの曲面の曲率だけで決まるので，正規直交基底で成分を数えればよい．,未,,,共形曲率テンソル、共形変換、ノルム、積多様体,null,(2) の共形曲率テンソルのノルムの計算が値だけだった．共形平坦になる例との比較を加えた．題名に問う値の対象が書かれていた
+GE-RIE-5674,改訂,GE-18,3次元の計量の共形平坦性,4,35,"$(M,g)$ を3次元リーマン多様体，$\operatorname{Ric}$ をリッチテンソル（球面で正になる符号），$s$ をスカラー曲率とし
+\[L=\operatorname{Ric}-\frac s4g,\qquad C(X,Y,Z)=(\nabla_XL)(Y,Z)-(\nabla_YL)(X,Z)\]
+とおく．3次元では，$g$ が局所的に平坦な計量と共形であることと，$C=0$ であることが同値である．このことを用いてよい．
+\begin{enumerate}
+\item $S^2\times\mathbb R$（$S^2$ は半径 $1$ の球面，計量は直積）の $L$ を求め，$C=0$ を示せ．
+\item $S^2\times\mathbb R$ の計量に正の関数を掛けて，$\mathbb R^3\setminus\{0\}$ の平坦な計量が得られることを，具体的な写像で示せ．
+\item $\mathbb R^3$ の計量 $g=dx^2+dy^2+(dz-x\,dy)^2$ について，$E_1=\dfrac{\partial}{\partial x}$，$E_2=\dfrac{\partial}{\partial y}+x\dfrac{\partial}{\partial z}$，$E_3=\dfrac{\partial}{\partial z}$ は正規直交で，$\nabla_{E_1}E_2=-\nabla_{E_2}E_1=\frac12E_3$，$\nabla_{E_1}E_3=\nabla_{E_3}E_1=-\frac12E_2$，$\nabla_{E_2}E_3=\nabla_{E_3}E_2=\frac12E_1$，$\nabla_{E_i}E_i=0$ であることを示せ．
+\item (3) の $g$ は，局所的に平坦な計量と共形か．$\operatorname{Ric}(E_1,E_1)=\operatorname{Ric}(E_2,E_2)=-\frac12$，$\operatorname{Ric}(E_3,E_3)=\frac12$，$\operatorname{Ric}(E_i,E_j)=0$（$i\ne j$）を用いてよい．
+\end{enumerate}",(1) $S^2$ の計量を $g_1$ として $L=\dfrac12g_1-\dfrac12dt^2$，証明 (2)(3) 証明 (4) 共形でない,"(1) $S^2$ の計量を $g_1$ とすると，$g=g_1+dt^2$，$\operatorname{Ric}=g_1$，$s=2$ なので，$L=g_1-\frac12(g_1+dt^2)=\boldsymbol{\frac12g_1-\frac12dt^2}$．直積計量では $\nabla g_1=0$，$\nabla(dt^2)=0$ なので，$\nabla L=0$，よって $C=0$．
+
+(2) $\Psi:S^2\times\mathbb R\to\mathbb R^3\setminus\{0\}$，$\Psi(p,t)=e^tp$ は微分同相写像である．$r=e^t$ とすると，$\mathbb R^3$ の平坦な計量は $dr^2+r^2g_1$ なので
+\[\Psi^*(dr^2+r^2g_1)=e^{2t}dt^2+e^{2t}g_1=e^{2t}(g_1+dt^2).\]
+よって，$S^2\times\mathbb R$ の計量に $e^{2t}$ を掛けると，平坦な計量になる．
+
+(3) $dx,dy,\theta=dz-x\,dy$ の $E_1,E_2,E_3$ での値は，$dx(E_1)=dy(E_2)=\theta(E_3)=1$ で，ほかは $0$ なので，$E_1,E_2,E_3$ は正規直交である．$[E_1,E_2]=E_3$，$[E_1,E_3]=[E_2,E_3]=0$．正規直交な枠では
+\[2g(\nabla_{E_i}E_j,E_k)=g([E_i,E_j],E_k)-g([E_j,E_k],E_i)+g([E_k,E_i],E_j)\]
+である．$i=1,j=2$ では，$k=3$ だけが残り $2g(\nabla_{E_1}E_2,E_3)=1$．$i=2,j=1$ では $2g(\nabla_{E_2}E_1,E_3)=-1$．$i=1,j=3$ では，$k=2$ だけが残り $2g(\nabla_{E_1}E_3,E_2)=g([E_2,E_1],E_3)=-1$．$i=2,j=3$ では，$k=1$ だけが残り $2g(\nabla_{E_2}E_3,E_1)=g([E_1,E_2],E_3)=1$．$[E_1,E_3]=[E_2,E_3]=0$ から $\nabla_{E_3}E_1=\nabla_{E_1}E_3$，$\nabla_{E_3}E_2=\nabla_{E_2}E_3$．$i=j$ では，右辺は $-2g([E_i,E_k],E_i)$ で，$[E_i,E_k]$ は $E_i$ の成分をもたないので $0$ である．よって，示す式が得られる．
+
+(4) $s=-\frac12-\frac12+\frac12=-\frac12$ なので，$L$ は対角的で，$L(E_1,E_1)=L(E_2,E_2)=-\frac38$，$L(E_3,E_3)=\frac58$．よって $L=-\frac38g+\theta\otimes\theta$ である．$\nabla g=0$ と，$(\nabla_X\theta)(Y)=X(\theta(Y))-\theta(\nabla_XY)$ から
+\[(\nabla_{E_1}L)(E_2,E_3)=(\nabla_{E_1}\theta)(E_2)=-\theta\left(\tfrac12E_3\right)=-\frac12,\qquad(\nabla_{E_2}L)(E_1,E_3)=-\theta\left(-\tfrac12E_3\right)=\frac12\]
+（$(\nabla_{E_i}\theta)(E_3)=0$ を使った）．よって $C(E_1,E_2,E_3)=-\frac12-\frac12=-1\ne0$ で，$g$ は，局所的に平坦な計量と\textbf{共形でない}．","$L$ が平行なテンソルだけで書ければ $C=0$ である．(3) の計量では，$L$ は計量の定数倍と $\theta\otimes\theta$（$\theta=dz-x\,dy$）の和になるので，$\theta$ の共変微分だけを計算すればよい．",未,,,コットン・テンソル、共形変換、3次元、ハイゼンベルク群,null,座標での計算の結果だけが並び，途中がなかった．正規直交な枠で計算し直し，共形平坦かどうかを判定する問いに改めた．題名に問いの内容が書かれていた
 GE-RIE-5684,改訂,GE-18,共形キリングベクトル場とコットンテンソル,4,35,"$(M,g)$ を $n$ 次元（$n\ge3$）リーマン多様体とし，曲率を $[\nabla_\lambda,\nabla_\mu]v^\kappa=R_{\lambda\mu\nu}{}^\kappa v^\nu$，$R_{\mu\nu}=R_{\varepsilon\mu\nu}{}^\varepsilon$，$R=g^{\mu\nu}R_{\mu\nu}$ で定める．$L_{\mu\nu}=R_{\mu\nu}-\frac R{2(n-1)}g_{\mu\nu}$，$C_{\lambda\mu\nu}=\nabla_\lambda L_{\mu\nu}-\nabla_\mu L_{\lambda\nu}$（コットンテンソルの定数倍）とし，共形曲率テンソル $C_{\lambda\mu\nu}{}^\kappa$ を
 \[R_{\lambda\mu\nu}{}^\kappa=C_{\lambda\mu\nu}{}^\kappa+\frac1{n-2}\left(\delta_\lambda^\kappa L_{\mu\nu}-\delta_\mu^\kappa L_{\lambda\nu}+L_\lambda{}^\kappa g_{\mu\nu}-L_\mu{}^\kappa g_{\lambda\nu}\right)\]
 で定める．$X$ を $\mathcal L_Xg=2\rho g$ をみたすベクトル場とし，$\rho_\nu=\nabla_\nu\rho$ とおく．次の式は用いてよい．
@@ -6801,6 +7189,27 @@ $E(A^2)=E(B^2)=1$，$E(AB)=0$ から，期待値は $\boldsymbol{\frac\pi{2\omeg
 
 $E(A^4)=3$ から $\operatorname{Var}(A^2)=2$ で，$\operatorname{Var}(A^2+B^2)=4$．$\operatorname{Var}(AB)=E(A^2)E(B^2)=1$．$E\{(A^2+B^2)AB\}=E(A^3)E(B)+E(A)E(B^3)=0$ なので，$A^2+B^2$ と $AB$ の共分散は $0$．よって
 \[\operatorname{Var}(I_2)=\frac{\pi^2}{16\omega^2}\cdot4+\frac1{\omega^2}=\boldsymbol{\frac{\pi^2+4}{4\omega^2}}.\]","$X(t)^2$ を展開して積分すると，$A,B$ の2次式になる．半周期では $AB$ の項が消えて $A^2+B^2$ だけが残り，その分布は指数分布である．4分の1周期では $AB$ の項が残り，ばらつきが加わる．",未,,,定常過程、正規分布、2次形式、共分散,null,積分区間の向きのために ω>0 が必要なのに，ω≠0 とだけ書かれていた．積分と分散の計算も書かれていなかった
+OT-PRB-6321,改訂,OT-20,正規分布に従う2つの確率変数の組,4,35,"$X$ を標準正規分布に従う確率変数，$c>0$ とし，$|X|\le c$ のとき $Y=X$，$|X|>c$ のとき $Y=-X$ とする．標準正規分布の分布関数を $\Phi$，密度を $\phi$ とする．
+\begin{enumerate}
+\item $Y$ は標準正規分布に従うことを示せ．
+\item $(X,Y)$ は2次元正規分布に従わないことを示せ．
+\item $X$ と $Y$ の共分散を，$c,\Phi(c),\phi(c)$ で表せ．
+\item $X$ と $Y$ の共分散が $0$ になる $c$ が，ただ1つあることを示せ．また，その $c$ について，$X$ と $Y$ は独立か．
+\end{enumerate}",(1)(2) 証明 (3) $4\Phi(c)-3-4c\phi(c)$ (4) 証明，独立でない,"(1) $A$ を実数の区間とする．$X$ と $-X$ は同じ分布に従うので
+\[P(Y\in A)=P(X\in A,|X|\le c)+P(-X\in A,|X|>c)=P(X\in A,|X|\le c)+P(X\in A,|X|>c)=P(X\in A).\]
+よって，$Y$ は標準正規分布に従う．
+
+(2) $|X|>c$ のとき $X+Y=0$，$|X|\le c$ のとき $X+Y=2X$ である．よって，$P(X+Y=0)=P(|X|>c)$ で，これは $0$ より大きく $1$ より小さい．$(X,Y)$ が2次元正規分布に従うなら，$X+Y$ は正規分布に従うか定数なので，$P(X+Y=0)$ は $0$ か $1$ である．これは矛盾である．
+
+(3) $E[X]=E[Y]=0$，$E[X^2]=1$ なので，共分散は
+\[E[XY]=E[X^2;|X|\le c]-E[X^2;|X|>c]=2E[X^2;|X|\le c]-1.\]
+$\phi'(x)=-x\phi(x)$ なので，部分積分により
+\[E[X^2;|X|\le c]=\int_{-c}^cx\cdot x\phi(x)\,dx=\bigl[-x\phi(x)\bigr]_{-c}^c+\int_{-c}^c\phi(x)\,dx=-2c\phi(c)+2\Phi(c)-1.\]
+よって，共分散は $\boldsymbol{4\Phi(c)-3-4c\phi(c)}$．
+
+(4) (3) の式を $k(c)$ とすると，$k(c)=2\int_{-c}^cx^2\phi(x)\,dx-1$ なので，$k'(c)=4c^2\phi(c)>0$ で，$k$ は $c>0$ で連続で狭義に増加する．$c\to+0$ で $k(c)\to-1$，$c\to\infty$ で $k(c)\to1$ なので，$k(c)=0$ となる $c$ はただ1つある．
+
+この $c$ について，$X$ と $Y$ が独立なら，$|X|$ と $|Y|$ も独立である．しかし $|X|=|Y|$ なので，$P(|X|\le1)=P(|X|\le1,|Y|\le1)=P(|X|\le1)^2$ となり，$P(|X|\le1)$ は $0$ か $1$ でなければならず，矛盾する．よって，\textbf{独立でない}．",密度は左右対称なので，$|X|>c$ の部分で符号を変えても分布は変わらない．一方，$X+Y$ は正の確率で $0$ になり，正規分布ではありえない．,未,,,正規分布、反例、無相関、独立性,null,共分散の計算と，零点がただ1つであることの確認が短かった．題名に答えが書かれていた
 OT-PRB-6324,改訂,OT-20,4次のモーメントと大数の強法則，分散の条件が破れる例,4,35,"$S_n=X_1+\dots+X_n$ とする．
 \begin{enumerate}
 \item $\{X_n\}$ が独立同分布で，$E(X_1)=m$，$V(X_1)=\sigma^2$，$\mu_4=E\bigl((X_1-m)^4\bigr)<\infty$ のとき，$E\bigl((S_n-nm)^4\bigr)=n\mu_4+3n(n-1)\sigma^4$ を示し，$S_n/n\to m$（確率 $1$）を導け．

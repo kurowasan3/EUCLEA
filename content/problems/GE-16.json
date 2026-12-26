@@ -9878,23 +9878,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 35,
-  "theme": "正方形の辺を同じ向きに貼った空間 $X$ と $X\\times X$ のホモロジー",
-  "topic": "正方形の辺を同じ向きに貼った空間 $X$ と $X\\times X$ のホモロジー",
+  "theme": "正方形の4辺を貼り合わせた空間",
+  "topic": "正方形の4辺を貼り合わせた空間",
   "statement": {
-   "tex": "正方形の $4$ 辺を巡回的に同じ向きで $1$ 本の辺 $a$ に貼り合わせた空間を $X$ とする（境界語 $a^4$）．\n\\begin{enumerate}\n\\item $X$ の胞体構造を与え，$\\pi_1(X)$ と $H_*(X;\\mathbb{Z})$ を求めよ．\n\\item キネットの公式で $H_*(X\\times X;\\mathbb{Z})$ を求めよ．\n\\item $H_*(X;\\mathbb{Z}/2)$ を求めよ．\n\\end{enumerate}"
+   "tex": "正方形（内部を含む）の4つの辺に，周を1周する向きに合わせて向きを付け，4辺を，向きを保って1つの辺に貼り合わせた空間を $X$ とする．\n\\begin{enumerate}\n\\item $\\pi_1(X)$ と $H_k(X;\\mathbb Z)$（$k\\ge0$）を求めよ．\n\\item $H_k(X\\times X;\\mathbb Z)$（$k\\ge0$）を求めよ．\n\\item $X$ の普遍被覆 $\\widetilde X$ の整係数ホモロジー群を求め，$\\pi_2(X)$ を求めよ．\n\\item $X$ から $S^2$ への連続写像 $f$ が $H_2$ に引き起こす準同型は，つねに $0$ である．$X$ の1次元の部分（辺の像）を1点につぶす写像 $q:X\\to S^2$ は，定値写像とホモトピックか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0$ 胞体 $1$，$1$ 胞体 $1$，$2$ 胞体 $1$（接着写像の次数 $4$）．$\\pi_1=\\mathbb{Z}/4$，$H_0=\\mathbb{Z}$，$H_1=\\mathbb{Z}/4$，$H_2=0$．　(2) $H_0=\\mathbb{Z}$，$H_1=(\\mathbb{Z}/4)^2$，$H_2=\\mathbb{Z}/4$（$H_1\\otimes H_1$），$H_3=\\mathbb{Z}/4$（$\\operatorname{Tor}(H_1,H_1)$），$H_4=0$．　(3) $\\mathbb{Z}/2,\\ \\mathbb{Z}/2,\\ \\mathbb{Z}/2$．"
+   "tex": "(1) $\\pi_1(X)\\cong\\mathbb Z/4\\mathbb Z$，$H_0=\\mathbb Z$，$H_1=\\mathbb Z/4\\mathbb Z$，ほかは $0$ (2) $H_0=\\mathbb Z$，$H_1=(\\mathbb Z/4\\mathbb Z)^2$，$H_2=H_3=\\mathbb Z/4\\mathbb Z$，ほかは $0$ (3) $H_0=\\mathbb Z$，$H_2=\\mathbb Z^3$，ほかは $0$，$\\pi_2(X)\\cong\\mathbb Z^3$ (4) ホモトピックでない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "キネットの公式 $H_n(X\\times Y)=\\bigoplus_{i+j=n}H_i\\otimes H_j\\oplus\\bigoplus_{i+j=n-1}\\operatorname{Tor}(H_i,H_j)$．"
+    "tex": "辺の向きが1周する向きにそろっているので，4つの頂点はすべて同じ点になる．よって，$X$ は，$0$ 胞体，$1$ 胞体 $a$，$2$ 胞体 $e$ を1つずつもち，$e$ の境界は $a$ を $4$ 回まわる．\n\n(1) $\\pi_1(X)=\\langle a\\mid a^4\\rangle\\cong\\boldsymbol{\\mathbb Z/4\\mathbb Z}$．胞体の鎖複体は $\\mathbb Z\\xrightarrow{4}\\mathbb Z\\xrightarrow{0}\\mathbb Z$ なので，$\\boldsymbol{H_0=\\mathbb Z}$，$\\boldsymbol{H_1=\\mathbb Z/4\\mathbb Z}$，$k\\ge2$ では $0$．\n\n(2) キネットの公式 $H_k(X\\times X)\\cong\\bigoplus_{i+j=k}H_i\\otimes H_j\\oplus\\bigoplus_{i+j=k-1}\\operatorname{Tor}(H_i,H_j)$ を使う．$\\operatorname{Tor}$ で $0$ でないのは $\\operatorname{Tor}(H_1,H_1)\\cong\\mathbb Z/4\\mathbb Z$ だけである．よって，$\\boldsymbol{H_0=\\mathbb Z}$，$\\boldsymbol{H_1=(\\mathbb Z/4\\mathbb Z)^2}$，$H_2=H_1\\otimes H_1=\\boldsymbol{\\mathbb Z/4\\mathbb Z}$，$H_3=\\operatorname{Tor}(H_1,H_1)=\\boldsymbol{\\mathbb Z/4\\mathbb Z}$，$k\\ge4$ では $0$．\n\n(3) $\\widetilde X$ は $4$ 重被覆なので，$0,1,2$ 胞体を $4$ つずつもつ．1次元の部分は，円周の連結な $4$ 重被覆で，1つの円周 $C$ である．$2$ 胞体の境界は，$a$ を $4$ 回まわる道の持ち上げなので，$C$ をちょうど1周する．よって，$\\widetilde X$ は，$C$ に $4$ 枚の円板を，境界の同相写像で貼ったものである．鎖複体から，$H_2$ は，$\\mathbb Z^4\\to H_1(C)\\cong\\mathbb Z$，$(n_1,\\dots,n_4)\\mapsto n_1+\\cdots+n_4$（円板の向きをそろえた）の核なので，$\\boldsymbol{H_0=\\mathbb Z}$，$H_1=0$，$\\boldsymbol{H_2=\\mathbb Z^3}$，$k\\ge3$ では $0$．$\\widetilde X$ は単連結なので，フレビッチの定理から $\\pi_2(X)\\cong\\pi_2(\\widetilde X)\\cong H_2(\\widetilde X)\\cong\\boldsymbol{\\mathbb Z^3}$．\n\n(4) $\\mathbb Z/2\\mathbb Z$ を係数とすると，胞体の鎖複体の境界準同型はすべて $0$ なので，$H_2(X;\\mathbb Z/2\\mathbb Z)\\cong\\mathbb Z/2\\mathbb Z$ で，$2$ 胞体 $e$ が生成する．$q$ は $e$ の内部を，$S^2$ から1点を除いた部分に同相に写すので，$q_*:H_2(X;\\mathbb Z/2\\mathbb Z)\\to H_2(S^2;\\mathbb Z/2\\mathbb Z)$ は同型である．定値写像の引き起こす準同型は $0$ なので，$q$ は定値写像と\\textbf{ホモトピックでない}．"
    }
   ],
   "idea": {
-   "tex": "キネットの公式 $H_n(X\\times Y)=\\bigoplus_{i+j=n}H_i\\otimes H_j\\oplus\\bigoplus_{i+j=n-1}\\operatorname{Tor}(H_i,H_j)$．"
+   "tex": "頂点はすべて1点になるので，$X$ は，円周に，$4$ 周する写像で円板を貼り付けた空間である．普遍被覆は，1つの円周に4枚の円板を貼ったものになる．整係数で見えない写像も，係数を変えると区別できる．"
   },
   "methods": [],
   "tags": [
@@ -10724,23 +10724,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 40,
-  "theme": "指数の小さい部分群の数え上げ：$F_n$ の指数 2 は $2^n-1$ 個ですべて正規，$F_2$ の指数 3 は 13 個で正規なものは 4 個（$\\mathbb Z/3$ への全射）",
-  "topic": "指数の小さい部分群の数え上げ：$F_n$ の指数 2 は $2^n-1$ 個ですべて正規，$F_2$ の指数 3 は 13 個で正規なものは 4 個（$\\mathbb Z/3$ への全射）",
+  "theme": "自由群の指数3以下の部分群",
+  "topic": "自由群の指数3以下の部分群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $F_n$ の指数 2 の部分群の個数を求め，すべて正規であることを示せ．\n  \\item $F_2$ の指数 3 の正規部分群の個数を求めよ．\n  \\item $F_2$ の指数 3 の部分群の総数を，3 点への推移的作用を数えて求めよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とし，$F$ を階数 $n$ の自由群とする．自由群の部分群は自由群であることを用いてよい．\n\\begin{enumerate}\n\\item $F$ の指数 $2$ の部分群の個数を求めよ．\n\\item $F$ の指数 $3$ の部分群の個数と，そのうち正規部分群の個数を求めよ．\n\\item $F$ の正規部分群 $N$ で，$F/N$ が3次対称群 $S_3$ と同型であるものの個数を求めよ．\n\\item $F$ の指数 $k$ の部分群の階数を，$n$ と $k$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2^n-1$　(2) 4　(3) 13"
+   "tex": "(1) $2^n-1$ 個 (2) $3\\cdot6^{n-1}-3\\cdot2^{n-1}+1$ 個，正規なものは $\\dfrac{3^n-1}2$ 個 (3) $\\dfrac{6^n-3\\cdot2^n-3^n+3}6$ 個 (4) $k(n-1)+1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $(\\sigma,\\tau)\\in S_3^2$ で推移的な部分群を生成する組は $A_3$ を生成する 8 組と $S_3$ を生成する 18 組の計 26．指数 3 の部分群の数は $26/2!=13$（正規 4，$S_3$ 型 9）．"
+    "tex": "有限群 $Q$ に対し，準同型 $F\\to Q$ は $|Q|^n$ 個ある．$F/N\\cong Q$ となる正規部分群 $N$ は全射 $F\\to Q$ の核で，2つの全射の核が一致するのは，$Q$ の自己同型で移り合うときである．したがって，このような $N$ の個数は，全射の個数を $|\\operatorname{Aut}(Q)|$ で割ったものである．これを（＊）とする．\n\n(1) 指数 $2$ の部分群は正規で，商は $\\mathbb Z/2\\mathbb Z$ である．全射は $2^n-1$ 個，自己同型は1つなので，（＊）から $\\boldsymbol{2^n-1}$ 個．\n\n(2) 指数 $3$ の部分群 $H$ に対し，$F/H$ の3つの剰余類に，$H$ を $1$ として $1,2,3$ の番号を付けると，像が $\\{1,2,3\\}$ に推移的に作用する準同型 $F\\to S_3$ が得られ，$H$ は $1$ の固定部分群である．番号の付け方は $2$ 通りで，推移的なので異なる準同型を与える．逆に，推移的な準同型の，$1$ の固定部分群は指数 $3$ である．よって，$H$ の個数は，推移的な準同型の個数の半分である．\n\n準同型 $F\\to S_3$ は $6^n$ 個ある．推移的でないものは，像が，1つの互換の生成する位数 $2$ の部分群に含まれるもので，自明なものが1個，自明でないものが $3(2^n-1)$ 個だから，推移的なものは $6^n-3\\cdot2^n+2$ 個である．よって，指数 $3$ の部分群は\n\\[\\frac{6^n-3\\cdot2^n+2}2=\\boldsymbol{3\\cdot6^{n-1}-3\\cdot2^{n-1}+1}\\ \\text{個}.\\]\n正規なものの商は $\\mathbb Z/3\\mathbb Z$ で，全射は $3^n-1$ 個，自己同型は $2$ 個なので，（＊）から $\\boldsymbol{\\frac{3^n-1}2}$ 個．\n\n(3) $S_3$ の部分群で推移的なものは，$S_3$ と，位数 $3$ の部分群 $A_3$ だけである．像が $A_3$ のものは $3^n-1$ 個なので，全射 $F\\to S_3$ は，$6^n-3\\cdot2^n+2-(3^n-1)$ 個である．$S_3$ の中心は自明で，自己同型は3つの互換の置換で決まるので，$S_3$ の自己同型はすべて内部自己同型で，$6$ 個ある．（＊）から，$\\boldsymbol{\\frac{6^n-3\\cdot2^n-3^n+3}6}$ 個．\n\n(4) $F$ は，$n$ 個の円周を1点でつないだグラフ $\\Gamma$ の基本群である．指数 $k$ の部分群は，$\\Gamma$ の連結な $k$ 重被覆 $\\Gamma'$ の基本群で，$\\Gamma'$ は，頂点を $k$ 個，辺を $kn$ 本もつ．連結なグラフの基本群は，極大な木を1点につぶすと分かるように，階数が（辺の本数）$-$（頂点の個数）$+1$ の自由群である．よって，階数は $kn-k+1=\\boldsymbol{k(n-1)+1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(3) $(\\sigma,\\tau)\\in S_3^2$ で推移的な部分群を生成する組は $A_3$ を生成する 8 組と $S_3$ を生成する 18 組の計 26．指数 3 の部分群の数は $26/2!=13$（正規 4，$S_3$ 型 9）．"
+   "tex": "自由群からの準同型は，$n$ 個の生成元の行き先を自由に選べる．部分群を，$3$ 点への推移的な作用や，全射準同型の核として表し，同じ部分群を与えるものの個数で割る．"
   },
   "methods": [],
   "tags": [
@@ -21582,23 +21582,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 35,
-  "theme": "対称積 $\\mathrm{Sym}^n$ の基本群とホモロジーの具体例",
-  "topic": "対称積 $\\mathrm{Sym}^n$ の基本群とホモロジーの具体例",
+  "theme": "空間の対称積",
+  "topic": "空間の対称積",
   "statement": {
-   "tex": "$\\mathrm{Sym}^nX=X^n/S_n$ とする．$n\\ge2$ で $\\pi_1(\\mathrm{Sym}^nX)\\cong H_1(X)$ が成り立つことは用いてよい．\n\\begin{enumerate}\n\\item $\\mathrm{Sym}^2S^1$ がメビウスの帯と同相であることを示し，$\\pi_1$ を求めよ．\n\\item $\\pi_1(\\mathrm{Sym}^2(S^1\\vee S^1))$ を求め，$\\pi_1(S^1\\vee S^1)$ と比較せよ．\n\\item $\\mathrm{Sym}^3S^2\\cong\\mathbb{CP}^3$ を示し，そのホモロジーを求めよ．\n\\end{enumerate}"
+   "tex": "空間 $X$ と $n\\ge1$ に対し，$X^n$ を，成分の並べかえによる $n$ 次対称群の作用で割った商空間を $\\operatorname{Sym}^nX$ とし，$(x_1,\\dots,x_n)$ の類を $\\{x_1,\\dots,x_n\\}$ と書く（同じ点の重複を許す）．連結な有限胞体複体 $X$ と $n\\ge2$ について，$\\pi_1(\\operatorname{Sym}^nX)\\cong H_1(X;\\mathbb Z)$ であることを用いてよい．\n\\begin{enumerate}\n\\item $S^1=\\mathbb R/\\mathbb Z$ とする．$\\operatorname{Sym}^2S^1$ は，メビウスの帯（境界を含む）と同相であることを示せ．\n\\item $\\pi_1(\\operatorname{Sym}^2(S^1\\vee S^1))$ を求めよ．$S^1\\vee S^1$ と $\\operatorname{Sym}^2(S^1\\vee S^1)$ はホモトピー同値か．\n\\item $\\operatorname{Sym}^nS^2$ は，複素射影空間 $\\mathbb{CP}^n$ と同相であることを示せ．\n\\item $\\Delta:S^2\\to\\operatorname{Sym}^nS^2$，$\\Delta(p)=\\{p,p,\\dots,p\\}$ は，$H_2$ にどのような準同型を引き起こすか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S^1\\subset\\mathbb{C}$ で $\\{z,w\\}\\mapsto(zw,\\ $ 弦 $)$ と見ると，積 $zw\\in S^1$ 上の線分束でねじれているのでメビウスの帯．$\\pi_1\\cong\\mathbb{Z}$．　(2) $H_1(S^1\\vee S^1)=\\mathbb{Z}^2$ なので $\\mathbb{Z}^2$．自由群 $F_2$ が可換化される．　(3) $S^2=\\mathbb{CP}^1$ の $3$ 点の非順序組を，それらを根にもつ $3$ 次 2 元形式に対応させると $\\mathbb{CP}^3$ と同相．$H_{2k}=\\mathbb{Z}\\ (0\\le k\\le3)$，他は $0$．"
+   "tex": "(1)(3) 証明 (2) $\\mathbb Z^2$，ホモトピー同値でない (4) $\\mathbb Z$ から $\\mathbb Z$ への $n$ 倍写像（符号は生成元の選び方による）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\mathbb{CP}^1$ の対称積は代数学の基本定理により多項式の係数空間と同一視できる．"
+    "tex": "(1) 2点の組は，一方から正の向きに測った，もう一方までの長さ $d$（$0\\le d\\le1$）と，その弧の中点 $m\\in\\mathbb R/\\mathbb Z$ で，$\\left\\{m-\\frac d2,m+\\frac d2\\right\\}$ と表される．組 $(m,d)$ と $(m',d')$ が同じ2点を表すのは，$(m',d')=(m,d)$ か，残りの弧をとった $(m',d')=\\left(m+\\frac12,1-d\\right)$ のときだけである．よって，$\\operatorname{Sym}^2S^1$ は，円柱 $\\mathbb R/\\mathbb Z\\times[0,1]$ で $(m,d)$ と $\\left(m+\\frac12,1-d\\right)$ を同一視した空間と，連続な全単射で対応する．どちらもコンパクトなハウスドルフ空間なので，同相である．この空間は，$\\left[0,\\frac12\\right]\\times[0,1]$ で $(0,d)$ と $\\left(\\frac12,1-d\\right)$ を同一視したもの，すなわちメビウスの帯である．\n\n(2) $\\pi_1(\\operatorname{Sym}^2(S^1\\vee S^1))\\cong H_1(S^1\\vee S^1;\\mathbb Z)\\cong\\boldsymbol{\\mathbb Z^2}$．$\\pi_1(S^1\\vee S^1)$ は階数 $2$ の自由群で，可換でないので，2つは\\textbf{ホモトピー同値でない}．\n\n(3) $S^2=\\mathbb{CP}^1$ の点を $p_i=[a_i:b_i]$ と書き，$\\{p_1,\\dots,p_n\\}$ に，同次式\n\\[\\prod_{i=1}^n(b_is-a_it)=c_0s^n+c_1s^{n-1}t+\\cdots+c_nt^n\\]\nの係数の比 $[c_0:\\cdots:c_n]\\in\\mathbb{CP}^n$ を対応させる．積は $0$ でなく，$a_i,b_i$ を定数倍しても係数の比は変わらず，並べかえても変わらないので，$\\operatorname{Sym}^nS^2\\to\\mathbb{CP}^n$ が定まり，連続である．複素数を係数とする $0$ でない2変数の $n$ 次同次式は，1次式の積に，因子の順序と定数倍を除いてただ1通りに分解されるので，この写像は全単射である．コンパクト空間からハウスドルフ空間への連続な全単射なので，同相写像である．\n\n(4) (3) の同相で $\\mathbb{CP}^n$ への写像とみると，$\\Delta([a:b])$ は，$(bs-at)^n$ の係数の比で，$[a:b]$ の $n$ 次同次式を成分にもつ．$\\mathbb{CP}^n$ の超平面 $c_0=0$ の逆像は $b^n=0$，すなわち1点 $[1:0]$ で，重複度は $n$ である．よって，$H^2(\\mathbb{CP}^n)$ の生成元（超平面の類）は，$H^2(\\mathbb{CP}^1)$ の生成元の $n$ 倍に引き戻される．したがって，$H_2(S^2)\\cong\\mathbb Z$ から $H_2(\\operatorname{Sym}^nS^2)\\cong\\mathbb Z$ への準同型は，$\\boldsymbol n$ \\textbf{倍写像}である．"
    }
   ],
   "idea": {
-   "tex": "$\\mathbb{CP}^1$ の対称積は代数学の基本定理により多項式の係数空間と同一視できる．"
+   "tex": "$S^2=\\mathbb{CP}^1$ の順序のない $n$ 点の組は，それらを零点とする2変数の $n$ 次同次式と，定数倍を除いて1対1に対応する．同次式の係数が $\\mathbb{CP}^n$ の座標になる．"
   },
   "methods": [],
   "tags": [

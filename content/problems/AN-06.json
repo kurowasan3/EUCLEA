@@ -2874,23 +2874,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "ガラーキン法の収束：$\\|K\\|<1$ のとき $P_n(I-K)P_n$ は $P_nH$ 上可逆，誤差 $\\|x_n-x\\|\\le\\frac2{1-\\|K\\|}\\|x-P_nx\\|$，$x-\\lambda\\langle x,1\\rangle1=y$ の例",
-  "topic": "ガラーキン法の収束：$\\|K\\|<1$ のとき $P_n(I-K)P_n$ は $P_nH$ 上可逆，誤差 $\\|x_n-x\\|\\le\\frac2{1-\\|K\\|}\\|x-P_nx\\|$，$x-\\lambda\\langle x,1\\rangle1=y$ の例",
+  "theme": "部分空間に制限した方程式による近似解",
+  "topic": "部分空間に制限した方程式による近似解",
   "statement": {
-   "tex": "ヒルベルト空間 $H$，直交射影 $P_n\\to I$（強収束），$\\|K\\|<1$ とし，$(I-K)x=y$ を考える．\n\\begin{enumerate}\n  \\item $P_n(I-K)$ を $P_nH$ 上の作用素とみると可逆で，逆のノルムは $\\frac1{1-\\|K\\|}$ 以下であることを示せ．\n  \\item ガラーキン解 $x_n\\in P_nH$，$P_n(I-K)x_n=P_ny$ について $\\|x_n-x\\|\\le\\frac2{1-\\|K\\|}\\|x-P_nx\\|$ を示し，$x_n\\to x$ を導け．\n  \\item $H=L^2(0,1)$，$Kx=\\lambda\\langle x,1\\rangle1$（$|\\lambda|<1$）のとき解 $x$ を求めよ．\n\\end{enumerate}"
+   "tex": "$H$ をヒルベルト空間，$P_1,P_2,\\dots$ を $H$ の閉部分空間 $H_1,H_2,\\dots$ への直交射影とし，すべての $x\\in H$ で $P_nx\\to x$ とする．$K$ を $H$ の上の有界線形作用素，$I$ を恒等作用素とし，$y\\in H$ に対する方程式 $(I-K)x=y$ と，その近似である $P_n(I-K)x_n=P_ny$，$x_n\\in H_n$ を考える．\n\\begin{enumerate}\n\\item $\\|K\\|<1$ のとき，$H_n$ の上の作用素 $u\\mapsto P_n(I-K)u$ は可逆で，その逆のノルムは $\\dfrac1{1-\\|K\\|}$ 以下であることを示せ．\n\\item $\\|K\\|<1$ のとき，$(I-K)x=y$ の解 $x$ と近似解 $x_n$ について，$\\|x_n-x\\|\\le\\dfrac2{1-\\|K\\|}\\|x-P_nx\\|$ を示し，$x_n\\to x$ を示せ．\n\\item $H=L^2(0,1)$，$Kx=\\lambda\\displaystyle\\int_0^1x(t)\\,dt$（右辺は定数関数，$|\\lambda|<1$）のとき，$(I-K)x=y$ の解 $x$ を求めよ．\n\\item $I-K$ は可逆だが，ある $n$ について，(1) の作用素が可逆でないような例を，$H=\\mathbb C^2$ で挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $x=y+\\frac\\lambda{1-\\lambda}\\langle y,1\\rangle1$"
+   "tex": "(1)(2) 証明 (3) $x(t)=y(t)+\\dfrac\\lambda{1-\\lambda}\\displaystyle\\int_0^1y(s)\\,ds$ (4) 例：$I-K=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，$H_1$ は $(1,0)$ の張る空間（$n\\ge2$ では $H_n=H$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\|P_n(I-K)u\\|\\ge\\|u\\|-\\|K\\|\\|u\\|$．\n(2) $P_n(I-K)(x_n-P_nx)=P_n(I-K)(x-P_nx)$ より $\\|x_n-P_nx\\|\\le\\frac{1+\\|K\\|}{1-\\|K\\|}\\|x-P_nx\\|$，三角不等式で $\\frac2{1-\\|K\\|}$．\n(3) $\\langle x,1\\rangle(1-\\lambda)=\\langle y,1\\rangle$．"
+    "tex": "(1) $u\\in H_n$ なら $P_nu=u$ なので，$P_n(I-K)u=u-P_nKu$．$H_n$ の上の作用素 $K_n=P_nK$ は $\\|K_n\\|\\le\\|K\\|<1$ をみたすので，$I-K_n$ は $H_n$ の上で可逆で，逆は $\\sum_{j\\ge0}K_n^j$（作用素ノルムで収束する）である．そのノルムは $\\sum_{j\\ge0}\\|K\\|^j=\\frac1{1-\\|K\\|}$ 以下である．\n\n(2) $I-K$ も同じ理由で可逆なので，$x$ はただ1つある．$P_n(I-K)x=P_ny=P_n(I-K)x_n$ なので\n\\[P_n(I-K)(x_n-P_nx)=P_n(I-K)(x-P_nx)=-P_nK(x-P_nx).\\]\n最後の等号では，$P_n(x-P_nx)=0$ を使った．$x_n-P_nx\\in H_n$ なので，(1) から\n\\[\\|x_n-P_nx\\|\\le\\frac{\\|K\\|}{1-\\|K\\|}\\|x-P_nx\\|.\\]\nしたがって\n\\[\\|x_n-x\\|\\le\\|x_n-P_nx\\|+\\|P_nx-x\\|\\le\\left(\\frac{\\|K\\|}{1-\\|K\\|}+1\\right)\\|x-P_nx\\|=\\frac1{1-\\|K\\|}\\|x-P_nx\\|\\]\nで，とくに，示す不等式が成り立つ．$P_nx\\to x$ なので $x_n\\to x$．\n\n(3) $m=\\int_0^1x(t)\\,dt$ とおくと，方程式は $x-\\lambda m=y$．両辺を $0$ から $1$ まで積分して $(1-\\lambda)m=\\int_0^1y(s)\\,ds$．$\\lambda\\ne1$ なので\n\\[\\boldsymbol{x(t)=y(t)+\\frac\\lambda{1-\\lambda}\\int_0^1y(s)\\,ds}.\\]\n逆に，これは方程式をみたす．\n\n(4) $\\boldsymbol{I-K=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}}$，すなわち $K=\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$ とし，$H_1$ を $e_1=(1,0)$ の張る空間，$n\\ge2$ では $H_n=H$ とする．$P_nx\\to x$ がみたされ，$I-K$ は可逆である．しかし，$P_1(I-K)e_1=P_1(0,1)=0$ なので，$H_1$ の上の作用素 $P_1(I-K)$ は $0$ で，可逆でない．（$K$ の固有値は $0,2$ で，$\\|K\\|=2$ である．）"
    }
   ],
   "idea": {
-   "tex": "(1) $\\|P_n(I-K)u\\|\\ge\\|u\\|-\\|K\\|\\|u\\|$．\n(2) $P_n(I-K)(x_n-P_nx)=P_n(I-K)(x-P_nx)$ より $\\|x_n-P_nx\\|\\le\\frac{1+\\|K\\|}{1-\\|K\\|}\\|x-P_nx\\|$，三角不等式で $\\frac2{1-\\|K\\|}$．\n(3) $\\langle x,1\\rangle(1-\\lambda)=\\langle y,1\\rangle$．"
+   "tex": "$H_n$ の上では，$P_n(I-K)=I-P_nK$ で，$\\|P_nK\\|\\le\\|K\\|<1$ なので，もとの方程式と同じ理由で解ける．誤差は，$x_n$ と $P_nx$ の差に近似方程式を使って評価する．"
   },
   "methods": [],
   "tags": [
@@ -10723,23 +10723,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "自己共役な境界条件ではグリーン関数の極が1位で留数が固有射影になり，非自己共役な条件では2位の極が生じる例",
-  "topic": "自己共役な境界条件ではグリーン関数の極が1位で留数が固有射影になり，非自己共役な条件では2位の極が生じる例",
+  "theme": "境界値問題のグリーン関数の極",
+  "topic": "境界値問題のグリーン関数の極",
   "statement": {
-   "tex": "$x''-lx=u$ の境界値問題のグリーン関数を $l$ の有理型関数とみる．\n\\begin{enumerate}\n\\item 境界条件 $x(0)=x(1)=0$ のとき，$l=-\\pi^2$ における $G(t,\\tau,l)$ の留数を求めよ．\n\\item 自己共役な境界条件では，ローラン展開の最高次係数 $g_m$（$m\\ge2$）が 0 となることを示し，極は1位で留数が $-\\sum\\varphi(t)\\varphi(\\tau)$（固有空間の規格直交基底についての和）であることを説明せよ．\n\\item 境界条件を $x(0)=0$，$x'(0)=x'(1)$ に変えると，$l=-4\\pi^2$ は固有値で固有関数は $\\sin2\\pi t$ のみであることを示せ．さらに $\\psi''+4\\pi^2\\psi=\\sin2\\pi t$ がこの境界条件を満たす解 $\\psi$ をもつことを示し，$u=\\cos2\\pi t$ に対する解 $x$ が $l=-4\\pi^2$ で2位の極 $x\\sim\\dfrac{8\\pi\\sin2\\pi t}{(l+4\\pi^2)^2}$ をもつことを確かめよ．\n\\end{enumerate}"
+   "tex": "$[0,1]$ の上で，境界条件を付けた方程式 $x''-lx=u$（$l$ は複素数の定数，$u$ は連続関数）を考える．境界条件は，$x(0),x'(0),x(1),x'(1)$ についての，$l$ によらない2つの線形同次の条件とする．境界条件をみたす解がどの $u$ についてもただ1つあるとき，それを $x(t)=\\displaystyle\\int_0^1G(t,\\tau,l)u(\\tau)\\,d\\tau$ と書く．$G$ は $l$ の有理型関数で，その極は，$x''=lx$ が境界条件をみたす $0$ でない解をもつ $l$（固有値）だけにある．\n\\begin{enumerate}\n\\item 境界条件が $x(0)=x(1)=0$ のとき，$l=-\\pi^2$ での $G(t,\\tau,l)$ の留数を求めよ．\n\\item 境界条件をみたすどの $x,y$ についても $\\displaystyle\\int_0^1x''\\,\\overline y\\,dt=\\int_0^1x\\,\\overline{y''}\\,dt$ が成り立つとする．固有値は実数で，$G$ の極はすべて1位であることを示せ．\n\\item 境界条件が $x(0)=0$，$x'(0)=x'(1)$ のとき，$l=-4\\pi^2$ は固有値であることを示し，$u(t)=\\cos2\\pi t$ に対する解 $x$ を求め，$l\\to-4\\pi^2$ のとき $(l+4\\pi^2)^2x(t)$ の極限を求めよ．また，この境界条件は (2) の条件をみたすか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $l=-k^2$ で $G=\\dfrac{\\sin k\\tau\\sin k(t-1)}{k\\sin k}$ $(\\tau\\le t)$．$k\\to\\pi$ で $\\sin k\\approx-(k-\\pi)$，$l+\\pi^2\\approx-2\\pi(k-\\pi)$ より留数は $-2\\sin\\pi t\\sin\\pi\\tau$．　(2) $G=\\sum_m g_m/(l-\\lambda)^m+\\dotsb$ を $R_lf$ に代入し $L-\\lambda$ を作用させて係数比較すると $(L-\\lambda)\\varphi_m=0$，$(L-\\lambda)\\varphi_{m-1}=\\varphi_m$（$\\varphi_j=\\int g_jf$）．対称性から $\\|\\varphi_m\\|^2=((L-\\lambda)\\varphi_m,\\varphi_{m-1})=0$，任意の $f$ で $\\varphi_m=0$ だから $g_m=0$．よって極は1位で，展開 $G=\\sum_j\\varphi_j(t)\\varphi_j(\\tau)/(\\lambda_j-l)$ から留数は $-\\sum\\varphi(t)\\varphi(\\tau)$．　(3) $x=\\sin kt$ は $x'(0)=x'(1)$ から $\\cos k=1$，$k=2\\pi$ で固有関数は $\\sin2\\pi t$ の定数倍のみ．$\\psi=-\\dfrac{t\\cos2\\pi t}{4\\pi}$ は $\\psi(0)=0$，$\\psi'(0)=\\psi'(1)=-\\dfrac{1}{4\\pi}$ を満たし，長さ2のジョルダン鎖をなす．実際に解を計算すると $(l+4\\pi^2)^{-2}$ の係数は $8\\pi\\sin2\\pi t$ で，2位の極となる．"
+   "tex": "(1) $-2\\sin\\pi t\\sin\\pi\\tau$ (2) 証明 (3) 証明，$l=-k^2$ として $x=\\dfrac{\\cos2\\pi t-\\cos kt+\\cot\\frac k2\\sin kt}{k^2-4\\pi^2}$，極限は $8\\pi\\sin2\\pi t$，みたさない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "1位の極は対称性による $\\|\\varphi_m\\|^2=0$ の議論から．非自己共役な条件ではジョルダン鎖が高位の極を生む．"
+    "tex": "$\\langle x,y\\rangle=\\int_0^1x\\overline y\\,dt$ とする．\n\n(1) $u=\\sum_{j\\ge1}u_j\\sqrt2\\sin j\\pi t$，$u_j=\\int_0^1u(\\tau)\\sqrt2\\sin j\\pi\\tau\\,d\\tau$ と展開すると，$x=\\sum_j\\frac{u_j}{-j^2\\pi^2-l}\\sqrt2\\sin j\\pi t$ なので\n\\[G(t,\\tau,l)=-\\sum_{j=1}^\\infty\\frac{2\\sin j\\pi t\\sin j\\pi\\tau}{l+j^2\\pi^2}.\\]\n$l=-\\pi^2$ で極をもつのは $j=1$ の項だけなので，留数は $\\boldsymbol{-2\\sin\\pi t\\sin\\pi\\tau}$．\n\n(2) $x''=\\lambda x$，$x\\ne0$ なら，$\\lambda\\|x\\|^2=\\langle x'',x\\rangle=\\langle x,x''\\rangle=\\overline\\lambda\\|x\\|^2$ なので，$\\lambda$ は実数である．\n\n$\\operatorname{Im}l\\ne0$ とし，$x$ を $x''-lx=u$ の解とする．$\\langle x'',x\\rangle=\\langle x,x''\\rangle$ は実数なので，$\\langle u,x\\rangle=\\langle x'',x\\rangle-l\\|x\\|^2$ の虚部をとって\n\\[|\\operatorname{Im}l|\\,\\|x\\|^2=|\\operatorname{Im}\\langle u,x\\rangle|\\le\\|u\\|\\|x\\|,\\qquad\\text{すなわち}\\quad\\|x\\|\\le\\frac{\\|u\\|}{|\\operatorname{Im}l|}.\\]\n固有値 $\\lambda$ での $G$ の極の位数を $m$ とし，$(l-\\lambda)^mG(t,\\tau,l)\\to g(t,\\tau)$（$l\\to\\lambda$），$g\\ne0$ とする．$G$ は，$(t,\\tau,l)$ について連続で $l$ について整関数であるものを，$l$ だけの整関数で割った形に書ける（定数変化法の解に境界条件をあてはめると分かる）．よって，この収束は $(t,\\tau)$ について一様で，$g$ は連続である．そこで，連続関数 $u,v$ を，$\\int_0^1\\!\\int_0^1g(t,\\tau)u(\\tau)\\overline{v(t)}\\,d\\tau dt\\ne0$ となるように選べる．$l=\\lambda+i\\varepsilon$（$\\varepsilon>0$）とすると\n\\[\\left|(i\\varepsilon)^m\\langle x,v\\rangle\\right|\\le\\varepsilon^m\\cdot\\frac{\\|u\\|}\\varepsilon\\|v\\|=\\varepsilon^{m-1}\\|u\\|\\|v\\|.\\]\n$\\varepsilon\\to+0$ で，左辺は $0$ でない値に収束するので，$m-1\\le0$．よって，極は1位である．\n\n(3) $x=\\sin2\\pi t$ は，$x''=-4\\pi^2x$，$x(0)=0$，$x'(0)=x'(1)=2\\pi$ をみたすので，$l=-4\\pi^2$ は固有値である．\n\n$l=-k^2$ とする．$x''+k^2x=\\cos2\\pi t$ の解で $x(0)=0$ をみたすものは\n\\[x=\\frac{\\cos2\\pi t-\\cos kt}{k^2-4\\pi^2}+B\\sin kt.\\]\n$x'(0)=Bk$，$x'(1)=\\frac{k\\sin k}{k^2-4\\pi^2}+Bk\\cos k$ なので，$x'(0)=x'(1)$ から $B=\\frac{\\sin k}{(1-\\cos k)(k^2-4\\pi^2)}=\\frac{\\cot\\frac k2}{k^2-4\\pi^2}$．よって\n\\[\\boldsymbol{x=\\frac{\\cos2\\pi t-\\cos kt+\\cot\\frac k2\\sin kt}{k^2-4\\pi^2}}.\\]\n$k=2\\pi+\\delta$，$\\delta\\to0$ とすると，$k^2-4\\pi^2=4\\pi\\delta+\\delta^2$，$l+4\\pi^2=-(4\\pi\\delta+\\delta^2)$，$\\cot\\frac k2=\\cot\\frac\\delta2$ なので\n\\[(l+4\\pi^2)^2x=(4\\pi\\delta+\\delta^2)\\left(\\cos2\\pi t-\\cos kt+\\cot\\frac\\delta2\\sin kt\\right)\\to4\\pi\\cdot2\\sin2\\pi t=\\boldsymbol{8\\pi\\sin2\\pi t}.\\]\n極限は $0$ でないので，この境界条件では $G$ は $l=-4\\pi^2$ で1位でない極をもつ．よって，(2) から，この境界条件は (2) の条件を\\textbf{みたさない}．"
    }
   ],
   "idea": {
-   "tex": "1位の極は対称性による $\\|\\varphi_m\\|^2=0$ の議論から．非自己共役な条件ではジョルダン鎖が高位の極を生む．"
+   "tex": "対称な境界条件では，解の大きさは $\\frac{\\|u\\|}{|\\operatorname{Im}l|}$ 以下になる．実軸の上の極に真上から近づくと，この評価が2位以上の極を許さない．対称でなければ，この評価が使えず，高い位数の極が現れうる．"
   },
   "methods": [],
   "tags": [

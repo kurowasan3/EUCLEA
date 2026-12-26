@@ -9668,23 +9668,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "リッカチ方程式 $u'+\\frac{2}{\\sin^2\\theta}u^2-1=0$ の $u'(0+)>0$ となる解の決定",
-  "topic": "リッカチ方程式 $u'+\\frac{2}{\\sin^2\\theta}u^2-1=0$ の $u'(0+)>0$ となる解の決定",
+  "theme": "三角関数を係数にもつリッカチの微分方程式",
+  "topic": "三角関数を係数にもつリッカチの微分方程式",
   "statement": {
-   "tex": "$0<\\theta<\\pi$ でリッカチ方程式 $\\dfrac{du}{d\\theta}+\\dfrac{2}{\\sin^2\\theta}u^2-1=0$ を考える．\n\\begin{enumerate}\n\\item $u=w/w'$ とおくと $w''=\\dfrac{2}{\\sin^2\\theta}w$ になることを示し，$\\theta=0$ での指数を求めよ．\n\\item $w_1=\\cot\\theta$，$w_2=1-\\theta\\cot\\theta$ が基本解であることを確かめ，$\\theta\\to0$ で $u\\to0$ かつ $du/d\\theta>0$ となる解がただ 1 つであることを示して，それを $\\theta$ の初等関数で表せ．$\\lim_{\\theta\\to0}du/d\\theta$ も求めよ．\n\\item $z=\\sin^2(\\theta/2)$ とおいて $w$ の方程式を $z$ についての方程式に直し，$z=0,1,\\infty$ での指数を求めてフックスの関係式を確かめよ．\n\\end{enumerate}"
+   "tex": "$0<\\theta<\\pi$ で，微分方程式\n\\[\\frac{du}{d\\theta}+\\frac{2}{\\sin^2\\theta}u^2-1=0\\]\nを考える．$'$ は $\\theta$ についての微分を表す．\n\\begin{enumerate}\n\\item $w$ が $w''=\\dfrac2{\\sin^2\\theta}w$ をみたし，$w'\\ne0$ なら，$u=\\dfrac w{w'}$ はもとの方程式の解であることを示せ．また，$w_1=\\cot\\theta$ と $w_2=1-\\theta\\cot\\theta$ は，この $w$ の方程式の1次独立な解であることを示せ．\n\\item $0<\\theta<\\varepsilon$（$\\varepsilon>0$）で定義されたもとの方程式の解は，どれも $\\theta\\to+0$ で $u\\to0$ となることを示し，$\\displaystyle\\lim_{\\theta\\to+0}\\frac u\\theta$ がとりうる値をすべて求めよ．\n\\item $\\displaystyle\\lim_{\\theta\\to+0}\\frac u\\theta>0$ となる解を求め，その解は $0<\\theta<\\pi$ の全体で定義され，正であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u'=1-ww''/w'^2$ を代入すると $w''=\\dfrac{2}{\\sin^2\\theta}w$．決定方程式 $\\rho(\\rho-1)-2=0$ より指数 $2,-1$．　(2) 両者とも代入して 0．$w=c_1w_1+c_2w_2$ で $c_1\\neq0$ なら $w\\sim c_1/\\theta$，$u\\sim-\\theta$ で $u'\\to-1<0$．よって $c_1=0$ で $u=\\dfrac{w_2}{w_2'}=\\dfrac{\\sin\\theta(\\sin\\theta-\\theta\\cos\\theta)}{\\theta-\\sin\\theta\\cos\\theta}$．$u=\\tfrac{\\theta}{2}-\\tfrac{\\theta^3}{30}+\\dotsb$ より $u'(0+)=\\tfrac12$．　(3) $z(1-z)\\dfrac{d^2w}{dz^2}+\\tfrac12(1-2z)\\dfrac{dw}{dz}-\\dfrac{w}{2z(1-z)}=0$．指数は $z=0$：$1,-\\tfrac12$，$z=1$：$1,-\\tfrac12$，$z=\\infty$：$0,0$．和は $1$ で，3 確定特異点のフックスの関係式をみたす．"
+   "tex": "(1) 証明 (2) 証明，$-1$ と $\\dfrac12$ (3) $u=\\dfrac{\\sin\\theta(\\sin\\theta-\\theta\\cos\\theta)}{\\theta-\\sin\\theta\\cos\\theta}$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=w/w'$ で線形化し，$\\theta=0$ での指数の符号で $u'$ の符号が決まる．$w_2=w_1\\int w_1^{-2}d\\theta$ で第 2 解を得る．"
+    "tex": "(1) $u'=\\frac{w'^2-ww''}{w'^2}=1-\\frac{2}{\\sin^2\\theta}\\cdot\\frac{w^2}{w'^2}=1-\\frac2{\\sin^2\\theta}u^2$ なので，$u$ はもとの方程式の解である．\n\n$w_1'=-\\frac1{\\sin^2\\theta}$，$w_1''=\\frac{2\\cos\\theta}{\\sin^3\\theta}=\\frac2{\\sin^2\\theta}w_1$．$w_2'=-\\cot\\theta+\\frac\\theta{\\sin^2\\theta}$ で\n\\[w_2''=\\frac1{\\sin^2\\theta}+\\frac1{\\sin^2\\theta}-\\frac{2\\theta\\cos\\theta}{\\sin^3\\theta}=\\frac2{\\sin^2\\theta}(1-\\theta\\cot\\theta)=\\frac2{\\sin^2\\theta}w_2.\\]\n$\\theta\\to+0$ で，$w_1\\to\\infty$，$w_2\\to0$ で，どちらも恒等的に $0$ でないので，1次独立である．\n\n(2) $u$ を，$0<\\theta<\\varepsilon$ での解とする．$\\theta_0$ を1つとり，$w$ を，$w(\\theta_0)=u(\\theta_0)$，$w'(\\theta_0)=1$ をみたす $w$ の方程式の解とする．$\\theta_0$ の近くで，$\\frac w{w'}$ は，$\\theta_0$ で $u$ と同じ値をとる解なので，$u$ に一致する．$\\frac w{w'}$ と $u$ は，$w'\\ne0$ である限り一致し，$w'(\\theta_1)=0$ となる点があれば，そこでは $w(\\theta_1)\\ne0$ なので $u$ が発散することになり，$u$ が $0<\\theta<\\varepsilon$ で定義されていることに反する．よって，$0<\\theta<\\varepsilon$ で $u=\\frac w{w'}$ である．\n\n$w=c_1w_1+c_2w_2$ とおく．$\\theta\\to+0$ で，$w_1=\\frac1\\theta+O(\\theta)$，$w_1'=-\\frac1{\\theta^2}+O(1)$．また，$\\theta\\cot\\theta=1-\\frac{\\theta^2}3+O(\\theta^4)$ から，$w_2=\\frac{\\theta^2}3+O(\\theta^4)$，$w_2'=\\frac{2\\theta}3+O(\\theta^3)$．\n\n・$c_1\\ne0$ のとき，$\\frac u\\theta=\\frac w{\\theta w'}\\to\\frac{c_1}{-c_1}=-1$．\n\n・$c_1=0$ のとき，$c_2\\ne0$ で，$\\frac u\\theta=\\frac{w_2}{\\theta w_2'}\\to\\frac{1/3}{2/3}=\\frac12$．\n\nどちらの場合も $u\\to0$ である．$c_1=1,c_2=0$ と $c_1=0,c_2=1$ の解があるので，とりうる値は $\\boldsymbol{-1}$ と $\\boldsymbol{\\frac12}$ である．\n\n(3) (2) から，$c_1=0$ のときで，$u=\\frac{w_2}{w_2'}$．分母と分子に $\\sin^2\\theta$ を掛けて\n\\[\\boldsymbol{u=\\frac{\\sin\\theta(\\sin\\theta-\\theta\\cos\\theta)}{\\theta-\\sin\\theta\\cos\\theta}}.\\]\n$0<\\theta<\\pi$ で，$(\\theta-\\sin\\theta\\cos\\theta)'=2\\sin^2\\theta>0$，$(\\sin\\theta-\\theta\\cos\\theta)'=\\theta\\sin\\theta>0$ で，どちらの関数も $\\theta=0$ で $0$ なので，$0<\\theta<\\pi$ で正である．よって，分母は $0$ にならず，$u$ は $0<\\theta<\\pi$ の全体で定義され，正である．"
    }
   ],
   "idea": {
-   "tex": "$u=w/w'$ で線形化し，$\\theta=0$ での指数の符号で $u'$ の符号が決まる．$w_2=w_1\\int w_1^{-2}d\\theta$ で第 2 解を得る．"
+   "tex": "$u=\\frac w{w'}$ とおくと，2次の項が消えて線形の方程式になる．線形の方程式の解は $\\theta\\to0$ で，$\\frac1\\theta$ のように発散するものと，$\\theta^2$ のように小さくなるものに分かれ，$u$ のふるまいもそれで決まる．"
   },
   "methods": [],
   "tags": [

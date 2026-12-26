@@ -2996,23 +2996,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "回転体 $\\{\\sqrt{x^2+y^2}\\leqq ze^{-z}\\}$ 上の $\\iiint\\frac{(x^2+y^2)^\\alpha}{z^\\beta}$ の収束と値",
-  "topic": "回転体 $\\{\\sqrt{x^2+y^2}\\leqq ze^{-z}\\}$ 上の $\\iiint\\frac{(x^2+y^2)^\\alpha}{z^\\beta}$ の収束と値",
+  "theme": "回転体の上の広義積分",
+  "topic": "回転体の上の広義積分",
   "statement": {
-   "tex": "$V=\\{(x,y,z)\\mid z>0,\\ \\sqrt{x^2+y^2}\\leqq ze^{-z}\\}$ とする．\n\\begin{enumerate}\n  \\item 平面 $z=c$ による $V$ の切り口の半径が最大となる $c$ と，その半径を求めよ．\n  \\item $V$ の体積を求めよ．\n  \\item $\\displaystyle\\iiint_V\\frac{(x^2+y^2)^\\alpha}{z^\\beta}dxdydz$ が収束する条件を求め，値をガンマ関数で表せ．\n\\end{enumerate}"
+   "tex": "$V=\\{(x,y,z)\\mid z>0,\\ \\sqrt{x^2+y^2}\\le ze^{-z}\\}$ とする．ガンマ関数を $\\Gamma(p)=\\displaystyle\\int_0^\\infty s^{p-1}e^{-s}ds$（$p>0$）とする．\n\\begin{enumerate}\n\\item 平面 $z=c$（$c>0$）による $V$ の切り口の面積が最大になる $c$ を求めよ．\n\\item $\\alpha,\\beta$ を実数とする．$\\displaystyle\\iiint_V\\frac{(x^2+y^2)^\\alpha}{z^\\beta}\\,dx\\,dy\\,dz$ が収束するための $\\alpha,\\beta$ の条件を求め，そのときの値をガンマ関数で表せ．\n\\item $V$ の体積と，$V$ の重心の座標を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $c=1$，$e^{-1}$　(2) $\\dfrac\\pi4$　(3) $\\alpha>-1$ かつ $\\beta<2\\alpha+3$；$\\dfrac{\\pi}{\\alpha+1}\\cdot\\dfrac{\\Gamma(2\\alpha+3-\\beta)}{(2\\alpha+2)^{2\\alpha+3-\\beta}}$"
+   "tex": "(1) $c=1$ (2) $\\alpha>-1$ かつ $\\beta<2\\alpha+3$，値は $\\dfrac\\pi{\\alpha+1}\\cdot\\dfrac{\\Gamma(2\\alpha+3-\\beta)}{(2\\alpha+2)^{2\\alpha+3-\\beta}}$ (3) 体積 $\\dfrac\\pi4$，重心 $\\left(0,0,\\dfrac32\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "円柱座標で $\\int_0^\\infty z^{-\\beta}\\int_0^{ze^{-z}}2\\pi r^{2\\alpha+1}drdz$．内側は $\\alpha>-1$ で $\\frac{2\\pi}{2\\alpha+2}(ze^{-z})^{2\\alpha+2}$．外側 $\\int_0^\\infty z^{2\\alpha+2-\\beta}e^{-(2\\alpha+2)z}dz$ は $z\\to0$ で $2\\alpha+2-\\beta>-1$ が必要十分．$s=(2\\alpha+2)z$ でガンマ関数．(2) は $\\alpha=\\beta=0$．"
+    "tex": "(1) 切り口は半径 $r(c)=ce^{-c}$ の円板である．$r'(c)=(1-c)e^{-c}$ なので，$r$ は $c=1$ で最大になり，面積も最大になる．よって $\\boldsymbol{c=1}$．\n\n(2) 被積分関数は $0$ 以上なので，フビニ・トネリの定理により，積分は（$\\infty$ になる場合も含めて），円柱座標での\n\\[\\int_0^\\infty z^{-\\beta}\\left(\\int_0^{ze^{-z}}2\\pi r^{2\\alpha+1}dr\\right)dz\\]\nに等しい．内側の積分は，$2\\alpha+1>-1$，すなわち $\\alpha>-1$ のときだけ収束する．$\\alpha\\le-1$ なら，すべての $z>0$ で $\\infty$ なので，全体も収束しない．\n\n$\\alpha>-1$ のとき，内側は $\\frac{2\\pi}{2\\alpha+2}(ze^{-z})^{2\\alpha+2}$ なので，全体は\n\\[\\frac\\pi{\\alpha+1}\\int_0^\\infty z^{2\\alpha+2-\\beta}e^{-(2\\alpha+2)z}dz.\\]\n$2\\alpha+2>0$ なので，$z\\to\\infty$ の側はつねに収束する．$z\\to+0$ の側は，$2\\alpha+2-\\beta>-1$ のときだけ収束する．よって，条件は $\\boldsymbol{\\alpha>-1}$ かつ $\\boldsymbol{\\beta<2\\alpha+3}$ である．$s=(2\\alpha+2)z$ とおくと，値は\n\\[\\boldsymbol{\\frac\\pi{\\alpha+1}\\cdot\\frac{\\Gamma(2\\alpha+3-\\beta)}{(2\\alpha+2)^{2\\alpha+3-\\beta}}}.\\]\n\n(3) 体積は $\\alpha=\\beta=0$ の場合で，$\\pi\\cdot\\frac{\\Gamma(3)}{2^3}=\\boldsymbol{\\frac\\pi4}$．$V$ は $z$ 軸のまわりの回転で変わらないので，重心は $z$ 軸の上にある．$\\iiint_Vz\\,dx\\,dy\\,dz$ は $\\alpha=0$，$\\beta=-1$ の場合で，$\\pi\\cdot\\frac{\\Gamma(4)}{2^4}=\\frac{3\\pi}8$．よって，重心の $z$ 座標は $\\frac{3\\pi/8}{\\pi/4}=\\frac32$ で，重心は $\\boldsymbol{\\left(0,0,\\frac32\\right)}$ である．"
    }
   ],
   "idea": {
-   "tex": "円柱座標で $\\int_0^\\infty z^{-\\beta}\\int_0^{ze^{-z}}2\\pi r^{2\\alpha+1}drdz$．内側は $\\alpha>-1$ で $\\frac{2\\pi}{2\\alpha+2}(ze^{-z})^{2\\alpha+2}$．外側 $\\int_0^\\infty z^{2\\alpha+2-\\beta}e^{-(2\\alpha+2)z}dz$ は $z\\to0$ で $2\\alpha+2-\\beta>-1$ が必要十分．$s=(2\\alpha+2)z$ でガンマ関数．(2) は $\\alpha=\\beta=0$．"
+   "tex": "被積分関数は $0$ 以上なので，$z$ を決めた円板の上での積分と，$z$ での積分の順にくり返して計算してよい．収束するかどうかは，$z$ 軸の近くと，原点の近くの2か所で決まる．"
   },
   "methods": [],
   "tags": [
