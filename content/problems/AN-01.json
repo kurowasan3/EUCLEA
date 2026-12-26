@@ -3616,23 +3616,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\int_0^\\infty\\frac{\\sin x}{x^p}$ の収束範囲とパラメータ積分による $\\frac\\pi2$",
-  "topic": "$\\int_0^\\infty\\frac{\\sin x}{x^p}$ の収束範囲とパラメータ積分による $\\frac\\pi2$",
+  "theme": "$\\sin x$ をべき関数で割った関数の広義積分",
+  "topic": "$\\sin x$ をべき関数で割った関数の広義積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x}{x^p}dx$ が収束する $p$，絶対収束する $p$ を求めよ．\n  \\item $I(t)=\\displaystyle\\int_0^\\infty e^{-tx}\\frac{\\sin x}xdx$（$t>0$）について $I'(t)=-\\dfrac1{1+t^2}$ を示し，$I(t)=\\frac\\pi2-\\arctan t$ を導け．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x}xdx=\\frac\\pi2$ を示せ（$t\\to+0$ で $I(t)$ が連続であることは，(4) の手法または一様収束を用いて示せ）．\n  \\item 部分積分で $\\displaystyle\\int_0^\\infty\\frac{\\sin^2x}{x^2}dx=\\int_0^\\infty\\frac{\\sin2x}xdx$ を示し，値を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x}{x^p}dx$ が収束する実数 $p$ の範囲と，絶対収束する $p$ の範囲を求めよ．\n\\item $t>0$ に対し，$I(t)=\\displaystyle\\int_0^\\infty e^{-tx}\\frac{\\sin x}xdx$ とする．$I^\\prime(t)$ を求め，$I(t)$ を求めよ．\n\\item $\\displaystyle\\lim_{t\\to+0}I(t)=\\int_0^\\infty\\frac{\\sin x}xdx$ を示し，$\\displaystyle\\int_0^\\infty\\frac{\\sin x}xdx$ を求めよ．\n\\item $\\displaystyle\\int_0^\\infty\\frac{\\sin^2x}{x^2}dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 収束 $\\iff0<p<2$，絶対収束 $\\iff1<p<2$　(2)(3) 証明　(4) $\\frac\\pi2$"
+   "tex": "(1) 収束するのは $0<p<2$，絶対収束するのは $1<p<2$ (2) $I^\\prime(t)=-\\dfrac1{1+t^2}$，$I(t)=\\dfrac\\pi2-\\arctan t$ (3) 証明，$\\dfrac\\pi2$ (4) $\\dfrac\\pi2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $0$ 付近 $\\sim x^{1-p}$ で $p<2$．$\\infty$ ではディリクレの判定法で $p>0$；絶対収束は $|\\sin x|\\geqq\\sin^2x=\\frac{1-\\cos2x}2$ と比較して $p>1$．\n(2) 微分と積分の交換（$t\\geqq t_0>0$ で一様に可積分）．$\\int_0^\\infty e^{-tx}\\sin x\\,dx=\\frac1{1+t^2}$．$I(\\infty)=0$．\n(3) $\\int_R^\\infty e^{-tx}\\frac{\\sin x}xdx$ を部分積分して $t$ によらず $\\leqq\\frac2R$．\n(4) $\\left[-\\frac{\\sin^2x}x\\right]+\\int\\frac{2\\sin x\\cos x}x$．"
+    "tex": "(1) $x\\to+0$ では $\\frac{\\sin x}{x^p}$ は正で，$x^{1-p}$ との比が $1$ に近づくので，$0$ の近くで積分が収束するのは $1-p>-1$，すなわち $p<2$ のときである（絶対収束も同じ）．\n\n$x\\to\\infty$ の側を調べる．$p>0$ なら，部分積分により\n\\[\\int_1^R\\frac{\\sin x}{x^p}dx=\\cos1-\\frac{\\cos R}{R^p}-p\\int_1^R\\frac{\\cos x}{x^{p+1}}dx\\]\nで，右辺は $R\\to\\infty$ で収束する．$p\\le0$ なら，正の整数 $k$ に対し $\\int_{2k\\pi}^{(2k+1)\\pi}x^{-p}\\sin x\\,dx\\ge\\int_{2k\\pi}^{(2k+1)\\pi}\\sin x\\,dx=2$ なので，収束しない．よって，収束するのは $\\boldsymbol{0<p<2}$ のときである．\n\n絶対収束は，$p>1$ なら $\\left|\\frac{\\sin x}{x^p}\\right|\\le\\frac1{x^p}$ から分かる．$0<p\\le1$ なら，$|\\sin x|\\ge\\sin^2x=\\frac{1-\\cos2x}2$ で，$\\int_1^\\infty\\frac{\\cos2x}{x^p}dx$ は上と同じ部分積分で収束し，$\\int_1^\\infty\\frac{dx}{x^p}=\\infty$ なので，$\\int_1^\\infty\\frac{|\\sin x|}{x^p}dx=\\infty$．よって，絶対収束するのは $\\boldsymbol{1<p<2}$ のときである．\n\n(2) $t_0>0$ とする．$t\\ge t_0$ で，被積分関数の $t$ についての導関数 $-e^{-tx}\\sin x$ の絶対値は $e^{-t_0x}$ 以下で，これは可積分なので，積分記号の中で微分できる．$t_0$ は任意だから，$t>0$ で\n\\[I'(t)=-\\int_0^\\infty e^{-tx}\\sin x\\,dx=\\boldsymbol{-\\frac1{1+t^2}}.\\]\n（部分積分を2回行うと，$J=\\int_0^\\infty e^{-tx}\\sin x\\,dx$ は $J=1-t^2J$ をみたす．）よって $I(t)=C-\\arctan t$．$|I(t)|\\le\\int_0^\\infty e^{-tx}dx=\\frac1t$ なので，$t\\to\\infty$ で $I(t)\\to0$．したがって $C=\\frac\\pi2$ で，$\\boldsymbol{I(t)=\\frac\\pi2-\\arctan t}$．\n\n(3) $R>0$，$t\\ge0$ とする．$\\frac{e^{-tx}}x$ は $x>0$ で正で単調に減少し，$0$ に収束するので，部分積分により\n\\[\\left|\\int_R^\\infty\\frac{e^{-tx}}x\\sin x\\,dx\\right|=\\left|\\frac{e^{-tR}}R\\cos R+\\int_R^\\infty\\left(\\frac{e^{-tx}}x\\right)'\\cos x\\,dx\\right|\\le\\frac{e^{-tR}}R+\\frac{e^{-tR}}R\\le\\frac2R.\\]\nよって\n\\[\\left|I(t)-\\int_0^\\infty\\frac{\\sin x}xdx\\right|\\le\\int_0^R(1-e^{-tx})\\left|\\frac{\\sin x}x\\right|dx+\\frac4R\\le R(1-e^{-tR})+\\frac4R.\\]\n$t\\to+0$ とすると，右辺は $\\frac4R$ に収束し，$R$ は任意に大きくとれるので，$\\lim_{t\\to+0}I(t)=\\int_0^\\infty\\frac{\\sin x}xdx$．(2) から，この値は $\\boldsymbol{\\frac\\pi2}$ である．\n\n(4) $\\frac{\\sin^2x}x$ は，$x\\to+0$ と $x\\to\\infty$ で $0$ に収束するので，部分積分により\n\\[\\int_0^\\infty\\frac{\\sin^2x}{x^2}dx=\\left[-\\frac{\\sin^2x}x\\right]_0^\\infty+\\int_0^\\infty\\frac{2\\sin x\\cos x}xdx=\\int_0^\\infty\\frac{\\sin2x}xdx.\\]\n$2x$ を新しい変数にとると，これは $\\int_0^\\infty\\frac{\\sin x}xdx$ に等しい．よって $\\boldsymbol{\\frac\\pi2}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $0$ 付近 $\\sim x^{1-p}$ で $p<2$．$\\infty$ ではディリクレの判定法で $p>0$；絶対収束は $|\\sin x|\\geqq\\sin^2x=\\frac{1-\\cos2x}2$ と比較して $p>1$．\n(2) 微分と積分の交換（$t\\geqq t_0>0$ で一様に可積分）．$\\int_0^\\infty e^{-tx}\\sin x\\,dx=\\frac1{1+t^2}$．$I(\\infty)=0$．\n(3) $\\int_R^\\infty e^{-tx}\\frac{\\sin x}xdx$ を部分積分して $t$ によらず $\\leqq\\frac2R$．\n(4) $\\left[-\\frac{\\sin^2x}x\\right]+\\int\\frac{2\\sin x\\cos x}x$．"
+   "tex": "$e^{-tx}$ を掛けると積分は絶対収束し，$t$ で微分すると分母の $x$ が消える．$t\\to+0$ とするには，$x$ が大きい部分の積分が，$t$ によらず小さいことを，部分積分で確かめる．"
   },
   "methods": [],
   "tags": [

@@ -15053,23 +15053,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 45,
-  "theme": "三重対角行列式 $F_n(x)=U_n(\\frac x2)$：$F_n(2\\cos\\theta)=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}$，$\\gcd(F_m,F_n)=F_{\\gcd(m+1,n+1)-1}$",
-  "topic": "三重対角行列式 $F_n(x)=U_n(\\frac x2)$：$F_n(2\\cos\\theta)=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}$，$\\gcd(F_m,F_n)=F_{\\gcd(m+1,n+1)-1}$",
+  "theme": "三重対角行列の行列式の列",
+  "topic": "三重対角行列の行列式の列",
   "statement": {
-   "tex": "対角成分 $x$，副対角成分 $1$ の $n$ 次三重対角行列の行列式を $F_n(x)$（$F_0=1$）とする．\n\\begin{enumerate}\n  \\item $F_n=xF_{n-1}-F_{n-2}$ を示し，$F_n(2\\cos\\theta)=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}$ を示せ．\n  \\item $F_n$ の根を求めよ．\n  \\item $\\gcd(F_m,F_n)=F_{d-1}$（$d=\\gcd(m+1,n+1)$）を根の比較で示せ．\n  \\item $(m,n)=(2,5),(4,9)$ で確かめよ．\n\\end{enumerate}"
+   "tex": "対角成分がすべて $x$，対角成分のすぐ上とすぐ下の成分がすべて $1$，ほかの成分がすべて $0$ である $n$ 次の行列の行列式を $F_n(x)$（$n\\ge1$）とし，$F_0(x)=1$ とする．\n\\begin{enumerate}\n\\item $n\\ge2$ で $F_n(x)=xF_{n-1}(x)-F_{n-2}(x)$ を示し，$\\sin\\theta\\ne0$ のとき $F_n(2\\cos\\theta)=\\dfrac{\\sin(n+1)\\theta}{\\sin\\theta}$ を示せ．\n\\item $n\\ge1$ のとき，方程式 $F_n(x)=0$ の解をすべて求めよ．\n\\item $m,n\\ge1$ とする．$F_m(x)$ と $F_n(x)$ の，最高次の係数が $1$ である最大公約数を，$F_k(x)$ の形で表せ．\n\\item $m,n\\ge1$ とする．$F_n(x)$ が $F_m(x)$ で割り切れるための $m,n$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $2\\cos\\frac{k\\pi}{n+1}$（$1\\le k\\le n$）　(3) 共通根は $\\frac k{m+1}=\\frac l{n+1}$ となるもの　(4) $x^2-1$，$x^4-3x^2+1$"
+   "tex": "(1) 証明 (2) $x=2\\cos\\dfrac{k\\pi}{n+1}$（$k=1,2,\\dots,n$） (3) $F_{d-1}(x)$（$d$ は $m+1$ と $n+1$ の最大公約数） (4) $n+1$ が $m+1$ で割り切れること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 根はすべて単根．$\\frac{k\\pi}{m+1}=\\frac{l\\pi}{n+1}$ の解は $\\frac{j\\pi}d$．"
+    "tex": "(1) 行列式を第1行で展開すると，$(1,1)$ 成分からは $xF_{n-1}(x)$ が出る．$(1,2)$ 成分からは，$-1$ と，第1行と第2列を除いた行列の行列式の積が出て，その行列の第1列は，一番上の成分が $1$，ほかが $0$ なので，行列式は $F_{n-2}(x)$ である（$n=2$ では $F_0=1$）．よって $F_n=xF_{n-1}-F_{n-2}$．\n\n$n=0$ では $1=\\frac{\\sin\\theta}{\\sin\\theta}$，$n=1$ では $2\\cos\\theta=\\frac{\\sin2\\theta}{\\sin\\theta}$ で，成り立つ．$n-1,n-2$ で成り立つとすると，$2\\cos\\theta\\sin n\\theta=\\sin(n+1)\\theta+\\sin(n-1)\\theta$ から\n\\[F_n(2\\cos\\theta)=\\frac{2\\cos\\theta\\sin n\\theta-\\sin(n-1)\\theta}{\\sin\\theta}=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}.\\]\n\n(2) $\\theta_k=\\frac{k\\pi}{n+1}$（$k=1,\\dots,n$）では $\\sin\\theta_k\\ne0$，$\\sin(n+1)\\theta_k=0$ なので，$x=2\\cos\\theta_k$ は解である．$0<\\theta_k<\\pi$ で $\\cos$ は1対1なので，これらは異なる $n$ 個の数である．$F_n$ は，漸化式から，最高次の係数が $1$ の $n$ 次式なので，解はこれですべてである．よって $\\boldsymbol{x=2\\cos\\frac{k\\pi}{n+1}}$（$k=1,2,\\dots,n$）．\n\n(3) (2) から，$F_m,F_n$ はどちらも，異なる1次式の積である．よって，最大公約数は，共通の解に対応する1次式の積である．$0<\\theta<\\pi$ として，$x=2\\cos\\theta$ が共通の解であることは，$\\frac{(m+1)\\theta}\\pi$ と $\\frac{(n+1)\\theta}\\pi$ がどちらも整数であることと同値である．$d$ を $m+1$ と $n+1$ の最大公約数とすると，$d=p(m+1)+q(n+1)$ となる整数 $p,q$ があるので，これは $\\frac{d\\theta}\\pi$ が整数であることと同値である．よって，共通の解は $2\\cos\\frac{j\\pi}d$（$j=1,\\dots,d-1$）で，これは $F_{d-1}$ の解の全体である（$d=1$ なら共通の解はなく，$F_0=1$）．したがって，最大公約数は $\\boldsymbol{F_{d-1}(x)}$ である．\n\n(4) $F_n$ が $F_m$ で割り切れることは，最大公約数が $F_m$ であること，すなわち $F_{d-1}=F_m$ と同値である．次数を比べると $d-1=m$ で，これは，$m+1$ と $n+1$ の最大公約数が $m+1$ であること，すなわち，$\\boldsymbol{n+1}$ が $\\boldsymbol{m+1}$ \\textbf{で割り切れること}と同値である．"
    }
   ],
   "idea": {
-   "tex": "(3) 根はすべて単根．$\\frac{k\\pi}{m+1}=\\frac{l\\pi}{n+1}$ の解は $\\frac{j\\pi}d$．"
+   "tex": "$x=2\\cos\\theta$ とおくと，漸化式は加法定理そのものになる．$F_n$ は異なる $n$ 個の解をもつので，最大公約数も割り切れるかどうかも，解の集合を比べるだけで分かる．"
   },
   "methods": [],
   "tags": [

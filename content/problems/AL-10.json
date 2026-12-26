@@ -2514,23 +2514,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "結節点つき 3 次曲線の座標環 $K[X,Y]/(Y^2-X^2(X+1))$：整域性・非整閉性・整閉包 $K[t]$",
-  "topic": "結節点つき 3 次曲線の座標環 $K[X,Y]/(Y^2-X^2(X+1))$：整域性・非整閉性・整閉包 $K[t]$",
+  "theme": "結節点をもつ3次曲線の座標環",
+  "topic": "結節点をもつ3次曲線の座標環",
   "statement": {
-   "tex": "$K$ を標数 $0$ の体，$R=K[X,Y]/(Y^2-X^2(X+1))$，$x,y$ を $X,Y$ の像とする．\n\\begin{enumerate}\n  \\item $\\varphi:K[X,Y]\\to K[t]$，$X\\mapsto t^2-1$，$Y\\mapsto t^3-t$ の核が $(Y^2-X^2(X+1))$ であることを示し，$R$ が整域であることを導け．\n  \\item $R$ の商体で $\\theta=y/x$ は $R$ 上整であるが $R$ に属さないことを示せ．\n  \\item $R$ の整閉包が $K[\\theta]\\cong K[t]$ であることを示せ．\n\\end{enumerate}"
+   "tex": "$K$ を標数が $2$ でない体，$R=K[X,Y]/(Y^2-X^2(X+1))$ とし，$X,Y$ の像を $x,y$ とする．環準同型 $\\varphi:K[X,Y]\\to K[t]$ を，$\\varphi(X)=t^2-1$，$\\varphi(Y)=t^3-t$ で定める．\n\\begin{enumerate}\n\\item $\\varphi$ の核は $(Y^2-X^2(X+1))$ であることを示し，$R$ は整域であることを示せ．\n\\item $\\varphi$ の像は $\\{f\\in K[t]\\mid f(1)=f(-1)\\}$ であることを示せ．\n\\item $R$ の商体の中での $R$ の整閉包を求め，$R$ は整閉でないことを示せ．\n\\item (2) で $R$ を $K[t]$ の部分環とみて，$R$ の整閉包 $\\widetilde R$ について，$\\{r\\in R\\mid r\\widetilde R\\subset R\\}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "すべて証明．$\\theta^2=x+1$；整閉包 $K[t]$"
+   "tex": "(1)(2) 証明 (3) 整閉包は $K[t]$（$t=\\dfrac yx$），証明 (4) $(t^2-1)K[t]$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 核に入ることは代入で確認．$g\\in\\ker\\varphi$ を $Y$ について $Y^2-X^2(X+1)$ で割ると $g\\equiv a(X)+b(X)Y$．$\\varphi$：$a(t^2-1)+b(t^2-1)(t^3-t)=0$ で，偶関数部分と奇関数部分から $a=b=0$．$R\\cong\\mathrm{Im}\\varphi\\subset K[t]$．\n(2) $\\theta=t$，$t^2-(x+1)=0$ で整．$t\\in K[t^2-1,t^3-t]$ なら次数 1 の元が必要だが，生成元の単項式は次数 $0$ または $\\ge2$ のみ．\n(3) $R\\subset K[t]$，$K[t]$ は $R[t]$ に等しく有限生成 $R$ 加群（$t^2=x+1$）なので整．$K[t]$ は UFD で整閉．商体も一致（$t=y/x$）．"
+    "tex": "(1) $h=Y^2-X^2(X+1)$ とする．$\\varphi(h)=t^2(t^2-1)^2-(t^2-1)^2t^2=0$ なので，$(h)\\subset\\ker\\varphi$．$g\\in\\ker\\varphi$ とし，$h$ で割って，$g=hq+a(X)+b(X)Y$ とする（$h$ は $Y$ について最高次の係数が $1$ の2次式である）．すると\n\\[a(t^2-1)+b(t^2-1)(t^2-1)t=0.\\]\n第1項は $t$ の偶数次の項だけ，第2項は奇数次の項だけからなるので，どちらも $0$ で，$a=b=0$．よって $g\\in(h)$．したがって，$R$ は $K[t]$ の部分環 $\\operatorname{Im}\\varphi$ と同型で，整域である．\n\n(2) $\\varphi(X),\\varphi(Y)$ は $t=\\pm1$ で $0$ なので，$\\operatorname{Im}\\varphi$ の元は $t=1$ と $t=-1$ で同じ値をとる．逆に，$f(1)=f(-1)=c$ とする．$1\\ne-1$ なので，$f-c=(t^2-1)k(t)$ と書ける．$k$ を偶数次と奇数次に分けて $k(t)=p(t^2)+tq(t^2)$ とすると\n\\[f=c+(t^2-1)p(t^2)+(t^3-t)q(t^2)=\\varphi\\bigl(c+Xp(X+1)+Yq(X+1)\\bigr)\\in\\operatorname{Im}\\varphi.\\]\n\n(3) (1) から，$R=\\operatorname{Im}\\varphi\\subset K[t]$ とみる．$t=\\frac{t^3-t}{t^2-1}=\\frac yx$ は $R$ の商体に入るので，商体は $K(t)$ である．$t^2-(x+1)=0$ なので $t$ は $R$ の上で整で，$K[t]$ の元はすべて $R$ の上で整である．逆に，$K(t)$ の元が $R$ の上で整なら，$K[t]$ の上で整で，$K[t]$ は素元分解整域だから整閉なので，$K[t]$ に入る．よって，整閉包は $\\boldsymbol{K[t]}$ である．$t$ は $t=1$ と $t=-1$ で異なる値をとるので，(2) から $t\\notin R$ で，$R$ は整閉でない．\n\n(4) $\\widetilde R=K[t]$ である．$r\\in(t^2-1)K[t]$ なら，$r$ と $K[t]$ の元の積は $t=\\pm1$ で $0$ になるので，(2) から $R$ に入る．逆に，$rK[t]\\subset R$ とすると，$r\\in R$，$rt\\in R$ から，$r(1)=r(-1)$，$r(1)=-r(-1)$．標数は $2$ でないので $r(1)=r(-1)=0$ で，$r\\in(t^2-1)K[t]$．よって，$\\boldsymbol{(t^2-1)K[t]}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 核に入ることは代入で確認．$g\\in\\ker\\varphi$ を $Y$ について $Y^2-X^2(X+1)$ で割ると $g\\equiv a(X)+b(X)Y$．$\\varphi$：$a(t^2-1)+b(t^2-1)(t^3-t)=0$ で，偶関数部分と奇関数部分から $a=b=0$．$R\\cong\\mathrm{Im}\\varphi\\subset K[t]$．\n(2) $\\theta=t$，$t^2-(x+1)=0$ で整．$t\\in K[t^2-1,t^3-t]$ なら次数 1 の元が必要だが，生成元の単項式は次数 $0$ または $\\ge2$ のみ．\n(3) $R\\subset K[t]$，$K[t]$ は $R[t]$ に等しく有限生成 $R$ 加群（$t^2=x+1$）なので整．$K[t]$ は UFD で整閉．商体も一致（$t=y/x$）．"
+   "tex": "$t=\\pm1$ は，どちらも曲線の結節点 $(0,0)$ に写る．したがって，曲線の上の関数は $t=1$ と $t=-1$ で同じ値をとり，$R$ と $K[t]$ の違いはこの条件だけである．"
   },
   "methods": [],
   "tags": [

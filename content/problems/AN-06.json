@@ -2310,23 +2310,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "平行移動 $U_t$：$U_tf\\rightharpoonup0$，コンパクト $K$ で $KU_tf\\to0$，だが $\\|KU_t\\|$ は減衰しない（階数 1 の例）",
-  "topic": "平行移動 $U_t$：$U_tf\\rightharpoonup0$，コンパクト $K$ で $KU_tf\\to0$，だが $\\|KU_t\\|$ は減衰しない（階数 1 の例）",
+  "theme": "平行移動の作用素とコンパクト作用素",
+  "topic": "平行移動の作用素とコンパクト作用素",
   "statement": {
-   "tex": "$L^2(\\mathbb R)$ 上の平行移動 $U_tf(x)=f(x-t)$ を考える．\n\\begin{enumerate}\n  \\item 各 $f,g\\in L^2$ に対し $\\langle U_tf,g\\rangle\\to0$（$t\\to\\infty$）を示せ．\n  \\item コンパクト作用素 $K$ に対し，各 $f$ で $\\|KU_tf\\|\\to0$ を示せ．\n  \\item 階数 1 の作用素 $K=\\langle\\cdot,g\\rangle h$ に対し $\\|KU_t\\|=\\|g\\|\\|h\\|$ であることを示し，$\\|KU_t\\|\\to0$ とは限らないことを確かめよ．\n  \\item 一方，コンパクト作用素 $S,T$ に対し $\\|SU_tT\\|\\to0$ を示せ．\n\\end{enumerate}"
+   "tex": "$t\\in\\mathbb R$ に対し，$L^2(\\mathbb R)$ の上のユニタリ作用素 $U_t$ を $U_tf(x)=f(x-t)$ で定める．\n\\begin{enumerate}\n\\item すべての $f,g\\in L^2(\\mathbb R)$ について，$t\\to\\infty$ のとき $\\langle U_tf,g\\rangle\\to0$ であることを示せ．\n\\item $K$ を $L^2(\\mathbb R)$ の上のコンパクト作用素とする．すべての $f\\in L^2(\\mathbb R)$ について，$t\\to\\infty$ のとき $\\|KU_tf\\|\\to0$ であることを示せ．\n\\item $K$ をコンパクト作用素とする．$t\\to\\infty$ のとき作用素ノルム $\\|KU_t\\|$ が $0$ に収束するのは，$K$ がどのような作用素のときか．\n\\item $S,T$ を $L^2(\\mathbb R)$ の上のコンパクト作用素とする．$t\\to\\infty$ のとき，作用素ノルム $\\|SU_tT\\|$ は $0$ に収束することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3)(4) 証明"
+   "tex": "(1)(2)(4) 証明 (3) $K=0$ のときだけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) コンパクト台の関数で近似すると，$t$ が大きければ台が離れて $0$．\n(2) 弱収束列をコンパクト作用素は強収束列に写す．\n(3) $\\|KU_t\\|=\\sup_{\\|f\\|=1}|\\langle U_tf,g\\rangle|\\|h\\|=\\|U_t^*g\\|\\|h\\|$．\n(4) $T$ の像の単位球の閉包はコンパクト．$\\{SU_t\\}$ はその上で各点 $0$ に収束し，同程度連続（$\\|SU_t\\|\\le\\|S\\|$）なのでコンパクト集合上で一様収束．"
+    "tex": "(1) $\\varepsilon>0$ とする．台が有界な関数 $f_1,g_1\\in L^2(\\mathbb R)$ で，$\\|f-f_1\\|<\\varepsilon$，$\\|g-g_1\\|<\\varepsilon$ となるものをとる．$t$ が十分大きければ，$U_tf_1$ と $g_1$ の台は交わらないので，$\\langle U_tf_1,g_1\\rangle=0$．よって，このような $t$ では，$\\|U_tf\\|=\\|f\\|$ から\n\\[|\\langle U_tf,g\\rangle|\\le|\\langle U_t(f-f_1),g_1\\rangle|+|\\langle U_tf,g-g_1\\rangle|\\le\\varepsilon(\\|g\\|+\\varepsilon)+\\|f\\|\\varepsilon.\\]\n$\\varepsilon$ は任意なので，$\\langle U_tf,g\\rangle\\to0$．\n\n(2) 成り立たないとすると，$\\varepsilon>0$ と，$t_n\\to\\infty$ となる列で，$\\|KU_{t_n}f\\|\\ge\\varepsilon$ となるものがある．$\\|U_{t_n}f\\|=\\|f\\|$ は有界で，$K$ はコンパクトなので，部分列をとって，$KU_{t_n}f$ がある $h$ に収束するとしてよい．$\\|h\\|\\ge\\varepsilon$ である．一方，(1) から，すべての $g$ で\n\\[\\langle h,g\\rangle=\\lim_{n\\to\\infty}\\langle KU_{t_n}f,g\\rangle=\\lim_{n\\to\\infty}\\langle U_{t_n}f,K^*g\\rangle=0\\]\nなので $h=0$ となり，矛盾する．\n\n(3) $U_t$ は，単位球を単位球の上に1対1に写すので，$\\|KU_t\\|=\\sup_{\\|f\\|\\le1}\\|KU_tf\\|=\\sup_{\\|f\\|\\le1}\\|Kf\\|=\\|K\\|$ で，$t$ によらない．よって，$0$ に収束するのは $\\boldsymbol{K=0}$ のときだけである．\n\n(4) $\\varepsilon>0$ とする．$T$ はコンパクトなので，$\\{Tf\\mid\\|f\\|\\le1\\}$ の閉包はコンパクトで，有限個の $h_1,\\dots,h_m$ を，$\\|f\\|\\le1$ となるどの $f$ についても，$\\|Tf-h_j\\|<\\varepsilon$ となる $j$ があるようにとれる．(2) から，$t$ が十分大きいとき，すべての $j=1,\\dots,m$ で $\\|SU_th_j\\|<\\varepsilon$．このような $t$ では，$\\|f\\|\\le1$ のとき，上の $j$ を使って\n\\[\\|SU_tTf\\|\\le\\|SU_t(Tf-h_j)\\|+\\|SU_th_j\\|\\le\\|S\\|\\varepsilon+\\varepsilon.\\]\nよって $\\|SU_tT\\|\\le(\\|S\\|+1)\\varepsilon$ で，$\\varepsilon$ は任意なので，$\\|SU_tT\\|\\to0$．"
    }
   ],
   "idea": {
-   "tex": "(1) コンパクト台の関数で近似すると，$t$ が大きければ台が離れて $0$．\n(2) 弱収束列をコンパクト作用素は強収束列に写す．\n(3) $\\|KU_t\\|=\\sup_{\\|f\\|=1}|\\langle U_tf,g\\rangle|\\|h\\|=\\|U_t^*g\\|\\|h\\|$．\n(4) $T$ の像の単位球の閉包はコンパクト．$\\{SU_t\\}$ はその上で各点 $0$ に収束し，同程度連続（$\\|SU_t\\|\\le\\|S\\|$）なのでコンパクト集合上で一様収束．"
+   "tex": "台が有界な関数どうしなら，平行移動すると台が離れて内積は $0$ になる．(4) では，$T$ が単位球をコンパクトな集合の中に写すので，1点ごとの収束を，有限個の点での収束から一様な収束に強められる．"
   },
   "methods": [],
   "tags": [
@@ -23225,23 +23225,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "ベールの範疇定理による至る所微分不可能関数：のこぎり波の差分商とヘルダー版への拡張",
-  "topic": "ベールの範疇定理による至る所微分不可能関数：のこぎり波の差分商とヘルダー版への拡張",
+  "theme": "どの点でもヘルダー連続でない関数",
+  "topic": "どの点でもヘルダー連続でない関数",
   "statement": {
-   "tex": "$C=C[0,1]$（一様ノルム）とし，$z_m$ を $[\\frac{k-1}{m},\\frac km]$ $(k=1,\\dots,m)$ 上で高さ $1$ の山形をなす折れ線関数とする．\n\\begin{enumerate}\n\\item $\\|z_m\\|$ と，$z_m$ の各線分上の差分商の絶対値を求めよ．$m=3$，$t=0.1$，$h=0.01$ で $\\frac{z_3(t+h)-z_3(t)}{h}$ を計算せよ．\n\\item $0<\\alpha\\le1$ を固定し，$B_n=\\{x\\in C;\\ \\exists s\\in[0,1],\\ |x(s+h)-x(s)|\\le n|h|^{\\alpha}\\ (\\forall h,\\ s+h\\in[0,1])\\}$ が閉集合であることを示せ．\n\\item $B_n$ が内点をもたないことを示し，どの点でも $\\alpha$ 次ヘルダー連続でない関数が $C$ の中に存在する（実際，そのような関数の全体は第 2 類集合の補集合を含む）ことを導け．\n\\end{enumerate}"
+   "tex": "$C[0,1]$ を，$[0,1]$ の上の実数値連続関数の空間に最大値ノルム $\\|\\ \\|$ を入れた完備距離空間とする．$0<\\alpha\\le1$ とする．$m$ を正の整数とし，$z_m$ を，$z_m\\left(\\frac km\\right)=0$（$k=0,1,\\dots,m$），$z_m\\left(\\frac{2k-1}{2m}\\right)=1$（$k=1,\\dots,m$）で，これらの点の間では1次関数である連続関数とする．また，$n=1,2,\\dots$ に対し，ある $s\\in[0,1]$ について\n\\[|x(s+h)-x(s)|\\le n|h|^\\alpha\\qquad(s+h\\in[0,1]\\text{ となるすべての }h)\\]\nとなる $x\\in C[0,1]$ の全体を $B_n$ とする．\n\\begin{enumerate}\n\\item どの $t\\in[0,1]$ についても，$0<|h|\\le\\dfrac1{2m}$，$t+h\\in[0,1]$，$|z_m(t+h)-z_m(t)|\\ge\\dfrac12$ となる $h$ があることを示せ．\n\\item $B_n$ は $C[0,1]$ の閉集合であることを示せ．\n\\item $B_n$ は内点をもたないことを示せ．\n\\item ある $x\\in C[0,1]$ は，どの $s\\in[0,1]$ と，どの定数 $L$ についても，$s$ の近くで $|x(s+h)-x(s)|\\le L|h|^\\alpha$ をみたさないことを示せ．また，この $x$ は，$\\alpha=1$ のとき，どの点でも微分できないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\|z_m\\|=1$，差分商の絶対値は $2m$．$z_3$ は $[0,\\tfrac16]$ で $6t$ なので $(0.66-0.6)/0.01=6$　(2) $x_k\\in B_n$，$x_k\\to x$，対応する $s_k\\to s$（部分列）とすると $|x(s+h)-x(s)|\\le|x(s_k+h)-x(s+h)|+|x(s_k)-x(s)|+2\\|x-x_k\\|+n|h|^\\alpha$ で $k\\to\\infty$ として $x\\in B_n$　(3) 任意の $x$，$\\varepsilon>0$ に対し多項式 $p$ で $\\|x-p\\|<\\varepsilon/2$，$\\beta=\\|p'\\|$．$y=p+\\frac\\varepsilon2z_m$ とすると各 $t$ に $|h|\\le\\frac1{2m}$ で $|z_m(t+h)-z_m(t)|\\ge\\tfrac12$ となる $h$ があり，$|y(t+h)-y(t)|\\ge\\frac\\varepsilon4-\\frac{\\beta}{2m}>n(2m)^{-\\alpha}\\ge n|h|^\\alpha$（$m$ 大）．よって $y\\notin B_n$，$\\|x-y\\|<\\varepsilon$．ベールの定理より $\\bigcup B_n\\neq C$"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "微分可能（またはヘルダー連続）な点をもつ関数の集合を閉集合の可算和で覆い，のこぎり波の摂動で内点がないことを示す．"
+    "tex": "(1) $z_m$ が1次関数である，長さ $\\frac1{2m}$ の区間のうち，$t$ を含むものを1つとる．その両端での $z_m$ の値は $0$ と $1$ なので，少なくとも一方の端 $e$ では $|z_m(e)-z_m(t)|\\ge\\frac12$．$h=e-t$ とすると，$h\\ne0$，$|h|\\le\\frac1{2m}$ で，条件をみたす．\n\n(2) $x_k\\in B_n$，$\\|x_k-x\\|\\to0$ とする．$x_k$ に対する $s$ を $s_k$ とし，部分列をとって $s_k\\to s\\in[0,1]$ としてよい．$s+h\\in[0,1]$ とする．$h=0$ なら不等式は明らかである．$h\\ne0$ のとき，$h_k=s+h-s_k$ とすると，$s_k+h_k=s+h\\in[0,1]$，$h_k\\to h$ で\n\\[|x(s+h)-x(s_k)|\\le2\\|x-x_k\\|+|x_k(s_k+h_k)-x_k(s_k)|\\le2\\|x-x_k\\|+n|h_k|^\\alpha.\\]\n$k\\to\\infty$ とすると，$x$ の連続性から $|x(s+h)-x(s)|\\le n|h|^\\alpha$．よって $x\\in B_n$ で，$B_n$ は閉集合である．\n\n(3) $x\\in C[0,1]$，$\\varepsilon>0$ とする．ワイエルシュトラスの近似定理から，多項式 $p$ で $\\|x-p\\|<\\frac\\varepsilon2$ となるものがある．$\\beta$ を $[0,1]$ での $|p'|$ の最大値とし，$y=p+\\frac\\varepsilon2z_m$ とおくと，$\\|x-y\\|<\\varepsilon$．\n\n$t\\in[0,1]$ とし，(1) の $h$ をとると，平均値の定理から\n\\[|y(t+h)-y(t)|\\ge\\frac\\varepsilon2\\cdot\\frac12-\\beta|h|\\ge\\frac\\varepsilon4-\\frac\\beta{2m}.\\]\n一方，$n|h|^\\alpha\\le n\\left(\\frac1{2m}\\right)^\\alpha$ である．$m$ を十分大きくとれば $\\frac\\varepsilon4-\\frac\\beta{2m}>n\\left(\\frac1{2m}\\right)^\\alpha$ となり，$|y(t+h)-y(t)|>n|h|^\\alpha$ がどの $t$ でも成り立つ．よって $y\\notin B_n$ である．$x$ のどの近傍も $B_n$ に含まれないので，$B_n$ は内点をもたない．\n\n(4) $C[0,1]$ は完備距離空間なので，ベールの定理から，内点をもたない閉集合 $B_1,B_2,\\dots$ の和は $C[0,1]$ と一致しない．どの $B_n$ にも属さない $x$ をとる．\n\nある $s$，$L$，$\\delta>0$ について，$|h|<\\delta$，$s+h\\in[0,1]$ で $|x(s+h)-x(s)|\\le L|h|^\\alpha$ であるとする．$|h|\\ge\\delta$ では $|x(s+h)-x(s)|\\le2\\|x\\|\\le\\frac{2\\|x\\|}{\\delta^\\alpha}|h|^\\alpha$ なので，$n$ を $L$ と $\\frac{2\\|x\\|}{\\delta^\\alpha}$ のどちらよりも大きくとれば $x\\in B_n$ となり，矛盾する．よって，$x$ はどの点でもこの条件をみたさない．\n\n$\\alpha=1$ のとき，$x$ が $s$ で（端点では片側から）微分できれば，$s$ の近くで $|x(s+h)-x(s)|\\le(|x'(s)|+1)|h|$ となり，矛盾する．よって，$x$ はどの点でも微分できない．"
    }
   ],
   "idea": {
-   "tex": "微分可能（またはヘルダー連続）な点をもつ関数の集合を閉集合の可算和で覆い，のこぎり波の摂動で内点がないことを示す．"
+   "tex": "振幅が小さく傾きが大きい折れ線関数を加えると，関数はノルムでは少ししか変わらないが，どの点の近くでも大きく動くようになる．このため $B_n$ は「すきま」だらけで，可算個集めても全体にはならない．"
   },
   "methods": [],
   "tags": [

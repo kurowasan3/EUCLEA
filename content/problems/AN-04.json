@@ -6158,23 +6158,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "擬周期関数の零点と極の個数の公式",
-  "topic": "擬周期関数の零点と極の個数の公式",
+  "theme": "周期をずらすと指数関数が掛かる関数の零点",
+  "topic": "周期をずらすと指数関数が掛かる関数の零点",
   "statement": {
-   "tex": "$\\omega,\\eta\\in\\mathbb{C}$，$\\mathrm{Im}(\\eta/\\omega)>0$ とし，$G=\\{\\lambda\\omega+\\rho\\eta:0\\leqq\\lambda,\\rho\\leqq1\\}$ とする．$f$ は $G$ の近傍で有理型，$\\partial G$ 上に零点も極もなく，多項式 $\\varphi,\\psi$ について $f(z+\\omega)=e^{\\varphi(z)}f(z)$，$f(z+\\eta)=e^{\\psi(z)}f(z)$ が成り立つとする．\n\\begin{enumerate}\n\\item $G$ 内の（零点の個数）$-$（極の個数）$=\\dfrac{1}{2\\pi i}\\bigl[\\varphi(\\eta)-\\varphi(0)-\\psi(\\omega)+\\psi(0)\\bigr]$ を示せ．\n\\item $\\omega=1$，$\\eta=\\tau$，$\\varphi=0$，$\\psi(z)=-2\\pi ikz+c$ のとき零点と極の差を求めよ．\n\\item $f(z+\\omega+\\eta)$ を $2$ 通りに計算して，(1) の右辺が整数であることを直接示せ．\n\\end{enumerate}"
+   "tex": "$\\omega,\\eta$ を $\\operatorname{Im}\\dfrac\\eta\\omega>0$ をみたす複素数とし，$c\\in\\mathbb C$ に対し，$c,\\ c+\\omega,\\ c+\\omega+\\eta,\\ c+\\eta$ を頂点とする平行四辺形を $G_c$ とする．$f$ を $\\mathbb C$ 上の恒等的に $0$ でない有理型関数とし，多項式 $\\varphi,\\psi$ について\n\\[f(z+\\omega)=e^{\\varphi(z)}f(z),\\qquad f(z+\\eta)=e^{\\psi(z)}f(z)\\]\nが成り立つとする．\n\\begin{enumerate}\n\\item $G_c$ の周の上に $f$ の零点も極もないとき，$G_c$ の内部の零点の個数と極の個数の差（重複を込めて数える）は，$\\dfrac1{2\\pi i}\\{\\varphi(c+\\eta)-\\varphi(c)-\\psi(c+\\omega)+\\psi(c)\\}$ に等しいことを示せ．\n\\item $\\varphi(z+\\eta)-\\varphi(z)-\\psi(z+\\omega)+\\psi(z)$ は，$z$ によらない定数で，$2\\pi i$ の整数倍であることを，$f(z+\\omega+\\eta)$ を2通りに計算することで示せ．\n\\item $\\operatorname{Im}\\tau>0$ とし，$\\theta(z)=\\displaystyle\\sum_{n=-\\infty}^\\infty e^{\\pi in^2\\tau+2\\pi inz}$ とする．この級数は $\\mathbb C$ で広義一様に絶対収束し，$\\theta$ は恒等的に $0$ でない整関数である．$\\theta(z)=0$ となる $z$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 偏角原理で対辺の寄与を対にする　(2) $k$　(3) $\\varphi(z+\\eta)-\\varphi(z)-\\psi(z+\\omega)+\\psi(z)\\in2\\pi i\\mathbb{Z}$ が定数"
+   "tex": "(1)(2) 証明 (3) $z=\\dfrac{1+\\tau}2+m+n\\tau$（$m,n$ は整数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $g=f'/f$ とすると $g(z+\\omega)=\\varphi'(z)+g(z)$．反時計回りの境界積分は $\\int_0^\\eta\\varphi'-\\int_0^\\omega\\psi'$．(2) $-\\psi(1)+\\psi(0)=2\\pi ik$．"
+    "tex": "(1) $g=\\frac{f'}f$ とおくと，2つの関係式の対数微分から\n\\[g(z+\\omega)=g(z)+\\varphi'(z),\\qquad g(z+\\eta)=g(z)+\\psi'(z).\\]\n$\\operatorname{Im}\\frac\\eta\\omega>0$ なので，$c\\to c+\\omega\\to c+\\omega+\\eta\\to c+\\eta\\to c$ は正の向きである．$c+\\omega$ から $c+\\omega+\\eta$ への辺の積分は $\\int_c^{c+\\eta}\\{g(z)+\\varphi'(z)\\}dz$，$c+\\omega+\\eta$ から $c+\\eta$ への辺の積分は $-\\int_c^{c+\\omega}\\{g(z)+\\psi'(z)\\}dz$ なので，4辺の和は\n\\[\\int_{\\partial G_c}g(z)\\,dz=\\int_c^{c+\\eta}\\varphi'(z)\\,dz-\\int_c^{c+\\omega}\\psi'(z)\\,dz=\\varphi(c+\\eta)-\\varphi(c)-\\psi(c+\\omega)+\\psi(c).\\]\n偏角の原理から，左辺は，零点の個数と極の個数の差の $2\\pi i$ 倍である．\n\n(2) $f(z+\\eta+\\omega)=e^{\\varphi(z+\\eta)}f(z+\\eta)=e^{\\varphi(z+\\eta)+\\psi(z)}f(z)$，$f(z+\\omega+\\eta)=e^{\\psi(z+\\omega)}f(z+\\omega)=e^{\\psi(z+\\omega)+\\varphi(z)}f(z)$．$f$ が $0$ でも極でもない点で比べると，$e^{\\varphi(z+\\eta)-\\varphi(z)-\\psi(z+\\omega)+\\psi(z)}=1$ なので，指数は $2\\pi i$ の整数倍である．指数は $z$ の多項式で，とびとびの値しかとらないので，連続性から定数である．\n\n(3) $\\theta(z+1)=\\theta(z)$ である．また，$n^2\\tau+2n\\tau=(n+1)^2\\tau-\\tau$ なので\n\\[\\theta(z+\\tau)=\\sum_ne^{\\pi i(n+1)^2\\tau-\\pi i\\tau+2\\pi inz}=e^{-\\pi i\\tau-2\\pi iz}\\sum_ne^{\\pi i(n+1)^2\\tau+2\\pi i(n+1)z}=e^{-\\pi i\\tau-2\\pi iz}\\theta(z).\\]\nよって，$\\omega=1$，$\\eta=\\tau$，$\\varphi=0$，$\\psi(z)=-\\pi i\\tau-2\\pi iz$ として (1) が使える．$\\theta$ の零点は孤立しているので，周の上に零点がないような $c$ がある．このとき，$G_c$ の内部の零点の個数は $\\frac1{2\\pi i}\\{-\\psi(c+1)+\\psi(c)\\}=1$ である．関係式から，零点の全体は $1$ と $\\tau$ の平行移動で変わらないので，零点は，$\\mathbb Z+\\mathbb Z\\tau$ を法としてただ1つで，1位である．\n\n$z_0=\\frac{1+\\tau}2$ とすると\n\\[\\theta(z_0)=\\sum_ne^{\\pi in^2\\tau+\\pi in+\\pi in\\tau}=\\sum_n(-1)^ne^{\\pi in(n+1)\\tau}.\\]\n$n$ を $-1-n$ に変えると，$n(n+1)$ は変わらず，$(-1)^n$ の符号が変わるので，和は $-\\theta(z_0)$ に等しく，$\\theta(z_0)=0$．よって，零点は $\\boldsymbol{z=\\frac{1+\\tau}2+m+n\\tau}$（$m,n$ は整数）がすべてである．"
    }
   ],
   "idea": {
-   "tex": "(1) $g=f'/f$ とすると $g(z+\\omega)=\\varphi'(z)+g(z)$．反時計回りの境界積分は $\\int_0^\\eta\\varphi'-\\int_0^\\omega\\psi'$．(2) $-\\psi(1)+\\psi(0)=2\\pi ik$．"
+   "tex": "偏角の原理を使う．$\\frac{f'}f$ は，$z$ を $\\omega$ だけずらすと $\\varphi'$ が加わるだけなので，向かい合う辺の積分の差が，多項式の値の差として計算できる．"
   },
   "methods": [],
   "tags": [
@@ -19318,23 +19318,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "正則な全単射の非存在：$\\mathbb C\\to\\mathbb C\\setminus\\{0\\}$（単射整関数は 1 次），$\\mathbb C\\setminus\\{0\\}\\to\\mathbb D$（リウヴィル），穿孔円板から円環（除去可能特異点と開写像）",
-  "topic": "正則な全単射の非存在：$\\mathbb C\\to\\mathbb C\\setminus\\{0\\}$（単射整関数は 1 次），$\\mathbb C\\setminus\\{0\\}\\to\\mathbb D$（リウヴィル），穿孔円板から円環（除去可能特異点と開写像）",
+  "theme": "正則な全単射があるかどうかの判定",
+  "topic": "正則な全単射があるかどうかの判定",
   "statement": {
-   "tex": "次の正則な全単射が存在するか判定せよ．\n\\begin{enumerate}\n  \\item $\\mathbb C\\to\\mathbb C\\setminus\\{0\\}$\n  \\item $\\mathbb C\\setminus\\{0\\}\\to\\mathbb D$（単位円板）\n  \\item $\\mathbb D\\setminus\\{0\\}\\to\\{1<|w|<2\\}$\n\\end{enumerate}"
+   "tex": "次の (1)～(3) の正則な全単射はあるか．理由をつけて答えよ．\n\\begin{enumerate}\n\\item $\\mathbb C$ から $\\mathbb C\\setminus\\{0\\}$ への正則な全単射\n\\item $\\mathbb C\\setminus\\{0\\}$ から $\\{|w|<1\\}$ への正則な全単射\n\\item $\\{0<|z|<1\\}$ から $\\{1<|w|<2\\}$ への正則な全単射\n\\item $\\mathbb C\\setminus\\{0\\}$ から $\\mathbb C\\setminus\\{0\\}$ への正則な全単射をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) いずれも存在しない"
+   "tex": "(1)(2)(3) どれもない (4) $f(z)=az$ と $f(z)=\\dfrac az$（$a\\ne0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 単射整関数は $\\infty$ で極となり 1 次式，全射で $0$ を取る．\n(2) $0$ で有界なので除去可能，有界整関数は定数．\n(3) $0$ で有界なので $f$ は $\\mathbb D$ に延長．$f(\\mathbb D)$ は開集合で $f(0)$ は円環の閉包にある．円環内なら $f(0)=f(a)$ となる $a\\ne0$ があり，近傍の像が重なって単射性に反する．境界上なら $f(\\mathbb D)$ が開であることに反する．"
+    "tex": "(1) $f$ をそのような写像とする．$f$ は $0$ をとらない整関数なので，整関数 $g$ により $f=e^g$ と書ける．$h=f^{-1}:\\mathbb C\\setminus\\{0\\}\\to\\mathbb C$ は正則で，$w=f(h(w))=e^{g(h(w))}$．よって，$l(w)=g(h(w))$ は，$\\mathbb C\\setminus\\{0\\}$ の全体で正則で $e^{l(w)}=w$ をみたす．微分すると $l'(w)=\\frac1w$ で，$\\int_{|w|=1}\\frac{dw}w=0$ となるが，左辺は $2\\pi i$ なので矛盾する．よって，\\textbf{ない}．\n\n(2) $f$ をそのような写像とする．$|f|<1$ なので，$z=0$ は除去可能特異点で，$f$ は有界な整関数に延長される．リウビルの定理から $f$ は定数となり，1対1であることに反する．よって，\\textbf{ない}．\n\n(3) $f$ をそのような写像とする．$f$ は有界なので，$z=0$ は除去可能特異点で，$f$ は $D=\\{|z|<1\\}$ で正則な関数に延長される．$f$ は定数でないので，$f(D)$ は開集合である．$f(0)$ は，$1<|w|<2$ の点の極限なので，$1\\le|f(0)|\\le2$．\n\n・$|f(0)|=1$ または $2$ のとき：$f(D)$ は $f(0)$ の近傍を含むので，$|w|<1$ または $|w|>2$ の点を含む．しかし，$f(D)$ の $f(0)$ 以外の点は $1<|w|<2$ にあるので，矛盾する．\n\n・$1<|f(0)|<2$ のとき：$f$ は全射なので，$f(a)=f(0)$，$0<|a|<1$ となる $a$ がある．$0$ と $a$ の，交わらない近傍 $U_0,U_a\\subset D$ をとると，$f(U_0)\\cap f(U_a)$ は $f(0)$ を含む開集合なので，$f(0)$ と異なる点 $w$ を含む．$w=f(z_0)=f(z_1)$，$z_0\\in U_0$，$z_1\\in U_a$ で，$w\\ne f(0)$ から $z_0,z_1\\ne0$，また $z_0\\ne z_1$．これは1対1であることに反する．\n\nよって，\\textbf{ない}．\n\n(4) $f$ をそのような写像とする．$f$ は1対1なので，$f(\\{0<|z|<1\\})$ は，空でない開集合 $f(\\{|z|>1\\})$ と交わらず，$\\mathbb C$ で稠密でない．カソラーティ・ワイエルシュトラスの定理から，$z=0$ は真性特異点でない．$f\\left(\\frac1z\\right)$ に同じ議論を使うと，$z=\\infty$ も真性特異点でない．よって，$f$ は有理関数である．$f$ は $z\\ne0$ で零点も極ももたないので，$f(z)=az^k$（$a\\ne0$，$k$ は整数）．$k=0$ なら定数で，$|k|\\ge2$ なら，$z$ と $e^{2\\pi i/|k|}z$ が同じ値をとるので，1対1でない．よって $k=\\pm1$ で，$\\boldsymbol{f(z)=az}$ と $\\boldsymbol{f(z)=\\frac az}$（$a\\ne0$）．逆に，これらは正則な全単射である．"
    }
   ],
   "idea": {
-   "tex": "(1) 単射整関数は $\\infty$ で極となり 1 次式，全射で $0$ を取る．\n(2) $0$ で有界なので除去可能，有界整関数は定数．\n(3) $0$ で有界なので $f$ は $\\mathbb D$ に延長．$f(\\mathbb D)$ は開集合で $f(0)$ は円環の閉包にある．円環内なら $f(0)=f(a)$ となる $a\\ne0$ があり，近傍の像が重なって単射性に反する．境界上なら $f(\\mathbb D)$ が開であることに反する．"
+   "tex": "穴のある点のまわりでの関数のふるまいを調べる．有界なら穴はふさがり，1対1なら真性特異点にはなれない．(1) では，$\\mathbb C\\setminus\\{0\\}$ の全体で $\\log w$ が作れてしまうことが矛盾になる．"
   },
   "methods": [],
   "tags": [

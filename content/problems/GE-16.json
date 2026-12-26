@@ -3438,23 +3438,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 45,
-  "theme": "ハイゼンベルク型写像トーラス $M_n$（$\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$）のホモロジー $H_1=\\mathbb Z^2\\oplus\\mathbb Z/n$，基本群の表示と $M_n\\not\\simeq M_m$（$n\\ne m$）",
-  "topic": "ハイゼンベルク型写像トーラス $M_n$（$\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$）のホモロジー $H_1=\\mathbb Z^2\\oplus\\mathbb Z/n$，基本群の表示と $M_n\\not\\simeq M_m$（$n\\ne m$）",
+  "theme": "トーラスの写像トーラスの基本群とホモロジー",
+  "topic": "トーラスの写像トーラスの基本群とホモロジー",
   "statement": {
-   "tex": "$A_n=\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$ の写像トーラスを $M_n$ とする（$n\\ge1$）．\n\\begin{enumerate}\n  \\item $\\pi_1(M_n)=\\langle a,b,t\\mid[a,b]=1,\\ tat^{-1}=a,\\ tbt^{-1}=a^nb\\rangle$ を示せ．\n  \\item $H_*(M_n;\\mathbb Z)$ を求めよ．\n  \\item $n\\ne m$ なら $M_n$ と $M_m$ はホモトピー同値でないことを示せ．$M_0$ は何か．\n\\end{enumerate}"
+   "tex": "$n\\ge0$ を整数とし，行列 $\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$ の定めるトーラス $T^2$ の自己同相写像の写像トーラスを $M_n$ とする．$M_n$ は向き付け可能な閉3次元多様体で，その基本群 $\\pi_1(M_n)$ は，生成元 $a,b,t$ と関係式\n\\[ab=ba,\\qquad tat^{-1}=a,\\qquad tbt^{-1}=a^nb\\]\nで表され，どの元も $a^xb^yt^z$（$x,y,z\\in\\mathbb Z$）の形にただ1通りに書ける．このことを用いてよい．\n\\begin{enumerate}\n\\item $n\\ge1$ のとき，整係数ホモロジー群 $H_k(M_n)$（$k=0,1,2,3$）を求めよ．\n\\item $n\\ge1$ のとき，$\\pi_1(M_n)$ の中心と交換子群を求めよ．\n\\item $n\\ne m$ なら，$M_n$ と $M_m$ はホモトピー同値でないことを示せ．\n\\item $k\\ge1$ とする．$a,b,t^k$ が生成する $\\pi_1(M_n)$ の部分群の指数を求め，この部分群は $\\pi_1(M_{kn})$ と同型であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) ファン・カンペン（HNN 拡大）　(2) $H_0=\\mathbb Z$，$H_1=\\mathbb Z^2\\oplus\\mathbb Z/n$，$H_2=\\mathbb Z^2$，$H_3=\\mathbb Z$　(3) $H_1$ の捩れ部分；$M_0=T^3$"
+   "tex": "(1) $k=0,1,2,3$ の順に $\\mathbb Z,\\ \\mathbb Z^2\\oplus\\mathbb Z/n\\mathbb Z,\\ \\mathbb Z^2,\\ \\mathbb Z$ (2) 中心は $a$，交換子群は $a^n$ が生成する巡回群 (3) 証明 (4) 指数 $k$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $H_1=\\pi_1^{ab}$：$a^n=1$．$H_2$ はポアンカレ双対で $H^1=\\mathrm{Hom}(H_1,\\mathbb Z)=\\mathbb Z^2$．"
+    "tex": "(1) $H_1$ は $\\pi_1(M_n)$ の可換化で，関係式は $a^n=1$ だけになるので，$\\boldsymbol{H_1\\cong\\mathbb Z^2\\oplus\\mathbb Z/n\\mathbb Z}$（$b,t$ が $\\mathbb Z^2$ を，$a$ が $\\mathbb Z/n\\mathbb Z$ を生成する）．$M_n$ は連結で向き付け可能な閉3次元多様体なので，$\\boldsymbol{H_0\\cong H_3\\cong\\mathbb Z}$．ポアンカレの双対定理と普遍係数定理から，$H_2\\cong H^1\\cong\\operatorname{Hom}(H_1,\\mathbb Z)$ で，$\\boldsymbol{H_2\\cong\\mathbb Z^2}$．\n\n(2) $a$ は $b,t$ と交換するので，中心に入る．$g=a^xb^yt^z$ が中心に入るとする．$tgt^{-1}=a^x(a^nb)^yt^z=a^{x+ny}b^yt^z$ なので，$g$ が $t$ と交換することから $ny=0$，$y=0$．また，$t^zbt^{-z}=a^{nz}b$ なので，$gbg^{-1}=a^{nz}b$ で，$g$ が $b$ と交換することから $z=0$．よって，中心は $\\boldsymbol a$ \\textbf{が生成する巡回群}である．\n\n$tbt^{-1}b^{-1}=a^n$ は交換子群に入る．$a^n$ は中心の元なので，$a^n$ の生成する部分群は正規で，これで割った群では，生成元 $a,b,t$ が互いに交換するから可換である．よって，交換子群は $\\boldsymbol{a^n}$ が生成する巡回群である．\n\n(3) ホモトピー同値なら $H_1$ は同型である．$n\\ge1$ では，$H_1(M_n)$ の有限位数の元の全体は $\\mathbb Z/n\\mathbb Z$ で，位数は $n$ である．$n=0$ では，関係式はすべての生成元が交換することを表すので，$H_1(M_0)\\cong\\mathbb Z^3$ で，階数が異なる．よって，$n\\ne m$ なら $H_1(M_n)$ と $H_1(M_m)$ は同型でなく，$M_n$ と $M_m$ はホモトピー同値でない．\n\n(4) $a^xb^yt^z$ に $z$ を対応させる写像は，$a,b\\mapsto0$，$t\\mapsto1$ で定まる準同型 $\\pi_1(M_n)\\to\\mathbb Z$ である（関係式と矛盾しない）．$a,b,t^k$ の生成する部分群を $H$ とする．$t^kat^{-k}=a$，$t^kbt^{-k}=a^{kn}b$ なので，$H$ の元は $a^xb^yt^{kw}$ の形に書け，$H$ は，この準同型による $k\\mathbb Z$ の逆像である．よって，指数は $\\boldsymbol k$ である．\n\n$\\pi_1(M_{kn})$ の生成元を $a',b',t'$ とし，$a'\\mapsto a$，$b'\\mapsto b$，$t'\\mapsto t^k$ とする．上の式から関係式が保たれるので，準同型 $\\pi_1(M_{kn})\\to H$ が定まり，全射である．$a'^xb'^yt'^z$ は $a^xb^yt^{kz}$ に写り，これが単位元になるのは $x=y=z=0$ のときだけなので，単射でもある．よって，同型である．"
    }
   ],
   "idea": {
-   "tex": "(2) $H_1=\\pi_1^{ab}$：$a^n=1$．$H_2$ はポアンカレ双対で $H^1=\\mathrm{Hom}(H_1,\\mathbb Z)=\\mathbb Z^2$．"
+   "tex": "関係式から，$a$ はすべての元と交換し，$b$ と $t$ の交換子が $a^n$ になる．$n$ は，$H_1$ の有限部分や，中心と交換子群の差として現れる．"
   },
   "methods": [],
   "tags": [
@@ -9596,23 +9596,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 35,
-  "theme": "ポアンカレ双対とカップ積の非退化性・ねじれの例",
-  "topic": "ポアンカレ双対とカップ積の非退化性・ねじれの例",
+  "theme": "閉多様体のカップ積と写像度",
+  "topic": "閉多様体のカップ積と写像度",
   "statement": {
-   "tex": "$X$ を連結で向き付けられた閉 $n$ 次元多様体とする．\n\\begin{enumerate}\n\\item $a\\in H^i(X;\\mathbb{Z})$ がねじれ元でなければ $a\\smile b\\ne0$ となる $b\\in H^{n-i}(X;\\mathbb{Z})$ が存在することを示せ．\n\\item $X=T^3$，$a=[dx_1]$（$H^1$ の生成元の $1$ つ）に対し (1) の $b$ を具体的に与えよ．また $\\mathbb{CP}^3$ で $x^k$ に対する $b$ を与えよ．\n\\item $X=\\mathbb{RP}^3$ では $H^2(X;\\mathbb{Z})$ の非零元 $a$ について $a\\smile b=0$（全 $b\\in H^1$）となることを示し，ねじれの仮定の必要性を確かめよ．\n\\end{enumerate}"
+   "tex": "$X$ を，連結で向きのついた $n$ 次元閉多様体（$n\\ge1$），$[X]\\in H_n(X;\\mathbb Z)$ をその基本類とする．$X$ のホモロジー群は有限生成である．ポアンカレの双対定理（$b\\mapsto[X]\\frown b$ は同型 $H^{n-i}(X;\\mathbb Z)\\to H_i(X;\\mathbb Z)$ を与える）と，$\\langle a,[X]\\frown b\\rangle=\\pm\\langle a\\smile b,[X]\\rangle$ を用いてよい．係数はすべて $\\mathbb Z$ とする．\n\\begin{enumerate}\n\\item $a\\in H^i(X)$ の位数が無限なら，$\\langle a\\smile b,[X]\\rangle\\ne0$ となる $b\\in H^{n-i}(X)$ があることを示せ．\n\\item $0<i<n$ となるある $i$ で，$H^i(X)$ が位数無限の元をもつとする．連続写像 $f:S^n\\to X$ の写像度は $0$ であることを示せ．\n\\item 写像度が $0$ でない連続写像 $S^n\\to X$ がないような $X$ と，写像度が $2$ である連続写像 $S^n\\to X$ があるような $X\\ne S^n$ の例を，$n=3$ として1つずつ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 普遍係数定理で $H^i/\\mathrm{tors}\\cong\\operatorname{Hom}(H_i,\\mathbb{Z})$，ポアンカレ双対と合わせてカップ積ペアリング $H^i/\\mathrm{tors}\\times H^{n-i}/\\mathrm{tors}\\to\\mathbb{Z}$ は完全．　(2) $b=[dx_2\\wedge dx_3]$．$\\mathbb{CP}^3$ では $b=x^{3-k}$．　(3) $H^*(\\mathbb{RP}^3;\\mathbb{Z})=\\mathbb{Z},0,\\mathbb{Z}/2,\\mathbb{Z}$ で $H^1=0$．$H^2=\\mathbb{Z}/2$ の元はねじれ．"
+   "tex": "(1)(2) 証明 (3) 例：前者は3次元トーラス $T^3$，後者は実射影空間 $\\mathbb{RP}^3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "カップ積ペアリングはねじれを法として完全（ユニモジュラー）．"
+    "tex": "(1) 普遍係数定理から，評価 $H^i(X)\\to\\operatorname{Hom}(H_i(X),\\mathbb Z)$ は全射で，核は $\\operatorname{Ext}(H_{i-1}(X),\\mathbb Z)$ である．$H_{i-1}(X)$ は有限生成なので，核は有限群で，位数が無限の $a$ は核に入らない．よって，$\\langle a,\\sigma\\rangle\\ne0$ となる $\\sigma\\in H_i(X)$ がある．ポアンカレの双対定理から，$\\sigma=[X]\\frown b$ となる $b\\in H^{n-i}(X)$ があり\n\\[\\langle a\\smile b,[X]\\rangle=\\pm\\langle a,[X]\\frown b\\rangle=\\pm\\langle a,\\sigma\\rangle\\ne0.\\]\n\n(2) $a\\in H^i(X)$ を位数が無限の元とし，(1) の $b$ をとる．$0<i<n$ なので $H^i(S^n)=0$ で，$f^*a=0$．よって $f^*(a\\smile b)=f^*a\\smile f^*b=0$．$f$ の写像度を $d$ とすると，$f_*[S^n]=d[X]$ なので\n\\[0=\\langle f^*(a\\smile b),[S^n]\\rangle=\\langle a\\smile b,f_*[S^n]\\rangle=d\\,\\langle a\\smile b,[X]\\rangle.\\]\n$\\langle a\\smile b,[X]\\rangle\\ne0$ なので $d=0$．\n\n(3) $\\boldsymbol{X=T^3}$ とすると，$H^1(T^3)\\cong\\mathbb Z^3$ は位数無限の元をもつので，(2) から，写像 $S^3\\to T^3$ の写像度はすべて $0$ である．\n\n$\\boldsymbol{X=\\mathbb{RP}^3}$ とする．対蹠写像は $S^3$ の向きを保つので，$\\mathbb{RP}^3$ は向き付け可能である．自然な写像 $S^3\\to\\mathbb{RP}^3$ は2重被覆で，1点の逆像の2点は，向きを保つ対蹠写像で移り合うので，その2点での局所的な写像度は等しい．よって，$\\mathbb{RP}^3$ の向きを適当に選べば，写像度は $2$ である．（$H^1(\\mathbb{RP}^3)=0$，$H^2(\\mathbb{RP}^3)\\cong\\mathbb Z/2\\mathbb Z$ で，(2) の仮定はみたされない．）"
    }
   ],
   "idea": {
-   "tex": "カップ積ペアリングはねじれを法として完全（ユニモジュラー）．"
+   "tex": "位数が無限のコホモロジー類は，あるホモロジー類の上で $0$ でない値をとる．そのホモロジー類をポアンカレの双対で $b$ に移すと，値はカップ積の値になる．カップ積は写像で引き戻せるので，写像度を制限する．"
   },
   "methods": [],
   "tags": [
@@ -14673,23 +14673,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 35,
-  "theme": "自由鎖複体から完全系列への鎖写像の持ち上げとその一意性，自由性の必要性",
-  "topic": "自由鎖複体から完全系列への鎖写像の持ち上げとその一意性，自由性の必要性",
+  "theme": "自由な鎖複体から完全系列への写像",
+  "topic": "自由な鎖複体から完全系列への写像",
   "statement": {
-   "tex": "完全系列 $0\\to G_2\\xrightarrow{g_2}G_1\\xrightarrow{g_1}G_0\\to0$ を $G_2=\\mathbb{Z}$，$G_1=\\mathbb{Z}^2$，$G_0=\\mathbb{Z}$，$g_2(t)=(t,-t)$，$g_1(a,b)=a+b$ で定める．$C$ を 1 単体の鎖複体 $C_1=\\mathbb{Z}e$，$C_0=\\mathbb{Z}v_0\\oplus\\mathbb{Z}v_1$，$\\partial e=v_1-v_0$ とし，$f_0(v_0)=1$，$f_0(v_1)=3$ とする．\n\\begin{enumerate}\n\\item $g_1\\circ f_1=f_0\\circ\\partial_1$ を満たす $f_1:C_1\\to G_1$ をすべて求めよ．\n\\item 2 つの解 $f_1,h_1$ に対し $h_1-f_1=g_2\\circ D_1$ となる $D_1:C_1\\to G_2$ を具体的に与えよ．\n\\item $C$ が自由でないと持ち上げが存在しない場合がある．$C_1=C_0=\\mathbb{Z}_2$，$\\partial_1=1$，$G_1=\\mathbb{Z}\\xrightarrow{g_1}G_0=\\mathbb{Z}_2$（自然な射影），$f_0=1$ の場合にこれを示せ．\n\\end{enumerate}"
+   "tex": "$0\\to G_2\\xrightarrow{g_2}G_1\\xrightarrow{g_1}G_0\\to0$ をアーベル群の完全系列，$C_2\\xrightarrow{\\partial_2}C_1\\xrightarrow{\\partial_1}C_0$ を，$\\partial_1\\partial_2=0$ をみたすアーベル群と準同型の列とし，$f_0:C_0\\to G_0$ を準同型とする．$g_1f_1=f_0\\partial_1$，$g_2f_2=f_1\\partial_2$ をみたす準同型の組 $(f_1,f_2)$，$f_1:C_1\\to G_1$，$f_2:C_2\\to G_2$ を，$f_0$ の持ち上げという．\n\\begin{enumerate}\n\\item $C_1$ が自由アーベル群なら，$f_0$ の持ち上げがあることを示せ．\n\\item $(f_1,f_2)$，$(h_1,h_2)$ がどちらも $f_0$ の持ち上げなら，$h_1-f_1=g_2D$，$h_2-f_2=D\\partial_2$ となる準同型 $D:C_1\\to G_2$ があることを示せ．\n\\item $G_2=\\mathbb Z$，$G_1=\\mathbb Z^2$，$G_0=\\mathbb Z$，$g_2(s)=(s,-s)$，$g_1(a,b)=a+b$，$C_2=0$，$C_1=\\mathbb Z$（生成元 $e$），$C_0=\\mathbb Z^2$（基底 $v_0,v_1$），$\\partial_1e=v_1-v_0$，$f_0(v_0)=1$，$f_0(v_1)=3$ とする．$f_1$ をすべて求めよ．\n\\item $C_1$ が自由アーベル群でないとき，$f_0$ の持ち上げがないような例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f_0\\partial e=3-1=2$ より $f_1(e)=(2-t,t)$（$t\\in\\mathbb{Z}$）．　(2) $f_1(e)=(2,0)$，$h_1(e)=(2-t,t)$ なら $D_1(e)=-t$．実際 $g_2(-t)=(-t,t)$．　(3) $g_1f_1=f_0\\partial_1=1_{\\mathbb{Z}_2}$ となる $f_1:\\mathbb{Z}_2\\to\\mathbb{Z}$ は $\\operatorname{Hom}(\\mathbb{Z}_2,\\mathbb{Z})=0$ より $0$ しかなく，$g_1\\circ0=0\\ne1$．"
+   "tex": "(1)(2) 証明 (3) $f_1(e)=(s,2-s)$（$s\\in\\mathbb Z$） (4) 例：$0\\to\\mathbb Z\\xrightarrow{2}\\mathbb Z\\to\\mathbb Z/2\\mathbb Z\\to0$，$C_2=0$，$C_1=C_0=\\mathbb Z/2\\mathbb Z$，$\\partial_1$ と $f_0$ は恒等写像"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f_0\\partial_1(e)\\in\\operatorname{Ker}g_0=G_0$ を $g_1$ で引き戻し，自由基底上で値を選ぶ．選択の差は $\\operatorname{Ker}g_1=\\operatorname{Im}g_2$ に入る．"
+    "tex": "(1) $C_1$ の基底の各元 $e$ に対し，$g_1$ は全射なので，$g_1(x_e)=f_0(\\partial_1e)$ となる $x_e\\in G_1$ を選び，$f_1(e)=x_e$ で準同型 $f_1$ を定める．基底の上で $g_1f_1=f_0\\partial_1$ が成り立つので，$C_1$ の全体で成り立つ．\n\n$c\\in C_2$ とすると，$g_1(f_1\\partial_2c)=f_0\\partial_1\\partial_2c=0$ なので，完全性から $f_1\\partial_2c\\in\\operatorname{Im}g_2$．$g_2$ は単射なので，$g_2(y)=f_1\\partial_2c$ となる $y\\in G_2$ がただ1つある．$f_2(c)=y$ とすると，$y$ の一意性から $f_2$ は準同型で，$g_2f_2=f_1\\partial_2$ をみたす．\n\n(2) $c\\in C_1$ とすると，$g_1(h_1(c)-f_1(c))=f_0\\partial_1c-f_0\\partial_1c=0$ なので，$h_1(c)-f_1(c)\\in\\operatorname{Im}g_2$．$g_2$ は単射なので，$g_2(D(c))=h_1(c)-f_1(c)$ となる $D(c)\\in G_2$ がただ1つあり，一意性から $D$ は準同型である．また\n\\[g_2(h_2-f_2)=(h_1-f_1)\\partial_2=g_2D\\partial_2\\]\nで，$g_2$ は単射なので $h_2-f_2=D\\partial_2$．\n\n(3) $f_0(\\partial_1e)=3-1=2$ なので，条件は，$f_1(e)=(a,b)$ が $a+b=2$ をみたすことである．よって $\\boldsymbol{f_1(e)=(s,2-s)}$（$s\\in\\mathbb Z$）．（$s$ の値の差が，(2) の $D(e)$ である．）\n\n(4) $\\boldsymbol{0\\to\\mathbb Z\\xrightarrow{2}\\mathbb Z\\to\\mathbb Z/2\\mathbb Z\\to0}$，$C_2=0$，$C_1=C_0=\\mathbb Z/2\\mathbb Z$ とし，$\\partial_1$ と $f_0$ を恒等写像とする．持ち上げがあれば，$g_1f_1$ は $\\mathbb Z/2\\mathbb Z$ の恒等写像である．しかし，$\\mathbb Z$ は $0$ 以外に有限位数の元をもたないので，準同型 $f_1:\\mathbb Z/2\\mathbb Z\\to\\mathbb Z$ は $0$ だけで，$g_1f_1=0$ となり，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "$f_0\\partial_1(e)\\in\\operatorname{Ker}g_0=G_0$ を $g_1$ で引き戻し，自由基底上で値を選ぶ．選択の差は $\\operatorname{Ker}g_1=\\operatorname{Im}g_2$ に入る．"
+   "tex": "自由アーベル群からの準同型は，基底の行き先を自由に選んで決められる．行き先は $g_1$ の全射性から選べ，選び方の差は，完全性から $g_2$ の像に入る．"
   },
   "methods": [],
   "tags": [

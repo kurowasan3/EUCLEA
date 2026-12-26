@@ -7741,23 +7741,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "二重固有値が欠損した連成振動系での共鳴条件と t^2 で増大する特殊解",
-  "topic": "二重固有値が欠損した連成振動系での共鳴条件と t^2 で増大する特殊解",
+  "theme": "連立の振動方程式と外力の振動数",
+  "topic": "連立の振動方程式と外力の振動数",
   "statement": {
-   "tex": "連成方程式\n\\[x''+3x+y=\\cos\\omega t,\\qquad y''-x+y=0\\qquad(\\omega>0)\\]\nを考える．\n\\begin{enumerate}\n\\item 同次方程式の特性方程式を求め，同次方程式の一般解を求めよ．\n\\item $x=a\\cos\\omega t$，$y=b\\cos\\omega t$ の形の解が存在するための $\\omega$ の条件を求め，$\\omega=1$ のときの一般解を求めよ．\n\\item $\\omega=\\sqrt2$ のとき，$t^2$ に比例して振幅が増大する特殊解を $1$ つ求めよ．\n\\end{enumerate}"
+   "tex": "$\\omega>0$ を定数とし，$t$ の関数 $x,y$ についての連立微分方程式\n\\[x''+3x+y=\\cos\\omega t,\\qquad y''-x+y=0\\]\nを考える．\n\\begin{enumerate}\n\\item $u=x+y$ とおく．$u$ のみたす微分方程式と，$y''+2y$ を $u$ で表す式を求めよ．\n\\item 外力がない場合，すなわち，第1の式の右辺を $0$ に変えた場合の一般解を求めよ．\n\\item $x=a\\cos\\omega t$，$y=b\\cos\\omega t$（$a,b$ は定数）の形の解があるための $\\omega$ の条件を求め，そのときの $a,b$ を求めよ．\n\\item $\\omega=\\sqrt2$ のとき，解を1つ求め，どの解も，$t\\to\\infty$ で有界でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(\\lambda^2+3)(\\lambda^2+1)+1=(\\lambda^2+2)^2=0$，$\\lambda=\\pm i\\sqrt2$（各重複度 $2$）．$y=(c_1+c_3t)\\cos\\sqrt2t+(c_2+c_4t)\\sin\\sqrt2t$，$x=y''+y$，すなわち $x=(2\\sqrt2c_4-c_1-c_3t)\\cos\\sqrt2t-(c_2+2\\sqrt2c_3+c_4t)\\sin\\sqrt2t$．　(2) 代入すると $(3-\\omega^2)a+b=1$，$-a+(1-\\omega^2)b=0$ で，その係数行列式が $(\\omega^2-2)^2$ なので条件は $\\omega\\ne\\sqrt2$．$\\omega=1$ では $a=0,b=1$ で，一般解は (1) の同次解に $x_p=0$，$y_p=\\cos t$ を加えたもの．　(3) $x_p=\\frac{t^2-2}{16}\\cos\\sqrt2t+\\frac{\\sqrt2}{4}t\\sin\\sqrt2t$，$y_p=-\\frac{t^2}{16}\\cos\\sqrt2t$．"
+   "tex": "(1) $u^{\\prime\\prime}+2u=\\cos\\omega t$，$y^{\\prime\\prime}+2y=u$ (2) $x=(2\\sqrt2c_4-c_1-c_3t)\\cos\\sqrt2t-(2\\sqrt2c_3+c_2+c_4t)\\sin\\sqrt2t$，$y=(c_1+c_3t)\\cos\\sqrt2t+(c_2+c_4t)\\sin\\sqrt2t$ (3) $\\omega\\ne\\sqrt2$，$a=\\dfrac{1-\\omega^2}{(2-\\omega^2)^2}$，$b=\\dfrac1{(2-\\omega^2)^2}$ (4) 例：$x=\\dfrac{t^2-2}{16}\\cos\\sqrt2t+\\dfrac{\\sqrt2}4t\\sin\\sqrt2t$，$y=-\\dfrac{t^2}{16}\\cos\\sqrt2t$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=x+y$ とおくと $u''+2u=\\cos\\omega t$，さらに $y''+2y=u$ と階段状に分解でき，$\\omega=\\sqrt2$ では共鳴が二重に起こり $t^2$ が現れる．"
+    "tex": "(1) 2つの式を加えると $x''+y''+2x+2y=\\cos\\omega t$，すなわち $\\boldsymbol{u''+2u=\\cos\\omega t}$．第2の式に $x=u-y$ を代入して $\\boldsymbol{y''+2y=u}$．逆に，この2つの式から，$x=u-y$ として，もとの連立方程式が得られる．\n\n(2) $u''+2u=0$ と $y''+2y=u$ を解く．第2の式から，$y$ は $\\left(\\frac{d^2}{dt^2}+2\\right)^2y=0$ をみたすので\n\\[\\boldsymbol{y=(c_1+c_3t)\\cos\\sqrt2t+(c_2+c_4t)\\sin\\sqrt2t}\\]\n（$c_1,\\dots,c_4$ は任意の定数）．$(t\\cos\\sqrt2t)''+2t\\cos\\sqrt2t=-2\\sqrt2\\sin\\sqrt2t$，$(t\\sin\\sqrt2t)''+2t\\sin\\sqrt2t=2\\sqrt2\\cos\\sqrt2t$ なので，$u=y''+2y=2\\sqrt2(c_4\\cos\\sqrt2t-c_3\\sin\\sqrt2t)$ で，これは $u''+2u=0$ をみたす．$x=u-y$ から\n\\[\\boldsymbol{x=(2\\sqrt2c_4-c_1-c_3t)\\cos\\sqrt2t-(2\\sqrt2c_3+c_2+c_4t)\\sin\\sqrt2t}.\\]\n\n(3) $u=(a+b)\\cos\\omega t$，$y=b\\cos\\omega t$ を (1) の式に入れると，条件は $(2-\\omega^2)(a+b)=1$，$(2-\\omega^2)b=a+b$ である．$\\omega=\\sqrt2$ なら第1の式が成り立たない．$\\boldsymbol{\\omega\\ne\\sqrt2}$ なら，$a+b=\\frac1{2-\\omega^2}$ で\n\\[\\boldsymbol{b=\\frac1{(2-\\omega^2)^2},\\qquad a=\\frac1{2-\\omega^2}-b=\\frac{1-\\omega^2}{(2-\\omega^2)^2}}.\\]\n\n(4) (2) の計算から，$u=\\frac{\\sqrt2}4t\\sin\\sqrt2t+C\\cos\\sqrt2t$ は $u''+2u=\\cos\\sqrt2t$ をみたす（$C$ は任意の定数）．また，$(t^2\\cos\\sqrt2t)''+2t^2\\cos\\sqrt2t=2\\cos\\sqrt2t-4\\sqrt2t\\sin\\sqrt2t$ なので，$y=-\\frac{t^2}{16}\\cos\\sqrt2t$ とすると $y''+2y=\\frac{\\sqrt2}4t\\sin\\sqrt2t-\\frac18\\cos\\sqrt2t$．よって，$C=-\\frac18$ とすれば $y''+2y=u$ となり，$x=u-y$ から，解\n\\[\\boldsymbol{x=\\frac{t^2-2}{16}\\cos\\sqrt2t+\\frac{\\sqrt2}4t\\sin\\sqrt2t,\\qquad y=-\\frac{t^2}{16}\\cos\\sqrt2t}\\]\nが得られる．\n\n方程式は線形なので，どの解も，この解に (2) の一般解を加えたものである．$t_k=\\sqrt2k\\pi$（$k=1,2,\\dots$）では，$\\cos\\sqrt2t_k=1$，$\\sin\\sqrt2t_k=0$ なので，$y(t_k)=-\\frac{t_k^2}{16}+c_1+c_3t_k$．これは $k\\to\\infty$ で $-\\infty$ に発散するので，どの解も有界でない．"
    }
   ],
   "idea": {
-   "tex": "$u=x+y$ とおくと $u''+2u=\\cos\\omega t$，さらに $y''+2y=u$ と階段状に分解でき，$\\omega=\\sqrt2$ では共鳴が二重に起こり $t^2$ が現れる．"
+   "tex": "2つの式を加えると，$u=x+y$ だけの方程式になる．これを解いた $u$ が，$y$ の方程式の外力になる．固有の振動数がどちらも $\\sqrt2$ なので，共鳴が2段階で起こる．"
   },
   "methods": [],
   "tags": [

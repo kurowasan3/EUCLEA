@@ -15510,23 +15510,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\|f(\\cdot+h)-f\\|_1=o(h)$ なら $f$ は a.e. 定数，$O(h)$ なら有界変動（$\\mathbf 1_{[0,1]}$ で $2h$）",
-  "topic": "$\\|f(\\cdot+h)-f\\|_1=o(h)$ なら $f$ は a.e. 定数，$O(h)$ なら有界変動（$\\mathbf 1_{[0,1]}$ で $2h$）",
+  "theme": "平行移動との差の積分",
+  "topic": "平行移動との差の積分",
   "statement": {
-   "tex": "$f\\in L^1_{\\mathrm{loc}}(\\mathbb R)$ とする．\n\\begin{enumerate}\n  \\item $\\lim_{h\\to0}\\frac1h\\int_a^b|f(x+h)-f(x)|dx=0$（全ての $a<b$）なら $f$ は a.e. 定数であることを示せ．\n  \\item $f=\\mathbf 1_{[0,1]}$ で $\\int|f(x+h)-f(x)|dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f$ を $\\mathbb R$ の上の局所可積分な実数値関数とする．\n\\begin{enumerate}\n\\item すべての $a<b$ について $\\displaystyle\\lim_{h\\to0}\\frac1h\\int_a^b|f(x+h)-f(x)|\\,dx=0$ なら，$f$ はほとんどすべての点で，ある定数に等しいことを示せ．\n\\item $f$ が，$[0,1]$ で $1$，ほかで $0$ の関数のとき，実数 $h$ に対し $\\displaystyle\\int_{-\\infty}^\\infty|f(x+h)-f(x)|\\,dx$ を求めよ．\n\\item $f$ が有界で単調に増加するとし，$\\alpha=\\displaystyle\\lim_{x\\to-\\infty}f(x)$，$\\beta=\\displaystyle\\lim_{x\\to\\infty}f(x)$ とする．実数 $h$ に対し $\\displaystyle\\int_{-\\infty}^\\infty|f(x+h)-f(x)|\\,dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $2|h|$"
+   "tex": "(1) 証明 (2) $|h|\\le1$ のとき $2|h|$，$|h|>1$ のとき $2$ (3) $(\\beta-\\alpha)|h|$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 滑らかな $\\varphi$ で畳み込んだ $f_\\epsilon$ について $f_\\epsilon'=0$，よって $f_\\epsilon$ は定数で $f=\\lim f_\\epsilon$ も定数．"
+    "tex": "(1) $\\varphi$ を，何回でも微分できる，台が有界な関数とする．$\\varphi$ の台を内部に含む区間 $[a,b]$ をとる．$|h|$ が小さいとき，変数変換により\n\\[\\int_{-\\infty}^\\infty f(x)\\frac{\\varphi(x-h)-\\varphi(x)}hdx=\\int_{-\\infty}^\\infty\\frac{f(x+h)-f(x)}h\\varphi(x)\\,dx.\\]\n右辺の絶対値は，$\\max|\\varphi|\\cdot\\frac1{|h|}\\int_a^b|f(x+h)-f(x)|\\,dx$ 以下なので，$h\\to0$ で $0$ に収束する．左辺では，差分商は $-\\varphi'(x)$ に一様収束し，台は1つの有界な区間に入るので，$-\\int f\\varphi'dx$ に収束する．よって，このようなすべての $\\varphi$ で $\\int f\\varphi'dx=0$．\n\n$\\varphi_0$ を，何回でも微分できる，台が有界な関数で，$\\int\\varphi_0dx=1$ となるものとし，$c=\\int f\\varphi_0dx$ とおく．$\\varphi$ を同じ種類の任意の関数とし，$\\chi(x)=\\int_{-\\infty}^x\\left\\{\\varphi(y)-\\left(\\int\\varphi\\,ds\\right)\\varphi_0(y)\\right\\}dy$ とすると，中の関数の積分は $0$ なので，$\\chi$ も台が有界で，何回でも微分できる．$\\int f\\chi'dx=0$ から\n\\[\\int f\\varphi\\,dx=c\\int\\varphi\\,dx,\\qquad\\text{すなわち}\\quad\\int(f-c)\\varphi\\,dx=0.\\]\n$\\varphi$ は任意なので，ほとんどすべての点で $f=c$．\n\n(2) $f(x+h)$ は，区間 $[-h,1-h]$ で $1$，ほかで $0$ の関数である．$|f(x+h)-f(x)|$ は，2つの区間 $[0,1]$，$[-h,1-h]$ のちょうど一方に入る点で $1$，ほかで $0$ なので，積分は，$2$ から，共通部分の長さの $2$ 倍を引いたものである．共通部分の長さは，$|h|\\le1$ なら $1-|h|$，$|h|>1$ なら $0$．よって，$\\boldsymbol{|h|\\le1}$ のとき $\\boldsymbol{2|h|}$，$\\boldsymbol{|h|>1}$ のとき $\\boldsymbol2$．\n\n(3) $h>0$ とする．$f(x+h)-f(x)\\ge0$ なので，$R>0$ に対し\n\\[\\int_{-R}^R\\{f(x+h)-f(x)\\}dx=\\int_R^{R+h}f(x)\\,dx-\\int_{-R}^{-R+h}f(x)\\,dx.\\]\n$R\\to\\infty$ とすると，右辺は $h\\beta-h\\alpha$ に収束する．$h<0$ のときは，$x$ を $x-h$ に置きかえると，$|h|$ の場合と同じ積分になる．$h=0$ では $0$ である．よって，$\\boldsymbol{(\\beta-\\alpha)|h|}$．"
    }
   ],
   "idea": {
-   "tex": "(1) 滑らかな $\\varphi$ で畳み込んだ $f_\\epsilon$ について $f_\\epsilon'=0$，よって $f_\\epsilon$ は定数で $f=\\lim f_\\epsilon$ も定数．"
+   "tex": "(1) は，滑らかな関数 $\\varphi$ を掛けて積分し，差分を $\\varphi$ の側に移すと，$\\int f\\varphi^\\prime dx=0$ が得られる．(3) は，平行移動した積分どうしの差が，両端の近くの積分だけになることを使う．"
   },
   "methods": [],
   "tags": [
