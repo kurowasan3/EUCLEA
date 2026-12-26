@@ -2780,23 +2780,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "核 $\\min(x,y)$ のヒルベルト＝シュミット作用素：固有値 $((k+\\frac12)\\pi)^{-2}$，$\\sum\\lambda_k^2=\\|F\\|^2=\\frac16$ から $\\sum\\frac1{(2k+1)^4}=\\frac{\\pi^4}{96}$，作用素ノルム $\\frac4{\\pi^2}$",
-  "topic": "核 $\\min(x,y)$ のヒルベルト＝シュミット作用素：固有値 $((k+\\frac12)\\pi)^{-2}$，$\\sum\\lambda_k^2=\\|F\\|^2=\\frac16$ から $\\sum\\frac1{(2k+1)^4}=\\frac{\\pi^4}{96}$，作用素ノルム $\\frac4{\\pi^2}$",
+  "theme": "$\\min(x,y)$ を核とする積分作用素",
+  "topic": "$\\min(x,y)$ を核とする積分作用素",
   "statement": {
-   "tex": "$L^2(0,1)$ 上で $Tf(x)=\\int_0^1\\min(x,y)f(y)dy$ とする．\n\\begin{enumerate}\n  \\item 核 $F\\in L^2$ の積分作用素について $\\|T_F\\|\\le\\|F\\|_{L^2}$ を示せ．\n  \\item $u=Tf$ は $-u''=f$，$u(0)=0$，$u'(1)=0$ をみたすことを示し，$T$ の固有値と固有関数を求めよ．\n  \\item $\\sum\\lambda_k^2=\\iint F^2$ を用いて $\\sum_{k\\ge0}\\frac1{(2k+1)^4}$ を求めよ．\n  \\item $\\|T\\|$ を求めよ．\n\\end{enumerate}"
+   "tex": "$L^2(0,1)$ の上の作用素 $T$ を $Tf(x)=\\displaystyle\\int_0^1\\min(x,y)f(y)\\,dy$ で定める．$T$ はコンパクトな自己共役作用素で，固有関数からなる $L^2(0,1)$ の正規直交基底をもつ．また，その固有値を重複を込めて $\\lambda_0,\\lambda_1,\\dots$ とすると，$\\displaystyle\\sum_k\\lambda_k^2=\\int_0^1\\!\\!\\int_0^1\\min(x,y)^2dx\\,dy$ である．これらを用いてよい．\n\\begin{enumerate}\n\\item $T$ の固有値と固有関数をすべて求めよ．\n\\item $\\displaystyle\\sum_{k=0}^\\infty\\frac1{(2k+1)^4}$ を求めよ．\n\\item 作用素ノルム $\\|T\\|$ を求めよ．また，$f\\in L^2(0,1)$ について，$\\displaystyle\\int_0^1\\left(\\int_x^1f(y)\\,dy\\right)^2dx\\le c\\int_0^1f(x)^2dx$（$f$ は実数値）がつねに成り立つような定数 $c$ の最小値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\lambda_k=\\frac1{(k+\\frac12)^2\\pi^2}$，$\\sin((k+\\frac12)\\pi x)$　(3) $\\frac{\\pi^4}{96}$（$\\iint\\min^2=\\frac16$）　(4) $\\frac4{\\pi^2}$"
+   "tex": "(1) $\\lambda_k=\\dfrac4{(2k+1)^2\\pi^2}$，$\\sin\\dfrac{(2k+1)\\pi x}2$（$k=0,1,2,\\dots$）とその $0$ でない定数倍 (2) $\\dfrac{\\pi^4}{96}$ (3) $\\|T\\|=\\dfrac4{\\pi^2}$，$c=\\dfrac4{\\pi^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $u=\\int_0^xyf+x\\int_x^1f$．\n(3) $\\sum\\frac{16}{(2k+1)^4\\pi^4}=\\frac16$．\n(4) 自己共役コンパクトで最大固有値．"
+    "tex": "(1) $u=Tf$ とすると\n\\[u(x)=\\int_0^xyf(y)\\,dy+x\\int_x^1f(y)\\,dy.\\]\n$u$ は連続で，$u(0)=0$．ほとんどすべての $x$ で $u'(x)=xf(x)+\\int_x^1f\\,dy-xf(x)=\\int_x^1f(y)\\,dy$ で，$u$ は $u'$ の積分に等しい．右辺は連続なので，$u$ は $C^1$ 級で，$u'(1)=0$，ほとんどすべての $x$ で $u''=-f$．\n\n$Tf=\\lambda f$，$f\\ne0$ とする．$\\lambda=0$ なら $u=0$ で，$f=-u''=0$ となり矛盾する．よって $\\lambda\\ne0$ で，$f=\\frac1\\lambda u$ は連続，したがって $u$ は $C^2$ 級で，$f$ も $C^2$ 級である．$T$ は自己共役なので $\\lambda$ は実数で\n\\[f''=-\\frac1\\lambda f,\\qquad f(0)=0,\\qquad f'(1)=0.\\]\n$f$ を掛けて（$f$ は実数値としてよい）積分すると，$\\frac1\\lambda\\int_0^1f^2dx=-\\int_0^1f''f\\,dx=\\int_0^1f'^2dx\\ge0$ なので $\\lambda>0$．$m=\\frac1{\\sqrt\\lambda}$ とすると，$f(0)=0$ から $f=C\\sin mx$，$f'(1)=Cm\\cos m=0$ から $m=\\frac{(2k+1)\\pi}2$（$k=0,1,2,\\dots$）．\n\n逆に，$f=\\sin mx$（$m=\\frac{(2k+1)\\pi}2$）とすると，$u=Tf$ と $\\frac1{m^2}f$ の差 $v$ は，$v''=0$，$v(0)=0$，$v'(1)=0$ をみたすので $v=0$．よって，固有値と固有関数は\n\\[\\boldsymbol{\\lambda_k=\\frac4{(2k+1)^2\\pi^2},\\qquad\\sin\\frac{(2k+1)\\pi x}2}\\qquad(k=0,1,2,\\dots)\\]\n（とその $0$ でない定数倍）で，どの固有値の重複度も $1$ である．\n\n(2) $\\int_0^1\\!\\int_0^1\\min(x,y)^2dx\\,dy=2\\int_0^1\\!\\int_0^xy^2dy\\,dx=\\frac16$．よって $\\sum_{k=0}^\\infty\\frac{16}{(2k+1)^4\\pi^4}=\\frac16$ で\n\\[\\sum_{k=0}^\\infty\\frac1{(2k+1)^4}=\\boldsymbol{\\frac{\\pi^4}{96}}.\\]\n\n(3) $f$ を固有関数の正規直交基底で展開し，係数を $a_k$ とすると，$\\|Tf\\|^2=\\sum\\lambda_k^2|a_k|^2\\le\\lambda_0^2\\|f\\|^2$ で，$f=\\sin\\frac{\\pi x}2$ で等号が成り立つ．よって $\\|T\\|=\\lambda_0=\\boldsymbol{\\frac4{\\pi^2}}$．\n\n$f$ を実数値とし，$u=Tf$ とする．$u'(x)=\\int_x^1f\\,dy$ で，部分積分と $u(0)=u'(1)=0$ から\n\\[\\int_0^1\\left(\\int_x^1f(y)\\,dy\\right)^2dx=\\int_0^1u'^2dx=-\\int_0^1u''u\\,dx=\\int_0^1f\\,Tf\\,dx=\\sum_k\\lambda_ka_k^2\\le\\lambda_0\\sum_ka_k^2=\\frac4{\\pi^2}\\int_0^1f^2dx.\\]\n$f=\\sin\\frac{\\pi x}2$ で等号が成り立つので，$c$ の最小値は $\\boldsymbol{\\frac4{\\pi^2}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $u=\\int_0^xyf+x\\int_x^1f$．\n(3) $\\sum\\frac{16}{(2k+1)^4\\pi^4}=\\frac16$．\n(4) 自己共役コンパクトで最大固有値．"
+   "tex": "$Tf=u$ を2回微分すると $-u^{\\prime\\prime}=f$ となり，積分作用素の固有値問題が，境界条件の付いた微分方程式に変わる．固有値が分かれば，2乗の和もノルムも読み取れる．"
   },
   "methods": [],
   "tags": [
@@ -13590,23 +13590,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "縮小作用素のユニタリ拡張（ハルモスの拡張）と，無限次元での弱極限．有限次元では不可能",
-  "topic": "縮小作用素のユニタリ拡張（ハルモスの拡張）と，無限次元での弱極限．有限次元では不可能",
+  "theme": "縮小作用素とユニタリ作用素",
+  "topic": "縮小作用素とユニタリ作用素",
   "statement": {
-   "tex": "$\\|T\\|\\le1$ の行列 $T$ に対し $R=(I-T^*T)^{1/2}$，$S=(I-TT^*)^{1/2}$ とおき，$V=\\begin{pmatrix}T&S\\\\-R&T^*\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item $T=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ および $T=\\frac12I_2$ について $R,S$ を求め，$V$ がユニタリであることを確かめよ．\n\\item 一般に $SA=AS$（$T=AW$ が極分解のとき）を用いて $V^*V=I$ を示す方針を述べよ．\n\\item 可算無限次元ヒルベルト空間では任意の縮小作用素がユニタリ作用素の弱極限になるが，有限次元 $\\mathbb{C}^n$ では縮小作用素 $T$ がユニタリ行列の列の極限（どの位相でも）となるのは $T$ 自身がユニタリのときに限ることを示せ．\n\\end{enumerate}"
+   "tex": "$n$ 次の複素行列 $T$ が $\\|T\\|\\le1$（作用素ノルム）をみたすとし，$R=(I-T^*T)^{1/2}$，$S=(I-TT^*)^{1/2}$ とおく（半正定値のエルミート行列としての平方根）．$2n$ 次の行列 $V=\\begin{pmatrix}T&S\\\\-R&T^*\\end{pmatrix}$ を考える．\n\\begin{enumerate}\n\\item $T=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ のとき，$R,S$ を求めよ．\n\\item 一般に $TR=ST$ であることを示し，$V$ はユニタリ行列であることを示せ．\n\\item $n$ 次の行列 $T$ が $n$ 次のユニタリ行列の列の（成分ごとの）極限であるための必要十分条件を求めよ．\n\\item $\\ell^2(\\mathbb Z)$ の上のユニタリ作用素の列 $U_1,U_2,\\dots$ で，すべての $x,y\\in\\ell^2(\\mathbb Z)$ に対し $\\langle U_kx,y\\rangle\\to0$（$k\\to\\infty$）となるものを1つ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $T=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$：$R=\\mathrm{diag}(1,0)$，$S=\\mathrm{diag}(0,1)$，$V^*V=I_4$．$T=\\frac12I$：$R=S=\\frac{\\sqrt3}{2}I$，$V$ は回転行列 $\\begin{pmatrix}1/2&\\sqrt3/2\\\\-\\sqrt3/2&1/2\\end{pmatrix}\\otimes I_2$ でユニタリ．　(2) $V^*V$ の対角ブロックは $T^*T+R^2=I$，$S^2+TT^*=I$．非対角ブロック $T^*S-RT^*$ は $R=W^*SW$ と $SA=AS$ から $0$．　(3) 有限次元では弱・強・一様収束が一致し，ユニタリ群は閉集合なので極限もユニタリ．"
+   "tex": "(1) $R=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$，$S=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$ (2) 証明 (3) $T$ がユニタリ行列であること (4) 例：$U_k$ は，数列を $k$ だけずらす作用素"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "欠損作用素 $R,S$ で縮小作用素をユニタリに埋め込む．有限次元ではユニタリ群がコンパクト．"
+    "tex": "(1) $T^*T=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$，$TT^*=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ なので\n\\[\\boldsymbol{R=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\\qquad S=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}}.\\]\n\n(2) $\\|T\\|\\le1$ なので，$T^*T$，$TT^*$ の固有値は $0$ 以上 $1$ 以下で，$R,S$ は定まる．$T(T^*T)=(TT^*)T$ をくり返し使うと，どの多項式 $p$ でも $Tp(T^*T)=p(TT^*)T$．$T^*T$ と $TT^*$ の固有値は有限個なので，そのすべての $\\mu$ で $p(\\mu)=\\sqrt{1-\\mu}$ となる多項式 $p$ がある（補間多項式）．対角化すれば分かるように，$p(T^*T)=R$，$p(TT^*)=S$ なので，$TR=ST$．随伴をとると $RT^*=T^*S$．したがって\n\\[V^*V=\\begin{pmatrix}T^*&-R\\\\S&T\\end{pmatrix}\\begin{pmatrix}T&S\\\\-R&T^*\\end{pmatrix}=\\begin{pmatrix}T^*T+R^2&T^*S-RT^*\\\\ST-TR&S^2+TT^*\\end{pmatrix}=\\begin{pmatrix}I&O\\\\O&I\\end{pmatrix}.\\]\n$V$ は正方行列なので，ユニタリ行列である．\n\n(3) ユニタリ行列 $U_k$ が成分ごとに $T$ に収束すれば，$U_k^*U_k=I$ の各成分は $U_k$ の成分とその共役の多項式だから，極限をとって $T^*T=I$．よって，$T$ はユニタリ行列である．逆に，$T$ がユニタリ行列なら，$U_k=T$ とすればよい．したがって，条件は，$\\boldsymbol T$ \\textbf{がユニタリ行列であること}である．\n\n(4) $x=(x_m)_{m\\in\\mathbb Z}$ に対し，$\\boldsymbol{(U_kx)_m=x_{m-k}}$ とする．$U_k$ は内積を保つ全単射なので，ユニタリ作用素である．\n\n$x,y$ の $0$ でない成分が有限個なら，$k$ が十分大きいとき $\\langle U_kx,y\\rangle=0$．一般の $x,y$ と $\\varepsilon>0$ に対し，$0$ でない成分が有限個の $x',y'$ を，$\\|x-x'\\|<\\varepsilon$，$\\|y-y'\\|<\\varepsilon$ となるようにとると\n\\[|\\langle U_kx,y\\rangle|\\le|\\langle U_kx',y'\\rangle|+|\\langle U_k(x-x'),y'\\rangle|+|\\langle U_kx,y-y'\\rangle|\\le|\\langle U_kx',y'\\rangle|+\\varepsilon(\\|y\\|+\\varepsilon)+\\varepsilon\\|x\\|.\\]\n$k$ が十分大きいとき，右辺の第1項は $0$ である．$\\varepsilon$ は任意なので，$\\langle U_kx,y\\rangle\\to0$．（極限の $0$ はユニタリ作用素でないので，(3) と同じことは，無限次元では成り立たない．）"
    }
   ],
   "idea": {
-   "tex": "欠損作用素 $R,S$ で縮小作用素をユニタリに埋め込む．有限次元ではユニタリ群がコンパクト．"
+   "tex": "$T(T^*T)=(TT^*)T$ なので，$T^*T$ の多項式と $TT^*$ の多項式は，$T$ をはさんで入れかわる．平方根は多項式で書けるので，同じことが $R$ と $S$ についても成り立つ．"
   },
   "methods": [],
   "tags": [

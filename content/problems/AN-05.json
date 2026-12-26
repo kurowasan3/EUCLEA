@@ -9527,23 +9527,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "ガウスの方程式の $z=1$ 近傍：$\\gamma-\\alpha-\\beta$ が整数のときの対数解と退化例",
-  "topic": "ガウスの方程式の $z=1$ 近傍：$\\gamma-\\alpha-\\beta$ が整数のときの対数解と退化例",
+  "theme": "ガウスの微分方程式の $z=1$ の近くの解",
+  "topic": "ガウスの微分方程式の $z=1$ の近くの解",
   "statement": {
-   "tex": "ガウスの方程式 $z(z-1)w''+[(\\alpha+\\beta+1)z-\\gamma]w'+\\alpha\\beta w=0$ を考える．\n\\begin{enumerate}\n\\item $\\zeta=1-z$ とおくと，同じ形の方程式でパラメータが $(\\alpha,\\beta,\\alpha+\\beta-\\gamma+1)$ に変わることを示し，$z=1$ での指数を求めよ．\n\\item $\\alpha=\\beta=\\tfrac12$，$\\gamma=1$ のとき，$z=1$ での指数は重複する．解 $w_2=F_1(\\zeta)+F(\\tfrac12,\\tfrac12,1;\\zeta)\\log\\zeta$，$F_1(\\zeta)=\\sum_{k\\ge1}c_k\\zeta^k$ の $c_1,c_2$ を求めよ．\n\\item $\\alpha=\\beta=\\gamma=1$ のとき $z=1$ での指数は $0,-1$ で差が整数だが，基本解を閉じた形で求めると $z=1$ の近傍に対数項が現れないことを示せ．\n\\end{enumerate}"
+   "tex": "定数 $\\alpha,\\beta,\\gamma$ に対し，ガウスの微分方程式 $z(z-1)w''+\\{(\\alpha+\\beta+1)z-\\gamma\\}w'+\\alpha\\beta w=0$ を考える．\n\\begin{enumerate}\n\\item $\\zeta=1-z$ とおくと，$\\zeta$ についての方程式も，定数を変えたガウスの微分方程式になることを示し，その定数を求めよ．また，$z=1$ での決定方程式の解（$w=(1-z)^\\rho(1+\\cdots)$ の形の解の $\\rho$ の候補）を求めよ．\n\\item $\\alpha=\\beta=\\dfrac12$，$\\gamma=1$ とする．$F(\\zeta)=1+a_1\\zeta+a_2\\zeta^2+\\cdots$ を，$\\zeta=0$ で正則な解とする．$w=F(\\zeta)\\log\\zeta+c_1\\zeta+c_2\\zeta^2+\\cdots$ の形の解の $a_1,a_2,c_1,c_2$ を求めよ．\n\\item $\\alpha=\\beta=\\gamma=1$ とする．$0<z<1$ での一般解を求めよ．また，$z=1$ での決定方程式の解の差は整数だが，$z=1$ の近くの解に $\\log(1-z)$ の項は現れないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $d/dz=-d/d\\zeta$ より $\\zeta(\\zeta-1)w''+[(\\alpha+\\beta+1)\\zeta-(\\alpha+\\beta-\\gamma+1)]w'+\\alpha\\beta w=0$．指数は $0$ と $\\gamma-\\alpha-\\beta$．　(2) $c_k=\\dfrac{(\\alpha)_k(\\beta)_k}{(k!)^2}\\sum_{j=0}^{k-1}\\Bigl(\\dfrac1{\\alpha+j}+\\dfrac1{\\beta+j}-\\dfrac2{j+1}\\Bigr)$ により $c_1=\\tfrac12$，$c_2=\\tfrac{21}{64}$．　(3) 方程式は $z(z-1)w''+(3z-1)w'+w=0$ で，$w=\\dfrac1{1-z}$ と $w=\\dfrac{\\log z}{z-1}$ が解．後者は $z=1$ で正則 $\\bigl(=1-\\tfrac{z-1}2+\\tfrac{(z-1)^2}3-\\dotsb\\bigr)$ なので，指数 $-1$ の解と指数 $0$ の正則解の組で対数項はない．"
+   "tex": "(1) $(\\alpha,\\beta,\\gamma)$ を $(\\alpha,\\beta,\\alpha+\\beta-\\gamma+1)$ に変えたもの，$\\rho=0,\\ \\gamma-\\alpha-\\beta$ (2) $a_1=\\dfrac14$，$a_2=\\dfrac9{64}$，$c_1=\\dfrac12$，$c_2=\\dfrac{21}{64}$ (3) $w=\\dfrac{C_1+C_2\\log z}{1-z}$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\zeta=1-z$ で $z=0$ の問題に帰着し，§20 の対数解の公式を使う．(3) は一般公式の分母 $(\\alpha-1)(\\beta-1)$ が 0 になる退化例．"
+    "tex": "(1) $\\frac{dw}{dz}=-\\frac{dw}{d\\zeta}$，$\\frac{d^2w}{dz^2}=\\frac{d^2w}{d\\zeta^2}$，$z(z-1)=\\zeta(\\zeta-1)$ なので，$\\zeta$ での微分を $'$ で表して\n\\[\\zeta(\\zeta-1)w''+\\{(\\alpha+\\beta+1)\\zeta-(\\alpha+\\beta-\\gamma+1)\\}w'+\\alpha\\beta w=0.\\]\nよって，定数は $\\boldsymbol{(\\alpha,\\beta,\\alpha+\\beta-\\gamma+1)}$ に変わる．$w=\\zeta^\\rho(1+\\cdots)$ を入れて，最も低い次数 $\\zeta^{\\rho-1}$ の係数をとると，$-\\rho(\\rho-1)-(\\alpha+\\beta-\\gamma+1)\\rho=0$．したがって $\\boldsymbol{\\rho=0,\\ \\gamma-\\alpha-\\beta}$．\n\n(2) (1) から，方程式は（符号を変えて）$\\mathcal L[w]=\\zeta(1-\\zeta)w''+(1-2\\zeta)w'-\\frac14w=0$．$w=\\sum b_k\\zeta^k$ とすると，$\\mathcal L[w]$ の $\\zeta^k$ の係数は\n\\[(k+1)^2b_{k+1}-\\left(k+\\frac12\\right)^2b_k.\\]\nこれを（＊）とする．$F$ では $a_0=1$，$a_{k+1}=\\frac{(k+\\frac12)^2}{(k+1)^2}a_k$ なので，$\\boldsymbol{a_1=\\frac14}$，$a_2=\\frac{9/4}4\\cdot\\frac14=\\boldsymbol{\\frac9{64}}$．\n\n$\\mathcal L[F]=0$ を使うと\n\\[\\mathcal L[F\\log\\zeta]=\\zeta(1-\\zeta)\\left(\\frac{2F'}\\zeta-\\frac F{\\zeta^2}\\right)+(1-2\\zeta)\\frac F\\zeta=2(1-\\zeta)F'-F.\\]\n$F'=a_1+2a_2\\zeta+\\cdots$ なので，右辺は\n\\[(2a_1-1)+(4a_2-3a_1)\\zeta+\\cdots=-\\frac12-\\frac3{16}\\zeta+\\cdots.\\]\n$c_0=0$ として，（＊）と合わせた係数を $0$ とおくと，$\\zeta^0$ から $c_1-\\frac12=0$，$\\zeta^1$ から $4c_2-\\frac94c_1-\\frac3{16}=0$．よって $\\boldsymbol{c_1=\\frac12}$，$c_2=\\frac14\\left(\\frac98+\\frac3{16}\\right)=\\boldsymbol{\\frac{21}{64}}$．\n\n(3) 方程式は $z(z-1)w''+(3z-1)w'+w=0$ で，左辺は $\\{z(z-1)w'+zw\\}'$ に等しい．よって $z(z-1)w'+zw=-C_2$（定数）．$z$ で割ると，$\\{(z-1)w\\}'=-\\frac{C_2}z$ なので，$(z-1)w=-C_2\\log z-C_1$．したがって\n\\[\\boldsymbol{w=\\frac{C_1+C_2\\log z}{1-z}}.\\]\n(1) から，決定方程式の解は $0$ と $-1$ で，差は整数である．$\\log z$ は $z=1$ の近くで正則で，$z=1$ で $0$ になるので，$\\frac{\\log z}{1-z}$ は $z=1$ でも正則である．よって，$z=1$ の近くの解は，$\\frac1{1-z}$ と正則関数の1次結合で，$\\log(1-z)$ の項は現れない．"
    }
   ],
   "idea": {
-   "tex": "$\\zeta=1-z$ で $z=0$ の問題に帰着し，§20 の対数解の公式を使う．(3) は一般公式の分母 $(\\alpha-1)(\\beta-1)$ が 0 になる退化例．"
+   "tex": "(2) では，$F\\log\\zeta$ を方程式に入れると，$\\log\\zeta$ の付く項は消え，正則な項だけが残る．それを打ち消すように $c_1,c_2$ を順に決める．(3) は，左辺が1つの関数の微分にまとまることに気づけば，すぐに積分できる．"
   },
   "methods": [],
   "tags": [

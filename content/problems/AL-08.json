@@ -7908,23 +7908,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$f$ と $f^2$ が相似（$gfg^{-1}=f^2$）な行列の固有値",
-  "topic": "$f$ と $f^2$ が相似（$gfg^{-1}=f^2$）な行列の固有値",
+  "theme": "2乗と相似な線形変換",
+  "topic": "2乗と相似な線形変換",
   "statement": {
-   "tex": "$V$ を $n$ 次元複素ベクトル空間，$f,g$ を線形写像で $g$ は全単射，$gfg^{-1}=f^2$ とする．\n\\begin{enumerate}\n  \\item $\\lambda$ が $f$ の固有値なら $\\lambda^2$ も固有値であることを示せ．\n  \\item $f$ が全単射なら，$f$ の各固有値は $\\lambda^{2^k-1}=1$（ある $1\\leqq k\\leqq n$）を満たすことを示せ．\n  \\item $n=2$ で $f$ が全単射のとき，$f$ の固有値の組をすべて求めよ．$f=J_2(1)$ のとき $g$ の例を挙げよ．\n  \\item $n=3$ で $f=\\mathrm{diag}(\\omega,\\omega^2,\\omega^4)$（$\\omega=e^{2\\pi i/7}$）のとき，$gfg^{-1}=f^2$ となる $g$ を1つ求めよ．\n\\end{enumerate}"
+   "tex": "$V$ を $n$ 次元の複素ベクトル空間とし，$V$ の線形変換 $f$ と，正則な線形変換 $g$ が $gfg^{-1}=f^2$ をみたすとする．\n\\begin{enumerate}\n\\item $f$ の固有値の全体を $\\Lambda$ とすると，$\\lambda\\mapsto\\lambda^2$ は $\\Lambda$ から $\\Lambda$ への全単射であることを示せ．\n\\item $f$ が正則なら，$f$ のどの固有値 $\\lambda$ についても，$\\lambda^{2^k-1}=1$ となる整数 $k$（$1\\le k\\le n$）があることを示せ．\n\\item $n=2$ で $f$ が正則のとき，$f$ の固有値の組をすべて求めよ．それぞれについて，$f$ と $g$ の例を1組ずつ挙げよ．\n\\item $n=2$，$f=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ のとき，条件をみたす $g$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\{1,1\\}$ または $\\{\\omega,\\omega^2\\}$（$\\omega=e^{2\\pi i/3}$）；$g=\\mathrm{diag}(1,\\frac12)$　(4) $g\\boldsymbol e_1=\\boldsymbol e_3,\\ g\\boldsymbol e_2=\\boldsymbol e_1,\\ g\\boldsymbol e_3=\\boldsymbol e_2$ となる置換行列"
+   "tex": "(1)(2) 証明 (3) $1,1$ と，$\\omega,\\omega^2$（$\\omega=e^{2\\pi i/3}$）．例は解説を参照 (4) $g=\\begin{pmatrix}2a&b\\\\0&a\\end{pmatrix}$（$a\\ne0$，$b$ は任意）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f$ と $f^2$ は相似なので固有値の集合（重複込み）が一致．\n(2) $\\lambda\\mapsto\\lambda^2$ は固有値の有限集合の上の写像で，(1) より全射なので置換．$k$ 回で戻る：$\\lambda^{2^k}=\\lambda$，$\\lambda\\ne0$．\n(3) $\\lambda^2=\\lambda$ または $\\lambda^2=\\mu,\\ \\mu^2=\\lambda$ から $\\lambda^3=1$．$J_2(1)^2=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}=gJ_2(1)g^{-1}$．\n(4) $gfg^{-1}$ は $f$ の対角成分を並べ替える．"
+    "tex": "(1) $f^2$ の固有値の全体は $\\{\\lambda^2\\mid\\lambda\\in\\Lambda\\}$ である（$f$ を上三角行列で表せば分かる）．$f^2=gfg^{-1}$ は $f$ と相似なので，固有値の全体は $\\Lambda$ に等しい．よって，$\\lambda\\mapsto\\lambda^2$ は $\\Lambda$ から $\\Lambda$ への全射である．$\\Lambda$ は有限集合なので，全単射である．\n\n(2) (1) から，$\\lambda\\mapsto\\lambda^2$ は $\\Lambda$ の置換である．$\\lambda$ を含む巡回の長さを $k$ とすると，$k\\le|\\Lambda|\\le n$ で，$k$ 回くり返して $\\lambda^{2^k}=\\lambda$．$f$ は正則なので $\\lambda\\ne0$ で，$\\lambda^{2^k-1}=1$．\n\n(3) \\textbf{固有値が1つのとき}　(1) から $\\lambda^2=\\lambda$，$\\lambda\\ne0$ なので，固有値は $1,1$．例は $f=g=I$．\n\n\\textbf{固有値が2つのとき}　$\\lambda\\mapsto\\lambda^2$ がそれぞれを止めるなら，どちらも $1$ となり，異なることに反する．よって入れかわり，$\\mu=\\lambda^2$，$\\lambda=\\mu^2=\\lambda^4$．$\\lambda^3=1$，$\\lambda\\ne1$ なので，固有値は $\\omega,\\omega^2$．例は $f=\\begin{pmatrix}\\omega&0\\\\0&\\omega^2\\end{pmatrix}$，$g=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ で，$gfg^{-1}=\\begin{pmatrix}\\omega^2&0\\\\0&\\omega\\end{pmatrix}=f^2$．\n\nよって，固有値の組は $\\boldsymbol{1,1}$ と $\\boldsymbol{\\omega,\\omega^2}$ である．\n\n(4) $M=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ とすると，$f=I+M$，$f^2=I+2M$ なので，条件は $gM=2Mg$ と同値である．$g=\\begin{pmatrix}p&b\\\\q&a\\end{pmatrix}$ とすると\n\\[gM=\\begin{pmatrix}0&p\\\\0&q\\end{pmatrix},\\qquad2Mg=\\begin{pmatrix}2q&2a\\\\0&0\\end{pmatrix}.\\]\nよって $q=0$，$p=2a$．$g$ は正則なので $a\\ne0$．したがって $\\boldsymbol{g=\\begin{pmatrix}2a&b\\\\0&a\\end{pmatrix}}$（$a\\ne0$，$b$ は任意）．"
    }
   ],
   "idea": {
-   "tex": "(1) $f$ と $f^2$ は相似なので固有値の集合（重複込み）が一致．\n(2) $\\lambda\\mapsto\\lambda^2$ は固有値の有限集合の上の写像で，(1) より全射なので置換．$k$ 回で戻る：$\\lambda^{2^k}=\\lambda$，$\\lambda\\ne0$．\n(3) $\\lambda^2=\\lambda$ または $\\lambda^2=\\mu,\\ \\mu^2=\\lambda$ から $\\lambda^3=1$．$J_2(1)^2=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}=gJ_2(1)g^{-1}$．\n(4) $gfg^{-1}$ は $f$ の対角成分を並べ替える．"
+   "tex": "相似な線形変換の固有値は同じで，$f^2$ の固有値は $f$ の固有値の2乗だから，固有値の全体は2乗しても変わらない．有限集合の上の全射は置換なので，2乗をくり返すと元に戻る．"
   },
   "methods": [],
   "tags": [
@@ -21962,23 +21962,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "$AB=\\gamma BA$（$A,B$ 可逆）$\\Rightarrow\\gamma^n=1$，逆に 1 の $n$ 乗根ならクロック行列とシフト行列で実現",
-  "topic": "$AB=\\gamma BA$（$A,B$ 可逆）$\\Rightarrow\\gamma^n=1$，逆に 1 の $n$ 乗根ならクロック行列とシフト行列で実現",
+  "theme": "$AB=\\gamma BA$ をみたす行列",
+  "topic": "$AB=\\gamma BA$ をみたす行列",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 可逆な $A,B\\in M_n(\\mathbb C)$ で $AB=\\gamma BA$ なら $\\gamma^n=1$ を示せ．\n  \\item $n=3$，$\\omega=e^{2\\pi i/3}$ で $AB=\\omega BA$ となる例を挙げよ．\n  \\item $\\gamma^n=1$ ならば実現できることを示せ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$，$\\gamma$ を複素数とする．$n$ 次の正則な複素行列 $A,B$ が $AB=\\gamma BA$ をみたすとする．\n\\begin{enumerate}\n\\item $\\gamma^n=1$ であることを示せ．また，$\\gamma^n=1$ となるどの $\\gamma$ についても，このような $A,B$ があることを示せ．\n\\item $\\gamma$ が $1$ の原始 $n$ 乗根のとき，$A$ は異なる $n$ 個の固有値をもち，$A^n$ と $B^n$ はどちらも単位行列の定数倍であることを示せ．\n\\item $\\gamma$ が $1$ の原始 $n$ 乗根で，$A^n=B^n=I$ とする．$P^{-1}AP$ が対角成分 $1,\\gamma,\\dots,\\gamma^{n-1}$ の対角行列，$P^{-1}BP$ が，成分が $0$ と $1$ だけの行列となるような正則行列 $P$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $A=\\mathrm{diag}(1,\\omega,\\omega^2)$，$B$ を巡回シフト行列"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 行列式をとる．(3) $A=\\mathrm{diag}(1,\\gamma,\\dots,\\gamma^{n-1})$，$B$ を $Be_k=e_{k+1}$（添字は $\\bmod n$）とすると $AB=\\gamma BA$（$\\gamma^n=1$ を使う）．"
+    "tex": "(1) 両辺の行列式をとると，$\\det A\\det B=\\gamma^n\\det B\\det A$ で，$\\det A\\det B\\ne0$ なので $\\gamma^n=1$．\n\n逆に $\\gamma^n=1$ とする．$\\mathbb C^n$ の標準的な基底を $e_0,\\dots,e_{n-1}$ とし，番号は $n$ を法として考える．$Ae_k=\\gamma^ke_k$，$Be_k=e_{k+1}$ とする（$\\gamma^n=1$ なので，$A$ の定め方は番号の表し方によらない）．$A,B$ は正則で\n\\[ABe_k=\\gamma^{k+1}e_{k+1},\\qquad\\gamma BAe_k=\\gamma\\cdot\\gamma^ke_{k+1}\\]\nだから，$AB=\\gamma BA$．\n\n(2) $A$ の固有値の1つを $\\alpha$，固有ベクトルを $v$ とする．$A$ は正則なので $\\alpha\\ne0$．$AB=\\gamma BA$ をくり返し使うと $AB^k=\\gamma^kB^kA$ なので\n\\[A(B^kv)=\\gamma^kB^kAv=\\alpha\\gamma^k(B^kv).\\]\n$B$ は正則なので $B^kv\\ne0$ で，$B^kv$ は固有値 $\\alpha\\gamma^k$ の固有ベクトルである．$\\gamma$ は原始 $n$ 乗根なので，$\\alpha,\\alpha\\gamma,\\dots,\\alpha\\gamma^{n-1}$ は異なる $n$ 個の固有値である．\n\nよって，$v,Bv,\\dots,B^{n-1}v$ は $\\mathbb C^n$ の基底で，$A^n$ はどの元も $(\\alpha\\gamma^k)^n=\\alpha^n$ 倍するので，$A^n=\\alpha^nI$．また，$BA=\\gamma^{-1}AB$ で，$\\gamma^{-1}$ も原始 $n$ 乗根なので，$A$ と $B$ を入れかえて，$B^n$ も単位行列の定数倍である．\n\n(3) (2) の $\\alpha$ は，$A^n=I$ から $\\alpha^n=1$ をみたすので，$\\alpha=\\gamma^j$ となる $j$ がある．$A$ の固有値の全体は $\\{\\alpha\\gamma^k\\}=\\{1,\\gamma,\\dots,\\gamma^{n-1}\\}$ なので，$1$ も固有値である．その固有ベクトルを $v_0$ とし，$v_k=B^kv_0$（$k=0,1,\\dots,n-1$）とおく．(2) から，$v_0,\\dots,v_{n-1}$ は基底で，$Av_k=\\gamma^kv_k$．また，$k\\le n-2$ で $Bv_k=v_{k+1}$，$Bv_{n-1}=B^nv_0=v_0$．\n\n$v_0,\\dots,v_{n-1}$ を列とする行列を $P$ とすると，$P^{-1}AP$ は対角成分 $1,\\gamma,\\dots,\\gamma^{n-1}$ の対角行列で，$P^{-1}BP$ は，$e_k$ を $e_{k+1}$ に，$e_{n-1}$ を $e_0$ に写す行列だから，成分は $0$ と $1$ だけである．"
    }
   ],
   "idea": {
-   "tex": "(1) 行列式をとる．(3) $A=\\mathrm{diag}(1,\\gamma,\\dots,\\gamma^{n-1})$，$B$ を $Be_k=e_{k+1}$（添字は $\\bmod n$）とすると $AB=\\gamma BA$（$\\gamma^n=1$ を使う）．"
+   "tex": "$A$ の固有ベクトルに $B$ を掛けると，固有値が $\\gamma$ 倍の固有ベクトルになる．$\\gamma$ が原始 $n$ 乗根なら，これを $n$ 回くり返すまで元の固有値に戻らず，固有ベクトルからなる基底が得られる．"
   },
   "methods": [],
   "tags": [

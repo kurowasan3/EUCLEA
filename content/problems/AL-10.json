@@ -3971,23 +3971,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "$A=k[x,y]$ で $\\mathrm{Tor}_i^A(k,A/(x))$：コシュル複体から $k,k,0$",
-  "topic": "$A=k[x,y]$ で $\\mathrm{Tor}_i^A(k,A/(x))$：コシュル複体から $k,k,0$",
+  "theme": "2変数多項式環の上のTor",
+  "topic": "2変数多項式環の上のTor",
   "statement": {
-   "tex": "$k$ を体，$A=k[x,y]$，$k=A/(x,y)$ とする．\n\\begin{enumerate}\n  \\item $k$ のコシュル分解を書け．\n  \\item $\\mathrm{Tor}_i^A(k,A/(x))$ を $i\\ge0$ についてすべて求めよ．\n  \\item $\\mathrm{Tor}_i^A(A/(x),A/(y))$ を求めよ．\n\\end{enumerate}"
+   "tex": "$k$ を体，$A=k[x,y]$ とし，$k$ を，$A/(x,y)$ として $A$ 加群とみる．\n\\begin{enumerate}\n\\item $0\\to A\\xrightarrow{d_2}A^2\\xrightarrow{d_1}A\\to k\\to0$，$d_2(c)=(-yc,xc)$，$d_1(a,b)=xa+yb$ は完全であることを示せ．\n\\item $\\operatorname{Tor}_i^A(k,A/(x))$（$i\\ge0$）を求めよ．\n\\item $\\operatorname{Tor}_i^A(A/(x),A/(y))$（$i\\ge0$）を求めよ．\n\\item $\\operatorname{Tor}_i^A(k,k)$（$i\\ge0$）を求め，$k$ は，長さ $1$ 以下の自由分解 $0\\to F_1\\to F_0\\to k\\to0$ をもたないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0\\to A\\xrightarrow{(-y,x)^{\\mathsf T}}A^2\\xrightarrow{(x\\ y)}A\\to k\\to0$　(2) $i=0,1$ で $k$，$i\\ge2$ で 0　(3) $i=0$ で $k$，$i\\ge1$ で 0"
+   "tex": "(1) 証明 (2) $i=0,1$ で $k$，$i\\ge2$ で $0$ (3) $i=0$ で $k$，$i\\ge1$ で $0$ (4) $i=0,1,2$ で $k,k^2,k$，$i\\ge3$ で $0$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\otimes A/(x)=k[y]$ で $k[y]\\xrightarrow{(-y,0)}k[y]^2\\xrightarrow{(0\\ y)}k[y]$．$H_1=k[y]/(y)$．\n(3) $0\\to A\\xrightarrow{x}A$ に $A/(y)$ をテンソルすると $x$ は $k[x]$ 上単射．"
+    "tex": "(1) $d_1$ の像は $(x,y)$ で，$A\\to k$ の核に等しい．$d_2$ は，$A$ が整域なので単射である．$d_1d_2(c)=-xyc+xyc=0$．$d_1(a,b)=0$ とすると，$xa=-yb$ で，$x$ は $yb$ を割り切り，$x$ と $y$ は互いに素な素元だから，$b=xc$（$c\\in A$）．このとき $a=-yc$ で，$(a,b)=d_2(c)$．よって，完全である．\n\n(2) (1) の分解に $A/(x)=k[y]$ をテンソルすると，$x$ を掛ける写像は $0$ になり\n\\[0\\to k[y]\\xrightarrow{c\\mapsto(-yc,0)}k[y]^2\\xrightarrow{(a,b)\\mapsto yb}k[y]\\to0.\\]\n$\\operatorname{Tor}_0=k[y]/(y)=k$．$(a,b)\\mapsto yb$ の核は $\\{(a,0)\\}$，$c\\mapsto(-yc,0)$ の像は $\\{(a,0)\\mid a\\in(y)\\}$ なので，$\\operatorname{Tor}_1=k[y]/(y)=k$．$c\\mapsto(-yc,0)$ は単射なので，$\\operatorname{Tor}_2=0$．よって，$\\boldsymbol{i=0,1}$ で $\\boldsymbol k$，$\\boldsymbol{i\\ge2}$ で $\\boldsymbol0$．\n\n(3) $A/(x)$ の自由分解 $0\\to A\\xrightarrow{x}A\\to A/(x)\\to0$ に $A/(y)=k[x]$ をテンソルすると，$k[x]\\xrightarrow{x}k[x]$ で，これは単射である．よって，$\\boldsymbol{i=0}$ で $k[x]/(x)=\\boldsymbol k$，$\\boldsymbol{i\\ge1}$ で $\\boldsymbol0$．\n\n(4) (1) の分解に $k=A/(x,y)$ をテンソルすると，$x,y$ を掛ける写像はすべて $0$ になり，$0\\to k\\xrightarrow0k^2\\xrightarrow0k\\to0$．よって，$\\boldsymbol{i=0,1,2}$ で $\\boldsymbol{k,k^2,k}$，$\\boldsymbol{i\\ge3}$ で $\\boldsymbol0$．\n\n自由分解 $0\\to F_1\\to F_0\\to k\\to0$ があれば，$\\operatorname{Tor}_2^A(k,k)$ は，これから計算して $0$ になる．$\\operatorname{Tor}_2^A(k,k)=k\\ne0$ に反するので，そのような自由分解はない．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\otimes A/(x)=k[y]$ で $k[y]\\xrightarrow{(-y,0)}k[y]^2\\xrightarrow{(0\\ y)}k[y]$．$H_1=k[y]/(y)$．\n(3) $0\\to A\\xrightarrow{x}A$ に $A/(y)$ をテンソルすると $x$ は $k[x]$ 上単射．"
+   "tex": "自由分解にテンソル積をとってホモロジーを計算する．$x$ や $y$ を掛ける写像が，テンソル積をとったあとも単射のままか，$0$ になってしまうかで，結果が分かれる．"
   },
   "methods": [],
   "tags": [
@@ -7308,23 +7308,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "自由結合環 $\\mathbb Z\\langle x,y\\rangle$ は $\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ を含む（$x_k=xy^k$ で単語が一意に読める），可換多項式環では不成立",
-  "topic": "自由結合環 $\\mathbb Z\\langle x,y\\rangle$ は $\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ を含む（$x_k=xy^k$ で単語が一意に読める），可換多項式環では不成立",
+  "theme": "非可換多項式環の部分環",
+  "topic": "非可換多項式環の部分環",
   "statement": {
-   "tex": "$R=\\mathbb Z\\langle x,y\\rangle$ を 2 元の自由結合環とする．\n\\begin{enumerate}\n  \\item $u_k=xy^k$（$k=1,\\dots,n$）が生成する部分環が $n$ 元の自由結合環と同型であることを示せ．\n  \\item 可換な多項式環 $\\mathbb Z[x,y]$ は 3 変数の多項式環を部分環として含むか（超越次数で）判定せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ を，$x_1,\\dots,x_n$ の単語（積の順序を区別し，空の単語 $1$ を含む）の全体を $\\mathbb Z$ 上の基底とし，単語をつなぐことを積とする環とする．\n\\begin{enumerate}\n\\item $\\mathbb Z\\langle x,y\\rangle$ の中で，$u_k=xy^k$（$k=1,\\dots,n$）と $1$ が生成する部分環は，$\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ と同型であることを示せ．\n\\item 可換な多項式環 $\\mathbb Z[x,y]$ は，$3$ 変数の多項式環 $\\mathbb Z[x_1,x_2,x_3]$ と同型な部分環を含むか．\n\\item $\\mathbb Z\\langle x,y\\rangle$ の中で，$x,\\ xy,\\ yx$ と $1$ が生成する部分環は，$x_1\\mapsto x$，$x_2\\mapsto xy$，$x_3\\mapsto yx$ により $\\mathbb Z\\langle x_1,x_2,x_3\\rangle$ と同型になるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u$ の単語は $x$ の位置で区切られ，元の添字列が一意に読み取れる　(2) 含まない（3 元は代数的に従属）"
+   "tex": "(1) 証明 (2) 含まない (3) ならない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\mathbb Q(x,y)$ の超越次数は 2．"
+    "tex": "(1) $\\Phi:\\mathbb Z\\langle x_1,\\dots,x_n\\rangle\\to\\mathbb Z\\langle x,y\\rangle$ を，$\\Phi(x_k)=u_k$ で定まる環準同型とする．像は $1,u_1,\\dots,u_n$ の生成する部分環なので，$\\Phi$ が単射であることを示せばよい．\n\n$\\Phi$ は，単語 $x_{k_1}x_{k_2}\\cdots x_{k_r}$ を，単語 $xy^{k_1}xy^{k_2}\\cdots xy^{k_r}$ に写す．この単語から，$x$ の個数として $r$ が，$i$ 番目の $x$ のすぐ後に続く $y$ の個数として $k_i$ が読み取れる．よって，$\\Phi$ は，異なる単語を異なる単語に写す．$\\mathbb Z\\langle x,y\\rangle$ の異なる単語は1次独立なので，$\\Phi$ は単射である．\n\n(2) $\\mathbb Z[x_1,x_2,x_3]$ と同型な部分環があるとすると，$x_1,x_2,x_3$ に対応する3つの元 $p_1,p_2,p_3$ は，整数係数の $0$ でない多項式の関係をもたない．分母を払えば，$\\mathbb Q$ 上でも代数的に独立である．しかし，$\\mathbb Q(x,y)$ の $\\mathbb Q$ 上の超越次数は $2$ なので，$3$ つの元は代数的に従属で，矛盾する．よって，\\textbf{含まない}．\n\n(3) $x\\cdot yx=xyx=xy\\cdot x$ なので，$x_1x_3$ と $x_2x_1$ は，どちらも単語 $xyx$ に写る．$x_1x_3\\ne x_2x_1$ なので，この写像は単射でなく，同型に\\textbf{ならない}．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\mathbb Q(x,y)$ の超越次数は 2．"
+   "tex": "$u_k$ をいくつかつないだ単語は，$x$ の位置で区切れば，どの $u_k$ をどの順につないだかが分かる．このように読み方が1通りなら，異なる積は異なる単語になり，1次独立になる．"
   },
   "methods": [],
   "tags": [

@@ -6582,23 +6582,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "超臨界幾何分枝過程で X(n) の分散と極限 W の分布（原子＋指数分布）を求める",
-  "topic": "超臨界幾何分枝過程で X(n) の分散と極限 W の分布（原子＋指数分布）を求める",
+  "theme": "増大する分枝過程の極限分布",
+  "topic": "増大する分枝過程の極限分布",
   "statement": {
-   "tex": "子孫分布 $\\Pr\\{\\xi=k\\}=\\tfrac13(\\tfrac23)^k$（$k\\ge0$）の分枝過程（$X(0)=1$）を考え，$W_n=X(n)/m^n$ とする．\n\\begin{enumerate}\n\\item $m=E[\\xi]$，$\\sigma^2=\\mathrm{Var}(\\xi)$ を求め，$\\mathrm{Var}(X(n))=\\sigma^2m^{n-1}\\frac{m^n-1}{m-1}$ を用いて $\\mathrm{Var}(X(n))$ を $n$ の式で表せ．\n\\item $W_n\\to W$（2 乗平均）として $E[W]$，$\\mathrm{Var}(W)$ を求めよ．\n\\item $W$ は確率 $\\pi$ で 0，確率 $1-\\pi$ で平均 $\\mu$ の指数分布に従うことが知られている．$\\pi$ と $\\mu$ を求め，(2) と整合することを確かめよ．\n\\end{enumerate}"
+   "tex": "1個体の子の数 $\\xi$ の分布が $P(\\xi=k)=\\frac13\\left(\\frac23\\right)^k$（$k=0,1,2,\\dots$）である分枝過程を考え，第 $n$ 世代の個体数を $X(n)$，$X(0)=1$ とする．$\\varphi(s)=E[s^\\xi]$ とし，$\\varphi_n(s)=E[s^{X(n)}]$（$0\\le s\\le1$）は，$\\varphi$ を $n$ 回合成したものであることを用いてよい．$m=E[\\xi]$，$W_n=\\dfrac{X(n)}{m^n}$ とする．\n\\begin{enumerate}\n\\item $m$ と $V(\\xi)$ を求めよ．また，$V(X(n+1))=m^2V(X(n))+V(\\xi)m^n$ を示し，$V(X(n))$ を求めよ．\n\\item $s\\ne1$ のとき，$\\dfrac{2\\varphi(s)-1}{\\varphi(s)-1}$ を $\\dfrac{2s-1}{s-1}$ で表し，$\\lambda>0$ に対し $\\displaystyle\\lim_{n\\to\\infty}E[e^{-\\lambda W_n}]$ を求めよ．\n\\item $W_n$ の分布は，ある確率変数 $W$ の分布に収束する．$x\\ge0$ に対し，$P(W>x)$ を求めよ．また，個体がいつか絶滅する確率を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $m=2$，$\\sigma^2=\\frac{a}{(1-a)^2}=6$（$a=\\tfrac23$），$\\mathrm{Var}(X(n))=6\\cdot2^{n-1}(2^n-1)=3\\cdot4^n-3\\cdot2^n$．　(2) $E[W]=1$，$\\mathrm{Var}(W)=\\lim\\mathrm{Var}(X(n))/4^n=3=\\sigma^2/(m^2-m)$．　(3) $\\pi=\\frac{1-a}{a}=\\tfrac12$，$E[W]=1$ より $\\mu=2$．$E[W^2]=\\tfrac12\\cdot2\\mu^2=4$，$\\mathrm{Var}(W)=4-1=3$ で一致．"
+   "tex": "(1) $m=2$，$V(\\xi)=6$，証明，$V(X(n))=3\\cdot4^n-3\\cdot2^n$ (2) $\\dfrac{2\\varphi(s)-1}{\\varphi(s)-1}=\\dfrac12\\cdot\\dfrac{2s-1}{s-1}$，$\\dfrac{1+\\lambda}{1+2\\lambda}$ (3) $P(W>x)=\\dfrac12e^{-x/2}$，$\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$X(n)$ の分散は母関数の 2 階微分の反復で得られ，$W$ の分散は $\\sigma^2/(m^2-m)$．"
+    "tex": "(1) $\\varphi(s)=\\frac13\\sum_{k\\ge0}\\left(\\frac{2s}3\\right)^k=\\frac1{3-2s}$ なので，$\\varphi'(1)=2$，$\\varphi''(1)=8$．よって $m=\\boldsymbol2$，$V(\\xi)=8+2-2^2=\\boldsymbol6$．\n\n$X(n+1)$ は，$X(n)$ 個の独立な $\\xi$ の和なので，$X(n)$ を条件とすると，平均は $mX(n)$，分散は $V(\\xi)X(n)$ である．$E[X(n)]=m^n$ なので，分散を条件つき平均の分散と条件つき分散の平均に分けて\n\\[V(X(n+1))=V(mX(n))+E[V(\\xi)X(n)]=m^2V(X(n))+V(\\xi)m^n.\\]\n$v_n=V(X(n))$ とすると，$v_{n+1}=4v_n+6\\cdot2^n$，$v_0=0$．$v_{n+1}+3\\cdot2^{n+1}=4(v_n+3\\cdot2^n)$ なので，$\\boldsymbol{V(X(n))=3\\cdot4^n-3\\cdot2^n}$．\n\n(2) $2\\varphi(s)-1=\\frac{2s-1}{3-2s}$，$\\varphi(s)-1=\\frac{2(s-1)}{3-2s}$ なので\n\\[\\boldsymbol{\\frac{2\\varphi(s)-1}{\\varphi(s)-1}=\\frac12\\cdot\\frac{2s-1}{s-1}}.\\]\n$0\\le s<1$ なら $\\varphi(s)<1$ なので，くり返し使えて，$\\frac{2\\varphi_n(s)-1}{\\varphi_n(s)-1}=\\frac1{2^n}\\cdot\\frac{2s-1}{s-1}$．\n\n$E[e^{-\\lambda W_n}]=\\varphi_n(s_n)$，$s_n=e^{-\\lambda/2^n}$ である．$2^n(s_n-1)\\to-\\lambda$，$2s_n-1\\to1$ なので，右辺は $-\\frac1\\lambda$ に収束する．$L_n=\\varphi_n(s_n)$ とすると，$\\frac{2L_n-1}{L_n-1}=2+\\frac1{L_n-1}\\to-\\frac1\\lambda$ だから\n\\[L_n\\to1-\\frac1{2+\\frac1\\lambda}=\\boldsymbol{\\frac{1+\\lambda}{1+2\\lambda}}.\\]\n\n(3) $\\frac{1+\\lambda}{1+2\\lambda}=\\frac12+\\frac12\\cdot\\frac1{1+2\\lambda}$ で，$\\frac1{1+2\\lambda}$ は，平均 $2$ の指数分布（密度 $\\frac12e^{-x/2}$，$x>0$）のラプラス変換である．よって，$W$ の分布は，確率 $\\frac12$ で $0$，確率 $\\frac12$ で平均 $2$ の指数分布に従うもので（ラプラス変換の連続性定理と一意性による）\n\\[\\boldsymbol{P(W>x)=\\frac12e^{-x/2}}\\qquad(x\\ge0).\\]\n絶滅の確率は $\\lim_{n\\to\\infty}\\varphi_n(0)$ である．(2) の式で $s=0$ とすると，$\\frac{2\\varphi_n(0)-1}{\\varphi_n(0)-1}=\\frac1{2^n}\\to0$ なので，$\\varphi_n(0)\\to\\boldsymbol{\\frac12}$．（$P(W=0)$ に等しい．また，(1) から $V(W_n)\\to3$ で，$V(W)=\\frac12\\cdot8-1=3$ と合う．）"
    }
   ],
   "idea": {
-   "tex": "$X(n)$ の分散は母関数の 2 階微分の反復で得られ，$W$ の分散は $\\sigma^2/(m^2-m)$．"
+   "tex": "$\\varphi$ は，固定点が $1$ と $\\frac12$ の1次分数変換なので，固定点を $\\infty$ と $0$ に送る座標で見ると，合成が定数倍のくり返しになる．$s=e^{-\\lambda/2^n}$ とすると，$2^n$ どうしが打ち消し合って極限が残る．"
   },
   "methods": [],
   "tags": [

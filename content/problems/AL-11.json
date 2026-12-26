@@ -5964,23 +5964,23 @@
   "field": "AL-11",
   "level": 4,
   "minutes": 35,
-  "theme": "Q(∛2) の整数環は Z[∛2] だが Q(∛10) では (1+θ+θ^2)/3 が整数になり指数 3",
-  "topic": "Q(∛2) の整数環は Z[∛2] だが Q(∛10) では (1+θ+θ^2)/3 が整数になり指数 3",
+  "theme": "3乗根の生成する体の整数環",
+  "topic": "3乗根の生成する体の整数環",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 数体 $K$ の整数環 $A$ が階数 $[K:\\mathbb{Q}]$ の自由 $\\mathbb{Z}$ 加群であることを，$\\mathbb{Z}[\\theta]\\subset A\\subset\\frac{1}{d}\\mathbb{Z}[\\theta]$（$d$ は判別式）で示せ．\n\\item $\\theta=\\sqrt[3]{2}$ のとき $\\operatorname{disc}(1,\\theta,\\theta^2)=-108$ を確かめ，$x^3-2$ と $(x-1)^3-2$ の Eisenstein 性から $A=\\mathbb{Z}[\\theta]$ を示せ．\n\\item $\\theta=\\sqrt[3]{10}$ のとき $\\beta=\\frac{1+\\theta+\\theta^2}{3}$ の最小多項式を求め，$\\mathbb{Z}[\\theta]\\neq A$ を示せ．\n\\end{enumerate}"
+   "tex": "$\\theta$ を代数的整数，$h$ をその $\\mathbb Q$ 上の最小多項式（$n$ 次，整数係数でモニック）とし，$K=\\mathbb Q(\\theta)$ の整数環（代数的整数の全体）を $A$ とする．$A$ が，$\\mathbb Z[\\theta]$ を指数有限の部分群として含む，階数 $n$ の自由 $\\mathbb Z$ 加群であることと，$h$ の判別式が $[A:\\mathbb Z[\\theta]]^2$ で割り切れることを用いてよい．$x^3-c$ の判別式は $-27c^2$ である．\n\\begin{enumerate}\n\\item 素数 $p$ について，$h$ の最高次以外の係数がすべて $p$ の倍数で，定数項が $p^2$ の倍数でないとする．$[A:\\mathbb Z[\\theta]]$ は $p$ の倍数でないことを示せ．\n\\item $\\theta=\\sqrt[3]2$ のとき，$A=\\mathbb Z[\\theta]$ であることを示せ．\n\\item $\\theta=\\sqrt[3]{10}$ のとき，$\\beta=\\dfrac{1+\\theta+\\theta^2}3$ の最小多項式を求めよ．また，$[A:\\mathbb Z[\\theta]]$ と，$A$ の $\\mathbb Z$ 上の基底を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) トレース形式の双対基底で $A\\subset\\frac1d\\mathbb{Z}[\\theta]$．自由加群の部分加群は自由．　(2) $\\operatorname{disc}(x^3+a)=-27a^2=-108$．$2$ と $3$ で Eisenstein なので指数は 2 でも 3 でも割れない．$(x-1)^3-2=x^3-3x^2+3x-3$．　(3) $x^3-x^2-3x-3$ で整数係数なので $\\beta\\in A\\setminus\\mathbb{Z}[\\theta]$．"
+   "tex": "(1)(2) 証明 (3) $x^3-x^2-3x-3$，$[A:\\mathbb Z[\\theta]]=3$，基底は $1,\\theta,\\dfrac{1+\\theta+\\theta^2}3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "判別式と指数の関係 $\\operatorname{disc}\\mathbb{Z}[\\theta]=[A:\\mathbb{Z}[\\theta]]^2\\operatorname{disc}A$．"
+    "tex": "(1) 指数が $p$ の倍数とする．商群 $A/\\mathbb Z[\\theta]$ に位数 $p$ の元があるので，$\\gamma\\in A$，$\\gamma\\notin\\mathbb Z[\\theta]$，$p\\gamma=b_0+b_1\\theta+\\cdots+b_{n-1}\\theta^{n-1}$（$b_i\\in\\mathbb Z$）となる $\\gamma$ がある．$b_i$ のすべてが $p$ の倍数ではないので，$p$ の倍数でない最初のものを $b_j$ とする．$i<j$ の項を $p$ で割ったものは $\\mathbb Z[\\theta]$ に入るので，引いて\n\\[\\gamma'=\\frac{b_j\\theta^j+\\cdots+b_{n-1}\\theta^{n-1}}p\\in A.\\]\n$\\theta^{n-1-j}$ を掛けると\n\\[\\gamma'\\theta^{n-1-j}=\\frac{b_j\\theta^{n-1}}p+\\frac{\\theta^n}p(b_{j+1}+\\cdots+b_{n-1}\\theta^{n-2-j}).\\]\n仮定から，$\\theta^n$ は $\\theta$ の低次の項の，$p$ の倍数を係数とする和なので，$\\frac{\\theta^n}p\\in\\mathbb Z[\\theta]$．よって $\\frac{b_j\\theta^{n-1}}p\\in A$ で，そのノルム $\\frac{b_j^nN(\\theta)^{n-1}}{p^n}$ は整数である．$N(\\theta)$ は $h$ の定数項と符号を除いて等しく，$p$ でちょうど1回割り切れるので，分子は $p$ でちょうど $n-1$ 回しか割り切れない．これは矛盾である．\n\n(2) $h=x^3-2$ の判別式は $-108=-2^2\\cdot3^3$ なので，指数の素因数は $2$ か $3$ である．$h$ は $p=2$ で (1) の条件をみたすので，指数は $2$ の倍数でない．$\\theta+1$ の最小多項式は $(x-1)^3-2=x^3-3x^2+3x-3$ で，$p=3$ で (1) の条件をみたす．$\\mathbb Z[\\theta+1]=\\mathbb Z[\\theta]$ なので，指数は $3$ の倍数でない．よって，指数は $1$ で，$A=\\mathbb Z[\\theta]$．\n\n(3) $(\\theta-1)(\\theta^2+\\theta+1)=\\theta^3-1=9$ なので，$\\beta=\\frac3{\\theta-1}$，すなわち $\\theta=1+\\frac3\\beta=\\frac{\\beta+3}\\beta$．$\\theta^3=10$ から $(\\beta+3)^3=10\\beta^3$ で，整理して $9$ で割ると\n\\[\\beta^3-\\beta^2-3\\beta-3=0.\\]\n$\\beta\\notin\\mathbb Q$ で，$[K:\\mathbb Q]=3$ は素数だから，$\\beta$ の次数は $3$ で，最小多項式は $\\boldsymbol{x^3-x^2-3x-3}$．整数係数なので $\\beta\\in A$ だが，$\\beta\\notin\\mathbb Z[\\theta]$．\n\n$x^3-10$ の判別式は $-2700=-2^2\\cdot3^3\\cdot5^2$ で，$x^3-10$ は $p=2,5$ で (1) の条件をみたすので，指数は $3$ のべきである．指数の2乗は $2700$ の約数で，$2700$ は $3^4$ の倍数でないから，指数は $1$ か $3$．$\\beta\\notin\\mathbb Z[\\theta]$ なので，$[A:\\mathbb Z[\\theta]]=\\boldsymbol3$．\n\n$3\\beta\\in\\mathbb Z[\\theta]$ なので，$\\mathbb Z[\\theta]$ と $\\beta$ で生成される加群 $A'$ は，$\\mathbb Z[\\theta]$ を指数 $3$ で含む．よって $A'=A$．$\\theta^2=3\\beta-1-\\theta$ なので，$A$ の基底は $\\boldsymbol{1,\\ \\theta,\\ \\frac{1+\\theta+\\theta^2}3}$ である．"
    }
   ],
   "idea": {
-   "tex": "判別式と指数の関係 $\\operatorname{disc}\\mathbb{Z}[\\theta]=[A:\\mathbb{Z}[\\theta]]^2\\operatorname{disc}A$．"
+   "tex": "指数が $p$ の倍数なら，$\\mathbb Z[\\theta]$ の元を $p$ で割った，新しい代数的整数がある．$\\theta$ のべきを掛けて最も簡単な形にし，ノルムが整数にならないことを示す．"
   },
   "methods": [],
   "tags": [

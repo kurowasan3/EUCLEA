@@ -5594,23 +5594,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\frac12\\log\\frac{z+1}{z-1}=\\frac12\\int_{-1}^1\\frac{dt}{z-t}$ のパデ近似とルジャンドル多項式：$(3z^2-1)f-3z=\\frac4{15z^3}+\\cdots$",
-  "topic": "$\\frac12\\log\\frac{z+1}{z-1}=\\frac12\\int_{-1}^1\\frac{dt}{z-t}$ のパデ近似とルジャンドル多項式：$(3z^2-1)f-3z=\\frac4{15z^3}+\\cdots$",
+  "theme": "対数関数の有理関数による近似",
+  "topic": "対数関数の有理関数による近似",
   "statement": {
-   "tex": "$f(z)=\\frac12\\int_{-1}^1\\frac{dt}{z-t}=\\frac12\\log\\frac{z+1}{z-1}$（$|z|>1$）とする．\n\\begin{enumerate}\n  \\item $f(z)=\\sum_{k\\ge0}\\frac1{(2k+1)z^{2k+1}}$ を示せ．\n  \\item 多項式 $P$ について $P(z)f(z)-Q(z)=\\frac12\\int_{-1}^1\\frac{P(t)}{z-t}dt$ となる多項式 $Q$ が存在することを示せ．\n  \\item 右辺が $O(z^{-n-1})$ となる $n$ 次の $P$ は $\\int_{-1}^1t^kP(t)dt=0$（$k<n$）をみたすこと，すなわちルジャンドル多項式であることを示せ．\n  \\item $n=2$ で $P=3z^2-1$，$Q=3z$ とし，$Pf-Q=\\frac4{15z^3}+O(z^{-5})$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$|z|>1$ で $f(z)=\\dfrac12\\displaystyle\\int_{-1}^1\\frac{dt}{z-t}$ とおく．\n\\begin{enumerate}\n\\item $|z|>1$ で $f(z)=\\displaystyle\\sum_{k=0}^\\infty\\frac1{(2k+1)z^{2k+1}}$ を示せ．\n\\item 多項式 $P$ に対し，$P(z)f(z)-Q(z)=\\dfrac12\\displaystyle\\int_{-1}^1\\frac{P(t)}{z-t}dt$（$|z|>1$）となる多項式 $Q$ があることを示せ．\n\\item $n\\ge1$ とする．$n$ 次の多項式 $P$ で，ある多項式 $Q$ について，$z\\to\\infty$ のとき $P(z)f(z)-Q(z)=O(z^{-n-1})$ となるものは，定数倍を除いてただ1つあることを示せ．\n\\item $n=2$ のとき，(3) の $P$ で $z^2$ の係数が $3$ であるものと，$Q$ を求めよ．また，$\\displaystyle\\lim_{z\\to\\infty}z^3\\{P(z)f(z)-Q(z)\\}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) 確認"
+   "tex": "(1)(2)(3) 証明 (4) $P(z)=3z^2-1$，$Q(z)=3z$，極限は $\\dfrac4{15}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\frac{P(z)-P(t)}{z-t}$ は多項式．\n(3) $\\frac1{z-t}=\\sum\\frac{t^k}{z^{k+1}}$．\n(4) $(3z^2-1)(\\frac1z+\\frac1{3z^3}+\\frac1{5z^5})-3z=(\\frac35-\\frac13)z^{-3}+\\cdots$．"
+    "tex": "(1) $|z|>1$，$-1\\le t\\le1$ で $\\frac1{z-t}=\\sum_{j=0}^\\infty\\frac{t^j}{z^{j+1}}$ は $t$ について一様に収束するので，項別に積分できる．$\\frac12\\int_{-1}^1t^jdt$ は，$j$ が奇数なら $0$，$j=2k$ なら $\\frac1{2k+1}$ なので，示す式が得られる．\n\n(2) $\\frac{P(z)-P(t)}{z-t}$ は，$z$ と $t$ の多項式である．よって，$Q(z)=\\frac12\\int_{-1}^1\\frac{P(z)-P(t)}{z-t}dt$ は $z$ の多項式で\n\\[P(z)f(z)-Q(z)=\\frac12\\int_{-1}^1\\frac{P(z)-\\{P(z)-P(t)\\}}{z-t}dt=\\frac12\\int_{-1}^1\\frac{P(t)}{z-t}dt.\\]\n\n(3) $P$ に対し，$Pf-Q\\to0$（$z\\to\\infty$）となる多項式 $Q$ は1つしかない（2つの差は，$0$ に収束する多項式だから $0$ である）．(2) の $Q$ では，(1) と同じ展開から\n\\[P(z)f(z)-Q(z)=\\sum_{k=0}^\\infty\\frac{c_k}{z^{k+1}},\\qquad c_k=\\frac12\\int_{-1}^1t^kP(t)\\,dt\\]\nなので $0$ に収束する．よって，$Pf-Q=O(z^{-n-1})$ となる $Q$ があることは，$c_0=\\cdots=c_{n-1}=0$，すなわち\n\\[\\int_{-1}^1t^kP(t)\\,dt=0\\qquad(k=0,1,\\dots,n-1)\\]\nと同値である．これを（＊）とする．\n\n$n$ 次以下の実係数の多項式の空間（次元 $n+1$）で，内積を $\\int_{-1}^1pq\\,dt$ とすると，（＊）は，$P$ が，$n-1$ 次以下の多項式の空間（次元 $n$）に直交することを表す．よって，（＊）をみたす $P$ の全体は1次元の空間である．その $0$ でない元が $n-1$ 次以下なら，自分自身と直交して $0$ となるので，ちょうど $n$ 次である．複素係数の場合は，実部と虚部に分ければ，同じ $P$ の定数倍になる．したがって，$P$ は定数倍を除いてただ1つある．\n\n(4) $P(z)=3z^2+bz+c$ とおく．（＊）で $k=0$ として $2+2c=0$，$k=1$ として $\\frac23b=0$．よって $\\boldsymbol{P(z)=3z^2-1}$．(1) から\n\\[(3z^2-1)\\left(\\frac1z+\\frac1{3z^3}+\\frac1{5z^5}+\\cdots\\right)=3z+\\left(\\frac35-\\frac13\\right)\\frac1{z^3}+O(z^{-5}).\\]\nよって $\\boldsymbol{Q(z)=3z}$ で，極限は $\\boldsymbol{\\frac4{15}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\frac{P(z)-P(t)}{z-t}$ は多項式．\n(3) $\\frac1{z-t}=\\sum\\frac{t^k}{z^{k+1}}$．\n(4) $(3z^2-1)(\\frac1z+\\frac1{3z^3}+\\frac1{5z^5})-3z=(\\frac35-\\frac13)z^{-3}+\\cdots$．"
+   "tex": "$\\frac1{z-t}$ を $\\frac tz$ のべき級数に展開すると，$z^{-k-1}$ の係数に $\\int t^kP(t)\\,dt$ が現れる．近似の精度を上げる条件は，$P$ が次数の低い多項式と直交するという条件に変わる．"
   },
   "methods": [],
   "tags": [
@@ -12879,23 +12879,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "フェイエール・リースの不等式 $\\int_{-1}^1|f|^2\\le\\frac12\\int_0^{2\\pi}|f(e^{i\\theta})|^2d\\theta$：$f=1+z$ で $\\frac83\\le2\\pi$",
-  "topic": "フェイエール・リースの不等式 $\\int_{-1}^1|f|^2\\le\\frac12\\int_0^{2\\pi}|f(e^{i\\theta})|^2d\\theta$：$f=1+z$ で $\\frac83\\le2\\pi$",
+  "theme": "直径の上の積分と円周の上の積分",
+  "topic": "直径の上の積分と円周の上の積分",
   "statement": {
-   "tex": "$f$ は $\\mathbb D$ で正則で $\\overline{\\mathbb D}$ で連続とする．\n\\begin{enumerate}\n  \\item $f^\\#(z)=\\overline{f(\\bar z)}$ が $\\mathbb D$ で正則で $\\overline{\\mathbb D}$ で連続であることを示せ．\n  \\item $ff^\\#$ を上半円周に沿って積分し，$\\int_{-1}^1|f(x)|^2dx\\le\\frac12\\int_0^{2\\pi}|f(e^{i\\theta})|^2d\\theta$ を示せ．\n  \\item $f=1+z$ で両辺を計算せよ．\n\\end{enumerate}"
+   "tex": "$f$ を，$|z|<1$ で正則で，$|z|\\le1$ で連続な関数とする．\n\\begin{enumerate}\n\\item $g(z)=\\overline{f(\\overline z)}$ は，$|z|<1$ で正則で，$|z|\\le1$ で連続であることを示せ．\n\\item $\\displaystyle\\int_{-1}^1|f(x)|^2dx\\le\\frac12\\int_0^{2\\pi}|f(e^{i\\theta})|^2d\\theta$ を示せ．\n\\item (2) で等号が成り立つような $f$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) 左辺 $\\frac83$，右辺 $2\\pi$"
+   "tex": "(1)(2) 証明 (3) $f=0$（恒等的に $0$）だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 実軸上 $ff^\\#=|f|^2$．上半円周の積分で $\\left|\\int\\right|\\le\\int_0^\\pi|f(e^{i\\theta})||f(e^{-i\\theta})|d\\theta\\le\\frac12\\int_0^{2\\pi}|f|^2$（相加相乗）．"
+    "tex": "(1) $f(z)=\\sum a_nz^n$（$|z|<1$）とすると，$g(z)=\\overline{\\sum a_n\\overline z^n}=\\sum\\overline{a_n}z^n$．これは $|z|<1$ で収束するので，$g$ は正則である．$z\\mapsto\\overline z$，$f$，複素共役はどれも連続なので，$g$ は $|z|\\le1$ で連続である．\n\n(2) $h=fg$ とおく．$h$ は $|z|<1$ で正則，$|z|\\le1$ で連続で，$x$ が実数のとき $h(x)=f(x)\\overline{f(x)}=|f(x)|^2$．\n\n$0<r<1$ とし，上半円板 $\\{|z|\\le r,\\ \\operatorname{Im}z\\ge0\\}$ の周に沿ってコーシーの定理を使うと\n\\[\\int_{-r}^rh(x)\\,dx+\\int_0^\\pi h(re^{i\\theta})ire^{i\\theta}d\\theta=0.\\]\n$h$ は $|z|\\le1$ で一様連続なので，$r\\to1-0$ として，$r=1$ でも成り立つ．$g(e^{i\\theta})=\\overline{f(e^{-i\\theta})}$ だから\n\\[\\int_{-1}^1|f(x)|^2dx=\\left|\\int_0^\\pi h(e^{i\\theta})ie^{i\\theta}d\\theta\\right|\\le\\int_0^\\pi|f(e^{i\\theta})||f(e^{-i\\theta})|\\,d\\theta\\le\\frac12\\int_0^\\pi\\{|f(e^{i\\theta})|^2+|f(e^{-i\\theta})|^2\\}d\\theta.\\]\n右端の式は，$\\frac12\\int_0^{2\\pi}|f(e^{i\\theta})|^2d\\theta$ に等しい．\n\n(3) 等号が成り立つとする．(2) の1つ目の不等号も等号なので，連続関数 $h(e^{i\\theta})ie^{i\\theta}$ の偏角は，$0$ でないところで一定である．左辺の式から，$-\\int_0^\\pi h(e^{i\\theta})ie^{i\\theta}d\\theta$ は $0$ 以上の実数なので\n\\[-h(e^{i\\theta})ie^{i\\theta}=|h(e^{i\\theta})|\\qquad(0\\le\\theta\\le\\pi).\\]\n$\\theta=0$ とすると，$h(1)=|f(1)|^2$ は実数で，左辺は純虚数，右辺は実数だから，$h(1)=0$．\n\n$k(z)=-izh(z)$ とおく．$k$ は $|z|<1$ で正則，$|z|\\le1$ で連続で，上半円周の上では $0$ 以上の実数である．実軸の上では $k(x)=-ix|f(x)|^2$ で，実部は $0$．また $\\overline{h(\\overline z)}=h(z)$ なので，$\\overline{k(\\overline z)}=i z h(z)=-k(z)$，したがって $|z|=1$，$\\operatorname{Im}z<0$ では，$k(z)=-\\overline{k(\\overline z)}$ は $0$ 以下の実数である．よって，$\\operatorname{Im}k$ は，円周の上で $0$ となる調和関数だから，最大値の原理により，$|z|\\le1$ で $0$ である．$\\operatorname{Im}k=0$ から $k$ は定数で，$k(0)=0$ なので $k=0$．よって $h=0$ で，実軸の上で $|f(x)|^2=0$．一致の定理から $f=0$．\n\n逆に，$f=0$ なら等号が成り立つ．よって，$f$ は\\textbf{恒等的に0の関数だけ}である．"
    }
   ],
   "idea": {
-   "tex": "(2) 実軸上 $ff^\\#=|f|^2$．上半円周の積分で $\\left|\\int\\right|\\le\\int_0^\\pi|f(e^{i\\theta})||f(e^{-i\\theta})|d\\theta\\le\\frac12\\int_0^{2\\pi}|f|^2$（相加相乗）．"
+   "tex": "実軸の上で $f(x)g(x)=|f(x)|^2$ となる正則関数 $g$ を作ると，直径の上の積分を，コーシーの定理で半円周の上の積分に変えられる．$|f|^2$ のままでは正則でないので，この工夫が必要になる．"
   },
   "methods": [],
   "tags": [

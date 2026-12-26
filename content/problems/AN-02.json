@@ -3231,23 +3231,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "上半平面のポアソン核 $\\frac{y}{\\pi(x^2+y^2)}$ による境界値の再現",
-  "topic": "上半平面のポアソン核 $\\frac{y}{\\pi(x^2+y^2)}$ による境界値の再現",
+  "theme": "上半平面での境界値問題",
+  "topic": "上半平面での境界値問題",
   "statement": {
-   "tex": "$P_y(x)=\\dfrac{y}{\\pi(x^2+y^2)}$（$y>0$）とし，有界連続関数 $f$ に対し $u(x,y)=\\int_{-\\infty}^\\infty P_y(x-t)f(t)dt$ とする．\n\\begin{enumerate}\n  \\item $\\int_{-\\infty}^\\infty P_y(x)dx=1$，および各 $\\delta>0$ で $\\lim_{y\\to+0}\\int_{|x|\\geqq\\delta}P_y(x)dx=0$ を示せ．\n  \\item $\\lim_{y\\to+0}u(x_0,y)=f(x_0)$ を示せ．\n  \\item $P_y(x)$ が上半平面で調和であることを示せ（したがって $u$ も調和）．\n  \\item $f(t)=\\dfrac1{1+t^2}$ のとき $u(x,y)=\\dfrac{1+y}{x^2+(1+y)^2}$ であることを，$u$ と $P_{1+y}$ の関係から示せ．\n\\end{enumerate}"
+   "tex": "$y>0$ に対し $P_y(x)=\\dfrac y{\\pi(x^2+y^2)}$ とし，$\\mathbb R$ の上の有界な連続関数 $f$ に対し，$y>0$ で $u(x,y)=\\displaystyle\\int_{-\\infty}^\\infty P_y(x-t)f(t)\\,dt$ とおく．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_{-\\infty}^\\infty P_y(x)\\,dx=1$ と，どの $\\delta>0$ についても $\\displaystyle\\lim_{y\\to+0}\\int_{|x|\\ge\\delta}P_y(x)\\,dx=0$ であることを示せ．\n\\item どの $x_0\\in\\mathbb R$ についても $\\displaystyle\\lim_{(x,y)\\to(x_0,0),\\ y>0}u(x,y)=f(x_0)$ を示せ．\n\\item $u$ は，$y>0$ で $\\dfrac{\\partial^2u}{\\partial x^2}+\\dfrac{\\partial^2u}{\\partial y^2}=0$ をみたすことを示せ．\n\\item $f(t)=\\dfrac1{1+t^2}$ のとき，$u(x,y)$ を求めよ．$\\displaystyle\\int_{-\\infty}^\\infty P_y(x)e^{-i\\xi x}dx=e^{-y|\\xi|}$ を用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3)(4) 証明"
+   "tex": "(1)(2)(3) 証明 (4) $u(x,y)=\\dfrac{1+y}{x^2+(1+y)^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int\\frac{y}{x^2+y^2}dx=\\pi$．$\\int_{|x|\\geqq\\delta}=\\frac2\\pi\\left(\\frac\\pi2-\\arctan\\frac\\delta y\\right)\\to0$．\n(2) $|u-f(x_0)|\\leqq\\int_{|t|<\\delta}P_y|f(x_0-t)-f(x_0)|+2\\sup|f|\\int_{|t|\\geqq\\delta}P_y$．\n(3) $P_y=\\frac1\\pi\\mathrm{Im}\\left(-\\frac1{x+iy}\\right)$ は正則関数の虚部．\n(4) $f=\\pi P_1$，半群性 $P_y*P_1=P_{y+1}$（フーリエ変換 $e^{-y|\\xi|}$）．"
+    "tex": "(1) $x=ys$ とおくと，$\\int_{-\\infty}^\\infty P_y(x)\\,dx=\\frac1\\pi\\int_{-\\infty}^\\infty\\frac{ds}{1+s^2}=1$．同じ置換で\n\\[\\int_{|x|\\ge\\delta}P_y(x)\\,dx=\\frac2\\pi\\int_{\\delta/y}^\\infty\\frac{ds}{1+s^2}\\to0\\qquad(y\\to+0).\\]\n\n(2) $|f|\\le M$ とする．$\\varepsilon>0$ に対し，$|t-x_0|<2\\delta$ で $|f(t)-f(x_0)|<\\varepsilon$ となる $\\delta>0$ をとる．(1) から $f(x_0)=\\int P_y(s)f(x_0)\\,ds$ なので，$|x-x_0|<\\delta$ のとき\n\\[|u(x,y)-f(x_0)|\\le\\int_{-\\infty}^\\infty P_y(s)|f(x-s)-f(x_0)|\\,ds\\le\\varepsilon\\int_{|s|<\\delta}P_y(s)\\,ds+2M\\int_{|s|\\ge\\delta}P_y(s)\\,ds.\\]\n（$|s|<\\delta$ なら $|x-s-x_0|<2\\delta$ である．）右辺の第1項は $\\varepsilon$ 以下，第2項は $y\\to+0$ で $0$ に収束する．よって，極限は $f(x_0)$ である．\n\n(3) $z=x+iy$ とすると，$-\\frac1z=\\frac{-x+iy}{x^2+y^2}$ なので，$P_y(x)=\\frac1\\pi\\operatorname{Im}\\left(-\\frac1z\\right)$．これは，$y>0$ で正則な関数の虚部だから調和である．\n\n$(x,y)$ を，$y>0$ の中のコンパクトな集合で動かす．$P_y(x-t)=\\frac1\\pi\\operatorname{Im}\\frac1{t-z}$ の $x,y$ についての2階までの偏導関数は，$P_y$ 自身が $\\frac{C}{1+t^2}$ 以下で，1階と2階は，$\\frac1{|t-z|^2}$，$\\frac2{|t-z|^3}$ 以下だから，どれも $\\frac{C'}{1+t^2}$ 以下である（$C,C'$ は，コンパクトな集合だけで決まる定数）．$f$ は有界なので，積分記号の中で2階まで微分でき\n\\[\\frac{\\partial^2u}{\\partial x^2}+\\frac{\\partial^2u}{\\partial y^2}=\\int_{-\\infty}^\\infty\\left(\\frac{\\partial^2}{\\partial x^2}+\\frac{\\partial^2}{\\partial y^2}\\right)P_y(x-t)f(t)\\,dt=0.\\]\n\n(4) $f=\\pi P_1$ なので，$u(x,y)=\\pi(P_y*P_1)(x)$（$*$ は畳み込み）．$P_y,P_1$ は可積分なので，$P_y*P_1$ も可積分で，そのフーリエ変換は，与えられた式から $e^{-y|\\xi|}e^{-|\\xi|}=e^{-(1+y)|\\xi|}$．これは $P_{1+y}$ のフーリエ変換に等しい．フーリエ変換の一意性と連続性から $P_y*P_1=P_{1+y}$．よって\n\\[\\boldsymbol{u(x,y)=\\pi P_{1+y}(x)=\\frac{1+y}{x^2+(1+y)^2}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int\\frac{y}{x^2+y^2}dx=\\pi$．$\\int_{|x|\\geqq\\delta}=\\frac2\\pi\\left(\\frac\\pi2-\\arctan\\frac\\delta y\\right)\\to0$．\n(2) $|u-f(x_0)|\\leqq\\int_{|t|<\\delta}P_y|f(x_0-t)-f(x_0)|+2\\sup|f|\\int_{|t|\\geqq\\delta}P_y$．\n(3) $P_y=\\frac1\\pi\\mathrm{Im}\\left(-\\frac1{x+iy}\\right)$ は正則関数の虚部．\n(4) $f=\\pi P_1$，半群性 $P_y*P_1=P_{y+1}$（フーリエ変換 $e^{-y|\\xi|}$）．"
+   "tex": "$P_y$ は，全体の積分が $1$ のまま，$y\\to+0$ で $0$ の近くに集中する．そのため，$u$ は $f$ の値を，$x$ のごく近くだけで平均したものに近づく．(4) では，$f$ 自身が $\\pi P_1$ であることに気づくとよい．"
   },
   "methods": [],
   "tags": [

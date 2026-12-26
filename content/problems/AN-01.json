@@ -4791,23 +4791,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 45,
-  "theme": "$e^{ax}$ のフーリエ級数から $\\pi\\coth\\pi a$ の部分分数展開と $\\sum\\frac1{n^2+a^2}$",
-  "topic": "$e^{ax}$ のフーリエ級数から $\\pi\\coth\\pi a$ の部分分数展開と $\\sum\\frac1{n^2+a^2}$",
+  "theme": "双曲線関数のフーリエ級数と無限級数",
+  "topic": "双曲線関数のフーリエ級数と無限級数",
   "statement": {
-   "tex": "$a>0$ とし，$f(x)=\\cosh ax$ を $[-\\pi,\\pi]$ 上の関数（$2\\pi$ 周期に拡張）とみる．\n\\begin{enumerate}\n  \\item $f$ のフーリエ級数を求めよ．\n  \\item $x=\\pi$ での収束を用いて $\\pi\\coth\\pi a=\\dfrac1a+\\displaystyle\\sum_{n=1}^\\infty\\frac{2a}{a^2+n^2}$ を示せ．\n  \\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2+1}$ を求め，$a\\to0$ の極限から $\\sum\\frac1{n^2}=\\frac{\\pi^2}6$ を導け．\n\\end{enumerate}"
+   "tex": "$a>0$ とし，$[-\\pi,\\pi]$ で $f(x)=e^{ax}+e^{-ax}$ となる周期 $2\\pi$ の関数 $f$ を考える．\n\\begin{enumerate}\n\\item $f$ のフーリエ級数を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2+a^2}$ と $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2+a^2}$ を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6$ を，(2) から導け．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{(n^2+1)^2}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\cosh ax=\\frac{2a\\sinh\\pi a}\\pi\\left(\\frac1{2a^2}+\\sum_{n\\ge1}\\frac{(-1)^n\\cos nx}{a^2+n^2}\\right)$　(2) 証明　(3) $\\frac{\\pi\\coth\\pi-1}2$"
+   "tex": "(1) $\\dfrac{2(e^{\\pi a}-e^{-\\pi a})}\\pi\\biggl(\\dfrac1{2a}+a\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n\\cos nx}{n^2+a^2}\\biggr)$ (2) $\\dfrac\\pi{2a}\\cdot\\dfrac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\dfrac1{2a^2}$，$\\dfrac\\pi{a(e^{\\pi a}-e^{-\\pi a})}-\\dfrac1{2a^2}$ (3) 証明 (4) $\\dfrac\\pi4\\cdot\\dfrac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}+\\dfrac{\\pi^2}{(e^\\pi-e^{-\\pi})^2}-\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac1\\pi\\int_{-\\pi}^\\pi\\cosh ax\\cos nx\\,dx=\\frac{2a(-1)^n\\sinh\\pi a}{\\pi(a^2+n^2)}$．\n(2) 周期拡張は連続で区分的に滑らかなので $x=\\pi$ で各点収束．$(-1)^n\\cos n\\pi=1$．\n(3) $a=1$．$\\sum\\frac1{n^2+a^2}=\\frac{\\pi a\\coth\\pi a-1}{2a^2}$，$\\pi a\\coth\\pi a=1+\\frac{\\pi^2a^2}3+O(a^4)$．"
+    "tex": "(1) $f$ は偶関数なので，余弦の項だけが現れる．$\\int_{-\\pi}^\\pi f(x)\\,dx=\\frac2a(e^{\\pi a}-e^{-\\pi a})$．また，$n\\ge1$ で\n\\[\\int_{-\\pi}^\\pi e^{ax}\\cos nx\\,dx=\\left[\\frac{e^{ax}(a\\cos nx+n\\sin nx)}{a^2+n^2}\\right]_{-\\pi}^\\pi=\\frac{(-1)^na(e^{\\pi a}-e^{-\\pi a})}{a^2+n^2}\\]\nで，$e^{-ax}$ でも同じ値になる．よって，フーリエ級数は\n\\[\\boldsymbol{\\frac{2(e^{\\pi a}-e^{-\\pi a})}\\pi\\left(\\frac1{2a}+a\\sum_{n=1}^\\infty\\frac{(-1)^n\\cos nx}{n^2+a^2}\\right)}.\\]\n\n(2) $f$ は，$f(-\\pi)=f(\\pi)$ なので連続で，区分的に滑らかだから，フーリエ級数はすべての $x$ で $f(x)$ に収束する．$E=e^{\\pi a}-e^{-\\pi a}$ とおく．\n\n$x=\\pi$ とすると，$\\cos n\\pi=(-1)^n$ なので，$e^{\\pi a}+e^{-\\pi a}=\\frac{2E}\\pi\\left(\\frac1{2a}+a\\sum\\frac1{n^2+a^2}\\right)$．よって\n\\[\\boldsymbol{\\sum_{n=1}^\\infty\\frac1{n^2+a^2}=\\frac\\pi{2a}\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\frac1{2a^2}}.\\]\n$x=0$ とすると，$2=\\frac{2E}\\pi\\left(\\frac1{2a}+a\\sum\\frac{(-1)^n}{n^2+a^2}\\right)$．よって\n\\[\\boldsymbol{\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2+a^2}=\\frac\\pi{a(e^{\\pi a}-e^{-\\pi a})}-\\frac1{2a^2}}.\\]\n\n(3) $0<\\frac1{n^2+a^2}\\le\\frac1{n^2}$，$\\sum\\frac1{n^2}<\\infty$ なので，(2) の1つ目の級数は $a$ について一様収束し，$a\\to+0$ で $\\sum\\frac1{n^2}$ に収束する．右辺は，$t=\\pi a$ とおくと\n\\[\\frac{\\pi^2}{2t^2}\\left(t\\cdot\\frac{e^t+e^{-t}}{e^t-e^{-t}}-1\\right),\\qquad t\\cdot\\frac{e^t+e^{-t}}{e^t-e^{-t}}=\\frac{1+\\frac{t^2}2+O(t^4)}{1+\\frac{t^2}6+O(t^4)}=1+\\frac{t^2}3+O(t^4)\\]\nなので，$\\frac{\\pi^2}6$ に収束する．よって $\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6$．\n\n(4) (2) の1つ目の式を $a$ で微分する．項ごとの微分 $-\\frac{2a}{(n^2+a^2)^2}$ は，$0<a\\le2$ で絶対値が $\\frac4{n^4}$ 以下なので，級数は一様収束し，項別に微分できる．$\\frac d{da}\\left(\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}\\right)=-\\frac{4\\pi}{(e^{\\pi a}-e^{-\\pi a})^2}$ なので\n\\[-2a\\sum_{n=1}^\\infty\\frac1{(n^2+a^2)^2}=-\\frac\\pi{2a^2}\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\frac{2\\pi^2}{a(e^{\\pi a}-e^{-\\pi a})^2}+\\frac1{a^3}.\\]\n$a=1$ とし，$-2$ で割って\n\\[\\sum_{n=1}^\\infty\\frac1{(n^2+1)^2}=\\boldsymbol{\\frac\\pi4\\cdot\\frac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}+\\frac{\\pi^2}{(e^\\pi-e^{-\\pi})^2}-\\frac12}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac1\\pi\\int_{-\\pi}^\\pi\\cosh ax\\cos nx\\,dx=\\frac{2a(-1)^n\\sinh\\pi a}{\\pi(a^2+n^2)}$．\n(2) 周期拡張は連続で区分的に滑らかなので $x=\\pi$ で各点収束．$(-1)^n\\cos n\\pi=1$．\n(3) $a=1$．$\\sum\\frac1{n^2+a^2}=\\frac{\\pi a\\coth\\pi a-1}{2a^2}$，$\\pi a\\coth\\pi a=1+\\frac{\\pi^2a^2}3+O(a^4)$．"
+   "tex": "フーリエ級数に $x=\\pi$ と $x=0$ を代入すると，係数の和が閉じた式で求められる．その式は $a$ の関数としての等式なので，$a\\to0$ としたり，$a$ で微分したりして，別の級数の和が得られる．"
   },
   "methods": [],
   "tags": [
