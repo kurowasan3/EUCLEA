@@ -2210,23 +2210,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 35,
-  "theme": "球面の面積形式の座標表示：$\\omega=x\\,dy\\wedge dz-y\\,dx\\wedge dz+z\\,dx\\wedge dy$ の立体射影座標での引き戻しは $\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$（向きは座標による），積分 $4\\pi$",
-  "topic": "球面の面積形式の座標表示：$\\omega=x\\,dy\\wedge dz-y\\,dx\\wedge dz+z\\,dx\\wedge dy$ の立体射影座標での引き戻しは $\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$（向きは座標による），積分 $4\\pi$",
+  "theme": "立体射影と球面の面積",
+  "topic": "立体射影と球面の面積",
   "statement": {
-   "tex": "北極からの立体射影の逆 $\\varphi(u,v)=\\frac{(2u,2v,u^2+v^2-1)}{1+u^2+v^2}$ を考える．\n\\begin{enumerate}\n  \\item $\\varphi^*(x\\,dy\\wedge dz-y\\,dx\\wedge dz+z\\,dx\\wedge dy)$ を求めよ．\n  \\item その積分から $S^2$ の面積を求めよ．\n\\end{enumerate}"
+   "tex": "$S^2$ を単位球面とし，北極 $(0,0,1)$ からの立体射影の逆写像 $\\varphi(u,v)=\\dfrac{(2u,\\ 2v,\\ u^2+v^2-1)}{1+u^2+v^2}$ を考える．$\\omega=x\\,dy\\wedge dz-y\\,dx\\wedge dz+z\\,dx\\wedge dy$ とする．\n\\begin{enumerate}\n\\item $\\varphi^*\\omega$ を求めよ．\n\\item $\\omega$ が，$S^2$ の上で，外向きの単位法線で向きを定めた面積要素であることを示し，(1) を用いて $S^2$ の面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-\\dfrac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$（この座標は外向きと逆の向き）　(2) $4\\pi$"
+   "tex": "(1) $-\\dfrac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$ (2) 証明，$4\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\omega$ は外向き単位法線との内積で面積形式．$\\varphi$ は等角で拡大率 $\\frac2{1+r^2}$．$\\int_{\\mathbb R^2}\\frac{4}{(1+r^2)^2}=4\\pi$．"
+    "tex": "行列式を第1列で展開すると，$\\omega_p(a,b)=\\det(p,a,b)$（$p=(x,y,z)$）である．$D=1+u^2+v^2$ とおく．\n\n(1) $\\varphi=\\left(\\frac{2u}D,\\frac{2v}D,1-\\frac2D\\right)$ なので\n\\[\\varphi_u=\\left(\\frac2D-\\frac{4u^2}{D^2},\\ -\\frac{4uv}{D^2},\\ \\frac{4u}{D^2}\\right),\\qquad\\varphi_v=\\left(-\\frac{4uv}{D^2},\\ \\frac2D-\\frac{4v^2}{D^2},\\ \\frac{4v}{D^2}\\right).\\]\nこれから\n\\[|\\varphi_u|^2=\\frac4{D^2}-\\frac{16u^2}{D^3}+\\frac{16u^2(u^2+v^2+1)}{D^4}=\\frac4{D^2},\\]\n\\[\\varphi_u\\cdot\\varphi_v=-\\frac{16uv}{D^3}+\\frac{16uv(u^2+v^2+1)}{D^4}=0\\]\nで，同様に $|\\varphi_v|^2=\\frac4{D^2}$．また，$|\\varphi|^2=1$ を微分して，$\\varphi\\cdot\\varphi_u=\\varphi\\cdot\\varphi_v=0$．\n\nよって，$\\varphi,\\varphi_u,\\varphi_v$ は互いに直交し，長さは $1,\\frac2D,\\frac2D$ なので，$\\det(\\varphi,\\varphi_u,\\varphi_v)=\\pm\\frac4{D^2}$．これは $(u,v)$ の連続関数で $0$ にならないから，符号は一定である．$(u,v)=(0,0)$ では\n\\[\\det\\begin{pmatrix}0&2&0\\\\0&0&2\\\\-1&0&0\\end{pmatrix}=-4\\]\nなので，符号は負である．したがって\n\\[\\varphi^*\\omega=\\det(\\varphi,\\varphi_u,\\varphi_v)\\,du\\wedge dv=\\boldsymbol{-\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}}.\\]\n\n(2) $p\\in S^2$ での外向きの単位法線は $p$ 自身である．$a,b$ を $T_pS^2$ の正規直交基底で，$(p,a,b)$ が $\\mathbb R^3$ の正の向きになるものとすると，$\\omega_p(a,b)=\\det(p,a,b)=1$．よって，$\\omega$ は，外向きの法線で向きを定めた面積要素である．\n\n$\\varphi$ は，$\\mathbb R^2$ から，$S^2$ から北極を除いたものへの微分同相写像である．1点の面積は $0$ なので，極座標を用いて\n\\[\\int_{\\mathbb R^2}\\frac4{(1+u^2+v^2)^2}\\,du\\,dv=2\\pi\\int_0^\\infty\\frac{4r}{(1+r^2)^2}\\,dr=2\\pi\\left[-\\frac2{1+r^2}\\right]_0^\\infty=\\boldsymbol{4\\pi}\\]\nが $S^2$ の面積である．（(1) の負の符号は，$(u,v)$ の定める向きが，外向きの法線の定める向きと逆であることを表す．面積では絶対値をとる．）"
    }
   ],
   "idea": {
-   "tex": "$\\omega$ は外向き単位法線との内積で面積形式．$\\varphi$ は等角で拡大率 $\\frac2{1+r^2}$．$\\int_{\\mathbb R^2}\\frac{4}{(1+r^2)^2}=4\\pi$．"
+   "tex": "$\\omega_p(a,b)$ は，$p,a,b$ を並べた行列式である．$p$ と，$\\varphi$ の2つの偏微分は互いに直交するので，行列式の絶対値は長さの積になる．符号は，計算しやすい1点で調べればよい．"
   },
   "methods": [],
   "tags": [

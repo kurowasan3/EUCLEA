@@ -548,6 +548,33 @@ AL-FLD-088,改訂,AL-11,位数の小さい有限体,2,25,"\begin{enumerate}
 (2) $x^2+x+1$ の値は $x=0,1$ でともに $1$ なので，$\mathbb F_2$ に根がない．2次式だから既約で，$\mathbb F_4=\mathbb F_2[x]/(x^2+x+1)$ は体である．$x$ の類を $\omega$ とすると，元は $0,1,\omega,\omega+1$ の4個で，$\omega^2=\omega+1$（標数 $2$ なので $-1=1$）．$\omega^3=\omega^2+\omega=1$，$\omega\ne1$ だから $\omega$ の位数は $3=|\mathbb F_4^\times|$．よって $\mathbb F_4^\times=\langle\omega\rangle$ は巡回群である．
 
 (3) $x^2+1$ の値は $x=0,1,2$ で $1,2,2$ なので，$\mathbb F_3$ に根がなく，既約である．よって $\mathbb F_9=\mathbb F_3[x]/(x^2+1)$ は体で，$x$ の類を $i$ とすると，元は $a+bi$（$a,b\in\mathbb F_3$）の9個，$i^2=-1$．$|\mathbb F_9^\times|=8$ である．$(1+i)^2=2i$，$(1+i)^4=(2i)^2=-4=-1\ne1$ だから，$1+i$ の位数は $4$ の約数でなく，$8$ の約数なので $8$．よって $\boldsymbol{1+i}$ は生成元である．（$i$ の位数は $4$ なので，$i$ は生成元ではない．）",有限体は素体 $\mathbb F_p$ 上の有限次元ベクトル空間なので，位数は $p^d$ になる．$p^2$ 個の元の体は，$\mathbb F_p$ 上の既約な2次式で割った剰余環として作れる．,未,,,有限体、標数、既約多項式、乗法群,null,位数が素数のべきになる理由と，既約性・巡回性の確認が書かれていなかった
+AL-FLD-1884,改訂,AL-11,単純拡大になる場合とならない場合,4,35,"\begin{enumerate}
+\item $c\in\mathbb Q$ とする．$\mathbb Q(\sqrt2+c\sqrt3)=\mathbb Q(\sqrt2,\sqrt3)$ となるための $c$ の条件を求めよ．
+\item $p$ を素数，$L=\mathbb F_p(s,t)$ を2変数の有理関数体，$K=\mathbb F_p(s^p,t^p)$ とする．$[L:K]=p^2$ であり，$L$ のすべての元 $\gamma$ が $[K(\gamma):K]\le p$ をみたすことを示せ．
+\item (2) で，$L/K$ が単純拡大でないことを示せ．また，$c\in K$ に対し $M_c=K(s+ct)$ とおくと，$c\ne d$ なら $M_c\ne M_d$ であることを示し，$L$ と $K$ の間に中間体が無限個あることを導け．
+\end{enumerate}",(1) $c\ne0$ (2)(3) 証明,"(1) $c=0$ なら $\mathbb Q(\sqrt2)$ で，$\sqrt3$ を含まないので，等しくない．
+
+$c\ne0$ とし，$\gamma=\sqrt2+c\sqrt3$ とおく．$\gamma^2=2+3c^2+2c\sqrt6$ なので $\sqrt6\in\mathbb Q(\gamma)$．
+\[\gamma=\sqrt2+c\sqrt3,\qquad\sqrt6\,\gamma=3c\sqrt2+2\sqrt3\]
+を $\sqrt2,\sqrt3$ の連立方程式とみると，係数の行列式は $2-3c^2$ で，$c^2=\frac23$ となる有理数 $c$ はないから，$0$ でない．よって $\sqrt2,\sqrt3\in\mathbb Q(\gamma)$ で，$\mathbb Q(\gamma)=\mathbb Q(\sqrt2,\sqrt3)$．求める条件は $\boldsymbol{c\ne0}$ である．
+
+(2) $K\subset K(s)\subset L$ とする．$K(s)=\mathbb F_p(s,t^p)$ である．
+
+・$s$ は $X^p-s^p\in K[X]$ の根である．$s^p$ は，多項式環 $\mathbb F_p(t^p)[s^p]$ の素元で，$K$ はその商体だから，アイゼンシュタインの判定法により，$X^p-s^p$ は $K$ 上既約である．よって $[K(s):K]=p$．
+
+・同じく，$t^p$ は $\mathbb F_p(s)[t^p]$ の素元で，$K(s)$ はその商体だから，$X^p-t^p$ は $K(s)$ 上既約で，$[L:K(s)]=p$．
+
+したがって $[L:K]=p^2$．
+
+$\gamma\in L$ を $\gamma=\frac{f(s,t)}{g(s,t)}$（$f,g$ は $\mathbb F_p$ 係数の多項式）と書く．標数 $p$ では $p$ 乗が和を保ち，$\mathbb F_p$ の元は $p$ 乗で変わらないので
+\[\gamma^p=\frac{f(s^p,t^p)}{g(s^p,t^p)}\in K.\]
+$\gamma$ は $X^p-\gamma^p\in K[X]$ の根だから，$[K(\gamma):K]\le p$．
+
+(3) $L=K(\gamma)$ となる $\gamma$ があれば，(2) から $p^2=[L:K]\le p$ となって矛盾する．よって，$L/K$ は単純拡大でない．
+
+$c\ne d$ で $M_c=M_d$ とする．$(s+ct)-(s+dt)=(c-d)t\in M_c$ で，$c-d\in K$ は $0$ でないから，$t\in M_c$．よって $s=(s+ct)-ct\in M_c$ となり，$M_c=L$．これは，$L/K$ が単純拡大でないことに反する．したがって $M_c\ne M_d$．
+
+$K$ は変数 $s^p$ のべきをすべて含むので，無限個の元をもつ．よって，中間体 $M_c$（$c\in K$）は無限個ある．",(1) は $\gamma=\sqrt2+c\sqrt3$ を2乗すると $\sqrt6$ が取り出せることを使う．(2) では，標数 $p$ の $p$ 乗が和を保つので，どの元も $p$ 乗すると $K$ に入る．そのため，1つの元で作れる拡大の次数が $p$ を超えられない．,未,,,原始元、中間体、非分離拡大、単純拡大,null,(1) の共役の数え上げの根拠，(2) の既約性の証明がなかった．(3) が別の本の例題を参照していた．題名に答えが書かれていた
 AL-GAL-031,改訂,AL-12,2次拡大の塔とガロア閉包の次数,3,45,"$\mathbb C$ の部分体の列 $\mathbb Q=K_0\subset K_1\subset\dots\subset K_r$ で，すべての $i$ について $[K_{i+1}:K_i]=2$ となるものを，2次拡大の塔とよぶ．$\alpha\in\mathbb C$ が，ある2次拡大の塔の $K_r$ に含まれるとき，$\alpha$ は「作図可能」であるという．
 \begin{enumerate}
 \item $\alpha$ が作図可能であるための必要十分条件は，$\mathbb Q(\alpha)/\mathbb Q$ のガロア閉包の次数が $2$ のべき（$1$ を含む）であることを示せ．
@@ -576,6 +603,48 @@ $c=\cos\frac{2\pi}9$ とおく．3倍角の公式から $4c^3-3c=\cos\frac{2\pi}
 (3) $f$ は $p=2$ のアイゼンシュタインの判定法で既約なので，根 $\alpha$ の次数は $4$ で，$f$ の分解体が $\mathbb Q(\alpha)$ のガロア閉包である．その次数は $|S_4|=24$ で，$2$ のべきでない．(1) により $\alpha$ は作図不可能である．
 
 \textbf{意味}　次数が $2$ のべきであることは必要だが，十分ではない．この例では，$\mathbb Q(\alpha)$ と $\mathbb Q$ の間に2次の中間体がない．あるとすれば，$S_4$ の指数 $2$ の部分群で，$\alpha$ を固定する部分群 $S_3$ を含むものに当たる．しかし，指数 $2$ の部分群は $A_4$ だけで，$S_3\not\subset A_4$ である．したがって，$\mathbb Q$ から $\mathbb Q(\alpha)$ まで2次拡大を重ねることはできない（$\mathbb Q(\alpha)$ より大きい体を通る塔もないことは，(1) から分かる）．",$\alpha$ の次数だけでは，$\alpha$ の共役がどれだけ離れているかが分からない．塔の共役もすべて重ねると，2次拡大だけでガロア拡大に届く．逆向きは，位数が2のべきの群が指数2の部分群の列をもつことに言いかえる．,未,,,作図可能性、ガロア閉包、2群、ガロア群,null,(1) の⇒でガロア閉包の次数が2のべきになる理由と，(2) の既約性の確認がなく，題名に答えが書かれていた
+AL-GAL-036,改訂,AL-12,1の63乗根の体の実部分体,4,45,"$\zeta=e^{2\pi i/63}$，$K=\mathbb Q(\zeta)\cap\mathbb R$ とする．$\operatorname{Gal}(\mathbb Q(\zeta)/\mathbb Q)\cong(\mathbb Z/63\mathbb Z)^\times$ は用いてよい．
+\begin{enumerate}
+\item $K/\mathbb Q$ がガロア拡大で，$\operatorname{Gal}(K/\mathbb Q)\cong(\mathbb Z/63\mathbb Z)^\times/\{\pm1\}$ であることを示し，その位数を求めよ．
+\item $(\mathbb Z/63\mathbb Z)^\times\cong\mathbb Z/6\mathbb Z\times\mathbb Z/6\mathbb Z$ と，$\operatorname{Gal}(K/\mathbb Q)\cong\mathbb Z/6\mathbb Z\times\mathbb Z/3\mathbb Z$ を示せ．
+\item $K$ に含まれる2次体はただ1つであることを示し，それを求めよ．
+\end{enumerate}",(1) 証明，位数 $18$ (2) 証明 (3) $\mathbb Q(\sqrt{21})$,"(1) $a\in(\mathbb Z/63\mathbb Z)^\times$ に対応する自己同型は $\zeta\mapsto\zeta^a$ である．複素共役は $\zeta\mapsto\zeta^{-1}$ なので，$-1$ に対応する．$K$ は，$\mathbb Q(\zeta)$ の元のうち複素共役で動かないものの全体だから，部分群 $\{\pm1\}$ の固定体である．$(\mathbb Z/63\mathbb Z)^\times$ はアーベル群で，$\{\pm1\}$ は正規部分群だから，ガロア理論の基本定理により，$K/\mathbb Q$ はガロア拡大で，$\operatorname{Gal}(K/\mathbb Q)\cong(\mathbb Z/63\mathbb Z)^\times/\{\pm1\}$．
+
+$\varphi(63)=\varphi(9)\varphi(7)=6\cdot6=36$ なので，位数は $\frac{36}2=\boldsymbol{18}$ である．
+
+(2) 中国剰余定理により $(\mathbb Z/63\mathbb Z)^\times\cong(\mathbb Z/9\mathbb Z)^\times\times(\mathbb Z/7\mathbb Z)^\times$．$2$ は $9$ を法として $2,4,8,7,5,1$ と，$3$ は $7$ を法として $3,2,6,4,5,1$ とまわるので，どちらの群も位数 $6$ の巡回群である．よって $(\mathbb Z/63\mathbb Z)^\times\cong\mathbb Z/6\mathbb Z\times\mathbb Z/6\mathbb Z$．
+
+$-1$ は，$(\mathbb Z/9\mathbb Z)^\times$，$(\mathbb Z/7\mathbb Z)^\times$ のそれぞれで位数 $2$ の元だから，$(3,3)$ に対応する．$G=(\mathbb Z/6\mathbb Z\times\mathbb Z/6\mathbb Z)/\langle(3,3)\rangle$ とし，$(1,0)$，$(1,-1)$ の類を $\alpha,\beta$ とする．
+
+・$2\alpha,3\alpha$ は $(2,0),(3,0)$ の類で，$0$ でない．$6\alpha=0$ だから，$\alpha$ の位数は $6$ である．
+
+・$\beta\ne0$ で，$3\beta$ は $(3,-3)=(3,3)$ の類だから $0$．よって，$\beta$ の位数は $3$ である．
+
+$(1,0)$ と $(1,-1)$ は $\mathbb Z/6\mathbb Z\times\mathbb Z/6\mathbb Z$ を生成するので，$\alpha,\beta$ は $G$ を生成する．$\mathbb Z/6\mathbb Z\times\mathbb Z/3\mathbb Z\to G$，$(m,n)\mapsto m\alpha+n\beta$ は全射準同型で，両辺の位数はどちらも $18$ だから，同型である．
+
+(3) $K$ に含まれる2次体は，$G$ の指数 $2$ の部分群と1対1に対応する．指数 $2$ の部分群 $H$ は，$G/H$ の位数が $2$ なので $2G$ を含む．$G\cong\mathbb Z/6\mathbb Z\times\mathbb Z/3\mathbb Z$ では $G/2G\cong\mathbb Z/2\mathbb Z$ だから，$H=2G$ に限る．よって，2次体はただ1つである．
+
+$\zeta^{21}=e^{2\pi i/3}$ なので，$\sqrt{-3}=2\zeta^{21}+1\in\mathbb Q(\zeta)$．また，$\zeta^9=e^{2\pi i/7}$ で，2次のガウス和
+\[g=\sum_{a=1}^6\left(\frac a7\right)\zeta^{9a}\in\mathbb Q(\zeta)\]
+は $g^2=\left(\frac{-1}7\right)7=-7$ をみたすので，$\sqrt{-7}\in\mathbb Q(\zeta)$．よって $\sqrt{-3}\sqrt{-7}=-\sqrt{21}\in\mathbb Q(\zeta)$ で，$\sqrt{21}$ は実数だから $\sqrt{21}\in K$．したがって，求める2次体は $\boldsymbol{\mathbb Q(\sqrt{21})}$ である．",実部分体は，複素共役で動かない元の体で，複素共役は $-1$ の類に対応する．2次体の個数は，商群の指数 $2$ の部分群の個数で分かる．具体的な2次体は，$\sqrt{-3}$ と $\sqrt{-7}$ の積から見つかる．,未,,,円分体、最大実部分体、ガロア群、2次部分体,null,(1) の同型と (2) の直和分解の確認，(3) で挙げた体が K に含まれることの根拠が足りなかった．題名に答えが書かれていた
+AL-GAL-038,改訂,AL-12,$x^2-2$ をくり返した多項式のガロア群,4,45,"$f(x)=x^2-2$，$f_1=f$，$f_n=f(f_{n-1})$（$n\ge2$）とし，$m=n+2$，$\zeta=e^{2\pi i/2^m}$ とする．
+\begin{enumerate}
+\item $f(2\cos\theta)=2\cos2\theta$ を用いて，$f_n$ の根が $2\cos\frac{(2k+1)\pi}{2^{n+1}}$（$0\le k<2^n$）であることを示せ．
+\item $f_n$ の $\mathbb Q$ 上の分解体は $\mathbb Q(\zeta)\cap\mathbb R$ であることを示せ．
+\item (2) の体の $\mathbb Q$ 上のガロア群が，位数 $2^n$ の巡回群であることを示せ．$(\mathbb Z/2^m\mathbb Z)^\times$ が $-1$ の類と $5$ の類で生成される部分群の直積であること（$5$ の位数は $2^{m-2}$）は用いてよい．また，$x^4-4x^2+2$ の分解体のガロア群を答えよ．
+\end{enumerate}",(1)(2)(3) 証明，$x^4-4x^2+2$ では位数 $4$ の巡回群,"(1) $f(2\cos\theta)=4\cos^2\theta-2=2\cos2\theta$ なので，$f_n(2\cos\theta)=2\cos2^n\theta$．$\theta_k=\frac{(2k+1)\pi}{2^{n+1}}$ とすると，$2^n\theta_k=k\pi+\frac\pi2$ で，$f_n(2\cos\theta_k)=0$．$0\le k<2^n$ では $0<\theta_k<\pi$ で，$\cos$ はこの範囲で単調だから，$2\cos\theta_k$ は $2^n$ 個の異なる数である．$f_n$ は $2^n$ 次なので，これが根のすべてである．
+
+(2) $\zeta=e^{i\pi/2^{n+1}}$ なので
+\[2\cos\theta_k=\zeta^{2k+1}+\zeta^{-(2k+1)}\in\mathbb Q(\zeta)\cap\mathbb R.\]
+よって，分解体を $M$ とすると，$M\subset\mathbb Q(\zeta)\cap\mathbb R$．
+
+一方，$M$ は $k=0$ の根 $\zeta+\zeta^{-1}$ を含む．$\zeta$ は $X^2-(\zeta+\zeta^{-1})X+1\in M[X]$ の根なので，$[\mathbb Q(\zeta):M]\le2$．$\mathbb Q(\zeta)\cap\mathbb R$ は，実数でない $\zeta$ を含まないから $\mathbb Q(\zeta)$ と異なり，$[\mathbb Q(\zeta):\mathbb Q(\zeta)\cap\mathbb R]\ge2$．よって $M=\mathbb Q(\zeta)\cap\mathbb R$．
+
+(3) $\operatorname{Gal}(\mathbb Q(\zeta)/\mathbb Q)\cong(\mathbb Z/2^m\mathbb Z)^\times$ で，$a$ には $\zeta\mapsto\zeta^a$ が対応する．複素共役は $-1$ に対応し，$M$ はその固定体だから
+\[\operatorname{Gal}(M/\mathbb Q)\cong(\mathbb Z/2^m\mathbb Z)^\times/\{\pm1\}.\]
+$(\mathbb Z/2^m\mathbb Z)^\times=\{\pm1\}\times\langle5\rangle$ なので，この商は $\langle5\rangle$ と同型で，位数 $2^{m-2}=2^n$ の巡回群である．
+
+$f_2(x)=(x^2-2)^2-2=x^4-4x^2+2$ なので，$n=2$ の場合にあたり，ガロア群は\textbf{位数4の巡回群}である．",$x=2\cos\theta$ とおくと，$f$ は角を2倍する操作になるので，$n$ 回くり返した式の根がすべて書ける．根は1の $2^m$ 乗根とその逆数の和だから，ガロア群は，円分体のガロア群を複素共役で割ったものになる．,未,,,反復多項式、チェビシェフ多項式、円分体、2群,null,(2) の体の一致と，(3) の群が巡回群になる理由が一言だけだった．題名に答えが書かれていた
 AL-GAL-1001,改訂,AL-12,有理関数体の自己同型と中間体,4,35,"$L=\mathbb{C}(y)$，$K=\mathbb{C}(x)\subset L$，$x=\dfrac{(y^4+1)^2}{y^4}$ とする．
 \begin{enumerate}
 \item $[L:K]=8$ を示し，$y\mapsto iy$，$y\mapsto1/y$ が $K$ 上の自己同型であることから $L/K$ がガロアで群が $D_4$ であることを示せ．
@@ -711,6 +780,46 @@ $n=4$ のとき，位数 $4$ の群は可換だから共役類は4個で，条�
 $n=6$ のとき，$G$ が可換なら共役類は6個になるので，$G$ は非可換である．位数 $6$ の非可換群は $S_3$ だけで，$S_3$ の共役類は，単位元，互換，3次の巡回置換の3個である．
 
 よって $\boldsymbol{\mathbb Z/3}$ と $\boldsymbol{S_3}$．",類等式を $|G|$ で割ると，「単位分数の和が $1$」という方程式になる．解は有限個なので，そのそれぞれが群で実現されるかを調べる．,未,,,類等式、共役類、中心化群、有限群の分類,null,"中心化群の位数の候補を絞る計算と，(4,4,2) の除外，各候補から群を決める議論がなかった．題名に答えが書かれていた"
+AL-GRP-149,改訂,AL-09,固定部分群の軌道と $X\times X$ の上の軌道,4,35,"群 $G$ が集合 $X$ に推移的に作用しているとし，$x\in X$ の固定部分群を $G_x$ とする．$X\times X$ には $g(y,z)=(gy,gz)$ で作用させる．
+\begin{enumerate}
+\item $G_x$ の $X$ の上の軌道の全体と，$G$ の $X\times X$ の上の軌道の全体の間に，全単射があることを示せ．
+\item $n\ge2$ とする．対称群 $S_n$ の $\{1,\dots,n\}$ への自然な作用について，$X\times X$ の上の軌道の個数を求めよ．
+\item $n\ge3$ とする．正 $n$ 角形の合同変換群（位数 $2n$）の，$n$ 個の頂点への作用について，$X\times X$ の上の軌道の個数を求めよ．
+\end{enumerate}",(1) 証明 (2) $2$ (3) $\left\lfloor\frac n2\right\rfloor+1$,"(1) $G_x$ の軌道 $G_xy$ に，$G$ の軌道 $G(x,y)$ を対応させる．
+
+\textbf{定義できること}　$y'=hy$（$h\in G_x$）なら，$(x,y')=(hx,hy)=h(x,y)$ なので，$G(x,y')=G(x,y)$．
+
+\textbf{単射}　$G(x,y)=G(x,y')$ なら，$g(x,y)=(x,y')$ となる $g\in G$ がある．$gx=x$ から $g\in G_x$ で，$y'=gy\in G_xy$．
+
+\textbf{全射}　$(y,z)\in X\times X$ とする．作用は推移的なので，$gy=x$ となる $g\in G$ があり，$g(y,z)=(x,gz)$．よって $G(y,z)=G(x,gz)$ で，これは $G_x(gz)$ に対応する軌道である．
+
+(2) $x=n$ とすると，$G_x$ は $\{1,\dots,n-1\}$ のすべての置換を含むので，$G_x$ の軌道は $\{n\}$ と $\{1,\dots,n-1\}$ の2つ．(1) から，個数は $\boldsymbol2$ である．
+
+(3) 頂点に，まわる順に $0,1,\dots,n-1$ と番号をつけ，$n$ を法として考える．回転 $k\mapsto k+1$ があるので，作用は推移的である．群の位数は $2n$ だから，$|G_0|=\frac{2n}n=2$ で，$G_0$ は恒等変換と，頂点 $0$ を通る対称軸についての折り返し $k\mapsto-k$ からなる．
+
+よって，$G_0$ の軌道は $\{k,-k\}$ の形である．$0\le k\le\frac n2$ の範囲の $k$ が，各軌道にちょうど1つずつある．したがって，個数は $\boldsymbol{\left\lfloor\frac n2\right\rfloor+1}$ である．","推移的なら，どの組 $(y,z)$ も，第1成分を $x$ に動かせる．動かした後に残る自由度は，$x$ を固定する元だけなので，組の軌道は，第2成分を $G_x$ で動かした軌道に対応する．",未,,,群作用、軌道、固定部分群、置換群の階数,null,軌道の対応が全単射であることの証明がなかった．題名に答えが書かれていた
+AL-GRP-1537,改訂,AL-09,$Q_8$ と $D_4$ の自己同型群,4,35,"$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ を四元数群，$D_4=\langle r,s\mid r^4=s^2=1,\ srs^{-1}=r^{-1}\rangle$ を位数8の二面体群とする．$Q_8$ が $\langle a,b\mid a^4=1,\ a^2=b^2,\ bab^{-1}=a^{-1}\rangle$（$a=i$，$b=j$）と表されることは用いてよい．
+\begin{enumerate}
+\item $|\operatorname{Aut}(Q_8)|$ を求めよ．
+\item $\operatorname{Aut}(Q_8)$ は，3つの部分群 $\langle i\rangle,\langle j\rangle,\langle k\rangle$ の置換を引き起こす．この作用が定める準同型 $\operatorname{Aut}(Q_8)\to S_3$ の核が内部自己同型の全体 $\operatorname{Inn}(Q_8)$ に等しいことを示し，$\operatorname{Aut}(Q_8)/\operatorname{Inn}(Q_8)\cong S_3$ を示せ．
+\item $|\operatorname{Aut}(D_4)|$ を求めよ．
+\end{enumerate}",(1) $24$ (2) 証明 (3) $8$,"(1) 自己同型は，生成元 $i,j$ の行き先 $(a,b)$ で決まる．位数は保たれるので，$a,b$ は位数 $4$ の元 $\pm i,\pm j,\pm k$ のどれかで，$i,j$ が可換でないから $a,b$ も可換でなく，$b\ne\pm a$ である．
+
+逆に，$a,b\in\{\pm i,\pm j,\pm k\}$，$b\ne\pm a$ とすると，$a^2=b^2=-1$，$a^4=1$，$ba=-ab$ から $bab^{-1}=-a=a^{-1}$ で，関係式がみたされる．よって，$i\mapsto a$，$j\mapsto b$ となる準同型 $Q_8\to Q_8$ がある．$\langle a\rangle$ は位数 $4$ で，$b$ を含まないから，像の位数は $4$ より大きい $8$ の約数，すなわち $8$ で，これは自己同型である．
+
+$a$ の選び方は $6$ 通り，$b$ の選び方は $4$ 通りなので，$|\operatorname{Aut}(Q_8)|=\boldsymbol{24}$．
+
+(2) $\langle i\rangle,\langle j\rangle,\langle k\rangle$ は，位数 $4$ の部分群のすべてなので，自己同型はこれらを置換し，準同型 $\pi:\operatorname{Aut}(Q_8)\to S_3$ が定まる．
+
+$\pi$ の核の元では $i\mapsto\pm i$，$j\mapsto\pm j$ となる．逆に，このような自己同型は $k=ij$ を $\pm k$ に移すので，核に入る．(1) から，核の元は $2\cdot2=4$ 個である．
+
+3つの部分群は指数 $2$ で正規なので，内部自己同型はどれも保つ．よって $\operatorname{Inn}(Q_8)\subset\operatorname{Ker}\pi$．$Q_8$ の中心は $\{\pm1\}$ だから，$|\operatorname{Inn}(Q_8)|=\frac82=4$．したがって $\operatorname{Ker}\pi=\operatorname{Inn}(Q_8)$ である．
+
+$\pi$ の像の位数は $\frac{24}4=6=|S_3|$ なので，$\pi$ は全射で，準同型定理により $\operatorname{Aut}(Q_8)/\operatorname{Inn}(Q_8)\cong S_3$．
+
+(3) $D_4$ の位数 $4$ の元は $r,r^{-1}$ だけなので，自己同型では $r\mapsto r^{\pm1}$．$s$ は $\langle r\rangle$ の外の元なので，$s$ の行き先も $\langle r\rangle$ の外の $r^ms$（$m=0,1,2,3$）である．
+
+逆に，$r'=r^{\pm1}$，$s'=r^ms$ とすると，$r'^4=1$，$s'^2=r^m(sr^ms^{-1})s^2=r^mr^{-m}=1$，$s'r's'^{-1}=r^m(sr's^{-1})r^{-m}=r'^{-1}$ で，関係式がみたされる．$r',s'$ は $D_4$ を生成するので，$r\mapsto r'$，$s\mapsto s'$ は自己同型を定める．よって $|\operatorname{Aut}(D_4)|=2\cdot4=\boldsymbol8$．",自己同型は生成元の行き先で決まり，行き先が同じ関係式をみたして群を生成すれば，必ず自己同型になる．したがって，自己同型の個数は，そのような行き先の選び方を数えればよい．,未,,,4元数群、自己同型群、外部自己同型群、2面体群,null,置換と自己同型の対応が，生成元の行き先を挙げるだけで，準同型になることの確認がなかった．題名に答えが書かれていた
 AL-GRP-162,改訂,AL-09,位数 $175$ と $245$ の群,2,25,"\begin{enumerate}
   \item 位数 175 の群は $\mathbb Z/7\times\mathbb Z/25$ か $\mathbb Z/7\times(\mathbb Z/5)^2$ に同型であることを示せ．
   \item 位数 245 の群を分類せよ．
@@ -737,6 +846,23 @@ $(\mathbb Z/19)^\times$ は位数 $18$ の巡回群なので，位数が $3$ の
 ・$\varphi(t)=7$ または $11$：$11\equiv7^2$ なので，$\varphi(t)=11$ のとき，生成元を $t'=t^2$ に取りかえると $\varphi(t')=11^2\equiv7$ となる．よってどちらの場合も同じ群になる．逆に，$7^3\equiv1\pmod{19}$ なので，$t\mapsto(a\mapsto7a)$ は準同型 $\mathbb Z/3\to\operatorname{Aut}(\mathbb Z/19)$ を定め，この半直積 $\boldsymbol{\mathbb Z/19\rtimes\mathbb Z/3}$ は実際に存在する．作用が自明でないので非可換で，$\mathbb Z/57$ と同型でない．
 
 (3) $51=3\cdot17$．(2) と同じ記号で，$\varphi:\langle t\rangle\to(\mathbb Z/17)^\times$ の像の位数は，$3$ と $16$ の公約数なので $1$ である．よって作用は自明で，$G\cong\mathbb Z/17\times\mathbb Z/3\cong\mathbb Z/51$ となり，巡回群である．",正規なシロー $p$ 部分群への，位数 $3$ の群の作用を調べる．$\operatorname{Aut}(\mathbb Z/p)$ の位数は $p-1$ なので，非自明な作用があるかどうかは $3\mid p-1$ で決まる．,未,,,シローの定理、半直積、群の分類、自己同型群,null,n_p=3 が起こらない理由と，非自明な作用が1種類の群しか与えない理由がなかった．題名に答えが書かれていた
+AL-GRP-220,改訂,AL-09,位数147の群,4,35,"\begin{enumerate}
+\item 位数147の群のシロー $7$ 部分群は正規であることを示せ．
+\item 位数147のアーベル群を，同型なものを除いてすべて挙げよ．
+\item 位数147の非アーベル群で，シロー $7$ 部分群が巡回群であるものを1つ構成せよ．
+\end{enumerate}",(1) 証明 (2) $\mathbb Z/147\mathbb Z$，$\mathbb Z/3\mathbb Z\times\mathbb Z/7\mathbb Z\times\mathbb Z/7\mathbb Z$ (3) 例：$\mathbb Z/49\mathbb Z$ の上の写像 $x\mapsto18^kx+b$ の全体,"(1) シロー $7$ 部分群の個数 $n_7$ は，$147/49=3$ の約数で，$n_7\equiv1\pmod7$ をみたす．$1,3$ のうち条件に合うのは $1$ だけなので，$n_7=1$．共役な部分群もシロー $7$ 部分群だから，ただ1つのシロー $7$ 部分群は正規である．
+
+(2) 有限アーベル群の基本定理により，位数147のアーベル群は，位数 $3$ の群と位数 $49$ のアーベル群の直積である．位数 $49$ のアーベル群は $\mathbb Z/49\mathbb Z$ と $\mathbb Z/7\mathbb Z\times\mathbb Z/7\mathbb Z$ の2つで，位数 $49$ の元の有無で区別される．$3$ と $49$ は互いに素だから，求める群は
+\[\boldsymbol{\mathbb Z/147\mathbb Z,\qquad\mathbb Z/3\mathbb Z\times\mathbb Z/7\mathbb Z\times\mathbb Z/7\mathbb Z}\]
+の2つである．
+
+(3) $18^2=324=6\cdot49+30$，$18\cdot30=540=11\cdot49+1$ なので，$18^3\equiv1\pmod{49}$．$18\not\equiv1$ だから，$\mathbb Z/49\mathbb Z$ の単数 $18$ の位数は $3$ である．
+
+$\mathbb Z/49\mathbb Z$ から自身への写像
+\[g_{k,b}(x)=18^kx+b\qquad(k\in\mathbb Z/3\mathbb Z,\ b\in\mathbb Z/49\mathbb Z)\]
+の全体を $G$ とする．$g_{k,b}\circ g_{l,c}=g_{k+l,\,18^kc+b}$ なので，$G$ は合成で閉じている．$g_{0,0}$ は恒等写像，$g_{k,b}$ の逆写像は $g_{-k,\,-18^{-k}b}$ だから，$G$ は群である．$g_{k,b}(0)=b$，$g_{k,b}(1)-g_{k,b}(0)=18^k$ から $k,b$ が決まるので，$|G|=3\cdot49=147$．
+
+$g_{1,0}\circ g_{0,1}=g_{1,18}$，$g_{0,1}\circ g_{1,0}=g_{1,1}$ で，$18\not\equiv1\pmod{49}$ だから，$G$ は非アーベル群である．シロー $7$ 部分群は $\{g_{0,b}\}\cong\mathbb Z/49\mathbb Z$ で，巡回群である．",$147=3\cdot7^2$ なので，シローの定理でシロー $7$ 部分群は1つに決まる．非アーベル群を作るには，位数 $3$ の元が $\mathbb Z/49\mathbb Z$ に自明でなく作用すればよく，$3$ 乗して $1$ になる $1$ 以外の単数を探すことになる．,未,,,シローの定理、半直積、有限アーベル群、群の分類,null,(2) の根拠と，(3) の群が非アーベルであることの確認がなかった．題名に答えが書かれていた
 AL-GRP-222,改訂,AL-09,半直積 $\mathbb Z/7\rtimes\mathbb Z/6$ の分類,4,40,"\begin{enumerate}
 \item $H$ を群，$K$ を\textbf{有限}巡回群，$\varphi_1,\varphi_2:K\to\operatorname{Aut}H$ を準同型とする．$\varphi_1(K)=\varphi_2(K)$ ならば，$\varphi_2=\varphi_1\circ\alpha$ となる $\alpha\in\operatorname{Aut}K$ があることを示し，$H\rtimes_{\varphi_1}K\cong H\rtimes_{\varphi_2}K$ を導け．
 \item 半直積 $\mathbb Z/7\rtimes_\varphi\mathbb Z/6$ の同型類の個数を求めよ．
@@ -1052,6 +1178,86 @@ AL-REP-600,改訂,AL-13,誘導指標の分解と部分群の指数,3,30,"有限�
 (3) $1^G$ は $G/H$（3点）への置換指標である．$D_4$ は $\{1,2,3,4\}$ を2組に分ける3通りの分け方の1つの固定群なので，$G/H$ への作用は，$S_4$ の，3通りの分け方への作用である．これは全射 $S_4\to S_3$ と，$S_3$ の3点への作用の合成である．$S_3$ の3点への置換指標は $1+\rho$ で，$\rho$ を $S_4$ に引き戻すと2次元の既約指標 $W$ になるから，$1^G=1+W$．よって $\sum d_i^2=\boldsymbol2<3$．
 
 等号の例：$H=\{1\}$，$\psi=1$ とすると，$\psi^G$ は正則指標で，$d_i=\chi_i(1)$．$\sum\chi_i(1)^2=|G|=[G:H]$ となる．","$\sum d_i^2$ は $\langle\psi^G,\psi^G\rangle$ に等しく，相互律で「$\psi^G$ を $H$ に制限したときの $\psi$ の重複度」に変わる．重複度は次元を比べて押さえられる．誘導の分解も，相互律により，既約表現の制限を見れば求まる．",未,,,誘導表現、Frobenius相互律、指標、対称群,null,(1) の重複度の評価と，(2)(3) の誘導指標の分解の計算が書かれていなかった
+AL-RNG-052,改訂,AL-10,平面曲線の特異点と $\dim\mathfrak m^n/\mathfrak m^{n+1}$,4,45,"$f\in\mathbb C[x,y]$，$f(0,0)=0$，$f\ne0$ とし，$A=\mathbb C[x,y]/(f)$，$\mathfrak m=(\bar x,\bar y)$，$\mathfrak p=(x,y)$ とする．$f$ の最低次の部分を $f_\ell$，その次数を $\ell\ge1$ とする．
+\begin{enumerate}
+\item $n\ge\ell$ のとき $\dim_{\mathbb C}\mathfrak m^n/\mathfrak m^{n+1}=\ell$，$0\le n<\ell$ のとき $n+1$ であることを示せ．
+\item $f=y-x^2$，$y^2-x^3$，$y^2-x^2-x^3$，$xy(x-y)$ のそれぞれについて，$\ell$ と，すべての $n\ge0$ での $\dim\mathfrak m^n/\mathfrak m^{n+1}$ を求めよ．
+\item 環 $\operatorname{gr}A=\bigoplus_{n\ge0}\mathfrak m^n/\mathfrak m^{n+1}$（積は $A$ の積から定まる）は $\mathbb C[x,y]/(f_\ell)$ と同型であることを示せ．これを用いて，(2) の数列では区別できない $y^2-x^3$ と $y^2-x^2-x^3$ を区別せよ．
+\end{enumerate}","(1) 証明 (2) 順に $\ell=1$：$1,1,1,\dots$／$\ell=2$：$1,2,2,\dots$／$\ell=2$：$1,2,2,\dots$／$\ell=3$：$1,2,3,3,\dots$ (3) 証明，$\operatorname{gr}A$ が $0$ でないべき零元をもつかどうかで区別できる","$n$ 次の同次式の空間を $P_n$ とする．$\dim P_n=n+1$．
+
+\textbf{準備}　$h\in P_n$ を $\mathfrak m^n/\mathfrak m^{n+1}$ の元に移す写像 $\theta_n:P_n\to\mathfrak m^n/\mathfrak m^{n+1}$ は全射である（$\mathfrak m^n$ は $\bar x,\bar y$ の $n$ 次の単項式で生成され，係数の定数項以外は $\mathfrak m^{n+1}$ に入る）．その核が $f_\ell P_{n-\ell}$（$n<\ell$ なら $0$）であることを示す．
+
+$\theta_n(h)=0$ とすると，$h\in\mathfrak p^{n+1}+(f)$ なので，$h=gf+r$（$r\in\mathfrak p^{n+1}$）と書ける．$h\ne0$ なら，$gf=h-r$ の最低次の部分は $h$ である．$g$ の最低次の部分を $g_m$ とすると，$\mathbb C[x,y]$ は整域なので，$gf$ の最低次の部分は $g_mf_\ell$．よって $h=g_mf_\ell$，$m=n-\ell\ge0$ となる．
+
+逆に，$h=gf_\ell$（$g\in P_{n-\ell}$）なら，$h-gf=-g(f-f_\ell)\in\mathfrak p^{n+1}$ なので，$\theta_n(h)=0$．
+
+(1) 準備から，$n\ge\ell$ では
+\[\dim\mathfrak m^n/\mathfrak m^{n+1}=\dim P_n-\dim P_{n-\ell}=(n+1)-(n-\ell+1)=\ell,\]
+$n<\ell$ では $\dim P_n=n+1$．
+
+(2) $f_\ell$ は順に $y$，$y^2$，$y^2-x^2$，$xy(x-y)$ である．(1) から
+
+・$y-x^2$：$\boldsymbol{\ell=1}$，すべての $n$ で $1$．
+
+・$y^2-x^3$ と $y^2-x^2-x^3$：$\boldsymbol{\ell=2}$，$n=0$ で $1$，$n\ge1$ で $2$．
+
+・$xy(x-y)$：$\boldsymbol{\ell=3}$，$n=0,1$ で順に $1,2$，$n\ge2$ で $3$．
+
+(3) $\theta_n$ を合わせた写像 $\theta:\mathbb C[x,y]=\bigoplus P_n\to\operatorname{gr}A$ は，積を保つので全射の環準同型である．準備により，核は $\bigoplus_nf_\ell P_{n-\ell}=(f_\ell)$ なので，$\operatorname{gr}A\cong\mathbb C[x,y]/(f_\ell)$．
+
+・$f=y^2-x^3$：$\operatorname{gr}A\cong\mathbb C[x,y]/(y^2)$ で，$\bar y\ne0$，$\bar y^2=0$ だから，$0$ でないべき零元がある．
+
+・$f=y^2-x^2-x^3$：$\operatorname{gr}A\cong\mathbb C[x,y]/((y-x)(y+x))$．$h^k$ が $(y-x)(y+x)$ で割り切れれば，$y-x$ と $y+x$ は互いに素な既約元なので，$h$ も割り切れる．よって，$0$ でないべき零元はない．
+
+したがって，2つの環 $A$ の間に，$\mathfrak m$ どうしを対応させる同型はない．最低次の部分 $f_\ell=0$ は原点での接線を表し，前者は重なった1本の直線，後者は異なる2本の直線である．",$\mathfrak m^n/\mathfrak m^{n+1}$ は，$n$ 次の同次式のうち，$f$ の倍数の最低次の部分として現れるものを $0$ とみなした空間である．多項式の積の最低次の部分は，最低次の部分の積なので，$0$ になるのは $f_\ell$ の倍数だけになる．,未,,,重複度、ヒルベルト関数、特異点、接錐,null,(1) の「$f$ の倍数の分を引く」計算の根拠と，(3) で接錐が環の性質として区別に使える理由がなかった．題名に答えが書かれていた
+AL-RNG-1044,改訂,AL-10,楕円曲線の座標環の素イデアル,4,35,"$R=\mathbb Q[x,y]/(y^2-x(x-1)(x-2))$，$\mathfrak p=(x-1,y)R$ とする．$R$ の元は，$h_0(x)+h_1(x)y$（$h_0,h_1\in\mathbb Q[x]$）の形にただ1通りに書ける．
+\begin{enumerate}
+\item $R/\mathfrak p\cong\mathbb Q$ を示し，$\mathfrak p$ が極大イデアルであることを示せ．
+\item $\mathfrak p^2=(x-1)R$ を示し，$\dim_{\mathbb Q}R/\mathfrak p^2$ を求めよ．
+\item $\sigma(y)=-y$ で定まる $R$ の $\mathbb Q[x]$ 上の自己同型 $\sigma$ と，$N(h)=h\,\sigma(h)$ を用いて，$\mathfrak p$ が単項イデアルでないことを示せ．
+\end{enumerate}",(1) 証明 (2) 証明，$2$ (3) 証明,"$x(x-1)(x-2)$ は $\mathbb Q[x]$ の元の平方でないので，$y^2-x(x-1)(x-2)$ は既約で，$R$ は整域である．$t=x-1$ とおくと，$x(x-2)=t^2-1$ なので，$R$ では $y^2=t(t^2-1)=t^3-t$．
+
+(1) $x=1$，$y=0$ は $y^2=x(x-1)(x-2)$ をみたすので，$y^2-x(x-1)(x-2)\in(x-1,y)$．よって $R/\mathfrak p\cong\mathbb Q[x,y]/(x-1,y)\cong\mathbb Q$．これは体なので，$\mathfrak p$ は極大イデアルである．
+
+(2) $\mathfrak p^2$ は $t^2,ty,y^2$ で生成される．$y^2=t(t^2-1)$ なので，どれも $t$ の倍数で，$\mathfrak p^2\subset(t)$．逆に，$t=t\cdot t^2-y^2\in\mathfrak p^2$ なので，$(t)\subset\mathfrak p^2$．よって $\mathfrak p^2=(x-1)R$．
+
+$R/\mathfrak p^2=R/(x-1)\cong\mathbb Q[y]/(y^2)$ なので，次元は $\boldsymbol2$ である．
+
+(3) $h=h_0+h_1y$ とすると
+\[N(h)=h_0^2-h_1^2y^2=h_0^2-h_1^2\,x(x-1)(x-2)\in\mathbb Q[x]\]
+で，$\sigma$ は環の準同型だから $N(gh)=N(g)N(h)$．$u$ が $R$ の単数なら $N(u)N(u^{-1})=1$ なので，$N(u)$ は $\mathbb Q[x]$ の単数，すなわち $0$ でない定数である．
+
+$\mathfrak p=(h)$ と仮定する．(2) から $(h^2)=\mathfrak p^2=(t)$ で，$R$ は整域だから，$h^2=ut$ となる単数 $u$ がある．ノルムをとると $N(h)^2=N(u)N(t)=N(u)t^2$．$N(u)$ は定数なので，$N(h)$ は $x$ について1次である．
+
+ところが，$h_0^2$ の次数は偶数，$h_1^2x(x-1)(x-2)$ の次数は $3$ 以上の奇数（それぞれ $0$ でない場合）なので，最高次の項は打ち消し合わず，$N(h)$ の次数は，偶数か $3$ 以上の奇数である．$1$ にはならないので，矛盾する．よって，$\mathfrak p$ は単項イデアルでない．",$\mathfrak p=(h)$ なら，$\mathfrak p^2=(x-1)$ から $h^2$ は $x-1$ の単数倍になり，$N(h)$ は $x$ の1次式でなければならない．一方，$N(h)$ の次数は，曲線の式が3次であるために，$1$ になれない．,未,,,Dedekind環、イデアル類群、楕円曲線、ノルム,null,(3) のノルムの計算で，単数のノルムが定数であることなどの確認がなかった．題名に答えが書かれていた
+AL-RNG-1080,改訂,AG-62,4次有理正規曲線の割線と接線,4,35,"代数閉体 $k$（標数 $0$）の上で，$C\subset\mathbb P^4$ を，$v(s,t)=(s^4,s^3t,s^2t^2,st^3,t^4)$ による $\mathbb P^1$ の像とする．座標を $x_0,\dots,x_4$ とし
+\[\Delta(x)=\det\begin{pmatrix}x_0&x_1&x_2\\x_1&x_2&x_3\\x_2&x_3&x_4\end{pmatrix}\]
+とおく．既約曲線を含まない超平面とその曲線との交点の個数が，曲線の次数以下であることは用いてよい．
+\begin{enumerate}
+\item $\mathbb P^n$ の既約曲線で，どの超平面にも含まれないものの次数は $n$ 以上であることを示せ．
+\item $C$ の割線（$C$ の相異なる2点を通る直線）と接線は，すべて $\Delta=0$ に含まれることを示せ．また，割線の和集合の閉包が3次元であることを示せ．
+\item $\mathbb P^4$ の空でない開集合 $U$ で，$U$ のどの点も $C$ の割線や接線の上にないものがあることを示せ．
+\end{enumerate}",(1)(2)(3) 証明,"(1) 次数を $d$ とし，$d<n$ と仮定する．曲線の相異なる $d+1$ 点をとると，$d+1\le n$ なので，これらを含む超平面 $H$ がある．曲線は $H$ に含まれないのに，交点が $d+1$ 個以上あり，矛盾する．
+
+(2) \textbf{行列式}　$x$ から作る行列を $M(x)$ と書く．$w(s,t)=(s^2,st,t^2)^T$ とすると，$v$ の第 $i+j$ 成分は $w$ の第 $i$ 成分と第 $j$ 成分の積なので（$i,j=0,1,2$），$M(v)=ww^T$．
+
+・割線の点 $\lambda v(P)+\mu v(Q)$ では，$M=\lambda w(P)w(P)^T+\mu w(Q)w(Q)^T$ で，階数は $2$ 以下である．
+
+・$(s,t)$ での接線は，$v$ と，$v$ の $s,t$ による偏微分で張られる．$M(\partial v)=(\partial w)w^T+w(\partial w)^T$ なので，接線の点での $M$ は $w\,a^T+a\,w^T$ の形（$a$ は $w,\partial_sw,\partial_tw$ の1次結合）になり，階数は $2$ 以下である．
+
+よって，どちらの点でも $\Delta=0$．
+
+\textbf{次元}　割線の和集合の閉包を $S$ とする．$C\times C$ から対角線を除いたものを $B$（2次元）とし，$\{(P,Q,z)\mid(P,Q)\in B,\ z\in\text{直線 }PQ\}$ を $T$ とすると，$T$ は既約で3次元，$S$ は $T$ から $\mathbb P^4$ への射影の像の閉包である．よって $\dim S\le3$ で，$S$ の一般の点の上に有限個の点しかなければ，$\dim S=3$ である．
+
+$C$ の相異なる5点 $v(s_i,t_i)$ は1次独立である（ファンデルモンドの行列式）．よって，相異なる4点以下も1次独立である．$z\notin C$ が，相異なる2本の割線 $PQ$，$P'Q'$ の上にあるとする．2本の直線は $z$ で交わるので，1つの平面に含まれる．
+
+・$P,Q,P',Q'$ が相異なるなら，4点が平面に含まれ，1次独立であることに反する．
+
+・$P=P'$ なら，$Q\ne Q'$ で，2直線の交点は $P$ だけだから $z=P\in C$ となり，反する．ほかの2点が一致するときも同様である．
+
+したがって，$C$ の上にない $z$ を通る割線は高々1本で，$z$ の上の $T$ の点は，$P,Q$ の順序を考えて高々2個である．割線は $C$ の上にない点を含むので，$\dim S=3$．
+
+(3) $U=\{x\in\mathbb P^4\mid\Delta(x)\ne0\}$ は開集合である．$x_2=1$，ほかの座標が $0$ の点では $\Delta=-1\ne0$ なので，$U$ は空でない．(2) から，割線と接線の点では $\Delta=0$ なので，$U$ の点は，どの割線の上にも接線の上にもない．","$v(s,t)$ を行列に並べると，$w=(s^2,st,t^2)$ から作った階数1の行列になる．割線の点はその2つの和なので，階数が2以下に下がる．次元を数えるには，割線の上の，$C$ に属さない点を通る割線が1本しかないことを使う．",未,,,有理正規曲線、割線多様体、カタレクティカント、次元計算,null,割線の和集合が3次元であることが，パラメータの個数だけで説明されていた．接線の扱いもなかった．題名に答えが書かれていた
 AL-RNG-1213,改訂,AG-62,特異点をもつ3次曲線の非特異点のなす群,3,35,"$\mathbb C$ 上で考える．3次曲線 $C$ の非特異点の集合を $C_{\mathrm{ns}}$ と書く．特異点を通らない直線は，$C$ と，重複をこめて3つの非特異点で交わる．曲線は射影平面 $\mathbb P^2$ の中で考え（(2) の式は $y^2z=x^3+x^2z$ の $z=1$ の部分である），変曲点 $O=(0:1:0)$ を固定する．，「3点 $P,Q,R$ が（重複をこめて）1直線と $C$ の交わりである $\iff P+Q+R=O$」となる，$O$ を単位元とする可換群の構造を調べる．
 \begin{enumerate}
 \item 尖点をもつ $y^2z=x^3$ の非特異点の全体は，$t\mapsto(t:1:t^3)$（$t\in\mathbb C$）で表されることを示せ．$t_1,t_2,t_3$ に対応する3点が1直線と $C$ の交わりであることは $t_1+t_2+t_3=0$ と同値であることを示し，$C_{\mathrm{ns}}$ が加法群 $\mathbb C$ と同型な群になることを導け．
@@ -1183,6 +1389,44 @@ $D$ どうしは異なる点を選べば交わらないので $D^2=0$，同様�
 ・それ以外では，後者が前者の $\lambda$ 倍となる．第4成分から $x_3=0$，第3成分から $\lambda x_2=0$．$\lambda=0$ なら $x_0=x_1=0$，$x_2^2=x_0x_1=0$ となって不適．$x_2=0$ なら $x_0x_1=0$ と $x_0^3+x_1^3=0$ から $x_0=x_1=0$ となって不適．
 
 よって $C$ は滑らかで，(2) により種数は $4$ である．$C$ を含む2次曲面は $Q$ だけである（別の2次曲面 $Q'$ も $C$ を含むとすると，$Q$ は既約なので $Q\cap Q'$ は次数 $4$ の曲線となり，次数 $6$ の $C$ を含めない）．したがって，この $C$ は $\mathbb P^3$ の滑らかな2次曲面には含まれない．",曲面の上の曲線の種数は，曲面の標準因子と曲線自身の自己交点だけで決まる（随伴公式）．2次曲面が滑らかなら $\mathbb P^1\times\mathbb P^1$ なので，2通りの計算ができる．,未,,,随伴公式、種数、完全交叉、2次曲面,null,(3) は 2次曲面が滑らかでないと偽（2次錐の上の完全交叉がある）．仮定を足し，反例を解説に書いた
+AL-RNG-681,改訂,AG-62,$\mathbb P^4$ の非退化な4次曲線,4,35,"代数閉体の上で，$C\subset\mathbb P^4$ を既約で非退化（どの超平面にも含まれない）な4次曲線とする．既約曲線 $C$ を含まない超平面と $C$ の交点の個数は，重複度をこめて $C$ の次数に等しいことを用いてよい．
+\begin{enumerate}
+\item $C$ の相異なる5点は1つの超平面に含まれず，相異なる4点は1つの平面に含まれないことを示せ．
+\item $C$ の非特異点 $p$ からの射影を用いて，$C$ が有理曲線であることを示せ．$\mathbb P^3$ の既約で非退化な3次曲線が $\mathbb P^1$ と同型であることは用いてよい．
+\item 曲線 $[s^4:s^3t:s^2t^2:st^3:t^4]$ の上で $0$ になる，$\mathbb P^4$ の2次形式全体のなす線形空間の次元を求めよ．
+\end{enumerate}",(1)(2) 証明 (3) $6$,"(1) 相異なる5点が超平面 $H$ に含まれるとすると，$C\not\subset H$ なのに交点が5個以上あり，次数 $4$ に反する．
+
+相異なる4点が平面 $\Lambda$ に含まれるとする．$C$ は非退化なので $C\not\subset\Lambda$ で，$q\in C\setminus\Lambda$ がとれる．$\Lambda$ と $q$ を含む超平面は，$C$ の相異なる5点を含み，上のことに反する．
+
+(2) $\nu:\tilde C\to C$ を正規化とし，$p$ の上の点を $P$ とする（$p$ は非特異点なので1点である）．超平面 $H$ の引き戻しは，$\tilde C$ の上の次数 $4$ の因子 $\nu^*H$ である．
+
+$p$ を通る超平面だけを考える．$p$ での $C$ の接線を含まない $H$ では，$\nu^*H$ の $P$ での重複度は $1$ なので，これらの $\nu^*H$ に共通に含まれる $P$ の重複度は $1$ である．また，$p$ を通る超平面の全体の共通部分は $\{p\}$ なので，ほかに共通の点はない．よって，$p$ からの射影は，写像 $\varphi:\tilde C\to\mathbb P^3$ に広がり，$\mathbb P^3$ の平面の引き戻しは $\nu^*H-P$ で，次数は $3$ である．
+
+像を $C'$ とする．$C'$ が平面に含まれれば，$C$ が $p$ を通る超平面に含まれることになるので，$C'$ は非退化である．$C'$ の3点を通る平面は $C'$ を含まず，3個以上の交点をもつので，$\deg C'\ge3$．一方，$\deg\varphi\cdot\deg C'=3$ だから，$\deg C'=3$，$\deg\varphi=1$．
+
+よって，$\varphi$ は $\tilde C$ から $C'$ への双有理写像で，$C'$ は $\mathbb P^3$ の既約で非退化な3次曲線だから，$\mathbb P^1$ と同型である．したがって，$C$ は $\mathbb P^1$ と双有理，すなわち有理曲線である．
+
+(3) 5変数の2次形式の空間は，$x_ix_j$（$0\le i\le j\le4$）を基底とし，15次元である．$x_i=s^{4-i}t^i$ を代入する写像は，$x_ix_j$ を $s^{8-(i+j)}t^{i+j}$ に移す．$i+j$ は $0$ から $8$ までのすべての値をとるので，この写像は，$s,t$ の8次形式の空間（9次元）への全射である．求める空間はその核なので，次元は $15-9=\boldsymbol6$ である．",次数が小さいので，曲線の少ない点を通る超平面を作るだけで，交点が多すぎるという矛盾が出る．点 $p$ から射影すると，$p$ での交点1つ分だけ次数が下がり，1つ低い次元の，すでに分かっている場合に帰着する．,未,,,有理正規曲線、ねじれ3次曲線、射影、代数幾何,null,(2) で射影が双有理で像が3次であることの理由が一言だけだった．題名に答えが書かれていた
+AL-RNG-687,改訂,AG-62,特別な根をもつ2変数形式の軌跡,4,35,"標数 $0$ の代数閉体 $k$ の上で，$0$ でない2変数 $n$ 次形式を定数倍を除いて考え，その全体を係数により $\mathbb P^n$ とみなす．$d$ 次元の既約な閉集合 $V\subset\mathbb P^n$ の次数とは，余次元 $d$ の一般の線形部分空間と $V$ の交点の個数である．超曲面の次数は，それを定義する既約多項式の次数に等しい．
+\begin{enumerate}
+\item $n=3$ のとき，1次形式の3乗の全体 $X$ の次数を求めよ．
+\item $n=3$ のとき，重根をもつ形式の全体 $Y$ は，$ax^3+bx^2y+cxy^2+dy^3$ の判別式 $D=b^2c^2-4ac^3-4b^3d-27a^2d^2+18abcd$ の零点集合であることを示せ．また，$D$ が既約であることを示し，$Y$ の次数を求めよ．
+\item $n=4$ のとき，2次形式の平方の全体 $Z$ の次元と次数を求めよ．
+\end{enumerate}",(1) $3$ (2) 証明，次数 $4$ (3) 次元 $2$，次数 $4$,"(1) $l=sx+ty$ とすると，$l^3=s^3x^3+3s^2t\,x^2y+3st^2\,xy^2+t^3y^3$．写像 $\mathbb P^1\to\mathbb P^3$，$[s:t]\mapsto[l^3]$ の像が $X$ である．$l^3$ の根は $l$ を定数倍を除いて決めるので，この写像は単射である．平面 $\alpha a+\beta b+\gamma c+\delta d=0$ との交点は
+\[\alpha s^3+3\beta s^2t+3\gamma st^2+\delta t^3=0\]
+の解 $[s:t]$ に対応する．標数は $0$ なので，左辺はすべての3次形式をとり，一般の平面では相異なる3つの解をもつ．よって，$X$ の次数は $\boldsymbol3$ である．
+
+(2) \textbf{零点集合}　$a\ne0$ のとき，$D$ は，3次式 $ax^3+bx^2+cx+d$ の判別式 $a^4\prod_{i<j}(\alpha_i-\alpha_j)^2$ なので，$D=0$ は重根をもつことと同値である．$a=0$ のとき，形式は $y(bx^2+cxy+dy^2)$ で，重根をもつのは，$y$ が2次の因子を割る（$b=0$）か，2次の因子が重根をもつ（$c^2-4bd=0$）ときである．$a=0$ では $D=b^2(c^2-4bd)$ なので，これも $D=0$ と同値である．
+
+\textbf{既約性}　$D$ を $a$ の2次式とみると
+\[D=-27d^2a^2+(18bcd-4c^3)a+(b^2c^2-4b^3d).\]
+$a^2$ の係数の既約因子は $d$ だけで，$d$ は $a$ の係数を割らないので，係数に共通の因子はない．よって，ガウスの補題により，$D$ が可約なら，$k(b,c,d)$ の上で $a$ の1次式の積になり，$a$ についての判別式が平方になる．しかし
+\[(18bcd-4c^3)^2+108d^2(b^2c^2-4b^3d)=16(c^2-3bd)^3\]
+で，$c^2-3bd$ は既約だから，これは平方でない．したがって $D$ は既約である．$D$ は4次なので，$Y$ の次数は $\boldsymbol4$ である．
+
+(3) $q=ux^2+vxy+wy^2$ とすると，$q^2$ の係数は $(u^2,\ 2uv,\ v^2+2uw,\ 2vw,\ w^2)$ で，$(u,v,w)\ne0$ なら $0$ にならない．よって，写像 $\varphi:\mathbb P^2\to\mathbb P^4$，$[q]\mapsto[q^2]$ が定まり，像が $Z$ である．$q^2=cq'^2$ なら $(q-\sqrt c\,q')(q+\sqrt c\,q')=0$ で，$q$ と $q'$ は定数倍だから，$\varphi$ は単射である．よって $Z$ は $\boldsymbol2$ 次元である．
+
+$\mathbb P^4$ の超平面を $\varphi$ で引き戻すと，$u^2,uv,v^2+2uw,vw,w^2$ の1次結合で定まる2次曲線になる．この5つの2次式は共通零点をもたない．標数は $0$ なので，ベルティーニの定理により，一般の2つの超平面を引き戻した2次曲線は，どの交点でも横断的に交わる．ベズーの定理により，交点はちょうど $2\cdot2=4$ 個である．$\varphi$ は単射だから，$Z$ と，一般の余次元 $2$ の線形部分空間との交点も4個で，次数は $\boldsymbol4$ である．",$X$ と $Z$ は，射影空間から多項式で与えられる単射の像なので，交点の個数はもとの空間で数えられる．$Y$ は1つの方程式で決まるので，方程式の次数が答えになるが，そのためには，方程式が余分な重複をもたないこと（既約性）を確かめる必要がある．,未,,,2元形式、判別式、有理正規曲線、ヴェロネーゼ写像,null,次数の意味が書かれておらず，(2) の判別式の既約性と，(3) の交点が相異なることの確認がなかった
 AN-07-008,改訂,AN-07,上半平面のディリクレ問題とポアソン核,4,40,"$y\ge0$ で連続，$y>0$ で有界な調和関数 $u(x,y)$ で，境界値 $u(x,0)=h(x)$（$h$ は有界な連続関数）をとるものを求める．フーリエ変換は $\hat f(\xi)=\displaystyle\int_{-\infty}^{\infty}f(x)e^{-ix\xi}dx$ とする．
 \begin{enumerate}
 \item フーリエ変換についての計算が許されるとして，$x$ についてフーリエ変換し，有界性を用いて $\hat u(\xi,y)=e^{-y|\xi|}\hat h(\xi)$ を導け．さらに $e^{-y|\xi|}$ の逆変換であるポアソン核 $P_y(x)$ を求めよ．また，$h$ が有界な連続関数のとき，$u=P_y*h$ が実際に有界な調和関数で，$(x,y)\to(x_0,0)$ のとき $u(x,y)\to h(x_0)$ となることを示せ．
@@ -2207,6 +2451,27 @@ GE-ATP-071,改訂,GE-16,不動点・対蹠点をもたない球面の自己写�
 (4) $f(x)=x$ となる点がなければ (3) により $\deg f=(-1)^{k+1}$，$f(y)=-y$ となる点がなければ (2) により $\deg f=1$．対偶をとれば前半が得られる．
 
 \textbf{逆は成り立たない．} $f(x_1,x_2,\dots,x_{k+1})=(-x_1,x_2,\dots,x_{k+1})$ は，$x_1=0$ の点を固定し，$(\pm1,0,\dots,0)$ を対蹠点に移すが，$\deg f=-1$ である．$k$ が偶数なら $(-1)^{k+1}=-1$ に等しいので反例になる．$k$ が奇数のときは，2つの座標 $x_1,x_2$ の符号を変える写像を考えると，$k\ge3$ では $x_1=x_2=0$ の点を固定し，$(1,0,\dots,0)$ を対蹠点に移し，$\deg f=(-1)^2=1$ なので反例になる．$k=1$ のときは，$S^1$ の点を角度で表して $f(\theta)=\theta+\pi\sin\theta$ とすると，$t\mapsto\theta+t\pi\sin\theta$（$0\le t\le1$）により恒等写像とホモトピックなので $\deg f=1$ であり，$f(0)=0$，$f(\frac\pi2)=\frac{3\pi}2=\frac\pi2+\pi$ だから固定点も対蹠点に移る点ももつ．",$f(x)$ と $\pm x$ を結ぶ線分が原点を通らなければ，線分を球面に射影してホモトピーが作れる．原点を通るのは，2点がちょうど対蹠点のときだけである．,未,,,写像度、ホモトピー、対蹠写像、球面,null,ホモロジーの次数と k の範囲が書かれておらず，解答が方針だけだった
+GE-ATP-082,改訂,GE-16,不等式で切り取った球面の一部のホモトピー型,4,35,"$S^2=\{x^2+y^2+z^2=1\}\subset\mathbb R^3$ とする．
+\begin{enumerate}
+\item $Z=S^2\cap\{xy\ge0\}$ に単体分割を与え，オイラー標数とホモトピー型を求めよ．
+\item $Y=S^2\cap\{xyz\ge0\}$ のオイラー標数とホモトピー型を求めよ．
+\end{enumerate}",(1) $\chi(Z)=0$，$S^1$ とホモトピー同値（単体分割は解説） (2) $\chi(Y)=-2$，3つの円の一点和とホモトピー同値,"座標軸の上の点を $a_\pm=(\pm1,0,0)$，$b_\pm=(0,\pm1,0)$，$c_\pm=(0,0,\pm1)$ とする．座標平面は，$S^2$ を，$a_\pm,b_\pm,c_\pm$ から1つずつ選んだ3点を頂点とする8つの球面三角形に分ける．これは，正八面体の表面と同じ単体分割である．
+
+(1) $Z$ は，$x,y\ge0$ の部分と $x,y\le0$ の部分の和なので，4つの三角形
+\[a_+b_+c_+,\quad a_+b_+c_-,\quad a_-b_-c_+,\quad a_-b_-c_-\]
+とその辺・頂点からなる．これが単体分割である．頂点は $6$ 個．辺は，符号 $\pm$ のそれぞれについて $a_\pm b_\pm$，$a_\pm c_+$，$a_\pm c_-$，$b_\pm c_+$，$b_\pm c_-$（同じ符号どうし）の $5$ 本で，合わせて $10$ 本．面は $4$ 個．よって
+\[\chi(Z)=6-10+4=\boldsymbol0.\]
+
+三角形 $a_+b_+c_+$ の辺 $b_+c_+$ は，ほかの面に含まれないので，三角形を，この辺から，残りの2辺 $a_+b_+$，$a_+c_+$ の和に縮められる．$a_+b_+c_-$ も同じく，$a_+b_+$，$a_+c_-$ の和に縮められる．残った辺 $a_+b_+$ は，$b_+$ がほかの辺に含まれないので，$a_+$ に縮められる．これらの変形は $c_\pm$ を動かさない．$x,y\le0$ の部分も同様に変形すると，$Z$ は，閉じた折れ線 $c_+a_+c_-a_-c_+$ に変形レトラクトする．よって，$Z$ は $\boldsymbol{S^1}$ \textbf{とホモトピー同値}である．
+
+(2) $Y$ は，$x,y,z$ の符号の積が負でない部分なので，4つの三角形
+\[a_+b_+c_+,\quad a_+b_-c_-,\quad a_-b_+c_-,\quad a_-b_-c_+\]
+からなる．どの2つも，ちょうど1つの頂点を共有し，辺は共有しない．頂点は $6$ 個，辺は $3\cdot4=12$ 本，面は $4$ 個なので
+\[\chi(Y)=6-12+4=\boldsymbol{-2}.\]
+
+各三角形は，3頂点を動かさずに，中心と3頂点を結ぶ3本の線分の和に変形レトラクトする（円板から，境界の3つの開いた弧の側を押し込めばよい）．4つの三角形で同時に行うと，$Y$ は，頂点が $6+4=10$ 個，辺が $3\cdot4=12$ 本のグラフに変形レトラクトする．どの2つの三角形も頂点を共有するので，このグラフは連結である．連結なグラフは，極大木を1点に縮めると円の一点和になり，円の個数は
+\[12-(10-1)=3.\]
+よって，$Y$ は\textbf{3つの円の一点和とホモトピー同値}である．",座標平面は球面を8つの三角形（正八面体の面）に分けるので，$Z$ も $Y$ も，その面をいくつか集めたものになる．三角形の辺や面を，ほかと共有する点を動かさずに縮めると，グラフが残る．,未,,,オイラー標数、単体分割、ホモトピー型、一点和,null,(1) の単体分割が具体的に書かれておらず，ホモトピー同値の根拠も一言だった．題名に答えが書かれていた
 GE-ATP-134,改訂,GE-16,2成分絡み目の補空間の $H_1$ と基本群,3,35,"$S^3=\{(z_1,z_2)\in\mathbb C^2\mid|z_1|^2+|z_2|^2=1\}$ の中の次の2つの絡み目を考える．
 
 ・$L_0$：互いに交わらない2つの（丸い）閉球体 $B_1,B_2$ の内部に1つずつ置いた，結ばれていない円周 $K_1,K_2$ の和（自明な2成分絡み目）
@@ -2233,6 +2498,49 @@ $\pi_1(U)$ を求める．$S^3\setminus K_1$ は $U$ と，$B'$ を少し広げ�
 \textbf{$L_1$}　$K_1=\{z_1=0\}$ なので，$S^3\setminus K_1=\{z_1\ne0\}$ は $(z_1,z_2)\mapsto\left(\frac{z_1}{|z_1|},\frac{z_2}{|z_1|}\right)$ によって $S^1\times\mathbb C$ と同相であり，$H_1(S^3\setminus K_1)\cong\mathbb Z$ の同型は $p:(z_1,z_2)\mapsto\frac{z_1}{|z_1|}\in S^1$ で与えられる．$K_2=\{(e^{i\theta},0)\}$ は $p$ で $S^1$ をちょうど1周するので，生成元に対応する．よって絡み数は $\boldsymbol{\pm1}$（符号は向きの選び方による）．
 
 \textbf{意味}　群としての $H_1(S^3\setminus L)$ は成分の個数だけで決まり，絡み方を見ない．絡み数は，片方の補空間の $H_1$ の中での\textbf{もう片方の成分の位置}という，群そのものより細かい情報である．","補空間を，自明な絡み目では球面で2つに切り分け，ホップ絡み目では偏角を使って $T^2\times(0,1)$ と見る．$H_1$ は成分の個数しか見ないが，$\pi_1$ や，片方の補空間の中でのもう片方の位置は絡み方を見る．",未,,,絡み目、基本群、補空間、絡み数,null,問題文に「両方の補空間」が何を指すかが書かれておらず，解答も結論だけだった
+GE-ATP-3756,改訂,GE-16,"相対ホモトピー群 $\pi_2(X,A)$ の中心",4,35,"$x_0\in A\subset X$ とし，空間対 $(X,A)$ の完全系列
+\[\pi_2(A,x_0)\to\pi_2(X,x_0)\xrightarrow{j_*}\pi_2(X,A,x_0)\xrightarrow{\partial_*}\pi_1(A,x_0)\to\pi_1(X,x_0)\]
+を考える．$\pi_1(A,x_0)$ は $\pi_2(X,A,x_0)$ に作用し，$\gamma$ の作用を $\gamma^{\#}$ と書く．$\alpha,\beta\in\pi_2(X,A,x_0)$ について $\alpha\beta\alpha^{-1}=(\partial_*\alpha)^{\#}(\beta)$ が成り立つことを用いてよい．
+\begin{enumerate}
+\item $\operatorname{Ker}\partial_*$ は $\pi_2(X,A,x_0)$ の中心に含まれることを示せ．
+\item $j_*$ の像は $\pi_2(X,A,x_0)$ の中心に含まれることを示せ．
+\item $S^1$ を $S^2$ の赤道とする．$\pi_2(S^2,S^1)$ がアーベル群で，$\mathbb Z\oplus\mathbb Z$ と同型であることを示せ．
+\end{enumerate}",(1)(2)(3) 証明,"(1) $\alpha\in\operatorname{Ker}\partial_*$ とする．$\partial_*\alpha=1$ の作用は恒等写像なので，すべての $\beta\in\pi_2(X,A,x_0)$ について $\alpha\beta\alpha^{-1}=1^{\#}(\beta)=\beta$．よって，$\alpha$ は中心に含まれる．
+
+(2) 完全性から $\operatorname{Im}j_*=\operatorname{Ker}\partial_*$ なので，(1) により中心に含まれる．
+
+(3) $\pi_2(S^1)=0$，$\pi_2(S^2)\cong\mathbb Z$，$\pi_1(S^1)\cong\mathbb Z$，$\pi_1(S^2)=0$ なので，$G=\pi_2(S^2,S^1)$ について，完全系列
+\[0\to\mathbb Z\xrightarrow{j_*}G\xrightarrow{\partial_*}\mathbb Z\to0\]
+が得られる．$N=\operatorname{Im}j_*$ とおくと，$N\cong\mathbb Z$ で，(2) から $N$ は $G$ の中心に含まれる．
+
+\textbf{アーベル群であること}　$\pi_1(S^1)$ を加法群 $\mathbb Z$ と同一視し，$\partial_*(g)$ がその生成元 $1$ となる $g\in G$ をとる．任意の $\alpha\in G$ について，$\partial_*\alpha=k$ とすると $g^{-k}\alpha\in\operatorname{Ker}\partial_*=N$ なので，$\alpha=g^kz$（$z\in N$）と書ける．$\alpha'=g^lz'$ も同じように書くと，$z,z'$ は中心の元だから
+\[\alpha\alpha'=g^kzg^lz'=g^{k+l}zz'=g^lz'g^kz=\alpha'\alpha.\]
+
+\textbf{同型}　$N$ の生成元を $z_0$ とし，$\Phi:\mathbb Z\oplus\mathbb Z\to G$，$\Phi(k,l)=g^kz_0^l$ とおく．$G$ はアーベル群なので準同型で，上で示したことから全射である．$g^kz_0^l=1$ なら，$\partial_*$ を施して $k=0$，よって $z_0^l=1$ で，$N\cong\mathbb Z$ だから $l=0$．したがって $\Phi$ は同型で，$G\cong\mathbb Z\oplus\mathbb Z$．","$\pi_2(X,A)$ は一般にはアーベル群でないが，$\pi_1(A)$ に像が残らない元は，すべての元と可換になる．中心に含まれる部分群で割った商が巡回群なら，もとの群はアーベル群である．",未,,,相対ホモトピー群、交差加群、中心、可換性,null,(3) の，中心による商が巡回群ならアーベル群になることと，分解の説明が短かった．題名に答えが書かれていた
+GE-ATP-3834,改訂,GE-16,ホワイトヘッド積が消える条件,4,35,"$m,n\ge1$ とし，$I=[0,1]$，$\dot I^m$ を $I^m$ の境界とする．$\alpha\in\pi_m(X,x_0)$，$\beta\in\pi_n(X,x_0)$ を表す写像 $f:(I^m,\dot I^m)\to(X,x_0)$，$g:(I^n,\dot I^n)\to(X,x_0)$ に対し，$I^m\times I^n$ の境界 $\dot I^{m+n}$ の上の写像
+\[h(p,q)=\begin{cases}f(p)&(q\in\dot I^n)\\g(q)&(p\in\dot I^m)\end{cases}\]
+が表す $\pi_{m+n-1}(X,x_0)$ の元を，ホワイトヘッド積 $[\alpha,\beta]$ という．
+\begin{enumerate}
+\item 連続な積 $\mu:X\times X\to X$ と点 $e$ が $\mu(x,e)=\mu(e,x)=x$ をみたすとする（このとき $X$ を $H$ 空間という）．任意の $\alpha\in\pi_m(X,e)$，$\beta\in\pi_n(X,e)$ について $[\alpha,\beta]=0$ を示せ．
+\item $\alpha\in\pi_m(X,x_0)$，$\beta\in\pi_n(Y,y_0)$ とし，$i_1(x)=(x,y_0)$，$i_2(y)=(x_0,y)$ とする．$\pi_{m+n-1}(X\times Y)$ で $[i_{1*}\alpha,i_{2*}\beta]=0$ を示せ．
+\item $k\ge1$ とし，$\iota$ を $\pi_{2k}(S^{2k})$ の恒等写像の類とする．$[\iota,\iota]\in\pi_{4k-1}(S^{2k})$ のホップ不変量が $\pm2$ であることを用いて，$S^{2k}$ が $H$ 空間でないことを示せ．
+\end{enumerate}",(1)(2)(3) 証明,"\textbf{準備}　$h:\dot I^{m+n}\to X$ が，連続写像 $F:I^{m+n}\to X$ に広がるとする．基点 $*\in\dot I^m\times\dot I^n$ をとる．$I^{m+n}$ は凸なので，$H_t(u)=F((1-t)u+t\,*)$（$u\in\dot I^{m+n}$）は，基点を動かさない $h$ から定値写像へのホモトピーである．よって，$h$ は $\pi_{m+n-1}(X)$ の $0$ を表す（$m=n=1$ では単位元）．
+
+(1) $f,g$ を $\alpha,\beta$ の代表とし，$x_0=e$ とする．$F(p,q)=\mu(f(p),g(q))$ は $I^m\times I^n$ で定義された連続写像である．
+
+・$q\in\dot I^n$ なら $g(q)=e$ なので，$F(p,q)=\mu(f(p),e)=f(p)=h(p,q)$．
+
+・$p\in\dot I^m$ なら $f(p)=e$ なので，$F(p,q)=\mu(e,g(q))=g(q)=h(p,q)$．
+
+よって $F$ は $h$ を広げた写像で，準備により $[\alpha,\beta]=0$．
+
+(2) $i_1\circ f$，$i_2\circ g$ は $i_{1*}\alpha$，$i_{2*}\beta$ を表す．$F(p,q)=(f(p),g(q))\in X\times Y$ とおく．
+
+・$q\in\dot I^n$ なら $F(p,q)=(f(p),y_0)=i_1(f(p))$．　・$p\in\dot I^m$ なら $F(p,q)=(x_0,g(q))=i_2(g(q))$．
+
+よって $F$ は，$[i_{1*}\alpha,i_{2*}\beta]$ を表す写像を広げたもので，準備により $[i_{1*}\alpha,i_{2*}\beta]=0$．
+
+(3) $S^{2k}$ が，点 $e$ を単位元とする $H$ 空間であるとする．$S^{2k}$ の回転で $e$ を基点に移せるので，基点は $e$ としてよい．(1) から $[\iota,\iota]=0$．定値写像のホップ不変量は $0$ なので，$[\iota,\iota]$ のホップ不変量も $0$ である．これは $\pm2$ であることに反する．よって，$S^{2k}$ は $H$ 空間でない．",$h$ は直方体 $I^m\times I^n$ の境界の上の写像なので，直方体全体に連続に広げられれば，1点に縮む．$H$ 空間の積や，直積空間の座標を使うと，$f(p)$ と $g(q)$ を同時にもつ写像が作れ，それが広げた写像になる．,未,,,ホワイトヘッド積、H空間、ホップ不変量、直積,null,ホワイトヘッド積の定義が問題文になく，拡張できると 0 になる理由も書かれていなかった．題名に答えが書かれていた
 GE-ATP-3913,改訂,GE-16,道の空間とホモトピー群,4,35,"$X$ を位相空間，$x_0\in A\subset X$ とし，$I=[0,1]$ とする．$\Omega=\Omega(X,A,x_0)$ を，$A$ の点から $x_0$ への道 $\omega:I\to X$ の全体（コンパクト開位相），$p:\Omega\to A$ を始点をとる写像 $p(\omega)=\omega(0)$ とする．$\Omega(X,x_0)=\Omega(X,\{x_0\},x_0)$ はループ空間である．
 \begin{enumerate}
 \item 連続写像 $f:Y\to\Omega$ と $H:Y\times I\to A$ が $H(y,0)=p(f(y))$ をみたすとき，\[F(y,t)(s)=\begin{cases}H(y,t-2s)&(0\le s\le t/2)\\ f(y)\Bigl(\dfrac{2s-t}{2-t}\Bigr)&(t/2\le s\le1)\end{cases}\] が連続写像 $F:Y\times I\to\Omega$ を定め，$F(y,0)=f(y)$，$p\circ F=H$ をみたすことを示せ．
@@ -2278,6 +2586,29 @@ GE-ATP-962,改訂,GE-16,普遍被覆の中の部分複体の逆像,3,30,"$X$ を
 (3) $D^2$ は単連結なので $\tilde X=D^2$，$p$ は恒等写像で，$p^{-1}(A)=\boldsymbol{\partial D^2}$．その基本群は $\mathbb Z$ である．
 
 (1) によれば，$\tilde A$ が単連結であることは，$\pi_1(A)\to\pi_1(X)$ が単射であることと同値である．(2) では $\mathbb Z\to\mathbb Z^2$，$m\mapsto(m,0)$ が単射なので，成分は単連結になる．(3) では $\mathbb Z\to\pi_1(D^2)=1$ の核が $\mathbb Z$ 全体なので，単連結でない．",$A$ の中のループを $\tilde X$ に持ち上げると，$p^{-1}(A)$ の中にとどまる．それが閉じるかどうかは，$\tilde X$ が単連結なので，$X$ の中で1点に縮むかどうかで決まる．,未,,,普遍被覆、基本群、CW複体、持ち上げ,null,被覆であること，持ち上げが閉じる条件，核との同型の証明が省かれていた．題名に答えが書かれていた
+GE-DGE-025,改訂,GE-17,立体射影と球面の面積,4,35,"$S^2$ を単位球面とし，北極 $(0,0,1)$ からの立体射影の逆写像 $\varphi(u,v)=\dfrac{(2u,\ 2v,\ u^2+v^2-1)}{1+u^2+v^2}$ を考える．$\omega=x\,dy\wedge dz-y\,dx\wedge dz+z\,dx\wedge dy$ とする．
+\begin{enumerate}
+\item $\varphi^*\omega$ を求めよ．
+\item $\omega$ が，$S^2$ の上で，外向きの単位法線で向きを定めた面積要素であることを示し，(1) を用いて $S^2$ の面積を求めよ．
+\end{enumerate}","(1) $-\dfrac{4\,du\wedge dv}{(1+u^2+v^2)^2}$ (2) 証明，$4\pi$","行列式を第1列で展開すると，$\omega_p(a,b)=\det(p,a,b)$（$p=(x,y,z)$）である．$D=1+u^2+v^2$ とおく．
+
+(1) $\varphi=\left(\frac{2u}D,\frac{2v}D,1-\frac2D\right)$ なので
+\[\varphi_u=\left(\frac2D-\frac{4u^2}{D^2},\ -\frac{4uv}{D^2},\ \frac{4u}{D^2}\right),\qquad\varphi_v=\left(-\frac{4uv}{D^2},\ \frac2D-\frac{4v^2}{D^2},\ \frac{4v}{D^2}\right).\]
+これから
+\[|\varphi_u|^2=\frac4{D^2}-\frac{16u^2}{D^3}+\frac{16u^2(u^2+v^2+1)}{D^4}=\frac4{D^2},\]
+\[\varphi_u\cdot\varphi_v=-\frac{16uv}{D^3}+\frac{16uv(u^2+v^2+1)}{D^4}=0\]
+で，同様に $|\varphi_v|^2=\frac4{D^2}$．また，$|\varphi|^2=1$ を微分して，$\varphi\cdot\varphi_u=\varphi\cdot\varphi_v=0$．
+
+よって，$\varphi,\varphi_u,\varphi_v$ は互いに直交し，長さは $1,\frac2D,\frac2D$ なので，$\det(\varphi,\varphi_u,\varphi_v)=\pm\frac4{D^2}$．これは $(u,v)$ の連続関数で $0$ にならないから，符号は一定である．$(u,v)=(0,0)$ では
+\[\det\begin{pmatrix}0&2&0\\0&0&2\\-1&0&0\end{pmatrix}=-4\]
+なので，符号は負である．したがって
+\[\varphi^*\omega=\det(\varphi,\varphi_u,\varphi_v)\,du\wedge dv=\boldsymbol{-\frac{4\,du\wedge dv}{(1+u^2+v^2)^2}}.\]
+
+(2) $p\in S^2$ での外向きの単位法線は $p$ 自身である．$a,b$ を $T_pS^2$ の正規直交基底で，$(p,a,b)$ が $\mathbb R^3$ の正の向きになるものとすると，$\omega_p(a,b)=\det(p,a,b)=1$．よって，$\omega$ は，外向きの法線で向きを定めた面積要素である．
+
+$\varphi$ は，$\mathbb R^2$ から，$S^2$ から北極を除いたものへの微分同相写像である．1点の面積は $0$ なので，極座標を用いて
+\[\int_{\mathbb R^2}\frac4{(1+u^2+v^2)^2}\,du\,dv=2\pi\int_0^\infty\frac{4r}{(1+r^2)^2}\,dr=2\pi\left[-\frac2{1+r^2}\right]_0^\infty=\boldsymbol{4\pi}\]
+が $S^2$ の面積である．（(1) の負の符号は，$(u,v)$ の定める向きが，外向きの法線の定める向きと逆であることを表す．面積では絶対値をとる．）","$\omega_p(a,b)$ は，$p,a,b$ を並べた行列式である．$p$ と，$\varphi$ の2つの偏微分は互いに直交するので，行列式の絶対値は長さの積になる．符号は，計算しやすい1点で調べればよい．",未,,,立体射影、面積形式、引き戻し、向き付け,null,引き戻しの計算が「等角で拡大率」の引用だけで，符号の決め方もなかった．題名に答えが書かれていた
 GE-DGE-1003,改訂,GE-17,貼り合わせで作る平坦な接続とホロノミー,4,35,"$U_+=\mathbb R^2\setminus\{(x,0)\mid x\le0\}$，$U_-=\mathbb R^2\setminus\{(x,0)\mid x\ge0\}$，$U_0=\{(x,y)\in\mathbb R^2\mid y\ne0\}$ とし，$A=\begin{pmatrix}2&0\\0&1\end{pmatrix}$ とする．$\psi:U_0\to U_0$ を，$y<0$ では $\psi(q)=q$，$y>0$ では $\psi(q)=Aq$ で定める．$U_+$ と $U_-$ の非交和で，$q\in U_0\subset U_-$ と $\psi(q)\in U_0\subset U_+$ を同一視した空間を $B$ とする．
 \begin{enumerate}
 \item $B$ がハウスドルフな $2$ 次元多様体であることを示せ．
@@ -2403,6 +2734,38 @@ $J^2\partial_x=\sqrt{\frac EG}\cdot\left(-\sqrt{\frac GE}\right)\partial_x=-\par
 $e\in T_xM$，$e\ne0$ とする．$Je=\lambda e$（$\lambda$ は実数）なら $-e=J^2e=\lambda^2e$ となって矛盾するので，$(e,Je)$ は $T_xM$ の基底である．別の $e'=ae+bJe\ne0$ について $Je'=-be+aJe$ なので，$(e,Je)$ から $(e',Je')$ への基底の変換の行列式は $a^2+b^2>0$．よって，$(e,Je)$ の定める $T_xM$ の向きは，$e$ の選び方によらない．
 
 各点の近くで，$0$ にならない滑らかなベクトル場 $e$ をとると，$(e,Je)$ は滑らかな基底なので，この向きは点について連続に変わる．よって $M$ は向き付け可能である．$\mathbb{RP}^2$ は向き付け不能なので，概複素構造をもたない．","曲面では，$0$ でないベクトル $e$ に対し，$(e,Je)$ は必ず基底になり，その向きは $e$ の選び方によらない．つまり $J$ は向きを定める．",未,,,概複素構造、共形構造、向き付け、リーマン面,null,概複素構造が向きを定めることの証明が括弧書きだけだった．題名に答えが書かれていた
+GE-DTP-051,改訂,GE-19,曲面 $x^4+y^4+z^4=1$ の上のモース関数,4,45,"$S=\{(x,y,z)\in\mathbb R^3\mid x^4+y^4+z^4=1\}$ とし，$f=x^2+y^2+z^2$ を $S$ に制限した関数を考える．
+\begin{enumerate}
+\item $S$ はコンパクトな滑らかな曲面で，$S^2$ と微分同相であることを示せ．
+\item $f|_S$ の臨界点をすべて求め，それぞれの臨界値を答えよ．
+\item $f|_S$ の臨界点がすべて非退化であることを示して指数を求め，これを用いて $S$ のオイラー標数を計算せよ．
+\end{enumerate}","(1) 証明 (2) $0$ でない座標が $k$ 個あり，その絶対値がすべて $k^{-1/4}$ の点．$k=1,2,3$ で順に $6,12,8$ 個，臨界値は $1,\sqrt2,\sqrt3$ (3) 指数は順に $0,1,2$，$\chi(S)=2$","$g=x^4+y^4+z^4$ とおく．
+
+(1) $\nabla g=4(x^3,y^3,z^3)$ は，$S$ の上で $0$ にならない（$0$ なら $g=0$）．よって，$S$ は滑らかな曲面である．$S$ は閉集合で，各座標の絶対値が $1$ 以下だから，コンパクトである．
+
+$\Phi:S\to S^2$ を $\Phi(p)=\frac p{|p|}$，$\Psi:S^2\to S$ を $\Psi(q)=g(q)^{-1/4}q$ とする．$q\ne0$ で $g(q)>0$ なので，どちらも滑らかである．$g(cq)=c^4g(q)$ から $\Psi(q)\in S$ で，$p$ と $\Phi(p)$ は同じ半直線の上にあり，各半直線は $S$ とも $S^2$ とも1点で交わるので，$\Phi$ と $\Psi$ は互いに逆写像である．よって，$S$ は $S^2$ と微分同相である．
+
+(2) $p\in S$ が臨界点であるための条件は，$\nabla f=\lambda\nabla g$ となる実数 $\lambda$ があること，すなわち，各座標 $x_i$ について
+\[2x_i=4\lambda x_i^3,\qquad x_i=0\ \text{または}\ 2\lambda x_i^2=1.\]
+よって，$0$ でない座標の絶対値はすべて等しい．その個数を $k$ とすると，$g=1$ から $kx_i^4=1$，$x_i^2=\frac1{\sqrt k}$，$\lambda=\frac{\sqrt k}2$．逆に，このような点は $S$ の上にあり，$\lambda=\frac{\sqrt k}2$ として上の条件をみたすので，すべて臨界点である．臨界値は $f=k\cdot\frac1{\sqrt k}=\sqrt k$ である．個数は，$0$ でない座標の選び方と符号を数えて
+
+・$k=1$：$3\cdot2=\boldsymbol6$ 個，臨界値 $1$．
+
+・$k=2$：$3\cdot4=\boldsymbol{12}$ 個，臨界値 $\sqrt2$．
+
+・$k=3$：$\boldsymbol8$ 個，臨界値 $\sqrt3$．
+
+(3) 臨界点 $p$ での $f|_S$ のヘッセ形式は，$f-\lambda g$ の $\mathbb R^3$ でのヘッセ行列を，接平面 $T_pS=\{v\mid\sum x_i^3v_i=0\}$ に制限したものである．$f-\lambda g$ のヘッセ行列は対角行列で，成分は $2-12\lambda x_i^2$．これは，$x_i=0$ なら $2$，$x_i\ne0$ なら $2-6=-4$ である．
+
+・$k=1$：接平面は，$0$ である2つの座標の方向で張られる．2次形式は $2v_i^2+2v_j^2$ なので，指数は $\boldsymbol0$．
+
+・$k=2$：$x_1,x_2\ne0$，$x_3=0$ とすると，接平面は $(0,0,1)$ と，$x_1^3v_1+x_2^3v_2=0$ をみたす $(v_1,v_2,0)$ で張られる．2次形式は $-4(v_1^2+v_2^2)+2v_3^2$ なので，指数は $\boldsymbol1$．ほかの場合も同じである．
+
+・$k=3$：2次形式は $-4(v_1^2+v_2^2+v_3^2)$ で，接平面の上で負定値だから，指数は $\boldsymbol2$．
+
+どの場合も非退化なので，モース理論により
+\[\chi(S)=\sum(-1)^{\text{指数}}=6-12+8=\boldsymbol2.\]
+これは，(1) の $S\cong S^2$ と合う．",$f$ は原点からの距離の2乗なので，立方体に似た曲面 $S$ の，面の中心・辺の中点・頂点にあたる所が臨界点になる．指数は，ラグランジュの未定乗数を使った2次形式を，接平面に制限して調べる．,未,,,モース関数、ラグランジュ乗数、オイラー標数、臨界点,null,(2) の臨界点の求め方と，(3) の指数の計算がほとんど書かれていなかった．題名に答えが書かれていた
 GE-DTP-083,改訂,GE-19,射影平面から4次元空間への写像,4,35,"\begin{enumerate}
 \item $f(x,y,z)=(x^2-y^2,\ xy,\ xz,\ yz)$ が，$S^2=\{x^2+y^2+z^2=1\}$ の対蹠点を同一視して，滑らかな写像 $\bar f:\mathbb{RP}^2\to\mathbb R^4$ を定めることを示せ．
 \item $\bar f$ がはめ込みであることを示せ．
@@ -2505,6 +2868,66 @@ $\operatorname{div}_{\mathbb R^3}v=z+z+0=2z$．$v$ の成分は $x,y,z$ の2次�
 \textbf{零点と指数}　$v=0$ は $x^2+y^2=0$ と同値なので，零点は $(0,0,\pm1)$ の2点である．$(0,0,1)$ では，(2) により，成分の微分の行列は単位行列 $I$ で，行列式は $1>0$ だから指数は $+1$．$(0,0,-1)$ では，$(x_1,x_2)\mapsto(x_1,x_2,-\sqrt{1-|x|^2})$ を座標にすると $v^i=-x_i\sqrt{1-|x|^2}$ で，微分の行列は $-I$，行列式は $(-1)^2=1>0$ だから指数は $+1$（指数は座標の向きによらない）．
 
 指数の和は $\boldsymbol2$ で，$\chi(S^2)=2$ と一致する．",球面のレビ＝チビタ接続は，$\mathbb R^3$ の普通の微分の接成分である．これを使うと，発散は $\mathbb R^3$ での発散から，法線方向の成分を引いて求まる．,未,,,共変微分、クリストッフェル記号、勾配ベクトル場、ポアンカレ・ホップ,null,div v=2z の「示せ」が，球面調和関数の固有値の引用だけだった．零点の指数の根拠もなかった
+GE-RIE-5684,改訂,GE-18,共形キリングベクトル場とコットンテンソル,4,35,"$(M,g)$ を $n$ 次元（$n\ge3$）リーマン多様体とし，曲率を $[\nabla_\lambda,\nabla_\mu]v^\kappa=R_{\lambda\mu\nu}{}^\kappa v^\nu$，$R_{\mu\nu}=R_{\varepsilon\mu\nu}{}^\varepsilon$，$R=g^{\mu\nu}R_{\mu\nu}$ で定める．$L_{\mu\nu}=R_{\mu\nu}-\frac R{2(n-1)}g_{\mu\nu}$，$C_{\lambda\mu\nu}=\nabla_\lambda L_{\mu\nu}-\nabla_\mu L_{\lambda\nu}$（コットンテンソルの定数倍）とし，共形曲率テンソル $C_{\lambda\mu\nu}{}^\kappa$ を
+\[R_{\lambda\mu\nu}{}^\kappa=C_{\lambda\mu\nu}{}^\kappa+\frac1{n-2}\left(\delta_\lambda^\kappa L_{\mu\nu}-\delta_\mu^\kappa L_{\lambda\nu}+L_\lambda{}^\kappa g_{\mu\nu}-L_\mu{}^\kappa g_{\lambda\nu}\right)\]
+で定める．$X$ を $\mathcal L_Xg=2\rho g$ をみたすベクトル場とし，$\rho_\nu=\nabla_\nu\rho$ とおく．次の式は用いてよい．
+\[\mathcal L_XL_{\mu\nu}=-(n-2)\nabla_\mu\rho_\nu,\qquad\mathcal L_X\Gamma^\alpha_{\lambda\nu}=\rho_\lambda\delta^\alpha_\nu+\rho_\nu\delta^\alpha_\lambda-\rho^\alpha g_{\lambda\nu},\]
+\[\mathcal L_X(\nabla_\lambda L_{\mu\nu})=\nabla_\lambda(\mathcal L_XL_{\mu\nu})-L_{\alpha\nu}\mathcal L_X\Gamma^\alpha_{\lambda\mu}-L_{\mu\alpha}\mathcal L_X\Gamma^\alpha_{\lambda\nu}.\]
+\begin{enumerate}
+\item $\mathcal L_XC_{\lambda\mu\nu}=(n-2)C_{\lambda\mu\nu}{}^\alpha\rho_\alpha$ を示せ．
+\item $n=3$ のとき $\mathcal L_XC_{\lambda\mu\nu}=0$ であることを示せ．3次元では共形曲率テンソルが $0$ であることを用いてよい．
+\item $(M,g)$ が連結なアインシュタイン多様体（$R_{\mu\nu}=\frac Rng_{\mu\nu}$，$R$ は定数）のとき，$C_{\lambda\mu\nu}{}^\alpha\rho_\alpha=0$ であることを示せ．
+\end{enumerate}",(1)(2)(3) 証明,"(1) 用いてよい3番目の式から，$\lambda,\mu$ を入れかえたものを引く．$\mathcal L_X\Gamma^\alpha_{\lambda\mu}$ は $\lambda,\mu$ について対称なので，その項は消えて
+\[\mathcal L_XC_{\lambda\mu\nu}=-(n-2)(\nabla_\lambda\nabla_\mu-\nabla_\mu\nabla_\lambda)\rho_\nu-L_{\mu\alpha}\mathcal L_X\Gamma^\alpha_{\lambda\nu}+L_{\lambda\alpha}\mathcal L_X\Gamma^\alpha_{\mu\nu}.\qquad(\ast)\]
+
+\textbf{交換子の項}　任意の $v^\nu$ について，関数 $\rho_\nu v^\nu$ には $[\nabla_\lambda,\nabla_\mu]$ が $0$ として働くので
+\[0=([\nabla_\lambda,\nabla_\mu]\rho_\nu)v^\nu+\rho_\kappa R_{\lambda\mu\nu}{}^\kappa v^\nu,\qquad\text{よって}\quad[\nabla_\lambda,\nabla_\mu]\rho_\nu=-R_{\lambda\mu\nu}{}^\kappa\rho_\kappa.\]
+$(\ast)$ の第1項は $(n-2)R_{\lambda\mu\nu}{}^\kappa\rho_\kappa$ で，共形曲率テンソルの定義から
+\[(n-2)C_{\lambda\mu\nu}{}^\alpha\rho_\alpha+\rho_\lambda L_{\mu\nu}-\rho_\mu L_{\lambda\nu}+L_\lambda{}^\alpha\rho_\alpha g_{\mu\nu}-L_\mu{}^\alpha\rho_\alpha g_{\lambda\nu}.\]
+
+\textbf{接続の項}
+\[-L_{\mu\alpha}\mathcal L_X\Gamma^\alpha_{\lambda\nu}=-\rho_\lambda L_{\mu\nu}-\rho_\nu L_{\mu\lambda}+L_{\mu\alpha}\rho^\alpha g_{\lambda\nu},\]
+\[L_{\lambda\alpha}\mathcal L_X\Gamma^\alpha_{\mu\nu}=\rho_\mu L_{\lambda\nu}+\rho_\nu L_{\lambda\mu}-L_{\lambda\alpha}\rho^\alpha g_{\mu\nu}.\]
+$L$ は対称なので，和をとると $\rho_\nu$ の項が消え，残りは，交換子の項の $L$ を含む4つの項とちょうど打ち消し合う．よって $\mathcal L_XC_{\lambda\mu\nu}=(n-2)C_{\lambda\mu\nu}{}^\alpha\rho_\alpha$．
+
+(2) $n=3$ では $C_{\lambda\mu\nu}{}^\alpha=0$ なので，(1) から $\mathcal L_XC_{\lambda\mu\nu}=0$．
+
+(3) $R_{\mu\nu}=\frac Rng_{\mu\nu}$ なので
+\[L_{\mu\nu}=\left(\frac Rn-\frac R{2(n-1)}\right)g_{\mu\nu}\]
+で，$R$ は定数だから，$L$ は $g$ の定数倍である．$\nabla g=0$ なので $\nabla_\lambda L_{\mu\nu}=0$ で，$C_{\lambda\mu\nu}=0$ が $M$ 全体で成り立つ．よって $\mathcal L_XC_{\lambda\mu\nu}=0$ で，(1) と $n-2\ne0$ から，$C_{\lambda\mu\nu}{}^\alpha\rho_\alpha=0$．","(1) では，$\lambda,\mu$ について反対称化すると，$\rho$ の3階微分は交換子だけが残って曲率に変わる．曲率を共形曲率テンソルと $L$ の項に分けると，$L$ の項が，接続のリー微分から出る項とちょうど打ち消し合う．",未,,,共形キリング・ベクトル、コットン・テンソル、リー微分、共形曲率テンソル,null,L と共形曲率テンソルの定義が問題文になく，(1) の計算が書かれていなかった．題名に答えが書かれていた
+GE-RIE-6141,改訂,GE-18,共形平坦な多様体の調和形式,4,35,"$(M,g)$ を $n$ 次元（$n\ge3$）の，境界のないコンパクトで向きのついたリーマン多様体とする．$1\le r\le n-1$ とし，$r$ 次微分形式 $u$ の成分を $u_{\alpha_1\cdots\alpha_r}$ とする．$\|u\|^2=u_{\alpha_1\cdots\alpha_r}u^{\alpha_1\cdots\alpha_r}$，$\operatorname{Ric}(u,u)=R_{\alpha\beta}u^{\alpha\alpha_2\cdots\alpha_r}u^\beta{}_{\alpha_2\cdots\alpha_r}$ と書き
+\[F_r(u)=\operatorname{Ric}(u,u)+\frac{r-1}2R_{\rho\sigma\alpha\beta}u^{\rho\sigma\alpha_3\cdots\alpha_r}u^{\alpha\beta}{}_{\alpha_3\cdots\alpha_r}\]
+とおく．曲率の符号は，単位球面で $R_{\alpha\beta}=(n-1)g_{\alpha\beta}$，$R_{\rho\sigma\alpha\beta}=-(g_{\rho\alpha}g_{\sigma\beta}-g_{\sigma\alpha}g_{\rho\beta})$ となるようにとる．$u$ が調和形式なら $\frac12\Delta\|u\|^2=\|\nabla u\|^2+r\,F_r(u)$（$\Delta=\nabla^\alpha\nabla_\alpha$）が成り立つことと，$r$ 次の調和形式の空間の次元がベッチ数 $b_r$ に等しいことを用いてよい．
+\begin{enumerate}
+\item 共形平坦な $M$ では，$R$ をスカラー曲率として \[(n-2)R_{\rho\sigma\alpha\beta}=-R_{\rho\alpha}g_{\sigma\beta}+R_{\sigma\alpha}g_{\rho\beta}-g_{\rho\alpha}R_{\sigma\beta}+g_{\sigma\alpha}R_{\rho\beta}+\frac R{n-1}(g_{\rho\alpha}g_{\sigma\beta}-g_{\sigma\alpha}g_{\rho\beta})\] が成り立つ．これを用いて $F_r(u)=\dfrac{n-2r}{n-2}\operatorname{Ric}(u,u)+\dfrac{(r-1)R}{(n-1)(n-2)}\|u\|^2$ を示せ．
+\item $M$ が4次元で共形平坦で，スカラー曲率がいたる所で正なら，$b_2=0$ であることを示せ．
+\item $\operatorname{Ric}$ が正定値なら $b_1=0$ であることを示せ．また，$S^1\times S^{n-1}$ の積の計量を用いて，$\operatorname{Ric}\ge0$ と共形平坦を仮定しても，$b_1=0$ とは限らないことを示せ．
+\end{enumerate}",(1)(2)(3) 証明,"(1) $r=1$ のときは，定義から $F_1(u)=\operatorname{Ric}(u,u)$ で，示す式の右辺も $\operatorname{Ric}(u,u)$ である．$r\ge2$ とする．共通の添字 $\alpha_3,\dots,\alpha_r$ を省いて書く．与えられた式に $u^{\rho\sigma}u^{\alpha\beta}$ を掛けて和をとる．$u$ は交代的なので，リッチ曲率を含む4つの項は，どれも $-\operatorname{Ric}(u,u)$ になる．たとえば
+\[-R_{\rho\alpha}g_{\sigma\beta}u^{\rho\sigma}u^{\alpha\beta}=-R_{\rho\alpha}u^{\rho\sigma}u^\alpha{}_\sigma=-\operatorname{Ric}(u,u),\]
+\[R_{\sigma\alpha}g_{\rho\beta}u^{\rho\sigma}u^{\alpha\beta}=R_{\sigma\alpha}u^{\rho\sigma}u^\alpha{}_\rho=-R_{\sigma\alpha}u^{\sigma\rho}u^\alpha{}_\rho=-\operatorname{Ric}(u,u).\]
+最後の項は，$g_{\rho\alpha}g_{\sigma\beta}u^{\rho\sigma}u^{\alpha\beta}=\|u\|^2$，$g_{\sigma\alpha}g_{\rho\beta}u^{\rho\sigma}u^{\alpha\beta}=-\|u\|^2$ から $\frac{2R}{n-1}\|u\|^2$．よって
+\[R_{\rho\sigma\alpha\beta}u^{\rho\sigma}u^{\alpha\beta}=\frac1{n-2}\left(-4\operatorname{Ric}(u,u)+\frac{2R}{n-1}\|u\|^2\right).\]
+$F_r$ の定義に代入すると
+\[F_r(u)=\left(1-\frac{2(r-1)}{n-2}\right)\operatorname{Ric}(u,u)+\frac{(r-1)R}{(n-1)(n-2)}\|u\|^2\]
+で，$1-\frac{2(r-1)}{n-2}=\frac{n-2r}{n-2}$．
+
+(2) (1) で $n=4$，$r=2$ とすると，$F_2(u)=\frac R6\|u\|^2$．$u$ を2次の調和形式とする．$M$ は境界のないコンパクトな多様体なので，$\int_M\Delta\|u\|^2=0$ で
+\[0=\int_M\|\nabla u\|^2+2\int_M\frac R6\|u\|^2.\]
+$R>0$ だから，どちらの被積分関数も $0$ 以上で，$\|u\|^2=0$，すなわち $u=0$．よって，$b_2=0$．
+
+(3) $u$ を1次の調和形式とすると，$F_1(u)=\operatorname{Ric}(u,u)$ なので
+\[0=\int_M\|\nabla u\|^2+\int_M\operatorname{Ric}(u,u).\]
+$\operatorname{Ric}$ が正定値なら，$\operatorname{Ric}(u,u)=0$ から $u=0$ で，$b_1=0$．
+
+$S^1\times S^{n-1}$ に積の計量 $dt^2+g_S$（$g_S$ は単位球面の計量）を入れる．
+
+・\textbf{共形平坦}：$\rho=e^t$ とおくと，$e^{2t}(dt^2+g_S)=d\rho^2+\rho^2g_S$ で，これは $\mathbb R^n\setminus\{0\}$ の平坦な計量を極座標で表したものである．よって，局所的に平坦な計量と共形である．
+
+・\textbf{リッチ曲率}：$S^1$ の方向では $0$，$S^{n-1}$ の方向では $(n-2)g_S$ なので，$\operatorname{Ric}\ge0$ だが，正定値でない．
+
+・\textbf{ベッチ数}：$n\ge3$ なので $S^{n-1}$ は単連結で，$b_1(S^1\times S^{n-1})=1$．実際，$dt$ は平行な1次形式で，調和形式である．
+
+よって，$\operatorname{Ric}\ge0$ と共形平坦だけでは，$b_1=0$ とは限らない．",共形平坦なら，曲率テンソルがリッチ曲率だけで書けるので，$F_r$ も簡単になる．とくに $n=2r$ では，リッチ曲率の項の係数が $0$ になるので，スカラー曲率が正であるだけで調和形式が消える．,未,,,共形平坦、ベッチ数、消滅定理、ワイル・テンソル,null,「前問の $F_r$」を参照していて，単独では問題の意味が分からなかった．定義と使う公式を加え，(1) の計算と (3) の結論を証明した．題名に答えが書かれていた
 GE-RIE-640,改訂,GE-18,キリングベクトル場と調和1形式のボホナーの公式,4,40,"$(X,g)$ を境界のないコンパクトな $n$ 次元リーマン多様体とする．曲率を $R(Y,Z)W=\nabla_Y\nabla_ZW-\nabla_Z\nabla_YW-\nabla_{[Y,Z]}W$，リッチ曲率を $\operatorname{Ric}(Z,W)=\operatorname{tr}(Y\mapsto R(Y,Z)W)$ とし，$\Delta=\operatorname{tr}\nabla^2$ とする．ベクトル場 $\xi$ がキリングベクトル場であるとは，すべての $Y,Z$ で $\langle\nabla_Y\xi,Z\rangle+\langle\nabla_Z\xi,Y\rangle=0$ となることをいう．
 \begin{enumerate}
 \item キリングベクトル場 $\xi$ について $\frac12\Delta|\xi|^2=|\nabla\xi|^2-\operatorname{Ric}(\xi,\xi)$ を示せ．
@@ -2530,6 +2953,31 @@ GE-RIE-640,改訂,GE-18,キリングベクトル場と調和1形式のボホナ�
 よって $\frac12\Delta|\alpha|^2=\sum_{i,j}(\partial_i\alpha_j)^2=|\nabla\alpha|^2$．積分すると $\int_{T^n}|\nabla\alpha|^2=0$ なので，$\nabla\alpha=0$，すなわち $\alpha$ は平行である．
 
 逆に，平行な1形式は，係数の微分がすべて $0$ なので，$d\alpha=0$，$\delta\alpha=0$ をみたす．$\nabla\alpha=0$ は係数 $\alpha_j$ が定数であることと同じだから，全体は $dx_1,\dots,dx_n$ で張られる $n$ 次元の空間である．",長さの2乗のラプラシアンは，1階微分の2乗の項と，2階微分のトレースの項に分かれる．後の項は，微分の順序を入れかえると曲率に変わる．積分するとラプラシアンの項が消え，曲率の符号から消滅や平行性が出る．,未,,,Bochnerの公式、Killingベクトル場、Ricci曲率、調和形式,null,(1) が添字の公式の「型」を引用するだけで，符号の規約も証明もなかった．(3) も公式の引用だけだった
+GE-TOP-022,改訂,GE-14,$x\to+0$ での集積値の集合,4,40,"$(0,1]$ の上の実数値連続関数 $f$ に対し，$x_n\to0$，$f(x_n)\to a$ となる $(0,1]$ の点列 $(x_n)$ が存在するような実数 $a$ の全体を $I$ とする．
+\begin{enumerate}
+\item $I$ は $\mathbb R$ の閉集合で，$a,b\in I$，$a<b$ なら $[a,b]\subset I$ であることを示せ．
+\item $f$ が有界なら $I\ne\emptyset$ であることを示せ．また，$I=\emptyset$ となる $f$ の例を挙げよ．
+\item $f(x)=\frac1x\sin\frac1x$ のとき，$I$ を求めよ．
+\item $f(x)=\sin\frac1x+\cos\frac{\sqrt2}x$ のとき，$I$ を求めよ．$\alpha$ が無理数なら，$k\alpha$（$k=1,2,\dots$）の小数部分が $[0,1]$ で稠密であることは用いてよい．
+\end{enumerate}","(1) 証明 (2) 証明，例：$f(x)=\frac1x$ (3) $\mathbb R$ (4) $[-2,2]$","(1) $a\in I$ は，「任意の $\delta>0$，$\varepsilon>0$ に対し，$0<x<\delta$，$|f(x)-a|<\varepsilon$ となる $x$ がある」ことと同値である．（この条件があれば，$\delta=\varepsilon=\frac1n$ に対する $x$ を $x_n$ とすればよい．逆は明らかである．）すなわち，$J_\delta=\overline{f((0,\delta))}$（$0<\delta\le1$）として
+\[I=\bigcap_{0<\delta\le1}J_\delta.\]
+閉集合の共通部分なので，$I$ は閉集合である．
+
+$f$ は連続で，$(0,\delta)$ は区間だから，$f((0,\delta))$ は区間で，その閉包 $J_\delta$ も区間である．$a,b\in I$，$a<b$ なら，どの $\delta$ でも $a,b\in J_\delta$ なので $[a,b]\subset J_\delta$．よって $[a,b]\subset I$．
+
+(2) $f$ が有界なら，点列 $f\left(\frac1n\right)$ は有界なので，ボルツァノ・ワイエルシュトラスの定理により，収束する部分列をもつ．その極限は $I$ に入る．
+
+$f(x)=\frac1x$ では，$x_n\to0$ なら $f(x_n)\to\infty$ なので，$I=\emptyset$．
+
+(3) $u=\frac1x$ とおくと，$x\to+0$ は $u\to\infty$ にあたり，$f=u\sin u$．$a$ を実数とする．$k$ が大きい自然数のとき，$u=2k\pi-\frac\pi2$ で $f=-u<a$，$u=2k\pi+\frac\pi2$ で $f=u>a$ なので，中間値の定理により，その間に $f=a$ となる $u_k$ がある．$x_k=\frac1{u_k}\to0$，$f(x_k)=a$ だから，$a\in I$．よって $I=\boldsymbol{\mathbb R}$．
+
+(4) $u=\frac1x$ とおくと，$f=\sin u+\cos\sqrt2u$ で，$|f|\le2$ だから，$I\subset[-2,2]$．$2\in I$ と $-2\in I$ を示せば，(1) から $I=[-2,2]$ である．
+
+\textbf{上端}　$u_k=2k\pi+\frac\pi2$ とすると，$\sin u_k=1$，$\frac{\sqrt2u_k}{2\pi}=\sqrt2k+\frac{\sqrt2}4$．$\sqrt2$ は無理数なので，$\sqrt2k$ の小数部分は $[0,1]$ で稠密である（有限個の点を除いても稠密なので，$k$ を十分大きいものに限ってもよい）．よって，$\sqrt2k+\frac{\sqrt2}4$ と整数との距離がいくらでも小さくなる自然数 $k$ を，いくらでも大きくとれる．そのような $k$ の列に沿って $\cos\sqrt2u_k\to1$ となり，$f\to2$．
+
+\textbf{下端}　$u_k=2k\pi-\frac\pi2$ とすると，$\sin u_k=-1$，$\frac{\sqrt2u_k}{2\pi}=\sqrt2k-\frac{\sqrt2}4$．同じ理由で，$\sqrt2k-\frac{\sqrt2}4-\frac12$ が整数に近づくような $k\to\infty$ の列があり，それに沿って $\cos\sqrt2u_k\to-1$，$f\to-2$．
+
+よって $I=\boldsymbol{[-2,2]}$．","$I$ は，$0$ の近くでの $f$ の値域の閉包すべてに共通に含まれる点の集合である．連続関数による区間の像は区間なので，$I$ も，空でなければ区間（1点の場合も含む）になる．したがって，(4) のように $f$ の値が $[m,M]$ に収まるときは，$m,M\in I$ を示せばよい．",未,,,集積値、連結性、クロネッカーの定理、振動関数,null,(4) が，クロネッカーの定理の引用と値域だけで済まされていた．(1) の結果を使う初等的な証明に改めた．題名に答えが書かれていた
 GE-TOP-107,改訂,GE-14,コンパクトと点列コンパクトの関係,4,35,"位相空間が点列コンパクトであるとは，どの点列も収束する部分列をもつことをいう．
 \begin{enumerate}
 \item 第一可算なコンパクト空間は点列コンパクトであることを示せ．

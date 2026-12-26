@@ -6810,23 +6810,23 @@
   "field": "AL-11",
   "level": 4,
   "minutes": 35,
-  "theme": "原始元 √2+c√3 の条件と，F_p(s,t)/F_p(s^p,t^p) が無限個の中間体をもつこと",
-  "topic": "原始元 √2+c√3 の条件と，F_p(s,t)/F_p(s^p,t^p) が無限個の中間体をもつこと",
+  "theme": "単純拡大になる場合とならない場合",
+  "topic": "単純拡大になる場合とならない場合",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $c\\in\\mathbb{Q}$ に対し $\\mathbb{Q}(\\sqrt2+c\\sqrt3)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$ となる条件を求めよ．\n\\item $p$ を素数，$L=\\mathbb{F}_p(s,t)$（$s,t$ は代数的独立），$K=\\mathbb{F}_p(s^p,t^p)$ とする．$[L:K]=p^2$ で，$L$ のすべての元 $\\gamma$ が $[K(\\gamma):K]\\le p$ をみたすことを示せ．\n\\item (2) で $c\\in K$ ごとに $M_c=K(s+ct)$ とおくと，$c\\neq d$ なら $M_c\\neq M_d$ であることを示し，$L/K$ は単純拡大でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $c\\in\\mathbb Q$ とする．$\\mathbb Q(\\sqrt2+c\\sqrt3)=\\mathbb Q(\\sqrt2,\\sqrt3)$ となるための $c$ の条件を求めよ．\n\\item $p$ を素数，$L=\\mathbb F_p(s,t)$ を2変数の有理関数体，$K=\\mathbb F_p(s^p,t^p)$ とする．$[L:K]=p^2$ であり，$L$ のすべての元 $\\gamma$ が $[K(\\gamma):K]\\le p$ をみたすことを示せ．\n\\item (2) で，$L/K$ が単純拡大でないことを示せ．また，$c\\in K$ に対し $M_c=K(s+ct)$ とおくと，$c\\ne d$ なら $M_c\\ne M_d$ であることを示し，$L$ と $K$ の間に中間体が無限個あることを導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $c\\neq0$．$c\\neq0$ なら共役 $\\pm\\sqrt2\\pm c\\sqrt3$ は 4 個とも相異なり次数 4．$c=0$ なら $\\mathbb{Q}(\\sqrt2)$．　(2) $t\\notin K(s)$ で $X^p-s^p$，$X^p-t^p$ が既約であることから $[L:K]=p\\cdot p$．$\\gamma^p\\in K$（フロベニウスで係数も変数も $p$ 乗）だから $\\gamma$ は $X^p-\\gamma^p$ の根で次数 $\\le p$．　(3) $M_c=M_d$ なら $(c-d)t\\in M_c$，よって $t,s\\in M_c$ で $M_c=L$，次数 $p^2$ となり (2) に反する．$K$ は無限体なので中間体は無限個．単純拡大なら (2) と矛盾（または §29 例題3 による）．"
+   "tex": "(1) $c\\ne0$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "単純拡大 $\\iff$ 中間体有限．非分離拡大では $\\gamma^p\\in K$ によりすべての元の次数が抑えられる．"
+    "tex": "(1) $c=0$ なら $\\mathbb Q(\\sqrt2)$ で，$\\sqrt3$ を含まないので，等しくない．\n\n$c\\ne0$ とし，$\\gamma=\\sqrt2+c\\sqrt3$ とおく．$\\gamma^2=2+3c^2+2c\\sqrt6$ なので $\\sqrt6\\in\\mathbb Q(\\gamma)$．\n\\[\\gamma=\\sqrt2+c\\sqrt3,\\qquad\\sqrt6\\,\\gamma=3c\\sqrt2+2\\sqrt3\\]\nを $\\sqrt2,\\sqrt3$ の連立方程式とみると，係数の行列式は $2-3c^2$ で，$c^2=\\frac23$ となる有理数 $c$ はないから，$0$ でない．よって $\\sqrt2,\\sqrt3\\in\\mathbb Q(\\gamma)$ で，$\\mathbb Q(\\gamma)=\\mathbb Q(\\sqrt2,\\sqrt3)$．求める条件は $\\boldsymbol{c\\ne0}$ である．\n\n(2) $K\\subset K(s)\\subset L$ とする．$K(s)=\\mathbb F_p(s,t^p)$ である．\n\n・$s$ は $X^p-s^p\\in K[X]$ の根である．$s^p$ は，多項式環 $\\mathbb F_p(t^p)[s^p]$ の素元で，$K$ はその商体だから，アイゼンシュタインの判定法により，$X^p-s^p$ は $K$ 上既約である．よって $[K(s):K]=p$．\n\n・同じく，$t^p$ は $\\mathbb F_p(s)[t^p]$ の素元で，$K(s)$ はその商体だから，$X^p-t^p$ は $K(s)$ 上既約で，$[L:K(s)]=p$．\n\nしたがって $[L:K]=p^2$．\n\n$\\gamma\\in L$ を $\\gamma=\\frac{f(s,t)}{g(s,t)}$（$f,g$ は $\\mathbb F_p$ 係数の多項式）と書く．標数 $p$ では $p$ 乗が和を保ち，$\\mathbb F_p$ の元は $p$ 乗で変わらないので\n\\[\\gamma^p=\\frac{f(s^p,t^p)}{g(s^p,t^p)}\\in K.\\]\n$\\gamma$ は $X^p-\\gamma^p\\in K[X]$ の根だから，$[K(\\gamma):K]\\le p$．\n\n(3) $L=K(\\gamma)$ となる $\\gamma$ があれば，(2) から $p^2=[L:K]\\le p$ となって矛盾する．よって，$L/K$ は単純拡大でない．\n\n$c\\ne d$ で $M_c=M_d$ とする．$(s+ct)-(s+dt)=(c-d)t\\in M_c$ で，$c-d\\in K$ は $0$ でないから，$t\\in M_c$．よって $s=(s+ct)-ct\\in M_c$ となり，$M_c=L$．これは，$L/K$ が単純拡大でないことに反する．したがって $M_c\\ne M_d$．\n\n$K$ は変数 $s^p$ のべきをすべて含むので，無限個の元をもつ．よって，中間体 $M_c$（$c\\in K$）は無限個ある．"
    }
   ],
   "idea": {
-   "tex": "単純拡大 $\\iff$ 中間体有限．非分離拡大では $\\gamma^p\\in K$ によりすべての元の次数が抑えられる．"
+   "tex": "(1) は $\\gamma=\\sqrt2+c\\sqrt3$ を2乗すると $\\sqrt6$ が取り出せることを使う．(2) では，標数 $p$ の $p$ 乗が和を保つので，どの元も $p$ 乗すると $K$ に入る．そのため，1つの元で作れる拡大の次数が $p$ を超えられない．"
   },
   "methods": [],
   "tags": [

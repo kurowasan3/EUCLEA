@@ -2121,23 +2121,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "$x\\to+0$ での集積値の集合：$\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ で $[-2,2]$",
-  "topic": "$x\\to+0$ での集積値の集合：$\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ で $[-2,2]$",
+  "theme": "$x\\to+0$ での集積値の集合",
+  "topic": "$x\\to+0$ での集積値の集合",
   "statement": {
-   "tex": "$(0,1]$ 上の連続関数 $f$ に対し，$I=\\{a\\mid x_n\\to0,\\ f(x_n)\\to a\\text{ となる }(x_n)\\text{ が存在}\\}$ とする．\n\\begin{enumerate}\n  \\item $I$ は閉集合で，空でなければ連結であることを示せ．\n  \\item $f$ が有界なら $I\\ne\\emptyset$ であることを示し，$f(x)=\\frac1x$ では $I=\\emptyset$ であることを確かめよ．\n  \\item $f(x)=\\frac1x\\sin\\frac1x$ のとき $I$ を求めよ．\n  \\item $f(x)=\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ のとき $I=[-2,2]$ を示せ．\n\\end{enumerate}"
+   "tex": "$(0,1]$ の上の実数値連続関数 $f$ に対し，$x_n\\to0$，$f(x_n)\\to a$ となる $(0,1]$ の点列 $(x_n)$ が存在するような実数 $a$ の全体を $I$ とする．\n\\begin{enumerate}\n\\item $I$ は $\\mathbb R$ の閉集合で，$a,b\\in I$，$a<b$ なら $[a,b]\\subset I$ であることを示せ．\n\\item $f$ が有界なら $I\\ne\\emptyset$ であることを示せ．また，$I=\\emptyset$ となる $f$ の例を挙げよ．\n\\item $f(x)=\\frac1x\\sin\\frac1x$ のとき，$I$ を求めよ．\n\\item $f(x)=\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ のとき，$I$ を求めよ．$\\alpha$ が無理数なら，$k\\alpha$（$k=1,2,\\dots$）の小数部分が $[0,1]$ で稠密であることは用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $I=\\mathbb R$　(4) 証明"
+   "tex": "(1) 証明 (2) 証明，例：$f(x)=\\frac1x$ (3) $\\mathbb R$ (4) $[-2,2]$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $I=\\bigcap_{\\delta>0}\\overline{f((0,\\delta))}$．各 $\\overline{f((0,\\delta))}$ は区間の閉包で連結閉，減少列の共通部分．非有界の場合も含め，閉区間（または半直線・$\\mathbb R$）の減少共通部分は空か連結．\n(2) 有界な閉区間の減少列の共通部分は空でない．\n(3) $\\frac1x=2k\\pi+\\frac\\pi2$ と $2k\\pi-\\frac\\pi2$ で $\\pm\\infty$ に振れる．中間値の定理で任意の値を無限回とる．\n(4) $u=\\frac1x\\to\\infty$．$1,\\sqrt2$ は有理数上1次独立なので $(u,\\sqrt2u)\\bmod2\\pi$ はトーラスで稠密（クロネッカー）．$\\sin s+\\cos t$ のトーラス上の値域は $[-2,2]$．"
+    "tex": "(1) $a\\in I$ は，「任意の $\\delta>0$，$\\varepsilon>0$ に対し，$0<x<\\delta$，$|f(x)-a|<\\varepsilon$ となる $x$ がある」ことと同値である．（この条件があれば，$\\delta=\\varepsilon=\\frac1n$ に対する $x$ を $x_n$ とすればよい．逆は明らかである．）すなわち，$J_\\delta=\\overline{f((0,\\delta))}$（$0<\\delta\\le1$）として\n\\[I=\\bigcap_{0<\\delta\\le1}J_\\delta.\\]\n閉集合の共通部分なので，$I$ は閉集合である．\n\n$f$ は連続で，$(0,\\delta)$ は区間だから，$f((0,\\delta))$ は区間で，その閉包 $J_\\delta$ も区間である．$a,b\\in I$，$a<b$ なら，どの $\\delta$ でも $a,b\\in J_\\delta$ なので $[a,b]\\subset J_\\delta$．よって $[a,b]\\subset I$．\n\n(2) $f$ が有界なら，点列 $f\\left(\\frac1n\\right)$ は有界なので，ボルツァノ・ワイエルシュトラスの定理により，収束する部分列をもつ．その極限は $I$ に入る．\n\n$f(x)=\\frac1x$ では，$x_n\\to0$ なら $f(x_n)\\to\\infty$ なので，$I=\\emptyset$．\n\n(3) $u=\\frac1x$ とおくと，$x\\to+0$ は $u\\to\\infty$ にあたり，$f=u\\sin u$．$a$ を実数とする．$k$ が大きい自然数のとき，$u=2k\\pi-\\frac\\pi2$ で $f=-u<a$，$u=2k\\pi+\\frac\\pi2$ で $f=u>a$ なので，中間値の定理により，その間に $f=a$ となる $u_k$ がある．$x_k=\\frac1{u_k}\\to0$，$f(x_k)=a$ だから，$a\\in I$．よって $I=\\boldsymbol{\\mathbb R}$．\n\n(4) $u=\\frac1x$ とおくと，$f=\\sin u+\\cos\\sqrt2u$ で，$|f|\\le2$ だから，$I\\subset[-2,2]$．$2\\in I$ と $-2\\in I$ を示せば，(1) から $I=[-2,2]$ である．\n\n\\textbf{上端}　$u_k=2k\\pi+\\frac\\pi2$ とすると，$\\sin u_k=1$，$\\frac{\\sqrt2u_k}{2\\pi}=\\sqrt2k+\\frac{\\sqrt2}4$．$\\sqrt2$ は無理数なので，$\\sqrt2k$ の小数部分は $[0,1]$ で稠密である（有限個の点を除いても稠密なので，$k$ を十分大きいものに限ってもよい）．よって，$\\sqrt2k+\\frac{\\sqrt2}4$ と整数との距離がいくらでも小さくなる自然数 $k$ を，いくらでも大きくとれる．そのような $k$ の列に沿って $\\cos\\sqrt2u_k\\to1$ となり，$f\\to2$．\n\n\\textbf{下端}　$u_k=2k\\pi-\\frac\\pi2$ とすると，$\\sin u_k=-1$，$\\frac{\\sqrt2u_k}{2\\pi}=\\sqrt2k-\\frac{\\sqrt2}4$．同じ理由で，$\\sqrt2k-\\frac{\\sqrt2}4-\\frac12$ が整数に近づくような $k\\to\\infty$ の列があり，それに沿って $\\cos\\sqrt2u_k\\to-1$，$f\\to-2$．\n\nよって $I=\\boldsymbol{[-2,2]}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $I=\\bigcap_{\\delta>0}\\overline{f((0,\\delta))}$．各 $\\overline{f((0,\\delta))}$ は区間の閉包で連結閉，減少列の共通部分．非有界の場合も含め，閉区間（または半直線・$\\mathbb R$）の減少共通部分は空か連結．\n(2) 有界な閉区間の減少列の共通部分は空でない．\n(3) $\\frac1x=2k\\pi+\\frac\\pi2$ と $2k\\pi-\\frac\\pi2$ で $\\pm\\infty$ に振れる．中間値の定理で任意の値を無限回とる．\n(4) $u=\\frac1x\\to\\infty$．$1,\\sqrt2$ は有理数上1次独立なので $(u,\\sqrt2u)\\bmod2\\pi$ はトーラスで稠密（クロネッカー）．$\\sin s+\\cos t$ のトーラス上の値域は $[-2,2]$．"
+   "tex": "$I$ は，$0$ の近くでの $f$ の値域の閉包すべてに共通に含まれる点の集合である．連続関数による区間の像は区間なので，$I$ も，空でなければ区間（1点の場合も含む）になる．したがって，(4) のように $f$ の値が $[m,M]$ に収まるときは，$m,M\\in I$ を示せばよい．"
   },
   "methods": [],
   "tags": [

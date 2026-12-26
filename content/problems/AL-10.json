@@ -3360,23 +3360,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "平面曲線の重複度とヒルベルト関数：$\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$ は $y-x^2$ で 1，$y^2-x^3$（尖点）と $y^2-x^2-x^3$（結節点）で 2，$xy(x-y)$ で 3",
-  "topic": "平面曲線の重複度とヒルベルト関数：$\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$ は $y-x^2$ で 1，$y^2-x^3$（尖点）と $y^2-x^2-x^3$（結節点）で 2，$xy(x-y)$ で 3",
+  "theme": "平面曲線の特異点と $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$",
+  "topic": "平面曲線の特異点と $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$",
   "statement": {
-   "tex": "$f\\in\\mathbb C[x,y]$，$f(0,0)=0$，$A=\\mathbb C[x,y]/(f)$，$\\mathfrak m=(\\bar x,\\bar y)$，$\\mathfrak p=(x,y)$ とし，$f\\in\\mathfrak p^\\ell\\setminus\\mathfrak p^{\\ell+1}$ とする．$A/\\mathfrak m^n\\cong\\mathbb C[x,y]/(\\mathfrak p^n+(f))$ は既知としてよい．\n\\begin{enumerate}\n  \\item $n\\ge\\ell$ のとき $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}=\\ell$ を示せ（$\\mathfrak p^n/\\mathfrak p^{n+1}$ の次元 $n+1$ から $f$ の倍数の分 $n-\\ell+1$ を引く）．\n  \\item $f=y-x^2,\\ y^2-x^3,\\ y^2-x^2-x^3,\\ xy(x-y)$ について $\\ell$ と $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$（すべての $n\\ge0$）を求めよ．\n  \\item 尖点と結節点は (2) の数列では区別できないことを確かめ，接錐（$f$ の最低次部分）で区別せよ．\n\\end{enumerate}"
+   "tex": "$f\\in\\mathbb C[x,y]$，$f(0,0)=0$，$f\\ne0$ とし，$A=\\mathbb C[x,y]/(f)$，$\\mathfrak m=(\\bar x,\\bar y)$，$\\mathfrak p=(x,y)$ とする．$f$ の最低次の部分を $f_\\ell$，その次数を $\\ell\\ge1$ とする．\n\\begin{enumerate}\n\\item $n\\ge\\ell$ のとき $\\dim_{\\mathbb C}\\mathfrak m^n/\\mathfrak m^{n+1}=\\ell$，$0\\le n<\\ell$ のとき $n+1$ であることを示せ．\n\\item $f=y-x^2$，$y^2-x^3$，$y^2-x^2-x^3$，$xy(x-y)$ のそれぞれについて，$\\ell$ と，すべての $n\\ge0$ での $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$ を求めよ．\n\\item 環 $\\operatorname{gr}A=\\bigoplus_{n\\ge0}\\mathfrak m^n/\\mathfrak m^{n+1}$（積は $A$ の積から定まる）は $\\mathbb C[x,y]/(f_\\ell)$ と同型であることを示せ．これを用いて，(2) の数列では区別できない $y^2-x^3$ と $y^2-x^2-x^3$ を区別せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\ell=1$：常に 1；尖点・結節点：$\\ell=2$，$n=0$ で 1，$n\\ge1$ で 2；$xy(x-y)$：$\\ell=3$，$1,2,3,3,\\dots$　(3) 接錐 $y^2$（重直線）と $y^2-x^2$（2 直線）"
+   "tex": "(1) 証明 (2) 順に $\\ell=1$：$1,1,1,\\dots$／$\\ell=2$：$1,2,2,\\dots$／$\\ell=2$：$1,2,2,\\dots$／$\\ell=3$：$1,2,3,3,\\dots$ (3) 証明，$\\operatorname{gr}A$ が $0$ でないべき零元をもつかどうかで区別できる"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathfrak p^n/\\mathfrak p^{n+1}$ から $f\\cdot(\\mathfrak p^{n-\\ell}/\\mathfrak p^{n-\\ell+1})$ の像（最低次部分 $f_\\ell$ の倍数）を除く．$n+1-(n-\\ell+1)=\\ell$．\n(2) $n<\\ell$ では $n+1$．"
+    "tex": "$n$ 次の同次式の空間を $P_n$ とする．$\\dim P_n=n+1$．\n\n\\textbf{準備}　$h\\in P_n$ を $\\mathfrak m^n/\\mathfrak m^{n+1}$ の元に移す写像 $\\theta_n:P_n\\to\\mathfrak m^n/\\mathfrak m^{n+1}$ は全射である（$\\mathfrak m^n$ は $\\bar x,\\bar y$ の $n$ 次の単項式で生成され，係数の定数項以外は $\\mathfrak m^{n+1}$ に入る）．その核が $f_\\ell P_{n-\\ell}$（$n<\\ell$ なら $0$）であることを示す．\n\n$\\theta_n(h)=0$ とすると，$h\\in\\mathfrak p^{n+1}+(f)$ なので，$h=gf+r$（$r\\in\\mathfrak p^{n+1}$）と書ける．$h\\ne0$ なら，$gf=h-r$ の最低次の部分は $h$ である．$g$ の最低次の部分を $g_m$ とすると，$\\mathbb C[x,y]$ は整域なので，$gf$ の最低次の部分は $g_mf_\\ell$．よって $h=g_mf_\\ell$，$m=n-\\ell\\ge0$ となる．\n\n逆に，$h=gf_\\ell$（$g\\in P_{n-\\ell}$）なら，$h-gf=-g(f-f_\\ell)\\in\\mathfrak p^{n+1}$ なので，$\\theta_n(h)=0$．\n\n(1) 準備から，$n\\ge\\ell$ では\n\\[\\dim\\mathfrak m^n/\\mathfrak m^{n+1}=\\dim P_n-\\dim P_{n-\\ell}=(n+1)-(n-\\ell+1)=\\ell,\\]\n$n<\\ell$ では $\\dim P_n=n+1$．\n\n(2) $f_\\ell$ は順に $y$，$y^2$，$y^2-x^2$，$xy(x-y)$ である．(1) から\n\n・$y-x^2$：$\\boldsymbol{\\ell=1}$，すべての $n$ で $1$．\n\n・$y^2-x^3$ と $y^2-x^2-x^3$：$\\boldsymbol{\\ell=2}$，$n=0$ で $1$，$n\\ge1$ で $2$．\n\n・$xy(x-y)$：$\\boldsymbol{\\ell=3}$，$n=0,1$ で順に $1,2$，$n\\ge2$ で $3$．\n\n(3) $\\theta_n$ を合わせた写像 $\\theta:\\mathbb C[x,y]=\\bigoplus P_n\\to\\operatorname{gr}A$ は，積を保つので全射の環準同型である．準備により，核は $\\bigoplus_nf_\\ell P_{n-\\ell}=(f_\\ell)$ なので，$\\operatorname{gr}A\\cong\\mathbb C[x,y]/(f_\\ell)$．\n\n・$f=y^2-x^3$：$\\operatorname{gr}A\\cong\\mathbb C[x,y]/(y^2)$ で，$\\bar y\\ne0$，$\\bar y^2=0$ だから，$0$ でないべき零元がある．\n\n・$f=y^2-x^2-x^3$：$\\operatorname{gr}A\\cong\\mathbb C[x,y]/((y-x)(y+x))$．$h^k$ が $(y-x)(y+x)$ で割り切れれば，$y-x$ と $y+x$ は互いに素な既約元なので，$h$ も割り切れる．よって，$0$ でないべき零元はない．\n\nしたがって，2つの環 $A$ の間に，$\\mathfrak m$ どうしを対応させる同型はない．最低次の部分 $f_\\ell=0$ は原点での接線を表し，前者は重なった1本の直線，後者は異なる2本の直線である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathfrak p^n/\\mathfrak p^{n+1}$ から $f\\cdot(\\mathfrak p^{n-\\ell}/\\mathfrak p^{n-\\ell+1})$ の像（最低次部分 $f_\\ell$ の倍数）を除く．$n+1-(n-\\ell+1)=\\ell$．\n(2) $n<\\ell$ では $n+1$．"
+   "tex": "$\\mathfrak m^n/\\mathfrak m^{n+1}$ は，$n$ 次の同次式のうち，$f$ の倍数の最低次の部分として現れるものを $0$ とみなした空間である．多項式の積の最低次の部分は，最低次の部分の積なので，$0$ になるのは $f_\\ell$ の倍数だけになる．"
   },
   "methods": [],
   "tags": [
@@ -5898,23 +5898,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "楕円曲線の座標環で 2 乗が単項になる非単項素イデアル",
-  "topic": "楕円曲線の座標環で 2 乗が単項になる非単項素イデアル",
+  "theme": "楕円曲線の座標環の素イデアル",
+  "topic": "楕円曲線の座標環の素イデアル",
   "statement": {
-   "tex": "$R=\\mathbb Q[x,y]/(y^2-x(x-1)(x-2))$，$\\mathfrak p=(x-1,y)R$ とする．\n\\begin{enumerate}\n  \\item $R/\\mathfrak p\\cong\\mathbb Q$ を示し，$\\mathfrak p$ が極大イデアルであることを示せ．\n  \\item $\\mathfrak p^2=(x-1)R$ を示し，$\\dim_{\\mathbb Q}R/\\mathfrak p^2$ を求めよ．\n  \\item 自己同型 $\\sigma:y\\mapsto-y$ と $\\sigma(\\mathfrak p)=\\mathfrak p$ を用いて，$\\mathfrak p$ が単項でないことを示せ．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb Q[x,y]/(y^2-x(x-1)(x-2))$，$\\mathfrak p=(x-1,y)R$ とする．$R$ の元は，$h_0(x)+h_1(x)y$（$h_0,h_1\\in\\mathbb Q[x]$）の形にただ1通りに書ける．\n\\begin{enumerate}\n\\item $R/\\mathfrak p\\cong\\mathbb Q$ を示し，$\\mathfrak p$ が極大イデアルであることを示せ．\n\\item $\\mathfrak p^2=(x-1)R$ を示し，$\\dim_{\\mathbb Q}R/\\mathfrak p^2$ を求めよ．\n\\item $\\sigma(y)=-y$ で定まる $R$ の $\\mathbb Q[x]$ 上の自己同型 $\\sigma$ と，$N(h)=h\\,\\sigma(h)$ を用いて，$\\mathfrak p$ が単項イデアルでないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x=1,y=0$ は曲線上の有理点で，$R/\\mathfrak p=\\mathbb Q[x,y]/(x-1,y)=\\mathbb Q$　(2) $y^2=(x-1)((x-1)^2-1)$ より $x-1=(x-1)^3-y^2\\in\\mathfrak p^2$．逆に $\\mathfrak p^2$ の生成元 $(x-1)^2,(x-1)y,y^2$ は $x-1$ の倍数．$R/(x-1)\\cong\\mathbb Q[y]/(y^2)$ で次元 $2$　(3) $\\mathfrak p=(h)$ とすると $(\\sigma h)=(h)$ で $\\sigma h=uh$（$u\\in R^\\times=\\mathbb Q^\\times$）．$h=h_0(x)+h_1(x)y$ で $u=\\pm1$．$h^2$ と $x-1$ が同伴なのでノルム $N(h)=h_0^2-h_1^2x(x-1)(x-2)$ が $(x-1)$ の定数倍となるが，次数の偶奇から不可能"
+   "tex": "(1) 証明 (2) 証明，$2$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$R$ は $\\mathbb Q[x]$ 上 $1,y$ を基底とする自由加群で，ノルム $N(h)=h\\,\\sigma(h)$ が乗法的．$\\mathfrak p^2=(x-1)$ からノルム次数を比べる．"
+    "tex": "$x(x-1)(x-2)$ は $\\mathbb Q[x]$ の元の平方でないので，$y^2-x(x-1)(x-2)$ は既約で，$R$ は整域である．$t=x-1$ とおくと，$x(x-2)=t^2-1$ なので，$R$ では $y^2=t(t^2-1)=t^3-t$．\n\n(1) $x=1$，$y=0$ は $y^2=x(x-1)(x-2)$ をみたすので，$y^2-x(x-1)(x-2)\\in(x-1,y)$．よって $R/\\mathfrak p\\cong\\mathbb Q[x,y]/(x-1,y)\\cong\\mathbb Q$．これは体なので，$\\mathfrak p$ は極大イデアルである．\n\n(2) $\\mathfrak p^2$ は $t^2,ty,y^2$ で生成される．$y^2=t(t^2-1)$ なので，どれも $t$ の倍数で，$\\mathfrak p^2\\subset(t)$．逆に，$t=t\\cdot t^2-y^2\\in\\mathfrak p^2$ なので，$(t)\\subset\\mathfrak p^2$．よって $\\mathfrak p^2=(x-1)R$．\n\n$R/\\mathfrak p^2=R/(x-1)\\cong\\mathbb Q[y]/(y^2)$ なので，次元は $\\boldsymbol2$ である．\n\n(3) $h=h_0+h_1y$ とすると\n\\[N(h)=h_0^2-h_1^2y^2=h_0^2-h_1^2\\,x(x-1)(x-2)\\in\\mathbb Q[x]\\]\nで，$\\sigma$ は環の準同型だから $N(gh)=N(g)N(h)$．$u$ が $R$ の単数なら $N(u)N(u^{-1})=1$ なので，$N(u)$ は $\\mathbb Q[x]$ の単数，すなわち $0$ でない定数である．\n\n$\\mathfrak p=(h)$ と仮定する．(2) から $(h^2)=\\mathfrak p^2=(t)$ で，$R$ は整域だから，$h^2=ut$ となる単数 $u$ がある．ノルムをとると $N(h)^2=N(u)N(t)=N(u)t^2$．$N(u)$ は定数なので，$N(h)$ は $x$ について1次である．\n\nところが，$h_0^2$ の次数は偶数，$h_1^2x(x-1)(x-2)$ の次数は $3$ 以上の奇数（それぞれ $0$ でない場合）なので，最高次の項は打ち消し合わず，$N(h)$ の次数は，偶数か $3$ 以上の奇数である．$1$ にはならないので，矛盾する．よって，$\\mathfrak p$ は単項イデアルでない．"
    }
   ],
   "idea": {
-   "tex": "$R$ は $\\mathbb Q[x]$ 上 $1,y$ を基底とする自由加群で，ノルム $N(h)=h\\,\\sigma(h)$ が乗法的．$\\mathfrak p^2=(x-1)$ からノルム次数を比べる．"
+   "tex": "$\\mathfrak p=(h)$ なら，$\\mathfrak p^2=(x-1)$ から $h^2$ は $x-1$ の単数倍になり，$N(h)$ は $x$ の1次式でなければならない．一方，$N(h)$ の次数は，曲線の式が3次であるために，$1$ になれない．"
   },
   "methods": [],
   "tags": [
