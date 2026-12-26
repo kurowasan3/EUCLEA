@@ -7530,25 +7530,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-08",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "$A^n$ が有界になる条件（固有値と半単純性）と $\\lim A^n$",
-  "topic": "$A^n$ が有界になる条件（固有値と半単純性）と $\\lim A^n$",
+  "theme": "行列のべきの有界性と極限",
+  "topic": "行列のべきの有界性と極限",
   "statement": {
-   "tex": "$a,b\\in\\mathbb R$ とし $A=\\begin{pmatrix}a+b&a&-a\\\\b-\\frac12&b&\\frac12-b\\\\a+b-\\frac12&a&\\frac12-a\\end{pmatrix}$ とする．$P=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&1&1\\end{pmatrix}$ について $P^{-1}AP=\\begin{pmatrix}b&a&0\\\\0&b&0\\\\0&0&\\frac12\\end{pmatrix}$ である．\n\\begin{enumerate}\n  \\item $A$ が対角化可能となる条件を求めよ．\n  \\item $A^n$ の成分が $n$ について有界となる $(a,b)$ を求めよ．\n  \\item $\\lim_{n\\to\\infty}A^n$ が存在する $(a,b)$ を求め，$a=0,\\ b=1$ のときの極限を求めよ．\n\\end{enumerate}"
+   "tex": "$a,b\\in\\mathbb R$ とし $A=\\begin{pmatrix}a+b&a&-a\\\\b-\\frac12&b&\\frac12-b\\\\a+b-\\frac12&a&\\frac12-a\\end{pmatrix}$ とする．$P=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&1&1\\end{pmatrix}$ について $P^{-1}AP=\\begin{pmatrix}b&a&0\\\\0&b&0\\\\0&0&\\frac12\\end{pmatrix}$ である（確かめなくてよい）．\n\\begin{enumerate}\n\\item $A$ が対角化可能となる条件を求めよ．\n\\item $A^n$（$n=1,2,\\dots$）の成分がすべて有界となる $(a,b)$ を求めよ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}A^n$ が存在する $(a,b)$ を求め，$a=0$，$b=1$ のときの極限を求めよ．\n\\item 一般に，複素正方行列 $B$ について，$B^n$（$n=1,2,\\dots$）の成分がすべて有界であるための必要十分条件を，$B$ の固有値とジョルダン細胞で述べ，証明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a=0$　(2) $|b|<1$，または $|b|=1$ かつ $a=0$　(3) $|b|<1$（極限 $O$）または $(a,b)=(0,1)$；$\\begin{pmatrix}1&0&0\\\\1&1&-1\\\\1&0&0\\end{pmatrix}$"
+   "tex": "(1) $a=0$ (2) $|b|<1$，または $|b|=1$ かつ $a=0$ (3) $|b|<1$（極限は $O$）または $(a,b)=(0,1)$．極限は $\\begin{pmatrix}1&0&0\\\\1&1&-1\\\\1&0&0\\end{pmatrix}$ (4) すべての固有値の絶対値が $1$ 以下で，絶対値 $1$ の固有値のジョルダン細胞の大きさがすべて $1$ であること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $a\\ne0$ なら固有値 $b$ のジョルダン細胞が $J_2(b)$（$b=\\frac12$ のときも $J_2(\\frac12)\\oplus(\\frac12)$）．\n(2) $\\begin{pmatrix}b&a\\\\0&b\\end{pmatrix}^n=\\begin{pmatrix}b^n&nab^{n-1}\\\\0&b^n\\end{pmatrix}$．\n(3) $b=-1$ では $(-1)^n$ が振動．$(0,1)$ では $P\\,\\mathrm{diag}(1,1,0)P^{-1}$．"
+    "tex": "$M=P^{-1}AP$ とおく．$A^n=PM^nP^{-1}$，$M^n=P^{-1}A^nP$ なので，$A^n$ の成分が有界であることは $M^n$ の成分が有界であることと同値で，収束についても同じである．また\n\\[M^n=\\begin{pmatrix}b^n&nab^{n-1}&0\\\\0&b^n&0\\\\0&0&2^{-n}\\end{pmatrix}\\qquad(\\ast)\\]\n（$0^0=1$ とする）．\n\n(1) $a=0$ なら $M$ は対角行列である．$a\\ne0$ とする．$M$ が対角化可能なら，$M$ で不変な部分空間 $\\langle\\boldsymbol e_1,\\boldsymbol e_2\\rangle$ への制限 $\\begin{pmatrix}b&a\\\\0&b\\end{pmatrix}$ も対角化可能である（最小多項式が，重根をもたない多項式の約数になるから）．固有値は $b$ だけなので，この制限は $bI$ に等しいはずだが，$a\\ne0$ に反する．よって条件は $\\boldsymbol{a=0}$．\n\n(2) $(\\ast)$ の成分を見る．\n\n・$|b|>1$：$b^n$ が有界でない．\n\n・$|b|=1$：$b^n$ は有界で，$|nab^{n-1}|=n|a|$ は $a=0$ のときだけ有界である．\n\n・$|b|<1$：$b^n\\to0$，$n|b|^{n-1}\\to0$ なので有界である．\n\nよって $\\boldsymbol{|b|<1}$，\\textbf{または} $\\boldsymbol{|b|=1}$ \\textbf{かつ} $\\boldsymbol{a=0}$．\n\n(3) 収束する列は有界なので，(2) の場合だけを調べればよい．$|b|<1$ なら $M^n\\to O$ で，$A^n\\to O$．$|b|=1$，$a=0$ のとき，$b=1$ なら $M^n\\to\\operatorname{diag}(1,1,0)$，$b=-1$ なら $(-1)^n$ が収束しない．よって $\\boldsymbol{|b|<1}$ \\textbf{または} $\\boldsymbol{(a,b)=(0,1)}$．後者の極限は\n\\[P\\operatorname{diag}(1,1,0)P^{-1}=\\begin{pmatrix}1&0&0\\\\1&1&-1\\\\1&0&0\\end{pmatrix}.\\]\n\n(4) 条件：\\textbf{固有値 $\\lambda$ がすべて $|\\lambda|\\le1$ をみたし，$|\\lambda|=1$ となる $\\lambda$ のジョルダン細胞の大きさがすべて $1$ である．}\n\nはじめの注意と同じ理由で，$B$ がジョルダン標準形の場合に，細胞ごとに調べればよい．大きさ $k$ の細胞を $\\lambda I+N$（$N^k=O$）とすると，$n\\ge k$ のとき\n\\[(\\lambda I+N)^n=\\sum_{j=0}^{k-1}\\binom nj\\lambda^{n-j}N^j\\]\nで，その $0$ でない成分は $\\binom nj\\lambda^{n-j}$（$0\\le j\\le k-1$）である．\n\n・$|\\lambda|>1$：$j=0$ の $\\lambda^n$ が有界でない．\n\n・$|\\lambda|=1$：$k=1$ なら $\\lambda^n$ だけなので有界．$k\\ge2$ なら $j=1$ の成分の絶対値が $n$ で，有界でない．\n\n・$|\\lambda|<1$：$\\binom nj|\\lambda|^{n-j}$ は，$n$ の多項式と $|\\lambda|^n$ の定数倍の積で押さえられ，$0$ に近づくので有界である（$\\lambda=0$ なら $n\\ge k$ で $0$）．\n\nよって上の条件が必要十分である．(2) は，この条件で $\\lambda=b$ の細胞の大きさが $a\\ne0$ のとき $2$ になる場合に当たる．"
    }
   ],
   "idea": {
-   "tex": "(1) $a\\ne0$ なら固有値 $b$ のジョルダン細胞が $J_2(b)$（$b=\\frac12$ のときも $J_2(\\frac12)\\oplus(\\frac12)$）．\n(2) $\\begin{pmatrix}b&a\\\\0&b\\end{pmatrix}^n=\\begin{pmatrix}b^n&nab^{n-1}\\\\0&b^n\\end{pmatrix}$．\n(3) $b=-1$ では $(-1)^n$ が振動．$(0,1)$ では $P\\,\\mathrm{diag}(1,1,0)P^{-1}$．"
+   "tex": "相似な行列では，べきの有界性も収束も同じになる．ジョルダン細胞のべきには $n\\lambda^{n-1}$ が現れるので，$|\\lambda|=1$ のときだけ，細胞の大きさが結果を左右する．"
   },
   "methods": [],
   "tags": [

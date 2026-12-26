@@ -1165,25 +1165,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "GE-15",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "線形制約つき最小二乗：アフィン部分空間への射影",
-  "topic": "線形制約つき最小二乗：アフィン部分空間への射影",
+  "theme": "線形制約つきの最小二乗問題",
+  "topic": "線形制約つきの最小二乗問題",
   "statement": {
-   "tex": "$X$ を $n\\times p$ 列フルランク，$\\Lambda$ を $p\\times r$ 列フルランクとし，$\\Lambda'\\beta=d$ の下で $\\|Y-X\\beta\\|^2$ を最小化する．\n\\begin{enumerate}\n  \\item ラグランジュ乗数法により解が\n  \\[\\hat\\beta_c=\\hat\\beta-(X'X)^{-1}\\Lambda\\bigl(\\Lambda'(X'X)^{-1}\\Lambda\\bigr)^{-1}(\\Lambda'\\hat\\beta-d)\\]\n  （$\\hat\\beta$ は制約なしの最小二乗解）となることを示せ．\n  \\item $X\\hat\\beta_c$ は $Y$ の，アフィン部分空間 $\\{X\\beta\\mid\\Lambda'\\beta=d\\}$ への直交射影であることを示せ．\n  \\item $\\|Y-X\\hat\\beta_c\\|^2-\\|Y-X\\hat\\beta\\|^2$ を求めよ．\n\\end{enumerate}"
+   "tex": "$X$ を階数 $p$ の $n\\times p$ 実行列，$\\Lambda$ を階数 $r$ の $p\\times r$ 実行列とし，$Y\\in\\mathbb R^n$，$d\\in\\mathbb R^r$ とする．転置を $'$ で表す．$\\Lambda'\\beta=d$ をみたす $\\beta\\in\\mathbb R^p$ の中で $\\|Y-X\\beta\\|^2$ を最小にする問題を考え，制約がないときの最小二乗解を $\\hat\\beta=(X'X)^{-1}X'Y$ とする．\n\\begin{enumerate}\n\\item $\\Lambda'(X'X)^{-1}\\Lambda$ が正則であることを示し，ラグランジュの乗数法で，最小点の候補\n\\[\\hat\\beta_c=\\hat\\beta-(X'X)^{-1}\\Lambda\\bigl(\\Lambda'(X'X)^{-1}\\Lambda\\bigr)^{-1}(\\Lambda'\\hat\\beta-d)\\]\nを導け．\n\\item $X\\hat\\beta_c$ は，アフィン部分空間 $\\{X\\beta\\mid\\Lambda'\\beta=d\\}$ への $Y$ の直交射影であることを示し，$\\hat\\beta_c$ がただ1つの最小点であることを証明せよ．\n\\item $\\|Y-X\\hat\\beta_c\\|^2-\\|Y-X\\hat\\beta\\|^2$ を $\\Lambda'\\hat\\beta-d$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $(\\Lambda'\\hat\\beta-d)'\\bigl(\\Lambda'(X'X)^{-1}\\Lambda\\bigr)^{-1}(\\Lambda'\\hat\\beta-d)$"
+   "tex": "(1)(2) 証明 (3) $(\\Lambda'\\hat\\beta-d)'\\bigl(\\Lambda'(X'X)^{-1}\\Lambda\\bigr)^{-1}(\\Lambda'\\hat\\beta-d)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $L=\\|Y-X\\beta\\|^2+2\\mu'(\\Lambda'\\beta-d)$．$X'X\\beta-X'Y+\\Lambda\\mu=0$ より $\\beta=\\hat\\beta-(X'X)^{-1}\\Lambda\\mu$．制約から $\\mu=(\\Lambda'(X'X)^{-1}\\Lambda)^{-1}(\\Lambda'\\hat\\beta-d)$．\n(2) アフィン部分空間 $A=\\{X\\beta\\mid\\Lambda'\\beta=d\\}$ の方向空間は $D=\\{X\\delta\\mid\\Lambda'\\delta=0\\}$．$Y-X\\hat\\beta_c=(Y-X\\hat\\beta)+X(X'X)^{-1}\\Lambda\\mu$．第1項は $C(X)$ に直交，第2項と $X\\delta$ の内積は $\\mu'\\Lambda'\\delta=0$．よって $Y-X\\hat\\beta_c\\perp D$ で，$X\\hat\\beta_c\\in A$．\n(3) $X\\hat\\beta-X\\hat\\beta_c\\in C(X)$ と $Y-X\\hat\\beta\\perp C(X)$ よりピタゴラス：差 $=\\|X(X'X)^{-1}\\Lambda\\mu\\|^2=\\mu'\\Lambda'(X'X)^{-1}\\Lambda\\mu$．"
+    "tex": "(1) \\textbf{正則性}　$X$ の階数が $p$ なので，$X'X$ は正定値で，$(X'X)^{-1}$ も正定値である．$v\\in\\mathbb R^r$，$v\\ne0$ なら，$\\Lambda$ の階数が $r$ だから $\\Lambda v\\ne0$ で，$v'\\Lambda'(X'X)^{-1}\\Lambda v=(\\Lambda v)'(X'X)^{-1}(\\Lambda v)>0$．よって $S=\\Lambda'(X'X)^{-1}\\Lambda$ は正定値で，正則である．\n\n\\textbf{候補}　$L=\\|Y-X\\beta\\|^2+2\\mu'(\\Lambda'\\beta-d)$ を $\\beta$ で微分して $0$ とおくと，$X'X\\beta-X'Y+\\Lambda\\mu=0$，すなわち $\\beta=\\hat\\beta-(X'X)^{-1}\\Lambda\\mu$．制約 $\\Lambda'\\beta=d$ に代入して $S\\mu=\\Lambda'\\hat\\beta-d$，$\\mu=S^{-1}(\\Lambda'\\hat\\beta-d)$．これで $\\hat\\beta_c$ の式が得られる．\n\n(2) $\\mu$ を (1) のものとする．$\\Lambda'\\hat\\beta_c=\\Lambda'\\hat\\beta-S\\mu=d$ なので，$\\hat\\beta_c$ は制約をみたす．$\\Lambda'\\beta=d$ をみたす任意の $\\beta$ をとり，$\\gamma=\\beta-\\hat\\beta_c$ とおくと，$\\Lambda'\\gamma=0$．\n\\[Y-X\\hat\\beta_c=(Y-X\\hat\\beta)+X(X'X)^{-1}\\Lambda\\mu\\]\nと $X\\gamma$ の内積を計算する．正規方程式 $X'(Y-X\\hat\\beta)=0$ から，第1項との内積は $0$．第2項との内積は $\\mu'\\Lambda'(X'X)^{-1}X'X\\gamma=\\mu'\\Lambda'\\gamma=0$．よって $Y-X\\hat\\beta_c$ は，アフィン部分空間の方向 $\\{X\\gamma\\mid\\Lambda'\\gamma=0\\}$ と直交し，$X\\hat\\beta_c$ は $Y$ の直交射影である．\n\nまた，三平方の定理により\n\\[\\|Y-X\\beta\\|^2=\\|Y-X\\hat\\beta_c\\|^2+\\|X\\gamma\\|^2\\ge\\|Y-X\\hat\\beta_c\\|^2.\\]\n等号は $X\\gamma=0$ のとき，すなわち（$X$ の階数が $p$ なので）$\\gamma=0$ のときに限る．よって $\\hat\\beta_c$ はただ1つの最小点である．\n\n(3) $Y-X\\hat\\beta$ は $X$ の列の張る空間と直交するので，(2) の分解に三平方の定理を使うと，差は\n\\[\\|X(X'X)^{-1}\\Lambda\\mu\\|^2=\\mu'\\Lambda'(X'X)^{-1}\\Lambda\\mu=\\mu'S\\mu=\\boldsymbol{(\\Lambda'\\hat\\beta-d)'S^{-1}(\\Lambda'\\hat\\beta-d)}.\\]\n制約が $\\hat\\beta$ で成り立っていれば $0$ で，一般には，制約からの外れを $S^{-1}$ の定める2次形式で測ったものである．"
    }
   ],
   "idea": {
-   "tex": "(1) $L=\\|Y-X\\beta\\|^2+2\\mu'(\\Lambda'\\beta-d)$．$X'X\\beta-X'Y+\\Lambda\\mu=0$ より $\\beta=\\hat\\beta-(X'X)^{-1}\\Lambda\\mu$．制約から $\\mu=(\\Lambda'(X'X)^{-1}\\Lambda)^{-1}(\\Lambda'\\hat\\beta-d)$．\n(2) アフィン部分空間 $A=\\{X\\beta\\mid\\Lambda'\\beta=d\\}$ の方向空間は $D=\\{X\\delta\\mid\\Lambda'\\delta=0\\}$．$Y-X\\hat\\beta_c=(Y-X\\hat\\beta)+X(X'X)^{-1}\\Lambda\\mu$．第1項は $C(X)$ に直交，第2項と $X\\delta$ の内積は $\\mu'\\Lambda'\\delta=0$．よって $Y-X\\hat\\beta_c\\perp D$ で，$X\\hat\\beta_c\\in A$．\n(3) $X\\hat\\beta-X\\hat\\beta_c\\in C(X)$ と $Y-X\\hat\\beta\\perp C(X)$ よりピタゴラス：差 $=\\|X(X'X)^{-1}\\Lambda\\mu\\|^2=\\mu'\\Lambda'(X'X)^{-1}\\Lambda\\mu$．"
+   "tex": "乗数法が与えるのは候補だけである．最小であることは，残差 $Y-X\\hat\\beta_c$ が制約の方向と直交することから，三平方の定理で分かる．"
   },
   "methods": [],
   "tags": [

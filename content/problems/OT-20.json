@@ -3621,23 +3621,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "4次モーメントを用いる強大数の法則と非同分布の場合の分散条件",
-  "topic": "4次モーメントを用いる強大数の法則と非同分布の場合の分散条件",
+  "theme": "4次のモーメントと大数の強法則，分散の条件が破れる例",
+  "topic": "4次のモーメントと大数の強法則，分散の条件が破れる例",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $\\{X_n\\}$ が独立同分布で $E(X_1)=m$，$\\sigma^2=V(X_1)$，$\\mu_4=E(X_1-m)^4<\\infty$ のとき $E(S_n-nm)^4=n\\mu_4+3n(n-1)\\sigma^4$ を示し，$\\sum_n\\Pr\\{|S_n/n-m|>\\varepsilon\\}<\\infty$ から $S_n/n\\to m$（確率1）を導け．\n\\item $X_k$ が独立で $\\Pr\\{X_k=k^{\\beta}\\}=\\Pr\\{X_k=-k^{\\beta}\\}=\\tfrac12$ のとき，条件 $\\sum V(X_k)/k^2<\\infty$ が成り立つ $\\beta$ の範囲を求めよ．\n\\item $X_j$ が $\\Pr\\{X_j=0\\}=\\Pr\\{X_j=1\\}=\\tfrac12$，$n=4$ のとき $E(S_4-2)^4$ を (1) の公式と直接計算の両方で求めよ．\n\\end{enumerate}"
+   "tex": "$S_n=X_1+\\dots+X_n$ とする．\n\\begin{enumerate}\n\\item $\\{X_n\\}$ が独立同分布で，$E(X_1)=m$，$V(X_1)=\\sigma^2$，$\\mu_4=E\\bigl((X_1-m)^4\\bigr)<\\infty$ のとき，$E\\bigl((S_n-nm)^4\\bigr)=n\\mu_4+3n(n-1)\\sigma^4$ を示し，$S_n/n\\to m$（確率 $1$）を導け．\n\\item $P(X_j=0)=P(X_j=1)=\\frac12$，$n=4$ のとき，$E\\bigl((S_4-2)^4\\bigr)$ を (1) の公式と直接の計算の両方で求めよ．\n\\item $X_k$ が独立で $P(X_k=k^\\beta)=P(X_k=-k^\\beta)=\\frac12$ のとき，コルモゴロフの十分条件 $\\sum_kV(X_k)/k^2<\\infty$ が成り立つ実数 $\\beta$ の範囲を求めよ．\n\\item (3) で $\\beta\\ge\\frac12$ のとき，すべての $n$ について $P\\bigl(|S_n|\\ge\\frac n2\\bigr)\\ge\\frac1{12}$ を示し，$S_n/n$ が $0$ に確率収束しないことを導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 展開して独立性と平均0を使うと $\\mu_4$ の項が $n$ 個，$\\sigma^4$ の項が $3n(n-1)$ 個残る．マルコフ不等式で $\\Pr\\{\\cdot\\}\\le\\dfrac{n\\mu_4+3n^2\\sigma^4}{n^4\\varepsilon^4}$ は総和有限，ボレル＝カンテリの補題による．　(2) $\\sum k^{2\\beta-2}<\\infty$ より $\\beta<\\tfrac12$．　(3) $\\mu_4=\\sigma^4=\\tfrac1{16}$ で $\\tfrac{4}{16}+\\tfrac{36}{16}=\\tfrac52$．直接計算でも $\\tfrac52$．"
+   "tex": "(1) 証明 (2) $\\frac52$ (3) $\\beta<\\frac12$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "4次モーメントでは $E[(X_i-m)(X_j-m)^3]$ などが消え，$(X_i-m)^2(X_j-m)^2$ 型の項だけが残る．"
+    "tex": "(1) $Z_i=X_i-m$ とおく．$(Z_1+\\dots+Z_n)^4$ を展開すると，ほかと異なる添字が1つでもある項の期待値は，独立性と $E(Z_i)=0$ から $0$ である．残るのは，$Z_i^4$（$n$ 個，期待値 $\\mu_4$）と，$i\\ne j$ についての $Z_i^2Z_j^2$ である．後者は，組 $\\{i,j\\}$ が $\\binom n2$ 通り，4つの位置への並べ方が $\\binom42=6$ 通りで，$3n(n-1)$ 個あり，期待値は $\\sigma^4$．よって $E\\bigl((S_n-nm)^4\\bigr)=n\\mu_4+3n(n-1)\\sigma^4$．\n\n$\\varepsilon>0$ とする．マルコフの不等式を4乗に使うと\n\\[P\\Bigl(\\Bigl|\\frac{S_n}n-m\\Bigr|>\\varepsilon\\Bigr)\\le\\frac{n\\mu_4+3n^2\\sigma^4}{n^4\\varepsilon^4}\\]\nで，右辺の $n$ についての和は有限である．ボレル＝カンテリの補題により，確率 $1$ で，$|S_n/n-m|>\\varepsilon$ となる $n$ は有限個しかない．$\\varepsilon=1,\\frac12,\\frac13,\\dots$ についての例外の事象は可算個で，その和の確率も $0$ だから，確率 $1$ で $S_n/n\\to m$．\n\n(2) $X_j-\\frac12=\\pm\\frac12$ なので $\\mu_4=\\sigma^4=\\frac1{16}$．公式から $\\frac4{16}+\\frac{36}{16}=\\boldsymbol{\\frac52}$．\n\n直接計算では，$S_4=0,1,2,3,4$ の確率は $\\frac1{16},\\frac4{16},\\frac6{16},\\frac4{16},\\frac1{16}$，$(S_4-2)^4$ は $16,1,0,1,16$ なので，$\\frac{16+4+0+4+16}{16}=\\frac52$．\n\n(3) $V(X_k)=k^{2\\beta}$ なので，条件は $\\sum k^{2\\beta-2}<\\infty$，すなわち $2\\beta-2<-1$．よって $\\boldsymbol{\\beta<\\frac12}$．\n\n(4) $v_n=E(S_n^2)=\\sum_{k\\le n}k^{2\\beta}$ とおく．(1) と同じ展開から\n\\[E(S_n^4)=\\sum_{k\\le n}k^{4\\beta}+3\\sum_{i\\ne j}i^{2\\beta}j^{2\\beta}\\le3v_n^2.\\]\n$B_n=\\{S_n^2\\ge\\frac{v_n}2\\}$ とする．$S_n^2<\\frac{v_n}2$ の部分と $B_n$ の部分に分け，コーシー＝シュワルツの不等式を使うと\n\\[v_n=E(S_n^2)\\le\\frac{v_n}2+\\sqrt{E(S_n^4)}\\sqrt{P(B_n)}\\le\\frac{v_n}2+\\sqrt3\\,v_n\\sqrt{P(B_n)}.\\]\nよって $P(B_n)\\ge\\frac1{12}$．$\\beta\\ge\\frac12$ なら $v_n\\ge\\sum_{k\\le n}k\\ge\\frac{n^2}2$ なので，$B_n$ の上では $S_n^2\\ge\\frac{n^2}4$．したがって $P\\bigl(|S_n|\\ge\\frac n2\\bigr)\\ge\\frac1{12}$．\n\n$S_n/n$ が $0$ に確率収束するなら $P\\bigl(|S_n/n|\\ge\\frac12\\bigr)\\to0$ となるはずなので，確率収束しない．確率 $1$ の収束もしない．\n\n\\textbf{意味}　$\\sum V(X_k)/k^2<\\infty$ は一般には十分条件でしかないが，この例では，条件が破れる $\\beta=\\frac12$ からすぐに大数の法則も破れる．"
    }
   ],
   "idea": {
-   "tex": "4次モーメントでは $E[(X_i-m)(X_j-m)^3]$ などが消え，$(X_i-m)^2(X_j-m)^2$ 型の項だけが残る．"
+   "tex": "独立で平均 $0$ なら，4乗の展開で残るのは，$Z_i^4$ と $Z_i^2Z_j^2$ の形の項だけである．(3) の $X_k$ では $E(X_k^4)=\\bigl(E(X_k^2)\\bigr)^2$ なので，同じ展開から $E(S_n^4)\\le3\\bigl(E(S_n^2)\\bigr)^2$ も出る．これは，$S_n^2$ が平均に比べてあまり小さくなれないことを意味し，(4) で使える．"
   },
   "methods": [],
   "tags": [
@@ -8930,25 +8930,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "OT-20",
-  "level": 4,
+  "level": 3,
   "minutes": 35,
-  "theme": "N(t) の2次モーメントと階乗モーメントを U の畳み込みで表し，アーラン寿命で計算する",
-  "topic": "N(t) の2次モーメントと階乗モーメントを U の畳み込みで表し，アーラン寿命で計算する",
+  "theme": "再生過程の階乗モーメントと再生関数の畳み込み",
+  "topic": "再生過程の階乗モーメントと再生関数の畳み込み",
   "statement": {
-   "tex": "$K=F$ の再生過程で $m_2(t)=E\\{N(t)^2\\}$ とする．\n\\begin{enumerate}\n\\item $m_2(t)=U(t)+2\\int_0^tU(t-\\tau)dU(\\tau)$ を示し，さらに $E\\{N(t)(N(t)-1)\\cdots(N(t)-k+1)\\}=k!\\,U^{*k}(t)$（$U^{*k}$ は $U$ の $k$ 重スティルチェス畳み込み）を示せ．\n\\item 寿命が密度 $te^{-t}$ のとき $U(t)=\\frac t2-\\frac14(1-e^{-2t})$ を用いて $m_2(t)$ と $\\mathrm{Var}\\,N(t)$ を求めよ．\n\\item $\\lim\\mathrm{Var}\\,N(t)/t$ を求め，$\\sigma^2/\\mu^3$ と一致することを確かめよ．\n\\end{enumerate}"
+   "tex": "$T_1,T_2,\\dots$ を，分布関数 $F$（$F(0)=0$）をもつ独立同分布の確率変数とし，$S_n=T_1+\\dots+T_n$，$N(t)=\\#\\{n\\ge1\\mid S_n\\le t\\}$（$t\\ge0$）とする．$S_n$ の分布関数を $F_n$，$U(t)=E(N(t))$ とし，$U(t)$ がすべての $t$ で有限であることは認める．$U^{*k}$ で，$U$ の $k$ 重のスティルチェス畳み込み（$U^{*1}=U$，$U^{*(k+1)}(t)=\\int_{[0,t]}U^{*k}(t-\\tau)\\,dU(\\tau)$）を表す．\n\\begin{enumerate}\n\\item $E\\bigl(N(t)(N(t)-1)\\cdots(N(t)-k+1)\\bigr)=k!\\,U^{*k}(t)$ を示し，$E(N(t)^2)=U(t)+2U^{*2}(t)$ を導け．\n\\item $T_1$ の密度が $te^{-t}$（$t>0$）のとき，$U(t)=\\frac t2-\\frac14(1-e^{-2t})$ である．これを用いて $E(N(t)^2)$ と $V(N(t))$ を求めよ．\n\\item (2) で $\\displaystyle\\lim_{t\\to\\infty}\\frac{V(N(t))}t$ を求め，$\\sigma^2/\\mu^3$（$\\mu=E(T_1)$，$\\sigma^2=V(T_1)$）と一致することを確かめよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\Pr\\{N(t)\\ge n\\}=F_n(t)$ と $F_m*F_n=F_{m+n}$ から $E\\left\\{\\binom{N(t)}{k}\\right\\}=\\sum_n\\binom{n-1}{k-1}F_n(t)=U^{*k}(t)$ となる．$k=2$ で $m_2=U+2U*U$．　(2) $m_2(t)=\\frac{t^2}4+\\frac18-\\left(\\frac t4+\\frac18\\right)e^{-2t}$，$\\mathrm{Var}\\,N(t)=\\frac t4+\\frac1{16}-\\frac t2e^{-2t}-\\frac1{16}e^{-4t}$．　(3) $\\frac14$．$\\mu=2,\\ \\sigma^2=2$ で $\\sigma^2/\\mu^3=\\frac14$．"
+   "tex": "(1) 証明 (2) $E(N(t)^2)=\\frac{t^2}4+\\frac18-\\left(\\frac t4+\\frac18\\right)e^{-2t}$，$V(N(t))=\\frac t4+\\frac1{16}-\\frac t2e^{-2t}-\\frac1{16}e^{-4t}$ (3) $\\frac14$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$E\\{N^2\\}=\\sum(2n-1)F_n$，$U*U=\\sum_k(k-1)F_k$ を使う．(2) は $u=U'$ との畳み込みを直接計算．"
+    "tex": "(1) $S_n$ は $n$ について増加するので，$N(t)\\ge n\\iff S_n\\le t$ で，$P(N(t)\\ge n)=F_n(t)$．\n\n自然数 $N$ について $\\binom Nk=\\sum_{n=1}^N\\binom{n-1}{k-1}$ が成り立つ（$\\{1,\\dots,N\\}$ から $k$ 個を選ぶとき，最大の数が $n$ であるものは $\\binom{n-1}{k-1}$ 通り）．$\\binom{N(t)}k=\\sum_{n\\ge1}\\binom{n-1}{k-1}\\mathbf1_{\\{N(t)\\ge n\\}}$ の期待値を，項がすべて $0$ 以上なので項別にとると\n\\[E\\binom{N(t)}k=\\sum_{n\\ge1}\\binom{n-1}{k-1}F_n(t).\\]\n$k=1$ とすると $U=\\sum_{n\\ge1}F_n$．独立性から $F_m*F_n=F_{m+n}$ なので，項が $0$ 以上の級数の順序を交換して\n\\[U^{*k}=\\sum_{n_1,\\dots,n_k\\ge1}F_{n_1+\\dots+n_k}=\\sum_{n\\ge1}\\binom{n-1}{k-1}F_n.\\]\nここで，$n=n_1+\\dots+n_k$（$n_i\\ge1$）と分ける方法は，$n-1$ 個のすき間から $k-1$ 個の区切りを選ぶ方法と同じで，$\\binom{n-1}{k-1}$ 通りである．よって $E\\binom{N(t)}k=U^{*k}(t)$ で，$k!$ を掛けて主張を得る．\n\n$k=2$ で $E(N(t)^2)-E(N(t))=2U^{*2}(t)$ なので，$E(N(t)^2)=U(t)+2U^{*2}(t)$．\n\n(2) $U'(\\tau)=\\frac12(1-e^{-2\\tau})$ なので $U^{*2}(t)=\\int_0^tU(t-\\tau)U'(\\tau)\\,d\\tau$．ラプラス変換を使う．$U'$ の変換は $\\frac12\\bigl(\\frac1s-\\frac1{s+2}\\bigr)=\\frac1{s(s+2)}$，$U$ の変換は，$U(0)=0$ から $\\frac1{s^2(s+2)}$．よって $U^{*2}$ の変換は\n\\[\\frac1{s^3(s+2)^2}=\\frac1{4s^3}-\\frac1{4s^2}+\\frac3{16s}-\\frac3{16(s+2)}-\\frac1{8(s+2)^2}\\]\nで，元に戻して\n\\[U^{*2}(t)=\\frac{t^2}8-\\frac t4+\\frac3{16}-\\Bigl(\\frac3{16}+\\frac t8\\Bigr)e^{-2t}.\\]\nしたがって\n\\[E(N(t)^2)=U(t)+2U^{*2}(t)=\\boldsymbol{\\frac{t^2}4+\\frac18-\\Bigl(\\frac t4+\\frac18\\Bigr)e^{-2t}}.\\]\n$U(t)^2=\\frac{t^2}4-\\frac t4(1-e^{-2t})+\\frac1{16}(1-e^{-2t})^2$ を引いて\n\\[V(N(t))=\\boldsymbol{\\frac t4+\\frac1{16}-\\frac t2e^{-2t}-\\frac1{16}e^{-4t}}.\\]\n\n(3) $\\dfrac{V(N(t))}t\\to\\boldsymbol{\\dfrac14}$．$T_1$ は，平均 $1$ の指数分布に従う独立な2つの変数の和と同じ分布なので，$\\mu=2$，$\\sigma^2=2$．よって $\\dfrac{\\sigma^2}{\\mu^3}=\\dfrac28=\\dfrac14$ で，一致する．"
    }
   ],
   "idea": {
-   "tex": "$E\\{N^2\\}=\\sum(2n-1)F_n$，$U*U=\\sum_k(k-1)F_k$ を使う．(2) は $u=U'$ との畳み込みを直接計算．"
+   "tex": "$N(t)\\ge n$ は $S_n\\le t$ と同じことなので，$N(t)$ の関数の期待値は $F_n(t)$ の1次結合で書ける．畳み込み $U^{*k}$ の側では，$n$ を $k$ 個の正の整数の和に分ける方法の数が係数になり，両者が一致する．"
   },
   "methods": [],
   "tags": [

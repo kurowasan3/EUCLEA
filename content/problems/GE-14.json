@@ -9172,23 +9172,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "閉集合の狭義減少超限列の長さは可算：可分性による単射 $x\\mapsto m(x)$，任意の可算順序数の長さは実現可能，開集合の増加列も同様",
-  "topic": "閉集合の狭義減少超限列の長さは可算：可分性による単射 $x\\mapsto m(x)$，任意の可算順序数の長さは実現可能，開集合の増加列も同様",
+  "theme": "閉集合の狭義単調な超限列の長さ",
+  "topic": "閉集合の狭義単調な超限列の長さ",
   "statement": {
-   "tex": "順序数 $\\xi$ で添字づけられた $\\mathbb R^n$ の閉集合の列 $\\{F_x\\}_{x<\\xi}$ が $x<y\\Rightarrow F_x\\supsetneq F_y$ を満たすとする．\n\\begin{enumerate}\n\\item 有理開区間（有理開箱）の列挙 $I_0,I_1,\\dots$ を用い，$x+1<\\xi$ に対し $I_m\\cap F_x\\neq\\emptyset$，$I_m\\cap F_{x+1}=\\emptyset$ となる最小の $m$ を対応させて，$\\xi$ が可算であることを示せ．\n\\item 任意の可算順序数 $\\alpha$ に対し，長さ $\\alpha$ の閉集合の狭義減少列が $\\mathbb R$ に存在することを示せ．\n\\item 開集合の狭義増加列，および閉集合の狭義増加列についても長さが可算であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\xi$ を順序数とし，$\\mathbb R^n$ の部分集合の列 $\\{F_x\\}_{x<\\xi}$ を考える．$x<y$ ならつねに $F_x\\supsetneq F_y$ となるとき狭義減少，つねに $F_x\\subsetneq F_y$ となるとき狭義増加という．$\\xi$ をこの列の長さという．\n\\begin{enumerate}\n\\item 閉集合の狭義減少列の長さは，高々可算であることを示せ．\n\\item 任意の可算順序数 $\\alpha$ に対し，長さ $\\alpha$ の，$\\mathbb R$ の閉集合の狭義減少列が存在することを示せ．\n\\item 開集合の狭義増加列と，閉集合の狭義増加列についても，長さは高々可算であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x<y$ なら $I_{m(x)}\\cap F_y\\subseteq I_{m(x)}\\cap F_{x+1}=\\emptyset$，$I_{m(y)}\\cap F_y\\neq\\emptyset$ で $m(x)\\neq m(y)$．よって単射 $\\xi\\to\\mathbb N$（後続型でも有限個の差）．　(2) 順序型 $\\alpha$ の $\\mathbb R$ の部分集合 $\\{s_\\beta\\}$ を取り $F_\\beta=[s_\\beta,\\infty)$．　(3) 補集合をとれば開集合の増加は閉集合の減少．閉集合の狭義増加は補集合の開集合 $G_x$ の狭義減少で，$I_m\\subseteq G_x$，$I_m\\not\\subseteq G_{x+1}$ となる最小の $m$ を対応させれば (1) と同様に単射．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "可分性（可算基）による単射が核心．可算順序数は $\\mathbb Q$ に順序埋め込みできるので (2) が従う．"
+    "tex": "端点が有理数の開区間 $n$ 個の積の全体は可算なので，$I_0,I_1,\\dots$ と番号をつける．開集合 $G$ と点 $p\\in G$ に対し，$p\\in I_m\\subset G$ となる $m$ がある．\n\n(1) $D=\\{x\\mid x+1<\\xi\\}$ とおく．$x<\\xi$ なら $x+1\\le\\xi$ なので，$D$ に入らない $x<\\xi$ は，$x+1=\\xi$ となる高々1個である．よって，$D$ が高々可算であることを示せばよい．\n\n$x\\in D$ に対し，$p\\in F_x\\setminus F_{x+1}$ をとる．$F_{x+1}$ は閉なので，その補集合は $p$ を含む開集合であり，$p\\in I_m$，$I_m\\cap F_{x+1}=\\emptyset$ となる $m$ がある．よって，$I_m\\cap F_x\\ne\\emptyset$ かつ $I_m\\cap F_{x+1}=\\emptyset$ となる最小の $m$ が定まる．これを $m(x)$ とする．\n\n$x,y\\in D$，$x<y$ とする．$x+1\\le y$ なので $F_y\\subset F_{x+1}$ で，$I_{m(x)}\\cap F_y=\\emptyset$．一方，$I_{m(y)}\\cap F_y\\ne\\emptyset$．よって $m(x)\\ne m(y)$．$m:D\\to\\mathbb N$ は単射なので，$D$ は高々可算である．\n\n(2) \\textbf{有理数への埋め込み}　$\\alpha$ が有限または可算無限のとき，$\\beta<\\gamma$ なら $s_\\beta<s_\\gamma$ となる有理数の族 $\\{s_\\beta\\}_{\\beta<\\alpha}$ を作る．$\\alpha$ の元を $\\beta_0,\\beta_1,\\dots$ と（順序と関係なく）並べ，$s_{\\beta_0},\\dots,s_{\\beta_{k-1}}$ が順序を保つように決まったとする．$\\beta_k$ より小さいものに対応する値は，大きいものに対応する値より小さい．どちらも有限個なので，その間（片方がなければ，十分大きい所か小さい所）に有理数があり，それを $s_{\\beta_k}$ とする．こうしてすべての $s_\\beta$ が決まる．\n\n$F_\\beta=[s_\\beta,\\infty)$ とおくと，$\\beta<\\gamma$ なら $s_\\beta<s_\\gamma$ なので $F_\\beta\\supsetneq F_\\gamma$．これが長さ $\\alpha$ の閉集合の狭義減少列である．\n\n(3) \\textbf{開集合の狭義増加列}　補集合をとると閉集合の狭義減少列になるので，(1) から従う．\n\n\\textbf{閉集合の狭義増加列}　補集合 $G_x$ は開集合の狭義減少列である．$x\\in D$ に対し，$p\\in G_x\\setminus G_{x+1}$ をとると，$G_x$ は開なので，$p\\in I_m\\subset G_x$ となる $m$ があり，$p\\notin G_{x+1}$ だから $I_m\\not\\subset G_{x+1}$．そこで，$I_m\\subset G_x$ かつ $I_m\\not\\subset G_{x+1}$ となる最小の $m$ を $m(x)$ とする．$x,y\\in D$，$x<y$ なら $I_{m(y)}\\subset G_y\\subset G_{x+1}$ だが，$I_{m(x)}\\not\\subset G_{x+1}$ なので，$m(x)\\ne m(y)$．よって $D$ は高々可算で，長さも高々可算である．\n\n\\textbf{仮定の役割}　閉集合（または開集合）であることは必要である．すべての部分集合を許すと，$\\mathbb R$ と濃度の等しい順序数 $\\kappa$ をとり，$\\mathbb R$ の点を $\\{p_x\\}_{x<\\kappa}$ と番号づければ，$F_x=\\{p_z\\mid z\\ge x\\}$ は長さが非可算の狭義減少列になる．"
    }
   ],
   "idea": {
-   "tex": "可分性（可算基）による単射が核心．可算順序数は $\\mathbb Q$ に順序埋め込みできるので (2) が従う．"
+   "tex": "$\\mathbb R^n$ の開集合は，可算個の「有理開箱」（端点が有理数の開区間の積）の和で書ける．列が1段進むたびに変化を1つの箱が見つけ，同じ箱が2度使われないことを示せば，段の個数は可算になる．"
   },
   "methods": [],
   "tags": [

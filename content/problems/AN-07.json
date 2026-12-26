@@ -965,7 +965,7 @@
   "theme": "上半平面のディリクレ問題とポアソン核",
   "topic": "上半平面のディリクレ問題とポアソン核",
   "statement": {
-   "tex": "上半平面 $y>0$ で有界な調和関数 $u(x,y)$ で，境界値 $u(x,0)=h(x)$ をとるものを求める．フーリエ変換は $\\hat f(\\xi)=\\displaystyle\\int_{-\\infty}^{\\infty}f(x)e^{-ix\\xi}dx$ とする．\n\\begin{enumerate}\n\\item $x$ についてフーリエ変換し，有界性を用いて $\\hat u(\\xi,y)=e^{-y|\\xi|}\\hat h(\\xi)$ を導け．さらに $e^{-y|\\xi|}$ の逆変換であるポアソン核 $P_y(x)$ を求めよ．\n\\item $h(x)=\\dfrac{1}{1+x^2}$ のとき $u(x,y)$ を求めよ．\n\\item (2) の解について $u(0,1)$ と $\\displaystyle\\lim_{y\\to\\infty}y\\,u(0,y)$ を求めよ．\n\\item 有界性の仮定を外すと解が一意でないことを例で示し，有界な解の一意性がどのように示されるかを述べよ．\n\\end{enumerate}"
+   "tex": "$y\\ge0$ で連続，$y>0$ で有界な調和関数 $u(x,y)$ で，境界値 $u(x,0)=h(x)$（$h$ は有界な連続関数）をとるものを求める．フーリエ変換は $\\hat f(\\xi)=\\displaystyle\\int_{-\\infty}^{\\infty}f(x)e^{-ix\\xi}dx$ とする．\n\\begin{enumerate}\n\\item フーリエ変換についての計算が許されるとして，$x$ についてフーリエ変換し，有界性を用いて $\\hat u(\\xi,y)=e^{-y|\\xi|}\\hat h(\\xi)$ を導け．さらに $e^{-y|\\xi|}$ の逆変換であるポアソン核 $P_y(x)$ を求めよ．また，$h$ が有界な連続関数のとき，$u=P_y*h$ が実際に有界な調和関数で，$(x,y)\\to(x_0,0)$ のとき $u(x,y)\\to h(x_0)$ となることを示せ．\n\\item $h(x)=\\dfrac{1}{1+x^2}$ のとき $u(x,y)$ を求めよ．\n\\item (2) の解について $u(0,1)$ と $\\displaystyle\\lim_{y\\to\\infty}y\\,u(0,y)$ を求めよ．\n\\item 有界性の仮定を外すと解が一意でないことを例で示し，有界な解の一意性がどのように示されるかを述べよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $P_y(x)=\\frac{y}{\\pi(x^2+y^2)}$ \\quad (2) $u=\\frac{1+y}{x^2+(1+y)^2}$ \\quad (3) $u(0,1)=\\frac{1}{2}$，$\\lim_{y\\to\\infty}yu(0,y)=1$ \\quad (4) $u=y$ は境界値 $0$ の非自明解．"
@@ -974,7 +974,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "方針：$x$ についてフーリエ変換すると，ラプラス方程式は $\\xi$ ごとの常微分方程式 $\\hat u_{yy}=\\xi^2\\hat u$ になる．有界性で増大する解を捨てる．\n\n(1) $\\hat u_{yy}-\\xi^2\\hat u=0$ の解は $A(\\xi)e^{-y|\\xi|}+B(\\xi)e^{y|\\xi|}$．有界性より $B=0$，$y=0$ で $A=\\hat h$．よって $\\hat u=e^{-y|\\xi|}\\hat h$．逆変換は\n\\[P_y(x)=\\frac{1}{2\\pi}\\int_{-\\infty}^\\infty e^{-y|\\xi|}e^{ix\\xi}d\\xi=\\frac1\\pi\\int_0^\\infty e^{-y\\xi}\\cos x\\xi\\,d\\xi=\\boldsymbol{\\frac{y}{\\pi(x^2+y^2)}},\\]\n$u=P_y*h$ である．\n\n(2) $h=\\pi P_1$ なので $\\hat h=\\pi e^{-|\\xi|}$，$\\hat u=\\pi e^{-(1+y)|\\xi|}$．したがって $u=\\pi P_{1+y}$，すなわち\n\\[\\boldsymbol{u(x,y)=\\frac{1+y}{x^2+(1+y)^2}}.\\]\nこれは $\\operatorname{Re}\\dfrac{i}{z+i}$（$z=x+iy$）であり，確かに調和で有界である．\n\n(3) $u(0,1)=\\frac{2}{4}=\\boldsymbol{\\frac12}$．$yu(0,y)=\\frac{y}{1+y}\\to\\boldsymbol{1}$．一般に $yu(0,y)\\to\\frac1\\pi\\int h\\,dx=\\frac1\\pi\\cdot\\pi=1$ である．\n\n(4) $u=y$ は上半平面で調和で境界値 $0$ をとるが恒等的に $0$ ではない．よって有界性なしには一意性は成り立たない．有界な解の一意性は，差 $w$（有界調和，境界値 $0$）を奇関数として下半平面へ鏡像拡張（シュワルツの鏡像原理）すると全平面で有界な調和関数となり，リウヴィルの定理から定数，境界値より $w\\equiv0$ となることで示される．"
+    "tex": "方針：$x$ についてフーリエ変換すると，ラプラス方程式は $\\xi$ ごとの常微分方程式 $\\hat u_{yy}=\\xi^2\\hat u$ になる．有界性で増大する解を捨てる．\n\n(1) $\\hat u_{yy}-\\xi^2\\hat u=0$ の解は $A(\\xi)e^{-y|\\xi|}+B(\\xi)e^{y|\\xi|}$．有界性より $B=0$，$y=0$ で $A=\\hat h$．よって $\\hat u=e^{-y|\\xi|}\\hat h$．逆変換は\n\\[P_y(x)=\\frac{1}{2\\pi}\\int_{-\\infty}^\\infty e^{-y|\\xi|}e^{ix\\xi}d\\xi=\\frac1\\pi\\int_0^\\infty e^{-y\\xi}\\cos x\\xi\\,d\\xi=\\boldsymbol{\\frac{y}{\\pi(x^2+y^2)}},\\]\n$u=P_y*h$ である．\n\n\\textbf{解であることの確認}　$h$ は連続で $|h|\\le M$ とする．$P_y>0$，$\\int_{-\\infty}^\\infty P_y(x)\\,dx=1$ なので $|u|\\le M$．$P_y(x)=\\frac1\\pi\\operatorname{Im}\\bigl(-\\frac1{x+iy}\\bigr)$ は $y>0$ で調和である．$y>0$ のコンパクト集合の上では，$P_y(x-t)$ の2階までの偏導関数は $\\frac C{1+t^2}$ で押さえられるので，積分記号の下で微分できて，$u$ も調和である．\n\n境界値を調べる．$\\varepsilon>0$ に対し，$|t-x_0|<2\\delta$ で $|h(t)-h(x_0)|<\\varepsilon$ となる $\\delta>0$ をとる．$|x-x_0|<\\delta$ なら，$|t-x|<\\delta$ で $|h(t)-h(x_0)|<\\varepsilon$ だから\n\\[|u(x,y)-h(x_0)|\\le\\int P_y(x-t)|h(t)-h(x_0)|\\,dt\\le\\varepsilon+2M\\int_{|s|\\ge\\delta}P_y(s)\\,ds.\\]\n最後の積分は $\\frac2\\pi\\arctan\\frac y\\delta$ で，$y\\to+0$ で $0$ に近づく．よって $u(x,y)\\to h(x_0)$．\n\n(2) $h=\\pi P_1$ なので $\\hat h=\\pi e^{-|\\xi|}$，$\\hat u=\\pi e^{-(1+y)|\\xi|}$．したがって $u=\\pi P_{1+y}$，すなわち\n\\[\\boldsymbol{u(x,y)=\\frac{1+y}{x^2+(1+y)^2}}.\\]\nこれは $\\operatorname{Re}\\dfrac{i}{z+i}$（$z=x+iy$）であり，確かに調和で有界である．\n\n(3) $u(0,1)=\\frac{2}{4}=\\boldsymbol{\\frac12}$．$yu(0,y)=\\frac{y}{1+y}\\to\\boldsymbol{1}$．一般に $h$ が可積分なら，優収束定理により $yu(0,y)\\to\\frac1\\pi\\int h\\,dx=\\frac1\\pi\\cdot\\pi=1$ である．\n\n(4) $u=y$ は上半平面で調和で境界値 $0$ をとるが恒等的に $0$ ではない．よって有界性なしには一意性は成り立たない．有界な解の一意性は，差 $w$（$y\\ge0$ で連続，有界調和，境界値 $0$）を奇関数として下半平面へ鏡像拡張（シュワルツの鏡像原理）すると全平面で有界な調和関数となり，リウヴィルの定理から定数，境界値より $w\\equiv0$ となることで示される．"
    }
   ],
   "idea": {
@@ -2827,25 +2827,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-07",
-  "level": 4,
+  "level": 3,
   "minutes": 45,
-  "theme": "弦の熱平衡（エネルギー等分配）：$\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$（ブラウン橋），中点で $\\frac{kTl}{4\\tau}$，$x=\\frac l4$ で $\\frac{3kTl}{16\\tau}$",
-  "topic": "弦の熱平衡（エネルギー等分配）：$\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$（ブラウン橋），中点で $\\frac{kTl}{4\\tau}$，$x=\\frac l4$ で $\\frac{3kTl}{16\\tau}$",
+  "theme": "熱平衡にある弦の変位の2乗平均",
+  "topic": "熱平衡にある弦の変位の2乗平均",
   "statement": {
-   "tex": "長さ $l$，張力 $\\tau$ の弦 $y_{tt}=\\frac\\tau\\mu y_{xx}$（両端固定）が温度 $T$ で熱平衡にある．\n\\begin{enumerate}\n  \\item $y=\\sum a_m(t)\\sin\\frac{m\\pi x}l$ と展開し，第 $m$ モードの位置エネルギーが $\\frac{\\tau m^2\\pi^2}{4l}a_m^2$ であることを示せ．\n  \\item 等分配則 $\\langle\\text{位置エネルギー}\\rangle=\\frac{kT}2$ から $\\langle a_m^2\\rangle=\\frac{2kTl}{\\tau m^2\\pi^2}$ を導け．\n  \\item $\\sum_{m\\ge1}\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\theta(\\pi-\\theta)}2$（$0\\le\\theta\\le\\pi$）を用いて $\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$ を示せ．\n  \\item $x=\\frac l2,\\frac l4$ での値を求めよ．\n\\end{enumerate}"
+   "tex": "長さ $l$，線密度 $\\mu$，張力 $\\tau$ の，両端を固定した弦 $y_{tt}=\\frac\\tau\\mu y_{xx}$（$0\\le x\\le l$）を考える．位置エネルギーを $V=\\frac\\tau2\\int_0^ly_x^2\\,dx$ とし，$y=\\sum_{m\\ge1}a_m\\sin\\frac{m\\pi x}l$ と展開する（項別の微分と積分，および平均と無限和の順序の交換は認めてよい）．弦は温度 $T$ で熱平衡にあり，平均 $\\langle\\ \\rangle$ について次を仮定する．\n\n・等分配則：第 $m$ モードの位置エネルギーの平均は $\\frac{kT}2$（$k$ はボルツマン定数）．\n\n・異なるモードに相関はない：$m\\ne n$ なら $\\langle a_ma_n\\rangle=0$．\n\\begin{enumerate}\n\\item $V=\\sum_{m\\ge1}\\frac{\\tau m^2\\pi^2}{4l}a_m^2$ を示せ．\n\\item $\\langle a_m^2\\rangle$ を求めよ．\n\\item $0\\le\\varphi\\le2\\pi$ で $\\sum_{m\\ge1}\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$ であることを用いて，$\\langle y(x)^2\\rangle$ を $x$ の式で求めよ．\n\\item $x=\\frac l2,\\frac l4$ での値を求めよ．また，(3) の平均は有限なのに，位置エネルギーの平均 $\\langle V\\rangle$ は有限でないことを説明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $\\frac{kTl}{4\\tau}$，$\\frac{3kTl}{16\\tau}$"
+   "tex": "(1) 証明 (2) $\\frac{2kTl}{\\tau m^2\\pi^2}$ (3) $\\frac{kT}\\tau\\cdot\\frac{x(l-x)}l$ (4) $\\frac{kTl}{4\\tau}$，$\\frac{3kTl}{16\\tau}$．各モードが $\\frac{kT}2$ ずつもつので和は発散する"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac\\tau2\\int y_x^2=\\frac\\tau2(\\frac{m\\pi}l)^2a_m^2\\frac l2$．\n(3) モード間の相関なし．$\\sum\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\pi^2}{12}-\\frac12\\sum\\frac{\\cos2m\\theta}{m^2}$ とフーリエ級数 $\\sum\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$．"
+    "tex": "(1) $y_x=\\sum_ma_m\\frac{m\\pi}l\\cos\\frac{m\\pi x}l$．$\\int_0^l\\cos\\frac{m\\pi x}l\\cos\\frac{n\\pi x}l\\,dx$ は，$m\\ne n$ なら $0$，$m=n\\ge1$ なら $\\frac l2$ なので\n\\[V=\\frac\\tau2\\sum_{m\\ge1}a_m^2\\frac{m^2\\pi^2}{l^2}\\cdot\\frac l2=\\sum_{m\\ge1}\\frac{\\tau m^2\\pi^2}{4l}a_m^2.\\]\n\n(2) 等分配則から $\\frac{\\tau m^2\\pi^2}{4l}\\langle a_m^2\\rangle=\\frac{kT}2$．よって $\\langle a_m^2\\rangle=\\boldsymbol{\\dfrac{2kTl}{\\tau m^2\\pi^2}}$．\n\n(3) $\\theta=\\frac{\\pi x}l$ とおく．$\\langle a_ma_n\\rangle=0$（$m\\ne n$）なので\n\\[\\langle y(x)^2\\rangle=\\sum_{m\\ge1}\\langle a_m^2\\rangle\\sin^2m\\theta=\\frac{2kTl}{\\tau\\pi^2}\\sum_{m\\ge1}\\frac{\\sin^2m\\theta}{m^2}.\\]\n$\\sin^2m\\theta=\\frac{1-\\cos2m\\theta}2$ と，与えられた式で $\\varphi=2\\theta$（$0\\le2\\theta\\le2\\pi$）としたもの，$\\varphi=0$ としたものから\n\\[\\sum_{m\\ge1}\\frac{\\sin^2m\\theta}{m^2}=\\frac12\\Bigl(\\frac{\\pi^2}6-\\frac{\\pi^2}6+\\pi\\theta-\\theta^2\\Bigr)=\\frac{\\theta(\\pi-\\theta)}2.\\]\nよって\n\\[\\langle y(x)^2\\rangle=\\frac{kTl}{\\tau\\pi^2}\\cdot\\frac{\\pi x}l\\Bigl(\\pi-\\frac{\\pi x}l\\Bigr)=\\boldsymbol{\\frac{kT}\\tau\\cdot\\frac{x(l-x)}l}.\\]\n\n(4) $x=\\frac l2$ で $\\boldsymbol{\\dfrac{kTl}{4\\tau}}$，$x=\\frac l4$ で $\\boldsymbol{\\dfrac{3kTl}{16\\tau}}$．\n\n$\\langle V\\rangle$ は，無限個のモードが $\\frac{kT}2$ ずつもつので $\\sum_m\\frac{kT}2=\\infty$ となる．変位では $\\langle a_m^2\\rangle$ が $\\frac1{m^2}$ で小さくなるので和が収束するが，エネルギーでは微分によって $m^2$ が掛かり，この減り方が打ち消される．連続体の弦と古典的な等分配則を，どこまでも細かいモードに使うことの限界を示している．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac\\tau2\\int y_x^2=\\frac\\tau2(\\frac{m\\pi}l)^2a_m^2\\frac l2$．\n(3) モード間の相関なし．$\\sum\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\pi^2}{12}-\\frac12\\sum\\frac{\\cos2m\\theta}{m^2}$ とフーリエ級数 $\\sum\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$．"
+   "tex": "正弦関数の直交性で，エネルギーがモードごとの和に分かれる．変位の2乗平均では，相関がないことから積の項が消え，$\\sum\\frac{\\sin^2m\\theta}{m^2}$ の計算になる．"
   },
   "methods": [],
   "tags": [

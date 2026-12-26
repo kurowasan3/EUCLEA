@@ -7729,25 +7729,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-10",
-  "level": 4,
+  "level": 3,
   "minutes": 35,
-  "theme": "C[x,y]/(x^2-y^m) の分類を Tjurina 数で行い，Tjurina 数が等しい x^2-y^7 と x^3-y^4 を重複度で区別する",
-  "topic": "C[x,y]/(x^2-y^m) の分類を Tjurina 数で行い，Tjurina 数が等しい x^2-y^7 と x^3-y^4 を重複度で区別する",
+  "theme": "平面曲線の座標環を区別する不変量",
+  "topic": "平面曲線の座標環を区別する不変量",
   "statement": {
-   "tex": "$R_m=\\mathbb{C}[x,y]/(x^2-y^m)$ とする．\n\\begin{enumerate}\n\\item $R_m$ が整域になる $m$ を答えよ．\n\\item $m\\ge2$ のとき $\\dim_{\\mathbb{C}}\\mathbb{C}[x,y]/(x^2-y^m,\\,x,\\,y^{m-1})$（Tjurina 数）を求め，$R_1,\\dots,R_6$ が互いに同型でないことを示せ．\n\\item $\\mathbb{C}[x,y]/(x^2-y^7)$ と $\\mathbb{C}[x,y]/(x^3-y^4)$ はどちらも整域で Tjurina 数が等しいが同型でないことを，特異点での $\\dim\\mathfrak{m}^2/\\mathfrak{m}^3$ を比べて示せ．\n\\end{enumerate}"
+   "tex": "$f\\in\\mathbb C[x,y]$ に対し $R_f=\\mathbb C[x,y]/(f)$，$\\tau(f)=\\dim_{\\mathbb C}\\mathbb C[x,y]/(f,f_x,f_y)$ とおく（$f_x,f_y$ は偏微分）．微分加群 $\\Omega_{R_f}$ が $(R_f\\,dx\\oplus R_f\\,dy)/(f_x\\,dx+f_y\\,dy)$ であることと，有限表示加群のフィッティングイデアルが表示のとり方によらないことは用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb C[x,y]/(x^2-y^m)$ が整域になる正の整数 $m$ をすべて求めよ．\n\\item $R_f\\cong R_g$（$\\mathbb C$ 代数の同型）なら $\\tau(f)=\\tau(g)$ であることを示し，$m=1,2,\\dots,6$ についての $\\mathbb C[x,y]/(x^2-y^m)$ が互いに同型でないことを導け．\n\\item $\\mathbb C[x,y]/(x^2-y^7)$ と $\\mathbb C[x,y]/(x^3-y^4)$ は，どちらも整域で $\\tau$ が等しいが，同型でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x^2-y^m$ が既約な $m$，すなわち $m$ が奇数．　(2) $m-1$．$R_1\\cong\\mathbb{C}[y]$ は特異点なし，$m\\ge2$ では特異点は原点のみで，その局所環の Tjurina 数 $m-1$ が $1,\\dots,5$ と異なる．　(3) Tjurina 数はともに 6．$x^2-y^7$ では $x^2\\in\\mathfrak{m}^3$ で $\\dim\\mathfrak{m}^2/\\mathfrak{m}^3=2$，$x^3-y^4$ では 3 次以上の関係しかなく $3$．重複度 2 と 3 で異なる．"
+   "tex": "(1) $m$ が奇数 (2) 証明（$\\tau(x^2-y^m)=m-1$） (3) 証明（$\\tau$ はともに $6$．特異点の極大イデアル $\\mathfrak m$ について $\\dim\\mathfrak m^2/\\mathfrak m^3$ が $2$ と $3$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "環同型は特異点を特異点に写し，局所環の不変量を保つ．"
+    "tex": "(1) $\\mathbb C[x,y]$ は一意分解環なので，$R_f$ が整域であることは $f$ が既約であることと同値である．$m$ が偶数なら $x^2-y^m=(x-y^{m/2})(x+y^{m/2})$ で既約でない．$m$ が奇数のとき，$x^2-y^m$ を $x$ の2次式とみると，$y^m$ は $\\mathbb C(y)$ の平方ではない（平方なら $y$ で割り切れる回数が偶数になる）ので，$\\mathbb C(y)$ に根をもたず，$\\mathbb C(y)[x]$ で既約である．$x$ について最高次の係数が $1$ だから，ガウスの補題により $\\mathbb C[x,y]$ でも既約である．よって $\\boldsymbol m$ \\textbf{が奇数}．\n\n(2) $\\Omega_{R_f}$ は，生成元が $dx,dy$ の2つ，関係式が $f_x\\,dx+f_y\\,dy=0$ の1つで表示されるので，1番目のフィッティングイデアル（表示行列 $(f_x\\ f_y)$ の $1$ 次の小行列式で生成されるイデアル）は $(f_x,f_y)R_f$ である．$\\mathbb C$ 代数の同型 $R_f\\cong R_g$ は微分加群の同型を導き，フィッティングイデアルは表示によらないから，$(f_x,f_y)R_f$ を $(g_x,g_y)R_g$ に移す．よって剰余環 $\\mathbb C[x,y]/(f,f_x,f_y)$ と $\\mathbb C[x,y]/(g,g_x,g_y)$ は同型で，$\\tau(f)=\\tau(g)$．\n\n$f=x^2-y^m$ では，$(f,f_x,f_y)=(x^2-y^m,x,y^{m-1})=(x,y^{m-1})$ なので，剰余環は $\\mathbb C[y]/(y^{m-1})$ で，$\\tau(f)=m-1$（$m=1$ なら $0$）．$m=1,\\dots,6$ で値がすべて異なるので，互いに同型でない．\n\n(3) $x^2-y^7$ は (1) により既約である．$x^3-y^4$ は $x$ の3次式で，$y^4$ は $\\mathbb C(y)$ の立方ではない（$4$ は $3$ の倍数でない）から根をもたず，(1) と同じように既約である．よって，どちらも整域である．\n\n$\\tau(x^2-y^7)=\\dim\\mathbb C[x,y]/(x,y^6)=6$．$x^3-y^4$ では $(f,f_x,f_y)=(x^2,y^3)$（$x^3-y^4$ はこのイデアルに入る）なので，$\\tau=2\\cdot3=6$．\n\n$R=R_f$ とする．$R/(f_x,f_y)R$ の極大イデアルは，どちらの例でも原点の $\\mathfrak m=(x,y)R$ だけである．(2) により，同型があれば，$R/(f_x,f_y)R$ の同型を導くので，原点の $\\mathfrak m$ は原点の $\\mathfrak m$ に移り，$\\dim\\mathfrak m^2/\\mathfrak m^3$ は等しくなるはずである．$f\\in(x,y)^2$ なので\n\\[\\mathfrak m^2/\\mathfrak m^3\\cong(x,y)^2/\\bigl((x,y)^3+(f)\\bigr).\\]\n$(x,y)^2/(x,y)^3$ は $x^2,xy,y^2$ の張る3次元の空間である．$f=x^2-y^7$ では $f\\equiv x^2$ なので，次元は $3-1=2$．$f=x^3-y^4$ では $f\\in(x,y)^3$ なので，次元は $3$．よって同型でない．"
    }
   ],
   "idea": {
-   "tex": "環同型は特異点を特異点に写し，局所環の不変量を保つ．"
+   "tex": "環だけから決まる量を見つけるのが要点である．$(f_x,f_y)$ は座標の選び方に依存するように見えるが，$R_f$ の中では微分加群から決まる．$\\tau$ で区別できないときは，特異点での $\\mathfrak m^2/\\mathfrak m^3$ を見る．"
   },
   "methods": [],
   "tags": [
