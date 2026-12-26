@@ -1934,23 +1934,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "バナッハ–サックスの性質：弱収束列のチェザロ平均",
-  "topic": "バナッハ–サックスの性質：弱収束列のチェザロ平均",
+  "theme": "弱収束列の相加平均",
+  "topic": "弱収束列の相加平均",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $L^2([0,1])$ で $\\|f_n\\|\\leqq1$，$f_n\\rightharpoonup0$ ならば，部分列 $f_{n_k}$ で $\\frac1k\\sum_{j\\leqq k}f_{n_j}\\to0$（ノルム収束）となるものが存在することを示せ．\n  \\item $f_n=\\sqrt2\\sin(2\\pi nx)$ では部分列をとる必要がないことを確かめよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $L^2([0,1])$ で $\\|f_n\\|\\le1$ であり，$f_n$ が $0$ に弱収束するとする．部分列 $(f_{n_k})$ で，$\\frac1k\\sum_{j=1}^kf_{n_j}\\to0$（ノルム収束）となるものがあることを示せ．\n\\item $f_n(x)=\\sqrt2\\sin(2\\pi nx)$ は $0$ に弱収束するが，ノルム収束しないことを示せ．また，部分列をとらなくても $\\frac1k\\sum_{n=1}^kf_n\\to0$（ノルム収束）となることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "証明"
+   "tex": "(1)(2) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_1=1$ とし，$n_{k+1}$ を $|\\langle f_{n_j},f_{n_{k+1}}\\rangle|\\leqq\\frac1k$（$j\\leqq k$）となるようにとる（弱収束より可能）．$\\|\\sum_{j\\leqq k}f_{n_j}\\|^2\\leqq k+2\\sum_{i<j}|\\langle f_{n_i},f_{n_j}\\rangle|\\leqq k+2\\sum_{j}\\frac{j-1}{j-1}\\leqq3k$．よって $\\frac1{k^2}\\|\\cdot\\|^2\\leqq\\frac3k\\to0$．\n(2) 正規直交系で $\\|\\sum_{n\\leqq k}f_n\\|^2=k$，$\\frac1{k^2}\\cdot k\\to0$．"
+    "tex": "(1) $n_1=1$ とする．$n_1<\\dots<n_k$ まで選んだとき，弱収束から，$j=1,\\dots,k$ のそれぞれで $\\langle f_n,f_{n_j}\\rangle\\to0$（$n\\to\\infty$）である．有限個の条件なので，$n_{k+1}>n_k$ を\n\\[|\\langle f_{n_{k+1}},f_{n_j}\\rangle|\\le\\frac1k\\qquad(j=1,\\dots,k)\\]\nとなるように選べる．\n\n$g_j=f_{n_j}$ とおくと，$i<j$ なら $|\\langle g_i,g_j\\rangle|\\le\\frac1{j-1}$ なので\n\\[\\Bigl\\|\\sum_{j=1}^kg_j\\Bigr\\|^2\\le\\sum_{j=1}^k\\|g_j\\|^2+2\\sum_{j=2}^k\\sum_{i=1}^{j-1}|\\langle g_i,g_j\\rangle|\\le k+2\\sum_{j=2}^k(j-1)\\cdot\\frac1{j-1}\\le3k.\\]\nよって $\\left\\|\\frac1k\\sum_{j=1}^kg_j\\right\\|\\le\\sqrt{\\frac3k}\\to0$．\n\n(2) $m,n\\ge1$ について\n\\[\\langle f_m,f_n\\rangle=2\\int_0^1\\sin(2\\pi mx)\\sin(2\\pi nx)\\,dx=\\int_0^1\\bigl(\\cos2\\pi(m-n)x-\\cos2\\pi(m+n)x\\bigr)dx\\]\nは，$m=n$ で $1$，$m\\ne n$ で $0$ なので，$(f_n)$ は正規直交系である．\n\nベッセルの不等式により，$g\\in L^2$ について $\\sum_n|\\langle g,f_n\\rangle|^2\\le\\|g\\|^2<\\infty$ だから，$\\langle g,f_n\\rangle\\to0$．よって $f_n$ は $0$ に弱収束する．ノルム収束するなら，極限は弱収束の極限 $0$ に等しいはずだが，$\\|f_n\\|=1$ なので，ノルム収束はしない．\n\nまた，$\\left\\|\\sum_{n=1}^kf_n\\right\\|^2=k$ だから，$\\left\\|\\frac1k\\sum_{n=1}^kf_n\\right\\|=\\frac1{\\sqrt k}\\to0$．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_1=1$ とし，$n_{k+1}$ を $|\\langle f_{n_j},f_{n_{k+1}}\\rangle|\\leqq\\frac1k$（$j\\leqq k$）となるようにとる（弱収束より可能）．$\\|\\sum_{j\\leqq k}f_{n_j}\\|^2\\leqq k+2\\sum_{i<j}|\\langle f_{n_i},f_{n_j}\\rangle|\\leqq k+2\\sum_{j}\\frac{j-1}{j-1}\\leqq3k$．よって $\\frac1{k^2}\\|\\cdot\\|^2\\leqq\\frac3k\\to0$．\n(2) 正規直交系で $\\|\\sum_{n\\leqq k}f_n\\|^2=k$，$\\frac1{k^2}\\cdot k\\to0$．"
+   "tex": "弱収束から，すでに選んだ有限個の関数とほとんど直交する関数を，次に選べる．ほとんど直交する $k$ 個の和のノルムは $\\sqrt k$ の程度なので，$k$ で割ると $0$ に近づく．"
   },
   "methods": [],
   "tags": [

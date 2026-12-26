@@ -11993,23 +11993,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 40,
-  "theme": "Killing ベクトル場に対する Bochner の公式と消滅定理",
-  "topic": "Killing ベクトル場に対する Bochner の公式と消滅定理",
+  "theme": "キリングベクトル場と調和1形式のボホナーの公式",
+  "topic": "キリングベクトル場と調和1形式のボホナーの公式",
   "statement": {
-   "tex": "$(X,g)$ をコンパクトなリーマン多様体とし，$\\Delta=\\mathrm{tr}\\nabla^2$ とする．\n\\begin{enumerate}\n  \\item Killing ベクトル場 $\\xi$（$\\mathcal L_\\xi g=0$）について $\\nabla_a\\nabla_b\\xi_c=-R_{bca}{}^{d}\\xi_d$ 型の公式を用いて $\\frac12\\Delta|\\xi|^2=|\\nabla\\xi|^2-\\mathrm{Ric}(\\xi,\\xi)$ を示せ．\n  \\item Ricci 曲率が負定値なら Killing ベクトル場は $0$ のみであることを示せ．\n  \\item 平坦トーラス $T^n=\\mathbb R^n/\\mathbb Z^n$ 上の調和 1 形式全体は平行 1 形式全体と一致し $n$ 次元であることを，調和 1 形式に対する Bochner の公式から示せ．\n\\end{enumerate}"
+   "tex": "$(X,g)$ を境界のないコンパクトな $n$ 次元リーマン多様体とする．曲率を $R(Y,Z)W=\\nabla_Y\\nabla_ZW-\\nabla_Z\\nabla_YW-\\nabla_{[Y,Z]}W$，リッチ曲率を $\\operatorname{Ric}(Z,W)=\\operatorname{tr}(Y\\mapsto R(Y,Z)W)$ とし，$\\Delta=\\operatorname{tr}\\nabla^2$ とする．ベクトル場 $\\xi$ がキリングベクトル場であるとは，すべての $Y,Z$ で $\\langle\\nabla_Y\\xi,Z\\rangle+\\langle\\nabla_Z\\xi,Y\\rangle=0$ となることをいう．\n\\begin{enumerate}\n\\item キリングベクトル場 $\\xi$ について $\\frac12\\Delta|\\xi|^2=|\\nabla\\xi|^2-\\operatorname{Ric}(\\xi,\\xi)$ を示せ．\n\\item リッチ曲率が負定値なら，キリングベクトル場は $0$ だけであることを示せ．\n\\item 平坦トーラス $T^n=\\mathbb R^n/\\mathbb Z^n$ の調和1形式（$d\\alpha=0$，$\\delta\\alpha=0$ をみたす1形式）の全体が，平行な1形式の全体と一致し，$n$ 次元であることを，(1) と同じ方法で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明（Killing 方程式 $\\nabla_a\\xi_b=-\\nabla_b\\xi_a$ と曲率の交換関係）　(2) (1) を積分して $0=\\int|\\nabla\\xi|^2-\\int\\mathrm{Ric}(\\xi,\\xi)$，両項が非負で $\\xi=0$　(3) $\\mathrm{Ric}=0$ なら $\\int|\\nabla\\xi|^2=0$ で $\\nabla\\xi=0$；平行 1 形式は $\\sum c_idx_i$"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "調和 1 形式では符号が $+\\mathrm{Ric}$，Killing 場では $-\\mathrm{Ric}$ となる．どちらも $\\Delta|\\xi|^2$ の積分が $0$ であることを使う．"
+    "tex": "$\\nabla^2_{Y,Z}\\xi=\\nabla_Y\\nabla_Z\\xi-\\nabla_{\\nabla_YZ}\\xi$ とおく．$\\nabla$ のねじれは $0$ なので，$\\nabla^2_{Y,Z}\\xi-\\nabla^2_{Z,Y}\\xi=R(Y,Z)\\xi$ である．\n\n(1) 1点 $x$ をとり，その近くの正規直交枠 $e_1,\\dots,e_n$ を，$x$ で $\\nabla e_i=0$ となるように選ぶ．$x$ において\n\\[\\frac12\\Delta|\\xi|^2=\\sum_i\\frac12e_ie_i\\langle\\xi,\\xi\\rangle=\\sum_i|\\nabla_{e_i}\\xi|^2+\\sum_i\\langle\\nabla^2_{e_i,e_i}\\xi,\\xi\\rangle.\\]\n第1項は $|\\nabla\\xi|^2$ なので，$\\sum_i\\nabla^2_{e_i,e_i}\\xi$ を求める．\n\nキリングの条件 $\\langle\\nabla_Y\\xi,Z\\rangle=-\\langle\\nabla_Z\\xi,Y\\rangle$ を微分すると，$\\langle\\nabla^2_{W,Y}\\xi,Z\\rangle=-\\langle\\nabla^2_{W,Z}\\xi,Y\\rangle$．よって，任意の $Z$ について\n\\[\\sum_i\\langle\\nabla^2_{e_i,e_i}\\xi,Z\\rangle=-\\sum_i\\langle\\nabla^2_{e_i,Z}\\xi,e_i\\rangle=-\\sum_i\\langle\\nabla^2_{Z,e_i}\\xi,e_i\\rangle-\\sum_i\\langle R(e_i,Z)\\xi,e_i\\rangle.\\]\n右辺の第1の和は $Z(\\operatorname{div}\\xi)$ で，キリングの条件で $Y=Z=e_i$ とすると $\\operatorname{div}\\xi=\\sum_i\\langle\\nabla_{e_i}\\xi,e_i\\rangle=0$ だから，$0$ である．第2の和は，定義から $\\operatorname{Ric}(Z,\\xi)$．よって $\\sum_i\\langle\\nabla^2_{e_i,e_i}\\xi,Z\\rangle=-\\operatorname{Ric}(Z,\\xi)$ で，$Z=\\xi$ として\n\\[\\frac12\\Delta|\\xi|^2=|\\nabla\\xi|^2-\\operatorname{Ric}(\\xi,\\xi).\\]\n\n(2) $X$ は境界のないコンパクトな多様体なので，発散定理により $\\int_X\\Delta|\\xi|^2=0$．(1) を積分して\n\\[0=\\int_X|\\nabla\\xi|^2+\\int_X\\bigl(-\\operatorname{Ric}(\\xi,\\xi)\\bigr).\\]\nどちらの被積分関数も連続で $0$ 以上だから，$\\operatorname{Ric}(\\xi,\\xi)=0$ が各点で成り立つ．$\\operatorname{Ric}$ は負定値なので $\\xi=0$．\n\n(3) $\\mathbb R^n$ の座標から定まる $dx_1,\\dots,dx_n$ は，$T^n$ 全体で定義された平行な1形式で，各点で基底になる．$\\alpha=\\sum_j\\alpha_jdx_j$ と書くと，$\\nabla$ は係数の普通の微分である．$\\alpha$ が調和なら，$d\\alpha=0$ から $\\partial_i\\alpha_j=\\partial_j\\alpha_i$，$\\delta\\alpha=0$ から $\\sum_i\\partial_i\\alpha_i=0$．係数の偏微分は順序を入れかえられるので\n\\[\\sum_i\\partial_i\\partial_i\\alpha_j=\\sum_i\\partial_i\\partial_j\\alpha_i=\\partial_j\\sum_i\\partial_i\\alpha_i=0.\\]\nよって $\\frac12\\Delta|\\alpha|^2=\\sum_{i,j}(\\partial_i\\alpha_j)^2=|\\nabla\\alpha|^2$．積分すると $\\int_{T^n}|\\nabla\\alpha|^2=0$ なので，$\\nabla\\alpha=0$，すなわち $\\alpha$ は平行である．\n\n逆に，平行な1形式は，係数の微分がすべて $0$ なので，$d\\alpha=0$，$\\delta\\alpha=0$ をみたす．$\\nabla\\alpha=0$ は係数 $\\alpha_j$ が定数であることと同じだから，全体は $dx_1,\\dots,dx_n$ で張られる $n$ 次元の空間である．"
    }
   ],
   "idea": {
-   "tex": "調和 1 形式では符号が $+\\mathrm{Ric}$，Killing 場では $-\\mathrm{Ric}$ となる．どちらも $\\Delta|\\xi|^2$ の積分が $0$ であることを使う．"
+   "tex": "長さの2乗のラプラシアンは，1階微分の2乗の項と，2階微分のトレースの項に分かれる．後の項は，微分の順序を入れかえると曲率に変わる．積分するとラプラシアンの項が消え，曲率の符号から消滅や平行性が出る．"
   },
   "methods": [],
   "tags": [

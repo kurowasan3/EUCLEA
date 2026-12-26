@@ -3761,23 +3761,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "くぼみ付き半円で $\\int_0^\\infty\\frac{\\sin^4x}{x^4}dx=\\frac\\pi3$",
-  "topic": "くぼみ付き半円で $\\int_0^\\infty\\frac{\\sin^4x}{x^4}dx=\\frac\\pi3$",
+  "theme": "くぼみのある半円の積分路と $\\sin^4x/x^4$ の積分",
+  "topic": "くぼみのある半円の積分路と $\\sin^4x/x^4$ の積分",
   "statement": {
    "tex": "$N(z)=3-4e^{2iz}+e^{4iz}+4iz$，$f(z)=\\dfrac{N(z)}{z^4}$ とする．\n\\begin{enumerate}\n  \\item 実数 $x$ で $\\mathrm{Re}\\,N(x)=8\\sin^4x$ を示せ．\n  \\item $N(z)$ の原点でのテイラー展開を3次まで求め，$f$ が原点で1位の極をもつことと留数を求めよ．\n  \\item 上半円 $C_R$ と原点を避ける小半円 $C_r$ からなる積分路を用いて $\\displaystyle\\int_0^\\infty\\frac{\\sin^4x}{x^4}dx=\\frac\\pi3$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $N(z)=-\\frac{16i}3z^3+O(z^4)$；留数 $-\\frac{16i}3$　(3) 証明"
+   "tex": "(1) 証明 (2) $N(z)=-\\frac{16i}3z^3+O(z^4)$，留数 $-\\frac{16i}3$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sin^4x=\\frac{3-4\\cos2x+\\cos4x}8$．\n(2) 定数・1次・2次の係数は $0$，3次の係数 $-4\\cdot\\frac{(2i)^3}6+\\frac{(4i)^3}6=\\frac{16i}3-\\frac{32i}3$．\n(3) 大半円上 $|f|=O(R^{-3})$．小半円（時計回り）は $-\\pi i\\cdot\\mathrm{Res}$ に収束．よって $\\mathrm{PV}\\int_{\\mathbb R}f=\\pi i\\cdot(-\\frac{16i}3)=\\frac{16\\pi}3$．実部をとり $8\\int_{\\mathbb R}\\frac{\\sin^4x}{x^4}=\\frac{16\\pi}3$．"
+    "tex": "(1) $x$ が実数なら $\\operatorname{Re}N(x)=3-4\\cos2x+\\cos4x$．$\\cos2x=1-2\\sin^2x$，$\\cos4x=2\\cos^22x-1$ なので\n\\[3-4\\cos2x+2\\cos^22x-1=2(1-\\cos2x)^2=2(2\\sin^2x)^2=8\\sin^4x.\\]\n\n(2) $e^{2iz},e^{4iz}$ を展開して，$N(z)$ の係数を求める．\n\n・定数：$3-4+1=0$．　・1次：$-4\\cdot2i+4i+4i=0$．\n\n・2次：$-4\\cdot\\frac{(2i)^2}2+\\frac{(4i)^2}2=8-8=0$．\n\n・3次：$-4\\cdot\\frac{(2i)^3}6+\\frac{(4i)^3}6=\\frac{16i}3-\\frac{32i}3=-\\frac{16i}3$．\n\nよって $N(z)=\\boldsymbol{-\\frac{16i}3z^3}+O(z^4)$ で，$f(z)=\\frac{N(z)}{z^4}$ は原点で1位の極をもち，留数は $\\boldsymbol{-\\frac{16i}3}$．\n\n(3) $0<r<R$ とし，実軸の $[-R,-r]$，上半平面の小半円 $C_r$（時計回り），$[r,R]$，大半円 $C_R$（反時計回り）をつないだ閉曲線をとる．$f$ は原点以外で正則だから，コーシーの定理により\n\\[\\int_{r\\le|x|\\le R}f(x)\\,dx+\\int_{C_r}f\\,dz+\\int_{C_R}f\\,dz=0.\\]\n\n\\textbf{大半円}　$\\operatorname{Im}z\\ge0$ で $|e^{2iz}|\\le1$，$|e^{4iz}|\\le1$ なので，$|N(z)|\\le8+4R$．よって $\\left|\\int_{C_R}f\\,dz\\right|\\le\\pi R\\cdot\\frac{8+4R}{R^4}\\to0$（$R\\to\\infty$）．\n\n\\textbf{小半円}　$c=-\\frac{16i}3$ とすると，$f(z)=\\frac cz+g(z)$ で，$g$ は原点の近くで有界である．$\\int_{C_r}\\frac cz\\,dz=-\\pi ic$，$\\int_{C_r}g\\,dz=O(r)$ なので，$r\\to0$ で $\\int_{C_r}f\\,dz\\to-\\pi ic=-\\frac{16\\pi}3$．\n\n実部をとると，(1) により $\\operatorname{Re}f(x)=\\frac{8\\sin^4x}{x^4}$ だから\n\\[8\\int_{r\\le|x|\\le R}\\frac{\\sin^4x}{x^4}\\,dx\\to\\frac{16\\pi}3.\\]\n被積分関数は偶関数で，原点の近くで有界，遠くで $x^{-4}$ 以下なので，積分は収束し\n\\[\\int_0^\\infty\\frac{\\sin^4x}{x^4}\\,dx=\\frac12\\cdot\\frac{2\\pi}3=\\frac\\pi3.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\sin^4x=\\frac{3-4\\cos2x+\\cos4x}8$．\n(2) 定数・1次・2次の係数は $0$，3次の係数 $-4\\cdot\\frac{(2i)^3}6+\\frac{(4i)^3}6=\\frac{16i}3-\\frac{32i}3$．\n(3) 大半円上 $|f|=O(R^{-3})$．小半円（時計回り）は $-\\pi i\\cdot\\mathrm{Res}$ に収束．よって $\\mathrm{PV}\\int_{\\mathbb R}f=\\pi i\\cdot(-\\frac{16i}3)=\\frac{16\\pi}3$．実部をとり $8\\int_{\\mathbb R}\\frac{\\sin^4x}{x^4}=\\frac{16\\pi}3$．"
+   "tex": "$\\sin^4x$ を $e^{iz}$ のべきの実部で表す．そのままでは原点の極の位数が高いので，実軸の上で実部に影響しない $4iz$ を足して，1位の極まで下げる．1位の極なら，小さい半円の寄与が留数で決まる．"
   },
   "methods": [],
   "tags": [

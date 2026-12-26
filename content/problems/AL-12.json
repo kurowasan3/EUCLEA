@@ -3705,23 +3705,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "有理関数体の D4 拡大と中間体",
-  "topic": "有理関数体の D4 拡大と中間体",
+  "theme": "有理関数体の自己同型と中間体",
+  "topic": "有理関数体の自己同型と中間体",
   "statement": {
    "tex": "$L=\\mathbb{C}(y)$，$K=\\mathbb{C}(x)\\subset L$，$x=\\dfrac{(y^4+1)^2}{y^4}$ とする．\n\\begin{enumerate}\n\\item $[L:K]=8$ を示し，$y\\mapsto iy$，$y\\mapsto1/y$ が $K$ 上の自己同型であることから $L/K$ がガロアで群が $D_4$ であることを示せ．\n\\item $\\langle y\\mapsto iy\\rangle$ と $\\langle y\\mapsto1/y\\rangle$ の固定体を求めよ．\n\\item $K\\subset M\\subset L$ を満たす中間体 $M$ の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 分子分母が互いに素で次数 $\\max(8,4)=8$．位数 $8$ の自己同型群が得られガロア，$\\sigma^4=\\tau^2=1$，$\\tau\\sigma\\tau=\\sigma^{-1}$ で $D_4$　(2) $\\mathbb{C}(y^4)$，$\\mathbb{C}(y+1/y)$　(3) $10$ 個（$K,L$ を含む）"
+   "tex": "(1) 証明 (2) 順に $\\mathbb C(y^4)$，$\\mathbb C\\left(y+\\frac1y\\right)$ (3) $10$ 個（$K,L$ を含む）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x=y^4+2+y^{-4}$ は両変換で不変．(3) $D_4$ の部分群は自明 $1$，位数 $2$ が $5$，位数 $4$ が $3$，全体 $1$ の計 $10$．"
+    "tex": "$\\sigma(y)=iy$，$\\tau(y)=\\frac1y$ で定まる $L$ の $\\mathbb C$ 上の自己同型を考える．$x=y^4+2+y^{-4}$ なので，$\\sigma(x)=x$，$\\tau(x)=x$ で，$\\sigma,\\tau$ は $K$ の元を動かさない．\n\n(1) $\\sigma^4=1$，$\\tau^2=1$ で，$\\sigma$ の位数は $4$．$\\tau\\sigma\\tau(y)=\\tau\\sigma(y^{-1})=\\tau\\left(\\frac1{iy}\\right)=\\frac yi=-iy=\\sigma^{-1}(y)$ なので $\\tau\\sigma\\tau=\\sigma^{-1}$．$\\sigma^k(y)=i^ky$ は $\\frac1y$ と異なるから，$\\tau$ は $\\langle\\sigma\\rangle$ に入らない．よって $H=\\langle\\sigma,\\tau\\rangle$ は位数 $8$ の二面体群 $D_4$ である．\n\nアルティンの定理により，$L/L^H$ はガロア拡大で $[L:L^H]=8$，ガロア群は $H$．$K\\subset L^H$ なので $[L:K]\\ge8$．一方，$y$ は $K$ の元を係数とする8次式 $(T^4+1)^2-xT^4$ の根で，$L=K(y)$ だから $[L:K]\\le8$．よって $[L:K]=8$，$K=L^H$ で，$L/K$ はガロア拡大，群は $D_4$ である．\n\n(2) 部分群 $H'$ について $[L:L^{H'}]=|H'|$ である．\n\n・$\\langle\\sigma\\rangle$（位数 $4$）：$y^4$ は $\\sigma$ で動かない．$y$ は $T^4-y^4$ の根なので $[L:\\mathbb C(y^4)]\\le4$．$\\mathbb C(y^4)\\subset L^{\\langle\\sigma\\rangle}$ と合わせて，固定体は $\\boldsymbol{\\mathbb C(y^4)}$．\n\n・$\\langle\\tau\\rangle$（位数 $2$）：$y+\\frac1y$ は $\\tau$ で動かない．$y$ は $T^2-\\left(y+\\frac1y\\right)T+1$ の根なので，次数は $2$ 以下で，同じ議論から，固定体は $\\boldsymbol{\\mathbb C\\left(y+\\frac1y\\right)}$．\n\n(3) ガロア理論の基本定理により，中間体の個数は $D_4$ の部分群の個数に等しい．位数は $1,2,4,8$ である．\n\n・位数 $1$ と $8$：1個ずつ．\n\n・位数 $2$：位数 $2$ の元は $\\sigma^2,\\tau,\\sigma\\tau,\\sigma^2\\tau,\\sigma^3\\tau$ なので，5個．\n\n・位数 $4$：巡回群は $\\langle\\sigma\\rangle$ だけ．巡回群でないものは，$\\langle\\sigma\\rangle$ に入る位数2以下の元が $1,\\sigma^2$ だけなので，$\\sigma^k\\tau$ の形の元を少なくとも2つ含む．その相異なる2つの積は，$\\langle\\sigma\\rangle$ に入り，$1$ でなく（どちらも位数 $2$ なので），位数は $2$ 以下だから，$\\sigma^2$ である．よって $\\{1,\\sigma^2,\\tau,\\sigma^2\\tau\\}$ と $\\{1,\\sigma^2,\\sigma\\tau,\\sigma^3\\tau\\}$ で，合わせて3個．\n\n合計は $1+5+3+1=\\boldsymbol{10}$ 個である．"
    }
   ],
   "idea": {
-   "tex": "$x=y^4+2+y^{-4}$ は両変換で不変．(3) $D_4$ の部分群は自明 $1$，位数 $2$ が $5$，位数 $4$ が $3$，全体 $1$ の計 $10$．"
+   "tex": "自己同型の群 $H$ を先に作ると，固定体の上の次数は $|H|$ になる．方程式から得られる次数の上からの評価と合わせると，$K$ が固定体に一致する．固定体の計算も，同じ「上と下からはさむ」方法でできる．"
   },
   "methods": [],
   "tags": [

@@ -1687,23 +1687,23 @@
   "field": "AL-11",
   "level": 4,
   "minutes": 35,
-  "theme": "アルティン・シュライアー多項式 $x^5-x-1$ は $\\mathbb F_5$ 上既約，$\\mathbb F_{5^n}$ 上既約 $\\iff5\\nmid n$",
-  "topic": "アルティン・シュライアー多項式 $x^5-x-1$ は $\\mathbb F_5$ 上既約，$\\mathbb F_{5^n}$ 上既約 $\\iff5\\nmid n$",
+  "theme": "$x^5-x-1$ の有限体の上での既約性",
+  "topic": "$x^5-x-1$ の有限体の上での既約性",
   "statement": {
-   "tex": "$f=x^5-x-1\\in\\mathbb F_5[x]$ とする．\n\\begin{enumerate}\n  \\item $\\alpha$ が根なら $\\alpha+1,\\ldots,\\alpha+4$ も根であることを示せ．\n  \\item $f$ は $\\mathbb F_5$ 上既約であることを示せ．\n  \\item $f$ が $\\mathbb F_{5^n}$ 上既約となる $n$ をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=x^5-x-1\\in\\mathbb F_5[x]$ とし，$\\mathbb F_5$ の代数閉包の中で考える．\n\\begin{enumerate}\n\\item $\\alpha$ が $f$ の根なら，$\\alpha+1,\\alpha+2,\\alpha+3,\\alpha+4$ も根であることを示せ．\n\\item $f$ が $\\mathbb F_5$ 上既約であることを示せ．\n\\item $f$ が $\\mathbb F_{5^n}$ 上既約となる正の整数 $n$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $5\\nmid n$"
+   "tex": "(1)(2) 証明 (3) $5$ で割り切れない $n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 既約因子の次数は全て等しい（フロベニウスが根を $\\alpha\\mapsto\\alpha+1$ と同じ軌道で動かす）．根は $\\mathbb F_5$ にないので次数は 5．\n(3) $\\mathbb F_{5^n}\\cap\\mathbb F_{5^5}=\\mathbb F_{5^{\\gcd(n,5)}}$．"
+    "tex": "(1) 標数 $5$ では $(\\alpha+a)^5=\\alpha^5+a^5$ で，$a\\in\\mathbb F_5$ なら $a^5=a$ である．よって\n\\[f(\\alpha+a)=\\alpha^5+a-\\alpha-a-1=f(\\alpha)=0.\\]\n\n\\textbf{準備}　$q=5^n$ とする．$\\mathbb F_q$ の上の $\\alpha$ の最小多項式の根は，写像 $\\Phi:\\beta\\mapsto\\beta^q$ をくり返して $\\alpha$ から得られる，相異なる元の全体である．実際，$\\Phi$ は $\\mathbb F_q$ の元を動かさないので，$\\Phi$ で移した元も最小多項式の根である．逆に，軌道 $\\{\\beta_1,\\dots,\\beta_d\\}$ から作る $\\prod_{i}(x-\\beta_i)$ の係数は，単射な $\\Phi$ が有限個の $\\beta_i$ を並べかえるだけなので，$\\Phi$ で動かず，$\\mathbb F_q$ に属する．よって，これが最小多項式である．\n\n(2) $f(\\alpha)=0$ から $\\alpha^5=\\alpha+1$．5乗をくり返すと $\\alpha\\mapsto\\alpha+1\\mapsto\\alpha+2\\mapsto\\cdots$ となり，軌道は $\\alpha,\\alpha+1,\\dots,\\alpha+4$ の5個である．準備（$n=1$）により，$\\alpha$ の最小多項式の次数は $5$ で，$f$ を割るから $f$ に等しい．よって $f$ は既約である．\n\n(3) $\\beta\\mapsto\\beta^{5^n}$ は5乗を $n$ 回くり返す写像なので，$\\alpha$ を $\\alpha+n$ に移す．\n\n・$5\\nmid n$ のとき，$n$ は $\\mathbb F_5$ で $0$ でないので，$\\alpha,\\alpha+n,\\alpha+2n,\\dots$ は5個の異なる元をまわる．最小多項式の次数は $5$ で，$f$ は既約である．\n\n・$5\\mid n$ のとき，$\\alpha^{5^n}=\\alpha$ なので，$\\alpha\\in\\mathbb F_{5^n}$．$f$ は1次式の積に分解し，既約でない．\n\nよって，求める $n$ は $\\boldsymbol5$ \\textbf{で割り切れない正の整数}である．"
    }
   ],
   "idea": {
-   "tex": "(2) 既約因子の次数は全て等しい（フロベニウスが根を $\\alpha\\mapsto\\alpha+1$ と同じ軌道で動かす）．根は $\\mathbb F_5$ にないので次数は 5．\n(3) $\\mathbb F_{5^n}\\cap\\mathbb F_{5^5}=\\mathbb F_{5^{\\gcd(n,5)}}$．"
+   "tex": "$f$ の根 $\\alpha$ では $\\alpha^5=\\alpha+1$ なので，5乗する写像（フロベニウス写像）は根を $1$ ずらす．根がすべて異なる多項式が $\\mathbb F_q$ の上で既約かどうかは，$q$ 乗する写像で根が1つの軌道をなすかどうかで分かる．"
   },
   "methods": [],
   "tags": [

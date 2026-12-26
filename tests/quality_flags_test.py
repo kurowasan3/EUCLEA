@@ -38,6 +38,8 @@ for pid in added + [r['id'] for r in revised if r['solutionRewritten']]:
     p = content[pid]
     assert p['solutions'][0]['tex'] != p['idea']['tex'], f'{pid}：解説がアイデアと同じ'
     assert QA.machine(p)['solution_covers_items'], f'{pid}：解説がすべての小問に触れていない'
-    assert 'tl' not in index[pid], f'{pid}：題名が答えを明かしている'
+    # 非公開の問題はアプリの索引に無いので、題名は中身から直接調べる
+    assert not QA.title_leaks(p), f'{pid}：題名が答えを明かしている'
+    assert pid in index or p['quality']['status'] == 'hidden', f'{pid}：索引に無い'
     assert p['quality']['checks']['human'] is False and p['quality']['verified'] is False, f'{pid}：人の確認を AI が付けてはいけない'
 print(f'解説が要点だけ {n_ol}問・題名を伏せる {n_tl}問：印と内容が一致。追加 {len(added)}問・改訂 {len(revised)}問を確認')

@@ -2507,23 +2507,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 45,
-  "theme": "$SL_2(\\mathbb Z/p^2)$ の位数と還元写像の核 $\\{E+pX\\mid\\mathrm{tr}X\\equiv0\\}\\cong(\\mathbb Z/p)^3$",
-  "topic": "$SL_2(\\mathbb Z/p^2)$ の位数と還元写像の核 $\\{E+pX\\mid\\mathrm{tr}X\\equiv0\\}\\cong(\\mathbb Z/p)^3$",
+  "theme": "$\\mathbb Z/p^2$ 上の $SL_2$ と還元写像",
+  "topic": "$\\mathbb Z/p^2$ 上の $SL_2$ と還元写像",
   "statement": {
    "tex": "素数 $p$ に対し，還元写像 $\\varphi:SL_2(\\mathbb Z/p^2\\mathbb Z)\\to SL_2(\\mathbb Z/p\\mathbb Z)$ を考える．\n\\begin{enumerate}\n  \\item $|GL_2(\\mathbb Z/p^2\\mathbb Z)|$ を求めよ．\n  \\item $\\varphi$ が全射であることを示し，$|SL_2(\\mathbb Z/p^2\\mathbb Z)|$ を求めよ．\n  \\item $\\mathrm{Ker}\\varphi=\\{E+pX\\mid X\\in M_2(\\mathbb Z/p),\\ \\mathrm{tr}X=0\\}$ を示し，これがアーベル群 $(\\mathbb Z/p)^3$ に同型であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $p^4\\cdot(p^2-1)(p^2-p)$　(2) $p^3\\cdot p(p^2-1)$（$p=2$ で $48$，$p=3$ で $648$）　(3) 証明"
+   "tex": "(1) $p^5(p-1)^2(p+1)$ (2) $p^4(p^2-1)$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\bmod p$ で可逆な行列の持ち上げ：各成分 $p$ 通り．\n(2) $\\bar A\\in SL_2(\\mathbb F_p)$ の任意の持ち上げ $A$ は $\\det A=1+pc$．$u=(1+pc)^{-1}\\equiv1\\pmod p$ として $A\\,\\mathrm{diag}(u,1)$ は $\\det=1$ で $\\bar A$ に還元される．核の位数は $\\frac{p^4(p^2-1)(p^2-p)/(p(p-1))}{p(p^2-1)}=p^3$（$\\det:GL_2(\\mathbb Z/p^2)\\to(\\mathbb Z/p^2)^\\times$ は全射）．\n(3) $\\det(E+pX)\\equiv1+p\\,\\mathrm{tr}X\\pmod{p^2}$．$(E+pX)(E+pY)=E+p(X+Y)$．"
+    "tex": "(1) $\\mathbb Z/p^2$ の元が単数であることは，$p$ で割り切れないことと同値である．よって，$A\\in M_2(\\mathbb Z/p^2)$ が可逆であることは，$\\det A$ が $p$ で割り切れないこと，すなわち $A\\bmod p$ が可逆であることと同値である．$M_2(\\mathbb Z/p)$ の1つの元に還元される行列は，各成分に $p$ 通りの持ち上げがあるので $p^4$ 個ある．$|GL_2(\\mathbb Z/p)|=(p^2-1)(p^2-p)$ だから\n\\[|GL_2(\\mathbb Z/p^2)|=p^4(p^2-1)(p^2-p)=\\boldsymbol{p^5(p-1)^2(p+1)}.\\]\n\n(2) \\textbf{全射}　$\\bar A\\in SL_2(\\mathbb Z/p)$ とし，成分を1つずつ持ち上げて $A\\in M_2(\\mathbb Z/p^2)$ をとる．$\\det A\\equiv1\\pmod p$ なので $\\det A=1+pk$ と書ける．$A$ の第1行を $(1+pk)^{-1}=1-pk$ 倍した行列を $A'$ とすると，$\\det A'=1$ で，$1-pk\\equiv1\\pmod p$ だから，$A'$ も $\\bar A$ に還元される．よって $\\varphi$ は全射である．\n\n\\textbf{位数}　$|SL_2(\\mathbb Z/p)|=\\frac{(p^2-1)(p^2-p)}{p-1}=p(p^2-1)$．下の (3) から $|\\operatorname{Ker}\\varphi|=p^3$ なので\n\\[|SL_2(\\mathbb Z/p^2)|=p^3\\cdot p(p^2-1)=\\boldsymbol{p^4(p^2-1)}.\\]\n\n(3) $\\operatorname{Ker}\\varphi$ の元は，$E$ に還元される行列なので $E+pX$ と書ける．$pX$ は $X$ を $p$ を法として見た類だけで決まり，$X\\in M_2(\\mathbb Z/p)$ はただ1通りに決まる．$p^2=0$ から\n\\[\\det(E+pX)=1+p\\operatorname{tr}X+p^2\\det X=1+p\\operatorname{tr}X\\]\nなので，行列式が $1$ である条件は，$\\mathbb Z/p$ で $\\operatorname{tr}X=0$ となることである．よって $\\operatorname{Ker}\\varphi=\\{E+pX\\mid\\operatorname{tr}X=0\\}$．\n\nまた，$(E+pX)(E+pY)=E+p(X+Y)+p^2XY=E+p(X+Y)$ だから，$X\\mapsto E+pX$ は，加法群 $\\{X\\in M_2(\\mathbb Z/p)\\mid\\operatorname{tr}X=0\\}$ から $\\operatorname{Ker}\\varphi$ への同型写像である．$X=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ は $a,b,c$ で自由に決まるので，この群は $(\\mathbb Z/p)^3$ に同型である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\bmod p$ で可逆な行列の持ち上げ：各成分 $p$ 通り．\n(2) $\\bar A\\in SL_2(\\mathbb F_p)$ の任意の持ち上げ $A$ は $\\det A=1+pc$．$u=(1+pc)^{-1}\\equiv1\\pmod p$ として $A\\,\\mathrm{diag}(u,1)$ は $\\det=1$ で $\\bar A$ に還元される．核の位数は $\\frac{p^4(p^2-1)(p^2-p)/(p(p-1))}{p(p^2-1)}=p^3$（$\\det:GL_2(\\mathbb Z/p^2)\\to(\\mathbb Z/p^2)^\\times$ は全射）．\n(3) $\\det(E+pX)\\equiv1+p\\,\\mathrm{tr}X\\pmod{p^2}$．$(E+pX)(E+pY)=E+p(X+Y)$．"
+   "tex": "$p$ を法として可逆な行列は，$p^2$ を法としても可逆である．行列式の $p$ 倍のずれは，1つの行に $1+pk$ の形の数を掛けて直せる．核の元 $E+pX$ では，$p^2=0$ なので，積が $X$ の和に変わる．"
   },
   "methods": [],
   "tags": [

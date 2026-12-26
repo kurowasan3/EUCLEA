@@ -9621,23 +9621,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\gamma=3$ のガウスの方程式：指数 $-2$ の解が有限和になる場合と対数項の係数",
-  "topic": "$\\gamma=3$ のガウスの方程式：指数 $-2$ の解が有限和になる場合と対数項の係数",
+  "theme": "$\\gamma=3$ のガウスの微分方程式の原点での解",
+  "topic": "$\\gamma=3$ のガウスの微分方程式の原点での解",
   "statement": {
-   "tex": "ガウスの方程式 $z(z-1)w''+[(\\alpha+\\beta+1)z-3]w'+\\alpha\\beta w=0$（$\\gamma=3$，$z=0$ での指数は $0,-2$）を考える．\n\\begin{enumerate}\n\\item $\\alpha=1$ のとき，任意の $\\beta$ に対し $w=z^{-2}\\bigl(1+(\\beta-2)z\\bigr)$ が解であることを示せ．\n\\item $\\alpha=2$ のとき，指数 $-2$ に対応する解を求めよ．\n\\item $\\alpha=\\tfrac32$，$\\beta=\\tfrac12$ のとき，指数 $-2$ に対応する解は $w=z^{-2}(1+c_1z+c_2z^2+\\dotsb)+A\\,F(\\alpha,\\beta,3;z)\\log z$ の形になる．$c_1$ と $A$ を求めよ．\n\\end{enumerate}"
+   "tex": "ガウスの方程式 $z(z-1)w^{\\prime\\prime}+[(\\alpha+\\beta+1)z-3]w^{\\prime}+\\alpha\\beta w=0$（$\\gamma=3$，$z=0$ での指数は $0,-2$）を考える．$F(\\alpha,\\beta,3;z)$ は，$z=0$ で正則で値が $1$ の解とする．\n\\begin{enumerate}\n\\item $\\alpha=1$ のとき，任意の $\\beta$ に対し $w=z^{-2}\\bigl(1+(\\beta-2)z\\bigr)$ が解であることを示せ．\n\\item $\\alpha=2$ のとき，$z^{-2}$ から始まる解を1つ求めよ．\n\\item $\\alpha=\\frac32$，$\\beta=\\frac12$ のとき，$z^{-2}$ から始まる解は $w=z^{-2}(1+c_1z+c_2z^2+\\cdots)+A\\,F(\\alpha,\\beta,3;z)\\log z$ の形になる．$c_1$ と $A$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 代入すると恒等的に 0（$z^{-3}$，$z^{-2}$ の係数がともに消える）．　(2) $w=z^{-2}$（任意の $\\beta$ で代入して 0）．　(3) $c_1=\\dfrac{(\\alpha-2)(\\beta-2)}{-1}=-\\tfrac34$．対数項の係数の条件 $(\\alpha-1)(\\beta-1)c_1-2A=0$ より $A=\\tfrac12\\cdot\\bigl(\\tfrac12\\bigr)\\bigl(-\\tfrac12\\bigr)\\bigl(-\\tfrac34\\bigr)=\\tfrac{3}{32}$．"
+   "tex": "(1) 証明 (2) $w=z^{-2}$ (3) $c_1=-\\frac34$，$A=\\frac3{32}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$w=\\sum c_kz^{k-2}+AF\\log z$ を代入して得る漸化式で，$(\\alpha+k)(\\beta+k)$ が $k=-1$ 以前に 0 になれば $A=0$ となり級数が打ち切られる．"
+    "tex": "左辺を $D[w]$ と書く．$w=z^r$ を代入すると\n\\[D[z^r]=\\{r(r-1)+(\\alpha+\\beta+1)r+\\alpha\\beta\\}z^r-\\{r(r-1)+3r\\}z^{r-1}\\]\n\\[=(r+\\alpha)(r+\\beta)z^r-r(r+2)z^{r-1}.\\qquad(\\ast)\\]\n\n(1) $\\alpha=1$ のとき，$(\\ast)$ で $r=-2,-1$ とすると\n\\[D[z^{-2}]=(-1)(\\beta-2)z^{-2},\\qquad D[z^{-1}]=0\\cdot(\\beta-1)z^{-1}+z^{-2}=z^{-2}.\\]\nよって $D[z^{-2}+(\\beta-2)z^{-1}]=-(\\beta-2)z^{-2}+(\\beta-2)z^{-2}=0$．\n\n(2) $\\alpha=2$ のとき，$(\\ast)$ で $r=-2$ とすると $D[z^{-2}]=0\\cdot(\\beta-2)z^{-2}-0=0$．よって $\\boldsymbol{w=z^{-2}}$ が解である．（これに $F(2,\\beta,3;z)$ の定数倍を加えたものも，$z^{-2}$ から始まる解である．）\n\n(3) $c_0=1$ とし，$F=F(\\alpha,\\beta,3;z)$ と書く．$(F\\log z)'=F'\\log z+\\frac Fz$，$(F\\log z)''=F''\\log z+\\frac{2F'}z-\\frac F{z^2}$ で，$D[F]=0$ だから\n\\[D[F\\log z]=2(z-1)F'-\\frac{z-1}zF+(\\alpha+\\beta+1)F-\\frac{3F}z.\\]\n$F(0)=1$ なので，これは $z^{-1}$ から始まり，$z^{-1}$ の係数は $1-3=-2$ である．\n\n$D[w]$ の係数を，$(\\ast)$ を使って低い次数から比べる．\n\n・$z^{-2}$：$(\\alpha-2)(\\beta-2)c_0+c_1=0$．よって $c_1=-\\left(-\\frac12\\right)\\left(-\\frac32\\right)=\\boldsymbol{-\\frac34}$．\n\n・$z^{-1}$：$z^{-1}$ の項から $(\\alpha-1)(\\beta-1)c_1$，$z^0$ の項から $-0\\cdot2\\cdot c_2=0$，対数の項から $-2A$．よって\n\\[A=\\frac12(\\alpha-1)(\\beta-1)c_1=\\frac12\\cdot\\frac12\\cdot\\left(-\\frac12\\right)\\cdot\\left(-\\frac34\\right)=\\boldsymbol{\\frac3{32}}.\\]\n\n$z^{-1}$ の式には $c_2$ が現れない．$A=0$ とすると，この式は成り立たないので，対数の項が必要である．$c_2$ は自由に選べ（$F$ の定数倍を加える自由度），$c_3$ 以降は，$(\\ast)$ の $r(r+2)$ が $r\\ge1$ で $0$ でないので，順に決まる．(1)(2) では $(\\alpha-1)(\\beta-1)c_1=0$ となるので，対数の項が現れない．"
    }
   ],
   "idea": {
-   "tex": "$w=\\sum c_kz^{k-2}+AF\\log z$ を代入して得る漸化式で，$(\\alpha+k)(\\beta+k)$ が $k=-1$ 以前に 0 になれば $A=0$ となり級数が打ち切られる．"
+   "tex": "方程式の左辺に $z^r$ を代入すると，$z^r$ と $z^{r-1}$ の2項だけになる．係数の漸化式は指数の差が $2$ の所で止まることがあり，そこで生じる食い違いを $\\log z$ の項が埋める．"
   },
   "methods": [],
   "tags": [

@@ -4944,23 +4944,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb RP^2\\to\\mathbb R^4$，$[x:y:z]\\mapsto(x^2-y^2,xy,xz,yz)$（$S^2$ 上）ははめ込みで実は埋め込み；ヴェロネーゼ写像 $\\mathbb RP^2\\to\\mathbb RP^5$ もはめ込み",
-  "topic": "$\\mathbb RP^2\\to\\mathbb R^4$，$[x:y:z]\\mapsto(x^2-y^2,xy,xz,yz)$（$S^2$ 上）ははめ込みで実は埋め込み；ヴェロネーゼ写像 $\\mathbb RP^2\\to\\mathbb RP^5$ もはめ込み",
+  "theme": "射影平面から4次元空間への写像",
+  "topic": "射影平面から4次元空間への写像",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f(x,y,z)=(x^2-y^2,xy,xz,yz)$ が $S^2$ 上で対蹠点を同一視して $\\mathbb RP^2\\to\\mathbb R^4$ を定めることを示せ．\n  \\item $f$ のはめ込み性（$S^2$ の接空間上で階数 2）を示せ．\n  \\item 誘導される写像が単射であることを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $f(x,y,z)=(x^2-y^2,\\ xy,\\ xz,\\ yz)$ が，$S^2=\\{x^2+y^2+z^2=1\\}$ の対蹠点を同一視して，滑らかな写像 $\\bar f:\\mathbb{RP}^2\\to\\mathbb R^4$ を定めることを示せ．\n\\item $\\bar f$ がはめ込みであることを示せ．\n\\item $\\bar f$ が単射であることを示し，$\\bar f$ が埋め込みであることを導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 偶関数　(2)(3) 下の解説"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $Df$ を接ベクトルに制限した行列の階数を，$z=0$ と $z\\ne0$ で場合分け．数値的にも最小特異値は $\\frac12$ 程度で正．\n(3) $xz,yz,xy,x^2-y^2$ と $x^2+y^2+z^2=1$ から $(x,y,z)$ が符号を除いて決まる．"
+    "tex": "$\\zeta=x+iy$ とおくと，$\\zeta^2=(x^2-y^2)+2ixy$，$\\zeta z=xz+iyz$ なので，$f$ の値を知ることは，$(\\zeta^2,\\zeta z)$ の値を知ることと同じである．\n\n(1) $f$ の成分は2次の同次式なので $f(-p)=f(p)$．よって $\\bar f$ が定まる．射影 $\\pi:S^2\\to\\mathbb{RP}^2$ は局所微分同相で，$\\bar f\\circ\\pi=f|_{S^2}$ は滑らかだから，$\\bar f$ も滑らかである．\n\n(2) $\\pi$ は局所微分同相なので，$f|_{S^2}$ の微分が各点で単射であることを示せばよい．点 $(x,y,z)$ での接ベクトル $(a,b,c)$（$ax+by+cz=0$）が $df(a,b,c)=0$ をみたすとする．$\\eta=a+ib$ とおくと，$\\zeta^2$ と $\\zeta z$ の微分から\n\\[2\\zeta\\eta=0,\\qquad\\eta z+\\zeta c=0.\\]\n\n・$\\zeta=0$ のとき：$z=\\pm1$ なので，第2式から $\\eta=0$．接ベクトルの条件は $cz=0$ となり，$c=0$．\n\n・$\\zeta\\ne0$ のとき：第1式から $\\eta=0$，第2式から $\\zeta c=0$ で，$c=0$．\n\nどちらの場合も $(a,b,c)=0$ なので，微分は単射で，$\\bar f$ ははめ込みである．\n\n(3) $S^2$ の点 $(\\zeta,z)$，$(\\zeta',z')$ で $\\zeta^2=\\zeta'^2$，$\\zeta z=\\zeta'z'$ とする．$\\zeta'=\\pm\\zeta$ なので，必要なら $(\\zeta',z')$ を対蹠点に取りかえて，$\\zeta'=\\zeta$ としてよい（$\\zeta'z'$ は変わらない）．\n\n・$\\zeta\\ne0$ なら，$\\zeta z=\\zeta z'$ から $z=z'$．2点は一致する．\n\n・$\\zeta=0$ なら，$z,z'$ はどちらも $\\pm1$ なので，2点は同じか対蹠点である．\n\nよって $\\bar f$ は単射である．$\\mathbb{RP}^2$ はコンパクト，$\\mathbb R^4$ はハウスドルフなので，連続な単射 $\\bar f$ は像への同相写像で，(2) と合わせて埋め込みである．"
    }
   ],
   "idea": {
-   "tex": "(2) $Df$ を接ベクトルに制限した行列の階数を，$z=0$ と $z\\ne0$ で場合分け．数値的にも最小特異値は $\\frac12$ 程度で正．\n(3) $xz,yz,xy,x^2-y^2$ と $x^2+y^2+z^2=1$ から $(x,y,z)$ が符号を除いて決まる．"
+   "tex": "$\\zeta=x+iy$ とおくと，$f$ の成分は $\\zeta^2$ と $\\zeta z$ の実部・虚部（の定数倍）である．複素数の積が $0$ ならどちらかが $0$ という性質で，微分の核も，値が等しい点も調べられる．"
   },
   "methods": [],
   "tags": [

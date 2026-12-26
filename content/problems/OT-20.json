@@ -3010,23 +3010,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "ランダム振幅の正弦過程の非定常例と部分周期上の2乗積分",
-  "topic": "ランダム振幅の正弦過程の非定常例と部分周期上の2乗積分",
+  "theme": "振幅がランダムな正弦波と2乗の積分",
+  "topic": "振幅がランダムな正弦波と2乗の積分",
   "statement": {
-   "tex": "$\\omega\\ne0$ を定数とし，$X(t)=A\\cos\\omega t+B\\sin\\omega t$ とする．\n\\begin{enumerate}\n\\item $A,B$ が独立で $A\\sim N(0,1)$，$B\\sim N(0,4)$ のとき $V\\{X(t)\\}$ を求め，$\\{X(t)\\}$ が弱定常でないことを示せ．\n\\item $A,B$ が独立に $N(0,1)$ に従うとき，半周期の積分 $I_1=\\int_0^{\\pi/\\omega}X(t)^2dt$ について $\\Pr\\{I_1>c\\}$ $(c>0)$ を求めよ．\n\\item 同じ仮定で4分の1周期の積分 $I_2=\\int_0^{\\pi/(2\\omega)}X(t)^2dt$ を $A,B$ の2次形式で表し，$E(I_2)$ と $V(I_2)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$\\omega>0$ を定数，$A,B$ を独立な確率変数とし，$X(t)=A\\cos\\omega t+B\\sin\\omega t$ とする．\n\\begin{enumerate}\n\\item $A\\sim N(0,1)$，$B\\sim N(0,4)$ のとき，$X(t)$ の分散を求め，$\\{X(t)\\}$ が弱定常でないことを示せ．\n\\item $A,B$ がともに $N(0,1)$ に従うとき，$I_1=\\int_0^{\\pi/\\omega}X(t)^2\\,dt$ について，$P(I_1>c)$（$c>0$）を求めよ．\n\\item (2) と同じ仮定で，$I_2=\\int_0^{\\pi/(2\\omega)}X(t)^2\\,dt$ を $A,B$ の2次式で表し，$I_2$ の期待値と分散を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $V\\{X(t)\\}=1+3\\sin^2\\omega t$ で $t$ に依存する．　(2) $I_1=\\dfrac{\\pi}{2\\omega}(A^2+B^2)$ より $\\Pr\\{I_1>c\\}=e^{-c\\omega/\\pi}$．　(3) $I_2=\\dfrac{\\pi}{4\\omega}(A^2+B^2)+\\dfrac{AB}{\\omega}$，$E(I_2)=\\dfrac{\\pi}{2\\omega}$，$V(I_2)=\\dfrac{\\pi^2/4+1}{\\omega^2}$．"
+   "tex": "(1) $1+3\\sin^2\\omega t$ (2) $e^{-c\\omega/\\pi}$ (3) $I_2=\\frac\\pi{4\\omega}(A^2+B^2)+\\frac{AB}\\omega$，期待値 $\\frac\\pi{2\\omega}$，分散 $\\frac{\\pi^2+4}{4\\omega^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$A^2+B^2$ は平均2の指数分布．$I_2$ の行列の固有値 $(\\pi\\pm2)/(4\\omega)$ を $\\lambda_\\pm$ として $V(I_2)=2(\\lambda_+^2+\\lambda_-^2)$．"
+    "tex": "$X(t)^2=A^2\\cos^2\\omega t+B^2\\sin^2\\omega t+AB\\sin2\\omega t$ である．\n\n(1) $A,B$ は独立で，期待値は $0$ だから\n\\[\\operatorname{Var}(X(t))=\\cos^2\\omega t+4\\sin^2\\omega t=\\boldsymbol{1+3\\sin^2\\omega t}.\\]\n$t=0$ では $1$，$t=\\frac\\pi{2\\omega}$ では $4$ で，$t$ によって変わる．弱定常なら分散は $t$ によらないので，弱定常でない．\n\n(2) $\\int_0^{\\pi/\\omega}\\cos^2\\omega t\\,dt=\\int_0^{\\pi/\\omega}\\sin^2\\omega t\\,dt=\\frac\\pi{2\\omega}$，$\\int_0^{\\pi/\\omega}\\sin2\\omega t\\,dt=0$ なので，$I_1=\\frac\\pi{2\\omega}(A^2+B^2)$．\n\n$(A,B)$ の密度は $\\frac1{2\\pi}e^{-(a^2+b^2)/2}$ なので，極座標で\n\\[P(A^2+B^2>x)=\\int_{\\sqrt x}^\\infty e^{-r^2/2}r\\,dr=e^{-x/2}.\\]\n$x=\\frac{2\\omega c}\\pi$ として $P(I_1>c)=\\boldsymbol{e^{-c\\omega/\\pi}}$．\n\n(3) $\\int_0^{\\pi/(2\\omega)}\\cos^2\\omega t\\,dt=\\int_0^{\\pi/(2\\omega)}\\sin^2\\omega t\\,dt=\\frac\\pi{4\\omega}$，$\\int_0^{\\pi/(2\\omega)}\\sin2\\omega t\\,dt=\\frac1\\omega$ なので\n\\[I_2=\\boldsymbol{\\frac\\pi{4\\omega}(A^2+B^2)+\\frac{AB}\\omega}.\\]\n$E(A^2)=E(B^2)=1$，$E(AB)=0$ から，期待値は $\\boldsymbol{\\frac\\pi{2\\omega}}$．\n\n$E(A^4)=3$ から $\\operatorname{Var}(A^2)=2$ で，$\\operatorname{Var}(A^2+B^2)=4$．$\\operatorname{Var}(AB)=E(A^2)E(B^2)=1$．$E\\{(A^2+B^2)AB\\}=E(A^3)E(B)+E(A)E(B^3)=0$ なので，$A^2+B^2$ と $AB$ の共分散は $0$．よって\n\\[\\operatorname{Var}(I_2)=\\frac{\\pi^2}{16\\omega^2}\\cdot4+\\frac1{\\omega^2}=\\boldsymbol{\\frac{\\pi^2+4}{4\\omega^2}}.\\]"
    }
   ],
   "idea": {
-   "tex": "$A^2+B^2$ は平均2の指数分布．$I_2$ の行列の固有値 $(\\pi\\pm2)/(4\\omega)$ を $\\lambda_\\pm$ として $V(I_2)=2(\\lambda_+^2+\\lambda_-^2)$．"
+   "tex": "$X(t)^2$ を展開して積分すると，$A,B$ の2次式になる．半周期では $AB$ の項が消えて $A^2+B^2$ だけが残り，その分布は指数分布である．4分の1周期では $AB$ の項が残り，ばらつきが加わる．"
   },
   "methods": [],
   "tags": [
@@ -11050,7 +11050,7 @@
   "theme": "一様分布 $U(\\theta,2\\theta)$ の推定と非完備性",
   "topic": "一様分布 $U(\\theta,2\\theta)$ の推定と非完備性",
   "statement": {
-   "tex": "$X_1,\\dots,X_n$ を独立に一様分布 $U(\\theta,2\\theta)$（$\\theta>0$ は未知）に従う確率変数とし，$X_{(1)}=\\min X_i$，$X_{(n)}=\\max X_i$ とする．\n\\begin{enumerate}\n  \\item $\\theta$ の最尤推定量を求めよ．\n  \\item $(X_{(1)},X_{(n)})$ は最小十分統計量であるが完備でないことを示せ．\n  \\item $aX_{(1)}+bX_{(n)}$ の形の $\\theta$ の不偏推定量のうち分散最小のものを求め，その分散を，$cX_{(n)}$ の形の不偏推定量の分散と比較せよ．\n\\end{enumerate}"
+   "tex": "$n\\geqq2$ とし，$X_1,\\dots,X_n$ を独立に一様分布 $U(\\theta,2\\theta)$（$\\theta>0$ は未知）に従う確率変数とし，$X_{(1)}=\\min X_i$，$X_{(n)}=\\max X_i$ とする．\n\\begin{enumerate}\n  \\item $\\theta$ の最尤推定量を求めよ．\n  \\item $(X_{(1)},X_{(n)})$ は最小十分統計量であるが完備でないことを示せ．\n  \\item $aX_{(1)}+bX_{(n)}$ の形の $\\theta$ の不偏推定量のうち分散最小のものを求め，その分散を，$cX_{(n)}$ の形の不偏推定量の分散と比較せよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $\\hat\\theta=X_{(n)}/2$　(2) 証明（$E[(n+2)X_{(n)}-(2n+1)X_{(1)}]=0$）　(3) $\\dfrac{(n+1)(X_{(1)}+2X_{(n)})}{5n+4}$，分散 $\\dfrac{\\theta^2}{(n+2)(5n+4)}$；$cX_{(n)}$（$c=\\frac{n+1}{2n+1}$）は分散 $\\dfrac{n\\theta^2}{(n+2)(2n+1)^2}$．比は $\\to\\frac54$"
@@ -11059,11 +11059,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$X_i=\\theta(1+U_i)$，$U_i\\sim U(0,1)$ と書ける．$U_{(1)},U_{(n)}$ について\n\\[E U_{(1)}=\\tfrac1{n+1},\\ EU_{(n)}=\\tfrac n{n+1},\\ \\mathrm{Var}U_{(1)}=\\mathrm{Var}U_{(n)}=\\tfrac n{(n+1)^2(n+2)},\\ \\mathrm{Cov}=\\tfrac1{(n+1)^2(n+2)}.\\]\n\n(1) 尤度は $L(\\theta)=\\theta^{-n}\\mathbf 1\\{X_{(n)}/2\\leqq\\theta\\leqq X_{(1)}\\}$．$\\theta^{-n}$ は減少なので $\\hat\\theta=\\boldsymbol{X_{(n)}/2}$．\n\n(2) 2つの標本 $x,x'$ について $L(\\theta;x)/L(\\theta;x')$ が $\\theta$ によらない $\\iff$ 区間 $[x_{(n)}/2,x_{(1)}]$ と $[x'_{(n)}/2,x'_{(1)}]$ が一致 $\\iff(x_{(1)},x_{(n)})=(x'_{(1)},x'_{(n)})$．よって最小十分．\n$E X_{(1)}=\\theta\\frac{n+2}{n+1}$，$EX_{(n)}=\\theta\\frac{2n+1}{n+1}$ より $h=(n+2)X_{(n)}-(2n+1)X_{(1)}$ は全 $\\theta$ で $E h=0$ だが，$P(h=0)=0$．よって完備でない．\n\n(3) 不偏性：$(a+b)+\\frac a{n+1}+\\frac{bn}{n+1}=1$．分散は $\\theta^2\\{(a^2+b^2)V+2abC\\}$（$V=\\frac n{(n+1)^2(n+2)}$，$C=\\frac1{(n+1)^2(n+2)}$）．Lagrange の未定乗数法で\n\\[a=\\frac{n+1}{5n+4},\\qquad b=\\frac{2(n+1)}{5n+4},\\qquad\\mathrm{Var}=\\frac{\\theta^2}{(n+2)(5n+4)}.\\]\n$cX_{(n)}$ は $c=\\frac{n+1}{2n+1}$ で不偏，分散 $c^2\\theta^2V=\\frac{n\\theta^2}{(n+2)(2n+1)^2}$．比は $\\frac{n(5n+4)}{(2n+1)^2}\\to\\frac54$（$n=1$ では $1$）．\n（完備でないので Lehmann–Scheffé は使えず，十分統計量の関数でも不偏推定量は一意でない．）"
+    "tex": "$X_i=\\theta(1+U_i)$，$U_i\\sim U(0,1)$ と書ける．$U_{(1)},U_{(n)}$ について\n\\[E U_{(1)}=\\tfrac1{n+1},\\ EU_{(n)}=\\tfrac n{n+1},\\ \\mathrm{Var}U_{(1)}=\\mathrm{Var}U_{(n)}=\\tfrac n{(n+1)^2(n+2)},\\ \\mathrm{Cov}=\\tfrac1{(n+1)^2(n+2)}.\\]\n\n(1) 尤度は $L(\\theta)=\\theta^{-n}\\mathbf 1\\{X_{(n)}/2\\leqq\\theta\\leqq X_{(1)}\\}$．$\\theta^{-n}$ は減少なので $\\hat\\theta=\\boldsymbol{X_{(n)}/2}$．\n\n(2) 2つの標本 $x,x'$ について $L(\\theta;x)/L(\\theta;x')$ が $\\theta$ によらない $\\iff$ 区間 $[x_{(n)}/2,x_{(1)}]$ と $[x'_{(n)}/2,x'_{(1)}]$ が一致 $\\iff(x_{(1)},x_{(n)})=(x'_{(1)},x'_{(n)})$．よって最小十分．\n$E X_{(1)}=\\theta\\frac{n+2}{n+1}$，$EX_{(n)}=\\theta\\frac{2n+1}{n+1}$ より $h=(n+2)X_{(n)}-(2n+1)X_{(1)}$ は全 $\\theta$ で $E h=0$ だが，$n\\geqq2$ では $(X_{(1)},X_{(n)})$ は密度をもつので $P(h=0)=0$．よって完備でない．\n\n(3) 不偏性：$(a+b)+\\frac a{n+1}+\\frac{bn}{n+1}=1$．分散は $\\theta^2\\{(a^2+b^2)V+2abC\\}$（$V=\\frac n{(n+1)^2(n+2)}$，$C=\\frac1{(n+1)^2(n+2)}$）．Lagrange の未定乗数法で\n\\[a=\\frac{n+1}{5n+4},\\qquad b=\\frac{2(n+1)}{5n+4},\\qquad\\mathrm{Var}=\\frac{\\theta^2}{(n+2)(5n+4)}.\\]\n$cX_{(n)}$ は $c=\\frac{n+1}{2n+1}$ で不偏，分散 $c^2\\theta^2V=\\frac{n\\theta^2}{(n+2)(2n+1)^2}$．比は $\\frac{n(5n+4)}{(2n+1)^2}\\to\\frac54$．\n（完備でないので Lehmann–Scheffé は使えず，十分統計量の関数でも不偏推定量は一意でない．）"
    }
   ],
   "idea": {
-   "tex": "$X_i=\\theta(1+U_i)$，$U_i\\sim U(0,1)$ と書ける．$U_{(1)},U_{(n)}$ について\n\\[E U_{(1)}=\\tfrac1{n+1},\\ EU_{(n)}=\\tfrac n{n+1},\\ \\mathrm{Var}U_{(1)}=\\mathrm{Var}U_{(n)}=\\tfrac n{(n+1)^2(n+2)},\\ \\mathrm{Cov}=\\tfrac1{(n+1)^2(n+2)}.\\]\n\n(1) 尤度は $L(\\theta)=\\theta^{-n}\\mathbf 1\\{X_{(n)}/2\\leqq\\theta\\leqq X_{(1)}\\}$．$\\theta^{-n}$ は減少なので $\\hat\\theta=\\boldsymbol{X_{(n)}/2}$．\n\n(2) 2つの標本 $x,x'$ について $L(\\theta;x)/L(\\theta;x')$ が $\\theta$ によらない $\\iff$ 区間 $[x_{(n)}/2,x_{(1)}]$ と $[x'_{(n)}/2,x'_{(1)}]$ が一致 $\\iff(x_{(1)},x_{(n)})=(x'_{(1)},x'_{(n)})$．よって最小十分．\n$E X_{(1)}=\\theta\\frac{n+2}{n+1}$，$EX_{(n)}=\\theta\\frac{2n+1}{n+1}$ より $h=(n+2)X_{(n)}-(2n+1)X_{(1)}$ は全 $\\theta$ で $E h=0$ だが，$P(h=0)=0$．よって完備でない．\n\n(3) 不偏性：$(a+b)+\\frac a{n+1}+\\frac{bn}{n+1}=1$．分散は $\\theta^2\\{(a^2+b^2)V+2abC\\}$（$V=\\frac n{(n+1)^2(n+2)}$，$C=\\frac1{(n+1)^2(n+2)}$）．Lagrange の未定乗数法で\n\\[a=\\frac{n+1}{5n+4},\\qquad b=\\frac{2(n+1)}{5n+4},\\qquad\\mathrm{Var}=\\frac{\\theta^2}{(n+2)(5n+4)}.\\]\n$cX_{(n)}$ は $c=\\frac{n+1}{2n+1}$ で不偏，分散 $c^2\\theta^2V=\\frac{n\\theta^2}{(n+2)(2n+1)^2}$．比は $\\frac{n(5n+4)}{(2n+1)^2}\\to\\frac54$（$n=1$ では $1$）．\n（完備でないので Lehmann–Scheffé は使えず，十分統計量の関数でも不偏推定量は一意でない．）"
+   "tex": "$X_i=\\theta(1+U_i)$（$U_i$ は $U(0,1)$ に従う）と書くと，$X_{(1)}$ と $X_{(n)}$ の期待値はどちらも $\\theta$ の定数倍になる．そこで，期待値がつねに $0$ になる1次結合が作れる．これが非完備性を示し，不偏推定量が1つに決まらない理由にもなる．"
   },
   "methods": [],
   "tags": [
