@@ -14687,23 +14687,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "コシュール関係：$k[x,y,z]$ の $R^3\\to(x,y,z)$ の核は 3 つの関係 $(y,-x,0),(z,0,-x),(0,z,-y)$ で生成され自由でない；$(x,y)\\subset k[x,y]$ は自由加群でない",
-  "topic": "コシュール関係：$k[x,y,z]$ の $R^3\\to(x,y,z)$ の核は 3 つの関係 $(y,-x,0),(z,0,-x),(0,z,-y)$ で生成され自由でない；$(x,y)\\subset k[x,y]$ は自由加群でない",
+  "theme": "$x,y,z$ の間の関係式の加群",
+  "topic": "$x,y,z$ の間の関係式の加群",
   "statement": {
-   "tex": "$R=k[x,y,z]$，$F:R^3\\to I=(x,y,z)$，$(f,g,h)\\mapsto xf+yg+zh$ とする．\n\\begin{enumerate}\n  \\item $k[x,y]$ のイデアル $(x,y)$ が自由加群でないことを示せ．\n  \\item $\\ker F$ が $r_1=(y,-x,0)$，$r_2=(z,0,-x)$，$r_3=(0,z,-y)$ で生成されることを示せ．\n  \\item $zr_1-yr_2+xr_3=0$ を確かめ，$\\ker F$ が自由でないことを説明せよ．\n\\end{enumerate}"
+   "tex": "$k$ を体，$R=k[x,y,z]$ とし，$F:R^3\\to R$，$F(f,g,h)=xf+yg+zh$ とする．\n\\begin{enumerate}\n\\item $k[x,y]$ のイデアル $(x,y)$ は，自由加群でないことを示せ．\n\\item $\\operatorname{Ker}F$ は，$r_1=(y,-x,0)$，$r_2=(z,0,-x)$，$r_3=(0,z,-y)$ で生成されることを示せ．\n\\item $zr_1-yr_2+xr_3=0$ を確かめ，$\\operatorname{Ker}F$ が自由加群でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 2 元 $x,y$ は $y\\cdot x-x\\cdot y=0$ で一次従属，階数 1 なら単項　(2) 下の解説　(3) 階数 2 で最小生成元が 3 個"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $xf+yg+zh=0$ なら $z\\mid xf+yg$ の議論で帰着（コシュール複体の完全性）．"
+    "tex": "(1) $I=(x,y)$ が自由加群とする．$I$ のどの2元 $a,b$ にも，$b\\cdot a-a\\cdot b=0$ という関係があるので，基底の元は2つ以上ない．$I\\ne0$ だから，$I$ は1つの元 $d$ で生成される．$d$ は $x$ と $y$ の両方を割り切るので，$0$ でない定数である．すると $1\\in I$ となり，$I$ の元の定数項が $0$ であることに反する．\n\n(2) $F(r_i)=0$ は，代入して分かる．$xf+yg+zh=0$ とする．$x=y=0$ とおくと $zh(0,0,z)=0$ なので，$h(0,0,z)=0$．よって $h=-(xa+yb)$ となる $a,b\\in R$ がある．\n\\[(f,g,h)-ar_2-br_3=(f',g',0)\\]\nとおくと，これも $\\operatorname{Ker}F$ の元で，$xf'+yg'=0$．$x$ は $yg'$ を割り切り，$R$ は一意分解整域で $x,y$ は互いに素だから，$g'=-xc$ と書ける．このとき $f'=yc$ なので，$(f',g',0)=cr_1$．したがって，$(f,g,h)=cr_1+ar_2+br_3$．\n\n(3) $zr_1-yr_2+xr_3=(zy-yz,\\ -zx+xz,\\ yx-xy)=0$．\n\n$N=\\operatorname{Ker}F$ が自由加群とする．$R$ の商体を $K$ とすると，$K\\otimes_RN$ は，$F$ の定める全射線形写像 $K^3\\to K$ の核なので，2次元である．よって，$N$ の階数は $2$ で，$\\mathfrak m=(x,y,z)$ とすると，$N/\\mathfrak mN$ は $k$ の上で2次元である．\n\n一方，$r_1,r_2,r_3$ の成分はどれも $\\mathfrak m$ に入るので，(2) から $N\\subset\\mathfrak mR^3$，したがって $\\mathfrak mN\\subset\\mathfrak m^2R^3$．$c_1,c_2,c_3\\in k$ で $c_1r_1+c_2r_2+c_3r_3\\in\\mathfrak mN$ とすると\n\\[(c_1y+c_2z,\\ -c_1x+c_3z,\\ -c_2x-c_3y)\\in\\mathfrak m^2R^3.\\]\n各成分は1次以下の項だけからなるので $0$ で，$c_1=c_2=c_3=0$．よって，$r_1,r_2,r_3$ の類は $N/\\mathfrak mN$ で1次独立で，次元は $3$ 以上となり，矛盾する．したがって，$N$ は自由加群でない．"
    }
   ],
   "idea": {
-   "tex": "(2) $xf+yg+zh=0$ なら $z\\mid xf+yg$ の議論で帰着（コシュール複体の完全性）．"
+   "tex": "$xf+yg+zh=0$ で $x=y=0$ とおくと，$h$ が $x,y$ で生成されるイデアルに入ることが分かる．$r_2,r_3$ を使って $h$ を消せば，変数の少ない場合になる．自由でないことは，商体の上の次元と，極大イデアルで割ったときの次元の食い違いから示す．"
   },
   "methods": [],
   "tags": [

@@ -4293,23 +4293,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$|\\mathrm{Aut}(G)|=2$ の有限群は $\\mathbb Z/3,\\mathbb Z/4,\\mathbb Z/6$ のみ",
-  "topic": "$|\\mathrm{Aut}(G)|=2$ の有限群は $\\mathbb Z/3,\\mathbb Z/4,\\mathbb Z/6$ のみ",
+  "theme": "自己同型群が小さい有限群",
+  "topic": "自己同型群が小さい有限群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathrm{Aut}(G)=1$ なら $g^2=1$（すべての $g$）を示せ．\n  \\item $|\\mathrm{Aut}(G)|=2$ となる有限群 $G$ をすべて求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 群 $G$ の自己同型が恒等写像だけなら，すべての $g\\in G$ で $g^2=1$ であることを示せ．\n\\item 自己同型群の位数が $2$ である有限群 $G$ を，同型を除いてすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathbb Z/3$，$\\mathbb Z/4$，$\\mathbb Z/6$"
+   "tex": "(1) 証明 (2) $\\mathbb Z/3\\mathbb Z$，$\\mathbb Z/4\\mathbb Z$，$\\mathbb Z/6\\mathbb Z$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $G$ は可換（$\\mathrm{Inn}=1$）で反転が恒等．\n(2) 非可換なら $G/Z$ は巡回でなく $|\\mathrm{Inn}|\\ge4$．可換なら非巡回因子があると $\\mathrm{Aut}$ が大きく（例 $GL_2(\\mathbb F_p)$ を含む），巡回なら $\\varphi(n)=2$ から $n=3,4,6$．"
+    "tex": "(1) $g\\in G$ による共役 $x\\mapsto gxg^{-1}$ は自己同型なので恒等写像で，$G$ は可換群である．可換群では $x\\mapsto x^{-1}$ も自己同型なので，恒等写像であり，$g=g^{-1}$，すなわち $g^2=1$．\n\n(2) \\textbf{可換であること}　$G$ が可換でないとし，中心を $Z$ とする．$G/Z$ は，共役による自己同型の全体と同型である．$G/Z$ が巡回群なら，$G$ は $Z$ と1つの元で生成されて可換になるので，$G/Z$ は巡回群でない．位数が $3$ 以下の群は巡回群だから，$|G/Z|\\ge4$ となり，$|\\operatorname{Aut}(G)|=2$ に反する．\n\n\\textbf{巡回群であること}　$G$ は可換群なので，素数べき位数の巡回群の直積である．$G$ が巡回群でなければ，同じ素数 $p$ についての因子が2つあり，$G=\\mathbb Z/p^a\\mathbb Z\\times\\mathbb Z/p^b\\mathbb Z\\times G'$（$1\\le a\\le b$）と書ける．\n\\[\\sigma(x,y,w)=(x+y,\\,y,\\,w),\\qquad\\tau(x,y,w)=(x,\\,y+p^{b-a}x,\\,w)\\]\nとおく（$\\sigma$ では $y$ を $p^a$ を法として考える）．どちらも矛盾なく定まる準同型で，符号を変えた $(x-y,y,w)$，$(x,y-p^{b-a}x,w)$ が逆写像なので，自己同型である．$\\sigma$ は $(0,1,0)$ を動かし，$\\tau$ は $(1,0,0)$ を動かすので，どちらも恒等写像でない．$\\sigma$ は $(1,0,0)$ を動かさないので，$\\sigma\\ne\\tau$．よって $|\\operatorname{Aut}(G)|\\ge3$ となり，矛盾する．\n\n\\textbf{位数の決定}　$G=\\mathbb Z/n\\mathbb Z$ のとき，自己同型は $x\\mapsto mx$（$m$ は $n$ と互いに素）なので，$|\\operatorname{Aut}(G)|=\\varphi(n)$（オイラーの関数）．$\\varphi(n)=2$ とする．$p^e$ が $n$ をちょうど割り切るとき，$\\varphi(p^e)=p^{e-1}(p-1)$ は $2$ の約数なので，$p^e$ は $2,4,3$ のどれかである．よって $n$ は $1,2,3,4,6,12$ のどれかで，$\\varphi(n)$ は順に $1,1,2,2,2,4$．したがって $n=3,4,6$．\n\n以上から，求める群は $\\boldsymbol{\\mathbb Z/3\\mathbb Z,\\ \\mathbb Z/4\\mathbb Z,\\ \\mathbb Z/6\\mathbb Z}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $G$ は可換（$\\mathrm{Inn}=1$）で反転が恒等．\n(2) 非可換なら $G/Z$ は巡回でなく $|\\mathrm{Inn}|\\ge4$．可換なら非巡回因子があると $\\mathrm{Aut}$ が大きく（例 $GL_2(\\mathbb F_p)$ を含む），巡回なら $\\varphi(n)=2$ から $n=3,4,6$．"
+   "tex": "可換でない群には，共役という自己同型が十分たくさんある．可換群では，巡回群の直積に分けて，巡回因子が2つ以上「かみ合う」と，成分を混ぜる自己同型が作れることを使う．残るのは巡回群だけである．"
   },
   "methods": [],
   "tags": [
@@ -13740,23 +13740,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 30 の群はシロー 3, 5 部分群がともに正規で $\\mathbb Z/15$ を正規部分群にもち，$\\mathbb Z/30,D_{15},\\mathbb Z/3\\times D_5,\\mathbb Z/5\\times S_3$ の 4 種",
-  "topic": "位数 30 の群はシロー 3, 5 部分群がともに正規で $\\mathbb Z/15$ を正規部分群にもち，$\\mathbb Z/30,D_{15},\\mathbb Z/3\\times D_5,\\mathbb Z/5\\times S_3$ の 4 種",
+  "theme": "位数30の群の分類",
+  "topic": "位数30の群の分類",
   "statement": {
    "tex": "$G$ を位数 30 の群とする．\n\\begin{enumerate}\n  \\item シロー 3 部分群とシロー 5 部分群の少なくとも一方が正規であることを示せ．\n  \\item 両方とも正規であり，$G$ は位数 15 の巡回正規部分群をもつことを示せ．\n  \\item 位数 30 の群を同型を除いてすべて挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 下の解説　(3) $\\mathbb Z/30$，$D_{15}$，$\\mathbb Z/3\\times D_5$，$\\mathbb Z/5\\times S_3$"
+   "tex": "(1)(2) 証明 (3) $\\mathbb Z/30\\mathbb Z$，$D_{15}$，$\\mathbb Z/3\\mathbb Z\\times D_5$，$\\mathbb Z/5\\mathbb Z\\times S_3$ の4種（$D_n$ は位数 $2n$ の二面体群）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_3\\in\\{1,10\\}$，$n_5\\in\\{1,6\\}$．両方とも 1 でなければ位数 3 の元 20 個と位数 5 の元 24 個で 30 を超える．\n(2) 一方が正規なら $P_3P_5$ は位数 15 の部分群（位数 15 の群は巡回），指数 2 で正規．その特性部分群として $P_3,P_5$ も正規．\n(3) $G=\\mathbb Z/15\\rtimes\\mathbb Z/2$，作用は $\\mathrm{Aut}(\\mathbb Z/15)\\cong(\\mathbb Z/15)^\\times$ の位数 1 または 2 の元 $1,-1,4,11$ の 4 通り．"
+    "tex": "位数 $3,5$ のシロー部分群の個数を $n_3,n_5$ とする．\n\n(1) シローの定理から，$n_3$ は $10$ の約数で $n_3\\equiv1\\pmod3$ なので $n_3=1,10$．$n_5$ は $6$ の約数で $n_5\\equiv1\\pmod5$ なので $n_5=1,6$．どちらも $1$ でないとすると，$n_3=10$，$n_5=6$ である．素数位数の相異なる部分群は単位元だけを共有するので，位数3の元は $10\\cdot2=20$ 個，位数5の元は $6\\cdot4=24$ 個あり，合わせて $44>30$ となって矛盾する．よって，$n_3=1$ または $n_5=1$ で，少なくとも一方は正規である．\n\n(2) $P$ を位数3，$Q$ を位数5のシロー部分群とする．(1) から一方は正規なので，$H=PQ$ は部分群で，$P\\cap Q=\\{1\\}$ から位数は $15$．指数が $2$ なので，$H$ は $G$ の正規部分群である．\n\n$H$ の中では，位数3の部分群の個数は $5$ の約数で $3$ を法として $1$，位数5の部分群の個数は $3$ の約数で $5$ を法として $1$ なので，どちらも $1$ 個である．$g\\in G$ について，$gPg^{-1}$ は $gHg^{-1}=H$ の位数3の部分群だから，$gPg^{-1}=P$．よって $P$ は $G$ で正規で，$Q$ も同じである．また，$H=P\\times Q\\cong\\mathbb Z/3\\mathbb Z\\times\\mathbb Z/5\\mathbb Z\\cong\\mathbb Z/15\\mathbb Z$ で，$H$ は位数15の巡回正規部分群である．\n\n(3) $H=\\langle a\\rangle$ とし，位数2の元 $b$ をとる（コーシーの定理）．$b\\notin H$ なので $G=H\\cup Hb$ で，$bab^{-1}=a^m$ と書ける．$b^2=1$ から $m^2\\equiv1\\pmod{15}$，すなわち $m\\equiv\\pm1\\pmod3$，$m\\equiv\\pm1\\pmod5$ で，$m\\equiv1,14,4,11\\pmod{15}$ の4通りである．$m$ が決まれば $G$ の積の規則が決まる．$H=\\langle a^5\\rangle\\times\\langle a^3\\rangle$（位数3と5）への $b$ の作用を見ると\n\n・$m=1$：$b$ は $a$ と可換で，$G\\cong\\boldsymbol{\\mathbb Z/30\\mathbb Z}$．\n\n・$m=14$：$bab^{-1}=a^{-1}$ で，$G\\cong\\boldsymbol{D_{15}}$．\n\n・$m=4$：位数3の部分とは可換，位数5の部分は逆元に写すので，$G\\cong\\boldsymbol{\\mathbb Z/3\\mathbb Z\\times D_5}$．\n\n・$m=11$：位数5の部分とは可換，位数3の部分は逆元に写すので，$G\\cong\\boldsymbol{\\mathbb Z/5\\mathbb Z\\times S_3}$．\n\n中心の位数は順に $30,1,3,5$ なので，どの2つも同型でない．よって，位数30の群は，この4種である．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_3\\in\\{1,10\\}$，$n_5\\in\\{1,6\\}$．両方とも 1 でなければ位数 3 の元 20 個と位数 5 の元 24 個で 30 を超える．\n(2) 一方が正規なら $P_3P_5$ は位数 15 の部分群（位数 15 の群は巡回），指数 2 で正規．その特性部分群として $P_3,P_5$ も正規．\n(3) $G=\\mathbb Z/15\\rtimes\\mathbb Z/2$，作用は $\\mathrm{Aut}(\\mathbb Z/15)\\cong(\\mathbb Z/15)^\\times$ の位数 1 または 2 の元 $1,-1,4,11$ の 4 通り．"
+   "tex": "シロー部分群が多いと，位数3や5の元が多くなりすぎて，30個に収まらない．位数15の巡回正規部分群が見つかれば，残りは，位数2の元がその上にどう作用するかだけで決まる．"
   },
   "methods": [],
   "tags": [

@@ -3569,23 +3569,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sum\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ は常に発散，$\\sum\\frac1{(\\log\\log n)^{\\log n}}$ は収束",
-  "topic": "$\\sum\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ は常に発散，$\\sum\\frac1{(\\log\\log n)^{\\log n}}$ は収束",
+  "theme": "対数を含む級数の収束判定",
+  "topic": "対数を含む級数の収束判定",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 正項級数で $a_n=n^{-A_n}$ と書けるとき，$\\liminf A_n>1$ なら収束，$A_n\\leqq1$（十分大きな $n$）なら発散することを示せ．\n  \\item $\\beta\\in\\mathbb R$ に対し $\\displaystyle\\sum_{n\\geqq3}\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ は発散することを示せ．\n  \\item $\\displaystyle\\sum_{n\\geqq16}\\frac1{(\\log\\log n)^{\\log n}}$ は収束することを示せ．\n  \\item カウシーの凝集判定法を用いて $\\displaystyle\\sum_{n\\geqq2}\\frac1{n(\\log n)^p}$ の収束条件を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $a_n=n^{-A_n}$（$n\\ge2$）とする．$\\displaystyle\\liminf_{n\\to\\infty}A_n>1$ なら $\\sum a_n$ は収束し，十分大きいすべての $n$ で $A_n\\le1$ なら $\\sum a_n$ は発散することを示せ．\n\\item $\\beta$ を実数とする．$\\displaystyle\\sum_{n\\ge3}\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ の収束・発散を調べよ．\n\\item $\\displaystyle\\sum_{n\\ge16}\\frac1{(\\log\\log n)^{\\log n}}$ の収束・発散を調べよ．\n\\item $p$ を実数とする．コーシーの凝集判定法（正の単調減少な数列 $(a_n)$ について，$\\sum a_n$ と $\\sum2^ka_{2^k}$ の収束・発散は一致する）を用いて，$\\displaystyle\\sum_{n\\ge2}\\frac1{n(\\log n)^p}$ が収束する $p$ の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $p>1$"
+   "tex": "(1) 証明 (2) すべての $\\beta$ で発散 (3) 収束 (4) $p>1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $(\\log n)^{(\\log\\log n)^\\beta}=n^{A_n}$，$A_n=\\frac{(\\log\\log n)^{\\beta+1}}{\\log n}\\to0$．\n(3) $(\\log\\log n)^{\\log n}=n^{\\log\\log\\log n}$ で $\\log\\log\\log n\\to\\infty$．\n(4) $2^k\\cdot\\frac1{2^k(k\\log2)^p}$ の和．"
+    "tex": "(1) $\\liminf A_n>1$ なら，$1<c<\\liminf A_n$ となる $c$ をとると，十分大きい $n$ で $A_n\\ge c$，$a_n\\le n^{-c}$．$\\sum n^{-c}$ は収束するので，$\\sum a_n$ も収束する．十分大きい $n$ で $A_n\\le1$ なら，$a_n\\ge\\frac1n$ なので，$\\sum a_n$ は発散する．\n\n(2) $n\\ge3$ では $\\log\\log n>0$ である．分母を $n^{A_n}$ と書くと，対数をとって\n\\[A_n=\\frac{(\\log\\log n)^\\beta\\cdot\\log\\log n}{\\log n}=\\frac{(\\log\\log n)^{\\beta+1}}{\\log n}.\\]\n$u=\\log\\log n$ とおくと $A_n=u^{\\beta+1}e^{-u}$ で，$n\\to\\infty$ のとき $u\\to\\infty$ だから，$A_n\\to0$．よって，十分大きい $n$ で $A_n\\le1$ となり，(1) から，どの $\\beta$ でも\\textbf{発散}する．\n\n(3) $n\\ge16$ では $\\log\\log n>1$ である．分母を $n^{A_n}$ と書くと\n\\[A_n=\\frac{\\log n\\cdot\\log(\\log\\log n)}{\\log n}=\\log\\log\\log n\\to\\infty.\\]\nよって，(1) から\\textbf{収束}する．\n\n(4) $p\\le0$ のとき：$n\\ge3$ で $\\log n>1$ なので，$\\frac1{n(\\log n)^p}\\ge\\frac1n$ となり，発散する．\n\n$p>0$ のとき：$a_n=\\frac1{n(\\log n)^p}$（$n\\ge2$）は正で単調減少なので，凝集判定法が使える．\n\\[2^ka_{2^k}=\\frac{2^k}{2^k(k\\log2)^p}=\\frac1{(\\log2)^p}\\cdot\\frac1{k^p}\\qquad(k\\ge1)\\]\nで，$\\sum\\frac1{k^p}$ が収束するのは $p>1$ のときに限る．\n\nしたがって，収束するのは $\\boldsymbol{p>1}$ のときである．"
    }
   ],
   "idea": {
-   "tex": "(2) $(\\log n)^{(\\log\\log n)^\\beta}=n^{A_n}$，$A_n=\\frac{(\\log\\log n)^{\\beta+1}}{\\log n}\\to0$．\n(3) $(\\log\\log n)^{\\log n}=n^{\\log\\log\\log n}$ で $\\log\\log\\log n\\to\\infty$．\n(4) $2^k\\cdot\\frac1{2^k(k\\log2)^p}$ の和．"
+   "tex": "どの項も $n^{-A_n}$ の形に書き直せば，$A_n$ を $1$ と比べるだけでよい．$A_n$ は，対数をとって $\\log n$ で割れば求まる．$A_n$ が $1$ より大きい側から $1$ に近づく場合は，この方法では決まらないので，凝集判定法を使う．"
   },
   "methods": [],
   "tags": [
@@ -3663,23 +3663,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "核 $n^2xe^{-nx}$ による近似の速さ：$n(\\int f\\varphi_n-f(0))\\to2f'(0)$",
-  "topic": "核 $n^2xe^{-nx}$ による近似の速さ：$n(\\int f\\varphi_n-f(0))\\to2f'(0)$",
+  "theme": "$0$ に集中する核による近似の速さ",
+  "topic": "$0$ に集中する核による近似の速さ",
   "statement": {
-   "tex": "$\\varphi_n(x)=n^2xe^{-nx}$（$x\\geqq0$）とする．\n\\begin{enumerate}\n  \\item $\\int_0^\\infty x^k\\varphi_n(x)dx=\\dfrac{(k+1)!}{n^k}$ を示せ．\n  \\item $f$ が $[0,\\infty)$ で $C^2$ 級，$f,f',f''$ が有界のとき $\\int_0^\\infty f\\varphi_n=f(0)+\\dfrac{2f'(0)}n+O\\left(\\dfrac1{n^2}\\right)$ を示せ．\n  \\item $f(x)=e^{-x}$ のとき $\\int f\\varphi_n$ を正確に計算し，(2) を確かめよ．\n  \\item $f(x)=\\cos x$ のとき $\\int f\\varphi_n$ を求め，$n^2\\left(\\int f\\varphi_n-1\\right)$ の極限を求めよ．\n\\end{enumerate}"
+   "tex": "$n=1,2,\\dots$ に対し，$\\varphi_n(x)=n^2xe^{-nx}$（$x\\ge0$）とし，$I_n(f)=\\displaystyle\\int_0^\\infty f(x)\\varphi_n(x)\\,dx$ とおく．\n\\begin{enumerate}\n\\item $k=0,1,2,\\dots$ に対し，$\\displaystyle\\int_0^\\infty x^k\\varphi_n(x)\\,dx=\\frac{(k+1)!}{n^k}$ を示せ．\n\\item $f$ が $[0,\\infty)$ で $C^2$ 級で，$f''$ が有界のとき，$I_n(f)=f(0)+\\dfrac{2f'(0)}n+O\\left(\\dfrac1{n^2}\\right)$（$n\\to\\infty$）を示せ．\n\\item $f(x)=e^{-x}$ のとき，$I_n(f)$ を求め，(2) の式が成り立つことを確かめよ．\n\\item $f(x)=\\cos x$ のとき，$I_n(f)$ と $\\displaystyle\\lim_{n\\to\\infty}n^2(I_n(f)-1)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $\\dfrac{n^2}{(n+1)^2}=1-\\dfrac2n+O(n^{-2})$　(4) $\\dfrac{n^2(n^2-1)}{(n^2+1)^2}$；$-3$"
+   "tex": "(1)(2) 証明 (3) $\\dfrac{n^2}{(n+1)^2}$ (4) $\\dfrac{n^2(n^2-1)}{(n^2+1)^2}$，$-3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $nx=s$ でガンマ関数．\n(2) テイラーの定理 $f(x)=f(0)+f'(0)x+R$，$|R|\\leqq\\frac{\\sup|f''|}2x^2$．\n(4) $\\int\\cos x\\,\\varphi_n=\\mathrm{Re}\\frac{n^2}{(n-i)^2}$．$f''(0)=-1$ で $\\frac{f''(0)}2\\cdot\\frac6{n^2}=-\\frac3{n^2}$ と一致．"
+    "tex": "(1) $u=nx$ とおくと\n\\[\\int_0^\\infty x^k\\varphi_n(x)\\,dx=\\int_0^\\infty\\frac{u^k}{n^k}\\,ue^{-u}du=\\frac{\\Gamma(k+2)}{n^k}=\\frac{(k+1)!}{n^k}.\\]\n\n(2) $|f''|\\le M$ とする．テイラーの定理から\n\\[f(x)=f(0)+f'(0)x+R(x),\\qquad|R(x)|\\le\\frac M2x^2\\qquad(x\\ge0)\\]\nなので，$f\\varphi_n$ は可積分である．(1) の $k=0,1,2$ の場合から\n\\[I_n(f)=f(0)+\\frac{2f'(0)}n+\\int_0^\\infty R\\varphi_n\\,dx,\\qquad\\left|\\int_0^\\infty R\\varphi_n\\,dx\\right|\\le\\frac M2\\cdot\\frac{3!}{n^2}=\\frac{3M}{n^2}.\\]\nよって，示す式が成り立つ．\n\n(3) $a$ の実部が正のとき，$\\int_0^\\infty xe^{-ax}dx=\\frac1{a^2}$ である（部分積分）．$a=n+1$ として，$I_n(f)=n^2\\int_0^\\infty xe^{-(n+1)x}dx=\\boldsymbol{\\frac{n^2}{(n+1)^2}}$．$f(0)=1$，$f'(0)=-1$ で\n\\[\\frac{n^2}{(n+1)^2}-\\left(1-\\frac2n\\right)=\\frac{n^3-(n-2)(n+1)^2}{n(n+1)^2}=\\frac{3n+2}{n(n+1)^2}=O\\left(\\frac1{n^2}\\right)\\]\nなので，(2) の式が成り立つ．\n\n(4) $\\cos x=\\operatorname{Re}e^{ix}$ なので，(3) の公式で $a=n-i$ として\n\\[I_n(f)=\\operatorname{Re}\\frac{n^2}{(n-i)^2}=\\operatorname{Re}\\frac{n^2(n+i)^2}{(n^2+1)^2}=\\boldsymbol{\\frac{n^2(n^2-1)}{(n^2+1)^2}}.\\]\nよって\n\\[n^2(I_n(f)-1)=n^2\\cdot\\frac{(n^4-n^2)-(n^4+2n^2+1)}{(n^2+1)^2}=-\\frac{n^2(3n^2+1)}{(n^2+1)^2}\\to\\boldsymbol{-3}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $nx=s$ でガンマ関数．\n(2) テイラーの定理 $f(x)=f(0)+f'(0)x+R$，$|R|\\leqq\\frac{\\sup|f''|}2x^2$．\n(4) $\\int\\cos x\\,\\varphi_n=\\mathrm{Re}\\frac{n^2}{(n-i)^2}$．$f''(0)=-1$ で $\\frac{f''(0)}2\\cdot\\frac6{n^2}=-\\frac3{n^2}$ と一致．"
+   "tex": "$\\varphi_n$ の積分は $1$ で，$n$ が大きいと $0$ の近くに集中する．そこで，$f$ を $0$ のまわりでテイラー展開し，$x^k$ の積分が $\\frac1{n^k}$ の大きさであることを使う．"
   },
   "methods": [],
   "tags": [

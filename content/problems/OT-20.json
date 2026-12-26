@@ -9590,23 +9590,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "区間 $(0,L)$ の両端吸収ブラウン運動のグリーン関数と平均吸収時間",
-  "topic": "区間 $(0,L)$ の両端吸収ブラウン運動のグリーン関数と平均吸収時間",
+  "theme": "両端に吸収壁をもつブラウン運動",
+  "topic": "両端に吸収壁をもつブラウン運動",
   "statement": {
-   "tex": "無限小分散 $\\sigma^2$ のウィーナー過程 $X(t)$ を $X(0)=x\\in(0,L)$ から出発させ，$0$ と $L$ に吸収壁を置く．推移密度を $h(x;y,t)$，その $t$ に関するラプラス変換を $\\hat h(x;y,\\theta)$，吸収時刻を $T$ とする．\n\\begin{enumerate}\n\\item $s=\\sqrt{2\\theta}/\\sigma$ として，$x\\le y$ のとき $\\hat h(x;y,\\theta)=\\dfrac{2\\sinh(sx)\\sinh(s(L-y))}{\\sigma^2 s\\sinh(sL)}$（$x\\ge y$ は $x,y$ を入れ替える）を示せ．\n\\item 鏡像の無限和による $h(x;y,t)$ の表示を書け．\n\\item $E\\{T\\mid X(0)=x\\}$ を求め，生存確率の展開 $\\Pr\\{T>t\\}=\\dfrac4\\pi\\sum_{k\\ \\text{奇数}}\\dfrac1k\\sin\\dfrac{k\\pi x}{L}e^{-k^2\\pi^2\\sigma^2t/(2L^2)}$ を時間積分しても同じ値になることを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\sigma>0$ とし，無限小分散 $\\sigma^2$ のウィーナー過程 $X(t)$ を $X(0)=x\\in(0,L)$ から出発させ，$0$ と $L$ に吸収壁を置く．吸収される時刻を $T$，時刻 $t$ までに吸収されずに $y$ にいる確率密度を $h(x;y,t)$（$t>0$ について連続とする）とし，$\\hat h(x;y,\\theta)=\\int_0^\\infty e^{-\\theta t}h(x;y,t)\\,dt$（$\\theta>0$），$s=\\frac{\\sqrt{2\\theta}}\\sigma$ とおく．$\\hat h$ は，$y$ の関数として連続で，$y\\ne x$ で $\\theta u-\\frac{\\sigma^2}2u''=0$，$u(0)=u(L)=0$，$u'(x-0)-u'(x+0)=\\frac2{\\sigma^2}$ をみたすことを用いてよい．\n\\begin{enumerate}\n\\item $\\hat h(x;y,\\theta)$ を求めよ．\n\\item $\\displaystyle\\int_0^\\infty\\frac{e^{-\\theta t}}{\\sigma\\sqrt{2\\pi t}}e^{-\\frac{a^2}{2\\sigma^2t}}dt=\\frac{e^{-s|a|}}{\\sigma^2s}$ を用いて，$\\displaystyle h(x;y,t)=\\frac1{\\sigma\\sqrt{2\\pi t}}\\sum_{n=-\\infty}^\\infty\\left\\{e^{-\\frac{(y-x+2nL)^2}{2\\sigma^2t}}-e^{-\\frac{(y+x+2nL)^2}{2\\sigma^2t}}\\right\\}$ を示せ．\n\\item $E[T]$ を求めよ．また，$P(T>t)=\\displaystyle\\frac4\\pi\\sum_{k=1,3,5,\\dots}\\frac1k\\sin\\frac{k\\pi x}L\\,e^{-\\frac{k^2\\pi^2\\sigma^2t}{2L^2}}$ を $t$ で積分しても，同じ値になることを確かめよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\theta u-\\tfrac{\\sigma^2}{2}u''=\\delta(x-y)$，$u(0)=u(L)=0$ のグリーン関数で，$\\sinh(sx)$ と $\\sinh(s(L-x))$ を接続し，飛び $u'(y-)-u'(y+)=2/\\sigma^2$ から係数が決まる．　(2) $h=\\dfrac{1}{\\sigma\\sqrt{2\\pi t}}\\sum_{n=-\\infty}^{\\infty}\\left\\{e^{-(y-x+2nL)^2/(2\\sigma^2t)}-e^{-(y+x+2nL)^2/(2\\sigma^2t)}\\right\\}$．　(3) $E T=\\int_0^L\\hat h(x;y,0)dy=\\dfrac{x(L-x)}{\\sigma^2}$．級数を積分すると $\\dfrac{8L^2}{\\pi^3\\sigma^2}\\sum_{k\\ \\text{奇数}}\\dfrac{1}{k^3}\\sin\\dfrac{k\\pi x}{L}$ で，これは $x(L-x)/\\sigma^2$ のフーリエ正弦展開に一致する．"
+   "tex": "(1) $x\\le y$ のとき $\\dfrac{2\\sinh(sx)\\sinh(s(L-y))}{\\sigma^2s\\sinh(sL)}$，$x\\ge y$ のときは $x$ と $y$ を入れかえた式 (2) 証明 (3) $E[T]=\\dfrac{x(L-x)}{\\sigma^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\theta\\to0$ のグリーン関数 $2\\min(x,y)(L-\\max(x,y))/(\\sigma^2L)$ を $y$ で積分すると平均吸収時間が出る．sympy と級数の数値和で確認した．"
+    "tex": "(1) $u''=s^2u$ の解で，$u(0)=0$ のものは $\\sinh(sy)$，$u(L)=0$ のものは $\\sinh(s(L-y))$ の定数倍である．$y=x$ で連続なので，定数 $A$ を使って\n\\[u(y)=\\begin{cases}A\\sinh(sy)\\sinh(s(L-x))&(y\\le x)\\\\A\\sinh(sx)\\sinh(s(L-y))&(y\\ge x)\\end{cases}\\]\nと書ける．微分係数の差は\n\\[u'(x-0)-u'(x+0)=As\\{\\cosh(sx)\\sinh(s(L-x))+\\sinh(sx)\\cosh(s(L-x))\\}=As\\sinh(sL).\\]\nこれが $\\frac2{\\sigma^2}$ なので $A=\\frac2{\\sigma^2s\\sinh(sL)}$．よって，$x\\le y$ のとき\n\\[\\boldsymbol{\\hat h(x;y,\\theta)=\\frac{2\\sinh(sx)\\sinh(s(L-y))}{\\sigma^2s\\sinh(sL)}}\\]\nで，$x\\ge y$ のときは $x$ と $y$ を入れかえた式である．\n\n(2) 示す式の右辺を $H(t)$ とおく．$\\hat h$ も $H$ も $x,y$ について対称なので，$x\\le y$ としてよい．$0\\le c<2L$ のとき，等比級数の和から\n\\[\\sum_{n=-\\infty}^\\infty e^{-s|c+2nL|}=\\frac{e^{-sc}+e^{sc}e^{-2sL}}{1-e^{-2sL}}=\\frac{\\cosh(s(L-c))}{\\sinh(sL)}.\\]\nこの和は絶対収束するので，$H$ は項別にラプラス変換できる．$c=y-x$ と $c=y+x$ に使うと\n\\[\\int_0^\\infty e^{-\\theta t}H(t)\\,dt=\\frac{\\cosh(s(L-y)+sx)-\\cosh(s(L-y)-sx)}{\\sigma^2s\\sinh(sL)}=\\frac{2\\sinh(s(L-y))\\sinh(sx)}{\\sigma^2s\\sinh(sL)}.\\]\nこれは $\\hat h(x;y,\\theta)$ に等しい．$H$ は，級数が $t>0$ で広義一様収束するので連続で，$h$ も $t$ について連続だから，ラプラス変換の一意性により $h=H$．\n\n(3) $E[T]=\\int_0^\\infty P(T>t)\\,dt$，$P(T>t)=\\int_0^Lh(x;y,t)\\,dy$ である．$h\\ge0$ なので，単調収束定理から\n\\[E[T]=\\int_0^L\\lim_{\\theta\\to+0}\\hat h(x;y,\\theta)\\,dy.\\]\n$\\theta\\to+0$ で $s\\to0$ だから，極限は $y\\ge x$ で $\\frac{2x(L-y)}{\\sigma^2L}$，$y\\le x$ で $\\frac{2y(L-x)}{\\sigma^2L}$．よって\n\\[E[T]=\\frac2{\\sigma^2L}\\left\\{(L-x)\\frac{x^2}2+x\\frac{(L-x)^2}2\\right\\}=\\boldsymbol{\\frac{x(L-x)}{\\sigma^2}}.\\]\n\n次に，級数を $t$ で積分する．各項の絶対値の積分の和は $\\sum\\frac1{k^3}$ の定数倍以下なので，項別に積分できて\n\\[\\int_0^\\infty P(T>t)\\,dt=\\frac{8L^2}{\\pi^3\\sigma^2}\\sum_{k=1,3,5,\\dots}\\frac1{k^3}\\sin\\frac{k\\pi x}L.\\]\n一方，$x(L-x)$ のフーリエ正弦係数は，2回の部分積分により\n\\[\\frac2L\\int_0^Lx(L-x)\\sin\\frac{k\\pi x}L\\,dx=\\frac{4L^2}{k^3\\pi^3}\\left(1-(-1)^k\\right)\\]\nで，$k$ が奇数なら $\\frac{8L^2}{k^3\\pi^3}$，偶数なら $0$ である．よって，級数の和は $\\frac{x(L-x)}{\\sigma^2}$ に等しく，$E[T]$ と一致する．"
    }
   ],
   "idea": {
-   "tex": "$\\theta\\to0$ のグリーン関数 $2\\min(x,y)(L-\\max(x,y))/(\\sigma^2L)$ を $y$ で積分すると平均吸収時間が出る．sympy と級数の数値和で確認した．"
+   "tex": "ラプラス変換すると，偏微分方程式が，両端で $0$ になる常微分方程式に変わり，左右の解を $x$ でつなげばよい．鏡像の和も，変換すると等比級数になって計算できる．平均時間は，$P(T>t)$ の積分なので，$\\theta\\to0$ の極限から求まる．"
   },
   "methods": [],
   "tags": [
@@ -10436,23 +10436,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "臨界減衰の白色雑音応答の相関関数と一般公式の極限",
-  "topic": "臨界減衰の白色雑音応答の相関関数と一般公式の極限",
+  "theme": "白色雑音を入力とする2次の線形系",
+  "topic": "白色雑音を入力とする2次の線形系",
   "statement": {
-   "tex": "$\\{W(t)\\}$ を $W(0)=0$，$E|W(t)-W(s)|^2=|t-s|$ の直交増分をもつ実過程とし，$\\beta>0$ に対して $X(t)=\\int_{-\\infty}^t(t-s)e^{-\\beta(t-s)}dW(s)$ とおく．\n\\begin{enumerate}\n\\item $X$ は平均連続な定常過程であることを示し，相関関数 $R(\\tau)=E\\{X(t+\\tau)X(t)\\}$ を求めよ．\n\\item スペクトル密度 $f(\\lambda)$ を求め，$\\int f\\,d\\lambda=R(0)$ を確かめよ．\n\\item 核 $\\frac1\\alpha e^{-\\beta t}\\sin\\alpha t$ に対する相関関数 $\\frac{e^{-\\beta|\\tau|}}{4(\\alpha^2+\\beta^2)}\\left(\\frac{\\cos\\alpha\\tau}{\\beta}+\\frac{\\sin\\alpha|\\tau|}{\\alpha}\\right)$ の $\\alpha\\to 0$ の極限が (1) と一致することを示し，$X$ が満たす微分方程式を書け．\n\\end{enumerate}"
+   "tex": "$\\{W(t)\\}_{t\\in\\mathbb R}$ を，$W(0)=0$，$E[W(t)]=0$，$E|W(t)-W(s)|^2=|t-s|$ をみたす，直交増分をもつ実数値の過程とする．$L^2(\\mathbb R)$ の実数値関数 $g,h$ について $E\\left[\\int g\\,dW\\int h\\,dW\\right]=\\int gh\\,ds$ であることを用いてよい．$\\beta>0$ とし\n\\[X(t)=\\int_{-\\infty}^t(t-s)e^{-\\beta(t-s)}dW(s),\\qquad Y(t)=\\int_{-\\infty}^te^{-\\beta(t-s)}dW(s)\\]\nとおく．\n\\begin{enumerate}\n\\item $X$ が平均連続な（弱）定常過程であることを示し，相関関数 $R(\\tau)=E[X(t+\\tau)X(t)]$ を求めよ．\n\\item $R(\\tau)=\\int_{-\\infty}^\\infty e^{i\\lambda\\tau}f(\\lambda)\\,d\\lambda$ となるスペクトル密度 $f$ を求め，$\\int f\\,d\\lambda=R(0)$ を直接確かめよ．\n\\item $a<t$ とする．$X(t)-X(a)=\\int_a^t(Y(r)-\\beta X(r))\\,dr$，$Y(t)-Y(a)=-\\beta\\int_a^tY(r)\\,dr+W(t)-W(a)$ を示せ．$dW(s)$ と $dr$ の積分の順序は交換してよい．また，$X$ がみたす2階の微分方程式を形式的に書け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $R(\\tau)=e^{-\\beta|\\tau|}\\int_0^\\infty u(u+|\\tau|)e^{-2\\beta u}du=\\dfrac{(1+\\beta|\\tau|)e^{-\\beta|\\tau|}}{4\\beta^3}$．　(2) $f(\\lambda)=\\dfrac{1}{2\\pi(\\beta^2+\\lambda^2)^2}$，$\\int f=\\dfrac{1}{4\\beta^3}=R(0)$．　(3) $\\cos\\alpha\\tau\\to 1$，$\\sin\\alpha|\\tau|/\\alpha\\to|\\tau|$ より極限は $\\frac{e^{-\\beta|\\tau|}}{4\\beta^2}(\\frac1\\beta+|\\tau|)$ で一致．方程式は $X''+2\\beta X'+\\beta^2X=W'$（超関数の意味）．"
+   "tex": "(1) 証明，$R(\\tau)=\\dfrac{(1+\\beta|\\tau|)e^{-\\beta|\\tau|}}{4\\beta^3}$ (2) $f(\\lambda)=\\dfrac1{2\\pi(\\beta^2+\\lambda^2)^2}$ (3) 証明，$X^{\\prime\\prime}+2\\beta X^{\\prime}+\\beta^2X=W^{\\prime}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$E\\{X(t+\\tau)X(t)\\}=\\int g(t+\\tau-s)g(t-s)ds$，$g(u)=ue^{-\\beta u}\\mathbf 1_{u\\ge0}$．$W'$ のスペクトル密度は $\\frac{1}{2\\pi}$，$g^*(\\lambda)=(\\beta+i\\lambda)^{-2}$．"
+    "tex": "$k(u)=ue^{-\\beta u}$（$u\\ge0$），$k(u)=0$（$u<0$）とおくと，$X(t)=\\int k(t-s)\\,dW(s)$ で，$k\\in L^2(\\mathbb R)$ である．\n\n(1) $\\int g\\,dW$ は，平均 $0$ の増分の1次結合の平均2乗極限なので，平均は $0$ である．よって $E[X(t)]=0$．$\\tau\\ge0$ のとき，$u=t-s$ とおいて\n\\[E[X(t+\\tau)X(t)]=\\int_0^\\infty(u+\\tau)u\\,e^{-\\beta(2u+\\tau)}du=e^{-\\beta\\tau}\\left(\\frac2{(2\\beta)^3}+\\frac\\tau{(2\\beta)^2}\\right)=\\frac{(1+\\beta\\tau)e^{-\\beta\\tau}}{4\\beta^3}.\\]\n$t$ によらないので $X$ は定常で，$R(-\\tau)=R(\\tau)$ から\n\\[\\boldsymbol{R(\\tau)=\\frac{(1+\\beta|\\tau|)e^{-\\beta|\\tau|}}{4\\beta^3}}.\\]\n$R$ は連続なので，$E|X(t+\\tau)-X(t)|^2=2(R(0)-R(\\tau))\\to0$（$\\tau\\to0$）で，$X$ は平均連続である．\n\n(2) $\\hat k(\\lambda)=\\int_0^\\infty ue^{-(\\beta+i\\lambda)u}du=\\frac1{(\\beta+i\\lambda)^2}$．パーセヴァルの等式から\n\\[R(\\tau)=\\int k(u+\\tau)k(u)\\,du=\\frac1{2\\pi}\\int e^{i\\lambda\\tau}|\\hat k(\\lambda)|^2d\\lambda\\]\nなので，$f(\\lambda)=\\frac1{2\\pi}|\\hat k(\\lambda)|^2=\\boldsymbol{\\frac1{2\\pi(\\beta^2+\\lambda^2)^2}}$．$\\lambda=\\beta\\tan\\theta$ とおくと\n\\[\\int_{-\\infty}^\\infty f\\,d\\lambda=\\frac1{2\\pi\\beta^3}\\int_{-\\pi/2}^{\\pi/2}\\cos^2\\theta\\,d\\theta=\\frac1{2\\pi\\beta^3}\\cdot\\frac\\pi2=\\frac1{4\\beta^3}=R(0).\\]\n\n(3) $e(u)=e^{-\\beta u}$（$u\\ge0$），$e(u)=0$（$u<0$）とおくと，$Y(t)=\\int e(t-s)\\,dW(s)$．\n\n\\textbf{第1式}　$k$ は連続で，$u\\ne0$ で $k'(u)=e(u)-\\beta k(u)$ だから\n\\[\\int_a^t(e-\\beta k)(r-s)\\,dr=k(t-s)-k(a-s).\\]\n両辺を $dW(s)$ で積分し，左辺の積分の順序を交換すると，$\\int_a^t(Y(r)-\\beta X(r))\\,dr=X(t)-X(a)$．\n\n\\textbf{第2式}　$J(s)=\\beta\\int_a^te(r-s)\\,dr$ を計算する．\n\n・$s\\le a$ のとき：$J(s)=e^{-\\beta(a-s)}-e^{-\\beta(t-s)}$\n\n・$a<s\\le t$ のとき：$J(s)=1-e^{-\\beta(t-s)}$\n\n・$s>t$ のとき：$J(s)=0$\n\nよって，$J(s)=e(a-s)-e(t-s)+\\mathbf 1_{(a,t]}(s)$．$dW(s)$ で積分して，$\\beta\\int_a^tY(r)\\,dr=Y(a)-Y(t)+W(t)-W(a)$．\n\n形式的に微分すると，$X'+\\beta X=Y$，$Y'+\\beta Y=W'$ なので，$Y$ を消去して\n\\[\\boldsymbol{X''+2\\beta X'+\\beta^2X=W'}.\\]"
    }
   ],
   "idea": {
-   "tex": "$E\\{X(t+\\tau)X(t)\\}=\\int g(t+\\tau-s)g(t-s)ds$，$g(u)=ue^{-\\beta u}\\mathbf 1_{u\\ge0}$．$W'$ のスペクトル密度は $\\frac{1}{2\\pi}$，$g^*(\\lambda)=(\\beta+i\\lambda)^{-2}$．"
+   "tex": "$X$ は，$W$ の増分に重み $ue^{-\\beta u}$ を掛けて足したものなので，相関は，重みとそれをずらしたものの積の積分になる．スペクトル密度は，重みのフーリエ変換の絶対値の2乗である．重みのみたす微分方程式が，そのまま $X$ の方程式になる．"
   },
   "methods": [],
   "tags": [

@@ -6251,23 +6251,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "確率測度でない区間でのエントロピー型不等式と Sobolev 型 L^∞ 評価の最適化",
-  "topic": "確率測度でない区間でのエントロピー型不等式と Sobolev 型 L^∞ 評価の最適化",
+  "theme": "$f\\log f$ の積分の比較と，フーリエ変換による上限の評価",
+  "topic": "$f\\log f$ の積分の比較と，フーリエ変換による上限の評価",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 有界な正値関数 $f$ に対し $A(f)=\\int_0^2f\\log f\\,dx$，$B(f)=\\left(\\int_0^2f\\,dx\\right)\\log\\left(\\int_0^2f\\,dx\\right)$ とおく．$A\\geqq B$ がつねに成り立つか，$B\\geqq A$ がつねに成り立つか，どちらでもないかを決定せよ．\n  \\item $\\hat f(\\xi)=\\int f(x)e^{-ix\\xi}dx$ とし，$s>\\tfrac12$，$\\|\\hat f\\|_{L^2}\\leqq\\alpha$，$\\||\\xi|^s\\hat f\\|_{L^2}\\leqq\\beta$ とする．$\\int_{\\mathbb R}|\\hat f|\\,d\\xi$ を $|\\xi|\\leqq R$ と $|\\xi|>R$ に分けて評価し，$R$ を最適化して $\\|f\\|_{L^\\infty}$ の上界を求めよ．\n  \\item (2) の上界の $\\alpha,\\beta$ の指数は，スケーリング $f(x)\\mapsto f(\\lambda x)$ と $f\\mapsto cf$ の不変性から一意に決まることを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 有界な正の可測関数 $f$ に対し，$A(f)=\\displaystyle\\int_0^2f\\log f\\,dx$，$B(f)=\\left(\\int_0^2f\\,dx\\right)\\log\\left(\\int_0^2f\\,dx\\right)$ とおく．つねに $A(f)\\ge B(f)$ であるか，つねに $A(f)\\le B(f)$ であるか，どちらでもないかを調べよ．\n\\item $f\\in L^2(\\mathbb R)$ とし，$\\hat f$ を，可積分な $f$ では $\\hat f(\\xi)=\\int f(x)e^{-ix\\xi}dx$ となるように定めた $L^2$ でのフーリエ変換とする．$s>\\frac12$，$\\alpha,\\beta>0$ とし，$\\|\\hat f\\|_{L^2}\\le\\alpha$，$\\||\\xi|^s\\hat f\\|_{L^2}\\le\\beta$ とする．$\\int_{\\mathbb R}|\\hat f|\\,d\\xi$ を $|\\xi|\\le R$ と $|\\xi|>R$ に分けてコーシー・シュワルツの不等式で評価し，$R$ を最もよく選んで，$\\|f\\|_{L^\\infty}$ の上界を求めよ．\n\\item $f(x)$ を $cf(x)$ や $f(\\lambda x)$（$c,\\lambda>0$）に取りかえたときの，$\\|\\hat f\\|_{L^2}$，$\\||\\xi|^s\\hat f\\|_{L^2}$，$\\|f\\|_{L^\\infty}$ の変化を調べ，$\\|f\\|_{L^\\infty}\\le C\\|\\hat f\\|_{L^2}^a\\||\\xi|^s\\hat f\\|_{L^2}^b$ の形の不等式が，すべての急減少関数 $f$ で成り立つなら，$a=1-\\frac1{2s}$，$b=\\frac1{2s}$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) どちらでもない．定数 $f\\equiv c$ では $B-A=2c\\log2>0$．$f=M\\mathbf 1_{[0,\\varepsilon]}+\\delta$ で $M\\varepsilon=1$，$\\varepsilon,\\delta\\to0$ とすると $A\\approx\\log M>0=B$　(2) $\\|f\\|_\\infty\\leqq\\dfrac{1}{2\\pi}\\cdot\\dfrac{2\\sqrt2\\,s}{2s-1}(2s-1)^{1/(4s)}\\alpha^{1-\\frac{1}{2s}}\\beta^{\\frac{1}{2s}}$（$R^s=\\sqrt{2s-1}\\,\\beta/\\alpha$ で最適）．$s=1$ で $\\frac{\\sqrt2}{\\pi}\\sqrt{\\alpha\\beta}$　(3) $f_\\lambda(x)=f(\\lambda x)$ で $\\alpha\\mapsto\\lambda^{-1/2}\\alpha$，$\\beta\\mapsto\\lambda^{s-1/2}\\beta$，$\\|f\\|_\\infty$ 不変．$\\alpha^a\\beta^b$ が不変かつ $a+b=1$ から $a=1-\\frac{1}{2s}$，$b=\\frac1{2s}$"
+   "tex": "(1) どちらでもない (2) $\\|f\\|_{L^\\infty}\\le\\dfrac{\\sqrt2\\,s}{\\pi(2s-1)}(2s-1)^{\\frac1{4s}}\\alpha^{1-\\frac1{2s}}\\beta^{\\frac1{2s}}$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) Jensen の不等式は確率測度で使うので，$[0,2]$ では $A\\geqq(\\int f)\\log(\\frac12\\int f)=B-(\\int f)\\log2$ しか言えない．(2) Cauchy--Schwarz で $\\int_{|\\xi|\\leqq R}|\\hat f|\\leqq\\sqrt{2R}\\,\\alpha$，$\\int_{|\\xi|>R}|\\hat f|\\leqq\\beta\\sqrt{2R^{1-2s}/(2s-1)}$．"
+    "tex": "(1) $f=1$ とすると，$A(f)=0$，$B(f)=2\\log2>0$ で，$A(f)<B(f)$．\n\n$0<\\delta<1$ とし，$0\\le x\\le\\frac12$ で $f=2$，$\\frac12<x\\le2$ で $f=\\delta$ とすると\n\\[A(f)=\\log2+\\frac32\\delta\\log\\delta,\\qquad B(f)=\\left(1+\\frac32\\delta\\right)\\log\\left(1+\\frac32\\delta\\right).\\]\n$\\delta\\to0$ で $A(f)\\to\\log2>0$，$B(f)\\to0$ なので，$\\delta$ が小さければ $A(f)>B(f)$．よって，\\textbf{どちらでもない}．\n\n(2) コーシー・シュワルツの不等式から\n\\[\\int_{|\\xi|\\le R}|\\hat f|\\,d\\xi\\le\\sqrt{2R}\\,\\alpha,\\]\n\\[\\int_{|\\xi|>R}|\\xi|^{-s}\\cdot|\\xi|^s|\\hat f|\\,d\\xi\\le\\left(2\\int_R^\\infty\\xi^{-2s}d\\xi\\right)^{1/2}\\beta=\\sqrt{\\frac{2R^{1-2s}}{2s-1}}\\,\\beta.\\]\n右辺の和を $\\sqrt2\\,\\Phi(R)$，$\\Phi(R)=\\alpha R^{\\frac12}+\\frac\\beta{\\sqrt{2s-1}}R^{\\frac12-s}$ とおく．\n\\[\\Phi'(R)=\\frac12R^{-\\frac12-s}\\left(\\alpha R^s-\\sqrt{2s-1}\\,\\beta\\right)\\]\nなので，$\\Phi$ は $R^s=\\sqrt{2s-1}\\,\\frac\\beta\\alpha$ で最小になる．このとき，第2項は $\\frac{\\alpha R^{1/2}}{2s-1}$ に等しいので\n\\[\\Phi(R)=\\frac{2s}{2s-1}\\alpha R^{\\frac12}=\\frac{2s}{2s-1}(2s-1)^{\\frac1{4s}}\\alpha^{1-\\frac1{2s}}\\beta^{\\frac1{2s}}.\\]\n$\\hat f$ は可積分なので，反転公式 $f(x)=\\frac1{2\\pi}\\int\\hat f(\\xi)e^{ix\\xi}d\\xi$ が（ほとんどすべての $x$ で）成り立ち，$\\|f\\|_{L^\\infty}\\le\\frac1{2\\pi}\\int|\\hat f|\\,d\\xi\\le\\frac{\\sqrt2}{2\\pi}\\Phi(R)$．したがって\n\\[\\boldsymbol{\\|f\\|_{L^\\infty}\\le\\frac{\\sqrt2\\,s}{\\pi(2s-1)}(2s-1)^{\\frac1{4s}}\\alpha^{1-\\frac1{2s}}\\beta^{\\frac1{2s}}}.\\]\n\n(3) $f$ を $cf$ に変えると，3つの量はどれも $c$ 倍になる．$f\\ne0$ とすると，不等式から $c\\le C'c^{a+b}$ がすべての $c>0$ で成り立つので（$C'$ は $c$ によらない），$c\\to\\infty$，$c\\to0$ として $a+b=1$．\n\n$f_\\lambda(x)=f(\\lambda x)$ とすると，$\\hat f_\\lambda(\\xi)=\\frac1\\lambda\\hat f\\left(\\frac\\xi\\lambda\\right)$ なので\n\\[\\|\\hat f_\\lambda\\|_{L^2}=\\lambda^{-\\frac12}\\|\\hat f\\|_{L^2},\\qquad\\||\\xi|^s\\hat f_\\lambda\\|_{L^2}=\\lambda^{s-\\frac12}\\||\\xi|^s\\hat f\\|_{L^2},\\qquad\\|f_\\lambda\\|_{L^\\infty}=\\|f\\|_{L^\\infty}.\\]\nよって，$1\\le C''\\lambda^{-\\frac a2+\\left(s-\\frac12\\right)b}$ がすべての $\\lambda>0$ で成り立ち，$-\\frac a2+\\left(s-\\frac12\\right)b=0$．$a+b=1$ と合わせて $sb=\\frac12$，すなわち $b=\\frac1{2s}$，$a=1-\\frac1{2s}$．"
    }
   ],
   "idea": {
-   "tex": "(1) Jensen の不等式は確率測度で使うので，$[0,2]$ では $A\\geqq(\\int f)\\log(\\frac12\\int f)=B-(\\int f)\\log2$ しか言えない．(2) Cauchy--Schwarz で $\\int_{|\\xi|\\leqq R}|\\hat f|\\leqq\\sqrt{2R}\\,\\alpha$，$\\int_{|\\xi|>R}|\\hat f|\\leqq\\beta\\sqrt{2R^{1-2s}/(2s-1)}$．"
+   "tex": "(1) は，定数関数と，狭い範囲に集中した関数を比べる．(2) では，低い周波数の部分は $\\alpha$ で，高い周波数の部分は $\\beta$ で押さえ，境目 $R$ を，2つの評価がつり合うように選ぶ．指数は，単位の取りかえで両辺が同じように変わることから決まる．"
   },
   "methods": [],
   "tags": [
@@ -9541,23 +9541,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "細かい被覆による外測度 $\\rho_\\epsilon\\to m$，$s$ 乗版 $\\rho^s_\\epsilon$ は $s<1$ で $[0,1]$ に $\\infty$，$s>1$ で 0（ハウスドルフ測度）",
-  "topic": "細かい被覆による外測度 $\\rho_\\epsilon\\to m$，$s$ 乗版 $\\rho^s_\\epsilon$ は $s<1$ で $[0,1]$ に $\\infty$，$s>1$ で 0（ハウスドルフ測度）",
+  "theme": "短い区間による被覆と $s$ 乗の和",
+  "topic": "短い区間による被覆と $s$ 乗の和",
   "statement": {
-   "tex": "$\\rho^s_\\epsilon(E)=\\inf\\{\\sum_k(b_k-a_k)^s : b_k-a_k<\\epsilon,\\ E\\subset\\bigcup(a_k,b_k)\\}$ とする．\n\\begin{enumerate}\n  \\item $s=1$ のとき $\\rho^1_\\epsilon(E)=m^*(E)$ がすべての $\\epsilon$ で成り立つことを示せ．\n  \\item $E=[0,1]$ で $s>1$ なら $\\lim_{\\epsilon\\to0}\\rho^s_\\epsilon(E)=0$，$s<1$ なら $=\\infty$ を示せ．\n\\end{enumerate}"
+   "tex": "$\\epsilon>0$，$s>0$，$E\\subset\\mathbb R$ とし，開区間による可算個の被覆についての下限\n\\[\\rho^s_\\epsilon(E)=\\inf\\Bigl\\{\\sum_k(b_k-a_k)^s\\ \\Bigm|\\ 0<b_k-a_k<\\epsilon,\\ E\\subset\\bigcup_k(a_k,b_k)\\Bigr\\}\\]\nを考える．$m^*$ をルベーグ外測度とする．\n\\begin{enumerate}\n\\item すべての $\\epsilon>0$ で $\\rho^1_\\epsilon(E)=m^*(E)$ であることを示せ．\n\\item $\\displaystyle\\lim_{\\epsilon\\to+0}\\rho^s_\\epsilon([0,1])$ を，$s>1$ と $0<s<1$ の場合に求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $s>1$：長さ $\\epsilon$ の区間 $\\approx\\frac1\\epsilon$ 個で $\\epsilon^{s-1}$；$s<1$：$\\sum\\ell_k^s\\ge\\epsilon^{s-1}\\sum\\ell_k\\ge\\epsilon^{s-1}$"
+   "tex": "(1) 証明 (2) $s>1$ のとき $0$，$0<s<1$ のとき $\\infty$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 長い区間は短い区間に分割しても長さの和はほぼ変わらない．"
+    "tex": "(1) $\\rho^1_\\epsilon$ は，長さの制限をつけた被覆についての下限なので，$\\rho^1_\\epsilon(E)\\ge m^*(E)$．逆を示す．$m^*(E)<\\infty$ としてよい．$\\eta>0$ とし，開区間 $I_k$ による被覆で，$\\sum|I_k|\\le m^*(E)+\\eta$ となるものをとる．\n\n$I_k$ を，長さが $\\epsilon$ より小さくなるように有限個に等分する．等分した開区間は，分点だけを覆わない．そこで，各分点を中心とする，長さが $\\epsilon$ より小さい開区間を加える．分点は有限個なので，加える区間の長さの和は $2^{-k}\\eta$ 以下にできる（$k=1,2,\\dots$）．こうして，$E$ の，長さが $\\epsilon$ より小さい開区間による被覆が得られ\n\\[\\rho^1_\\epsilon(E)\\le\\sum_k\\left(|I_k|+2^{-k}\\eta\\right)\\le m^*(E)+2\\eta.\\]\n$\\eta\\to0$ として，$\\rho^1_\\epsilon(E)\\le m^*(E)$．\n\n(2) \\textbf{sが1より大きいとき}　$\\frac2N<\\epsilon$ となる自然数 $N$ をとる．$N+1$ 個の開区間 $\\left(\\frac{j-1}N,\\frac{j+1}N\\right)$（$j=0,1,\\dots,N$）は $[0,1]$ を覆うので\n\\[\\rho^s_\\epsilon([0,1])\\le(N+1)\\left(\\frac2N\\right)^s.\\]\n$s>1$ なので，$N\\to\\infty$ で右辺は $0$ に近づく．よって，どの $\\epsilon$ でも $\\rho^s_\\epsilon([0,1])=0$ で，極限は $\\boldsymbol0$ である．\n\n\\textbf{sが1より小さいとき}　$[0,1]$ を，長さ $\\ell_k<\\epsilon$ の開区間で覆う．$s-1<0$ から $\\ell_k^{s-1}>\\epsilon^{s-1}$ なので\n\\[\\sum_k\\ell_k^s=\\sum_k\\ell_k^{s-1}\\ell_k\\ge\\epsilon^{s-1}\\sum_k\\ell_k\\ge\\epsilon^{s-1}m^*([0,1])=\\epsilon^{s-1}.\\]\nよって $\\rho^s_\\epsilon([0,1])\\ge\\epsilon^{s-1}$．$\\epsilon\\to+0$ で右辺は $\\infty$ に発散するので，極限は $\\boldsymbol\\infty$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 長い区間は短い区間に分割しても長さの和はほぼ変わらない．"
+   "tex": "区間を $N$ 等分すると，長さの和は変わらないが，$s$ 乗の和は $N^{1-s}$ 倍になる．$s=1$ が境目で，$s>1$ なら細かくするほど小さく，$s<1$ なら大きくなる．"
   },
   "methods": [],
   "tags": [

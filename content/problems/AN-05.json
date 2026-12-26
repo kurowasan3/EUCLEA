@@ -8446,23 +8446,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "ノイマン条件下の $x''+\\pi^2x=u$ の可解条件と直交解を求め，$x''=u$ の一般化グリーン関数の級数を閉じた形にする",
-  "topic": "ノイマン条件下の $x''+\\pi^2x=u$ の可解条件と直交解を求め，$x''=u$ の一般化グリーン関数の級数を閉じた形にする",
+  "theme": "両端で微分が $0$ の境界値問題",
+  "topic": "両端で微分が $0$ の境界値問題",
   "statement": {
-   "tex": "$[0,1]$ 上でノイマン条件 $x'(0)=x'(1)=0$ を課す．\n\\begin{enumerate}\n\\item $x''+\\pi^2x=u$ が解をもつための $u$ に関する必要十分条件を述べよ．また $u=t+\\beta\\cos\\pi t$ が解をもつ $\\beta$ を求めよ．\n\\item (1) の $\\beta$ について，解のうち $\\cos\\pi t$ と直交するものを求めよ．\n\\item $x''=u$（$\\int_0^1u=0$）の解の級数表示に現れる核について，$0\\le t,\\tau\\le1$ で\n\\[\\sum_{n=1}^\\infty\\frac{2\\cos n\\pi t\\cos n\\pi\\tau}{n^2\\pi^2}=\\frac13+\\frac{t^2+\\tau^2}{2}-\\max(t,\\tau)\\]\nを示せ．\n\\end{enumerate}"
+   "tex": "$u$ を $[0,1]$ の連続関数とし，境界条件 $x'(0)=x'(1)=0$ を考える．\n\\begin{enumerate}\n\\item $x''+\\pi^2x=u$ が境界条件をみたす解をもつための，$u$ の必要十分条件を求めよ．また，$u=t+\\beta\\cos\\pi t$ のとき解をもつような定数 $\\beta$ を求めよ．\n\\item (1) の $\\beta$ について，境界条件をみたす解のうち，$\\int_0^1x(t)\\cos\\pi t\\,dt=0$ となるものを求めよ．\n\\item $0\\le t,\\tau\\le1$ のとき，$\\displaystyle\\sum_{n=1}^\\infty\\frac{2\\cos n\\pi t\\cos n\\pi\\tau}{n^2\\pi^2}=\\frac13+\\frac{t^2+\\tau^2}2-\\max(t,\\tau)$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\cos\\pi t$ が同次問題の解なので，条件は $\\int_0^1u(t)\\cos\\pi t\\,dt=0$．$\\int_0^1t\\cos\\pi t\\,dt=-\\dfrac{2}{\\pi^2}$，$\\int_0^1\\cos^2\\pi t\\,dt=\\dfrac12$ より $\\beta=\\dfrac{4}{\\pi^2}$．　(2) 一般解は $x=\\dfrac{t}{\\pi^2}+\\dfrac{(2t-1)\\sin\\pi t}{\\pi^3}+C\\cos\\pi t$．直交条件から $C=\\dfrac{5}{\\pi^4}$．　(3) $[-1,1]$ で $s^2$，$|s|$ に等しい周期 2 の関数のフーリエ余弦級数 $s^2=\\frac13+\\sum\\frac{4(-1)^n}{n^2\\pi^2}\\cos n\\pi s$，$|s|=\\frac12-\\sum_{n\\,\\text{奇}}\\frac{4}{n^2\\pi^2}\\cos n\\pi s$ から $\\sum_{n\\ge1}\\frac{\\cos n\\pi s}{n^2\\pi^2}=\\frac16+\\frac{s^2}{4}-\\frac{|s|}{2}$（$|s|\\le2$ で成立）．$2\\cos a\\cos b=\\cos(a+b)+\\cos(a-b)$ を用い $s=t\\pm\\tau$ を代入して整理すると右辺を得る．"
+   "tex": "(1) $\\displaystyle\\int_0^1u(t)\\cos\\pi t\\,dt=0$，$\\beta=\\dfrac4{\\pi^2}$ (2) $x=\\dfrac t{\\pi^2}+\\dfrac{(2t-1)\\sin\\pi t}{\\pi^3}+\\dfrac5{\\pi^4}\\cos\\pi t$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "固有値 0 があるときは固有関数との直交が可解条件．級数は $s^2$ と $|s|$ のフーリエ級数の組合せで和がとれる．"
+    "tex": "(1) \\textbf{必要}　$x$ が解なら，部分積分を2回行い，境界条件と $(\\cos\\pi t)'$ が $t=0,1$ で $0$ になることを使うと\n\\[\\int_0^1u\\cos\\pi t\\,dt=\\int_0^1(x''+\\pi^2x)\\cos\\pi t\\,dt=\\int_0^1x\\{(\\cos\\pi t)''+\\pi^2\\cos\\pi t\\}dt=0.\\]\n\n\\textbf{十分}　方程式の一般解は\n\\[x(t)=\\frac1\\pi\\int_0^t\\sin\\pi(t-s)\\,u(s)\\,ds+C\\cos\\pi t+D\\sin\\pi t\\]\nである．$x'(0)=\\pi D$ なので $D=0$ とする．このとき $x'(1)=\\int_0^1\\cos\\pi(1-s)\\,u(s)\\,ds=-\\int_0^1u(s)\\cos\\pi s\\,ds$ で，条件があれば $0$ である．\n\nよって，条件は $\\boldsymbol{\\int_0^1u(t)\\cos\\pi t\\,dt=0}$．$u=t+\\beta\\cos\\pi t$ では\n\\[\\int_0^1t\\cos\\pi t\\,dt=-\\frac1\\pi\\int_0^1\\sin\\pi t\\,dt=-\\frac2{\\pi^2},\\qquad\\int_0^1\\cos^2\\pi t\\,dt=\\frac12\\]\nなので，$-\\frac2{\\pi^2}+\\frac\\beta2=0$ から $\\boldsymbol{\\beta=\\frac4{\\pi^2}}$．\n\n(2) $x''+\\pi^2x=t$ の特殊解は $\\frac t{\\pi^2}$．$(t\\sin\\pi t)''+\\pi^2t\\sin\\pi t=2\\pi\\cos\\pi t$ なので，$x''+\\pi^2x=\\frac4{\\pi^2}\\cos\\pi t$ の特殊解は $\\frac{2t\\sin\\pi t}{\\pi^3}$．よって，一般解は\n\\[x=\\frac t{\\pi^2}+\\frac{2t\\sin\\pi t}{\\pi^3}+C\\cos\\pi t+D\\sin\\pi t.\\]\n$x'(0)=\\frac1{\\pi^2}+\\pi D=0$ から $D=-\\frac1{\\pi^3}$．このとき $x'(1)=\\frac1{\\pi^2}-\\frac2{\\pi^2}+\\frac1{\\pi^2}=0$ もみたす．\n\n$\\cos\\pi t$ との積の積分は，$\\int_0^1(2t-1)\\sin\\pi t\\cos\\pi t\\,dt=\\int_0^1t\\sin2\\pi t\\,dt=-\\frac1{2\\pi}$ を使うと\n\\[-\\frac2{\\pi^4}-\\frac1{2\\pi^4}+\\frac C2=0,\\qquad C=\\frac5{\\pi^4}.\\]\nよって $\\boldsymbol{x=\\frac t{\\pi^2}+\\frac{(2t-1)\\sin\\pi t}{\\pi^3}+\\frac5{\\pi^4}\\cos\\pi t}$．\n\n(3) $0\\le s\\le2$ で $\\varphi(s)=\\frac{s^2}4-\\frac s2+\\frac16$ とし，周期2の関数に延ばす．$\\varphi(0)=\\varphi(2)$ なので，$\\varphi$ は連続で，区分的に $C^1$ 級である．$\\varphi(2-s)=\\varphi(s)$ から偶関数なので，フーリエ級数は余弦だけになる．$\\int_0^2\\varphi\\,ds=\\frac23-1+\\frac13=0$ で，$n\\ge1$ では，部分積分を2回行って\n\\[\\int_0^2\\varphi(s)\\cos n\\pi s\\,ds=-\\frac1{n\\pi}\\int_0^2\\frac{s-1}2\\sin n\\pi s\\,ds=\\frac1{n^2\\pi^2}\\left[\\frac{s-1}2\\cos n\\pi s\\right]_0^2=\\frac1{n^2\\pi^2}.\\]\nよって，$\\sum_{n=1}^\\infty\\frac{\\cos n\\pi s}{n^2\\pi^2}=\\varphi(s)$（$0\\le s\\le2$）．\n\n$2\\cos n\\pi t\\cos n\\pi\\tau=\\cos n\\pi(t+\\tau)+\\cos n\\pi|t-\\tau|$ で，$t+\\tau$ も $|t-\\tau|$ も $0$ 以上 $2$ 以下だから，求める和は\n\\[\\varphi(t+\\tau)+\\varphi(|t-\\tau|)=\\frac{(t+\\tau)^2+(t-\\tau)^2}4-\\frac{(t+\\tau)+|t-\\tau|}2+\\frac13=\\frac{t^2+\\tau^2}2-\\max(t,\\tau)+\\frac13.\\]\n最後は $\\max(t,\\tau)=\\frac{t+\\tau+|t-\\tau|}2$ による．"
    }
   ],
   "idea": {
-   "tex": "固有値 0 があるときは固有関数との直交が可解条件．級数は $s^2$ と $|s|$ のフーリエ級数の組合せで和がとれる．"
+   "tex": "$u=0$ のときに $0$ でない解 $\\cos\\pi t$ があるので，解があるためには $u$ に条件が必要になる．$\\cos\\pi t$ を掛けて部分積分すると条件が出る．(3) は，積を和に直すと，1変数の級数 $\\sum\\frac{\\cos n\\pi s}{n^2\\pi^2}$ の計算になる．"
   },
   "methods": [],
   "tags": [
@@ -9715,23 +9715,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "決定方程式が等根をもつ不確定特異点：$\\sqrt z$ 展開が要る条件と要らない条件",
-  "topic": "決定方程式が等根をもつ不確定特異点：$\\sqrt z$ 展開が要る条件と要らない条件",
+  "theme": "無限遠点の不確定特異点と指数関数の因子",
+  "topic": "無限遠点の不確定特異点と指数関数の因子",
   "statement": {
-   "tex": "$w''+p(z)w'+q(z)w=0$ で $p=\\sum_{k\\ge0}p_kz^{-k}$，$q=\\sum_{k\\ge0}q_kz^{-k}$ は $z=\\infty$ で正則とし，$\\lambda^2+p_0\\lambda+q_0=0$ が等根 $\\lambda$ をもつとする．\n\\begin{enumerate}\n\\item $w=e^{\\lambda z}v$ とおくと，$\\lambda p_1+q_1=0$ のとき $z=\\infty$ は $v$ の方程式の確定特異点になることを示せ．\n\\item $w''+2w'+\\bigl(1-\\tfrac{2}{z^2}\\bigr)w=0$ に (1) を適用し，基本解を閉じた形で求めよ．\n\\item $w''+2w'+\\bigl(1-\\tfrac1z\\bigr)w=0$ では $\\lambda p_1+q_1\\neq0$ である．$z=\\zeta^2$ と変換して，$w\\sim e^{-z+2\\sqrt z}z^{1/4}\\bigl(1+c_1z^{-1/2}+c_2z^{-1}+\\dotsb\\bigr)$ の $c_1,c_2$ を求めよ．\n\\end{enumerate}"
+   "tex": "$z=\\infty$ の近くで $p(z)=\\sum_{k\\ge0}p_kz^{-k}$，$q(z)=\\sum_{k\\ge0}q_kz^{-k}$ とし，微分方程式 $w''+p(z)w'+q(z)w=0$ を考える．$\\lambda^2+p_0\\lambda+q_0=0$ は重解 $\\lambda$ をもつとする．方程式 $v''+P(z)v'+Q(z)v=0$ について，$P,Q$ が $z^{-1}$ のべき級数で，$P$ に定数項がなく，$Q$ に定数項と $z^{-1}$ の項がないとき，$z=\\infty$ は（高々）確定特異点であるという．\n\\begin{enumerate}\n\\item $w=e^{\\lambda z}v$ とおく．$\\lambda p_1+q_1=0$ なら，$z=\\infty$ は $v$ の方程式の確定特異点であることを示せ．\n\\item $w''+2w'+\\left(1-\\dfrac2{z^2}\\right)w=0$ の一般解を求めよ．\n\\item $w''+2w'+\\left(1-\\dfrac1z\\right)w=0$ が，$w=e^{-z+2\\sqrt z}z^{1/4}\\left(1+c_1z^{-1/2}+c_2z^{-1}+\\cdots\\right)$ の形の形式解をもつとき，$c_1,c_2$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $v''+(p+2\\lambda)v'+(\\lambda^2+p\\lambda+q)v=0$．等根より $p_0+2\\lambda=0$ なので $v'$ の係数は $p_1/z+O(z^{-2})$，$v$ の係数は $(\\lambda p_1+q_1)/z+O(z^{-2})$．$\\lambda p_1+q_1=0$ なら $O(z^{-2})$ となり $\\infty$ は確定特異点．　(2) $\\lambda=-1$，$p_1=q_1=0$．$v''-2v/z^2=0$ の解 $z^2,z^{-1}$ より $w=e^{-z}z^2$，$e^{-z}z^{-1}$．　(3) $w=e^{-z}v$ で $v''=v/z$，$z=\\zeta^2$ で $v_{\\zeta\\zeta}-\\zeta^{-1}v_\\zeta-4v=0$．$v\\sim e^{2\\zeta}\\zeta^{1/2}\\sum c_k\\zeta^{-k}$ の漸化式 $c_k=\\dfrac{1}{4k}\\Bigl[\\bigl(\\tfrac{2k-1}{2}\\bigr)^2-1\\Bigr]c_{k-1}$ から $c_1=-\\tfrac{3}{16}$，$c_2=-\\tfrac{15}{512}$．"
+   "tex": "(1) 証明 (2) $w=e^{-z}\\left(C_1z^2+\\dfrac{C_2}z\\right)$ (3) $c_1=-\\dfrac3{16}$，$c_2=-\\dfrac{15}{512}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$e^{\\lambda z}$ を括り出すと $v$ の方程式の $1/z$ の項が問題になる．それが残ると $z=\\zeta^2$ で $\\sqrt z$ の展開が必要になる．"
+    "tex": "(1) $w'=e^{\\lambda z}(v'+\\lambda v)$，$w''=e^{\\lambda z}(v''+2\\lambda v'+\\lambda^2v)$ なので\n\\[v''+(p+2\\lambda)v'+(\\lambda^2+\\lambda p+q)v=0.\\]\n$v'$ の係数の定数項は $p_0+2\\lambda$ で，$\\lambda$ は重解だから $0$ である．$v$ の係数の定数項は $\\lambda^2+\\lambda p_0+q_0=0$，$z^{-1}$ の係数は $\\lambda p_1+q_1=0$．よって，$z=\\infty$ は確定特異点である．\n\n(2) $\\lambda^2+2\\lambda+1=0$ の重解は $\\lambda=-1$ である．$w=e^{-z}v$ とおくと，(1) の式から\n\\[v''-\\frac2{z^2}v=0.\\]\n$v=z^\\rho$ とおくと $\\rho(\\rho-1)=2$，$\\rho=2,-1$．よって，一般解は $\\boldsymbol{w=e^{-z}\\left(C_1z^2+\\frac{C_2}z\\right)}$（$C_1,C_2$ は定数）である．\n\n(3) $w=e^{-z}v$ とおくと，$v''=\\frac vz$．$z=\\zeta^2$ とおくと，$\\frac d{dz}=\\frac1{2\\zeta}\\frac d{d\\zeta}$ なので\n\\[\\frac1{4\\zeta^2}\\left(v_{\\zeta\\zeta}-\\frac1\\zeta v_\\zeta\\right)=\\frac v{\\zeta^2},\\qquad v_{\\zeta\\zeta}-\\frac1\\zeta v_\\zeta-4v=0.\\]\n$v=\\zeta^{1/2}u$ とおくと，$u_\\zeta$ の項が消えて\n\\[u_{\\zeta\\zeta}-\\left(4+\\frac3{4\\zeta^2}\\right)u=0.\\]\n$e^{2\\sqrt z}z^{1/4}=e^{2\\zeta}\\zeta^{1/2}$ なので，$u=e^{2\\zeta}y$，$y=\\sum_{k\\ge0}c_k\\zeta^{-k}$（$c_0=1$）とおけばよく\n\\[y_{\\zeta\\zeta}+4y_\\zeta-\\frac3{4\\zeta^2}y=0.\\]\n$\\zeta^{-k-1}$（$k\\ge1$）の係数を比べると，$k(k-1)c_{k-1}-4kc_k-\\frac34c_{k-1}=0$，すなわち\n\\[c_k=\\frac{k(k-1)-\\frac34}{4k}c_{k-1}.\\]\nよって $\\boldsymbol{c_1=-\\frac3{16}}$，$c_2=\\frac{5/4}8c_1=\\boldsymbol{-\\frac{15}{512}}$．"
    }
   ],
   "idea": {
-   "tex": "$e^{\\lambda z}$ を括り出すと $v$ の方程式の $1/z$ の項が問題になる．それが残ると $z=\\zeta^2$ で $\\sqrt z$ の展開が必要になる．"
+   "tex": "$e^{\\lambda z}$ をくくり出すと，$v$ の方程式の定数項が消える．$\\frac1z$ の項も消えれば確定特異点で，消えずに残ると，$v^{\\prime\\prime}\\approx\\frac{v}{z}$ のような形になり，$\\sqrt z$ を変数にとると定数係数に近い方程式になる．"
   },
   "methods": [],
   "tags": [
