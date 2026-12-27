@@ -2915,23 +2915,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "3位の極で $\\int\\frac{\\cos tx}{(x^2+1)^3}dx$ と，$t$ 微分で $\\int\\frac{x\\sin tx}{(x^2+1)^2}dx$",
-  "topic": "3位の極で $\\int\\frac{\\cos tx}{(x^2+1)^3}dx$ と，$t$ 微分で $\\int\\frac{x\\sin tx}{(x^2+1)^2}dx$",
+  "theme": "余弦関数と有理関数の積の積分",
+  "topic": "余弦関数と有理関数の積の積分",
   "statement": {
-   "tex": "$t\\geqq0$ とする．\n\\begin{enumerate}\n  \\item $\\frac{e^{itz}}{(z^2+1)^3}$ の $z=i$ での留数を求めよ．\n  \\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\cos tx}{(x^2+1)^3}dx$ を求めよ．\n  \\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\cos tx}{(x^2+1)^2}dx=\\frac\\pi2(1+t)e^{-t}$ を用いて，$t>0$ で $\\displaystyle\\int_{-\\infty}^\\infty\\frac{x\\sin tx}{(x^2+1)^2}dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$n=1,2,\\dots$ と $t\\ge0$ に対し，$I_n(t)=\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\cos tx}{(x^2+1)^n}\\,dx$ とおく．\n\\begin{enumerate}\n\\item 留数を用いて，$I_3(t)$ を求めよ．\n\\item $n\\ge2$，$t>0$ のとき，$I_n$ は微分できて\n\\[I_n^\\prime(t)=-\\int_{-\\infty}^\\infty\\frac{x\\sin tx}{(x^2+1)^n}\\,dx=-\\frac t{2(n-1)}I_{n-1}(t)\\]\nであることを示せ．\n\\item (1) と (2) を用いて，$t>0$ で $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\cos tx}{(x^2+1)^2}\\,dx$ と $\\displaystyle\\int_{-\\infty}^\\infty\\frac{x\\sin tx}{(x^2+1)^2}\\,dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac{e^{-t}(t^2+3t+3)}{16i}$　(2) $\\dfrac{\\pi e^{-t}(t^2+3t+3)}8$　(3) $\\dfrac\\pi2te^{-t}$"
+   "tex": "(1) $\\dfrac{\\pi e^{-t}(t^2+3t+3)}8$ (2) 証明 (3) 順に $\\dfrac\\pi2(1+t)e^{-t}$，$\\dfrac\\pi2te^{-t}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac1{2!}\\frac{d^2}{dz^2}\\frac{e^{itz}}{(z+i)^3}\\Big|_{z=i}$ を計算．\n(2) $2\\pi i\\cdot\\mathrm{Res}$．$t\\geqq0$ で上半円弧は $0$．\n(3) 両辺を $t$ で微分（$\\frac{x}{(x^2+1)^2}$ は可積分でないが，$t\\geqq t_0>0$ で一様収束の議論が可能）：$-\\int\\frac{x\\sin tx}{(x^2+1)^2}=\\frac\\pi2(e^{-t}-(1+t)e^{-t})$．"
+    "tex": "(1) $h(z)=\\frac{e^{itz}}{(z^2+1)^3}$ とする．上半平面の極は，3位の極 $z=i$ だけで，留数は\n\\[\\frac1{2!}\\frac{d^2}{dz^2}\\frac{e^{itz}}{(z+i)^3}\\Big|_{z=i}=\\frac{e^{-t}}2\\left\\{\\frac{-t^2}{(2i)^3}-\\frac{6it}{(2i)^4}+\\frac{12}{(2i)^5}\\right\\}.\\]\n$(2i)^3=-8i$，$(2i)^4=16$，$(2i)^5=32i$ なので，これは\n\\[\\frac{e^{-t}}2\\left(\\frac{t^2}{8i}+\\frac{3t}{8i}+\\frac3{8i}\\right)=\\frac{e^{-t}(t^2+3t+3)}{16i}.\\]\n$\\operatorname{Im}z\\ge0$ で $|e^{itz}|\\le1$ なので，半径 $\\rho>1$ の上半円の上の積分の絶対値は $\\frac{\\pi\\rho}{(\\rho^2-1)^3}$ 以下で，これは $\\rho\\to\\infty$ で $0$ に収束する．よって $\\int_{-\\infty}^\\infty h(x)\\,dx=2\\pi i\\cdot\\frac{e^{-t}(t^2+3t+3)}{16i}$ で，実部をとって\n\\[\\boldsymbol{I_3(t)=\\frac{\\pi e^{-t}(t^2+3t+3)}8}.\\]\n\n(2) 被積分関数を $t$ で微分すると $-\\frac{x\\sin tx}{(x^2+1)^n}$ で，その絶対値は $\\frac{|x|}{(x^2+1)^n}$ 以下である．$n\\ge2$ なら，これは $|x|\\to\\infty$ で $|x|^{-3}$ 以下の大きさで，$t$ によらず可積分だから，積分記号の下で微分でき，1つ目の等号が成り立つ．\n\n$\\frac x{(x^2+1)^n}=-\\frac1{2(n-1)}\\frac d{dx}\\frac1{(x^2+1)^{n-1}}$ なので，部分積分により（両端での値は $0$ に収束する）\n\\[\\int_{-\\infty}^\\infty\\frac{x\\sin tx}{(x^2+1)^n}\\,dx=\\frac1{2(n-1)}\\int_{-\\infty}^\\infty\\frac{t\\cos tx}{(x^2+1)^{n-1}}\\,dx=\\frac t{2(n-1)}I_{n-1}(t).\\]\n\n(3) (2) で $n=3$ とすると，$I_2(t)=-\\frac4tI_3'(t)$．(1) から\n\\[I_3'(t)=\\frac\\pi8e^{-t}\\{(2t+3)-(t^2+3t+3)\\}=-\\frac\\pi8t(t+1)e^{-t}\\]\nなので，1つ目は $\\boldsymbol{I_2(t)=\\frac\\pi2(1+t)e^{-t}}$．2つ目は，(2) で $n=2$ として\n\\[-I_2'(t)=-\\frac\\pi2\\{1-(1+t)\\}e^{-t}=\\boldsymbol{\\frac\\pi2te^{-t}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac1{2!}\\frac{d^2}{dz^2}\\frac{e^{itz}}{(z+i)^3}\\Big|_{z=i}$ を計算．\n(2) $2\\pi i\\cdot\\mathrm{Res}$．$t\\geqq0$ で上半円弧は $0$．\n(3) 両辺を $t$ で微分（$\\frac{x}{(x^2+1)^2}$ は可積分でないが，$t\\geqq t_0>0$ で一様収束の議論が可能）：$-\\int\\frac{x\\sin tx}{(x^2+1)^2}=\\frac\\pi2(e^{-t}-(1+t)e^{-t})$．"
+   "tex": "$t\\ge0$ なら $e^{itz}$ は上半平面で有界なので，上半円で閉じればよい．(2) の後半の等号は，$\\dfrac x{(x^2+1)^n}$ が $\\dfrac1{(x^2+1)^{n-1}}$ の導関数の定数倍であることによる部分積分である．"
   },
   "methods": [],
   "tags": [
@@ -28295,23 +28295,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "左半平面の Schwarz-Pick 型評価：2 位の零点をもつ f の値の最良上界 7/13",
-  "topic": "左半平面の Schwarz-Pick 型評価：2 位の零点をもつ f の値の最良上界 7/13",
+  "theme": "左半平面の上の正則関数の値の範囲",
+  "topic": "左半平面の上の正則関数の値の範囲",
   "statement": {
-   "tex": "$f$ は閉左半平面 $H=\\{\\operatorname{Re}z\\le0\\}$ 上正則で，$f(-2)=f'(-2)=0,\\ f''(-2)=\\frac12$，かつ $H$ 上 $|f(z)|\\le|z+2|^2$ とする．\n\\begin{enumerate}\n\\item $g=\\frac{f}{(z+2)^2}$ が $H$ 上正則で $g(-2)=\\frac14$ であることを示し，$\\frac{f}{(z+2)^3}$ の $-2$ における留数を求めよ．\n\\item $\\phi(z)=\\frac{z+2}{z-2}$ を用いて $|f(-1)|\\le\\frac{7}{13}$ を示せ．\n\\item 等号を達成する $f$ を一つ与えよ．\n\\end{enumerate}"
+   "tex": "$H=\\{z\\in\\mathbb C\\mid\\operatorname{Re}z\\le0\\}$ とする．$H$ を含む開集合で正則で\n\\[f(-2)=f^\\prime(-2)=0,\\qquad f^{\\prime\\prime}(-2)=\\frac12,\\qquad|f(z)|\\le|z+2|^2\\ (z\\in H)\\]\nをみたす関数 $f$ の全体を $\\mathcal F$ とする．\n\\begin{enumerate}\n\\item $f\\in\\mathcal F$ に対し，$g(z)=\\dfrac{f(z)}{(z+2)^2}$ は $H$ を含む開集合で正則な関数に拡張できることを示し，$g(-2)$ を求めよ．\n\\item $\\phi(z)=\\dfrac{z+2}{z-2}$ は，$\\operatorname{Re}z<0$ を $|w|<1$ の上に1対1に写すことを示せ．\n\\item $f$ が $\\mathcal F$ の全体を動くとき，$f(-1)$ のとりうる値の全体を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 除去可能特異点で $g(-2)=\\frac{f''(-2)}{2}=\\frac14$．留数も $\\frac{f''(-2)}{2}=\\frac14$．　(2) $\\phi$ は開左半平面を単位円板に写し $\\phi(-2)=0,\\ \\phi(-1)=-\\frac13$．$G=g\\circ\\phi^{-1}$ は $|G|\\le1,\\ G(0)=\\frac14$ なので $|G(w)|\\le\\frac{1/4+|w|}{1+|w|/4}$，$|w|=\\frac13$ で $\\frac{7}{13}$．$|f(-1)|=|g(-1)|\\cdot1$．　(3) $f=(z+2)^2\\dfrac{\\frac14-\\phi(z)}{1-\\frac14\\phi(z)}$．"
+   "tex": "(1) 証明，$g(-2)=\\dfrac14$ (2) 証明 (3) $\\left|v-\\dfrac{32}{143}\\right|\\le\\dfrac{45}{143}$ をみたす複素数 $v$ の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "半平面を Möbius 変換で円板に写し，$G(0)\\ne0$ の場合の Schwarz-Pick 評価を使う．"
+    "tex": "(1) $z=-2$ でのテイラー展開は $f(z)=\\frac14(z+2)^2+\\cdots$ なので，$g$ は $z=-2$ で除去可能な特異点をもち，$g(-2)=\\boldsymbol{\\frac14}$ とすれば正則である．\n\n(2) $w=\\frac{z+2}{z-2}$ を解くと $z=\\frac{2(w+1)}{w-1}$ なので，$\\phi$ は，$z\\ne2$ と $w\\ne1$ の間の1対1の対応である．$|z-2|^2-|z+2|^2=-8\\operatorname{Re}z$ なので，$|w|<1$ は $\\operatorname{Re}z<0$ と同値である．\n\n(3) $f\\in\\mathcal F$ とし，$|w|<1$ で $G(w)=g(\\phi^{-1}(w))$ とおく．$H$ で $|g|\\le1$（$z=-2$ では連続性から）なので $|G|\\le1$ で，$G(0)=g(-2)=\\frac14$ だから，最大値の原理により $|G|<1$．$\\phi(-1)=-\\frac13$ なので，$f(-1)=g(-1)=G\\left(-\\frac13\\right)$．\n\\[T(v)=\\frac{v-\\frac14}{1-\\frac14v}\\]\nは $|v|<1$ を $|v|<1$ の上に1対1に写し，$T(G(0))=0$ なので，シュワルツの補題から $|T(G(w))|\\le|w|$．よって，$v=f(-1)$ は $|T(v)|\\le\\frac13$ をみたす．\n\n逆に，$|T(v_0)|\\le\\frac13$ とする．$\\kappa=-3T(v_0)$ とすると $|\\kappa|\\le1$．$T^{-1}(s)=\\frac{s+\\frac14}{1+\\frac14s}$ を使って $G(w)=T^{-1}(\\kappa w)$ とおくと，$|w|\\le1$ を含む開集合で正則で，$|w|\\le1$ で $|G|\\le1$，$G(0)=\\frac14$，$G\\left(-\\frac13\\right)=T^{-1}(T(v_0))=v_0$．$f(z)=(z+2)^2G(\\phi(z))$ とすると，$z\\in H$ では $|\\phi(z)|\\le1$ なので，$f\\in\\mathcal F$ で，$f(-1)=v_0$ である．\n\nしたがって，とりうる値の全体は，$|T(v)|\\le\\frac13$，すなわち $9\\left|v-\\frac14\\right|^2\\le\\left|1-\\frac14v\\right|^2$ をみたす $v$ の全体である．16倍して整理すると，$9|4v-1|^2\\le|4-v|^2$，すなわち\n\\[143|v|^2-64\\operatorname{Re}v-7\\le0,\\qquad\\left|v-\\frac{32}{143}\\right|^2\\le\\frac{32^2+7\\cdot143}{143^2}=\\frac{45^2}{143^2}.\\]\nよって，$\\boldsymbol{\\left|v-\\frac{32}{143}\\right|\\le\\frac{45}{143}}$ をみたす $v$ の全体である．（とくに，$|f(-1)|$ の最大値は $\\frac{77}{143}=\\frac7{13}$ である．）"
    }
   ],
   "idea": {
-   "tex": "半平面を Möbius 変換で円板に写し，$G(0)\\ne0$ の場合の Schwarz-Pick 評価を使う．"
+   "tex": "$g$ を $\\phi$ で単位円板の上の関数に直すと，絶対値が $1$ 以下で，原点での値が $\\frac14$ の関数になる．原点での値を $0$ に移す1次分数変換を施して，シュワルツの補題を使う．"
   },
   "methods": [],
   "tags": [

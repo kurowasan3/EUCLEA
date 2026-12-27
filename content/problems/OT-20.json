@@ -1553,23 +1553,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 40,
-  "theme": "値 $-1,3$ の i.i.d. 和：中心極限定理と格子上の局所極限 $\\sqrt n\\,P(S_n=0)\\to\\frac4{\\sqrt{6\\pi}}$",
-  "topic": "値 $-1,3$ の i.i.d. 和：中心極限定理と格子上の局所極限 $\\sqrt n\\,P(S_n=0)\\to\\frac4{\\sqrt{6\\pi}}$",
+  "theme": "$-1$ と $3$ を値にとる独立な和",
+  "topic": "$-1$ と $3$ を値にとる独立な和",
   "statement": {
-   "tex": "$X_k$ は独立同分布で $P(X_1=-1)=\\frac34$，$P(X_1=3)=\\frac14$ とし，$S_n=X_1+\\cdots+X_n$ とする．\n\\begin{enumerate}\n  \\item $E[e^{iaS_n/\\sqrt n}]$ の $n\\to\\infty$ での極限を求めよ．\n  \\item $\\lim P(S_n>0)$ と $\\lim P(S_n\\ge\\sqrt n)$ を求めよ（標準正規分布関数 $\\Phi$ を用いてよい）．\n  \\item $P(S_n=0)>0$ となる $n$ を求め，$n=4m$ に対し $\\lim_{m\\to\\infty}\\sqrt n\\,P(S_n=0)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ は独立で，$P(X_k=-1)=\\dfrac34$，$P(X_k=3)=\\dfrac14$ とし，$S_n=X_1+\\cdots+X_n$ とする．標準正規分布の分布関数を $\\Phi$ とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\lim_{n\\to\\infty}P(S_n\\ge c\\sqrt n)$ を，実数 $c$ と $\\Phi$ で表せ．\n\\item $P(S_n=0)>0$ となる $n\\ge1$ をすべて求めよ．また，そのような $n$ を限りなく大きくしたときの，$\\sqrt n\\,P(S_n=0)$ の極限を求めよ．\n\\item $S_n=0$ となる $n\\ge1$ がある確率を $r$ とする．$S_n=0$ となる $n\\ge1$ の個数の期待値を，$r<1$ のとき $r$ で表せ．\n\\item $r=1$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $e^{-3a^2/2}$　(2) $\\frac12$，$1-\\Phi\\left(\\frac1{\\sqrt3}\\right)\\approx0.282$　(3) $n\\equiv0\\pmod4$；$\\frac4{\\sqrt{6\\pi}}$"
+   "tex": "(1) $1-\\Phi\\biggl(\\dfrac c{\\sqrt3}\\biggr)$ (2) $4$ の倍数，極限は $\\dfrac4{\\sqrt{6\\pi}}$ (3) $\\dfrac r{1-r}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$E X_1=0$，$\\mathrm{Var}X_1=\\frac34+\\frac94=3$．\n(1) 中心極限定理（特性関数の展開 $1-\\frac{3a^2}{2n}+o(\\frac1n)$ の $n$ 乗）．\n(2) $S_n/\\sqrt n\\Rightarrow N(0,3)$，境界は連続点．\n(3) $3$ の個数を $k$ とすると $S_n=4k-n$．$P=\\binom n{n/4}(\\frac14)^{n/4}(\\frac34)^{3n/4}$．スターリングで $\\sim\\frac1{\\sqrt{2\\pi n\\cdot\\frac14\\cdot\\frac34}}=\\frac4{\\sqrt{6\\pi n}}$（格子幅 $4$ の局所極限定理と整合）．"
+    "tex": "(1) $E[X_1]=-\\frac34+\\frac34=0$，$V[X_1]=\\frac34+\\frac94=3$．中心極限定理から，$\\frac{S_n}{\\sqrt{3n}}$ の分布は標準正規分布に収束するので\n\\[P(S_n\\ge c\\sqrt n)=P\\left(\\frac{S_n}{\\sqrt{3n}}\\ge\\frac c{\\sqrt3}\\right)\\to\\boldsymbol{1-\\Phi\\left(\\frac c{\\sqrt3}\\right)}.\\]\n\n(2) $n$ 回のうち $3$ が $k$ 回出たとすると，$S_n=3k-(n-k)=4k-n$．よって，$S_n=0$ は $n=4k$ と同値で，$P(S_n=0)>0$ となるのは，$n$ が $\\boldsymbol4$ \\textbf{の倍数}のときである．$n=4m$ とすると\n\\[P(S_{4m}=0)=\\binom{4m}m\\left(\\frac14\\right)^m\\left(\\frac34\\right)^{3m}=\\frac{(4m)!}{m!\\,(3m)!}\\cdot\\frac{3^{3m}}{4^{4m}}.\\]\nスターリングの公式 $N!\\sim\\sqrt{2\\pi N}\\,N^Ne^{-N}$ から\n\\[\\frac{(4m)!}{m!\\,(3m)!}\\sim\\frac{\\sqrt{8\\pi m}}{\\sqrt{2\\pi m}\\sqrt{6\\pi m}}\\cdot\\frac{(4m)^{4m}}{m^m(3m)^{3m}}=\\sqrt{\\frac2{3\\pi m}}\\cdot\\frac{4^{4m}}{3^{3m}}\\]\nなので，$P(S_{4m}=0)\\sim\\sqrt{\\frac2{3\\pi m}}$．$\\sqrt n=2\\sqrt m$ を掛けて，極限は $2\\sqrt{\\frac2{3\\pi}}=\\boldsymbol{\\frac4{\\sqrt{6\\pi}}}$．\n\n(3) $S_n=0$ となる $n\\ge1$ の個数を $J$ とする．$0$ に戻った時刻から先の動きは，それまでの動きと独立で，はじめからの動きと同じ分布に従う．よって，$j$ 回以上戻る確率は $P(J\\ge j)=r^j$ で，$r<1$ なら\n\\[E[J]=\\sum_{j=1}^\\infty P(J\\ge j)=\\sum_{j=1}^\\infty r^j=\\boldsymbol{\\frac r{1-r}}.\\]\n\n(4) 一方，$E[J]=\\sum_{n=1}^\\infty P(S_n=0)=\\sum_{m=1}^\\infty P(S_{4m}=0)$ で，(2) から，項は $\\frac1{\\sqrt m}$ の定数倍と同じ大きさなので，この和は発散する．$r<1$ なら (3) から $E[J]<\\infty$ となり矛盾するので，$r=1$ である．"
    }
   ],
   "idea": {
-   "tex": "$E X_1=0$，$\\mathrm{Var}X_1=\\frac34+\\frac94=3$．\n(1) 中心極限定理（特性関数の展開 $1-\\frac{3a^2}{2n}+o(\\frac1n)$ の $n$ 乗）．\n(2) $S_n/\\sqrt n\\Rightarrow N(0,3)$，境界は連続点．\n(3) $3$ の個数を $k$ とすると $S_n=4k-n$．$P=\\binom n{n/4}(\\frac14)^{n/4}(\\frac34)^{3n/4}$．スターリングで $\\sim\\frac1{\\sqrt{2\\pi n\\cdot\\frac14\\cdot\\frac34}}=\\frac4{\\sqrt{6\\pi n}}$（格子幅 $4$ の局所極限定理と整合）．"
+   "tex": "$S_n$ は $3$ の出た回数だけで決まるので，$P(S_n=0)$ は二項分布の1つの項である．それが $\\frac1{\\sqrt n}$ の程度の大きさなので，$n$ について加えると発散する．"
   },
   "methods": [],
   "tags": [
@@ -7945,23 +7945,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "川底の石の移動距離：指数ジャンプの複合ポアソン分布とベッセル関数表示",
-  "topic": "川底の石の移動距離：指数ジャンプの複合ポアソン分布とベッセル関数表示",
+  "theme": "不規則に動く石の移動距離",
+  "topic": "不規則に動く石の移動距離",
   "statement": {
-   "tex": "川底の石が，微小時間 $(t,t+\\Delta t]$ に確率 $\\lambda\\Delta t+o(\\Delta t)$ で動き出し，1 回の移動距離はパラメータ $\\beta$ の指数分布に従う（各移動は独立）．$X(t)$ を時刻 $t$ までの移動距離とする．\n\\begin{enumerate}\n\\item $\\Pr\\{X(t)=0\\}$ と，$x>0$ での $X(t)$ の密度が $e^{-\\lambda t-\\beta x}\\sqrt{\\lambda t\\beta/x}\\,I_1\\bigl(2\\sqrt{\\lambda t\\beta x}\\bigr)$ になることを示せ．\n\\item ラプラス変換 $E[e^{-\\theta X(t)}]$ を求めよ．\n\\item $E[X(t)]$ と $\\mathrm{Var}[X(t)]$ を求めよ．\n\\end{enumerate}"
+   "tex": "川底の石は，強度 $\\lambda>0$ のポアソン過程に従う時刻に動く．1回ごとの移動距離は，平均 $\\dfrac1\\beta$（$\\beta>0$）の指数分布に従い，互いに独立で，動く時刻とも独立である．$X(t)$ を，時刻 $0$ から $t>0$ までの移動距離の合計とする．$I_1(s)=\\displaystyle\\sum_{k=0}^\\infty\\frac{(s/2)^{2k+1}}{k!\\,(k+1)!}$ とする．\n\\begin{enumerate}\n\\item $P(X(t)=0)$ を求めよ．また，$0<a<b$ のとき，$P(a<X(t)<b)=\\displaystyle\\int_a^be^{-\\lambda t-\\beta x}\\sqrt{\\frac{\\lambda\\beta t}x}\\,I_1\\bigl(2\\sqrt{\\lambda\\beta tx}\\bigr)\\,dx$ であることを示せ．\n\\item $\\theta$ を実数とする．$E[e^{i\\theta X(t)}]$ を求め，$X(t)$ の平均と分散を求めよ．\n\\item $t\\to\\infty$ のとき，$\\dfrac{X(t)-E[X(t)]}{\\sqrt{t}}$ の分布は，どのような分布に収束するか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 移動回数は $\\mathrm{Po}(\\lambda t)$，$n$ 回の和はガンマ分布 $\\Gamma(n,\\beta)$．$\\Pr\\{X(t)=0\\}=e^{-\\lambda t}$，密度 $\\sum_{n\\ge1}e^{-\\lambda t}\\frac{(\\lambda t)^n}{n!}\\frac{\\beta^nx^{n-1}e^{-\\beta x}}{(n-1)!}$ を $I_1(z)=\\sum_k\\frac{(z/2)^{2k+1}}{k!(k+1)!}$ と比べて主張の式．　(2) $\\exp\\{-\\lambda t\\theta/(\\beta+\\theta)\\}$．　(3) $E=\\lambda t/\\beta$，$\\mathrm{Var}=2\\lambda t/\\beta^2$．"
+   "tex": "(1) $e^{-\\lambda t}$，証明 (2) $\\exp\\biggl(\\dfrac{i\\lambda t\\theta}{\\beta-i\\theta}\\biggr)$，平均 $\\dfrac{\\lambda t}\\beta$，分散 $\\dfrac{2\\lambda t}{\\beta^2}$ (3) 平均 $0$，分散 $\\dfrac{2\\lambda}{\\beta^2}$ の正規分布"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "回数で条件付けた和はガンマ分布になり，ポアソン重みとの級数が変形ベッセル関数になる．"
+    "tex": "時刻 $t$ までに動いた回数を $N$ とすると，$P(N=n)=e^{-\\lambda t}\\frac{(\\lambda t)^n}{n!}$．移動距離を $Y_1,Y_2,\\dots$ とすると，$X(t)=Y_1+\\cdots+Y_N$ である．\n\n(1) 1回の移動距離は確率 $1$ で正なので，$P(X(t)=0)=P(N=0)=\\boldsymbol{e^{-\\lambda t}}$．$n\\ge1$ のとき，$Y_1+\\cdots+Y_n$ の密度は $\\frac{\\beta^nx^{n-1}}{(n-1)!}e^{-\\beta x}$（$x>0$）なので，項がすべて $0$ 以上であることから和と積分を入れかえて，$0<a<b$ のとき\n\\[P(a<X(t)<b)=\\int_a^be^{-\\lambda t-\\beta x}\\sum_{n=1}^\\infty\\frac{(\\lambda t)^n\\beta^nx^{n-1}}{n!\\,(n-1)!}\\,dx.\\]\n$n=k+1$，$s=2\\sqrt{\\lambda\\beta tx}$ とおくと，$\\lambda\\beta tx=\\left(\\frac s2\\right)^2$ なので，級数は\n\\[\\frac1x\\sum_{k=0}^\\infty\\frac{(s/2)^{2k+2}}{(k+1)!\\,k!}=\\frac1x\\cdot\\frac s2I_1(s)=\\sqrt{\\frac{\\lambda\\beta t}x}\\,I_1\\bigl(2\\sqrt{\\lambda\\beta tx}\\bigr)\\]\nで，示す式が得られる．\n\n(2) $E[e^{i\\theta Y_1}]=\\int_0^\\infty\\beta e^{-(\\beta-i\\theta)x}dx=\\frac\\beta{\\beta-i\\theta}$ なので\n\\[E[e^{i\\theta X(t)}]=\\sum_{n=0}^\\infty e^{-\\lambda t}\\frac{(\\lambda t)^n}{n!}\\left(\\frac\\beta{\\beta-i\\theta}\\right)^n=\\exp\\left\\{\\lambda t\\left(\\frac\\beta{\\beta-i\\theta}-1\\right)\\right\\}=\\boldsymbol{\\exp\\left(\\frac{i\\lambda t\\theta}{\\beta-i\\theta}\\right)}.\\]\n$N$ の平均と分散はどちらも $\\lambda t$，$Y_1$ の平均は $\\frac1\\beta$，分散は $\\frac1{\\beta^2}$ なので，$N$ で条件をつけて\n\\[E[X(t)]=E[N]E[Y_1]=\\boldsymbol{\\frac{\\lambda t}\\beta},\\qquad V[X(t)]=E[N]V[Y_1]+V[N]E[Y_1]^2=\\boldsymbol{\\frac{2\\lambda t}{\\beta^2}}.\\]\n\n(3) $Z_t=\\frac1{\\sqrt t}\\left(X(t)-\\frac{\\lambda t}\\beta\\right)$ とし，$\\eta=\\frac\\theta{\\sqrt t}$ とおく．\n\\[\\frac{i\\eta}{\\beta-i\\eta}-\\frac{i\\eta}\\beta=\\frac{i\\eta}\\beta\\cdot\\frac{i\\eta}{\\beta-i\\eta}=-\\frac{\\eta^2}{\\beta(\\beta-i\\eta)}\\]\nなので，(2) から\n\\[E[e^{i\\theta Z_t}]=\\exp\\left\\{\\lambda t\\left(\\frac{i\\eta}{\\beta-i\\eta}-\\frac{i\\eta}\\beta\\right)\\right\\}=\\exp\\left\\{-\\frac{\\lambda\\theta^2}{\\beta(\\beta-i\\theta/\\sqrt t)}\\right\\}\\to\\exp\\left(-\\frac{\\lambda\\theta^2}{\\beta^2}\\right).\\]\n右辺は，平均 $0$，分散 $\\frac{2\\lambda}{\\beta^2}$ の正規分布の特性関数なので，レビの連続性定理から，$Z_t$ の分布は\\textbf{平均0，分散} $\\boldsymbol{\\frac{2\\lambda}{\\beta^2}}$ \\textbf{の正規分布}に収束する．"
    }
   ],
   "idea": {
-   "tex": "回数で条件付けた和はガンマ分布になり，ポアソン重みとの級数が変形ベッセル関数になる．"
+   "tex": "動いた回数を決めれば，移動距離の合計は，指数分布に従う独立な確率変数の和になる．回数について平均すると，密度は級数，特性関数は指数関数の形にまとまる．"
   },
   "methods": [],
   "tags": [

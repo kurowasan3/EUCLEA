@@ -3182,23 +3182,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "キルヒホッフ型の梁の方程式 $w''''-(-\\mu+\\int w'^2)w''=\\lambda\\sqrt{\\frac2\\pi}\\sin x$（$\\mu=2$）：解は $c\\sin x$ に限り $\\frac\\pi2c^3-c=\\lambda\\sqrt{\\frac2\\pi}$，$|\\lambda|<\\frac2{3\\sqrt3}$ で 3 個",
-  "topic": "キルヒホッフ型の梁の方程式 $w''''-(-\\mu+\\int w'^2)w''=\\lambda\\sqrt{\\frac2\\pi}\\sin x$（$\\mu=2$）：解は $c\\sin x$ に限り $\\frac\\pi2c^3-c=\\lambda\\sqrt{\\frac2\\pi}$，$|\\lambda|<\\frac2{3\\sqrt3}$ で 3 個",
+  "theme": "積分を係数に含む梁の方程式",
+  "topic": "積分を係数に含む梁の方程式",
   "statement": {
-   "tex": "$0<x<\\pi$ で $w''''-\\left(-\\mu+\\int_0^\\pi w'^2\\right)w''=\\lambda\\sqrt{\\frac2\\pi}\\sin x$，$w=w''=0$（$x=0,\\pi$）を $\\mu=2$ で考える．\n\\begin{enumerate}\n  \\item $w=\\sum c_k\\sin kx$ と展開し，$T=-\\mu+\\int w'^2$ とおくと $c_k(k^4+k^2T)=0$（$k\\ge2$）を示せ．\n  \\item $k\\ge2$ の成分は $0$ であることを示せ（$T=-k^2$ は $\\int w'^2\\ge0$ と矛盾）．\n  \\item $c=c_1$ が $\\frac\\pi2c^3-c=\\lambda\\sqrt{\\frac2\\pi}$ をみたすことを示し，解の個数を $\\lambda$ で分類せよ．\n\\end{enumerate}"
+   "tex": "$\\mu>0$，$\\lambda$ を実数とする．$[0,\\pi]$ で $C^4$ 級の関数 $w$ についての問題\n\\[w^{\\prime\\prime\\prime\\prime}-T\\,w^{\\prime\\prime}=\\lambda\\sin x,\\qquad T=-\\mu+\\int_0^\\pi w^\\prime(s)^2\\,ds,\\qquad w(0)=w(\\pi)=w^{\\prime\\prime}(0)=w^{\\prime\\prime}(\\pi)=0\\]\nを考える．$w$ の正弦級数を $w(x)=\\displaystyle\\sum_{k=1}^\\infty c_k\\sin kx$ とする．\n\\begin{enumerate}\n\\item $w$ が解なら，$k\\ge2$ で $(k^2+T)c_k=0$，また $(1+T)c_1=\\lambda$ であることを示せ．\n\\item $\\lambda=0$ のとき，解をすべて求めよ．解の個数を $\\mu$ で表せ．\n\\item $\\mu=2$ のとき，解は $c\\sin x$（$c$ は定数）の形に限ることを示し，解の個数を $\\lambda$ の値で分けて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\int w'^2=\\mu-k^2=2-k^2<0$ で不可能　(3) $|\\lambda|<\\frac2{3\\sqrt3}$ で 3 個，$=$ で 2 個，$>$ で 1 個"
+   "tex": "(1) 証明 (2) $w=0$ と，$k^2<\\mu$ となる正の整数 $k$ についての $w=\\pm\\dfrac1k\\sqrt{\\dfrac{2(\\mu-k^2)}\\pi}\\sin kx$．$k^2<\\mu$ となる正の整数 $k$ の個数を $N$ として $2N+1$ 個 (3) 証明，$|\\lambda|<\\dfrac23\\sqrt{\\dfrac2{3\\pi}}$ で3個，$|\\lambda|=\\dfrac23\\sqrt{\\dfrac2{3\\pi}}$ で2個，$|\\lambda|>\\dfrac23\\sqrt{\\dfrac2{3\\pi}}$ で1個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $g(c)=\\frac\\pi2c^3-c$ の極値 $\\mp\\frac23\\sqrt{\\frac2{3\\pi}}$ を $c=\\pm\\sqrt{\\frac2{3\\pi}}$ でとる．$\\lambda\\sqrt{\\frac2\\pi}$ と比較．"
+    "tex": "(1) 方程式に $\\sin kx$ を掛けて $0$ から $\\pi$ まで積分する．$w$ と $w''$ は両端で $0$ なので，部分積分から\n\\[\\int_0^\\pi w''\\sin kx\\,dx=-k^2\\int_0^\\pi w\\sin kx\\,dx=-\\frac{\\pi k^2}2c_k,\\qquad\\int_0^\\pi w''''\\sin kx\\,dx=\\frac{\\pi k^4}2c_k.\\]\nよって，$k^4c_k+Tk^2c_k$ は，$k=1$ のとき $\\lambda$，$k\\ge2$ のとき $0$ に等しい．$k^2$ で割って，示す式が得られる．\n\nまた，$w'$ の余弦級数 $\\sum_kkc_k\\cos kx$ についてのパーセバルの等式から\n\\[T=-\\mu+\\frac\\pi2\\sum_{k=1}^\\infty k^2c_k^2.\\tag{＊}\\]\n\n(2) $\\lambda=0$ なので，すべての $k\\ge1$ で $(k^2+T)c_k=0$．$w=0$ は解である．$w\\ne0$ なら，ある $c_k\\ne0$ で $T=-k^2$．このとき，$j\\ne k$ なら $j^2+T\\ne0$ なので $c_j=0$ で，$w=c_k\\sin kx$．（＊）から $-k^2=-\\mu+\\frac\\pi2k^2c_k^2$，すなわち $c_k^2=\\frac{2(\\mu-k^2)}{\\pi k^2}$．これが $0$ でない実数 $c_k$ をもつのは $k^2<\\mu$ のときである．逆に，これらは境界条件と方程式をみたす．よって，解は $\\boldsymbol{w=0}$ と\n\\[\\boldsymbol{w=\\pm\\frac1k\\sqrt{\\frac{2(\\mu-k^2)}\\pi}\\sin kx}\\qquad(k\\text{ は }k^2<\\mu\\text{ となる正の整数})\\]\nで，$k^2<\\mu$ となる正の整数の個数を $N$ とすると，$\\boldsymbol{2N+1}$ \\textbf{個}である．\n\n(3) $k\\ge2$ で $c_k\\ne0$ なら，(1) から $T=-k^2\\le-4$．しかし，（＊）から $T\\ge-\\mu=-2$ なので矛盾する．よって $w=c\\sin x$ で，（＊）から $T=-2+\\frac\\pi2c^2$．(1) の $(1+T)c=\\lambda$ は\n\\[h(c)=\\frac\\pi2c^3-c=\\lambda\\]\nとなる．逆に，これをみたす $c$ について $w=c\\sin x$ は解である．\n\n$h'(c)=\\frac{3\\pi}2c^2-1$ なので，$h$ は $c=-\\sqrt{\\frac2{3\\pi}}$ で極大値，$c=\\sqrt{\\frac2{3\\pi}}$ で極小値をとり，その値は $\\pm\\frac23\\sqrt{\\frac2{3\\pi}}$ である（$h(c)=c\\left(\\frac\\pi2c^2-1\\right)$，$\\frac\\pi2\\cdot\\frac2{3\\pi}=\\frac13$）．$c\\to\\pm\\infty$ で $h(c)\\to\\pm\\infty$ なので，解の個数は\n\\[\\boldsymbol{|\\lambda|<\\frac23\\sqrt{\\frac2{3\\pi}}}\\text{ で\\textbf{3個}},\\quad\\boldsymbol{|\\lambda|=\\frac23\\sqrt{\\frac2{3\\pi}}}\\text{ で\\textbf{2個}},\\quad\\boldsymbol{|\\lambda|>\\frac23\\sqrt{\\frac2{3\\pi}}}\\text{ で\\textbf{1個}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(3) $g(c)=\\frac\\pi2c^3-c$ の極値 $\\mp\\frac23\\sqrt{\\frac2{3\\pi}}$ を $c=\\pm\\sqrt{\\frac2{3\\pi}}$ でとる．$\\lambda\\sqrt{\\frac2\\pi}$ と比較．"
+   "tex": "$T$ は $w$ によるが，1つの解については定数なので，方程式は定数係数の線形の方程式として扱える．$0$ でない $c_k$ があれば $T$ の値が決まるので，異なる $k$ の成分は共存しにくい．"
   },
   "methods": [],
   "tags": [

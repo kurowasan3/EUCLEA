@@ -17121,23 +17121,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "$(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ と，無限次元で $(V_1\\cap V_2)^\\perp\\supsetneq V_1^\\perp+V_2^\\perp$ となる例（稠密部分空間）",
-  "topic": "$(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ と，無限次元で $(V_1\\cap V_2)^\\perp\\supsetneq V_1^\\perp+V_2^\\perp$ となる例（稠密部分空間）",
+  "theme": "部分空間の和・共通部分と直交補空間",
+  "topic": "部分空間の和・共通部分と直交補空間",
   "statement": {
-   "tex": "$V$ を内積空間とする．\n\\begin{enumerate}\n  \\item $(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ を示せ．\n  \\item 有限次元なら $(V_1\\cap V_2)^\\perp=V_1^\\perp+V_2^\\perp$ を示せ．\n  \\item $V=\\ell^2$，$V_1$ を $v\\notin V_1$ となる稠密部分空間，$V_2=\\mathrm{span}(v)$ とするとき (2) の等号が成り立たないことを示せ．\n\\end{enumerate}"
+   "tex": "$V$ を内積空間とし，部分空間 $W$ に対し，$W^\\perp=\\{v\\in V\\mid\\text{すべての }w\\in W\\text{ で }\\langle v,w\\rangle=0\\}$ とおく．$V$ がヒルベルト空間のとき，$(W^\\perp)^\\perp$ は $W$ の閉包に等しいことを用いてよい．$V_1,V_2$ を $V$ の部分空間とする．\n\\begin{enumerate}\n\\item $(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ を示せ．\n\\item $V$ が有限次元なら，$(V_1\\cap V_2)^\\perp=V_1^\\perp+V_2^\\perp$ であることを示せ．\n\\item $V$ がヒルベルト空間で，$V_1,V_2$ が閉部分空間なら，$(V_1\\cap V_2)^\\perp$ は $V_1^\\perp+V_2^\\perp$ の閉包に等しいことを示せ．\n\\item $V=\\ell^2$ のとき，(3) の結論が成り立たないような，閉とは限らない部分空間 $V_1,V_2$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $V_1\\cap V_2=0$ で左辺は $\\ell^2$，右辺は $0+v^\\perp\\ne\\ell^2$"
+   "tex": "(1)(2)(3) 証明 (4) 例：$V_1$ は有限個の成分を除いて $0$ である数列の全体，$V_2$ は $\\left(1,\\frac12,\\frac13,\\dots\\right)$ の張る部分空間"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 次元を比べ $\\supseteq$ と組み合わせる（$W^{\\perp\\perp}=W$ を使う）．"
+    "tex": "(1) $v\\in(V_1+V_2)^\\perp$ なら，$V_1,V_2\\subset V_1+V_2$ から $v\\in V_1^\\perp\\cap V_2^\\perp$．逆に，$v\\in V_1^\\perp\\cap V_2^\\perp$ なら，$v_1\\in V_1$，$v_2\\in V_2$ で $\\langle v,v_1+v_2\\rangle=0$ なので $v\\in(V_1+V_2)^\\perp$．\n\n(3) (1) を部分空間 $V_1^\\perp,V_2^\\perp$ に使う．$V_1,V_2$ は閉なので $(V_i^\\perp)^\\perp=V_i$ で\n\\[(V_1^\\perp+V_2^\\perp)^\\perp=(V_1^\\perp)^\\perp\\cap(V_2^\\perp)^\\perp=V_1\\cap V_2.\\]\n両辺の直交補空間をとると，左辺は $V_1^\\perp+V_2^\\perp$ の閉包になるので，$(V_1\\cap V_2)^\\perp$ は $V_1^\\perp+V_2^\\perp$ の閉包に等しい．\n\n(2) 有限次元の内積空間はヒルベルト空間で，部分空間はすべて閉である．よって，(3) で閉包をとる必要がなく，$(V_1\\cap V_2)^\\perp=V_1^\\perp+V_2^\\perp$．（(3) の証明に (2) は使っていない．）\n\n(4) $V_1$ を，\\textbf{有限個の成分を除いて0である数列の全体}，$V_2$ を，$\\boldsymbol{v=\\left(1,\\frac12,\\frac13,\\dots\\right)}$ \\textbf{の張る部分空間}とする．$v$ の成分はどれも $0$ でないので，$V_1\\cap V_2=0$ で，$(V_1\\cap V_2)^\\perp=\\ell^2$．一方，$u\\in V_1^\\perp$ なら，第 $n$ 成分だけが $1$ の数列との内積が $0$ なので，$u$ のすべての成分は $0$ で，$V_1^\\perp=0$．よって，$V_1^\\perp+V_2^\\perp=V_2^\\perp=\\{u\\mid\\langle u,v\\rangle=0\\}$ で，これは閉部分空間だから，閉包も $V_2^\\perp$ である．$v\\notin V_2^\\perp$ なので，$\\ell^2$ に等しくない．"
    }
   ],
   "idea": {
-   "tex": "(2) 次元を比べ $\\supseteq$ と組み合わせる（$W^{\\perp\\perp}=W$ を使う）．"
+   "tex": "(1) を $V_1^\\perp,V_2^\\perp$ に使うと，和の直交補空間が $V_1\\cap V_2$ になる．もう一度直交補空間をとれば (2) と (3) が得られる．このとき，$(V_i^\\perp)^\\perp=V_i$ が必要である．"
   },
   "methods": [],
   "tags": [

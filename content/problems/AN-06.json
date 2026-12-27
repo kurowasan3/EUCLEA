@@ -3344,23 +3344,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "ほぼ正規直交な系のリース基底性：シューア評価の定数 $C=\\sum_k(1+|k|)^{-2}=\\frac{\\pi^2}3-1$，$\\varepsilon C<1$ で可逆，$v_n=e_n+\\varepsilon e_{n+1}$ の例",
-  "topic": "ほぼ正規直交な系のリース基底性：シューア評価の定数 $C=\\sum_k(1+|k|)^{-2}=\\frac{\\pi^2}3-1$，$\\varepsilon C<1$ で可逆，$v_n=e_n+\\varepsilon e_{n+1}$ の例",
+  "theme": "正規直交基底を少し動かした系による展開",
+  "topic": "正規直交基底を少し動かした系による展開",
   "statement": {
-   "tex": "$\\{e_n\\}_{n\\in\\mathbb Z}$ を正規直交基底とし，$|(v_n,e_m)-\\delta_{nm}|\\le\\varepsilon(1+|m-n|)^{-2}$ とする．\n\\begin{enumerate}\n  \\item $Kx=\\sum_nx_n(v_n-e_n)$ の行列 $K_{mn}=(v_n-e_n,e_m)$ にシューア・テストを適用し $\\|K\\|\\le\\varepsilon C$，$C=\\frac{\\pi^2}3-1$ を示せ．\n  \\item $\\varepsilon C<1$ なら $T=I+K$ は可逆で，すべての $u$ が $\\sum x_nv_n$ と一意に表されることを示せ．\n  \\item $v_n=e_n+\\varepsilon e_{n+1}$ のとき $\\|K\\|=\\varepsilon$ を示し，$\\varepsilon<1$ で可逆であることを確かめよ．\n\\end{enumerate}"
+   "tex": "$H$ をヒルベルト空間，$\\{e_n\\}_{n\\in\\mathbb Z}$ を $H$ の正規直交基底とする．$H$ の元の列 $\\{v_n\\}_{n\\in\\mathbb Z}$ について，条件「どの $u\\in H$ も，$\\displaystyle\\sum_n|x_n|^2<\\infty$ となる複素数の列 $\\{x_n\\}$ によって，$u=\\displaystyle\\sum_nx_nv_n$（$H$ で収束）とただ1通りに表される」を (B) とよぶ．$\\varepsilon\\ge0$ とする．$\\displaystyle\\sum_{k=1}^\\infty\\frac1{k^2}=\\frac{\\pi^2}6$ を用いてよい．\n\\begin{enumerate}\n\\item 複素数 $K_{mn}$（$m,n\\in\\mathbb Z$）が，すべての $m$ で $\\displaystyle\\sum_n|K_{mn}|\\le M$，すべての $n$ で $\\displaystyle\\sum_m|K_{mn}|\\le M$ をみたすとする．$\\displaystyle\\sum_nx_ne_n$ を $\\displaystyle\\sum_m\\Bigl(\\sum_nK_{mn}x_n\\Bigr)e_m$ に写す写像は，$H$ の上の有界線形作用素で，そのノルムは $M$ 以下であることを示せ．\n\\item すべての $m,n$ で $|\\langle v_n-e_n,e_m\\rangle|\\le\\dfrac\\varepsilon{(1+|m-n|)^2}$ であり，$\\varepsilon\\left(\\dfrac{\\pi^2}3-1\\right)<1$ なら，$\\{v_n\\}$ は (B) をみたすことを示せ．\n\\item $v_n=e_n+\\varepsilon e_{n+1}$ のとき，(B) をみたす $\\varepsilon\\ge0$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\sum_{k\\in\\mathbb Z}(1+|k|)^{-2}=1+2(\\frac{\\pi^2}6-1)$　(2) ノイマン級数　(3) $K$ はシフトの $\\varepsilon$ 倍"
+   "tex": "(1)(2) 証明 (3) $\\varepsilon\\ne1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 行和・列和とも $\\le\\varepsilon\\sum_k(1+|k|)^{-2}$．"
+    "tex": "(1) コーシー・シュワルツの不等式から\n\\[\\left|\\sum_nK_{mn}x_n\\right|^2\\le\\left(\\sum_n|K_{mn}|\\right)\\left(\\sum_n|K_{mn}||x_n|^2\\right)\\le M\\sum_n|K_{mn}||x_n|^2.\\]\n$m$ について加え，和の順序を入れかえると\n\\[\\sum_m\\left|\\sum_nK_{mn}x_n\\right|^2\\le M\\sum_n|x_n|^2\\sum_m|K_{mn}|\\le M^2\\sum_n|x_n|^2.\\]\nよって，この写像は有界で，ノルムは $M$ 以下である．\n\n(2) $K_{mn}=\\langle v_n-e_n,e_m\\rangle$ とする．どの $m$ を決めても，どの $n$ を決めても，絶対値の和は\n\\[\\varepsilon\\sum_{k\\in\\mathbb Z}\\frac1{(1+|k|)^2}=\\varepsilon\\left(2\\sum_{k=1}^\\infty\\frac1{k^2}-1\\right)=\\varepsilon\\left(\\frac{\\pi^2}3-1\\right)\\]\n以下である．よって，(1) の作用素 $K$ は $\\|K\\|<1$ をみたし，$T=I+K$ は可逆である．$Ke_n=\\sum_mK_{mn}e_m=v_n-e_n$ なので $Te_n=v_n$．$T$ は連続だから，$\\sum_n|x_n|^2<\\infty$ なら $T\\left(\\sum_nx_ne_n\\right)=\\sum_nx_nv_n$（$H$ で収束）．$T$ は全単射なので，どの $u\\in H$ も，ただ1つの $\\sum_nx_ne_n=T^{-1}u$ によって $u=\\sum_nx_nv_n$ と表される．よって (B) をみたす．\n\n(3) $S$ を，$Se_n=e_{n+1}$ で定まるユニタリ作用素とし，$T=I+\\varepsilon S$ とすると，$Te_n=v_n$ である．(2) と同じように，(B) は $T$ が全単射であることと同値である．\n\n・$0\\le\\varepsilon<1$ なら，$\\|\\varepsilon S\\|=\\varepsilon<1$ なので，$T$ は可逆である．\n\n・$\\varepsilon>1$ なら，$T=\\varepsilon S(I+\\varepsilon^{-1}S^{-1})$ で，$\\|\\varepsilon^{-1}S^{-1}\\|=\\varepsilon^{-1}<1$ なので，$T$ は可逆である．\n\n・$\\varepsilon=1$ のとき，$T$ が全単射なら，開写像定理から逆は有界で，ある $\\delta>0$ によって $\\|Tx\\|\\ge\\delta\\|x\\|$ となる．$x_N=\\frac1{\\sqrt N}\\sum_{n=1}^N(-1)^ne_n$ とすると $\\|x_N\\|=1$ で，$Tx_N=\\frac1{\\sqrt N}\\{-e_1+(-1)^Ne_{N+1}\\}$ から $\\|Tx_N\\|=\\sqrt{\\frac2N}\\to0$．これは矛盾である．\n\nよって，(B) をみたすのは $\\boldsymbol{\\varepsilon\\ne1}$ のときである．"
    }
   ],
   "idea": {
-   "tex": "(1) 行和・列和とも $\\le\\varepsilon\\sum_k(1+|k|)^{-2}$．"
+   "tex": "$e_n$ を $v_n$ に写す作用素が $I+K$ の形で，$\\|K\\|<1$ なら可逆である．(3) は，番号を1つずらすユニタリ作用素 $S$ による $I+\\varepsilon S$ なので，$\\varepsilon>1$ なら $\\varepsilon S$ のほうを主とみればよい．"
   },
   "methods": [],
   "tags": [
@@ -5976,23 +5976,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "退化核の積分方程式：$K(x,y)=x+y$ on $[0,1]$ で $u=\\lambda Ku+f$ の特性値は $\\lambda=4\\sqrt3-6,\\ -4\\sqrt3-6$（$\\det\\begin{pmatrix}1-\\lambda/2&-\\lambda\\\\-\\lambda/3&1-\\lambda/2\\end{pmatrix}=0$）",
-  "topic": "退化核の積分方程式：$K(x,y)=x+y$ on $[0,1]$ で $u=\\lambda Ku+f$ の特性値は $\\lambda=4\\sqrt3-6,\\ -4\\sqrt3-6$（$\\det\\begin{pmatrix}1-\\lambda/2&-\\lambda\\\\-\\lambda/3&1-\\lambda/2\\end{pmatrix}=0$）",
+  "theme": "核が $x+y$ の積分方程式",
+  "topic": "核が $x+y$ の積分方程式",
   "statement": {
-   "tex": "$[0,1]$ 上の $u(x)=\\lambda\\int_0^1(x+y)u(y)\\,dy+f(x)$ を考える．\n\\begin{enumerate}\n  \\item $a=\\int u$，$b=\\int yu$ についての連立方程式に帰着させよ．\n  \\item 一意可解でない $\\lambda$ を求めよ．\n  \\item それ以外の $\\lambda$ で解を表せ．\n\\end{enumerate}"
+   "tex": "$f$ を $[0,1]$ の上の実数値連続関数，$\\lambda$ を実数とし，連続関数 $u$ についての方程式\n\\[u(x)=\\lambda\\int_0^1(x+y)u(y)\\,dy+f(x)\\qquad(0\\le x\\le1)\\]\nを考える．$F_0=\\displaystyle\\int_0^1f(y)\\,dy$，$F_1=\\displaystyle\\int_0^1yf(y)\\,dy$ とおく．\n\\begin{enumerate}\n\\item この方程式が，どの $f$ についてもただ1つの解をもつための，$\\lambda$ の条件を求めよ．\n\\item $\\lambda$ が (1) の条件をみたすとき，解を $\\lambda,F_0,F_1$ と $f(x)$ で表せ．\n\\item $\\lambda$ が (1) の条件をみたさないとき，$f=0$ での $0$ でない解を求め，方程式が解をもつための $f$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(1-\\frac\\lambda2)a-\\lambda b=\\int f$，$-\\frac\\lambda3a+(1-\\frac\\lambda2)b=\\int yf$　(2) $\\lambda=-6\\pm4\\sqrt3$　(3) $u=f+\\lambda(ax+b)$"
+   "tex": "(1) $\\lambda\\ne-6\\pm4\\sqrt3$ (2) $u(x)=f(x)+\\dfrac{\\lambda}{1-\\lambda-\\frac{\\lambda^2}{12}}\\biggl[\\Bigl\\{\\Bigl(1-\\dfrac\\lambda2\\Bigr)F_0+\\lambda F_1\\Bigr\\}x+\\dfrac\\lambda3F_0+\\Bigl(1-\\dfrac\\lambda2\\Bigr)F_1\\biggr]$ (3) $\\lambda=-6+4\\sqrt3$：$\\sqrt3x+1$ の $0$ でない定数倍，$\\sqrt3F_1+F_0=0$．$\\lambda=-6-4\\sqrt3$：$\\sqrt3x-1$ の $0$ でない定数倍，$\\sqrt3F_1-F_0=0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=f+\\lambda(ax+b)$ を代入して積分．(2) $(1-\\frac\\lambda2)^2=\\frac{\\lambda^2}3$．"
+    "tex": "$a=\\int_0^1u(y)\\,dy$，$b=\\int_0^1yu(y)\\,dy$ とおくと，方程式は $u(x)=f(x)+\\lambda(ax+b)$ となる．両辺と，両辺に $x$ を掛けたものを積分して\n\\[\\left(1-\\frac\\lambda2\\right)a-\\lambda b=F_0,\\qquad-\\frac\\lambda3a+\\left(1-\\frac\\lambda2\\right)b=F_1.\\tag{＊}\\]\n逆に，$a,b$ が（＊）をみたすなら，$u=f+\\lambda(ax+b)$ は $\\int u=a$，$\\int yu=b$ をみたし，解である．$\\lambda\\ne0$ のとき，異なる $(a,b)$ は異なる $u$ を与える．$\\lambda=0$ では $u=f$ だけが解である．\n\n(1) （＊）の係数の行列式は\n\\[\\Delta=\\left(1-\\frac\\lambda2\\right)^2-\\frac{\\lambda^2}3=1-\\lambda-\\frac{\\lambda^2}{12}.\\]\n$\\Delta\\ne0$ なら，どの $f$ についても解はただ1つである．$\\Delta=0$ なら $\\lambda\\ne0$ で，$f=0$ のとき（＊）は $0$ でない解をもつので，解はただ1つでない．$\\lambda^2+12\\lambda-12=0$ を解いて，条件は $\\boldsymbol{\\lambda\\ne-6\\pm4\\sqrt3}$．\n\n(2) （＊）を解くと，$a=\\frac1\\Delta\\left\\{\\left(1-\\frac\\lambda2\\right)F_0+\\lambda F_1\\right\\}$，$b=\\frac1\\Delta\\left\\{\\frac\\lambda3F_0+\\left(1-\\frac\\lambda2\\right)F_1\\right\\}$ なので\n\\[\\boldsymbol{u(x)=f(x)+\\frac\\lambda\\Delta\\left[\\left\\{\\left(1-\\frac\\lambda2\\right)F_0+\\lambda F_1\\right\\}x+\\frac\\lambda3F_0+\\left(1-\\frac\\lambda2\\right)F_1\\right]}.\\]\n\n(3) $\\Delta=0$ なので，$1-\\frac\\lambda2=\\frac{\\sigma\\lambda}{\\sqrt3}$（$\\sigma=1$ または $-1$）である．$\\lambda=-6+4\\sqrt3>0$ では左辺は $4-2\\sqrt3>0$ なので $\\sigma=1$，$\\lambda=-6-4\\sqrt3<0$ では左辺は $4+2\\sqrt3>0$ なので $\\sigma=-1$．（＊）は\n\\[\\lambda\\left(\\frac{\\sigma a}{\\sqrt3}-b\\right)=F_0,\\qquad-\\frac{\\sigma\\lambda}{\\sqrt3}\\left(\\frac{\\sigma a}{\\sqrt3}-b\\right)=F_1\\]\nとなる．$f=0$ なら，条件は $a=\\sigma\\sqrt3b$（$\\frac1\\sigma=\\sigma$）で，$u=\\lambda b(\\sigma\\sqrt3x+1)$，すなわち $\\sqrt3x+\\sigma$ の定数倍である．一般の $f$ では，2つの式が両立する条件は $F_1=-\\frac\\sigma{\\sqrt3}F_0$，すなわち $\\sqrt3F_1+\\sigma F_0=0$ である．\n\nよって，$\\boldsymbol{\\lambda=-6+4\\sqrt3}$ では，$0$ でない解は $\\sqrt3x+1$ の $0$ でない定数倍で，条件は $\\boldsymbol{\\sqrt3F_1+F_0=0}$．$\\boldsymbol{\\lambda=-6-4\\sqrt3}$ では，$\\sqrt3x-1$ の $0$ でない定数倍で，条件は $\\boldsymbol{\\sqrt3F_1-F_0=0}$．（どちらも，$f$ が $f=0$ での解と直交するという条件である．）"
    }
   ],
   "idea": {
-   "tex": "$u=f+\\lambda(ax+b)$ を代入して積分．(2) $(1-\\frac\\lambda2)^2=\\frac{\\lambda^2}3$．"
+   "tex": "右辺の積分は $x$ の1次式なので，未知数は $\\int u$ と $\\int yu$ の2つだけで，2元連立1次方程式に帰着する．係数の行列式が $0$ のときは，右辺が条件をみたすときだけ解ける．"
   },
   "methods": [],
   "tags": [

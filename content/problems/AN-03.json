@@ -8554,23 +8554,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "Zygmund 条件から log-Lipschitz 評価を導き，x log|x| で対数因子が最良であることを確かめる",
-  "topic": "Zygmund 条件から log-Lipschitz 評価を導き，x log|x| で対数因子が最良であることを確かめる",
+  "theme": "2階の差分の評価と1階の差分の評価",
+  "topic": "2階の差分の評価と1階の差分の評価",
   "statement": {
-   "tex": "有界関数 $f:\\mathbb{R}\\to\\mathbb{R}$ が $|f(x+y)+f(x-y)-2f(x)|\\le B|y|$ を満たすとする（Zygmund 条件）．\n\\begin{enumerate}\n\\item $|f(x+2h)-f(x)-2(f(x+h)-f(x))|\\le B h$ を繰り返して，$0<h\\le1$ で $|f(x+h)-f(x)|\\le M h(1+\\log\\frac1h)$（$M$ は $B,\\|f\\|_\\infty$ のみに依存）を示せ．\n\\item $g(x)=x\\log|x|$（$g(0)=0$）について $g(2y)+g(0)-2g(y)$ と $g(y)+g(-y)-2g(0)$ を計算し，$|y|$ に比例することを確かめよ．\n\\item $\\dfrac{|g(y)-g(0)|}{|y|(1+\\log\\frac{1}{|y|})}\\to1$ $(y\\to0)$ を示し，(1) の対数因子が除けないことを説明せよ．\n\\end{enumerate}"
+   "tex": "関数 $f:\\mathbb R\\to\\mathbb R$ について，条件「ある定数 $B$ があって，すべての $x,y$ で $|f(x+y)+f(x-y)-2f(x)|\\le B|y|$」を (Z) とよぶ．\n\\begin{enumerate}\n\\item $f$ が (Z) をみたし，$[-2,2]$ で $|f|\\le M$ とする．$|x|\\le1$，$0<h\\le1$ のとき\n\\[|f(x+h)-f(x)|\\le h\\left(4M+\\frac B2\\log_2\\frac1h\\right)\\]\nであることを示せ．\n\\item $g(x)=x\\log|x|$（$x\\ne0$），$g(0)=0$ とする．$\\Delta(x,y)=g(x+y)+g(x-y)-2g(x)$ は，$s>0$ のとき $\\Delta(sx,sy)=s\\Delta(x,y)$ をみたすことを示し，$g$ は (Z) をみたすことを示せ．\n\\item $\\omega(h)>0$（$0<h\\le1$）が $\\displaystyle\\lim_{h\\to+0}\\frac{\\omega(h)}{h\\log\\frac1h}=0$ をみたすとする．(Z) をみたすどの $f$ についても，ある定数 $A$ によって，$|x|\\le1$，$0<h\\le1$ で $|f(x+h)-f(x)|\\le A\\,\\omega(h)$ が成り立つ，とはいえないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\Delta(h)=\\frac{f(x+h)-f(x)}{h}$ とおくと $|\\Delta(h)-\\Delta(2h)|\\le B/2$．$h=2^{-k}$ から $1$ まで $k\\approx\\log_2\\frac1h$ 回つなぎ $|\\Delta(1)|\\le2\\|f\\|_\\infty$ を使うと $|\\Delta(h)|\\le2\\|f\\|_\\infty+\\frac{B}{2}\\log_2\\frac1h+C$．　(2) $2y\\log 2$ と $0$．　(3) $|y\\log|y||/(|y|(1+\\log\\frac{1}{|y|}))\\to1$．$g$ を滑らかに切って有界にすれば Zygmund 条件を満たしつつ Lipschitz でない．"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "差分商の 2 倍スケール比較を二進的に積み重ねると対数が現れる．"
+    "tex": "(1) $x$ を決め，$q(h)=\\frac{f(x+h)-f(x)}h$ とおく．(Z) で $x,y$ を $x+h,h$ に変えると $|f(x+2h)+f(x)-2f(x+h)|\\le Bh$ なので\n\\[|q(2h)-q(h)|=\\frac{|f(x+2h)-2f(x+h)+f(x)|}{2h}\\le\\frac B2.\\]\n$0<h\\le1$ に対し，$\\frac12<2^kh\\le1$ となる整数 $k\\ge0$ をとると，$k\\le\\log_2\\frac1h$．$|x|\\le1$ なので，$x$ と $x+2^kh$ は $[-2,2]$ に属し，$|q(2^kh)|\\le\\frac{2M}{1/2}=4M$．よって\n\\[|q(h)|\\le|q(2^kh)|+\\sum_{j=0}^{k-1}|q(2^{j+1}h)-q(2^jh)|\\le4M+\\frac B2k\\le4M+\\frac B2\\log_2\\frac1h.\\]\n\n(2) $s>0$ なら，$g(sx)=sx(\\log s+\\log|x|)=sg(x)+(s\\log s)x$（$x=0$ でも成り立つ）．$(sx+sy)+(sx-sy)-2sx=0$ なので，$\\log s$ の項は消え，$\\Delta(sx,sy)=s\\Delta(x,y)$．\n\n$\\Delta(x,-y)=\\Delta(x,y)$，$\\Delta(x,0)=0$ なので，$y>0$ として示せばよい．このとき，$\\Delta(x,y)=y\\,\\Delta\\left(\\frac xy,1\\right)$ なので，$\\Delta(x,1)$ が $x$ の有界な関数であることを示せばよい．$g$ は連続なので，$|x|\\le2$ では有界である．$|x|>2$ では，$g$ は $[x-1,x+1]$ で $C^2$ 級で $g''(x)=\\frac1x$ だから，テイラーの定理により\n\\[|\\Delta(x,1)|\\le\\max_{|\\xi-x|\\le1}|g''(\\xi)|\\le\\frac1{|x|-1}<1.\\]\nよって，$g$ は (Z) をみたす．\n\n(3) (2) の $g$ を考える．定数 $A$ があって $|g(x+h)-g(x)|\\le A\\,\\omega(h)$ が成り立つとすると，$x=0$ として，$0<h<1$ で $h\\log\\frac1h\\le A\\,\\omega(h)$．よって $\\frac{\\omega(h)}{h\\log\\frac1h}\\ge\\frac1A>0$ となり，$h\\to+0$ で $0$ に収束することに反する．（したがって，(1) の右辺の対数は除けない．）"
    }
   ],
   "idea": {
-   "tex": "差分商の 2 倍スケール比較を二進的に積み重ねると対数が現れる．"
+   "tex": "幅 $h$ の差分商と幅 $2h$ の差分商の差は，(Z) から一定の値以下である．$h$ を2倍にする操作を幅が $1$ くらいになるまでくり返すと，回数が $\\log_2\\frac1h$ なので，対数が現れる．"
   },
   "methods": [],
   "tags": [
