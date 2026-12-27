@@ -10963,23 +10963,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "実行列の実平方根の存在：$-E_2$ にはあり，$\\mathrm{diag}(-1,1)$ と $J_2(-1)$ にはない",
-  "topic": "実行列の実平方根の存在：$-E_2$ にはあり，$\\mathrm{diag}(-1,1)$ と $J_2(-1)$ にはない",
+  "theme": "2乗すると与えられた行列になる実行列",
+  "topic": "2乗すると与えられた行列になる実行列",
   "statement": {
-   "tex": "実行列 $A$ について，$B^2=A$ を満たす実行列 $B$ の存在を調べる．\n\\begin{enumerate}\n  \\item $A=-E_2$ のとき，実平方根を1つ求めよ．\n  \\item $A=\\mathrm{diag}(-1,1)$ のとき実平方根がないことを示せ．\n  \\item $A=J_2(-1)=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}$ のとき実平方根がないことを示せ．\n  \\item 実固有値がすべて正で対角化可能な実行列は実平方根をもつこと，および，任意の対角化可能な実行列（固有値が実数）は実立方根をもつことを示せ．\n\\end{enumerate}"
+   "tex": "実正方行列 $A$ に対し，$B^2=A$ をみたす実行列 $B$ を，$A$ の実平方根という．$E$ を2次の単位行列とし，$J=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item $A$ が，実数の範囲で対角化できるとする．$A$ が実平方根をもつことと，$A$ の負の固有値の重複度がすべて偶数であることは，同値であることを示せ．\n\\item $J$ は実平方根をもたないことを示せ．\n\\item 4次の行列 $\\begin{pmatrix}J&O\\\\O&J\\end{pmatrix}$ の実平方根を1つ求めよ．\n\\item $n\\ge2$ とし，$N$ を，対角成分の1つ上の成分が $1$，ほかが $0$ の $n$ 次の行列とする．$B^2=N$ をみたす複素行列 $B$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$　(2)(3)(4) 証明"
+   "tex": "(1)(2)(4) 証明 (3) 例：$\\begin{pmatrix}O&J\\\\E&O\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\det(B)^2=\\det A=-1<0$．\n(3) $B$ の固有値は $\\pm i$ の組（実行列なので共役対）で，相異なるから $B$ は $\\mathbb C$ 上対角化可能．すると $B^2$ も対角化可能だが $J_2(-1)$ は対角化不可能．\n(4) $A=P\\,\\mathrm{diag}(\\lambda_i)P^{-1}$ に対し $P\\,\\mathrm{diag}(\\sqrt{\\lambda_i})P^{-1}$，$P\\,\\mathrm{diag}(\\sqrt[3]{\\lambda_i})P^{-1}$．"
+    "tex": "(1) $B$ を実平方根とする．$AB=B^3=BA$ なので，$B$ は，$A$ の負の固有値 $\\lambda$ の固有空間 $V$（実ベクトル空間，次元は重複度 $m$）を保つ．$V$ の上での $B$ の行列式を $\\Delta$（実数）とすると，$V$ の上で $B^2=\\lambda$ なので，$\\Delta^2=\\lambda^m$．左辺は $0$ 以上で，$\\lambda<0$ だから，$m$ は偶数である．\n\n逆に，負の固有値の重複度がすべて偶数とする．$A=PDP^{-1}$（$P$ は実行列，$D$ は対角行列）で，$D$ は，$0$ 以上の対角成分と，負の $\\lambda$ による $\\lambda E$ の形の2次のブロックを並べたものとしてよい．$0$ 以上の $\\mu$ は $\\sqrt\\mu$ の2乗で，$\\lambda E=\\left\\{\\sqrt{-\\lambda}\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\right\\}^2$ なので，これらを並べた実行列 $C$ で $C^2=D$ となり，$PCP^{-1}$ は $A$ の実平方根である．\n\n(2) 実行列 $B$ が $B^2=J$ をみたすとする．$B$ の固有値の2乗は $J$ の固有値 $-1$ なので，$B$ の固有値は $\\pm i$ で，$B$ は実行列だから，$i$ と $-i$ が1つずつである．異なる固有値をもつので，$B$ は複素数の範囲で対角化でき，$B^2=J$ も対角化できる．しかし，$J$ の固有値は $-1$ だけで，$J\\ne-E$ だから，$J$ は対角化できない．これは矛盾である．\n\n(3) $\\begin{pmatrix}O&J\\\\E&O\\end{pmatrix}^2=\\begin{pmatrix}J&O\\\\O&J\\end{pmatrix}$ なので，$\\boldsymbol{\\begin{pmatrix}O&J\\\\E&O\\end{pmatrix}}$ は実平方根である．\n\n(4) $B^2=N$ とする．$N^n=O$ なので，$B^{2n}=O$ で，$B$ はべき零な $n$ 次の行列だから，$B^n=O$．$n\\ge2$ から $2n-2\\ge n$ なので，$N^{n-1}=B^{2n-2}=O$．しかし，$N^{n-1}$ の $(1,n)$ 成分は $1$ なので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\det(B)^2=\\det A=-1<0$．\n(3) $B$ の固有値は $\\pm i$ の組（実行列なので共役対）で，相異なるから $B$ は $\\mathbb C$ 上対角化可能．すると $B^2$ も対角化可能だが $J_2(-1)$ は対角化不可能．\n(4) $A=P\\,\\mathrm{diag}(\\lambda_i)P^{-1}$ に対し $P\\,\\mathrm{diag}(\\sqrt{\\lambda_i})P^{-1}$，$P\\,\\mathrm{diag}(\\sqrt[3]{\\lambda_i})P^{-1}$．"
+   "tex": "$B^2=A$ なら $B$ は $A$ と可換なので，$A$ の固有空間を保つ．その上で行列式を比べる．"
   },
   "methods": [],
   "tags": [
@@ -20787,23 +20787,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "正規性の判定：$A$ が $A^*A$ と可換 $\\iff$ 正規 $\\iff\\mathrm{tr}[(A^*A)^2]=\\mathrm{tr}[(A^*)^2A^2]$，$J_2$ では $\\mathrm{tr}[(A^*A)^2]=1\\ne0$",
-  "topic": "正規性の判定：$A$ が $A^*A$ と可換 $\\iff$ 正規 $\\iff\\mathrm{tr}[(A^*A)^2]=\\mathrm{tr}[(A^*)^2A^2]$，$J_2$ では $\\mathrm{tr}[(A^*A)^2]=1\\ne0$",
+  "theme": "正規行列とトレース",
+  "topic": "正規行列とトレース",
   "statement": {
-   "tex": "$A\\in M_n(\\mathbb C)$ とする．\n\\begin{enumerate}\n  \\item $A$ が正規 $\\iff A$ が $A^*A$ と可換，を示せ．\n  \\item $A$ が正規 $\\iff\\mathrm{tr}[(A^*A)^2]=\\mathrm{tr}[(A^*)^2A^2]$ を示せ．\n  \\item $A=J_2(0)$ で (2) の両辺を計算せよ．\n\\end{enumerate}"
+   "tex": "$n$ 次の複素行列 $A$ に対し，$A^*={}^t\\overline A$ とし，$A^*A=AA^*$ のとき $A$ は正規であるという．$\\operatorname{tr}(X^*X)$ は，$X$ の成分の絶対値の2乗の和である．どの $A$ についても，ユニタリ行列 $U$ で，$U^*AU$ が上三角行列となるものがあることを用いてよい．\n\\begin{enumerate}\n\\item $\\operatorname{tr}\\{(A^*A)^2\\}\\ge\\operatorname{tr}\\{(A^*)^2A^2\\}$ を示せ．また，等号が成り立つことと，$A$ が正規であることは，同値であることを示せ．\n\\item $A$ が $A^*A$ と可換なら，$A$ は正規であることを示せ．\n\\item $A$ の固有値を重複を込めて $\\lambda_1,\\dots,\\lambda_n$ とする．$|\\lambda_1|^2+\\cdots+|\\lambda_n|^2\\le\\operatorname{tr}(A^*A)$ を示せ．また，等号が成り立つことと，$A$ が正規であることは，同値であることを示せ．\n\\item $A,B,AB$ がすべて正規なら，$BA$ も正規であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $1$ と $0$"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $C=AA^*-A^*A$ とおくと $\\mathrm{tr}(C^*C)=2\\left(\\mathrm{tr}[(A^*A)^2]-\\mathrm{tr}[(A^*)^2A^2]\\right)$．\n(1) $\\Leftarrow$：$A$ と $A^*A$ が可換なら $\\mathrm{tr}[(A^*)^2A^2]=\\mathrm{tr}[A^*(A^*A)A]=\\mathrm{tr}[(A^*A)^2]$ で (2) に帰着．"
+    "tex": "(1) $C=AA^*-A^*A$ とすると，$C^*=C$ で\n\\[\\operatorname{tr}(C^*C)=\\operatorname{tr}\\{(AA^*)^2\\}+\\operatorname{tr}\\{(A^*A)^2\\}-2\\operatorname{tr}(AA^*A^*A).\\]\n$\\operatorname{tr}(XY)=\\operatorname{tr}(YX)$ から，$\\operatorname{tr}(AA^*AA^*)=\\operatorname{tr}\\{(A^*A)^2\\}$，$\\operatorname{tr}(AA^*A^*A)=\\operatorname{tr}(A^*A^*AA)$ なので\n\\[\\operatorname{tr}(C^*C)=2\\left[\\operatorname{tr}\\{(A^*A)^2\\}-\\operatorname{tr}\\{(A^*)^2A^2\\}\\right].\\]\n左辺は $C$ の成分の絶対値の2乗の和なので，$0$ 以上で，$0$ になることと $C=O$ は同値である．\n\n(2) $A(A^*A)=(A^*A)A$ なので，$(A^*)^2A^2=A^*\\cdot(A^*A)A=A^*\\cdot A(A^*A)=(A^*A)^2$．よって，(1) の等号が成り立ち，$A$ は正規である．\n\n(3) $T=U^*AU$ を上三角行列とすると，対角成分は $\\lambda_1,\\dots,\\lambda_n$（を並べ替えたもの）で，$\\operatorname{tr}(T^*T)=\\operatorname{tr}(U^*A^*AU)=\\operatorname{tr}(A^*A)$．左辺は $T$ の成分の絶対値の2乗の和なので，$\\sum|\\lambda_i|^2$ 以上である．等号が成り立てば，$T$ の対角成分以外は $0$ で，$T$ は対角行列だから $T^*T=TT^*$，したがって $A=UTU^*$ も正規である．\n\n逆に，$A$ が正規なら，$T$ も正規である．$T^*T$ と $TT^*$ の $(1,1)$ 成分は，$|t_{11}|^2$ と $\\sum_j|t_{1j}|^2$ なので，$t_{1j}=0$（$j\\ge2$）．続いて $(2,2)$ 成分を比べると，$t_{12}=0$ から，$|t_{22}|^2=\\sum_{j\\ge2}|t_{2j}|^2$ で，$t_{2j}=0$（$j\\ge3$）．これをくり返すと，$T$ は対角行列で，等号が成り立つ．\n\n(4) $A,B$ は正規なので\n\\[\\operatorname{tr}\\{(BA)^*BA\\}=\\operatorname{tr}(A^*B^*BA)=\\operatorname{tr}(AA^*\\cdot B^*B)=\\operatorname{tr}(A^*A\\cdot BB^*)=\\operatorname{tr}(B^*A^*AB)=\\operatorname{tr}\\{(AB)^*AB\\}.\\]\n$AB$ と $BA$ の固有多項式は等しいので，固有値も重複を込めて等しい．$AB$ は正規なので，(3) から，固有値の絶対値の2乗の和は $\\operatorname{tr}\\{(AB)^*AB\\}$ に等しい．よって，$BA$ についても，固有値の絶対値の2乗の和は $\\operatorname{tr}\\{(BA)^*BA\\}$ に等しく，(3) から $BA$ は正規である．"
    }
   ],
   "idea": {
-   "tex": "(2) $C=AA^*-A^*A$ とおくと $\\mathrm{tr}(C^*C)=2\\left(\\mathrm{tr}[(A^*A)^2]-\\mathrm{tr}[(A^*)^2A^2]\\right)$．\n(1) $\\Leftarrow$：$A$ と $A^*A$ が可換なら $\\mathrm{tr}[(A^*)^2A^2]=\\mathrm{tr}[A^*(A^*A)A]=\\mathrm{tr}[(A^*A)^2]$ で (2) に帰着．"
+   "tex": "(1) では，$C=AA^*-A^*A$ について $\\operatorname{tr}(C^*C)$ を計算する．(4) では，$AB$ と $BA$ の固有値が重複を込めて等しいことを使う．"
   },
   "methods": [],
   "tags": [

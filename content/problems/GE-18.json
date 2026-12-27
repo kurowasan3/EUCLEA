@@ -9549,23 +9549,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 40,
-  "theme": "正則な第2基本形式をもつ超曲面でガウスの方程式からコダッチの方程式を導く議論の係数 $(m-3)$，$2(m-2)$ を確かめ，$m=2$ での反例を作る",
-  "topic": "正則な第2基本形式をもつ超曲面でガウスの方程式からコダッチの方程式を導く議論の係数 $(m-3)$，$2(m-2)$ を確かめ，$m=2$ での反例を作る",
+  "theme": "ガウスの方程式からコダッチの方程式が従う場合",
+  "topic": "ガウスの方程式からコダッチの方程式が従う場合",
   "statement": {
-   "tex": "$E^{m+1}$ の超曲面 $M^m$ で $h_{ab}$ が正則，$K^{ab}$ をその逆行列とし，$A_{abe}=\\bar\\nabla_ah_{be}-\\bar\\nabla_bh_{ae}$ とおく．ガウスの方程式を微分しビアンキの恒等式を使うと\n$A_{abe}h_{cd}+A_{bce}h_{ad}+A_{cae}h_{bd}+h_{be}A_{acd}+h_{ce}A_{bad}+h_{ae}A_{cbd}=0$ が得られる．\n\\begin{enumerate}\n\\item これを $K^{cd}$ で縮約すると $(m-3)A_{abe}+h_{be}K^{cd}A_{acd}-h_{ae}K^{cd}A_{bcd}=0$，さらに $K^{be}$ で縮約すると $2(m-2)K^{cd}A_{acd}=0$ となることを示せ．\n\\item $m\\ge4$ ならば $A=0$（コダッチの方程式）が従うことを示せ．\n\\item $m=2$ では従わない．単位球面の計量 $\\bar g=d\\theta^2+\\sin^2\\theta\\,d\\phi^2$ と $h=\\mathrm{diag}(e^{\\phi},\\sin^2\\theta\\,e^{-\\phi})$ はガウスの方程式 $K=\\det h/\\det\\bar g$ を満たすが，コダッチの方程式を満たさないことを示せ．\n\\end{enumerate}"
+   "tex": "$M$ を $m$ 次元（$m\\ge2$）の多様体，$g$ をその上のリーマン計量，$\\nabla$ をその接続，$h_{ab}$ を $M$ の上の対称な2次のテンソル場で，各点で行列 $(h_{ab})$ が正則なものとし，その逆行列を $(k^{ab})$ とする．同じ文字が上下に現れるときは和をとる．$g$ の曲率テンソル $R_{abcd}$ について，ガウスの方程式\n\\[R_{abcd}=h_{ac}h_{bd}-h_{ad}h_{bc}\\]\nが成り立つとする．曲率テンソルは，ビアンキの恒等式 $\\nabla_eR_{abcd}+\\nabla_aR_{becd}+\\nabla_bR_{eacd}=0$ をみたす．$A_{abc}=\\nabla_ah_{bc}-\\nabla_bh_{ac}$ とおく．$A=0$ を，コダッチの方程式という．\n\\begin{enumerate}\n\\item $A_{eac}h_{bd}+A_{abc}h_{ed}+A_{bec}h_{ad}=A_{ead}h_{bc}+A_{abd}h_{ec}+A_{bed}h_{ac}$ を示せ．\n\\item $T_a=k^{bd}A_{abd}$ とおく．$(m-3)A_{eac}=h_{ec}T_a-h_{ac}T_e$ を示せ．\n\\item $m\\ge4$ なら，コダッチの方程式が成り立つことを示せ．\n\\item $M$ を，球面座標 $(\\theta,\\phi)$ をもつ球面の一部とし，$g=d\\theta^2+\\sin^2\\theta\\,d\\phi^2$，$h_{\\theta\\theta}=e^\\phi$，$h_{\\phi\\phi}=e^{-\\phi}\\sin^2\\theta$，$h_{\\theta\\phi}=0$ とする．ガウスの方程式は成り立つが，コダッチの方程式は成り立たないことを示せ．ただし，$g$ の断面曲率は $1$ で，$R_{\\theta\\phi\\theta\\phi}=\\sin^2\\theta$ である．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 第2，3，5項は $K^{cd}h_{ad}=\\delta^c_a$ などで各 $-A_{abe}$，第1項は $mA_{abe}$，第6項は $-h_{ae}K^{cd}A_{bcd}$．$K^{be}$ で縮約すると $(m-3)+m-1=2m-4$ 倍．　(2) $m\\ge3$ で $K^{cd}A_{acd}=0$，これを戻して $(m-3)A=0$，$m\\ge4$ で $A=0$．　(3) $\\det h/\\det\\bar g=1=K$．一方 $(\\bar\\nabla_\\phi h)_{\\theta\\theta}-(\\bar\\nabla_\\theta h)_{\\phi\\theta}=e^{\\phi}\\ne0$ でコダッチが破れる．"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ガウスの方程式の微分と第2ビアンキ恒等式から $A$ についての一次方程式を得て，正則性で縮約を繰り返す．"
+    "tex": "(1) ガウスの方程式を微分すると\n\\[\\nabla_eR_{abcd}=(\\nabla_eh_{ac})h_{bd}+h_{ac}\\nabla_eh_{bd}-(\\nabla_eh_{ad})h_{bc}-h_{ad}\\nabla_eh_{bc}.\\]\nこれと，$(e,a,b)$ を $(a,b,e)$，$(b,e,a)$ に替えた式を加えると，ビアンキの恒等式から $0$ になる．和の中で，微分されていない因子が $h_{bd}$ である項は，$(\\nabla_eh_{ac})h_{bd}$ と，$(e,a,b)$ を $(a,b,e)$ に替えた式の最後の項 $-h_{bd}\\nabla_ah_{ec}$ で，合わせて $A_{eac}h_{bd}$ である．巡回的に替えると，$h_{ed}$，$h_{ad}$ を因子にもつ項は $A_{abc}h_{ed}$，$A_{bec}h_{ad}$ になる．微分されていない因子の添字が $c$ を含む項は，$R_{abcd}$ が $c,d$ について交代的なので，$c$ と $d$ を入れ替えて符号を変えたものである．よって，示す式が得られる．\n\n(2) (1) の式に $k^{bd}$ を掛けて，$b,d$ について和をとる．$k^{bd}h_{bd}=m$，$k^{bd}h_{ed}=\\delta^b_e$ なので，左辺は\n\\[mA_{eac}+A_{aec}+A_{aec}=(m-2)A_{eac}\\]\n（$A_{abc}=-A_{bac}$ を使い，第3項は $k^{bd}h_{ad}A_{bec}=A_{aec}$）．右辺は，$k^{bd}h_{bc}A_{ead}=A_{eac}$，$k^{bd}A_{abd}h_{ec}=T_ah_{ec}$，$k^{bd}A_{bed}h_{ac}=-T_eh_{ac}$ の和である．よって，$(m-3)A_{eac}=h_{ec}T_a-h_{ac}T_e$．\n\n(3) (2) の式に $k^{ac}$ を掛けて，$a,c$ について和をとると，左辺は $(m-3)T_e$，右辺は $T_e-mT_e$．よって，$(2m-4)T_e=0$ で，$m\\ge3$ なら $T=0$．(2) に代入すると $(m-3)A_{eac}=0$ なので，$m\\ge4$ なら $A=0$ である．\n\n(4) 2次元では，$R_{abcd}$ は $a,b$ と $c,d$ のそれぞれについて交代的なので，ガウスの方程式は，$a=c=\\theta$，$b=d=\\phi$ の場合だけを確かめればよい．$h_{\\theta\\theta}h_{\\phi\\phi}-h_{\\theta\\phi}^2=\\sin^2\\theta=R_{\\theta\\phi\\theta\\phi}$ なので，成り立つ．\n\n$\\nabla_\\phi h_{\\theta\\theta}=\\frac{\\partial h_{\\theta\\theta}}{\\partial\\phi}-2\\Gamma^c_{\\phi\\theta}h_{c\\theta}$ で，$\\Gamma^\\theta_{\\phi\\theta}=0$，$h_{\\phi\\theta}=0$ なので，これは $e^\\phi$ に等しい．$\\nabla_\\theta h_{\\phi\\theta}=\\frac{\\partial h_{\\phi\\theta}}{\\partial\\theta}-\\Gamma^c_{\\theta\\phi}h_{c\\theta}-\\Gamma^c_{\\theta\\theta}h_{\\phi c}$ は，$\\Gamma^\\theta_{\\theta\\phi}=0$，$\\Gamma^c_{\\theta\\theta}=0$，$h_{\\phi\\theta}=0$ から $0$ である．よって，$A_{\\phi\\theta\\theta}=e^\\phi\\ne0$ で，コダッチの方程式は成り立たない．"
    }
   ],
   "idea": {
-   "tex": "ガウスの方程式の微分と第2ビアンキ恒等式から $A$ についての一次方程式を得て，正則性で縮約を繰り返す．"
+   "tex": "ガウスの方程式を微分してビアンキの恒等式に代入すると，$h$ の微分は $A$ の形にまとまる．それを $h$ の逆行列で縮約する．"
   },
   "methods": [],
   "tags": [

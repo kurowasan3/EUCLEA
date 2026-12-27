@@ -4137,23 +4137,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "$c$ が実軸上の場合：$\\mathrm{PV}\\int e^{i\\xi x}/(x-c)\\,dx=i\\pi\\,\\mathrm{sgn}\\,\\xi\\,e^{i\\xi c}$ と $\\int\\sin x/(x(x^2+1))$",
-  "topic": "$c$ が実軸上の場合：$\\mathrm{PV}\\int e^{i\\xi x}/(x-c)\\,dx=i\\pi\\,\\mathrm{sgn}\\,\\xi\\,e^{i\\xi c}$ と $\\int\\sin x/(x(x^2+1))$",
+  "theme": "実軸の上に極がある関数の積分",
+  "topic": "実軸の上に極がある関数の積分",
   "statement": {
-   "tex": "$c\\in\\mathbb R$，$\\xi\\neq0$ とする．\n\\begin{enumerate}\n  \\item 小半円 $|z-c|=\\varepsilon$ を避ける閉曲線とジョルダンの補題を用いて\n  \\[\\mathrm{PV}\\!\\int_{-\\infty}^\\infty\\frac{e^{i\\xi x}}{x-c}dx=\\lim_{\\substack{R\\to\\infty\\\\\\varepsilon\\to0}}\\left(\\int_{-R}^{c-\\varepsilon}+\\int_{c+\\varepsilon}^R\\right)\\frac{e^{i\\xi x}}{x-c}dx=i\\pi\\,\\mathrm{sgn}(\\xi)\\,e^{i\\xi c}\\]\n  を示せ．\n  \\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\sin x}{x(x^2+1)}dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$F$ を有理関数で，分母の次数が分子の次数より $1$ 以上大きく，実軸の上の極 $c_1<\\cdots<c_m$ はすべて1位であるものとする．$\\xi>0$ に対し\n\\[\\mathrm{PV}\\!\\int_{-\\infty}^\\infty F(x)e^{i\\xi x}dx=\\lim_{\\substack{R\\to\\infty\\\\\\varepsilon\\to+0}}\\int_{|x|\\le R,\\ |x-c_j|\\ge\\varepsilon\\,(j=1,\\dots,m)}F(x)e^{i\\xi x}dx\\]\nとおく．\n\\begin{enumerate}\n\\item $R>0$ を，$|z|=R$，$\\operatorname{Im}z\\ge0$ の半円 $C_R$ の上に $F$ の極がないようにとり，$C_R$ での $|F(z)|$ の最大値を $M_R$ とする．$\\displaystyle\\left|\\int_{C_R}F(z)e^{i\\xi z}dz\\right|\\le\\frac{\\pi M_R}\\xi$ を示せ．\n\\item 上の極限は存在し，$2\\pi i\\displaystyle\\sum_{\\operatorname{Im}z>0}\\operatorname{Res}\\{F(z)e^{i\\xi z}\\}+\\pi i\\sum_{j=1}^m\\operatorname{Res}_{z=c_j}\\{F(z)e^{i\\xi z}\\}$ に等しいことを示せ．ここで，はじめの和は，上半平面のすべての極にわたる．\n\\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\sin x}{x(x^2+1)}dx$ を求めよ．\n\\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\sin^2x}{x^2}dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\pi\\left(1-\\frac1e\\right)$"
+   "tex": "(1)(2) 証明 (3) $\\pi\\left(1-\\dfrac1e\\right)$ (4) $\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\xi>0$ のとき上半平面に閉じる．内部に極なし．大半円上はジョルダンの補題で $\\to0$．小半円（時計回り）上 $\\int\\to-\\pi i\\,\\mathrm{Res}_{z=c}=-\\pi ie^{i\\xi c}$．よって PV $=\\pi ie^{i\\xi c}$．$\\xi<0$ は下半平面で符号反転．\n(2) $\\frac1{x(x^2+1)}=\\frac1x-\\frac x{x^2+1}$．$\\int\\frac{\\sin x}x=\\pi$（(1) で $c=0,\\xi=1$ の虚部）．$\\int\\frac{x\\sin x}{x^2+1}=\\mathrm{Im}\\int\\frac{xe^{ix}}{x^2+1}=\\mathrm{Im}\\left(2\\pi i\\cdot\\frac{ie^{-1}}{2i}\\right)=\\frac\\pi e$．"
+    "tex": "(1) $z=Re^{i\\theta}$（$0\\le\\theta\\le\\pi$）とすると，$|e^{i\\xi z}|=e^{-\\xi R\\sin\\theta}$．$0\\le\\theta\\le\\frac\\pi2$ で $\\sin\\theta\\ge\\frac{2\\theta}\\pi$ なので\n\\[\\left|\\int_{C_R}F(z)e^{i\\xi z}dz\\right|\\le2RM_R\\int_0^{\\pi/2}e^{-2\\xi R\\theta/\\pi}d\\theta\\le2RM_R\\cdot\\frac\\pi{2\\xi R}=\\frac{\\pi M_R}\\xi.\\]\n\n(2) $R$ を十分大きく，$\\varepsilon$ を十分小さくとり，実軸に沿って $-R$ から $R$ まで，$c_j$ のまわりを上側の半径 $\\varepsilon$ の半円 $\\gamma_j$（時計回り）で避けて進み，$C_R$ を通って戻る閉曲線を考える．内部の極は，上半平面のすべての極である．次数の仮定から $M_R\\to0$ なので，(1) から $C_R$ の上の積分は $0$ に収束する．\n\n$G(z)=F(z)e^{i\\xi z}$ は $c_j$ で1位の極をもち，$G(z)=\\frac{r_j}{z-c_j}+H_j(z)$（$r_j$ は留数，$H_j$ は $c_j$ の近くで正則）と書ける．$\\gamma_j$ の上の積分は，第1項が $-\\pi ir_j$，第2項は $\\varepsilon\\to+0$ で $0$ に収束する．留数定理から\n\\[\\int_{|x|\\le R,\\ |x-c_j|\\ge\\varepsilon}G(x)dx=2\\pi i\\sum_{\\operatorname{Im}z>0}\\operatorname{Res}G-\\sum_j\\int_{\\gamma_j}G(z)dz-\\int_{C_R}G(z)dz\\]\nで，右辺は，$R\\to\\infty$，$\\varepsilon\\to+0$ で，示す式に収束する．\n\n(3) $F(z)=\\frac1{z(z^2+1)}$，$\\xi=1$ とする．$z=0$ での留数は $1$，$z=i$ での留数は $\\frac{e^{-1}}{i\\cdot2i}=-\\frac1{2e}$ なので，(2) の値は $\\pi i-\\frac{\\pi i}e$．求める積分は，$\\frac{\\sin x}x$ が有界だから収束し，(2) の値の虚部に等しいので，$\\boldsymbol{\\pi\\left(1-\\frac1e\\right)}$．\n\n(4) $\\frac{\\sin^2x}{x^2}=\\operatorname{Re}\\frac{1-e^{2ix}}{2x^2}$．$G(z)=\\frac{1-e^{2iz}}{2z^2}$ の極は $z=0$ だけで，$1-e^{2iz}=-2iz+2z^2+\\cdots$ から1位で，留数は $-i$．$C_R$ の上では $|G(z)|\\le\\frac{1+1}{2R^2}=\\frac1{R^2}$ なので，積分の絶対値は $\\frac\\pi R$ 以下で，$0$ に収束する．(2) と同じ閉曲線で，内部に極はないので，$|x|\\ge\\varepsilon$ での $G$ の積分は $\\pi i\\cdot(-i)=\\pi$ に収束する．$\\frac{\\sin^2x}{x^2}$ は有界で，積分は収束するので，求める値は $\\boldsymbol\\pi$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\xi>0$ のとき上半平面に閉じる．内部に極なし．大半円上はジョルダンの補題で $\\to0$．小半円（時計回り）上 $\\int\\to-\\pi i\\,\\mathrm{Res}_{z=c}=-\\pi ie^{i\\xi c}$．よって PV $=\\pi ie^{i\\xi c}$．$\\xi<0$ は下半平面で符号反転．\n(2) $\\frac1{x(x^2+1)}=\\frac1x-\\frac x{x^2+1}$．$\\int\\frac{\\sin x}x=\\pi$（(1) で $c=0,\\xi=1$ の虚部）．$\\int\\frac{x\\sin x}{x^2+1}=\\mathrm{Im}\\int\\frac{xe^{ix}}{x^2+1}=\\mathrm{Im}\\left(2\\pi i\\cdot\\frac{ie^{-1}}{2i}\\right)=\\frac\\pi e$．"
+   "tex": "実軸の上の極は，小さい半円で上側に避ける．1位の極のまわりの半円の上の積分は，半径を $0$ に近づけると，留数の $-\\pi i$ 倍に収束する．(4) では $\\sin^2x=\\frac12\\operatorname{Re}(1-e^{2ix})$ を使う．"
   },
   "methods": [],
   "tags": [
@@ -18237,23 +18237,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\int_0^\\infty\\frac{x^2\\cos x}{1+x^4}=\\frac\\pi{2\\sqrt2}e^{-1/\\sqrt2}(\\cos\\frac1{\\sqrt2}-\\sin\\frac1{\\sqrt2})$，$\\cos x$ 版は $+$，$\\int_0^\\infty\\frac{x\\sin x}{1+x^4}=\\frac\\pi2e^{-1/\\sqrt2}\\sin\\frac1{\\sqrt2}$",
-  "topic": "$\\int_0^\\infty\\frac{x^2\\cos x}{1+x^4}=\\frac\\pi{2\\sqrt2}e^{-1/\\sqrt2}(\\cos\\frac1{\\sqrt2}-\\sin\\frac1{\\sqrt2})$，$\\cos x$ 版は $+$，$\\int_0^\\infty\\frac{x\\sin x}{1+x^4}=\\frac\\pi2e^{-1/\\sqrt2}\\sin\\frac1{\\sqrt2}$",
+  "theme": "$1+x^4$ を分母にもつ積分とパラメータ",
+  "topic": "$1+x^4$ を分母にもつ積分とパラメータ",
   "statement": {
-   "tex": "$a=\\frac1{\\sqrt2}$ とする．\n\\begin{enumerate}\n  \\item $\\int_0^\\infty\\frac{x^2\\cos x}{1+x^4}dx$ を求めよ．\n  \\item $\\int_0^\\infty\\frac{\\cos x}{1+x^4}dx$ を求めよ．\n  \\item $\\int_0^\\infty\\frac{x\\sin x}{1+x^4}dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$t$ を実数とし，$J(t)=\\displaystyle\\int_0^\\infty\\frac{\\cos tx}{1+x^4}dx$ とおく．また，$a=\\dfrac1{\\sqrt2}$ とする．(3) では，$|z|=R$，$\\operatorname{Im}z\\ge0$ の半円の上で，$\\dfrac{z^3e^{itz}}{1+z^4}$（$t>0$）の積分が $R\\to\\infty$ で $0$ に収束すること（ジョルダンの補題）を用いてよい．\n\\begin{enumerate}\n\\item $t\\ge0$ のとき，$J(t)$ を求めよ．\n\\item $t\\ge0$ のとき，$\\displaystyle\\int_0^\\infty\\frac{x\\sin tx}{1+x^4}dx$ と $\\displaystyle\\int_0^\\infty\\frac{x^2\\cos tx}{1+x^4}dx$ を求めよ．\n\\item $t>0$ のとき，$S(t)=\\displaystyle\\lim_{R\\to\\infty}\\int_0^R\\frac{x^3\\sin tx}{1+x^4}dx$ を求めよ．また，$S(0)=0$ とすると，$S$ は $t=0$ で連続か．\n\\item $J(t)=0$ となる $t>0$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\frac\\pi{2\\sqrt2}e^{-a}(\\cos a-\\sin a)$　(2) $\\frac\\pi{2\\sqrt2}e^{-a}(\\cos a+\\sin a)$　(3) $\\frac\\pi2e^{-a}\\sin a$"
+   "tex": "(1) $\\dfrac{\\pi}{2\\sqrt2}e^{-at}(\\cos at+\\sin at)$ (2) 順に $\\dfrac\\pi2e^{-at}\\sin at$，$\\dfrac\\pi{2\\sqrt2}e^{-at}(\\cos at-\\sin at)$ (3) $S(t)=\\dfrac\\pi2e^{-at}\\cos at$，連続でない (4) $t=\\sqrt2\\left(k-\\dfrac14\\right)\\pi$（$k=1,2,\\dots$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\int_{\\mathbb R}\\frac{p(x)e^{ix}}{1+x^4}$ を上半平面の極 $e^{i\\pi/4}$，$e^{3i\\pi/4}$ の留数で計算し実部・虚部をとる．"
+    "tex": "(1) $t\\ge0$ のとき，上半平面で $|e^{itz}|\\le1$ なので，半径 $R$ の上半円の上での $\\frac{e^{itz}}{1+z^4}$ の積分は $0$ に収束する．上半平面の極は $z_1=a(1+i)$，$z_2=a(-1+i)$ で，$z_k^4=-1$ から，留数は $\\frac{e^{itz_k}}{4z_k^3}=-\\frac{z_ke^{itz_k}}4$．よって\n\\[J(t)=\\frac12\\int_{-\\infty}^\\infty\\frac{e^{itx}}{1+x^4}dx=-\\frac{\\pi i}4(z_1e^{itz_1}+z_2e^{itz_2}).\\]\n$z_2e^{itz_2}=-\\overline{z_1e^{itz_1}}$ なので，かっこの中は $2i\\operatorname{Im}(z_1e^{itz_1})=2iae^{-at}(\\cos at+\\sin at)$．よって $\\boldsymbol{J(t)=\\frac\\pi{2\\sqrt2}e^{-at}(\\cos at+\\sin at)}$．\n\n(2) $\\frac{x}{1+x^4},\\frac{x^2}{1+x^4}$ は $(0,\\infty)$ で可積分で，$t$ によらないので，$J$ は積分の中で2回微分できる．$t>0$ で\n\\[\\int_0^\\infty\\frac{x\\sin tx}{1+x^4}dx=-J'(t)=\\frac\\pi{2\\sqrt2}\\cdot2ae^{-at}\\sin at=\\boldsymbol{\\frac\\pi2e^{-at}\\sin at},\\]\n\\[\\int_0^\\infty\\frac{x^2\\cos tx}{1+x^4}dx=-J''(t)=\\frac d{dt}\\left(\\frac\\pi2e^{-at}\\sin at\\right)=\\boldsymbol{\\frac\\pi{2\\sqrt2}e^{-at}(\\cos at-\\sin at)}.\\]\nどの辺も $t\\ge0$ で連続なので，$t=0$ でも正しい．\n\n(3) $\\frac{x^3\\sin tx}{1+x^4}$ は偶関数，$\\frac{x^3\\cos tx}{1+x^4}$ は奇関数なので，$\\int_0^R\\frac{x^3\\sin tx}{1+x^4}dx=\\frac1{2i}\\int_{-R}^R\\frac{x^3e^{itx}}{1+x^4}dx$．$z_k$ での留数は $\\frac{z_k^3e^{itz_k}}{4z_k^3}=\\frac{e^{itz_k}}4$ なので，ジョルダンの補題から\n\\[S(t)=\\frac1{2i}\\cdot2\\pi i\\cdot\\frac{e^{itz_1}+e^{itz_2}}4=\\frac\\pi4e^{-at}(e^{iat}+e^{-iat})=\\boldsymbol{\\frac\\pi2e^{-at}\\cos at}.\\]\n$t\\to+0$ で $S(t)\\to\\frac\\pi2\\ne0=S(0)$ なので，$t=0$ で\\textbf{連続でない}．\n\n(4) (1) から，$J(t)=0$ は $\\sin\\left(at+\\frac\\pi4\\right)=0$ と同値である．$t>0$ なので，$at+\\frac\\pi4=k\\pi$（$k=1,2,\\dots$）で，$\\boldsymbol{t=\\sqrt2\\left(k-\\frac14\\right)\\pi}$（$k=1,2,\\dots$）．"
    }
   ],
   "idea": {
-   "tex": "$\\int_{\\mathbb R}\\frac{p(x)e^{ix}}{1+x^4}$ を上半平面の極 $e^{i\\pi/4}$，$e^{3i\\pi/4}$ の留数で計算し実部・虚部をとる．"
+   "tex": "$\\frac{e^{itz}}{1+z^4}$ の，上半平面の2つの極の留数から $J(t)$ を求める．$\\frac x{1+x^4},\\ \\frac{x^2}{1+x^4}$ は $(0,\\infty)$ で可積分なので，積分の中で2回まで微分できる．"
   },
   "methods": [],
   "tags": [

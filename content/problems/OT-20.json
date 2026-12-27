@@ -1835,23 +1835,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 30,
-  "theme": "三角形内の一様点の長方形面積 $S=XY$：密度 $4\\,\\mathrm{artanh}\\sqrt{1-4r}$，$E[S]=\\frac1{12}$",
-  "topic": "三角形内の一様点の長方形面積 $S=XY$：密度 $4\\,\\mathrm{artanh}\\sqrt{1-4r}$，$E[S]=\\frac1{12}$",
+  "theme": "三角形の中の点が作る長方形の面積",
+  "topic": "三角形の中の点が作る長方形の面積",
   "statement": {
-   "tex": "点 $A=(X,Y)$ を三角形 $\\{x>0,\\ y>0,\\ x+y<1\\}$ 上に一様に選び，$S=XY$（$A$ と原点を対角とする長方形の面積）とする．\n\\begin{enumerate}\n  \\item $E[S]$ を求めよ．\n  \\item $0<r<\\frac14$ に対し $\\Pr(S>r)$ を $d=\\sqrt{1-4r}$ を用いて表せ．\n  \\item $S$ の確率密度関数を求めよ．\n\\end{enumerate}"
+   "tex": "三角形 $\\{(x,y)\\mid x>0,\\ y>0,\\ x+y<1\\}$ の中から一様に点 $(X,Y)$ を選び，$S=XY$ とおく．\n\\begin{enumerate}\n\\item $k$ を0以上の整数とするとき，$E[S^k]$ を求めよ．\n\\item $0<r<\\dfrac14$ とし，$d=\\sqrt{1-4r}$ とおく．$P(S>r)$ を $r$ と $d$ で表せ．\n\\item $S$ の確率密度を求めよ．\n\\item 三角形の中から独立に一様に選んだ $n$ 個の点についての $S$ の値の最大値を $M_n$ とする．$x>0$ に対し，$\\displaystyle\\lim_{n\\to\\infty}P\\left(n^{2/3}\\left(\\frac14-M_n\\right)>x\\right)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\frac1{12}$　(2) $d-2r\\log\\dfrac{1+d}{1-d}$　(3) $4\\,\\mathrm{artanh}\\sqrt{1-4r}=2\\log\\dfrac{1+\\sqrt{1-4r}}{1-\\sqrt{1-4r}}$（$0<r<\\frac14$）"
+   "tex": "(1) $\\dfrac{2(k!)^2}{(2k+2)!}$ (2) $d-2r\\log\\dfrac{1+d}{1-d}$ (3) $0<r<\\dfrac14$ で $2\\log\\dfrac{1+\\sqrt{1-4r}}{1-\\sqrt{1-4r}}$，ほかで $0$ (4) $\\exp\\left(-\\dfrac{16}3x^{3/2}\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 密度は 2，$2\\iint xy=\\frac2{24}$．\n(2) $xy>r$，$x+y<1$ の $x$ の範囲は $x_{1,2}=\\frac{1\\mp d}2$．$2\\int_{x_1}^{x_2}\\left(1-x-\\frac rx\\right)dx$．\n(3) $\\frac{dd}{dr}=-\\frac2d$，$\\frac d{dd}\\log\\frac{1+d}{1-d}=\\frac2{1-d^2}=\\frac1{2r}$ を用いて微分．"
+    "tex": "$(X,Y)$ の密度は，三角形の上で $2$ である．\n\n(1) $E[S^k]=2\\int_0^1x^k\\int_0^{1-x}y^kdy\\,dx=\\frac2{k+1}\\int_0^1x^k(1-x)^{k+1}dx=\\frac2{k+1}\\cdot\\frac{k!\\,(k+1)!}{(2k+2)!}=\\boldsymbol{\\frac{2(k!)^2}{(2k+2)!}}$．\n\n(2) $xy>r$，$x+y<1$ となる $y$ があるのは，$\\frac rx<1-x$，すなわち $x^2-x+r<0$ のときで，$x$ の範囲は $\\frac{1-d}2<x<\\frac{1+d}2$ である．よって\n\\[P(S>r)=2\\int_{(1-d)/2}^{(1+d)/2}\\left(1-x-\\frac rx\\right)dx=2\\left(d-\\frac d2-r\\log\\frac{1+d}{1-d}\\right)=\\boldsymbol{d-2r\\log\\frac{1+d}{1-d}}.\\]\n（$\\int x\\,dx$ の部分は，$\\frac12\\cdot\\frac{(1+d)^2-(1-d)^2}4=\\frac d2$．）\n\n(3) $\\frac{dd}{dr}=-\\frac2d$，$\\frac d{dd}\\log\\frac{1+d}{1-d}=\\frac2{1-d^2}=\\frac1{2r}$ なので，$P(S>r)$ を $r$ で微分すると\n\\[-\\frac2d-2\\log\\frac{1+d}{1-d}-2r\\cdot\\frac1{2r}\\cdot\\left(-\\frac2d\\right)=-2\\log\\frac{1+d}{1-d}.\\]\n$xy\\le\\frac{(x+y)^2}4<\\frac14$ なので，$S$ の値は $0$ と $\\frac14$ の間にある．よって，密度は，$0<r<\\frac14$ で $\\boldsymbol{2\\log\\frac{1+\\sqrt{1-4r}}{1-\\sqrt{1-4r}}}$，ほかで $0$ である．\n\n(4) $r=\\frac14-\\varepsilon$（$\\varepsilon>0$ は小さい）とすると，$d=2\\sqrt\\varepsilon$，$2r=\\frac{1-d^2}2$．$\\log\\frac{1+d}{1-d}=2\\left(d+\\frac{d^3}3+\\cdots\\right)$ なので\n\\[P(S>r)=d-(1-d^2)\\left(d+\\frac{d^3}3+\\cdots\\right)=\\frac23d^3+O(d^5)=\\frac{16}3\\varepsilon^{3/2}+O(\\varepsilon^{5/2}).\\]\n$\\varepsilon=xn^{-2/3}$ とすると，$P\\left(S\\ge\\frac14-\\varepsilon\\right)=\\frac{16x^{3/2}}{3n}+O(n^{-5/3})$．よって\n\\[P\\left(n^{2/3}\\left(\\frac14-M_n\\right)>x\\right)=P\\left(M_n<\\frac14-\\varepsilon\\right)=\\left\\{1-\\frac{16x^{3/2}}{3n}+O(n^{-5/3})\\right\\}^n\\to\\boldsymbol{\\exp\\left(-\\frac{16}3x^{3/2}\\right)}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 密度は 2，$2\\iint xy=\\frac2{24}$．\n(2) $xy>r$，$x+y<1$ の $x$ の範囲は $x_{1,2}=\\frac{1\\mp d}2$．$2\\int_{x_1}^{x_2}\\left(1-x-\\frac rx\\right)dx$．\n(3) $\\frac{dd}{dr}=-\\frac2d$，$\\frac d{dd}\\log\\frac{1+d}{1-d}=\\frac2{1-d^2}=\\frac1{2r}$ を用いて微分．"
+   "tex": "密度は $2$ である．(4) では，$S$ が $\\frac14$ に近い確率を，$d$ のべきで展開して求める．"
   },
   "methods": [],
   "tags": [

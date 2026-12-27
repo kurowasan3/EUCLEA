@@ -3532,23 +3532,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "平均作用素 $K_a$ のフーリエ乗数 $\\frac{\\sin a\\xi}{a\\xi}$：$\\|K_a\\|=1$，強収束 $K_a\\to I$，$\\|K_a-I\\|=1-\\min\\frac{\\sin t}t\\approx1.2172$（$a$ によらない）",
-  "topic": "平均作用素 $K_a$ のフーリエ乗数 $\\frac{\\sin a\\xi}{a\\xi}$：$\\|K_a\\|=1$，強収束 $K_a\\to I$，$\\|K_a-I\\|=1-\\min\\frac{\\sin t}t\\approx1.2172$（$a$ によらない）",
+  "theme": "区間の上の平均をとる作用素",
+  "topic": "区間の上の平均をとる作用素",
   "statement": {
-   "tex": "$L^2(\\mathbb R)$ で $(K_ag)(x)=\\frac1{2a}\\int_{x-a}^{x+a}g$ とする．\n\\begin{enumerate}\n  \\item $\\widehat{K_ag}(\\xi)=\\frac{\\sin a\\xi}{a\\xi}\\hat g(\\xi)$ を示し，$\\|K_a\\|=1$ を示せ．\n  \\item $K_ag\\to g$（$a\\to+0$）を優収束定理で示せ．\n  \\item $\\|K_a-I\\|=\\sup_t\\left|1-\\frac{\\sin t}t\\right|$ を示し，その値を求めよ（$\\tan t=t$ の最小正根 $t_0\\approx4.4934$）．\n\\end{enumerate}"
+   "tex": "$a>0$ とし，$L^2(\\mathbb R)$ の作用素 $K_a$ を $(K_ag)(x)=\\dfrac1{2a}\\displaystyle\\int_{x-a}^{x+a}g(y)\\,dy$ で定める．$t_0$ を，$\\tan t=t$ となる最小の正の数とし，$\\mu=\\cos t_0$ とおく．$L^2(\\mathbb R)$ のフーリエ変換 $\\widehat g(\\xi)=\\dfrac1{\\sqrt{2\\pi}}\\displaystyle\\int e^{-i\\xi x}g(x)\\,dx$ はユニタリ作用素で，可積分な $\\varphi$ と $g\\in L^2(\\mathbb R)$ について $\\widehat{\\varphi*g}=\\sqrt{2\\pi}\\,\\widehat\\varphi\\,\\widehat g$ であることを用いてよい．\n\\begin{enumerate}\n\\item $\\widehat{K_ag}(\\xi)=\\dfrac{\\sin a\\xi}{a\\xi}\\,\\widehat g(\\xi)$ を示し，$K_a$ のノルムを求めよ．\n\\item どの $g\\in L^2(\\mathbb R)$ についても，$a\\to+0$ で $K_ag\\to g$（$L^2$ での収束）であることを示せ．\n\\item $1$ を恒等作用素とする．作用素ノルム $\\|K_a-1\\|$ は $1-\\mu$ に等しいことを示せ．\n\\item $K_a$ のスペクトルを求めよ．また，$K_a$ は固有値をもたないことと，$K_a$ の値域は $L^2(\\mathbb R)$ で稠密であるが，$L^2(\\mathbb R)$ に等しくないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $1-\\frac{\\sin t_0}{t_0}\\approx1.2172$（$a$ によらずノルム収束しない）"
+   "tex": "(1) 証明，$1$ (2)(3) 証明 (4) $[\\mu,1]$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 乗数作用素のノルムは乗数の sup．$\\frac{\\sin t}t$ の最小値 $\\approx-0.2172$．"
+    "tex": "$m(t)=\\frac{\\sin t}t$（$m(0)=1$）とおく．連続な有界関数 $\\psi$ を掛ける $L^2(\\mathbb R)$ の作用素を $M_\\psi$ とする．$M_\\psi$ のノルムは $\\sup|\\psi|$ である．実際，$\\|M_\\psi g\\|\\le\\sup|\\psi|\\,\\|g\\|$ で，$|\\psi(\\xi_0)|>\\sup|\\psi|-\\varepsilon$ となる $\\xi_0$ の近くの小さい区間の定義関数 $g$ では $\\|M_\\psi g\\|\\ge(\\sup|\\psi|-\\varepsilon)\\|g\\|$ となる．\n\n(1) $K_ag=\\varphi*g$，$\\varphi=\\frac1{2a}1_{[-a,a]}$ で，$\\sqrt{2\\pi}\\,\\widehat\\varphi(\\xi)=\\frac1{2a}\\int_{-a}^ae^{-i\\xi x}dx=\\frac{\\sin a\\xi}{a\\xi}$．よって，示す式が成り立ち，フーリエ変換はユニタリなので，$\\|K_a\\|=\\sup_\\xi|m(a\\xi)|=\\boldsymbol1$（$|m|\\le1$，$m(0)=1$）．\n\n(2) $\\|K_ag-g\\|^2=\\int|m(a\\xi)-1|^2|\\widehat g(\\xi)|^2d\\xi$．被積分関数は，$a\\to+0$ で各点で $0$ に収束し，$4|\\widehat g|^2$ 以下なので，優収束定理から，積分は $0$ に収束する．\n\n(3) $\\|K_a-1\\|=\\sup_\\xi|m(a\\xi)-1|=1-\\inf_tm(t)$（$m\\le1$）である．$\\inf m=\\mu$ を示す．$m$ は偶関数で，$m(t)\\to0$（$t\\to\\infty$）であり，負の値もとるので，ある $t>0$ で最小値をとる．そこで $m'(t)=\\frac{t\\cos t-\\sin t}{t^2}=0$，すなわち $\\tan t=t$ で，$m(t)=\\cos t$，$|m(t)|=\\frac1{\\sqrt{1+\\tan^2t}}=\\frac1{\\sqrt{1+t^2}}$．$0<t<\\frac\\pi2$ では $\\tan t>t$，$\\frac\\pi2<t\\le\\pi$ では $\\tan t\\le0$ なので，$(0,\\pi]$ に解はない．$\\tan t-t$ は $\\left(\\pi,\\frac{3\\pi}2\\right)$ で連続で，$t=\\pi$ で $-\\pi<0$，$t\\to\\frac{3\\pi}2-0$ で $+\\infty$ に発散するので，この区間に解がある．よって，$t_0$ は $\\left(\\pi,\\frac{3\\pi}2\\right)$ にあり，$m(t_0)=\\cos t_0<0$．ほかの正の解では $t>t_0$ で，$|m(t)|<|m(t_0)|$ だから，最小値は $m(t_0)=\\mu$ である．よって $\\|K_a-1\\|=1-\\mu$．（$a$ によらないので，$a\\to+0$ で，作用素ノルムでは収束しない．）\n\n(4) (3) と，$m$ が連続で最大値 $1$ をとることから，$m$ の値域は $[\\mu,1]$ である．$\\lambda\\notin[\\mu,1]$ なら，$\\frac1{m(a\\xi)-\\lambda}$ は有界なので，これを掛ける作用素が $M_{m(a\\xi)}-\\lambda$ の有界な逆である．$\\lambda=m(a\\xi_0)$ なら，$\\xi_0$ を中心とする長さ $\\delta$ の区間の定義関数を $g_\\delta$ とすると，$\\delta\\to0$ で $\\frac{\\|(m(a\\xi)-\\lambda)g_\\delta\\|}{\\|g_\\delta\\|}\\to0$ なので，有界な逆はない．よって，スペクトルは $\\boldsymbol{[\\mu,1]}$ である．\n\n$K_ag=\\lambda g$ なら，$\\{m(a\\xi)-\\lambda\\}\\widehat g(\\xi)=0$ がほとんどいたるところ成り立つ．$m$ は，すべての複素数で正則な，定数でない関数の実軸への制限なので，$m(a\\xi)=\\lambda$ となる $\\xi$ は集積点をもたず，測度は $0$ である．よって $g=0$ で，固有値はない．\n\n$K_a$ は自己共役（$m$ は実数値）で，固有値 $0$ をもたないので，値域の直交補空間は $K_a$ の核 $\\{0\\}$ で，値域は稠密である．値域が $L^2(\\mathbb R)$ に等しければ，$K_a$ は全単射で，有界逆作用素の定理から有界な逆をもつが，$\\mu<0<1$ から $0$ はスペクトルに属するので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(3) 乗数作用素のノルムは乗数の sup．$\\frac{\\sin t}t$ の最小値 $\\approx-0.2172$．"
+   "tex": "フーリエ変換で移すと，$K_a$ は関数 $\\frac{\\sin a\\xi}{a\\xi}$ を掛ける作用素になる．連続関数を掛ける作用素のノルムは絶対値の上限，スペクトルは値域の閉包である．"
   },
   "methods": [],
   "tags": [
@@ -7104,23 +7104,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "ブラウン橋の核 $\\min(x,y)-xy$ の積分作用素：固有値 $\\frac1{n^2\\pi^2}$，固有関数 $\\sin n\\pi x$，トレース $\\int_0^1(x-x^2)dx=\\frac16$ からバーゼル問題",
-  "topic": "ブラウン橋の核 $\\min(x,y)-xy$ の積分作用素：固有値 $\\frac1{n^2\\pi^2}$，固有関数 $\\sin n\\pi x$，トレース $\\int_0^1(x-x^2)dx=\\frac16$ からバーゼル問題",
+  "theme": "$\\min\\{x,y\\}-xy$ を核とする積分作用素",
+  "topic": "$\\min\\{x,y\\}-xy$ を核とする積分作用素",
   "statement": {
-   "tex": "$(Ku)(x)=\\int_0^1(\\min(x,y)-xy)u(y)dy$ を $L^2(0,1)$ 上で考える．\n\\begin{enumerate}\n  \\item $Ku=\\lambda u$ を境界値問題に書き換えよ．\n  \\item 固有値と固有関数を求めよ．\n  \\item $\\sum\\lambda_n=\\int_0^1k(x,x)dx$ を用いて $\\sum\\frac1{n^2}=\\frac{\\pi^2}6$ を導け．\n\\end{enumerate}"
+   "tex": "$k(x,y)=\\min\\{x,y\\}-xy$（$0\\le x,y\\le1$）とし，$L^2(0,1)$ の作用素 $K$ を $(Ku)(x)=\\displaystyle\\int_0^1k(x,y)u(y)\\,dy$ で定める．$K$ はコンパクトな自己共役作用素である．コンパクトな自己共役作用素の固有ベクトルからなる正規直交系で，$K$ の核の直交補空間の正規直交基底となるものがあることを用いてよい．\n\\begin{enumerate}\n\\item $K$ の固有値と固有関数をすべて求め，$0$ は固有値でないことを示せ．\n\\item $k(x,y)=\\displaystyle\\sum_{n=1}^\\infty\\frac{2\\sin n\\pi x\\sin n\\pi y}{n^2\\pi^2}$ が，すべての $x,y\\in[0,1]$ で成り立つことを示せ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}$ と $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^4}$ を求めよ．\n\\item $[0,1]$ の上の $C^2$ 級の関数 $u$ で，$u(0)=u(1)=0$ をみたすものすべてについて $\\displaystyle\\int_0^1u^2dx\\le C\\int_0^1(u^{\\prime\\prime})^2dx$ が成り立つ定数 $C$ の最小値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-\\lambda u''=u$，$u(0)=u(1)=0$　(2) $\\lambda_n=\\frac1{n^2\\pi^2}$，$\\sin n\\pi x$　(3) $\\int_0^1(x-x^2)dx=\\frac16$"
+   "tex": "(1) 固有値 $\\dfrac1{n^2\\pi^2}$，固有関数は $\\sin n\\pi x$ の定数倍（$n=1,2,\\dots$），証明 (2) 証明 (3) $\\dfrac{\\pi^2}6$，$\\dfrac{\\pi^4}{90}$ (4) $\\dfrac1{\\pi^4}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(Ku)''=-u$，$Ku(0)=Ku(1)=0$．"
+    "tex": "(1) $(Ku)(x)=(1-x)\\int_0^xyu(y)dy+x\\int_x^1(1-y)u(y)dy$ なので，$Ku$ は連続で，$Ku(0)=Ku(1)=0$．微分すると\n\\[(Ku)'(x)=-\\int_0^xyu(y)dy+\\int_x^1(1-y)u(y)dy,\\qquad(Ku)''=-u\\]\n（ほとんどいたるところ．$u$ が連続なら，すべての点で）．$Ku=0$ なら $u=-(Ku)''=0$ なので，$0$ は固有値でない．\n\n$Ku=\\lambda u$（$\\lambda\\ne0$，$u\\ne0$）なら，$u=\\frac1\\lambda Ku$ は連続で，したがって $C^2$ 級で，$-\\lambda u''=u$，$u(0)=u(1)=0$．$\\overline u$ を掛けて積分すると $\\lambda\\int_0^1|u'|^2dx=\\int_0^1|u|^2dx$ なので $\\lambda>0$ で，$u=c\\sin\\frac x{\\sqrt\\lambda}$，$\\frac1{\\sqrt\\lambda}=n\\pi$（$n=1,2,\\dots$）．逆に，$u=\\sin n\\pi x$ とすると，$v=\\frac1{n^2\\pi^2}u$ は $v''=-u=(Ku)''$ で，両端で $Ku$ と等しいので，$Ku=v$．よって，固有値は $\\boldsymbol{\\frac1{n^2\\pi^2}}$，固有関数は $\\boldsymbol{\\sin n\\pi x}$ \\textbf{の定数倍}（$n=1,2,\\dots$）である．\n\n(2) $e_n(x)=\\sqrt2\\sin n\\pi x$ とすると，$\\|e_n\\|=1$ で，(1) と用いてよい事実から，$e_1,e_2,\\dots$ は $L^2(0,1)$ の正規直交基底である．右辺の級数は，項の絶対値が $\\frac2{n^2\\pi^2}$ 以下なので一様収束し，連続関数 $\\kappa(x,y)$ を表す．$x$ を固定すると，$y$ の関数 $k(x,\\cdot)$ の $e_n$ との内積は $(Ke_n)(x)=\\frac{e_n(x)}{n^2\\pi^2}$ で，$\\kappa(x,\\cdot)$ と $e_n$ との内積も同じである．よって，$k(x,\\cdot)=\\kappa(x,\\cdot)$ がほとんどいたるところ成り立ち，どちらも連続なので，すべての $y$ で成り立つ．\n\n(3) (2) で $y=x$ として，一様収束する級数を項別に積分すると\n\\[\\sum_{n=1}^\\infty\\frac1{n^2\\pi^2}=\\int_0^1(x-x^2)dx=\\frac16,\\qquad\\boldsymbol{\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6}.\\]\nまた，$x$ を固定して $y$ についてパーセバルの等式を使うと，$\\int_0^1k(x,y)^2dy=\\sum\\frac{2\\sin^2n\\pi x}{n^4\\pi^4}$ で，$x$ で積分して\n\\[\\sum_{n=1}^\\infty\\frac1{n^4\\pi^4}=\\int_0^1\\!\\int_0^1k^2dxdy=2\\int_0^1(1-y)^2\\int_0^yx^2dx\\,dy=\\frac23\\int_0^1y^3(1-y)^2dy=\\frac1{90}.\\]\nよって $\\boldsymbol{\\sum_{n=1}^\\infty\\frac1{n^4}=\\frac{\\pi^4}{90}}$．\n\n(4) $w=-u''$ とすると，$(Kw)''=-w=u''$ で，$Kw$ と $u$ は両端で $0$ だから，$u=Kw$．$w=\\sum c_ne_n$ とすると $\\|Kw\\|^2=\\sum\\frac{|c_n|^2}{n^4\\pi^4}\\le\\frac1{\\pi^4}\\|w\\|^2$．よって $C=\\frac1{\\pi^4}$ で成り立つ．$u=\\sin\\pi x$ では $u''=-\\pi^2u$ で等号になるので，最小値は $\\boldsymbol{\\frac1{\\pi^4}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $(Ku)''=-u$，$Ku(0)=Ku(1)=0$．"
+   "tex": "$Ku$ を2回微分すると $-u$ になり，$Ku$ は両端で $0$ である．展開は，右辺が一様収束する連続関数であることと，$L^2$ で左辺に等しいことから示す．"
   },
   "methods": [],
   "tags": [

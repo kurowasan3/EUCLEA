@@ -6858,23 +6858,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 30,
-  "theme": "$\\psi'(2)=\\frac{\\pi^2}6-1$ と，$p(r)=\\frac{r^3}{2\\alpha^2}e^{-r^2/(2\\alpha)}$ に対する $\\log r$ の分散",
-  "topic": "$\\psi'(2)=\\frac{\\pi^2}6-1$ と，$p(r)=\\frac{r^3}{2\\alpha^2}e^{-r^2/(2\\alpha)}$ に対する $\\log r$ の分散",
+  "theme": "ガンマ関数と対数の平均・分散",
+  "topic": "ガンマ関数と対数の平均・分散",
   "statement": {
-   "tex": "ガンマ関数 $\\Gamma(s)=\\int_0^\\infty t^{s-1}e^{-t}dt$ について $\\left.\\frac{d^2}{ds^2}\\log\\Gamma(s)\\right|_{s=1}=\\frac{\\pi^2}6$ を用いてよい．\n\\begin{enumerate}\n  \\item $D_2=\\int_0^\\infty(\\log t)^2te^{-t}dt-\\left(\\int_0^\\infty(\\log t)\\,te^{-t}dt\\right)^2$ を求めよ．\n  \\item $\\alpha>0$ に対し $p(r)=\\dfrac{r^3}{2\\alpha^2}e^{-r^2/(2\\alpha)}$（$r>0$）が確率密度であることを示せ．\n  \\item $p$ に関する $\\log r$ の平均と分散を求めよ．ただしオイラー定数 $\\gamma=-\\Gamma'(1)$ を用いてよい．\n\\end{enumerate}"
+   "tex": "$s>0$ に対し $\\Gamma(s)=\\displaystyle\\int_0^\\infty t^{s-1}e^{-t}dt$，$L(s)=\\log\\Gamma(s)$ とおく．$\\Gamma$ は $s>0$ で $C^\\infty$ 級で，積分の中で $s$ について微分できる．$\\gamma=-\\Gamma^\\prime(1)$，$L^{\\prime\\prime}(1)=\\dfrac{\\pi^2}6=\\displaystyle\\sum_{k=1}^\\infty\\frac1{k^2}$ を用いてよい．$m$ を正の整数，$\\alpha>0$ とする．\n\\begin{enumerate}\n\\item 確率変数 $T$ の密度が $\\dfrac{t^{s-1}e^{-t}}{\\Gamma(s)}$（$t>0$）であるとき，$\\log T$ の平均は $L^\\prime(s)$，分散は $L^{\\prime\\prime}(s)$ であることを示せ．\n\\item $L^\\prime(m)$ と $L^{\\prime\\prime}(m)$ を求めよ．\n\\item $p(r)=c\\,r^{2m-1}e^{-r^2/(2\\alpha)}$（$r>0$）が確率密度となるように定数 $c$ を定めよ．また，確率変数 $R$ の密度が $p(r)$ のとき，$\\log R$ の平均と分散を求めよ．\n\\item (3) の $\\log R$ の分散を $v_m$ とするとき，$\\displaystyle\\lim_{m\\to\\infty}m\\,v_m$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\frac{\\pi^2}6-1$　(3) 平均 $\\frac12(1-\\gamma+\\log2\\alpha)$，分散 $\\frac14\\left(\\frac{\\pi^2}6-1\\right)$"
+   "tex": "(1) 証明 (2) $L'(m)=-\\gamma+\\displaystyle\\sum_{k=1}^{m-1}\\frac1k$，$L''(m)=\\dfrac{\\pi^2}6-\\displaystyle\\sum_{k=1}^{m-1}\\frac1{k^2}$ (3) $c=\\dfrac2{(2\\alpha)^m(m-1)!}$，平均 $\\dfrac12\\biggl(\\log2\\alpha-\\gamma+\\displaystyle\\sum_{k=1}^{m-1}\\frac1k\\biggr)$，分散 $\\dfrac14\\biggl(\\dfrac{\\pi^2}6-\\displaystyle\\sum_{k=1}^{m-1}\\frac1{k^2}\\biggr)$ (4) $\\dfrac14$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $D_2=(\\log\\Gamma)''(2)$．$\\log\\Gamma(s+1)=\\log s+\\log\\Gamma(s)$ より $(\\log\\Gamma)''(2)=(\\log\\Gamma)''(1)-1$．\n(2)(3) $u=r^2/(2\\alpha)$ とおくと $u$ はガンマ分布 $ue^{-u}du$ に従い，$\\log r=\\frac12(\\log u+\\log2\\alpha)$．$(\\log\\Gamma)'(2)=1-\\gamma$．"
+    "tex": "(1) 積分の中で微分すると\n\\[\\Gamma'(s)=\\int_0^\\infty(\\log t)t^{s-1}e^{-t}dt,\\qquad\\Gamma''(s)=\\int_0^\\infty(\\log t)^2t^{s-1}e^{-t}dt\\]\nなので，$E[\\log T]=\\frac{\\Gamma'(s)}{\\Gamma(s)}=L'(s)$，$E[(\\log T)^2]=\\frac{\\Gamma''(s)}{\\Gamma(s)}$．分散は $\\frac{\\Gamma''(s)}{\\Gamma(s)}-\\left(\\frac{\\Gamma'(s)}{\\Gamma(s)}\\right)^2=L''(s)$．\n\n(2) 部分積分から $\\Gamma(s+1)=s\\Gamma(s)$ なので，$L(s+1)=\\log s+L(s)$ で，$L'(s+1)=\\frac1s+L'(s)$，$L''(s+1)=-\\frac1{s^2}+L''(s)$．$\\Gamma(1)=1$ から $L'(1)=\\Gamma'(1)=-\\gamma$ なので\n\\[\\boldsymbol{L'(m)=-\\gamma+\\sum_{k=1}^{m-1}\\frac1k,\\qquad L''(m)=\\frac{\\pi^2}6-\\sum_{k=1}^{m-1}\\frac1{k^2}}.\\]\n\n(3) $t=\\frac{r^2}{2\\alpha}$ とおくと，$r=\\sqrt{2\\alpha t}$，$r\\,dr=\\alpha\\,dt$ なので\n\\[\\int_0^\\infty r^{2m-1}e^{-r^2/(2\\alpha)}dr=\\int_0^\\infty(2\\alpha t)^{m-1}e^{-t}\\alpha\\,dt=\\frac{(2\\alpha)^m}2(m-1)!.\\]\nよって $\\boldsymbol{c=\\frac2{(2\\alpha)^m(m-1)!}}$ で，このとき $T=\\frac{R^2}{2\\alpha}$ の密度は $\\frac{t^{m-1}e^{-t}}{\\Gamma(m)}$ である．$\\log R=\\frac12(\\log T+\\log2\\alpha)$ なので，(1)，(2) から\n\\[\\text{平均}\\ \\boldsymbol{\\frac12\\left(\\log2\\alpha-\\gamma+\\sum_{k=1}^{m-1}\\frac1k\\right)},\\qquad\\text{分散}\\ \\boldsymbol{\\frac14\\left(\\frac{\\pi^2}6-\\sum_{k=1}^{m-1}\\frac1{k^2}\\right)}.\\]\n\n(4) $4v_m=\\sum_{k=m}^\\infty\\frac1{k^2}$ である．$k\\ge m\\ge2$ で $\\frac1k-\\frac1{k+1}<\\frac1{k^2}<\\frac1{k-1}-\\frac1k$ なので，加えて $\\frac1m<4v_m<\\frac1{m-1}$．よって，$1<4mv_m<\\frac m{m-1}$ で，$\\lim_{m\\to\\infty}mv_m=\\boldsymbol{\\frac14}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $D_2=(\\log\\Gamma)''(2)$．$\\log\\Gamma(s+1)=\\log s+\\log\\Gamma(s)$ より $(\\log\\Gamma)''(2)=(\\log\\Gamma)''(1)-1$．\n(2)(3) $u=r^2/(2\\alpha)$ とおくと $u$ はガンマ分布 $ue^{-u}du$ に従い，$\\log r=\\frac12(\\log u+\\log2\\alpha)$．$(\\log\\Gamma)'(2)=1-\\gamma$．"
+   "tex": "$\\Gamma(s)$ を $s$ で微分すると，積分の中に $\\log t$ が現れる．(3) では，$t=\\frac{r^2}{2\\alpha}$ とおくと，$\\log r$ は $\\log t$ の1次式になる．"
   },
   "methods": [],
   "tags": [
