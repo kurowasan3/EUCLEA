@@ -3478,23 +3478,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 45,
-  "theme": "モーメント問題：$|\\int x^nf|\\le C^nn!$ ならフーリエ変換が解析的で一意性，対数正規分布の摂動 $x^{-1}e^{-(\\log x)^2/2}\\sin(2\\pi\\log x)$ はすべてのモーメントが 0（非一意性）",
-  "topic": "モーメント問題：$|\\int x^nf|\\le C^nn!$ ならフーリエ変換が解析的で一意性，対数正規分布の摂動 $x^{-1}e^{-(\\log x)^2/2}\\sin(2\\pi\\log x)$ はすべてのモーメントが 0（非一意性）",
+  "theme": "モーメントから関数は決まるか",
+  "topic": "モーメントから関数は決まるか",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\int|x|^n|f|\\le C^nn!$ ならば $\\hat f(\\xi)=\\int f(x)e^{-ix\\xi}dx$ は $|\\xi|<\\frac1C$ で解析的であることを示せ．\n  \\item さらに $\\int e^{\\varepsilon|x|}|f|<\\infty$ ならば $\\hat f$ は帯領域で解析的で，すべてのモーメントが $0$ なら $f=0$ を示せ．\n  \\item $g(x)=x^{-1}e^{-(\\log x)^2/2}\\sin(2\\pi\\log x)$（$x>0$）について $\\int_0^\\infty x^ng(x)dx=0$（$n=0,1,2,\\dots$）を示し，モーメントだけでは関数が決まらない例であることを説明せよ．\n\\end{enumerate}"
+   "tex": "$f$ を $\\mathbb R$ の上の可測関数で，すべての整数 $n\\ge0$ で $\\displaystyle\\int_{-\\infty}^\\infty|x|^n|f(x)|\\,dx<\\infty$ をみたすものとする．可積分関数は，そのフーリエ変換が恒等的に $0$ なら，ほとんどいたるところ $0$ であることを用いてよい．\n\\begin{enumerate}\n\\item ある $C>0$ があって，すべての $n\\ge0$ で $\\displaystyle\\int_{-\\infty}^\\infty|x|^n|f(x)|\\,dx\\le C^{n+1}n!$ なら，ある $\\varepsilon>0$ で $\\displaystyle\\int_{-\\infty}^\\infty e^{\\varepsilon|x|}|f(x)|\\,dx<\\infty$ であることを示せ．\n\\item (1) の結論が成り立つとする．すべての $n\\ge0$ で $\\displaystyle\\int_{-\\infty}^\\infty x^nf(x)\\,dx=0$ なら，ほとんどいたるところ $f=0$ であることを示せ．\n\\item $-1\\le c\\le1$ をみたす実数 $c$ に対し，$g_c(x)=\\dfrac1{\\sqrt{2\\pi}\\,x}e^{-(\\log x)^2/2}\\{1+c\\sin(2\\pi\\log x)\\}$（$x>0$），$g_c(x)=0$（$x\\le0$）とする．$g_c$ は確率密度関数であることを示し，$\\displaystyle\\int_0^\\infty x^ng_c(x)\\,dx$（$n=0,1,2,\\dots$）を求めよ．\n\\item どの $\\varepsilon>0$ についても，$\\displaystyle\\int_0^\\infty e^{\\varepsilon x}g_0(x)\\,dx=\\infty$ であることを，(2)，(3) を使って示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $x=e^t$ で $\\int e^{nt}e^{-t^2/2}\\sin2\\pi t\\,dt=e^{n^2/2}\\int e^{-(t-n)^2/2}\\sin2\\pi t\\,dt=0$"
+   "tex": "(1)(2)(4) 証明 (3) 証明，$e^{n^2/2}$（$c$ によらない）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\hat f^{(n)}(0)$ の評価で冪級数の収束半径 $\\ge\\frac1C$．\n(2) 一致の定理．\n(3) $\\sin2\\pi(s+n)=\\sin2\\pi s$ と奇関数性．"
+    "tex": "(1) $0<\\varepsilon<\\frac1C$ とする．項がすべて $0$ 以上なので，和と積分を交換できて\n\\[\\int_{-\\infty}^\\infty e^{\\varepsilon|x|}|f(x)|\\,dx=\\sum_{n=0}^\\infty\\frac{\\varepsilon^n}{n!}\\int_{-\\infty}^\\infty|x|^n|f(x)|\\,dx\\le C\\sum_{n=0}^\\infty(\\varepsilon C)^n<\\infty.\\]\n\n(2) $|\\operatorname{Im}\\zeta|<\\varepsilon$ に対し，$\\varphi(\\zeta)=\\int_{-\\infty}^\\infty f(x)e^{-i\\zeta x}dx$ とおく．$|f(x)e^{-i\\zeta x}|\\le|f(x)|e^{\\varepsilon|x|}$ なので，積分は絶対収束する．また，$|\\operatorname{Im}\\zeta|\\le\\varepsilon'<\\varepsilon$ では，$|x|^n|f(x)|e^{\\varepsilon'|x|}$ が $\\zeta$ によらない可積分関数なので，積分記号の下で何回でも微分でき，$\\varphi$ は正則で\n\\[\\varphi^{(n)}(0)=(-i)^n\\int_{-\\infty}^\\infty x^nf(x)\\,dx=0\\quad(n=0,1,2,\\dots).\\]\n$\\varphi$ の $0$ でのテイラー係数はすべて $0$ なので，一致の定理から，帯の全体で $\\varphi=0$．とくに，実数 $\\zeta$ で $0$ なので，$f$ のフーリエ変換は恒等的に $0$ で，ほとんどいたるところ $f=0$．\n\n(3) $|c|\\le1$ なので $g_c\\ge0$ である．$x=e^s$ とおくと，$\\frac{dx}x=ds$ で\n\\[\\int_0^\\infty x^ng_c(x)\\,dx=\\frac1{\\sqrt{2\\pi}}\\int_{-\\infty}^\\infty e^{ns-s^2/2}\\{1+c\\sin2\\pi s\\}\\,ds.\\]\n$ns-\\frac{s^2}2=\\frac{n^2}2-\\frac{(s-n)^2}2$ なので，$s=v+n$ とおくと，$\\sin2\\pi(v+n)=\\sin2\\pi v$ から\n\\[=\\frac{e^{n^2/2}}{\\sqrt{2\\pi}}\\int_{-\\infty}^\\infty e^{-v^2/2}\\{1+c\\sin2\\pi v\\}\\,dv=\\boldsymbol{e^{n^2/2}}.\\]\n$e^{-v^2/2}\\sin2\\pi v$ は奇関数なので，その積分は $0$ である．$n=0$ では $1$ なので，$g_c$ は確率密度関数である．\n\n(4) ある $\\varepsilon>0$ で $\\int_0^\\infty e^{\\varepsilon x}g_0(x)\\,dx<\\infty$ とする．$f=g_1-g_0$ とすると，$|f|\\le g_0$ なので，$f$ も (1) の結論をみたす．(3) から，$f$ のすべてのモーメントは $0$ なので，(2) から，ほとんどいたるところ $f=0$．しかし，$x>0$ で $f(x)=g_0(x)\\sin(2\\pi\\log x)$ は，$2\\log x$ が整数のときを除いて $0$ でないので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\hat f^{(n)}(0)$ の評価で冪級数の収束半径 $\\ge\\frac1C$．\n(2) 一致の定理．\n(3) $\\sin2\\pi(s+n)=\\sin2\\pi s$ と奇関数性．"
+   "tex": "$e^{\\varepsilon|x|}f$ が可積分なら，フーリエ変換は実軸を含む帯の上の正則関数に延び，$0$ での微分係数がモーメントになる．(3) では $x=e^s$ とおき，平方完成すると，$\\sin$ の項が奇関数の積分になる．"
   },
   "methods": [],
   "tags": [

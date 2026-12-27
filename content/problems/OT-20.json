@@ -3104,23 +3104,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "オルンシュタイン＝ウーレンベック型推移密度の結合密度とチャップマン＝コルモゴロフ",
-  "topic": "オルンシュタイン＝ウーレンベック型推移密度の結合密度とチャップマン＝コルモゴロフ",
+  "theme": "正規分布で動くマルコフ過程",
+  "topic": "正規分布で動くマルコフ過程",
   "statement": {
-   "tex": "時間的に一様なマルコフ過程 $\\{X(t)\\}$ $(X(0)=0)$ の推移密度を\n$p(y;x,h)=\\dfrac{1}{\\sqrt{2\\pi v(h)}}\\exp\\left\\{-\\dfrac{(x-ye^{-h})^2}{2v(h)}\\right\\}$，$v(h)=\\dfrac{1-e^{-2h}}{2}$ とする．\n\\begin{enumerate}\n\\item チャップマン＝コルモゴロフ方程式 $\\int p(y;z,h_1)p(z;x,h_2)\\,dz=p(y;x,h_1+h_2)$ が成り立つことを，平均と分散の比較で示せ．\n\\item $0<t_1<t_2$ に対し $(X(t_1),X(t_2))$ の結合密度を書き，$\\mathrm{Cov}\\{X(t_1),X(t_2)\\}$ を求めよ．\n\\item $t\\to\\infty$ のとき $X(t)$ の分布の極限を求めよ．\n\\end{enumerate}"
+   "tex": "$h>0$ に対し $v(h)=\\dfrac{1-e^{-2h}}2$ とし\n\\[p_h(y,x)=\\frac1{\\sqrt{2\\pi v(h)}}\\exp\\left(-\\frac{(x-ye^{-h})^2}{2v(h)}\\right)\\]\nとおく．確率過程 $X(t)$（$t\\ge0$）は，$0\\le t_0<t_1<\\cdots<t_k$ のとき，$X(t_0),\\dots,X(t_{k-1})$ を与えたときの $X(t_k)$ の条件付き分布が，密度 $p_{t_k-t_{k-1}}(X(t_{k-1}),x)$ をもつとする．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_{-\\infty}^\\infty p_{h_1}(y,z)p_{h_2}(z,x)\\,dz=p_{h_1+h_2}(y,x)$ を示せ．\n\\item $X(0)=0$ のとき，$0<s\\le t$ について，$X(s)$ と $X(t)$ の共分散を求めよ．\n\\item $X(t)$ の分布が $t$ によらないような，$X(0)$ の分布をすべて求めよ．また，そのときの $X(s)$ と $X(t)$ の共分散を求めよ．\n\\item $B(\\tau)$（$\\tau\\ge0$）を，$B(0)=0$ のブラウン運動（増分が独立で，$B(\\tau)-B(\\tau^\\prime)$（$\\tau>\\tau^\\prime$）が平均 $0$，分散 $\\tau-\\tau^\\prime$ の正規分布に従う過程）とする．$X(0)=0$ のとき，どの $0<t_1<\\cdots<t_k$ についても，$(X(t_1),\\dots,X(t_k))$ は，$Y(t)=e^{-t}B\\left(\\dfrac{e^{2t}-1}2\\right)$ から作った $(Y(t_1),\\dots,Y(t_k))$ と同じ分布に従うことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 2段階の合成は平均 $ye^{-h_1-h_2}$，分散 $e^{-2h_2}v(h_1)+v(h_2)=v(h_1+h_2)$ の正規分布．　(2) 結合密度 $p(0;x_1,t_1)p(x_1;x_2,t_2-t_1)$，$\\mathrm{Cov}=e^{-(t_2-t_1)}\\dfrac{1-e^{-2t_1}}{2}$．　(3) $N(0,\\tfrac12)$．"
+   "tex": "(1)(4) 証明 (2) $\\dfrac{e^{-(t-s)}-e^{-(t+s)}}2$ (3) 平均 $0$，分散 $\\dfrac12$ の正規分布だけ．共分散は $\\dfrac12e^{-|t-s|}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "正規分布の線形変換と独立な正規分布の和を用いる．共分散は $E\\{X(t_2)\\mid X(t_1)\\}=e^{-(t_2-t_1)}X(t_1)$ から得る．"
+    "tex": "$p_h(y,x)$ は，$x$ の関数として，$e^{-h}y+\\sqrt{v(h)}Z$（$Z$ は標準正規分布に従う）の密度である．\n\n(1) $Z_1,Z_2$ を独立な標準正規分布に従う確率変数とする．左辺は，$\\xi=e^{-h_1}y+\\sqrt{v(h_1)}Z_1$ としたときの，$e^{-h_2}\\xi+\\sqrt{v(h_2)}Z_2$ の密度である．これは\n\\[e^{-(h_1+h_2)}y+e^{-h_2}\\sqrt{v(h_1)}Z_1+\\sqrt{v(h_2)}Z_2\\]\nで，平均 $e^{-(h_1+h_2)}y$ の正規分布に従い，分散は\n\\[e^{-2h_2}\\cdot\\frac{1-e^{-2h_1}}2+\\frac{1-e^{-2h_2}}2=\\frac{1-e^{-2(h_1+h_2)}}2=v(h_1+h_2).\\]\nよって，密度は $p_{h_1+h_2}(y,x)$ である．\n\n(2) $X(s)$ は平均 $0$，分散 $v(s)$ の正規分布に従う．$X(s)$ を与えたときの $X(t)$ の条件付き平均は $e^{-(t-s)}X(s)$ なので，$E[X(t)]=0$ で，共分散は\n\\[E[X(s)X(t)]=e^{-(t-s)}E[X(s)^2]=e^{-(t-s)}\\cdot\\frac{1-e^{-2s}}2=\\boldsymbol{\\frac{e^{-(t-s)}-e^{-(t+s)}}2}\\]\n（$t=s$ でも正しい）．\n\n(3) $X(t)$ は，$e^{-t}X(0)+\\sqrt{v(t)}Z$（$Z$ は $X(0)$ と独立で標準正規分布に従う）と同じ分布に従う．$t\\to\\infty$ で $e^{-t}X(0)\\to0$，$v(t)\\to\\frac12$ なので，$X(t)$ の分布は，$X(0)$ の分布によらず，平均 $0$，分散 $\\frac12$ の正規分布に収束する．よって，$X(t)$ の分布が $t$ によらないなら，それはこの分布である．逆に，$X(0)$ がこの分布に従えば，$X(t)$ は平均 $0$，分散 $\\frac{e^{-2t}}2+\\frac{1-e^{-2t}}2=\\frac12$ の正規分布に従う．したがって，求める分布は\\textbf{平均0，分散} $\\boldsymbol{\\frac12}$ \\textbf{の正規分布}だけである．このとき，(2) と同じように，$s\\le t$ で $E[X(s)X(t)]=e^{-(t-s)}\\cdot\\frac12$ なので，共分散は $\\boldsymbol{\\frac12e^{-|t-s|}}$．\n\n(4) $\\tau(t)=\\frac{e^{2t}-1}2$ とおく．$\\tau$ は増加し，$\\tau(0)=0$ である．$t_0=0$ とし，$0<t_1<\\cdots<t_k$ とする．\n\\[Y(t_k)=e^{-(t_k-t_{k-1})}Y(t_{k-1})+e^{-t_k}\\{B(\\tau(t_k))-B(\\tau(t_{k-1}))\\}\\]\nで，第2項は，$Y(t_1),\\dots,Y(t_{k-1})$ と独立で，平均 $0$，分散\n\\[e^{-2t_k}\\cdot\\frac{e^{2t_k}-e^{2t_{k-1}}}2=\\frac{1-e^{-2(t_k-t_{k-1})}}2=v(t_k-t_{k-1})\\]\nの正規分布に従う．よって，$Y(t_1),\\dots,Y(t_{k-1})$ を与えたときの $Y(t_k)$ の条件付き密度は $p_{t_k-t_{k-1}}(Y(t_{k-1}),x)$ で，$Y(0)=0$．結合密度は，どちらの過程でも\n\\[p_{t_1}(0,x_1)p_{t_2-t_1}(x_1,x_2)\\cdots p_{t_k-t_{k-1}}(x_{k-1},x_k)\\]\nとなり，一致する．"
    }
   ],
   "idea": {
-   "tex": "正規分布の線形変換と独立な正規分布の和を用いる．共分散は $E\\{X(t_2)\\mid X(t_1)\\}=e^{-(t_2-t_1)}X(t_1)$ から得る．"
+   "tex": "$p_h(y,x)$ は，「$e^{-h}$ 倍して，独立な平均 $0$，分散 $v(h)$ の正規分布に従う量を加える」という1段階を表している．どの小問も，この言い換えで計算できる．"
   },
   "methods": [],
   "tags": [
@@ -8509,23 +8509,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "与えられた U(t) から寿命分布を復元し，再生関数になり得ない増加関数の例を示す",
-  "topic": "与えられた U(t) から寿命分布を復元し，再生関数になり得ない増加関数の例を示す",
+  "theme": "再生関数から寿命の分布を求める",
+  "topic": "再生関数から寿命の分布を求める",
   "statement": {
-   "tex": "$K=F$ の再生過程では $\\hat F(s)=\\hat U(s)/(1+\\hat U(s))$ により $U$ から $F$ が一意に定まる．\n\\begin{enumerate}\n\\item $U(t)=\\dfrac{4t}{3}+\\dfrac19\\left(1-e^{-3t/2}\\right)$ のとき $F(t)$ を求めよ．\n\\item (1) の $F$ について $\\mu$，$\\mu_2$ を求め，$\\lim\\{U(t)-t/\\mu\\}=\\frac{\\mu_2}{2\\mu^2}-1$ を確かめよ．\n\\item $U(t)=t+t^2$ は単調増加だが，どの寿命分布の再生関数にもならないことを示せ．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ を，独立で同じ分布に従う，正の値をとる確率変数とし，$F(t)=P(X_1\\le t)$ とする．$S_n=X_1+\\cdots+X_n$ とし，時間 $(0,t]$ に含まれる $S_n$（$n\\ge1$）の個数を $N(t)$，$U(t)=E[N(t)]$ とする．$U(t)$ は有限である．$s>0$ に対し，$\\widehat F(s)=E[e^{-sX_1}]$，$\\widehat U(s)=\\displaystyle\\int_{(0,\\infty)}e^{-st}\\,dU(t)$ とおく．$\\widehat F$ が等しい2つの分布は一致することを用いてよい．\n\\begin{enumerate}\n\\item $\\widehat F(s)=\\dfrac{\\widehat U(s)}{1+\\widehat U(s)}$ を示せ．\n\\item $\\lambda>0$ とする．$U(t)=\\lambda t$（$t\\ge0$）となる $F$ をすべて求めよ．\n\\item $U(t)=\\dfrac43t+\\dfrac19\\left(1-e^{-3t/2}\\right)$（$t\\ge0$）のとき，$F(t)$ を求めよ．\n\\item $h>0$，$t\\ge0$ のとき，$U(t+h)-U(t)\\le1+U(h)$ であることを示せ．また，$U(t)=t+t^2$ となる $F$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\hat U(s)=\\dfrac{\\hat F}{1-\\hat F}$ を逆に解いて $\\hat F(s)=\\dfrac12\\cdot\\dfrac1{s+1}+\\dfrac12\\cdot\\dfrac2{s+2}$，$F(t)=1-\\frac12e^{-t}-\\frac12e^{-2t}$．　(2) $\\mu=\\frac34$，$\\mu_2=\\frac54$ で $\\frac{5/4}{9/8}-1=\\frac19$ が $U$ の定数項と一致．　(3) $\\hat U(s)=\\frac1s+\\frac2{s^2}$ から $\\hat F(s)=\\frac{s+2}{s^2+s+2}$，$F'(t)=e^{-t/2}\\left(\\cos\\frac{\\sqrt7}{2}t+\\frac{3}{\\sqrt7}\\sin\\frac{\\sqrt7}{2}t\\right)$ は例えば $t=4$ で負（約 $-0.054$）なので分布関数の密度にならない．"
+   "tex": "(1)(4) 証明 (2) $F(t)=1-e^{-\\lambda t}$（$t\\ge0$） (3) $F(t)=1-\\dfrac12e^{-t}-\\dfrac12e^{-2t}$（$t\\ge0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ラプラス・スティルチェス変換で $\\hat F=\\hat U/(1+\\hat U)$ を作り逆変換する．(3) は得られた「密度」の符号を調べる．"
+    "tex": "(1) $N(t)=\\sum_{n\\ge1}1_{\\{S_n\\le t\\}}$ なので，$U(t)=\\sum_{n\\ge1}P(S_n\\le t)$．$X_i$ は独立なので $E[e^{-sS_n}]=\\widehat F(s)^n$ で，$X_1>0$ から $0<\\widehat F(s)<1$．よって\n\\[\\widehat U(s)=\\sum_{n=1}^\\infty E[e^{-sS_n}]=\\sum_{n=1}^\\infty\\widehat F(s)^n=\\frac{\\widehat F(s)}{1-\\widehat F(s)}.\\]\nこれを $\\widehat F(s)$ について解くと，示す式が得られる．\n\n(2) $\\widehat U(s)=\\int_0^\\infty e^{-st}\\lambda\\,dt=\\frac\\lambda s$ なので，(1) から $\\widehat F(s)=\\frac\\lambda{s+\\lambda}$．これは密度 $\\lambda e^{-\\lambda t}$ の指数分布のものなので，$\\boldsymbol{F(t)=1-e^{-\\lambda t}}$ に限る．逆に，この $F$ では，(1) の計算から $\\widehat U(s)=\\frac\\lambda s$ である．$S_n$ の密度は $\\frac{\\lambda^nt^{n-1}}{(n-1)!}e^{-\\lambda t}$ で，$n\\ge1$ についての和は $\\lambda$ なので，$U(t)=\\lambda t$ となる．\n\n(3) $\\frac{dU}{dt}=\\frac43+\\frac16e^{-3t/2}$ なので\n\\[\\widehat U(s)=\\frac4{3s}+\\frac1{6s+9}=\\frac{3s+4}{s(2s+3)},\\qquad1+\\widehat U(s)=\\frac{2(s+1)(s+2)}{s(2s+3)}.\\]\nよって\n\\[\\widehat F(s)=\\frac{3s+4}{2(s+1)(s+2)}=\\frac12\\cdot\\frac1{s+1}+\\frac12\\cdot\\frac2{s+2}.\\]\nこれは，密度 $\\frac12e^{-t}+\\frac12\\cdot2e^{-2t}$ の分布のものなので，$\\boldsymbol{F(t)=1-\\frac12e^{-t}-\\frac12e^{-2t}}$．\n\n(4) $U(t+h)-U(t)$ は，$(t,t+h]$ に含まれる $S_n$ の個数の期待値である．$t<S_m\\le t+h$ となる最小の $m$ を $M$ とする（なければ個数は $0$）．$M=m$ であることは $X_1,\\dots,X_m$ で決まり，$S_{m+j}-S_m=X_{m+1}+\\cdots+X_{m+j}$（$j\\ge1$）は，これと独立で，$S_j$（$j\\ge1$）と同じ分布に従う．$(t,t+h]$ に含まれる $S_{m+j}$ は $S_{m+j}-S_m\\le h$ をみたすので，$M=m$ のもとでの個数の期待値は，$1+U(h)$ 以下である．$m$ について加えると\n\\[U(t+h)-U(t)\\le\\sum_mP(M=m)\\{1+U(h)\\}\\le1+U(h).\\]\n\n$U(t)=t+t^2$ とすると，$h=1$ で，左辺は $1+2t+1=2t+2$，右辺は $1+2=3$ なので，$t>\\frac12$ で不等式が成り立たない．よって，このような $F$ はない．"
    }
   ],
   "idea": {
-   "tex": "ラプラス・スティルチェス変換で $\\hat F=\\hat U/(1+\\hat U)$ を作り逆変換する．(3) は得られた「密度」の符号を調べる．"
+   "tex": "$U(t)=\\sum_nP(S_n\\le t)$ なので，$\\widehat U$ は $\\widehat F$ の等比級数になる．(4) では，$t$ のあとの最初の $S_n$ から先は，はじめからやり直すのと同じであることを使う．"
   },
   "methods": [],
   "tags": [

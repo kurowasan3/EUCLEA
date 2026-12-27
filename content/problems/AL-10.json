@@ -5757,23 +5757,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "PID $R\\subset S\\subset F$ の中間環は局所化：$\\alpha=\\frac ab$（既約分数）なら $\\frac1b\\in S$，$k[x^2,x^3]\\subset k[x]$ では不成立",
-  "topic": "PID $R\\subset S\\subset F$ の中間環は局所化：$\\alpha=\\frac ab$（既約分数）なら $\\frac1b\\in S$，$k[x^2,x^3]\\subset k[x]$ では不成立",
+  "theme": "整域とその商体の間にある環",
+  "topic": "整域とその商体の間にある環",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $R$ が PID，$F$ がその商体，$R\\subset S\\subset F$ を中間環とする．$\\alpha=\\frac ab\\in S$（$\\gcd(a,b)=1$）なら $\\frac1b\\in S$ を示せ．\n  \\item (1) から $S=T^{-1}R$（$T$ は $S$ の単元となる $R$ の元全体）を示せ．\n  \\item $R=k[x^2,x^3]$，$S=k[x]$ で (1) が成り立たないことを示せ．\n\\end{enumerate}"
+   "tex": "$R$ を整域，$F$ を $R$ の商体とし，$R\\subset S\\subset F$ となる環 $S$ を考える．$S$ の可逆元となる $R$ の元の全体を $T_S$ とし，$R$ の，$0$ を含まず，$1$ を含み，積で閉じた部分集合 $T$ に対し，$T^{-1}R=\\left\\{\\frac ab\\mid a\\in R,\\ b\\in T\\right\\}$ とおく．(1)，(2) では，$R$ は PID（すべてのイデアルが1つの元で生成される整域）とする．\n\\begin{enumerate}\n\\item $a,b\\in R$，$b\\ne0$ が，可逆元以外の公約数をもたず，$\\frac ab\\in S$ なら，$\\frac1b\\in S$ であることを示せ．\n\\item $S=T_S^{-1}R$ であることを示し，$S$ も PID であることを示せ．\n\\item $\\mathbb Q$ の部分環（$1$ を含むもの）の全体は，素数の集合の全体と1対1に対応することを示せ．\n\\item $k$ を体とし，$R=k[x^2,x^3]$，$S=k[x]$ とする．$S$ は，$R$ のどの $T$ による $T^{-1}R$ とも一致しないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $ua+vb=1$ から $\\frac1b=u\\alpha+v\\in S$　(3) $x=\\frac{x^3}{x^2}$ だが $S$ の単元は定数のみで $x\\notin R$"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $x$ をどう分数表示しても分母が $S$ の単元なら $x\\in R$ となって矛盾．"
+    "tex": "(1) $a,b$ の生成するイデアルは1つの元 $d$ で生成され，$d$ は $a,b$ の公約数なので可逆元である．よって，$ua+vb=1$ となる $u,v\\in R$ があり，$\\frac1b=u\\cdot\\frac ab+v\\in S$．\n\n(2) $b\\in T_S$ なら $\\frac1b\\in S$ なので，$T_S^{-1}R\\subset S$．逆に，$\\alpha\\in S$ とする．$R$ は一意分解整域なので，$\\alpha=\\frac ab$ と，可逆元以外の公約数をもたない $a,b$ で表せる．(1) から $\\frac1b\\in S$ なので $b\\in T_S$ で，$\\alpha\\in T_S^{-1}R$．よって $S=T_S^{-1}R$ である．\n\n$J$ を $S$ のイデアルとする．$J\\cap R$ は $R$ のイデアルなので，1つの元 $c$ で生成される．$\\frac ab\\in J$（$a\\in R$，$b\\in T_S$）なら，$a=b\\cdot\\frac ab\\in J\\cap R$ なので，$a=ca'$（$a'\\in R$）で，$\\frac ab=c\\cdot\\frac{a'}b\\in cS$．よって $J=cS$ で，$S$ は PID である．\n\n(3) $\\mathbb Q$ の部分環 $S$ は $\\mathbb Z$ を含み，$\\mathbb Z$ は PID である．$S$ に対し，$P_S=\\{p\\mid p\\text{ は素数},\\ \\frac1p\\in S\\}$ とおく．整数 $b\\ne0$ について，$\\frac1b\\in S$ であることは，$b$ のすべての素因数が $P_S$ に属することと同値である（$p\\mid b$ なら $\\frac1p=\\frac bp\\cdot\\frac1b$）．よって，$T_S$ は $P_S$ で決まり，(2) から $S=T_S^{-1}\\mathbb Z$ も $P_S$ で決まるので，$S\\mapsto P_S$ は単射である．\n\n逆に，素数の集合 $P$ に対し，$P$ の素数だけの積（$1$ を含む）の全体を $T$ とすると，$S=T^{-1}\\mathbb Z$ は部分環である．$P\\subset P_S$ で，素数 $q\\notin P$ について $\\frac1q=\\frac ab$（$b\\in T$）とすると $b=qa$ となり，$b$ の素因数がすべて $P$ に属することに反する．よって $P_S=P$ で，全射である．\n\n(4) $T^{-1}R=S$ となる $T$ があるとする．$b\\in T$ なら $\\frac1b\\in S$ なので，$b$ は $k[x]$ の可逆元，すなわち $0$ でない定数である．$k\\subset R$ だから，$T^{-1}R=R$．しかし，$R$ の元には $x$ の1次の項がないので，$x\\in S$ は $R$ に属さず，$S\\ne R$ となって矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(3) $x$ をどう分数表示しても分母が $S$ の単元なら $x\\in R$ となって矛盾．"
+   "tex": "PID では，公約数のない $a,b$ に対して $ua+vb=1$ となる $u,v$ がある．両辺を $b$ で割れば，$\\frac1b$ が $\\frac ab$ と $R$ の元で表される．"
   },
   "methods": [],
   "tags": [
@@ -22160,23 +22160,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "平面曲線の特異点の不変量による同型類の判別",
-  "topic": "平面曲線の特異点の不変量による同型類の判別",
+  "theme": "曲線 $y^a=x^b$ の同型類",
+  "topic": "曲線 $y^a=x^b$ の同型類",
   "statement": {
-   "tex": "$\\mathbb A^2_{\\mathbb C}$ 内の曲線 $X_1=V(y-x^3)$，$X_2=V(y^2-x^3)$，$X_3=V(y^2-x^2-x^3)$，$X_4=V(y^2-x^5)$，$X_5=V(y^3-x^4)$ を考える．\n\\begin{enumerate}\n  \\item $X_2,X_4,X_5$ の座標環が $\\mathbb C[t^2,t^3]$，$\\mathbb C[t^2,t^5]$，$\\mathbb C[t^3,t^4]$ と同型であることを示し，$\\delta=\\dim_{\\mathbb C}\\mathbb C[t]/R$ をそれぞれ求めよ．\n  \\item $X_1,\\dots,X_5$ はどの二つも同型でないことを示せ．\n  \\item $X_2\\to X_1$ のような全単射な射は存在するが同型でないことを，正規化 $\\mathbb A^1\\to X_2$ を例に説明せよ．\n\\end{enumerate}"
+   "tex": "$a,b$ を，$2\\le a<b$ をみたす互いに素な整数とし，$R_{a,b}=\\mathbb C[x,y]/(y^a-x^b)$ とおく．$1$ 変数の多項式環 $\\mathbb C[t]$ は整閉であること，$\\mathbb C[t]$ の $\\mathbb C$ 上の自己同型は $t\\mapsto ct+d$（$c\\ne0$）で与えられることを用いてよい．\n\\begin{enumerate}\n\\item $x\\mapsto t^a$，$y\\mapsto t^b$ により，$R_{a,b}$ は $\\mathbb C[t]$ の部分環 $\\mathbb C[t^a,t^b]$ と同型であることを示せ．\n\\item (1) の同型で $R_{a,b}\\subset\\mathbb C[t]$ とみるとき，$\\dim_{\\mathbb C}\\mathbb C[t]/R_{a,b}$ を求めよ．\n\\item $R_{a,b}$ と $R_{a',b'}$ が $\\mathbb C$ 上の環として同型なのは，$(a,b)=(a',b')$ のときに限ることを示せ．\n\\item $R'=\\mathbb C[x,y]/(y^2-x^2-x^3)$ は，$x\\mapsto t^2-1$，$y\\mapsto t(t^2-1)$ により $\\{f\\in\\mathbb C[t]\\mid f(1)=f(-1)\\}$ と同型で，$\\dim_{\\mathbb C}\\mathbb C[t]/R'=\\dim_{\\mathbb C}\\mathbb C[t]/R_{2,3}$ であるが，$R'$ と $R_{2,3}$ は同型でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\delta=1,2,3$（数値半群の欠落 $\\{1\\}$，$\\{1,3\\}$，$\\{1,2,5\\}$）　(2) $X_1$ は非特異，$X_3$ は特異点で 2 本の分枝（結節点），$X_2,X_4,X_5$ は分枝 1 本で $\\delta$ が異なる　(3) $t\\mapsto(t^2,t^3)$ は全単射だが逆写像は多項式でない"
+   "tex": "(1)(3)(4) 証明 (2) $\\dfrac{(a-1)(b-1)}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\delta$ と分枝数は特異点の局所環の同型不変量．$X_3$ の正規化は $t\\mapsto(t^2-1,t(t^2-1))$ で $\\delta=1$ だが 2 点が 1 点に写る．"
+    "tex": "(1) $(t^b)^a=(t^a)^b$ なので，準同型 $R_{a,b}\\to\\mathbb C[t^a,t^b]$ が定まり，全射である．$y^a=x^b$ を使うと，$R_{a,b}$ の元は $x^iy^j$（$i\\ge0$，$0\\le j<a$）の1次結合で書ける．$x^iy^j$ の像は $t^{ai+bj}$ で，$ai+bj=ai'+bj'$ なら，$a,b$ が互いに素だから $j\\equiv j'\\pmod a$，したがって $j=j'$，$i=i'$．よって，像は1次独立で，準同型は単射である．\n\n(2) (1) から，$R_{a,b}$ は $t^{ai+bj}$（$i\\ge0$，$0\\le j<a$）で張られる．求める次元は，この形に書けない $0$ 以上の整数の個数である．$bj$（$0\\le j<a$）は，$a$ で割った余りがすべて異なり，余りが $bj$ と等しい整数のうち，書けないのは $bj$ より小さいもので，$\\left[\\frac{bj}a\\right]$ 個ある．$1\\le j\\le a-1$ では $\\frac{bj}a$ は整数でないので\n\\[\\left[\\frac{bj}a\\right]+\\left[\\frac{b(a-j)}a\\right]=b-1.\\]\n$j=1,\\dots,a-1$ について加えると，求める和の2倍が $(a-1)(b-1)$ となるので，次元は $\\boldsymbol{\\frac{(a-1)(b-1)}2}$．\n\n(3) $\\varphi:R_{a,b}\\to R_{a',b'}$ を同型とする．$ub-va=1$ となる正の整数 $u,v$ をとると $t=\\frac{(t^b)^u}{(t^a)^v}$ なので，$R_{a,b}$ の商体は $\\mathbb C(t)$ で，$t$ は $R_{a,b}$ の上で整（$t^a\\in R_{a,b}$）だから，$R_{a,b}$ の整閉包は $\\mathbb C[t]$ である．$R_{a',b'}$ も同じなので，$\\varphi$ は $\\mathbb C[t]$ の自己同型 $t\\mapsto ct+d$ に延びる．\n\n$\\mathfrak c=\\{f\\in\\mathbb C[t]\\mid f\\,\\mathbb C[t]\\subset R_{a,b}\\}$ は $\\mathbb C[t]$ のイデアルである．(2) から，十分大きいすべての $n$ で $t^n\\in R_{a,b}$ なので，$\\mathfrak c$ は $t$ のあるべきを含む．また，$a\\ge2$ から $t\\notin R_{a,b}$ なので，$1\\notin\\mathfrak c$．よって，$\\mathfrak c$ の元に共通な零点は $t=0$ だけである．$R_{a',b'}$ でも同じで，$\\varphi$ はこれらのイデアルを対応させるので，$t=0$ を保ち，$d=0$．よって $\\varphi(t^n)=c^nt^n$ で，$t^n\\in R_{a,b}$ と $t^n\\in R_{a',b'}$ は同値である（どちらの環も，含まれる $t^n$ で張られる）．\n\n$t^n\\in R_{a,b}$ となる最小の $n\\ge1$ は $a$ で，$a$ の倍数でない最小の $n$ は $b$ である．よって，$a=a'$，$b=b'$．\n\n(4) $\\{t(t^2-1)\\}^2=t^2(t^2-1)^2=x^2(x+1)$ なので，準同型が定まる．$R'$ の元は $p(x)+q(x)y$（$p,q$ は多項式）と書け，その像は $p(t^2-1)+t(t^2-1)q(t^2-1)$ である．偶関数の部分と奇関数の部分に分けると，像が $0$ なら $p=q=0$ なので，単射である．$f\\in\\mathbb C[t]$ を $f=A(t^2)+tB(t^2)$ と書くと，$f(1)=f(-1)$ は $B(1)=0$，すなわち $B(t^2)$ が $t^2-1$ で割り切れることと同値なので，像は $\\{f\\mid f(1)=f(-1)\\}$ である．よって $\\dim\\mathbb C[t]/R'=1$ で，(2) の $\\frac{(2-1)(3-1)}2=1$ と等しい．\n\n同型 $R_{2,3}\\to R'$ があれば，(3) と同じように整閉包 $\\mathbb C[t]$ の自己同型 $\\psi:t\\mapsto ct+d$ に延びる（$R'$ でも $\\frac yx$ の像が $t$ で，$t^2=x+1$ から整閉包は $\\mathbb C[t]$）．$R'$ の元はすべて $t=1$ と $t=-1$ で同じ値をとるので，$R_{2,3}$ の元はすべて，異なる2点 $c+d,-c+d$ で同じ値をとる．しかし，$t^2,t^3$ の値がともに等しい2点は，$0$ でなければ比 $\\frac{t^3}{t^2}=t$ が等しく，一方が $0$ なら他方も $0$ なので，一致する．これは矛盾である．"
    }
   ],
   "idea": {
-   "tex": "$\\delta$ と分枝数は特異点の局所環の同型不変量．$X_3$ の正規化は $t\\mapsto(t^2-1,t(t^2-1))$ で $\\delta=1$ だが 2 点が 1 点に写る．"
+   "tex": "$R_{a,b}$ は，$ai+bj$ の形の指数の $t^n$ で張られる．環の同型は整閉包 $\\mathbb C[t]$ の同型に延び，特別な点 $t=0$ を保つので，$t\\mapsto ct$ の形に限られる．"
   },
   "methods": [],
   "tags": [

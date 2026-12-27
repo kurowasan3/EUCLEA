@@ -5961,23 +5961,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "環の自己同型群で独立性が崩れると不変環の対応が単射でなくなる例 F3[x]/(x^3)",
-  "topic": "環の自己同型群で独立性が崩れると不変環の対応が単射でなくなる例 F3[x]/(x^3)",
+  "theme": "可換環の自己同型群と不変元",
+  "topic": "可換環の自己同型群と不変元",
   "statement": {
-   "tex": "環 $B$ の有限自己同型群 $G$ の部分群 $H$ に対し $\\mathcal{F}(H)=\\{b\\in B\\mid\\sigma(b)=b\\ (\\forall\\sigma\\in H)\\}$ とおく．\n\\begin{enumerate}\n\\item 自己同型の 1 次独立性（$\\sum_\\sigma b_\\sigma\\sigma(x)=0\\ (\\forall x)$，$b_\\sigma\\in\\mathcal{F}(G)$ ならすべて $b_\\sigma=0$）が成り立てば $H_1\\ne H_2\\Rightarrow\\mathcal{F}(H_1)\\ne\\mathcal{F}(H_2)$ を示せ．\n\\item $B=\\mathbf{F}_3[x]/(x^3)$ で $\\sigma:x\\mapsto x+x^2$，$\\tau:x\\mapsto -x$ は自己同型で，$\\langle\\sigma\\rangle\\ne\\langle\\tau\\rangle$ だが $\\mathcal{F}(\\langle\\sigma\\rangle)=\\mathcal{F}(\\langle\\tau\\rangle)$ であることを示せ．\n\\item (2) の $G=\\langle\\sigma,\\tau\\rangle$ について 1 次独立性が成り立たないことを，具体的な関係式で示せ．\n\\end{enumerate}"
+   "tex": "$B$ を $1\\ne0$ の可換環，$\\Gamma$ を $B$ の有限個の自己同型からなる群とし，部分群 $H$ に対し $B^H=\\{b\\in B\\mid\\sigma(b)=b\\ (\\sigma\\in H)\\}$ とおく．「$b_\\sigma\\in B^\\Gamma$（$\\sigma\\in\\Gamma$）が，すべての $z\\in B$ で $\\displaystyle\\sum_{\\sigma\\in\\Gamma}b_\\sigma\\sigma(z)=0$ をみたすなら，すべての $b_\\sigma$ は $0$ である」という条件を (I) とする．\n\\begin{enumerate}\n\\item (I) が成り立つとき，$\\Gamma$ の部分群 $H_1\\ne H_2$ について，$B^{H_1}\\ne B^{H_2}$ であることを示せ．\n\\item $B$ が体なら，(I) が成り立つことを示せ．\n\\item $B=\\mathbb F_3[x]/(x^3)$ とし，$\\sigma,\\tau$ を，$\\sigma(x)=x+x^2$，$\\tau(x)=-x$ をみたす $B$ の自己同型とする．$\\sigma,\\tau$ の生成する群 $\\Gamma$ の位数を求め，$\\Gamma$ のすべての部分群 $H$ について，$B^H$ を求めよ．\n\\item (3) の $\\Gamma$ について，(I) が成り立たないことを示す関係式 $\\displaystyle\\sum_\\sigma b_\\sigma\\sigma(z)=0$ の例を1つ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\tau\\in H_1\\setminus H_2$ をとり，$\\mathcal{F}(H_1)=\\mathcal{F}(H_2)$ なら $\\tau(\\mathrm{Tr}_{H_2}x)=\\mathrm{Tr}_{H_2}x$ から $\\sum_{\\eta\\in H_2}(\\tau\\eta-\\eta)=0$ が非自明な関係となり矛盾．　(2) $z=a+bx+cx^2$ に対し $\\sigma(z)-z=bx^2$，$\\tau(z)-z=-2bx=bx$ で，ともに不変環は $\\mathbf{F}_3+\\mathbf{F}_3x^2$．$\\sigma$ は位数 3，$\\tau$ は位数 2．　(3) $x^2\\sigma(z)-x^2z=bx^4=0$．係数 $\\pm x^2\\in\\mathcal{F}(G)$ で非自明．"
+   "tex": "(1)(2) 証明 (3) 位数 $6$．$H$ が単位元だけなら $B^H=B$，ほかの部分群ではすべて $B^H=\\{a+cx^2\\mid a,c\\in\\mathbb F_3\\}$ (4) 例：$x^2\\sigma(z)-x^2z=0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$(x+x^2)^3=0$ なので $\\sigma$ は well-defined．$G\\cong S_3$（$\\tau\\sigma\\tau^{-1}=\\sigma^{-1}$）．冪零元が係数に入るため独立性が崩れる．"
+    "tex": "(1) $B^{H_1}=B^{H_2}$ とする．$H_1\\ne H_2$ なので，必要なら番号を入れ替えて，$\\rho\\in H_1$，$\\rho\\notin H_2$ となる $\\rho$ がある．$z\\in B$ に対し，$s(z)=\\sum_{\\eta\\in H_2}\\eta(z)$ は $B^{H_2}=B^{H_1}$ に属するので，$\\rho(s(z))=s(z)$，すなわち\n\\[\\sum_{\\eta\\in H_2}(\\rho\\eta)(z)-\\sum_{\\eta\\in H_2}\\eta(z)=0.\\]\n$\\rho\\eta$（$\\eta\\in H_2$）は $H_2$ に属さず，互いに異なる．よって，これは係数が $\\pm1$ と $0$ の関係式で，$\\pm1\\in B^\\Gamma$ は $0$ でないので，(I) に反する．\n\n(2) $B$ を体とし，(I) が成り立たないとする．すべてが $0$ ではない係数 $b_\\sigma$ をもつ関係式のうち，$0$ でない係数の個数が最小のものを，$\\sum_{i=1}^mb_i\\sigma_i(z)=0$（$b_i\\ne0$，$\\sigma_i$ は互いに異なる，係数は $B$ の元でよいとする）とする．$m=1$ なら，$z=1$ として $b_1=0$ となり矛盾するので，$m\\ge2$．$\\sigma_1(w)\\ne\\sigma_2(w)$ となる $w\\in B$ をとる．$z$ を $wz$ に替えた式から，もとの式の $\\sigma_1(w)$ 倍を引くと\n\\[\\sum_{i=2}^mb_i\\{\\sigma_i(w)-\\sigma_1(w)\\}\\sigma_i(z)=0.\\]\n$i=2$ の係数は，$B$ が体なので $0$ でなく，$0$ でない係数の個数は $m-1$ 以下である．これは最小性に反する．\n\n(3) $z=a+bx+cx^2$（$a,b,c\\in\\mathbb F_3$）とする．$x^3=0$ から，$(x+x^2)^2=x^2$ なので\n\\[\\sigma(z)=a+bx+(b+c)x^2,\\qquad\\tau(z)=a-bx+cx^2.\\]\nよって，$\\sigma^k(x)=x+kx^2$ で，$\\sigma$ の位数は $3$，$\\tau$ の位数は $2$．$\\tau\\sigma\\tau(x)=\\tau(\\sigma(-x))=\\tau(-x-x^2)=x-x^2=\\sigma^{-1}(x)$ なので，$\\tau\\sigma\\tau=\\sigma^{-1}$．したがって，$\\Gamma$ の元は $\\sigma^k,\\sigma^k\\tau$（$k=0,1,2$）で，$\\sigma^k(x)=x+kx^2$，$\\sigma^k\\tau(x)=-x-kx^2$ は互いに異なるから，位数は $\\boldsymbol6$ である．\n\n$x^2$ は $\\sigma,\\tau$ で動かないので，$\\{a+cx^2\\}$ の元は $\\Gamma$ のどの元でも動かない．$\\Gamma$ の単位元でない元は，$\\sigma^k$（$k=1,2$）か $\\sigma^k\\tau$ で\n\\[\\sigma^k(z)-z=kbx^2,\\qquad\\sigma^k\\tau(z)-z=-2bx-kbx^2=bx-kbx^2\\]\nだから，どの元についても，$z$ が動かないのは $b=0$ のときに限る．よって，$\\boldsymbol{B^{\\{1\\}}=B}$ で，単位元以外の元を含む部分群ではすべて，$\\boldsymbol{B^H=\\{a+cx^2\\mid a,c\\in\\mathbb F_3\\}}$ である．\n\n(4) $x^2\\in B^\\Gamma$ で，(3) から $x^2\\{\\sigma(z)-z\\}=bx^4=0$．よって，すべての $z\\in B$ で\n\\[\\boldsymbol{x^2\\sigma(z)-x^2z=0}\\]\nが成り立つ．$x^2\\ne0$ なので，(I) は成り立たない．"
    }
   ],
   "idea": {
-   "tex": "$(x+x^2)^3=0$ なので $\\sigma$ は well-defined．$G\\cong S_3$（$\\tau\\sigma\\tau^{-1}=\\sigma^{-1}$）．冪零元が係数に入るため独立性が崩れる．"
+   "tex": "(1) では，$H_2$ の元で移したものの和 $\\sum_{\\eta\\in H_2}\\eta(z)$ が $B^{H_2}$ に属することを使う．$B^{H_1}=B^{H_2}$ なら，これは $H_1$ の元でも動かない．"
   },
   "methods": [],
   "tags": [

@@ -2441,23 +2441,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\int_0^\\infty e^{-x}f(nx)dx$ とチェザロ平均（アーベル型定理）",
-  "topic": "$\\int_0^\\infty e^{-x}f(nx)dx$ とチェザロ平均（アーベル型定理）",
+  "theme": "重みをつけた積分と長い区間の平均",
+  "topic": "重みをつけた積分と長い区間の平均",
   "statement": {
-   "tex": "$f$ を $[0,\\infty)$ 上の有界連続関数とする．\n\\begin{enumerate}\n  \\item $f(x)=\\sin x$ のとき，$f(nx)$ は各点収束しないが $\\int_0^\\infty e^{-x}f(nx)dx\\to0$ となることを確かめよ．\n  \\item $\\frac1T\\int_0^Tf(t)dt\\to\\alpha$（$T\\to\\infty$）ならば $\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty e^{-x}f(nx)dx=\\alpha$ を示せ．\n  \\item $\\lim_{x\\to\\infty}f(x)=\\alpha$ ならば (2) の仮定が成り立つことを示し，さらに $\\lim\\int_0^\\infty e^{-x^2}f(nx)dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f$ を，$[0,\\infty)$ の上の有界な連続関数とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty e^{-x}\\sin(nx)\\,dx$ を求めよ．\n\\item $\\varphi$ を $[0,\\infty)$ の上の $C^1$ 級関数とし，$\\displaystyle\\int_0^\\infty|\\varphi(x)|\\,dx<\\infty$，$\\displaystyle\\int_0^\\infty x|\\varphi^\\prime(x)|\\,dx<\\infty$ とする．$\\displaystyle\\lim_{T\\to\\infty}\\frac1T\\int_0^Tf(t)\\,dt=\\alpha$ なら，$\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty\\varphi(x)f(nx)\\,dx=\\alpha\\int_0^\\infty\\varphi(x)\\,dx$ であることを示せ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty e^{-x^2}|\\sin nx|\\,dx$ を求めよ．\n\\item $f(x)=\\cos(\\log(1+x))$ のとき，$\\displaystyle\\int_0^\\infty e^{-x}f(nx)\\,dx$ は，$n\\to\\infty$ で収束しないことを示せ．ただし，$\\displaystyle\\int_0^\\infty e^{-x}x^i\\,dx\\ne0$（$x^i=e^{i\\log x}$）であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\int_0^\\infty e^{-x}\\sin nx\\,dx=\\frac n{1+n^2}\\to0$　(2) 証明　(3) $\\dfrac{\\sqrt\\pi}2\\alpha$"
+   "tex": "(1) $0$ (2)(4) 証明 (3) $\\dfrac1{\\sqrt\\pi}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 部分積分．\n(2) $s=\\frac1n$，$\\int_0^\\infty e^{-x}f(nx)dx=s\\int_0^\\infty e^{-st}f(t)dt$．$F(T)=\\int_0^Tf$ とおき部分積分：$=s^2\\int_0^\\infty e^{-st}F(t)dt$（$F$ は高々1次増大）．$F(t)=\\alpha t+\\varepsilon(t)t$，$\\varepsilon(t)\\to0$．$s^2\\int e^{-st}\\alpha t\\,dt=\\alpha$，誤差は $t\\leqq T_0$ と $t>T_0$ に分けて評価．\n(3) 前半はチェザロ平均の基本性質．後半は $f(nx)\\to\\alpha$（$x>0$），$|e^{-x^2}f(nx)|\\leqq Me^{-x^2}$ で優収束定理．"
+    "tex": "(1) 部分積分を2回して，$\\int_0^\\infty e^{-x}\\sin nx\\,dx=\\frac n{1+n^2}$ なので，極限は $\\boldsymbol0$．\n\n(2) $|f|\\le M$ とする．$x\\varphi(x)=\\int_0^x\\{\\varphi(s)+s\\varphi'(s)\\}\\,ds$ で，$\\varphi(s)$ と $s\\varphi'(s)$ は可積分なので，$x\\varphi(x)$ は $x\\to\\infty$ で収束する．極限が $0$ でなければ，$|\\varphi(x)|$ は大きい $x$ で $\\frac cx$（$c>0$）以上となり，可積分であることに反する．よって $x\\varphi(x)\\to0$ で，とくに\n\\[\\int_0^\\infty\\varphi(x)\\,dx=-\\int_0^\\infty x\\varphi'(x)\\,dx.\\]\n$G_n(x)=\\int_0^xf(ns)\\,ds$ とおく．$x>0$ のとき，$G_n(x)=x\\cdot\\frac1{nx}\\int_0^{nx}f(t)\\,dt\\to\\alpha x$（$n\\to\\infty$）で，$|G_n(x)|\\le Mx$．$|\\varphi(x)G_n(x)|\\le M|x\\varphi(x)|\\to0$（$x\\to\\infty$）なので，部分積分により\n\\[\\int_0^\\infty\\varphi(x)f(nx)\\,dx=-\\int_0^\\infty\\varphi'(x)G_n(x)\\,dx.\\]\n$|\\varphi'(x)G_n(x)|\\le Mx|\\varphi'(x)|$ は $n$ によらない可積分関数で抑えられるので，ルベーグの収束定理から，右辺は $-\\alpha\\int_0^\\infty x\\varphi'(x)\\,dx=\\alpha\\int_0^\\infty\\varphi(x)\\,dx$ に収束する．\n\n(3) $\\varphi(x)=e^{-x^2}$ は (2) の条件をみたす．$|\\sin t|$ は周期 $\\pi$ なので，$\\frac1T\\int_0^T|\\sin t|\\,dt\\to\\frac1\\pi\\int_0^\\pi\\sin t\\,dt=\\frac2\\pi$．よって，極限は $\\frac2\\pi\\cdot\\frac{\\sqrt\\pi}2=\\boldsymbol{\\frac1{\\sqrt\\pi}}$．\n\n(4) $x>0$ のとき，$\\log(1+nx)-\\log(nx)=\\log\\left(1+\\frac1{nx}\\right)\\to0$ なので，$f(nx)-\\cos(\\log(nx))\\to0$．差の絶対値は $2$ 以下だから，ルベーグの収束定理により\n\\[\\int_0^\\infty e^{-x}f(nx)\\,dx-\\int_0^\\infty e^{-x}\\cos(\\log n+\\log x)\\,dx\\to0.\\]\n$\\int_0^\\infty e^{-x}x^i\\,dx=\\rho e^{i\\eta}$（$\\rho>0$）とすると，第2項の積分は，$e^{i\\log n}\\rho e^{i\\eta}$ の実部 $\\rho\\cos(\\log n+\\eta)$ である．$\\log n\\to\\infty$ で，$\\log(n+1)-\\log n\\to0$ だから，$\\log n+\\eta$ が $2\\pi$ の整数倍にいくらでも近い $n$ も，$\\pi$ の奇数倍にいくらでも近い $n$ も，いくらでも大きいところにある．よって，$\\rho\\cos(\\log n+\\eta)$ は，$\\rho$ に近い値と $-\\rho$ に近い値を無限回とり，収束しない．"
    }
   ],
   "idea": {
-   "tex": "(1) 部分積分．\n(2) $s=\\frac1n$，$\\int_0^\\infty e^{-x}f(nx)dx=s\\int_0^\\infty e^{-st}f(t)dt$．$F(T)=\\int_0^Tf$ とおき部分積分：$=s^2\\int_0^\\infty e^{-st}F(t)dt$（$F$ は高々1次増大）．$F(t)=\\alpha t+\\varepsilon(t)t$，$\\varepsilon(t)\\to0$．$s^2\\int e^{-st}\\alpha t\\,dt=\\alpha$，誤差は $t\\leqq T_0$ と $t>T_0$ に分けて評価．\n(3) 前半はチェザロ平均の基本性質．後半は $f(nx)\\to\\alpha$（$x>0$），$|e^{-x^2}f(nx)|\\leqq Me^{-x^2}$ で優収束定理．"
+   "tex": "$f(nx)$ そのものは収束しなくても，$0$ から $x$ までの積分は，平均の仮定から $\\alpha x$ に収束する．部分積分をして，$f(nx)$ の積分だけが現れる形にする．"
   },
   "methods": [],
   "tags": [

@@ -4748,23 +4748,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "ラプラス変換のプランシュレル型等式 $\\int|\\mathcal Lf(r+is)|^2ds=2\\pi\\int e^{-2rx}|f|^2$ と $\\mathbf 1_{[0,1]}$ での検算",
-  "topic": "ラプラス変換のプランシュレル型等式 $\\int|\\mathcal Lf(r+is)|^2ds=2\\pi\\int e^{-2rx}|f|^2$ と $\\mathbf 1_{[0,1]}$ での検算",
+  "theme": "$L^2$ 関数のラプラス変換の大きさ",
+  "topic": "$L^2$ 関数のラプラス変換の大きさ",
   "statement": {
-   "tex": "$f\\in L^1(0,\\infty)\\cap L^2(0,\\infty)$ のラプラス変換を $\\mathcal Lf(\\zeta)=\\int_0^\\infty e^{-x\\zeta}f(x)dx$（$\\mathrm{Re}\\zeta>0$）とする．\n\\begin{enumerate}\n  \\item $r>0$ に対し $\\displaystyle\\int_{-\\infty}^\\infty|\\mathcal Lf(r+is)|^2ds=2\\pi\\int_0^\\infty e^{-2rx}|f(x)|^2dx$ を示せ．\n  \\item $\\lim_{r\\to+0}\\int|\\mathcal Lf(r+is)|^2ds$ を求めよ．\n  \\item $f=\\mathbf 1_{[0,1]}$ のとき $\\mathcal Lf(\\zeta)=\\frac{1-e^{-\\zeta}}\\zeta$ を用いて，$r\\to+0$ で (1)(2) を確かめよ（$\\int\\frac{\\sin^2(s/2)}{(s/2)^2}ds=2\\pi$）．\n\\end{enumerate}"
+   "tex": "$f\\in L^2(0,\\infty)$（複素数値）とし，$\\|f\\|=\\left(\\displaystyle\\int_0^\\infty|f(x)|^2dx\\right)^{1/2}$，$\\operatorname{Re}\\zeta>0$ に対し $\\mathcal Lf(\\zeta)=\\displaystyle\\int_0^\\infty e^{-\\zeta x}f(x)\\,dx$ とおく．$h\\in L^1(\\mathbb R)\\cap L^2(\\mathbb R)$ のとき，$\\displaystyle\\int_{-\\infty}^\\infty\\left|\\int_{-\\infty}^\\infty h(x)e^{-isx}dx\\right|^2ds=2\\pi\\int_{-\\infty}^\\infty|h(x)|^2dx$ であることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathcal Lf(\\zeta)$ を定める積分は絶対収束することを示せ．また，$r>0$ のとき，$\\displaystyle\\int_{-\\infty}^\\infty|\\mathcal Lf(r+is)|^2ds=2\\pi\\int_0^\\infty e^{-2rx}|f(x)|^2dx$ であることを示せ．\n\\item $\\displaystyle\\sup_{r>0}\\int_{-\\infty}^\\infty|\\mathcal Lf(r+is)|^2ds$ を $\\|f\\|$ で表せ．\n\\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\sin^2u}{u^2}\\,du$ と $\\displaystyle\\int_{-\\infty}^\\infty\\frac{du}{(1+u^2)^2}$ を求めよ．\n\\item $\\operatorname{Re}\\zeta>0$ とする．$|\\mathcal Lf(\\zeta)|\\le c\\|f\\|$ がすべての $f\\in L^2(0,\\infty)$ で成り立つような最小の定数 $c$ を求め，$f\\ne0$ で等号が成り立つものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $2\\pi\\|f\\|_2^2$　(3) 確認（両辺 $2\\pi$）"
+   "tex": "(1) 証明 (2) $2\\pi\\|f\\|^2$ (3) 順に $\\pi$，$\\dfrac\\pi2$ (4) $c=\\dfrac1{\\sqrt{2\\operatorname{Re}\\zeta}}$，等号は $f(x)=ke^{-\\overline\\zeta x}$（$k$ は $0$ でない複素数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathcal Lf(r+is)$ は $e^{-rx}f(x)$ のフーリエ変換．プランシュレル．\n(2) 単調収束定理．\n(3) $|\\mathcal Lf(is)|^2=\\frac{|1-e^{-is}|^2}{s^2}=\\frac{4\\sin^2(s/2)}{s^2}$．積分 $2\\pi$ と $2\\pi\\|f\\|^2=2\\pi$ が一致．"
+    "tex": "(1) $r=\\operatorname{Re}\\zeta>0$ とすると，コーシー・シュワルツの不等式から\n\\[\\int_0^\\infty|e^{-\\zeta x}f(x)|\\,dx\\le\\left(\\int_0^\\infty e^{-2rx}dx\\right)^{1/2}\\|f\\|=\\frac{\\|f\\|}{\\sqrt{2r}}<\\infty.\\]\n$h(x)$ を，$x>0$ で $e^{-rx}f(x)$，$x\\le0$ で $0$ とすると，上から $h\\in L^1(\\mathbb R)$ で，$|h|\\le|f|$ から $h\\in L^2(\\mathbb R)$．$\\mathcal Lf(r+is)=\\int_{-\\infty}^\\infty h(x)e^{-isx}dx$ なので，用いてよい等式から，示す式が得られる．\n\n(2) $r$ が減少すると $e^{-2rx}|f(x)|^2$ は増加し，$r\\to+0$ で $|f(x)|^2$ に近づく．単調収束定理から，(1) の右辺は，$r\\to+0$ で増加しながら $2\\pi\\|f\\|^2$ に近づくので，上限は $\\boldsymbol{2\\pi\\|f\\|^2}$．\n\n(3) $f$ が $L^1(0,\\infty)$ にも属するときは，(1) の等式は $r=0$ でも，同じ理由で成り立つ．\n\n・$f$ を，$0<x<1$ で $1$，ほかで $0$ の関数とすると，$\\mathcal Lf(is)=\\frac{1-e^{-is}}{is}$，$|\\mathcal Lf(is)|^2=\\frac{4\\sin^2\\frac s2}{s^2}$，$\\|f\\|^2=1$．よって $\\int_{-\\infty}^\\infty\\frac{4\\sin^2(s/2)}{s^2}ds=2\\pi$ で，$s=2u$ とおくと左辺は $2\\int_{-\\infty}^\\infty\\frac{\\sin^2u}{u^2}du$．したがって，1つ目の積分は $\\boldsymbol\\pi$．\n\n・$f(x)=xe^{-x}$ とすると，$\\mathcal Lf(is)=\\frac1{(1+is)^2}$，$|\\mathcal Lf(is)|^2=\\frac1{(1+s^2)^2}$，$\\|f\\|^2=\\int_0^\\infty x^2e^{-2x}dx=\\frac14$．よって，2つ目の積分は $\\boldsymbol{\\frac\\pi2}$．\n\n(4) (1) の評価から，$c=\\frac1{\\sqrt{2\\operatorname{Re}\\zeta}}$ で不等式が成り立つ．$\\mathcal Lf(\\zeta)$ は，$f(x)$ と $e^{-\\overline\\zeta x}$ の $L^2(0,\\infty)$ での内積なので，コーシー・シュワルツの不等式の等号の条件から，$f\\ne0$ で $|\\mathcal Lf(\\zeta)|=\\|f\\|\\cdot\\|e^{-\\overline\\zeta x}\\|=\\frac{\\|f\\|}{\\sqrt{2\\operatorname{Re}\\zeta}}$ となるのは，$f$ が $e^{-\\overline\\zeta x}$ の定数倍のときである．よって，$\\boldsymbol{c=\\frac1{\\sqrt{2\\operatorname{Re}\\zeta}}}$ が最小で，等号が成り立つのは $\\boldsymbol{f(x)=ke^{-\\overline\\zeta x}}$（$k\\ne0$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathcal Lf(r+is)$ は $e^{-rx}f(x)$ のフーリエ変換．プランシュレル．\n(2) 単調収束定理．\n(3) $|\\mathcal Lf(is)|^2=\\frac{|1-e^{-is}|^2}{s^2}=\\frac{4\\sin^2(s/2)}{s^2}$．積分 $2\\pi$ と $2\\pi\\|f\\|^2=2\\pi$ が一致．"
+   "tex": "$\\mathcal Lf(r+is)$ は，$s$ の関数として，$e^{-rx}f(x)$ のフーリエ変換である．(3) では，$|\\ |^2$ が求める被積分関数になるような $f$ を探す．"
   },
   "methods": [],
   "tags": [
@@ -5641,23 +5641,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "周期関数のラプラス変換：$|\\sin t|$ で $F(z)=\\frac{\\coth(\\pi z/2)}{1+z^2}$，$z=\\pm i$ は除去可能，極 $2ki$ と留数 $\\frac2\\pi\\frac1{1-4k^2}$，$z=0$ の留数は平均値",
-  "topic": "周期関数のラプラス変換：$|\\sin t|$ で $F(z)=\\frac{\\coth(\\pi z/2)}{1+z^2}$，$z=\\pm i$ は除去可能，極 $2ki$ と留数 $\\frac2\\pi\\frac1{1-4k^2}$，$z=0$ の留数は平均値",
+  "theme": "周期関数のラプラス変換の極",
+  "topic": "周期関数のラプラス変換の極",
   "statement": {
-   "tex": "周期 $a$ の連続関数 $f$ に対し $F(z)=\\int_0^\\infty f(t)e^{-zt}dt$（$\\mathrm{Re}z>0$）とする．\n\\begin{enumerate}\n  \\item $F(z)=\\frac{\\int_0^af(t)e^{-zt}dt}{1-e^{-az}}$ を示し，$F$ が $\\mathbb C$ 上有理型に接続されることを示せ．\n  \\item $f=|\\sin t|$（$a=\\pi$）のとき $F(z)=\\frac{\\coth(\\pi z/2)}{1+z^2}$ を示せ．\n  \\item この $F$ の極と留数を求めよ．$z=\\pm i$ はどうか．\n  \\item $z=0$ での留数が $f$ の平均値 $\\frac1a\\int_0^af$ に等しいことを一般に示せ．\n\\end{enumerate}"
+   "tex": "$f$ を，$\\mathbb R$ の上の，周期 $a>0$ の連続関数とし，$\\operatorname{Re}z>0$ に対し $\\Phi(z)=\\displaystyle\\int_0^\\infty f(t)e^{-zt}dt$ とおく．\n\\begin{enumerate}\n\\item $\\Phi$ は，$\\mathbb C$ の全体の有理型関数に拡張されることを示せ．\n\\item $k$ を整数とする．(1) の関数の，$z=\\dfrac{2k\\pi i}a$ での留数を，$f$ の積分で表せ．\n\\item $f(t)=|\\sin t|$，$a=\\pi$ のとき，$\\Phi(z)$ を求め，そのすべての極と留数を求めよ．\n\\item $\\displaystyle\\sum_{k=1}^\\infty\\frac{(-1)^k}{4k^2-1}$ を求めよ．ただし，連続な周期関数のフーリエ級数が一様収束するとき，その和はもとの関数に等しいことを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) 極 $z=2ki$（$k\\in\\mathbb Z$），留数 $\\frac2\\pi\\cdot\\frac1{1-4k^2}$；$z=\\pm i$ は $\\coth(\\pm\\frac{i\\pi}2)=0$ で除去可能　(4) $\\frac{\\int_0^af}{a}$"
+   "tex": "(1) 証明 (2) $\\dfrac1a\\displaystyle\\int_0^af(t)e^{-2k\\pi it/a}dt$（$0$ のときは極でない） (3) $\\Phi(z)=\\dfrac{\\cosh\\frac{\\pi z}2}{(1+z^2)\\sinh\\frac{\\pi z}2}$，極は $z=2ki$（$k$ は整数）で，留数は $\\dfrac2{\\pi(1-4k^2)}$ (4) $\\dfrac{2-\\pi}4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\int_0^\\pi\\sin t\\,e^{-zt}dt=\\frac{1+e^{-\\pi z}}{1+z^2}$．\n(3) $\\sinh\\frac{\\pi z}2=0\\iff z=2ki$，$\\frac{\\cosh}{(\\sinh)'}=\\frac2\\pi$．"
+    "tex": "(1) $\\operatorname{Re}z>0$ では，周期ごとに分けて\n\\[\\Phi(z)=\\sum_{m=0}^\\infty\\int_0^af(t)e^{-z(t+ma)}dt=\\frac{A(z)}{1-e^{-az}},\\qquad A(z)=\\int_0^af(t)e^{-zt}dt.\\]\n$f$ は有界な区間で連続なので，$A$ は整関数である．$1-e^{-az}$ は恒等的に $0$ でない整関数なので，右辺は $\\mathbb C$ の全体の有理型関数である．\n\n(2) $z_k=\\frac{2k\\pi i}a$ とする．$1-e^{-az}$ の $z_k$ での微分係数は $ae^{-az_k}=a\\ne0$ なので，$z_k$ は1位の零点である．よって，留数は\n\\[\\frac{A(z_k)}a=\\boldsymbol{\\frac1a\\int_0^af(t)e^{-2k\\pi it/a}dt}\\]\nである（これが $0$ なら，$z_k$ は極でなく，留数も $0$ である）．\n\n(3) $\\operatorname{Re}z>0$ で\n\\[A(z)=\\int_0^\\pi\\sin t\\,e^{-zt}dt=\\frac{1+e^{-\\pi z}}{1+z^2}.\\]\n（$\\int e^{-zt}\\sin t\\,dt=-\\frac{e^{-zt}(z\\sin t+\\cos t)}{1+z^2}$ による．）よって\n\\[\\boldsymbol{\\Phi(z)}=\\frac{1+e^{-\\pi z}}{(1+z^2)(1-e^{-\\pi z})}=\\boldsymbol{\\frac{\\cosh\\frac{\\pi z}2}{(1+z^2)\\sinh\\frac{\\pi z}2}}.\\]\n(1) から，極は $1-e^{-\\pi z}=0$ となる点，すなわち $z=2ki$（$k$ は整数）に限られる（$z=\\pm i$ では $A$ が正則で，$1-e^{-\\pi z}=2\\ne0$ なので，極でない）．$z=2ki$ では $A(2ki)=\\frac2{1-4k^2}\\ne0$ なので，(2) から，\\textbf{極は} $\\boldsymbol{z=2ki}$ \\textbf{のすべて}で，\\textbf{留数は} $\\boldsymbol{\\frac2{\\pi(1-4k^2)}}$ である．\n\n(4) (2)，(3) から，$|\\sin t|$（周期 $\\pi$）のフーリエ係数は $c_k=\\frac2{\\pi(1-4k^2)}$ である．$\\sum|c_k|<\\infty$ なので，フーリエ級数は一様収束し\n\\[|\\sin t|=\\sum_{k=-\\infty}^\\infty\\frac2{\\pi(1-4k^2)}e^{2kit}.\\]\n$t=\\frac\\pi2$ とすると，$e^{k\\pi i}=(-1)^k$ なので\n\\[1=\\frac2\\pi\\left(1-2\\sum_{k=1}^\\infty\\frac{(-1)^k}{4k^2-1}\\right).\\]\nよって，和は $\\frac12\\left(1-\\frac\\pi2\\right)=\\boldsymbol{\\frac{2-\\pi}4}$．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\int_0^\\pi\\sin t\\,e^{-zt}dt=\\frac{1+e^{-\\pi z}}{1+z^2}$．\n(3) $\\sinh\\frac{\\pi z}2=0\\iff z=2ki$，$\\frac{\\cosh}{(\\sinh)'}=\\frac2\\pi$．"
+   "tex": "$[0,\\infty)$ を周期ごとに分けると，等比級数が現れる．(2) の留数は $f$ のフーリエ係数そのものなので，(3) の留数から $|\\sin t|$ のフーリエ級数が分かる．"
   },
   "methods": [],
   "tags": [

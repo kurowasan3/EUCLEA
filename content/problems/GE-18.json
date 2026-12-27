@@ -10583,23 +10583,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "調和1形式のワイツェンベック方程式を曲がったトーラスで検証",
-  "topic": "調和1形式のワイツェンベック方程式を曲がったトーラスで検証",
+  "theme": "調和な1次微分形式と曲率",
+  "topic": "調和な1次微分形式と曲率",
   "statement": {
-   "tex": "1 形式 $u$ が $\\nabla_\\lambda u_\\mu=\\nabla_\\mu u_\\lambda$，$\\nabla_\\alpha u^\\alpha=0$ を満たすとき調和ベクトルという．\n\\begin{enumerate}\n\\item 調和ベクトルは $\\nabla^\\alpha\\nabla_\\alpha u_\\lambda-R_\\lambda{}^\\alpha u_\\alpha=0$ を満たすことを示せ．\n\\item トーラス $\\mathbb{R}^2/(2\\pi\\mathbb{Z})^2$ に計量 $g=dx^2+e^{2\\sin x}dy^2$ を入れる．ガウス曲率を求め，$u=a(x)\\,dx$ が調和となる $a$ を決定し，(1) を成分計算で確かめよ．\n\\item この計量で $dx$ は調和でないことを示せ．\n\\end{enumerate}"
+   "tex": "コンパクトで連結な，向き付けられたリーマン多様体の上の1次微分形式 $u$ が，$\\nabla_\\lambda u_\\mu=\\nabla_\\mu u_\\lambda$，$\\nabla^\\alpha u_\\alpha=0$ をみたすとき，$u$ は調和であるという．リッチ曲率 $R_{\\lambda\\mu}$ は，$\\nabla_\\alpha\\nabla_\\lambda u^\\alpha-\\nabla_\\lambda\\nabla_\\alpha u^\\alpha=R_{\\lambda\\alpha}u^\\alpha$ となるように符号を定める（単位球面では正である）．\n\\begin{enumerate}\n\\item $u$ が調和なら，$\\nabla^\\alpha\\nabla_\\alpha u_\\lambda=R_{\\lambda\\alpha}u^\\alpha$ であることを示せ．\n\\item すべての点とすべての接ベクトル $\\xi$ で $R_{\\lambda\\mu}\\xi^\\lambda\\xi^\\mu\\ge0$ なら，調和な $u$ は $\\nabla_\\lambda u_\\mu=0$ をみたすことを示せ．\n\\item $h(x)$ を，周期 $2\\pi$ の $C^\\infty$ 級関数とし，トーラス $\\mathbb R^2/(2\\pi\\mathbb Z)^2$ に計量 $dx^2+e^{2h(x)}dy^2$ を入れる．調和な1次微分形式をすべて求めよ．\n\\item (3) の計量で，(2) の仮定がみたされるのは，$h$ が定数のときに限ることを，(2) を使って示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\nabla^\\alpha\\nabla_\\alpha u_\\lambda=\\nabla^\\alpha\\nabla_\\lambda u_\\alpha=\\nabla_\\lambda\\nabla^\\alpha u_\\alpha+R_{\\lambda\\alpha}u^\\alpha=R_{\\lambda\\alpha}u^\\alpha$　(2) $K=-(h''+h'^2)=\\sin x-\\cos^2x$（$h=\\sin x$）．$du=0$ は自動，$\\nabla_\\alpha u^\\alpha=e^{-\\sin x}\\partial_x(e^{\\sin x}a)=0$ より $a=Ce^{-\\sin x}$．成分計算で $\\nabla^\\alpha\\nabla_\\alpha u_\\lambda-R_\\lambda{}^\\alpha u_\\alpha=0$　(3) $\\nabla_\\alpha(dx)^\\alpha=\\cos x\\ne0$"
+   "tex": "(1)(2)(4) 証明 (3) $c_1e^{-h(x)}dx+c_2\\,dy$（$c_1,c_2$ は実数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "閉性で添字を入れ替えてリッチの恒等式．ワープ積では発散条件が 1 階常微分方程式．"
+    "tex": "(1) $\\nabla_\\alpha u_\\lambda=\\nabla_\\lambda u_\\alpha$ なので\n\\[\\nabla^\\alpha\\nabla_\\alpha u_\\lambda=\\nabla^\\alpha\\nabla_\\lambda u_\\alpha=\\nabla_\\alpha\\nabla_\\lambda u^\\alpha=\\nabla_\\lambda\\nabla_\\alpha u^\\alpha+R_{\\lambda\\alpha}u^\\alpha=R_{\\lambda\\alpha}u^\\alpha.\\]\n\n(2) (1) から\n\\[\\nabla^\\alpha(u^\\lambda\\nabla_\\alpha u_\\lambda)=\\nabla^\\alpha u^\\lambda\\nabla_\\alpha u_\\lambda+R_{\\lambda\\alpha}u^\\lambda u^\\alpha.\\]\n左辺はベクトル場の発散なので，コンパクトな多様体の上で積分すると $0$ である．右辺の2つの項はどちらも $0$ 以上なので，どちらも恒等的に $0$ で，とくに $\\nabla_\\alpha u_\\lambda=0$．\n\n(3) $u=a\\,dx+b\\,dy$ とする．1つ目の条件は $du=0$ と同値である．$\\nabla^\\alpha u_\\alpha$ は，$u^x=a$，$u^y=e^{-2h}b$ と，体積要素 $e^h\\,dx\\,dy$ から\n\\[e^{-h}\\left\\{\\frac{\\partial}{\\partial x}(e^ha)+\\frac{\\partial}{\\partial y}(e^{-h}b)\\right\\}\\]\nである．よって，$\\theta_1=e^{-h(x)}dx$ と $\\theta_2=dy$ は，どちらも条件をみたし，調和である．条件は線形なので，$c_1\\theta_1+c_2\\theta_2$ も調和である．\n\n逆に，$u$ を調和とする．$\\theta_1$ の，$x$ 方向に1周する閉曲線に沿った積分は $\\int_0^{2\\pi}e^{-h}dx>0$，$y$ 方向では $0$，$\\theta_2$ では，それぞれ $0$ と $2\\pi$ なので，$c_1,c_2$ を選んで，$u'=u-c_1\\theta_1-c_2\\theta_2$ の，どちらの閉曲線に沿った積分も $0$ にできる．$u'$ は閉形式で，トーラスの基本群はこの2つの閉曲線で生成されるので，どの閉曲線に沿った積分も $0$ で，$u'=d\\phi$ となる関数 $\\phi$ がある．$u'$ も調和なので $\\nabla^\\alpha\\nabla_\\alpha\\phi=0$ で\n\\[0=\\int\\nabla^\\alpha(\\phi\\nabla_\\alpha\\phi)=\\int|d\\phi|^2+\\int\\phi\\nabla^\\alpha\\nabla_\\alpha\\phi=\\int|d\\phi|^2.\\]\nよって $d\\phi=0$，$u'=0$．したがって，調和な形式は $\\boldsymbol{c_1e^{-h(x)}dx+c_2\\,dy}$ のすべてである．\n\n(4) (2) の仮定がみたされるとすると，(3) の $\\theta_1$ は $\\nabla_\\lambda u_\\mu=0$ をみたす．このとき，$|\\theta_1|^2=u^\\mu u_\\mu$ の微分は $2u^\\mu\\nabla_\\lambda u_\\mu=0$ なので，$|\\theta_1|$ は定数である．$|\\theta_1|=e^{-h(x)}$ なので，$h$ は定数である．"
    }
   ],
   "idea": {
-   "tex": "閉性で添字を入れ替えてリッチの恒等式．ワープ積では発散条件が 1 階常微分方程式．"
+   "tex": "(1) では，2つの添字を入れ替えてから，共変微分の順序を交換する．(2) は，(1) に $u^\\lambda$ を掛けて積分する．(3) は，2つの調和な形式を見つけ，どの閉形式も，それらと関数の微分の和になることを使う．"
   },
   "methods": [],
   "tags": [
