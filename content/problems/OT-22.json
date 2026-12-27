@@ -4925,23 +4925,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "解析集合の普遍集合の構成と，解析的だがボレルでない集合の存在",
-  "topic": "解析集合の普遍集合の構成と，解析的だがボレルでない集合の存在",
+  "theme": "ボレル集合でない解析集合",
+  "topic": "ボレル集合でない解析集合",
   "statement": {
-   "tex": "$\\mathcal{N}=\\mathbf{N}^{\\mathbf{N}}$ とし，$\\mathcal{N}\\times\\mathcal{N}\\times\\mathcal{N}$ の閉集合 $F$ で，$\\mathcal{N}\\times\\mathcal{N}$ の閉集合の普遍集合であるもの（任意の閉集合 $C\\subseteq\\mathcal{N}\\times\\mathcal{N}$ に対し $F_y=C$ なる $y$ がある）を認める．\n\\begin{enumerate}\n\\item $U=\\{(x,y)\\mid\\exists z\\ (x,z,y)\\in F\\}$ は解析集合で，$\\mathcal{N}$ の解析集合の普遍集合であることを示せ．\n\\item $D=\\{x\\mid(x,x)\\in U\\}$ は解析集合だが，補集合 $\\mathcal{N}\\setminus D$ は解析集合でないことを示せ．\n\\item $D$ はボレル集合でないこと，また $U$ もボレル集合でないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathcal N$ を，$0$ 以上の整数の無限列の全体とし，離散位相の積の位相を入れる．$\\mathcal N$ や $\\mathcal N\\times\\mathcal N$ は可算個の開集合からなる基底をもつ．$Z$ を $\\mathcal N$ または $\\mathcal N\\times\\mathcal N$ とする．$Z\\times\\mathcal N$ のある閉集合 $C$ によって $\\{x\\in Z\\mid(x,z)\\in C\\text{ となる }z\\in\\mathcal N\\text{ がある}\\}$ と表される集合を，$Z$ の解析集合という．ボレル集合は解析集合であることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathcal N\\times\\mathcal N\\times\\mathcal N$ の閉集合 $F$ で，$\\mathcal N\\times\\mathcal N$ のどの閉集合も，ある $y\\in\\mathcal N$ によって $\\{(x,z)\\mid(x,z,y)\\in F\\}$ と表されるものがあることを示せ．\n\\item $\\mathcal N\\times\\mathcal N$ の解析集合 $U$ で，$\\mathcal N$ のどの解析集合も，ある $y\\in\\mathcal N$ によって $\\{x\\mid(x,y)\\in U\\}$ と表されるものがあることを示せ．\n\\item (2) の $U$ について，$D=\\{x\\in\\mathcal N\\mid(x,x)\\in U\\}$ とおく．$D$ は解析集合だが，$\\mathcal N\\setminus D$ は解析集合でないことを示せ．\n\\item $D$ と $U$ は，どちらもボレル集合でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $U$ は閉集合の射影なので解析集合で，$U_y$ は $F_y$ の第 1 成分への射影．$\\mathcal{N}$ の解析集合 $A$ は閉集合 $C\\subseteq\\mathcal{N}\\times\\mathcal{N}$ の射影なので，$F_y=C$ なる $y$ で $U_y=A$．　(2) $D$ は $U$ の連続写像 $x\\mapsto(x,x)$ による逆像で解析的．$\\mathcal{N}\\setminus D=U_{y_0}$ なら $y_0\\in D\\iff(y_0,y_0)\\in U\\iff y_0\\in U_{y_0}\\iff y_0\\notin D$ で矛盾．　(3) $D$ がボレルなら補集合もボレルで解析的となり (2) に反する．$U$ がボレルなら連続逆像 $D$ もボレルで矛盾．"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "射影は普遍性を保つ．解析集合族は連続逆像で閉じ補集合で閉じないので，対角線集合が補解析的でない例を与える．"
+    "tex": "(1) $\\mathcal N\\times\\mathcal N$ の開集合の基底を，空集合も加えて $O_0,O_1,O_2,\\dots$ と並べる．$y=(y_0,y_1,\\dots)\\in\\mathcal N$ に対し\n\\[F=\\{(x,z,y)\\mid\\text{すべての }k\\text{ で }(x,z)\\notin O_{y_k}\\}\\]\nとおく．補集合は，$k,m$ を動かしたときの，開集合 $\\{(x,z,y)\\mid y_k=m,\\ (x,z)\\in O_m\\}$ の和なので開で，$F$ は閉である．$C$ を $\\mathcal N\\times\\mathcal N$ の閉集合とすると，$C$ の補集合は，基底に属する可算個の開集合の和なので，それらの番号を（必要なら空集合の番号やくり返しで補って）$y_0,y_1,\\dots$ と並べれば，$C=\\{(x,z)\\mid(x,z,y)\\in F\\}$ となる．\n\n(2) $U=\\{(x,y)\\mid(x,z,y)\\in F\\text{ となる }z\\in\\mathcal N\\text{ がある}\\}$ とおく．$F$ の成分の順序を入れかえた $\\{((x,y),z)\\mid(x,z,y)\\in F\\}$ は $(\\mathcal N\\times\\mathcal N)\\times\\mathcal N$ の閉集合なので，$U$ は解析集合である．$A$ を $\\mathcal N$ の解析集合とすると，$\\mathcal N\\times\\mathcal N$ の閉集合 $C$ によって $A=\\{x\\mid(x,z)\\in C\\text{ となる }z\\text{ がある}\\}$ と書ける．(1) から，$C=\\{(x,z)\\mid(x,z,y)\\in F\\}$ となる $y$ があり，このとき $A=\\{x\\mid(x,y)\\in U\\}$．\n\n(3) $D=\\{x\\mid(x,z,x)\\in F\\text{ となる }z\\text{ がある}\\}$ で，$\\{(x,z)\\mid(x,z,x)\\in F\\}$ は，連続写像 $(x,z)\\mapsto(x,z,x)$ による閉集合 $F$ の逆像だから閉である．よって，$D$ は解析集合である．\n\n$\\mathcal N\\setminus D$ が解析集合なら，(2) から，$\\mathcal N\\setminus D=\\{x\\mid(x,y)\\in U\\}$ となる $y\\in\\mathcal N$ がある．この $y$ について，$y\\notin D$ は $(y,y)\\in U$ と同値で，$D$ の定義から，これは $y\\in D$ と同値である．これは矛盾である．\n\n(4) $D$ がボレル集合なら，$\\mathcal N\\setminus D$ もボレル集合で，解析集合になり，(3) に反する．よって，$D$ はボレル集合でない．$D$ は，連続写像 $x\\mapsto(x,x)$ による $U$ の逆像なので，$U$ がボレル集合なら $D$ もボレル集合になる．よって，$U$ もボレル集合でない．"
    }
   ],
   "idea": {
-   "tex": "射影は普遍性を保つ．解析集合族は連続逆像で閉じ補集合で閉じないので，対角線集合が補解析的でない例を与える．"
+   "tex": "閉集合は，基底の開集合を可算個選んで取り除いたものなので，その番号の列 $y$ で符号化できる．解析集合は閉集合の射影なので，同じ符号が使える．あとは対角線論法である．"
   },
   "methods": [],
   "tags": [

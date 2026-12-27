@@ -13408,23 +13408,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "交絡空間 $\\{\\varphi\\mid\\varphi f=g\\varphi\\}$ の次元：対角化可能なら $\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$，$J_2$ と $J_3$ では $2$",
-  "topic": "交絡空間 $\\{\\varphi\\mid\\varphi f=g\\varphi\\}$ の次元：対角化可能なら $\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$，$J_2$ と $J_3$ では $2$",
+  "theme": "2つの線形変換と両立する線形写像の空間",
+  "topic": "2つの線形変換と両立する線形写像の空間",
   "statement": {
-   "tex": "複素有限次元空間の線形変換 $f:V\\to V$，$g:W\\to W$ に対し $\\mathcal H=\\{\\varphi:V\\to W\\mid\\varphi f=g\\varphi\\}$ とする．\n\\begin{enumerate}\n  \\item $f,g$ が共通の固有値をもたなければ $\\mathcal H=0$ を示せ．\n  \\item $f,g$ が対角化可能なら $\\dim\\mathcal H=\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$（$m$ は固有値の重複度）を示し，$f=\\mathrm{diag}(1,1,2)$，$g=\\mathrm{diag}(1,2,2)$ の場合を求めよ．\n  \\item $f=J_2(0)$，$g=J_3(0)$ のとき $\\dim\\mathcal H$ を求めよ．\n\\end{enumerate}"
+   "tex": "$V,W$ を $0$ でない有限次元の複素ベクトル空間，$f$ を $V$ の線形変換，$g$ を $W$ の線形変換とし\n\\[\\mathcal H(f,g)=\\{\\varphi:V\\to W\\mid\\varphi\\text{ は線形で }\\varphi f=g\\varphi\\}\\]\nとおく．\n\\begin{enumerate}\n\\item $f$ と $g$ が共通の固有値をもたなければ，$\\mathcal H(f,g)=0$ であることを示せ．\n\\item $f,g$ がどちらも対角化可能なとき，$\\dim\\mathcal H(f,g)$ を，$f,g$ の固有値の重複度で表せ．\n\\item $f,g$ が，それぞれ，固有値 $\\lambda$ の $p$ 次と $q$ 次の1つのジョルダン細胞で表されるとき，$\\dim\\mathcal H(f,g)$ を求めよ．\n\\item $\\dim\\mathcal H(f,f)\\ge\\dim V$ であることを示し，等号が成り立つための条件を，$f$ のジョルダン標準形で述べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $4$　(3) $2$"
+   "tex": "(1) 証明 (2) $\\displaystyle\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$（$m_f(\\lambda),m_g(\\lambda)$ は固有値 $\\lambda$ の重複度，和は共通の固有値についてとる） (3) $\\min\\{p,q\\}$ (4) 証明，どの固有値についてもジョルダン細胞が1つだけであること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\chi_f(g)\\varphi=\\varphi\\chi_f(f)=0$ で $\\chi_f(g)$ は可逆（$g$ の固有値は $\\chi_f$ の根でない）．\n(2) 固有空間分解に沿って $\\varphi$ は $V_\\lambda\\to W_\\lambda$ のブロック．$2\\cdot1+1\\cdot2$．\n(3) $\\varphi=(\\varphi_{ij})$ を $3\\times2$ 行列として $\\varphi J_2=J_3\\varphi$ を成分で解くと $\\varphi=\\begin{pmatrix}a&b\\\\0&a\\\\0&0\\end{pmatrix}$（$J$ は上に 1 をもつジョルダン細胞）．よって 2 次元（一般に $\\min(2,3)$）．"
+    "tex": "$\\varphi f=g\\varphi$ なら，どの多項式 $h$ についても $\\varphi h(f)=h(g)\\varphi$ である．\n\n(1) $\\chi$ を $f$ の固有多項式とし，$\\varphi\\in\\mathcal H(f,g)$ とすると，ケイリー・ハミルトンの定理から $\\chi(g)\\varphi=\\varphi\\chi(f)=0$．$\\chi(g)$ の固有値は，$g$ の固有値 $\\mu$ による $\\chi(\\mu)$ で，$\\mu$ は $f$ の固有値でないから $0$ でない．よって $\\chi(g)$ は正則で，$\\varphi=0$．\n\n(2) $V=\\bigoplus_\\lambda V_\\lambda$，$W=\\bigoplus_\\mu W_\\mu$ を固有空間への分解とする．$v\\in V_\\lambda$ なら，$g\\varphi(v)=\\varphi(f(v))=\\lambda\\varphi(v)$ なので，$\\varphi(V_\\lambda)\\subset W_\\lambda$（$\\lambda$ が $g$ の固有値でなければ $W_\\lambda=0$）．逆に，線形写像 $V_\\lambda\\to W_\\lambda$ を固有値ごとに任意に選べば，$\\varphi f=g\\varphi$ をみたす．よって\n\\[\\dim\\mathcal H(f,g)=\\boldsymbol{\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)}.\\]\n\n(3) $f,g$ から $\\lambda$ 倍を引いても条件は変わらないので，$\\lambda=0$ としてよい．$V$ は，$f^p=0$ で，あるベクトル $v$ により $v,f(v),\\dots,f^{p-1}(v)$ を基底にもつ．$\\varphi\\in\\mathcal H(f,g)$ は $\\varphi(f^i(v))=g^i(\\varphi(v))$ をみたすので，$w=\\varphi(v)$ で決まり，$g^pw=\\varphi(f^p(v))=0$ である．逆に，$g^pw=0$ となる $w$ に対し，$\\varphi(f^i(v))=g^iw$（$0\\le i<p$）で線形写像を定めると，$i<p-1$ では明らかに，$i=p-1$ では $g^pw=0$ から，$\\varphi f=g\\varphi$ をみたす．よって，$\\dim\\mathcal H(f,g)=\\dim\\ker g^p$ で，$g$ は $q$ 次のべき零なジョルダン細胞だから，これは $\\boldsymbol{\\min\\{p,q\\}}$ である．\n\n(4) $V$ を，ジョルダン細胞に対応する部分空間の直和に分ける．$\\varphi\\in\\mathcal H(f,f)$ は，各部分空間の間の写像の組に分かれ，条件もその組ごとの条件になる．固有値の異なる細胞の間では，(1) から $0$ である．固有値 $\\lambda$ の細胞の次数を $p_{\\lambda,1},p_{\\lambda,2},\\dots$ とすると，(3) から\n\\[\\dim\\mathcal H(f,f)=\\sum_\\lambda\\sum_{i,j}\\min\\{p_{\\lambda,i},p_{\\lambda,j}\\}\\ge\\sum_\\lambda\\sum_ip_{\\lambda,i}=\\dim V.\\]\n不等号では，$i\\ne j$ の項（どれも $1$ 以上）を除いた．よって，等号が成り立つのは，$i\\ne j$ の項がないとき，すなわち，\\textbf{どの固有値についてもジョルダン細胞が1つだけ}のときである．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\chi_f(g)\\varphi=\\varphi\\chi_f(f)=0$ で $\\chi_f(g)$ は可逆（$g$ の固有値は $\\chi_f$ の根でない）．\n(2) 固有空間分解に沿って $\\varphi$ は $V_\\lambda\\to W_\\lambda$ のブロック．$2\\cdot1+1\\cdot2$．\n(3) $\\varphi=(\\varphi_{ij})$ を $3\\times2$ 行列として $\\varphi J_2=J_3\\varphi$ を成分で解くと $\\varphi=\\begin{pmatrix}a&b\\\\0&a\\\\0&0\\end{pmatrix}$（$J$ は上に 1 をもつジョルダン細胞）．よって 2 次元（一般に $\\min(2,3)$）．"
+   "tex": "$\\varphi$ は，$f$ の多項式を $g$ の多項式に取りかえる．ジョルダン細胞の空間は，1つのベクトルとその像で張られるので，$\\varphi$ はそのベクトルの行き先だけで決まる．"
   },
   "methods": [],
   "tags": [

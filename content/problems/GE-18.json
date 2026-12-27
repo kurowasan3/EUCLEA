@@ -1465,23 +1465,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "対称空間の次元と両側不変計量の曲率",
-  "topic": "対称空間の次元と両側不変計量の曲率",
+  "theme": "リー群の両側不変な計量の曲率",
+  "topic": "リー群の両側不変な計量の曲率",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $U(n)/O(n)$，$Sp(n)/U(n)$，$SO(2n)/U(n)$ の次元を求めよ．\n\\item 両側不変計量をもつリー群 $G$ の左不変ベクトル場 $X,Y,Z$ について $\\nabla_XY=\\frac12[X,Y]$ を認めて，$R(X,Y)Z=\\frac14[Z,[X,Y]]$ および正規直交な $X,Y$ の断面曲率 $K=\\frac14|[X,Y]|^2$ を示せ．\n\\item $SU(2)$ に計量 $\\langle X,Y\\rangle=-\\frac12\\mathrm{tr}(XY)$ を入れるとき，断面曲率を求め，$SU(2)$ がどの空間と等長かを答えよ．\n\\end{enumerate}"
+   "tex": "$G$ を連結なリー群，$\\langle\\ ,\\ \\rangle$ を $G$ の両側不変なリーマン計量とする．左不変ベクトル場 $X,Y,Z$ について，$\\langle[X,Y],Z\\rangle=\\langle X,[Y,Z]\\rangle$ が成り立つことを用いてよい．$\\nabla$ をレビ・チビタ接続，$R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z$ とし，正規直交な $X,Y$ の張る平面の断面曲率を $K(X,Y)=\\langle R(X,Y)Y,X\\rangle$ とする．\n\\begin{enumerate}\n\\item 左不変ベクトル場 $X,Y$ について，$\\nabla_XY=\\frac12[X,Y]$ を示せ．\n\\item 正規直交な左不変ベクトル場 $X,Y$ について，$K(X,Y)=\\frac14\\|[X,Y]\\|^2$ を示せ．\n\\item $SU(2)$ に，単位元で $\\langle X,Y\\rangle=-\\frac12\\operatorname{tr}(XY)$ となる両側不変計量を入れる．$SU(2)$ は，半径 $1$ の球面 $S^3$ と等長であることを示せ．\n\\item $n\\ge3$ のとき，$SU(n)$ の両側不変計量で，すべての断面曲率が正であるものはないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\frac{n(n+1)}2$，$n(n+1)$，$n(n-1)$　(2) $R(X,Y)Z=\\frac14([X,[Y,Z]]-[Y,[X,Z]])-\\frac12[[X,Y],Z]=\\frac14[Z,[X,Y]]$，$\\mathrm{ad}$ 不変性で $K=\\frac14|[X,Y]|^2$　(3) $X_k=i\\sigma_k$ は正規直交，$[X_1,X_2]=-2X_3$ で $K\\equiv1$．単位球面 $S^3$"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 規約 $R(X,Y)=\\nabla_X\\nabla_Y-\\nabla_Y\\nabla_X-\\nabla_{[X,Y]}$ とヤコビ恒等式．(3) $\\frac14\\cdot4=1$．"
+    "tex": "$\\langle[X,Y],Z\\rangle=\\langle X,[Y,Z]\\rangle$ を（＊）とする．\n\n(1) 左不変ベクトル場どうしの内積は定数なので，レビ・チビタ接続の公式は\n\\[2\\langle\\nabla_XY,Z\\rangle=\\langle[X,Y],Z\\rangle-\\langle[Y,Z],X\\rangle+\\langle[Z,X],Y\\rangle\\]\nとなる．（＊）から $\\langle[Y,Z],X\\rangle=\\langle[X,Y],Z\\rangle$．また，（＊）で文字を入れかえて $\\langle[Z,X],Y\\rangle=\\langle Z,[X,Y]\\rangle$．よって，右辺は $\\langle[X,Y],Z\\rangle$ で，$Z$ は任意の左不変ベクトル場なので，$\\nabla_XY=\\frac12[X,Y]$．\n\n(2) (1) とヤコビの恒等式 $[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]$ から\n\\[R(X,Y)Z=\\tfrac14[X,[Y,Z]]-\\tfrac14[Y,[X,Z]]-\\tfrac12[[X,Y],Z]=-\\tfrac14[[X,Y],Z].\\]\nよって，（＊）で $X,Y,Z$ を $[X,Y],Y,X$ に変えて\n\\[K(X,Y)=-\\tfrac14\\langle[[X,Y],Y],X\\rangle=-\\tfrac14\\langle[X,Y],[Y,X]\\rangle=\\tfrac14\\|[X,Y]\\|^2.\\]\n\n(3) 2次の複素行列の空間に，内積 $(A,B)=\\frac12\\operatorname{Re}\\operatorname{tr}(A^*B)$ を入れる．$SU(2)$ は，行列\n\\[\\begin{pmatrix}\\alpha&-\\overline\\beta\\\\\\beta&\\overline\\alpha\\end{pmatrix}\\quad(|\\alpha|^2+|\\beta|^2=1)\\]\nの全体で，この形の行列（$\\alpha,\\beta\\in\\mathbb C$ は任意）は4次元の実ベクトル空間をなし，$(A,A)=|\\alpha|^2+|\\beta|^2$ である．よって，$SU(2)$ は，この4次元ユークリッド空間の単位球面 $S^3$ である．\n\n$S^3$ としての計量は，内積 $(\\ ,\\ )$ を接空間に制限したものである．$g,h\\in SU(2)$ について $(gAh,gBh)=\\frac12\\operatorname{Re}\\operatorname{tr}(h^*A^*g^*gBh)=(A,B)$ なので，この計量は両側不変である．単位元での接ベクトル $X,Y$ は歪エルミートなので，$(X,Y)=\\frac12\\operatorname{Re}\\operatorname{tr}(X^*Y)=-\\frac12\\operatorname{Re}\\operatorname{tr}(XY)$ で，$\\operatorname{tr}(XY)$ は $\\overline{\\operatorname{tr}(XY)}=\\operatorname{tr}(Y^*X^*)=\\operatorname{tr}(YX)=\\operatorname{tr}(XY)$ から実数である．よって，単位元で問題の計量と一致し，両側不変性からすべての点で一致する．したがって，$SU(2)$ は $S^3$ と等長である．\n\n(4) $SU(n)$ のリー環は，トレースが $0$ の歪エルミート行列の全体である．$n\\ge3$ なので，その中の対角行列の全体は $n-1\\ge2$ 次元で，対角行列は互いに交換する．どのような両側不変計量についても，この中から正規直交な $X,Y$ を選べ，$[X,Y]=0$ だから，(2) により $K(X,Y)=0$．よって，断面曲率がすべて正である両側不変計量はない．"
    }
   ],
   "idea": {
-   "tex": "(2) 規約 $R(X,Y)=\\nabla_X\\nabla_Y-\\nabla_Y\\nabla_X-\\nabla_{[X,Y]}$ とヤコビ恒等式．(3) $\\frac14\\cdot4=1$．"
+   "tex": "左不変ベクトル場どうしの内積は定数なので，接続を決める式には括弧積の項だけが残る．断面曲率は $\\frac14\\|[X,Y]\\|^2$ なので，交換する2方向があれば $0$ になる．"
   },
   "methods": [],
   "tags": [

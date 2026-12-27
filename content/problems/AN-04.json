@@ -4607,23 +4607,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "主値と半円周路：$\\int_{-\\infty}^\\infty\\frac{1-\\cos ax}{x^2(x^2+1)}dx=\\pi(a-1+e^{-a})$",
-  "topic": "主値と半円周路：$\\int_{-\\infty}^\\infty\\frac{1-\\cos ax}{x^2(x^2+1)}dx=\\pi(a-1+e^{-a})$",
+  "theme": "余弦関数を含む広義積分",
+  "topic": "余弦関数を含む広義積分",
   "statement": {
-   "tex": "$a\\ge0$ とする．\n\\begin{enumerate}\n  \\item $g(z)=\\dfrac{1-e^{iaz}}{z^2(z^2+1)}$ の $z=0$ における極の位数と留数を求めよ．\n  \\item 原点を小半円で避ける上半平面の周路で $g$ を積分し，$\\displaystyle\\int_{-\\infty}^\\infty\\frac{1-\\cos ax}{x^2(x^2+1)}dx=\\pi(a-1+e^{-a})$ を示せ．\n  \\item $a\\to\\infty$ での漸近形と，$\\int_{-\\infty}^\\infty\\frac{1-\\cos ax}{x^2}dx=\\pi a$ との関係を説明せよ．\n\\end{enumerate}"
+   "tex": "実数 $a$ に対し，$I(a)=\\displaystyle\\int_{-\\infty}^\\infty\\frac{1-\\cos ax}{x^2(x^2+1)}\\,dx$ とおく（被積分関数は，$x=0$ では極限の値とする）．\n\\begin{enumerate}\n\\item $a>0$ のとき，$g(z)=\\dfrac{1-e^{iaz}}{z^2(z^2+1)}$ の，$z=0$ と $z=i$ での極の位数と留数を求めよ．\n\\item $I(a)$ を求めよ．\n\\item $I(a)$ は $2$ 回微分できることを示し，(2) の結果から $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\cos ax}{x^2+1}\\,dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 1 位，留数 $-ia$　(2) 証明　(3) $\\pi a-\\pi+o(1)$；$\\frac1{x^2(x^2+1)}=\\frac1{x^2}-\\frac1{x^2+1}$ で $\\pi a-\\pi(1-e^{-a})$"
+   "tex": "(1) $z=0$：1位，$-ia$，$z=i$：1位，$\\dfrac{i(1-e^{-a})}2$ (2) $\\pi(|a|-1+e^{-|a|})$ (3) 証明，$\\pi e^{-|a|}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $1-e^{iaz}=-iaz+O(z^2)$．\n(2) 上半平面の極 $z=i$：留数 $\\frac{1-e^{-a}}{i^2\\cdot2i}=-\\frac{1-e^{-a}}{2i}$．小半円（時計回り）の寄与 $-\\pi i\\cdot(-ia)=-\\pi a$．大半円 $\\to0$．$\\mathrm{PV}\\int g=2\\pi i\\cdot\\mathrm{Res}_i+\\pi i\\cdot\\mathrm{Res}_0=-\\pi(1-e^{-a})+\\pi a$．実部をとる（虚部は奇関数で $0$）．\n(3) 部分分数で検算．"
+    "tex": "(1) $1-e^{iaz}=-iaz+O(z^2)$ なので，$g(z)=\\frac{-ia}z+O(1)$．$z=0$ は\\textbf{1位}の極で，留数は $\\boldsymbol{-ia}$．$z=i$ では分子は $1-e^{-a}\\ne0$ なので\\textbf{1位}の極で，留数は\n\\[\\frac{1-e^{-a}}{i^2\\cdot2i}=\\boldsymbol{\\frac{i(1-e^{-a})}2}.\\]\n\n(2) $a>0$ とする．$0<\\varepsilon<1<\\rho$ とし，$[-\\rho,-\\varepsilon]$，上半平面の半径 $\\varepsilon$ の半円 $\\gamma_\\varepsilon$（時計まわり），$[\\varepsilon,\\rho]$，上半平面の半径 $\\rho$ の半円 $\\Gamma_\\rho$ をつないだ閉曲線で $g$ を積分する．内部の極は $z=i$ だけなので，積分は $2\\pi i\\cdot\\frac{i(1-e^{-a})}2=-\\pi(1-e^{-a})$．\n\n・$\\Gamma_\\rho$ の上では，$\\operatorname{Im}z\\ge0$ から $|1-e^{iaz}|\\le2$ なので，積分の絶対値は $\\pi\\rho\\cdot\\frac2{\\rho^2(\\rho^2-1)}\\to0$（$\\rho\\to\\infty$）以下である．\n\n・$g(z)=\\frac{-ia}z+h(z)$（$h$ は $0$ の近くで有界）なので，$\\gamma_\\varepsilon$ の上の積分は，$\\varepsilon\\to0$ で $-\\pi i\\cdot(-ia)=-\\pi a$ に収束する．\n\nよって\n\\[\\lim_{\\varepsilon\\to0}\\int_{|x|\\ge\\varepsilon}g(x)\\,dx=-\\pi(1-e^{-a})+\\pi a.\\]\n左辺の実部は，$\\frac{1-\\cos ax}{x^2(x^2+1)}$ が $x=0$ の近くで有界なので，$I(a)$ である．$I(0)=0$ で，$I$ は偶関数なので，すべての実数 $a$ で\n\\[\\boldsymbol{I(a)=\\pi(|a|-1+e^{-|a|})}.\\]\n\n(3) 被積分関数を $a$ で1回，2回微分すると，$\\frac{\\sin ax}{x(x^2+1)}$，$\\frac{\\cos ax}{x^2+1}$ である．$|\\sin ax|\\le|a||x|$ から，$|a|\\le M$ で，1つ目の絶対値は $\\frac M{x^2+1}$ 以下，2つ目の絶対値は $\\frac1{x^2+1}$ 以下で，どちらも $a$ によらない可積分な関数で抑えられる．よって，積分記号の下で2回微分でき\n\\[I''(a)=\\int_{-\\infty}^\\infty\\frac{\\cos ax}{x^2+1}\\,dx.\\]\n(2) から，$a>0$ では $I''(a)=\\pi e^{-a}$，$a<0$ では $I''(a)=\\pi e^a$．右辺の積分は $a$ について連続なので，$a=0$ でも成り立ち，$\\boldsymbol{\\pi e^{-|a|}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $1-e^{iaz}=-iaz+O(z^2)$．\n(2) 上半平面の極 $z=i$：留数 $\\frac{1-e^{-a}}{i^2\\cdot2i}=-\\frac{1-e^{-a}}{2i}$．小半円（時計回り）の寄与 $-\\pi i\\cdot(-ia)=-\\pi a$．大半円 $\\to0$．$\\mathrm{PV}\\int g=2\\pi i\\cdot\\mathrm{Res}_i+\\pi i\\cdot\\mathrm{Res}_0=-\\pi(1-e^{-a})+\\pi a$．実部をとる（虚部は奇関数で $0$）．\n(3) 部分分数で検算．"
+   "tex": "分子を $1-e^{iaz}$ に替えると，上半平面で有界になる．その代わりに原点に1位の極が現れるので，小さい半円で避け，その寄与が留数の半分であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -27402,23 +27402,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "有界正則関数の単葉半径：係数評価による下界と z+2z^2 による上界",
-  "topic": "有界正則関数の単葉半径：係数評価による下界と z+2z^2 による上界",
+  "theme": "有界な正則関数が1対1になる円板",
+  "topic": "有界な正則関数が1対1になる円板",
   "statement": {
-   "tex": "$\\varphi$ は閉単位円板で連続，内部で正則，$\\varphi(0)=0$，$\\varphi'(0)=1$，$|\\varphi|\\le R$ とする．\n\\begin{enumerate}\n\\item $R\\ge1$ を示せ．\n\\item 係数評価 $|a_n|\\le R$ を用いて，$|z|<r_R:=1-\\sqrt{R/(R+1)}$ で $\\varphi$ が単射であることを示せ．$R=3$ の値を求めよ．\n\\item $R=3$ のとき，$\\varphi(z)=z+2z^2$ が条件を満たし，半径 $1/4$ を超える円板では単射でないことを示せ．\n\\end{enumerate}"
+   "tex": "$R\\ge1$ とし，$|z|<1$ で正則で，$\\varphi(0)=0$，$\\varphi^\\prime(0)=1$，$|\\varphi(z)|\\le R$ をみたす関数 $\\varphi$ の全体を $\\mathcal F_R$ とする．$\\rho(R)$ を，すべての $\\varphi\\in\\mathcal F_R$ が $|z|<r$ で1対1となるような $r\\in(0,1]$ の上限とする．\n\\begin{enumerate}\n\\item $0<R<1$ なら，同じ条件をみたす $\\varphi$ はないことを示せ．また，$\\mathcal F_1$ を求めよ．\n\\item $\\varphi(z)=\\displaystyle\\sum_{n=1}^\\infty a_nz^n\\in\\mathcal F_R$ について $|a_n|\\le R$ であることを用いて，$\\rho(R)\\ge1-\\sqrt{\\dfrac R{R+1}}$ を示せ．\n\\item $R>\\dfrac32$ のとき，$\\rho(R)\\le\\dfrac1{2(R-1)}$ を示せ．\n\\item $\\displaystyle\\lim_{R\\to\\infty}R\\,\\rho(R)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) Schwarz の補題を $\\varphi/R$ に適用して $1=|\\varphi'(0)|\\le R$．　(2) $|z|<r$ で $|\\varphi'(z)-1|\\le\\sum_{n\\ge2}nRr^{n-1}=R\\big((1-r)^{-2}-1\\big)$．これが $<1$ なら凸領域上で $\\operatorname{Re}\\varphi'>0$ となり単射．条件は $(1-r)^2>R/(R+1)$．$R=3$ で $r_3=1-\\frac{\\sqrt3}{2}\\approx0.134$．　(3) $|z|=1$ で $|z+2z^2|\\le3$（$z=1$ で等号）．$\\varphi'(-1/4)=0$ なので $-1/4$ の近傍で単射でない．"
+   "tex": "(1) 証明，$\\mathcal F_1$ は $\\varphi(z)=z$ だけからなる (2)(3) 証明 (4) $\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "実部正の導関数をもつ凸領域上の関数は単射（Noshiro--Warschawski）．"
+    "tex": "(1) シュワルツの補題を $\\frac\\varphi R$ に使うと，$\\frac1R=\\left|\\frac{\\varphi'(0)}R\\right|\\le1$．よって $R\\ge1$ で，$R<1$ なら条件をみたす $\\varphi$ はない．$R=1$ のときは等号が成り立つので，$\\varphi(z)=cz$（$|c|=1$）で，$\\varphi'(0)=1$ から $\\boldsymbol{\\varphi(z)=z}$ だけである．\n\n(2) $0<r<1$，$|z|<r$ とすると，$a_1=1$ から\n\\[|\\varphi'(z)-1|\\le\\sum_{n=2}^\\infty n|a_n||z|^{n-1}\\le R\\sum_{n=2}^\\infty nr^{n-1}=R\\left(\\frac1{(1-r)^2}-1\\right).\\]\n$r=1-\\sqrt{\\frac R{R+1}}$ とすると，右辺は $R\\left(\\frac{R+1}R-1\\right)=1$ である．$|z|<r$ となる $z$ では，$|z|$ と $r$ の間の値を使えば $|\\varphi'(z)-1|<1$ となるので，$\\operatorname{Re}\\varphi'(z)>0$．$|z_1|,|z_2|<r$，$z_1\\ne z_2$ なら，2点を結ぶ線分もこの円板に含まれ\n\\[\\operatorname{Re}\\frac{\\varphi(z_2)-\\varphi(z_1)}{z_2-z_1}=\\int_0^1\\operatorname{Re}\\varphi'(z_1+t(z_2-z_1))\\,dt>0\\]\nなので，$\\varphi(z_1)\\ne\\varphi(z_2)$．よって，$\\varphi$ は $|z|<r$ で1対1で，$\\rho(R)\\ge r$．\n\n(3) $\\varphi(z)=z+(R-1)z^2$ とすると，$|z|<1$ で $|\\varphi(z)|\\le1+(R-1)=R$ なので，$\\varphi\\in\\mathcal F_R$．$z_0=-\\frac1{2(R-1)}$ とすると，$R>\\frac32$ から $|z_0|<1$ で，$\\varphi'(z_0)=0$．定数でない正則関数は，導関数が $0$ になる点のどのような近くでも1対1でないので，$r>\\frac1{2(R-1)}$ なら，$\\varphi$ は $|z|<r$ で1対1でない．よって $\\rho(R)\\le\\frac1{2(R-1)}$．\n\n(4) (2) から\n\\[R\\rho(R)\\ge R\\left(1-\\sqrt{\\frac R{R+1}}\\right)=\\frac{R}{R+1}\\cdot\\frac1{1+\\sqrt{\\frac R{R+1}}}\\to\\frac12,\\]\n(3) から $R\\rho(R)\\le\\frac R{2(R-1)}\\to\\frac12$（$R\\to\\infty$）．はさみうちにより，$\\lim_{R\\to\\infty}R\\rho(R)=\\boldsymbol{\\frac12}$．"
    }
   ],
   "idea": {
-   "tex": "実部正の導関数をもつ凸領域上の関数は単射（Noshiro--Warschawski）．"
+   "tex": "$|\\varphi'(z)-1|<1$ となる円板の上では，$\\varphi'$ の実部が正で，$\\varphi$ は1対1である．逆に，導関数の零点を原点のできるだけ近くにもつ例を作ると，上からの評価が得られる．"
   },
   "methods": [],
   "tags": [

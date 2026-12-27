@@ -5877,23 +5877,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "推移確率の一様評価 $P_{0,k}(n)\\le A/\\sqrt{n}$ の仮定の不備（退化分布の反例）と定数の具体計算",
-  "topic": "推移確率の一様評価 $P_{0,k}(n)\\le A/\\sqrt{n}$ の仮定の不備（退化分布の反例）と定数の具体計算",
+  "theme": "整数値の独立な和が1つの値をとる確率",
+  "topic": "整数値の独立な和が1つの値をとる確率",
   "statement": {
-   "tex": "整数値 i.i.d. 列の和 $S(n)$ について，特性関数 $\\varphi(\\theta)=E[e^{i\\theta X}]$ を用いた評価 $\\Pr\\{S(n)=k\\}\\le A/\\sqrt{n}$（$A$ は $n,k$ によらない）を考える．\n\\begin{enumerate}\n\\item $X\\equiv1$（確率 1 で $1$）とすると，$0<|\\theta|\\le\\pi$ で $\\varphi(\\theta)\\ne1$ であるにもかかわらず，上の評価が成り立たないことを示せ．評価が成り立つためには $\\varphi$ に代わって何に条件を課すべきか述べよ．\n\\item $\\Pr\\{X=0\\}=\\Pr\\{X=1\\}=\\tfrac12$ のとき，$1-|\\varphi(\\theta)|^2\\ge C\\theta^2$（$|\\theta|\\le\\pi$）を満たす最大の定数 $C$ を求めよ．\n\\item (2) の $C$ と $|\\varphi|^2\\le e^{-C\\theta^2}$ から $\\Pr\\{S(2n)=k\\}\\le\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}e^{-nC\\theta^2}d\\theta$ として得られる定数 $A'$（$\\Pr\\{S(2n)=k\\}\\le A'/\\sqrt{n}$）を求め，真の最大値 $\\binom{2n}{n}4^{-n}\\sim1/\\sqrt{\\pi n}$ と比較せよ．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ を，独立で同じ分布に従う整数値の確率変数とし，$S_n=X_1+\\cdots+X_n$，$\\varphi(\\theta)=E[e^{i\\theta X_1}]$ とする．$P(S_n=k)\\le\\dfrac A{\\sqrt n}$ がすべての $n\\ge1$ とすべての整数 $k$ で成り立つような，$n,k$ によらない定数 $A$ があるかどうかを考える．\n\\begin{enumerate}\n\\item $P(S_n=k)\\le\\dfrac1{2\\pi}\\displaystyle\\int_{-\\pi}^\\pi|\\varphi(\\theta)|^n\\,d\\theta$ を示せ．\n\\item $X_1$ が定数なら，このような $A$ はないことを示せ．\n\\item $X_1$ は定数でないとする．$X_1-X_2$ が値 $d\\ge1$ をとる確率 $p$ が正であるような整数 $d$ をとる．$1-|\\varphi(\\theta)|^2\\ge2p(1-\\cos d\\theta)$ を示し，$A=\\sqrt{\\dfrac\\pi{8p}}$ とすればよいことを示せ．\n\\item $P(X_1=0)=P(X_1=1)=\\dfrac12$ のとき，(3) から得られる $A$ と，$\\displaystyle\\lim_{m\\to\\infty}\\sqrt{2m}\\,\\max_kP(S_{2m}=k)$ を求め，比べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S(n)=n$ が確率 1 なので $\\Pr\\{S(n)=n\\}=1$ となり，$A/\\sqrt n\\to0$ と矛盾．証明で使う対称化 $X-X'$ は $0$ に退化し $|\\varphi|^2\\equiv1$ となるのが原因で，正しくは $|\\varphi(\\theta)|<1$（$0<|\\theta|\\le\\pi$），すなわち $X-X'$ が非退化かつ格子間隔 1 であることを課すべき（より一般に $X$ が非退化なら評価自体は成り立つ）．　(2) $1-|\\varphi|^2=\\sin^2(\\theta/2)$ で，$\\sin^2(\\theta/2)/\\theta^2$ は $(0,\\pi]$ で単調減少だから $C=1/\\pi^2$．　(3) $\\frac{1}{2\\pi}\\sqrt{\\pi/(nC)}=\\frac{\\sqrt\\pi}{2\\sqrt n}$ より $A'=\\sqrt\\pi/2\\approx0.886$ で，真の定数 $1/\\sqrt\\pi\\approx0.564$ より大きく，評価は正しいが粗い．"
+   "tex": "(1)(2)(3) 証明 (4) $A=\\sqrt{\\dfrac\\pi2}\\ (\\fallingdotseq1.25)$，極限は $\\sqrt{\\dfrac2\\pi}\\ (\\fallingdotseq0.80)$ で，$A$ のほうが大きい"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "評価の核心は $|\\varphi|^2$ が原点以外で 1 から離れることで，$\\varphi\\ne1$ だけでは足りない．$\\sin x/x$ の単調性から最良定数が出る．"
+    "tex": "(1) $E[e^{i\\theta S_n}]=\\varphi(\\theta)^n=\\sum_jP(S_n=j)e^{ij\\theta}$ で，この和は一様に絶対収束する．$e^{-ik\\theta}$ を掛けて $[-\\pi,\\pi]$ で積分すると，$j=k$ の項だけが残り\n\\[P(S_n=k)=\\frac1{2\\pi}\\int_{-\\pi}^\\pi\\varphi(\\theta)^ne^{-ik\\theta}\\,d\\theta\\le\\frac1{2\\pi}\\int_{-\\pi}^\\pi|\\varphi(\\theta)|^n\\,d\\theta.\\]\n\n(2) $X_1=c$（定数）なら，$P(S_n=nc)=1$ である．$A$ があれば，$1\\le\\frac A{\\sqrt n}$ がすべての $n$ で成り立つことになり，$n\\to\\infty$ で矛盾する．\n\n(3) $D=X_1-X_2$ とする．$X_1$ は定数でないので，$D$ は正の確率で $0$ でない値をとり，$D$ と $-D$ は同じ分布に従うので，$P(D=d)=P(D=-d)=p>0$ となる $d\\ge1$ がある．$X_1,X_2$ は独立だから\n\\[|\\varphi(\\theta)|^2=E[e^{i\\theta X_1}]E[e^{-i\\theta X_2}]=E[e^{i\\theta D}]=E[\\cos\\theta D].\\]\nよって，$1-\\cos\\theta D\\ge0$ から\n\\[1-|\\varphi(\\theta)|^2=E[1-\\cos\\theta D]\\ge2p(1-\\cos d\\theta).\\]\n$1-s\\le e^{-s}$ なので，$|\\varphi(\\theta)|^2\\le e^{-2p(1-\\cos d\\theta)}$，$|\\varphi(\\theta)|^n\\le e^{-np(1-\\cos d\\theta)}$．$h(\\theta)=e^{-np(1-\\cos\\theta)}$ は周期 $2\\pi$ の関数なので，$\\int_{-\\pi}^\\pi h(d\\theta)\\,d\\theta=\\frac1d\\int_{-d\\pi}^{d\\pi}h(s)\\,ds=\\int_{-\\pi}^\\pi h(s)\\,ds$．また，$|s|\\le\\pi$ では $\\left|\\sin\\frac s2\\right|\\ge\\frac{|s|}\\pi$ なので，$1-\\cos s=2\\sin^2\\frac s2\\ge\\frac{2s^2}{\\pi^2}$．したがって，(1) から\n\\[P(S_n=k)\\le\\frac1{2\\pi}\\int_{-\\pi}^\\pi e^{-2nps^2/\\pi^2}ds\\le\\frac1{2\\pi}\\sqrt{\\frac{\\pi^3}{2np}}=\\sqrt{\\frac\\pi{8p}}\\cdot\\frac1{\\sqrt n}.\\]\n\n(4) $d=1$ で，$p=P(X_1=1,X_2=0)=\\frac14$ なので，$\\boldsymbol{A=\\sqrt{\\frac\\pi2}}\\fallingdotseq1.25$．\n\n$P(S_{2m}=k)=\\binom{2m}k4^{-m}$ は $k=m$ で最大で，スターリングの公式から $\\binom{2m}m4^{-m}\\sim\\frac1{\\sqrt{\\pi m}}$．よって\n\\[\\sqrt{2m}\\max_kP(S_{2m}=k)\\to\\boldsymbol{\\sqrt{\\frac2\\pi}}\\fallingdotseq0.80.\\]\n$A$ のほうが大きく，(3) の評価は，$\\sqrt n$ の次数は正しいが，定数は最良でない．"
    }
   ],
   "idea": {
-   "tex": "評価の核心は $|\\varphi|^2$ が原点以外で 1 から離れることで，$\\varphi\\ne1$ だけでは足りない．$\\sin x/x$ の単調性から最良定数が出る．"
+   "tex": "同じ分布に従う独立な2つの差を考えると，$|\\varphi|^2$ が実数の期待値で書け，$1$ からどれだけ離れるかを下から評価できる．原点の近くだけでなく，$\\cos d\\theta=1$ となる点がほかにあっても，周期性で処理できる．"
   },
   "methods": [],
   "tags": [
@@ -7381,23 +7381,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 40,
-  "theme": "時間依存な線形出生死滅過程の母関数解（ケンドール型公式）",
-  "topic": "時間依存な線形出生死滅過程の母関数解（ケンドール型公式）",
+  "theme": "時刻とともに率が変わる出生死滅過程",
+  "topic": "時刻とともに率が変わる出生死滅過程",
   "statement": {
-   "tex": "個体あたりの出生率 $\\lambda(t)=\\dfrac1{1+t}$，死滅率 $\\mu(t)=\\dfrac2{1+t}$ の線形出生死滅過程で $X(0)=1$ とする．\n\\begin{enumerate}\n\\item 母関数 $F(z,t)=\\sum P_j(t)z^j$ がみたす偏微分方程式 $\\partial_tF=(z-1)(\\lambda(t)z-\\mu(t))\\partial_zF$ を導け．\n\\item $\\rho(t)=\\int_0^t(\\mu-\\lambda)\\,d\\tau$，$A(t)=\\int_0^t\\lambda(\\tau)e^{\\rho(\\tau)}d\\tau$ とおくと $P_0=1-\\dfrac1{e^\\rho+A}$，$P_j=\\dfrac{e^{\\rho}A^{j-1}}{(e^\\rho+A)^{j+1}}$ となる．これを用いて $P_0(t)$，$P_j(t)$ を明示せよ．\n\\item $E[X(t)]$ と絶滅確率 $\\lim_{t\\to\\infty}P_0(t)$ を求めよ．\n\\end{enumerate}"
+   "tex": "時刻 $t\\ge0$ での個体数 $X(t)$ は，$X(0)=1$ で，各個体が互いに独立に，時刻 $t$ に，単位時間あたり $\\dfrac1{1+t}$ の率で1個体を産み，$\\dfrac2{1+t}$ の率で死ぬことによって変化する．$P_j(t)=P(X(t)=j)$ とし，$0\\le z<1$ で $F(z,t)=\\displaystyle\\sum_{j=0}^\\infty P_j(t)z^j$ とおく．この和は，$t$ についても $z$ についても項ごとに微分してよい．\n\\begin{enumerate}\n\\item $F$ がみたす偏微分方程式を導け．\n\\item $F(z,t)$ を求めよ．\n\\item $P_0(t)$ と，$j\\ge1$ での $P_j(t)$ を求めよ．\n\\item $E[X(t)]$ を求めよ．また，$X(t)>0$ という条件のもとでの $X(t)$ の分布は，$t\\to\\infty$ でどのような分布に近づくか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 前向き方程式 $P_j'=-j(\\lambda+\\mu)P_j+(j-1)\\lambda P_{j-1}+(j+1)\\mu P_{j+1}$ に $z^j$ を掛けて和をとる．　(2) $\\rho=\\log(1+t)$，$A=t$，$e^\\rho+A=1+2t$ より $P_0=\\dfrac{2t}{1+2t}$，$P_j=\\dfrac{(1+t)t^{j-1}}{(1+2t)^{j+1}}$（$j\\ge1$）．　(3) $E[X(t)]=e^{-\\rho(t)}=\\dfrac1{1+t}$，$P_0\\to1$ で確実に絶滅．"
+   "tex": "(1) $\\dfrac{\\partial F}{\\partial t}=\\dfrac{(z-1)(z-2)}{1+t}\\dfrac{\\partial F}{\\partial z}$ (2) $F=1-\\dfrac{1-z}{1+2t-tz}$ (3) $P_0=\\dfrac{2t}{1+2t}$，$P_j=\\dfrac{(1+t)t^{j-1}}{(1+2t)^{j+1}}$ (4) $\\dfrac1{1+t}$，$j\\ge1$ の確率が $2^{-j}$ の幾何分布"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "特性曲線の方程式はリッカチ型で，$z=1$ が解であることを使い線形化すれば一般解が得られる．"
+    "tex": "$\\lambda(t)=\\frac1{1+t}$，$\\mu(t)=\\frac2{1+t}$ とする．\n\n(1) 個体数が $j$ のとき，$j+1$ になる率は $j\\lambda$，$j-1$ になる率は $j\\mu$ なので，$P_{-1}=0$ として\n\\[P_j'=(j-1)\\lambda P_{j-1}-j(\\lambda+\\mu)P_j+(j+1)\\mu P_{j+1}.\\]\n$z^j$ を掛けて加えると，$\\sum_jjP_jz^{j-1}=\\frac{\\partial F}{\\partial z}$ から\n\\[\\frac{\\partial F}{\\partial t}=\\{\\lambda z^2-(\\lambda+\\mu)z+\\mu\\}\\frac{\\partial F}{\\partial z}=(z-1)(\\lambda z-\\mu)\\frac{\\partial F}{\\partial z}=\\boldsymbol{\\frac{(z-1)(z-2)}{1+t}\\frac{\\partial F}{\\partial z}}.\\]\n\n(2) $z(t)$ が $\\frac{dz}{dt}=-\\frac{(z-1)(z-2)}{1+t}$ をみたすとき，$\\frac d{dt}F(z(t),t)=0$ である．$w=\\frac1{1-z}$ とおくと，$z-2=-1-\\frac1w$ から\n\\[\\frac{dw}{dt}=w^2\\frac{dz}{dt}=\\frac{w(z-2)}{1+t}=-\\frac{w+1}{1+t}\\]\nなので，$(1+t)(w+1)$ は一定である．$0\\le z<1$，$t>0$ とし，点 $(z,t)$ から時刻 $0$ までさかのぼる．時刻 $\\tau\\in[0,t]$ での $w$ は，$w+1=\\frac{(1+t)}{1+\\tau}\\left(\\frac1{1-z}+1\\right)$ で，時刻 $t$ での値以上だから，$w\\ge1$ で，$z$ は $[0,1)$ にとどまる．時刻 $0$ での $z$ の値を $z_0$ とすると，$F(z,0)=z$ から $F(z,t)=z_0$ で\n\\[\\frac1{1-z_0}=(1+t)\\left(\\frac1{1-z}+1\\right)-1=\\frac{1+t+t(1-z)}{1-z}=\\frac{1+2t-tz}{1-z}.\\]\nよって $\\boldsymbol{F(z,t)=1-\\frac{1-z}{1+2t-tz}}$．\n\n(3) $c=1+2t$ とすると，$\\frac1{c-tz}=\\sum_{j\\ge0}\\frac{t^j}{c^{j+1}}z^j$ なので，$z^0$ の係数から $\\boldsymbol{P_0(t)=1-\\frac1c=\\frac{2t}{1+2t}}$．$j\\ge1$ では\n\\[P_j(t)=-\\frac{t^j}{c^{j+1}}+\\frac{t^{j-1}}{c^j}=\\frac{t^{j-1}(c-t)}{c^{j+1}}=\\boldsymbol{\\frac{(1+t)t^{j-1}}{(1+2t)^{j+1}}}.\\]\n\n(4) $1-F=\\frac{1-z}{1+t+t(1-z)}$ なので\n\\[E[X(t)]=\\lim_{z\\to1-0}\\frac{1-F(z,t)}{1-z}=\\boldsymbol{\\frac1{1+t}}.\\]\n$P(X(t)>0)=\\frac1{1+2t}$ なので，$j\\ge1$ で\n\\[P(X(t)=j\\mid X(t)>0)=\\frac{(1+t)t^{j-1}}{(1+2t)^j}=\\frac{1+t}{1+2t}\\left(\\frac t{1+2t}\\right)^{j-1}\\to\\boldsymbol{2^{-j}}\\quad(t\\to\\infty).\\]\nすなわち，$j\\ge1$ の確率が $2^{-j}$ である\\textbf{幾何分布}に近づく．（$P_0(t)\\to1$ なので，個体は確率 $1$ で絶滅する．）"
    }
   ],
   "idea": {
-   "tex": "特性曲線の方程式はリッカチ型で，$z=1$ が解であることを使い線形化すれば一般解が得られる．"
+   "tex": "母関数の方程式は，$F$ が一定になる曲線をたどれば解ける．曲線の方程式は $z$ の2次式を含むが，$z=1$ が解なので，$\\dfrac1{1-z}$ を未知関数にすると1次の方程式になる．"
   },
   "methods": [],
   "tags": [

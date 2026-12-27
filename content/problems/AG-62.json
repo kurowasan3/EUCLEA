@@ -618,23 +618,23 @@
   "field": "AG-62",
   "level": 4,
   "minutes": 35,
-  "theme": "平面曲線の特異点の不変量と有理曲面のブローアップの同型判定",
-  "topic": "平面曲線の特異点の不変量と有理曲面のブローアップの同型判定",
+  "theme": "代数曲線の特異点の区別",
+  "topic": "代数曲線の特異点の区別",
   "statement": {
-   "tex": "以下はすべて $\\mathbb C$ 上の多様体とする．\n\\begin{enumerate}\n  \\item $X_1:y^2=x^5$，$X_2:y^2=x^3$，$X_3:y^2=x^2(x+1)$（いずれも $\\mathbb A^2$ 内）が互いに同型でないことを，原点の分枝数と $\\delta$ 不変量 $\\dim_{\\mathbb C}\\widetilde{\\mathcal O}/\\mathcal O$ を計算して示せ．\n  \\item $\\mathbb A^n$ の $n$ 本の座標軸の和 $A_n$ と，$\\mathbb A^2$ 内の原点を通る相異なる $n$ 本の直線の和 $B_n$ について，原点での Zariski 接空間の次元を求め，$n\\geqq3$ で $A_n\\not\\cong B_n$ を示せ．\n  \\item $\\mathbb P^1\\times\\mathbb P^1$ と $\\mathbb P^2$ の 1 点ブローアップ $F_1$ は同型でないことを示せ．一方，$\\mathbb P^2$ の 2 点ブローアップと $\\mathbb P^1\\times\\mathbb P^1$ の 1 点ブローアップは同型であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb C$ 上のアフィン代数曲線 $X$（被約で，既約とは限らない）の座標環を $A$ とし，$A$ の全商環の中での整閉包を $\\widetilde A$ とする．$\\delta(X)=\\dim_{\\mathbb C}\\widetilde A/A$ とおく．同型な曲線では $\\delta$ は等しい．$X$ が $n$ 本の直線の和なら，$\\widetilde A$ は，各直線の座標環の直積（$n$ 個の1変数多項式環の直積）である．このことを用いてよい．\n\\begin{enumerate}\n\\item $X_1:y^2=x^5$，$X_2:y^2=x^3$，$X_3:y^2=x^2(x+1)$ について，$\\delta$ を求めよ．\n\\item $X_1,X_2,X_3$ は，どの2つも同型でないことを示せ．\n\\item $n\\ge2$ とする．$\\mathbb A^n$ の $n$ 本の座標軸の和を $Y_n$，$\\mathbb A^2$ の原点を通る異なる $n$ 本の直線の和を $Z_n$ とする．$\\delta(Y_n)$，$\\delta(Z_n)$ を求め，$Y_n$ と $Z_n$ が同型となる $n$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 分枝数は $X_1,X_2$ が $1$，$X_3$ が $2$．$X_1,X_2$ の正規化は $x=t^2$ で $\\mathbb C[t^2,t^5]$，$\\mathbb C[t^2,t^3]$，$\\delta=2,1$（半群 $\\langle2,5\\rangle,\\langle2,3\\rangle$ の欠損数）．よって互いに非同型　(2) $\\dim T_0A_n=n$，$\\dim T_0B_n=2$　(3) $\\mathbb P^1\\times\\mathbb P^1$ の交点形式は偶，$F_1$ は自己交点 $-1$ の曲線をもち奇．$\\mathbb P^2$ の 2 点 $p,q$ でブローアップし直線 $\\overline{pq}$ の固有変換（自己交点 $-1$）を縮約すると $\\mathbb P^1\\times\\mathbb P^1$ の 1 点ブローアップの逆操作になる"
+   "tex": "(1) 順に $2,1,1$ (2) 証明 (3) $\\delta(Y_n)=n-1$，$\\delta(Z_n)=\\dfrac{n(n-1)}2$，$n=2$ のときだけ同型"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "局所環の不変量（分枝数，$\\delta$，埋め込み次元）は同型で保たれる．曲面は Picard 群の交点形式で区別する．"
+    "tex": "(1) $X_1$：$x=t^2$，$y=t^5$（$t=\\frac y{x^2}$）により，$A=\\mathbb C[t^2,t^5]$．$t$ は $A$ の商体に属し，$t^2=x$ から $A$ の上で整で，$\\mathbb C[t]$ は整閉なので，$\\widetilde A=\\mathbb C[t]$．$A$ は，$t^{2a+5b}$（$a,b\\ge0$）で張られ，現れないのは $t,t^3$ だけなので，$\\delta(X_1)=\\boldsymbol2$．\n\n$X_2$：同じように $A=\\mathbb C[t^2,t^3]$，$\\widetilde A=\\mathbb C[t]$ で，現れないのは $t$ だけなので，$\\delta(X_2)=\\boldsymbol1$．\n\n$X_3$：$t=\\frac yx$ とすると，$t^2=x+1$ から，$x=t^2-1$，$y=t(t^2-1)$ で，$\\widetilde A=\\mathbb C[t]$．$A$ の元 $f(t)$ は $f(1)=f(-1)$ をみたす．逆に，$f(1)=f(-1)$ なら，$f(t)=f(1)+(t^2-1)\\{g(t^2)+t\\,h(t^2)\\}$ と書け，$t^2=x+1$ から $f=f(1)+x\\,g(x+1)+y\\,h(x+1)\\in A$．よって，$A=\\{f\\mid f(1)=f(-1)\\}$ で，これは $\\mathbb C[t]$ の1つの1次条件で定まる部分空間だから，$\\delta(X_3)=\\boldsymbol1$．\n\n(2) $\\delta$ の値から，$X_1$ は $X_2,X_3$ と同型でない．$X_2$ と $X_3$ が同型なら，$\\widetilde A$ に対応する曲線（どちらも $\\mathbb A^1$）からの写像も対応する．$X_2$ では，$t\\mapsto(t^2,t^3)$ は1対1である．$X_3$ では，$t\\mapsto(t^2-1,t(t^2-1))$ は，$t=1$ と $t=-1$ をどちらも原点に写すので，1対1でない．よって，同型でない．\n\n(3) $\\widetilde A=\\prod_{i=1}^n\\mathbb C[t]$ とする．\n\n$Y_n$：座標環の元は，各座標軸への制限の組 $(f_1(t),\\dots,f_n(t))$ で，$f_1(0)=\\cdots=f_n(0)$ をみたす．逆に，この条件をみたす組は，$c=f_i(0)$ として，多項式 $c+\\sum_i(f_i(x_i)-c)$ の制限である．条件は $n-1$ 個の独立な1次条件なので，$\\boldsymbol{\\delta(Y_n)=n-1}$．\n\n$Z_n$：$i$ 番目の直線を $t\\mapsto t(\\alpha_i,\\beta_i)$ とする．$d$ 次の同次式 $h(x,y)$ の制限は $(h(\\alpha_i,\\beta_i)t^d)_i$ なので，$A$ は，$t$ の次数ごとの部分の直和である．$\\widetilde A$ の $d$ 次の部分は $n$ 次元で，$A$ の $d$ 次の部分の次元は，$d$ 次の同次式の空間（$d+1$ 次元）を，$n$ 本の直線の上で $0$ になるものの空間で割ったものの次元である．$n$ 本の直線の上で $0$ になる同次式は，$n$ 個の1次式の積で割り切れるので，$d<n$ では $0$ だけで，次元は $d+1$，$d\\ge n$ では $(d+1)-(d-n+1)=n$．よって\n\\[\\boldsymbol{\\delta(Z_n)}=\\sum_{d=0}^{n-1}(n-d-1)=\\boldsymbol{\\frac{n(n-1)}2}.\\]\n$n\\ge3$ なら $\\frac{n(n-1)}2>n-1$ なので，同型でない．$n=2$ では，原点を通る異なる2本の直線は，$\\mathbb A^2$ の1次変換で座標軸に写るので，同型である．よって，同型となるのは $\\boldsymbol{n=2}$ のときだけである．"
    }
   ],
   "idea": {
-   "tex": "局所環の不変量（分枝数，$\\delta$，埋め込み次元）は同型で保たれる．曲面は Picard 群の交点形式で区別する．"
+   "tex": "曲線の上の関数を，特異点を解消した曲線の上の多項式とみて，どのような条件をみたすものが現れるかを数える．$Z_n$ では，$d$ 次の同次式が $d+1$ 次元しかないので，低い次数で足りなくなる．"
   },
   "methods": [],
   "tags": [
@@ -994,23 +994,23 @@
   "field": "AG-62",
   "level": 4,
   "minutes": 35,
-  "theme": "3 つの互いに素な n 平面に交わる直線の和と Segre 多様体",
-  "topic": "3 つの互いに素な n 平面に交わる直線の和と Segre 多様体",
+  "theme": "いくつかの部分空間と交わる直線",
+  "topic": "いくつかの部分空間と交わる直線",
   "statement": {
-   "tex": "$\\mathbb P^{2n+1}$ の斉次座標を $(u,v)$（$u,v\\in\\mathbb C^{n+1}$）とし，$\\Lambda_1=\\{u=0\\}$，$\\Lambda_2=\\{v=0\\}$，$\\Lambda_3=\\{u=v\\}$ とする．\n\\begin{enumerate}\n  \\item $\\Lambda_1,\\Lambda_2,\\Lambda_3$ のすべてと交わる直線の和 $X$ が $\\{\\mathrm{rank}\\begin{pmatrix}u\\\\v\\end{pmatrix}\\leqq1\\}$ であり，Segre 多様体 $\\mathbb P^1\\times\\mathbb P^n$ の像であることを示せ．$n=1$ のとき方程式を書け．\n  \\item $\\dim X$ と $\\deg X$ を求めよ．\n  \\item 一般の位置にある第 4 の $n$ 平面 $\\Lambda_4$ もとると，4 つすべてに交わる直線は何本あるか．\n\\end{enumerate}"
+   "tex": "$\\mathbb P^{2n+1}$（$\\mathbb C$ 上，$n\\ge1$）の点を，同時に $0$ でない $u,v\\in\\mathbb C^{n+1}$ の組の比 $[u:v]$ で表す．\n\\[\\Lambda_1=\\{u=0\\},\\qquad\\Lambda_2=\\{v=0\\},\\qquad\\Lambda_3=\\{u=v\\}\\]\nとする．$n+1$ 次の正方行列 $A$ に対し，$\\Lambda_A=\\{v=Au\\}$ とおく．\n\\begin{enumerate}\n\\item $\\Lambda_1$ の各点について，その点を通り，$\\Lambda_2,\\Lambda_3$ の両方と交わる直線は，ちょうど1本あることを示せ．\n\\item $\\Lambda_1,\\Lambda_2,\\Lambda_3$ のすべてと交わる直線の和集合は，$u$ と $v$ が1次従属であるような $[u:v]$ の全体であることを示せ．\n\\item $\\Lambda_A$ が $\\Lambda_1,\\Lambda_2,\\Lambda_3$ のどれとも交わらないための，$A$ の条件を求めよ．\n\\item $A$ は (3) の条件をみたすとする．$\\Lambda_1,\\Lambda_2,\\Lambda_3,\\Lambda_A$ のすべてと交わる直線の本数を，$n=1$ のとき，$A$ のジョルダン標準形によって分けて求めよ．また，一般の $n$ で，$A$ の固有値がすべて異なるときの本数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\Lambda_1$ の点 $(0,w)$ を通り $\\Lambda_2,\\Lambda_3$ に交わる直線は $\\{(sw,tw)\\}$ のみ．よって $X=\\{(sw,tw)\\}$．$n=1$：$u_0v_1-u_1v_0=0$（非特異 2 次曲面）　(2) $\\dim X=n+1$，$\\deg X=\\binom{n+1}{1}=n+1$　(3) $\\Lambda_4\\cap X$ は $\\deg X=n+1$ 点で，各点を通る $X$ の直線は 1 本なので $n+1$ 本"
+   "tex": "(1)(2) 証明 (3) $A$ が $0$ も $1$ も固有値にもたないこと (4) $n=1$：対角化可能で固有値が異なれば2本，対角化できなければ1本，$A$ が単位行列の定数倍なら無限個．一般の $n$ で固有値がすべて異なれば $n+1$ 本"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "Segre 多様体 $\\mathbb P^a\\times\\mathbb P^b$ の次数は $\\binom{a+b}{a}$．$X$ の直線は $\\mathbb P^1\\times\\{w\\}$ の像．"
+    "tex": "(1) $\\Lambda_1$ の点を $[0:w]$（$w\\ne0$）とする．$\\Lambda_1\\cap\\Lambda_2=\\varnothing$ なので，この点を通り $\\Lambda_2$ の点 $[w':0]$（$w'\\ne0$）と交わる直線は，$\\{[sw':tw]\\}$（$[s:t]\\in\\mathbb P^1$）である．これが $\\Lambda_3$ と交わるのは，$sw'=tw$ となる $[s:t]$ があるときで，$w,w'\\ne0$ から $s,t\\ne0$ なので，$w'$ は $w$ の定数倍である．よって，直線は $\\ell_w=\\{[sw:tw]\\}$ だけである．逆に，$\\ell_w$ は，$\\Lambda_2$ と $[w:0]$ で，$\\Lambda_3$ と $[w:w]$ で交わる．\n\n(2) (1) から，3つすべてと交わる直線は $\\ell_w$（$w\\ne0$）の形で，その点 $[sw:tw]$ では $u,v$ は1次従属である．逆に，$u,v$ が1次従属で，同時に $0$ でなければ，ある $w\\ne0$ と $[s:t]$ によって $u=sw$，$v=tw$ と書けるので，$[u:v]\\in\\ell_w$．\n\n(3) $\\Lambda_A$ の点は $[u:Au]$（$u\\ne0$）と書けるので，$\\Lambda_1$ とは交わらない．$\\Lambda_2$ と交わるのは，$Au=0$ となる $u\\ne0$ があるとき，$\\Lambda_3$ と交わるのは，$Au=u$ となる $u\\ne0$ があるときである．よって，条件は，$A$ が $\\boldsymbol0$ \\textbf{も} $\\boldsymbol1$ \\textbf{も固有値にもたないこと}である．\n\n(4) 求める直線は $\\ell_w$ の形で，$\\Lambda_A$ と交わるのは，$tw=sAw$ となる $[s:t]$ があるときである．$s=0$ なら $tw=0$ となり，$t=0$ となってしまうので，$s\\ne0$ で，$Aw=\\frac tsw$．よって，条件は，$w$ が $A$ の固有ベクトルであることである．$\\ell_w=\\ell_{w'}$ となるのは，$w'$ が $w$ の定数倍のとき（$\\Lambda_1$ との交点を比べる）だけなので，直線の本数は，$A$ の固有ベクトルを定数倍を除いて数えた個数である．\n\n$n=1$ のとき，$A$ は2次の行列である．\n\n・固有値が2つあれば，固有ベクトルは定数倍を除いて2つなので，\\textbf{2本}．\n\n・固有値が1つで対角化できなければ，固有空間は1次元なので，\\textbf{1本}．\n\n・$A$ が単位行列の定数倍なら，すべての $w\\ne0$ が固有ベクトルなので，\\textbf{無限個}．\n\n一般の $n$ で，$A$ の $n+1$ 個の固有値がすべて異なれば，どの固有空間も1次元なので，$\\boldsymbol{n+1}$ \\textbf{本}である．"
    }
   ],
   "idea": {
-   "tex": "Segre 多様体 $\\mathbb P^a\\times\\mathbb P^b$ の次数は $\\binom{a+b}{a}$．$X$ の直線は $\\mathbb P^1\\times\\{w\\}$ の像．"
+   "tex": "3つと交わる直線は，1つのベクトル $w$ から $\\{[sw:tw]\\}$ と作られる．これが $\\Lambda_A$ とも交わることは，$w$ が $A$ の固有ベクトルであることと同じである．"
   },
   "methods": [],
   "tags": [
@@ -2216,23 +2216,23 @@
   "field": "AG-62",
   "level": 4,
   "minutes": 35,
-  "theme": "グラスマン多様体のシューベルト多様体の次元と特異点",
-  "topic": "グラスマン多様体のシューベルト多様体の次元と特異点",
+  "theme": "決まった部分空間と交わる部分空間の全体",
+  "topic": "決まった部分空間と交わる部分空間の全体",
   "statement": {
-   "tex": "$W\\subset\\mathbb{C}^n$ を $d$ 次元部分空間，$k+d\\ge n$ とし，$S_i=\\{V\\in\\mathrm{Gr}(k,n):\\dim(V+W)\\le n-i\\}$ とおく．\n\\begin{enumerate}\n\\item $m=k+d-n+i$ とおくと $S_i=\\{\\dim(V\\cap W)\\ge m\\}$ であり，$\\dim S_i=m(d-m)+(k-m)(n-k)$，すなわち余次元 $mi$ であることを示せ．\n\\item $\\mathrm{Gr}(3,6)$，$\\dim W=3$ のとき $\\dim S_1,\\dim S_2,\\dim S_3$ を求めよ．\n\\item $\\mathrm{Gr}(2,4)$，$W=\\langle e_1,e_2\\rangle$ のとき，プリュッカー座標で $S_1=\\mathrm{Gr}(2,4)\\cap\\{p_{34}=0\\}$ を示し，点 $W$ で $S_1$ が特異であることを示せ．\n\\end{enumerate}"
+   "tex": "$0<k<n$ とし，$\\mathbb C^n$ の $k$ 次元部分空間の全体を $\\mathrm{Gr}(k,n)$ とする．これは $k(n-k)$ 次元の滑らかな射影多様体である．$W$ を $\\mathbb C^n$ の $d$ 次元部分空間とし，$\\max\\{0,k+d-n\\}\\le m\\le\\min\\{k,d\\}$ に対し\n\\[S_m=\\{V\\in\\mathrm{Gr}(k,n)\\mid\\dim(V\\cap W)\\ge m\\}\\]\nとおく．\n\\begin{enumerate}\n\\item $\\dim(V\\cap W)=m$ となる $V$ の全体の次元は，$m(d-m)+(k-m)(n-k)$ であることを示せ．\n\\item $S_m$ の $\\mathrm{Gr}(k,n)$ での余次元は，$m(n-k-d+m)$ であることを示せ．\n\\item $n=4$，$k=d=2$，$W=\\langle e_1,e_2\\rangle$ とする．$W$ を含む開集合 $\\{V\\mid V\\cap\\langle e_3,e_4\\rangle=0\\}$ を，2次の正方行列の全体と同一視し，その中で $S_1$ を1つの方程式で表せ．\n\\item (3) の $S_1$ は，$V=W$ で特異で，それ以外の点では滑らかであることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dim(V+W)=k+d-\\dim(V\\cap W)$．$U=V\\cap W\\in\\mathrm{Gr}(m,d)$ を選び，$V/U$ を $\\mathbb{C}^n/U$ の一般的な部分空間として選ぶ：$m(d-m)+(k-m)(n-k)$．$k(n-k)$ との差は $m(n-k-d+m)=mi$．　(2) $9-i^2$ より $8,5,0$．　(3) $V\\cap W\\ne0\\iff$ $V$ の基底と $e_1,e_2$ が 1 次従属 $\\iff p_{34}=0$．クライン 2 次曲面 $p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$ の点 $W$（$p_{12}=1$，他 0）での接超平面は $p_{34}=0$ なので，交わりは $W$ で特異（$W$ を頂点とする錐）．"
+   "tex": "(1)(2)(4) 証明 (3) $V=\\langle e_1+a_{11}e_3+a_{12}e_4,\\ e_2+a_{21}e_3+a_{22}e_4\\rangle$ と行列 $A=(a_{ij})$ を対応させて，$\\det A=0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "交わりの次元で層別し，接超平面との交わりで特異点を見る．"
+    "tex": "(1) $S_m^\\circ=\\{V\\mid\\dim(V\\cap W)=m\\}$ とする．$V\\in S_m^\\circ$ に $U=V\\cap W\\in\\mathrm{Gr}(m,d)$ を対応させる．$U$ を決めると，$V$ は，$\\mathbb C^n/U$ の $k-m$ 次元部分空間 $V/U$ で，$(V/U)\\cap(W/U)=0$ となるものと対応する．この条件は $\\mathrm{Gr}(k-m,n-m)$ の開集合を定め，$(k-m)+(d-m)\\le n-m$，すなわち $m\\ge k+d-n$ だから，空でない．$\\mathrm{Gr}(k-m,n-m)$ は既約なので，この開集合の次元は $(k-m)(n-k)$ である．$W$ を保つ1次変換は $\\mathrm{Gr}(m,d)$ に推移的に作用するので，どの $U$ についても同じ形である．よって\n\\[\\dim S_m^\\circ=\\dim\\mathrm{Gr}(m,d)+(k-m)(n-k)=m(d-m)+(k-m)(n-k).\\]\n\n(2) $S_m^\\circ$ の余次元は\n\\[k(n-k)-m(d-m)-(k-m)(n-k)=m(n-k)-m(d-m)=m(n-k-d+m).\\]\n$S_m$ は，$j\\ge m$ の $S_j^\\circ$ の和である．$j\\ge\\max\\{0,k+d-n\\}$ では，$j$ と $n-k-d+j$ はどちらも $0$ 以上で，$j$ とともに増加するので，余次元 $j(n-k-d+j)$ は $j=m$ で最小である．よって，$S_m$ の余次元は $m(n-k-d+m)$ である．\n\n(3) この開集合の $V$ は，$\\langle e_1,e_2\\rangle$ への射影が同型なので，ただ1通りに\n\\[V=\\langle e_1+a_{11}e_3+a_{12}e_4,\\ e_2+a_{21}e_3+a_{22}e_4\\rangle\\]\nと書け，$A=(a_{ij})$ と対応する．$W$ は $A=O$ である．$V$ の元 $c_1(e_1+\\cdots)+c_2(e_2+\\cdots)$ が $W$ に属するのは，$(c_1,c_2)A=(0,0)$ のときである．よって，$V\\cap W\\ne0$ は $\\boldsymbol{\\det A=0}$ と同値である．\n\n(4) $W$ の近くで，$S_1$ は $h=a_{11}a_{22}-a_{12}a_{21}=0$ で定まる．$h$ は既約な多項式で，1次の偏導関数は $A=O$ ですべて $0$ なので，$S_1$ は $W$ で特異である．\n\n$V\\in S_1$，$V\\ne W$ とすると，$V\\cap W$ は1次元である．$V\\cap W=\\langle f_1\\rangle$，$W=\\langle f_1,f_2\\rangle$，$V=\\langle f_1,f_3\\rangle$ とし，$f_4$ を加えて $\\mathbb C^4$ の基底とする．$V$ の近くの2次元部分空間は，ただ1通りに\n\\[V'=\\langle f_1+af_2+bf_4,\\ f_3+cf_2+df_4\\rangle\\]\nと書け，$(a,b,c,d)$ が座標になる．$V'$ の元 $c_1(f_1+af_2+bf_4)+c_2(f_3+cf_2+df_4)$ が $W=\\langle f_1,f_2\\rangle$ に属するのは，$f_3,f_4$ の係数が $0$，すなわち $c_2=0$，$c_1b=0$ のときである．よって，$V'\\in S_1$ は $b=0$ と同値で，$S_1$ は $V$ の近くで座標の1つを $0$ とおいたものだから，滑らかである．"
    }
   ],
   "idea": {
-   "tex": "交わりの次元で層別し，接超平面との交わりで特異点を見る．"
+   "tex": "まず $V\\cap W$ を $W$ の中で選び，次に，それを含む $V$ を選ぶ．(4) では，$W$ を保つ1次変換で $V$ を簡単な位置に移してから，方程式を書く．"
   },
   "methods": [],
   "tags": [

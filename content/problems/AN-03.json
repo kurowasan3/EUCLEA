@@ -3619,23 +3619,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 45,
-  "theme": "2 次変動：$f=\\int g$ なら $n\\sum(\\Delta f)^2\\to\\int g^2$（$f=x^2$ で $\\frac43$），カントール関数では $3^m$ 分割で $(\\frac32)^m\\to\\infty$",
-  "topic": "2 次変動：$f=\\int g$ なら $n\\sum(\\Delta f)^2\\to\\int g^2$（$f=x^2$ で $\\frac43$），カントール関数では $3^m$ 分割で $(\\frac32)^m\\to\\infty$",
+  "theme": "差の2乗和と導関数",
+  "topic": "差の2乗和と導関数",
   "statement": {
-   "tex": "$Q_n(f)=n\\sum_{k=1}^n\\left(f(\\frac kn)-f(\\frac{k-1}n)\\right)^2$ とする．\n\\begin{enumerate}\n  \\item $f(x)=\\int_0^xg$（$g\\in L^2$）ならば $Q_n(f)\\le\\int_0^1g^2$ を示せ（コーシー＝シュワルツ）．\n  \\item $f(x)=x^2$ のとき $Q_n(f)$ を計算し，極限が $\\int_0^1(2x)^2=\\frac43$ であることを確かめよ．\n  \\item カントール関数 $c$ について $Q_{3^m}(c)=(\\frac32)^m$ を示し，$c$ が $L^2$ 関数の積分でないことを導け．\n\\end{enumerate}"
+   "tex": "$[0,1]$ の上の連続関数 $f$（$f(0)=0$）に対し\n\\[Q_n(f)=n\\sum_{k=1}^n\\left\\{f\\left(\\tfrac kn\\right)-f\\left(\\tfrac{k-1}n\\right)\\right\\}^2\\qquad(n=1,2,\\dots)\\]\nとおく．$L^2(0,1)$ の有界な点列は，弱収束する部分列をもつことを用いてよい．\n\\begin{enumerate}\n\\item $g\\in L^2(0,1)$ があって $f(x)=\\displaystyle\\int_0^xg(t)\\,dt$ なら，$Q_n(f)\\le\\displaystyle\\int_0^1g(t)^2\\,dt$ であることを示せ．\n\\item (1) の $f$ について，$\\displaystyle\\lim_{n\\to\\infty}Q_n(f)=\\int_0^1g(t)^2\\,dt$ であることを示せ．\n\\item 逆に，$Q_n(f)$（$n=1,2,\\dots$）が有界なら，$f(x)=\\displaystyle\\int_0^xg(t)\\,dt$ となる $g\\in L^2(0,1)$ があることを示せ．\n\\item カントール関数 $c$（$[0,1]$ を $3^m$ 等分したとき，$2^m$ 個の小区間で $2^{-m}$ ずつ増加し，ほかの小区間では一定である連続関数）について，$Q_{3^m}(c)$ を求めよ．$c$ は (1) の形に表されるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $Q_n=\\frac{4n^2-1}{3n^2}\\to\\frac43$　(3) 増分 $2^{-m}$ が $2^m$ 区間で生じる"
+   "tex": "(1)(2)(3) 証明 (4) $\\left(\\dfrac32\\right)^m$，表されない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $f(\\frac kn)-f(\\frac{k-1}n)=\\frac{2k-1}{n^2}$，$\\sum(2k-1)^2=\\frac{n(4n^2-1)}3$．\n(3) $3^m\\cdot2^m\\cdot4^{-m}$．"
+    "tex": "$I_k=\\left(\\frac{k-1}n,\\frac kn\\right)$ とし，$\\|\\cdot\\|$ を $L^2(0,1)$ のノルムとする．$f$ に対し，$I_k$ の上で値 $n\\left\\{f\\left(\\frac kn\\right)-f\\left(\\frac{k-1}n\\right)\\right\\}$ をとる階段関数を $g_n$ とすると\n\\[\\|g_n\\|^2=\\sum_{k=1}^n\\frac1n\\cdot n^2\\left\\{f\\left(\\tfrac kn\\right)-f\\left(\\tfrac{k-1}n\\right)\\right\\}^2=Q_n(f).\\]\n\n(1) コーシー・シュワルツの不等式から\n\\[\\left\\{f\\left(\\tfrac kn\\right)-f\\left(\\tfrac{k-1}n\\right)\\right\\}^2=\\left(\\int_{I_k}g\\,dt\\right)^2\\le\\frac1n\\int_{I_k}g^2\\,dt.\\]\n$k$ について加えて $n$ を掛けると，$Q_n(f)\\le\\int_0^1g^2\\,dt$．\n\n(2) このとき，$g_n$ は，$I_k$ の上で $g$ の平均の値をとる関数で，$g$ について線形なので，$g_n=P_ng$ と書く．(1) は $\\|P_ng\\|\\le\\|g\\|$ を表す．$h$ が $[0,1]$ で連続なら，一様連続性から $P_nh$ は $h$ に一様収束するので，$\\|P_nh-h\\|\\to0$．$\\varepsilon>0$ とし，連続関数 $h$ を $\\|g-h\\|<\\varepsilon$ となるようにとると\n\\[\\|P_ng-g\\|\\le\\|P_n(g-h)\\|+\\|P_nh-h\\|+\\|h-g\\|\\le2\\varepsilon+\\|P_nh-h\\|.\\]\nよって $\\|P_ng-g\\|\\to0$ で，$Q_n(f)=\\|P_ng\\|^2\\to\\|g\\|^2$．\n\n(3) $n=2^j$（$j=1,2,\\dots$）の $g_n$ は，$\\|g_n\\|^2=Q_n(f)$ から $L^2(0,1)$ で有界なので，ある部分列が $g\\in L^2(0,1)$ に弱収束する．$x=\\frac p{2^i}$（$0\\le p\\le2^i$ は整数）とする．$j\\ge i$ なら，$x$ は $2^j$ 等分の分点なので，$\\int_0^xg_{2^j}\\,dt=f(x)-f(0)=f(x)$．$(0,x)$ の定義関数との内積をとり，部分列に沿って $j\\to\\infty$ とすると，$\\int_0^xg\\,dt=f(x)$．このような $x$ は $[0,1]$ で稠密で，両辺は $x$ の連続関数なので，すべての $x\\in[0,1]$ で $f(x)=\\int_0^xg\\,dt$ である．\n\n(4) $2^m$ 個の小区間での差が $2^{-m}$，ほかでは $0$ なので\n\\[Q_{3^m}(c)=3^m\\cdot2^m\\cdot4^{-m}=\\boldsymbol{\\left(\\frac32\\right)^m}.\\]\nこれは $m\\to\\infty$ で発散し，(1) の右辺のような上界をもたないので，$c$ は (1) の形に\\textbf{表されない}．"
    }
   ],
   "idea": {
-   "tex": "(2) $f(\\frac kn)-f(\\frac{k-1}n)=\\frac{2k-1}{n^2}$，$\\sum(2k-1)^2=\\frac{n(4n^2-1)}3$．\n(3) $3^m\\cdot2^m\\cdot4^{-m}$．"
+   "tex": "$Q_n(f)$ は，$g$ を各小区間での平均の値に置きかえた階段関数の，$L^2$ ノルムの2乗である．平均をとる操作はノルムを増やさず，$n\\to\\infty$ でもとの $g$ に近づく．"
   },
   "methods": [],
   "tags": [
@@ -7567,23 +7567,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "反復積分が異なる例 $\\frac{x^2-y^2}{(x^2+y^2)^2}$（$[0,1]^2$ で $\\frac\\pi4$ と $-\\frac\\pi4$），$\\frac{xy}{(x^2+y^2)^2}$ は反復積分が一致するが可積分でない",
-  "topic": "反復積分が異なる例 $\\frac{x^2-y^2}{(x^2+y^2)^2}$（$[0,1]^2$ で $\\frac\\pi4$ と $-\\frac\\pi4$），$\\frac{xy}{(x^2+y^2)^2}$ は反復積分が一致するが可積分でない",
+  "theme": "原点で有界でない関数の反復積分",
+  "topic": "原点で有界でない関数の反復積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $S=[-1,1]^2$ 上の $f=\\frac{xy}{(x^2+y^2)^2}$ について，2 つの反復積分が存在して一致するが $f$ はルベーグ可積分でないことを示せ．\n  \\item $[0,1]^2$ 上の $g=\\frac{x^2-y^2}{(x^2+y^2)^2}$ の 2 つの反復積分を求めよ．\n\\end{enumerate}"
+   "tex": "$(x,y)\\ne(0,0)$ で\n\\[f(x,y)=\\frac{xy}{(x^2+y^2)^2},\\qquad g(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}\\]\nとし，$f(0,0)=g(0,0)=0$ とする．\n\\begin{enumerate}\n\\item $[-1,1]^2$ の上で，$f$ の2つの反復積分を求めよ．$f$ は $[-1,1]^2$ でルベーグ可積分か．\n\\item $[0,1]^2$ の上で，$g$ の2つの反復積分を求めよ．$g$ は $[0,1]^2$ でルベーグ可積分か．\n\\item $\\kappa>0$ とし，$0<\\varepsilon<\\min\\{1,1/\\kappa\\}$ に対し，$[0,1]^2$ から長方形 $[0,\\varepsilon]\\times[0,\\kappa\\varepsilon]$ を除いた集合を $D_\\varepsilon$ とする．$\\displaystyle\\lim_{\\varepsilon\\to+0}\\iint_{D_\\varepsilon}g\\,dx\\,dy$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 反復積分はともに 0（奇関数），$\\int|f|$ は極座標で $\\int\\frac{dr}r$ が発散　(2) $\\frac\\pi4$ と $-\\frac\\pi4$"
+   "tex": "(1) どちらも $0$，可積分でない (2) $\\displaystyle\\int_0^1\\!\\left(\\int_0^1g\\,dy\\right)dx=\\dfrac\\pi4$，$\\displaystyle\\int_0^1\\!\\left(\\int_0^1g\\,dx\\right)dy=-\\dfrac\\pi4$，可積分でない (3) $\\dfrac\\pi4-\\arctan\\dfrac1\\kappa$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\int_0^1g\\,dy=\\frac1{1+x^2}$，$\\int_0^1\\frac{dx}{1+x^2}=\\frac\\pi4$．"
+    "tex": "(1) $y\\ne0$ のとき，$x\\mapsto f(x,y)$ は $[-1,1]$ の上の連続な奇関数なので，積分は $0$．$y=0$ のときも $f=0$ である．$x,y$ を入れかえても同じなので，反復積分は\\textbf{どちらも0}である．\n\n原点を中心とする半径 $1$ の円板は $[-1,1]^2$ に含まれるので，極座標 $x=r\\cos\\theta$，$y=r\\sin\\theta$ で\n\\[\\iint_{[-1,1]^2}|f|\\,dx\\,dy\\ge\\int_0^{2\\pi}|\\cos\\theta\\sin\\theta|\\,d\\theta\\int_0^1\\frac{r^2}{r^4}\\,r\\,dr=2\\int_0^1\\frac{dr}r=\\infty.\\]\nよって，$f$ は\\textbf{可積分でない}．\n\n(2) $\\frac{\\partial}{\\partial y}\\frac y{x^2+y^2}=\\frac{x^2-y^2}{(x^2+y^2)^2}$ なので，$x>0$ では $\\int_0^1g\\,dy=\\frac1{1+x^2}$．（$x=0$ では内側の積分は $-\\infty$ に発散するが，1点だけなので，外側の積分には影響しない．）よって\n\\[\\int_0^1\\left(\\int_0^1g\\,dy\\right)dx=\\int_0^1\\frac{dx}{1+x^2}=\\boldsymbol{\\frac\\pi4}.\\]\n$g(y,x)=-g(x,y)$ なので，順序を入れかえた反復積分は $\\boldsymbol{-\\frac\\pi4}$ である．$g$ が可積分なら，フビニの定理から2つは等しいはずなので，$g$ は\\textbf{可積分でない}．\n\n(3) $D_\\varepsilon$ は，$[\\varepsilon,1]\\times[0,1]$ と $[0,\\varepsilon]\\times[\\kappa\\varepsilon,1]$ に，境界を除いて分けられ，$g$ はそれぞれの上で有界なので，反復積分で計算できる．\n\n1つ目は $\\int_\\varepsilon^1\\frac{dx}{1+x^2}\\to\\frac\\pi4$．2つ目は\n\\[\\int_0^\\varepsilon\\left[\\frac y{x^2+y^2}\\right]_{y=\\kappa\\varepsilon}^{y=1}dx=\\int_0^\\varepsilon\\frac{dx}{1+x^2}-\\int_0^\\varepsilon\\frac{\\kappa\\varepsilon}{x^2+\\kappa^2\\varepsilon^2}\\,dx=\\arctan\\varepsilon-\\arctan\\frac1\\kappa\\to-\\arctan\\frac1\\kappa.\\]\nよって，極限は $\\boldsymbol{\\frac\\pi4-\\arctan\\frac1\\kappa}$ である．（$\\kappa$ を変えると，$-\\frac\\pi4$ と $\\frac\\pi4$ の間のすべての値をとる．）"
    }
   ],
   "idea": {
-   "tex": "(2) $\\int_0^1g\\,dy=\\frac1{1+x^2}$，$\\int_0^1\\frac{dx}{1+x^2}=\\frac\\pi4$．"
+   "tex": "$\\dfrac{\\partial}{\\partial y}\\dfrac y{x^2+y^2}=g$ を使う．$g$ は原点の近くで正の部分も負の部分も積分が発散するので，原点の近くをどのような形で取り除くかによって，極限が変わる．"
   },
   "methods": [],
   "tags": [
