@@ -4394,23 +4394,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$ で $\\dim\\mathrm{Tor}_1^R(R/I,I)=3$，$\\dim\\mathrm{Tor}_2^R(R/I,I)=1$",
-  "topic": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$ で $\\dim\\mathrm{Tor}_1^R(R/I,I)=3$，$\\dim\\mathrm{Tor}_2^R(R/I,I)=1$",
+  "theme": "多項式環の極大イデアルとトーション",
+  "topic": "多項式環の極大イデアルとトーション",
   "statement": {
-   "tex": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$，$k=R/I$ とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Tor}_i^R(k,k)$ の次元を求めよ．\n  \\item $\\mathrm{Tor}_i^R(k,I)$（$i=0,1,2$）の次元を求めよ．\n\\end{enumerate}"
+   "tex": "$K$ を体，$R=K[x,y,z]$，$I=(x,y,z)$ とし，$k=R/I$ とみなす．$x,y,z$ に関するコシュル複体\n\\[0\\to R\\to R^3\\to R^3\\to R\\to k\\to0\\]\nは完全で，$R$ の間の写像を表す行列の成分は，$0,\\pm x,\\pm y,\\pm z$ のどれかである．これを用いてよい．$R$ 加群 $M$ に対し $t_i(M)=\\dim_K\\operatorname{Tor}_i^R(k,M)$ とおく．\n\\begin{enumerate}\n\\item $t_i(k)$（$i\\ge0$）を求めよ．\n\\item $t_i(I)$（$i\\ge0$）を求めよ．\n\\item $t_i(I^2)$（$i\\ge0$）を求めよ．\n\\item $I^2$ の，有限階数の自由加群による分解 $0\\to F_l\\to\\cdots\\to F_0\\to I^2\\to0$ の長さ $l$ の最小値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\binom3i$（$i=0,\\ldots,3$）　(2) 3，3，1"
+   "tex": "(1) $i=0,1,2,3$ の順に $1,3,3,1$，ほかは $0$ (2) $i=0,1,2$ の順に $3,3,1$，ほかは $0$ (3) $i=0,1,2$ の順に $6,8,3$，ほかは $0$ (4) $2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) コシュル複体を $k$ にテンソルすると微分が 0．\n(2) $0\\to I\\to R\\to k\\to0$ から $\\mathrm{Tor}_i(k,I)\\cong\\mathrm{Tor}_{i+1}(k,k)$（$i\\ge1$），$k\\otimes I=I/I^2$ は 3 次元．"
+    "tex": "コシュル複体の $i$ 番目の自由加群（階数 $\\binom3i$）を $K_i$ とする．\n\n(1) $K_\\bullet$ に $k$ をテンソルすると，写像の行列の成分は $I$ に属するので，写像はすべて $0$ になる．よって $\\operatorname{Tor}_i(k,k)\\cong k^{\\binom3i}$ で，$i=0,1,2,3$ の順に $\\boldsymbol{1,3,3,1}$，$i\\ge4$ では $0$．\n\n(2) $0\\to I\\to R\\to k\\to0$ の長完全系列で，$i\\ge1$ のとき $\\operatorname{Tor}_i(k,R)=0$ だから，$i\\ge1$ では $\\operatorname{Tor}_i(k,I)\\cong\\operatorname{Tor}_{i+1}(k,k)$．また，$\\operatorname{Tor}_0(k,I)=I/I^2$ は，$x,y,z$ の類を基底とする3次元の空間である．よって，$i=0,1,2$ の順に $\\boldsymbol{3,3,1}$，$i\\ge3$ では $0$．\n\n(3) $x,y,z$ の次数を $1$ とし，$K_i$ の基底の次数を $i$ とすると，コシュル複体の写像は次数を保つ．$\\operatorname{Tor}_i(k,M)$ は $K_\\bullet\\otimes M$ の $i$ 番目のホモロジーなので，次数つきの加群 $M$ については次数がつき，$M$ に関する写像も次数を保つ．\n\n・$K_i\\otimes I^2$ の元の次数は $i+2$ 以上なので，$\\operatorname{Tor}_i(k,I^2)$ には，次数 $i+2$ 以上の元しかない．\n\n・(1) から $\\operatorname{Tor}_i(k,k)$ は次数 $i$ だけからなり，(2) から $\\operatorname{Tor}_i(k,I)$ は次数 $i+1$ だけからなる（(2) の同型は次数を保つ）．\n\nよって，写像 $\\operatorname{Tor}_i(k,I^2)\\to\\operatorname{Tor}_i(k,I)$ はすべて $0$ で，$0\\to I^2\\to I\\to I/I^2\\to0$ の長完全系列は，短い完全系列\n\\[0\\to\\operatorname{Tor}_{i+1}(k,I)\\to\\operatorname{Tor}_{i+1}(k,I/I^2)\\to\\operatorname{Tor}_i(k,I^2)\\to0\\qquad(i\\ge0)\\]\nに分かれる．$I/I^2\\cong k^3$ なので，$t_i(I^2)=3\\binom3{i+1}-\\binom3{i+2}$．$i=0,1,2$ の順に $9-3,\\ 9-1,\\ 3-0$，すなわち $\\boldsymbol{6,8,3}$ で，$i\\ge3$ では $0$．\n\n(4) 長さ $l$ の自由分解があれば，$i>l$ で $\\operatorname{Tor}_i(k,I^2)=0$ である．$t_2(I^2)=3\\ne0$ なので $l\\ge2$．\n\n長さ $2$ の分解があることを示す．$k$ は，コシュル複体から長さ $3$ の自由分解をもつので，$i\\ge4$ ですべての加群 $N$ について $\\operatorname{Ext}^i(k,N)=0$．$0\\to I/I^2\\to R/I^2\\to k\\to0$ と $I/I^2\\cong k^3$ から，$i\\ge4$ で $\\operatorname{Ext}^i(R/I^2,N)=0$．$0\\to I^2\\to R\\to R/I^2\\to0$ から，$i\\ge3$ で $\\operatorname{Ext}^i(I^2,N)=0$．よって，$R$ はネーター環なので，有限階数の自由加群による完全系列 $0\\to F_2\\to F_1\\to F_0\\to I^2\\to0$（$F_0,F_1$ は自由，$F_2$ は核）をとると，$F_2$ は射影加群である．しかも $F_0,F_1$ を，次数つきで，生成元の個数が最小になるようにとると，$F_2$ は次数つきの有限生成の射影加群である．$k\\otimes F_2$ の基底の，次数を保つ持ち上げ $R^m\\to F_2$ は，次数についての帰納法から全射で，$F_2$ は射影加群なので分裂し，核 $N$ は $k\\otimes N=0$ をみたす次数つきの有限生成加群だから $N=0$（最も低い次数の元は $IN$ に属さない）．よって，$F_2$ は自由である．以上から，最小値は $\\boldsymbol2$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) コシュル複体を $k$ にテンソルすると微分が 0．\n(2) $0\\to I\\to R\\to k\\to0$ から $\\mathrm{Tor}_i(k,I)\\cong\\mathrm{Tor}_{i+1}(k,k)$（$i\\ge1$），$k\\otimes I=I/I^2$ は 3 次元．"
+   "tex": "コシュル複体は次数つきの複体である．$i$ 番目の自由加群の基底の次数を $i$ とすると，$\\operatorname{Tor}_i(k,I^2)$ には次数が $i+2$ 以上の元しか現れない．これで，長完全系列の写像の多くが $0$ になる．"
   },
   "methods": [],
   "tags": [

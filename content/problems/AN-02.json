@@ -3043,23 +3043,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "無限遠で発散する関数の最小値と，勾配有界でもリプシッツにならない非凸領域",
-  "topic": "無限遠で発散する関数の最小値と，勾配有界でもリプシッツにならない非凸領域",
+  "theme": "勾配の大きさと関数の値の差",
+  "topic": "勾配の大きさと関数の値の差",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f$ が $\\mathbb R^2$ 上連続で $\\|(x,y)\\|\\to\\infty$ のとき $f\\to+\\infty$ なら，$f$ は最小値をとることを示せ．$f(x,y)=x^4+y^4-4xy$ の最小値と最小点を求めよ．\n  \\item $g$ が $\\mathbb R^2$ 上 $C^1$ 級で $|\\nabla g|\\leqq L$ なら $|g(p)-g(q)|\\leqq L\\|p-q\\|$ を示せ．\n  \\item 領域 $\\Omega=\\{1<\\|(x,y)\\|<2\\}\\setminus\\{(x,0)\\mid x<0\\}$ 上の偏角関数 $\\theta(x,y)\\in(-\\pi,\\pi)$ は $|\\nabla\\theta|\\leqq1$ だがリプシッツでないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\|\\ \\|$ を $\\mathbb R^m$ の標準的なノルムとする．$\\mathbb R^m$ の上の実数値関数 $f$ が，どの実数 $K$ についても，ある $R$ で「$\\|x\\|\\ge R$ なら $f(x)\\ge K$」となるとき，$\\|x\\|\\to\\infty$ で $f(x)\\to\\infty$ であるという．\n\\begin{enumerate}\n\\item $f$ が $\\mathbb R^m$ の上で連続で，$\\|x\\|\\to\\infty$ で $f(x)\\to\\infty$ なら，$f$ は最小値をとることを示せ．\n\\item $g$ が $\\mathbb R^m$ の上の $C^1$ 級の関数で，$\\|x\\|\\to\\infty$ で $\\dfrac{g(x)}{\\|x\\|}\\to\\infty$ なら，どの $\\xi\\in\\mathbb R^m$ についても，$\\nabla g(x)=\\xi$ となる $x$ があることを示せ．\n\\item $\\Omega=\\{x\\in\\mathbb R^2\\mid1<\\|x\\|<2\\}$ とし，$g$ は $\\Omega$ の上の $C^1$ 級の関数で，$\\|\\nabla g\\|\\le L$ とする．すべての $p,q\\in\\Omega$ で $|g(p)-g(q)|\\le\\dfrac\\pi2L\\|p-q\\|$ であることを示せ．\n\\item (3) の $\\Omega$ から，$\\{(x_1,0)\\mid x_1<0\\}$ を除いた領域を $\\Omega^\\prime$ とする．$\\Omega^\\prime$ の上の $C^1$ 級の関数 $g$ で，$\\|\\nabla g\\|\\le1$ であるが，どの定数 $C$ についても，ある $p,q\\in\\Omega^\\prime$ で $|g(p)-g(q)|>C\\|p-q\\|$ となるものの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最小値 $-2$，最小点 $(1,1),(-1,-1)$　(2) 証明　(3) $(-\\frac32,\\pm\\varepsilon)$ で $\\theta$ の差は $2\\pi$ に近づくが距離は $2\\varepsilon$"
+   "tex": "(1)(2)(3) 証明 (4) 例：偏角 $\\theta$（$-\\pi<\\theta<\\pi$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(p_0)$ より小さい値は有界閉集合 $\\{\\|p\\|\\leqq R\\}$ 内でしかとらない．臨界点 $x^3=y,\\ y^3=x$ から $(0,0),\\pm(1,1)$．\n(2) 線分 $p+t(q-p)$ 上で平均値の定理．\n(3) $\\nabla\\theta=\\frac{(-y,x)}{x^2+y^2}$，$|\\nabla\\theta|=\\frac1r<1$．スリットの両側の点．"
+    "tex": "(1) $K=f(0)$ とし，$\\|x\\|\\ge R$ なら $f(x)\\ge f(0)$ となる $R>0$ をとる．有界閉集合 $\\{\\|x\\|\\le R\\}$ の上で，連続関数 $f$ は最小値 $\\mu$ をとり，$\\mu\\le f(0)$．$\\|x\\|\\ge R$ では $f(x)\\ge f(0)\\ge\\mu$ なので，$\\mu$ は $\\mathbb R^m$ 全体での最小値である．\n\n(2) $f(x)=g(x)-\\langle\\xi,x\\rangle$ とおく．$\\|x\\|$ が大きいとき $g(x)\\ge(\\|\\xi\\|+1)\\|x\\|$ なので，$f(x)\\ge(\\|\\xi\\|+1)\\|x\\|-\\|\\xi\\|\\|x\\|=\\|x\\|$ で，$\\|x\\|\\to\\infty$ で $f(x)\\to\\infty$．(1) から $f$ は最小値をある点 $x$ でとり，そこで $\\nabla f(x)=\\nabla g(x)-\\xi=0$．\n\n(3) $\\Omega$ の中の区分的に $C^1$ 級の道 $\\gamma:[0,1]\\to\\Omega$ が $p$ と $q$ を結ぶなら\n\\[|g(p)-g(q)|=\\left|\\int_0^1\\langle\\nabla g(\\gamma(t)),\\gamma'(t)\\rangle dt\\right|\\le L\\cdot(\\gamma\\text{ の長さ}).\\]\nよって，長さが $\\frac\\pi2\\|p-q\\|$ 以下の道があればよい．$1<\\rho<\\min\\{\\|p\\|,\\|q\\|\\}$ となる $\\rho$ をとる．線分 $pq$ は，凸集合 $\\{\\|x\\|<2\\}$ に含まれる．線分が $\\{\\|x\\|<\\rho\\}$ と交わらなければ，線分は $\\Omega$ に含まれ，それを道とすればよい．\n\n交わるとき，線分と円 $\\|x\\|=\\rho$ の交点を，$p$ に近い方から $p',q'$ とする．線分のうち $p'$ と $q'$ の間を，円の，短い方の弧（長さが等しければどちらか）に替えた道は $\\Omega$ に含まれる．弧の中心角を $2\\varphi$（$0<\\varphi\\le\\frac\\pi2$）とすると，弧の長さは $2\\rho\\varphi$，弦の長さは $\\|p'-q'\\|=2\\rho\\sin\\varphi$．$0<\\varphi\\le\\frac\\pi2$ で $\\sin\\varphi\\ge\\frac2\\pi\\varphi$ なので，弧の長さは $\\frac\\pi2\\|p'-q'\\|$ 以下である．よって，道の長さは\n\\[\\|p-p'\\|+\\frac\\pi2\\|p'-q'\\|+\\|q'-q\\|\\le\\frac\\pi2\\|p-q\\|.\\]\n\n(4) $g$ を，$\\boldsymbol{x=(r\\cos\\theta,r\\sin\\theta)}$ \\textbf{の偏角} $\\boldsymbol\\theta$（$-\\pi<\\theta<\\pi$）とする．$\\nabla\\theta=\\frac1{r^2}(-x_2,x_1)$ なので，$\\Omega'$ で $\\|\\nabla\\theta\\|=\\frac1r<1$．$0<\\varepsilon<\\frac12$ とし，$p=\\left(-\\frac32,\\varepsilon\\right)$，$q=\\left(-\\frac32,-\\varepsilon\\right)$ とすると，どちらも $\\Omega'$ の点で，$\\|p-q\\|=2\\varepsilon$，$\\varepsilon\\to0$ で $\\theta(p)-\\theta(q)\\to2\\pi$．よって，比は $\\infty$ に発散し，どの定数 $C$ でも抑えられない．（$\\Omega'$ では，(3) の弧が，除いた線分と交わることがある．）"
    }
   ],
   "idea": {
-   "tex": "(1) $f(p_0)$ より小さい値は有界閉集合 $\\{\\|p\\|\\leqq R\\}$ 内でしかとらない．臨界点 $x^3=y,\\ y^3=x$ から $(0,0),\\pm(1,1)$．\n(2) 線分 $p+t(q-p)$ 上で平均値の定理．\n(3) $\\nabla\\theta=\\frac{(-y,x)}{x^2+y^2}$，$|\\nabla\\theta|=\\frac1r<1$．スリットの両側の点．"
+   "tex": "(2) では，$g(x)-\\langle\\xi,x\\rangle$ の最小点を考える．(3) では，線分が円の内側を通る部分を，円弧に置き換えて，道の長さを線分の長さと比べる．"
   },
   "methods": [],
   "tags": [

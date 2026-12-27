@@ -9125,23 +9125,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "ロバン条件 $\\partial_\\nu u+\\beta u=g$：$\\beta>0$ でラックス・ミルグラム，$\\beta=-1$ では $u=x_1$ が非自明な同次解（次数 $k$ の調和多項式で $\\beta=-k$）",
-  "topic": "ロバン条件 $\\partial_\\nu u+\\beta u=g$：$\\beta>0$ でラックス・ミルグラム，$\\beta=-1$ では $u=x_1$ が非自明な同次解（次数 $k$ の調和多項式で $\\beta=-k$）",
+  "theme": "球での境界条件 $\\partial_\\nu u+\\beta u=g$",
+  "topic": "球での境界条件 $\\partial_\\nu u+\\beta u=g$",
   "statement": {
-   "tex": "$-\\Delta u=f$（$B_1$），$\\partial_\\nu u+\\beta u=g$（$\\partial B_1$）を考える．\n\\begin{enumerate}\n  \\item 弱形式を書き，$\\beta>0$ で一意可解性を示せ．\n  \\item $\\beta=-1$ で一意性が崩れることを示せ．\n  \\item 一意性が崩れる $\\beta$ をすべて挙げよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$，$B=\\{x\\in\\mathbb R^n\\mid|x|<1\\}$，$S=\\partial B$ とし，$\\beta$ を実数，$f\\in L^2(B)$，$g\\in L^2(S)$ とする．関数はすべて実数値とする．$u\\in H^1(B)$ が，すべての $v\\in H^1(B)$ で\n\\[\\int_B\\nabla u\\cdot\\nabla v\\,dx+\\beta\\int_Suv\\,d\\sigma=\\int_Bfv\\,dx+\\int_Sgv\\,d\\sigma\\]\nをみたすとき，$u$ は問題（$-\\Delta u=f$，$S$ の上で $\\frac{\\partial u}{\\partial\\nu}+\\beta u=g$）の弱い解であるという．$H^1(B)$ から $L^2(B)$ への埋め込みと，$S$ への制限 $H^1(B)\\to L^2(S)$ は，どちらもコンパクトな線形写像である．また，$k$ 次の同次調和多項式の $S$ への制限の全体を $\\mathcal Y_k$ とすると，$\\mathcal Y_0,\\mathcal Y_1,\\dots$ は $L^2(S)$ で互いに直交し，その有限和の全体は稠密である．これらを用いてよい．\n\\begin{enumerate}\n\\item $\\beta>0$ なら，弱い解がただ1つあることを示せ．\n\\item $f=0$，$g=0$ のとき，$0$ でない弱い解があるための，$\\beta$ の必要十分条件を求めよ．\n\\item $\\beta=-1$ のとき，弱い解があるための，$f,g$ の必要十分条件を求めよ．\n\\item $\\beta=-1$，$f=0$，$g=x_1^2$ のとき，弱い解をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\int\\nabla u\\cdot\\nabla v+\\beta\\int_{\\partial}uv=\\int fv+\\int_\\partial gv$；強圧性　(2) $u=x_1$　(3) $\\beta=0,-1,-2,\\dots$"
+   "tex": "(1) 証明 (2) $\\beta$ が $0$ 以下の整数 (3) $\\displaystyle\\int_Bfx_j\\,dx+\\int_Sgx_j\\,d\\sigma=0$（$j=1,\\dots,n$） (4) $x_1^2-\\dfrac{|x|^2+1}n+\\displaystyle\\sum_{j=1}^nc_jx_j$（$c_j$ は任意の定数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 次数 $k$ の同次調和多項式は $\\partial_ru=ku$．(1) 強圧性は $\\|\\nabla u\\|^2+\\|u\\|^2_{L^2(\\partial)}$ がノルムと同値であることから．"
+    "tex": "$k$ 次の同次調和多項式 $Y$ について，$S$ の上で $\\frac{\\partial Y}{\\partial\\nu}=kY$ なので，グリーンの公式から，$u\\in H^1(B)$ に対し\n\\[\\int_B\\nabla u\\cdot\\nabla Y\\,dx=k\\int_SuY\\,d\\sigma.\\qquad(*)\\]\n\n(1) $b_\\beta(u,v)$ を，定義の左辺とする．$\\beta>0$ のとき，ある $\\delta>0$ で $b_\\beta(u,u)\\ge\\delta\\|u\\|_{H^1}^2$ であることを示す．成り立たなければ，$\\|u_m\\|_{H^1}=1$，$b_\\beta(u_m,u_m)\\to0$ となる列がある．$\\nabla u_m\\to0$，$u_m|_S\\to0$（$L^2$）で，部分列をとると $u_m$ は $L^2(B)$ で収束するから，$\\nabla u_m\\to0$ と合わせて $H^1(B)$ で，ある $u$ に収束し，$\\nabla u=0$，$u|_S=0$．よって $u=0$ となり，$\\|u\\|_{H^1}=1$ に反する．\n\n定義の右辺は，$v$ について $H^1(B)$ の上の連続な線形汎関数なので，ラックス・ミルグラムの定理から，弱い解がただ1つある．\n\n(2) $u$ を，$f=0$，$g=0$ での弱い解とする．$Y$ を $k$ 次の同次調和多項式とし，$v=Y$ とすると，$(*)$ から\n\\[(k+\\beta)\\int_SuY\\,d\\sigma=0.\\]\n$\\beta$ が $0,-1,-2,\\dots$ のどれでもなければ，$u|_S$ はすべての $\\mathcal Y_k$ と直交するので $0$ である．$v=u$ とすると $\\int_B|\\nabla u|^2dx=0$ で，$u$ は定数，$u|_S=0$ から $u=0$．\n\n$\\beta=-k$（$k=0,1,2,\\dots$）のとき，$0$ でない $k$ 次の同次調和多項式 $Y$ は，$(*)$（$u$ のところに $v$ を入れる）から弱い解である．よって，条件は，$\\boldsymbol\\beta$ \\textbf{が0以下の整数}であることである．\n\n(3) まず，$\\beta=-1$，$f=0$，$g=0$ での弱い解の全体 $N$ は，1次の同次式 $\\sum c_jx_j$ の全体である．(2) から，これらは $N$ に属する．逆に，$u\\in N$ なら，(2) の計算から，$u|_S$ は $k\\ne1$ の $\\mathcal Y_k$ と直交するので，$\\mathcal Y_1$（有限次元）に属する．よって，ある1次の同次式 $Y$ で $(u-Y)|_S=0$．$u-Y\\in N$ なので，$v=u-Y$ として，$\\int_B|\\nabla(u-Y)|^2dx=0$ から $u=Y$．\n\n(1) から，$b_1(u,v)$ は，$H^1(B)$ の，もとのノルムと同値なノルムを定める内積である．リースの定理から，$b_1(Tu,v)=2\\int_Suv\\,d\\sigma$，$b_1(w,v)=\\int_Bfv\\,dx+\\int_Sgv\\,d\\sigma$（すべての $v$）となる，有界線形作用素 $T$ と $w\\in H^1(B)$ がある．$T$ は，この内積について自己共役で，$S$ への制限がコンパクトなので，コンパクトである．$b_{-1}(u,v)=b_1(u,v)-2\\int_Suv\\,d\\sigma$ なので，$u$ が弱い解であることは，$(1-T)u=w$ と同値である．フレドホルムの択一定理から，これが解をもつ条件は，$w$ が $1-T$ の核と直交することである．核は $N$ なので，条件は，$Y\\in N$ で $b_1(w,Y)=0$，すなわち\n\\[\\boldsymbol{\\int_Bfx_j\\,dx+\\int_Sgx_j\\,d\\sigma=0\\qquad(j=1,\\dots,n)}.\\]\n\n(4) $Y=x_1^2-\\frac{|x|^2}n$ は，2次の同次調和多項式である．$u_0=Y-\\frac1n$ とすると，$\\Delta u_0=0$ で，$S$ の上で\n\\[\\frac{\\partial u_0}{\\partial\\nu}-u_0=2Y-Y+\\frac1n=x_1^2-\\frac1n+\\frac1n=x_1^2.\\]\nよって，グリーンの公式から，$u_0$ は弱い解である．2つの弱い解の差は $N$ に属するので，弱い解の全体は\n\\[\\boldsymbol{x_1^2-\\frac{|x|^2+1}n+\\sum_{j=1}^nc_jx_j}\\qquad(c_j\\text{ は任意の定数}).\\]"
    }
   ],
   "idea": {
-   "tex": "(2) 次数 $k$ の同次調和多項式は $\\partial_ru=ku$．(1) 強圧性は $\\|\\nabla u\\|^2+\\|u\\|^2_{L^2(\\partial)}$ がノルムと同値であることから．"
+   "tex": "$k$ 次の同次調和多項式 $Y$ は，$S$ の上で $\\frac{\\partial Y}{\\partial\\nu}=kY$ をみたす．$v=Y$ とすると，弱い解の $S$ の上の値についての条件が得られる．(3) は，$\\beta=1$ の場合の内積を使って，コンパクトな自己共役作用素の方程式に直す．"
   },
   "methods": [],
   "tags": [
@@ -17162,23 +17162,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "フーリエ変換のエルミート関数による固有分解：固有値 (−i)^n とスペクトル射影の計算",
-  "topic": "フーリエ変換のエルミート関数による固有分解：固有値 (−i)^n とスペクトル射影の計算",
+  "theme": "$L^2(\\mathbb R)$ のフーリエ変換の固有値と固有空間",
+  "topic": "$L^2(\\mathbb R)$ のフーリエ変換の固有値と固有空間",
   "statement": {
-   "tex": "$L^2(-\\infty,\\infty)$ のフーリエ変換を $Ux(s)=\\dfrac1{\\sqrt{2\\pi}}\\displaystyle\\int_{-\\infty}^{\\infty}e^{-ist}x(t)\\,dt$ とし，$H_n$ を $H_n(t)=(-1)^ne^{t^2}\\dfrac{d^n}{dt^n}e^{-t^2}$ で定める．\n\\begin{enumerate}\n\\item $h_n(t)=H_n(t)e^{-t^2/2}$ について，$n=0,1,2$ のとき $Uh_n=c_nh_n$ となる $c_n$ を計算し，一般に $c_n=(-i)^n$ となることを示せ．\n\\item $U$ のスペクトル分解 $U=P(1)-P(-1)+iP(i)-iP(-i)$ において，$x(t)=(t^2+t)e^{-t^2/2}$ の各成分 $P(\\pm1)x$，$P(\\pm i)x$ を求めよ．\n\\item (2) を用いて $U^2x(t)=x(-t)$ を確かめ，$U^4=I$ を示せ．\n\\end{enumerate}"
+   "tex": "$L^2(\\mathbb R)$ のユニタリ作用素 $U$ を，$L^1(\\mathbb R)\\cap L^2(\\mathbb R)$ の元 $x$ については $Ux(s)=\\dfrac1{\\sqrt{2\\pi}}\\displaystyle\\int_{-\\infty}^\\infty e^{-ist}x(t)\\,dt$ となるフーリエ変換とする．すべての $x\\in L^2(\\mathbb R)$ で $(U^2x)(t)=x(-t)$ であること，$e^{-t^2/2}$ のフーリエ変換は $e^{-s^2/2}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $h_0(t)=e^{-t^2/2}$，$h_{n+1}(t)=t\\,h_n(t)-h_n^\\prime(t)$（$n\\ge0$）とする．$Uh_n=(-i)^nh_n$ を示せ．\n\\item $c\\in\\{1,-1,i,-i\\}$ に対し，$P_c=\\dfrac14\\displaystyle\\sum_{j=0}^3c^{-j}U^j$ とおく．$P_c$ は，固有空間 $\\{x\\in L^2(\\mathbb R)\\mid Ux=cx\\}$ の上への直交射影で，$P_1+P_{-1}+P_i+P_{-i}$ は恒等作用素であることを示せ．また，$U$ の固有値をすべて求めよ．\n\\item $x(t)=(t^2+t)e^{-t^2/2}$ について，$P_1x,\\ P_{-1}x,\\ P_ix,\\ P_{-i}x$ を求めよ．\n\\item $e^{-t^2}$ を，$Uy=y$ をみたす $y\\in L^2(\\mathbb R)$ と，$Uz=-z$ をみたす $z\\in L^2(\\mathbb R)$ の和で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $c_0=1$，$c_1=-i$，$c_2=-1$．$te^{-ist}=i\\,\\partial_se^{-ist}$ を用いると $U(t\\,\\varphi)=i\\,(U\\varphi)'$ であり，$h_{n+1}=th_n-h_n'$ に対し $U(h_n')=is\\,Uh_n$ と合わせて帰納法で $c_{n+1}=-ic_n$，よって $c_n=(-i)^n$　(2) $t^2=\\tfrac14(H_2+2H_0)$，$t=\\tfrac12H_1$ より $P(1)x=\\tfrac12e^{-t^2/2}$，$P(-1)x=(t^2-\\tfrac12)e^{-t^2/2}$，$P(-i)x=te^{-t^2/2}$，$P(i)x=0$　(3) $U^2=P(1)+P(-1)-P(i)-P(-i)$ より $U^2x=(\\tfrac12+t^2-\\tfrac12-t)e^{-t^2/2}=x(-t)$．$U^4=\\sum P(\\cdot)=I$"
+   "tex": "(1) 証明 (2) 証明，固有値は $1,-1,i,-i$ (3) 順に $\\dfrac12e^{-t^2/2}$，$\\left(t^2-\\dfrac12\\right)e^{-t^2/2}$，$0$，$t\\,e^{-t^2/2}$ (4) $y=\\dfrac12\\left(e^{-t^2}+\\dfrac1{\\sqrt2}e^{-t^2/4}\\right)$，$z=\\dfrac12\\left(e^{-t^2}-\\dfrac1{\\sqrt2}e^{-t^2/4}\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ガウス関数がフーリエ変換で不変であることと，掛け算・微分の交換関係から固有値の漸化式を得る．エルミート関数の完全性からスペクトル分解は 4 つの固有射影の和になる．"
+    "tex": "(1) $h_n$ は，多項式と $e^{-t^2/2}$ の積である．このような $\\varphi$ について，積分の中での微分と部分積分から\n\\[U(t\\varphi)=i(U\\varphi)',\\qquad U(\\varphi')(s)=is\\,(U\\varphi)(s).\\]\n$Uh_0=h_0$ は用いてよい．$Uh_n=(-i)^nh_n$ とすると\n\\[Uh_{n+1}=i(Uh_n)'-is\\,Uh_n=-i(-i)^n\\{s\\,h_n-h_n'\\}=(-i)^{n+1}h_{n+1}.\\]\n\n(2) $U^2x(t)=x(-t)$ から $U^4$ は恒等作用素 $1$ で，$U$ はユニタリなので $U^*=U^{-1}=U^3$．\n\n・$UP_c=\\frac14\\sum_{j=0}^3c^{-j}U^{j+1}=c\\cdot\\frac14\\sum_{j=0}^3c^{-(j+1)}U^{j+1}=cP_c$（$c^4=1$，$U^4=1$）なので，$P_c$ の像は固有空間に含まれる．$Ux=cx$ なら $P_cx=\\frac14\\sum c^{-j}c^jx=x$．よって，$P_c$ は固有空間の上への射影で，$P_c^2=P_c$．\n\n・$|c|=1$ から $(c^{-j}U^j)^*=c^jU^{-j}$ なので，$P_c^*=\\frac14\\sum c^jU^{-j}=P_c$．よって，$P_c$ は直交射影である．\n\n・$\\sum_cc^{-j}$ は，$j=0$ のとき $4$，$j=1,2,3$ のとき $0$ なので，$\\sum_cP_c=1$．\n\n$Ux=cx$，$x\\ne0$ なら，$U^4=1$ から $c^4=1$．(1) の $h_0,h_1,h_2,h_3$ は（最高次の係数が $2^n$ の多項式と $e^{-t^2/2}$ の積なので）$0$ でなく，固有値は $1,-i,-1,i$ である．よって，固有値は $\\boldsymbol{1,-1,i,-i}$．\n\n(3) $h_1=2te^{-t^2/2}$，$h_2=(4t^2-2)e^{-t^2/2}$ なので，$x=\\frac14h_2+\\frac12h_1+\\frac12h_0$．(1) から $h_0,h_1,h_2$ は固有値 $1,-i,-1$ の固有ベクトルなので\n\\[\\boldsymbol{P_1x=\\frac12e^{-t^2/2},\\quad P_{-1}x=\\left(t^2-\\frac12\\right)e^{-t^2/2},\\quad P_ix=0,\\quad P_{-i}x=t\\,e^{-t^2/2}}.\\]\n\n(4) $x(t)=e^{-t^2}$ とする．$x$ は偶関数なので $U^2x=x$，$U^3x=Ux$ で，$P_{\\pm i}x=\\frac14(1-1)x+\\frac14(\\mp i\\pm i)Ux=0$，$P_1x=\\frac12(x+Ux)$，$P_{-1}x=\\frac12(x-Ux)$．$t=\\frac{\\tau}{\\sqrt2}$ と置換すると\n\\[Ux(s)=\\frac1{\\sqrt2}\\cdot\\frac1{\\sqrt{2\\pi}}\\int_{-\\infty}^\\infty e^{-i(s/\\sqrt2)\\tau}e^{-\\tau^2/2}d\\tau=\\frac1{\\sqrt2}e^{-s^2/4}.\\]\nよって，$e^{-t^2}=y+z$，\n\\[\\boldsymbol{y=\\frac12\\left(e^{-t^2}+\\frac1{\\sqrt2}e^{-t^2/4}\\right),\\qquad z=\\frac12\\left(e^{-t^2}-\\frac1{\\sqrt2}e^{-t^2/4}\\right)}.\\]"
    }
   ],
   "idea": {
-   "tex": "ガウス関数がフーリエ変換で不変であることと，掛け算・微分の交換関係から固有値の漸化式を得る．エルミート関数の完全性からスペクトル分解は 4 つの固有射影の和になる．"
+   "tex": "フーリエ変換は，$t$ を掛ける操作と微分を入れ替える．$U^4$ は恒等作用素なので，1の4乗根による平均で，固有空間への射影が作れる．"
   },
   "methods": [],
   "tags": [

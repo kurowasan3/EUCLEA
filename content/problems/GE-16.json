@@ -2263,23 +2263,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathbb{CP}^2$ 上の任意の連続写像は不動点をもつ",
-  "topic": "$\\mathbb{CP}^2$ 上の任意の連続写像は不動点をもつ",
+  "theme": "$\\mathbb CP^n$ の連続写像の不動点",
+  "topic": "$\\mathbb CP^n$ の連続写像の不動点",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f:S^2\\to S^2$ が不動点をもたなければ $\\deg f=-1$ であることを示せ．\n  \\item 任意の連続写像 $f:\\mathbb{CP}^2\\to\\mathbb{CP}^2$ は不動点をもつことを示せ．\n\\end{enumerate}"
+   "tex": "コンパクトな多様体 $X$ の連続写像 $f:X\\to X$ に対し，$H^k(X;\\mathbb Q)$ に引き起こされる線形写像のトレースを $\\operatorname{tr}_k$ とし，$L(f)=\\sum_k(-1)^k\\operatorname{tr}_k$ とおく．$L(f)\\ne0$ なら，$f$ は不動点をもつ（レフシェッツの不動点定理）．また，$H^*(\\mathbb CP^n;\\mathbb Z)=\\mathbb Z[u]/(u^{n+1})$（$u$ は $2$ 次の元）である．これらを用いてよい．\n\\begin{enumerate}\n\\item $S^m$（$m\\ge1$）の連続写像 $f$ が不動点をもたないなら，$f$ は $x\\mapsto-x$ にホモトープであることを示し，$f$ の写像度を求めよ．\n\\item $n$ が正の偶数のとき，$\\mathbb CP^n$ のどの連続写像も不動点をもつことを示せ．\n\\item $n$ が奇数のとき，$\\mathbb CP^n$ の，不動点をもたない連続写像の例を挙げよ．\n\\item 群 $G$ が $\\mathbb CP^n$（$n\\ge1$）に同相写像として作用し，単位元以外の元は不動点をもたないとする．$G$ の位数は $2$ 以下であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "証明（レフシェッツ数）"
+   "tex": "(1) 証明，写像度は $(-1)^{m+1}$ (2)(4) 証明 (3) 例：$[z_0:z_1:\\cdots:z_{n-1}:z_n]\\mapsto[-\\overline{z_1}:\\overline{z_0}:\\cdots:-\\overline{z_n}:\\overline{z_{n-1}}]$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) レフシェッツ数 $L(f)=1+\\deg f$．不動点がなければ $L(f)=0$．\n(2) $H^*(\\mathbb{CP}^2)=\\mathbb Z[u]/(u^3)$，$f^*u=au$ なら $f^*u^2=a^2u^2$．$L(f)=1+a+a^2$．整数 $a$ について $1+a+a^2>0$（判別式負）なので $L(f)\\ne0$，不動点が存在．"
+    "tex": "(1) $f(x)\\ne x$ なので，$f(x)$ と $-x$ を結ぶ線分は原点を通らない（$(1-t)f(x)=tx$ なら，長さを比べて $t=\\frac12$，$f(x)=x$ となる）．よって\n\\[f_t(x)=\\frac{(1-t)f(x)-tx}{|(1-t)f(x)-tx|}\\qquad(0\\le t\\le1)\\]\nは，$f$ から $x\\mapsto-x$ へのホモトピーである．$x\\mapsto-x$ は，$m+1$ 個の座標の符号の変更の合成で，1つの座標の符号の変更の写像度は $-1$ なので，$f$ の写像度は $\\boldsymbol{(-1)^{m+1}}$．\n\n(2) $f^*u=au$（$a\\in\\mathbb Z$）とすると，$f^*(u^k)=a^ku^k$ で，$H^{2k}$（$0\\le k\\le n$）は $u^k$ で生成される1次元の空間，奇数次は $0$ なので，$L(f)=1+a+a^2+\\cdots+a^n$．$a=1$ なら $L(f)=n+1\\ne0$．$a\\ne1$ なら $L(f)=\\frac{a^{n+1}-1}{a-1}$ で，$n+1$ は奇数だから，整数 $a\\ne1$ で $a^{n+1}\\ne1$．よって $L(f)\\ne0$ で，$f$ は不動点をもつ．\n\n(3) $n$ が奇数なら，$n+1$ 個の座標を2つずつ組にできる．\n\\[\\boldsymbol{f([z_0:z_1:\\cdots:z_{n-1}:z_n])=[-\\overline{z_1}:\\overline{z_0}:\\cdots:-\\overline{z_n}:\\overline{z_{n-1}}]}\\]\nとする．座標を $\\lambda$ 倍すると右辺は $\\overline\\lambda$ 倍になるので，$f$ は $\\mathbb CP^n$ の連続写像を定める．不動点があれば，ある $\\mu\\ne0$ で，各組について $-\\overline{z_{2j+1}}=\\mu z_{2j}$，$\\overline{z_{2j}}=\\mu z_{2j+1}$．2番目の式の共役を1番目の式に代入すると，$-\\overline{z_{2j+1}}=\\mu\\overline\\mu\\,\\overline{z_{2j+1}}$ で，$(1+|\\mu|^2)\\overline{z_{2j+1}}=0$ から $z_{2j+1}=0$，したがって $z_{2j}=0$．すべての座標が $0$ となり，矛盾する．\n\n(4) $h\\in G$ は同相写像なので，$h^*u=a(h)u$ とすると，$a(h)=\\pm1$ で，$a(hh')=a(h)a(h')$．$h$ が単位元でなければ，不動点がないので $L(h)=0$．$a(h)=1$ なら $L(h)=n+1\\ne0$ だから，$a(h)=-1$ である．単位元でない2つの元 $h,h'$ について，$a(h^{-1}h')=(-1)(-1)=1$ なので，$h^{-1}h'$ は単位元で，$h=h'$．よって，単位元でない元は高々1つで，$G$ の位数は $2$ 以下である．"
    }
   ],
   "idea": {
-   "tex": "(1) レフシェッツ数 $L(f)=1+\\deg f$．不動点がなければ $L(f)=0$．\n(2) $H^*(\\mathbb{CP}^2)=\\mathbb Z[u]/(u^3)$，$f^*u=au$ なら $f^*u^2=a^2u^2$．$L(f)=1+a+a^2$．整数 $a$ について $1+a+a^2>0$（判別式負）なので $L(f)\\ne0$，不動点が存在．"
+   "tex": "$\\mathbb CP^n$ の連続写像の，コホモロジーへの作用は，$f^*u=au$ となる整数 $a$ だけで決まる．$L(f)$ は $a$ の多項式になり，$0$ になる整数 $a$ は限られる．"
   },
   "methods": [],
   "tags": [
@@ -11147,23 +11147,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 40,
-  "theme": "穴の境界の扱い：$T\\setminus D$ の境界をつぶすと $T$（$\\mathbb Z^2$），円柱で $\\gamma$ につなぐと HNN 拡大 $\\langle a,b,t\\mid t[a,b]t^{-1}=a\\rangle$ で $H_1=\\mathbb Z^2$",
-  "topic": "穴の境界の扱い：$T\\setminus D$ の境界をつぶすと $T$（$\\mathbb Z^2$），円柱で $\\gamma$ につなぐと HNN 拡大 $\\langle a,b,t\\mid t[a,b]t^{-1}=a\\rangle$ で $H_1=\\mathbb Z^2$",
+  "theme": "穴のあいたトーラスに円柱を貼り付けた空間",
+  "topic": "穴のあいたトーラスに円柱を貼り付けた空間",
   "statement": {
-   "tex": "$X=T\\setminus\\mathrm{int}D$（$\\pi_1X=\\langle a,b\\rangle$，$\\partial D=[a,b]$）とする．\n\\begin{enumerate}\n  \\item $\\partial D$ を 1 点につぶした空間の基本群を求めよ．\n  \\item $\\partial D$ と $\\gamma=a$ を円柱でつないだ空間の基本群を求めよ．\n  \\item (2) の $H_1$ を求めよ．\n\\end{enumerate}"
+   "tex": "トーラスから開円板 $\\operatorname{int}D$ を除いた曲面を $X$ とし，$\\partial D$ の上の点を基点とする．$\\pi_1(X)$ は，$a,b$ を生成元とする自由群で，$\\partial D$ を1周する道の類は $aba^{-1}b^{-1}$ であることを用いてよい．$m$ を正の整数とし，$\\gamma:S^1\\to X$ を，基点から出て $a^m$ を表す閉じた道とする．$X$ に円柱 $S^1\\times[0,1]$ を，$S^1\\times\\{0\\}$ は $\\partial D$ を1周する写像で，$S^1\\times\\{1\\}$ は $\\gamma$ で貼り付けた空間を $Y_m$ とする．\n\\begin{enumerate}\n\\item $X$ の $\\partial D$ を1点につぶした空間の基本群を求めよ．\n\\item $\\pi_1(Y_m)$ を，生成元と関係式で表せ．\n\\item $Y_m$ の整係数ホモロジー群をすべて求めよ．\n\\item $Y_1$ で，$a$ の表すホモロジー類は $0$ であるが，$a$ は $\\pi_1(Y_1)$ の単位元でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb Z^2$　(2) $\\langle a,b,t\\mid t[a,b]t^{-1}=a\\rangle$　(3) $\\mathbb Z^2$（$a=0$，生成元 $b,t$）"
+   "tex": "(1) $\\mathbb Z^2$ (2) $\\langle a,b,t\\mid t\\,aba^{-1}b^{-1}\\,t^{-1}=a^m\\rangle$ (3) $H_0=\\mathbb Z$，$H_1=\\mathbb Z^2\\oplus\\mathbb Z/m\\mathbb Z$，ほかは $0$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 交わらない 2 円の同一視は円柱の貼り付けとホモトピー同値．"
+    "tex": "(1) $\\partial D$ を1点につぶすことは，円板を貼り付けて，その円板を1点につぶすことと同じで，円板を1点につぶしてもホモトピー型は変わらない．円板を貼り付けるとトーラスになるので，基本群は $\\boldsymbol{\\mathbb Z^2}$ である．\n\n(2) $S^1$ の基点を $*$ とする．円柱は，線分 $\\{*\\}\\times[0,1]$ と，残りの2次元の胞体からなる．$X$ に線分を貼り付けると，両端は $X$ の基点に移るので，$S^1$ を1点で貼り付けたことになり，基本群は，$a,b$ と，この線分を1周する道の類 $s$ を生成元とする自由群である．2次元の胞体の境界は，$\\partial D$ を1周し，線分を通り，$\\gamma$ を逆に1周し，線分を戻る道なので，ファン・カンペンの定理から，関係式 $aba^{-1}b^{-1}\\cdot s\\cdot a^{-m}\\cdot s^{-1}=1$ が加わる．$t=s^{-1}$ とすると\n\\[\\boldsymbol{\\pi_1(Y_m)=\\langle a,b,t\\mid t\\,aba^{-1}b^{-1}\\,t^{-1}=a^m\\rangle}.\\]\n\n(3) $Y_m$ は連結なので $\\boldsymbol{H_0=\\mathbb Z}$．$H_1$ は $\\pi_1(Y_m)$ の可換化で，関係式は $0=ma$ になるので，$\\boldsymbol{H_1=\\mathbb Z^2\\oplus\\mathbb Z/m\\mathbb Z}$．$X$ は，1次元の CW 複体 $S^1\\vee S^1$ とホモトピー同値なので，$Y_m$ は，$S^1\\vee S^1$ に1次元と2次元の胞体を1つずつ貼り付けた空間とホモトピー同値である．よって，$k\\ge3$ で $H_k=0$，$H_2$ は自由加群で，オイラー標数は $1-3+1=-1$．$H_1$ の階数は $2$ なので，$1-2+\\operatorname{rank}H_2=-1$ から $H_2=0$．\n\n(4) $m=1$ のとき，(3) の計算から，$H_1$ で $a$ の類は $0$ である．3次対称群 $S_3$ で，$\\alpha=(1\\ 2\\ 3)$，$\\beta=(1\\ 2)$ とおくと，$\\beta\\alpha^{-1}\\beta^{-1}=\\alpha$ なので，$\\alpha\\beta\\alpha^{-1}\\beta^{-1}=\\alpha^2=\\alpha^{-1}$，$\\beta\\cdot\\alpha\\beta\\alpha^{-1}\\beta^{-1}\\cdot\\beta^{-1}=\\beta\\alpha^{-1}\\beta^{-1}=\\alpha$．よって，$a\\mapsto\\alpha$，$b\\mapsto\\beta$，$t\\mapsto\\beta$ は (2) の関係式をみたし，準同型 $\\pi_1(Y_1)\\to S_3$ を定める．$a$ の像 $\\alpha$ は単位元でないので，$a$ は単位元でない．"
    }
   ],
   "idea": {
-   "tex": "(2) 交わらない 2 円の同一視は円柱の貼り付けとホモトピー同値．"
+   "tex": "円柱は，1つの線分と1つの長方形に分けて貼り付けられる．(4) では，$\\pi_1(Y_1)$ から3次対称群への準同型で，$a$ を単位元に写さないものを作る．"
   },
   "methods": [],
   "tags": [

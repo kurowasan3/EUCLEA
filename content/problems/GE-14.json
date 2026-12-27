@@ -9407,23 +9407,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "原始帰納汎関数の連続性：$F(\\alpha)=\\sum_{k\\le\\alpha(0)}\\alpha(k)$ の等位集合は開かつ閉；$E(\\alpha)=[\\forall k\\ \\alpha(k)=0]$ は不連続",
-  "topic": "原始帰納汎関数の連続性：$F(\\alpha)=\\sum_{k\\le\\alpha(0)}\\alpha(k)$ の等位集合は開かつ閉；$E(\\alpha)=[\\forall k\\ \\alpha(k)=0]$ は不連続",
+  "theme": "数列に自然数を対応させる関数の連続性",
+  "topic": "数列に自然数を対応させる関数の連続性",
   "statement": {
-   "tex": "ベール空間 $\\mathcal N=\\mathbb N^{\\mathbb N}$ に積位相を入れる．$\\alpha$ を関数変数とする原始帰納汎関数 $F(\\alpha,\\vec l)$ を考える．\n\\begin{enumerate}\n\\item 合成と原始帰納で $\\{\\alpha:F(\\alpha,\\vec b)=c\\}$ が開かつ閉であることが保たれることを示し，原始帰納汎関数の等位集合が開かつ閉であることを導け．\n\\item $F(\\alpha)=\\sum_{k\\le\\alpha(0)}\\alpha(k)$ について，$F(\\alpha)$ を決めるのに必要な $\\alpha$ の値の範囲を求め，$\\{\\alpha:F(\\alpha)=3\\}$ を基本開集合の和で書け．\n\\item $E(\\alpha)=0$（$\\forall k\\ \\alpha(k)=0$），$=1$（それ以外）は連続でないことを示し，$E$ が原始帰納汎関数でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb N=\\{0,1,2,\\dots\\}$ に離散位相を入れ，$\\mathcal N$ を，数列 $\\alpha:\\mathbb N\\to\\mathbb N$ の全体に積位相を入れた空間とする．$\\alpha\\in\\mathcal N$ と $n\\ge0$ に対し，$[\\alpha;n]=\\{\\beta\\in\\mathcal N\\mid\\beta(k)=\\alpha(k)\\ (k<n)\\}$ とおくと，これらは $\\mathcal N$ の開集合の基をなす．また，自然数の値をとる，$\\alpha$ と有限個の自然数 $l_1,\\dots,l_r$（$r\\ge0$）の関数のうち，次の（ア）（イ）（ウ）だけを有限回使って得られるものの全体を $\\mathcal P$ とする．\n\n（ア）定数，$l_i$，$l_i+1$，$\\alpha(l_i)$ は $\\mathcal P$ に属する．\n\n（イ）$G,H_1,\\dots,H_q\\in\\mathcal P$ なら，$G(\\alpha,H_1(\\alpha,\\vec l),\\dots,H_q(\\alpha,\\vec l))\\in\\mathcal P$．\n\n（ウ）$G,H\\in\\mathcal P$ なら，$F(\\alpha,0,\\vec l)=G(\\alpha,\\vec l)$，$F(\\alpha,j+1,\\vec l)=H(\\alpha,F(\\alpha,j,\\vec l),j,\\vec l)$ で定まる $F$ は $\\mathcal P$ に属する．\n\\begin{enumerate}\n\\item $F:\\mathcal N\\to\\mathbb N$ が連続であることと，どの $\\alpha$ についても，ある $n$ で，$F$ が $[\\alpha;n]$ の上で一定であることは，同値であることを示せ．\n\\item $\\beta\\in\\mathcal N$ とし，$K=\\{\\alpha\\in\\mathcal N\\mid\\alpha(k)\\le\\beta(k)\\ (k\\ge0)\\}$ とする．$F$ が連続なら，$\\alpha$ によらない $n$ で，「$\\alpha,\\alpha^\\prime\\in K$，$\\alpha(k)=\\alpha^\\prime(k)$（$k<n$）なら $F(\\alpha)=F(\\alpha^\\prime)$」となるものがあることを示せ．\n\\item $F(\\alpha)=\\alpha(0)+\\alpha(1)+\\cdots+\\alpha(\\alpha(0))$ は連続であるが，$K$ を $\\mathcal N$ に替えると，(2) の結論は成り立たないことを示せ．\n\\item $\\alpha$ のすべての項が $0$ のとき $E(\\alpha)=0$，そうでないとき $E(\\alpha)=1$ とする．$E$ は $\\mathcal P$ に属さないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 合成 $F(\\alpha,G_1,\\dots,G_q)$ の等位集合は $\\bigcup_{\\vec m}\\{F(\\alpha,\\vec m)=c\\}\\cap\\bigcap_k\\{G_k=m_k\\}$ で開，補集合も他の値の等位集合の和で開．原始帰納では $l$ に関する帰納法．　(2) $\\alpha(0),\\dots,\\alpha(\\alpha(0))$．$\\{F=3\\}=\\bigcup\\{[s]:s=(s_0,\\dots,s_{s_0}),\\ \\sum s_k=3\\}$（$s_0\\le3$）．　(3) $\\alpha^{(n)}=(0,\\dots,0,1,0,\\dots)$（$n$ 番目が 1）は $0$ に収束するが $E(\\alpha^{(n)})=1\\neq0=E(0)$．"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "原始帰納汎関数の値は $\\alpha$ の有限個の値だけで決まる．無限個の値を見る汎関数は連続でない．"
+    "tex": "(1) $F$ が連続なら，$\\{F(\\alpha)\\}$ は開集合なので，$F^{-1}(\\{F(\\alpha)\\})$ は $\\alpha$ を含む開集合で，ある $[\\gamma;n]\\ni\\alpha$ を含む．$[\\gamma;n]=[\\alpha;n]$ なので，$F$ は $[\\alpha;n]$ の上で一定である．逆に，この条件が成り立てば，$A\\subset\\mathbb N$，$\\alpha\\in F^{-1}(A)$ のとき，$[\\alpha;n]\\subset F^{-1}(A)$ となる $n$ があるので，$F^{-1}(A)$ は開集合である．\n\n(2) $K$ は，有限集合 $\\{0,1,\\dots,\\beta(k)\\}$ の直積で，$\\mathcal N$ から入る位相は積位相だから，チコノフの定理からコンパクトである．各 $\\alpha\\in K$ に対し，(1) の $n=n(\\alpha)$ をとると，$[\\alpha;n(\\alpha)]$ は $K$ を覆うので，有限個の $\\alpha_1,\\dots,\\alpha_s$ について $[\\alpha_i;n(\\alpha_i)]$ が $K$ を覆う．$n=\\max_in(\\alpha_i)$ とする．$\\alpha,\\alpha'\\in K$ のはじめの $n$ 項が等しいとき，$\\alpha\\in[\\alpha_i;n(\\alpha_i)]$ となる $i$ をとると，$\\alpha'$ もこれに属し，$F$ はその上で一定なので，$F(\\alpha)=F(\\alpha')$．\n\n(3) $n=\\alpha(0)+1$ とすると，$\\beta\\in[\\alpha;n]$ なら，$\\beta(0)=\\alpha(0)$ で，$k\\le\\alpha(0)$ で $\\beta(k)=\\alpha(k)$ だから，$F(\\beta)=F(\\alpha)$．(1) から $F$ は連続である．$\\mathcal N$ 全体で (2) のような $n$ があるとする．$n=0$ なら $F$ は定数となり，正しくない．$n\\ge1$ のとき，$\\alpha$ を，$\\alpha(0)=n$ でほかの項が $0$ の数列，$\\alpha'$ を，$\\alpha'(0)=n$，$\\alpha'(n)=1$ でほかの項が $0$ の数列とすると，はじめの $n$ 項は等しいが，$F(\\alpha)=n$，$F(\\alpha')=n+1$ で，矛盾する．\n\n(4) $F\\in\\mathcal P$ なら，どの $\\vec l$ を固定しても，$F(\\alpha,\\vec l)$ は $\\alpha$ について連続であることを，操作の回数についての帰納法で示す．\n\n（ア）定数，$l_i$，$l_i+1$ は $\\alpha$ によらず，$\\alpha(l_i)$ は $[\\alpha;l_i+1]$ の上で一定である．\n\n（イ）$\\vec l$ と $\\alpha$ を固定し，$m_i=H_i(\\alpha,\\vec l)$ とする．$H_i(\\,\\cdot\\,,\\vec l)$ と $G(\\,\\cdot\\,,m_1,\\dots,m_q)$ は連続なので，(1) から，これら $q+1$ 個の関数がすべて $[\\alpha;n]$ の上で一定になる $n$ がある．このとき，$\\beta\\in[\\alpha;n]$ なら，$G(\\beta,H_1(\\beta,\\vec l),\\dots)=G(\\beta,m_1,\\dots,m_q)=G(\\alpha,m_1,\\dots,m_q)$．\n\n（ウ）$j$ についての帰納法による．$j=0$ のとき $F(\\alpha,0,\\vec l)=G(\\alpha,\\vec l)$ は連続である．$F(\\,\\cdot\\,,j,\\vec l)$ が連続なら，$F(\\alpha,j+1,\\vec l)=H(\\alpha,F(\\alpha,j,\\vec l),j,\\vec l)$ は，（イ）と同じ理由で連続である．\n\n$E$ が $\\mathcal P$ に属するなら，$E$ は連続で，すべての項が $0$ の数列 $\\mathbf0$ について，$E$ が $[\\mathbf0;n]$ の上で一定となる $n$ がある．しかし，第 $n$ 項だけが $1$ でほかの項が $0$ の数列は $[\\mathbf0;n]$ に属し，$E$ の値は $1\\ne0=E(\\mathbf0)$ なので，矛盾する．よって，$E$ は $\\mathcal P$ に属さない．"
    }
   ],
   "idea": {
-   "tex": "原始帰納汎関数の値は $\\alpha$ の有限個の値だけで決まる．無限個の値を見る汎関数は連続でない．"
+   "tex": "連続であることは，値が $\\alpha$ のはじめの有限個の項だけで決まることである．$\\mathcal P$ の関数がこの性質をもつことは，(ア)(イ)(ウ) の操作で性質が保たれることから分かる．"
   },
   "methods": [],
   "tags": [
