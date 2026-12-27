@@ -5594,23 +5594,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 35,
-  "theme": "フローの可換性と括弧積・パラメーターを忘れた積分曲線の保存",
-  "topic": "フローの可換性と括弧積・パラメーターを忘れた積分曲線の保存",
+  "theme": "ベクトル場の流れと積分曲線の像",
+  "topic": "ベクトル場の流れと積分曲線の像",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $X=x\\partial_x+y\\partial_y$，$Y=-y\\partial_x+x\\partial_y$ の 1 径数変換群 $\\phi_t,\\psi_s$ を求め，$\\phi_t\\circ\\psi_s=\\psi_s\\circ\\phi_t$ と $[X,Y]=0$ を確かめよ．\n\\item $X=\\partial_x$，$Y=x\\partial_y$ について $\\psi_s\\circ\\phi_t-\\phi_t\\circ\\psi_s$ を計算し，$[X,Y]$ との関係を述べよ．\n\\item (2) の $\\phi_t$ は $Y$ の積分曲線の像（直線 $x=c$）を $Y$ の積分曲線の像に移すが，パラメーターつきの積分曲線は積分曲線に移らないことを示せ．一般に像だけが保たれるための条件は $\\mathcal{L}_XY=hY$（$h$ は関数）であることを説明せよ．\n\\end{enumerate}"
+   "tex": "$M$ を多様体，$X,Y$ を $M$ の上の $C^\\infty$ 級のベクトル場とし，$X$ の流れ $\\varphi_t$ は，すべての $t\\in\\mathbb R$ について $M$ 全体で定義されているとする．$p\\in M$ と $t$ に対し\n\\[Y^t_p=d\\varphi_{-t}\\left(Y_{\\varphi_t(p)}\\right)\\in T_pM\\]\nとおくと，$\\dfrac d{dt}Y^t_p=d\\varphi_{-t}\\left([X,Y]_{\\varphi_t(p)}\\right)$ である．これを用いてよい．\n\\begin{enumerate}\n\\item $M=\\mathbb R^2$，$X=\\dfrac\\partial{\\partial x}$，$Y=x\\dfrac\\partial{\\partial y}$ とし，$Y$ の流れを $\\psi_s$ とする．$\\psi_s(\\varphi_t(x,y))-\\varphi_t(\\psi_s(x,y))$ と，$[X,Y]$ を求めよ．\n\\item $C^\\infty$ 級の関数 $h$ により $[X,Y]=hY$ であるとする．$Y$ の積分曲線 $\\gamma(s)$ とどの $t$ についても，$\\varphi_t(\\gamma(s))$ は，向きを変えない助変数の取り替えによって，$Y$ の積分曲線になることを示せ．\n\\item $Y$ は $M$ のどの点でも $0$ でないとする．どの $t$ と $p\\in M$ についても，$d\\varphi_t(Y_p)$ が $Y_{\\varphi_t(p)}$ の定数倍であるとき，$[X,Y]=hY$ となる $C^\\infty$ 級の関数 $h$ があることを示せ．\n\\item $M=\\mathbb R^2$，$X=\\dfrac\\partial{\\partial x}$，$Y=f(x,y)\\dfrac\\partial{\\partial x}+\\dfrac\\partial{\\partial y}$（$f$ は $C^\\infty$ 級の関数）とする．どの $t$ と $p$ についても $d\\varphi_t(Y_p)$ が $Y_{\\varphi_t(p)}$ の定数倍となる $f$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\phi_t(x,y)=e^t(x,y)$，$\\psi_s$ は角 $s$ の回転．線形写像として可換で，$[X,Y]=0$．　(2) $\\phi_t(x,y)=(x+t,y)$，$\\psi_s(x,y)=(x,y+sx)$ で，差は $(0,\\ st)$．$[X,Y]=\\partial_y$ で，差は正確に $st[X,Y]$．　(3) $\\phi_t$ は直線 $x=c$ を直線 $x=c+t$ に移すが，$Y$ の積分曲線 $s\\mapsto(c,y_0+cs)$ の像 $(c+t,y_0+cs)$ の速度は $c\\,\\partial_y$ で，その点での $Y=(c+t)\\partial_y$ と異なる．$\\mathcal{L}_XY=\\partial_y=\\dfrac1xY$ は $Y$ に平行で，平行なら $\\phi_{t*}Y$ は $Y$ の関数倍となり像としての積分曲線は保たれる．"
+   "tex": "(1) $(0,\\ st)$，$\\dfrac\\partial{\\partial y}$ (2)(3) 証明 (4) $x$ によらない関数 $f(x,y)=k(y)$（$k$ は $C^\\infty$ 級）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\mathcal{L}_XY=0\\iff\\phi_{t*}Y=Y$．関数倍だけずれる場合は向きつき曲線としては保たれるが径数は変わる．"
+    "tex": "(1) $\\varphi_t(x,y)=(x+t,y)$，$\\psi_s(x,y)=(x,y+sx)$ なので，$\\psi_s(\\varphi_t(x,y))=(x+t,\\ y+s(x+t))$，$\\varphi_t(\\psi_s(x,y))=(x+t,\\ y+sx)$ で，差は $\\boldsymbol{(0,\\ st)}$．また，$[X,Y]=\\frac{\\partial x}{\\partial x}\\frac\\partial{\\partial y}=\\boldsymbol{\\frac\\partial{\\partial y}}$．\n\n(2) $[X,Y]=hY$ なら，$d\\varphi_{-t}$ は線形なので\n\\[\\frac d{dt}Y^t_p=h(\\varphi_t(p))\\,Y^t_p,\\qquad Y^0_p=Y_p.\\]\nこれは，有限次元の線形空間 $T_pM$ での線形微分方程式なので，$c(t,p)=\\exp\\int_0^th(\\varphi_s(p))ds>0$ とおくと，$Y^t_p=c(t,p)Y_p$．両辺を $d\\varphi_t$ で写して\n\\[d\\varphi_t(Y_p)=\\frac1{c(t,p)}Y_{\\varphi_t(p)}.\\]\n$t$ を固定し，$\\beta(s)=\\varphi_t(\\gamma(s))$ とおくと，$\\beta'(s)=d\\varphi_t(Y_{\\gamma(s)})=\\frac1{c(t,\\gamma(s))}Y_{\\beta(s)}$．$u(s)=\\int_{s_0}^s\\frac{d\\sigma}{c(t,\\gamma(\\sigma))}$ は，導関数が正の $C^\\infty$ 級の関数なので，$u$ を新しい助変数にとれて，$\\frac{d\\beta}{du}=Y_\\beta$．よって，$\\beta$ は，$u$ を助変数とする $Y$ の積分曲線である．\n\n(3) 仮定で，$t$ を $-t$，$p$ を $\\varphi_t(p)$ とすると，$Y^t_p$ は $Y_p$ の定数倍で，$Y_p\\ne0$ だから，$Y^t_p=c(t,p)Y_p$ となる実数 $c(t,p)$ がただ1つある．$M$ のリーマン計量を1つとると，$c(t,p)=\\frac{\\langle Y^t_p,Y_p\\rangle}{\\langle Y_p,Y_p\\rangle}$ なので，$c$ は $C^\\infty$ 級である．$t=0$ で微分すると，左辺は $[X,Y]_p$ なので，$[X,Y]_p=\\frac{\\partial c}{\\partial t}(0,p)\\,Y_p$．$h(p)=\\frac{\\partial c}{\\partial t}(0,p)$ とすればよい．\n\n(4) $Y$ はどの点でも $0$ でない．(2) の証明の式と (3) から，条件は $[X,Y]=hY$ となる $h$ があることと同値である．$[X,Y]=\\frac{\\partial f}{\\partial x}\\frac\\partial{\\partial x}$ で，$\\frac\\partial{\\partial y}$ の成分を比べると $h=0$，したがって $\\frac{\\partial f}{\\partial x}=0$．逆に，$\\frac{\\partial f}{\\partial x}=0$ なら $[X,Y]=0$ である．よって，$\\boldsymbol{f(x,y)=k(y)}$（$k$ は1変数の $C^\\infty$ 級の関数）．"
    }
   ],
   "idea": {
-   "tex": "$\\mathcal{L}_XY=0\\iff\\phi_{t*}Y=Y$．関数倍だけずれる場合は向きつき曲線としては保たれるが径数は変わる．"
+   "tex": "(2) では，$[X,Y]=hY$ のとき，$Y^t_p$ は，$t$ についての1階の線形微分方程式をみたす．(3) では，$t=0$ で微分する．"
   },
   "methods": [],
   "tags": [

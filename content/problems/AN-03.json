@@ -18330,23 +18330,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "ルベーグ・ハウスドルフの定理（第1級）：特性関数と $\\Delta^0_2$ 集合，帯分割の誤差",
-  "topic": "ルベーグ・ハウスドルフの定理（第1級）：特性関数と $\\Delta^0_2$ 集合，帯分割の誤差",
+  "theme": "連続関数の列の各点極限になる関数",
+  "topic": "連続関数の列の各点極限になる関数",
   "statement": {
-   "tex": "ルベーグ・ハウスドルフの定理：$f:\\mathbf{R}\\to\\mathbf{R}$ が第1級ベール関数 $\\iff$ すべての $r$ で $\\{f>r\\}$ と $\\{f<r\\}$ が $F_\\sigma$ 集合．\n\\begin{enumerate}\n\\item $\\mathbf{1}_A$ が第1級 $\\iff$ $A$ が $F_\\sigma$ かつ $G_\\delta$ であることを導け．これより $\\mathbf{1}_{\\mathbf{Q}}$ は第1級でないことを示せ．\n\\item $\\mathbf{1}_{[0,1)}$ の連続な近似列を具体的に与えよ．\n\\item 定理の証明で $a<f<b$ を $p+1$ 等分の帯で近似すると誤差は $(b-a)/(p+1)$ 以下となる．$a=0,b=1$ で誤差を $0.01$ 以下にする最小の $p$ を求めよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ から $\\mathbb R$ への関数で，$\\mathbb R$ の上の連続関数の列の各点収束の極限になるものを，第1級の関数という．可算個の閉集合の和集合を $F_\\sigma$ 集合，可算個の開集合の共通部分を $G_\\delta$ 集合という．$A\\subset\\mathbb R$ に対し，$A$ の上で $1$，$A$ の外で $0$ となる関数を $1_A$ と書く．可算個の，稠密な開集合の共通部分は稠密であること（ベールの範疇定理）を用いてよい．\n\\begin{enumerate}\n\\item $f$ が第1級の関数なら，すべての実数 $r$ について，$\\{x\\mid f(x)>r\\}$ と $\\{x\\mid f(x)<r\\}$ は $F_\\sigma$ 集合であることを示せ．\n\\item $1_A$ が第1級の関数であることは，$A$ が $F_\\sigma$ 集合であり，かつ $G_\\delta$ 集合であることと同値であることを示せ．\n\\item $1_{\\mathbb Q}$ は第1級の関数か．\n\\item 第1級の関数の列の各点極限は，第1級の関数であるとは限らないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\{\\mathbf{1}_A>r\\}$ は $\\emptyset,A,\\mathbf{R}$，$\\{\\mathbf{1}_A<r\\}$ は $\\emptyset,\\mathbf{R}\\setminus A,\\mathbf{R}$．$\\mathbf{Q}$ は $G_\\delta$ でない（ベールの範疇定理）．　(2) $g_n(x)=\\mathrm{clip}(nx+1)\\cdot\\mathrm{clip}(n(1-x))$，$\\mathrm{clip}(t)=\\min(1,\\max(0,t))$．$0\\le x<1$ で $1$，それ以外で $0$ に収束．　(3) $1/(p+1)\\le0.01$ より $p=99$．"
+   "tex": "(1)(2)(4) 証明 (3) 第1級の関数でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "レベル集合の複雑さがベール級を決める．"
+    "tex": "(1) 連続関数 $f_n$ が $f$ に各点収束するとする．$f(x)>r$ は，ある正の整数 $k,N$ について，すべての $n\\ge N$ で $f_n(x)\\ge r+\\frac1k$ となることと同値である（$f(x)>r$ なら $f(x)>r+\\frac1k$ となる $k$ をとればよく，逆は極限をとればよい）．よって\n\\[\\{f>r\\}=\\bigcup_{k,N}\\bigcap_{n\\ge N}\\left\\{x\\ \\middle|\\ f_n(x)\\ge r+\\frac1k\\right\\}\\]\nで，$\\{\\ \\}$ の中は閉集合だから，その共通部分も閉集合で，$\\{f>r\\}$ は $F_\\sigma$ 集合である．$-f$ について同じことを使うと，$\\{f<r\\}$ も $F_\\sigma$ 集合である．\n\n(2) $1_A$ が第1級なら，(1) から，$A=\\{1_A>\\frac12\\}$ と，補集合 $A^c=\\{1_A<\\frac12\\}$ は $F_\\sigma$ 集合である．$A^c$ が $F_\\sigma$ 集合なので，$A$ は $G_\\delta$ 集合である．\n\n逆を示す．$A$ が空集合か $\\mathbb R$ なら，$1_A$ は連続である．それ以外のとき，$A$ も $A^c$ も $F_\\sigma$ 集合で空でないので，空でない閉集合の増加列 $K_1\\subset K_2\\subset\\cdots$，$H_1\\subset H_2\\subset\\cdots$ により，$A=\\bigcup K_n$，$A^c=\\bigcup H_n$ と書ける（有限個の閉集合の和集合は閉集合である）．点 $x$ と閉集合 $K$ の距離を $d(x,K)$ とし\n\\[f_n(x)=\\frac{d(x,H_n)}{d(x,K_n)+d(x,H_n)}\\]\nとおく．$K_n\\cap H_n=\\emptyset$ で，閉集合だから，分母は $0$ にならず，$f_n$ は連続である．$f_n$ は $K_n$ の上で $1$，$H_n$ の上で $0$ なので，$x\\in A$ なら，十分大きい $n$ で $f_n(x)=1$，$x\\notin A$ なら，十分大きい $n$ で $f_n(x)=0$．よって，$f_n$ は $1_A$ に各点収束する．\n\n(3) $1_{\\mathbb Q}$ が第1級とすると，(2) から，$\\mathbb Q=\\bigcap_{n\\ge1}G_n$（$G_n$ は開集合）と書ける．$G_n\\supset\\mathbb Q$ なので，$G_n$ は稠密である．$q\\in\\mathbb Q$ について，$\\mathbb R\\setminus\\{q\\}$ も稠密な開集合である．これらは可算個で，全体の共通部分は，$\\mathbb Q\\cap(\\mathbb R\\setminus\\mathbb Q)=\\emptyset$ となり，ベールの範疇定理に反する．よって，\\textbf{第1級の関数でない}．\n\n(4) $m\\ge1$ に対し，$B_m=\\{x\\mid m!\\,x\\in\\mathbb Z\\}$ とおく．$B_m$ は閉集合なので，$F_\\sigma$ 集合である．また，$B_m=\\bigcap_{k\\ge1}\\left\\{x\\ \\middle|\\ d(x,B_m)<\\frac1k\\right\\}$ なので，$G_\\delta$ 集合である．(2) から，$1_{B_m}$ は第1級の関数である．$x$ が有理数なら，分母 $q$ について，$m\\ge q$ のとき $m!\\,x\\in\\mathbb Z$．$x$ が無理数なら，どの $m$ でも $m!\\,x\\notin\\mathbb Z$．よって，$m\\to\\infty$ のとき $1_{B_m}$ は $1_{\\mathbb Q}$ に各点収束し，(3) から，これは第1級の関数でない．"
    }
   ],
   "idea": {
-   "tex": "レベル集合の複雑さがベール級を決める．"
+   "tex": "(2) では，$A$ と補集合を，それぞれ閉集合の増加列の和で表し，2つの閉集合からの距離を使って連続関数を作る．(4) では，$m!\\,x$ が整数となる $x$ の集合を考える．"
   },
   "methods": [],
   "tags": [

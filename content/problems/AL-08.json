@@ -5511,23 +5511,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "正定値行列の順序：$A\\geqq B\\Rightarrow\\det A\\geqq\\det B,\\ B^{-1}\\geqq A^{-1}$，だが $A^2\\geqq B^2$ は不成立",
-  "topic": "正定値行列の順序：$A\\geqq B\\Rightarrow\\det A\\geqq\\det B,\\ B^{-1}\\geqq A^{-1}$，だが $A^2\\geqq B^2$ は不成立",
+  "theme": "正定値対称行列の大小",
+  "topic": "正定値対称行列の大小",
   "statement": {
-   "tex": "正定値実対称行列 $A,B$ が $A-B\\geqq0$（半正定値）を満たすとする．\n\\begin{enumerate}\n  \\item $V(C)=\\{\\langle C\\boldsymbol x,\\boldsymbol x\\rangle<1\\}$ の体積が $\\frac{\\omega_n}{\\sqrt{\\det C}}$ であることを示し，$\\det A\\geqq\\det B$ を導け．\n  \\item $B^{-1}-A^{-1}\\geqq0$ を示せ．\n  \\item $A^2-B^2\\geqq0$ は一般には成り立たないことを，$B=\\mathrm{diag}(1,\\frac1{100})$，$A=B+\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ で確かめよ．\n\\end{enumerate}"
+   "tex": "$n$ 次の実対称行列 $C$ が半正定値であること（すべての $\\mathbf x\\in\\mathbb R^n$ で ${}^t\\mathbf xC\\mathbf x\\ge0$）を $C\\ge O$ と書き，$C-D\\ge O$ を $C\\ge D$ と書く．$A,B$ は正定値の実対称行列，$E$ は単位行列とする．\n\\begin{enumerate}\n\\item $A\\ge B$ なら，$B^{-1}\\ge A^{-1}$，$\\det A\\ge\\det B$ であることを示せ．また，$A\\ge B$ のとき，$\\det A=\\det B$ となるのは $A=B$ のときに限ることを示せ．\n\\item $A^2\\ge B^2$ なら，$A\\ge B$ であることを示せ．\n\\item $t>0$ とし，$B=\\begin{pmatrix}1&0\\\\0&t\\end{pmatrix}$，$A=B+\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ とする．$A^2\\ge B^2$ となる $t$ をすべて求めよ．\n\\item $B$ を固定する．$A\\ge B$ をみたすすべての $A$ について $A^2\\ge B^2$ となるような $B$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $A^2-B^2$ の固有値は $3.01\\pm3.1686\\ldots$ で負の固有値をもつ"
+   "tex": "(1)(2) 証明 (3) $t=1$ (4) $B=cE$（$c>0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $V(A)\\subset V(B)$ と $C=R\\Lambda{}^tR$ による変数変換．\n(2) $B^{-1/2}AB^{-1/2}\\geqq E$，その固有値 $\\geqq1$，逆行列の固有値 $\\leqq1$，すなわち $B^{1/2}A^{-1}B^{1/2}\\leqq E$，両側から $B^{-1/2}$ をかける．\n(3) $A^2-B^2=\\begin{pmatrix}4&3.01\\\\3.01&2.0201\\end{pmatrix}$ 程度で行列式が負．"
+    "tex": "(1) $B^{1/2}$ を，2乗が $B$ の正定値対称行列とし，$C=B^{-1/2}AB^{-1/2}$ とおく．${}^t\\mathbf x(C-E)\\mathbf x={}^t\\mathbf y(A-B)\\mathbf y\\ge0$（$\\mathbf y=B^{-1/2}\\mathbf x$）なので，$C$ の固有値はすべて $1$ 以上である．よって，$C^{-1}$ の固有値はすべて $1$ 以下で，$E-C^{-1}\\ge O$．$B^{-1}-A^{-1}=B^{-1/2}(E-C^{-1})B^{-1/2}$ なので，$B^{-1}\\ge A^{-1}$．また，$\\frac{\\det A}{\\det B}=\\det C\\ge1$．等号が成り立つのは，$C$ の固有値がすべて $1$，すなわち $C=E$ のときで，$A=B$ である．\n\n(2) $\\lambda$ を $A-B$ の固有値，$\\mathbf x$ を長さ $1$ の固有ベクトルとする．$A\\mathbf x=B\\mathbf x+\\lambda\\mathbf x$ なので\n\\[{}^t\\mathbf x(A^2-B^2)\\mathbf x=|A\\mathbf x|^2-|B\\mathbf x|^2=2\\lambda\\,{}^t\\mathbf xB\\mathbf x+\\lambda^2=\\lambda({}^t\\mathbf xA\\mathbf x+{}^t\\mathbf xB\\mathbf x).\\]\n最後に ${}^t\\mathbf xA\\mathbf x={}^t\\mathbf xB\\mathbf x+\\lambda$ を使った．左辺は $0$ 以上で，右辺の $(\\ )$ の中は正だから，$\\lambda\\ge0$．$A-B$ の固有値がすべて $0$ 以上なので，$A\\ge B$．\n\n(3) $J=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ とすると\n\\[A^2-B^2=BJ+JB+J^2=\\begin{pmatrix}4&3+t\\\\3+t&2+2t\\end{pmatrix}.\\]\n対角成分は正なので，半正定値であることは，行列式が $0$ 以上であることと同値である．行列式は $4(2+2t)-(3+t)^2=-(t-1)^2$ なので，$\\boldsymbol{t=1}$．\n\n(4) $B$ が条件をみたすとする．$\\mathbf v\\ne\\mathbf0$ と $s>0$ について，$A=B+s\\,\\mathbf v\\,{}^t\\mathbf v$ は $A\\ge B$ をみたす正定値行列なので\n\\[\\frac1s(A^2-B^2)=B\\mathbf v\\,{}^t\\mathbf v+\\mathbf v\\,{}^t(B\\mathbf v)+s|\\mathbf v|^2\\mathbf v\\,{}^t\\mathbf v\\ge O.\\]\n$s\\to0$ として，すべての $\\mathbf w$ で $2({}^t\\mathbf wB\\mathbf v)({}^t\\mathbf w\\mathbf v)\\ge0$．$B\\mathbf v$ と $\\mathbf v$ が1次独立なら，${}^t\\mathbf wB\\mathbf v=1$，${}^t\\mathbf w\\mathbf v=-1$ となる $\\mathbf w$ があり，矛盾する．よって，すべての $\\mathbf v\\ne\\mathbf0$ が $B$ の固有ベクトルである．異なる固有値の固有ベクトルの和は固有ベクトルでないので，固有値は1つで，$B$ は対称だから，$B=cE$，$c>0$．\n\n逆に，$B=cE$，$A\\ge cE$ なら，$A$ の固有値 $\\mu$ は $\\mu\\ge c$ で，$A^2-c^2E$ の固有値 $\\mu^2-c^2$ は $0$ 以上である．よって，答えは $\\boldsymbol{B=cE}$（$c>0$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $V(A)\\subset V(B)$ と $C=R\\Lambda{}^tR$ による変数変換．\n(2) $B^{-1/2}AB^{-1/2}\\geqq E$，その固有値 $\\geqq1$，逆行列の固有値 $\\leqq1$，すなわち $B^{1/2}A^{-1}B^{1/2}\\leqq E$，両側から $B^{-1/2}$ をかける．\n(3) $A^2-B^2=\\begin{pmatrix}4&3.01\\\\3.01&2.0201\\end{pmatrix}$ 程度で行列式が負．"
+   "tex": "(1) では $B^{-1/2}AB^{-1/2}$ と $E$ を比べる．(2) では $A-B$ の固有ベクトルを使う．(4) では $A=B+s\\,\\mathbf v\\,{}^t\\mathbf v$ とし，$s\\to0$ とする．"
   },
   "methods": [],
   "tags": [

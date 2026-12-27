@@ -8117,23 +8117,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "行列微分方程式 Z'=AZ-ZA の解の表示，固有値の保存，周期解の空間の次元",
-  "topic": "行列微分方程式 Z'=AZ-ZA の解の表示，固有値の保存，周期解の空間の次元",
+  "theme": "行列の方程式 $Z^{\\prime}=AZ-ZA$",
+  "topic": "行列の方程式 $Z^{\\prime}=AZ-ZA$",
   "statement": {
-   "tex": "$n$ 次正方行列の方程式 $(*)\\ Z'=A(t)Z-ZA(t)$ を考え，$X(t)$ を $x'=A(t)x$ の基本行列とする．\n\\begin{enumerate}\n\\item $(*)$ の解はすべて $Z=X(t)PX(t)^{-1}$（$P$ は定数行列）と表され，逆も成り立つことを示せ．さらに $Z(t)$ の固有値は $t$ によらないことを示せ．$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$，$Z(0)=\\mathrm{diag}(1,-1)$ のとき $Z(t)$ を求めよ．\n\\item $A(t+T)=A(t)$ のとき，$Z\\equiv E$ は自明な周期解である．$X(t+T)=X(t)M$ とするとき，$Z=XPX^{-1}$ が周期 $T$ をもつための必要十分条件は $PM=MP$ であることを示せ．\n\\item $A(t)=\\begin{pmatrix}\\cos t&0\\\\1&\\cos t\\end{pmatrix}$ のとき，$(*)$ の周期 $2\\pi$ の解をすべて求めよ．また周期的でない解の例を $1$ つ挙げよ．\n\\end{enumerate}"
+   "tex": "$A(t)$ を，$t\\in\\mathbb R$ について連続な，複素数を成分とする $n$ 次の行列とし，$n$ 次の行列 $Z(t)$ についての方程式\n\\[(*)\\qquad Z^\\prime=A(t)Z-ZA(t)\\]\nを考える．$X(t)$ を，$X^\\prime=A(t)X$，$X(0)=E$（単位行列）の解とする．$X(t)$ がつねに正則であることを用いてよい．\n\\begin{enumerate}\n\\item $(*)$ の解は，定数の行列 $P$ により $Z(t)=X(t)PX(t)^{-1}$ と表されるもので尽くされることを示せ．また，$Z(t)$ の固有値は，重複度も含めて $t$ によらないことを示せ．\n\\item $T>0$ とし，$A(t+T)=A(t)$ とする．$Z(t)=X(t)PX(t)^{-1}$ が $Z(t+T)=Z(t)$ をみたすための条件を，$P$ と $X(T)$ で表せ．また，$A(t)=\\begin{pmatrix}\\cos t&0\\\\1&\\cos t\\end{pmatrix}$ のとき，$(*)$ の周期 $2\\pi$ の解をすべて求めよ．\n\\item $Z(t)$（$t\\in\\mathbb R$）を $C^1$ 級の $n$ 次の行列とし，その固有値は，$t$ によらない，異なる $n$ 個の数 $\\lambda_1,\\dots,\\lambda_n$ であるとする．$Z(t)$ が $(*)$ の解となるような，連続な $A(t)$ があることを示せ．\n\\item (3) で，固有値が異なるという仮定を除くと，固有値が重複度も含めて $t$ によらない場合でも，結論が成り立つとは限らないことを例で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $P=X^{-1}ZX$ とおくと $P'=-X^{-1}AZX+X^{-1}(AZ-ZA)X+X^{-1}ZAX=O$．逆は代入で確認．$Z(t)$ は $P$ と相似なので固有値は一定．例では $Z(t)=e^{tA}Z(0)e^{-tA}=\\begin{pmatrix}\\cos2t&-\\sin2t\\\\-\\sin2t&-\\cos2t\\end{pmatrix}$（固有値 $\\pm1$）．　(2) $Z(t+T)=X(t)MPM^{-1}X(t)^{-1}$ なので $Z(t+T)=Z(t)\\iff MPM^{-1}=P$．　(3) $X(t)=e^{\\sin t}\\begin{pmatrix}1&0\\\\t&1\\end{pmatrix}$，$M=\\begin{pmatrix}1&0\\\\2\\pi&1\\end{pmatrix}$．$PM=MP$ となる $P$ は $\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$ で，このとき $Z=XPX^{-1}=\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$（定数）．よって周期解は $\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$ 全体（$2$ 次元）．非周期解の例：$P=\\mathrm{diag}(1,0)$ で $Z=\\begin{pmatrix}1&0\\\\t&0\\end{pmatrix}$．"
+   "tex": "(1)(3) 証明 (2) $PX(T)=X(T)P$，周期解は $\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$（$a,c$ は定数） (4) 例：$Z(t)=\\begin{pmatrix}0&t\\\\0&0\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$X^{-1}ZX$ が定数になることが鍵．周期性はモノドロミー行列との可換性に帰着し，周期解の空間は $M$ の中心化群と同じ次元をもつ．"
+    "tex": "(1) $Z$ を $C^1$ 級の行列とし，$P=X^{-1}ZX$ とおく．$(X^{-1})'=-X^{-1}X'X^{-1}=-X^{-1}A$ なので\n\\[P'=-X^{-1}AZX+X^{-1}Z'X+X^{-1}ZAX=X^{-1}(Z'-AZ+ZA)X.\\]\nよって，$Z$ が $(*)$ の解であることは，$P$ が定数であることと同値である．このとき，$Z(t)$ はつねに $P$ と相似なので，固有値は，重複度も含めて $t$ によらない．\n\n(2) $X(t+T)$ も $X(t)X(T)$ も，$Y'=A(t)Y$，$Y(0)=X(T)$ の解なので，等しい．よって，$M=X(T)$ とすると，$Z(t+T)=X(t)MPM^{-1}X(t)^{-1}$ で，これが $Z(t)$ に等しい条件は $MPM^{-1}=P$，すなわち $\\boldsymbol{PX(T)=X(T)P}$ である．\n\n例では，$X(t)=e^{\\sin t}\\begin{pmatrix}1&0\\\\t&1\\end{pmatrix}$（微分すると $X'=\\cos t\\,X+\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}X$ となる）で，$X(2\\pi)=\\begin{pmatrix}1&0\\\\2\\pi&1\\end{pmatrix}$．$P$ がこれと可換であることは，$\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ と可換であること，すなわち $P=\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$ と同値である．この $P$ は $X(t)$ と可換なので，$Z(t)=P$．よって，周期 $2\\pi$ の解は，定数の行列 $\\boldsymbol{\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}}$ だけである．\n\n(3) $P_i(t)=\\prod_{j\\ne i}\\frac{Z(t)-\\lambda_jE}{\\lambda_i-\\lambda_j}$ とおく．$Z(t)$ は対角化でき，$P_i(t)$ は，$\\lambda_i$ の固有ベクトルを動かさず，ほかの固有ベクトルを $\\mathbf0$ に写す．よって\n\\[P_iP_k=O\\ (i\\ne k),\\qquad P_i^2=P_i,\\qquad\\sum_iP_i=E,\\qquad\\sum_i\\lambda_iP_i=Z\\]\nで，$P_i(t)$ は $C^1$ 級である．$A=\\sum_iP_i'P_i$ とおくと，$A$ は連続である．$AP_k=P_k'P_k$ である．また，$i\\ne k$ のとき，$P_kP_i=O$ を微分して $P_kP_i'=-P_k'P_i$，$P_k^2=P_k$ を微分して $P_kP_k'=P_k'-P_k'P_k$ なので\n\\[P_kA=\\sum_iP_kP_i'P_i=-\\sum_{i\\ne k}P_k'P_i+(P_k'-P_k'P_k)P_k=-\\sum_{i\\ne k}P_k'P_i=-P_k'(E-P_k).\\]\nよって $AP_k-P_kA=P_k'P_k+P_k'(E-P_k)=P_k'$．$\\lambda_k$ を掛けて加えると，$AZ-ZA=Z'$ となる．\n\n(4) $\\boldsymbol{Z(t)=\\begin{pmatrix}0&t\\\\0&0\\end{pmatrix}}$ の固有値は，つねに $0$（重複度 $2$）である．これが，ある連続な $A(t)$ について $(*)$ の解なら，(1) から $Z(t)=X(t)PX(t)^{-1}$ で，$Z(0)=O$ から $P=O$，したがってすべての $t$ で $Z(t)=O$ となり，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "$X^{-1}ZX$ が定数になることが鍵．周期性はモノドロミー行列との可換性に帰着し，周期解の空間は $M$ の中心化群と同じ次元をもつ．"
+   "tex": "$X^{-1}ZX$ を微分する．(3) では，$\\lambda_i$ の固有空間への射影 $P_i(t)$ を使い，$A=\\sum_iP_i^\\prime P_i$ とおく．"
   },
   "methods": [],
   "tags": [

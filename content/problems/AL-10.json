@@ -22113,23 +22113,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "Q(cbrt 12) の整数環と指数の決定",
-  "topic": "Q(cbrt 12) の整数環と指数の決定",
+  "theme": "立方根を含む3次体の整数環",
+  "topic": "立方根を含む3次体の整数環",
   "statement": {
-   "tex": "$\\theta=\\sqrt[3]{12}$，$K=\\mathbb{Q}(\\theta)$ とする．\n\\begin{enumerate}\n\\item $\\operatorname{disc}(x^3-12)$ を求め，素因数分解せよ．\n\\item $\\theta^2/2$ の最小多項式を求め，代数的整数であることを示せ．\n\\item $\\mathcal O_K=\\mathbb{Z}[\\theta,\\theta^2/2]$ を示し，$K$ の判別式を求めよ．\n\\end{enumerate}"
+   "tex": "3次体 $K$ の整数環を $O_K$，判別式を $d_K$ とする．$\\alpha\\in O_K$ が，整数係数で最高次の係数が $1$ の既約な3次式 $f$ の根で，$K=\\mathbb Q(\\alpha)$ のとき，次のことを用いてよい．\n\n・$f$ の判別式は，$[O_K:\\mathbb Z[\\alpha]]^2d_K$ に等しい．$f=x^3-m$ の判別式は $-27m^2$ である．\n\n・素数 $p$ について，$f$ の $x^2,x$ の係数と定数項が $p$ で割り切れ，定数項が $p^2$ で割り切れないとき，$p$ は $[O_K:\\mathbb Z[\\alpha]]$ を割り切らない．\n\n$\\theta=\\sqrt[3]{12}$，$K=\\mathbb Q(\\theta)$，$\\eta=\\dfrac{\\theta^2}2$ とする．\n\\begin{enumerate}\n\\item $\\eta\\in O_K$ と，$R=\\{a+b\\theta+c\\eta\\mid a,b,c\\in\\mathbb Z\\}$ が環であることを示せ．\n\\item $O_K=R$ を示し，$d_K$ を求めよ．\n\\item $a,b,c$ を整数とし，$\\alpha=a+b\\theta+c\\eta$ とする．$b,c$ の少なくとも一方が $0$ でないとき，$[O_K:\\mathbb Z[\\alpha]]$ を $b,c$ で表せ．また，$O_K=\\mathbb Z[\\alpha]$ となる $\\alpha$ を1つ求めよ．\n\\item $F=\\mathbb Q(\\sqrt[3]{175})$ とする．$O_F=\\mathbb Z[\\alpha]$ となる $\\alpha\\in O_F$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-27\\cdot144=-3888=-2^4\\cdot3^5$．　(2) $(\\theta^2/2)^3=144/8=18$ より $x^3-18$．　(3) $x^3-12$ は 3 で Eisenstein なので 3 は指数を割らない．指数$^2\\mid16$ で指数 $\\ge2$．指数 4 なら $d_K=-243$ で 2 は不分岐だが，$v_2(\\theta^3)=2$ より 2 は完全分岐で矛盾．よって指数 2，$d_K=-972$．"
+   "tex": "(1)(4) 証明 (2) 証明，$d_K=-972$ (3) $|2b^3-3c^3|$，例：$\\alpha=\\theta+\\eta$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "判別式と指数の関係，Eisenstein 条件，分岐による排除．"
+    "tex": "(1) $\\eta^3=\\frac{144}8=18$ なので，$\\eta$ は $x^3-18$ の根で，$O_K$ に属する．$\\theta^2=2\\eta$，$\\theta\\eta=\\frac{\\theta^3}2=6$，$\\eta^2=\\frac{\\theta^4}4=3\\theta$ なので，$R$ は積で閉じており，環である．\n\n(2) $x^3-12$ は $p=3$ について，$x^3-18$ は $p=2$ について，用いてよい事実の条件をみたす（とくに既約である）．よって，$[O_K:\\mathbb Z[\\theta]]$ は $3$ で，$[O_K:\\mathbb Z[\\eta]]$ は $2$ で割り切れない．$R$ は $\\mathbb Z[\\theta]$ と $\\mathbb Z[\\eta]$ を含むので，$[O_K:R]$ はこの2つの数の約数で，$2$ でも $3$ でも割り切れない．一方，$x^3-12$ の判別式は $-27\\cdot144=-2^4\\cdot3^5$ なので，$[O_K:\\mathbb Z[\\theta]]$ の素因数は $2$ と $3$ だけである．よって $[O_K:R]=1$ で，$O_K=R$．\n\n$\\mathbb Z[\\theta]$ は $1,\\theta,\\theta^2=2\\eta$ を基底とするので，$[R:\\mathbb Z[\\theta]]=2$．よって $d_K=\\frac{-3888}{2^2}=\\boldsymbol{-972}$．\n\n(3) $\\mathbb Z[\\alpha]=\\mathbb Z[\\alpha-a]$ なので，$a=0$ としてよい．$\\alpha^2=2b^2\\eta+12bc+3c^2\\theta$ である．$\\alpha$ は有理数でなく，$K$ の次数は素数 $3$ なので $K=\\mathbb Q(\\alpha)$ で，$\\mathbb Z[\\alpha]$ は $1,\\alpha,\\alpha^2$ を基底とする．$O_K$ の基底 $1,\\theta,\\eta$ で表した係数の行列式から\n\\[[O_K:\\mathbb Z[\\alpha]]=\\left|\\det\\begin{pmatrix}1&0&0\\\\0&b&c\\\\12bc&3c^2&2b^2\\end{pmatrix}\\right|=\\boldsymbol{|2b^3-3c^3|}.\\]\n$b=c=1$ のとき $1$ なので，$\\boldsymbol{\\alpha=\\theta+\\eta}$ とすれば $O_K=\\mathbb Z[\\alpha]$．\n\n(4) $\\theta=\\sqrt[3]{175}$，$\\eta=\\frac{\\theta^2}5$ とおく．$175=7\\cdot5^2$ なので，$\\eta^3=\\frac{175^2}{125}=245=5\\cdot7^2$ で，$\\theta^2=5\\eta$，$\\theta\\eta=35$，$\\eta^2=7\\theta$．よって $R=\\{a+b\\theta+c\\eta\\mid a,b,c\\in\\mathbb Z\\}$ は，$O_F$ に含まれる環である．$x^3-175$ は $p=7$ について，$x^3-245$ は $p=5$ について，用いてよい事実の条件をみたす．また，$\\theta-1$ は $(x+1)^3-175=x^3+3x^2+3x-174$ の根で，$174=3\\cdot58$ は $9$ で割り切れないので，$p=3$ について条件をみたし，$\\mathbb Z[\\theta-1]=\\mathbb Z[\\theta]$．$x^3-175$ の判別式 $-27\\cdot175^2$ の素因数は $3,5,7$ だけなので，(2) と同じように $O_F=R$．\n\n$O_F=\\mathbb Z[\\alpha]$，$\\alpha=a+b\\theta+c\\eta$ とする．$\\alpha^2$ の $\\theta,\\eta$ の係数は，$a=0$ としたとき，$7c^2,5b^2$ なので，(3) と同じように $|5b^3-7c^3|=1$．よって $5b^3\\equiv\\pm1\\pmod7$ で，$3$ を掛けて $b^3\\equiv\\pm3\\pmod7$．しかし，整数の3乗を $7$ で割った余りは $0,1,6$ だけなので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "判別式と指数の関係，Eisenstein 条件，分岐による排除．"
+   "tex": "$\\theta$ と $\\eta$ の最小多項式は，それぞれ別の素数について，用いてよい事実の条件をみたす．(4) では，$175=7\\cdot5^2$ について (1)〜(3) と同じ計算をし，$7$ を法として考える．"
   },
   "methods": [],
   "tags": [

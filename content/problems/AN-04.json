@@ -3714,23 +3714,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sum z^{n!}$ の自然境界と $\\sum\\frac{z^n}{n^2}$ との対比",
-  "topic": "$\\sum z^{n!}$ の自然境界と $\\sum\\frac{z^n}{n^2}$ との対比",
+  "theme": "単位円の外への延長",
+  "topic": "単位円の外への延長",
   "statement": {
-   "tex": "$f(z)=\\sum_{n\\geqq1}z^{n!}$ とする．\n\\begin{enumerate}\n  \\item 収束半径が1であることを示せ．\n  \\item $p,q$ を整数（$q\\geqq1$）とし $\\zeta=e^{2\\pi ip/q}$ とする．$0<r<1$ で $|f(r\\zeta)|\\to\\infty$（$r\\to1-0$）を示せ．\n  \\item 単位円周上のどの点の近傍にも $f$ を正則に延長できないことを示せ．\n  \\item $g(z)=\\sum_{n\\geqq1}\\frac{z^n}{n^2}$ は閉円板上で連続であり，$z=1$ 以外の円周上の点へは正則に延長できることを示せ（$g'(z)=-\\frac{\\log(1-z)}z$ を用いてよい）．\n\\end{enumerate}"
+   "tex": "$\\mathbb D=\\{z\\in\\mathbb C\\mid|z|<1\\}$ とする．$\\mathbb D$ で正則な関数 $F$ と $|\\zeta|=1$ の点 $\\zeta$ について，$\\zeta$ を中心とする開円板 $U$ と，$U$ で正則で，$U\\cap\\mathbb D$ で $F$ に等しい関数があるとき，$F$ は $\\zeta$ に延長できるという．\n\\begin{enumerate}\n\\item $f(z)=\\displaystyle\\sum_{n=1}^\\infty z^{n!}$ の収束半径を求めよ．また，$1$ のべき根 $\\zeta$ について，$r\\to1-0$ のとき $|f(r\\zeta)|\\to\\infty$ であることを示せ．\n\\item $c_1,c_2,\\dots$ を複素数とし，$F(z)=\\displaystyle\\sum_{n=1}^\\infty c_nz^{n!}$ の収束半径は $1$ であるとする．$F$ は，$|\\zeta|=1$ のどの点 $\\zeta$ にも延長できないことを示せ．\n\\item $h(z)=\\displaystyle\\sum_{n=1}^\\infty\\frac{z^{n!}}{(n!)^n}$ とする．$h$ と，そのすべての階数の導関数は，$|z|\\le1$ で連続な関数に拡張できるが，$h$ は $|\\zeta|=1$ のどの点にも延長できないことを示せ．\n\\item $g(z)=\\displaystyle\\sum_{n=1}^\\infty\\frac{z^n}{n^2}$ が延長できない $|\\zeta|=1$ の点 $\\zeta$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3)(4) 証明"
+   "tex": "(1) $1$，証明 (2)(3) 証明 (4) $\\zeta=1$ だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 係数が $0$ か $1$ で，無限個が $1$．\n(2) $n\\geqq q$ では $\\zeta^{n!}=1$．$f(r\\zeta)=\\sum_{n<q}(r\\zeta)^{n!}+\\sum_{n\\geqq q}r^{n!}$，後者は単調収束で $\\to\\infty$．\n(3) 有理数角の点は円周上で稠密．延長できる弧があればそこで有界になり矛盾．\n(4) 一様収束（ワイエルシュトラスのM判定）．$\\log(1-z)$ は $z=1$ 以外で延長可能．"
+    "tex": "(1) 係数は $0$ か $1$ で，$1$ が無限個あるので，収束半径は $\\boldsymbol1$ である．$\\zeta^q=1$（$q\\ge1$）とすると，$n\\ge q$ で $n!$ は $q$ の倍数なので，$\\zeta^{n!}=1$．よって $|f(r\\zeta)|\\ge\\sum_{n\\ge q}r^{n!}-(q-1)$．どの $N\\ge q$ についても，$r\\to1-0$ のとき $\\sum_{n=q}^Nr^{n!}\\to N-q+1$ なので，右辺は $\\infty$ に発散する．\n\n(2) $F$ が $\\zeta_0$ に延長できるとし，$U$（半径 $\\rho$）と延長 $\\widetilde F$ をとる．$\\omega^q=1$ とすると，$n\\ge q$ で $\\omega^{n!}=1$ なので，$P_\\omega(z)=F(\\omega z)-F(z)=\\sum_{n<q}c_n(\\omega^{n!}-1)z^{n!}$ は多項式である．$\\omega U$（$\\omega\\zeta_0$ を中心とする半径 $\\rho$ の円板）で，$\\widetilde F(\\omega^{-1}z)+P_\\omega(\\omega^{-1}z)$ は正則で，$\\omega U\\cap\\mathbb D$ では $F(z)$ に等しい．\n\n$1$ のべき根は円周の上で稠密なので，有限個の円板 $\\omega_1U,\\dots,\\omega_mU$ が円周 $|z|=1$ を覆う．異なる2つの円板が交わるとき，共通部分は凸で，中心を結ぶ線分の中点を含み，中点は $\\mathbb D$ に属する．その近くで，2つの延長はどちらも $F$ に等しいので，一致の定理から，共通部分全体で等しい．よって，$F$ は，$\\mathbb D\\cup\\omega_1U\\cup\\dots\\cup\\omega_mU$ で正則な関数に延長できる．この開集合は，コンパクト集合 $|z|\\le1$ を含むので，ある $\\delta>0$ により $|z|<1+\\delta$ を含む．すると，$0$ を中心とするべき級数の収束半径は $1+\\delta$ 以上となり，仮定に反する．\n\n(3) $j$ 階の導関数の級数の，$|z|\\le1$ での各項の絶対値は，$\\frac{(n!)^j}{(n!)^n}$ 以下で，$n\\ge j+2$ のとき $\\frac1{(n!)^2}$ 以下である．よって，$|z|\\le1$ で一様に収束し，連続な関数を定める．$\\left((n!)^{-n}\\right)^{1/n!}=e^{-n\\log(n!)/n!}$ で，$\\log(n!)\\le n\\log n$ から $\\frac{n\\log(n!)}{n!}\\to0$ なので，これは $1$ に収束し，収束半径は $1$ である．(2) から，$h$ はどの点にも延長できない．\n\n(4) $\\mathbb D$ で，$zg'(z)=\\sum\\frac{z^n}n=-\\log(1-z)$（主値）である．$\\log(1-z)$ は，$\\mathbb C$ から半直線 $[1,\\infty)$ を除いた領域 $\\Omega$ で正則で，$z=0$ で $0$ だから，$-\\frac{\\log(1-z)}z$ も $\\Omega$ で正則である．$\\Omega$ は，$0$ と各点を結ぶ線分を含むので，その原始関数で，$0$ で $0$ となるものが $\\Omega$ で定まり，$\\mathbb D$ では $g$ に等しい．よって，$\\zeta\\ne1$ には延長できる．$\\zeta=1$ に延長できるなら，$g'$ は $1$ の近くで有界なはずだが，$r\\to1-0$ のとき $g'(r)=-\\frac{\\log(1-r)}r\\to\\infty$ なので，延長できない．よって $\\boldsymbol{\\zeta=1}$ \\textbf{だけ}である．"
    }
   ],
   "idea": {
-   "tex": "(1) 係数が $0$ か $1$ で，無限個が $1$．\n(2) $n\\geqq q$ では $\\zeta^{n!}=1$．$f(r\\zeta)=\\sum_{n<q}(r\\zeta)^{n!}+\\sum_{n\\geqq q}r^{n!}$，後者は単調収束で $\\to\\infty$．\n(3) 有理数角の点は円周上で稠密．延長できる弧があればそこで有界になり矛盾．\n(4) 一様収束（ワイエルシュトラスのM判定）．$\\log(1-z)$ は $z=1$ 以外で延長可能．"
+   "tex": "(2) では，$\\omega$ が $1$ のべき根のとき，$F(\\omega z)-F(z)$ が多項式であることを使う．1点に延長できれば，回転により，円周上のすべての点に延長できる．"
   },
   "methods": [],
   "tags": [
@@ -18096,23 +18096,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "接する 2 円で囲まれた三日月形の等角写像：$\\frac1z$ で帯へ，$e^{i\\pi u}$ で上半平面へ，メビウスで円板へ",
-  "topic": "接する 2 円で囲まれた三日月形の等角写像：$\\frac1z$ で帯へ，$e^{i\\pi u}$ で上半平面へ，メビウスで円板へ",
+  "theme": "内側で接する2つの円に挟まれた領域",
+  "topic": "内側で接する2つの円に挟まれた領域",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $S=\\{|z-1|>1,\\ |z-2|<2\\}$ を単位円板に写す等角写像を構成せよ．\n  \\item $S'=\\{|z-1|<1,\\ |z-\\frac12|>\\frac12\\}$ についても構成せよ．\n\\end{enumerate}"
+   "tex": "$0<a<b$ に対し\n\\[S_{a,b}=\\{z\\in\\mathbb C\\mid|z-a|>a,\\ |z-b|<b\\}\\]\nとする．2つの円は $z=0$ で接する．$\\mathbb D=\\{|w|<1\\}$ とする．\n\\begin{enumerate}\n\\item $w=\\dfrac1z$ による $S_{a,b}$ の像を求めよ．\n\\item $S_{1,2}$ を $\\mathbb D$ の上に1対1に写す正則関数 $F$ で，$F\\left(\\dfrac83\\right)=0$ となるものを1つ求めよ．\n\\item (2) で求めた $F$ について，$z$ が，$S_{1,2}$ の $\\operatorname{Im}z>0$ の部分を通って $0$ に近づくとき，$\\operatorname{Im}z<0$ の部分を通って $0$ に近づくときの，$F(z)$ の極限をそれぞれ求めよ．\n\\item どの $0<a<b$ についても，$S_{a,b}$ を $S_{1,2}$ の上に1対1に写す1次分数変換があることを示せ．また，$a=1$，$b=3$ のとき，このような変換を1つ求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\zeta=e^{i\\pi(4/z-1)}$，$\\frac{\\zeta-i}{\\zeta+i}$　(2) $\\zeta=e^{i\\pi(2/z-1)}$，$\\frac{\\zeta-i}{\\zeta+i}$"
+   "tex": "(1) $\\left\\{w\\ \\middle|\\ \\dfrac1{2b}<\\operatorname{Re}w<\\dfrac1{2a}\\right\\}$ (2) 例：$F(z)=\\dfrac{\\zeta-i}{\\zeta+i}$，$\\zeta=e^{i\\pi(4/z-1)}$ (3)（(2) の例の $F$ で）順に $1,\\ -1$ (4) 証明，例：$z\\mapsto\\dfrac{8z}{z+6}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|z-a|=a$ は $\\frac1z$ で直線 $\\mathrm{Re}w=\\frac1{2a}$ に写る．(1) 帯 $\\frac14<\\mathrm{Re}w<\\frac12$，(2) $\\frac12<\\mathrm{Re}w<1$．"
+    "tex": "(1) $c>0$，$z\\ne0$，$w=\\frac1z$ とする．$|z-c|<c$ は $|z|^2<2c\\operatorname{Re}z$ と同値で，$\\operatorname{Re}w=\\frac{\\operatorname{Re}z}{|z|^2}$ なので，$\\operatorname{Re}w>\\frac1{2c}$ と同値である．同じように，$|z-c|>c$ は $\\operatorname{Re}w<\\frac1{2c}$ と同値である．$0\\notin S_{a,b}$ なので，像は $\\boldsymbol{\\left\\{\\frac1{2b}<\\operatorname{Re}w<\\frac1{2a}\\right\\}}$．（$w\\ne0$ は自動的に成り立つ．）\n\n(2) (1) から，$w=\\frac1z$ による $S_{1,2}$ の像は $\\frac14<\\operatorname{Re}w<\\frac12$ である．$\\omega=4w-1$ とすると $0<\\operatorname{Re}\\omega<1$ で，$\\zeta=e^{i\\pi\\omega}$ の偏角は $\\pi\\operatorname{Re}\\omega$，絶対値は $e^{-\\pi\\operatorname{Im}\\omega}$ だから，この帯は，上半平面 $\\operatorname{Im}\\zeta>0$ の上に1対1に写る．$\\frac{\\zeta-i}{\\zeta+i}$ は，上半平面を $\\mathbb D$ の上に1対1に写す．よって\n\\[\\boldsymbol{F(z)=\\frac{\\zeta-i}{\\zeta+i},\\qquad\\zeta=e^{i\\pi(4/z-1)}}\\]\nとすればよい．$z=\\frac83$ のとき，$\\frac4z-1=\\frac12$，$\\zeta=i$ で，$F\\left(\\frac83\\right)=0$ である．\n\n(3) $z\\to0$ のとき $|w|\\to\\infty$ で，$\\operatorname{Re}w$ は有界なので，$|\\operatorname{Im}w|\\to\\infty$．$\\operatorname{Im}w=-\\frac{\\operatorname{Im}z}{|z|^2}$ なので，$\\operatorname{Im}z>0$ の部分では $\\operatorname{Im}w\\to-\\infty$，$|\\zeta|=e^{-4\\pi\\operatorname{Im}w}\\to\\infty$ で，$F(z)\\to\\boldsymbol1$．$\\operatorname{Im}z<0$ の部分では $\\operatorname{Im}w\\to\\infty$，$\\zeta\\to0$ で，$F(z)\\to\\boldsymbol{-1}$．（よって，$F$ は，$S_{1,2}$ の境界の点 $0$ まで連続に拡張できない．）\n\n(4) 帯 $\\frac1{2b}<\\operatorname{Re}w<\\frac1{2a}$ は，$w'=\\alpha w+\\beta$，\n\\[\\alpha=\\frac{\\frac12-\\frac14}{\\frac1{2a}-\\frac1{2b}}>0,\\qquad\\beta=\\frac14-\\frac\\alpha{2b}\\]\nによって，$\\frac14<\\operatorname{Re}w'<\\frac12$ の上に1対1に写る．$z=\\frac1w$ と $z'=\\frac1{w'}$ で書き直すと，(1) から，$z'=\\frac z{\\alpha+\\beta z}$ は $S_{a,b}$ を $S_{1,2}$ の上に1対1に写す1次分数変換である．$a=1$，$b=3$ のとき，$\\alpha=\\frac{1/4}{1/3}=\\frac34$，$\\beta=\\frac14-\\frac18=\\frac18$ で，$\\boldsymbol{z'=\\frac{8z}{z+6}}$．（実際に，$0,2,6$ は $0,2,4$ に写る．）"
    }
   ],
   "idea": {
-   "tex": "$|z-a|=a$ は $\\frac1z$ で直線 $\\mathrm{Re}w=\\frac1{2a}$ に写る．(1) 帯 $\\frac14<\\mathrm{Re}w<\\frac12$，(2) $\\frac12<\\mathrm{Re}w<1$．"
+   "tex": "$0$ を通る円は，$\\frac1z$ によって直線に写る．縦の帯は，指数関数によって半平面に写る．2つの帯は，1次関数で移り合う．"
   },
   "methods": [],
   "tags": [

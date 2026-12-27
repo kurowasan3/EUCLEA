@@ -6300,23 +6300,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "賭博者の破産問題：破産確率・平均継続時間と，破産を条件とした平均継続時間の p,q 対称性",
-  "topic": "賭博者の破産問題：破産確率・平均継続時間と，破産を条件とした平均継続時間の p,q 対称性",
+  "theme": "どちらかが破産するまでの回数",
+  "topic": "どちらかが破産するまでの回数",
   "statement": {
-   "tex": "A が勝つ確率 $p=\\tfrac23$，B が勝つ確率 $q=\\tfrac13$ のゲームを，A の資本 $2$，B の資本 $3$ で始め，勝者が敗者から 1 を受け取るとし，一方が破産するまでの回数を $N$ とする．\n\\begin{enumerate}\n\\item A が破産する確率と $E[N]$ を求めよ．\n\\item A の破産を条件とする平均継続時間 $E[N\\mid\\text{A 破産}]$ を求めよ．\n\\item 勝率を入れかえた ($p=\\tfrac13$，$q=\\tfrac23$) ゲームでも，A の破産を条件とする $N$ の条件付き分布は (2) と同じであることを，経路の確率の比を用いて示せ．\n\\end{enumerate}"
+   "tex": "A と B が，ゲームをくり返す．各回は独立で，A が勝つ確率は $p$，B が勝つ確率は $q=1-p$（$0<p<1$）とし，負けた方が勝った方に $1$ を渡す．はじめの資本は，A が $a$，B が $b$（$a,b$ は正の整数）で，どちらかの資本が $0$ になる（破産する）まで続ける．それまでの回数を $N$ とする．$N$ が有限である確率は $1$ で，$N$ の期待値は有限であることを用いてよい．\n\\begin{enumerate}\n\\item A が破産するという条件のもとでの $N$ の分布は，$p$ と $q$ を入れ替えても変わらないことを示せ．\n\\item $N$ と，どちらが破産するかが独立であるための，$a,b$ の必要十分条件を求めよ．\n\\item $p=\\dfrac23$，$a=2$，$b=3$ のとき，A が破産する確率と，$N$ の期待値を求めよ．\n\\item (3) のとき，A が破産するという条件のもとでの $N$ の期待値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $r=q/p=\\tfrac12$ として破産確率 $\\frac{r^2-r^5}{1-r^5}=\\tfrac{7}{31}$．$E[S(N)]=3\\cdot\\tfrac{24}{31}-2\\cdot\\tfrac7{31}=\\tfrac{58}{31}$，$E[X]=\\tfrac13$ より $E[N]=\\tfrac{174}{31}$．　(2) $g_i=E[N;\\text{破産}\\mid S(0)=i]$ の一次方程式 $g_i=h_i+pg_{i+1}+qg_{i-1}$（$h_i$ は破産確率）を解いて $E[N;\\text{破産}]=\\tfrac{954}{961}$，$E[N\\mid\\text{破産}]=\\tfrac{954}{961}\\cdot\\tfrac{31}{7}=\\tfrac{954}{217}\\approx4.40$．　(3) 破産に至る長さ $n$ の経路は上昇 $u$ 回，下降 $u+2$ 回で $n=2u+2$，確率は $p^uq^{u+2}$．入れかえると $q^up^{u+2}$ で，比 $(p/q)^2$ は経路によらない定数なので条件付き分布は一致．"
+   "tex": "(1) 証明 (2) $a=b$ (3) $\\dfrac7{31}$，$\\dfrac{174}{31}$ (4) $\\dfrac{954}{217}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "破産確率は $r^i$ の線形結合，平均継続時間はワルドの等式，条件付き平均は $E[N;\\text{破産}]$ の一次方程式から得る．"
+    "tex": "(1) ちょうど $n$ 回目に A が破産する勝敗の列の個数を $c_n$ とする．このような列で，A の勝ちが $u$ 回なら，負けは $u+a$ 回で，$n=2u+a$．よって，$P(N=n,\\ \\text{A が破産})=c_np^uq^{u+a}=c_n(pq)^{(n-a)/2}q^a$．$c_n$ は $p$ によらないので，条件つき確率は\n\\[\\frac{c_n(pq)^{(n-a)/2}}{\\sum_kc_k(pq)^{(k-a)/2}}\\]\nで，$p,q$ を入れ替えても変わらない．\n\n(2) $a=b$ とする．A と B の勝ちを入れ替えると，$n$ 回目に A が破産する列と，$n$ 回目に B が破産する列が1対1に対応するので，$P(N=n,\\ \\text{B が破産})=c_n(pq)^{(n-a)/2}p^a$．よって，すべての $n$ で，A が破産する確率と B が破産する確率の比は $q^a:p^a$ で，$n$ によらないから，$N$ とどちらが破産するかは独立である．\n\n$a\\ne b$ とする．A が破産するときの $N$ の最小値は $a$，B が破産するときの最小値は $b$ で，これらは正の確率でとる．$a<b$ なら，$P(N=a)>0$，$P(\\text{B が破産})>0$ だが，$P(N=a,\\ \\text{B が破産})=0$ なので，独立でない．$a>b$ のときも同じである．よって，条件は $\\boldsymbol{a=b}$．\n\n(3) A の資本が $i$（$0\\le i\\le5$）のときから始めた場合の，A が破産する確率を $h_i$，$N$ の期待値を $e_i$ とする．数列 $u_i$（$0\\le i\\le5$）に対し，$(\\mathcal Lu)_i=u_i-\\frac23u_{i+1}-\\frac13u_{i-1}$（$1\\le i\\le4$）とおく．$\\mathcal Lu=0$ の解は $u_i=\\alpha+\\beta2^{-i}$ で，両端の値で決まる．また，$u_i=i$ のとき $(\\mathcal Lu)_i=-\\frac13$ である．\n\n$\\mathcal Lh=0$，$h_0=1$，$h_5=0$ から，$h_i=\\frac{32\\cdot2^{-i}-1}{31}$ で，$h_2=\\boldsymbol{\\frac7{31}}$．\n\n$(\\mathcal Le)_i=1$，$e_0=e_5=0$ から，$e_i=-3i+\\alpha+\\beta2^{-i}$，$\\alpha+\\beta=0$，$-15+\\alpha+\\frac\\beta{32}=0$ で，$\\alpha=\\frac{480}{31}$，$\\beta=-\\frac{480}{31}$．よって $e_2=-6+\\frac{480}{31}\\cdot\\frac34=\\boldsymbol{\\frac{174}{31}}$．\n\n(4) A の資本が $i$ のときから始めた場合に，A が破産すれば $N$，そうでなければ $0$ とした量の期待値を $m_i$ とする．最初の1回で分けると，$m_i=h_i+\\frac23m_{i+1}+\\frac13m_{i-1}$ で，$m_0=m_5=0$．$k_i=31m_i$ とすると，$(\\mathcal Lk)_i=32\\cdot2^{-i}-1$．$u_i=i2^{-i}$ のとき\n\\[(\\mathcal Lu)_i=2^{-i}\\left\\{i-\\frac13(i+1)-\\frac23(i-1)\\right\\}=\\frac13\\cdot2^{-i}\\]\nなので，$k_i=96i2^{-i}+3i+\\alpha+\\beta2^{-i}$ と書ける．$k_0=0$ から $\\alpha+\\beta=0$，$k_5=0$ から $15+15+\\alpha+\\frac\\beta{32}=0$ で，$\\alpha=-\\frac{960}{31}$，$\\beta=\\frac{960}{31}$．よって $k_2=48+6-\\frac{960}{31}\\cdot\\frac34=\\frac{954}{31}$，$m_2=\\frac{954}{961}$ で，求める期待値は\n\\[\\frac{m_2}{h_2}=\\frac{954}{961}\\cdot\\frac{31}7=\\boldsymbol{\\frac{954}{217}}.\\]"
    }
   ],
   "idea": {
-   "tex": "破産確率は $r^i$ の線形結合，平均継続時間はワルドの等式，条件付き平均は $E[N;\\text{破産}]$ の一次方程式から得る．"
+   "tex": "A が $n$ 回目に破産する勝敗の列では，A の勝ちの回数と負けの回数が $n$ と $a$ で決まる．(3)(4) では，A の資本が $i$ のときの値についての漸化式を解く．"
   },
   "methods": [],
   "tags": [
@@ -6676,23 +6676,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "超臨界分枝過程で φ_n(0) が消滅確率へ収束する速さ：主要項と次の項の係数",
-  "topic": "超臨界分枝過程で φ_n(0) が消滅確率へ収束する速さ：主要項と次の項の係数",
+  "theme": "子の数が幾何分布に従う分枝過程",
+  "topic": "子の数が幾何分布に従う分枝過程",
   "statement": {
-   "tex": "前問と同じ $\\varphi(s)=\\dfrac{1}{3-2s}$ の分枝過程（$X(0)=1$）を考える．\n\\begin{enumerate}\n\\item 消滅確率 $\\pi$ と $\\varphi'(\\pi)$ を求めよ．\n\\item 不動点 $\\pi,1$ による共役化を用いて $\\varphi_n(0)=\\dfrac{2^n-1}{2^{n+1}-1}$ を示せ．\n\\item $\\pi-\\varphi_n(0)=d\\,\\varphi'(\\pi)^n+e\\,\\varphi'(\\pi)^{2n}+O(\\varphi'(\\pi)^{3n})$ となる定数 $d,e$ を求めよ．\n\\end{enumerate}"
+   "tex": "1個の個体から始まり，各個体は，次の世代に，ほかの個体と独立に，確率 $\\dfrac13\\left(\\dfrac23\\right)^k$ で $k$ 個（$k=0,1,2,\\dots$）の子を残す．$n$ 世代目の個体数を $X(n)$（$X(0)=1$）とし，$\\varphi_n(s)=E[s^{X(n)}]$（$0\\le s\\le1$，$0^0=1$ とする），$\\varphi=\\varphi_1$ とおく．$\\varphi_{n+1}(s)=\\varphi(\\varphi_n(s))=\\varphi_n(\\varphi(s))$ であることを用いてよい．$X(n)=0$ となる $n$ があることを，消滅という．\n\\begin{enumerate}\n\\item $n\\ge0$ について $\\varphi_n(s)=\\dfrac{(2^n-1)-(2^n-2)s}{(2^{n+1}-1)-(2^{n+1}-2)s}$ であることを示し，消滅の確率を求めよ．\n\\item $n\\ge1$ とする．$X(n)>0$ という条件のもとでの $X(n)$ の分布を求めよ．\n\\item $x>0$ とする．$\\displaystyle\\lim_{n\\to\\infty}P\\left(\\frac{X(n)}{2^n}>x\\right)$ を求めよ．\n\\item 消滅するという条件のもとでの $X(n)$ の期待値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2s^2-3s+1=0$ より $\\pi=\\tfrac12$，$\\varphi'(\\pi)=\\frac{2}{(3-2\\pi)^2}=\\tfrac12$．　(2) $\\frac{\\varphi(s)-\\frac12}{\\varphi(s)-1}=\\frac12\\cdot\\frac{s-\\frac12}{s-1}$ より $\\frac{\\varphi_n(0)-\\frac12}{\\varphi_n(0)-1}=2^{-n-1}$，解いて $\\frac{2^n-1}{2^{n+1}-1}$．　(3) $\\pi-\\varphi_n(0)=\\frac{1}{2(2^{n+1}-1)}=\\tfrac14\\cdot2^{-n}\\cdot\\frac{1}{1-2^{-n-1}}$ より $d=\\tfrac14$，$e=\\tfrac18$．"
+   "tex": "(1) 証明，$\\dfrac12$ (2) $P(X(n)=k\\mid X(n)>0)=\\rho(1-\\rho)^{k-1}$（$k\\ge1$），$\\rho=\\dfrac1{2^{n+1}-1}$ (3) $\\dfrac12e^{-x/2}$ (4) $2^{-n}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "不動点 $\\pi$ での線形化係数 $\\varphi'(\\pi)$ が収束率を与え，一次分数型では誤差が等比級数として厳密に展開できる．"
+    "tex": "(1) $\\varphi(s)=\\sum_{k\\ge0}\\frac13\\left(\\frac23\\right)^ks^k=\\frac1{3-2s}$ である．$n=0$ では，右辺は $\\frac{0+s}{1-0}=s=\\varphi_0(s)$．$n$ で成り立つとし，$m=2^n$ とおく．分母を $D=(2m-1)-(2m-2)s$，分子を $M=(m-1)-(m-2)s$ とすると\n\\[\\varphi_{n+1}(s)=\\frac1{3-2\\frac MD}=\\frac D{3D-2M}=\\frac{(2m-1)-(2m-2)s}{(4m-1)-(4m-2)s}\\]\nで，$n+1$ でも成り立つ．消滅の確率は，$X(n)=0$ となる事象が $n$ とともに大きくなるので\n\\[\\lim_{n\\to\\infty}P(X(n)=0)=\\lim_{n\\to\\infty}\\varphi_n(0)=\\lim_{n\\to\\infty}\\frac{2^n-1}{2^{n+1}-1}=\\boldsymbol{\\frac12}.\\]\n\n(2) $m=2^n$，$\\rho=\\frac1{2m-1}$ とおくと，$1-\\rho=\\frac{2m-2}{2m-1}$ なので，$\\varphi_n(s)$ の分母は $(2m-1)\\{1-(1-\\rho)s\\}$ である．$P(X(n)>0)=1-\\varphi_n(0)=\\frac m{2m-1}$ で\n\\[\\varphi_n(s)-\\varphi_n(0)=\\frac{(2m-1)\\{(m-1)-(m-2)s\\}-(m-1)\\{(2m-1)-(2m-2)s\\}}{(2m-1)^2\\{1-(1-\\rho)s\\}}=\\frac{ms}{(2m-1)^2\\{1-(1-\\rho)s\\}}\\]\n（$s$ の係数は $-(2m-1)(m-2)+2(m-1)^2=m$）．よって\n\\[\\frac{\\varphi_n(s)-\\varphi_n(0)}{1-\\varphi_n(0)}=\\frac{\\rho s}{1-(1-\\rho)s}=\\sum_{k\\ge1}\\rho(1-\\rho)^{k-1}s^k\\]\nで，$\\boldsymbol{P(X(n)=k\\mid X(n)>0)=\\rho(1-\\rho)^{k-1}}$（$k\\ge1$），$\\boldsymbol{\\rho=\\frac1{2^{n+1}-1}}$．\n\n(3) $m=2^n$ とし，$K$ を $mx$ の整数部分とする．(2) から\n\\[P(X(n)>mx)=P(X(n)>K)=\\frac m{2m-1}(1-\\rho)^K.\\]\n$n\\to\\infty$ のとき，$\\frac m{2m-1}\\to\\frac12$，$\\rho\\to0$，$K\\rho\\to\\frac x2$ なので，$K\\log(1-\\rho)\\to-\\frac x2$．よって，極限は $\\boldsymbol{\\frac12e^{-x/2}}$．\n\n(4) $X(n)=k$ のとき，消滅するのは，$k$ 個の個体から始まる独立な過程がすべて消滅することなので，その確率は $\\left(\\frac12\\right)^k$ である．よって，条件つき期待値は\n\\[\\frac{\\sum_{k\\ge1}k\\,P(X(n)=k)\\left(\\frac12\\right)^k}{\\frac12}=\\sum_{k\\ge1}k\\,P(X(n)=k)\\left(\\frac12\\right)^{k-1}=\\varphi_n'\\left(\\frac12\\right).\\]\n$\\varphi\\left(\\frac12\\right)=\\frac12$ なので，$\\varphi_{n+1}=\\varphi\\circ\\varphi_n$ を $\\frac12$ で微分すると，$\\varphi_n\\left(\\frac12\\right)=\\frac12$ から $\\varphi_{n+1}'\\left(\\frac12\\right)=\\varphi'\\left(\\frac12\\right)\\varphi_n'\\left(\\frac12\\right)$．$\\varphi'(s)=\\frac2{(3-2s)^2}$ から $\\varphi'\\left(\\frac12\\right)=\\frac12$，$\\varphi_0'=1$ なので，期待値は $\\boldsymbol{2^{-n}}$ である．（条件をつけない期待値は $2^n$ である．）"
    }
   ],
   "idea": {
-   "tex": "不動点 $\\pi$ での線形化係数 $\\varphi'(\\pi)$ が収束率を与え，一次分数型では誤差が等比級数として厳密に展開できる．"
+   "tex": "(2) では，$\\varphi_n(s)$ を $s$ のべき級数に展開する．(4) では，$X(n)=k$ のときに消滅する確率が $\\left(\\dfrac12\\right)^k$ であることと，$\\varphi\\left(\\dfrac12\\right)=\\dfrac12$ を使う．"
   },
   "methods": [],
   "tags": [

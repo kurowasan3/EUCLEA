@@ -4222,23 +4222,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "x^7-3 の分解体：位数42のフロベニウス群と中間体の個数",
-  "topic": "x^7-3 の分解体：位数42のフロベニウス群と中間体の個数",
+  "theme": "$x^p-a$ の最小分解体の中間体",
+  "topic": "$x^p-a$ の最小分解体の中間体",
   "statement": {
-   "tex": "$M$ を $x^7-3$ の $\\mathbb{Q}$ 上の最小分解体とする．\n\\begin{enumerate}\n\\item $G=\\operatorname{Gal}(M/\\mathbb{Q})\\cong\\mathbb{Z}/7\\rtimes(\\mathbb{Z}/7)^\\times$（位数 42）を示せ．\n\\item 次数 7 の中間体の個数と，$\\mathbb{Q}(\\zeta_7)$ に含まれる中間体を求めよ．\n\\item 中間体（$\\mathbb{Q}$ と $M$ を含む）の総数を求めよ．\n\\end{enumerate}"
+   "tex": "$p$ を奇素数，$a$ を，どの整数の $p$ 乗でもない正の整数とする．$\\theta=\\sqrt[p]a>0$，$\\zeta=e^{2\\pi i/p}$ とし，$M=\\mathbb Q(\\theta,\\zeta)$ を $x^p-a$ の $\\mathbb Q$ 上の最小分解体，$G$ をそのガロア群とする．$[\\mathbb Q(\\zeta):\\mathbb Q]=p-1$ であること，$\\mathbb F_p$（$p$ を法とする整数の体）の $0$ でない元の全体が巡回群であることを用いてよい．\n\\begin{enumerate}\n\\item $x^p-a$ は $\\mathbb Q$ 上既約であることを示せ．\n\\item $G$ は，$\\mathbb F_p$ から $\\mathbb F_p$ への写像 $i\\mapsto ui+v$（$u,v\\in\\mathbb F_p$，$u\\ne0$）の全体のなす群と同型であることを示せ．\n\\item $M$ と $\\mathbb Q$ の中間体（$M$ と $\\mathbb Q$ を含む）の個数を，$p-1$ の正の約数の個数 $\\nu$ で表せ．\n\\item $p=7$，$a=3$ とする．$\\mathbb Q$ 上の次数が $14$ の中間体をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $[\\mathbb{Q}(\\sqrt[7]3):\\mathbb{Q}]=7$，$[\\mathbb{Q}(\\zeta_7):\\mathbb{Q}]=6$ で互いに素より $[M:\\mathbb{Q}]=42$．$\\sigma(\\sqrt[7]3)=\\zeta^b\\sqrt[7]3$，$\\sigma(\\zeta)=\\zeta^a$ で $x\\mapsto ax+b$ に対応．　(2) 位数 6 の部分群（点の固定群）が 7 個で，$\\mathbb{Q}(\\zeta^k\\sqrt[7]3)$ の 7 個．$\\mathbb{Q}(\\zeta_7)$ の中間体は $\\mathbb{Q},\\ \\mathbb{Q}(\\sqrt{-7}),\\ \\mathbb{Q}(\\zeta+\\zeta^{-1}),\\ \\mathbb{Q}(\\zeta_7)$．　(3) 部分群は $\\mathbb{Z}/7$ を含むもの 4 個，自明群 1 個，各点固定群の位数 2,3,6 の部分群 $3\\cdot7=21$ 個で計 26．"
+   "tex": "(1)(2) 証明 (3) $\\nu+1+p(\\nu-1)$ (4) $\\mathbb Q(\\zeta^k\\sqrt[7]3,\\ \\sqrt{-7})$（$k=0,1,\\dots,6$）の $7$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "アフィン群 $\\mathrm{AGL}(1,7)$ の部分群を，$\\mathbb{Z}/7$ を含むかで分類．"
+    "tex": "(1) $x^p-a$ の根は $\\zeta^i\\theta$ である．有理数係数の，次数 $k$（$1\\le k<p$），最高次の係数 $1$ の因数があれば，その定数項は，$k$ 個の根の積の $\\pm1$ 倍で，絶対値は $\\theta^k$ だから，$\\theta^k$ は有理数である．$k$ と $p$ は互いに素なので，$sk+tp=1$ となる整数 $s,t$ があり，$\\theta=(\\theta^k)^s(\\theta^p)^t=(\\theta^k)^sa^t$ も有理数である．$\\theta^p=a$ は整数なので，$\\theta$ は整数となり，$a$ の仮定に反する．\n\n(2) (1) から $[\\mathbb Q(\\theta):\\mathbb Q]=p$ で，$[M:\\mathbb Q]$ は，互いに素な $p$ と $p-1$ で割り切れ，$p(p-1)$ 以下だから，$p(p-1)$ に等しい．$\\sigma\\in G$ について，$\\sigma(\\zeta)=\\zeta^u$，$\\sigma(\\theta)=\\zeta^v\\theta$ となる $u,v\\in\\mathbb F_p$（$u\\ne0$）があり，$\\sigma(\\zeta^i\\theta)=\\zeta^{ui+v}\\theta$．よって，$\\sigma$ に $i\\mapsto ui+v$ を対応させると，根の番号の置換なので準同型で，根の動き方で $\\sigma$ は決まるから単射である．両方の位数は $p(p-1)$ なので，同型である．\n\n(3) 中間体の個数は，$G$ の部分群の個数に等しい．平行移動の全体を $N$（位数 $p$）とする．$N$ は，$i\\mapsto ui+v$ に $u$ を対応させる準同型の核である．\n\n・$N$ を含む部分群は，$G/N$（位数 $p-1$ の巡回群）の部分群に対応するので，$\\nu$ 個ある．\n\n・$N$ を含まない部分群 $H$ については，$N$ の位数が素数なので $H\\cap N=\\{1\\}$ で，$u$ を対応させる写像は $H$ の上で単射だから，$H$ は巡回群である．$H\\ne\\{1\\}$ なら，生成元 $i\\mapsto ui+v$ は $u\\ne1$ なので，$i=\\frac v{1-u}$ だけを動かさない．よって，$H$ は，1点 $i$ を動かさない $G$ の元の全体 $G_i$ に含まれる．$H$ の単位元でない元も，動かさない点は1つだけなので，このような $i$ はただ1つである．$G_i$ は位数 $p-1$ の巡回群（$u$ で決まる）なので，その $\\{1\\}$ でない部分群は $\\nu-1$ 個で，$N$ を含まない．よって，$\\{1\\}$ と合わせて $1+p(\\nu-1)$ 個ある．\n\n合計は $\\boldsymbol{\\nu+1+p(\\nu-1)}$ 個である．\n\n(4) $|G|=42$ なので，位数 $3$ の部分群を求めればよい．位数 $7$ の $N$ を含まないので，(3) から，$G_k$（$k=0,\\dots,6$）の位数 $3$ のただ1つの部分群 $H_k$ の $7$ 個である．$H_k\\subset G_k$ なので，$H_k$ の元は $\\zeta^k\\theta$ を動かさない．また，$\\xi=\\zeta+\\zeta^2+\\zeta^4$ とすると，$\\xi^2=\\zeta^2+\\zeta^4+\\zeta+2(\\zeta^3+\\zeta^5+\\zeta^6)=\\xi+2(-1-\\xi)$，すなわち $\\xi^2+\\xi+2=0$ で，$\\xi=\\frac{-1\\pm\\sqrt{-7}}2$．$H_k$ の元では $u=1,2,4$ なので，$\\xi$，したがって $\\sqrt{-7}$ も動かない．よって，$H_k$ に対応する次数 $14$ の中間体は $\\mathbb Q(\\zeta^k\\theta,\\sqrt{-7})$ を含む．この体の次数は，$7$ と $2$ で割り切れるので $14$ 以上で，両者は等しい．答えは $\\boldsymbol{\\mathbb Q(\\zeta^k\\sqrt[7]3,\\ \\sqrt{-7})}$（$k=0,1,\\dots,6$）である．"
    }
   ],
   "idea": {
-   "tex": "アフィン群 $\\mathrm{AGL}(1,7)$ の部分群を，$\\mathbb{Z}/7$ を含むかで分類．"
+   "tex": "(3) では，部分群を，平行移動 $i\\mapsto i+v$ の全体 $N$ を含むものと，含まないものに分ける．$u\\ne1$ である写像は，動かさない点をちょうど1つもつ．"
   },
   "methods": [],
   "tags": [

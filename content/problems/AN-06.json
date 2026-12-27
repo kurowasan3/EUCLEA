@@ -19794,23 +19794,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "ユニタリの平方根と，片側シフトが等距離な平方根をもたないこと",
-  "topic": "ユニタリの平方根と，片側シフトが等距離な平方根をもたないこと",
+  "theme": "作用素のべき根",
+  "topic": "作用素のべき根",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $U=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ に対し $U_1^2=U$ となるユニタリ $U_1$ を 1 つ求めよ．\n\\item $V$ が等距離作用素なら $\\dim\\mathfrak{N}((V^2)^*)=2\\dim\\mathfrak{N}(V^*)$ を示し，$(l^2)$ の移動作用素 $S$ には $V^2=S$ となる等距離作用素 $V$ が存在しないことを示せ．\n\\item $l^2\\oplus l^2$ 上の $S\\oplus S$ には等距離な平方根が存在することを，$V(x,y)=(Sy,x)$ を用いて示せ．\n\\end{enumerate}"
+   "tex": "$X$ をヒルベルト空間（複素）とする．有界線形作用素 $V:X\\to X$ が，すべての $x$ で $\\|Vx\\|=\\|x\\|$ をみたすとき，等距離作用素という．有界線形作用素 $T$ の核を $N(T)$，共役作用素を $T^*$ とする．$\\ell^2$ の作用素 $S$ を $S(x_1,x_2,\\dots)=(0,x_1,x_2,\\dots)$ とし，$m$ 個の $\\ell^2$ の直和 $(\\ell^2)^m$ の上の作用素 $S_m$ を $S_m(u_1,\\dots,u_m)=(Su_1,\\dots,Su_m)$ とする．\n\\begin{enumerate}\n\\item $U=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ とする．$W^2=U$ となる2次のユニタリ行列 $W$ をすべて求めよ．\n\\item $V$ が等距離作用素で，$\\dim N(V^*)$ が有限のとき，$k\\ge1$ について $\\dim N((V^k)^*)=k\\dim N(V^*)$ であることを示せ．\n\\item $m,k$ を正の整数とする．$V^k=S_m$ となる等距離作用素 $V$ があるための，$m,k$ の必要十分条件を求めよ．\n\\item $V^2=S$ となる有界線形作用素 $V:\\ell^2\\to\\ell^2$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $U$ の固有値 $1$（$(1,1)$），$-1$（$(1,-1)$）に対し $1\\mapsto1$，$-1\\mapsto i$ として $U_1=\\frac12\\begin{pmatrix}1+i&1-i\\\\1-i&1+i\\end{pmatrix}$　(2) $\\mathfrak{R}(V^2)^\\perp=\\mathfrak{R}(V)^\\perp\\oplus V(\\mathfrak{R}(V)^\\perp)$ で，$V$ は等距離なので第 2 項の次元は第 1 項と等しい．$\\dim\\mathfrak{N}(S^*)=1$ は奇数なので不可能　(3) $V^2(x,y)=V(Sy,x)=(Sx,Sy)$，$\\|V(x,y)\\|^2=\\|Sy\\|^2+\\|x\\|^2=\\|(x,y)\\|^2$"
+   "tex": "(1) $\\pm\\dfrac12\\begin{pmatrix}1+i&1-i\\\\1-i&1+i\\end{pmatrix}$，$\\pm\\dfrac12\\begin{pmatrix}1-i&1+i\\\\1+i&1-i\\end{pmatrix}$ (2)(4) 証明 (3) $m$ が $k$ の倍数"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ユニタリの平方根はスペクトル分解で $e^{i\\theta}\\mapsto e^{i\\theta/2}$．等距離作用素の値域の余次元は平方で 2 倍になる．"
+    "tex": "(1) $U$ の固有値は $1,-1$ で，固有空間への射影は $P=\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$，$Q=\\frac12\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$．$W^2=U$ なら，$W$ は $U$ と可換なので，$U$ の1次元の固有空間をそれぞれ自身に写し，$W=\\lambda P+\\mu Q$，$\\lambda^2=1$，$\\mu^2=-1$．逆に，この4個はユニタリ行列で，$W^2=P-Q=U$．よって，$W=\\pm(P+iQ),\\ \\pm(P-iQ)$，すなわち\n\\[\\boldsymbol{\\pm\\frac12\\begin{pmatrix}1+i&1-i\\\\1-i&1+i\\end{pmatrix},\\qquad\\pm\\frac12\\begin{pmatrix}1-i&1+i\\\\1+i&1-i\\end{pmatrix}}.\\]\n\n(2) $V$ は等距離なので内積を保ち，閉部分空間を閉部分空間に写す．$N=N(V^*)$ は $VX$ の直交補空間で，$X=N\\oplus VX$（直交する和）．両辺を $V$ で写すと，$V$ は内積を保つので $VX=VN\\oplus V^2X$．くり返して\n\\[X=N\\oplus VN\\oplus\\dots\\oplus V^{k-1}N\\oplus V^kX.\\]\n$N((V^k)^*)$ は $V^kX$ の直交補空間なので，$N\\oplus VN\\oplus\\dots\\oplus V^{k-1}N$ に等しい．$V$ は1対1なので，各項の次元は $\\dim N$ で，次元は $k\\dim N(V^*)$ である．\n\n(3) $S^*(x_1,x_2,\\dots)=(x_2,x_3,\\dots)$ なので，$\\dim N(S^*)=1$，$\\dim N(S_m^*)=m$．$V^k=S_m$ となる等距離作用素 $V$ があるとする．$V^*x=0$ なら $(V^k)^*x=(V^*)^kx=0$ なので，$N(V^*)\\subset N(S_m^*)$ は有限次元で，(2) から $m=k\\dim N(V^*)$ である．よって $m$ は $k$ の倍数である．逆に，$m=k$ のとき\n\\[V(u_1,u_2,\\dots,u_k)=(Su_k,u_1,\\dots,u_{k-1})\\]\nは等距離作用素で，$k$ 回くり返すと，各成分が1回ずつ $S$ で写されてもとの位置に戻るので，$V^k=S_k$．$m=kl$ のときは，$(\\ell^2)^m$ を $(\\ell^2)^k$ の $l$ 個の直和とみて，それぞれでこの $V$ を使えばよい．よって，条件は，\\textbf{$\\boldsymbol m$ が $\\boldsymbol k$ の倍数であること}である．\n\n(4) $V^2=S$ とすると，$(V^*)^2=S^*$．$S^*$ は全射なので，$V^*$ も全射である．$N(V^*)\\subset N(S^*)$ で，$V^*$ が1対1なら $S^*$ も1対1になるから，$N(V^*)\\ne0$．$\\dim N(S^*)=1$ なので $\\dim N(V^*)=1$ である．$V^*$ の $N((V^*)^2)$ への制限の像は，$V^*$ が全射なので，$N(V^*)$ 全体で，核は $N(V^*)$ だから，$\\dim N((V^*)^2)=1+1=2$．これは $\\dim N(S^*)=1$ に反する．"
    }
   ],
   "idea": {
-   "tex": "ユニタリの平方根はスペクトル分解で $e^{i\\theta}\\mapsto e^{i\\theta/2}$．等距離作用素の値域の余次元は平方で 2 倍になる．"
+   "tex": "等距離作用素の値域は閉じていて，$N(V^*)$ はその直交補空間である．(4) では，$V^*$ が全射であることと，$N(S^*)$ が1次元であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -26045,23 +26045,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "$(l^2)$ の集合 $\\{\\sqrt n\\,e_n\\}$ の弱閉包が $0$ を含むが，どの点列も $0$ に弱収束しないことを示す",
-  "topic": "$(l^2)$ の集合 $\\{\\sqrt n\\,e_n\\}$ の弱閉包が $0$ を含むが，どの点列も $0$ に弱収束しないことを示す",
+  "theme": "座標ベクトルの定数倍の集合と弱位相",
+  "topic": "座標ベクトルの定数倍の集合と弱位相",
   "statement": {
-   "tex": "$X=(l^2)$，$A=\\{\\sqrt n\\,e_n;\\ n=1,2,\\dots\\}$ とする．\n\\begin{enumerate}\n\\item $0$ が $A$ の弱閉包に属することを示せ（任意の $y_1,\\dots,y_k\\in X$，$\\varepsilon>0$ に対し $\\sqrt n\\max_j|\\langle e_n,y_j\\rangle|<\\varepsilon$ となる $n$ があることを，調和級数の発散を用いて示せ）．\n\\item $A$ の点列で $0$ に弱収束するものは存在しないことを示せ．\n\\item 以上から，ノルム位相と弱位相が一致しないこと，さらに $X$ の弱位相が第一可算でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "$X=\\ell^2$ を，$\\displaystyle\\sum_{n\\ge1}|x_n|^2<\\infty$ をみたす複素数列の全体とし，内積を $\\langle x,y\\rangle=\\sum x_n\\overline{y_n}$ とする．$e_n$ を，第 $n$ 項だけが $1$ で，ほかの項が $0$ の数列とする．正の実数の列 $(a_n)$ に対し，$A=\\{a_ne_n\\mid n=1,2,\\dots\\}$ とおく．$0$ が $A$ の弱閉包に属するとは，どの有限個の $y_1,\\dots,y_k\\in X$ と $\\varepsilon>0$ についても，$|\\langle x,y_j\\rangle|<\\varepsilon$（$j=1,\\dots,k$）をみたす $x\\in A$ があることである．弱収束する点列が有界であることを用いてよい．\n\\begin{enumerate}\n\\item $0$ が $A$ の弱閉包に属することは，$\\displaystyle\\sum_{n\\ge1}\\frac1{a_n^2}=\\infty$ と同値であることを示せ．\n\\item $a_n\\to\\infty$ のとき，$A$ の元からなる点列で，$0$ に弱収束するものはないことを示せ．\n\\item $\\alpha$ を実数とし，$a_n=n^\\alpha$ とする．$0$ が $A$ の弱閉包に属する $\\alpha$ の範囲と，$A$ の元からなる点列で $0$ に弱収束するものがある $\\alpha$ の範囲を求めよ．\n\\item $X$ の弱位相は，$X$ のどの距離からも定まらないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) そうでなければ $n\\ge1$ で $\\sum_j|\\langle e_n,y_j\\rangle|^2\\ge\\varepsilon^2/(kn)$ となり，両辺を $n$ で和をとると左辺 $\\le\\sum_j\\|y_j\\|^2<\\infty$，右辺発散で矛盾．　(2) 弱収束列は有界．$A$ の有界な列は有限個の値しかとらず，ある $\\sqrt m\\,e_m\\ne0$ を無限回とるので $0$ に収束しない．　(3) $0\\in$ 弱閉包だがノルム閉包には入らない（$\\|\\sqrt ne_n\\|\\ge1$）．第一可算なら弱閉包の点は点列極限となるはずで (2) に反する．"
+   "tex": "(1)(2)(4) 証明 (3) 順に $\\alpha\\le\\dfrac12$，$\\alpha\\le0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "調和級数の発散と二乗和の有限性の対比で弱近傍の中の点を見つける．弱収束列の有界性で点列近似を排除．"
+    "tex": "$y_j$ の第 $n$ 項を $y_{j,n}$ と書く．$|\\langle a_ne_n,y_j\\rangle|=a_n|y_{j,n}|$ である．\n\n(1) $\\sum\\frac1{a_n^2}=\\infty$ とする．ある $y_1,\\dots,y_k$ と $\\varepsilon>0$ について，条件をみたす $A$ の元がないとすると，どの $n$ についても，$a_n|y_{j,n}|\\ge\\varepsilon$ となる $j$ があるので，$\\sum_{j=1}^k|y_{j,n}|^2\\ge\\frac{\\varepsilon^2}{a_n^2}$．$n$ について加えると，左辺の和は $\\sum_j\\|y_j\\|^2<\\infty$，右辺の和は $\\infty$ で，矛盾する．よって，$0$ は弱閉包に属する．\n\n$\\sum\\frac1{a_n^2}<\\infty$ とする．$y=\\left(\\frac1{a_n}\\right)$ は $X$ に属し，すべての $n$ で $\\langle a_ne_n,y\\rangle=1$ だから，$y$ と $\\varepsilon=1$ について条件をみたす $A$ の元はない．よって，$0$ は弱閉包に属さない．\n\n(2) $A$ の元からなる点列 $(x_i)$ が $0$ に弱収束するとする．$(x_i)$ は有界で，$\\|a_ne_n\\|=a_n\\to\\infty$ だから，$x_i$ として現れる元は有限個である．よって，ある $m$ について，$x_i=a_me_m$ となる $i$ が無限個ある．このような $i$ で $\\langle x_i,e_m\\rangle=a_m\\ne0$ なので，$\\langle x_i,e_m\\rangle\\to0$ に反する．\n\n(3) $\\sum n^{-2\\alpha}=\\infty$ は $2\\alpha\\le1$ と同値なので，(1) から，弱閉包に属するのは $\\boldsymbol{\\alpha\\le\\frac12}$．点列については，$\\alpha>0$ なら $n^\\alpha\\to\\infty$ なので，(2) からない．$\\alpha\\le0$ なら，$x\\in X$，その第 $n$ 項を $x_n$ として，$|\\langle n^\\alpha e_n,x\\rangle|\\le|x_n|\\to0$ なので，点列 $n^\\alpha e_n$ が $0$ に弱収束する．よって $\\boldsymbol{\\alpha\\le0}$．\n\n(4) ある距離 $d$ が弱位相を定めるとする．$a_n=\\sqrt n$ とすると，(1) から，$0$ は $A$ の弱閉包に属するので，$i=1,2,\\dots$ について，$d(x_i,0)<\\frac1i$ となる $x_i\\in A$ がある．$(x_i)$ は $0$ に弱収束するが，$\\sqrt n\\to\\infty$ なので，(2) に反する．"
    }
   ],
   "idea": {
-   "tex": "調和級数の発散と二乗和の有限性の対比で弱近傍の中の点を見つける．弱収束列の有界性で点列近似を排除．"
+   "tex": "(1) では，$\\langle a_ne_n,y\\rangle=a_n\\overline{y_n}$ で，$\\sum|y_n|^2<\\infty$ である．収束する場合は，$y_n=\\dfrac1{a_n}$ を考える．"
   },
   "methods": [],
   "tags": [

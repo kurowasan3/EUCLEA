@@ -4547,23 +4547,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "1次項付きガウス積分 $\\int e^{-{}^t\\boldsymbol xA\\boldsymbol x+\\langle\\boldsymbol b,\\boldsymbol x\\rangle}$ と2次モーメント",
-  "topic": "1次項付きガウス積分 $\\int e^{-{}^t\\boldsymbol xA\\boldsymbol x+\\langle\\boldsymbol b,\\boldsymbol x\\rangle}$ と2次モーメント",
+  "theme": "$e^{-\\text{(正定値2次形式)}}$ の積分",
+  "topic": "$e^{-\\text{(正定値2次形式)}}$ の積分",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}2&-1&1\\\\-1&2&-1\\\\1&-1&2\\end{pmatrix}$，$Q(\\boldsymbol x)={}^t\\boldsymbol xA\\boldsymbol x$ とする．\n\\begin{enumerate}\n  \\item $A$ の固有値と $\\det A$，$A^{-1}$ を求めよ．\n  \\item 平方完成 $Q(\\boldsymbol x)-\\langle\\boldsymbol b,\\boldsymbol x\\rangle=Q\\left(\\boldsymbol x-\\frac12A^{-1}\\boldsymbol b\\right)-\\frac14{}^t\\boldsymbol bA^{-1}\\boldsymbol b$ を示し，$\\displaystyle\\int_{\\mathbb R^3}e^{-Q(\\boldsymbol x)+\\langle\\boldsymbol b,\\boldsymbol x\\rangle}d\\boldsymbol x$ を求めよ．\n  \\item $\\boldsymbol b=(1,0,0)$ のときの値を求めよ．\n  \\item (2) を $b_1,b_2$ で微分して $\\displaystyle\\int_{\\mathbb R^3}x_1x_2e^{-Q}d\\boldsymbol x$ を求めよ．\n\\end{enumerate}"
+   "tex": "$A$ を $n$ 次の正定値実対称行列とし，$Q_A(\\mathbf x)={}^t\\mathbf xA\\mathbf x$（$\\mathbf x={}^t(x_1,\\dots,x_n)\\in\\mathbb R^n$）とする．$\\mathbf b={}^t(b_1,\\dots,b_n)\\in\\mathbb R^n$ とし\n\\[I(\\mathbf b)=\\int_{\\mathbb R^n}e^{-Q_A(\\mathbf x)+{}^t\\mathbf b\\mathbf x}\\,d\\mathbf x\\]\nとおく．$\\displaystyle\\int_{-\\infty}^\\infty e^{-x^2}dx=\\sqrt\\pi$ であることと，$I(\\mathbf b)$ を $b_1,\\dots,b_n$ で何回でも積分記号のもとで偏微分できることを用いてよい．\n\\begin{enumerate}\n\\item $I(\\mathbf b)$ を，$A$ と $\\mathbf b$ で表せ．\n\\item $\\displaystyle\\int_{\\mathbb R^n}x_ix_je^{-Q_A(\\mathbf x)}d\\mathbf x$ を，$\\det A$ と，$A^{-1}$ の $(i,j)$ 成分 $c_{ij}$ で表せ．\n\\item $n=3$，$A=\\begin{pmatrix}2&-1&1\\\\-1&2&-1\\\\1&-1&2\\end{pmatrix}$ のとき，$\\displaystyle\\int_{\\mathbb R^3}x_1x_2e^{-Q_A(\\mathbf x)}d\\mathbf x$ と $\\displaystyle\\int_{\\mathbb R^3}x_1^2x_2^2e^{-Q_A(\\mathbf x)}d\\mathbf x$ を求めよ．\n\\item $A,B$ を $n$ 次の正定値実対称行列とする．$\\det\\dfrac{A+B}2\\ge\\sqrt{\\det A\\det B}$ を示し，等号が成り立つのは $A=B$ のときに限ることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1,1,4$；$\\det A=4$；$A^{-1}=\\frac14\\begin{pmatrix}3&1&-1\\\\1&3&1\\\\-1&1&3\\end{pmatrix}$　(2) $\\dfrac{\\pi^{3/2}}2e^{\\frac14{}^t\\boldsymbol bA^{-1}\\boldsymbol b}$　(3) $\\dfrac{\\pi^{3/2}}2e^{3/16}$　(4) $\\dfrac{\\pi^{3/2}}{16}$"
+   "tex": "(1) $\\dfrac{\\pi^{n/2}}{\\sqrt{\\det A}}e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}$ (2) $\\dfrac{\\pi^{n/2}}{2\\sqrt{\\det A}}c_{ij}$ (3) $\\dfrac{\\pi^{3/2}}{16}$，$\\dfrac{11\\pi^{3/2}}{128}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 平行移動と $\\int e^{-Q}=\\frac{\\pi^{3/2}}{\\sqrt{\\det A}}$．\n(4) $\\partial_{b_1}\\partial_{b_2}$ を $\\boldsymbol b=0$ で：$\\frac{\\pi^{3/2}}2\\cdot\\frac{(A^{-1})_{12}}2=\\frac{\\pi^{3/2}}2\\cdot\\frac18$．"
+    "tex": "(1) $\\mathbf m=\\frac12A^{-1}\\mathbf b$ とすると，$Q_A(\\mathbf x-\\mathbf m)=Q_A(\\mathbf x)-{}^t\\mathbf b\\mathbf x+\\frac14{}^t\\mathbf bA^{-1}\\mathbf b$ なので，平行移動して\n\\[I(\\mathbf b)=e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}\\int_{\\mathbb R^n}e^{-Q_A(\\mathbf x)}d\\mathbf x.\\]\n直交行列 $P$ により $A$ を対角化し，固有値を $\\mu_1,\\dots,\\mu_n>0$ とする．$\\mathbf x=P\\mathbf y$ とおくと，右辺の積分は $\\prod_i\\int_{-\\infty}^\\infty e^{-\\mu_iy^2}dy=\\prod_i\\sqrt{\\frac\\pi{\\mu_i}}=\\frac{\\pi^{n/2}}{\\sqrt{\\det A}}$．よって $\\boldsymbol{I(\\mathbf b)=\\frac{\\pi^{n/2}}{\\sqrt{\\det A}}e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}}$．\n\n(2) $I(\\mathbf b)$ を $b_i,b_j$ で偏微分して $\\mathbf b=\\mathbf0$ とすると，求める積分になる．$e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}$ の2次の項は $\\frac14\\sum_{k,l}c_{kl}b_kb_l$ で，$c_{kl}=c_{lk}$ だから，$b_i,b_j$ による2階の偏導関数は，$i=j$ のときも $i\\ne j$ のときも $\\frac12c_{ij}$．よって $\\boldsymbol{\\frac{\\pi^{n/2}}{2\\sqrt{\\det A}}c_{ij}}$．\n\n(3) $\\det A=4$，$A^{-1}=\\frac14\\begin{pmatrix}3&1&-1\\\\1&3&1\\\\-1&1&3\\end{pmatrix}$ である（$A$ との積で確かめられる）．(2) から，はじめの積分は $\\frac{\\pi^{3/2}}{2\\cdot2}\\cdot\\frac14=\\boldsymbol{\\frac{\\pi^{3/2}}{16}}$．\n\nあとの積分は，$I(\\mathbf b)$ を $b_1,b_2$ でそれぞれ2回偏微分して $\\mathbf b=\\mathbf0$ とした値で，$b_1^2b_2^2$ の係数の $4$ 倍である．$b_3=0$ とすると $\\frac14{}^t\\mathbf bA^{-1}\\mathbf b=\\frac{3b_1^2+2b_1b_2+3b_2^2}{16}$ で，$b_1^2b_2^2$ の項は，指数関数の展開の2次の項から出て，係数は $\\frac12\\cdot\\frac{2\\cdot3\\cdot3+2^2}{256}=\\frac{11}{256}$．よって $\\frac{\\pi^{3/2}}2\\cdot4\\cdot\\frac{11}{256}=\\boldsymbol{\\frac{11\\pi^{3/2}}{128}}$．\n\n(4) シュワルツの不等式から\n\\[\\int e^{-Q_{(A+B)/2}}d\\mathbf x=\\int e^{-Q_A/2}e^{-Q_B/2}d\\mathbf x\\le\\left(\\int e^{-Q_A}d\\mathbf x\\right)^{1/2}\\left(\\int e^{-Q_B}d\\mathbf x\\right)^{1/2}.\\]\n(1) から $\\frac{\\pi^{n/2}}{\\sqrt{\\det\\frac{A+B}2}}\\le\\frac{\\pi^{n/2}}{(\\det A\\det B)^{1/4}}$ で，示す不等式になる．等号が成り立つのは，連続関数 $e^{-Q_A/2}$ と $e^{-Q_B/2}$ が互いに定数倍のときで，$\\mathbf x=\\mathbf0$ での値はどちらも $1$ なので，$Q_A=Q_B$，すなわち $A=B$ のときに限る．（$A=B$ のとき等号が成り立つ．）"
    }
   ],
   "idea": {
-   "tex": "(2) 平行移動と $\\int e^{-Q}=\\frac{\\pi^{3/2}}{\\sqrt{\\det A}}$．\n(4) $\\partial_{b_1}\\partial_{b_2}$ を $\\boldsymbol b=0$ で：$\\frac{\\pi^{3/2}}2\\cdot\\frac{(A^{-1})_{12}}2=\\frac{\\pi^{3/2}}2\\cdot\\frac18$．"
+   "tex": "(1) は平方完成と，直交行列による対角化．(4) では，$e^{-Q_{(A+B)/2}}=e^{-Q_A/2}\\cdot e^{-Q_B/2}$ にシュワルツの不等式を使う．"
   },
   "methods": [],
   "tags": [
