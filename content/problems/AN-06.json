@@ -2592,23 +2592,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "ウィーナーの $L^2$ 定理：平行移動の張る空間が稠密 $\\iff\\hat f\\ne0$ a.e.；ガウス関数・指示関数は稠密，sinc は帯域制限空間のみ",
-  "topic": "ウィーナーの $L^2$ 定理：平行移動の張る空間が稠密 $\\iff\\hat f\\ne0$ a.e.；ガウス関数・指示関数は稠密，sinc は帯域制限空間のみ",
+  "theme": "平行移動の張る空間",
+  "topic": "平行移動の張る空間",
   "statement": {
-   "tex": "$f\\in L^2(\\mathbb R)$ の平行移動 $f_t(x)=f(x-t)$（$t\\in\\mathbb R$）の張る閉部分空間を $M_f$ とする．\n\\begin{enumerate}\n  \\item $M_f=L^2(\\mathbb R)$ $\\iff$ $\\hat f\\neq0$ a.e.，を示せ（$g\\perp M_f\\iff\\int\\hat f\\bar{\\hat g}e^{i\\xi t}d\\xi=0\\ (\\forall t)$ を用いよ）．\n  \\item $f=e^{-x^2}$ と $f=\\mathbf 1_{[0,1]}$ について $M_f=L^2$ であることを示せ．\n  \\item $f(x)=\\frac{\\sin x}x$ のとき $M_f$ を決定せよ．\n\\end{enumerate}"
+   "tex": "$f\\in L^2(\\mathbb R)$ と $t\\in\\mathbb R$ に対し $f_t(x)=f(x-t)$ とし，$f_t$（$t\\in\\mathbb R$）の有限個の1次結合の全体の $L^2(\\mathbb R)$ での閉包を $M_f$ とする．フーリエ変換を $\\widehat f(\\xi)=\\displaystyle\\int_{-\\infty}^\\infty f(x)e^{-i\\xi x}\\,dx$（を $L^2$ に拡張したもの）とし，$Z_f=\\{\\xi\\mid\\widehat f(\\xi)=0\\}$ とおく．$L^1(\\mathbb R)$ の関数は，そのフーリエ変換が恒等的に $0$ なら，ほとんどいたるところ $0$ であることを用いてよい．\n\\begin{enumerate}\n\\item $M_f=\\{h\\in L^2(\\mathbb R)\\mid\\widehat h(\\xi)=0\\ (Z_f\\text{ のほとんどすべての点 }\\xi)\\}$ であることを示せ．\n\\item $M_f=L^2(\\mathbb R)$ となるための必要十分条件を，$Z_f$ で述べよ．$f(x)=e^{-x^2}$ と，$f$ が $[0,1]$ の定義関数であるときに，$M_f=L^2(\\mathbb R)$ かどうかを調べよ．\n\\item $f(x)=\\dfrac{\\sin x}x$ のとき，$M_f$ を求めよ．$[0,1]$ の定義関数は $M_f$ に属するか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\hat f$ はそれぞれガウス関数，$\\frac{1-e^{-i\\xi}}{i\\xi}$（零点は離散）　(3) $M_f=\\{g\\mid\\mathrm{supp}\\,\\hat g\\subset[-1,1]\\}$"
+   "tex": "(1) 証明 (2) $Z_f$ の測度が $0$ であること．どちらも $M_f=L^2(\\mathbb R)$ (3) $|\\xi|>1$ のほとんどすべての $\\xi$ で $\\widehat h(\\xi)=0$ となる $h\\in L^2(\\mathbb R)$ の全体，属さない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\hat f\\bar{\\hat g}\\in L^1$ のフーリエ変換が恒等的に $0$ なので $\\hat f\\bar{\\hat g}=0$ a.e．$\\hat f\\ne0$ a.e. なら $\\hat g=0$．逆に $\\hat f=0$ の正測度集合上に台をもつ $\\hat g$ が直交．\n(3) $\\hat f$ は $\\mathbf 1_{[-1,1]}$ の定数倍．"
+    "tex": "プランシュレルの定理から，$\\langle h,k\\rangle=\\frac1{2\\pi}\\int\\widehat h\\,\\overline{\\widehat k}\\,d\\xi$ で，フーリエ変換は $L^2(\\mathbb R)$ から $L^2(\\mathbb R)$ の上への，定数倍を除いて等長な写像である．また，$\\widehat{f_t}(\\xi)=e^{-it\\xi}\\widehat f(\\xi)$．\n\n(1) 右辺を $N$ とする．$N$ は，フーリエ変換が $Z_f$ の上で $0$ となる関数の空間なので，閉部分空間である．$\\widehat{f_t}$ は $Z_f$ で $0$ なので，$f_t\\in N$ で，$M_f\\subset N$．\n\n$M_f\\ne N$ とすると，$M_f$ は閉なので，$h\\in N$，$h\\ne0$ で $M_f$ と直交するものがある．すべての $t$ で\n\\[0=2\\pi\\langle h,f_t\\rangle=\\int_{-\\infty}^\\infty\\widehat h(\\xi)\\overline{\\widehat f(\\xi)}\\,e^{it\\xi}\\,d\\xi.\\]\n$\\widehat h\\,\\overline{\\widehat f}$ は $L^1(\\mathbb R)$ に属し，そのフーリエ変換が恒等的に $0$ なので，ほとんどいたるところ $\\widehat h\\,\\overline{\\widehat f}=0$．よって，$Z_f$ の外ではほとんどいたるところ $\\widehat h=0$．$h\\in N$ から，$Z_f$ の上でもほとんどいたるところ $\\widehat h=0$．よって $h=0$ となり，矛盾する．\n\n(2) $Z_f$ の測度が $0$ なら，(1) の条件はすべての $h$ でみたされ，$M_f=L^2(\\mathbb R)$．$Z_f$ の測度が正なら，$Z_f$ の測度が正で有限な部分集合の定義関数をフーリエ変換にもつ $h$ は，$L^2(\\mathbb R)$ に属するが $M_f$ に属さない．よって，条件は，$\\boldsymbol{Z_f}$ \\textbf{の測度が0であること}である．\n\n$f(x)=e^{-x^2}$ では，$\\widehat f(\\xi)=\\sqrt\\pi e^{-\\xi^2/4}$ なので $Z_f=\\varnothing$ で，$M_f=L^2(\\mathbb R)$．$[0,1]$ の定義関数では，$\\widehat f(\\xi)=\\frac{1-e^{-i\\xi}}{i\\xi}$（$\\xi\\ne0$），$\\widehat f(0)=1$ なので，$Z_f=\\{2\\pi k\\mid k\\text{ は }0\\text{ でない整数}\\}$ で測度は $0$ だから，$M_f=L^2(\\mathbb R)$．\n\n(3) $[-1,1]$ の定義関数を $\\chi$ とすると，$\\frac1{2\\pi}\\int\\pi\\chi(\\xi)e^{i\\xi x}d\\xi=\\frac{\\sin x}x$ なので，$\\widehat f=\\pi\\chi$ で，$Z_f=\\{|\\xi|>1\\}$（測度 $0$ の集合を除く）．よって，$M_f$ は，$\\boldsymbol{|\\xi|>1}$ \\textbf{のほとんどすべての} $\\boldsymbol\\xi$ \\textbf{で} $\\boldsymbol{\\widehat h(\\xi)=0}$ \\textbf{となる} $\\boldsymbol{h\\in L^2(\\mathbb R)}$ \\textbf{の全体}である．$[0,1]$ の定義関数のフーリエ変換は，(2) から $|\\xi|>1$ でもほとんどいたるところ $0$ でないので，$M_f$ に\\textbf{属さない}．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\hat f\\bar{\\hat g}\\in L^1$ のフーリエ変換が恒等的に $0$ なので $\\hat f\\bar{\\hat g}=0$ a.e．$\\hat f\\ne0$ a.e. なら $\\hat g=0$．逆に $\\hat f=0$ の正測度集合上に台をもつ $\\hat g$ が直交．\n(3) $\\hat f$ は $\\mathbf 1_{[-1,1]}$ の定数倍．"
+   "tex": "平行移動は，フーリエ変換では $e^{-it\\xi}$ を掛けることになる．すべての $f_t$ と直交する関数の条件は，ある $L^1$ 関数のフーリエ変換が $0$ という形になる．"
   },
   "methods": [],
   "tags": [
@@ -20076,23 +20076,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "リッツの方法：核 min(t,s) に多項式試行関数を用いた固有値の下からの近似",
-  "topic": "リッツの方法：核 min(t,s) に多項式試行関数を用いた固有値の下からの近似",
+  "theme": "核 $\\min\\{t,s\\}$ の積分作用素の固有値の近似",
+  "topic": "核 $\\min\\{t,s\\}$ の積分作用素の固有値の近似",
   "statement": {
-   "tex": "$L^2(0,1)$ で $(Ax)(t)=\\int_0^1\\min(t,s)x(s)\\,ds$ とする（$\\lambda_1=4/\\pi^2$，$\\lambda_2=4/(9\\pi^2)$）．\n\\begin{enumerate}\n\\item $u_1=t$ について $Au_1$ を求め，$\\mu=(Au_1,u_1)/(u_1,u_1)$ を計算して $\\mu\\le\\lambda_1$ を確かめよ．\n\\item $u_1=t$，$u_2=t^2$ についてリッツの方程式 $\\det\\big((Au_i,u_j)-\\mu(u_i,u_j)\\big)=0$ を立てて解き，$\\mu_1\\le\\lambda_1$，$\\mu_2\\le\\lambda_2$ を数値で確かめよ．\n\\item $P$ を $\\mathrm{span}\\{u_1,\\dots,u_n\\}$ への射影とすると，$\\mu_k$ は $PAP$ の固有値であり，極大極小原理から $\\mu_k\\le\\lambda_k$ が従うことを示せ．\n\\end{enumerate}"
+   "tex": "$L^2(0,1)$（実数値関数）の内積を $(x,y)=\\displaystyle\\int_0^1x(t)y(t)\\,dt$ とし，$(Ax)(t)=\\displaystyle\\int_0^1\\min\\{t,s\\}x(s)\\,ds$ とおく．$A$ は正の固有値だけをもつ対称なコンパクト作用素で，固有値 $\\lambda_1\\ge\\lambda_2\\ge\\cdots$（重複を込めて並べる）に対応する固有関数からなる正規直交基底がある．$V$ を $L^2(0,1)$ の $n$ 次元部分空間，$P$ を $V$ の上への直交射影とし，$V$ の上の対称な線形変換 $x\\mapsto PAx$ の固有値を $\\mu_1\\ge\\cdots\\ge\\mu_n$ とする．\n\\begin{enumerate}\n\\item $\\lambda_k$（$k=1,2,\\dots$）を求めよ．\n\\item $\\mu_k\\le\\lambda_k$（$1\\le k\\le n$）を示せ．\n\\item $V$ を $t$ の定数倍の全体とするとき，$\\mu_1$ を求め，$\\pi^2\\le10$ であることを示せ．\n\\item $V_n$ を，$n-1$ 次以下の多項式の全体とし，$V=V_n$ のときの $\\mu_1$ を $\\mu_1^{(n)}$ とする．$\\displaystyle\\lim_{n\\to\\infty}\\mu_1^{(n)}=\\lambda_1$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $Au_1=\\frac t2-\\frac{t^3}6$，$(Au_1,u_1)=\\frac2{15}$，$(u_1,u_1)=\\frac13$，$\\mu=\\frac25=0.4\\le0.40528$　(2) グラム行列 $\\begin{pmatrix}2/15&7/72\\\\7/72&1/14\\end{pmatrix}$，$\\begin{pmatrix}1/3&1/4\\\\1/4&1/5\\end{pmatrix}$．$\\mu=\\frac{47}{210}\\pm\\frac{8\\sqrt{51}}{315}$，$\\mu_1\\approx0.405179\\le0.405285$，$\\mu_2\\approx0.042440\\le0.045032$　(3) $PAP$ の $k$ 番目の固有値は部分空間に制限した極大極小で，制約が増えるので $\\le\\lambda_k$"
+   "tex": "(1) $\\lambda_k=\\dfrac4{(2k-1)^2\\pi^2}$ (2)(4) 証明 (3) $\\mu_1=\\dfrac25$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "リッツ値は部分空間上のレイリー商の極値で，全空間での極値を超えない．"
+    "tex": "(1) $Ax=\\lambda x$（$\\lambda>0$）とする．$\\lambda x(t)=\\int_0^tsx(s)\\,ds+t\\int_t^1x(s)\\,ds$ なので，$x$ は2回微分でき，$\\lambda x'(t)=\\int_t^1x(s)\\,ds$，$\\lambda x''=-x$，$x(0)=0$，$x'(1)=0$．$x(0)=0$ から $x=c\\sin\\frac t{\\sqrt\\lambda}$ で，$x'(1)=0$ から $\\frac1{\\sqrt\\lambda}=\\left(k-\\frac12\\right)\\pi$（$k=1,2,\\dots$）．逆に，このとき，微分方程式を2回積分すると $Ax=\\lambda x$ が得られる．よって $\\boldsymbol{\\lambda_k=\\frac4{(2k-1)^2\\pi^2}}$．\n\n(2) $e_1,e_2,\\dots$ を $\\lambda_1,\\lambda_2,\\dots$ に対応する固有関数の正規直交基底とする．$V$ の中で，$\\mu_1,\\dots,\\mu_k$ に対応する固有ベクトルの張る $k$ 次元の空間を $V'$ とする．$x\\in V'$ なら $(Ax,x)=(Ax,Px)=(PAx,x)\\ge\\mu_k\\|x\\|^2$．$V'$ は $k$ 次元なので，$k-1$ 個の条件 $(x,e_1)=\\cdots=(x,e_{k-1})=0$ をみたす $x\\in V'$，$x\\ne0$ がある．この $x$ では\n\\[(Ax,x)=\\sum_{j\\ge k}\\lambda_j(x,e_j)^2\\le\\lambda_k\\|x\\|^2.\\]\nよって $\\mu_k\\le\\lambda_k$．\n\n(3) $u(t)=t$ とすると\n\\[(Au)(t)=\\int_0^ts^2ds+t\\int_t^1s\\,ds=\\frac t2-\\frac{t^3}6,\\qquad(Au,u)=\\frac16-\\frac1{30}=\\frac2{15},\\qquad(u,u)=\\frac13.\\]\n$PAu=\\frac{(Au,u)}{(u,u)}u$ なので，$\\mu_1=\\frac{2/15}{1/3}=\\boldsymbol{\\frac25}$．(1)，(2) から $\\frac25\\le\\frac4{\\pi^2}$，すなわち $\\pi^2\\le10$．\n\n(4) (2) から $\\mu_1^{(n)}\\le\\lambda_1$．$x\\in V_n$，$x\\ne0$ なら，$x$ を $x\\mapsto PAx$ の固有ベクトルの正規直交基底で展開すると分かるように，$(Ax,x)=(PAx,x)\\le\\mu_1^{(n)}\\|x\\|^2$ である．多項式の全体は $L^2(0,1)$ で稠密なので，$x_n\\in V_n$ で $\\|x_n-e_1\\|\\to0$ となるものがある（$V_1\\subset V_2\\subset\\cdots$ なので，$x_n$ を $e_1$ の $V_n$ への直交射影とすればよい）．$n$ が大きければ $x_n\\ne0$ で，$A$ は有界だから\n\\[\\lambda_1\\ge\\mu_1^{(n)}\\ge\\frac{(Ax_n,x_n)}{\\|x_n\\|^2}\\to\\frac{(Ae_1,e_1)}{\\|e_1\\|^2}=\\lambda_1.\\]\nよって，$\\lim_{n\\to\\infty}\\mu_1^{(n)}=\\lambda_1$．"
    }
   ],
   "idea": {
-   "tex": "リッツ値は部分空間上のレイリー商の極値で，全空間での極値を超えない．"
+   "tex": "$x\\in V$ なら $(PAx,x)=(Ax,x)$ なので，$\\mu_k$ も $\\lambda_k$ も，同じ量 $(Ax,x)$ の大きさで特徴づけられる．使える $x$ が $V$ に限られる分，$\\mu_k$ は大きくなれない．"
   },
   "methods": [],
   "tags": [

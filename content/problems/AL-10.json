@@ -3548,23 +3548,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "$y^2=F(x)$ の座標環の正規性：結節点 $y^2=x^2(x+1)$ は $\\frac yx$ が整で正規化 $\\mathbb C[t]$（$x=t^2-1,y=t(t^2-1)$），$y^2=x^3-x$ は正規",
-  "topic": "$y^2=F(x)$ の座標環の正規性：結節点 $y^2=x^2(x+1)$ は $\\frac yx$ が整で正規化 $\\mathbb C[t]$（$x=t^2-1,y=t(t^2-1)$），$y^2=x^3-x$ は正規",
+  "theme": "$y^2=F(x)$ の座標環の整閉包",
+  "topic": "$y^2=F(x)$ の座標環の整閉包",
   "statement": {
-   "tex": "$R_F=\\mathbb C[x,y]/(y^2-F(x))$ とする．\n\\begin{enumerate}\n  \\item $F=x^2(x+1)$ のとき $t=\\frac yx$ は $R_F$ の商体の元で $t^2=x+1$ をみたし，$R_F$ は正規でないことを示せ．\n  \\item 同じく $R_F$ の正規化が $\\mathbb C[t]$ で，$x=t^2-1$，$y=t(t^2-1)$ と表されることを示せ．\n  \\item $F=x^3-x$（平方因子なし）のとき，$R_F$ は正規であることの理由を述べよ（ヤコビ判定で非特異）．\n\\end{enumerate}"
+   "tex": "$F(x)\\in\\mathbb C[x]$ を，定数でなく，多項式の2乗でもない多項式とし，$R_F=\\mathbb C[x,y]/(y^2-F(x))$ とする．$R_F$ の元は，$a(x)+b(x)y$（$a,b\\in\\mathbb C[x]$）とただ1通りに表される．\n\\begin{enumerate}\n\\item $R_F$ は整域であることを示せ．\n\\item $F(x)=G(x)^2H(x)$ とし，$H(x)$ は定数でなく，重根をもたないとする．$R_F$ の商体の中での整閉包は，$z=\\dfrac y{G(x)}$ として，$\\mathbb C[x]+\\mathbb C[x]z$ であることを示せ．\n\\item $R_F$ が整閉であるための必要十分条件を，$F(x)$ の根で述べよ．\n\\item $F(x)=x^2(x+1)$ のとき，$R_F$ の整閉包は，1変数の多項式環と同型であることを示せ．また，$F(x)=x^3-x$ のとき，$R_F$ は整閉か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t\\notin R_F$ だが整　(2) 証明　(3) 特異点なし（$y=0$ かつ $F'(x)=0$ の共通解なし）なので 1 次元の非特異な整域は正規"
+   "tex": "(1)(2) 証明 (3) $F(x)$ が重根をもたないこと (4) 証明，整閉である"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $R_F$ の元は $a(x)+b(x)y$，$t=\\frac yx$ はこの形でない．\n(2) $\\mathbb C[t]$ は正規で $R_F\\subset\\mathbb C[t]$ は整拡大，商体が一致．"
+    "tex": "(1) $y^2-F(x)$ が $\\mathbb C[x,y]$ で既約であることを示せばよい（$\\mathbb C[x,y]$ は一意分解整域である）．$y$ について2次で，最高次の係数は $1$ なので，既約でなければ $(y-A(x))(y+A(x))$ と分解し，$F=A^2$ となって仮定に反する．\n\n(2) $S=\\mathbb C[x]+\\mathbb C[x]z$ とおく．$z^2=\\frac{F}{G^2}=H(x)$ なので，$S$ は環で，$z$ は $\\mathbb C[x]$ の上で整だから，$S$ は $R_F$ の上で整である．$y=G(x)z$ から $R_F\\subset S$ で，商体はどちらも $\\mathbb C(x)+\\mathbb C(x)z$ である．よって，$S$ が整閉であることを示せばよい．\n\n$u=a+bz$（$a,b\\in\\mathbb C(x)$）が $S$ の上で整とする．$S$ は $\\mathbb C[x]$ の上で整なので，$u$ は $\\mathbb C[x]$ の上で整である．$z\\mapsto-z$ で定まる商体の自己同型は $\\mathbb C[x]$ を動かさないので，$u'=a-bz$ も $\\mathbb C[x]$ の上で整で\n\\[u+u'=2a,\\qquad uu'=a^2-b^2H\\]\nも整である．これらは $\\mathbb C(x)$ に属し，$\\mathbb C[x]$ は整閉なので，多項式である．よって，$a\\in\\mathbb C[x]$，$b^2H\\in\\mathbb C[x]$．$b$ の既約分数の分母が1次式 $x-c$ で割り切れるなら，$b^2H$ が多項式だから $H$ は $(x-c)^2$ で割り切れることになり，$H$ が重根をもたないことに反する．よって $b\\in\\mathbb C[x]$ で，$u\\in S$．\n\n(3) $F$ の重根をまとめれば，$F=G^2H$（$H$ は重根をもたない）と書ける．$F$ は2乗でないので，$H$ は定数でない（定数は複素数の2乗である）．(2) から，$R_F$ が整閉であることは，$S=R_F$，すなわち $z=\\frac y{G(x)}\\in R_F$ と同値で，表し方がただ1通りであることから，これは $G$ が定数であることと同値である．よって，条件は，$F(x)$ \\textbf{が重根をもたないこと}である．\n\n(4) $F(x)=x^2(x+1)$ では，$G=x$，$H=x+1$，$z=\\frac yx$ で，$z^2=x+1$．よって $x=z^2-1\\in\\mathbb C[z]$ で，整閉包は $\\mathbb C[x]+\\mathbb C[x]z=\\mathbb C[z]$．$z$ は $\\mathbb C$ の上で代数的でないので，これは1変数の多項式環である．\n\n$F(x)=x^3-x=x(x-1)(x+1)$ は重根をもたないので，(3) から，$R_F$ は\\textbf{整閉である}．"
    }
   ],
   "idea": {
-   "tex": "(1) $R_F$ の元は $a(x)+b(x)y$，$t=\\frac yx$ はこの形でない．\n(2) $\\mathbb C[t]$ は正規で $R_F\\subset\\mathbb C[t]$ は整拡大，商体が一致．"
+   "tex": "商体の元 $a+bz$ が整なら，$z$ を $-z$ に替えた元との和と積も整で，$x$ の有理式なので多項式になる．積から $b^2H$ が多項式と分かり，$H$ に重根がないことから $b$ も多項式になる．"
   },
   "methods": [],
   "tags": [

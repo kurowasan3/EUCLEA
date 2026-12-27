@@ -3151,23 +3151,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "分散σ²の部分和過程の有限次元分布収束と極限の象限確率",
-  "topic": "分散σ²の部分和過程の有限次元分布収束と極限の象限確率",
+  "theme": "独立な和の過程の2つの時刻での符号",
+  "topic": "独立な和の過程の2つの時刻での符号",
   "statement": {
-   "tex": "$\\{X_n\\}$ を平均0，分散 $\\sigma^2$ の独立同分布列，$S_n=X_1+\\dots+X_n$，$Y_n(t)=S_{[nt]}/\\sqrt n$ $(0\\le t\\le1)$ とする．\n\\begin{enumerate}\n\\item $(Y_n(t_1),\\dots,Y_n(t_k))$ の結合分布が $V\\{X(t)\\}=\\sigma^2t$ のウィーナー過程の対応する結合分布に収束することを，特性関数で示せ．\n\\item 極限における $\\mathrm{Cov}\\{X(\\tfrac13),X(1)\\}$ と相関係数を求めよ．\n\\item $\\lim_{n\\to\\infty}\\Pr\\{Y_n(\\tfrac12)>0,\\ Y_n(1)>0\\}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ を，独立で同じ分布に従う，平均 $0$，分散 $\\sigma^2>0$ の確率変数とし，$S_0=0$，$S_n=X_1+\\cdots+X_n$ とする．$0\\le t\\le1$ に対し，$Y_n(t)=\\dfrac1{\\sqrt n}S_{[nt]}$ とおく（$[nt]$ は $nt$ を超えない最大の整数）．$0<s<t\\le1$ とする．\n\\begin{enumerate}\n\\item $n\\to\\infty$ のとき，$(Y_n(s),\\,Y_n(t)-Y_n(s))$ の分布は，独立で，それぞれ平均 $0$，分散 $\\sigma^2s$ と $\\sigma^2(t-s)$ の正規分布に従う2つの確率変数の組の分布に収束することを示せ．\n\\item $(Y_n(s),Y_n(t))$ の極限の分布の相関係数を求めよ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}P(Y_n(s)>0,\\ Y_n(t)>0)$ を，$s,t$ で表せ．\n\\item $S_n$ と $S_{2n}$ の符号が異なる（一方が正で他方が負である）確率の，$n\\to\\infty$ での極限を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 増分 $S_{n_j}-S_{n_{j-1}}$ の独立性と中心極限定理から特性関数が $\\exp\\{-\\tfrac{\\sigma^2}{2}\\sum(t_j-t_{j-1})\\tau_j^2\\}$（$\\tau_j=\\sum_{l\\ge j}\\theta_l$）に収束する．　(2) $\\sigma^2/3$，相関係数 $1/\\sqrt3$．　(3) 相関 $1/\\sqrt2$ より $\\tfrac14+\\tfrac{1}{2\\pi}\\cdot\\tfrac{\\pi}{4}=\\tfrac38$．"
+   "tex": "(1) 証明 (2) $\\sqrt{\\dfrac st}$ (3) $\\dfrac14+\\dfrac1{2\\pi}\\arcsin\\sqrt{\\dfrac st}$ (4) $\\dfrac14$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "極限の2次元正規分布の象限確率 $\\tfrac14+\\tfrac{1}{2\\pi}\\arcsin\\rho$ を用いる．"
+    "tex": "(1) $Y_n(s)$ は $X_1,\\dots,X_{[ns]}$ だけ，$Y_n(t)-Y_n(s)$ は $X_{[ns]+1},\\dots,X_{[nt]}$ だけで決まるので，独立である．$\\varphi$ を $X_1$ の特性関数とすると，$\\varphi(\\theta)=1-\\frac{\\sigma^2\\theta^2}2+o(\\theta^2)$ なので，$m_n$ が整数の列で $\\frac{m_n}n\\to c$ なら $\\varphi\\left(\\frac\\theta{\\sqrt n}\\right)^{m_n}\\to e^{-c\\sigma^2\\theta^2/2}$．$\\frac{[ns]}n\\to s$，$\\frac{[nt]-[ns]}n\\to t-s$ だから\n\\[E[e^{i\\alpha Y_n(s)+i\\beta(Y_n(t)-Y_n(s))}]=\\varphi\\left(\\tfrac\\alpha{\\sqrt n}\\right)^{[ns]}\\varphi\\left(\\tfrac\\beta{\\sqrt n}\\right)^{[nt]-[ns]}\\to e^{-\\sigma^2s\\alpha^2/2}e^{-\\sigma^2(t-s)\\beta^2/2}.\\]\n右辺は，示すべき極限の組の特性関数で，レビの連続性定理から分布が収束する．\n\n(2) $Z_1,Z_2$ を独立な標準正規分布に従う確率変数とすると，極限の組は\n\\[(W_1,W_2)=\\left(\\sigma\\sqrt sZ_1,\\ \\sigma\\sqrt sZ_1+\\sigma\\sqrt{t-s}Z_2\\right)\\]\nと同じ分布に従う．$W_1,W_2$ の共分散は $\\sigma^2s$，分散は $\\sigma^2s,\\sigma^2t$ なので，相関係数は $\\frac s{\\sqrt{st}}=\\boldsymbol{\\sqrt{\\frac st}}$．\n\n(3) 極限の分布で，$W_1=0$ または $W_2=0$ となる確率は $0$ なので，求める極限は $P(W_1>0,W_2>0)$ である．$(Z_1,Z_2)$ の密度は原点からの距離だけで決まるので，偏角は一様に分布する．条件は $Z_1>0$，$\\sqrt sZ_1+\\sqrt{t-s}Z_2>0$，すなわち，偏角 $\\theta$ が\n\\[-\\arctan\\sqrt{\\frac s{t-s}}<\\theta<\\frac\\pi2\\]\nをみたすことである．$\\arctan\\sqrt{\\frac s{t-s}}=\\arcsin\\sqrt{\\frac st}$ なので，確率は\n\\[\\frac1{2\\pi}\\left(\\frac\\pi2+\\arcsin\\sqrt{\\frac st}\\right)=\\boldsymbol{\\frac14+\\frac1{2\\pi}\\arcsin\\sqrt{\\frac st}}.\\]\n\n(4) $Y_{2n}\\left(\\frac12\\right)=\\frac{S_n}{\\sqrt{2n}}$，$Y_{2n}(1)=\\frac{S_{2n}}{\\sqrt{2n}}$ なので，$s=\\frac12$，$t=1$ として，どちらも正である確率の極限は $\\frac14+\\frac1{2\\pi}\\cdot\\frac\\pi4=\\frac38$．極限の分布は $(W_1,W_2)\\mapsto(-W_1,-W_2)$ で変わらないので，どちらも負である確率の極限も $\\frac38$．また，極限の分布で $W_1=0$ または $W_2=0$ となる確率は $0$ なので，$S_n=0$ または $S_{2n}=0$ となる確率は $0$ に収束する．よって，符号が異なる確率の極限は $1-2\\cdot\\frac38=\\boldsymbol{\\frac14}$．"
    }
   ],
   "idea": {
-   "tex": "極限の2次元正規分布の象限確率 $\\tfrac14+\\tfrac{1}{2\\pi}\\arcsin\\rho$ を用いる．"
+   "tex": "2つの時刻の間の増分は独立なので，極限も独立な2つの正規分布になる．標準化した組の分布は回転で変わらないので，2つの符号の条件の確率は，角の大きさだけで決まる．"
   },
   "methods": [],
   "tags": [
@@ -3903,23 +3903,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "振幅・位相表示の正弦過程と振幅を定数にした場合の非正規性",
-  "topic": "振幅・位相表示の正弦過程と振幅を定数にした場合の非正規性",
+  "theme": "振幅と位相が不規則な余弦波",
+  "topic": "振幅と位相が不規則な余弦波",
   "statement": {
-   "tex": "$\\omega$ を定数，$\\Theta$ を $[0,2\\pi]$ 上の一様分布，$R$ を $\\Theta$ と独立な正の確率変数とし，$Y(t)=R\\cos(\\omega t+\\Theta)$ とおく．\n\\begin{enumerate}\n\\item $R$ の密度が $\\dfrac{r}{\\sigma^2}e^{-r^2/(2\\sigma^2)}$ のとき，$R\\cos\\Theta$ と $R\\sin\\Theta$ が独立に $N(0,\\sigma^2)$ に従うことを示せ．\n\\item $E(R^2)=2\\sigma^2$ ならば $R$ の分布によらず $E\\{Y(t)\\}=0$，$\\mathrm{Cov}\\{Y(s),Y(t)\\}=\\sigma^2\\cos\\omega(t-s)$ であることを示せ．\n\\item $R\\equiv\\sqrt2\\sigma$（定数）のとき $E\\{Y(0)^4\\}$ と $\\Pr\\{|Y(0)|\\le\\sigma\\}$ を求め，$Y(0)$ が正規分布でないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\omega$ を実数，$\\sigma>0$ とする．$\\Theta$ を $[0,2\\pi]$ の上の一様分布に従う確率変数，$R$ を，$\\Theta$ と独立で，$P(R>0)=1$，$E[R^2]=2\\sigma^2$ をみたす確率変数とし，$Y(t)=R\\cos(\\omega t+\\Theta)$ とおく．\n\\begin{enumerate}\n\\item $E[Y(t)]$ と，$Y(s)$ と $Y(t)$ の共分散を求めよ．\n\\item $R$ が定数のとき，$E[Y(0)^4]$ を求め，$Y(0)$ は正規分布に従わないことを示せ．\n\\item $(R\\cos\\Theta,R\\sin\\Theta)$ の分布は，原点を中心とするどの回転でも変わらないことを示せ．\n\\item $Y(0)$ が正規分布に従うような $R$ の分布は，ただ1つであることを示し，その密度を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 極座標変換でヤコビアン $r$ をかけると密度が $\\dfrac{1}{2\\pi\\sigma^2}e^{-(x^2+y^2)/(2\\sigma^2)}$ になる．　(2) $E\\cos(\\omega t+\\Theta)=0$，$E\\{\\cos(\\omega s+\\Theta)\\cos(\\omega t+\\Theta)\\}=\\tfrac12\\cos\\omega(t-s)$．　(3) $E\\{Y(0)^4\\}=4\\sigma^4\\cdot\\tfrac38=\\tfrac32\\sigma^4$（正規なら $3\\sigma^4$），$\\Pr\\{|\\cos\\Theta|\\le1/\\sqrt2\\}=\\tfrac12$．"
+   "tex": "(1) $0$，$\\sigma^2\\cos\\omega(t-s)$ (2) $\\dfrac32\\sigma^4$，証明 (3) 証明 (4) 証明，$r>0$ で $\\dfrac r{\\sigma^2}e^{-r^2/(2\\sigma^2)}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$E\\cos^4\\Theta=\\tfrac38$．共分散が同じでも有限次元分布は一致しない．"
+    "tex": "(1) $E[\\cos(\\omega t+\\Theta)]=\\frac1{2\\pi}\\int_0^{2\\pi}\\cos(\\omega t+\\theta)\\,d\\theta=0$ なので，独立性から $E[Y(t)]=\\boldsymbol0$．また\n\\[\\cos(\\omega s+\\Theta)\\cos(\\omega t+\\Theta)=\\tfrac12\\{\\cos\\omega(t-s)+\\cos(\\omega(s+t)+2\\Theta)\\}\\]\nで，第2項の平均は $0$ だから，共分散は $E[R^2]\\cdot\\frac12\\cos\\omega(t-s)=\\boldsymbol{\\sigma^2\\cos\\omega(t-s)}$．\n\n(2) $R=\\sqrt2\\sigma$ である．$\\cos^4\\theta=\\frac{3+4\\cos2\\theta+\\cos4\\theta}8$ から $E[\\cos^4\\Theta]=\\frac38$ なので，$E[Y(0)^4]=4\\sigma^4\\cdot\\frac38=\\boldsymbol{\\frac32\\sigma^4}$．$Y(0)$ が正規分布に従うなら，平均 $0$，分散 $\\sigma^2$ なので $E[Y(0)^4]=3\\sigma^4$ のはずで，矛盾する．\n\n(3) $(R\\cos\\Theta,R\\sin\\Theta)$ を角 $\\eta$ だけ回転すると，$(R\\cos(\\Theta+\\eta),R\\sin(\\Theta+\\eta))$ になる．$\\Theta+\\eta$ を $2\\pi$ を法として考えたものも一様分布に従い，$R$ と独立なので，分布は変わらない．\n\n(4) $U=R\\cos\\Theta=Y(0)$，$V=R\\sin\\Theta$ とする．$Y(0)$ が正規分布に従うなら，(1) から平均 $0$，分散 $\\sigma^2$ で，$E[e^{i\\alpha U}]=e^{-\\sigma^2\\alpha^2/2}$．$(\\alpha,\\beta)\\in\\mathbb R^2$ に対し，$\\alpha U+\\beta V$ は，$(U,V)$ を回転したものの第1成分の $\\sqrt{\\alpha^2+\\beta^2}$ 倍なので，(3) から $\\sqrt{\\alpha^2+\\beta^2}\\,U$ と同じ分布に従う．よって\n\\[E[e^{i(\\alpha U+\\beta V)}]=e^{-\\sigma^2(\\alpha^2+\\beta^2)/2}\\]\nで，特性関数は分布を決めるので，$U,V$ は独立で，どちらも平均 $0$，分散 $\\sigma^2$ の正規分布に従う．したがって，$R=\\sqrt{U^2+V^2}$ の分布は決まり，$r>0$ で\n\\[P(R\\le r)=\\iint_{u^2+v^2\\le r^2}\\frac1{2\\pi\\sigma^2}e^{-(u^2+v^2)/(2\\sigma^2)}\\,du\\,dv=1-e^{-r^2/(2\\sigma^2)}.\\]\nよって，密度は $\\boldsymbol{\\frac r{\\sigma^2}e^{-r^2/(2\\sigma^2)}}$（$r>0$）で，ただ1つである．\n\n逆に，$R$ がこの密度をもてば，$E[R^2]=2\\sigma^2$ である．$(U,V)$ の密度は，極座標の変数変換により $\\frac1{2\\pi}\\cdot\\frac1{\\sigma^2}e^{-(u^2+v^2)/(2\\sigma^2)}$ なので，$Y(0)=U$ は正規分布に従う．"
    }
   ],
   "idea": {
-   "tex": "$E\\cos^4\\Theta=\\tfrac38$．共分散が同じでも有限次元分布は一致しない．"
+   "tex": "平均と共分散には $E[R^2]$ しか現れないので，$R$ の分布の違いは見えない．平面の分布が回転で変わらなければ，1つの成分の特性関数から，2つの成分の組の特性関数が決まる．"
   },
   "methods": [],
   "tags": [

@@ -7297,23 +7297,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "最小多項式 $(x-1)^2(x-2)$ のスペクトル射影と $e^{tA}$ の計算",
-  "topic": "最小多項式 $(x-1)^2(x-2)$ のスペクトル射影と $e^{tA}$ の計算",
+  "theme": "3次行列の指数関数と解の増え方",
+  "topic": "3次行列の指数関数と解の増え方",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}2&1&-1\\\\-1&1&1\\\\0&1&1\\end{pmatrix}$ とする．\n\\begin{enumerate}\n  \\item $(A-E)^2(A-2E)=O$ を確かめ，$A$ の最小多項式を求めよ．\n  \\item $P=(A-E)^2$ が射影（$P^2=P$）であり，$\\mathrm{Im}P=\\mathrm{Ker}(A-2E)$，$\\mathrm{Ker}P=\\mathrm{Ker}(A-E)^2$ であることを示せ．\n  \\item $e^{tA}=e^{2t}P+e^t\\bigl(E+t(A-E)\\bigr)(E-P)$ を示し，$e^{tA}$ を具体的に求めよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}2&1&-1\\\\-1&1&1\\\\0&1&1\\end{pmatrix}$ とし，$E$ を単位行列とする．\n\\begin{enumerate}\n\\item $A$ の最小多項式は $(x-1)^2(x-2)$ であることを示せ．\n\\item $P=(A-E)^2$ は $P^2=P$ をみたし，$\\operatorname{Im}P=\\operatorname{Ker}(A-2E)$，$\\operatorname{Ker}P=\\operatorname{Ker}(A-E)^2$ であることを示せ．\n\\item $e^{tA}=e^{2t}P+e^t\\{E+t(A-E)\\}(E-P)$ を示し，$e^{tA}$ を成分で表せ．\n\\item $\\boldsymbol v\\in\\mathbb R^3$ のうち，$e^{-t}e^{tA}\\boldsymbol v$ が $t\\ge0$ で有界となるものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(x-1)^2(x-2)$　(2) $P=\\begin{pmatrix}0&0&0\\\\-1&0&1\\\\-1&0&1\\end{pmatrix}$　(3) $e^{tA}=\\begin{pmatrix}(1+t)e^t&te^t&-te^t\\\\e^t-e^{2t}&e^t&e^{2t}-e^t\\\\(1+t)e^t-e^{2t}&te^t&e^{2t}-te^t\\end{pmatrix}$"
+   "tex": "(1)(2) 証明 (3) $e^{tA}=\\begin{pmatrix}(1+t)e^t&te^t&-te^t\\\\e^t-e^{2t}&e^t&e^{2t}-e^t\\\\(1+t)e^t-e^{2t}&te^t&e^{2t}-te^t\\end{pmatrix}$ (4) $\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ の定数倍"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(A-E)(A-2E)\\ne O$ を確認．\n(2) $\\frac{(x-1)^2}{(2-1)^2}$ は $x=2$ で1，$x=1$ で2重に $0$．$x(x-1)^2(x-2)$ を法として冪等．\n(3) $\\mathrm{Im}P$ 上 $A=2E$，$\\mathrm{Ker}P$ 上 $A=E+N$（$N^2=0$）で $e^{tA}=e^t(E+tN)$．"
+    "tex": "$N=A-E=\\begin{pmatrix}1&1&-1\\\\-1&0&1\\\\0&1&0\\end{pmatrix}$ とおく．\n\n(1) 計算すると\n\\[N^2=\\begin{pmatrix}0&0&0\\\\-1&0&1\\\\-1&0&1\\end{pmatrix},\\qquad N^3=N\\cdot N^2=\\begin{pmatrix}0&0&0\\\\-1&0&1\\\\-1&0&1\\end{pmatrix}=N^2.\\]\nよって $N^2(N-E)=(A-E)^2(A-2E)=O$ で，最小多項式は $(x-1)^2(x-2)$ の約数である．$N^2\\ne O$ なので $(x-1)^2$ とその約数ではなく，$N(N-E)=N^2-N\\ne O$（$(1,1)$ 成分は $-1$），$N\\ne E$ なので $(x-1)(x-2)$，$x-2$ でもない．よって，最小多項式は $(x-1)^2(x-2)$ である．\n\n(2) $P=N^2$ で，$N^3=N^2$ から $P^2=N^4=N^3=N^2=P$．$(A-2E)P=(N-E)N^2=O$ なので $\\operatorname{Im}P\\subset\\operatorname{Ker}(A-2E)$．逆に，$A\\boldsymbol v=2\\boldsymbol v$ なら $N\\boldsymbol v=\\boldsymbol v$ なので $P\\boldsymbol v=\\boldsymbol v\\in\\operatorname{Im}P$．よって $\\operatorname{Im}P=\\operatorname{Ker}(A-2E)$．$\\operatorname{Ker}P=\\operatorname{Ker}(A-E)^2$ は，$P=(A-E)^2$ そのものである．\n\n(3) $AP=2P$ なので $e^{tA}P=e^{2t}P$．$Q=E-P$ とすると，$N^2Q=P(E-P)=O$ なので\n\\[e^{tA}Q=e^te^{tN}Q=e^t(E+tN)Q.\\]\n$e^{tA}=e^{tA}P+e^{tA}Q$ から，示す式が得られる．$NP=N^3=N^2=P$ なので，$(E+tN)(E-P)=E-P+tN-tP$ で\n\\[\\boldsymbol{e^{tA}}=e^{2t}P+e^t(E-P)+te^t(N-P)=\\boldsymbol{\\begin{pmatrix}(1+t)e^t&te^t&-te^t\\\\e^t-e^{2t}&e^t&e^{2t}-e^t\\\\(1+t)e^t-e^{2t}&te^t&e^{2t}-te^t\\end{pmatrix}}.\\]\n\n(4) (3) から\n\\[e^{-t}e^{tA}\\boldsymbol v=e^tP\\boldsymbol v+(E-P)\\boldsymbol v+t(N-P)\\boldsymbol v.\\]\n$t\\to\\infty$ で有界であるためには，増え方の速い順に，$P\\boldsymbol v=\\boldsymbol0$，$(N-P)\\boldsymbol v=\\boldsymbol0$ が必要で，これは $P\\boldsymbol v=\\boldsymbol0$，$N\\boldsymbol v=\\boldsymbol0$ と同値である．$N\\boldsymbol v=\\boldsymbol0$ なら $P\\boldsymbol v=N^2\\boldsymbol v=\\boldsymbol0$ なので，条件は $N\\boldsymbol v=\\boldsymbol0$ である．このとき $e^{-t}e^{tA}\\boldsymbol v=\\boldsymbol v$ で，有界である．$N\\boldsymbol v=\\boldsymbol0$ を解くと，第3行から第2成分は $0$，第1行から第1成分と第3成分は等しい．よって，$\\boldsymbol{\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}}$ \\textbf{の定数倍}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $(A-E)(A-2E)\\ne O$ を確認．\n(2) $\\frac{(x-1)^2}{(2-1)^2}$ は $x=2$ で1，$x=1$ で2重に $0$．$x(x-1)^2(x-2)$ を法として冪等．\n(3) $\\mathrm{Im}P$ 上 $A=2E$，$\\mathrm{Ker}P$ 上 $A=E+N$（$N^2=0$）で $e^{tA}=e^t(E+tN)$．"
+   "tex": "$P$ は，空間を，固有値 $2$ の部分と固有値 $1$ の部分に分ける射影である．それぞれの部分では，$A$ は定数倍か，定数倍とべき零行列の和なので，指数関数がすぐ計算できる．"
   },
   "methods": [],
   "tags": [

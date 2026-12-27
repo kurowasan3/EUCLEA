@@ -3573,23 +3573,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "扇形積分路で $\\int_0^\\infty\\frac{x^{m-1}}{x^n+1}dx=\\frac\\pi{n\\sin\\frac{m\\pi}n}$ と $n^2(I_n-1)\\to\\frac{\\pi^2}6$",
-  "topic": "扇形積分路で $\\int_0^\\infty\\frac{x^{m-1}}{x^n+1}dx=\\frac\\pi{n\\sin\\frac{m\\pi}n}$ と $n^2(I_n-1)\\to\\frac{\\pi^2}6$",
+  "theme": "有理関数の $0$ から $\\infty$ までの積分",
+  "topic": "有理関数の $0$ から $\\infty$ までの積分",
   "statement": {
-   "tex": "$n\\geqq2$，$1\\leqq m<n$ を整数とし，$0,R,Re^{2\\pi i/n}$ を結ぶ扇形の周を $\\gamma_R$ とする．\n\\begin{enumerate}\n  \\item $\\displaystyle\\int_{\\gamma_R}\\frac{z^{m-1}}{z^n+1}dz$ を $R>1$ で求めよ．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{x^{m-1}}{x^n+1}dx=\\frac\\pi{n\\sin\\frac{m\\pi}n}$ を示せ．\n  \\item $I_n=\\displaystyle\\int_0^\\infty\\frac{dx}{x^n+1}$ について $\\lim_{n\\to\\infty}n^2(I_n-1)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$m,n$ を $1\\le m<n$ をみたす整数とする．\n\\begin{enumerate}\n\\item $\\rho>1$ とし，$0$ から $\\rho$，$\\rho$ から円弧に沿って $\\rho e^{2\\pi i/n}$，そこから線分で $0$ に戻る閉曲線を $\\gamma_\\rho$ とする．$\\displaystyle\\int_{\\gamma_\\rho}\\frac{z^{m-1}}{z^n+1}\\,dz$ を求めよ．\n\\item $\\displaystyle\\int_0^\\infty\\frac{x^{m-1}}{x^n+1}\\,dx$ を求めよ．\n\\item $0<s<1$ となるすべての実数 $s$ について，$\\displaystyle\\int_0^\\infty\\frac{x^{s-1}}{x+1}\\,dx$ を求めよ．\n\\item $J_n=\\displaystyle\\int_0^\\infty\\frac{dx}{x^n+1}$（$n\\ge2$）とする．$\\displaystyle\\lim_{n\\to\\infty}n^2(J_n-1)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-\\dfrac{2\\pi i}ne^{i\\pi m/n}$　(2) 証明　(3) $\\dfrac{\\pi^2}6$"
+   "tex": "(1) $-\\dfrac{2\\pi i}ne^{m\\pi i/n}$ (2) $\\dfrac{\\pi}{n\\sin\\frac{m\\pi}n}$ (3) $\\dfrac\\pi{\\sin\\pi s}$ (4) $\\dfrac{\\pi^2}6$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 内部の極は $e^{i\\pi/n}$ のみ．留数 $\\frac{z^{m-1}}{nz^{n-1}}=\\frac{z^m}{nz^n}=-\\frac{e^{i\\pi m/n}}n$．\n(2) 斜辺 $z=re^{2\\pi i/n}$ で $\\frac{z^{m-1}dz}{z^n+1}=e^{2\\pi im/n}\\frac{r^{m-1}dr}{r^n+1}$．$(1-e^{2\\pi im/n})I=-\\frac{2\\pi i}ne^{i\\pi m/n}$．円弧は $O(R^{m-n})\\to0$．\n(3) $I_n=\\frac{\\pi/n}{\\sin(\\pi/n)}=1+\\frac{\\pi^2}{6n^2}+O(n^{-4})$．"
+    "tex": "(1) $z^n=-1$ の解のうち，$\\gamma_\\rho$ の内部にあるのは $\\zeta=e^{\\pi i/n}$ だけで，1位の極である．留数は，$\\zeta^n=-1$ から\n\\[\\frac{\\zeta^{m-1}}{n\\zeta^{n-1}}=\\frac{\\zeta^m}{n\\zeta^n}=-\\frac{\\zeta^m}n\\]\nなので，積分は $\\boldsymbol{-\\frac{2\\pi i}ne^{m\\pi i/n}}$．\n\n(2) 求める積分を $J$ とする．$m<n$ なので収束する．半径 $z=re^{2\\pi i/n}$ の上では $z^n=r^n$，$z^{m-1}dz=e^{2m\\pi i/n}r^{m-1}dr$ なので，$\\rho\\to\\infty$ で，2つの半径の上の積分の和は $(1-e^{2m\\pi i/n})J$ に収束する．円弧の上の積分の絶対値は $\\frac{2\\pi\\rho}n\\cdot\\frac{\\rho^{m-1}}{\\rho^n-1}$ 以下で，$0$ に収束する．よって\n\\[(1-e^{2m\\pi i/n})J=-\\frac{2\\pi i}ne^{m\\pi i/n}.\\]\n$1-e^{2m\\pi i/n}=-2ie^{m\\pi i/n}\\sin\\frac{m\\pi}n$ なので，$\\boldsymbol{J=\\frac{\\pi}{n\\sin\\frac{m\\pi}n}}$．\n\n(3) 求める積分を $K(s)$ とする．$s=\\frac mn$ のとき，$x=v^n$ とおくと\n\\[K\\left(\\frac mn\\right)=\\int_0^\\infty\\frac{v^{m-n}}{v^n+1}\\,nv^{n-1}dv=n\\int_0^\\infty\\frac{v^{m-1}}{v^n+1}\\,dv=\\frac\\pi{\\sin\\frac{m\\pi}n}.\\]\nよって，$0<s<1$ の有理数 $s$ で $K(s)=\\frac\\pi{\\sin\\pi s}$ である．\n\n$0<\\delta<\\frac12$ とする．$\\delta\\le s\\le1-\\delta$ では，$0<x\\le1$ で $x^{s-1}\\le x^{\\delta-1}$，$x\\ge1$ で $x^{s-1}\\le x^{-\\delta}$ なので，被積分関数は，$s$ によらない可積分な関数 $\\frac{x^{\\delta-1}+x^{-\\delta}}{x+1}$ で抑えられる．よって，$K$ は $[\\delta,1-\\delta]$ で連続で，$\\delta$ は任意だから $0<s<1$ で連続である．右辺も連続なので，有理数の稠密性から，$0<s<1$ のすべての実数で $\\boldsymbol{K(s)=\\frac\\pi{\\sin\\pi s}}$．\n\n(4) (2) で $m=1$ とし，$\\theta=\\frac\\pi n$ とおくと，$J_n=\\frac\\theta{\\sin\\theta}$．$\\theta\\to0$ で $\\frac\\theta{\\sin\\theta}=1+\\frac{\\theta^2}6+O(\\theta^4)$ なので\n\\[n^2(J_n-1)=\\frac{\\pi^2}{\\theta^2}\\left(\\frac\\theta{\\sin\\theta}-1\\right)\\to\\boldsymbol{\\frac{\\pi^2}6}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 内部の極は $e^{i\\pi/n}$ のみ．留数 $\\frac{z^{m-1}}{nz^{n-1}}=\\frac{z^m}{nz^n}=-\\frac{e^{i\\pi m/n}}n$．\n(2) 斜辺 $z=re^{2\\pi i/n}$ で $\\frac{z^{m-1}dz}{z^n+1}=e^{2\\pi im/n}\\frac{r^{m-1}dr}{r^n+1}$．$(1-e^{2\\pi im/n})I=-\\frac{2\\pi i}ne^{i\\pi m/n}$．円弧は $O(R^{m-n})\\to0$．\n(3) $I_n=\\frac{\\pi/n}{\\sin(\\pi/n)}=1+\\frac{\\pi^2}{6n^2}+O(n^{-4})$．"
+   "tex": "$z^n$ は，角 $\\frac{2\\pi}n$ の回転で変わらないので，扇形の2つの半径の上の積分は定数倍の関係にある．(3) は，(2) で $x^n$ を新しい変数にすると有理数の $s$ で分かり，連続性で実数に広げる．"
   },
   "methods": [],
   "tags": [
@@ -26180,23 +26180,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "各点で Taylor 係数の一つが消える整関数と Baire の定理",
-  "topic": "各点で Taylor 係数の一つが消える整関数と Baire の定理",
+  "theme": "各点で導関数のどれかが $0$ になる整関数",
+  "topic": "各点で導関数のどれかが $0$ になる整関数",
   "statement": {
-   "tex": "$f$ を整関数とし，$c_n(z_0)=f^{(n)}(z_0)/n!$ とおく．\n\\begin{enumerate}\n  \\item 各 $z_0\\in[0,1]$ に対しある $n$ で $c_n(z_0)=0$ となるなら $f$ は多項式であることを示せ．\n  \\item さらにその $n$ が常に $N$ 以下にとれるなら $\\deg f\\leqq N-1$ であることを示せ．\n  \\item 条件を可算集合 $\\mathbb Z$ 上だけで課すと結論が成り立たないことを例で示せ．\n\\end{enumerate}"
+   "tex": "$S$ を $\\mathbb C$ の空でない部分集合とし，整関数 $f$ についての条件「どの $s\\in S$ についても，$f^{(n)}(s)=0$ となる整数 $n\\ge0$ がある（$n$ は $s$ によってよい）」を $(A_S)$ とよぶ．ここで $f^{(0)}=f$ とする．また，有限集合も可算集合に含める．\n\\begin{enumerate}\n\\item $S$ が可算集合でなければ，$(A_S)$ をみたす整関数は多項式であることを示せ．\n\\item $S$ が可算集合でなく，$(A_S)$ の $n$ をつねに $N$ 以下にとれるなら，$f$ は $N-1$ 次以下の多項式であることを示せ（$N=0$ のときは $f=0$ とする）．\n\\item $S=\\{s_0,s_1,s_2,\\dots\\}$ が可算集合なら，$(A_S)$ をみたし，多項式でない整関数があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $E_n=\\{z_0\\in[0,1]\\mid f^{(n)}(z_0)=0\\}$ は閉で和が $[0,1]$；Baire よりある $E_n$ が内点をもち $f^{(n)}\\equiv0$　(2) $E_0\\cup\\dots\\cup E_N=[0,1]$ から同様にある $n\\leqq N$ で $f^{(n)}\\equiv0$　(3) $f(z)=\\sin\\pi z$"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "一致の定理により，区間上で $f^{(n)}=0$ なら全平面で $f^{(n)}\\equiv0$．可算集合上では Baire の議論が使えない．"
+    "tex": "(1) $E_n=\\{s\\in S\\mid f^{(n)}(s)=0\\}$ とすると，$S=\\bigcup_{n\\ge0}E_n$．可算集合の可算個の和は可算なので，ある $E_n$ は可算でない．$\\mathbb C$ は可算個の有界閉円板の和なので，ある有界閉円板は $E_n$ の無限個の点を含み，$E_n$ は $\\mathbb C$ に集積点をもつ．整関数 $f^{(n)}$ の零点が集積点をもつので，一致の定理から $f^{(n)}=0$．よって，$f$ は多項式である．\n\n(2) $S=E_0\\cup\\cdots\\cup E_N$ なので，(1) と同じように，ある $n\\le N$ で $E_n$ は可算でなく，$f^{(n)}=0$．$n\\ge1$ なら $f$ は $n-1$ 次以下の多項式で，$n=0$ なら $f=0$ である．どちらの場合も $N-1$ 次以下（$N=0$ のときは $f=0$）である．\n\n(3) $S$ が有限集合のときは，同じ点をくり返して並べればよい．$k\\ge0$ に対し\n\\[H_k(z)=z^{2k+1}+\\alpha_{k,k}z^{2k}+\\alpha_{k,k-1}z^{2k-2}+\\cdots+\\alpha_{k,1}z^2+\\alpha_{k,0}\\]\nを，$n=0,1,\\dots,k$ で $H_k^{(2n)}(s_n)=0$ となるように選ぶ．$H_k^{(2n)}$ には $\\alpha_{k,j}$（$j\\ge n$）だけが現れ，$\\alpha_{k,n}$ は定数項 $(2n)!\\,\\alpha_{k,n}$ として現れるので，$n=k,k-1,\\dots,0$ の順に $\\alpha_{k,n}$ を定めればよい．$n>k$ なら $2n>2k+1$ なので，$H_k^{(2n)}=0$ である．よって，すべての $n\\ge0$ で $H_k^{(2n)}(s_n)=0$．\n\n$c_k>0$ を，$|z|\\le k$ で $c_k|H_k(z)|\\le2^{-k}$ となるように選び，$f=\\sum_{k=0}^\\infty c_kH_k$ とおく．どの有界集合の上でも一様収束するので，$f$ は整関数で，項ごとに微分できる．よって，$f^{(2n)}(s_n)=\\sum_kc_kH_k^{(2n)}(s_n)=0$（$n=0,1,2,\\dots$）で，$(A_S)$ をみたす．\n\n$H_k$ の奇数次の項は $z^{2k+1}$ だけなので，$f$ のテイラー展開の $z^{2k+1}$ の係数は $c_k>0$ である．これがすべての $k$ で $0$ でないので，$f$ は多項式でない．"
    }
   ],
   "idea": {
-   "tex": "一致の定理により，区間上で $f^{(n)}=0$ なら全平面で $f^{(n)}\\equiv0$．可算集合上では Baire の議論が使えない．"
+   "tex": "可算個の集合の和が可算でなければ，どれかは可算でなく，集積点をもつ．(3) では，奇数次の係数を自由に選び，偶数次の係数を使って $f^{(2n)}(s_n)=0$ となるように調整した多項式を，小さい係数を掛けて加える．"
   },
   "methods": [],
   "tags": [

@@ -2632,23 +2632,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "バルバラの補題：$L^1$ かつ一様連続 ⇒ $x(t)\\to0$，反例と $\\sup|x|^2\\le2\\|x\\|_2\\|x'\\|_2$",
-  "topic": "バルバラの補題：$L^1$ かつ一様連続 ⇒ $x(t)\\to0$，反例と $\\sup|x|^2\\le2\\|x\\|_2\\|x'\\|_2$",
+  "theme": "積分できる関数の無限遠での値",
+  "topic": "積分できる関数の無限遠での値",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x$ が $[0,\\infty)$ 上一様連続かつ $\\int_0^\\infty|x|dt<\\infty$ ならば $x(t)\\to0$（$t\\to\\infty$）を示せ．\n  \\item 連続かつ $\\int_0^\\infty|x|<\\infty$ だが $\\limsup_{t\\to\\infty}x(t)=\\infty$ となる例を挙げよ．\n  \\item $x\\in C^1[0,\\infty)$，$x,x'\\in L^2(0,\\infty)$ ならば $x(t)\\to0$ かつ $\\sup_t|x(t)|^2\\le2\\|x\\|_2\\|x'\\|_2$ を示せ．\n\\end{enumerate}"
+   "tex": "$x(t)$ を $[0,\\infty)$ の上の実数値連続関数とし，$\\|x\\|=\\left(\\displaystyle\\int_0^\\infty x(t)^2\\,dt\\right)^{1/2}$ とおく．\n\\begin{enumerate}\n\\item $x$ が一様連続で，$\\displaystyle\\int_0^\\infty|x(t)|\\,dt<\\infty$ なら，$\\displaystyle\\lim_{t\\to\\infty}x(t)=0$ であることを示せ．\n\\item $\\displaystyle\\int_0^\\infty|x(t)|\\,dt<\\infty$ だが，$[0,\\infty)$ で有界でない連続関数 $x$ の例を挙げよ．\n\\item $x$ が $C^1$ 級で，$\\|x\\|<\\infty$，$\\|x^\\prime\\|<\\infty$ なら，$\\displaystyle\\lim_{t\\to\\infty}x(t)=0$ で，すべての $t\\ge0$ で $x(t)^2\\le2\\|x\\|\\|x^\\prime\\|$ であることを示せ．\n\\item (3) の $x$ について，$\\displaystyle\\max_{t\\ge0}x(t)^2=2\\|x\\|\\|x^\\prime\\|$ となる $x$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(3) 証明　(2) 各整数 $n\\ge2$ を中心に高さ $n$，底辺 $\\frac2{n^3}$ の三角形を並べた関数"
+   "tex": "(1)(3) 証明 (2) 例：整数 $n\\ge2$ について $|t-n|\\le\\dfrac1{n^3}$ で $n\\bigl(1-n^3|t-n|\\bigr)$，ほかの $t$ で $0$ (4) $x(t)=ce^{-\\alpha t}$（$c$ は実数，$\\alpha>0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 背理法：$|x(t_k)|\\ge\\varepsilon$，$t_k\\to\\infty$．一様連続性から $|t-t_k|<\\delta$ で $|x|\\ge\\frac\\varepsilon2$，各区間で積分 $\\ge\\varepsilon\\delta$ が無限個で矛盾．\n(2) 三角形の面積 $\\frac1{n^2}$ の和は有限．\n(3) $(x^2)'=2xx'\\in L^1$ なので $x(t)^2$ は $t\\to\\infty$ で極限をもち，$x\\in L^2$ よりそれは $0$．$x(t)^2=-\\int_t^\\infty2xx'\\le2\\|x\\|_2\\|x'\\|_2$（シュワルツ）．"
+    "tex": "(1) $0$ に収束しないとすると，ある $\\varepsilon>0$ と，$t_1<t_2<\\cdots\\to\\infty$ で $|x(t_k)|\\ge\\varepsilon$ となるものがある．一様連続性から，$|t-s|\\le\\delta$ なら $|x(t)-x(s)|\\le\\frac\\varepsilon2$ となる $\\delta>0$ があり，$[t_k,t_k+\\delta]$ で $|x|\\ge\\frac\\varepsilon2$．部分列をとって $t_{k+1}>t_k+\\delta$ としてよく，$\\int_0^\\infty|x|\\,dt\\ge\\sum_k\\frac{\\varepsilon\\delta}2=\\infty$ となり，矛盾する．\n\n(2) 整数 $n\\ge2$ について，$|t-n|\\le\\frac1{n^3}$ で $\\boldsymbol{x(t)=n(1-n^3|t-n|)}$，ほかの $t$ で $\\boldsymbol{x(t)=0}$ とする．これらの区間は互いに交わらず，$x$ は連続で，$x(n)=n$ だから有界でない．各区間での積分は，高さ $n$，底辺 $\\frac2{n^3}$ の三角形の面積 $\\frac1{n^2}$ なので，$\\int_0^\\infty|x|\\,dt=\\sum_{n\\ge2}\\frac1{n^2}<\\infty$．\n\n(3) コーシー・シュワルツの不等式から，$\\int_0^\\infty|xx'|\\,dt\\le\\|x\\|\\|x'\\|<\\infty$．$x(t)^2=x(0)^2+\\int_0^t2xx'\\,ds$ なので，$x(t)^2$ は $t\\to\\infty$ で収束する．極限が正なら $\\|x\\|=\\infty$ となるので，極限は $0$ で，$x(t)\\to0$．よって\n\\[x(t)^2=-\\int_t^\\infty2x(s)x'(s)\\,ds\\le2\\int_t^\\infty|x(s)||x'(s)|\\,ds\\le2\\|x\\|\\|x'\\|.\\]\n\n(4) $x=0$ は等号をみたす．$x\\ne0$ とし，$x(t)^2$ が最大になる点を $t_0$ とする（$x(t)\\to0$ なので最大値がある）．$x(t_0)\\ne0$ で，(3) の不等式が $t=t_0$ ですべて等号になる．2つ目の不等式は\n\\[\\int_{t_0}^\\infty|x||x'|\\,ds\\le\\left(\\int_{t_0}^\\infty x^2ds\\right)^{1/2}\\left(\\int_{t_0}^\\infty x'^2ds\\right)^{1/2}\\le\\|x\\|\\|x'\\|\\]\nと分けられる．$x\\to0$ なので $x$ は定数でなく，$\\|x\\|,\\|x'\\|>0$ だから，等号なら $\\int_0^{t_0}x^2ds=0$．$t_0>0$ なら，$[0,t_0]$ で $x=0$ となり $x(t_0)\\ne0$ に反する．よって $t_0=0$．コーシー・シュワルツの不等式の等号と連続性から，ある $\\alpha>0$ で，すべての $s\\ge0$ で $|x'(s)|=\\alpha|x(s)|$．1つ目の不等式の等号から $-x(s)x'(s)=|x(s)||x'(s)|$．よって，$x(s)\\ne0$ なら $x'(s)=-\\alpha x(s)$ で，$x(s)=0$ なら $x'(s)=0$ だから，つねに $x'=-\\alpha x$．したがって $x(t)=ce^{-\\alpha t}$．\n\n逆に，$x(t)=ce^{-\\alpha t}$ では，$\\|x\\|^2=\\frac{c^2}{2\\alpha}$，$\\|x'\\|^2=\\frac{\\alpha c^2}2$ なので $2\\|x\\|\\|x'\\|=c^2=x(0)^2$ で，等号が成り立つ．よって，求める $x$ は $\\boldsymbol{x(t)=ce^{-\\alpha t}}$（$c$ は実数，$\\alpha>0$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) 背理法：$|x(t_k)|\\ge\\varepsilon$，$t_k\\to\\infty$．一様連続性から $|t-t_k|<\\delta$ で $|x|\\ge\\frac\\varepsilon2$，各区間で積分 $\\ge\\varepsilon\\delta$ が無限個で矛盾．\n(2) 三角形の面積 $\\frac1{n^2}$ の和は有限．\n(3) $(x^2)'=2xx'\\in L^1$ なので $x(t)^2$ は $t\\to\\infty$ で極限をもち，$x\\in L^2$ よりそれは $0$．$x(t)^2=-\\int_t^\\infty2xx'\\le2\\|x\\|_2\\|x'\\|_2$（シュワルツ）．"
+   "tex": "(3) では，$(x^2)'=2xx'$ が積分できるので，$x^2$ は極限をもち，$t$ から $\\infty$ までの積分で $x(t)^2$ を表せる．(4) は，その評価で使った不等式のすべてで等号が成り立つ場合を調べる．"
   },
   "methods": [],
   "tags": [
@@ -3290,23 +3290,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 45,
-  "theme": "ド・ラ・ヴァレ＝プッサンの判定 $\\sup\\int\\Phi(|f_n|)<\\infty$（$\\Phi(t)/t\\to\\infty$）による一様可積分性とヴィタリの定理，$\\frac n{\\log n}\\mathbf 1_{(0,1/n)}$",
-  "topic": "ド・ラ・ヴァレ＝プッサンの判定 $\\sup\\int\\Phi(|f_n|)<\\infty$（$\\Phi(t)/t\\to\\infty$）による一様可積分性とヴィタリの定理，$\\frac n{\\log n}\\mathbf 1_{(0,1/n)}$",
+  "theme": "一様可積分な関数列",
+  "topic": "一様可積分な関数列",
   "statement": {
-   "tex": "$(0,1)$ 上の可積分関数列 $f_n\\to f$ a.e. とする．\n\\begin{enumerate}\n  \\item $\\Phi:[0,\\infty)\\to[0,\\infty)$ が $\\frac{\\Phi(t)}t\\to\\infty$ をみたし $\\sup_n\\int\\Phi(|f_n|)<\\infty$ ならば，$\\{f_n\\}$ は一様可積分であることを示せ．\n  \\item 一様可積分かつ概収束ならば $\\int f_n\\to\\int f$ を示せ（エゴロフの定理）．$\\Phi(t)=t^2$ の場合を確認せよ．\n  \\item $f_n=\\frac n{\\log n}\\mathbf 1_{(0,1/n)}$（$n\\ge2$）について $\\sup\\int f_n\\log(1+f_n)<\\infty$ を示し，(2) と整合することを確かめよ．\n  \\item $\\sup\\int|f_n|<\\infty$ だけでは結論が成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$(0,1)$ の上の可積分関数の列 $f_1,f_2,\\dots$ が\n\\[\\lim_{M\\to\\infty}\\sup_n\\int_{\\{|f_n|>M\\}}|f_n|\\,dx=0\\]\nをみたすとき，$\\{f_n\\}$ は一様可積分であるという．\n\\begin{enumerate}\n\\item $[0,\\infty)$ の上の $0$ 以上の値をとるボレル可測関数 $\\Phi$ が $\\displaystyle\\lim_{s\\to\\infty}\\frac{\\Phi(s)}s=\\infty$ と $\\displaystyle\\sup_n\\int_0^1\\Phi(|f_n|)\\,dx<\\infty$ をみたすなら，$\\{f_n\\}$ は一様可積分であることを示せ．\n\\item 逆に，$\\{f_n\\}$ が一様可積分なら，(1) の条件をみたす連続な $\\Phi$ があることを示せ．\n\\item $\\{f_n\\}$ が一様可積分で，ほとんどいたるところ $f_n\\to f$ なら，$f$ は可積分で $\\displaystyle\\int_0^1|f_n-f|\\,dx\\to0$ であることを示せ．\n\\item $n\\ge2$ に対し，$f_n$ を，$0<x<\\dfrac1n$ で $\\dfrac n{\\log n}$，ほかで $0$ の関数とする．$\\{f_n\\}_{n\\ge2}$ は一様可積分だが，すべての $n$ で $|f_n|\\le F$ となる可積分関数 $F$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\int f_n\\log(1+f_n)\\approx\\frac{\\log n-\\log\\log n}{\\log n}\\le1$，$\\int f_n=\\frac1{\\log n}\\to0$　(4) $n\\mathbf 1_{(0,1/n)}$"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $M$ を $\\Phi(t)\\ge Kt$（$t\\ge M$）にとり，$\\int_E|f_n|\\le M|E|+\\frac1K\\sup\\int\\Phi(|f_n|)$．\n(2) エゴロフで一様収束する集合と小さい集合に分ける．"
+    "tex": "(1) $B=\\sup_n\\int_0^1\\Phi(|f_n|)\\,dx$ とする．$K>0$ に対し，$s>M$ なら $\\Phi(s)\\ge Ks$ となる $M$ をとると，すべての $n$ で\n\\[\\int_{\\{|f_n|>M\\}}|f_n|\\,dx\\le\\frac1K\\int_{\\{|f_n|>M\\}}\\Phi(|f_n|)\\,dx\\le\\frac BK.\\]\n$K$ は任意なので，一様可積分である．\n\n(2) $M_1<M_2<\\cdots$，$M_j\\to\\infty$ を，$\\sup_n\\int_{\\{|f_n|>M_j\\}}|f_n|\\,dx\\le2^{-j}$ となるように選び，$\\Phi(s)=\\sum_{j=1}^\\infty\\max\\{s-M_j,0\\}$ とおく．有界な範囲では有限和なので，$\\Phi$ は連続である．$s\\ge2M_J$ なら，$j\\le J$ で $s-M_j\\ge\\frac s2$ なので，$\\Phi(s)\\ge\\frac{Js}2$．よって $\\frac{\\Phi(s)}s\\to\\infty$．また\n\\[\\int_0^1\\Phi(|f_n|)\\,dx=\\sum_{j=1}^\\infty\\int_{\\{|f_n|>M_j\\}}(|f_n|-M_j)\\,dx\\le\\sum_{j=1}^\\infty2^{-j}=1.\\]\n\n(3) $\\varepsilon>0$ に対し，$M$ を，すべての $n$ で $\\int_{\\{|f_n|>M\\}}|f_n|\\,dx\\le\\varepsilon$ となるようにとる．$\\int_0^1|f_n|\\,dx\\le M+\\varepsilon$ なので，ファトゥの補題から $f$ は可積分である．$M$ を大きくとり直して，$\\int_{\\{|f|>M\\}}|f|\\,dx\\le\\varepsilon$ も成り立つとしてよい．\n\n$\\tau(s)=\\max\\{-M,\\min\\{s,M\\}\\}$ とする（$f_n$ が複素数値のときは実部と虚部に分ける）．$|s-\\tau(s)|$ は，$|s|\\le M$ で $0$，$|s|>M$ で $|s|$ 以下なので\n\\[\\int_0^1|f_n-f|\\,dx\\le\\int_0^1|f_n-\\tau(f_n)|\\,dx+\\int_0^1|\\tau(f_n)-\\tau(f)|\\,dx+\\int_0^1|\\tau(f)-f|\\,dx\\le2\\varepsilon+\\int_0^1|\\tau(f_n)-\\tau(f)|\\,dx.\\]\n$\\tau$ は連続で $|\\tau|\\le M$ だから，ルベーグの収束定理により，最後の積分は $0$ に収束する．$\\varepsilon$ は任意なので，$\\int_0^1|f_n-f|\\,dx\\to0$．\n\n(4) $\\int_0^1f_n\\,dx=\\frac1{\\log n}\\to0$ である．$\\varepsilon>0$ とし，$n\\ge n_0$ で $\\frac1{\\log n}\\le\\varepsilon$ とする．$M$ を，$n<n_0$ の $\\frac n{\\log n}$ の最大値より大きくとると，$n<n_0$ では $\\int_{\\{f_n>M\\}}f_n\\,dx=0$，$n\\ge n_0$ では $\\varepsilon$ 以下である．よって，一様可積分である．\n\nすべての $n$ で $f_n\\le F$ とすると，$\\frac1{n+1}\\le x<\\frac1n$ で $F(x)\\ge f_n(x)=\\frac n{\\log n}$ なので\n\\[\\int_0^1F\\,dx\\ge\\sum_{n=2}^\\infty\\frac n{\\log n}\\left(\\frac1n-\\frac1{n+1}\\right)=\\sum_{n=2}^\\infty\\frac1{(n+1)\\log n}=\\infty.\\]\nよって，可積分な $F$ はない．"
    }
   ],
   "idea": {
-   "tex": "(1) $M$ を $\\Phi(t)\\ge Kt$（$t\\ge M$）にとり，$\\int_E|f_n|\\le M|E|+\\frac1K\\sup\\int\\Phi(|f_n|)$．\n(2) エゴロフで一様収束する集合と小さい集合に分ける．"
+   "tex": "大きい値の部分の積分が $n$ によらずそろって小さいので，大きい値だけを切り落とせば有界な関数の列になる．(2) では，切り落とす高さを順に上げながら，$1$ 次式の部分を足し合わせて $\\Phi$ を作る．"
   },
   "methods": [],
   "tags": [

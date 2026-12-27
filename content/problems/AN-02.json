@@ -6708,23 +6708,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 35,
-  "theme": "近似解からの陰関数の構成（アルティン型の具体例）",
-  "topic": "近似解からの陰関数の構成（アルティン型の具体例）",
+  "theme": "陰関数定理が使えない点での陰関数",
+  "topic": "陰関数定理が使えない点での陰関数",
   "statement": {
-   "tex": "$f(x,y)=y^2-x^2(1+x)$，$g(x)=x$ を $|x|<1/2$ で考える．\n\\begin{enumerate}\n\\item $f(x,g(x))\\equiv0\\pmod{(f_y(x,g(x)))^2}$（滑らかな関数環で）を確かめよ．$f_y(0,0)=0$ なので通常の陰関数定理は使えないことに注意せよ．\n\\item $q=g+f_y(x,g)h$ とおいて $f(x,q)=0$ を $h$ について解き，$q(0)=0$ となる滑らかな $q$ を求めよ．\n\\item $q\\equiv g\\pmod{f_y(x,g)}$ を確かめ，$f(x,y)=0$ の原点の近くの解の枝がちょうど $2$ 本であることと照らし合わせよ．\n\\end{enumerate}"
+   "tex": "$f(x,y)$ を，$\\mathbb R^2$ の原点の近くで $C^\\infty$ 級の関数，$g(x)$ を，$x=0$ の近くで $C^\\infty$ 級で $g(0)=0$ をみたす関数とする．$\\delta(x)=\\dfrac{\\partial f}{\\partial y}(x,g(x))$ とおく．\n\\begin{enumerate}\n\\item $x=0$ の近くで $C^\\infty$ 級の関数 $k(x)$ があって，$f(x,g(x))=\\delta(x)^2k(x)$，$k(0)=0$ が成り立つとする．$x=0$ の近くで $C^\\infty$ 級の関数 $h(x)$ で，$h(0)=0$ をみたし，$q(x)=g(x)+\\delta(x)h(x)$ とすると $f(x,q(x))=0$ となるものがあることを示せ．\n\\item $f(x,y)=y^2-x^2(1+x)$ のとき，$f(0,0)=0$ だが，原点で陰関数定理は使えないことを確かめよ．$g(x)=x$ として (1) を使い，$q(x)$ を求めよ．\n\\item $f(x,y)=y^2-x^3$，$g(x)=x$ のとき，$f(x,g(x))=\\delta(x)k_1(x)$ となる $C^\\infty$ 級の $k_1$ で $k_1(0)=0$ をみたすものがあるが，$x=0$ の近くの全体で $f(x,q(x))=0$ となる関数 $q$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f(x,x)=-x^3=(-x/4)(2x)^2$．　(2) $(1+2h)^2=1+x$ より $h=(\\sqrt{1+x}-1)/2$，$q=x\\sqrt{1+x}$．　(3) $q-g=x(\\sqrt{1+x}-1)=2x\\cdot h$．枝は $y=\\pm x\\sqrt{1+x}$ で，$g=x$ に近い方が選ばれる．"
+   "tex": "(1)(3) 証明 (2) $q(x)=x\\sqrt{1+x}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f(x,g+f_yh)=f(x,g)+f_y^2h+f_y^2h^2\\cdot(\\text{定数})$ と展開し，$f_y^2$ で割って $h$ の通常の陰関数定理に帰着する．"
+    "tex": "(1) テイラーの定理から，$y$ について\n\\[f(x,g(x)+v)=f(x,g(x))+\\delta(x)v+v^2r(x,v),\\qquad r(x,v)=\\int_0^1(1-s)\\frac{\\partial^2f}{\\partial y^2}(x,g(x)+sv)\\,ds\\]\nで，$r$ は $(0,0)$ の近くで $C^\\infty$ 級である．$v=\\delta(x)h$ とすると\n\\[f(x,g(x)+\\delta(x)h)=\\delta(x)^2\\,\\{k(x)+h+h^2r(x,\\delta(x)h)\\}.\\]\n$\\{\\ \\}$ の中を $\\Psi(x,h)$ とおくと，$\\Psi$ は，$|x|,|h|$ が十分小さいところで $C^\\infty$ 級で，$\\Psi(0,0)=k(0)=0$，$\\frac{\\partial\\Psi}{\\partial h}(0,0)=1$．よって，陰関数定理から，$x=0$ の近くで $C^\\infty$ 級の $h(x)$ で，$h(0)=0$，$\\Psi(x,h(x))=0$ をみたすものがある．この $h$ について $f(x,q(x))=\\delta(x)^2\\Psi(x,h(x))=0$ である．\n\n(2) $f(0,0)=0$，$\\frac{\\partial f}{\\partial y}=2y$，$\\frac{\\partial f}{\\partial x}=-2x-3x^2$ は，原点でどちらも $0$ なので，$y$ についても $x$ についても陰関数定理は使えない．$g(x)=x$ とすると，$\\delta(x)=2x$，$f(x,x)=-x^3=(2x)^2\\cdot\\left(-\\frac x4\\right)$ なので，$k(x)=-\\frac x4$ で，(1) の仮定がみたされる．$\\frac{\\partial^2f}{\\partial y^2}=2$ から $r=1$ で，$h$ の方程式は\n\\[h^2+h-\\frac x4=0,\\qquad h(0)=0.\\]\nよって $h(x)=\\frac{-1+\\sqrt{1+x}}2$ で，$q(x)=x+2x\\cdot h(x)=\\boldsymbol{x\\sqrt{1+x}}$．\n\n(3) $\\delta(x)=2x$，$f(x,x)=x^2-x^3=2x\\cdot\\frac{x-x^2}2$ なので，$k_1(x)=\\frac{x-x^2}2$ は条件をみたす．しかし，$x<0$ なら $x^3<0$ で，$y^2=x^3$ をみたす実数 $y$ はないので，$x=0$ の近くの全体で $f(x,q(x))=0$ となる関数 $q$ はない．（$f(x,x)=\\delta(x)^2\\cdot\\frac{1-x}4$ で，$\\delta(x)^2$ で割った関数の $x=0$ での値は $\\frac14\\ne0$ だから，(1) の仮定はみたされない．）"
    }
   ],
   "idea": {
-   "tex": "$f(x,g+f_yh)=f(x,g)+f_y^2h+f_y^2h^2\\cdot(\\text{定数})$ と展開し，$f_y^2$ で割って $h$ の通常の陰関数定理に帰着する．"
+   "tex": "$f(x,g+\\delta h)$ を $\\delta h$ について展開すると，1次の項は $\\delta\\cdot\\delta h$ なので，すべての項が $\\delta^2$ で割り切れる．割った式は，$h$ について普通の陰関数定理が使える形になる．"
   },
   "methods": [],
   "tags": [

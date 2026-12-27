@@ -2500,23 +2500,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb R^2\\setminus\\{0\\}$ 上の閉形式：$\\frac{-y\\,dx+x\\,dy}{x^2+y^2}$ は完全でなく，閉形式は周回積分 0 で完全",
-  "topic": "$\\mathbb R^2\\setminus\\{0\\}$ 上の閉形式：$\\frac{-y\\,dx+x\\,dy}{x^2+y^2}$ は完全でなく，閉形式は周回積分 0 で完全",
+  "theme": "点を除いた平面の上の閉1形式",
+  "topic": "点を除いた平面の上の閉1形式",
   "statement": {
-   "tex": "$\\Omega=\\mathbb R^2\\setminus\\{0\\}$，$\\eta=\\dfrac{-y\\,dx+x\\,dy}{x^2+y^2}$ とする．\n\\begin{enumerate}\n  \\item $d\\eta=0$ を示し，単位円周上の積分 $\\oint\\eta$ を求めて $\\eta$ が $\\Omega$ 上完全でないことを示せ．\n  \\item $\\Omega$ から負の実軸を除いた領域では $\\eta=d\\theta$（$\\theta$ は偏角）と書けることを示せ．\n  \\item $\\Omega$ 上の $C^1$ 級閉 1 形式 $\\omega$ が完全であるための必要十分条件は $\\oint_{S^1}\\omega=0$ であることを示せ．\n  \\item 任意の閉 1 形式 $\\omega$ は $\\omega=c\\,\\eta+d\\phi$ と一意的な $c$ で書けることを示せ．\n\\end{enumerate}"
+   "tex": "$\\Omega=\\mathbb R^2\\setminus\\{(0,0)\\}$ の上の1次微分形式を $\\eta=\\dfrac{-y\\,dx+x\\,dy}{x^2+y^2}$ とし，$C$ を，正の向きの単位円周とする．微分形式は $C^\\infty$ 級とする．閉1形式の閉曲線に沿った積分は，閉曲線を連続的に変形しても変わらない．また，$\\Omega$ の中のどの閉曲線も，$\\Omega$ の中で，$C$ を整数回まわる閉曲線に連続的に変形できる．これらを用いてよい．\n\\begin{enumerate}\n\\item $d\\eta=0$ を示し，$\\eta=d\\phi$ となる $\\Omega$ の上の関数 $\\phi$ はないことを示せ．\n\\item $\\Omega$ の上の閉1形式 $\\omega$ について，$\\omega=d\\phi$ となる $\\Omega$ の上の関数 $\\phi$ があることと，$\\displaystyle\\oint_C\\omega=0$ であることは，同値であることを示せ．\n\\item $\\Omega$ の上のどの閉1形式 $\\omega$ も，定数 $c$ と関数 $\\phi$ によって $\\omega=c\\,\\eta+d\\phi$ と表され，$c$ はただ1つに決まることを示せ．\n\\item $\\Omega_2=\\mathbb R^2\\setminus\\{(0,0),(3,0)\\}$ とし，$\\eta_2$ を，$\\eta$ を $x$ 方向に $3$ だけ平行移動した，$(3,0)$ の外で定義された1次微分形式とする．$\\Omega_2$ の上のどの閉1形式 $\\omega$ も，$\\omega=c_1\\eta+c_2\\eta_2+d\\phi$（$c_1,c_2$ は定数，$\\phi$ は $\\Omega_2$ の上の関数）と表されることを示し，$c_1,c_2$ を $\\omega$ の積分で表せ．$\\Omega_2$ の基本群は，除いた2点のまわりを1周ずつする閉曲線の類で生成されることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2\\pi$　(2)(3) 証明　(4) $c=\\frac1{2\\pi}\\oint_{S^1}\\omega$"
+   "tex": "(1)(2)(3) 証明 (4) 証明，$c_1=\\dfrac1{2\\pi}\\displaystyle\\oint_C\\omega$，$c_2=\\dfrac1{2\\pi}\\displaystyle\\oint_{C_2}\\omega$（$C_2$ は $(3,0)$ を中心とする正の向きの単位円周）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 直接計算．$x=\\cos t,y=\\sin t$ で $\\int_0^{2\\pi}dt$．完全なら閉曲線上の積分は $0$．\n(3) 必要は明らか．十分：$\\phi(p)=\\int_{\\gamma_p}\\omega$（$(1,0)$ から $p$ への道）が道によらないことを示す．$\\Omega$ の 2 つの道の差は単位円周の整数回の周回とホモトピックで，閉形式の積分はホモトピー不変．\n(4) $\\omega-c\\eta$ に (3)．"
+    "tex": "(1) $r^2=x^2+y^2$ とすると，$\\frac{\\partial}{\\partial x}\\frac x{r^2}=\\frac{y^2-x^2}{r^4}$，$\\frac{\\partial}{\\partial y}\\frac{-y}{r^2}=\\frac{y^2-x^2}{r^4}$ なので\n\\[d\\eta=\\left(\\frac{\\partial}{\\partial x}\\frac x{r^2}-\\frac{\\partial}{\\partial y}\\frac{-y}{r^2}\\right)dx\\wedge dy=0.\\]\n$C$ を $x=\\cos t$，$y=\\sin t$ と表すと，$\\oint_C\\eta=\\int_0^{2\\pi}(\\sin^2t+\\cos^2t)\\,dt=2\\pi$．$\\eta=d\\phi$ なら，閉曲線に沿った積分は $0$ なので，矛盾する．\n\n(2) $\\omega=d\\phi$ なら $\\oint_C\\omega=0$ である．逆に，$\\oint_C\\omega=0$ とする．$\\Omega$ の閉曲線は，$C$ を $k$ 回まわる閉曲線に変形できるので，それに沿った $\\omega$ の積分は $k\\oint_C\\omega=0$．よって，点 $p_0=(1,0)$ から $p\\in\\Omega$ までの道に沿った積分は，道によらず $p$ だけで決まる（2つの道の差は閉曲線である）．これを $\\phi(p)$ とする．$\\omega=P\\,dx+Q\\,dy$ とすると，$p$ の近くで $x$ 軸に平行な線分を道に加えて\n\\[\\frac{\\phi(x+h,y)-\\phi(x,y)}h=\\frac1h\\int_0^hP(x+s,y)\\,ds\\to P(x,y)\\quad(h\\to0).\\]\n$y$ 方向も同じで，$\\frac{\\partial\\phi}{\\partial x}=P$，$\\frac{\\partial\\phi}{\\partial y}=Q$．よって，$\\phi$ は $C^\\infty$ 級で $d\\phi=\\omega$．\n\n(3) $c=\\frac1{2\\pi}\\oint_C\\omega$ とすると，$\\omega-c\\,\\eta$ は閉で，$\\oint_C(\\omega-c\\,\\eta)=0$ だから，(2) により $\\omega-c\\,\\eta=d\\phi$ と書ける．逆に，$\\omega=c\\,\\eta+d\\phi$ なら，$C$ に沿って積分して $\\oint_C\\omega=2\\pi c$ なので，$c$ はただ1つに決まる．\n\n(4) $C_2$ を，$(3,0)$ を中心とする正の向きの単位円周とする．$C$ とその内部は $(3,0)$ を含まず，$\\eta_2$ はそこで閉だから，$C$ を1点に縮めて $\\oint_C\\eta_2=0$．同じように $\\oint_{C_2}\\eta=0$．(1) と同じ計算で $\\oint_{C_2}\\eta_2=2\\pi$．\n\\[\\boldsymbol{c_1=\\frac1{2\\pi}\\oint_C\\omega,\\qquad c_2=\\frac1{2\\pi}\\oint_{C_2}\\omega}\\]\nとし，$\\omega'=\\omega-c_1\\eta-c_2\\eta_2$ とすると，$\\omega'$ は $\\Omega_2$ の上の閉1形式で，$\\oint_C\\omega'=\\oint_{C_2}\\omega'=0$．$\\Omega_2$ のどの閉曲線も，基点からの道で $C,C_2$ とつないだ閉曲線とその逆向きを，何個か続けてたどったものに連続的に変形できる．つなぐ道の部分の積分は往復で消えるので，閉曲線に沿った $\\omega'$ の積分は，$\\oint_C\\omega'$ と $\\oint_{C_2}\\omega'$ の整数倍の和で，$0$ である．よって，(2) と同じように，$\\omega'=d\\phi$ となる $\\phi$ がある．\n\nまた，$\\omega=c_1\\eta+c_2\\eta_2+d\\phi$ を $C,C_2$ に沿って積分すると，$c_1,c_2$ は上の値に限ることが分かる．"
    }
   ],
   "idea": {
-   "tex": "(1) 直接計算．$x=\\cos t,y=\\sin t$ で $\\int_0^{2\\pi}dt$．完全なら閉曲線上の積分は $0$．\n(3) 必要は明らか．十分：$\\phi(p)=\\int_{\\gamma_p}\\omega$（$(1,0)$ から $p$ への道）が道によらないことを示す．$\\Omega$ の 2 つの道の差は単位円周の整数回の周回とホモトピックで，閉形式の積分はホモトピー不変．\n(4) $\\omega-c\\eta$ に (3)．"
+   "tex": "$\\omega=d\\phi$ となる $\\phi$ は，基点からの道に沿った積分で作る．積分が道によらないことは，どの閉曲線に沿った積分も $0$ であることと同じで，それは基本的な円周だけで確かめればよい．"
   },
   "methods": [],
   "tags": [

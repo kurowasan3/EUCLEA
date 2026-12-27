@@ -3094,23 +3094,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb Q(\\sqrt{a+\\sqrt b})$ のガロア性：$(a,b)=(2,2)$ は巡回（$\\mathbb Z/4$），$(1,2)$ は非ガロア（閉包は $D_4$），$(3,5)$ は $V_4$（$\\sqrt{3+\\sqrt5}=\\frac{\\sqrt{10}+\\sqrt2}2$）",
-  "topic": "$\\mathbb Q(\\sqrt{a+\\sqrt b})$ のガロア性：$(a,b)=(2,2)$ は巡回（$\\mathbb Z/4$），$(1,2)$ は非ガロア（閉包は $D_4$），$(3,5)$ は $V_4$（$\\sqrt{3+\\sqrt5}=\\frac{\\sqrt{10}+\\sqrt2}2$）",
+  "theme": "$\\sqrt{a+\\sqrt b}$ で生成される体",
+  "topic": "$\\sqrt{a+\\sqrt b}$ で生成される体",
   "statement": {
-   "tex": "$a,b$ を正の整数，$b$ は平方数でないとし，$\\alpha=\\sqrt{a+\\sqrt b}$，$\\beta=\\sqrt{a-\\sqrt b}$ とする．\n\\begin{enumerate}\n  \\item $\\alpha\\beta=\\sqrt{a^2-b}$ を用いて，$\\mathbb Q(\\alpha)/\\mathbb Q$ がガロアであるための条件を $a^2-b$ と $b(a^2-b)$ で述べよ．\n  \\item $(a,b)=(2,2)$，$(1,2)$，$(3,5)$ のそれぞれについてガロアかどうか，ガロアならガロア群を答えよ．\n  \\item $(1,2)$ のとき $\\beta\\notin\\mathbb Q(\\alpha)$ を示し，ガロア閉包の次数を求めよ．\n\\end{enumerate}"
+   "tex": "$a,b$ を有理数とし，$b$ は有理数の2乗でないとする．$K=\\mathbb Q(\\sqrt b)$，$c=a^2-b$ とし，$\\alpha$ を $\\alpha^2=a+\\sqrt b$，$\\beta$ を $\\beta^2=a-\\sqrt b$ をみたす複素数とする．$\\alpha\\notin K$ とする．\n\\begin{enumerate}\n\\item $[\\mathbb Q(\\alpha):\\mathbb Q]=4$ であり，$\\mathbb Q$ 上の $\\alpha$ の共役は $\\pm\\alpha,\\pm\\beta$ であることを示せ．\n\\item $\\mathbb Q(\\alpha)/\\mathbb Q$ がガロア拡大であるための必要十分条件は，$c$ または $bc$ が有理数の2乗であることを示せ．\n\\item (2) の条件がみたされるとき，ガロア群を，$c$ が有理数の2乗である場合と，$bc$ が有理数の2乗である場合に分けて求めよ．\n\\item $(a,b)=(2,2),(1,2),(3,5)$ のそれぞれについて，$\\mathbb Q(\\alpha)$ を含む最小の，$\\mathbb Q$ のガロア拡大の次数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a^2-b$ が平方なら $V_4$，$b(a^2-b)$ が平方なら $\\mathbb Z/4$　(2) $(2,2)$：$\\mathbb Z/4$；$(1,2)$：ガロアでない；$(3,5)$：$V_4$　(3) $\\mathbb Q(\\alpha)\\subset\\mathbb R$ だが $\\beta\\in i\\mathbb R$；8 次（$D_4$）"
+   "tex": "(1)(2) 証明 (3) $c$ が2乗なら $(\\mathbb Z/2\\mathbb Z)^2$，$bc$ が2乗なら $\\mathbb Z/4\\mathbb Z$ (4) 順に $4,8,4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ガロア $\\iff\\beta\\in\\mathbb Q(\\alpha)\\iff\\sqrt{a^2-b}\\in\\mathbb Q(\\alpha)$．\n(2) $(3,5)$：$\\frac{(\\sqrt{10}+\\sqrt2)^2}4=3+\\sqrt5$．"
+    "tex": "$\\alpha^2=a+\\sqrt b$ から $\\sqrt b\\in\\mathbb Q(\\alpha)$ で，$\\mathbb Q(\\alpha)=K(\\alpha)$ である．\n\n(1) $\\alpha\\notin K$，$\\alpha^2\\in K$ なので $[K(\\alpha):K]=2$，$[K:\\mathbb Q]=2$ から $[\\mathbb Q(\\alpha):\\mathbb Q]=4$．$\\alpha$ は4次の多項式 $(x^2-a)^2-b=(x^2-\\alpha^2)(x^2-\\beta^2)$ の根なので，これが最小多項式で，共役は $\\pm\\alpha,\\pm\\beta$ である．\n\n(2) 共役がすべて $\\mathbb Q(\\alpha)$ に属することが条件なので，$\\beta\\in K(\\alpha)$ と同値である．$\\sqrt b\\mapsto-\\sqrt b$ で定まる $K$ の自己同型を考えると，$\\beta\\in K$ なら $\\beta^2=a-\\sqrt b$ が $K$ の2乗で，その共役 $a+\\sqrt b$ も $K$ の2乗となり，$\\alpha\\in K$ となって矛盾する．よって $\\beta\\notin K$ である．\n\n$\\beta=u+v\\alpha$（$u,v\\in K$）とすると，$\\beta^2=u^2+v^2\\alpha^2+2uv\\alpha\\in K$ から $uv=0$ で，$\\beta\\notin K$ から $v\\ne0$，$u=0$．よって $\\alpha\\beta=v\\alpha^2\\in K$．逆に，$\\alpha\\beta\\in K$ なら $\\beta\\in K(\\alpha)$．$(\\alpha\\beta)^2=(a+\\sqrt b)(a-\\sqrt b)=c$ なので，条件は，$c$ が $K$ の元の2乗であることと同値である．$c=(p+q\\sqrt b)^2$（$p,q\\in\\mathbb Q$）なら $pq=0$ で，$c=p^2$ または $c=q^2b$，すなわち $bc=(qb)^2$ となる．逆に，$c$ か $bc$ が有理数の2乗なら，$c$ は $K$ の元の2乗である．\n\n(3) ガロア群 $G$ の位数は $4$ で，$\\tau$ を $\\tau(\\alpha)=\\beta$ となる $G$ の元とする．$\\tau(\\alpha^2)=\\beta^2$ から $\\tau(\\sqrt b)=-\\sqrt b$．\n\n・$c$ が有理数の2乗のとき，$\\alpha\\beta\\in\\mathbb Q$ なので，$\\beta\\,\\tau(\\beta)=\\tau(\\alpha\\beta)=\\alpha\\beta$ から $\\tau(\\beta)=\\alpha$．よって $\\tau^2=1$．$\\tau'(\\alpha)=-\\beta$ となる $\\tau'$ についても，$-\\beta\\,\\tau'(\\beta)=\\alpha\\beta$ から $\\tau'(\\beta)=-\\alpha$ で，$\\tau'^2=1$．$\\alpha\\mapsto-\\alpha$ となる元の位数も $2$ なので，$G\\cong\\boldsymbol{(\\mathbb Z/2\\mathbb Z)^2}$．\n\n・$bc$ が有理数の2乗のとき，$c\\ne0$ なので $\\alpha\\beta=q\\sqrt b$（$q\\in\\mathbb Q$，$q\\ne0$）で，$\\beta\\,\\tau(\\beta)=\\tau(\\alpha\\beta)=-\\alpha\\beta$ から $\\tau(\\beta)=-\\alpha$．$\\tau^2(\\alpha)=-\\alpha$ なので $\\tau$ の位数は $4$ で，$G\\cong\\boldsymbol{\\mathbb Z/4\\mathbb Z}$．\n\n（$b$ は2乗でないので，2つの場合が同時に起こることはない．）\n\n(4) まず，$\\alpha\\notin K$ を確かめる．$\\alpha=p+q\\sqrt b\\in K$ なら，$a+\\sqrt b=(p+q\\sqrt b)^2$ とその共役の積から，$c=(p^2-bq^2)^2$ は有理数の2乗である．$(2,2)$ では $c=2$，$(1,2)$ では $c=-1$ なので，$\\alpha\\notin K$．$(3,5)$ では，$p^2+5q^2=3$，$2pq=1$ から $4p^4-12p^2+5=0$，$p^2=\\frac12,\\frac52$ となり，有理数 $p$ はないので，$\\alpha\\notin K$．\n\n・$(2,2)$：$bc=4$ は2乗なので，$\\mathbb Q(\\alpha)$ 自身がガロア拡大で，次数は $\\boldsymbol4$．\n\n・$(1,2)$：$c=-1$，$bc=-2$ はどちらも2乗でないので，ガロア拡大でない．最小のガロア拡大は $\\mathbb Q(\\alpha,\\beta)$ で，$\\beta\\notin\\mathbb Q(\\alpha)$，$\\beta^2\\in\\mathbb Q(\\alpha)$ から，次数は $4\\cdot2=\\boldsymbol8$．\n\n・$(3,5)$：$c=4$ は2乗なので，次数は $\\boldsymbol4$．"
    }
   ],
   "idea": {
-   "tex": "(1) ガロア $\\iff\\beta\\in\\mathbb Q(\\alpha)\\iff\\sqrt{a^2-b}\\in\\mathbb Q(\\alpha)$．\n(2) $(3,5)$：$\\frac{(\\sqrt{10}+\\sqrt2)^2}4=3+\\sqrt5$．"
+   "tex": "ガロア拡大かどうかは，$\\beta$ が $\\mathbb Q(\\alpha)=K(\\alpha)$ に属するかどうかで決まる．$(\\alpha\\beta)^2=c$ なので，問題は $c$ が $K$ で2乗になるかどうかに帰着する．"
   },
   "methods": [],
   "tags": [
