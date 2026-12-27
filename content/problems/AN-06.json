@@ -1793,23 +1793,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "境界条件で変わる微分作用素のスペクトル",
-  "topic": "境界条件で変わる微分作用素のスペクトル",
+  "theme": "境界条件と微分作用素",
+  "topic": "境界条件と微分作用素",
   "statement": {
-   "tex": "$X=L^1([0,1])$ 上の作用素 $Tx=x'$ を考える．\n\\begin{enumerate}\n  \\item $D(T_0)=\\{x\\in C^1([0,1])\\mid x(0)=0\\}$ とする．任意の $\\lambda\\in\\mathbb C$ に対し $\\lambda-T_0$ は単射で，逆作用素 $(\\lambda-T_0)^{-1}f(t)=-\\int_0^te^{\\lambda(t-s)}f(s)ds$ が（$C([0,1])$ の $f$ に対して定義され）有界に延長されることを示せ．\n  \\item $D(T_p)=\\{x\\in C^1\\mid x(0)=x(1)\\}$ のとき，$\\lambda-T_p$ が単射でない $\\lambda$ をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$X=L^1([0,1])$（複素数値）とし，$[0,1]$ の上の絶対連続な関数の全体を $W$ とする．$x\\in W$ はほとんどすべての点で微分でき，$x^\\prime\\in X$，$x(t)=x(0)+\\displaystyle\\int_0^tx^\\prime(s)ds$ である．逆に，$X$ の元の不定積分は $W$ に属する．複素数 $a$ に対し\n\\[D_a=\\{x\\in W\\mid x(1)=a\\,x(0)\\},\\qquad D_\\infty=\\{x\\in W\\mid x(0)=0\\}\\]\nとおく．複素数 $\\lambda$ について，$x\\mapsto\\lambda x-x^\\prime$ を考える．\n\\begin{enumerate}\n\\item $f\\in X$ とする．$\\lambda x-x^\\prime=f$ をみたす $x\\in W$ をすべて求めよ．\n\\item $x\\mapsto\\lambda x-x^\\prime$ は，どの $\\lambda$ についても，$D_\\infty$ から $X$ への全単射で，その逆写像は，$X$ から $X$ への写像として有界であることを示せ．\n\\item $x\\mapsto\\lambda x-x^\\prime$ が，$D_a$ から $X$ への全単射となるための，$\\lambda$ の必要十分条件を求めよ．また，そうでない $\\lambda$ をすべて求めよ．\n\\item $W$ から $X$ への写像としても，$\\{x\\in W\\mid x(0)=x(1)=0\\}$ から $X$ への写像としても，$x\\mapsto\\lambda x-x^\\prime$ が全単射となる $\\lambda$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明（スペクトルは空）　(2) $\\lambda\\in2\\pi i\\mathbb Z$（固有関数 $e^{\\lambda t}$）"
+   "tex": "(1) $x(t)=Ce^{\\lambda t}-\\displaystyle\\int_0^te^{\\lambda(t-s)}f(s)ds$（$C$ は定数） (2)(4) 証明 (3) 条件は $e^\\lambda\\ne a$．そうでない $\\lambda$ は，$a=0$ ならなく，$a\\ne0$ なら $\\log|a|+i(\\arg a+2\\pi n)$（$n$ は整数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\lambda x-x'=f$，$x(0)=0$ の解は定数変化法で $x(t)=-\\int_0^te^{\\lambda(t-s)}f(s)ds$，一意．$\\|x\\|_1\\leqq e^{|\\lambda|}\\|f\\|_1$（$|e^{\\lambda(t-s)}|\\leqq e^{|\\mathrm{Re}\\lambda|}$ とフビニ）．\n(2) $x'=\\lambda x$，$x(0)=x(1)$：$x=ce^{\\lambda t}$，$e^\\lambda=1\\iff\\lambda\\in2\\pi i\\mathbb Z$．"
+    "tex": "(1) $y(t)=e^{-\\lambda t}x(t)$ とおくと，$y$ も絶対連続で，$y'=e^{-\\lambda t}(x'-\\lambda x)=-e^{-\\lambda t}f$．よって $y(t)=y(0)-\\int_0^te^{-\\lambda s}f(s)ds$ で，$C=y(0)=x(0)$ とおくと\n\\[\\boldsymbol{x(t)=Ce^{\\lambda t}-\\int_0^te^{\\lambda(t-s)}f(s)ds}\\quad(C\\ \\text{は定数}).\\]\n逆に，この $x$ は $W$ に属し，方程式をみたす．\n\n(2) $x(0)=C$ なので，$D_\\infty$ の解は $C=0$ のただ1つで，全単射である．逆写像を $f\\mapsto x$ とすると，$0\\le s\\le t\\le1$ で $|e^{\\lambda(t-s)}|\\le e^{|\\lambda|}$ だから\n\\[\\int_0^1|x(t)|dt\\le e^{|\\lambda|}\\int_0^1\\int_0^t|f(s)|ds\\,dt\\le e^{|\\lambda|}\\int_0^1|f(s)|ds\\]\nで，有界である．\n\n(3) (1) の $x$ が $x(1)=a\\,x(0)$ をみたす条件は\n\\[(e^\\lambda-a)C=\\int_0^1e^{\\lambda(1-s)}f(s)ds.\\]\n$e^\\lambda\\ne a$ なら，どの $f$ についても $C$ がただ1つ決まり，全単射である．$e^\\lambda=a$ なら，$f=0$ のとき $C$ は任意なので，単射でない．よって，条件は $\\boldsymbol{e^\\lambda\\ne a}$ である．そうでない $\\lambda$ は，$\\boldsymbol{a=0}$ \\textbf{ならなく}，$\\boldsymbol{a\\ne0}$ \\textbf{なら} $\\boldsymbol{\\log|a|+i(\\arg a+2\\pi n)}$（$n$ は整数）である．\n\n(4) $W$ の上では，$x=e^{\\lambda t}\\ne0$ が $\\lambda x-x'=0$ をみたすので，単射でない．$x(0)=x(1)=0$ とすると，(1) から $C=0$ で，$\\int_0^1e^{\\lambda(1-s)}f(s)ds=0$ でなければならない．$f(s)=e^{-\\lambda(1-s)}$ ではこの積分は $1$ なので，この $f$ は像に属さず，全射でない．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\lambda x-x'=f$，$x(0)=0$ の解は定数変化法で $x(t)=-\\int_0^te^{\\lambda(t-s)}f(s)ds$，一意．$\\|x\\|_1\\leqq e^{|\\lambda|}\\|f\\|_1$（$|e^{\\lambda(t-s)}|\\leqq e^{|\\mathrm{Re}\\lambda|}$ とフビニ）．\n(2) $x'=\\lambda x$，$x(0)=x(1)$：$x=ce^{\\lambda t}$，$e^\\lambda=1\\iff\\lambda\\in2\\pi i\\mathbb Z$．"
+   "tex": "$e^{-\\lambda t}x(t)$ を微分すると，方程式が積分できる．解は $x(0)$ の値だけの自由度をもつので，境界条件はちょうど1つ必要である．"
   },
   "methods": [],
   "tags": [
@@ -10864,23 +10864,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "共役一次形式の対角評価から全体評価への定数 2 の最良性と実の場合の破綻",
-  "topic": "共役一次形式の対角評価から全体評価への定数 2 の最良性と実の場合の破綻",
+  "theme": "対角の値による形式の評価",
+  "topic": "対角の値による形式の評価",
   "statement": {
-   "tex": "前ヒルベルト空間上の共役一次形式 $\\langle x,y\\rangle$ が $|\\langle x,x\\rangle|\\leqq\\gamma\\|x\\|^2$ をみたせば，複素空間では $|\\langle x,y\\rangle|\\leqq2\\gamma\\|x\\|\\|y\\|$ が成り立つ．\n\\begin{enumerate}\n\\item $\\mathbb{C}^2$ 上の $\\langle x,y\\rangle=x_1\\bar y_2$ について，最小の $\\gamma$ と $\\sup\\{|\\langle x,y\\rangle|;\\ \\|x\\|=\\|y\\|=1\\}$ を求め，定数 $2$ は改良できないことを示せ．\n\\item $\\langle x,y\\rangle$ がエルミット形式なら定数は $\\gamma$ でよいことを示せ．\n\\item 有限個を除いて $0$ である実数列の空間（$\\ell^2$ ノルム）で $\\langle x,y\\rangle=\\sum_n n(x_{2n-1}y_{2n}-x_{2n}y_{2n-1})$ を考え，実空間では対角評価から有界性が出ないことを示せ．\n\\end{enumerate}"
+   "tex": "$X$ を複素数体の上の内積空間（完備とは限らない），$a:X\\times X\\to\\mathbb C$ を，第1変数について線形，第2変数について共役線形な写像とする．ある $\\gamma\\ge0$ で，すべての $x\\in X$ について $|a(x,x)|\\le\\gamma\\|x\\|^2$ とする．\n\\begin{enumerate}\n\\item すべての $x,y\\in X$ について $|a(x,y)|\\le2\\gamma\\|x\\|\\|y\\|$ を示せ．\n\\item (1) の定数 $2$ を，それより小さい数に替えると成り立たないことを示せ．\n\\item すべての $x,y$ で $a(y,x)=\\overline{a(x,y)}$ なら，$|a(x,y)|\\le\\gamma\\|x\\|\\|y\\|$ であることを示せ．\n\\item 実数体の上の内積空間では，双線形な $a$ について $|a(x,x)|\\le\\gamma\\|x\\|^2$ であっても，$|a(x,y)|\\le M\\|x\\|\\|y\\|$ となる定数 $M$ があるとは限らないことを例で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $|x_1\\bar x_2|\\leqq\\frac12\\|x\\|^2$ で等号可能，最小の $\\gamma=\\frac12$；一方 $\\sup=1=2\\gamma$（$x=e_1,y=e_2$）．　(2) $4\\Re\\langle x,y\\rangle=\\langle x+y,x+y\\rangle-\\langle x-y,x-y\\rangle$ と中線定理から $|\\Re\\langle x,y\\rangle|\\leqq\\frac\\gamma2(\\|x\\|^2+\\|y\\|^2)$，位相回転と $x\\to\\lambda x,\\ y\\to y/\\lambda$ の最適化で $\\gamma\\|x\\|\\|y\\|$．　(3) $\\langle x,x\\rangle=0$ だから $\\gamma=0$ でよいが，$\\langle e_{2n-1},e_{2n}\\rangle=n\\to\\infty$ で非有界．"
+   "tex": "(1)(3) 証明 (2) 例：$X=\\mathbb C^2$，$a(x,y)=x_1\\overline{y_2}$ (4) 例：有限個を除いて $0$ である実数列の空間（内積 $\\sum x_ny_n$）で，$a(x,y)=\\displaystyle\\sum_{n\\ge1}n(x_{2n-1}y_{2n}-x_{2n}y_{2n-1})$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "複素の場合は $\\langle x,y\\rangle_1=\\frac12(\\langle x,y\\rangle+\\overline{\\langle y,x\\rangle})$，$\\langle x,y\\rangle_2=\\frac1{2i}(\\langle x,y\\rangle-\\overline{\\langle y,x\\rangle})$ のエルミット分解に (2) を適用．実の場合は交代部分が対角に現れない．"
+    "tex": "(1) $x=0$ か $y=0$ なら明らかである．両辺は $x,y$ の正の定数倍について同じ倍率で変わるので，$\\|x\\|=\\|y\\|=1$ としてよい．$a(x+i^ky,x+i^ky)=a(x,x)+a(y,y)+i^{-k}a(x,y)+i^ka(y,x)$ に $i^k$ を掛けて加えると，$\\sum_{k=0}^3i^k=\\sum_{k=0}^3i^{2k}=0$ から\n\\[4a(x,y)=\\sum_{k=0}^3i^k\\,a(x+i^ky,\\,x+i^ky).\\]\nよって\n\\[4|a(x,y)|\\le\\gamma\\sum_{k=0}^3\\|x+i^ky\\|^2=\\gamma\\cdot4(\\|x\\|^2+\\|y\\|^2)=8\\gamma.\\]\n\n(2) $\\boldsymbol{X=\\mathbb C^2}$，$\\boldsymbol{a(x,y)=x_1\\overline{y_2}}$ とすると，$|a(x,x)|=|x_1||x_2|\\le\\frac12\\|x\\|^2$ なので，$\\gamma=\\frac12$ とできる．$x=(1,0)$，$y=(0,1)$ では $|a(x,y)|=1=2\\gamma\\|x\\|\\|y\\|$ なので，$2$ を小さくすることはできない．\n\n(3) $\\|x\\|=\\|y\\|=1$ としてよい．$|\\omega|=1$ となる $\\omega$ を，$a(\\omega x,y)=\\omega a(x,y)=|a(x,y)|$ となるようにとり，$x$ を $\\omega x$ に替えて，$a(x,y)\\ge0$ としてよい．仮定から $a(y,x)=a(x,y)$ で，$a(x\\pm y,x\\pm y)$ は実数だから\n\\[4a(x,y)=a(x+y,x+y)-a(x-y,x-y)\\le\\gamma(\\|x+y\\|^2+\\|x-y\\|^2)=2\\gamma(\\|x\\|^2+\\|y\\|^2)=4\\gamma.\\]\n\n(4) 有限個を除いて $0$ である実数列の空間に，内積 $\\sum x_ny_n$ を入れ，$\\boldsymbol{a(x,y)=\\sum_{n\\ge1}n(x_{2n-1}y_{2n}-x_{2n}y_{2n-1})}$ とする．有限和なので定まり，双線形である．$a(x,x)=0$ なので，$\\gamma=0$ とできる．しかし，第 $k$ 項だけが $1$ の数列を $e_k$ とすると，$\\|e_k\\|=1$，$a(e_{2n-1},e_{2n})=n$ なので，条件をみたす $M$ はない．（(3) の証明は，$a(x,y)=a(y,x)$ なら実数の場合にも成り立つ．この例では $a(y,x)=-a(x,y)$ である．）"
    }
   ],
   "idea": {
-   "tex": "複素の場合は $\\langle x,y\\rangle_1=\\frac12(\\langle x,y\\rangle+\\overline{\\langle y,x\\rangle})$，$\\langle x,y\\rangle_2=\\frac1{2i}(\\langle x,y\\rangle-\\overline{\\langle y,x\\rangle})$ のエルミット分解に (2) を適用．実の場合は交代部分が対角に現れない．"
+   "tex": "$a(x+i^ky,\\,x+i^ky)$（$k=0,1,2,3$）を組み合わせると，$a(x,y)$ だけを取り出せる．実数の場合は，$a(x,x)$ から分からない部分がある．"
   },
   "methods": [],
   "tags": [

@@ -3064,23 +3064,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$O(n)$ の対合 $\\{A^2=I\\}$ は $n+1$ 成分でグラスマン多様体 $\\mathrm{Gr}_k(\\mathbb R^n)$（次元 $k(n-k)$），$U(n)$ の $A^3=I$ は $\\binom{n+2}2$ 成分",
-  "topic": "$O(n)$ の対合 $\\{A^2=I\\}$ は $n+1$ 成分でグラスマン多様体 $\\mathrm{Gr}_k(\\mathbb R^n)$（次元 $k(n-k)$），$U(n)$ の $A^3=I$ は $\\binom{n+2}2$ 成分",
+  "theme": "べき乗が単位行列になる直交行列とユニタリ行列",
+  "topic": "べき乗が単位行列になる直交行列とユニタリ行列",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $M=\\{A\\in O(n)\\mid A^2=I\\}$ の元は固有値 $\\pm1$ の固有空間の直交和で決まることを示し，$-1$ の重複度 $k$ で $M$ が $n+1$ 個の成分 $M_k$ に分かれることを示せ．\n  \\item $M_k\\cong\\mathrm{Gr}_k(\\mathbb R^n)\\cong O(n)/(O(k)\\times O(n-k))$ を示し，$\\dim M_k=k(n-k)$ を求めよ．\n  \\item $N=\\{A\\in U(n)\\mid A^3=I\\}$ の連結成分の個数を求めよ．\n\\end{enumerate}"
+   "tex": "$n\\ge1$ とし，$O(n)$ を $n$ 次の直交行列の全体，$SO(n)$ をそのうち行列式が $1$ のものの全体，$U(n)$ を $n$ 次のユニタリ行列の全体，$E$ を単位行列とする．$SO(n)$ と $U(n)$ は連結である．次のことを用いてよい．\n\n・$A\\in O(n)$ が $A^3=E$ をみたすなら，$P\\in O(n)$ により，$P^{-1}AP$ は，2次の行列 $\\begin{pmatrix}\\cos\\frac{2\\pi}3&-\\sin\\frac{2\\pi}3\\\\\\sin\\frac{2\\pi}3&\\cos\\frac{2\\pi}3\\end{pmatrix}$ を $k$ 個と，$1$ を $n-2k$ 個，対角線に並べた行列になる．\n\n・$G$ が $O(n)$ か $U(n)$ のとき，$\\{PAP^{-1}\\mid P\\in G\\}$ は，次元が $\\dim G-\\dim\\{P\\in G\\mid PA=AP\\}$ の多様体である．$\\dim O(n)=\\frac{n(n-1)}2$，$\\dim U(n)=n^2$ である．\n\\begin{enumerate}\n\\item $\\{A\\in O(n)\\mid A^2=E\\}$ の連結成分の個数と，それぞれの次元を求めよ．\n\\item $q\\ge1$ を整数とする．$\\{A\\in U(n)\\mid A^q=E\\}$ の連結成分の個数を求めよ．\n\\item $n=2k$（$k\\ge1$）とする．$A\\in O(n)$ が $A^3=E$ をみたし，固有値 $1$ をもたないとき，$PA=AP$ をみたす $P\\in O(n)$ の行列式は $1$ であることを示せ．\n\\item $\\{A\\in O(n)\\mid A^3=E\\}$ の連結成分の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $k(n-k)$　(3) $\\binom{n+2}2$（固有値 $1,\\omega,\\omega^2$ の重複度 $(a,b,c)$，$a+b+c=n$）"
+   "tex": "(1) $n+1$ 個で，次元は $k(n-k)$（$k=0,1,\\dots,n$） (2) $\\dbinom{n+q-1}n$ 個 (3) 証明 (4) $n$ が奇数のとき $\\dfrac{n+1}2$，偶数のとき $\\dfrac n2+2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A$ は直交かつ対称．$k$ は連続な不変量（$\\mathrm{tr}A=n-2k$）．\n(2) $A\\mapsto\\mathrm{Ker}(A+I)$．$O(n)$ が推移的に作用し固定部分群は $O(k)\\times O(n-k)$．$\\dim=\\frac{n(n-1)}2-\\frac{k(k-1)}2-\\frac{(n-k)(n-k-1)}2$．\n(3) 各重複度で $U(n)/(U(a)\\times U(b)\\times U(c))$ は連結．"
+    "tex": "どの場合も，考えている集合は，固有値の重複度によって有限個の部分に分かれる．固有値は決まった有限個の数で，行列のべき乗のトレースから重複度が決まり，トレースは連続なので，重複度は連結な集合の上で一定である．よって，各部分の連結成分を数えればよい．\n\n(1) $A^2=E$，${}^tAA=E$ から ${}^tA=A$ なので，$A$ は直交行列で対角化できる．$-1$ の重複度を $k$ とすると，この部分は $\\{PD_kP^{-1}\\mid P\\in O(n)\\}$（$D_k$ は $-1$ を $k$ 個，$1$ を $n-k$ 個並べた対角行列）である．対角成分が $\\pm1$ の対角行列 $Q$ で，$\\det Q=-1$ のものは $D_k$ と可換なので，$\\det P=-1$ のとき $P$ を $PQ$ に替えて，$P\\in SO(n)$ としてよい．よって，この部分は $SO(n)$ の連続写像による像で，連結である．成分は $k=0,1,\\dots,n$ の $\\boldsymbol{n+1}$ \\textbf{個}．$D_k$ と可換な直交行列は，$k$ 次と $n-k$ 次の直交行列を並べたものなので，次元は\n\\[\\frac{n(n-1)}2-\\frac{k(k-1)}2-\\frac{(n-k)(n-k-1)}2=\\boldsymbol{k(n-k)}.\\]\n\n(2) ユニタリ行列はユニタリ行列で対角化でき，固有値は $1$ の $q$ 乗根である．$q$ 個の $q$ 乗根の重複度 $(a_1,\\dots,a_q)$ を決めると，その部分は，1つの対角行列 $D$ による $\\{PDP^{-1}\\mid P\\in U(n)\\}$ で，$U(n)$ は連結だから，連結である．重複度の選び方は，$a_1+\\cdots+a_q=n$，$a_i\\ge0$ の解の個数で，$\\boldsymbol{\\binom{n+q-1}n}$ \\textbf{個}．\n\n(3) 固有値は $\\omega,\\overline\\omega$（$\\omega=e^{2\\pi i/3}$）だけなので，$A^2+A+E=O$．$J=\\frac1{\\sqrt3}(2A+E)$ とおくと，$J^2=\\frac13(4A^2+4A+E)=-E$．$PA=AP$ なら $PJ=JP$ である．$\\mathbb C^n$ で，$J$ の固有値 $i$ の固有空間を $V$ とすると，$J$ は実行列なので，$-i$ の固有空間は $\\overline V=\\{\\overline{\\mathbf v}\\mid\\mathbf v\\in V\\}$ で，$\\mathbb C^n=V\\oplus\\overline V$．$P$ は $V$，$\\overline V$ をそれぞれ自身に写し，$P$ も実行列なので，$\\overline V$ の上の行列式は，$V$ の上の行列式 $\\delta$ の共役である．よって $\\det P=\\delta\\overline\\delta>0$ で，$\\det P=\\pm1$ だから $\\det P=1$．\n\n(4) 用いてよい事実の $k$ ごとに分ける．その部分は，並べた行列 $R_k$ による $\\{PR_kP^{-1}\\mid P\\in O(n)\\}$ である．$0\\le2k\\le n$．\n\n・$2k<n$ のとき，$1$ を並べた部分の1か所だけを $-1$ とし，ほかの対角成分を $1$ とした対角行列は，行列式が $-1$ で，$R_k$ と可換である．(1) と同じように，この部分は連結である．\n\n・$2k=n$ のとき，$P\\in SO(n)$ によるものと，$\\det P=-1$ の $P$ によるものは，それぞれ連結である（後者は，$\\det Q=-1$ の $Q\\in O(n)$ を1つとり，$SO(n)$ の像 $\\{P(QR_kQ^{-1})P^{-1}\\}$ と書ける）．$PR_kP^{-1}=P'R_kP'^{-1}$ なら，$P'^{-1}P$ は $R_k$ と可換なので，(3) から $\\det P=\\det P'$．よって，2つは交わらない．どちらもコンパクトなので閉集合で，連結成分はちょうど2個である．\n\nよって，$n$ が奇数のとき，$k=0,1,\\dots,\\frac{n-1}2$ で $\\boldsymbol{\\frac{n+1}2}$ 個．偶数のとき，$k=0,\\dots,\\frac n2-1$ で $\\frac n2$ 個と，$k=\\frac n2$ で $2$ 個で，$\\boldsymbol{\\frac n2+2}$ 個である．"
    }
   ],
   "idea": {
-   "tex": "(1) $A$ は直交かつ対称．$k$ は連続な不変量（$\\mathrm{tr}A=n-2k$）．\n(2) $A\\mapsto\\mathrm{Ker}(A+I)$．$O(n)$ が推移的に作用し固定部分群は $O(k)\\times O(n-k)$．$\\dim=\\frac{n(n-1)}2-\\frac{k(k-1)}2-\\frac{(n-k)(n-k-1)}2$．\n(3) 各重複度で $U(n)/(U(a)\\times U(b)\\times U(c))$ は連結．"
+   "tex": "同じ固有値と重複度をもつものは，1つの行列に共役なものの全体になる．$O(n)$ は2つの連結成分をもつので，行列式が $-1$ で，その行列と可換なものがあるかどうかが問題になる．"
   },
   "methods": [],
   "tags": [

@@ -16040,23 +16040,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "ランク 1 摂動の固有値の絡み合い：$\\mathrm{diag}(1,2,3)+\\mathbf 1\\mathbf 1^{\\mathsf T}$ の固有値は $1<1.32<2<2.46<3<5.21$",
-  "topic": "ランク 1 摂動の固有値の絡み合い：$\\mathrm{diag}(1,2,3)+\\mathbf 1\\mathbf 1^{\\mathsf T}$ の固有値は $1<1.32<2<2.46<3<5.21$",
+  "theme": "対角行列に階数 $1$ の行列を加える",
+  "topic": "対角行列に階数 $1$ の行列を加える",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 実対称行列 $A,B$ が $x^{\\mathsf T}Ax\\le x^{\\mathsf T}Bx$ をみたせば，固有値について $\\lambda_k(A)\\le\\lambda_k(B)$ を示せ．\n  \\item $D=\\mathrm{diag}(d_1,d_2,d_3)$（$d_1<d_2<d_3$），$v$ の成分がすべて非零のとき，$D+vv^{\\mathsf T}$ の固有値 $\\mu_k$ は $d_k<\\mu_k<d_{k+1}$（$d_4=\\infty$）をみたすことを示せ．\n  \\item $D=\\mathrm{diag}(1,2,3)$，$v=(1,1,1)$ のとき固有多項式を求めよ．\n\\end{enumerate}"
+   "tex": "$d_1<d_2<\\cdots<d_n$ を実数，$D$ をこれらを対角成分とする対角行列，$\\mathbf v={}^t(v_1,\\dots,v_n)$ を実ベクトルとし，$A=D+\\mathbf v\\,{}^t\\mathbf v$ とする．$E$ を単位行列とする．正則な行列 $M$ とベクトル $\\mathbf a,\\mathbf b$ について，$\\det(M+\\mathbf a\\,{}^t\\mathbf b)=(1+{}^t\\mathbf bM^{-1}\\mathbf a)\\det M$ であることを用いてよい．\n\\begin{enumerate}\n\\item $\\det(tE-A)=\\displaystyle\\prod_{i=1}^n(t-d_i)-\\sum_{i=1}^nv_i^2\\prod_{j\\ne i}(t-d_j)$ を示せ．\n\\item $v_1,\\dots,v_n$ がどれも $0$ でないとき，$A$ の固有値 $\\mu_1\\le\\cdots\\le\\mu_n$ は，$d_1<\\mu_1<d_2<\\mu_2<\\cdots<d_n<\\mu_n$ をみたすことを示せ．\n\\item 逆に，$d_1<\\mu_1<d_2<\\mu_2<\\cdots<d_n<\\mu_n$ をみたすどの実数 $\\mu_1,\\dots,\\mu_n$ についても，$A$ の固有値が $\\mu_1,\\dots,\\mu_n$ となる $\\mathbf v$ があることを示せ．\n\\item $n=3$，$(d_1,d_2,d_3)=(1,2,3)$ とする．$A$ の固有値が $\\dfrac32,\\ \\dfrac52,\\ 4$ となる $\\mathbf v$ で，成分がすべて正のものを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $t^3-9t^2+23t-17$（根 $\\approx1.32,\\,2.46,\\,5.21$）"
+   "tex": "(1)(2)(3) 証明 (4) $\\mathbf v={}^t\\left(\\dfrac3{2\\sqrt2},\\ \\dfrac1{\\sqrt2},\\ \\dfrac{\\sqrt6}4\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) クーラン・フィッシャーの min-max．\n(2) 永年方程式 $1+\\sum\\frac{v_i^2}{d_i-\\mu}=0$ の左辺は各区間で単調．"
+    "tex": "(1) $t\\ne d_1,\\dots,d_n$ のとき，用いてよい式で $M=tE-D$，$\\mathbf a=-\\mathbf v$，$\\mathbf b=\\mathbf v$ とすると\n\\[\\det(tE-A)=\\left(1-\\sum_{i=1}^n\\frac{v_i^2}{t-d_i}\\right)\\prod_{i=1}^n(t-d_i)\\]\nで，示す式になる．両辺は $t$ の多項式で，有限個を除くすべての $t$ で等しいから，つねに等しい．\n\n(2) $\\chi(t)=\\det(tE-A)$ とおく．(1) で $t=d_i$ とすると\n\\[\\chi(d_i)=-v_i^2\\prod_{j\\ne i}(d_i-d_j)\\qquad(*)\\]\nで，$d_i-d_j$ が負になる $j$ は $n-i$ 個なので，$\\chi(d_i)$ の符号は $(-1)^{n-i+1}$ である．よって，$i=1,\\dots,n-1$ について，$\\chi(d_i)$ と $\\chi(d_{i+1})$ の符号は異なり，$d_i<t<d_{i+1}$ に $\\chi$ の零点がある．また，$\\chi(d_n)<0$ で，$t\\to\\infty$ のとき $\\chi(t)\\to\\infty$ なので，$t>d_n$ にも零点がある．これで $n$ 個の零点が得られ，$\\chi$ は $n$ 次なので，これがすべてである．\n\n(3) $(*)$ から，求める $\\mathbf v$ は $v_i^2=c_i$，\n\\[c_i=-\\frac{\\prod_{j=1}^n(d_i-\\mu_j)}{\\prod_{j\\ne i}(d_i-d_j)}\\]\nをみたすはずである．分子で，$d_i-\\mu_j<0$ となるのは $j\\ge i$ の $n-i+1$ 個，分母で負になるのは $n-i$ 個なので，$c_i>0$ である．$v_i=\\sqrt{c_i}$ とする．$\\det(tE-A)$ と $\\prod_j(t-\\mu_j)$ は，どちらも最高次の係数が $1$ の $n$ 次式で，$(*)$ から，$n$ 個の点 $t=d_1,\\dots,d_n$ で値が等しい．差は $n-1$ 次以下で，$n$ 個の零点をもつから $0$ である．よって，$A$ の固有値は $\\mu_1,\\dots,\\mu_n$ である．\n\n(4) (3) の式から\n\\[v_1^2=-\\frac{\\left(-\\frac12\\right)\\left(-\\frac32\\right)(-3)}{(-1)(-2)}=\\frac98,\\quad v_2^2=-\\frac{\\frac12\\left(-\\frac12\\right)(-2)}{1\\cdot(-1)}=\\frac12,\\quad v_3^2=-\\frac{\\frac32\\cdot\\frac12\\cdot(-1)}{2\\cdot1}=\\frac38.\\]\nよって $\\boldsymbol{\\mathbf v={}^t\\left(\\frac3{2\\sqrt2},\\ \\frac1{\\sqrt2},\\ \\frac{\\sqrt6}4\\right)}$．（和 $\\frac98+\\frac12+\\frac38=2$ は，$A$ と $D$ のトレースの差 $8-6$ に等しい．）"
    }
   ],
   "idea": {
-   "tex": "(1) クーラン・フィッシャーの min-max．\n(2) 永年方程式 $1+\\sum\\frac{v_i^2}{d_i-\\mu}=0$ の左辺は各区間で単調．"
+   "tex": "固有多項式に $t=d_i$ を代入すると，右辺の和のうち1つの項だけが残り，$v_i^2$ が固有値で表される．"
   },
   "methods": [],
   "tags": [

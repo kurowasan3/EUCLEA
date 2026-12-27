@@ -1607,23 +1607,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "調和振動子ポテンシャル付き熱方程式の $L^2$ 減衰の閾値",
-  "topic": "調和振動子ポテンシャル付き熱方程式の $L^2$ 減衰の閾値",
+  "theme": "$x^2$ の項のある熱方程式",
+  "topic": "$x^2$ の項のある熱方程式",
   "statement": {
-   "tex": "$\\lambda\\in\\mathbb R$ とし，$u(x,t)$ は $u_t=u_{xx}-x^2u+\\lambda u$ の解で，各 $t$ で $u,\\ u_x,\\ xu\\in L^2(\\mathbb R)$ かつ $x\\to\\pm\\infty$ で境界項が消えるとする．\n\\begin{enumerate}\n  \\item $\\displaystyle\\int(u_x^2+x^2u^2)dx\\geqq\\int u^2dx$ を示せ（$\\int u^2=-2\\int xuu_x$ を使う）．\n  \\item $\\lambda<1$ なら $\\|u(t)\\|_2\\leqq e^{-(1-\\lambda)t}\\|u(0)\\|_2$ を示せ．\n  \\item $\\lambda=1$ で $\\|u(t)\\|_2$ が減衰しない解を挙げよ．\n\\end{enumerate}"
+   "tex": "$\\lambda$ を実数とし，$u(x,t)$（$x\\in\\mathbb R$，$t\\ge0$）は，実数値の滑らかな関数で，$\\dfrac{\\partial u}{\\partial t}=\\dfrac{\\partial^2u}{\\partial x^2}-x^2u+\\lambda u$ をみたすとする．$u$ とその偏導関数は，$|x|\\to\\infty$ で，$t$ の有界な範囲で一様に，$|x|$ のどのべき乗の逆数よりも速く $0$ に近づくとする．このような関数の間の積分について，部分積分や，$t$ についての微分と積分の順序の交換をしてよい．$\\|v\\|=\\left(\\displaystyle\\int_{-\\infty}^\\infty v(x)^2dx\\right)^{1/2}$，$\\varphi(x)=e^{-x^2/2}$ とおく．\n\\begin{enumerate}\n\\item $v(x)$ が，$u(\\ \\cdot\\ ,t)$ と同じ条件をみたす関数のとき，$\\displaystyle\\int_{-\\infty}^\\infty\\{v^\\prime(x)^2+x^2v(x)^2\\}dx\\ge\\|v\\|^2$ を示し，等号が成り立つ $v$ をすべて求めよ．\n\\item $\\|u(\\ \\cdot\\ ,t)\\|\\le e^{(\\lambda-1)t}\\|u(\\ \\cdot\\ ,0)\\|$（$t\\ge0$）を示せ．\n\\item $h(t)=\\displaystyle\\int_{-\\infty}^\\infty u(x,t)\\varphi(x)dx$ を，$h(0)$ と $\\lambda$ で表せ．\n\\item $\\lambda=1$ とする．$t\\to\\infty$ のとき $\\|u(\\ \\cdot\\ ,t)-C\\varphi\\|\\to0$ となる定数 $C$ を，$h(0)$ で表せ．ただし，(1) の $v$ が $\\displaystyle\\int_{-\\infty}^\\infty v\\varphi\\,dx=0$ をみたすなら，$\\displaystyle\\int_{-\\infty}^\\infty\\{(v^\\prime)^2+x^2v^2\\}dx\\ge3\\|v\\|^2$ であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $u=e^{-x^2/2}$（定常解）"
+   "tex": "(1) 証明，$v=ce^{-x^2/2}$（$c$ は定数） (2) 証明 (3) $h(t)=e^{(\\lambda-1)t}h(0)$ (4) $C=\\dfrac{h(0)}{\\sqrt\\pi}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 部分積分 $\\int u^2=-\\int x(u^2)_x=-2\\int xuu_x\\leqq2\\|xu\\|\\|u_x\\|\\leqq\\|xu\\|^2+\\|u_x\\|^2$．\n(2) $\\frac12\\frac d{dt}\\|u\\|^2=\\int u(u_{xx}-x^2u+\\lambda u)=-\\int(u_x^2+x^2u^2)+\\lambda\\int u^2\\leqq-(1-\\lambda)\\|u\\|^2$．グロンウォール．\n(3) $(e^{-x^2/2})''=(x^2-1)e^{-x^2/2}$ なので $u_{xx}-x^2u+u=0$．"
+    "tex": "積分の範囲はすべて $(-\\infty,\\infty)$ とする．\n\n(1) $\\int2xvv'dx=\\int x(v^2)'dx=-\\int v^2dx$ なので\n\\[0\\le\\int(v'+xv)^2dx=\\int\\{(v')^2+x^2v^2\\}dx-\\|v\\|^2.\\]\n等号が成り立つのは，$v'+xv=0$，すなわち $(e^{x^2/2}v)'=0$ のときで，$\\boldsymbol{v=ce^{-x^2/2}}$（$c$ は定数）である．\n\n(2) 部分積分と (1) から\n\\[\\frac12\\frac d{dt}\\|u\\|^2=\\int u\\left(\\frac{\\partial^2u}{\\partial x^2}-x^2u+\\lambda u\\right)dx=-\\int\\left\\{\\left(\\frac{\\partial u}{\\partial x}\\right)^2+x^2u^2\\right\\}dx+\\lambda\\|u\\|^2\\le(\\lambda-1)\\|u\\|^2.\\]\nよって，$e^{-2(\\lambda-1)t}\\|u\\|^2$ は増加しないので，示す不等式が成り立つ．\n\n(3) $\\varphi'=-x\\varphi$，$\\varphi''=(x^2-1)\\varphi$ である．部分積分を2回使って\n\\[h'(t)=\\int\\left(\\frac{\\partial^2u}{\\partial x^2}-x^2u+\\lambda u\\right)\\varphi\\,dx=\\int u(\\varphi''-x^2\\varphi+\\lambda\\varphi)dx=(\\lambda-1)h(t).\\]\nよって $\\boldsymbol{h(t)=e^{(\\lambda-1)t}h(0)}$．（$\\lambda>1$ で $h(0)\\ne0$ なら，シュワルツの不等式 $|h(t)|\\le\\|u\\|\\|\\varphi\\|$ から，$\\|u\\|\\to\\infty$ となる．）\n\n(4) $\\lambda=1$ なので，(3) から $h(t)=h(0)$．$\\|\\varphi\\|^2=\\int e^{-x^2}dx=\\sqrt\\pi$ である．$C=\\frac{h(0)}{\\sqrt\\pi}$ とし，$v=u-C\\varphi$ とおく．$\\varphi$ は $\\lambda=1$ の方程式の，$t$ によらない解なので，$v$ も同じ方程式の解である．$\\int v\\varphi\\,dx=h(0)-C\\sqrt\\pi=0$ がすべての $t$ で成り立つので，用いてよい不等式から\n\\[\\frac12\\frac d{dt}\\|v\\|^2=-\\int\\left\\{\\left(\\frac{\\partial v}{\\partial x}\\right)^2+x^2v^2\\right\\}dx+\\|v\\|^2\\le-2\\|v\\|^2.\\]\nよって $\\|v(\\ \\cdot\\ ,t)\\|\\le e^{-2t}\\|v(\\ \\cdot\\ ,0)\\|\\to0$．$\\varphi\\ne0$ だから，このような定数はただ1つで，$\\boldsymbol{C=\\frac{h(0)}{\\sqrt\\pi}}$．"
    }
   ],
   "idea": {
-   "tex": "(1) 部分積分 $\\int u^2=-\\int x(u^2)_x=-2\\int xuu_x\\leqq2\\|xu\\|\\|u_x\\|\\leqq\\|xu\\|^2+\\|u_x\\|^2$．\n(2) $\\frac12\\frac d{dt}\\|u\\|^2=\\int u(u_{xx}-x^2u+\\lambda u)=-\\int(u_x^2+x^2u^2)+\\lambda\\int u^2\\leqq-(1-\\lambda)\\|u\\|^2$．グロンウォール．\n(3) $(e^{-x^2/2})''=(x^2-1)e^{-x^2/2}$ なので $u_{xx}-x^2u+u=0$．"
+   "tex": "$\\int(v^\\prime+xv)^2dx\\ge0$ を展開する．$\\varphi$ は $\\varphi^{\\prime\\prime}-x^2\\varphi+\\varphi=0$ をみたすので，$\\varphi$ の方向の成分は，時間について簡単な式になる．"
   },
   "methods": [],
   "tags": [

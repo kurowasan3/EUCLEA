@@ -2900,23 +2900,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "鞍点での境界値問題：$\\dot x=-x,\\dot y=y$ で $x(0)=x_0,y(\\tau)=y_1$ の解 $x_0e^{-t},y_1e^{t-\\tau}$ は $\\max\\le\\max(|x_0|,|y_1|)$，非線形摂動の積分方程式と縮小写像",
-  "topic": "鞍点での境界値問題：$\\dot x=-x,\\dot y=y$ で $x(0)=x_0,y(\\tau)=y_1$ の解 $x_0e^{-t},y_1e^{t-\\tau}$ は $\\max\\le\\max(|x_0|,|y_1|)$，非線形摂動の積分方程式と縮小写像",
+  "theme": "入口と出口の値を決めた微分方程式",
+  "topic": "入口と出口の値を決めた微分方程式",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\dot x=-x$，$\\dot y=y$，$x(0)=x_0$，$y(\\tau)=y_1$ の解を求め，$0\\le t\\le\\tau$ で $\\max(|x|,|y|)\\le\\max(|x_0|,|y_1|)$ を示せ．\n  \\item 初期値問題として $y(0)$ を指定すると $y(\\tau)$ が $e^\\tau$ 倍に拡大されることと比べ，境界値問題の利点を説明せよ．\n  \\item $\\dot x=-x+f(x,y)$，$\\dot y=y+g(x,y)$（$f,g$ は原点で 1 次まで零）について，境界条件をみたす解が積分方程式 $x(t)=x_0e^{-t}+\\int_0^te^{-(t-s)}f\\,ds$，$y(t)=y_1e^{t-\\tau}-\\int_t^\\tau e^{t-s}g\\,ds$ の解であることを示し，小さい $\\delta$ で縮小写像となる理由を述べよ．\n\\end{enumerate}"
+   "tex": "$r>0$ とし，$f,g$ を，$Q=\\{(x,y)\\mid|x|\\le r,\\ |y|\\le r\\}$ で定義された実数値の関数で，$f(0,0)=g(0,0)=0$ とし，$Q$ の任意の2点 $(x,y),(\\xi,\\eta)$ について\n\\[|f(x,y)-f(\\xi,\\eta)|,\\ |g(x,y)-g(\\xi,\\eta)|\\le\\frac14\\max\\{|x-\\xi|,|y-\\eta|\\}\\]\nをみたすとする．$\\tau>0$ とし，$|x_0|,|y_1|\\le\\dfrac r2$ とする．次の問題 (S) を考える．\n\n(S) $\\dfrac{dx}{dt}=-x+f(x,y)$，$\\dfrac{dy}{dt}=y+g(x,y)$（$0\\le t\\le\\tau$），$x(0)=x_0$，$y(\\tau)=y_1$，$(x(t),y(t))\\in Q$\n\\begin{enumerate}\n\\item $f=g=0$ のとき，(S) の解を求め，$|x(t)|\\le|x_0|$，$|y(t)|\\le|y_1|$ を示せ．\n\\item $[0,\\tau]$ から $Q$ への連続写像 $(x,y)$ が (S) の解であることは，$x(t)=x_0e^{-t}+\\displaystyle\\int_0^te^{-(t-s)}f(x(s),y(s))ds$，$y(t)=y_1e^{-(\\tau-t)}-\\displaystyle\\int_t^\\tau e^{-(s-t)}g(x(s),y(s))ds$ と同値であることを示せ．\n\\item (S) の解がただ1つあることを示せ．\n\\item $m=\\max\\{|x_0|,|y_1|\\}$ とする．(S) の解は $\\max\\{|x(t)|,|y(t)|\\}\\le2m\\left(e^{-t/2}+e^{-(\\tau-t)/2}\\right)$ をみたすことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x=x_0e^{-t}$，$y=y_1e^{t-\\tau}$　(2) 説明　(3) 積分核の $L^1$ ノルムが $\\tau$ によらず $\\le1$，$f,g$ のリプシッツ定数が原点近くで小さい"
+   "tex": "(1) $x(t)=x_0e^{-t}$，$y(t)=y_1e^{-(\\tau-t)}$ (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $\\int_0^te^{-(t-s)}ds\\le1$，$\\int_t^\\tau e^{t-s}ds\\le1$．"
+    "tex": "(1) $\\boldsymbol{x(t)=x_0e^{-t}}$，$\\boldsymbol{y(t)=y_1e^{-(\\tau-t)}}$ で，$0\\le t\\le\\tau$ では指数関数は $1$ 以下なので，評価が成り立つ．\n\n(2) (S) の解について，$\\frac d{dt}(e^tx)=e^tf(x,y)$ を $0$ から $t$ まで，$\\frac d{dt}(e^{-t}y)=e^{-t}g(x,y)$ を $t$ から $\\tau$ まで積分すると，2つの式が得られる．逆に，2つの式をみたす連続写像について，右辺は $t$ について $C^1$ 級で，微分すると (S) の方程式になり，$t=0,\\tau$ を代入すると条件が得られる．\n\n(3) $[0,\\tau]$ から $Q$ への連続写像の全体 $Z$ に，$\\|(x,y)\\|=\\max_t\\max\\{|x(t)|,|y(t)|\\}$ による距離を入れると，完備距離空間である．(2) の2つの式の右辺を成分とする写像を $\\Phi(x,y)$ とする．$f(0,0)=0$ と仮定から，$Q$ の上で $|f|,|g|\\le\\frac r4$．$\\int_0^te^{-(t-s)}ds\\le1$，$\\int_t^\\tau e^{-(s-t)}ds\\le1$ なので，$\\Phi(x,y)$ の成分の絶対値は $\\frac r2+\\frac r4<r$ 以下で，$\\Phi$ は $Z$ を $Z$ に写す．同じように，$\\|\\Phi(z)-\\Phi(z')\\|\\le\\frac14\\|z-z'\\|$．よって，縮小写像の原理から，$\\Phi(z)=z$ となる $z\\in Z$ がただ1つあり，(2) から，これが (S) のただ1つの解である．\n\n(4) $w(t)=e^{-t/2}+e^{-(\\tau-t)/2}$ とし，解について，$M=\\max_t\\frac{\\max\\{|x(t)|,|y(t)|\\}}{w(t)}$ とおく．仮定から $|f(x(s),y(s))|\\le\\frac14Mw(s)$ で，$g$ も同じである．\n\\[\\int_0^te^{-(t-s)}e^{-s/2}ds\\le2e^{-t/2},\\qquad\\int_0^te^{-(t-s)}e^{-(\\tau-s)/2}ds=e^{-(\\tau-t)/2}\\int_0^te^{-\\frac32(t-s)}ds\\le\\frac23e^{-(\\tau-t)/2}\\]\nなので，$\\int_0^te^{-(t-s)}w(s)ds\\le2w(t)$．$t$ と $s$ を $\\tau-t$ と $\\tau-s$ に替えると，$\\int_t^\\tau e^{-(s-t)}w(s)ds\\le2w(t)$．また，$e^{-t}\\le w(t)$，$e^{-(\\tau-t)}\\le w(t)$．よって，(2) から\n\\[\\max\\{|x(t)|,|y(t)|\\}\\le mw(t)+\\frac14M\\cdot2w(t).\\]\n$w(t)$ で割って $t$ について最大値をとると，$M\\le m+\\frac M2$，すなわち $M\\le2m$ で，示す評価が得られる．（とくに，$t=\\frac\\tau2$ では $4me^{-\\tau/4}$ 以下で，$\\tau$ が大きいとき，解は原点のすぐ近くを通る．）"
    }
   ],
   "idea": {
-   "tex": "(3) $\\int_0^te^{-(t-s)}ds\\le1$，$\\int_t^\\tau e^{t-s}ds\\le1$．"
+   "tex": "$x$ は前から，$y$ は後ろから積分すると，現れる指数関数はどれも $1$ 以下になる．(4) では，$w(t)=e^{-t/2}+e^{-(\\tau-t)/2}$ との比の最大値を評価する．"
   },
   "methods": [],
   "tags": [

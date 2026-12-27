@@ -3574,23 +3574,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "負の2項分布の個数を2分割すると正の相関が生じる（ポアソン分割との対比）",
-  "topic": "負の2項分布の個数を2分割すると正の相関が生じる（ポアソン分割との対比）",
+  "theme": "個体を2種類に分けたときの独立性",
+  "topic": "個体を2種類に分けたときの独立性",
   "statement": {
-   "tex": "$N$ を個数とし，各個体を独立に確率 $\\theta$ で型1，$1-\\theta$ で型2に分け，それぞれの個数を $X_1,X_2$ とする．\n\\begin{enumerate}\n\\item $N$ が平均 $\\lambda$ のポアソン分布のとき，結合母関数 $G(s_1,s_2)=E(s_1^{X_1}s_2^{X_2})$ を求め，$X_1,X_2$ が独立であることを示せ．\n\\item $N$ が負の2項分布 $\\binom{r+n-1}{n}p^rq^n$ のとき $G(s_1,s_2)$ を求め，$X_1$ の周辺分布を答えよ．\n\\item (2) の場合の $\\mathrm{Cov}(X_1,X_2)$ を求め，$\\mathrm{Cov}(X_1,X_2)=\\theta(1-\\theta)\\{V(N)-E(N)\\}$ と一致することを確かめよ．\n\\end{enumerate}"
+   "tex": "$N$ を，$0$ 以上の整数の値をとる確率変数で，$P(N=0)<1$ とする．$0<\\theta<1$ とし，$N$ 個の個体のそれぞれを，独立に，確率 $\\theta$ で種類1，確率 $1-\\theta$ で種類2とする．種類1，2の個体の個数を $X_1,X_2$ とする．$0\\le s\\le1$ に対し $g(s)=E[s^N]$（$0^0=1$ とする）とおく．$0$ 以上の整数の値をとる確率変数の組の分布は，$E[s_1^{X_1}s_2^{X_2}]$（$0\\le s_1,s_2\\le1$）で決まることを用いてよい．\n\\begin{enumerate}\n\\item $E[s_1^{X_1}s_2^{X_2}]$ を $g$ で表せ．また，$N$ がポアソン分布に従うなら，$X_1$ と $X_2$ は独立であることを示せ．\n\\item $E[N^2]<\\infty$ とする．$X_1$ と $X_2$ の共分散を，$N$ の期待値 $\\mu$ と分散 $\\sigma^2$ と $\\theta$ で表せ．\n\\item $r$ を正の整数，$0<p<1$ とし，$P(N=n)=\\dbinom{r+n-1}np^r(1-p)^n$（$n=0,1,2,\\dots$）とする．$X_1$ の分布と，$X_1,X_2$ の共分散を求めよ．\n\\item $X_1$ と $X_2$ が独立なら，$N$ はポアソン分布に従うことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $G=e^{\\lambda\\theta(s_1-1)}e^{\\lambda(1-\\theta)(s_2-1)}$ で積に分解する．　(2) $G=\\left(\\dfrac{p}{1-q\\{\\theta s_1+(1-\\theta)s_2\\}}\\right)^r$，$X_1$ はパラメーター $(r,\\ p/(p+q\\theta))$ の負の2項分布．　(3) $\\mathrm{Cov}=\\dfrac{\\theta(1-\\theta)rq^2}{p^2}>0$．"
+   "tex": "(1) $g(\\theta s_1+(1-\\theta)s_2)$，証明 (2) $\\theta(1-\\theta)(\\sigma^2-\\mu)$ (3) $P(X_1=n)=\\dbinom{r+n-1}np_1^r(1-p_1)^n$，$p_1=\\dfrac p{p+(1-p)\\theta}$．共分散は $\\dfrac{\\theta(1-\\theta)r(1-p)^2}{p^2}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$G(s_1,s_2)=E[(\\theta s_1+(1-\\theta)s_2)^N]$ と書ける．共分散は $\\partial^2G/\\partial s_1\\partial s_2$ から．"
+    "tex": "(1) $N=n$ のとき，1つの個体の寄与の期待値は $\\theta s_1+(1-\\theta)s_2$ で，個体は独立だから，$E[s_1^{X_1}s_2^{X_2}]=E[(\\theta s_1+(1-\\theta)s_2)^N]=\\boldsymbol{g(\\theta s_1+(1-\\theta)s_2)}$．\n\n$N$ が平均 $\\lambda$ のポアソン分布に従うなら，$g(s)=e^{\\lambda(s-1)}$ で\n\\[g(\\theta s_1+(1-\\theta)s_2)=e^{\\lambda\\theta(s_1-1)}\\cdot e^{\\lambda(1-\\theta)(s_2-1)}.\\]\nこれは，平均 $\\lambda\\theta$ と $\\lambda(1-\\theta)$ のポアソン分布に従う独立な確率変数の組についての値なので，$X_1,X_2$ は独立である．\n\n(2) $N=n$ のとき，$X_1$ は二項分布に従い，$E[X_1]=n\\theta$，$E[X_1(n-X_1)]=n\\cdot n\\theta-\\{n\\theta(1-\\theta)+n^2\\theta^2\\}=n(n-1)\\theta(1-\\theta)$．よって，$E[X_1X_2]=\\theta(1-\\theta)E[N(N-1)]=\\theta(1-\\theta)(\\sigma^2+\\mu^2-\\mu)$，$E[X_1]E[X_2]=\\theta(1-\\theta)\\mu^2$ で，共分散は $\\boldsymbol{\\theta(1-\\theta)(\\sigma^2-\\mu)}$．\n\n(3) $q=1-p$ とすると $g(s)=\\left(\\frac p{1-qs}\\right)^r$．(1) で $s_2=1$ として\n\\[E[s^{X_1}]=\\left(\\frac p{1-q(1-\\theta)-q\\theta s}\\right)^r=\\left(\\frac p{p+q\\theta-q\\theta s}\\right)^r=\\left(\\frac{p_1}{1-(1-p_1)s}\\right)^r,\\qquad p_1=\\frac p{p+q\\theta}.\\]\nよって $\\boldsymbol{P(X_1=n)=\\binom{r+n-1}np_1^r(1-p_1)^n}$，$\\boldsymbol{p_1=\\frac p{p+(1-p)\\theta}}$．また，$\\mu=g'(1)=\\frac{rq}p$，$\\sigma^2=\\frac{rq}{p^2}$ なので，$\\sigma^2-\\mu=\\frac{rq(1-p)}{p^2}=\\frac{rq^2}{p^2}$ で，共分散は $\\boldsymbol{\\frac{\\theta(1-\\theta)r(1-p)^2}{p^2}}$．\n\n(4) 独立なら，$E[s_1^{X_1}s_2^{X_2}]=E[s_1^{X_1}]E[s_2^{X_2}]$ なので，(1) から\n\\[g(\\theta s_1+(1-\\theta)s_2)=g(\\theta s_1+1-\\theta)\\,g(\\theta+(1-\\theta)s_2).\\]\n$h(u)=g(1+u)$（$-1\\le u\\le0$）とし，$u=\\theta(s_1-1)$，$v=(1-\\theta)(s_2-1)$ とおくと，$-\\theta\\le u\\le0$，$-(1-\\theta)\\le v\\le0$ で，$h(u+v)=h(u)h(v)$．$\\delta=\\min\\{\\theta,1-\\theta\\}$ とすると，$-\\delta\\le u,v\\le0$ でこれが成り立つ．$h$ は連続で，$h(0)=1$，$-1<u\\le0$ で $h(u)>0$ だから，$l(u)=\\log h(u)$（$-\\delta\\le u\\le0$）とおくと，$u,v\\le0$，$u+v\\ge-\\delta$ のとき $l(u+v)=l(u)+l(v)$ が成り立つ．\n\n正の整数 $m$ と，$0$ 以上 $m$ 以下の整数 $k$ について，これをくり返し使うと $l\\left(-\\frac km\\delta\\right)=\\frac km\\,l(-\\delta)$ となり，$l$ は連続なので，$l(u)=\\lambda u$（$-\\delta\\le u\\le0$，$\\lambda=-\\frac{l(-\\delta)}\\delta$）．すなわち，$1-\\delta\\le s\\le1$ で $g(s)=e^{\\lambda(s-1)}$．$g$ も $e^{\\lambda(s-1)}$ も，$|s|<1$ で収束するべき級数で表され，$1-\\delta\\le s<1$ で等しいので，係数はすべて等しい．よって，$P(N=n)=e^{-\\lambda}\\frac{\\lambda^n}{n!}$ である．$g\\le1$ なので $\\lambda\\ge0$ で，$\\lambda=0$ なら $P(N=0)=1$ となり仮定に反するから，$\\lambda>0$．したがって，$N$ はポアソン分布に従う．"
    }
   ],
   "idea": {
-   "tex": "$G(s_1,s_2)=E[(\\theta s_1+(1-\\theta)s_2)^N]$ と書ける．共分散は $\\partial^2G/\\partial s_1\\partial s_2$ から．"
+   "tex": "$N=n$ のとき，$s_1^{X_1}s_2^{X_2}$ の期待値は $(\\theta s_1+(1-\\theta)s_2)^n$ である．(4) では，$h(u)=g(1+u)$ が，$0$ の近くで $h(u+v)=h(u)h(v)$ をみたすことを示す．"
   },
   "methods": [],
   "tags": [
@@ -6488,23 +6488,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "幾何子孫分布の分枝過程の総個体数分布：亜臨界と超臨界で全確率が消滅確率に一致すること",
-  "topic": "幾何子孫分布の分枝過程の総個体数分布：亜臨界と超臨界で全確率が消滅確率に一致すること",
+  "theme": "子の数が幾何分布に従う家系の総数",
+  "topic": "子の数が幾何分布に従う家系の総数",
   "statement": {
-   "tex": "子孫数が $\\Pr\\{\\xi=k\\}=(1-a)a^k$（$k\\ge0$，$0<a<1$）のゴルトン・ワトソン過程（$X(0)=1$）で，総個体数を $Z$ とする．\n\\begin{enumerate}\n\\item $\\Pr\\{Z=k\\}=\\dfrac1k\\binom{2k-2}{k-1}(1-a)^ka^{k-1}$（$k\\ge1$）を導け．\n\\item $a=\\tfrac13$ のとき $\\sum_k\\Pr\\{Z=k\\}=1$，$E[Z]=2$ となることを確かめよ．\n\\item $a=\\tfrac23$ のとき $\\sum_{k\\ge1}\\Pr\\{Z=k\\}$ は 1 にならない．その値を求め，それが何を表すか説明せよ．\n\\end{enumerate}"
+   "tex": "$0<a<1$ とする．1人から始まり，各人は，ほかの人と独立に，確率 $(1-a)a^k$ で $k$ 人（$k=0,1,2,\\dots$）の子をもつ．最初の1人を含めた総数を $Z$ とする（無限になることもあり，そのとき $Z=\\infty$）．$0\\le s\\le1$ に対し $H(s)=\\displaystyle\\sum_{k=1}^\\infty P(Z=k)s^k$ とおく．$|x|<\\dfrac14$ のとき $\\dfrac{1-\\sqrt{1-4x}}2=\\displaystyle\\sum_{k=1}^\\infty\\frac1k\\binom{2k-2}{k-1}x^k$ であることを用いてよい．\n\\begin{enumerate}\n\\item $H(s)=\\dfrac{1-\\sqrt{1-4a(1-a)s}}{2a}$ を示せ．\n\\item $P(Z=k)$（$k\\ge1$）と，$Z<\\infty$ となる確率を求めよ．\n\\item $a\\ne\\dfrac12$ のとき，$Z<\\infty$ という条件のもとでの $Z$ の期待値を求めよ．\n\\item $a=\\dfrac12$ のとき，$P(Z>n)$（$n\\ge1$）を，1つの二項係数を使って表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\varphi(s)=\\frac{1-a}{1-as}$，$[s^{k-1}](1-as)^{-k}=\\binom{2k-2}{k-1}a^{k-1}$ とラグランジュ反転より．　(2) $m=a/(1-a)=\\tfrac12<1$ で $Z<\\infty$ a.s.，$E[Z]=\\sum_nm^n=\\frac1{1-m}=2$．　(3) $m=2$ で $\\sum_k\\Pr\\{Z=k\\}=\\Pr\\{Z<\\infty\\}=\\pi$，$\\varphi(s)=s$ の最小根は $\\pi=\\frac{1-a}{a}=\\tfrac12$．すなわち消滅確率．"
+   "tex": "(1) 証明 (2) $P(Z=k)=\\dfrac1k\\dbinom{2k-2}{k-1}a^{k-1}(1-a)^k$，確率は $a\\le\\dfrac12$ なら $1$，$a>\\dfrac12$ なら $\\dfrac{1-a}a$ (3) $a<\\dfrac12$ なら $\\dfrac{1-a}{1-2a}$，$a>\\dfrac12$ なら $\\dfrac a{2a-1}$ (4) $\\dfrac1{4^n}\\dbinom{2n}n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ラグランジュ反転で得た係数の和は，形式的べき級数の解 $h(1)$ すなわち方程式 $h=\\varphi(h)$ の最小根に等しい．"
+    "tex": "(1) 最初の人の子が $k$ 人のとき，$Z$ は，$1$ と，それぞれの子から始まる，独立で $Z$ と同じ分布の $k$ 個の総数の和である．$0\\le s<1$ とすると，$s^Z$（$Z=\\infty$ のときは $0$）の期待値が $H(s)$ で\n\\[H(s)=s\\sum_{k=0}^\\infty(1-a)a^kH(s)^k=\\frac{(1-a)s}{1-aH(s)}.\\]\nよって $aH^2-H+(1-a)s=0$ で，$H(s)=\\frac{1\\pm\\sqrt{1-4a(1-a)s}}{2a}$．$4a(1-a)\\le1$ なので，$0\\le s<1$ で根号の中は正である．$H$ は連続で，2つの解は $0\\le s<1$ で異なるので，符号は $s$ によらない．$H(0)=0$ から，符号は $-$ である．$s\\to1-0$ とすると，$H$ は収束するべき級数の和なので連続で，$s=1$ でも成り立つ．\n\n(2) $0\\le s<1$ で $x=a(1-a)s<\\frac14$ なので，用いてよい式から $H(s)=\\frac1a\\sum_{k\\ge1}\\frac1k\\binom{2k-2}{k-1}a^k(1-a)^ks^k$．係数を比べて\n\\[\\boldsymbol{P(Z=k)=\\frac1k\\binom{2k-2}{k-1}a^{k-1}(1-a)^k}.\\]\n$P(Z<\\infty)=H(1)$ で，$1-4a(1-a)=(1-2a)^2$ だから，$H(1)=\\frac{1-|1-2a|}{2a}$．$\\boldsymbol{a\\le\\frac12}$ \\textbf{なら} $\\boldsymbol1$，$\\boldsymbol{a>\\frac12}$ \\textbf{なら} $\\boldsymbol{\\frac{1-a}a}$ である．\n\n(3) $a<\\frac12$ のとき，$P(Z<\\infty)=1$ で，期待値は\n\\[H'(1)=\\frac1{2a}\\cdot\\frac{4a(1-a)}{2\\sqrt{(1-2a)^2}}=\\boldsymbol{\\frac{1-a}{1-2a}}.\\]\n$a>\\frac12$ のとき，$a'=1-a$ とおくと，(2) から $P(Z=k)=\\frac{1-a}a\\cdot\\frac1k\\binom{2k-2}{k-1}a'^{\\,k-1}(1-a')^k$．よって，$Z<\\infty$ という条件のもとでの分布は，$a$ を $a'<\\frac12$ に替えたときの $Z$ の分布に等しく，期待値は $\\frac{1-a'}{1-2a'}=\\boldsymbol{\\frac a{2a-1}}$．\n\n(4) $w_n=\\frac1{4^n}\\binom{2n}n$ とおく．$w_k=\\frac{2k-1}{2k}w_{k-1}$ なので\n\\[w_{k-1}-w_k=\\frac{w_{k-1}}{2k}=\\frac1{2k}\\cdot\\frac1{4^{k-1}}\\binom{2k-2}{k-1}=\\frac1k\\binom{2k-2}{k-1}\\frac1{2^{2k-1}}\\]\nで，これは，(2) で $a=\\frac12$ とした $P(Z=k)$ に等しい．$k=1,\\dots,n$ について加えると $P(Z\\le n)=w_0-w_n=1-w_n$．$P(Z<\\infty)=1$ だが，$P(Z>n)$ には $Z=\\infty$ の場合（確率 $0$）も含まれるので，$P(Z>n)=1-P(Z\\le n)=\\boldsymbol{\\frac1{4^n}\\binom{2n}n}$．"
    }
   ],
   "idea": {
-   "tex": "ラグランジュ反転で得た係数の和は，形式的べき級数の解 $h(1)$ すなわち方程式 $h=\\varphi(h)$ の最小根に等しい．"
+   "tex": "$Z$ は，$1$ と，子のそれぞれから始まる総数の和である．$H(s)$ は2次方程式をみたし，$H(0)=0$ と連続性から，どちらの解かが決まる．"
   },
   "methods": [],
   "tags": [

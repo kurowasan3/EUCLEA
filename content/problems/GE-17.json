@@ -7380,23 +7380,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 40,
-  "theme": "c+fX2 が定点なら円，c+fX2+gX3 が定点なら球面曲線，ヴィヴィアーニ曲線で検算",
-  "topic": "c+fX2 が定点なら円，c+fX2+gX3 が定点なら球面曲線，ヴィヴィアーニ曲線で検算",
+  "theme": "球面の上の曲線の曲率と捩率",
+  "topic": "球面の上の曲線の曲率と捩率",
   "statement": {
-   "tex": "$\\mathbf{E}^3$ の弧長 $s$ の曲線 $c$（$\\kappa_1>0$）を考える．\n\\begin{enumerate}\n\\item $c(s)+f(s)X_2$ が定点であるための条件を求め，$c$ が円であることを示せ．\n\\item $\\kappa_2\\neq0$ のとき，$c(s)+f(s)X_2+g(s)X_3$ が定点 $m$ であるための条件は $f=\\frac1{\\kappa_1}$，$g=\\frac{f'}{\\kappa_2}$，$g'+\\kappa_2f=0$ であることを示し，このとき $c$ は中心 $m$，半径 $\\sqrt{f^2+g^2}$ の球面上にあることを示せ．\n\\item ヴィヴィアーニ曲線 $c(t)=(\\cos^2t,\\ \\cos t\\sin t,\\ \\sin t)$ について，$t=0$ での $\\kappa_1,\\kappa_2$ を求め，(2) の $m$ が原点で半径が $1$ となることを $t=0$ で確かめよ．\n\\end{enumerate}"
+   "tex": "$c(s)$ を，$\\mathbb R^3$ の，弧長 $s$ を変数とする $C^\\infty$ 級の曲線で，曲率 $\\kappa(s)$ がつねに正であるものとする．$X_1=c^\\prime$，$X_2$，$X_3$ を接ベクトル，主法線ベクトル，従法線ベクトルとし，$\\tau$ を捩率とすると\n\\[X_1^\\prime=\\kappa X_2,\\qquad X_2^\\prime=-\\kappa X_1+\\tau X_3,\\qquad X_3^\\prime=-\\tau X_2\\]\nである．\n\\begin{enumerate}\n\\item $c(s)+h(s)X_2(s)$ が $s$ によらない点となる関数 $h$ があるなら，$c$ は円の一部であることを示せ．\n\\item $c$ は，点 $m$ を中心とする半径 $r$ の球面の上にあるとする．$m=c+\\dfrac1\\kappa X_2+gX_3$ となる関数 $g$ があり，$\\left(\\dfrac1\\kappa\\right)^\\prime=\\tau g$，$g^\\prime=-\\dfrac\\tau\\kappa$，$\\dfrac1{\\kappa^2}+g^2=r^2$ であることを示せ．\n\\item 曲線 $(\\cos^2t,\\ \\cos t\\sin t,\\ \\sin t)$ は，原点を中心とする半径 $1$ の球面の上にある．$t=0$ での曲率と捩率を求めよ．\n\\item (2) の $c$ が，さらに長さ $l$ の閉曲線（$c(s+l)=c(s)$）であるとき，$\\displaystyle\\int_0^l\\tau(s)ds=0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 微分して $X_1+f'X_2+f(-\\kappa_1X_1+\\kappa_2X_3)=0$，よって $f\\kappa_1=1$，$f'=0$，$\\kappa_2=0$．曲率一定の平面曲線で円．　(2) 微分して $X_1,X_2,X_3$ の係数をそれぞれ $0$ とおく：$1-f\\kappa_1=0$，$f'-g\\kappa_2=0$，$f\\kappa_2+g'=0$．$\\frac{d}{ds}(f^2+g^2)=2g(f\\kappa_2+g')=0$ で $|c-m|^2=f^2+g^2$ 一定．　(3) $\\kappa_1=1$，$\\kappa_2=\\frac34$．$f=1$，$f'=0$ で $g=0$，$m=c(0)+X_2(0)=(1,0,0)+(-1,0,0)=0$，半径 $1$．"
+   "tex": "(1)(2)(4) 証明 (3) 曲率は $1$，捩率は $\\dfrac34$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$c'(0)=(0,1,1)$，$c''(0)=(-2,0,0)$ で $X_2(0)=(-1,0,0)$．"
+    "tex": "(1) $s$ によらない点を $m$ とすると，$h=(m-c)\\cdot X_2$ なので，$h$ は $C^\\infty$ 級である．$m=c+hX_2$ を微分して，$X_1+h'X_2+h(-\\kappa X_1+\\tau X_3)=\\mathbf0$．よって $h\\kappa=1$，$h'=0$，$h\\tau=0$ で，$h$ は $0$ でない定数，$\\kappa=\\frac1h$ は定数，$\\tau=0$．$\\tau=0$ から，$X_3$ は定ベクトルで，$(c\\cdot X_3)'=X_1\\cdot X_3=0$ なので，$c$ は平面の上にある．定点 $c+hX_2$ からの距離は $|h|$ で一定なので，$c$ は円の一部である．\n\n(2) $|m-c|^2=r^2$ を微分して $(m-c)\\cdot X_1=0$．もう一度微分すると，$-1+\\kappa(m-c)\\cdot X_2=0$ なので $(m-c)\\cdot X_2=\\frac1\\kappa$．$g=(m-c)\\cdot X_3$ とおくと，$m-c=\\frac1\\kappa X_2+gX_3$ である．$X_1\\cdot X_2=X_1\\cdot X_3=0$ なので，微分して\n\\[\\left(\\frac1\\kappa\\right)'=(m-c)\\cdot X_2'=(m-c)\\cdot(-\\kappa X_1+\\tau X_3)=\\tau g,\\qquad g'=(m-c)\\cdot X_3'=-\\tau(m-c)\\cdot X_2=-\\frac\\tau\\kappa.\\]\n$|m-c|^2=r^2$ から $\\frac1{\\kappa^2}+g^2=r^2$．\n\n(3) $c(t)=\\left(\\frac{1+\\cos2t}2,\\frac{\\sin2t}2,\\sin t\\right)$ とすると，$t=0$ での1，2，3階の導関数は，$\\mathbf a=(0,1,1)$，$\\mathbf b=(-2,0,0)$，$\\mathbf d=(0,-4,-1)$．$\\mathbf a\\times\\mathbf b=(0,-2,2)$ なので，曲率は $\\frac{|\\mathbf a\\times\\mathbf b|}{|\\mathbf a|^3}=\\frac{2\\sqrt2}{2\\sqrt2}=\\boldsymbol1$，捩率は $\\frac{(\\mathbf a\\times\\mathbf b)\\cdot\\mathbf d}{|\\mathbf a\\times\\mathbf b|^2}=\\frac{8-2}8=\\boldsymbol{\\frac34}$．（曲率が $1$ なので，(2) から $g=0$ で，この点では $c+X_2$ が原点になる．）\n\n(4) $\\frac1\\kappa>0$ で，$\\frac1{\\kappa^2}+g^2=r^2$ だから，$\\theta=\\arcsin\\frac gr$ とおくと，$-\\frac\\pi2<\\theta<\\frac\\pi2$ で，$g=r\\sin\\theta$，$\\frac1\\kappa=r\\cos\\theta$．$|g|<r$ なので，$\\theta$ は $s$ の $C^\\infty$ 級の関数である．$g'=r\\cos\\theta\\cdot\\theta'=\\frac{\\theta'}\\kappa$ と $g'=-\\frac\\tau\\kappa$ から $\\theta'=-\\tau$．$c$ は周期 $l$ をもつので，$X_1,X_2,X_3$，したがって $g$，$\\theta$ も周期 $l$ をもつ．よって\n\\[\\int_0^l\\tau(s)ds=\\theta(0)-\\theta(l)=0.\\]"
    }
   ],
   "idea": {
-   "tex": "$c'(0)=(0,1,1)$，$c''(0)=(-2,0,0)$ で $X_2(0)=(-1,0,0)$．"
+   "tex": "$m-c$ と $X_1,X_2,X_3$ の内積を微分する．(4) では，$\\frac1\\kappa=r\\cos\\theta$，$g=r\\sin\\theta$ とおくと，$\\theta^\\prime$ が捩率で表される．"
   },
   "methods": [],
   "tags": [
