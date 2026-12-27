@@ -2397,23 +2397,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "ポアソン核 $\\frac{t}{\\pi(x^2+t^2)}$ による近似：裾が重くても成り立つ一様収束",
-  "topic": "ポアソン核 $\\frac{t}{\\pi(x^2+t^2)}$ による近似：裾が重くても成り立つ一様収束",
+  "theme": "核 $\\frac t{\\pi(x^2+t^2)}$ による平均",
+  "topic": "核 $\\frac t{\\pi(x^2+t^2)}$ による平均",
   "statement": {
-   "tex": "$P_t(x)=\\dfrac{t}{\\pi(x^2+t^2)}$（$t>0$），$f$ を $\\mathbb R$ 上の有界関数とし $u(x,t)=\\int_{\\mathbb R}P_t(y)f(x-y)dy$ とする．\n\\begin{enumerate}\n  \\item $\\int P_t=1$，および任意の $\\delta>0$ で $\\int_{|y|\\geqq\\delta}P_t\\to0$（$t\\to0$）を示せ．$\\int|y|P_t(y)dy$ は有限か．\n  \\item $f(x)=\\cos x$ のとき $u(x,t)$ を求めよ．\n  \\item $f$ が一様連続なら $u(\\cdot,t)\\to f$ が $\\mathbb R$ 上一様収束することを示せ．\n  \\item $f=\\mathbf 1_{(0,\\infty)}$ のとき $u(0,t)$ を求め，$u(\\cdot,t)\\to f$ が一様でないことを示せ．\n\\end{enumerate}"
+   "tex": "$t>0$ に対し $P_t(x)=\\dfrac t{\\pi(x^2+t^2)}$ とし，$\\mathbb R$ の上の有界な可測関数 $f$ に対し $u_t(x)=\\displaystyle\\int_{-\\infty}^\\infty P_t(y)f(x-y)\\,dy$ とおく．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_{-\\infty}^\\infty P_t(y)\\,dy=1$ であること，どの $\\delta>0$ についても，$t\\to+0$ で $\\displaystyle\\int_{|y|\\ge\\delta}P_t(y)\\,dy\\to0$ であることを示せ．\n\\item $f(x)=\\cos x$ のとき，$u_t(x)$ を求めよ．\n\\item $t\\to+0$ のとき $u_t$ が $f$ に $\\mathbb R$ の上で一様収束することと，$f$ が $\\mathbb R$ の上で一様連続であることは，同値であることを示せ．\n\\item $f$ が有界で，ある $K>0$ について $|f(x)-f(y)|\\le K|x-y|$ をみたすなら，$0<t<\\frac12$ で $\\displaystyle\\sup_x|u_t(x)-f(x)|\\le C\\,t\\log\\frac1t$ となる定数 $C$ があることを示せ．また，この右辺を，$C\\,t$ に替えると成り立たないような $f$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\int_{|y|\\geqq\\delta}P_t=1-\\frac2\\pi\\arctan\\frac\\delta t\\to0$；$\\int|y|P_t=\\infty$　(2) $e^{-t}\\cos x$　(3) 証明　(4) $\\frac12$"
+   "tex": "(1)(3)(4) 証明 (2) $e^{-t}\\cos x$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\int P_t(y)\\cos(x-y)dy=\\cos x\\int P_t(y)\\cos y\\,dy=e^{-t}\\cos x$（留数またはフーリエ変換 $\\hat P_t(\\xi)=e^{-t|\\xi|}$）．\n(3) $|u-f|\\leqq\\int P_t(y)|f(x-y)-f(x)|dy\\leqq\\varepsilon+2\\|f\\|_\\infty\\int_{|y|\\geqq\\delta}P_t$．\n(4) $u(0,t)=\\int_{-\\infty}^0P_t=\\frac12$．$u(x,t)$ は $x$ について連続で，一様極限なら極限も連続のはずだが $f$ は不連続．"
+    "tex": "(1) $\\int P_t(y)\\,dy=\\left[\\frac1\\pi\\arctan\\frac yt\\right]_{-\\infty}^\\infty=1$ で，$\\int_{|y|\\ge\\delta}P_t(y)\\,dy=1-\\frac2\\pi\\arctan\\frac\\delta t\\to0$．\n\n(2) $P_t$ は偶関数なので，$u_t(x)=\\cos x\\int P_t(y)\\cos y\\,dy$．上半平面の大きい半円の周に沿って $\\frac{te^{iz}}{\\pi(z^2+t^2)}$ を積分すると，極は $z=it$ だけで，留数は $\\frac{te^{-t}}{\\pi\\cdot2it}$，半円の弧の上の積分は $0$ に収束するので，$\\int P_t(y)e^{iy}dy=2\\pi i\\cdot\\frac{e^{-t}}{2\\pi i}=e^{-t}$．よって $\\boldsymbol{u_t(x)=e^{-t}\\cos x}$．\n\n(3) $|f|\\le M$ とする．$f$ が一様連続なら，$\\varepsilon>0$ に対し，$|y|<\\delta$ なら，すべての $x$ で $|f(x-y)-f(x)|\\le\\varepsilon$ となる $\\delta>0$ がある．(1) から\n\\[|u_t(x)-f(x)|\\le\\int P_t(y)|f(x-y)-f(x)|\\,dy\\le\\varepsilon+2M\\int_{|y|\\ge\\delta}P_t(y)\\,dy.\\]\n第2項は $x$ によらず，$t\\to+0$ で $0$ に収束するので，一様収束する．\n\n逆に，一様収束するとする．$u_t(x)=\\int P_t(x-y)f(y)\\,dy$ なので\n\\[|u_t(x+h)-u_t(x)|\\le M\\int|P_t(y+h)-P_t(y)|\\,dy.\\]\n右辺は $x$ によらず，$h\\to0$ で $0$ に収束する（可積分関数の平行移動の，$L^1$ での連続性）ので，$u_t$ は一様連続である．一様連続な関数の一様収束の極限は一様連続なので，$f$ は一様連続である．\n\n(4) $|f|\\le M$ とすると，$|f(x-y)-f(x)|\\le\\min\\{K|y|,2M\\}$ なので\n\\[|u_t(x)-f(x)|\\le K\\int_{|y|\\le1}|y|P_t(y)\\,dy+2M\\int_{|y|\\ge1}P_t(y)\\,dy.\\]\n第1項の積分は $\\frac t\\pi\\log\\left(1+\\frac1{t^2}\\right)$，第2項の積分は $\\frac{2t}\\pi\\int_1^\\infty\\frac{dy}{y^2+t^2}\\le\\frac{2t}\\pi$ である．$0<t<\\frac12$ では，$1+\\frac1{t^2}\\le\\frac2{t^2}\\le\\frac1{t^3}$ から $\\log\\left(1+\\frac1{t^2}\\right)\\le3\\log\\frac1t$，また $1\\le\\frac1{\\log2}\\log\\frac1t$ なので，どちらの項も $t\\log\\frac1t$ の定数倍で抑えられる．\n\n$f(x)=\\min\\{|x|,1\\}$ とすると，$f$ は有界で，$K=1$ として仮定をみたす．$f(0)=0$ なので\n\\[u_t(0)-f(0)\\ge\\int_{|y|\\le1}|y|P_t(y)\\,dy=\\frac t\\pi\\log\\left(1+\\frac1{t^2}\\right)\\]\nで，これを $t$ で割ると，$t\\to+0$ で $\\infty$ に発散する．よって，$C\\,t$ では抑えられない．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\int P_t(y)\\cos(x-y)dy=\\cos x\\int P_t(y)\\cos y\\,dy=e^{-t}\\cos x$（留数またはフーリエ変換 $\\hat P_t(\\xi)=e^{-t|\\xi|}$）．\n(3) $|u-f|\\leqq\\int P_t(y)|f(x-y)-f(x)|dy\\leqq\\varepsilon+2\\|f\\|_\\infty\\int_{|y|\\geqq\\delta}P_t$．\n(4) $u(0,t)=\\int_{-\\infty}^0P_t=\\frac12$．$u(x,t)$ は $x$ について連続で，一様極限なら極限も連続のはずだが $f$ は不連続．"
+   "tex": "$P_t$ の全積分は $1$ なので，$u_t(x)-f(x)$ は，$f(x-y)-f(x)$ の平均である．$|y|P_t(y)$ は可積分でないので，(4) では，$|y|\\le1$ の部分から対数が現れる．"
   },
   "methods": [],
   "tags": [
@@ -2444,23 +2444,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "$x^a\\sin x^{-b}$ が有界変動になる条件：微分可能でも有界変動でない例",
-  "topic": "$x^a\\sin x^{-b}$ が有界変動になる条件：微分可能でも有界変動でない例",
+  "theme": "$x^a\\sin(x^{-b})$ の変動と微分",
+  "topic": "$x^a\\sin(x^{-b})$ の変動と微分",
   "statement": {
-   "tex": "$[0,1]$ 上の関数について次に答えよ．\n\\begin{enumerate}\n  \\item $f$ が $C^1$ 級で $\\int_0^1|f'|<\\infty$ なら，全変動は $\\int_0^1|f'|$ 以下であることを示せ（$f'$ が $(0,1]$ でのみ連続で広義積分の場合も含む）．\n  \\item $a,b>0$ に対し $f(x)=x^a\\sin x^{-b}$（$f(0)=0$）が有界変動となる条件は $a>b$ であることを示せ．\n  \\item $x^2\\sin x^{-2}$ は $[0,1]$ 上いたるところ微分可能だが有界変動でないことを確かめよ．\n\\end{enumerate}"
+   "tex": "$a,b>0$ とし，$f(x)=x^a\\sin(x^{-b})$（$0<x\\le1$），$f(0)=0$ とする．$f$ の $[0,1]$ での全変動とは，$0=t_0<t_1<\\cdots<t_n=1$ のすべてのとり方についての $\\displaystyle\\sum_{j=1}^n|f(t_j)-f(t_{j-1})|$ の上限（$\\infty$ も許す）である．\n\\begin{enumerate}\n\\item $g$ が $[0,1]$ の上の連続関数で，$0<x\\le1$ で $C^1$ 級なら，$g$ の全変動は $\\displaystyle\\int_0^1|g^\\prime(x)|\\,dx$（$\\infty$ も許す）に等しいことを示せ．\n\\item $f$ の全変動が有限であるための，$a,b$ の必要十分条件を求めよ．\n\\item $f$ が $[0,1]$ のすべての点で微分できるための必要十分条件と，$f$ が $[0,1]$ で $C^1$ 級であるための必要十分条件を求めよ（端点では片側の微分係数を考える）．\n\\item $[0,1]$ のすべての点で微分できるが全変動が無限大の関数と，全変動は有限だが $x=0$ で微分できない連続関数の例を，$f$ の形で1つずつ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明"
+   "tex": "(1) 証明 (2) $a>b$ (3) 順に $a>1$，$a>b+1$ (4) 例：順に $a=b=2$，$a=1$，$b=\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 各小区間で $|f(t_{j+1})-f(t_j)|\\leqq\\int|f'|$．\n(2) $a>b$：$|f'|\\leqq ax^{a-1}+bx^{a-b-1}$ は可積分．$a\\leqq b$：$x_k=(\\frac\\pi2+k\\pi)^{-1/b}$ で $|f(x_k)|=x_k^a$，隣り合う差の和 $\\geqq\\sum x_k^a\\approx\\sum k^{-a/b}=\\infty$．\n(3) $a=b=2$．$x\\ne0$ で微分可能，$f'(0)=\\lim h\\sin h^{-2}=0$．"
+    "tex": "(1) $0<\\varepsilon<1$ とする．$[\\varepsilon,1]$ での全変動は $\\int_\\varepsilon^1|g'|dx$ に等しい．実際，$|g(t_j)-g(t_{j-1})|\\le\\int_{t_{j-1}}^{t_j}|g'|dx$ から，それ以下である．また，平均値の定理から $\\sum|g(t_j)-g(t_{j-1})|=\\sum|g'(\\xi_j)|(t_j-t_{j-1})$ となる $\\xi_j$ があり，分点を細かくすると，これは $|g'|$ のリーマン和として $\\int_\\varepsilon^1|g'|dx$ に近づく．\n\n$[0,1]$ での全変動は $[\\varepsilon,1]$ での全変動以上なので，$\\varepsilon\\to0$ として，$\\int_0^1|g'|dx$ 以上である．逆に，分点 $0=t_0<\\cdots<t_n=1$ に対し，$0<\\varepsilon<t_1$ とすると\n\\[\\sum_{j=1}^n|g(t_j)-g(t_{j-1})|\\le|g(\\varepsilon)-g(0)|+\\int_\\varepsilon^1|g'|dx\\le|g(\\varepsilon)-g(0)|+\\int_0^1|g'|dx\\]\nで，$\\varepsilon\\to0$ とすると，$g$ の連続性から，左辺は $\\int_0^1|g'|dx$ 以下である．\n\n(2) $a>0$ なので $f$ は連続である．$f'(x)=ax^{a-1}\\sin(x^{-b})-bx^{a-b-1}\\cos(x^{-b})$ なので，$a>b$ なら $|f'(x)|\\le ax^{a-1}+bx^{a-b-1}$ は可積分で，(1) から全変動は有限である．\n\n$a\\le b$ とする．$x_k=\\left(k\\pi+\\frac\\pi2\\right)^{-1/b}$（$k=1,2,\\dots$）とすると，$f(x_k)=(-1)^kx_k^a$ なので\n\\[\\sum_{k=1}^K|f(x_{k+1})-f(x_k)|\\ge\\sum_{k=1}^Kx_k^a=\\sum_{k=1}^K\\left(k\\pi+\\frac\\pi2\\right)^{-a/b}.\\]\n$\\frac ab\\le1$ なので，$K\\to\\infty$ で右辺は発散し，全変動は無限大である．よって，条件は $\\boldsymbol{a>b}$．\n\n(3) $x>0$ では微分できる．$\\frac{f(x)-f(0)}x=x^{a-1}\\sin(x^{-b})$ は，$a>1$ なら $x\\to0$ で $0$ に収束する．$a\\le1$ なら，$x_k$ での値は，絶対値が $x_k^{a-1}\\ge1$ で符号が交互に変わるので，収束しない．よって，すべての点で微分できる条件は $\\boldsymbol{a>1}$ で，このとき $f'(0)=0$．\n\n$C^1$ 級なら，$a>1$ で，$x\\to0$ のとき $f'(x)\\to0$ である．$y_k=(k\\pi)^{-1/b}$ では $|f'(y_k)|=by_k^{a-b-1}$ なので，$a-b-1>0$ が必要である．逆に，$a>b+1$ なら $a>1$ で，$|f'(x)|\\le ax^{a-1}+bx^{a-b-1}\\to0$ だから，$C^1$ 級である．よって，条件は $\\boldsymbol{a>b+1}$．\n\n(4) (2)，(3) から，1つ目は $a>1$，$a\\le b$ ならよく，たとえば $\\boldsymbol{a=b=2}$ の $x^2\\sin(x^{-2})$．2つ目は $b<a\\le1$ ならよく，たとえば $\\boldsymbol{a=1}$，$\\boldsymbol{b=\\frac12}$ の $x\\sin(x^{-1/2})$．"
    }
   ],
   "idea": {
-   "tex": "(1) 各小区間で $|f(t_{j+1})-f(t_j)|\\leqq\\int|f'|$．\n(2) $a>b$：$|f'|\\leqq ax^{a-1}+bx^{a-b-1}$ は可積分．$a\\leqq b$：$x_k=(\\frac\\pi2+k\\pi)^{-1/b}$ で $|f(x_k)|=x_k^a$，隣り合う差の和 $\\geqq\\sum x_k^a\\approx\\sum k^{-a/b}=\\infty$．\n(3) $a=b=2$．$x\\ne0$ で微分可能，$f'(0)=\\lim h\\sin h^{-2}=0$．"
+   "tex": "$x^{-b}$ が $\\frac\\pi2$ の奇数倍になる点 $x$ では，$f(x)=\\pm x^a$ で，符号が交互に変わる．全変動は，これらの点での値の差の和と比べられる．"
   },
   "methods": [],
   "tags": [

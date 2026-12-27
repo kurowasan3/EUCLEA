@@ -8979,23 +8979,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "2点分布（非格子型）の寿命で U(t)-t/μ の極限と漸近分散を求め，格子型と対比する",
-  "topic": "2点分布（非格子型）の寿命で U(t)-t/μ の極限と漸近分散を求め，格子型と対比する",
+  "theme": "2つの値をとる寿命と取り替えの回数",
+  "topic": "2つの値をとる寿命と取り替えの回数",
   "statement": {
-   "tex": "寿命 $T$ が $\\Pr\\{T=1\\}=\\Pr\\{T=\\sqrt2\\}=\\frac12$ の再生過程（$K=F$）を考える．\n\\begin{enumerate}\n\\item この分布が格子型でないことを示し，$\\lim_{t\\to\\infty}\\{U(t)-t/\\mu\\}$ を求めよ．\n\\item $\\lim_{t\\to\\infty}\\frac1t\\mathrm{Var}\\,N(t)$ を求めよ．\n\\item $T\\equiv1$（格子型）のとき $U(t)-t$ と $\\mathrm{Var}\\,N(t)$ を求め，(1),(2) の公式がそのままは成り立たないことを示せ．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ を，独立で同じ分布に従う，正の値をとる有界な確率変数とし，$\\mu=E[X_1]$，$S_0=0$，$S_n=X_1+\\cdots+X_n$ とする．$t\\ge0$ に対し，$S_n\\le t$ となる $n\\ge1$ の個数を $N(t)$，$U(t)=E[N(t)]$（有限である）とし，$\\gamma(t)=S_{N(t)+1}-t$ とおく．どの $c>0$ についても，$X_1$ が $c$ の整数倍の値だけをとる確率が $1$ でないとき，$X_1$ は非格子型であるという．このとき，$t\\to\\infty$ で，$\\gamma(t)$ の分布は，密度 $\\frac1\\mu P(X_1>x)$（$x>0$）の分布に収束することを用いてよい．\n\\begin{enumerate}\n\\item $\\mu\\{U(t)+1\\}=t+E[\\gamma(t)]$ を示せ．\n\\item $X_1$ が2つの値 $\\alpha,\\beta>0$（$\\alpha\\ne\\beta$）を，どちらも正の確率でとるとき，$X_1$ が非格子型であるための必要十分条件を求めよ．\n\\item $P(X_1=1)=P(X_1=\\sqrt2)=\\dfrac12$ のとき，$\\displaystyle\\lim_{t\\to\\infty}\\left\\{U(t)-\\frac t\\mu\\right\\}$ を求めよ．\n\\item $P(X_1=1)=P(X_1=2)=\\dfrac12$ とする．$0\\le s<1$ とし，整数 $n$ を $n\\to\\infty$ とするとき，$U(n+s)-\\dfrac{n+s}\\mu$ の極限を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1$ と $\\sqrt2$ の比が無理数なので共通の格子幅がない．$\\mu=\\frac{1+\\sqrt2}2$，$\\mu_2=\\frac32$ で $\\frac{\\mu_2}{2\\mu^2}-1=8-6\\sqrt2\\approx-0.485$．　(2) $\\sigma^2=\\frac{(\\sqrt2-1)^2}4$，$\\frac{\\sigma^2}{\\mu^3}=2(\\sqrt2-1)^5=58\\sqrt2-82\\approx0.0244$．　(3) $U(t)=\\lfloor t\\rfloor$，$U(t)-t=-\\{t\\}$（小数部分）は収束しない（公式なら $-\\frac12$）．$\\mathrm{Var}\\,N(t)=0$ で極限は $0$（$\\sigma^2=0$ と整合）．"
+   "tex": "(1) 証明 (2) $\\dfrac\\beta\\alpha$ が無理数であること (3) $8-6\\sqrt2$ (4) $-\\dfrac19-\\dfrac23s$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "公式 $\\lim\\{U-t/\\mu\\}=\\frac{\\mu_2}{2\\mu^2}-1$，$\\lim\\mathrm{Var}N/t=\\sigma^2/\\mu^3$ に代入し，$(\\sqrt2+1)^{-1}=\\sqrt2-1$ で整理する．"
+    "tex": "(1) $S_{N(t)+1}=\\sum_{n\\ge1}X_n1_{\\{N(t)+1\\ge n\\}}$ である．$N(t)+1\\ge n$ は $S_{n-1}\\le t$ と同じことなので，$X_1,\\dots,X_{n-1}$ だけで決まり，$X_n$ と独立である．項はすべて $0$ 以上なので\n\\[E[S_{N(t)+1}]=\\sum_{n\\ge1}\\mu P(N(t)+1\\ge n)=\\mu E[N(t)+1]=\\mu\\{U(t)+1\\}.\\]\n左辺は $t+E[\\gamma(t)]$ である．\n\n(2) $\\alpha,\\beta$ がどちらも $c>0$ の整数倍なら，$\\frac\\beta\\alpha$ は有理数である．逆に，$\\frac\\beta\\alpha=\\frac kl$（$k,l$ は正の整数）なら，$c=\\frac\\alpha l$ とすると $\\alpha=lc$，$\\beta=kc$ で，どちらも $c$ の整数倍である．よって，条件は，$\\boldsymbol{\\frac\\beta\\alpha}$ \\textbf{が無理数であること}である．\n\n(3) (2) から非格子型である．$0<\\gamma(t)\\le X_{N(t)+1}\\le\\sqrt2$ で，有界だから，分布の収束から $E[\\gamma(t)]$ も収束し，極限は\n\\[\\frac1\\mu\\int_0^\\infty xP(X_1>x)\\,dx=\\frac{E[X_1^2]}{2\\mu}.\\]\n$\\mu=\\frac{1+\\sqrt2}2$，$E[X_1^2]=\\frac32$ なので，(1) から\n\\[U(t)-\\frac t\\mu=\\frac{E[\\gamma(t)]}\\mu-1\\to\\frac{E[X_1^2]}{2\\mu^2}-1=\\frac3{(1+\\sqrt2)^2}-1=3(\\sqrt2-1)^2-1=\\boldsymbol{8-6\\sqrt2}.\\]\n\n(4) $\\mu=\\frac32$ である．整数 $n\\ge0$ が，$S_0,S_1,\\dots$ のどれかに等しい確率を $r_n$ とする．最後の寿命が $1$ か $2$ かで分けて，$r_n=\\frac12r_{n-1}+\\frac12r_{n-2}$（$n\\ge2$），$r_0=1$，$r_1=\\frac12$．よって，$r_n-r_{n-1}=-\\frac12(r_{n-1}-r_{n-2})$ で，これを解くと $r_n=\\frac23+\\frac13\\left(-\\frac12\\right)^n$．$S_k$ は整数の値しかとらないので\n\\[U(n+s)=U(n)=\\sum_{j=1}^nr_j=\\frac{2n}3+\\frac13\\sum_{j=1}^n\\left(-\\frac12\\right)^j.\\]\n最後の和は，$n\\to\\infty$ で $\\frac{-1/2}{1+1/2}=-\\frac13$ に収束する．$\\frac{n+s}\\mu=\\frac{2(n+s)}3$ なので，極限は $\\boldsymbol{-\\frac19-\\frac23s}$ である．（$s$ によって異なるので，$t\\to\\infty$ のとき $U(t)-\\frac t\\mu$ は収束しない．）"
    }
   ],
   "idea": {
-   "tex": "公式 $\\lim\\{U-t/\\mu\\}=\\frac{\\mu_2}{2\\mu^2}-1$，$\\lim\\mathrm{Var}N/t=\\sigma^2/\\mu^3$ に代入し，$(\\sqrt2+1)^{-1}=\\sqrt2-1$ で整理する．"
+   "tex": "$S_{N(t)+1}$ の期待値を，$N(t)+1\\ge n$ かどうかが $X_n$ と独立であることを使って計算する．(4) では，整数 $n$ が $S_k$ の1つになる確率のみたす漸化式を解く．"
   },
   "methods": [],
   "tags": [
@@ -9402,23 +9402,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "拡散係数が状態依存する拡散過程の前向き方程式と定常密度，分散有限の条件",
-  "topic": "拡散係数が状態依存する拡散過程の前向き方程式と定常密度，分散有限の条件",
+  "theme": "ゆらぎの大きさが位置による拡散過程",
+  "topic": "ゆらぎの大きさが位置による拡散過程",
   "statement": {
-   "tex": "1 次元の連続マルコフ過程 $\\{X(t)\\}$ の推移確率密度 $f(x,\\tau;y,t)$ が，無限小平均 $b(y)$，無限小分散 $a(y)$ をもつ（すなわち $|y-x|>\\delta$ への推移確率が $o(\\Delta t)$，$|y-x|\\le\\delta$ での 1 次・2 次モーメントが $b(x)\\Delta t+o(\\Delta t)$，$a(x)\\Delta t+o(\\Delta t)$）とする．\n\\begin{enumerate}\n\\item 台がコンパクトな $C^2$ 関数 $u$ に対して $\\dfrac{d}{dt}\\int u(y)f\\,dy=\\int\\left\\{b(y)u'(y)+\\tfrac12 a(y)u''(y)\\right\\}f\\,dy$ が成り立つことを用いて，$f$ が前向き方程式 $\\partial_t f=\\tfrac12\\partial_y^2(af)-\\partial_y(bf)$ を満たすことを示せ（必要な連続性は仮定してよい）．\n\\item $b(y)=-\\kappa y$，$a(y)=\\sigma^2$（$\\kappa,\\sigma>0$）のとき，$m(t)=E\\{X(t)\\mid X(0)=x\\}$，$v(t)=E\\{X(t)^2\\mid X(0)=x\\}$ の満たす常微分方程式を導いて解け．\n\\item $b(y)=-\\kappa y$，$a(y)=\\sigma^2(1+y^2)$ のとき，前向き方程式の定常解（確率密度）$p(y)$ を求めよ．さらに $p$ の分散が有限になるための $\\kappa,\\sigma$ の条件と，そのときの分散を求めよ．\n\\end{enumerate}"
+   "tex": "$\\kappa,\\sigma>0$ とし，$b(y)=-\\kappa y$，$a(y)=\\sigma^2(1+y^2)$ とする．平均の変化率が $b(y)$，分散の変化率が $a(y)$ である拡散過程の，時刻 $t$ での位置の密度 $f(y,t)$ は，$\\dfrac{\\partial f}{\\partial t}=\\dfrac12\\dfrac{\\partial^2}{\\partial y^2}(af)-\\dfrac{\\partial}{\\partial y}(bf)$ をみたす．$t$ によらない解 $p(y)$ で，$C^2$ 級の確率密度であるものを，定常密度とよぶ．$\\nu=\\dfrac\\kappa{\\sigma^2}$ とおく．\n\\begin{enumerate}\n\\item 定常密度は，$C(1+y^2)^{-1-\\nu}$（$C$ は定数）に限ることを示せ．\n\\item $Y$ を，密度が (1) の定常密度である確率変数とする．$m$ を正の整数とするとき，$E[Y^{2m}]<\\infty$ となるための，$\\nu$ の必要十分条件を求めよ．\n\\item $E[Y^2]<\\infty$ のとき，$Y$ の分散を $\\kappa,\\sigma$ で表せ．\n\\item $\\nu\\to\\infty$ のとき，$\\sqrt{2\\nu}\\,Y$ の密度は，各点で標準正規分布の密度に収束することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u$ を掛けて積分し，部分積分を 2 回行うと $\\int u\\{\\partial_t f-\\tfrac12\\partial_y^2(af)+\\partial_y(bf)\\}dy=0$．$u$ は任意で $\\{\\ \\}$ は連続だから $\\{\\ \\}=0$．　(2) $m'=-\\kappa m$，$v'=-2\\kappa v+\\sigma^2$ より $m=xe^{-\\kappa t}$，$v=\\dfrac{\\sigma^2}{2\\kappa}+\\left(x^2-\\dfrac{\\sigma^2}{2\\kappa}\\right)e^{-2\\kappa t}$．　(3) $p(y)=C(1+y^2)^{-1-\\kappa/\\sigma^2}$．分散が有限 $\\iff 2\\kappa>\\sigma^2$ で，そのとき $\\mathrm{Var}=\\dfrac{\\sigma^2}{2\\kappa-\\sigma^2}$．"
+   "tex": "(1)(4) 証明 (2) $\\nu>m-\\dfrac12$ (3) $\\dfrac{\\sigma^2}{2\\kappa-\\sigma^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "定常解は確率流 $\\tfrac12(ap)'-bp=0$ から $p\\propto a^{-1}\\exp\\int 2b/a\\,dy$．$(1+y^2)^{-c}$ の 2 次モーメントはベータ関数で $1/(2c-3)$ となる．"
+    "tex": "(1) $p$ を定常密度とすると，$\\left\\{\\frac12(ap)'-bp\\right\\}'=0$ なので，$\\frac12(ap)'-bp=c$（$c$ は定数）．$g=(1+y^2)p$ とおくと\n\\[g'+\\frac{2\\nu y}{1+y^2}g=\\frac{2c}{\\sigma^2}.\\]\n両辺に $(1+y^2)^\\nu$ を掛けて積分すると\n\\[(1+y^2)^\\nu g(y)=C+\\frac{2c}{\\sigma^2}\\int_0^y(1+s^2)^\\nu ds.\\]\n右辺の積分は，$y\\to\\infty$ で $\\infty$ に，$y\\to-\\infty$ で $-\\infty$ に発散するので，$c\\ne0$ なら，右辺は $y\\to\\infty$ か $y\\to-\\infty$ の一方で負になり，$p\\ge0$ に反する．よって $c=0$ で，$p(y)=C(1+y^2)^{-1-\\nu}$．（$\\nu>0$ なので，これは可積分で，$C$ を全積分が $1$ になるように選ぶと，実際に定常密度である．）\n\n(2) $|y|\\to\\infty$ で，$y^{2m}(1+y^2)^{-1-\\nu}$ と $|y|^{2m-2-2\\nu}$ の比は $1$ に収束する．よって，積分が収束するのは $2m-2-2\\nu<-1$，すなわち $\\boldsymbol{\\nu>m-\\frac12}$ のときである．\n\n(3) (2) から $\\nu>\\frac12$ である．$p$ は偶関数なので $E[Y]=0$．$K=\\int_{-\\infty}^\\infty(1+y^2)^{-\\nu}dy$，$J=\\int_{-\\infty}^\\infty(1+y^2)^{-1-\\nu}dy$ とすると，$\\nu>\\frac12$ からどちらも有限で，$\\int y^2(1+y^2)^{-1-\\nu}dy=K-J$．一方，部分積分により\n\\[\\int_{-\\infty}^\\infty y\\cdot y(1+y^2)^{-1-\\nu}dy=\\left[-\\frac{y(1+y^2)^{-\\nu}}{2\\nu}\\right]_{-\\infty}^\\infty+\\frac1{2\\nu}\\int_{-\\infty}^\\infty(1+y^2)^{-\\nu}dy=\\frac K{2\\nu}.\\]\nよって $J=\\left(1-\\frac1{2\\nu}\\right)K$ で，分散は $\\frac{K/(2\\nu)}J=\\frac1{2\\nu-1}=\\boldsymbol{\\frac{\\sigma^2}{2\\kappa-\\sigma^2}}$．\n\n(4) $z=\\sqrt{2\\nu}\\,y$ とすると，$\\sqrt{2\\nu}\\,Y$ の密度は，$q_\\nu(z)=\\left(1+\\frac{z^2}{2\\nu}\\right)^{-1-\\nu}$ を，その全積分で割ったものである．$\\nu\\to\\infty$ で，$q_\\nu(z)\\to e^{-z^2/2}$．$\\nu\\ge1$ では，ベルヌーイの不等式から $\\left(1+\\frac{z^2}{2\\nu}\\right)^\\nu\\ge1+\\frac{z^2}2$ なので，$0\\le q_\\nu(z)\\le\\left(1+\\frac{z^2}2\\right)^{-1}$ で，右辺は $\\nu$ によらない可積分関数である．ルベーグの収束定理から，$\\int q_\\nu(z)\\,dz\\to\\int e^{-z^2/2}dz=\\sqrt{2\\pi}$．よって，密度は $\\frac1{\\sqrt{2\\pi}}e^{-z^2/2}$ に各点で収束する．"
    }
   ],
   "idea": {
-   "tex": "定常解は確率流 $\\tfrac12(ap)'-bp=0$ から $p\\propto a^{-1}\\exp\\int 2b/a\\,dy$．$(1+y^2)^{-c}$ の 2 次モーメントはベータ関数で $1/(2c-3)$ となる．"
+   "tex": "定常な解では，$\\frac12(ap)'-bp$ が $y$ によらない定数になる．その定数が $0$ でないと，$y$ の大きいところで $p$ が負になってしまう．"
   },
   "methods": [],
   "tags": [

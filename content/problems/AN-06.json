@@ -9078,23 +9078,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "多項式増大の調和関数：$|u|\\le C(1+|x|)^{3/2}$ なら 1 次以下（$x_1$ が例），$|u|\\le C(1+|x|^2)$ なら 2 次以下（$x_1^2-x_2^2$）；導関数評価 $|D^ku(x_0)|\\le\\frac{C_k}{R^k}\\sup_{B_R}|u|$",
-  "topic": "多項式増大の調和関数：$|u|\\le C(1+|x|)^{3/2}$ なら 1 次以下（$x_1$ が例），$|u|\\le C(1+|x|^2)$ なら 2 次以下（$x_1^2-x_2^2$）；導関数評価 $|D^ku(x_0)|\\le\\frac{C_k}{R^k}\\sup_{B_R}|u|$",
+  "theme": "調和関数の増大のしかたと多項式",
+  "topic": "調和関数の増大のしかたと多項式",
   "statement": {
-   "tex": "$u$ を $\\mathbb R^n$ 上の調和関数とする．\n\\begin{enumerate}\n  \\item $|u(x)|\\le C(1+|x|)^{3/2}$ なら $u$ は 1 次以下の多項式であることを示せ．\n  \\item 定数にならない例を挙げよ．\n  \\item $|u|\\le C(1+|x|^2)$ の場合を述べ例を挙げよ．\n\\end{enumerate}"
+   "tex": "$u$ を $\\mathbb R^n$（$n\\ge2$）の上の実数値の調和関数とする．$u$ は $C^\\infty$ 級で，その偏導関数も調和である．中心 $x$，半径 $r$ の開球を $B_r(x)$ とすると，$u(x)$ は，$B_r(x)$ の上の $u$ の平均に等しい．これらを用いてよい．$C>0$，$s\\ge0$ とする．\n\\begin{enumerate}\n\\item $\\left|\\dfrac{\\partial u}{\\partial x_j}(x)\\right|\\le\\dfrac nr\\displaystyle\\sup_{B_r(x)}|u|$ を示せ．\n\\item すべての $x$ で $|u(x)|\\le C(1+|x|)^s$ なら，$u$ は，次数が $s$ 以下の多項式であることを示せ．\n\\item すべての $x$ で $u(x)\\ge-C(1+|x|)^s$ という仮定だけから，$u$ は，次数が $s$ 以下の多項式であることを示せ．\n\\item $|u(x)|\\le C(1+|x|)^2$ となる $C$ があるような調和関数 $u$ の全体がなすベクトル空間の次元を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 2 階導関数は $\\frac{C}{R^2}R^{3/2}\\to0$　(2) $x_1$　(3) 2 次以下；$x_1^2-x_2^2$"
+   "tex": "(1)(2)(3) 証明 (4) $\\dfrac{n(n+3)}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 平均値の性質による導関数評価．"
+    "tex": "(1) $\\frac{\\partial u}{\\partial x_j}$ も調和なので，$0<\\rho<r$ とし，$B_\\rho(x)$ の体積を $V\\rho^n$ とすると，発散定理から\n\\[\\frac{\\partial u}{\\partial x_j}(x)=\\frac1{V\\rho^n}\\int_{B_\\rho(x)}\\frac{\\partial u}{\\partial x_j}\\,dy=\\frac1{V\\rho^n}\\int_{\\partial B_\\rho(x)}u\\,\\nu_j\\,dS\\]\n（$\\nu_j$ は外向き単位法線の第 $j$ 成分）．球面の面積は $nV\\rho^{n-1}$ なので，絶対値は $\\frac n\\rho\\sup_{B_r(x)}|u|$ 以下である．$\\rho\\to r$ とすればよい．\n\n(2) $k$ を，$s$ より大きい最小の整数とする．$x$ を1つ決め，$r>0$ とする．(1) を，半径 $\\frac rk$ で $k$ 回くり返し使うと，$k$ 階の偏導関数 $D$ について\n\\[|Du(x)|\\le\\left(\\frac{nk}r\\right)^k\\sup_{B_r(x)}|u|\\le\\left(\\frac{nk}r\\right)^kC(1+|x|+r)^s.\\]\n$k>s$ なので，$r\\to\\infty$ で右辺は $0$ に収束し，$Du(x)=0$．よって，$k$ 階の偏導関数がすべて $0$ なので，$u$ は $k-1$ 次以下の多項式で，$k-1\\le s$ である．\n\n(3) $x\\in\\mathbb R^n$ とし，$r=\\max\\{|x|,1\\}$ とおく．$v=u+C(1+2r)^s$ は調和で，$B_{2r}(0)$ で $v\\ge0$ である．$B_r(x)\\subset B_{2r}(0)$ なので，平均値の性質から\n\\[v(x)=\\frac1{Vr^n}\\int_{B_r(x)}v\\,dy\\le\\frac{2^n}{V(2r)^n}\\int_{B_{2r}(0)}v\\,dy=2^nv(0).\\]\nよって $u(x)\\le2^n\\{u(0)+C(1+2r)^s\\}$．$1+2r\\le3(1+|x|)$ なので，仮定と合わせて，ある定数 $C'$ で，すべての $x$ で $|u(x)|\\le C'(1+|x|)^s$．(2) から，$u$ は次数が $s$ 以下の多項式である．\n\n(4) (2) から，$u$ は2次以下の多項式である．逆に，2次以下の多項式は，適当な $C$ で $|u(x)|\\le C(1+|x|)^2$ をみたす．よって，求める空間は，2次以下の調和な多項式の全体である．$1$ 次以下の多項式（$n+1$ 次元）はすべて調和である．2次の同次式 $\\sum_{i\\le j}a_{ij}x_ix_j$（$\\frac{n(n+1)}2$ 次元）が調和であることは，$\\sum_ia_{ii}=0$ と同値で，その次元は $\\frac{n(n+1)}2-1$．2次以下の多項式は，2次の部分が調和なときに限り調和なので，次元は\n\\[n+1+\\frac{n(n+1)}2-1=\\boldsymbol{\\frac{n(n+3)}2}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 平均値の性質による導関数評価．"
+   "tex": "偏導関数の平均を，球面の上の積分に直すと，半径 $r$ で割った評価が得られる．何回も使えば，高階の偏導関数は $r$ の負のべきで抑えられ，$r\\to\\infty$ で $0$ になる．"
   },
   "methods": [],
   "tags": [
@@ -14201,23 +14201,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "直交補空間の性質と二重直交補空間．不完備な空間で A^{⊥⊥} が閉包に一致しない例",
-  "topic": "直交補空間の性質と二重直交補空間．不完備な空間で A^{⊥⊥} が閉包に一致しない例",
+  "theme": "直交補空間を2回とる操作と完備性",
+  "topic": "直交補空間を2回とる操作と完備性",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item ヒルベルト空間で $A^\\perp$ は閉部分空間，$A\\cap A^\\perp\\subset\\{0\\}$，$A\\subset A^{\\perp\\perp}$ を示せ．\n\\item $\\mathbb{C}^3$ で $A=\\{(1,1,0),(0,1,1)\\}$ とするとき $A^\\perp$ と $A^{\\perp\\perp}$ を求めよ．\n\\item 前ヒルベルト空間 $\\mathrm{H}_0=c_{00}$（$l^2$ ノルム）で $A=\\{x\\in c_{00};\\ \\sum_n\\xi_n/n=0\\}$ とする．$A$ は $\\mathrm{H}_0$ で閉だが，$\\mathrm{H}_0$ 内の直交補空間について $A^{\\perp\\perp}=\\mathrm{H}_0\\ne A$ となることを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathcal E$ を，内積 $\\langle\\ ,\\ \\rangle$ をもつ複素ベクトル空間（完備とは限らない）とする．部分集合 $A\\subset\\mathcal E$ に対し $A^\\perp=\\{x\\in\\mathcal E\\mid\\langle x,a\\rangle=0\\ (a\\in A)\\}$，$A^{\\perp\\perp}=(A^\\perp)^\\perp$ とおく．$\\mathcal E$ は，あるヒルベルト空間 $H$ の稠密な部分空間とみなせることを用いてよい．\n\\begin{enumerate}\n\\item $A^\\perp$ は閉部分空間であることを示せ．また，$\\mathcal E$ が完備なら，$A^{\\perp\\perp}$ は，$A$ の張る部分空間の閉包であることを示せ．\n\\item $\\mathcal E=\\mathbb C^3$（標準内積），$A=\\{(1,1,0),(0,1,1)\\}$ のとき，$A^\\perp$ と $A^{\\perp\\perp}$ を求めよ．\n\\item $\\mathcal E$ が完備でないとし，$H$ の元 $u$ で，$\\mathcal E$ に属さないものをとる．$M=\\{x\\in\\mathcal E\\mid\\langle x,u\\rangle=0\\}$ とするとき，$M^\\perp$ と $M^{\\perp\\perp}$ を求めよ．\n\\item $\\mathcal E$ が完備であることと，$\\mathcal E$ のすべての閉部分空間 $M$ で $M^{\\perp\\perp}=M$ が成り立つことは，同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 内積の連続性で閉，$x\\in A\\cap A^\\perp$ なら $(x,x)=0$．$x\\in A$ は $A^\\perp$ のすべてと直交．　(2) $A^\\perp=\\mathrm{span}\\{(1,-1,1)\\}$，$A^{\\perp\\perp}=\\mathrm{span}A=\\{x_1-x_2+x_3=0\\}$．　(3) $u=(1/n)\\in l^2$ に対し $A=u^\\perp\\cap c_{00}$ は閉．$y\\in c_{00}$ が $A$ と直交すると，$l^2$ で $y\\in\\overline{\\mathrm{span}}\\{u\\}$，すなわち $y=cu$ で $u\\notin c_{00}$ より $y=0$．よって $A^\\perp=\\{0\\}$，$A^{\\perp\\perp}=\\mathrm{H}_0$．"
+   "tex": "(1)(4) 証明 (2) $A^\\perp$ は $(1,-1,1)$ の定数倍の全体，$A^{\\perp\\perp}=\\{(x_1,x_2,x_3)\\mid x_1-x_2+x_3=0\\}$ (3) $M^\\perp=\\{0\\}$，$M^{\\perp\\perp}=\\mathcal E$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "不完備な空間では射影定理がなく，閉部分空間が自分の二重直交補空間に一致しない．"
+    "tex": "(1) $A^\\perp$ は部分空間である．$x_n\\in A^\\perp$，$x_n\\to x$ なら，内積の連続性から，$a\\in A$ で $\\langle x,a\\rangle=\\lim\\langle x_n,a\\rangle=0$ なので，閉である．\n\n$\\mathcal E$ を完備とし，$A$ の張る部分空間の閉包を $K$ とする．$A\\subset A^{\\perp\\perp}$ で，$A^{\\perp\\perp}$ は閉部分空間なので，$K\\subset A^{\\perp\\perp}$．逆に，$x\\in A^{\\perp\\perp}$ とする．$K$ は完備な空間の閉部分空間なので，$x=y+z$（$y\\in K$，$z\\in K^\\perp$）と分解できる．$A\\subset K$ から $z\\in A^\\perp$ で，$\\langle x,z\\rangle=0$，$\\langle y,z\\rangle=0$ なので，$\\|z\\|^2=\\langle x-y,z\\rangle=0$．よって $x=y\\in K$．\n\n(2) $\\langle x,a\\rangle=0$ は $x_1+x_2=0$，$x_2+x_3=0$ なので，$\\boldsymbol{A^\\perp}$ \\textbf{は} $\\boldsymbol{(1,-1,1)}$ \\textbf{の定数倍の全体}である．よって $\\boldsymbol{A^{\\perp\\perp}=\\{(x_1,x_2,x_3)\\mid x_1-x_2+x_3=0\\}}$．\n\n(3) $u\\notin\\mathcal E$ なので $u\\ne0$ で，$\\mathcal E$ は $H$ で稠密だから，$\\langle e,u\\rangle=1$ となる $e\\in\\mathcal E$ がある．$x\\in H$，$\\langle x,u\\rangle=0$ とする．$x_n\\in\\mathcal E$，$x_n\\to x$ をとり，$x_n'=x_n-\\langle x_n,u\\rangle e$ とすると，$x_n'\\in M$ で，$\\langle x_n,u\\rangle\\to\\langle x,u\\rangle=0$ から $x_n'\\to x$．よって，$M$ は，$H$ の中で，$u$ と直交する元の全体 $L$ で稠密である．\n\n$y\\in\\mathcal E$ が $M$ と直交するなら，$L$ とも直交する．$H$ で $y=cu+y'$（$y'\\in L$）と分解すると，$0=\\langle y,y'\\rangle=\\|y'\\|^2$ なので，$y=cu$．$u\\notin\\mathcal E$，$y\\in\\mathcal E$ から $c=0$ で，$y=0$．よって $\\boldsymbol{M^\\perp=\\{0\\}}$，$\\boldsymbol{M^{\\perp\\perp}=\\mathcal E}$．\n\n(4) $\\mathcal E$ が完備なら，(1) から，閉部分空間 $M$ について $M^{\\perp\\perp}=M$ である．$\\mathcal E$ が完備でなければ，$\\mathcal E\\ne H$ なので（$H$ は完備である），(3) の $u$ と $M$ がとれる．$x\\mapsto\\langle x,u\\rangle$ は $\\mathcal E$ の上で連続なので，$M$ は閉部分空間である．(3) の $e$ は $M$ に属さないので，$M\\ne\\mathcal E=M^{\\perp\\perp}$ で，条件は成り立たない．"
    }
   ],
   "idea": {
-   "tex": "不完備な空間では射影定理がなく，閉部分空間が自分の二重直交補空間に一致しない．"
+   "tex": "(3) では，$M$ が，$H$ の中で，$u$ と直交する元の全体で稠密であることを示す．すると，$M$ と直交する元は $u$ の定数倍に限られるが，$u$ は $\\mathcal E$ に属さない．"
   },
   "methods": [],
   "tags": [

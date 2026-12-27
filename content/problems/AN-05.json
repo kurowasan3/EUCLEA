@@ -9198,23 +9198,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\gamma=2$ のガウス方程式の対数解：$z^{-1}$ の係数，閉じた形の例，$\\alpha=1$ で対数項が消える例外",
-  "topic": "$\\gamma=2$ のガウス方程式の対数解：$z^{-1}$ の係数，閉じた形の例，$\\alpha=1$ で対数項が消える例外",
+  "theme": "$z=0$ の近くの解に対数が現れる条件",
+  "topic": "$z=0$ の近くの解に対数が現れる条件",
   "statement": {
-   "tex": "$\\gamma=2$ のガウスの方程式\n\\[z(1-z)w''+[2-(\\alpha+\\beta+1)z]w'-\\alpha\\beta w=0\\]\nを $z=0$ の近傍で考える．$F=F(\\alpha,\\beta;2;z)$ とする．\n\\begin{enumerate}\n\\item $\\alpha,\\beta\\ne1$ のとき，$F$ と独立な解が $w=\\dfrac{A}{z}+\\sum_{k\\ge1}d_kz^k+F\\log z$（定数項は $0$ と正規化）の形にとれることを示し，$A$ と $d_1$ を $\\alpha,\\beta$ で表せ．\n\\item $\\alpha=\\beta=-1$ のとき，(1) の解を閉じた形で求めよ．\n\\item $\\alpha=1$ のとき (1) の $A$ は意味を失う．このとき $1/z$ が解であることを示し，$F(1,\\beta;2;z)$（$\\beta\\ne1$）を初等関数で表して，$z=0$ の近傍に対数項を含まない基本解系があることを示せ．\n\\end{enumerate}"
+   "tex": "$\\alpha,\\beta$ を複素数とし，微分方程式\n\\[z(1-z)w^{\\prime\\prime}+\\{2-(\\alpha+\\beta+1)z\\}w^\\prime-\\alpha\\beta w=0\\]\nを考える．$(\\alpha)_0=1$，$(\\alpha)_k=\\alpha(\\alpha+1)\\cdots(\\alpha+k-1)$ とし，$F(z)=\\displaystyle\\sum_{k=0}^\\infty\\frac{(\\alpha)_k(\\beta)_k}{(k+1)!\\,k!}z^k$ とおくと，$F$ は $|z|<1$ で収束する解である．この方程式の，$\\displaystyle\\sum_{k\\ge-1}c_kz^k+cF(z)\\log z$ の形の式が，形式的に方程式をみたすなら，級数は $0<|z|<1$ で収束して，実際に解となることを用いてよい．\n\\begin{enumerate}\n\\item $(\\alpha-1)(\\beta-1)\\ne0$ とする．$w=\\dfrac Az+\\displaystyle\\sum_{k=1}^\\infty d_kz^k+F(z)\\log z$ の形の解がただ1つあることを示し，$A$ と $d_1$ を求めよ．\n\\item $\\alpha=\\beta=-1$ のとき，(1) の解を求めよ．\n\\item 方程式のすべての解が，$0<|z|<1$ で1価な正則関数となるための，$\\alpha,\\beta$ の必要十分条件を求めよ．\n\\item $\\alpha=1$，$\\beta\\ne1$ のとき，$F(z)$ を，べき関数を使って表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 代入すると $\\log z$ の項は $F$ が解であることから消え，$z^{-2}$ の係数は自動的に $0$，$z^{-1}$ の係数から $(\\alpha-1)(\\beta-1)A=1$，すなわち $A=\\dfrac{1}{(\\alpha-1)(\\beta-1)}$．以下 $d_k$ が順に定まり，$d_1=\\dfrac{2\\alpha+2\\beta-3\\alpha\\beta}{4}$．　(2) $F=1+\\tfrac z2$，$A=\\tfrac14$，$d_1=-\\tfrac74$，$d_k=0$ $(k\\ge2)$ で $w=\\dfrac1{4z}-\\dfrac{7z}4+\\Big(1+\\dfrac z2\\Big)\\log z$．　(3) $w=1/z$ を代入すると $\\tfrac2{z^2}-\\tfrac2z-\\tfrac2{z^2}+\\tfrac{\\beta+2}{z}-\\tfrac{\\beta}{z}=0$．$F(1,\\beta;2;z)=\\dfrac{(1-z)^{1-\\beta}-1}{(\\beta-1)z}$ なので，$1/z$ と $(1-z)^{1-\\beta}/z$ が基本解系をなし，対数項は現れない．"
+   "tex": "(1) 証明，$A=\\dfrac1{(\\alpha-1)(\\beta-1)}$，$d_1=\\dfrac{2\\alpha+2\\beta-3\\alpha\\beta}4$ (2) $w=\\dfrac1{4z}-\\dfrac74z+\\left(1+\\dfrac z2\\right)\\log z$ (3) $\\alpha=1$ または $\\beta=1$ (4) $F(z)=\\dfrac{(1-z)^{1-\\beta}-1}{(\\beta-1)z}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "決定方程式の根は $0$ と $1-\\gamma=-1$．$z^{-1}$ の係数の方程式で $(\\alpha-1)(\\beta-1)$ が $0$ になると対数の係数を $1$ にできず，代わりに対数なしの解が存在する．"
+    "tex": "方程式の左辺を $M[w]$ と書く．整数 $k$ について\n\\[M[z^k]=k(k+1)z^{k-1}-(k+\\alpha)(k+\\beta)z^k\\]\nで，とくに $M[z^{-1}]=-(\\alpha-1)(\\beta-1)z^{-1}$．また，$M[F]=0$ から\n\\[M[F\\log z]=z(1-z)\\left(\\frac{2F'}z-\\frac F{z^2}\\right)+\\{2-(\\alpha+\\beta+1)z\\}\\frac Fz=2(1-z)F'+\\frac Fz-(\\alpha+\\beta)F.\\]\n\n(1) $M[F\\log z]=\\frac1z+\\sum_{k\\ge0}r_kz^k$ とおく．$F=1+\\frac{\\alpha\\beta}2z+\\cdots$ から，$r_0=\\alpha\\beta+\\frac{\\alpha\\beta}2-(\\alpha+\\beta)$．$M[w]$ の係数がすべて $0$ となる条件は\n\\[z^{-1}:\\ 1-(\\alpha-1)(\\beta-1)A=0,\\qquad z^0:\\ 2d_1+r_0=0,\\]\n\\[z^k\\ (k\\ge1):\\ (k+1)(k+2)d_{k+1}-(k+\\alpha)(k+\\beta)d_k+r_k=0\\]\nである．はじめの2つから\n\\[\\boldsymbol{A=\\frac1{(\\alpha-1)(\\beta-1)},\\qquad d_1=\\frac{2\\alpha+2\\beta-3\\alpha\\beta}4},\\]\n3つ目から $d_2,d_3,\\dots$ が順にただ1通りに決まる．よって，この形の解がただ1つある．\n\n(2) $\\alpha=\\beta=-1$ では，$(-1)_k=0$（$k\\ge2$）なので $F=1+\\frac z2$，$A=\\frac14$，$d_1=\\frac{-4-3}4=-\\frac74$．また\n\\[M[F\\log z]=(1-z)+\\frac1z+\\frac12+2+z=\\frac1z+\\frac72\\]\nなので，$r_k=0$（$k\\ge1$）．$k=1$ の式では $(k+\\alpha)(k+\\beta)=0$ だから $d_2=0$ で，以後 $d_k=0$．よって\n\\[\\boldsymbol{w=\\frac1{4z}-\\frac74z+\\left(1+\\frac z2\\right)\\log z}.\\]\n\n(3) $(\\alpha-1)(\\beta-1)\\ne0$ なら，(1) の解は，$z=0$ のまわりを正の向きに1周すると $2\\pi iF$ だけ増え，$F\\ne0$ だから1価でない．$(\\alpha-1)(\\beta-1)=0$ なら，$M[z^{-1}]=0$ で，$\\frac1z$ は解である．$F(0)=1$ なので，$\\frac1z$ と $F$ は1次独立で，すべての解はこれらの1次結合だから，$0<|z|<1$ で1価な正則関数である．よって，条件は $\\boldsymbol{\\alpha=1}$ \\textbf{または} $\\boldsymbol{\\beta=1}$．\n\n(4) $(1)_k=k!$ なので，$F(z)=\\sum_{k\\ge0}\\frac{(\\beta)_k}{(k+1)!}z^k$．$|z|<1$ で\n\\[(1-z)^{1-\\beta}=\\sum_{j=0}^\\infty\\frac{(\\beta-1)_j}{j!}z^j=1+(\\beta-1)\\sum_{j=1}^\\infty\\frac{(\\beta)_{j-1}}{j!}z^j=1+(\\beta-1)zF(z)\\]\n（$z=0$ で $1$ となる分枝）なので，$\\boldsymbol{F(z)=\\frac{(1-z)^{1-\\beta}-1}{(\\beta-1)z}}$．"
    }
   ],
   "idea": {
-   "tex": "決定方程式の根は $0$ と $1-\\gamma=-1$．$z^{-1}$ の係数の方程式で $(\\alpha-1)(\\beta-1)$ が $0$ になると対数の係数を $1$ にできず，代わりに対数なしの解が存在する．"
+   "tex": "方程式の左辺を $M[w]$ と書き，$M[z^k]$ と $M[F\\log z]$ を別々に計算する．$M[z^{-1}]$ の係数に $(\\alpha-1)(\\beta-1)$ が現れ，これが $0$ かどうかで話が分かれる．"
   },
   "methods": [],
   "tags": [

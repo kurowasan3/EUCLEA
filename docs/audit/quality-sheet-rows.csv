@@ -822,6 +822,27 @@ $\beta=u+v\alpha$（$u,v\in K$）とすると，$\beta^2=u^2+v^2\alpha^2+2uv\alp
 ・$(1,2)$：$c=-1$，$bc=-2$ はどちらも2乗でないので，ガロア拡大でない．最小のガロア拡大は $\mathbb Q(\alpha,\beta)$ で，$\beta\notin\mathbb Q(\alpha)$，$\beta^2\in\mathbb Q(\alpha)$ から，次数は $4\cdot2=\boldsymbol8$．
 
 ・$(3,5)$：$c=4$ は2乗なので，次数は $\boldsymbol4$．",ガロア拡大かどうかは，$\beta$ が $\mathbb Q(\alpha)=K(\alpha)$ に属するかどうかで決まる．$(\alpha\beta)^2=c$ なので，問題は $c$ が $K$ で2乗になるかどうかに帰着する．,未,,,ガロア拡大、4次体、巡回拡大、二重根号,null,4次拡大になる条件が書かれておらず，ガロア群の決定の根拠も短かった．判定条件を証明してから使う形に改めた．題名に答えがすべて書かれていた
+AL-GAL-046,改訂,AL-12,$x^3-2$ などの積の最小分解体,4,35,"$f(x)=(x^2+3)(x^2-3)(x^3-2)(x^3-4)$ とし，$L$ を，$f(x)$ の $\mathbb Q$ 上の最小分解体（$\mathbb C$ の部分体）とする．$\omega=\dfrac{-1+\sqrt{-3}}2$ とする．
+\begin{enumerate}
+\item $L=\mathbb Q(\sqrt[3]2,\omega,i)$ であることと，$[L:\mathbb Q]=12$ であることを示せ．
+\item $L/\mathbb Q$ のガロア群 $G$ は，$S_3\times\mathbb Z/2\mathbb Z$ と同型であることを示せ．また，$L/\mathbb Q(\omega)$ のガロア群を求めよ．
+\item $L$ に含まれる，$\mathbb Q$ 上の次数が $2$ の体と，次数が $3$ の体を，すべて求めよ．
+\item $L$ に含まれる，$\mathbb Q$ 上の次数が $6$ の体の個数を求めよ．また，そのうち $\mathbb Q$ のガロア拡大であるものをすべて求めよ．
+\end{enumerate}","(1) 証明 (2) 証明，$\mathbb Z/6\mathbb Z$ (3) 次数 $2$ は $\mathbb Q(\sqrt{-3}),\mathbb Q(\sqrt3),\mathbb Q(i)$．次数 $3$ は $\mathbb Q(\sqrt[3]2),\mathbb Q(\omega\sqrt[3]2),\mathbb Q(\omega^2\sqrt[3]2)$ (4) $7$ 個，$\mathbb Q(\sqrt[3]2,\omega)$ だけ","(1) $f$ の根は，$\pm\sqrt{-3}$，$\pm\sqrt3$，$\omega^k\sqrt[3]2$，$\omega^k\sqrt[3]4$（$k=0,1,2$）である．$\sqrt{-3}=2\omega+1$，$\sqrt3=-i\sqrt{-3}$，$\sqrt[3]4=(\sqrt[3]2)^2$ なので，これらは $\mathbb Q(\sqrt[3]2,\omega,i)$ に属する．逆に，$\omega=\frac{-1+\sqrt{-3}}2$，$i=\frac{\sqrt{-3}}{\sqrt3}$ なので，$L=\mathbb Q(\sqrt[3]2,\omega,i)$．
+
+$K=\mathbb Q(\omega,i)$ とする．$\mathbb Q(\omega)=\mathbb Q(\sqrt{-3})$ の元 $p+q\sqrt{-3}$（$p,q\in\mathbb Q$）の2乗が $-1$ なら，$pq=0$ で，$p^2=-1$ または $3q^2=1$ となり，どちらも起こらない．よって $i\notin\mathbb Q(\omega)$ で，$[K:\mathbb Q]=4$．$x^3-2$ は $\mathbb Q$ 上既約なので，$[L:\mathbb Q]$ は $3$ と $4$ の倍数で，$[L:K]\le3$ だから，$[L:\mathbb Q]=12$．
+
+(2) $L_1=\mathbb Q(\sqrt[3]2,\omega)$，$L_2=\mathbb Q(i)$ とする．どちらも $\mathbb Q$ のガロア拡大で，$L$ は $L_1$ と $L_2$ で生成され，$[L:\mathbb Q]=12=6\cdot2=[L_1:\mathbb Q][L_2:\mathbb Q]$．よって，制限による単射準同型 $G\to\operatorname{Gal}(L_1/\mathbb Q)\times\operatorname{Gal}(L_2/\mathbb Q)$ は，位数が等しいので同型である．$L_1$ は $x^3-2$ の最小分解体で，次数は $6$ だから，そのガロア群は，3つの根の置換の全体 $S_3$ である．よって $G\cong S_3\times\mathbb Z/2\mathbb Z$．
+
+$\mathbb Q(\omega)$ を動かさない元は，$S_3$ の成分が，$\omega$ を動かさない $A_3$ に属するものなので，求める群は $A_3\times\mathbb Z/2\mathbb Z\cong\boldsymbol{\mathbb Z/6\mathbb Z}$．
+
+(3) 次数 $2$ の体は，$G$ の指数 $2$ の部分群，すなわち $\mathbb Z/2\mathbb Z$ への全射の核に対応する．$S_3$ から $\mathbb Z/2\mathbb Z$ への準同型は2個，$\mathbb Z/2\mathbb Z$ からも2個なので，$G$ からの準同型は $4$ 個，全射は $3$ 個である．よって3個で，それは $\boldsymbol{\mathbb Q(\sqrt{-3}),\ \mathbb Q(\sqrt3),\ \mathbb Q(i)}$ である．
+
+次数 $3$ の体は，位数 $4$ の部分群，すなわちシロー $2$ 部分群に対応する．その個数は $3$ の約数で，位数 $2$ の元 $s\in S_3$ を含む $\langle s\rangle\times\mathbb Z/2\mathbb Z$ が3個あるので，$3$ 個である．$x^3-2$ の3つの根が生成する $\boldsymbol{\mathbb Q(\sqrt[3]2),\ \mathbb Q(\omega\sqrt[3]2),\ \mathbb Q(\omega^2\sqrt[3]2)}$ は，次数が $3$ で互いに異なる（2つが等しければ，それは $\omega$ を含み，次数が偶数になる）ので，これがすべてである．
+
+(4) 次数 $6$ の体は，位数 $2$ の部分群，すなわち $G$ の位数 $2$ の元と対応する．$S_3$ の，2乗が $1$ となる元は $4$ 個なので，$G$ で2乗が $1$ となる元は $4\cdot2=8$ 個，位数 $2$ の元は $\boldsymbol7$ 個である．
+
+$\mathbb Q$ のガロア拡大であることは，部分群が正規であること，すなわち，位数 $2$ の元が $G$ の中心に属することと同値である．$S_3$ の中心は自明なので，$G$ の中心の位数 $2$ の元は，$S_3$ の成分が $1$ のもの，すなわち，$L_1$ を動かさず，$i$ を $-i$ に写す元だけである．対応する体は $L_1$ なので，ガロア拡大であるものは $\boldsymbol{\mathbb Q(\sqrt[3]2,\omega)}$ \textbf{だけ}である．",$L$ は，$x^3-2$ の最小分解体に $i$ を加えた体である．中間体はガロア群の部分群と対応するので，$S_3\times\mathbb Z/2\mathbb Z$ の部分群を位数ごとに数える．,未,,,ガロア群、クンマー拡大、分解体、次数,null,群を答えるだけで，部分体には触れていなかった．中間体を次数ごとに数え，どれがガロア拡大かを調べる問いに改めた．題名に答えが書かれていた
 AL-GAL-047,改訂,AL-12,実数解の個数と5次方程式のガロア群,4,35,"$\mathbb Q$ 係数の5次多項式のガロア群を，5つの解の置換とみて，$S_5$ の部分群と考える．
 \begin{enumerate}
 \item $\mathbb Q$ 上既約な5次多項式が，ちょうど3個の実数解をもつなら，そのガロア群は $S_5$ であることを示せ．
@@ -1144,6 +1165,23 @@ AL-GRP-056,改訂,AL-09,べき乗の写像が準同型になる群,4,40,"\begin{
 (4) $G$ を，$\boldsymbol{\mathbb F_3}$ の元を成分とし，対角成分が $1$ の3次の上三角行列の全体とする．$G$ は行列の積で群をなし，位数は $27$ である．$g\in G$ を $g=I+N$ と書くと，$N^3=O$ なので，$g^3=I+3N+3N^2+N^3=I$．よって，すべての $a,b$ で $(ab)^3=I=a^3b^3$．
 
 一方，$E_{ij}$ を，$(i,j)$ 成分だけが $1$ の行列とし，$a=I+E_{12}$，$b=I+E_{23}$ とすると，$ab=I+E_{12}+E_{23}+E_{13}$，$ba=I+E_{12}+E_{23}$ なので，$ab\ne ba$．よって，$G$ は可換でない．（$g\mapsto g^3$ は準同型だが，すべての元を $I$ に写すので自己同型でなく，(3) に反しない．）",$(ab)^3=a(ba)(ba)b$ と見て両端を消すと，$ba$ の2乗の式になる．これを2回使って $(ab)^4$ を2通りに計算すると，3乗がすべての元と交換することが分かる．,未,,,冪写像、可換性、ハイゼンベルク群、自己同型,null,(2) の式変形が一続きに書かれ，追いにくかった．題名に答えが書かれていた
+AL-GRP-062,改訂,AL-09,2つの素数の積を位数にもつ部分群,4,40,"有限群 $G$ のシロー $p$ 部分群 $P$ が，$P$ の正規化群 $N_G(P)$ の中心に含まれるなら，$G$ は位数 $\dfrac{|G|}{|P|}$ の正規部分群をもつ（バーンサイドの定理）．これを用いてよい．(1)〜(3) では，$G$ を位数 $735=3\cdot5\cdot7^2$ の群とする．
+\begin{enumerate}
+\item $G$ のシロー $7$ 部分群は，正規部分群であることを示せ．
+\item $G$ は位数 $35$ の部分群をもつことを示せ．
+\item $G$ は位数 $21$ の部分群をもつことを示せ．
+\item $\mathbb F_{11}$ の元を成分とする2次元の列ベクトルの全体を $V$，$B=\begin{pmatrix}0&-1\\1&-1\end{pmatrix}$ とし，$V$ から $V$ への写像 $\mathbf v\mapsto B^i\mathbf v+\mathbf w$（$i=0,1,2$，$\mathbf w\in V$）の全体のなす群を $\Gamma$ とする．$\Gamma$ の位数を求め，$\Gamma$ は位数 $33$ の部分群をもたないことを示せ．
+\end{enumerate}",(1)(2)(3) 証明 (4) $363$，証明,"$P$ を $G$ のシロー $7$ 部分群とする．$|P|=49$ なので，$P$ は可換である．
+
+(1) シロー $7$ 部分群の個数は，$15$ の約数で $7$ で割って $1$ 余るものだから，$1$ か $15$ である．$15$ 個とすると，$|N_G(P)|=\frac{735}{15}=49$ で，$N_G(P)=P$．$P$ は可換だから，バーンサイドの定理により，$G$ は位数 $15$ の正規部分群 $L$ をもつ．位数 $15$ の群は巡回群で，その自己同型群の位数は $\varphi(15)=8$．$P$ の共役による $L$ への作用は，位数 $49$ の群から位数 $8$ の群への準同型なので自明である．よって，$L$ の元は $P$ の元と可換で，$L\subset N_G(P)=P$ となり，矛盾する．したがって，個数は $1$ で，$P$ は正規である．
+
+(2) $Q$ を位数 $5$ の部分群とする．$P$ は正規なので，$Q$ は共役により $P$ に作用する．$P$ は $\mathbb Z/49\mathbb Z$ か $(\mathbb Z/7\mathbb Z)^2$ と同型で，自己同型群の位数は，それぞれ $42$，$(49-1)(49-7)=2016$ で，どちらも $5$ の倍数でない．よって，この作用は自明で，$Q$ の元は $P$ の元と可換である．$P$ の位数 $7$ の部分群を $P_0$ とすると，$P_0Q$ は位数 $35$ の部分群である．
+
+(3) $\langle s\rangle$ を位数 $3$ の部分群とする．$s$ の共役で保たれる，$P$ の位数 $7$ の部分群 $P_0$ があれば，$P_0\langle s\rangle$ は位数 $21$ の部分群である．$P$ が巡回群なら，位数 $7$ の部分群はただ1つなので，保たれる．$P\cong(\mathbb Z/7\mathbb Z)^2$ なら，$s$ の共役は，$\mathbb F_7$ の上の2次元の空間の線形変換 $T$ で，$T^3=1$ をみたす．$\mathbb F_7$ で $x^3-1=(x-1)(x-2)(x-4)$ なので，$(T-1)(T-2)(T-4)=0$ から，$T$ は $1,2,4$ のどれかを固有値にもち，その固有ベクトルの張る1次元の部分空間は $T$ で保たれる．
+
+(4) $B$ の固有多項式は $x^2+x+1$ なので，$B^2+B+E=O$，$B^3=E$，$B\ne E$ で，$\Gamma$ の位数は $3\cdot11^2=\boldsymbol{363}$ である．平行移動の全体 $V_0$（$i=0$ のもの）は，位数 $121$ の正規部分群で，$\Gamma$ の，$11$ のべきを位数とする元はすべて $V_0$ に属する（$\Gamma/V_0$ の位数は $3$）．
+
+位数 $33$ の部分群 $J$ があるとする．$J$ の位数 $11$ の部分群は $J\cap V_0$ に含まれるので，$W=J\cap V_0$ は位数 $11$ で，$V$ の1次元の部分空間とみなせる．$J$ には，$i\ne0$ の元 $\mathbf v\mapsto B^i\mathbf v+\mathbf w$ があり，$W$ は $J$ の正規部分群だから，$W$ は $B^i$ で保たれる．よって，$W$ の $0$ でない元は $B^i$（$i=1,2$）の固有ベクトルで，$B=(B^i)^i$（$i=1$ は明らか，$i=2$ は $B^4=B$）の固有ベクトルでもあり，$B$ は $\mathbb F_{11}$ に固有値 $\lambda$ をもつ．$\lambda^2+\lambda+1=0$ から $\lambda^3=1$，$\lambda\ne1$（$3\ne0$）なので，$\lambda$ は $\mathbb F_{11}$ の $0$ でない元のなす位数 $10$ の群の，位数 $3$ の元である．$3$ は $10$ の約数でないので，矛盾する．",シローの定理だけでは，シロー $7$ 部分群の個数は $1$ か $15$ にしか絞れない．$15$ 個の場合は，正規化群が小さいことを使って矛盾を導く．部分群の存在は，$7$ 個の元からなる部分群が共役で保たれるかどうかで決まる．,未,,,シローの定理、半直積、互いに素な作用、一般線形群,null,シロー $7$ 部分群の個数を $1$ とする根拠が誤っていた（$15$ も $7$ で割って $1$ 余る）．$15$ 個の場合を除く証明を補った．題名に答えが書かれていた
 AL-GRP-069,改訂,AL-09,自己同型群が小さい有限群,4,35,"\begin{enumerate}
 \item 群 $G$ の自己同型が恒等写像だけなら，すべての $g\in G$ で $g^2=1$ であることを示せ．
 \item 自己同型群の位数が $2$ である有限群 $G$ を，同型を除いてすべて求めよ．
@@ -2002,6 +2040,27 @@ $\langle e_i,Je_j\rangle$ で $0$ でないのは，$\langle e_1,Je_2\rangle=\la
 (1)(2) から得られるのは $0\le\rho\le6$ で，これより広い．
 
 $t=X\wedge Y$（$X,Y$ は1次独立）の形なら，$X,Y$ を，張る平面の正規直交基底に取りかえても $t$ は定数倍になるだけで，$Q(t)$ は変わらない．よって，(1) から $Q(t)=2\rho$ は $2$ 以上 $8$ 以下である．したがって，$Q(t)=12$ や $Q(t)=0$ となる $t$ は，$X\wedge Y$ の形に書けない．たとえば，最大値を与えるのは $e_1\wedge e_2+e_3\wedge e_4$ の定数倍である．",$Q$ は，交代テンソルの空間の上の2次形式を長さの2乗で割ったものなので，値の範囲は対称行列の固有値で決まる．断面曲率は，$Q$ を $X\wedge Y$ の形のものだけに制限した値なので，固有値による評価は最良とは限らない．,未,,,曲率作用素、断面曲率、固有値、複素射影空間,null,曲率の符号の規約と6次行列の計算が書かれておらず，解説が1文だけだった
+AL-LIN-848,改訂,AL-08,対称行列の大小と逆行列・2乗・平方根,4,35,"$n$ 次の実対称行列 $A,B$ に対し，$A-B$ のすべての固有値が $0$ 以上であることを $A\ge B$ と書き，$A\ge O$ のとき，$S\ge O$，$S^2=A$ をみたすただ1つの対称行列 $S$ を $A^{1/2}$ と書く．$A\ge B$ は，すべての $\mathbf x\in\mathbb R^n$ で ${}^t\mathbf xA\mathbf x\ge{}^t\mathbf xB\mathbf x$ であることと同値である．$E$ を単位行列とする．
+\begin{enumerate}
+\item $A\ge B\ge O$ で，$B$ が正則なら，$A$ も正則で，$B^{-1}\ge A^{-1}$ であることを示せ．
+\item $A\ge B\ge O$ だが，$A^2\ge B^2$ でない2次の対称行列 $A,B$ の例を挙げよ．
+\item $A\ge B\ge O$ なら，$A^{1/2}\ge B^{1/2}$ であることを示せ．
+\item $A\ge B\ge O$ なら，$\operatorname{tr}(A^2)\ge\operatorname{tr}(B^2)$ であることを示せ．また，等号が成り立つのは $A=B$ のときに限ることを示せ．
+\end{enumerate}",(1)(3)(4) 証明 (2) 例：$A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$，$B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$,"$A\ge B$ なら，$n$ 次の実行列 $C$ について，${}^t\mathbf x\,{}^tC(A-B)C\mathbf x={}^t(C\mathbf x)(A-B)(C\mathbf x)\ge0$ なので，${}^tCAC\ge{}^tCBC$ である．
+
+(1) $B\ge O$ で正則なので，$B$ の固有値はすべて正で，$\mathbf x\ne\mathbf0$ なら ${}^t\mathbf xA\mathbf x\ge{}^t\mathbf xB\mathbf x>0$．よって，$A$ の固有値もすべて正で，$A$ は正則である．$C=B^{-1/2}$（$B^{1/2}$ の逆行列で，対称）として，$D=CAC\ge CBC=E$．$D$ の固有値はすべて $1$ 以上なので，$D^{-1}$ の固有値はすべて $1$ 以下で，$E\ge D^{-1}=B^{1/2}A^{-1}B^{1/2}$．両側から $B^{-1/2}$ を掛けて，$B^{-1}\ge A^{-1}$．
+
+(2) $\boldsymbol{A=\begin{pmatrix}2&1\\1&1\end{pmatrix}}$，$\boldsymbol{B=\begin{pmatrix}1&0\\0&0\end{pmatrix}}$ とする．$B$ の固有値は $1,0$ で，$A-B=\begin{pmatrix}1&1\\1&1\end{pmatrix}$ の固有値は $2,0$ だから，$A\ge B\ge O$．しかし
+\[A^2-B^2=\begin{pmatrix}5&3\\3&2\end{pmatrix}-\begin{pmatrix}1&0\\0&0\end{pmatrix}=\begin{pmatrix}4&3\\3&2\end{pmatrix}\]
+の行列式は $-1$ で，負の固有値をもつ．
+
+(3) $S=A^{1/2}$，$T=B^{1/2}$ とし，$S-T$ が負の固有値 $\lambda$ をもつとする．固有ベクトルを $\mathbf v\ne\mathbf0$ とする．$S^2-T^2=S(S-T)+(S-T)T$ で，$S-T$ は対称なので
+\[0\le{}^t\mathbf v(A-B)\mathbf v={}^t\mathbf vS(S-T)\mathbf v+{}^t\mathbf v(S-T)T\mathbf v=\lambda({}^t\mathbf vS\mathbf v+{}^t\mathbf vT\mathbf v).\]
+$\lambda<0$ で，$S,T\ge O$ だから，${}^t\mathbf vS\mathbf v={}^t\mathbf vT\mathbf v=0$．$|S^{1/2}\mathbf v|^2={}^t\mathbf vS\mathbf v=0$ から $S\mathbf v=\mathbf0$，同じように $T\mathbf v=\mathbf0$．よって $\lambda\mathbf v=(S-T)\mathbf v=\mathbf0$ となり，矛盾する．したがって $S\ge T$．
+
+(4) $D=A-B\ge O$ とすると，$A^2-B^2=BD+DB+D^2$ で，$\operatorname{tr}(BD)=\operatorname{tr}(DB)$ なので
+\[\operatorname{tr}(A^2)-\operatorname{tr}(B^2)=2\operatorname{tr}(BD)+\operatorname{tr}(D^2).\]
+$\operatorname{tr}(BD)=\operatorname{tr}(D^{1/2}BD^{1/2})$ で，$D^{1/2}BD^{1/2}\ge O$ だから，これは $0$ 以上である．$\operatorname{tr}(D^2)$ は，$D$ の固有値の2乗の和なので $0$ 以上で，$0$ になるのは $D=O$ のときに限る．よって，不等式が成り立ち，等号は $A=B$ のときに限る．",正則な $C$ について，$A\ge B$ なら ${}^tCAC\ge{}^tCBC$ である．(3) では，$A^{1/2}-B^{1/2}$ の固有ベクトルを $A-B$ の2次形式に代入する．,未,,,正定値行列、Loewner順序、行列の平方根、作用素単調,null,数値の例の固有値計算が中心だった．平方根は順序を保つことと，2乗でもトレースは順序を保つことを示す問いに改めた．題名に答えが書かれていた
 AL-REP-007,改訂,AL-13,符号を変える作用の不変式環と不変体,4,45,"$G=\{\pm1\}$ が $\mathbb C[X,Y]$ と $\mathbb C(X,Y)$ に $(X,Y)\mapsto(-X,-Y)$ で作用するとし，$R=\mathbb C[X,Y]^G$ とする．
 \begin{enumerate}
 \item $R$ は，$u=X^2$，$v=XY$，$w=Y^2$ で $\mathbb C$ 上生成されることを示せ．
@@ -2258,6 +2317,55 @@ $p:R^2\to I$，$p(r,s)=3r+(1+\theta)s$ は全射である．$z\in I$ に対し
 なので，$I^2\subset(2-\theta)$．また
 \[9-3(1+\theta)+(-4+2\theta)=2-\theta\]
 だから，$2-\theta\in I^2$．よって $\boldsymbol{I^2=(2-\sqrt{-5})}$．",単項かどうかは，ノルムが $3$ の元があるかどうかで判定できる．$I\bar I=(3)$ は，$\frac13\bar I$ が $I$ の逆の働きをすることを表し，これから $I$ が自由加群の直和因子になる．,未,,,デデキント環、イデアル類群、射影加群、ノルム,null,(3) の射影的であることの証明がなく，(4) も生成元が $I^2$ に入ることの確認がなかった．題名に答えが書かれていた
+AL-RNG-1004,改訂,AG-62,空間の4本の直線と交わる直線,4,35,"$\Lambda$ を，$\mathbb C^4$ の2次の外積の空間（6次元）とし，$\mathbb C^4$ の標準基底 $e_1,\dots,e_4$ について，$p,p^\prime\in\Lambda$ に対し，$p\wedge p^\prime=\langle p,p^\prime\rangle\,e_1\wedge e_2\wedge e_3\wedge e_4$ とおく．$\langle\ ,\ \rangle$ は $\Lambda$ の上の非退化な対称双1次形式である．$\mathbb P^3$ の直線 $\ell$ は，$\mathbb C^4$ の2次元部分空間に対応し，その基底 $u,v$ による $u\wedge v\in\Lambda$ は，$0$ でない定数倍を除いて $\ell$ で決まる．これを $p(\ell)$ と書く．
+\begin{enumerate}
+\item $p\in\Lambda$，$p\ne0$ が，ある直線 $\ell$ についての $p(\ell)$ の形に書けることと，$\langle p,p\rangle=0$ は同値であることを示せ．
+\item 異なる2本の直線 $\ell,\ell^\prime$ が交わることと，$\langle p(\ell),p(\ell^\prime)\rangle=0$ は同値であることを示せ．
+\item $\ell_1,\ell_2,\ell_3,\ell_4$ を $\mathbb P^3$ の直線とし，$(i,j)$ 成分が $\langle p(\ell_i),p(\ell_j)\rangle$ である4次行列を $\Gamma$ とする．$\ell_1,\dots,\ell_4$ のすべてと交わる（または一致する）直線がちょうど2本あることと，$\det\Gamma\ne0$ は同値であることを示せ．
+\item $\ell_1,\dots,\ell_4$ が，2次曲面 $x_1x_4=x_2x_3$ の上の，互いに交わらない異なる4本の直線であるとき，$\det\Gamma$ の値と，$\ell_1,\dots,\ell_4$ のすべてと交わる直線をすべて求めよ．
+\end{enumerate}","(1)(2)(3) 証明 (4) $\det\Gamma=0$．その2次曲面の上の直線のうち，$\ell_1,\dots,\ell_4$ を含まない族のすべての直線（無限個）","(1) $p=u\wedge v$ なら $p\wedge p=0$ である．逆に，$\langle p,p\rangle=0$，$p\ne0$ とする．基底を取り替えて，$p$ の $e_1\wedge e_2$ の係数は $1$ であるとしてよい（$p\wedge p=0$ かどうかは基底によらない）．$p=e_1\wedge e_2+a\,e_1\wedge e_3+b\,e_1\wedge e_4+c\,e_2\wedge e_3+d\,e_2\wedge e_4+f\,e_3\wedge e_4$ とすると，$\langle p,p\rangle=2(f-ad+bc)=0$ なので $f=ad-bc$．このとき
+\[(e_1-c\,e_3-d\,e_4)\wedge(e_2+a\,e_3+b\,e_4)=p\]
+となる（$e_3\wedge e_4$ の係数は $-cb+da$）．
+
+(2) $p(\ell)=u\wedge v$，$p(\ell')=u'\wedge v'$ とすると，$\langle p(\ell),p(\ell')\rangle=0$ は $u\wedge v\wedge u'\wedge v'=0$，すなわち $u,v,u',v'$ が1次従属であることと同値である．$\ell\ne\ell'$ なら，これは，2つの2次元部分空間が $0$ でない共通のベクトルをもつこと，すなわち $\ell,\ell'$ が交わることと同値である．
+
+(3) $p_i=p(\ell_i)$，$W$ を $p_1,\dots,p_4$ の張る空間とし，$U=\{p\in\Lambda\mid\langle p,p_i\rangle=0\ (i=1,\dots,4)\}$ とする．(1)，(2) と $\langle p_i,p_i\rangle=0$ から，条件をみたす直線は，$U$ の $0$ でない元 $p$（定数倍を同一視する）で $\langle p,p\rangle=0$ となるものと1対1に対応する．$\langle\ ,\ \rangle$ は非退化なので，$\dim U=6-\dim W$ である．
+
+$\det\Gamma\ne0$ とする．$\sum c_ip_i=0$ なら $\Gamma$ に $(c_i)$ を掛けて $0$ なので $c_i=0$ で，$\dim W=4$，$\dim U=2$．また，$W$ の上で形式は非退化なので，$W\cap U=0$，$\Lambda=W\oplus U$ で，$U$ の上でも形式は非退化である．2次元の空間の非退化な2次形式は，座標を選んで $s_1s_2$ と書けるので，零点は，定数倍を除いてちょうど2個である．
+
+$\det\Gamma=0$ とする．$\dim W\le3$ なら $\dim U\ge3$ で，$U$ の2次形式の零点は，定数倍を除いて無限個ある．$\dim W=4$ なら，形式は $W$ の上で退化し，$W\cap U\ne0$ である．$W\cap U$ の元は $U$ の元とも直交するので，$U$ の上の形式は退化し，座標を選んで $s_1^2$ または $0$ となる．零点は，定数倍を除いて1個か無限個である．どの場合も，ちょうど2本にはならない．
+
+(4) この2次曲面の点は，行列 $\begin{pmatrix}x_1&x_2\\x_3&x_4\end{pmatrix}$ の階数が $1$ のもので，$\begin{pmatrix}s_1\\s_2\end{pmatrix}(t_1\ t_2)$ と書ける．$[s_1:s_2]$ を決めて $[t_1:t_2]$ を動かすと直線になり，逆に $[t_1:t_2]$ を決めても直線になる．曲面の上の直線はこの2つの族に限り（曲面の1点を通り曲面に含まれる直線は，その点での接平面と曲面の共通部分に含まれ，それは2つの族から1本ずつの2直線である），同じ族の直線は交わらず，異なる族の直線は1点で交わる．よって，互いに交わらない $\ell_1,\dots,\ell_4$ は同じ族に属する．
+
+もう一方の族の直線は，すべて $\ell_1,\dots,\ell_4$ と交わる．逆に，$\ell$ が $\ell_1,\dots,\ell_4$ と交わるとすると，交点は異なる4点で，曲面と3点以上を共有する直線は曲面に含まれる（曲面の式の $\ell$ への制限は2次式である）．$\ell_i$ と交わるので，もう一方の族に属する．よって，求める直線は，\textbf{2次曲面の上の，}$\boldsymbol{\ell_1,\dots,\ell_4}$ \textbf{を含まない族のすべての直線}で，無限個ある．(3) から $\boldsymbol{\det\Gamma=0}$ である．",直線を $\Lambda$ の点とみると，「$\ell_i$ と交わる」は1次の条件，「直線である」は2次の条件になる．4つの1次の条件で2次元の空間が残り，その上の2次方程式の解の個数が問題になる．,未,,,グラスマン多様体、プリュッカー座標、シューベルト計算、二次超曲面,null,「一般の位置」の意味が書かれておらず，本数の根拠も一言だった．ちょうど2本になる条件を行列式で表す問いに改めた
+AL-RNG-1006,改訂,AG-62,平面の6点の上の同次式の値,4,35,"$R=\mathbb C[x,y,z]$ とし，$R_t$ を $t$ 次の同次式の全体（$0$ を含む）とする．$\mathbb P^2$ の異なる $N$ 個の点の集合 $\Gamma$ に対し，$\Gamma$ のすべての点で $0$ になる $R_t$ の元の全体を $I_t$ とし，$h(t)=\dim R_t-\dim I_t$ とおく．$h(-1)=0$ とし，$\Delta(t)=h(t)-h(t-1)$（$t\ge0$）とする．
+\begin{enumerate}
+\item 座標を適当に選ぶと，直線 $z=0$ は $\Gamma$ の点を通らないようにできる．このとき，$\Delta(t)=\dim\mathbb C[x,y]_t-\dim J_t$ であることを示せ．ここで，$\mathbb C[x,y]_t$ は $x,y$ の $t$ 次同次式の全体，$J_t$ は $I_t$ の元に $z=0$ を代入したものの全体である．
+\item $J_t\ne0$ なら $\Delta(t+1)\le\Delta(t)$ であることを示せ．また，$\displaystyle\sum_{t\ge0}\Delta(t)=N$ を示せ．
+\item $N=6$ のとき，$h(0),h(1),h(2),\dots$ として可能なものをすべて求めよ．
+\item $N=6$ のとき，(3) のそれぞれについて，$h$ がその関数になるための，$\Gamma$ の配置についての必要十分条件を求めよ．
+\end{enumerate}","(1)(2) 証明 (3) $1,2,3,4,5,6$ と $1,3,4,5,6$ と $1,3,5,6$ と $1,3,6$（あとはすべて $6$） (4) 順に，6点が1直線上にある；ちょうど5点が1直線上にある；1つの2次曲線（2直線や重なった直線も含む）の上にあり，どの5点も1直線上にない；どの2次曲線の上にもない","(1) $f\in R_{t-1}$ について，$zf\in I_t$ と $f\in I_{t-1}$ は同値である（$z$ は $\Gamma$ の点で $0$ にならない）．$I_t$ の元に $z=0$ を代入する写像の核は，$z$ で割り切れる元の全体 $zI_{t-1}$ なので，$\dim I_t=\dim I_{t-1}+\dim J_t$．$\dim R_t-\dim R_{t-1}=t+1=\dim\mathbb C[x,y]_t$ と合わせて，示す式が得られる（$t=0$ でも，$I_{-1}=0$ として正しい）．
+
+(2) $\dim J_t=j\ge1$ とする．$xJ_t+yJ_t\subset J_{t+1}$ である．$J_t$ の基底を，$x$ の次数が最も高い項の次数が互いに異なるようにとり，それらを $m_1<\cdots<m_j$ とする．$xJ_t+yJ_t$ には，$x$ の次数が最も高い項の次数が $m_1$（$y$ 倍）と，$m_1+1,\dots,m_j+1$（$x$ 倍）であるものがあり，これらは $j+1$ 個の異なる値なので，$\dim J_{t+1}\ge j+1$．よって
+\[\Delta(t+1)=t+2-\dim J_{t+1}\le t+1-j=\Delta(t).\]
+
+$h(t)$ は，$R_t$ の元に，$\Gamma$ の点（を表すベクトル）での値を対応させる写像の階数なので，$h(t)\le N$ である．$t\ge N-1$ なら，1点だけで $0$ にならず，ほかの $N-1$ 点で $0$ になる，1次式の積（と，その点で $0$ にならない1次式のべきの積）があるので，$h(t)=N$．よって $\sum_{t\ge0}\Delta(t)=N$．
+
+(3) $J_t\ne0$ となる最小の $t$ を $\alpha$ とすると，$\Delta(t)=t+1$（$t<\alpha$）で，$\Delta(\alpha)\le\alpha$，そのあとは増加しない．$1+2+3=6$，$1+2+3+4>6$ なので，$\alpha\le3$．和が $6$ となるのは，$\alpha=1$ で $1,1,1,1,1,1$，$\alpha=2$ で $1,2,1,1,1$ と $1,2,2,1$，$\alpha=3$ で $1,2,3$ だけである．よって，$h$ は
+\[\boldsymbol{1,2,3,4,5,6}\ ;\quad\boldsymbol{1,3,4,5,6}\ ;\quad\boldsymbol{1,3,5,6}\ ;\quad\boldsymbol{1,3,6}\]
+（あとはすべて $6$）に限られる．(4) から，どれも実際に現れる．
+
+(4) (3) の4つは，$h(1)=2$ か，$h(1)=3$ で $h(2)=4,5,6$ かで区別される．
+
+・$h(1)=2$ は，$\Gamma$ を通る直線があること，すなわち，\textbf{6点が1直線上にある}ことと同値である．
+
+・$h(2)=6$ は，$I_2=0$，すなわち，\textbf{どの2次曲線の上にもない}ことと同値である．
+
+・$h(1)=3$，$h(2)=4$ は，6点が1直線上になく，$\dim I_2=2$ となることである．このとき，$I_2$ の1次独立な $f_1,f_2$ が共通因子をもたなければ，ベズーの定理から共通零点は $4$ 個以下で，$6$ 点を含むことに反する．よって，$f_1=\ell m_1$，$f_2=\ell m_2$（$\ell,m_1,m_2$ は1次式，$m_1,m_2$ は1次独立）と書け，直線 $\ell=0$ の上にない $\Gamma$ の点は $m_1=m_2=0$ の1点だけだから，ちょうど5点が $\ell=0$ の上にある．逆に，\textbf{ちょうど5点が1直線上にある}とき，その直線 $\ell=0$ と5点を共有する2次曲線の式は $\ell$ で割り切れるので，$I_2$ は，$\ell$ と，残りの1点で $0$ になる1次式の積の全体で，$\dim I_2=2$ である．
+
+・残りの $h(2)=5$ は，上のどれでもない場合，すなわち，\textbf{1つの2次曲線の上にあり，どの5点も1直線上にない}場合である．
+
+それぞれの配置は，1直線上の6点，1直線上の5点とその外の1点，円の上の6点，既約な2次曲線の上の5点とその外の1点（5点を通る2次曲線は，どの3点も1直線上にないので，ただ1つである）として，実際にある．","$z$ を掛ける写像を使うと，$h$ の差は，2変数の同次式についての次元の問題になる．2変数では，同次式の空間に $x,y$ を掛けると，次元が少なくとも $1$ 増える．",未,,,ヒルベルト関数、点配置、射影平面、線形系,null,差分の条件を使うだけで，その証明がなかった．条件を示してから列挙し，関数の値から配置を完全に決める問いに改めた
 AL-RNG-102,改訂,AL-10,整域とその商体の間にある環,4,35,"$R$ を整域，$F$ を $R$ の商体とし，$R\subset S\subset F$ となる環 $S$ を考える．$S$ の可逆元となる $R$ の元の全体を $T_S$ とし，$R$ の，$0$ を含まず，$1$ を含み，積で閉じた部分集合 $T$ に対し，$T^{-1}R=\left\{\frac ab\mid a\in R,\ b\in T\right\}$ とおく．(1)，(2) では，$R$ は PID（すべてのイデアルが1つの元で生成される整域）とする．
 \begin{enumerate}
 \item $a,b\in R$，$b\ne0$ が，可逆元以外の公約数をもたず，$\frac ab\in S$ なら，$\frac1b\in S$ であることを示せ．
@@ -2461,6 +2569,21 @@ $2$ 次形式を対称行列で表す．$l_1l_2$ の階数は $2$ 以下なの�
 (2) $r=3$，$d=2$：次元 $\boldsymbol6$，次数 $\frac12\cdot\frac{6!}{3!\,3!}=\boldsymbol{10}$．
 
 (3) $r=2$，$d=3$：次元 $\boldsymbol6$，次数 $\frac16\cdot\frac{6!}{2!\,2!\,2!}=\boldsymbol{15}$．",積をとる写像の像とみると，次数は，もとの射影空間の積の上での交点数になる．積の係数は各1次式について1次なので，超平面の引き戻しは，各成分の超平面の類の和である．因子を並べかえても積は同じなので，その分だけ割る．,未,,,分解形式、行列式多様体、次数、交点数,null,積写像の次数，引き戻した因子類，像の次数の公式の使い方が省かれていた．題名に答えが書かれていた
+AL-RNG-1131,改訂,AG-62,階数の低い行列のなす代数多様体,4,40,"$m,n\ge2$ とし，$0$ でない複素 $m\times n$ 行列を，$0$ でない定数倍を同一視して，$\mathbb P^{mn-1}$ の点とみる．$M_k$（$1\le k\le\min\{m,n\}$）を，階数が $k$ 以下の行列の全体とする．$d$ 次元の射影多様体の次数は，十分大きい $s$ について，その上に制限した $s$ 次同次式の空間の次元を $s$ の多項式で表したときの，$s^d$ の係数の $d!$ 倍である．
+\begin{enumerate}
+\item $M_k$ は既約で，次元は $k(m+n-k)-1$ であることを示せ．
+\item $M_1$ の次数を求めよ．
+\item $m=n$ とする．$M_{n-1}$ は，1つの $n$ 次式で定まる超曲面である．その特異点の全体を求めよ．ただし，$n$ 次行列の行列式は，成分の多項式として既約であることを用いてよい．
+\item $m=2$ とし，$\lambda_1,\dots,\lambda_n$ を異なる複素数とする．第1行が $(x_1,\dots,x_n)$，第2行が $(\lambda_1x_1,\dots,\lambda_nx_n)$ である行列の全体のなす $n-1$ 次元の線形部分空間と，$M_1$ との共通部分を求めよ．
+\end{enumerate}",(1) 証明 (2) $\dbinom{m+n-2}{m-1}$ (3) $M_{n-2}$（$n=2$ のときは空集合） (4) $x_i$ のうち1つだけが $0$ でない $n$ 個の点,"(1) 階数が $k$ 以下の行列の全体（$0$ も含む）$\widehat M_k$ は，$m\times k$ 行列 $P$ と $k\times n$ 行列 $Q$ の積 $PQ$ の全体なので，アフィン空間の連続な像として既約である．左上の $k$ 次の小行列 $A$ が正則な行列 $\begin{pmatrix}A&B\\C&D\end{pmatrix}$ の階数が $k$ であることは，行の基本変形から，$D=CA^{-1}B$ と同値である．よって，$\widehat M_k$ のうち $A$ が正則な部分は，$A,B,C$ で表され，次元は $k^2+k(n-k)+(m-k)k=k(m+n-k)$．これは，既約な $\widehat M_k$ の空でない開集合なので，$\widehat M_k$ の次元もこの値で，$M_k$ の次元は $k(m+n-k)-1$ である．
+
+(2) $M_1$ の点は $(x_iy_j)$（$x\in\mathbb C^m$，$y\in\mathbb C^n$ は $0$ でない）と表される．$s$ 次同次式に $x_iy_j$ を代入すると，$x$ について $s$ 次，$y$ について $s$ 次の式が得られ，そのような単項式はすべて，$s$ 個の $x_iy_j$ の積として現れる．代入して $0$ になることは，$M_1$ の上で $0$ であることと同値なので，$M_1$ に制限した $s$ 次式の空間の次元は
+\[\binom{s+m-1}{m-1}\binom{s+n-1}{n-1}.\]
+これは $s$ の $m+n-2$ 次の多項式で，最高次の係数は $\frac1{(m-1)!(n-1)!}$．(1) から $\dim M_1=m+n-2$ なので，次数は $\frac{(m+n-2)!}{(m-1)!(n-1)!}=\boldsymbol{\binom{m+n-2}{m-1}}$．
+
+(3) $M_{n-1}$ は，既約な多項式 $\det$ で定まるので，特異点は，$\det$ のすべての偏導関数が $0$ になる点である．$\det$ の，$(i,j)$ 成分についての偏導関数は，その余因子なので，条件は，$n-1$ 次の小行列式がすべて $0$，すなわち階数が $n-2$ 以下であることである．よって，特異点の全体は $\boldsymbol{M_{n-2}}$（$n=2$ のときは空集合）である．
+
+(4) 階数が $1$ 以下であることは，すべての $i<j$ で，2次の小行列式 $x_i\cdot\lambda_jx_j-x_j\cdot\lambda_ix_i=(\lambda_j-\lambda_i)x_ix_j$ が $0$ であることと同値である．$\lambda_i\ne\lambda_j$ なので，$x_ix_j=0$．よって，共通部分は，$\boldsymbol{x_1,\dots,x_n}$ \textbf{のうち1つだけが0でない} $\boldsymbol n$ \textbf{個の点}である．（(2) から，$m=2$ のときの $M_1$ の次数は $\binom n1=n$ で，次元の和が $n+(n-1)=2n-1$ となる線形部分空間との交点の個数と一致している．）",階数 $k$ 以下の行列は，$m\times k$ 行列と $k\times n$ 行列の積で書ける．$M_1$ の上の $s$ 次式は，$x_iy_j$ を代入すると，$x$ について $s$ 次，$y$ について $s$ 次の式になる．,未,,,行列式多様体、Segre多様体、次数、階数軌跡,null,次数の公式を「認めて」代入するだけだった．ヒルベルト多項式から次数を求め，特異点を決め，線形な切り口で確かめる問いに改めた．題名に問いの内容が書かれていた
 AL-RNG-1165,改訂,AG-62,平面の1点での爆発と多項式の位数,4,35,"$\pi:X\to\mathbb A^2$ を，$\mathbb C$ 上の平面の原点での爆発，$E=\pi^{-1}(0)\cong\mathbb P^1$ とする．$X$ は，座標 $(x,t)$ と $(y,s)$ をもつ2つのアフィン平面 $U_1,U_2$ で覆われ，$\pi$ はそれぞれ $(x,xt)$，$(ys,y)$ で与えられる．整数 $n$ に対し，$\Gamma(nE)$ を，$0$ と，$X\setminus E$ で正則で，$E$ に沿っての極の位数が $n$ 以下である（$n<0$ のときは，$E$ に沿って $|n|$ 位以上の零点をもつ）$X$ の有理関数の全体とする．$\mathbb A^2\setminus\{0\}$ の上の正則関数は，多項式であることを用いてよい．
 \begin{enumerate}
 \item $n\ge0$ のとき，$\Gamma(nE)$ は，多項式 $f(x,y)$ の $\pi$ による引き戻しの全体であることを示せ．
@@ -3479,6 +3602,21 @@ $c_0=1$ から $c_n=\frac1{(1-q)(1-q^2)\cdots(1-q^n)}$ となる．
 よって $w=yg$．
 
 逆に，$g(qz)=g(z)$ をみたす有理型関数 $g$ について $w=yg$ とおくと，$w(qz)=(1-z)y(z)g(z)=(1-z)w(z)$．",無限積の最初の因子を取り出すと，残りは $z$ を $qz$ に変えた積である．これが方程式そのもので，べき級数の係数の漸化式にもなる．同じ1次の方程式の2つの解の比をとると，方程式の係数が消える．,未,,,q差分方程式、無限積、q二項定理、有理型関数,null,無限積の収束から有理型であることと極が分かる理由，係数比較の根拠，逆の確認がなかった．題名に答えが書かれていた
+AN-CPX-094,改訂,AN-04,$z-f(z)$ の逆数の積分がとる値,4,45,"$\mathbb D=\{|z|<1\}$ とする．$\mathcal F$ を，$|z|\le1$ を含むある開集合で正則で，$|z|\le1$ で $|f(z)|<1$ をみたす関数 $f$ の全体とし，$f\in\mathcal F$ に対し $\displaystyle I(f)=\int_{|z|=1}\frac{dz}{z-f(z)}$（正の向きに1周する）とおく．
+\begin{enumerate}
+\item $f\in\mathcal F$ なら，$f(z)=z$ となる $z$ が $\mathbb D$ にちょうど1つあり，それは $z-f(z)$ の1位の零点であることを示せ．
+\item (1) の点を $a$ とするとき，$I(f)$ を $f^\prime(a)$ で表せ．
+\item (2) の $a$ と $f^\prime(a)$ について，$|f^\prime(a)|<1$ であることを示せ．
+\item $a\in\mathbb D$ を1つ決め，$f$ が，$f\in\mathcal F$，$f(a)=a$ をみたすすべての関数を動くとき，$I(f)$ のとりうる値の全体を求めよ．
+\end{enumerate}",(1)(3) 証明 (2) $\dfrac{2\pi i}{1-f'(a)}$ (4) $a$ によらず，虚部が $\pi$ より大きい複素数の全体,"(1) $|z|=1$ で $|f(z)|<1=|z|$ なので，ルーシェの定理から，$z-f(z)$ の $\mathbb D$ での零点の個数は，重複を込めて，$z$ の零点の個数 $1$ に等しい．よって，零点はちょうど1つで，1位である．
+
+(2) $|z|=1$ では $z-f(z)\ne0$ なので，$\mathbb D$ の中の極 $a$ での留数を計算すればよい．$a$ は $z-f(z)$ の1位の零点なので $1-f'(a)\ne0$ で，留数は $\frac1{1-f'(a)}$．よって $\boldsymbol{I(f)=\frac{2\pi i}{1-f'(a)}}$．
+
+(3) $T(z)=\frac{z-a}{1-\overline az}$ とする．$T$ は，$|z|\le1$ を含む開集合で正則で，$\mathbb D$，$|z|\le1$ をそれぞれ自分自身の上に1対1に写す．$F=T\circ f\circ T^{-1}$ とすると，$F$ は $|z|\le1$ で連続，$\mathbb D$ で正則で，$|F|<1$，$F(0)=T(f(a))=T(a)=0$．$|z|\le1$ での $|F|$ の最大値を $\rho$ とすると $\rho<1$ で，シュワルツの補題を $\frac F\rho$ に使って（$\rho=0$ なら $F=0$），$|F'(0)|\le\rho<1$．合成関数の微分から $F'(0)=T'(a)f'(a)\frac1{T'(a)}=f'(a)$ なので，$|f'(a)|<1$．
+
+(4) $w\in\mathbb D$ に対し，$f(z)=T^{-1}(wT(z))$ とおく．$|z|\le1$ では $|wT(z)|\le|w|<1$ なので，$f$ は $|z|\le1$ を含むある開集合で正則で，$|z|\le1$ で $|f(z)|<1$，$f(a)=T^{-1}(0)=a$，$f'(a)=w$．(3) と合わせて，$f'(a)$ のとりうる値の全体は，$a$ によらず $\mathbb D$ である．
+
+$\zeta=\frac1{1-w}$ とすると，$w=1-\frac1\zeta=\frac{\zeta-1}\zeta$（$\zeta\ne0$）で，$|w|<1$ は $|\zeta-1|<|\zeta|$，すなわち $\operatorname{Re}\zeta>\frac12$ と同値である．$I(f)=2\pi i\zeta$ なので，$\operatorname{Im}I(f)=2\pi\operatorname{Re}\zeta>\pi$．よって，とりうる値の全体は，\textbf{虚部が} $\boldsymbol\pi$ \textbf{より大きい複素数の全体}である．",$|z|=1$ で $|f(z)|<|z|$ なので，$z-f(z)$ と $z$ の零点の個数は等しい．(4) では，$a$ を $0$ に移す1次分数変換を使って，$a=0$ の場合に帰着する．,未,,,ルーシェの定理、留数、シュワルツ＝ピック、不動点,null,値域を求めるときの2つの向きの説明が一言だった．固定点を指定した場合も調べる問いを加えた．題名に答えが書かれていた
 AN-CPX-095,改訂,AN-04,負の実軸での跳びとベータ関数の値,4,45,"$x>0$ で $f(x)=x^{-1/3}(x+1)^{-2/3}$ とし，$\mathbb C\setminus(-\infty,0]$ への解析接続を $F$ とする．
 \begin{enumerate}
 \item $g(\xi)=\lim_{\eta\to+0}\{F(-\xi-i\eta)-F(-\xi+i\eta)\}$ を，$0<\xi<1$ と $\xi>1$ で求めよ．
@@ -3717,6 +3855,27 @@ $\cos z$ は正則で単射なので，微分係数は $0$ にならず，等角
 (2) $z\mapsto\frac z2$ は，帯 $\{0<\operatorname{Re}z<\pi\}$ を $S$ に写す．続けて，(1) により $\cos$ は $S$ を $\Omega$ に写す．主値の平方根は，右半平面 $\{|\arg\zeta|<\frac\pi2\}$ を $\{|\arg w|<\frac\pi4\}$ に1対1に等角に写し，$[1,\infty)$ を $[1,\infty)$ に写すので，$\Omega$ を $\{|\arg w|<\frac\pi4\}\setminus[1,\infty)$ に写す．よって，合成 $\boldsymbol{w=\sqrt{\cos\frac z2}}$ が求める写像の1つである．
 
 (3) $\zeta=\frac12\left(z-\frac{i\pi}2\right)$ は，帯 $\{0<\operatorname{Im}z<\pi\}$ を $\{|\operatorname{Im}\zeta|<\frac\pi4\}$ に写す．$e^\zeta$ の偏角は $\operatorname{Im}\zeta$，絶対値は $e^{\operatorname{Re}\zeta}$ なので，$e^\zeta$ はこの帯を扇形 $\{|\arg w|<\frac\pi4\}$ に1対1に等角に写す．よって，$\boldsymbol{w=e^{(z-i\pi/2)/2}}$ が求める写像の1つである．",$\cos z=\cos z^{\prime}$ となるのは $z^{\prime}=\pm z+2k\pi$ のときだけなので，単射であることは帯の幅から分かる．像を調べるときも，方程式 $\cos z=w$ の解を，この対称性で帯の中に移せばよい．(2)(3) は，簡単な写像を順に合成する．,未,,,等角写像、三角関数、帯領域、平方根,null,単射性と全射性の証明がなく，境界の対応だけが書かれていた．題名に答えが書かれていた
+AN-CPX-232,改訂,AN-04,離れた点で微分係数が一致する整関数,4,35,"$N\ge0$ を整数，$a,b,c$ を異なる複素数とし，$f$ を整関数とする．$f^{(0)}=f$ とする．
+\begin{enumerate}
+\item すべての $k\ge N$ で $f^{(k)}(a)=f^{(k)}(b)$ であることと，$f(z+b-a)-f(z)$ が $N-1$ 次以下の多項式（$N=0$ のときは $0$）であることは，同値であることを示せ．
+\item (1) の条件をみたす $f$ は，$N$ 次以下の多項式と，周期 $b-a$ をもつ整関数の和であることを示せ．
+\item $\dfrac{c-a}{b-a}$ が実数でないとする．すべての $k\ge N$ で $f^{(k)}(a)=f^{(k)}(b)=f^{(k)}(c)$ なら，$f$ は $N$ 次以下の多項式であることを示せ．
+\item $\dfrac{c-a}{b-a}$ が実数のとき，(3) の条件をみたす $f$ がつねに多項式となるのは，どのような場合か．
+\end{enumerate}",(1)(2)(3) 証明 (4) $\dfrac{c-a}{b-a}$ が無理数の場合,"$\omega=b-a$ とおく．
+
+(1) $h(z)=f(z+\omega)-f(z)$ とすると，$h^{(k)}(a)=f^{(k)}(b)-f^{(k)}(a)$．整関数 $h$ の $a$ でのテイラー展開を考えると，すべての $k\ge N$ で $h^{(k)}(a)=0$ であることは，$h$ が $N-1$ 次以下の多項式（$N=0$ なら $0$）であることと同値である．
+
+(2) $N-1$ 次以下の多項式 $h$ に対し，$N$ 次以下の多項式 $Q$ で，$Q(z+\omega)-Q(z)=h(z)$ となるものがあることを示す．$N$ 次以下の多項式の空間（$N+1$ 次元）から，$N-1$ 次以下の多項式の空間（$N$ 次元）への線形写像 $Q\mapsto Q(z+\omega)-Q(z)$ の核は，周期 $\omega\ne0$ をもつ多項式，すなわち定数の全体で，1次元である（周期をもつ多項式は，同じ値を無限回とるので定数である）．よって，像は $N$ 次元で，全射である．$f-Q$ は $(f-Q)(z+\omega)=(f-Q)(z)$ をみたすので，周期 $\omega$ をもつ整関数である．$N=0$ のときは，$f$ 自身が周期 $\omega$ をもつ．
+
+(3) $g=f^{(N)}$ とすると，(1) を $N$ 回微分して，$g$ は周期 $b-a$ をもつ．同じように，周期 $c-a$ ももつ．$\frac{c-a}{b-a}$ は実数でないので，$\mathbb C$ のどの点も，$b-a$ と $c-a$ の整数倍を加えて，1つの平行四辺形（コンパクト）の中に移せる．よって，$g$ は有界で，リュービルの定理から定数である．したがって，$f$ は $N$ 次以下の多項式である．
+
+(4) $\theta=\frac{c-a}{b-a}$ とする．$g=f^{(N)}$ は，周期 $\omega$ と $\theta\omega$ をもつ．
+
+・$\theta$ が無理数のとき，$m+n\theta$（$m,n$ は整数）の全体は $\mathbb R$ で稠密なので，$0$ に収束する $0$ でない周期の列があり，$g$ は $g(0)$ という値を，$0$ に集積する点の列でとる．一致の定理から，$g$ は定数で，$f$ は多項式である．
+
+・$\theta=\frac mn$（$n\ge1$，$m$ は整数）のとき，$f(z)=e^{2\pi inz/\omega}$ は，$f(z+\omega)=f(z)$，$f(z+\theta\omega)=e^{2\pi im}f(z)=f(z)$ をみたすので，(3) の条件をみたすが，多項式でない．
+
+よって，$\boldsymbol{\frac{c-a}{b-a}}$ \textbf{が無理数の場合}である．",1点でのすべての微分係数が一致する整関数は等しい．よって，条件は，$f$ の高階の導関数が $b-a$ を周期にもつことと同じである．,未,,,一致の定理、二重周期関数、リウヴィルの定理、テイラー展開,null,2点の場合と，1直線上にない3点の場合だけだった．2点の場合の関数の形をすべて決め，3点が1直線上にある場合も判定する問いに改めた．題名に答えが書かれていた
 AN-CPX-254,改訂,AN-04,各点でどれかの微分係数が $0$ になる正則関数,4,35,"$0<R\le\infty$ とし，$f$ を $D=\{|z|<R\}$（$R=\infty$ なら $D=\mathbb C$）で正則な関数とし，$n=0,1,2,\dots$ に対し $E_n=\{a\in D\mid f^{(n)}(a)=0\}$ とおく（$f^{(0)}=f$）．
 \begin{enumerate}
 \item $E_n$ は $D$ の閉集合であることを示せ．
@@ -4446,6 +4605,26 @@ $\psi$ は $C^\infty$ 級で，$x\ne0$ では $\psi=\frac gx$ だから，台は
 で，$S=c\,\delta$．逆に，$\langle x\delta,\varphi\rangle=0\cdot\varphi(0)=0$ なので，$T=\mathrm{p.v.}\frac1x+c\,\delta$ は解である．
 
 よって，解は $\boldsymbol{T=\mathrm{p.v.}\frac1x+c\,\delta}$（$c$ は任意の複素数）である．",方程式 $xT=1$ の解は，1つの解と，$xS=0$ の解の和である．$xS=0$ は，$S$ が $x\psi$ の形の関数に作用すると $0$ になることを表す．$x\psi$ と書けるのは，原点で $0$ になる関数なので，$S$ は $\varphi(0)$ だけで決まる．,未,,,超関数、主値積分、デルタ関数、超関数の微分,null,(3) の「$xS=0$ の解は $c\delta$」の証明がなく，(1)(2) も短かった．題名に答えが書かれていた
+AN-FUN-139,改訂,AN-06,調和関数の増大のしかたと多項式,4,35,"$u$ を $\mathbb R^n$（$n\ge2$）の上の実数値の調和関数とする．$u$ は $C^\infty$ 級で，その偏導関数も調和である．中心 $x$，半径 $r$ の開球を $B_r(x)$ とすると，$u(x)$ は，$B_r(x)$ の上の $u$ の平均に等しい．これらを用いてよい．$C>0$，$s\ge0$ とする．
+\begin{enumerate}
+\item $\left|\dfrac{\partial u}{\partial x_j}(x)\right|\le\dfrac nr\displaystyle\sup_{B_r(x)}|u|$ を示せ．
+\item すべての $x$ で $|u(x)|\le C(1+|x|)^s$ なら，$u$ は，次数が $s$ 以下の多項式であることを示せ．
+\item すべての $x$ で $u(x)\ge-C(1+|x|)^s$ という仮定だけから，$u$ は，次数が $s$ 以下の多項式であることを示せ．
+\item $|u(x)|\le C(1+|x|)^2$ となる $C$ があるような調和関数 $u$ の全体がなすベクトル空間の次元を求めよ．
+\end{enumerate}",(1)(2)(3) 証明 (4) $\dfrac{n(n+3)}2$,"(1) $\frac{\partial u}{\partial x_j}$ も調和なので，$0<\rho<r$ とし，$B_\rho(x)$ の体積を $V\rho^n$ とすると，発散定理から
+\[\frac{\partial u}{\partial x_j}(x)=\frac1{V\rho^n}\int_{B_\rho(x)}\frac{\partial u}{\partial x_j}\,dy=\frac1{V\rho^n}\int_{\partial B_\rho(x)}u\,\nu_j\,dS\]
+（$\nu_j$ は外向き単位法線の第 $j$ 成分）．球面の面積は $nV\rho^{n-1}$ なので，絶対値は $\frac n\rho\sup_{B_r(x)}|u|$ 以下である．$\rho\to r$ とすればよい．
+
+(2) $k$ を，$s$ より大きい最小の整数とする．$x$ を1つ決め，$r>0$ とする．(1) を，半径 $\frac rk$ で $k$ 回くり返し使うと，$k$ 階の偏導関数 $D$ について
+\[|Du(x)|\le\left(\frac{nk}r\right)^k\sup_{B_r(x)}|u|\le\left(\frac{nk}r\right)^kC(1+|x|+r)^s.\]
+$k>s$ なので，$r\to\infty$ で右辺は $0$ に収束し，$Du(x)=0$．よって，$k$ 階の偏導関数がすべて $0$ なので，$u$ は $k-1$ 次以下の多項式で，$k-1\le s$ である．
+
+(3) $x\in\mathbb R^n$ とし，$r=\max\{|x|,1\}$ とおく．$v=u+C(1+2r)^s$ は調和で，$B_{2r}(0)$ で $v\ge0$ である．$B_r(x)\subset B_{2r}(0)$ なので，平均値の性質から
+\[v(x)=\frac1{Vr^n}\int_{B_r(x)}v\,dy\le\frac{2^n}{V(2r)^n}\int_{B_{2r}(0)}v\,dy=2^nv(0).\]
+よって $u(x)\le2^n\{u(0)+C(1+2r)^s\}$．$1+2r\le3(1+|x|)$ なので，仮定と合わせて，ある定数 $C'$ で，すべての $x$ で $|u(x)|\le C'(1+|x|)^s$．(2) から，$u$ は次数が $s$ 以下の多項式である．
+
+(4) (2) から，$u$ は2次以下の多項式である．逆に，2次以下の多項式は，適当な $C$ で $|u(x)|\le C(1+|x|)^2$ をみたす．よって，求める空間は，2次以下の調和な多項式の全体である．$1$ 次以下の多項式（$n+1$ 次元）はすべて調和である．2次の同次式 $\sum_{i\le j}a_{ij}x_ix_j$（$\frac{n(n+1)}2$ 次元）が調和であることは，$\sum_ia_{ii}=0$ と同値で，その次元は $\frac{n(n+1)}2-1$．2次以下の多項式は，2次の部分が調和なときに限り調和なので，次元は
+\[n+1+\frac{n(n+1)}2-1=\boldsymbol{\frac{n(n+3)}2}.\]",偏導関数の平均を，球面の上の積分に直すと，半径 $r$ で割った評価が得られる．何回も使えば，高階の偏導関数は $r$ の負のべきで抑えられ，$r\to\infty$ で $0$ になる．,未,,,調和関数、リウヴィルの定理、導関数評価、多項式増大,null,評価の引用だけで，例を挙げて終わっていた．一般の増大度で証明し，片側だけの評価で足りることを示す問いに広げた．題名に答えが書かれていた
 AN-FUN-157,改訂,AN-06,ロバン境界条件とノイマン境界条件,4,35,"$B$ を $\mathbb R^N$（$N\ge2$）の単位開球とし，関数は実数値とする．$f\in L^2(B)$，$g\in L^2(\partial B)$ とし，$\beta\in L^\infty(\partial B)$ は $\beta\ge0$ をみたすとする．$-\Delta u=f$（$B$ 内），$\partial_\nu u+\beta u=g$（$\partial B$ 上）の弱解とは，$u\in H^1(B)$ で，すべての $v\in H^1(B)$ について
 \[\int_B\nabla u\cdot\nabla v\,dx+\int_{\partial B}\beta uv\,dS=\int_Bfv\,dx+\int_{\partial B}gv\,dS\]
 をみたすものをいう．
@@ -4546,6 +4725,23 @@ $V$ は正方行列なので，ユニタリ行列である．
 $x,y$ の $0$ でない成分が有限個なら，$k$ が十分大きいとき $\langle U_kx,y\rangle=0$．一般の $x,y$ と $\varepsilon>0$ に対し，$0$ でない成分が有限個の $x',y'$ を，$\|x-x'\|<\varepsilon$，$\|y-y'\|<\varepsilon$ となるようにとると
 \[|\langle U_kx,y\rangle|\le|\langle U_kx',y'\rangle|+|\langle U_k(x-x'),y'\rangle|+|\langle U_kx,y-y'\rangle|\le|\langle U_kx',y'\rangle|+\varepsilon(\|y\|+\varepsilon)+\varepsilon\|x\|.\]
 $k$ が十分大きいとき，右辺の第1項は $0$ である．$\varepsilon$ は任意なので，$\langle U_kx,y\rangle\to0$．（極限の $0$ はユニタリ作用素でないので，(3) と同じことは，無限次元では成り立たない．）",$T(T^*T)=(TT^*)T$ なので，$T^*T$ の多項式と $TT^*$ の多項式は，$T$ をはさんで入れかわる．平方根は多項式で書けるので，同じことが $R$ と $S$ についても成り立つ．,未,,,縮小作用素、ユニタリ拡張、弱収束、欠損作用素,null,(2) が証明の方針を述べるだけで，(3) の無限次元の場合の根拠もなかった．題名に答えが書かれていた
+AN-FUN-4377,改訂,AN-06,直交補空間を2回とる操作と完備性,4,35,"$\mathcal E$ を，内積 $\langle\ ,\ \rangle$ をもつ複素ベクトル空間（完備とは限らない）とする．部分集合 $A\subset\mathcal E$ に対し $A^\perp=\{x\in\mathcal E\mid\langle x,a\rangle=0\ (a\in A)\}$，$A^{\perp\perp}=(A^\perp)^\perp$ とおく．$\mathcal E$ は，あるヒルベルト空間 $H$ の稠密な部分空間とみなせることを用いてよい．
+\begin{enumerate}
+\item $A^\perp$ は閉部分空間であることを示せ．また，$\mathcal E$ が完備なら，$A^{\perp\perp}$ は，$A$ の張る部分空間の閉包であることを示せ．
+\item $\mathcal E=\mathbb C^3$（標準内積），$A=\{(1,1,0),(0,1,1)\}$ のとき，$A^\perp$ と $A^{\perp\perp}$ を求めよ．
+\item $\mathcal E$ が完備でないとし，$H$ の元 $u$ で，$\mathcal E$ に属さないものをとる．$M=\{x\in\mathcal E\mid\langle x,u\rangle=0\}$ とするとき，$M^\perp$ と $M^{\perp\perp}$ を求めよ．
+\item $\mathcal E$ が完備であることと，$\mathcal E$ のすべての閉部分空間 $M$ で $M^{\perp\perp}=M$ が成り立つことは，同値であることを示せ．
+\end{enumerate}","(1)(4) 証明 (2) $A^\perp$ は $(1,-1,1)$ の定数倍の全体，$A^{\perp\perp}=\{(x_1,x_2,x_3)\mid x_1-x_2+x_3=0\}$ (3) $M^\perp=\{0\}$，$M^{\perp\perp}=\mathcal E$","(1) $A^\perp$ は部分空間である．$x_n\in A^\perp$，$x_n\to x$ なら，内積の連続性から，$a\in A$ で $\langle x,a\rangle=\lim\langle x_n,a\rangle=0$ なので，閉である．
+
+$\mathcal E$ を完備とし，$A$ の張る部分空間の閉包を $K$ とする．$A\subset A^{\perp\perp}$ で，$A^{\perp\perp}$ は閉部分空間なので，$K\subset A^{\perp\perp}$．逆に，$x\in A^{\perp\perp}$ とする．$K$ は完備な空間の閉部分空間なので，$x=y+z$（$y\in K$，$z\in K^\perp$）と分解できる．$A\subset K$ から $z\in A^\perp$ で，$\langle x,z\rangle=0$，$\langle y,z\rangle=0$ なので，$\|z\|^2=\langle x-y,z\rangle=0$．よって $x=y\in K$．
+
+(2) $\langle x,a\rangle=0$ は $x_1+x_2=0$，$x_2+x_3=0$ なので，$\boldsymbol{A^\perp}$ \textbf{は} $\boldsymbol{(1,-1,1)}$ \textbf{の定数倍の全体}である．よって $\boldsymbol{A^{\perp\perp}=\{(x_1,x_2,x_3)\mid x_1-x_2+x_3=0\}}$．
+
+(3) $u\notin\mathcal E$ なので $u\ne0$ で，$\mathcal E$ は $H$ で稠密だから，$\langle e,u\rangle=1$ となる $e\in\mathcal E$ がある．$x\in H$，$\langle x,u\rangle=0$ とする．$x_n\in\mathcal E$，$x_n\to x$ をとり，$x_n'=x_n-\langle x_n,u\rangle e$ とすると，$x_n'\in M$ で，$\langle x_n,u\rangle\to\langle x,u\rangle=0$ から $x_n'\to x$．よって，$M$ は，$H$ の中で，$u$ と直交する元の全体 $L$ で稠密である．
+
+$y\in\mathcal E$ が $M$ と直交するなら，$L$ とも直交する．$H$ で $y=cu+y'$（$y'\in L$）と分解すると，$0=\langle y,y'\rangle=\|y'\|^2$ なので，$y=cu$．$u\notin\mathcal E$，$y\in\mathcal E$ から $c=0$ で，$y=0$．よって $\boldsymbol{M^\perp=\{0\}}$，$\boldsymbol{M^{\perp\perp}=\mathcal E}$．
+
+(4) $\mathcal E$ が完備なら，(1) から，閉部分空間 $M$ について $M^{\perp\perp}=M$ である．$\mathcal E$ が完備でなければ，$\mathcal E\ne H$ なので（$H$ は完備である），(3) の $u$ と $M$ がとれる．$x\mapsto\langle x,u\rangle$ は $\mathcal E$ の上で連続なので，$M$ は閉部分空間である．(3) の $e$ は $M$ に属さないので，$M\ne\mathcal E=M^{\perp\perp}$ で，条件は成り立たない．",(3) では，$M$ が，$H$ の中で，$u$ と直交する元の全体で稠密であることを示す．すると，$M$ と直交する元は $u$ の定数倍に限られるが，$u$ は $\mathcal E$ に属さない．,未,,,直交補空間、二重直交補空間、前ヒルベルト空間、完備性,null,1つの例で反例を見るだけだった．二重の直交補空間がいつも閉部分空間に戻ることが，完備性と同値であることを示す問いに広げた．題名に問いの内容が書かれていた
 AN-FUN-4383,改訂,AN-06,$T$ と $TT^*$ の値域,4,35,"$H$ をヒルベルト空間，$T$ を $H$ の上の有界線形作用素とし，$\mathcal N$ で核，$\mathcal R$ で値域を表す．$\mathcal R(T)$ が閉であることと，$\mathcal R(T^*)$ が閉であることは同値である．このことを用いてよい．
 \begin{enumerate}
 \item $\|T^*T\|=\|T\|^2$，$\mathcal N(T)=\mathcal N(T^*T)$ を示せ．
@@ -5257,6 +5453,36 @@ $w_1$ は $1$ から，$w_2$ は $z$ から始まるので，1次独立である
 
 $z=0$ は方程式の特異点でないから，初期値問題の解の一意性により，$w_1=\cos(3\arcsin z)$，$w_2=\frac13\sin(3\arcsin z)$．3倍角の公式から
 \[w_1=\cos\theta(1-4\sin^2\theta)=\boldsymbol{\sqrt{1-z^2}\,(1-4z^2)},\qquad w_2=\frac13(3\sin\theta-4\sin^3\theta)=\boldsymbol{z-\frac43z^3}.\]","方程式が $z\mapsto-z$ で変わらなければ，$z^2$ を変数にとれる．すると特異点 $1$ と $-1$ が1つに重なり，確定特異点が $0,1,\infty$ の3点の方程式になる．とくに $\zeta=1$ での指数の一方が $0$ なら，超幾何方程式そのものである．(3) は，同じ微分方程式と同じ初期条件をみたすことから，級数を計算せずに一致が分かる．",未,,,2次変換、リーマンのP関数、チェビシェフの方程式、超幾何関数,null,方程式の導出，指数の確認，(3) の一致の証明が省かれていた．(1) の「書き換えができない理由」も証明した．題名に答えが書かれていた
+AN-ODE-3283,改訂,AN-05,$z=0$ の近くの解に対数が現れる条件,4,40,"$\alpha,\beta$ を複素数とし，微分方程式
+\[z(1-z)w^{\prime\prime}+\{2-(\alpha+\beta+1)z\}w^\prime-\alpha\beta w=0\]
+を考える．$(\alpha)_0=1$，$(\alpha)_k=\alpha(\alpha+1)\cdots(\alpha+k-1)$ とし，$F(z)=\displaystyle\sum_{k=0}^\infty\frac{(\alpha)_k(\beta)_k}{(k+1)!\,k!}z^k$ とおくと，$F$ は $|z|<1$ で収束する解である．この方程式の，$\displaystyle\sum_{k\ge-1}c_kz^k+cF(z)\log z$ の形の式が，形式的に方程式をみたすなら，級数は $0<|z|<1$ で収束して，実際に解となることを用いてよい．
+\begin{enumerate}
+\item $(\alpha-1)(\beta-1)\ne0$ とする．$w=\dfrac Az+\displaystyle\sum_{k=1}^\infty d_kz^k+F(z)\log z$ の形の解がただ1つあることを示し，$A$ と $d_1$ を求めよ．
+\item $\alpha=\beta=-1$ のとき，(1) の解を求めよ．
+\item 方程式のすべての解が，$0<|z|<1$ で1価な正則関数となるための，$\alpha,\beta$ の必要十分条件を求めよ．
+\item $\alpha=1$，$\beta\ne1$ のとき，$F(z)$ を，べき関数を使って表せ．
+\end{enumerate}",(1) 証明，$A=\dfrac1{(\alpha-1)(\beta-1)}$，$d_1=\dfrac{2\alpha+2\beta-3\alpha\beta}4$ (2) $w=\dfrac1{4z}-\dfrac74z+\left(1+\dfrac z2\right)\log z$ (3) $\alpha=1$ または $\beta=1$ (4) $F(z)=\dfrac{(1-z)^{1-\beta}-1}{(\beta-1)z}$,"方程式の左辺を $M[w]$ と書く．整数 $k$ について
+\[M[z^k]=k(k+1)z^{k-1}-(k+\alpha)(k+\beta)z^k\]
+で，とくに $M[z^{-1}]=-(\alpha-1)(\beta-1)z^{-1}$．また，$M[F]=0$ から
+\[M[F\log z]=z(1-z)\left(\frac{2F'}z-\frac F{z^2}\right)+\{2-(\alpha+\beta+1)z\}\frac Fz=2(1-z)F'+\frac Fz-(\alpha+\beta)F.\]
+
+(1) $M[F\log z]=\frac1z+\sum_{k\ge0}r_kz^k$ とおく．$F=1+\frac{\alpha\beta}2z+\cdots$ から，$r_0=\alpha\beta+\frac{\alpha\beta}2-(\alpha+\beta)$．$M[w]$ の係数がすべて $0$ となる条件は
+\[z^{-1}:\ 1-(\alpha-1)(\beta-1)A=0,\qquad z^0:\ 2d_1+r_0=0,\]
+\[z^k\ (k\ge1):\ (k+1)(k+2)d_{k+1}-(k+\alpha)(k+\beta)d_k+r_k=0\]
+である．はじめの2つから
+\[\boldsymbol{A=\frac1{(\alpha-1)(\beta-1)},\qquad d_1=\frac{2\alpha+2\beta-3\alpha\beta}4},\]
+3つ目から $d_2,d_3,\dots$ が順にただ1通りに決まる．よって，この形の解がただ1つある．
+
+(2) $\alpha=\beta=-1$ では，$(-1)_k=0$（$k\ge2$）なので $F=1+\frac z2$，$A=\frac14$，$d_1=\frac{-4-3}4=-\frac74$．また
+\[M[F\log z]=(1-z)+\frac1z+\frac12+2+z=\frac1z+\frac72\]
+なので，$r_k=0$（$k\ge1$）．$k=1$ の式では $(k+\alpha)(k+\beta)=0$ だから $d_2=0$ で，以後 $d_k=0$．よって
+\[\boldsymbol{w=\frac1{4z}-\frac74z+\left(1+\frac z2\right)\log z}.\]
+
+(3) $(\alpha-1)(\beta-1)\ne0$ なら，(1) の解は，$z=0$ のまわりを正の向きに1周すると $2\pi iF$ だけ増え，$F\ne0$ だから1価でない．$(\alpha-1)(\beta-1)=0$ なら，$M[z^{-1}]=0$ で，$\frac1z$ は解である．$F(0)=1$ なので，$\frac1z$ と $F$ は1次独立で，すべての解はこれらの1次結合だから，$0<|z|<1$ で1価な正則関数である．よって，条件は $\boldsymbol{\alpha=1}$ \textbf{または} $\boldsymbol{\beta=1}$．
+
+(4) $(1)_k=k!$ なので，$F(z)=\sum_{k\ge0}\frac{(\beta)_k}{(k+1)!}z^k$．$|z|<1$ で
+\[(1-z)^{1-\beta}=\sum_{j=0}^\infty\frac{(\beta-1)_j}{j!}z^j=1+(\beta-1)\sum_{j=1}^\infty\frac{(\beta)_{j-1}}{j!}z^j=1+(\beta-1)zF(z)\]
+（$z=0$ で $1$ となる分枝）なので，$\boldsymbol{F(z)=\frac{(1-z)^{1-\beta}-1}{(\beta-1)z}}$．",方程式の左辺を $M[w]$ と書き，$M[z^k]$ と $M[F\log z]$ を別々に計算する．$M[z^{-1}]$ の係数に $(\alpha-1)(\beta-1)$ が現れ，これが $0$ かどうかで話が分かれる．,未,,,ガウスの微分方程式、対数解、確定特異点、超幾何関数,null,係数の比較の計算が示されておらず，対数が現れない場合も $\alpha=1$ の例だけだった．必要十分条件を求める問いに改めた．題名に答えが書かれていた
 AN-ODE-3365,改訂,AN-05,ガウスの微分方程式の $z=1$ の近くの解,4,40,"定数 $\alpha,\beta,\gamma$ に対し，ガウスの微分方程式 $z(z-1)w''+\{(\alpha+\beta+1)z-\gamma\}w'+\alpha\beta w=0$ を考える．
 \begin{enumerate}
 \item $\zeta=1-z$ とおくと，$\zeta$ についての方程式も，定数を変えたガウスの微分方程式になることを示し，その定数を求めよ．また，$z=1$ での決定方程式の解（$w=(1-z)^\rho(1+\cdots)$ の形の解の $\rho$ の候補）を求めよ．
@@ -5478,6 +5704,54 @@ $\xi\ne0$ とする．$\xi\xi^{\mathsf T}$ は，$\xi$ を $|\xi|^2$ 倍し，$\
 (4) $\lambda>1$ とし，$4\pi^2r^2=\frac1{\lambda-1}$ となる $r>0$ をとり，$\xi_0=(r,0,0)^{\mathsf T}$ とする．$M(\xi_0)$ は対称行列で $M(\xi_0)\xi_0=0$ なので，$\xi_0^{\mathsf T}M(\xi_0)=0$．解 $u$ があれば
 \[\xi_0^{\mathsf T}\widehat f(\xi_0)=\xi_0^{\mathsf T}M(\xi_0)\widehat u(\xi_0)=0.\]
 $f(x)=(e^{-\pi|x|^2},0,0)^{\mathsf T}$ とすると，$\widehat f(\xi)=(e^{-\pi|\xi|^2},0,0)^{\mathsf T}$ で，$\xi_0^{\mathsf T}\widehat f(\xi_0)=re^{-\pi r^2}\ne0$．よって，この $f$ に対して，成分が $\mathcal S$ に属する解はない．",フーリエ変換すると，方程式は $\xi$ ごとの連立1次方程式になる．$\xi\xi^{\mathsf T}$ は $\xi$ の方向だけに働くので，$\xi$ の方向と，それに直交する方向に分ければ，固有値も逆行列もすぐに分かる．,未,,,楕円型系、記号行列、シュワルツ空間、フーリエ乗数,null,逆行列の確認にとどまっていた．係数を文字にして，解が一意に存在する範囲を決める問いに改めた
+AN-REA-028,改訂,AN-03,核 $\frac t{\pi(x^2+t^2)}$ による平均,4,40,"$t>0$ に対し $P_t(x)=\dfrac t{\pi(x^2+t^2)}$ とし，$\mathbb R$ の上の有界な可測関数 $f$ に対し $u_t(x)=\displaystyle\int_{-\infty}^\infty P_t(y)f(x-y)\,dy$ とおく．
+\begin{enumerate}
+\item $\displaystyle\int_{-\infty}^\infty P_t(y)\,dy=1$ であること，どの $\delta>0$ についても，$t\to+0$ で $\displaystyle\int_{|y|\ge\delta}P_t(y)\,dy\to0$ であることを示せ．
+\item $f(x)=\cos x$ のとき，$u_t(x)$ を求めよ．
+\item $t\to+0$ のとき $u_t$ が $f$ に $\mathbb R$ の上で一様収束することと，$f$ が $\mathbb R$ の上で一様連続であることは，同値であることを示せ．
+\item $f$ が有界で，ある $K>0$ について $|f(x)-f(y)|\le K|x-y|$ をみたすなら，$0<t<\frac12$ で $\displaystyle\sup_x|u_t(x)-f(x)|\le C\,t\log\frac1t$ となる定数 $C$ があることを示せ．また，この右辺を，$C\,t$ に替えると成り立たないような $f$ があることを示せ．
+\end{enumerate}",(1)(3)(4) 証明 (2) $e^{-t}\cos x$,"(1) $\int P_t(y)\,dy=\left[\frac1\pi\arctan\frac yt\right]_{-\infty}^\infty=1$ で，$\int_{|y|\ge\delta}P_t(y)\,dy=1-\frac2\pi\arctan\frac\delta t\to0$．
+
+(2) $P_t$ は偶関数なので，$u_t(x)=\cos x\int P_t(y)\cos y\,dy$．上半平面の大きい半円の周に沿って $\frac{te^{iz}}{\pi(z^2+t^2)}$ を積分すると，極は $z=it$ だけで，留数は $\frac{te^{-t}}{\pi\cdot2it}$，半円の弧の上の積分は $0$ に収束するので，$\int P_t(y)e^{iy}dy=2\pi i\cdot\frac{e^{-t}}{2\pi i}=e^{-t}$．よって $\boldsymbol{u_t(x)=e^{-t}\cos x}$．
+
+(3) $|f|\le M$ とする．$f$ が一様連続なら，$\varepsilon>0$ に対し，$|y|<\delta$ なら，すべての $x$ で $|f(x-y)-f(x)|\le\varepsilon$ となる $\delta>0$ がある．(1) から
+\[|u_t(x)-f(x)|\le\int P_t(y)|f(x-y)-f(x)|\,dy\le\varepsilon+2M\int_{|y|\ge\delta}P_t(y)\,dy.\]
+第2項は $x$ によらず，$t\to+0$ で $0$ に収束するので，一様収束する．
+
+逆に，一様収束するとする．$u_t(x)=\int P_t(x-y)f(y)\,dy$ なので
+\[|u_t(x+h)-u_t(x)|\le M\int|P_t(y+h)-P_t(y)|\,dy.\]
+右辺は $x$ によらず，$h\to0$ で $0$ に収束する（可積分関数の平行移動の，$L^1$ での連続性）ので，$u_t$ は一様連続である．一様連続な関数の一様収束の極限は一様連続なので，$f$ は一様連続である．
+
+(4) $|f|\le M$ とすると，$|f(x-y)-f(x)|\le\min\{K|y|,2M\}$ なので
+\[|u_t(x)-f(x)|\le K\int_{|y|\le1}|y|P_t(y)\,dy+2M\int_{|y|\ge1}P_t(y)\,dy.\]
+第1項の積分は $\frac t\pi\log\left(1+\frac1{t^2}\right)$，第2項の積分は $\frac{2t}\pi\int_1^\infty\frac{dy}{y^2+t^2}\le\frac{2t}\pi$ である．$0<t<\frac12$ では，$1+\frac1{t^2}\le\frac2{t^2}\le\frac1{t^3}$ から $\log\left(1+\frac1{t^2}\right)\le3\log\frac1t$，また $1\le\frac1{\log2}\log\frac1t$ なので，どちらの項も $t\log\frac1t$ の定数倍で抑えられる．
+
+$f(x)=\min\{|x|,1\}$ とすると，$f$ は有界で，$K=1$ として仮定をみたす．$f(0)=0$ なので
+\[u_t(0)-f(0)\ge\int_{|y|\le1}|y|P_t(y)\,dy=\frac t\pi\log\left(1+\frac1{t^2}\right)\]
+で，これを $t$ で割ると，$t\to+0$ で $\infty$ に発散する．よって，$C\,t$ では抑えられない．",$P_t$ の全積分は $1$ なので，$u_t(x)-f(x)$ は，$f(x-y)-f(x)$ の平均である．$|y|P_t(y)$ は可積分でないので，(4) では，$|y|\le1$ の部分から対数が現れる．,未,,,近似単位元、ポアソン核、畳み込み、一様収束,null,一様連続なら一様収束することまでだった．逆も示し，収束の速さを正確に調べる問いを加えた．題名に問いの内容が書かれていた
+AN-REA-029,改訂,AN-03,$x^a\sin(x^{-b})$ の変動と微分,4,40,"$a,b>0$ とし，$f(x)=x^a\sin(x^{-b})$（$0<x\le1$），$f(0)=0$ とする．$f$ の $[0,1]$ での全変動とは，$0=t_0<t_1<\cdots<t_n=1$ のすべてのとり方についての $\displaystyle\sum_{j=1}^n|f(t_j)-f(t_{j-1})|$ の上限（$\infty$ も許す）である．
+\begin{enumerate}
+\item $g$ が $[0,1]$ の上の連続関数で，$0<x\le1$ で $C^1$ 級なら，$g$ の全変動は $\displaystyle\int_0^1|g^\prime(x)|\,dx$（$\infty$ も許す）に等しいことを示せ．
+\item $f$ の全変動が有限であるための，$a,b$ の必要十分条件を求めよ．
+\item $f$ が $[0,1]$ のすべての点で微分できるための必要十分条件と，$f$ が $[0,1]$ で $C^1$ 級であるための必要十分条件を求めよ（端点では片側の微分係数を考える）．
+\item $[0,1]$ のすべての点で微分できるが全変動が無限大の関数と，全変動は有限だが $x=0$ で微分できない連続関数の例を，$f$ の形で1つずつ挙げよ．
+\end{enumerate}",(1) 証明 (2) $a>b$ (3) 順に $a>1$，$a>b+1$ (4) 例：順に $a=b=2$，$a=1$，$b=\dfrac12$,"(1) $0<\varepsilon<1$ とする．$[\varepsilon,1]$ での全変動は $\int_\varepsilon^1|g'|dx$ に等しい．実際，$|g(t_j)-g(t_{j-1})|\le\int_{t_{j-1}}^{t_j}|g'|dx$ から，それ以下である．また，平均値の定理から $\sum|g(t_j)-g(t_{j-1})|=\sum|g'(\xi_j)|(t_j-t_{j-1})$ となる $\xi_j$ があり，分点を細かくすると，これは $|g'|$ のリーマン和として $\int_\varepsilon^1|g'|dx$ に近づく．
+
+$[0,1]$ での全変動は $[\varepsilon,1]$ での全変動以上なので，$\varepsilon\to0$ として，$\int_0^1|g'|dx$ 以上である．逆に，分点 $0=t_0<\cdots<t_n=1$ に対し，$0<\varepsilon<t_1$ とすると
+\[\sum_{j=1}^n|g(t_j)-g(t_{j-1})|\le|g(\varepsilon)-g(0)|+\int_\varepsilon^1|g'|dx\le|g(\varepsilon)-g(0)|+\int_0^1|g'|dx\]
+で，$\varepsilon\to0$ とすると，$g$ の連続性から，左辺は $\int_0^1|g'|dx$ 以下である．
+
+(2) $a>0$ なので $f$ は連続である．$f'(x)=ax^{a-1}\sin(x^{-b})-bx^{a-b-1}\cos(x^{-b})$ なので，$a>b$ なら $|f'(x)|\le ax^{a-1}+bx^{a-b-1}$ は可積分で，(1) から全変動は有限である．
+
+$a\le b$ とする．$x_k=\left(k\pi+\frac\pi2\right)^{-1/b}$（$k=1,2,\dots$）とすると，$f(x_k)=(-1)^kx_k^a$ なので
+\[\sum_{k=1}^K|f(x_{k+1})-f(x_k)|\ge\sum_{k=1}^Kx_k^a=\sum_{k=1}^K\left(k\pi+\frac\pi2\right)^{-a/b}.\]
+$\frac ab\le1$ なので，$K\to\infty$ で右辺は発散し，全変動は無限大である．よって，条件は $\boldsymbol{a>b}$．
+
+(3) $x>0$ では微分できる．$\frac{f(x)-f(0)}x=x^{a-1}\sin(x^{-b})$ は，$a>1$ なら $x\to0$ で $0$ に収束する．$a\le1$ なら，$x_k$ での値は，絶対値が $x_k^{a-1}\ge1$ で符号が交互に変わるので，収束しない．よって，すべての点で微分できる条件は $\boldsymbol{a>1}$ で，このとき $f'(0)=0$．
+
+$C^1$ 級なら，$a>1$ で，$x\to0$ のとき $f'(x)\to0$ である．$y_k=(k\pi)^{-1/b}$ では $|f'(y_k)|=by_k^{a-b-1}$ なので，$a-b-1>0$ が必要である．逆に，$a>b+1$ なら $a>1$ で，$|f'(x)|\le ax^{a-1}+bx^{a-b-1}\to0$ だから，$C^1$ 級である．よって，条件は $\boldsymbol{a>b+1}$．
+
+(4) (2)，(3) から，1つ目は $a>1$，$a\le b$ ならよく，たとえば $\boldsymbol{a=b=2}$ の $x^2\sin(x^{-2})$．2つ目は $b<a\le1$ ならよく，たとえば $\boldsymbol{a=1}$，$\boldsymbol{b=\frac12}$ の $x\sin(x^{-1/2})$．",$x^{-b}$ が $\frac\pi2$ の奇数倍になる点 $x$ では，$f(x)=\pm x^a$ で，符号が交互に変わる．全変動は，これらの点での値の差の和と比べられる．,未,,,有界変動、全変動、振動関数、微分可能性,null,有界変動の条件だけだった．微分できる条件と導関数が連続になる条件も求め，3つの性質の関係を調べる問いに改めた．題名に問いの内容が書かれていた
 AN-REA-032,改訂,AN-03,有理数の全体と不連続関数,4,40,"\begin{enumerate}
 \item 各 $x\in\mathbb R$ に対し，$\displaystyle\lim_{m\to\infty}\left(\lim_{n\to\infty}\{\cos(\pi m!x)\}^{2n}\right)$ を求めよ．
 \item $x$ が有理数のとき，既約分数で $x=\dfrac pq$（$q\ge1$）と表して $T(x)=\dfrac1q$，$x$ が無理数のとき $T(x)=0$ とする．$T:\mathbb R\to\mathbb R$ が連続である点をすべて求めよ．
@@ -6508,6 +6782,24 @@ GE-ATP-1123,改訂,GE-16,1点を除いたトーラスの被覆の種数,4,40,"$X
 (4) 位数 $4$ の群は可換なので，$m=1$ で，$n=4$ から $\boldsymbol{(g,k)=(1,4)}$．
 
 四元数群の2つの生成元は交換しないので，交換子は $1$ でない．四元数群を $\{\pm1\}$ で割ると可換になるので，交換子は $-1$ で，$m=2$．$n=8$ から $k=4$，$g=1+4\cdot\frac12=3$，すなわち $\boldsymbol{(g,k)=(3,4)}$．","オイラー標数は被覆の重複度倍になるので，除かれた点の個数が分かれば種数が決まる．正則被覆では，$[\sigma,\tau]$ は群 $Q$ への掛け算なので，巡回置換の長さはすべて等しい．",未,,,被覆空間、穴あきトーラス、置換表現、Euler標数,null,「認めて」よいとした個数に頼っていた．正則被覆の種数を被覆変換群の交換子の位数で表す問いに改めた．題名に問いの内容が書かれていた
+GE-ATP-1127,改訂,GE-16,曲面の点の組のなす空間,4,40,"$S$ を，種数 $g$ の向き付けられた閉曲面とし，$n\ge1$ に対し，$S$ の $n$ 個の直積 $S^n$ を，座標の入れ替えによる $n$ 次対称群 $\mathfrak S_n$ の作用で割った空間を $S^{(n)}$ とする．$H^*(S^{(n)};\mathbb Q)$ は，$H^*(S^n;\mathbb Q)$ の $\mathfrak S_n$ で不変な元の全体と，次数を込めて同型であることを用いてよい．$b_k(X)=\dim H^k(X;\mathbb Q)$ とする．
+\begin{enumerate}
+\item $g=0$ のとき，$S^{(n)}$ は $\mathbb CP^n$ と同相であることを示せ．
+\item $S^{(0)}$ を1点とする．形式的べき級数として，$\displaystyle\sum_{n=0}^\infty\left(\sum_kb_k(S^{(n)})q^k\right)T^n=\frac{(1+qT)^{2g}}{(1-T)(1-q^2T)}$ が成り立つことを示せ．
+\item $g\ge1$ のとき，$S^{(n)}$ のオイラー標数を求めよ．
+\item $g=2$ のとき，$b_k(S^{(3)})$ をすべて求めよ．
+\end{enumerate}","(1)(2) 証明 (3) $(-1)^n\dbinom{2g-2}n$（$n>2g-2$ のときは $0$） (4) $k=0,1,\dots,6$ の順に $1,4,7,8,7,4,1$","(1) $S=\mathbb CP^1$ とする．点 $[\alpha_i:\beta_i]$（$i=1,\dots,n$）の組に，$n$ 次の同次式 $\prod_{i=1}^n(\beta_iX-\alpha_iY)$ の係数の比を対応させる．これは，点の順序と，同次座標の定数倍によらないので，連続写像 $S^{(n)}\to\mathbb CP^n$ を定める．$0$ でない2変数の $n$ 次同次式は，複素数の範囲で1次式の積に，順序と定数倍を除いてただ1通りに分解するので，この写像は全単射である．$S^{(n)}$ はコンパクトで，$\mathbb CP^n$ はハウスドルフなので，同相写像である．
+
+(2) $H^*(S;\mathbb Q)$ の基底を，$0$ 次の $1$，$1$ 次の $\beta_1,\dots,\beta_{2g}$，$2$ 次の $\gamma$ とする．キュネットの公式から，$H^*(S^n;\mathbb Q)$ は，これらを $n$ 個並べた積 $c_1\otimes\cdots\otimes c_n$ を基底とし，隣り合う2つの座標の入れ替えは，$c_i,c_{i+1}$ がともに1次のとき符号 $-1$，ほかのとき符号 $+1$ をつけて，並びを入れ替える．
+
+不変な元の全体は，基底の元 $c$ についての $\sum_{\pi\in\mathfrak S_n}\pi(c)$ で張られる．$c$ にある $\beta_i$ が2回以上現れるなら，その2つを入れ替えると $-c$ になる（その2つの間にある1次の元を通り越す符号は2回ずつ現れて打ち消し合う）ので，和は $0$ である．どの $\beta_i$ も高々1回しか現れないなら，$c$ を $\pm c$ に写す $\pi$ は，$1$ どうし，$\gamma$ どうしの入れ替えだけで，符号は $+1$ だから，和は $0$ でない．並び方の異なりは，和を符号を除いて変えないので，不変な元の基底は，$1$ と $\gamma$ の使う回数 $p,r\ge0$ と，使う $\beta_i$ の集合 $J$ で，$p+r+|J|=n$ となるものの全体と対応する．その次数は $2r+|J|$ である．よって，$q$ で次数，$T$ で個数を数えると，母関数は
+\[\sum_{p\ge0}T^p\cdot\sum_{r\ge0}(q^2T)^r\cdot(1+qT)^{2g}=\frac{(1+qT)^{2g}}{(1-T)(1-q^2T)}.\]
+
+(3) $q=-1$ とすると，$T^n$ の係数がオイラー標数で，母関数は $\frac{(1-T)^{2g}}{(1-T)^2}=(1-T)^{2g-2}$．$g\ge1$ なので，$T^n$ の係数は $\boldsymbol{(-1)^n\binom{2g-2}n}$．
+
+(4) $g=2$ とする．$\frac1{(1-T)(1-q^2T)}$ の $T^m$ の係数は $1+q^2+\cdots+q^{2m}$，$(1+qT)^4=1+4qT+6q^2T^2+4q^3T^3+q^4T^4$ なので，$T^3$ の係数は
+\[(1+q^2+q^4+q^6)+4q(1+q^2+q^4)+6q^2(1+q^2)+4q^3=1+4q+7q^2+8q^3+7q^4+4q^5+q^6.\]
+よって，$k=0,1,\dots,6$ の順に $\boldsymbol{1,4,7,8,7,4,1}$ である．",$H^*(S^n)$ の元の入れ替えでは，1次の類どうしを入れ替えると符号が変わる．そのため，不変な元の基底では，1次の基底元は高々1回，$0$ 次と $2$ 次の基底元は何回でも使える．,未,,,対称積、Euler標数、Betti数、Macdonaldの公式,null,2つの母関数の公式を「認めて」代入するだけだった．不変な元の数え上げから公式そのものを導く問いに改めた．題名に問いの内容が書かれていた
 GE-ATP-1129,改訂,GE-16,$(S^n\times S^m)/\pm$ のホモロジー群,4,40,"$n,m\ge1$ とし，$S^n\times S^m$ の点 $(x,y)$ と $(-x,-y)$ を同一視した空間を $X_{n,m}$ とする．写像 $\tau:F\to F$ の写像トーラスとは，$F\times[0,1]$ で $(y,1)$ と $(\tau(y),0)$ を同一視した空間 $M_\tau$ で，完全系列
 \[\cdots\to H_k(F)\xrightarrow{1-\tau_*}H_k(F)\to H_k(M_\tau)\to H_{k-1}(F)\xrightarrow{1-\tau_*}H_{k-1}(F)\to\cdots\]
 があることを用いてよい．係数は $\mathbb Z$ とする．
@@ -6537,6 +6829,37 @@ $S^2\times S^2$ は単連結なので，$\pi_1(X)\cong\mathbb Z/2\mathbb Z$，$H
 \[H_2(X)\cong H^2(X)\cong\operatorname{Hom}(H_2(X),\mathbb Z)\oplus\operatorname{Ext}(H_1(X),\mathbb Z)\cong\mathbb Z^{b_2}\oplus\mathbb Z/2\mathbb Z.\]
 (1) から $\chi(X)=2=1-0+b_2-0+1$ なので，$b_2=0$．よって
 \[\boldsymbol{H_0=\mathbb Z,\quad H_1=\mathbb Z/2\mathbb Z,\quad H_2=\mathbb Z/2\mathbb Z,\quad H_3=0,\quad H_4=\mathbb Z}.\]","$X_{n,m}$ は2重被覆で $S^n\times S^m$ に覆われるので，オイラー標数は半分になる．対蹠写像が向きを保つかどうかは次元の偶奇で決まり，それがホモロジーのねじれと向き付け可能性に現れる．",未,,,商空間、写像トーラス、Poincaré双対、Euler標数,null,(2) の写像トーラスの確認と完全系列の計算，(3) の各段階の根拠が省かれていた
+GE-ATP-1202,改訂,GE-16,胞体を貼り付けた空間のレトラクト,4,35,"$A$ を連結な CW 複体，$n\ge2$，$\varphi:S^{n-1}\to A$ を連続写像とし，$A$ に $n$ 次元の円板 $D^n$ を $\varphi$ で貼り付けた空間を $X=A\cup_\varphi D^n$ とする．連続写像 $\rho:X\to A$ で，$A$ の上では恒等写像であるものがあるとき，$A$ は $X$ のレトラクトであるという．
+\begin{enumerate}
+\item $A$ が $X$ のレトラクトであることと，$\varphi$ が定値写像にホモトープであることは，同値であることを示せ．
+\item $A=S^1\vee S^1$，$n=2$ とし，$\varphi$ を，2つの円周を1周する道の類 $a,b$ についての $aba^{-1}b^{-1}$ を表す写像とする．$\varphi$ が $H_1$ に引き起こす準同型は $0$ であるが，$A$ は $X$ のレトラクトでないことを示せ．
+\item $\varphi:S^3\to S^2$ を，複素射影平面 $\mathbb CP^2$ が $S^2\cup_\varphi D^4$ と同相になる写像とする．$\varphi$ は定値写像にホモトープでないことを示せ．
+\item (3) の $\varphi$ について，$\mathbb CP^2$ と $S^2\vee S^4$ は，すべてのホモロジー群が同型であるが，ホモトピー同値でないことを示せ．
+\end{enumerate}",証明,"(1) $A$ の上で恒等写像である $\rho:X\to A$ を与えることは，連続写像 $\sigma:D^n\to A$ で，$S^{n-1}$ の上で $\varphi$ に等しいものを与えることと同じである．そのような $\sigma$ があれば，$\varphi_t(x)=\sigma((1-t)x)$（$x\in S^{n-1}$，$0\le t\le1$）は，$\varphi$ から定値写像へのホモトピーである．逆に，$\varphi_t$ が $\varphi_0=\varphi$ から定値写像 $\varphi_1$ へのホモトピーなら，$\sigma(rx)=\varphi_{1-r}(x)$（$0\le r\le1$，$x\in S^{n-1}$）は，$r=0$ で $x$ によらないので $D^n$ の上の連続写像で，$S^{n-1}$ の上で $\varphi$ に等しい．
+
+(2) $H_1(A)$ は可換なので，$aba^{-1}b^{-1}$ の類は $0$ で，$\varphi$ の引き起こす準同型は $0$ である．ファン・カンペンの定理から，$\pi_1(X)$ は，$a,b$ を生成元とし，$aba^{-1}b^{-1}=1$ を関係式とする群で，$\mathbb Z^2$ と同型である（$X$ はトーラスとホモトピー同値である）．$A$ が $X$ のレトラクトなら，包含写像 $i$ と $\rho$ について $\rho\circ i$ は恒等写像なので，$\rho_*:\pi_1(X)\to\pi_1(A)$ は全射である．しかし，$\pi_1(A)$ は $a,b$ を生成元とする自由群で可換でないので，可換群の準同型像にならない．これは矛盾である．
+
+(3) $\varphi$ が定値写像にホモトープなら，(1) から $\rho:\mathbb CP^2\to S^2$ で，$S^2$ の上で恒等写像であるものがある．$i:S^2\to\mathbb CP^2$ を包含写像とする．$H^2(S^2;\mathbb Z)$ の生成元を $x$ とし，$y=\rho^*x$ とすると，$i^*y=x$．胞体分割から $i^*:H^2(\mathbb CP^2;\mathbb Z)\to H^2(S^2;\mathbb Z)$ は $\mathbb Z$ の間の同型なので，$y$ は生成元である．$\mathbb CP^2$ では，$H^2$ の生成元の2乗は $H^4$ の生成元で，$0$ でない．しかし，$y^2=\rho^*(x^2)=0$（$H^4(S^2)=0$）で，矛盾する．
+
+(4) どちらも，$0,2,4$ 次元の胞体を1個ずつもつ CW 複体で，隣り合う次元の胞体がないので，境界準同型はすべて $0$ である．よって，どちらも $H_0=H_2=H_4=\mathbb Z$，ほかは $0$ である．$S^2\vee S^4$ では，$S^4$ を1点につぶす写像 $S^2\vee S^4\to S^2$ が $H^2$ の同型を引き起こすので，(3) と同じ計算で，$H^2$ の元の2乗はすべて $0$ である．$\mathbb CP^2$ では，$H^2$ の生成元の2乗は $0$ でない．ホモトピー同値なら，コホモロジー環は同型なので，2つの空間はホモトピー同値でない．",$X$ の上の写像は，$A$ の上の写像と $D^n$ の上の写像で，境界で合うものの組である．$D^n$ から $A$ への写像は，$S^{n-1}$ の上の写像を定値写像に縮めるホモトピーと同じものである．,未,,,CW複体、レトラクト、ホップ写像、カップ積,null,2つの例の確認と，十分条件だけだった．レトラクトになる必要十分条件を示し，それで例を判定する問いに改めた．題名に問いの内容が書かれていた
+GE-ATP-1203,改訂,GE-16,4次元空間の中の平面のなす空間,4,40,"$G$ を，$\mathbb R^4$ の2次元部分空間の全体のなす多様体，$\widetilde G$ を，向きのついた2次元部分空間の全体のなす多様体とする．どちらも閉多様体で，$\widetilde G$ は連結である．向きを忘れる写像 $\widetilde G\to G$ は2重被覆である．$V$ を，$\mathbb R^4$ の2次の外積の空間（6次元）とし，標準基底 $e_1,\dots,e_4$ について，$e_i\wedge e_j$（$i<j$）が正規直交基底となる内積を入れる．互いに直交する単位ベクトル $u,v$ について $|u\wedge v|=1$ であること，$\omega\in V$ が $u\wedge v$ の形に書けることと $\omega\wedge\omega=0$ であることは同値であることを用いてよい．
+\begin{enumerate}
+\item 向きのついた平面に，向きに合う正規直交基底 $u,v$ による $u\wedge v\in V$ を対応させることにより，$\widetilde G$ は，$V$ の中の2つの2次元球面の直積と同相であることを示せ．
+\item (1) の同相で，2つの球面の元の組を $(a,b)$ と書くとき，向きを逆にする写像は，どのような写像になるか．また，$G$ は向き付け可能であることを示せ．
+\item $G$ の整係数ホモロジー群をすべて求めよ．
+\item $G$ の $\mathbb Z/2\mathbb Z$ 係数のホモロジー群の次元をすべて求めよ．
+\end{enumerate}","(1) 証明 (2) $(a,b)\mapsto(-a,-b)$，証明 (3) $H_0=\mathbb Z$，$H_1=\mathbb Z/2\mathbb Z$，$H_2=\mathbb Z/2\mathbb Z$，$H_3=0$，$H_4=\mathbb Z$ (4) $0,1,2,3,4$ 次の順に $1,1,2,1,1$","(1) $V$ の元
+\[\tfrac1{\sqrt2}(e_1\wedge e_2\pm e_3\wedge e_4),\quad\tfrac1{\sqrt2}(e_1\wedge e_3\mp e_2\wedge e_4),\quad\tfrac1{\sqrt2}(e_1\wedge e_4\pm e_2\wedge e_3)\]
+で，複号の上をとった3つの張る空間を $V_+$，下をとった3つの張る空間を $V_-$ とする．6つは $V$ の正規直交基底である．$\varepsilon=e_1\wedge e_2\wedge e_3\wedge e_4$ とすると，$e_1\wedge e_3\wedge e_2\wedge e_4=-\varepsilon$，$e_1\wedge e_4\wedge e_2\wedge e_3=\varepsilon$ に注意して計算すると，$V_+$ の基底の元どうしの外積は，同じものなら $\varepsilon$，異なれば $0$，$V_-$ では同じものなら $-\varepsilon$，異なれば $0$，$V_+$ と $V_-$ の元の外積は $0$ である．よって，$\omega=\omega_++\omega_-$（$\omega_\pm\in V_\pm$）とすると
+\[\omega\wedge\omega=(|\omega_+|^2-|\omega_-|^2)\varepsilon,\qquad|\omega|^2=|\omega_+|^2+|\omega_-|^2.\]
+
+向きのついた平面 $\Pi$ に，向きに合う正規直交基底 $u,v$ による $\omega=u\wedge v$ を対応させる．基底を回転しても $u\wedge v$ は変わらないので，これは連続写像 $\Phi:\widetilde G\to V$ を定める．$\Pi=\{w\mid w\wedge\omega=0\}$ で，向きも $\omega$ で決まるので，$\Phi$ は単射である．像は，$|\omega|=1$，$\omega\wedge\omega=0$ をみたす $\omega$ の全体，すなわち $|\omega_+|=|\omega_-|=\frac1{\sqrt2}$ をみたすものの全体である（$\omega=u\wedge v$ と書ければ，$u,v$ を，同じ平面の直交する基底で，$u\wedge v$ を変えないものに取り替えられ，$|\omega|=1$ から単位ベクトルにとれる）．これは2つの2次元球面の直積である．$\widetilde G$ はコンパクトなので，$\Phi$ は像への同相写像である．
+
+(2) 向きを逆にすると，$u\wedge v$ は $v\wedge u=-u\wedge v$ になるので，$\boldsymbol{(a,b)\mapsto(-a,-b)}$ である．$S^2$ の $a\mapsto-a$ は向きを逆にする（写像度 $-1$）ので，直積では，写像度は $(-1)\cdot(-1)=1$ で向きを保つ．$G$ は，$S^2\times S^2$ を，向きを保ち，動かない点のないこの写像で割ったものなので，向き付け可能である．
+
+(3) $S^2\times S^2$ は単連結なので，$\pi_1(G)\cong\mathbb Z/2\mathbb Z$ で，$\boldsymbol{H_1=\mathbb Z/2\mathbb Z}$．$G$ は連結で向き付け可能な4次元閉多様体なので，$\boldsymbol{H_0=H_4=\mathbb Z}$．ポアンカレ双対定理と普遍係数定理から，$H_3\cong H^1\cong\operatorname{Hom}(H_1,\mathbb Z)=0$ で，$\boldsymbol{H_3=0}$．また，$H_2\cong H^2$ は，$\mathbb Z^b\oplus(H_1\text{ の有限部分})=\mathbb Z^b\oplus\mathbb Z/2\mathbb Z$（$b$ は $H_2$ の階数）と同型である．オイラー標数は，$S^2\times S^2$ の $4$ の半分で $2$ なので，$1-0+b-0+1=2$ から $b=0$．よって $\boldsymbol{H_2=\mathbb Z/2\mathbb Z}$．
+
+(4) 普遍係数定理から，$H_k(G;\mathbb Z/2\mathbb Z)\cong(H_k\otimes\mathbb Z/2\mathbb Z)\oplus\operatorname{Tor}(H_{k-1},\mathbb Z/2\mathbb Z)$ なので，次元は，$0$ 次から順に $1,\ 1+0,\ 1+1,\ 0+1,\ 1+0$，すなわち $\boldsymbol{1,1,2,1,1}$ である．","向きのついた平面を，向きに合う正規直交基底 $u,v$ による $u\wedge v$ で表す．$\omega\wedge\omega$ は $V$ の2次形式で，$V$ を2つの3次元空間に分けると，それぞれの長さの2乗の差になる．",未,,,グラスマン多様体、シューベルト胞体、オイラー標数、普遍係数定理,null,ホモロジー群も2重被覆の形も「認めて」数の整合を見るだけだった．2重被覆が $S^2\times S^2$ であることを示し，そこからホモロジー群を求める問いに改めた
 GE-ATP-1206,改訂,GE-16,閉多様体のカップ積と写像度,4,35,"$X$ を，連結で向きのついた $n$ 次元閉多様体（$n\ge1$），$[X]\in H_n(X;\mathbb Z)$ をその基本類とする．$X$ のホモロジー群は有限生成である．ポアンカレの双対定理（$b\mapsto[X]\frown b$ は同型 $H^{n-i}(X;\mathbb Z)\to H_i(X;\mathbb Z)$ を与える）と，$\langle a,[X]\frown b\rangle=\pm\langle a\smile b,[X]\rangle$ を用いてよい．係数はすべて $\mathbb Z$ とする．
 \begin{enumerate}
 \item $a\in H^i(X)$ の位数が無限なら，$\langle a\smile b,[X]\rangle\ne0$ となる $b\in H^{n-i}(X)$ があることを示せ．
@@ -7544,6 +7867,25 @@ GE-DTP-083,改訂,GE-19,射影平面から4次元空間への写像,4,35,"\begin
 ・$\zeta=0$ なら，$z,z'$ はどちらも $\pm1$ なので，2点は同じか対蹠点である．
 
 よって $\bar f$ は単射である．$\mathbb{RP}^2$ はコンパクト，$\mathbb R^4$ はハウスドルフなので，連続な単射 $\bar f$ は像への同相写像で，(2) と合わせて埋め込みである．",$\zeta=x+iy$ とおくと，$f$ の成分は $\zeta^2$ と $\zeta z$ の実部・虚部（の定数倍）である．複素数の積が $0$ ならどちらかが $0$ という性質で，微分の核も，値が等しい点も調べられる．,未,,,はめ込み、埋め込み、射影平面、階数,null,はめ込みであることと単射性が，「数値的にも」という説明で証明されていなかった．埋め込みであることの結論も加えた．題名に答えが書かれていた
+GE-DTP-1083,改訂,GE-19,2次微分形式の核のなす分布,4,35,"$\omega$ を，多様体 $M$ の上の2次微分形式とし，点 $p$ での核を $K_p=\{v\in T_pM\mid\omega_p(v,w)=0\ (w\in T_pM)\}$ とする．$K_p$ の次元は $p$ によらず一定とし，$K_p$ の全体のなす分布を $K$ とする．$K$ に属するどのベクトル場 $X,Y$ についても $[X,Y]$ が $K$ に属するとき，$K$ は完全積分可能であるという．これは，各点の近くに，$K$ を $df_1=\cdots=df_r=0$ で表すような，微分が1次独立な関数 $f_1,\dots,f_r$ があることと同値である（フロベニウスの定理）．$X$ との内部積を $\iota_X$，リー微分を $\mathcal L_X$ と書く．$\iota_{[X,Y]}=\mathcal L_X\iota_Y-\iota_Y\mathcal L_X$，$\mathcal L_X=d\iota_X+\iota_Xd$ を用いてよい．
+\begin{enumerate}
+\item $K$ が完全積分可能であることと，$K$ に属するすべてのベクトル場 $X,Y$ で $\iota_Y\iota_Xd\omega=0$ であることは，同値であることを示せ．
+\item 各点の近くで，$d\omega=\eta\wedge\omega$ となる1次微分形式 $\eta$ があるなら，$K$ は完全積分可能であることを示せ．
+\item $K_p$ の次元が $\dim M-2$ のとき，(2) の逆が成り立つことを示せ．
+\item $\mathbb R^4$ の上の $\omega=(dx_1-x_2\,dx_3)\wedge dx_4$ について，$K$ は完全積分可能か．
+\end{enumerate}",(1)(2)(3) 証明 (4) 完全積分可能でない,"$X$ が $K$ に属することは，$\iota_X\omega=0$ と同値である．
+
+(1) $X,Y$ を $K$ に属するベクトル場とする．$\iota_X\omega=\iota_Y\omega=0$ なので
+\[\iota_{[X,Y]}\omega=\mathcal L_X\iota_Y\omega-\iota_Y\mathcal L_X\omega=-\iota_Y(d\iota_X\omega+\iota_Xd\omega)=-\iota_Y\iota_Xd\omega.\]
+よって，$[X,Y]$ が $K$ に属することと，$\iota_Y\iota_Xd\omega=0$ は同値である．
+
+(2) $X,Y$ を $K$ に属するベクトル場とすると，$\iota_X(\eta\wedge\omega)=\eta(X)\omega-\eta\wedge\iota_X\omega=\eta(X)\omega$ で，$\iota_Y\iota_Xd\omega=\eta(X)\iota_Y\omega=0$．(1) から，$K$ は完全積分可能である．
+
+(3) $K$ が完全積分可能とする．フロベニウスの定理から，各点の近くに，$df,dg$ が1次独立で，$K$ が $df=dg=0$ で表されるような関数 $f,g$ がある．$f,g$ を含む局所座標 $f,g,y_3,\dots,y_k$（$k=\dim M$）をとると，$K$ は $\frac{\partial}{\partial y_3},\dots,\frac{\partial}{\partial y_k}$ で張られる．$\omega$ は，これらとの内部積がすべて $0$ なので，$dy_j$ を含む項をもたず，$\omega=\rho\,df\wedge dg$（$\rho$ は関数）と書ける．$K_p$ の次元は $\dim M-2$ なので $\rho$ は $0$ にならず，必要なら $f$ の符号を変えて $\rho>0$ としてよい．よって
+\[d\omega=d\rho\wedge df\wedge dg=\frac{d\rho}\rho\wedge\omega\]
+で，$\eta=\frac{d\rho}\rho$ とすればよい．
+
+(4) $\theta=dx_1-x_2dx_3$ とすると，$\theta,dx_4$ は各点で1次独立なので，$K$ は $\theta=dx_4=0$ で表される2次元の分布で，$X=\frac{\partial}{\partial x_2}$，$Y=\frac{\partial}{\partial x_3}+x_2\frac{\partial}{\partial x_1}$ で張られる．$[X,Y]=\frac{\partial}{\partial x_1}$ で，$\theta\left(\frac{\partial}{\partial x_1}\right)=1\ne0$ だから，$[X,Y]$ は $K$ に属さない．よって，$K$ は\textbf{完全積分可能でない}．","$X,Y$ が $K$ に属すれば，$\iota_X\omega=\iota_Y\omega=0$ なので，$\iota_{[X,Y]}\omega$ の計算で残るのは $d\omega$ を含む項だけである．",未,,,フロベニウスの定理、カルタン公式、分布、接触形式,null,閉形式の場合と反例だけだった．階数2の場合に，核の分布が完全積分可能になる必要十分条件を示す問いを加えた．題名に問いの内容が書かれていた
 GE-DTP-118,改訂,GE-19,滑らかな埋め込みの条件,3,30,"滑らかな写像 $f:M\to N$ が\textbf{滑らかな埋め込み}であるとは，$f$ がはめ込み（各点で微分が単射）で，$M$ から像 $f(M)$（$N$ の相対位相を入れる）への同相写像であることをいう．多様体はハウスドルフとする．
 \begin{enumerate}
 \item $f$ が滑らかな埋め込みなら，$f(M)$ は $N$ の部分多様体で，$f:M\to f(M)$ は微分同相写像であることを示せ．
@@ -7826,6 +8168,26 @@ $L$ は対称なので，和をとると $\rho_\nu$ の項が消え，残りは�
 (3) $R_{\mu\nu}=\frac Rng_{\mu\nu}$ なので
 \[L_{\mu\nu}=\left(\frac Rn-\frac R{2(n-1)}\right)g_{\mu\nu}\]
 で，$R$ は定数だから，$L$ は $g$ の定数倍である．$\nabla g=0$ なので $\nabla_\lambda L_{\mu\nu}=0$ で，$C_{\lambda\mu\nu}=0$ が $M$ 全体で成り立つ．よって $\mathcal L_XC_{\lambda\mu\nu}=0$ で，(1) と $n-2\ne0$ から，$C_{\lambda\mu\nu}{}^\alpha\rho_\alpha=0$．","(1) では，$\lambda,\mu$ について反対称化すると，$\rho$ の3階微分は交換子だけが残って曲率に変わる．曲率を共形曲率テンソルと $L$ の項に分けると，$L$ の項が，接続のリー微分から出る項とちょうど打ち消し合う．",未,,,共形キリング・ベクトル、コットン・テンソル、リー微分、共形曲率テンソル,null,L と共形曲率テンソルの定義が問題文になく，(1) の計算が書かれていなかった．題名に答えが書かれていた
+GE-RIE-5972,改訂,GE-18,超曲面の平均曲率と外の空間のリッチ曲率,4,40,"$(M,g)$ をリーマン多様体，$S$ をその中の超曲面，$N$ を $S$ の単位法ベクトル場とし，$M$ の接続を $\nabla$，$S$ の接続を $\bar\nabla$ とする．$S$ の接ベクトル場 $X,Y$ に対し，$h(X,Y)=g(\nabla_XY,N)=g(AX,Y)$ とし，$H=\operatorname{tr}A$，$S$ の正規直交な接ベクトル $e_i$ について $(\operatorname{div}A)(Y)=\sum_ig((\bar\nabla_{e_i}A)e_i,Y)$ とおく．$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ とし，$M$ のリッチ曲率を $\operatorname{Ric}(Y,Z)=\operatorname{tr}(X\mapsto R(X,Y)Z)$ とする．$S$ の接ベクトル場 $X,Y,Z$ についての等式 $g(R(X,Y)Z,N)=(\bar\nabla_Xh)(Y,Z)-(\bar\nabla_Yh)(X,Z)$ を用いてよい．
+\begin{enumerate}
+\item $S$ の接ベクトル $Y$ について，$\operatorname{Ric}(Y,N)=Y(H)-(\operatorname{div}A)(Y)$ を示せ．
+\item ある定数 $c$ で $\operatorname{Ric}=cg$ であるとする．$S$ が連結なとき，$H$ が $S$ の上で一定であることと，$S$ の上で $\operatorname{div}A=0$ であることは，同値であることを示せ．
+\item $M=\mathbb R^3$，$g=dx^2+e^{2x}dy^2+dz^2$ とし，$0\le\theta\le\frac\pi2$ に対し，$S_\theta$ を $(u,v)\mapsto(u\cos\theta,v,u\sin\theta)$ で表される曲面，$N=-\sin\theta\,\dfrac{\partial}{\partial x}+\cos\theta\,\dfrac{\partial}{\partial z}$ とする．$S_\theta$ の $A$ と $H$ を求めよ．
+\item (3) で，$\operatorname{div}A=0$ となる $\theta$ をすべて求めよ．ただし，$M$ のリッチ曲率は $\operatorname{Ric}=-dx^2-e^{2x}dy^2$ であることを用いてよい．
+\end{enumerate}","(1)(2) 証明 (3) $A\dfrac{\partial}{\partial u}=0$，$A\dfrac{\partial}{\partial v}=\sin\theta\,\dfrac{\partial}{\partial v}$，$H=\sin\theta$ (4) $\theta=0,\dfrac\pi2$","(1) 1点で，$S$ の正規直交な接ベクトル $e_i$ をとり，$X=Z=e_i$ として加える．右辺は
+\[\sum_i(\bar\nabla_{e_i}h)(Y,e_i)-\sum_i(\bar\nabla_Yh)(e_i,e_i)=(\operatorname{div}A)(Y)-Y(H)\]
+である（$h$ は対称で，$\bar\nabla$ はトレースをとる操作と交換する）．左辺は，$g(R(X,Y)Z,W)$ が $Z,W$ について交代的なので
+\[\sum_ig(R(e_i,Y)e_i,N)=-\sum_ig(R(e_i,Y)N,e_i)=-\operatorname{Ric}(Y,N).\]
+最後の等号では，$M$ の正規直交基底 $e_i,N$ についてトレースをとり，$g(R(N,Y)N,N)=0$ を使った．よって，$\operatorname{Ric}(Y,N)=Y(H)-(\operatorname{div}A)(Y)$．
+
+(2) $Y$ は $N$ と直交するので，$\operatorname{Ric}(Y,N)=cg(Y,N)=0$．(1) から，すべての接ベクトル $Y$ で $Y(H)=(\operatorname{div}A)(Y)$．$S$ は連結なので，$H$ が一定であることは，すべての $Y$ で $Y(H)=0$ であることと同値である．よって，$\operatorname{div}A=0$ と同値である．
+
+(3) $\partial_x=\frac{\partial}{\partial x}$ などと書く．$\nabla$ で $0$ でないのは，$\nabla_{\partial_x}\partial_y=\nabla_{\partial_y}\partial_x=\partial_y$，$\nabla_{\partial_y}\partial_y=-e^{2x}\partial_x$ である．$S_\theta$ の接ベクトルは $\partial_u=\cos\theta\,\partial_x+\sin\theta\,\partial_z$，$\partial_v=\partial_y$ で，互いに直交し，$|\partial_u|=1$，$|\partial_v|^2=e^{2x}$．また，$N$ はこれらと直交する単位ベクトルである．
+\[\nabla_{\partial_u}\partial_u=0,\qquad\nabla_{\partial_u}\partial_v=\cos\theta\,\partial_y,\qquad\nabla_{\partial_v}\partial_v=-e^{2x}\partial_x\]
+から，$h(\partial_u,\partial_u)=0$，$h(\partial_u,\partial_v)=0$，$h(\partial_v,\partial_v)=e^{2x}\sin\theta$．よって
+\[\boldsymbol{A\frac{\partial}{\partial u}=0,\qquad A\frac{\partial}{\partial v}=\sin\theta\,\frac{\partial}{\partial v},\qquad H=\sin\theta}.\]
+
+(4) $S_\theta$ の上で $H$ は一定なので，(1) から $(\operatorname{div}A)(Y)=-\operatorname{Ric}(Y,N)$．$\operatorname{Ric}(\partial_u,N)=-\cos\theta\cdot(-\sin\theta)=\sin\theta\cos\theta$，$\operatorname{Ric}(\partial_v,N)=0$ なので，$\operatorname{div}A=0$ は $\sin\theta\cos\theta=0$ と同値で，$\boldsymbol{\theta=0,\frac\pi2}$．（$0<\theta<\frac\pi2$ では，$H$ が一定でも $\operatorname{div}A\ne0$ で，(2) の仮定が必要なことが分かる．）",用いてよい等式で $X=Z=e_i$ とおいて加えると，左辺はリッチ曲率，右辺は $H$ の微分と $A$ の発散になる．(4) は，(1) を使えば，発散を直接計算しなくてよい．,未,,,コダッチの方程式、リッチ曲率、平均曲率、積多様体,null,1つの曲面での成分の確認が中心だった．外の空間がアインシュタイン計量のときの帰結を示し，曲面の族で比べる問いに改めた．題名に問いの内容が書かれていた
 GE-RIE-5973,改訂,GE-18,全臍超曲面の主曲率が一定になる条件,4,35,"$n$ 次元リーマン多様体 $M$ の，連結な超曲面 $S$ の単位法ベクトル場を $N$，$AX=-\nabla_XN$，$H=\operatorname{tr}A$ とする．各点で $A=\lambda I$ となるとき，$S$ を全臍という．$S$ の接ベクトル $X$ について
 \[\operatorname{Ric}(X,N)=X(H)-(\operatorname{div}A)(X)\]
 が成り立つこと，また，$\operatorname{div}(\lambda I)(X)=X(\lambda)$ を用いてよい．$\operatorname{Ric}$ が計量の定数倍であるとき，$M$ をアインシュタイン空間という．
@@ -9067,6 +9429,26 @@ $U(t)^2=\frac{t^2}4-\frac t4(1-e^{-2t})+\frac1{16}(1-e^{-2t})^2$ を引いて
 \[V(N(t))=\boldsymbol{\frac t4+\frac1{16}-\frac t2e^{-2t}-\frac1{16}e^{-4t}}.\]
 
 (3) $\dfrac{V(N(t))}t\to\boldsymbol{\dfrac14}$．$T_1$ は，平均 $1$ の指数分布に従う独立な2つの変数の和と同じ分布なので，$\mu=2$，$\sigma^2=2$．よって $\dfrac{\sigma^2}{\mu^3}=\dfrac28=\dfrac14$ で，一致する．",$N(t)\ge n$ は $S_n\le t$ と同じことなので，$N(t)$ の関数の期待値は $F_n(t)$ の1次結合で書ける．畳み込み $U^{*k}$ の側では，$n$ を $k$ 個の正の整数の和に分ける方法の数が係数になり，両者が一致する．,未,,,再生過程、2次モーメント、階乗モーメント、分散,null,U・K・F が定義されておらず，組合せの恒等式と畳み込みの計算が省かれていた
+OT-PRB-6919,改訂,OT-20,2つの値をとる寿命と取り替えの回数,4,35,"$X_1,X_2,\dots$ を，独立で同じ分布に従う，正の値をとる有界な確率変数とし，$\mu=E[X_1]$，$S_0=0$，$S_n=X_1+\cdots+X_n$ とする．$t\ge0$ に対し，$S_n\le t$ となる $n\ge1$ の個数を $N(t)$，$U(t)=E[N(t)]$（有限である）とし，$\gamma(t)=S_{N(t)+1}-t$ とおく．どの $c>0$ についても，$X_1$ が $c$ の整数倍の値だけをとる確率が $1$ でないとき，$X_1$ は非格子型であるという．このとき，$t\to\infty$ で，$\gamma(t)$ の分布は，密度 $\frac1\mu P(X_1>x)$（$x>0$）の分布に収束することを用いてよい．
+\begin{enumerate}
+\item $\mu\{U(t)+1\}=t+E[\gamma(t)]$ を示せ．
+\item $X_1$ が2つの値 $\alpha,\beta>0$（$\alpha\ne\beta$）を，どちらも正の確率でとるとき，$X_1$ が非格子型であるための必要十分条件を求めよ．
+\item $P(X_1=1)=P(X_1=\sqrt2)=\dfrac12$ のとき，$\displaystyle\lim_{t\to\infty}\left\{U(t)-\frac t\mu\right\}$ を求めよ．
+\item $P(X_1=1)=P(X_1=2)=\dfrac12$ とする．$0\le s<1$ とし，整数 $n$ を $n\to\infty$ とするとき，$U(n+s)-\dfrac{n+s}\mu$ の極限を求めよ．
+\end{enumerate}",(1) 証明 (2) $\dfrac\beta\alpha$ が無理数であること (3) $8-6\sqrt2$ (4) $-\dfrac19-\dfrac23s$,"(1) $S_{N(t)+1}=\sum_{n\ge1}X_n1_{\{N(t)+1\ge n\}}$ である．$N(t)+1\ge n$ は $S_{n-1}\le t$ と同じことなので，$X_1,\dots,X_{n-1}$ だけで決まり，$X_n$ と独立である．項はすべて $0$ 以上なので
+\[E[S_{N(t)+1}]=\sum_{n\ge1}\mu P(N(t)+1\ge n)=\mu E[N(t)+1]=\mu\{U(t)+1\}.\]
+左辺は $t+E[\gamma(t)]$ である．
+
+(2) $\alpha,\beta$ がどちらも $c>0$ の整数倍なら，$\frac\beta\alpha$ は有理数である．逆に，$\frac\beta\alpha=\frac kl$（$k,l$ は正の整数）なら，$c=\frac\alpha l$ とすると $\alpha=lc$，$\beta=kc$ で，どちらも $c$ の整数倍である．よって，条件は，$\boldsymbol{\frac\beta\alpha}$ \textbf{が無理数であること}である．
+
+(3) (2) から非格子型である．$0<\gamma(t)\le X_{N(t)+1}\le\sqrt2$ で，有界だから，分布の収束から $E[\gamma(t)]$ も収束し，極限は
+\[\frac1\mu\int_0^\infty xP(X_1>x)\,dx=\frac{E[X_1^2]}{2\mu}.\]
+$\mu=\frac{1+\sqrt2}2$，$E[X_1^2]=\frac32$ なので，(1) から
+\[U(t)-\frac t\mu=\frac{E[\gamma(t)]}\mu-1\to\frac{E[X_1^2]}{2\mu^2}-1=\frac3{(1+\sqrt2)^2}-1=3(\sqrt2-1)^2-1=\boldsymbol{8-6\sqrt2}.\]
+
+(4) $\mu=\frac32$ である．整数 $n\ge0$ が，$S_0,S_1,\dots$ のどれかに等しい確率を $r_n$ とする．最後の寿命が $1$ か $2$ かで分けて，$r_n=\frac12r_{n-1}+\frac12r_{n-2}$（$n\ge2$），$r_0=1$，$r_1=\frac12$．よって，$r_n-r_{n-1}=-\frac12(r_{n-1}-r_{n-2})$ で，これを解くと $r_n=\frac23+\frac13\left(-\frac12\right)^n$．$S_k$ は整数の値しかとらないので
+\[U(n+s)=U(n)=\sum_{j=1}^nr_j=\frac{2n}3+\frac13\sum_{j=1}^n\left(-\frac12\right)^j.\]
+最後の和は，$n\to\infty$ で $\frac{-1/2}{1+1/2}=-\frac13$ に収束する．$\frac{n+s}\mu=\frac{2(n+s)}3$ なので，極限は $\boldsymbol{-\frac19-\frac23s}$ である．（$s$ によって異なるので，$t\to\infty$ のとき $U(t)-\frac t\mu$ は収束しない．）",$S_{N(t)+1}$ の期待値を，$N(t)+1\ge n$ かどうかが $X_n$ と独立であることを使って計算する．(4) では，整数 $n$ が $S_k$ の1つになる確率のみたす漸化式を解く．,未,,,再生関数、漸近分散、非格子型、格子型,null,公式への代入だけだった．等式を導いてから極限を求め，格子の上にある分布では極限が時刻の小数部分に依存することを調べる問いに改めた．題名に問いの内容が書かれていた
 OT-PRB-6923,改訂,OT-20,平均が無限大の再生過程の年齢と余命,4,40,"独立で同分布の寿命 $\xi_1,\xi_2,\dots>0$ の分布関数を $F$，$1-F(t)=(1+t)^{-1/2}$（$t\ge0$）とする．$S_0=0$，$S_n=\xi_1+\cdots+\xi_n$，$U(t)=\displaystyle\sum_{n=0}^\infty P(S_n\le t)$ とし，時刻 $t$ までの最後の $S_n$ を $L(t)$，$t$ より後の最初の $S_n$ を $R(t)$ とする．$0\le x<t$ のとき $P(L(t)\le x,\ R(t)>s)=\displaystyle\int_{[0,x]}\{1-F(s-u)\}dU(u)$（$s\ge t$）である．また，次のタウバー型定理を用いてよい：$c>0$，$\rho\ge0$ で，$V$ が $0$ 以上の増加関数，$\int_0^\infty e^{-\lambda t}dV(t)\sim c\lambda^{-\rho}$（$\lambda\to+0$）なら，$V(t)\sim\dfrac{ct^\rho}{\Gamma(\rho+1)}$（$t\to\infty$）．
 \begin{enumerate}
 \item $\displaystyle\lim_{t\to\infty}\{1-F(t)\}U(t)$ を求めよ．
@@ -9113,6 +9495,25 @@ $T=1+Y$ とおく．$Y$ は，確率 $1-a$ で $0$，確率 $a$ で，成功の�
 \[\sigma^2+\mu^2-\mu=\frac{a(2-a-b)+a(a+b)}{b^2}=\frac{2a}{b^2}.\]
 よって
 \[\frac{\sigma^2+\mu^2-\mu}{2\mu^2}=\frac{2a}{b^2}\cdot\frac{b^2}{2(a+b)^2}=\frac a{(a+b)^2}=c.\]",$P_{00}(k)$ は，1歩ごとの漸化式で求められる．戻るまでの時間は，状態 $1$ に移らなければ $1$，移れば「$1$ と，状態 $1$ から出るまでの時間の和」になるので，幾何分布に帰着する．,未,,,マルコフ連鎖、再帰事象、漸近展開、再帰時間,null,"(3) が1組の数値での確認だけだった．すべての $a,b$ での証明に改め，計算の途中も補った．題名に方法が書かれていた"
+OT-PRB-7050,改訂,OT-20,ゆらぎの大きさが位置による拡散過程,4,35,"$\kappa,\sigma>0$ とし，$b(y)=-\kappa y$，$a(y)=\sigma^2(1+y^2)$ とする．平均の変化率が $b(y)$，分散の変化率が $a(y)$ である拡散過程の，時刻 $t$ での位置の密度 $f(y,t)$ は，$\dfrac{\partial f}{\partial t}=\dfrac12\dfrac{\partial^2}{\partial y^2}(af)-\dfrac{\partial}{\partial y}(bf)$ をみたす．$t$ によらない解 $p(y)$ で，$C^2$ 級の確率密度であるものを，定常密度とよぶ．$\nu=\dfrac\kappa{\sigma^2}$ とおく．
+\begin{enumerate}
+\item 定常密度は，$C(1+y^2)^{-1-\nu}$（$C$ は定数）に限ることを示せ．
+\item $Y$ を，密度が (1) の定常密度である確率変数とする．$m$ を正の整数とするとき，$E[Y^{2m}]<\infty$ となるための，$\nu$ の必要十分条件を求めよ．
+\item $E[Y^2]<\infty$ のとき，$Y$ の分散を $\kappa,\sigma$ で表せ．
+\item $\nu\to\infty$ のとき，$\sqrt{2\nu}\,Y$ の密度は，各点で標準正規分布の密度に収束することを示せ．
+\end{enumerate}",(1)(4) 証明 (2) $\nu>m-\dfrac12$ (3) $\dfrac{\sigma^2}{2\kappa-\sigma^2}$,"(1) $p$ を定常密度とすると，$\left\{\frac12(ap)'-bp\right\}'=0$ なので，$\frac12(ap)'-bp=c$（$c$ は定数）．$g=(1+y^2)p$ とおくと
+\[g'+\frac{2\nu y}{1+y^2}g=\frac{2c}{\sigma^2}.\]
+両辺に $(1+y^2)^\nu$ を掛けて積分すると
+\[(1+y^2)^\nu g(y)=C+\frac{2c}{\sigma^2}\int_0^y(1+s^2)^\nu ds.\]
+右辺の積分は，$y\to\infty$ で $\infty$ に，$y\to-\infty$ で $-\infty$ に発散するので，$c\ne0$ なら，右辺は $y\to\infty$ か $y\to-\infty$ の一方で負になり，$p\ge0$ に反する．よって $c=0$ で，$p(y)=C(1+y^2)^{-1-\nu}$．（$\nu>0$ なので，これは可積分で，$C$ を全積分が $1$ になるように選ぶと，実際に定常密度である．）
+
+(2) $|y|\to\infty$ で，$y^{2m}(1+y^2)^{-1-\nu}$ と $|y|^{2m-2-2\nu}$ の比は $1$ に収束する．よって，積分が収束するのは $2m-2-2\nu<-1$，すなわち $\boldsymbol{\nu>m-\frac12}$ のときである．
+
+(3) (2) から $\nu>\frac12$ である．$p$ は偶関数なので $E[Y]=0$．$K=\int_{-\infty}^\infty(1+y^2)^{-\nu}dy$，$J=\int_{-\infty}^\infty(1+y^2)^{-1-\nu}dy$ とすると，$\nu>\frac12$ からどちらも有限で，$\int y^2(1+y^2)^{-1-\nu}dy=K-J$．一方，部分積分により
+\[\int_{-\infty}^\infty y\cdot y(1+y^2)^{-1-\nu}dy=\left[-\frac{y(1+y^2)^{-\nu}}{2\nu}\right]_{-\infty}^\infty+\frac1{2\nu}\int_{-\infty}^\infty(1+y^2)^{-\nu}dy=\frac K{2\nu}.\]
+よって $J=\left(1-\frac1{2\nu}\right)K$ で，分散は $\frac{K/(2\nu)}J=\frac1{2\nu-1}=\boldsymbol{\frac{\sigma^2}{2\kappa-\sigma^2}}$．
+
+(4) $z=\sqrt{2\nu}\,y$ とすると，$\sqrt{2\nu}\,Y$ の密度は，$q_\nu(z)=\left(1+\frac{z^2}{2\nu}\right)^{-1-\nu}$ を，その全積分で割ったものである．$\nu\to\infty$ で，$q_\nu(z)\to e^{-z^2/2}$．$\nu\ge1$ では，ベルヌーイの不等式から $\left(1+\frac{z^2}{2\nu}\right)^\nu\ge1+\frac{z^2}2$ なので，$0\le q_\nu(z)\le\left(1+\frac{z^2}2\right)^{-1}$ で，右辺は $\nu$ によらない可積分関数である．ルベーグの収束定理から，$\int q_\nu(z)\,dz\to\int e^{-z^2/2}dz=\sqrt{2\pi}$．よって，密度は $\frac1{\sqrt{2\pi}}e^{-z^2/2}$ に各点で収束する．",定常な解では，$\frac12(ap)'-bp$ が $y$ によらない定数になる．その定数が $0$ でないと，$y$ の大きいところで $p$ が負になってしまう．,未,,,フォッカー・プランク方程式、前向き方程式、定常分布、オルンシュタイン・ウーレンベック過程,null,分散の条件を公式で求めていた．定常な密度がただ1つであることを示し，すべてのモーメントの条件と極限の分布を調べる問いに改めた．題名に問いの内容が書かれていた
 OT-PRB-7054,改訂,OT-20,両端に吸収壁をもつブラウン運動,4,35,"$\sigma>0$ とし，無限小分散 $\sigma^2$ のウィーナー過程 $X(t)$ を $X(0)=x\in(0,L)$ から出発させ，$0$ と $L$ に吸収壁を置く．吸収される時刻を $T$，時刻 $t$ までに吸収されずに $y$ にいる確率密度を $h(x;y,t)$（$t>0$ について連続とする）とし，$\hat h(x;y,\theta)=\int_0^\infty e^{-\theta t}h(x;y,t)\,dt$（$\theta>0$），$s=\frac{\sqrt{2\theta}}\sigma$ とおく．$\hat h$ は，$y$ の関数として連続で，$y\ne x$ で $\theta u-\frac{\sigma^2}2u''=0$，$u(0)=u(L)=0$，$u'(x-0)-u'(x+0)=\frac2{\sigma^2}$ をみたすことを用いてよい．
 \begin{enumerate}
 \item $\hat h(x;y,\theta)$ を求めよ．
