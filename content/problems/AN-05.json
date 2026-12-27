@@ -4592,23 +4592,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "中心多様体による縮約：$\\dot x=\\mu x+xy$，$\\dot y=-y+x^2$ で $y=x^2+\\dots$，縮約系 $\\dot x=\\mu x+x^3$ で亜臨界ピッチフォーク",
-  "topic": "中心多様体による縮約：$\\dot x=\\mu x+xy$，$\\dot y=-y+x^2$ で $y=x^2+\\dots$，縮約系 $\\dot x=\\mu x+x^3$ で亜臨界ピッチフォーク",
+  "theme": "$\\dot x=\\mu x+xy,\\ \\dot y=-y+x^2$ の平衡点",
+  "topic": "$\\dot x=\\mu x+xy,\\ \\dot y=-y+x^2$ の平衡点",
   "statement": {
-   "tex": "$\\dot x=\\mu x+xy$，$\\dot y=-y+x^2$ とする．\n\\begin{enumerate}\n  \\item $\\mu=0$ の中心多様体を 2 次まで求めよ．\n  \\item 縮約系を求めよ．\n  \\item 分岐の種類を判定せよ．\n\\end{enumerate}"
+   "tex": "実数 $\\mu$ に対し，微分方程式 $\\dfrac{dx}{dt}=\\mu x+xy$，$\\dfrac{dy}{dt}=-y+x^2$ を考える．平衡点でのヤコビ行列の固有値の実部がすべて負なら漸近安定で，実部が正の固有値があれば安定でないことを用いてよい．(3) では，$\\mu=0$ のとき，原点の近くで，$h(0)=h^\\prime(0)=0$ をみたす $C^6$ 級の関数 $h$ により $y=h(x)$ と表され，解に沿って不変な曲線（中心多様体）があることを用いてよい．\n\\begin{enumerate}\n\\item 平衡点をすべて求めよ．\n\\item $\\mu\\ne0$ のとき，それぞれの平衡点について，漸近安定か，安定でないかを調べよ．\n\\item $\\mu=0$ のとき，$h(x)$ を $4$ 次の項まで求め，中心多様体の上での $x$ のみたす微分方程式を $5$ 次の項まで求めよ．\n\\item $\\mu=0$ のとき，原点は安定でないことを，(3) を使わずに，領域 $\\left\\{0<x<1,\\ y\\ge\\dfrac{x^2}2\\right\\}$ の中の解を調べて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y=x^2+O(x^4)$　(2) $\\dot x=\\mu x+x^3$　(3) 亜臨界ピッチフォーク"
+   "tex": "(1) $\\mu\\ge0$ のとき $(0,0)$ だけ，$\\mu<0$ のとき $(0,0)$ と $(\\pm\\sqrt{-\\mu},-\\mu)$ (2) $(0,0)$ は，$\\mu<0$ で漸近安定，$\\mu>0$ で安定でない．$(\\pm\\sqrt{-\\mu},-\\mu)$ は安定でない (3) $h(x)=x^2-2x^4+\\cdots$，$\\dfrac{dx}{dt}=x^3-2x^5+\\cdots$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $h'(x)\\dot x=-h+x^2$ で $h=x^2$．"
+    "tex": "(1) $x(\\mu+y)=0$，$y=x^2$ である．$x=0$ なら $y=0$．$x\\ne0$ なら $y=-\\mu=x^2$ で，$\\mu<0$ のときだけ解がある．よって，$\\boldsymbol{\\mu\\ge0}$ \\textbf{のとき} $\\boldsymbol{(0,0)}$ \\textbf{だけ}，$\\boldsymbol{\\mu<0}$ \\textbf{のとき} $\\boldsymbol{(0,0)}$ \\textbf{と} $\\boldsymbol{(\\pm\\sqrt{-\\mu},-\\mu)}$ である．\n\n(2) ヤコビ行列は $\\begin{pmatrix}\\mu+y&x\\\\2x&-1\\end{pmatrix}$．$(0,0)$ では固有値は $\\mu,-1$ なので，$\\boldsymbol{\\mu<0}$ \\textbf{で漸近安定}，$\\boldsymbol{\\mu>0}$ \\textbf{で安定でない}．$\\mu<0$ のとき，$(\\pm\\sqrt{-\\mu},-\\mu)$ では，行列は $\\begin{pmatrix}0&x\\\\2x&-1\\end{pmatrix}$ で，行列式は $-2x^2=2\\mu<0$ なので，正の固有値と負の固有値をもち，\\textbf{安定でない}．\n\n(3) $y=h(x)$ が不変であることから，$h'(x)\\cdot xh(x)=-h(x)+x^2$．$h(x)=ax^2+bx^3+cx^4+\\cdots$ とすると，左辺は $2a^2x^4+\\cdots$ なので，係数を比べて $a=1$，$b=0$，$c=-2a^2=-2$．よって $\\boldsymbol{h(x)=x^2-2x^4+\\cdots}$ で，$\\frac{dx}{dt}=xh(x)$ から $\\boldsymbol{\\frac{dx}{dt}=x^3-2x^5+\\cdots}$．\n\n（$\\mu$ が $0$ に近いとき，$\\mu<0$ では，漸近安定な原点の近くに，安定でない2つの平衡点があり，$\\mu\\to-0$ で原点に集まって，原点の安定性が失われる．）\n\n(4) $D=\\left\\{0<x<1,\\ y\\ge\\frac{x^2}2\\right\\}$ とし，$w=y-\\frac{x^2}2$ とおく．$\\mu=0$ では\n\\[\\frac{dw}{dt}=-y+x^2-x\\cdot xy=x^2-(1+x^2)y.\\]\n$w=0$，$0<x<1$ では，$\\frac{dw}{dt}=x^2-(1+x^2)\\frac{x^2}2=\\frac{x^2(1-x^2)}2>0$．よって，$D$ の点から出発する解は，$0<x<1$ である限り，$w\\ge0$ をみたし続ける（$w$ が $0$ になる瞬間には増加しているので，負になれない）．このとき\n\\[\\frac{dx}{dt}=xy\\ge\\frac{x^3}2>0\\]\nなので，$x$ は増加し，$x(t)\\ge x(0)$，$\\frac{dx}{dt}\\ge\\frac{x(0)^3}2$ となる．また，$x<1$ の間は $\\frac{dy}{dt}\\le1-y$ なので，$y$ は有界で，解は存在し続ける．したがって，解は有限の時刻に $x=1$ に達する．$D$ の点は原点のどれほど近くにもあるので，原点は安定でない．"
    }
   ],
   "idea": {
-   "tex": "(1) $h'(x)\\dot x=-h+x^2$ で $h=x^2$．"
+   "tex": "(4) では，領域の境界 $y=\\frac{x^2}2$ の上で，解が領域の内側に向かうことを示す．領域の中では $x$ が増加し，$1$ に達するまで領域から出ない．"
   },
   "methods": [],
   "tags": [

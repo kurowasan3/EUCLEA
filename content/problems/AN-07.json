@@ -3205,23 +3205,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "下からの劣線形評価をもつ調和関数のリウヴィル型定理",
-  "topic": "下からの劣線形評価をもつ調和関数のリウヴィル型定理",
+  "theme": "下からの評価をもつ調和関数",
+  "topic": "下からの評価をもつ調和関数",
   "statement": {
-   "tex": "$u$ を $\\mathbb{R}^n$ 上の調和関数とし，ある $A>0$，$0\\le\\alpha<1$ で $u(x)\\ge -A(1+|x|)^\\alpha$ が成り立つとする．\n\\begin{enumerate}\n\\item 非負調和関数 $v$ に対する球 $B_R(0)$ 上のハルナック不等式 $\\frac{R^{n-2}(R-|x|)}{(R+|x|)^{n-1}}v(0)\\le v(x)\\le\\frac{R^{n-2}(R+|x|)}{(R-|x|)^{n-1}}v(0)$ を $v=u+A(1+R)^\\alpha$ に適用せよ．\n\\item $R\\to\\infty$ として $u$ が定数であることを示せ．\n\\item $\\alpha=1$ では結論が成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とし，$x\\in\\mathbb R^n$ を中心とする半径 $R$ の開球を $B_R(x)$ とする．調和関数は $C^\\infty$ 級で，その偏導関数も調和であること，調和関数の中心での値は，球の上の平均にも，球面の上の平均にも等しいことを用いてよい．\n\\begin{enumerate}\n\\item $v$ が $B_R(x)$ の閉包を含む開集合で調和で，$v\\ge0$ なら，$|\\nabla v(x)|\\le\\dfrac nRv(x)$ であることを示せ．\n\\item $u$ は $\\mathbb R^n$ で調和で，どの $\\varepsilon>0$ についても，ある定数 $C_\\varepsilon$ で，すべての $y$ について $u(y)\\ge-\\varepsilon|y|-C_\\varepsilon$ となるとする．$u$ は定数であることを示せ．\n\\item $u$ は $\\mathbb R^n$ で調和で，ある $A>0$ で，すべての $y$ について $u(y)\\ge-A(1+|y|)$ とする．$u$ は1次以下の多項式であることを示せ．\n\\item (2) で，$\\mathbb R^n$ を半空間 $\\{y\\in\\mathbb R^n\\mid y_n>0\\}$ に替えると，成り立たないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $B_R$ 上 $v\\ge0$，$v(0)=u(0)+A(1+R)^\\alpha$．　(2) $x$ を固定すると両側の係数は $1+O(|x|/R)$ なので $|v(x)-v(0)|\\le C|x|R^{-1}\\,(|u(0)|+A(1+R)^\\alpha)\\to0$．よって $u(x)=u(0)$．　(3) $u(x)=x_1$ は $u\\ge-|x|$ を満たすが定数でない．"
+   "tex": "(1)(2)(3) 証明 (4) 例：$u(y)=y_n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "下からの評価で非負化してハルナックを使い，誤差が $R^{\\alpha-1}$ で消えることを確かめる．"
+    "tex": "(1) $e$ を単位ベクトルとし，$V$ を単位球の体積，$\\nu$ を球面の外向き単位法線とする．$e\\cdot\\nabla v$ も調和なので，平均値の性質と発散定理から\n\\[e\\cdot\\nabla v(x)=\\frac1{VR^n}\\int_{B_R(x)}e\\cdot\\nabla v\\,dy=\\frac1{VR^n}\\int_{\\partial B_R(x)}v\\,(e\\cdot\\nu)\\,dS\\le\\frac1{VR^n}\\int_{\\partial B_R(x)}v\\,dS.\\]\n球面の面積は $nVR^{n-1}$ で，球面の上の平均は $v(x)$ なので，右辺は $\\frac nRv(x)$．$\\nabla v(x)\\ne0$ なら，$e=\\frac{\\nabla v(x)}{|\\nabla v(x)|}$ とすればよい．$\\nabla v(x)=0$ なら，$v(x)\\ge0$ から明らかである．\n\n(2) $x\\in\\mathbb R^n$，$\\varepsilon>0$ とする．$B_R(x)$ の閉包の上で $|y|\\le|x|+R$ なので，$v(y)=u(y)+\\varepsilon(|x|+R)+C_\\varepsilon$ は，そこで $0$ 以上である．同じ評価は，少し大きい球でも，定数を少し大きくすれば成り立つが，(1) の証明で使うのは，閉球の上で $v\\ge0$ であることだけである．よって\n\\[|\\nabla u(x)|=|\\nabla v(x)|\\le\\frac nR\\{u(x)+\\varepsilon(|x|+R)+C_\\varepsilon\\}.\\]\n$R\\to\\infty$ として $|\\nabla u(x)|\\le n\\varepsilon$．$\\varepsilon$ は任意なので，$\\nabla u(x)=0$．$x$ も任意なので，$u$ は定数である．\n\n(3) (2) と同じように，$v(y)=u(y)+A(1+|x|+R)$ に (1) を使うと，$|\\nabla u(x)|\\le\\frac nR\\{u(x)+A(1+|x|+R)\\}$ で，$R\\to\\infty$ として $|\\nabla u(x)|\\le nA$．よって，$\\frac{\\partial u}{\\partial x_i}$ は $\\mathbb R^n$ で有界な調和関数である．有界な調和関数は，(2) の条件（$\\varepsilon|y|$ の項がなくても成り立つ）をみたすので，定数である．$\\frac{\\partial u}{\\partial x_1},\\dots,\\frac{\\partial u}{\\partial x_n}$ がすべて定数なので，$u$ は1次以下の多項式である．\n\n(4) $\\boldsymbol{u(y)=y_n}$ は，半空間で調和で，$u>0$ なので，(2) の下からの評価を，どの $\\varepsilon>0$ についても $C_\\varepsilon=0$ としてみたすが，定数でない．（半空間では，$x$ を中心とする球の半径 $R$ をいくらでも大きくとることができない．）"
    }
   ],
   "idea": {
-   "tex": "下からの評価で非負化してハルナックを使い，誤差が $R^{\\alpha-1}$ で消えることを確かめる．"
+   "tex": "偏導関数の球の上の平均を，発散定理で球面の上の積分に直すと，$v\\ge0$ なら，絶対値が $v$ の球面の上の平均で抑えられる．$u$ には定数を加えて使い，$R\\to\\infty$ とする．"
   },
   "methods": [],
   "tags": [

@@ -11704,23 +11704,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "帯領域での最大値原理：三線定理 $\\log M(x)$ の凸性，有界性を外した反例 $\\exp(\\exp(\\pi z/2))$",
-  "topic": "帯領域での最大値原理：三線定理 $\\log M(x)$ の凸性，有界性を外した反例 $\\exp(\\exp(\\pi z/2))$",
+  "theme": "帯の中の正則関数の大きさ",
+  "topic": "帯の中の正則関数の大きさ",
   "statement": {
-   "tex": "$S=\\{|\\mathrm{Im}z|<1\\}$ とする．\n\\begin{enumerate}\n  \\item $f$ が $\\overline S$ で有界連続，$S$ で正則なら $\\sup_{\\overline S}|f|=\\sup_{\\partial S}|f|$ を示せ．\n  \\item $F(z)=\\exp(\\exp(\\pi z/2))$ は $\\partial S$ 上で $|F|=1$ だが $S$ で有界でないことを示せ．\n  \\item 帯 $0<\\mathrm{Re}z<1$ で有界な正則関数に対し $M(x)=\\sup_y|f(x+iy)|$ とすると，$\\log M$ が凸であること（三線定理）を述べ，$f=e^{z^2}$ で $\\log M(x)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$S=\\{z\\in\\mathbb C\\mid|\\operatorname{Im}z|<1\\}$ とし，$\\overline S$ をその閉包，$\\partial S$ をその境界とする．有界な領域の閉包の上で連続で，領域で正則な関数の絶対値は，境界で最大値をとること，および，領域で正則な関数の絶対値が，領域の内部の点で最大値をとれば，その関数は定数であることを用いてよい．\n\\begin{enumerate}\n\\item $f$ は $\\overline S$ の上で連続，$S$ で正則で，$\\partial S$ の上で $|f|\\le1$ とする．ある定数 $A>0$，$0<\\beta<\\dfrac\\pi2$ により，$\\overline S$ の上で $|f(z)|\\le\\exp\\left(Ae^{\\beta|\\operatorname{Re}z|}\\right)$ であるなら，$\\overline S$ の上で $|f|\\le1$ であることを示せ．\n\\item (1) は，$\\beta=\\dfrac\\pi2$ とすると成り立たないことを示せ．\n\\item $f$ は $0\\le\\operatorname{Re}z\\le1$ の上で有界で連続，$0<\\operatorname{Re}z<1$ で正則とし，$M(x)=\\displaystyle\\sup_{y\\in\\mathbb R}|f(x+iy)|$ とおく．$0\\le x\\le1$ で $M(x)\\le M(0)^{1-x}M(1)^x$ であることを示せ（$0^0=1$ とする）．\n\\item (3) の $f$ が $M(0)=1$，$M(1)=e$ をみたし，ある $0<x_0<1$ と実数 $y_0$ で $|f(x_0+iy_0)|=e^{x_0}$ となるとき，$f$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathrm{Im}z=\\pm1$ で $e^{\\pi z/2}=\\pm ie^{\\pi x/2}$ は純虚数　(3) $\\log M(x)=x^2$"
+   "tex": "(1)(3) 証明 (2) 例：$f(z)=\\exp(e^{\\pi z/2})$ (4) $f(z)=ce^z$（$c$ は $|c|=1$ の定数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f_\\varepsilon(z)=f(z)e^{-\\varepsilon z^2}$ とおくと $|e^{-\\varepsilon z^2}|=e^{-\\varepsilon(x^2-y^2)}\\le e^{\\varepsilon}e^{-\\varepsilon x^2}$ で $|x|\\to\\infty$ のとき 0 に減衰する．十分大きな長方形で最大値原理を使い，$\\varepsilon\\to0$．"
+    "tex": "$z=x+iy$ とする．\n\n(1) $\\beta<\\gamma<\\frac\\pi2$ となる $\\gamma$ をとる．$|y|\\le1$ で $\\operatorname{Re}\\cosh\\gamma z=\\cosh\\gamma x\\cos\\gamma y\\ge\\cos\\gamma\\cosh\\gamma x>0$．$\\varepsilon>0$ に対し $f_\\varepsilon(z)=f(z)e^{-\\varepsilon\\cosh\\gamma z}$ とすると，$\\partial S$ の上で $|f_\\varepsilon|\\le|f|\\le1$，$\\overline S$ の上で\n\\[|f_\\varepsilon(z)|\\le\\exp\\left(Ae^{\\beta|x|}-\\varepsilon\\cos\\gamma\\cosh\\gamma x\\right).\\]\n$\\gamma>\\beta$ なので，$|x|\\to\\infty$ で右辺は $0$ に収束する．$R$ を十分大きくとると，$|x|\\ge R$ で $|f_\\varepsilon|\\le1$．長方形 $|x|\\le R$，$|y|\\le1$ の境界で $|f_\\varepsilon|\\le1$ なので，その中でも $|f_\\varepsilon|\\le1$．よって，$\\overline S$ で $|f_\\varepsilon|\\le1$ で，$\\varepsilon\\to0$ として $|f|\\le1$．\n\n(2) $\\boldsymbol{f(z)=\\exp(e^{\\pi z/2})}$ とする．$y=\\pm1$ では $e^{\\pi z/2}=\\pm ie^{\\pi x/2}$ は純虚数なので $|f|=1$．また，$|f(z)|\\le\\exp(e^{\\pi|x|/2})$ で，$\\beta=\\frac\\pi2$，$A=1$ の条件をみたす．しかし，$f(0)=e>1$ である．\n\n(3) $\\delta>0$ とし，$m_0=M(0)+\\delta$，$m_1=M(1)+\\delta$，$h(z)=f(z)m_0^{z-1}m_1^{-z}$ とおく．$|m_0^{z-1}m_1^{-z}|=m_0^{x-1}m_1^{-x}$ なので，$h$ は $0\\le x\\le1$ で有界で，$x=0,1$ の上で $|h|\\le1$．$z=\\frac{1+iw}2$ とおくと，$w$ が $\\overline S$ を動くとき，$z$ は $0\\le\\operatorname{Re}z\\le1$ を動き，境界は境界に対応する．有界な関数は (1) の増大度の条件をみたすので，$|h|\\le1$，すなわち $|f(z)|\\le m_0^{1-x}m_1^x$．$y$ について上限をとり，$\\delta\\to0$ とすると，$0<x<1$ で示す不等式が得られる．$x=0,1$ では明らかである．\n\n(4) $h(z)=f(z)e^{-z}$ とすると，$|h(iy)|\\le1$，$|h(1+iy)|\\le e\\cdot e^{-1}=1$ で，(3) と同じように，$0\\le x\\le1$ で $|h|\\le1$．$|h(x_0+iy_0)|=1$ なので，$|h|$ は領域の内部で最大値をとり，最大値の原理から $h$ は定数 $c$ で，$|c|=1$．よって $\\boldsymbol{f(z)=ce^z}$（$|c|=1$）で，逆に，これは条件をみたす．"
    }
   ],
   "idea": {
-   "tex": "(1) $f_\\varepsilon(z)=f(z)e^{-\\varepsilon z^2}$ とおくと $|e^{-\\varepsilon z^2}|=e^{-\\varepsilon(x^2-y^2)}\\le e^{\\varepsilon}e^{-\\varepsilon x^2}$ で $|x|\\to\\infty$ のとき 0 に減衰する．十分大きな長方形で最大値原理を使い，$\\varepsilon\\to0$．"
+   "tex": "$\\beta<\\gamma<\\frac\\pi2$ とし，$\\exp(-\\varepsilon\\cosh\\gamma z)$ を掛けると，$|\\operatorname{Re}z|\\to\\infty$ で小さくなる．長方形で最大値の原理を使ってから，$\\varepsilon\\to0$ とする．"
   },
   "methods": [],
   "tags": [
@@ -15182,23 +15182,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "線分の除去可能性：$\\mathbb C\\setminus[0,1]$ で有界正則かつ $\\mathbb C$ に連続延長できれば定数（モレラ＋リウヴィル），連続性がなければ $z-\\sqrt{z^2-1}$ が反例",
-  "topic": "線分の除去可能性：$\\mathbb C\\setminus[0,1]$ で有界正則かつ $\\mathbb C$ に連続延長できれば定数（モレラ＋リウヴィル），連続性がなければ $z-\\sqrt{z^2-1}$ が反例",
+  "theme": "線分を除いた平面の上の有界な正則関数",
+  "topic": "線分を除いた平面の上の有界な正則関数",
   "statement": {
-   "tex": "$I=[-1,1]$，$U=\\mathbb C\\setminus I$ とする．\n\\begin{enumerate}\n  \\item $f$ が $U$ で有界正則で $\\mathbb C$ 上の連続関数に延長できれば，$f$ は定数であることを示せ．\n  \\item $g(z)=z-\\sqrt{z^2-1}$（$\\infty$ で $\\sqrt{z^2-1}\\sim z$ となる分枝）が $U$ で有界正則かつ定数でないことを示せ．\n  \\item $g$ が $I$ 上で連続延長できない理由を述べよ．\n\\end{enumerate}"
+   "tex": "$I=[-1,1]$ を実軸の上の線分，$U=\\mathbb C\\setminus I$，$\\mathbb D=\\{|w|<1\\}$ とする．開集合 $\\Omega$ で連続な関数 $f$ について，内部と周が $\\Omega$ に含まれるどの三角形の周に沿う $f$ の積分も $0$ なら，$f$ は $\\Omega$ で正則であること（モレラの定理）を用いてよい．\n\\begin{enumerate}\n\\item $f$ が $U$ で正則で有界，かつ，$\\mathbb C$ の上の連続関数に延長できるなら，$f$ は定数であることを示せ．\n\\item $w\\mapsto\\dfrac12\\left(w+\\dfrac1w\\right)$ は，$\\mathbb D\\setminus\\{0\\}$ から $U$ への全単射であることを示せ．\n\\item (2) の逆写像を $g:U\\to\\mathbb D\\setminus\\{0\\}$ とする．$U$ で有界な正則関数の全体は，$h\\circ g$（$h$ は $\\mathbb D$ で有界な正則関数）の全体と一致することを示せ．\n\\item $-1<x<1$ とする．$y\\to+0$ のときの $g(x+iy)$ と $g(x-iy)$ の極限を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) モレラの定理で整関数，有界なのでリウヴィル　(2) $|g|\\le1$，$g$ はジューコフスキー写像の逆の逆数　(3) $I$ の上側と下側の極限値が共役で一致しない"
+   "tex": "(1)(2)(3) 証明 (4) 順に $x-i\\sqrt{1-x^2}$，$x+i\\sqrt{1-x^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $I$ と交わる三角形の周積分は，$I$ からずらした三角形の極限として 0．"
+    "tex": "(1) 延長した関数も $f$ と書く．三角形の周 $T$ に沿う積分が $0$ であることを示す．三角形を実軸で分けると，実軸の上側（実軸を含む）と下側の，三角形か四角形になり，共通の辺の上の積分は打ち消し合うので，それぞれで示せばよい．上側の多角形 $P$ を，$i\\varepsilon$（$\\varepsilon>0$）だけ平行移動した $P+i\\varepsilon$ は $U$ の上半平面の部分に含まれるので，コーシーの定理から，その周の積分は $0$ である．$f$ はコンパクト集合の上で一様連続なので，$\\varepsilon\\to0$ で，$P$ の周の積分に収束する．よって，$P$ の周の積分は $0$ である．下側も同じである．モレラの定理から，$f$ は $\\mathbb C$ で正則で，$f(\\mathbb C)$ は $f(U)$ の閉包に含まれ有界だから，リュービルの定理から定数である．\n\n(2) $z\\in\\mathbb C$ について，$\\frac12\\left(w+\\frac1w\\right)=z$ は $w^2-2zw+1=0$ と同値で，2つの解の積は $1$ である．よって，$|w|<1$ の解が，ちょうど1つあるか，2つの解がどちらも $|w|=1$ である．後者のとき，$w=e^{i\\theta}$ とすると $z=\\cos\\theta\\in I$．逆に，$z=\\cos\\theta\\in I$ なら，2つの解は $e^{\\pm i\\theta}$ で，$|w|<1$ の解はない．よって，$z\\in U$ のとき，$|w|<1$ の解がちょうど1つあり（$w\\ne0$），$z\\in I$ のときはないので，全単射である．\n\n(3) $J(w)=\\frac12\\left(w+\\frac1w\\right)$ は $\\mathbb D\\setminus\\{0\\}$ で正則な単射なので，逆写像 $g$ も正則である．$h$ が $\\mathbb D$ で有界な正則関数なら，$h\\circ g$ は $U$ で有界な正則関数である．逆に，$f$ を $U$ で有界な正則関数とすると，$f\\circ J$ は $\\mathbb D\\setminus\\{0\\}$ で有界な正則関数なので，$w=0$ は除去できる特異点で，$\\mathbb D$ で有界な正則関数 $h$ に延長できる．$f=h\\circ g$ である．\n\n(4) $z=x\\pm iy$ とし，$w=g(z)$，$w=re^{i\\theta}$（$0<r<1$）とすると\n\\[\\operatorname{Im}z=\\frac12\\left(r-\\frac1r\\right)\\sin\\theta\\]\nで，$r-\\frac1r<0$ なので，$\\operatorname{Im}w$ と $\\operatorname{Im}z$ の符号は反対である．$y\\to+0$ で，$z\\to x$ なので，$w^2-2zw+1=0$ の2つの解は，$w^2-2xw+1=0$ の解 $x\\pm i\\sqrt{1-x^2}$ に近づく．よって，$g(x+iy)$（虚部は負）の極限は $\\boldsymbol{x-i\\sqrt{1-x^2}}$，$g(x-iy)$（虚部は正）の極限は $\\boldsymbol{x+i\\sqrt{1-x^2}}$ である．（2つの極限は異なるので，$g$ は $\\mathbb C$ の上の連続関数に延長できず，(1) に矛盾しない．）"
    }
   ],
   "idea": {
-   "tex": "(1) $I$ と交わる三角形の周積分は，$I$ からずらした三角形の極限として 0．"
+   "tex": "(1) では，三角形を実軸で分けて，それぞれを少しずらす．(3) では，$g(z)$ は $z\\to\\infty$ で $0$ に近づくので，$w=0$ は除去できる特異点になる．"
   },
   "methods": [],
   "tags": [

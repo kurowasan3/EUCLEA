@@ -14724,23 +14724,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\min_{X\\text{ 対称}}\\mathrm{rank}(X+K)=\\frac{\\mathrm{rank}K}2$（$K$ 交代）：$\\mathrm{rank}(M-M^T)\\le2\\,\\mathrm{rank}M$，$K=\\begin{pmatrix}0&E\\\\-E&0\\end{pmatrix}$ で最小値 $n$",
-  "topic": "$\\min_{X\\text{ 対称}}\\mathrm{rank}(X+K)=\\frac{\\mathrm{rank}K}2$（$K$ 交代）：$\\mathrm{rank}(M-M^T)\\le2\\,\\mathrm{rank}M$，$K=\\begin{pmatrix}0&E\\\\-E&0\\end{pmatrix}$ で最小値 $n$",
+  "theme": "対称行列と交代行列の和の階数",
+  "topic": "対称行列と交代行列の和の階数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 実行列 $A,B$ について $\\mathrm{rank}A+\\mathrm{rank}B\\ge\\mathrm{rank}(A+B)$ を示せ．\n  \\item 任意の正方行列 $M$ で $\\mathrm{rank}(M-M^T)\\le2\\,\\mathrm{rank}M$ を示せ．\n  \\item $K=\\begin{pmatrix}0&E_n\\\\-E_n&0\\end{pmatrix}$ とし，$X$ が $2n$ 次実対称行列を動くとき $\\mathrm{rank}(X+K)$ の最小値を求めよ．\n\\end{enumerate}"
+   "tex": "行列はすべて $n$ 次の実行列とする．正則な $P$ を使うと，交代行列 $K$（${}^tK=-K$）は，${}^tPKP$ が，$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ をいくつかと，$0$ を対角線に並べた行列になるようにできる．対称行列 $S$ は，${}^tPSP$ が，$1$ を $p$ 個，$-1$ を $q$ 個，$0$ を $n-p-q$ 個並べた対角行列になるようにでき，$(p,q)$ は $S$ だけで決まる．これらを用いてよい．\n\\begin{enumerate}\n\\item どの行列 $M$ についても，$\\operatorname{rank}(M-{}^tM)\\le2\\operatorname{rank}M$ であることを示せ．\n\\item 交代行列 $K$ を固定し，$X$ が対称行列全体を動くとき，$\\operatorname{rank}(X+K)$ の最小値を，$\\operatorname{rank}K$ で表せ．\n\\item 対称行列 $S$ を固定し，$Y$ が交代行列全体を動くとき，$\\operatorname{rank}(S+Y)$ の最小値を，$p,q$ で表せ．\n\\item 対称行列 $S$ の固有値がすべて正なら，どの交代行列 $Y$ についても，$S+Y$ は正則で，$\\det(S+Y)>0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $n$（$X=\\mathrm{diag}(E,-E)$ で達成）"
+   "tex": "(1)(4) 証明 (2) $\\dfrac12\\operatorname{rank}K$ (3) $\\max\\{p,q\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $M=X+K$ なら $M-M^T=2K$ で $\\mathrm{rank}M\\ge n$．$X=\\mathrm{diag}(E,-E)$ で $M=\\begin{pmatrix}E&E\\\\-E&-E\\end{pmatrix}$，階数 $n$．"
+    "tex": "(1) $\\operatorname{rank}(A+B)\\le\\operatorname{rank}A+\\operatorname{rank}B$ と $\\operatorname{rank}{}^tM=\\operatorname{rank}M$ から，$\\operatorname{rank}(M-{}^tM)\\le2\\operatorname{rank}M$．（$A+B$ の列は，$A$ の列と $B$ の列の張る空間に属するので，はじめの不等式が成り立つ．）\n\n(2) $M=X+K$ とすると，$M-{}^tM=2K$ なので，(1) から $\\operatorname{rank}M\\ge\\frac12\\operatorname{rank}K$．逆に，$P$ を，${}^tPKP$ が用いてよい形になるようにとり，$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ が $r$ 個並ぶとすると，$\\operatorname{rank}K=2r$．$X_0$ を，これらのブロックの位置に $\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，ほかに $0$ を並べた対称行列とすると，$X_0+{}^tPKP$ は，階数 $1$ の $\\begin{pmatrix}1&1\\\\-1&-1\\end{pmatrix}$ を $r$ 個並べた行列で，階数は $r$ である．$X={}^tP^{-1}X_0P^{-1}$ は対称行列で，$\\operatorname{rank}(X+K)=r$．よって，最小値は $\\boldsymbol{\\frac12\\operatorname{rank}K}$．\n\n(3) $N$ を $S+Y$ の核とする．$\\mathbf x\\in N$ なら，${}^t\\mathbf xY\\mathbf x=0$（${}^tY=-Y$）から，${}^t\\mathbf xS\\mathbf x={}^t\\mathbf x(S+Y)\\mathbf x=0$．$P$ の列のうち，$1$ に対応する $p$ 個の張る部分空間 $V_+$ では，$\\mathbf x\\ne\\mathbf0$ なら ${}^t\\mathbf xS\\mathbf x>0$ なので，$N\\cap V_+=\\{\\mathbf0\\}$．よって $\\dim N\\le n-p$ で，$\\operatorname{rank}(S+Y)\\ge p$．$-1$ に対応する列を使うと，同じように $\\operatorname{rank}(S+Y)\\ge q$．\n\n逆に，$m=\\min\\{p,q\\}$ とし，${}^tPSP$ の $1$ と $-1$ を $m$ 組にして，それぞれの組の位置に $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$，ほかに $0$ を並べた交代行列 $Y_0$ を加えると，$\\begin{pmatrix}1&1\\\\-1&-1\\end{pmatrix}$ が $m$ 個と，$\\pm1$ が $|p-q|$ 個と，$0$ が並ぶので，階数は $m+|p-q|=\\max\\{p,q\\}$．$Y={}^tP^{-1}Y_0P^{-1}$ は交代行列である．よって，最小値は $\\boldsymbol{\\max\\{p,q\\}}$．\n\n(4) $S$ を直交行列で対角化し，各列を $\\frac1{\\sqrt{\\text{固有値}}}$ 倍すると，${}^tPSP$ は単位行列になるので，$p=n$ である．よって，(3) から $\\operatorname{rank}(S+Y)\\ge n$ で，$S+Y$ は正則である．$0\\le s\\le1$ について，$sY$ も交代行列なので，$\\det(S+sY)\\ne0$．これは $s$ の連続関数で，$s=0$ で $\\det S>0$ だから，$s=1$ でも正である．"
    }
   ],
   "idea": {
-   "tex": "(3) $M=X+K$ なら $M-M^T=2K$ で $\\mathrm{rank}M\\ge n$．$X=\\mathrm{diag}(E,-E)$ で $M=\\begin{pmatrix}E&E\\\\-E&-E\\end{pmatrix}$，階数 $n$．"
+   "tex": "(3) では，$(S+Y)\\mathbf x=\\mathbf0$ なら ${}^t\\mathbf xS\\mathbf x=0$ であることに注目する．$S$ が正の値をとる $p$ 次元の部分空間と，$S+Y$ の核は，$\\mathbf0$ でしか交わらない．"
   },
   "methods": [],
   "tags": [

@@ -13066,23 +13066,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "微分可能な点の零集合の像は零集合，$|f'|\\le M$ なら $m^*(f(E))\\le Mm^*(E)$，カントール関数はカントール集合で微分できず像が $[0,1]$",
-  "topic": "微分可能な点の零集合の像は零集合，$|f'|\\le M$ なら $m^*(f(E))\\le Mm^*(E)$，カントール関数はカントール集合で微分できず像が $[0,1]$",
+  "theme": "微分係数と像の測度",
+  "topic": "微分係数と像の測度",
   "statement": {
-   "tex": "$f:[0,1]\\to\\mathbb R$ とする．\n\\begin{enumerate}\n  \\item $E$ 上の各点で $f$ が微分可能で $|f'|\\le M$ なら $m^*(f(E))\\le Mm^*(E)$ を示せ．\n  \\item $E$ の各点で微分可能で $m(E)=0$ なら $m(f(E))=0$ を示せ．\n  \\item カントール関数 $c$ とカントール集合 $C$ で $m(c(C))=1$ を確かめ，(2) と矛盾しない理由を述べよ．\n\\end{enumerate}"
+   "tex": "$m^*$ を $\\mathbb R$ のルベーグ外測度とする．$E_1\\subset E_2\\subset\\cdots$ なら $m^*\\left(\\bigcup_nE_n\\right)=\\displaystyle\\lim_{n\\to\\infty}m^*(E_n)$ であることを用いてよい（$E_n$ は可測でなくてもよい）．$f:[0,1]\\to\\mathbb R$ とし，端点での微分係数は片側で考える．\n\\begin{enumerate}\n\\item $E\\subset[0,1]$ の各点で $f$ が微分でき，$|f^\\prime|\\le M$（$M\\ge0$ は定数）なら，$m^*(f(E))\\le M\\,m^*(E)$ であることを示せ．\n\\item $E\\subset[0,1]$ の各点で $f$ が微分でき，$m^*(E)=0$ なら，$m^*(f(E))=0$ であることを示せ．\n\\item $f$ が微分できて $f^\\prime(x)=0$ となる点 $x$ の全体を $Z$ とする．$m^*(f(Z))=0$ であることを示せ．\n\\item $C$ をカントール集合，$c:[0,1]\\to[0,1]$ をカントール関数（連続で単調増加，$c(0)=0$，$c(1)=1$ で，$[0,1]\\setminus C$ の各連結成分の上で定数）とする．$c$ が微分できない点の全体を $D$ とするとき，$m^*(c(D))$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $c$ は $C$ の点（の多く）で微分可能でない"
+   "tex": "(1)(2)(3) 証明 (4) $1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $E_n=\\{x\\in E:|f(y)-f(x)|\\le(M+\\epsilon)|y-x|\\ (|y-x|<\\frac1n)\\}$ に分け，各 $E_n$ を長さ $<\\frac1n$ の区間で覆う．\n(2) $E_k=\\{|f'|\\le k\\}$ に (1)．"
+    "tex": "(1) $\\varepsilon>0$ とし，$n=1,2,\\dots$ に対し\n\\[E_n=\\left\\{x\\in E\\ \\middle|\\ y\\in[0,1],\\ |y-x|<\\frac1n\\ \\text{なら}\\ |f(y)-f(x)|\\le(M+\\varepsilon)|y-x|\\right\\}\\]\nとおく．$E$ の各点で微分できて $|f'|\\le M$ なので，$E_1\\subset E_2\\subset\\cdots$，$\\bigcup_nE_n=E$．$E_n$ を，長さの和が $m^*(E_n)+\\varepsilon$ より小さい可算個の開区間で覆い，必要なら分けて（分けた点は，和を $\\varepsilon$ 未満に保ったまま短い区間で覆う），どの区間 $I_j$ の長さも $\\frac1n$ より小さいとしてよい．$x,y\\in E_n\\cap I_j$ なら $|f(y)-f(x)|\\le(M+\\varepsilon)|I_j|$ なので，$m^*(f(E_n\\cap I_j))\\le(M+\\varepsilon)|I_j|$．加えて\n\\[m^*(f(E_n))\\le(M+\\varepsilon)\\{m^*(E_n)+\\varepsilon\\}\\le(M+\\varepsilon)\\{m^*(E)+\\varepsilon\\}.\\]\n$f(E_1)\\subset f(E_2)\\subset\\cdots$ の和集合は $f(E)$ なので，$n\\to\\infty$ として $m^*(f(E))\\le(M+\\varepsilon)\\{m^*(E)+\\varepsilon\\}$．$\\varepsilon\\to0$ とすればよい．\n\n(2) $E^k=\\{x\\in E\\mid|f'(x)|\\le k\\}$（$k=1,2,\\dots$）とすると，(1) から $m^*(f(E^k))\\le k\\,m^*(E^k)=0$．$f(E)=\\bigcup_kf(E^k)$ なので，$m^*(f(E))=0$．\n\n(3) (1) を $E=Z$，$M=0$ に使うと，$m^*(f(Z))\\le0\\cdot m^*(Z)=0$（$m^*(Z)\\le1$）．\n\n(4) $c$ が微分できる点の全体を $G$ とする．$[0,1]\\setminus C$ の点では $c$ は微分でき，$G=([0,1]\\setminus C)\\cup(G\\cap C)$．$[0,1]\\setminus C$ の連結成分は可算個で，$c$ はそれぞれの上で定数なので，$c([0,1]\\setminus C)$ は可算集合で，外測度は $0$ である．カントール集合の測度は $0$ なので，(2) から $m^*(c(G\\cap C))=0$．よって $m^*(c(G))=0$．$c$ は連続で $c(0)=0$，$c(1)=1$ なので，$[0,1]=c([0,1])=c(G)\\cup c(D)$ で，$1\\le m^*(c(G))+m^*(c(D))=m^*(c(D))\\le1$．したがって $m^*(c(D))=\\boldsymbol1$．（とくに，$c$ が微分できない点は非可算個ある．）"
    }
   ],
   "idea": {
-   "tex": "(1) $E_n=\\{x\\in E:|f(y)-f(x)|\\le(M+\\epsilon)|y-x|\\ (|y-x|<\\frac1n)\\}$ に分け，各 $E_n$ を長さ $<\\frac1n$ の区間で覆う．\n(2) $E_k=\\{|f'|\\le k\\}$ に (1)．"
+   "tex": "微分できる点を，$|f(y)-f(x)|\\le(M+\\varepsilon)|y-x|$ が成り立つ範囲の大きさで分ける．(4) では，$c$ が微分できる点の像の測度が $0$ であることを示す．"
   },
   "methods": [],
   "tags": [

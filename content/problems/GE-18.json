@@ -1982,23 +1982,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "第 1 ビアンキ恒等式と捩率がある場合の破綻例",
-  "topic": "第 1 ビアンキ恒等式と捩率がある場合の破綻例",
+  "theme": "ねじれのある接続の曲率の巡回和",
+  "topic": "ねじれのある接続の曲率の巡回和",
   "statement": {
-   "tex": "接続 $\\nabla$ に対し $T(X,Y)=\\nabla_YX-\\nabla_XY-[X,Y]$，$R(X,Y)Z=\\nabla_Y\\nabla_XZ-\\nabla_X\\nabla_YZ-\\nabla_{[Y,X]}Z$ とする．\n\\begin{enumerate}\n\\item $T=0$ ならば $R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0$ を示せ．\n\\item $\\mathbb{R}^3$ に $\\nabla_{\\partial_1}\\partial_1=\\partial_1$，$\\nabla_{\\partial_2}\\partial_3=\\partial_1$，その他の $\\nabla_{\\partial_i}\\partial_j=0$ で接続を定める．$T(\\partial_2,\\partial_3)$ を求めよ．\n\\item (2) の接続で $R(\\partial_1,\\partial_2)\\partial_3+R(\\partial_2,\\partial_3)\\partial_1+R(\\partial_3,\\partial_1)\\partial_2$ を計算し，(1) の仮定が必要であることを確かめよ．\n\\end{enumerate}"
+   "tex": "多様体の接続 $\\nabla$ に対し\n\\[T(X,Y)=\\nabla_XY-\\nabla_YX-[X,Y],\\qquad R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z\\]\nとおく．$T,R$ はテンソルである．$(\\nabla_XT)(Y,Z)=\\nabla_X(T(Y,Z))-T(\\nabla_XY,Z)-T(Y,\\nabla_XZ)$ とし，$X,Y,Z$ の式について，$X,Y,Z$ を巡回的に入れ替えた3つの式の和を $\\mathfrak S$ で表す．\n\\begin{enumerate}\n\\item $\\mathfrak S\\,R(X,Y)Z=\\mathfrak S\\{(\\nabla_XT)(Y,Z)+T(T(X,Y),Z)\\}$ を示せ．\n\\item $\\mathbb R^3$ の座標ベクトル場を $\\partial_1,\\partial_2,\\partial_3$ とし，$\\nabla_{\\partial_1}\\partial_1=\\partial_1$，$\\nabla_{\\partial_2}\\partial_3=\\partial_1$，ほかの $\\nabla_{\\partial_i}\\partial_j$ は $0$ とする．$X=\\partial_1$，$Y=\\partial_2$，$Z=\\partial_3$ について，(1) の両辺をそれぞれ計算せよ．\n\\item 各点で接空間の基底となるベクトル場 $E_1,\\dots,E_n$ があり，$\\nabla_XE_i=0$（すべての $X$ と $i$）とする．$R=0$ と，$T(E_i,E_j)=-[E_i,E_j]$ を示せ．\n\\item (3) で，$[E_i,E_j]=\\sum_kc_{ij}^kE_k$ となる関数 $c_{ij}^k$ がすべて定数であるとき，(1) の等式は，$c_{ij}^k$ についてのどのような関係式になるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 座標ベクトル場で $\\nabla_{\\partial_i}\\partial_j=\\nabla_{\\partial_j}\\partial_i$ を使い巡回和が打ち消す．テンソル性で一般の場合に帰着．　(2) $T(\\partial_2,\\partial_3)=\\nabla_{\\partial_3}\\partial_2-\\nabla_{\\partial_2}\\partial_3=-\\partial_1$．　(3) $R(\\partial_1,\\partial_2)\\partial_3=-\\nabla_{\\partial_1}\\partial_1=-\\partial_1$，他の $2$ 項は $0$ で，和は $-\\partial_1\\ne0$．"
+   "tex": "(1)(3) 証明 (2) どちらも $\\partial_1$ (4) $\\displaystyle\\sum_l\\bigl(c_{ij}^lc_{lk}^m+c_{jk}^lc_{li}^m+c_{ki}^lc_{lj}^m\\bigr)=0$（すべての $i,j,k,m$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "定数係数の接続では $R(\\partial_i,\\partial_j)\\partial_k=\\nabla_j\\nabla_i\\partial_k-\\nabla_i\\nabla_j\\partial_k$．"
+    "tex": "(1) 巡回和の中では，$X,Y,Z$ を巡回的に入れ替えてよい．$\\mathfrak S\\nabla_Y\\nabla_XZ=\\mathfrak S\\nabla_X\\nabla_ZY$，$\\mathfrak S\\nabla_{[X,Y]}Z=\\mathfrak S\\nabla_{[Y,Z]}X$ なので\n\\[\\mathfrak SR(X,Y)Z=\\mathfrak S\\{\\nabla_X(\\nabla_YZ-\\nabla_ZY)-\\nabla_{[Y,Z]}X\\}=\\mathfrak S\\{\\nabla_X(T(Y,Z))+\\nabla_X[Y,Z]-\\nabla_{[Y,Z]}X\\}\\]\n\\[=\\mathfrak S\\{\\nabla_X(T(Y,Z))+T(X,[Y,Z])+[X,[Y,Z]]\\}.\\]\nヤコビの恒等式から，最後の項の巡回和は $0$ である．また，$\\nabla_X(T(Y,Z))=(\\nabla_XT)(Y,Z)+T(\\nabla_XY,Z)+T(Y,\\nabla_XZ)$ で，$\\mathfrak ST(Y,\\nabla_XZ)=\\mathfrak ST(Z,\\nabla_YX)=-\\mathfrak ST(\\nabla_YX,Z)$ なので\n\\[\\mathfrak S\\{T(\\nabla_XY,Z)+T(Y,\\nabla_XZ)\\}=\\mathfrak ST(\\nabla_XY-\\nabla_YX,Z)=\\mathfrak S\\{T(T(X,Y),Z)+T([X,Y],Z)\\}.\\]\n$\\mathfrak ST(X,[Y,Z])=\\mathfrak ST(Z,[X,Y])=-\\mathfrak ST([X,Y],Z)$ と打ち消し合って，示す式が得られる．\n\n(2) 左辺：$[\\partial_i,\\partial_j]=0$ なので，$R(\\partial_1,\\partial_2)\\partial_3=\\nabla_{\\partial_1}\\partial_1-\\nabla_{\\partial_2}(\\nabla_{\\partial_1}\\partial_3)=\\partial_1$，$R(\\partial_2,\\partial_3)\\partial_1=0$，$R(\\partial_3,\\partial_1)\\partial_2=0$（$\\nabla_{\\partial_2}\\partial_1=\\nabla_{\\partial_3}\\partial_1=\\nabla_{\\partial_1}\\partial_2=\\nabla_{\\partial_3}\\partial_2=0$）．和は $\\boldsymbol{\\partial_1}$．\n\n右辺：$T(\\partial_2,\\partial_3)=\\partial_1$ で，$T(\\partial_1,\\partial_2)=T(\\partial_3,\\partial_1)=0$．よって，$T(T(\\cdot,\\cdot),\\cdot)$ の項は，$T(\\partial_1,\\partial_1)=0$ などで，すべて $0$ である．$(\\nabla_{\\partial_1}T)(\\partial_2,\\partial_3)=\\nabla_{\\partial_1}\\partial_1-0-0=\\partial_1$．$(\\nabla_{\\partial_2}T)(\\partial_3,\\partial_1)=0-T(\\nabla_{\\partial_2}\\partial_3,\\partial_1)-0=-T(\\partial_1,\\partial_1)=0$．$(\\nabla_{\\partial_3}T)(\\partial_1,\\partial_2)=0$．和は $\\boldsymbol{\\partial_1}$ で，一致する．\n\n(3) $\\nabla_XE_i=0$ なので，$R(X,Y)E_i=0$．$R$ はテンソルで，$E_i$ は各点で基底だから，$R=0$．また，$T(E_i,E_j)=0-0-[E_i,E_j]$．\n\n(4) $c_{ij}^k$ は定数なので，$\\nabla_X(T(E_i,E_j))=-\\nabla_X\\sum_kc_{ij}^kE_k=0$ で，$\\nabla T=0$．よって，(1) は $\\mathfrak ST(T(E_i,E_j),E_k)=0$ となる．$T(T(E_i,E_j),E_k)=-\\sum_lc_{ij}^lT(E_l,E_k)=\\sum_{l,m}c_{ij}^lc_{lk}^mE_m$ なので，関係式は，すべての $i,j,k,m$ について\n\\[\\boldsymbol{\\sum_l\\left(c_{ij}^lc_{lk}^m+c_{jk}^lc_{li}^m+c_{ki}^lc_{lj}^m\\right)=0}.\\]\n（これは，$E_1,\\dots,E_n$ の張るリー環のヤコビの恒等式である．）"
    }
   ],
   "idea": {
-   "tex": "定数係数の接続では $R(\\partial_i,\\partial_j)\\partial_k=\\nabla_j\\nabla_i\\partial_k-\\nabla_i\\nabla_j\\partial_k$．"
+   "tex": "巡回和をとると，$\\nabla_X\\nabla_YZ$ と $\\nabla_X\\nabla_ZY$ が組になり，$\\nabla_X(\\nabla_YZ-\\nabla_ZY)$ の形にまとまる．"
   },
   "methods": [],
   "tags": [

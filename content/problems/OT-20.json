@@ -5924,23 +5924,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "歩幅 +2,-1 のランダムウォークの再帰性判定と原点への期待訪問回数の閉形式",
-  "topic": "歩幅 +2,-1 のランダムウォークの再帰性判定と原点への期待訪問回数の閉形式",
+  "theme": "$2$ 進むか $1$ 戻るランダムウォーク",
+  "topic": "$2$ 進むか $1$ 戻るランダムウォーク",
   "statement": {
-   "tex": "$\\Pr\\{X=2\\}=p$，$\\Pr\\{X=-1\\}=1-p$ の i.i.d. 列の和 $S(n)$（$S(0)=0$）を考え，$U=\\sum_{n\\ge0}\\Pr\\{S(n)=0\\}$ とおく．\n\\begin{enumerate}\n\\item $\\Pr\\{S(3n)=0\\}=\\binom{3n}{n}p^n(1-p)^{2n}$ を示し，$E[X]=0$ となる $p=\\tfrac13$ のとき $\\Pr\\{S(3n)=0\\}\\sim\\frac{\\sqrt3}{2\\sqrt{\\pi n}}$ を導いて $U=\\infty$（再帰的）を結論せよ．\n\\item $p=\\tfrac12$ のとき，$g=1+\\tfrac18g^3$ の最小正根を $g$ として $U=\\sum_n\\binom{3n}{n}8^{-n}=\\dfrac{1}{1-\\tfrac38g^2}$ が成り立つ（認めてよい）．$g$ と $U$ を閉形式で求めよ．\n\\item (2) の場合に，原点に戻る確率 $1-1/U$ を求め，平均 $E[X]\\ne0$ と非再帰性の関係を説明せよ．\n\\end{enumerate}"
+   "tex": "$0<p<1$ とし，$X_1,X_2,\\dots$ を，独立で，確率 $p$ で $2$，確率 $1-p$ で $-1$ をとる確率変数，$S_0=0$，$S_n=X_1+\\cdots+X_n$ とする．整数 $x$ に対し，$S_n=x$ となる $n\\ge0$ の個数の期待値を $G(x)$ とする．$G(0)=\\infty$ であることと，$S_n=0$ となる $n\\ge1$ がある確率が $1$ であることは同値で，$G(0)<\\infty$ のとき，その確率は $1-\\dfrac1{G(0)}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $S_n=0$ となる $n\\ge1$ がある確率が $1$ となる $p$ をすべて求めよ．ただし，$\\dbinom{3n}n\\left(\\dfrac4{27}\\right)^n\\sqrt n$ は，$n\\to\\infty$ で $0$ でない値に収束することを用いてよい．\n\\item $p=\\dfrac12$ のとき，$S_n=-1$ となる $n$ がある確率を求めよ．\n\\item $p=\\dfrac12$ のとき，$x\\ge-1$ では，$G(x)=\\alpha+\\beta\\left(\\dfrac{1-\\sqrt5}2\\right)^x$ となる定数 $\\alpha,\\beta$ があることを示せ．\n\\item $p=\\dfrac12$ のとき，$S_n=0$ となる $n\\ge1$ がある確率を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $3n$ 歩で 0 に戻るには $+2$ が $n$ 回，$-1$ が $2n$ 回必要．スターリングで $\\binom{3n}{n}\\sim(27/4)^n\\sqrt{3/(4\\pi n)}$，$p=\\tfrac13$ で $(4/27)^n$ が打ち消し $\\sim\\sqrt3/(2\\sqrt{\\pi n})$，和は発散．　(2) $g^3-8g+8=(g-2)(g^2+2g-4)=0$ の最小正根 $g=\\sqrt5-1$，$U=\\dfrac{1}{1-3(6-2\\sqrt5)/8}=1+\\dfrac{3}{\\sqrt5}\\approx2.342$．　(3) $1-1/U=\\dfrac{3(3-\\sqrt5)}{4}\\approx0.573<1$．平均 $1/2\\ne0$ なので大数の強法則により $S(n)\\to\\infty$ となり，原点は一時的．"
+   "tex": "(1) $p=\\dfrac13$ (2) $\\dfrac{\\sqrt5-1}2$ (3) 証明 (4) $\\dfrac{3(3-\\sqrt5)}4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "再帰性は $\\sum\\Pr\\{S(n)=0\\}$ の発散と同値．$p=\\tfrac12$ では比 $27/32<1$ で収束し，母関数の三次方程式から閉形式が出る．"
+    "tex": "(1) $S_n=0$ となるのは，$n=3m$ で，$2$ が $m$ 回，$-1$ が $2m$ 回のときだけなので，$G(0)=\\sum_{m\\ge0}\\binom{3m}mp^m(1-p)^{2m}$．$\\binom{3m}m\\left(\\frac4{27}\\right)^m$ は $\\frac1{\\sqrt m}$ の定数倍と同じ速さで $0$ に近づくので，項は $\\frac1{\\sqrt m}\\left\\{\\frac{27}4p(1-p)^2\\right\\}^m$ と同じ速さである．$p(1-p)^2$ は，$0<p<1$ で，$p=\\frac13$ のときだけ最大値 $\\frac4{27}$ をとる．よって，$p=\\frac13$ なら $G(0)=\\infty$，$p\\ne\\frac13$ なら $G(0)<\\infty$ で，求める $p$ は $\\boldsymbol{\\frac13}$ である．\n\n(2) 求める確率を $h$ とする．左へは $1$ ずつしか進まないので，$2$ から $-1$ に達するには，$1,0,-1$ に順に達する必要があり，その確率は $h^3$ である．はじめの1歩で分けて，$h=\\frac12+\\frac12h^3$，すなわち $(h-1)(h^2+h-1)=0$．$h\\ge0$ なので，$h=1$ か $h=\\frac{\\sqrt5-1}2$．$h=1$ なら，$-1,-2,\\dots$ のすべてに確率 $1$ で達することになるが，$E[X_1]=\\frac12>0$ から，大数の法則により $S_n\\to\\infty$ で，$S_n$ の最小値は有限なので，矛盾する．よって $\\boldsymbol{\\frac{\\sqrt5-1}2}$．\n\n(3) $p=\\frac12\\ne\\frac13$ なので，(1) から $G(0)<\\infty$ である．$G(x)$ は，$x$ に達する確率と $G(0)$ の積なので，$0\\le G(x)\\le G(0)<\\infty$．$n\\ge1$ の $S_n=x$ を，最後の1歩で分けると，$x\\ne0$ で\n\\[G(x)=\\frac12G(x-2)+\\frac12G(x+1).\\]\n$x\\ge1$ で，この漸化式 $G(x+1)=2G(x)-G(x-2)$ により，$G(-1),G(0),G(1)$ から，$G(2),G(3),\\dots$ が決まる．特性方程式 $\\zeta^3-2\\zeta^2+1=(\\zeta-1)(\\zeta^2-\\zeta-1)=0$ の解は $1$，$\\phi=\\frac{1+\\sqrt5}2$，$\\psi=\\frac{1-\\sqrt5}2$ で異なるので，$x\\ge-1$ で $G(x)=\\alpha+\\beta\\psi^x+\\gamma\\phi^x$ と書ける．$\\phi>1$，$|\\psi|<1$ で，$G$ は有界だから，$\\gamma=0$．\n\n(4) $U=G(0)$，$h=\\frac{\\sqrt5-1}2=-\\psi$ とする．$h^2=1-h$ である．$-k$（$k\\ge0$）に達する確率は $h^k$ なので，$G(-k)=h^kU$．(3) で $x=0,-1$ として\n\\[\\alpha+\\beta=U,\\qquad\\alpha-\\frac\\beta h=hU.\\]\n引くと $\\beta\\left(1+\\frac1h\\right)=(1-h)U=h^2U$ で，$1+\\frac1h=\\frac{1+h}h=\\frac1{h^2}$（$h(1+h)=1$）から，$\\beta=h^4U$，$\\alpha=(1-h^4)U$．$G(1)=\\alpha-\\beta h=(1-h^4-h^5)U$．$x=0$ では，$n=0$ の分の $1$ が加わるので\n\\[U=1+\\frac12G(-2)+\\frac12G(1)=1+\\frac12(h^2+1-h^4-h^5)U.\\]\n$h^2=1-h$，$h^4=2-3h$，$h^5=5h-3$ なので，$h^2+1-h^4-h^5=3-3h$．よって $\\frac1U=1-\\frac{3-3h}2=\\frac{3h-1}2=\\frac{3\\sqrt5-5}4$ で，求める確率は\n\\[1-\\frac1U=\\frac{9-3\\sqrt5}4=\\boldsymbol{\\frac{3(3-\\sqrt5)}4}.\\]"
    }
   ],
   "idea": {
-   "tex": "再帰性は $\\sum\\Pr\\{S(n)=0\\}$ の発散と同値．$p=\\tfrac12$ では比 $27/32<1$ で収束し，母関数の三次方程式から閉形式が出る．"
+   "tex": "左へは1ずつしか進めないので，$-k$ に達する確率は，$-1$ に達する確率の $k$ 乗である．$G(x)$ は，最後の1歩で分けると漸化式をみたす．"
   },
   "methods": [],
   "tags": [
@@ -7804,23 +7804,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "線形出生死滅過程の平均吸収時間（$\\omega_1=\\log2$，$\\omega_2=3\\log2-1$）",
-  "topic": "線形出生死滅過程の平均吸収時間（$\\omega_1=\\log2$，$\\omega_2=3\\log2-1$）",
+  "theme": "増えたり減ったりする個体数が0になるまでの時間",
+  "topic": "増えたり減ったりする個体数が0になるまでの時間",
   "statement": {
-   "tex": "前問の設定で，状態 $i$ から $0$ に吸収されるまでの平均時間を $\\omega_i$ とする．\n\\begin{enumerate}\n\\item 最初の推移で条件付けて $\\omega_i=\\dfrac1{\\lambda_i+\\mu_i}+\\dfrac{\\lambda_i}{\\lambda_i+\\mu_i}\\omega_{i+1}+\\dfrac{\\mu_i}{\\lambda_i+\\mu_i}\\omega_{i-1}$（$\\omega_0=0$）を導け．\n\\item $\\omega_1=\\sum_{k\\ge1}\\dfrac{\\lambda_1\\cdots\\lambda_{k-1}}{\\mu_1\\cdots\\mu_k}$ を用いて，$\\lambda_j=j$，$\\mu_j=2j$ のとき $\\omega_1=\\log2$ を示せ．\n\\item 同じ過程で $\\omega_2$ を (1) から求め，$m$ から $m-1$ への平均到達時間の和として直接計算した値と一致することを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\lambda,\\mu>0$ とする．個体数が $i\\ge1$ のとき，平均 $\\dfrac1{i(\\lambda+\\mu)}$ の指数分布に従う時間のあと，確率 $\\dfrac\\lambda{\\lambda+\\mu}$ で $i+1$ に，確率 $\\dfrac\\mu{\\lambda+\\mu}$ で $i-1$ に変わる．時間と変わり方は，それまでの経過と独立である．個体数が $0$ になると，そのまま変わらない．個体数 $i$ から出発して，はじめて $0$ になるまでの時間の期待値を $\\omega_i$，はじめて $i-1$ になるまでの時間の期待値を $\\tau_i$ とする（$\\infty$ も許す）．$i$ から出発したときの，時刻 $t$ での個体数の期待値は $ie^{(\\lambda-\\mu)t}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $\\omega_i=\\tau_1+\\cdots+\\tau_i$ と $i\\mu\\tau_i=1+i\\lambda\\tau_{i+1}$ を示せ．\n\\item $\\lambda<\\mu$ のとき，$\\omega_i\\le\\dfrac i{\\mu-\\lambda}$ を示し，$\\omega_1$ を求めよ．\n\\item $\\lambda=1$，$\\mu=2$ のとき，$\\omega_2$ を求めよ．\n\\item $\\lambda=\\mu$ のとき，個体数が $1$ から出発して，いつか $0$ になる確率と，$\\omega_1$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最初の滞在時間の平均 $1/(\\lambda_i+\\mu_i)$ と，飛び先での残り平均時間の和．　(2) $\\dfrac{(k-1)!}{2^kk!}=\\dfrac1{k2^k}$ の和で $\\log2$．　(3) $\\omega_1=\\tfrac13+\\tfrac13\\omega_2$ から $\\omega_2=3\\log2-1$．$2\\to1$ の平均時間は $\\sum_{k\\ge2}\\dfrac{(1/2)^{k-2}}{2k}=2\\log2-1$ で，$\\omega_2=\\log2+(2\\log2-1)$ と一致．"
+   "tex": "(1) 証明 (2) 証明，$\\omega_1=\\dfrac1\\lambda\\log\\dfrac\\mu{\\mu-\\lambda}$ (3) $3\\log2-1$ (4) 確率は $1$，$\\omega_1=\\infty$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\omega_i$ は各段の平均下降時間の和に分解でき，線形の場合は対数級数になる．"
+    "tex": "(1) $i$ から $0$ になるまでに，$i-1,i-2,\\dots,1$ を順に通る．$j$ にはじめて達してから，はじめて $j-1$ になるまでの時間の期待値は $\\tau_j$ なので，$\\omega_i=\\tau_1+\\cdots+\\tau_i$．$i$ から $i-1$ になるまでの時間を，最初の変化で分けると，$i+1$ に変わったときは，$i$ に戻るまでと，$i-1$ になるまでの時間が加わるので\n\\[\\tau_i=\\frac1{i(\\lambda+\\mu)}+\\frac\\lambda{\\lambda+\\mu}(\\tau_{i+1}+\\tau_i).\\]\n両辺を $i(\\lambda+\\mu)$ 倍して整理すると，$i\\mu\\tau_i=1+i\\lambda\\tau_{i+1}$．（$\\tau_i$ が有限なら，整理は正しい．$\\tau_i=\\infty$ なら，$\\tau_{i+1}=\\infty$ であることを示せばよい．$\\tau_{i+1}<\\infty$ とする．$i$ から出発し，$i+1$ に変わっては $i$ に戻ることをくり返す回数は，$m$ 回以上である確率が $\\left(\\frac\\lambda{\\lambda+\\mu}\\right)^m$ なので期待値は有限で，1回にかかる時間の期待値も有限だから，$\\tau_i<\\infty$ となり，矛盾する．）\n\n(2) $0$ になるまでの時間を $\\mathcal T$，時刻 $t$ の個体数を $N_t$ とすると，$P(\\mathcal T>t)=P(N_t\\ge1)\\le E[N_t]=ie^{-(\\mu-\\lambda)t}$．よって $\\omega_i=\\int_0^\\infty P(\\mathcal T>t)dt\\le\\frac i{\\mu-\\lambda}$．\n\n(1) から $\\tau_i=\\frac1{i\\mu}+\\frac\\lambda\\mu\\tau_{i+1}$ で，くり返し使うと\n\\[\\tau_1=\\sum_{k=1}^m\\frac1{k\\mu}\\left(\\frac\\lambda\\mu\\right)^{k-1}+\\left(\\frac\\lambda\\mu\\right)^m\\tau_{m+1}.\\]\n$0\\le\\tau_{m+1}\\le\\omega_{m+1}\\le\\frac{m+1}{\\mu-\\lambda}$ なので，$m\\to\\infty$ で最後の項は $0$ に収束する．よって\n\\[\\omega_1=\\tau_1=\\frac1\\lambda\\sum_{k=1}^\\infty\\frac1k\\left(\\frac\\lambda\\mu\\right)^k=-\\frac1\\lambda\\log\\left(1-\\frac\\lambda\\mu\\right)=\\boldsymbol{\\frac1\\lambda\\log\\frac\\mu{\\mu-\\lambda}}.\\]\n\n(3) (2) から $\\tau_1=\\omega_1=\\log2$．(1) で $i=1$ とすると $2\\tau_1=1+\\tau_2$ なので，$\\tau_2=2\\log2-1$．よって $\\omega_2=\\tau_1+\\tau_2=\\boldsymbol{3\\log2-1}$．\n\n(4) $i$ から出発して $0$ になる確率を $a_i$ とすると，$a_0=1$，$a_i=\\frac12a_{i+1}+\\frac12a_{i-1}$（$i\\ge1$）なので，$a_i-a_{i-1}$ は $i$ によらない．$0\\le a_i\\le1$ だから，この値は $0$ で，$a_i=1$．よって，$1$ から出発して $0$ になる\\textbf{確率は} $\\boldsymbol1$ である．\n\n一方，(1) から $\\tau_i=\\frac1{i\\mu}+\\tau_{i+1}$ で，$\\tau_{m+1}\\ge0$ だから，$\\tau_1\\ge\\sum_{k=1}^m\\frac1{k\\mu}$．$m\\to\\infty$ として $\\boldsymbol{\\omega_1=\\infty}$．"
    }
   ],
   "idea": {
-   "tex": "$\\omega_i$ は各段の平均下降時間の和に分解でき，線形の場合は対数級数になる．"
+   "tex": "個体数は1ずつしか減らないので，$0$ になるまでの時間は，1つ下がるまでの時間に分けられる．$\\tau_i$ の漸化式をくり返し使うと，級数が現れる．"
   },
   "methods": [],
   "tags": [

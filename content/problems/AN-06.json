@@ -5741,23 +5741,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "全射作用素のコンパクト摂動とシフト作用素の指数",
-  "topic": "全射作用素のコンパクト摂動とシフト作用素の指数",
+  "theme": "全射な作用素にコンパクト作用素を加える",
+  "topic": "全射な作用素にコンパクト作用素を加える",
   "statement": {
-   "tex": "$E,F$ をヒルベルト空間，$T:E\\to F$ を有界全射，$S:E\\to F$ をコンパクト作用素とする．\n\\begin{enumerate}\n\\item $S+T$ の値域が閉で，余次元が有限であることを示せ．\n\\item $E=F=\\ell^2$，$T$ を左シフト $(x_1,x_2,\\dots)\\mapsto(x_2,x_3,\\dots)$，$Sx=-x_1e_1$ とするとき，$\\ker(S+T)$ と $\\mathrm{coker}(S+T)$ の次元を求めよ．\n\\item 「$T$ 全射」を「$T$ 単射で値域稠密」に弱めると (1) が成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$E,F$ をヒルベルト空間，$T:E\\to F$ を全射な有界線形作用素，$S:E\\to F$ をコンパクト作用素とする．$1$ を恒等作用素とする．ヒルベルト空間 $H$ のコンパクト作用素 $C$ について，$1+C$ の値域は閉で，$1+C$ の核の次元と，$1+C$ の値域の余次元は，有限で等しいことを用いてよい．$\\ell^2$ の作用素 $L$ を $L(x_1,x_2,x_3,\\dots)=(x_2,x_3,\\dots)$ で定める．\n\\begin{enumerate}\n\\item $TR=1$ となる有界線形作用素 $R:F\\to E$ があることを示せ．\n\\item $T+S$ の値域は閉で，その余次元は有限であることを示せ．\n\\item $E=F=\\ell^2$ とし，$S$ をコンパクト作用素とする．$L+S$ の核の次元は，$L+S$ の値域の余次元より，ちょうど $1$ 大きいことを示せ．\n\\item (2) で，$T$ が全射という仮定を，$T$ が単射で，値域が稠密であるという仮定に替えると，成り立たないことを例で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 随伴 $T^*$ は下に有界，$T^*+S^*$ は単射に近い：核有限次元かつ値域閉，閉値域定理で戻す　(2) $(S+T)x=(x_2-x_1,x_3,x_4,\\dots)$，$\\dim\\ker=1$，$\\dim\\mathrm{coker}=0$（指数 $1$）　(3) $T=\\mathrm{diag}(1/n)$，$S=0$：値域は稠密だが閉でない"
+   "tex": "(1)(2)(3) 証明 (4) 例：$E=F=\\ell^2$，$T(x_1,x_2,x_3,\\dots)=\\left(x_1,\\dfrac{x_2}2,\\dfrac{x_3}3,\\dots\\right)$，$S=0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\|T^*y\\|\\geqq c\\|y\\|$ とコンパクト $S^*$ から，$\\|y_n\\|=1$，$(T^*+S^*)y_n\\to0$ なら部分列が収束．(3) $(1/n)$ は値域に入らない．"
+    "tex": "(1) $N$ を $T$ の核とし，$N^\\perp$ をその直交補空間とする．$T$ を $N^\\perp$ に制限した $T_0:N^\\perp\\to F$ は，有界な全単射なので，有界逆作用素の定理から，有界な逆をもつ．$R=T_0^{-1}:F\\to N^\\perp\\subset E$ とすると，$TR=1$．\n\n(2) $(T+S)R=1+SR$ で，$SR$ は $F$ のコンパクト作用素なので，$1+SR$ の値域 $W$ は閉で，余次元は有限である．$T+S$ の値域は $W$ を含むので，余次元は有限で，$W$ と，ある有限次元の部分空間の和である．閉部分空間と有限次元の部分空間の和は閉なので，$T+S$ の値域は閉である．\n\n(3) $R(x_1,x_2,\\dots)=(0,x_1,x_2,\\dots)$ とすると，$RLx=(0,x_2,x_3,\\dots)=x-x_1e_1$（$e_1=(1,0,0,\\dots)$）．よって，$R(L+S)=1+C$，$Cx=-x_1e_1+RSx$ で，$C$ は，階数 $1$ の作用素とコンパクト作用素の和なので，コンパクトである．\n\n・$R$ は単射なので，$1+C$ の核は $L+S$ の核に等しい．\n\n・$1+C$ の値域は，$L+S$ の値域 $W$ の，$R$ による像 $R(W)$ である．$R$ は $\\ell^2$ から $R(\\ell^2)=\\{x_1=0\\}$ の上への同型なので，$R(W)$ の $R(\\ell^2)$ の中での余次元は，$W$ の余次元に等しい．$R(\\ell^2)$ の $\\ell^2$ での余次元は $1$ なので，$1+C$ の値域の余次元は，$W$ の余次元に $1$ を加えたものである．\n\n用いてよい事実から，$1+C$ の核の次元と値域の余次元は等しいので，示す等式が得られる．\n\n(4) $\\boldsymbol{E=F=\\ell^2}$，$\\boldsymbol{T(x_1,x_2,x_3,\\dots)=\\left(x_1,\\frac{x_2}2,\\frac{x_3}3,\\dots\\right)}$，$\\boldsymbol{S=0}$ とする．$T$ は単射で，値域は，有限個の成分を除いて $0$ の元をすべて含むので稠密である．$\\left(1,\\frac12,\\frac13,\\dots\\right)\\in\\ell^2$ が値域に属するなら，$x=(1,1,1,\\dots)\\in\\ell^2$ となり，矛盾するので，値域は $\\ell^2$ に等しくない．値域は稠密で全体でないので，閉でない．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\|T^*y\\|\\geqq c\\|y\\|$ とコンパクト $S^*$ から，$\\|y_n\\|=1$，$(T^*+S^*)y_n\\to0$ なら部分列が収束．(3) $(1/n)$ は値域に入らない．"
+   "tex": "$(T+S)R=1+SR$ は，恒等作用素とコンパクト作用素の和である．(3) では，$L$ の右逆である右シフトを左から掛ける．"
   },
   "methods": [],
   "tags": [
@@ -24729,23 +24729,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "ノイマン級数とスペクトル半径：$\\|A\\|=2$ でスペクトル半径 1 の行列とヴォルテラ作用素のレゾルベント",
-  "topic": "ノイマン級数とスペクトル半径：$\\|A\\|=2$ でスペクトル半径 1 の行列とヴォルテラ作用素のレゾルベント",
+  "theme": "$0$ から $s$ までの積分で定まる作用素",
+  "topic": "$0$ から $s$ までの積分で定まる作用素",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $A=\\begin{pmatrix}0&2\\\\1/2&0\\end{pmatrix}$（ユークリッドノルム）について $\\|A\\|$，$A^2$，$\\lim\\|A^n\\|^{1/n}$ を求め，$\\sigma(A)$ と比較せよ．また $R(\\lambda)=(\\lambda I-A)^{-1}$ がレゾルベント方程式 $R(\\lambda)-R(\\mu)=(\\mu-\\lambda)R(\\lambda)R(\\mu)$ をみたすことを確かめよ．\n\\item $C[0,1]$ 上のヴォルテラ作用素 $(Vx)(s)=\\int_0^sx(t)dt$ について $\\|V^n\\|=1/n!$ を示し，$\\sigma(V)=\\{0\\}$ を導け．\n\\item $\\lambda\\neq0$ に対し $(\\lambda I-V)^{-1}y(s)=\\frac{y(s)}\\lambda+\\frac1{\\lambda^2}\\int_0^se^{(s-t)/\\lambda}y(t)\\,dt$ を示せ．\n\\end{enumerate}"
+   "tex": "$C[0,1]$ を，$[0,1]$ の上の複素数値連続関数の全体に，ノルム $\\|x\\|=\\max|x(s)|$ を入れたバナッハ空間とし，$1$ を恒等作用素とする．有界線形作用素 $V$ を $(Vx)(s)=\\displaystyle\\int_0^sx(t)\\,dt$ で定める．有界線形作用素 $T$ について，$\\displaystyle\\sum_{n=0}^\\infty\\|T^n\\|<\\infty$ なら，$1-T$ は有界な逆 $\\displaystyle\\sum_{n=0}^\\infty T^n$ をもつことを用いてよい．\n\\begin{enumerate}\n\\item $n\\ge1$ とする．$(V^nx)(s)=\\displaystyle\\int_0^s\\frac{(s-t)^{n-1}}{(n-1)!}x(t)\\,dt$ を示し，$\\|V^n\\|$ を求めよ．\n\\item 複素数 $\\lambda$ で，$\\lambda-V$ が有界な逆をもたないものをすべて求めよ．また，$V$ は固有値をもたないことを示せ．\n\\item $\\lambda\\ne0$ のとき，$(\\lambda-V)^{-1}y$ を，$y$ の積分を使って表せ．\n\\item $k(s,t)$ を，$0\\le t\\le s\\le1$ の上の連続関数とする．どの $y\\in C[0,1]$ に対しても，$x(s)=y(s)+\\displaystyle\\int_0^sk(s,t)x(t)\\,dt$ をみたす $x\\in C[0,1]$ がただ1つあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 特異値は $2,\\tfrac12$ で $\\|A\\|=2$．$A^2=I$ なので $\\|A^{2k}\\|=1$，$\\|A^{2k+1}\\|=2$，$\\|A^n\\|^{1/n}\\to1$．$\\sigma(A)=\\{1,-1\\}$ でスペクトル半径 $1<\\|A\\|$．$R(\\lambda)-R(\\mu)=R(\\lambda)[(\\mu I-A)-(\\lambda I-A)]R(\\mu)$ で成立　(2) $V^nx(s)=\\int_0^s\\frac{(s-t)^{n-1}}{(n-1)!}x(t)dt$，$\\|V^n\\|=\\sup_s\\frac{s^n}{n!}=\\frac1{n!}$（$x\\equiv1$ で達成）．$(1/n!)^{1/n}\\to0$ でスペクトル半径 $0$．$|\\lambda|>0$ はすべてレゾルベント集合，$V$ は全射でないので $0\\in\\sigma(V)$　(3) ノイマン級数 $\\sum\\lambda^{-n-1}V^n$ の核 $\\sum_{n\\ge1}\\lambda^{-n-1}\\frac{(s-t)^{n-1}}{(n-1)!}=\\lambda^{-2}e^{(s-t)/\\lambda}$"
+   "tex": "(1) 証明，$\\dfrac1{n!}$ (2) $\\lambda=0$ だけ，証明 (3) $\\dfrac{y(s)}\\lambda+\\dfrac1{\\lambda^2}\\displaystyle\\int_0^se^{(s-t)/\\lambda}y(t)\\,dt$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|\\lambda|>\\|T\\|$ ではノイマン級数が収束するが，実際の収束域はスペクトル半径 $\\lim\\|T^n\\|^{1/n}$ で決まる．"
+    "tex": "(1) $n=1$ のときは明らかである．$n$ で成り立つとすると，積分の順序を入れ替えて\n\\[(V^{n+1}x)(s)=\\int_0^s\\int_0^r\\frac{(r-t)^{n-1}}{(n-1)!}x(t)\\,dt\\,dr=\\int_0^sx(t)\\int_t^s\\frac{(r-t)^{n-1}}{(n-1)!}dr\\,dt=\\int_0^s\\frac{(s-t)^n}{n!}x(t)\\,dt.\\]\nよって $|(V^nx)(s)|\\le\\|x\\|\\int_0^s\\frac{(s-t)^{n-1}}{(n-1)!}dt=\\frac{s^n}{n!}\\|x\\|\\le\\frac{\\|x\\|}{n!}$ で，$x=1$，$s=1$ で等号が成り立つから，$\\|V^n\\|=\\boldsymbol{\\frac1{n!}}$．\n\n(2) $\\lambda\\ne0$ のとき，$\\sum\\left\\|\\left(\\frac V\\lambda\\right)^n\\right\\|=\\sum\\frac1{|\\lambda|^nn!}<\\infty$ なので，$\\lambda-V=\\lambda\\left(1-\\frac V\\lambda\\right)$ は有界な逆をもつ．$\\lambda=0$ のとき，$Vx$ は $s=0$ で $0$ になるので，$V$ は全射でなく，逆をもたない．よって，$\\boldsymbol{\\lambda=0}$ \\textbf{だけ}である．\n\n$\\lambda\\ne0$ は固有値でない．$Vx=0$ なら，微分して $x=0$ なので，$0$ も固有値でない．\n\n(3) (2) から $(\\lambda-V)^{-1}y=\\frac y\\lambda+\\sum_{n=1}^\\infty\\frac{V^ny}{\\lambda^{n+1}}$．(1) を代入し，一様収束する級数の和と積分を入れ替えると\n\\[(\\lambda-V)^{-1}y(s)=\\frac{y(s)}\\lambda+\\int_0^s\\sum_{n=1}^\\infty\\frac{(s-t)^{n-1}}{\\lambda^{n+1}(n-1)!}y(t)\\,dt=\\boldsymbol{\\frac{y(s)}\\lambda+\\frac1{\\lambda^2}\\int_0^se^{(s-t)/\\lambda}y(t)\\,dt}.\\]\n\n(4) $(Kx)(s)=\\int_0^sk(s,t)x(t)dt$ とし，$|k|\\le M$ とする．$Kx$ が連続であることを示す．$s'<s$ のとき\n\\[|(Kx)(s)-(Kx)(s')|\\le M\\|x\\|(s-s')+\\|x\\|\\int_0^{s'}|k(s,t)-k(s',t)|dt\\]\nで，$k$ はコンパクト集合の上で一様連続なので，$s-s'\\to0$ で右辺は $0$ に収束する．よって，$K$ は $C[0,1]$ の有界線形作用素である．\n\n$|(K^nx)(s)|\\le\\frac{M^ns^n}{n!}\\|x\\|$ を帰納法で示す．$n=0$ では明らかである．$n$ で成り立てば，$|(K^{n+1}x)(s)|\\le M\\int_0^s\\frac{M^nt^n}{n!}\\|x\\|dt=\\frac{M^{n+1}s^{n+1}}{(n+1)!}\\|x\\|$．よって $\\sum\\|K^n\\|\\le e^M<\\infty$ で，$1-K$ は逆をもつ．方程式は $(1-K)x=y$ なので，解はただ1つある．"
    }
   ],
   "idea": {
-   "tex": "$|\\lambda|>\\|T\\|$ ではノイマン級数が収束するが，実際の収束域はスペクトル半径 $\\lim\\|T^n\\|^{1/n}$ で決まる．"
+   "tex": "$\\|V^n\\|$ は $n$ の階乗の逆数の速さで小さくなるので，どの $\\lambda\\ne0$ についても，$\\sum\\lambda^{-n}V^n$ が収束する．核を一般にしても，同じ速さの評価が成り立つ．"
   },
   "methods": [],
   "tags": [
