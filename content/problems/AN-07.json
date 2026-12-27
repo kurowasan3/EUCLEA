@@ -1560,23 +1560,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "移流拡散方程式の混合境界でのエネルギー減衰と移流の閾値",
-  "topic": "移流拡散方程式の混合境界でのエネルギー減衰と移流の閾値",
+  "theme": "流れのある拡散方程式のエネルギー",
+  "topic": "流れのある拡散方程式のエネルギー",
   "statement": {
-   "tex": "$c\\geqq0$ とし，$u(x,t)$ は\n\\[u_t=u_{xx}+cu_x\\ (0<x<1,\\ t>0),\\qquad u(0,t)=0,\\quad u_x(1,t)=0\\]\nの滑らかな解とする．$E(t)=\\frac12\\int_0^1u^2dx$．\n\\begin{enumerate}\n  \\item $E'(t)=-\\int_0^1u_x^2dx+\\dfrac c2u(1,t)^2$ を示せ．\n  \\item $0\\leqq c<2$ のとき $E(t)\\leqq E(0)e^{-\\kappa t}$ となる $\\kappa>0$ を1つ求めよ．（$u(0)=0$ のとき $\\int_0^1u^2\\leqq\\frac4{\\pi^2}\\int_0^1u_x^2$ を用いてよい．）\n\\end{enumerate}"
+   "tex": "$c\\ge0$ を定数とし，$u(x,t)$ は，$0\\le x\\le1$，$t\\ge0$ で $C^2$ 級で\n\\[\\frac{\\partial u}{\\partial t}=\\frac{\\partial^2u}{\\partial x^2}+c\\frac{\\partial u}{\\partial x},\\qquad u(0,t)=0,\\quad\\frac{\\partial u}{\\partial x}(1,t)=0\\]\nをみたすとする．$E(t)=\\dfrac12\\displaystyle\\int_0^1u(x,t)^2dx$ とおく．$[0,1]$ で $C^1$ 級の関数 $\\varphi$ が $\\varphi(0)=0$ をみたすとき，$\\displaystyle\\int_0^1\\varphi^2dx\\le\\frac4{\\pi^2}\\int_0^1(\\varphi^\\prime)^2dx$ であることを用いてよい．\n\\begin{enumerate}\n\\item $E^\\prime(t)=-\\displaystyle\\int_0^1\\left(\\frac{\\partial u}{\\partial x}\\right)^2dx+\\frac c2u(1,t)^2$ を示せ．\n\\item $0\\le c<2$ のとき，$E(t)\\le E(0)e^{-\\kappa t}$（$t\\ge0$）となる，$u$ によらない定数 $\\kappa>0$ を1つ求めよ．\n\\item $c>2$ のとき，$[0,1]$ で $C^\\infty$ 級の関数 $\\varphi$ で，$\\varphi(0)=\\varphi^\\prime(1)=0$，$-\\displaystyle\\int_0^1(\\varphi^\\prime)^2dx+\\frac c2\\varphi(1)^2>0$ をみたすものがあることを示せ．\n\\item どの $c\\ge0$ についても，$c$ だけで決まる正の定数 $A,\\kappa$ で，$E(t)\\le Ae^{-\\kappa t}E(0)$（$t\\ge0$）となるものがあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\kappa=\\left(1-\\dfrac c2\\right)\\dfrac{\\pi^2}2$"
+   "tex": "(1)(3)(4) 証明 (2) 例：$\\kappa=\\dfrac{\\pi^2}2\\left(1-\\dfrac c2\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $E'=\\int u(u_{xx}+cu_x)=[uu_x]_0^1-\\int u_x^2+\\frac c2[u^2]_0^1=-\\int u_x^2+\\frac c2u(1)^2$．\n\n(2) $u(1)=\\int_0^1u_x$ よりシュワルツで $u(1)^2\\leqq\\int u_x^2$．よって $E'\\leqq-(1-\\frac c2)\\int u_x^2\\leqq-(1-\\frac c2)\\frac{\\pi^2}4\\int u^2=-(1-\\frac c2)\\frac{\\pi^2}2E$．グロンウォール．"
+    "tex": "$x$ についての偏導関数を $u_x$ のように書く．\n\n(1) $E'(t)=\\int_0^1uu_t\\,dx=\\int_0^1u(u_{xx}+cu_x)dx=[uu_x]_0^1-\\int_0^1u_x^2dx+\\frac c2[u^2]_0^1$．$u(0,t)=0$，$u_x(1,t)=0$ なので，示す式になる．\n\n(2) $u(1,t)=\\int_0^1u_xdx$ とシュワルツの不等式から $u(1,t)^2\\le\\int_0^1u_x^2dx$．よって，$0\\le c<2$ では，用いてよい不等式から\n\\[E'(t)\\le-\\left(1-\\frac c2\\right)\\int_0^1u_x^2dx\\le-\\left(1-\\frac c2\\right)\\frac{\\pi^2}4\\int_0^1u^2dx=-\\kappa E(t),\\qquad\\boldsymbol{\\kappa=\\frac{\\pi^2}2\\left(1-\\frac c2\\right)}.\\]\n$\\frac d{dt}\\{e^{\\kappa t}E(t)\\}\\le0$ なので，$E(t)\\le E(0)e^{-\\kappa t}$．\n\n(3) $0<\\delta<1$ とし，$\\chi$ を，$[0,1]$ で $C^\\infty$ 級，$0\\le\\chi\\le1$，$0\\le x\\le1-\\delta$ で $\\chi=1$，$\\chi(1)=0$ となる関数とする．$\\varphi(x)=\\int_0^x\\chi(s)ds$ とおくと，$\\varphi(0)=0$，$\\varphi'(1)=0$，$\\int_0^1(\\varphi')^2dx\\le1$，$\\varphi(1)\\ge1-\\delta$．よって，問題の式は $\\frac c2(1-\\delta)^2-1$ 以上で，$c>2$ なら，$\\delta$ を十分小さくとると正になる．（$u(x,0)=\\varphi(x)$ となる解があれば，(1) から $E'(0)>0$ で，$E$ は減少しない．）\n\n(4) $W(t)=\\frac12\\int_0^1e^{cx}u^2dx$ とおく．$e^{cx}(u_{xx}+cu_x)=(e^{cx}u_x)_x$ なので\n\\[W'(t)=\\int_0^1u\\,(e^{cx}u_x)_x\\,dx=[e^{cx}uu_x]_0^1-\\int_0^1e^{cx}u_x^2dx=-\\int_0^1e^{cx}u_x^2dx.\\]\n$1\\le e^{cx}\\le e^c$ と，用いてよい不等式から\n\\[\\int_0^1e^{cx}u_x^2dx\\ge\\int_0^1u_x^2dx\\ge\\frac{\\pi^2}4\\int_0^1u^2dx\\ge\\frac{\\pi^2}{4e^c}\\int_0^1e^{cx}u^2dx=\\frac{\\pi^2}{2e^c}W(t).\\]\n$\\kappa=\\frac{\\pi^2}{2e^c}$ とおくと，$W'(t)\\le-\\kappa W(t)$ なので $W(t)\\le W(0)e^{-\\kappa t}$．$E(t)\\le W(t)$，$W(0)\\le e^cE(0)$ から，$E(t)\\le e^ce^{-\\kappa t}E(0)$．$A=e^c$ とすればよい．"
    }
   ],
   "idea": {
-   "tex": "(1) $E'=\\int u(u_{xx}+cu_x)=[uu_x]_0^1-\\int u_x^2+\\frac c2[u^2]_0^1=-\\int u_x^2+\\frac c2u(1)^2$．\n\n(2) $u(1)=\\int_0^1u_x$ よりシュワルツで $u(1)^2\\leqq\\int u_x^2$．よって $E'\\leqq-(1-\\frac c2)\\int u_x^2\\leqq-(1-\\frac c2)\\frac{\\pi^2}4\\int u^2=-(1-\\frac c2)\\frac{\\pi^2}2E$．グロンウォール．"
+   "tex": "$\\frac{\\partial^2u}{\\partial x^2}+c\\frac{\\partial u}{\\partial x}=e^{-cx}\\frac\\partial{\\partial x}\\left(e^{cx}\\frac{\\partial u}{\\partial x}\\right)$ なので，$e^{cx}$ を掛けたエネルギーを考えると，流れの項が消える．"
   },
   "methods": [],
   "tags": [

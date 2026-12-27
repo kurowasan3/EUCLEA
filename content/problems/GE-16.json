@@ -20125,23 +20125,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathbf{Z}_2$ 非輪状だが非輪状でないムーア空間 $M(\\mathbf{Z}_3,1)$ との積：体係数では $H(K\\times L;F)\\cong H(L;F)$",
-  "topic": "$\\mathbf{Z}_2$ 非輪状だが非輪状でないムーア空間 $M(\\mathbf{Z}_3,1)$ との積：体係数では $H(K\\times L;F)\\cong H(L;F)$",
+  "theme": "円周に円板を巻きつけた空間の積",
+  "topic": "円周に円板を巻きつけた空間の積",
   "statement": {
-   "tex": "$K=M(\\mathbf{Z}_3,1)=S^1\\cup_3e^2$（$H_0=\\mathbf{Z}$，$H_1=\\mathbf{Z}_3$，他は $0$）とする．\n\\begin{enumerate}\n\\item $H_r(K\\times K;\\mathbf{Z})$ を求め，$H(K\\times K)\\not\\cong H(K)$ を確かめよ．\n\\item $H_r(K\\times K;\\mathbf{Z}_2)$ と $H_r(K\\times K;\\mathbf{Z}_3)$ の次元を求めよ．\n\\item 体 $F$ について $H(K;F)\\cong H(\\mathrm{pt};F)$ ならば任意の複体 $L$ に対し $H(K\\times L;F)\\cong H(L;F)$ であることを示せ．\n\\end{enumerate}"
+   "tex": "整数 $m\\ge2$ に対し，$S^1$ に，2次元の円板を，その周が $S^1$ を $m$ 回まわる写像で貼り合わせた空間を $K_m$ とする．$m,n\\ge2$ とし，$m,n$ の最大公約数を $d$ とする．アーベル群 $A,B$ の，$\\mathbb Z$ の上のテンソル積とねじれ積を $A\\otimes B$，$\\operatorname{Tor}(A,B)$ とすると，$\\mathbb Z/m\\mathbb Z$ と $\\mathbb Z/n\\mathbb Z$ については，どちらも $\\mathbb Z/d\\mathbb Z$ と同型である．キュネットの公式を用いてよい．\n\\begin{enumerate}\n\\item $K_m\\times K_n$ の整係数ホモロジー群を求めよ．\n\\item $p$ を素数とする．$H_r(K_m\\times K_n;\\mathbb Z/p\\mathbb Z)$ の次元を $b_r$ とするとき，多項式 $\\displaystyle\\sum_rb_rt^r$ を，$m,n$ が $p$ の倍数かどうかで場合を分けて求めよ．\n\\item $p$ を，$m$ の約数でない素数とし，$L$ を CW 複体とする．射影 $K_m\\times L\\to L$ は，$\\mathbb Z/p\\mathbb Z$ を係数とするホモロジー群の同型を引き起こすことを示せ．\n\\item $m,n$ が互いに素のとき，$K_m$ と $K_n$ を1点で貼り合わせた空間 $K_m\\vee K_n$ と，$K_m\\times K_n$ について，包含写像 $K_m\\vee K_n\\to K_m\\times K_n$ は整係数ホモロジー群の同型を引き起こすが，2つの空間はホモトピー同値でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $H_0\\cong\\mathbf{Z}$，$H_1\\cong\\mathbf{Z}_3\\oplus\\mathbf{Z}_3$，$H_2\\cong\\mathbf{Z}_3\\otimes\\mathbf{Z}_3\\cong\\mathbf{Z}_3$，$H_3\\cong\\mathbf{Z}_3*\\mathbf{Z}_3\\cong\\mathbf{Z}_3$，他は $0$．$H(K)$ とは $H_1$ 以上で異なる．　(2) $\\mathbf{Z}_2$ 係数では $1,0,0,0,0$（$r=0,\\dots,4$）．$\\mathbf{Z}_3$ 係数では $H(K;\\mathbf{Z}_3)$ の次元が $1,1,1$ なので $(1+t+t^2)^2$ より $1,2,3,2,1$．　(3) 体上ではねじれ積が消え $H_r(K\\times L;F)\\cong\\bigoplus_{p+q=r}H_p(K;F)\\otimes_FH_q(L;F)=H_0(K;F)\\otimes_FH_r(L;F)\\cong H_r(L;F)$．"
+   "tex": "(1) $H_0\\cong\\mathbb Z$，$H_1\\cong\\mathbb Z/m\\mathbb Z\\oplus\\mathbb Z/n\\mathbb Z$，$H_2\\cong H_3\\cong\\mathbb Z/d\\mathbb Z$，ほかは $0$ (2) $m,n$ の両方が $p$ の倍数なら $(1+t+t^2)^2$，一方だけなら $1+t+t^2$，どちらも違えば $1$ (3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "整係数はキュネットの公式，体係数は $F$ 上のキュネットの公式（ねじれ積の項がない）で計算する．"
+    "tex": "胞体を使う鎖複体は $\\mathbb Z\\xrightarrow{m}\\mathbb Z\\xrightarrow{0}\\mathbb Z$ なので，$H_0(K_m)\\cong\\mathbb Z$，$H_1(K_m)\\cong\\mathbb Z/m\\mathbb Z$，ほかは $0$ である．\n\n(1) キュネットの公式から\n\\[H_r(K_m\\times K_n)\\cong\\bigoplus_{i+j=r}H_i(K_m)\\otimes H_j(K_n)\\oplus\\bigoplus_{i+j=r-1}\\operatorname{Tor}(H_i(K_m),H_j(K_n)).\\]\n$\\operatorname{Tor}$ が $0$ でないのは $i=j=1$ のときだけで，$r=3$ に現れる．よって，$\\boldsymbol{H_0\\cong\\mathbb Z}$，$\\boldsymbol{H_1\\cong\\mathbb Z/m\\mathbb Z\\oplus\\mathbb Z/n\\mathbb Z}$，$\\boldsymbol{H_2\\cong\\mathbb Z/d\\mathbb Z}$，$\\boldsymbol{H_3\\cong\\mathbb Z/d\\mathbb Z}$，ほかは $\\boldsymbol0$ である．\n\n(2) $\\mathbb Z/p\\mathbb Z$ を係数とすると，$m$ 倍写像は，$m$ が $p$ の倍数なら $0$，そうでなければ同型なので，$K_m$ の次元の多項式は，それぞれ $1+t+t^2$，$1$ である．体を係数とするキュネットの公式から，積の空間の多項式は積になるので，$m,n$ の\\textbf{両方が} $\\boldsymbol p$ \\textbf{の倍数なら} $\\boldsymbol{(1+t+t^2)^2}$，\\textbf{一方だけなら} $\\boldsymbol{1+t+t^2}$，\\textbf{どちらも違えば} $\\boldsymbol1$ である．\n\n(3) $F=\\mathbb Z/p\\mathbb Z$ とする．(2) から，$H_i(K_m;F)$ は，$i=0$ で $F$，ほかは $0$ である．$K_m$ から1点への写像は，$F$ を係数とするホモロジー群の同型を引き起こす．キュネットの公式の同型は写像と可換なので，射影 $K_m\\times L\\to\\{\\text{点}\\}\\times L$ は，$\\bigoplus_{i+j=r}H_i(K_m;F)\\otimes_FH_j(L;F)$ から $H_0(\\text{点};F)\\otimes_FH_r(L;F)$ への同型を引き起こす．\n\n(4) $d=1$ なので，(1) から，$K_m\\times K_n$ のホモロジー群は，$H_0\\cong\\mathbb Z$，$H_1\\cong\\mathbb Z/m\\mathbb Z\\oplus\\mathbb Z/n\\mathbb Z$ のほかは $0$ である．$K_m\\vee K_n$ のホモロジー群も，$H_0\\cong\\mathbb Z$，$H_1\\cong H_1(K_m)\\oplus H_1(K_n)$ のほかは $0$ である．$H_0$ では，包含写像は同型を引き起こす．$H_1$ では，包含写像のあとに，2つの射影の引き起こす写像 $H_1(K_m\\times K_n)\\to H_1(K_m)\\oplus H_1(K_n)$ を合成すると，恒等写像になる．よって，包含写像の引き起こす写像は単射で，位数 $mn$ の有限群の間の写像だから，同型である．\n\n一方，$\\pi_1(K_m)\\cong\\mathbb Z/m\\mathbb Z$ なので，$\\pi_1(K_m\\times K_n)\\cong\\mathbb Z/m\\mathbb Z\\times\\mathbb Z/n\\mathbb Z$ は可換な有限群である．ファン・カンペンの定理から，$\\pi_1(K_m\\vee K_n)$ は自由積 $(\\mathbb Z/m\\mathbb Z)*(\\mathbb Z/n\\mathbb Z)$ で，$m,n\\ge2$ だから可換でない．よって，ホモトピー同値でない．"
    }
   ],
   "idea": {
-   "tex": "整係数はキュネットの公式，体係数は $F$ 上のキュネットの公式（ねじれ積の項がない）で計算する．"
+   "tex": "(4) では，ホモロジー群の代わりに基本群を比べる．積の基本群は直積，1点で貼り合わせた空間の基本群は自由積である．"
   },
   "methods": [],
   "tags": [
@@ -24261,23 +24261,23 @@
   "field": "GE-16",
   "level": 4,
   "minutes": 40,
-  "theme": "3 つのトーラスを共通の円周で貼り合わせた空間のカップ積：$H^1\\otimes H^1\\to H^2$ は全射",
-  "topic": "3 つのトーラスを共通の円周で貼り合わせた空間のカップ積：$H^1\\otimes H^1\\to H^2$ は全射",
+  "theme": "トーラスを共通の円周で貼り合わせた空間",
+  "topic": "トーラスを共通の円周で貼り合わせた空間",
   "statement": {
-   "tex": "3 つのトーラス $T_j=S^1\\times S^1$（$j=1,2,3$）を $S^1\\times\\{p\\}$ に沿って同一視した空間を $X$ とする．\n\\begin{enumerate}\n  \\item $H^*(X;\\mathbb Z)$ を求めよ．\n  \\item カップ積構造を決定せよ．\n  \\item $X$ がベッチ数の等しい $T^2\\vee S^1\\vee S^1\\vee S^2\\vee S^2$ とホモトピー同値でないことを示せ．\n\\end{enumerate}"
+   "tex": "$k\\ge2$ とし，$k$ 個のトーラス $T_1,\\dots,T_k$（$T_j=S^1\\times S^1$）を，$S^1\\times\\{*\\}$ をすべて同一視して貼り合わせた空間を $X$ とする．$X$ は，$S^1$ と，$k$ 個の円周を1点で貼り合わせた空間 $B$ の積である．係数はすべて整数とする．$H^*(T_j)$ は，$H^1(T_j)$ の基底 $\\alpha,\\beta$（$\\alpha$ は第1成分，$\\beta$ は第2成分への射影による，$H^1(S^1)$ の生成元の引き戻し）と，$H^2(T_j)$ の生成元 $\\alpha\\beta$ で表され，$\\alpha^2=\\beta^2=0$ である．キュネットの公式を用いてよい．\n\\begin{enumerate}\n\\item $H^1(X)$，$H^2(X)$ と，カップ積 $H^1(X)\\times H^1(X)\\to H^2(X)$ を求めよ．\n\\item $x\\in H^1(X)$ を $0$ でない元とする．準同型 $H^1(X)\\to H^2(X)$，$y\\mapsto xy$ の像の階数を求めよ．\n\\item トーラス $1$ 個，$S^1$ を $k-1$ 個，$S^2$ を $k-1$ 個，1点で貼り合わせた空間を $Y$ とする．$X$ と $Y$ の整係数コホモロジー群が，各次数で同型かどうかを調べよ．また，$X$ と $Y$ はホモトピー同値でないことを示せ．\n\\item $f:X\\to X$ をホモトピー同値写像とし，$q:X\\to B$ を射影とする．$f^*$ は，$q^*(H^1(B))$ を $q^*(H^1(B))$ に写すことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $H^0=\\mathbb Z$，$H^1=\\mathbb Z^4$（$a,b_1,b_2,b_3$），$H^2=\\mathbb Z^3$（$t_1,t_2,t_3$）．　(2) $ab_j=t_j$，$b_ib_j=0$，$a^2=0$．　(3) $X$ のカップ積 $H^1\\times H^1\\to H^2$ の像は $\\mathbb Z^3$ 全体だが，ウェッジでは $\\mathbb Z$ のみ．"
+   "tex": "(1) $H^1(X)$ は $a,b_1,\\dots,b_k$ を基底とする階数 $k+1$，$H^2(X)$ は $ab_1,\\dots,ab_k$ を基底とする階数 $k$ の自由アーベル群で，$a^2=0$，$b_ib_j=0$，$b_ja=-ab_j$ (2) $x$ が $b_1,\\dots,b_k$ の1次結合のとき $1$，ほかは $k$ (3) 各次数で同型，証明 (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$X$ は各 $T_j$ にレトラクトするので，制限で各トーラスのカップ積に帰着．"
+    "tex": "(1) $a$ を，射影 $X\\to S^1$ による $H^1(S^1)$ の生成元の引き戻しとする．$H^1(B)$ は，$j$ 番目の円周に対応する元を基底とする階数 $k$ の自由アーベル群で，その基底の $q^*$ による像を $b_1,\\dots,b_k$ とする．$H^i(S^1)$ は自由なので，キュネットの公式から，$H^*(X)\\cong H^*(S^1)\\otimes H^*(B)$ で，$\\boldsymbol{H^1(X)}$ \\textbf{は} $\\boldsymbol{a,b_1,\\dots,b_k}$，$\\boldsymbol{H^2(X)}$ \\textbf{は} $\\boldsymbol{ab_1,\\dots,ab_k}$ \\textbf{を基底とする自由アーベル群}である．$a^2$ は $H^2(S^1)=0$ から，$b_ib_j$ は $H^2(B)=0$ から来るので，$\\boldsymbol{a^2=0}$，$\\boldsymbol{b_ib_j=0}$．1次の元の積は順序を替えると符号が変わるので，$\\boldsymbol{b_ja=-ab_j}$．\n\n(2) $x=ra+\\sum_js_jb_j$ とする．$xb_j=r\\,ab_j$，$xa=-\\sum_js_j\\,ab_j$．$r\\ne0$ なら，像は $r\\,ab_1,\\dots,r\\,ab_k$ を含むので，階数は $\\boldsymbol k$．$r=0$ なら，$xb_j=0$ で，$s_1,\\dots,s_k$ のうち $0$ でないものがあるから，像は $xa\\ne0$ で生成され，階数は $\\boldsymbol1$．すなわち，$x$ が $b_1,\\dots,b_k$ の1次結合のとき $1$，ほかは $k$ である．\n\n(3) $Y$ の $1$ 次以上のコホモロジー群は，貼り合わせた空間のものの直和なので，$H^1(Y)$ の階数は $2+(k-1)=k+1$，$H^2(Y)$ の階数は $1+(k-1)=k$，$H^0(Y)\\cong\\mathbb Z$，ほかは $0$ で，どれも自由だから，$X$ のコホモロジー群と\\textbf{各次数で同型}である．\n\n$c\\in H^1(Y)$ を，$k-1\\ge1$ 個の $S^1$ のうちの1つに対応する生成元とする．1点で貼り合わせた空間では，異なる空間から来る $1$ 次以上の元の積は $0$ で，$H^2(S^1)=0$ だから，$c^2=0$．よって，$c\\ne0$ で，$y\\mapsto cy$ の像の階数は $0$ である．ホモトピー同値写像があれば，カップ積を保つ同型 $H^*(Y)\\cong H^*(X)$ が得られ，$c$ に対応する $0$ でない $x\\in H^1(X)$ で，$y\\mapsto xy$ の像の階数が $0$ となるが，(2) に反する．\n\n(4) $f^*$ はカップ積を保つ同型なので，$x\\ne0$ と $f^*x$ について，それぞれを掛ける写像の像の階数は等しい．$q^*(H^1(B))$ は，$b_1,\\dots,b_k$ の1次結合の全体で，(2) と $k\\ge2$ から，$0$ と，像の階数が $1$ となる $x$ の全体に等しい．よって，$f^*$ はこの集合を，それ自身に写す．"
    }
   ],
   "idea": {
-   "tex": "$X$ は各 $T_j$ にレトラクトするので，制限で各トーラスのカップ積に帰着．"
+   "tex": "$X=S^1\\times B$ なので，$a$ は $S^1$ から，$b_j$ は $B$ から来る．$B$ は1次元なので，$b_ib_j=0$ である．"
   },
   "methods": [],
   "tags": [

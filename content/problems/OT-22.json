@@ -3703,23 +3703,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathrm{On}\\times\\mathrm{On}$ の標準整列順序と有限部分での番号の公式",
-  "topic": "$\\mathrm{On}\\times\\mathrm{On}$ の標準整列順序と有限部分での番号の公式",
+  "theme": "順序数の組を大きさの順に並べる",
+  "topic": "順序数の組を大きさの順に並べる",
   "statement": {
-   "tex": "$\\mathrm{On}\\times\\mathrm{On}$ 上に，$\\langle\\alpha,\\beta\\rangle\\prec\\langle\\gamma,\\delta\\rangle$ を「$\\max(\\alpha,\\beta)<\\max(\\gamma,\\delta)$，または最大値が等しく $\\beta<\\delta$，または最大値が等しく $\\beta=\\delta$ かつ $\\alpha<\\gamma$」で定める．\n\\begin{enumerate}\n\\item $\\prec$ が整列順序で，各元の前者全体が集合であることを示し，$(\\mathrm{On}\\times\\mathrm{On},\\prec)$ が $\\mathrm{On}$ と順序同型であることを示せ．\n\\item $\\omega\\times\\omega$ 上で $\\langle m,n\\rangle$ の番号（前者の個数）が $n<m$ なら $m^2+n$，$n\\geq m$ なら $n^2+n+m$ であることを示し，$\\langle3,5\\rangle$，$\\langle5,3\\rangle$ の番号を求めよ．また $\\langle\\omega,0\\rangle$ の前者全体の順序型を求めよ．\n\\item この順序を用いて $\\aleph_\\alpha\\cdot\\aleph_\\alpha=\\aleph_\\alpha$ を示せ．\n\\end{enumerate}"
+   "tex": "順序数の組について，$(\\alpha,\\beta)\\prec(\\gamma,\\delta)$ を，次のどれかが成り立つことと定める．\n\n・$\\max\\{\\alpha,\\beta\\}<\\max\\{\\gamma,\\delta\\}$\n\n・$\\max\\{\\alpha,\\beta\\}=\\max\\{\\gamma,\\delta\\}$ で，$\\beta<\\delta$\n\n・$\\max\\{\\alpha,\\beta\\}=\\max\\{\\gamma,\\delta\\}$ で，$\\beta=\\delta$，$\\alpha<\\gamma$\n\n順序数 $\\alpha$ を，$\\alpha$ より小さい順序数の全体の集合とみなす．基数は，濃度がそれより小さい順序数の濃度と等しくない順序数とし，集合 $A$ と濃度の等しい基数を $|A|$ と書く．無限の基数は，最大元をもたない順序数である．整列集合は，ただ1つの順序数と，順序を保って1対1に対応し，その順序数を順序型という．\n\\begin{enumerate}\n\\item $\\kappa$ を順序数とする．$\\prec$ は，集合 $\\kappa\\times\\kappa$ の整列順序であることを示せ．\n\\item 自然数（$0$ を含む）の組 $(m,n)$ について，$(k,l)\\prec(m,n)$ となる自然数の組 $(k,l)$ の個数を，$n<m$ の場合と $n\\ge m$ の場合に求めよ．\n\\item $\\kappa$ を無限の基数とする．$\\prec$ による $\\kappa\\times\\kappa$ の順序型は $\\kappa$ であることを示せ．\n\\item $A$ を無限集合とする．$A$ の元の有限列の全体の濃度は，$A$ の濃度に等しいことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 空でない部分類に対し，最大値の最小値，次に $\\beta$ の最小，次に $\\alpha$ の最小をとれば最小元．$\\langle\\alpha,\\beta\\rangle$ の前者は $(\\max+1)^2$ に含まれ集合．集合的な真の類の整列は $\\mathrm{On}$ と同型（ある順序数と同型なら $\\mathrm{On}\\times\\mathrm{On}$ が集合になる）　(2) 最大値 $k$ の対は $\\langle k,0\\rangle,\\dots,\\langle k,k-1\\rangle,\\langle0,k\\rangle,\\dots,\\langle k,k\\rangle$ の順で，それ以前に $k^2$ 個．$\\langle3,5\\rangle$ は $33$，$\\langle5,3\\rangle$ は $28$．$\\langle\\omega,0\\rangle$ の前者は $\\omega\\times\\omega$ 全体で型 $\\omega$　(3) 最小の反例 $\\alpha$ をとると $\\omega_\\alpha\\times\\omega_\\alpha$ の各元の前者は $(\\gamma+1)^2$（$\\gamma<\\omega_\\alpha$）に含まれ濃度 $<\\aleph_\\alpha$．よって順序型は $\\omega_\\alpha$ 以下で $\\aleph_\\alpha^2\\leq\\aleph_\\alpha$"
+   "tex": "(1)(3)(4) 証明 (2) $n<m$ のとき $m^2+n$，$n\\ge m$ のとき $n^2+n+m$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "最大値で層に分けると各層は集合で，前者は正方形に収まる．これがゲーデルの対応の核心．"
+    "tex": "(1) $(\\alpha,\\beta)$ に，3つの順序数の組 $(\\max\\{\\alpha,\\beta\\},\\beta,\\alpha)$ を対応させると，$\\prec$ は，これを左から順に比べる順序である．異なる組には異なるものが対応するので，$\\prec$ は全順序である．$\\kappa\\times\\kappa$ の空でない部分集合 $S$ について，$S$ の元のうち $\\max\\{\\alpha,\\beta\\}$ が最小のもの，その中で $\\beta$ が最小のもの，その中で $\\alpha$ が最小のものをとると，$S$ の最小元になる．よって，整列順序である．\n\n(2) 最大値が $M$ より小さい組は $M^2$ 個ある．最大値が $M$ の組は，$(M,0),(M,1),\\dots,(M,M-1),(0,M),(1,M),\\dots,(M,M)$ の順に並ぶ．$n<m$ のとき，$M=m$ で，$(m,n)$ の前に，最大値が同じ組は $n$ 個あるので，$\\boldsymbol{m^2+n}$ 個．$n\\ge m$ のとき，$M=n$ で，前に $n+m$ 個あるので，$\\boldsymbol{n^2+n+m}$ 個．\n\n(3) 順序型を $\\theta$ とする．$\\alpha\\mapsto(\\alpha,0)$ は単射なので，$|\\theta|=|\\kappa\\times\\kappa|\\ge\\kappa$ で，$\\theta\\ge\\kappa$．$\\theta=\\kappa$ とならない無限の基数があるとし，その最小のものを $\\kappa$ とする．$\\theta>\\kappa$ なので，$(\\alpha,\\beta)\\in\\kappa\\times\\kappa$ で，それより前にある組の全体の順序型が $\\kappa$ となるものがある．\n\n$\\gamma=\\max\\{\\alpha,\\beta\\}+1$ とすると，前にある組はすべて $\\gamma\\times\\gamma$ に属する．$\\kappa$ は最大元をもたないので，$\\gamma<\\kappa$ で，$|\\gamma|<\\kappa$．$\\gamma$ が有限なら，$\\gamma\\times\\gamma$ は有限である．$\\gamma$ が無限なら，$\\kappa$ が最小であることから，$|\\gamma|\\times|\\gamma|$ の順序型は $|\\gamma|$ なので，$|\\gamma\\times\\gamma|=|\\gamma|<\\kappa$．どちらの場合も，前にある組の全体の濃度は $\\kappa$ より小さく，その順序型が $\\kappa$ であることに反する．\n\n(4) $\\kappa=|A|$ とし，$A$ の代わりに $\\kappa$ で考える．(3) から，全単射 $g:\\kappa\\times\\kappa\\to\\kappa$ がある．長さ $n\\ge1$ の列の全体 $\\kappa^n$ から $\\kappa$ への単射 $g_n$ を，$g_1$ を恒等写像，$g_{n+1}(a_1,\\dots,a_{n+1})=g(g_n(a_1,\\dots,a_n),a_{n+1})$ で定める．$g_n$ が単射なら，$g_{n+1}$ も単射である．空の列には $(0,0)$ を，長さ $n\\ge1$ の列 $s$ には $(n,g_n(s))$ を対応させると，有限列の全体から $\\kappa\\times\\kappa$ への単射になる（$\\kappa$ は自然数をすべて含む）．よって，有限列の全体の濃度は $|\\kappa\\times\\kappa|=\\kappa$ 以下で，長さ $1$ の列だけで $\\kappa$ 個あるから，$\\kappa$ に等しい．"
    }
   ],
   "idea": {
-   "tex": "最大値で層に分けると各層は集合で，前者は正方形に収まる．これがゲーデルの対応の核心．"
+   "tex": "$(\\alpha,\\beta)$ より前にある組は，$\\max\\{\\alpha,\\beta\\}+1$ の2つの積に含まれる．(3) では，成り立たない最小の無限の基数を考える．"
   },
   "methods": [],
   "tags": [

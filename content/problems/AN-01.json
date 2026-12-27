@@ -4275,23 +4275,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 45,
-  "theme": "オイラーの同次関数定理 $xf_x+yf_y=kf$ と $\\int_0^\\infty x^{s-1}/(1+x^m)dx=\\frac{\\pi}{m\\sin(\\pi s/m)}$",
-  "topic": "オイラーの同次関数定理 $xf_x+yf_y=kf$ と $\\int_0^\\infty x^{s-1}/(1+x^m)dx=\\frac{\\pi}{m\\sin(\\pi s/m)}$",
+  "theme": "同次関数と広義積分",
+  "topic": "同次関数と広義積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb R^2\\setminus\\{0\\}$ 上の $C^1$ 級関数 $f$ が $xf_x+yf_y=kf$ を満たすことと，任意の $\\lambda>0$ で $f(\\lambda x,\\lambda y)=\\lambda^kf(x,y)$ となることが同値であることを示せ．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{x^{s-1}}{1+x^m}dx$（$m>0$）が収束する $s$ の範囲を求め，$t=\\frac{x^m}{1+x^m}$ の置換でベータ関数に帰着させて値を求めよ（$\\Gamma(z)\\Gamma(1-z)=\\frac\\pi{\\sin\\pi z}$ は既知としてよい）．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{dx}{1+x^4}$ と $\\displaystyle\\int_0^\\infty\\frac{\\sqrt x}{1+x^3}dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$k$ を実数とする．$\\mathbb R^2\\setminus\\{(0,0)\\}$ で定義された関数 $f$ が，すべての $r>0$ で $f(rx,ry)=r^kf(x,y)$ をみたすとき，$f$ は $k$ 次同次であるという．$a,b>0$ について $\\displaystyle\\int_0^1t^{a-1}(1-t)^{b-1}dt=\\dfrac{\\Gamma(a)\\Gamma(b)}{\\Gamma(a+b)}$ であること，$0<s<1$ について $\\Gamma(s)\\Gamma(1-s)=\\dfrac\\pi{\\sin\\pi s}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $C^1$ 級の関数 $f$ が $k$ 次同次であることは，$x\\dfrac{\\partial f}{\\partial x}+y\\dfrac{\\partial f}{\\partial y}=kf$ と同値であることを示せ．\n\\item $m>0$ とする．$\\displaystyle\\int_0^\\infty\\frac{x^{s-1}}{1+x^m}\\,dx$ が収束する実数 $s$ の範囲と，そのときの値を求めよ．\n\\item $k>0$ とし，$P$ を連続な $k$ 次同次の関数で，$x\\ge0,\\ y\\ge0,\\ (x,y)\\ne(0,0)$ で $P>0$ となるものとする．$I=\\displaystyle\\iint_{x\\ge0,\\,y\\ge0}\\frac{dx\\,dy}{1+P(x,y)}$ が収束する $k$ の範囲を求め，そのとき，$I$ を $J=\\displaystyle\\int_0^{\\pi/2}P(\\cos\\theta,\\sin\\theta)^{-2/k}\\,d\\theta$ を使って表せ．\n\\item $P(x,y)=(x^2+xy+y^2)^2$ のとき，(3) の $I$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $0<s<m$；$\\frac\\pi{m\\sin(\\pi s/m)}$　(3) $\\frac\\pi{2\\sqrt2}$，$\\frac\\pi3$"
+   "tex": "(1) 証明 (2) $0<s<m$，$\\dfrac\\pi{m\\sin\\frac{\\pi s}m}$ (3) $k>2$，$I=\\dfrac\\pi{k\\sin\\frac{2\\pi}k}J$ (4) $\\dfrac{\\pi^2}{6\\sqrt3}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $g(\\lambda)=\\lambda^{-k}f(\\lambda x,\\lambda y)$ とおくと $g'(\\lambda)=\\lambda^{-k-1}(xf_x+yf_y-kf)(\\lambda x,\\lambda y)$．\n(2) $0$ で $x^{s-1}$，$\\infty$ で $x^{s-1-m}$．$x=\\left(\\frac t{1-t}\\right)^{1/m}$，$dx=\\frac1mt^{1/m-1}(1-t)^{-1/m-1}dt$．値 $\\frac1mB\\left(\\frac sm,1-\\frac sm\\right)$．\n(3) $m=4,s=1$：$\\frac\\pi{4\\sin(\\pi/4)}$．$m=3,s=\\frac32$：$\\frac\\pi{3\\sin(\\pi/2)}$．"
+    "tex": "(1) $(x,y)\\ne(0,0)$ を固定し，$r>0$ について $g(r)=r^{-k}f(rx,ry)$ とおくと\n\\[g'(r)=r^{-k-1}\\left\\{rx\\,\\frac{\\partial f}{\\partial x}(rx,ry)+ry\\,\\frac{\\partial f}{\\partial y}(rx,ry)-kf(rx,ry)\\right\\}.\\]\n$f$ が $k$ 次同次なら，$g$ は定数 $f(x,y)$ なので，$r=1$ で $g'(1)=0$ から，示す式が得られる．逆に，示す式がすべての点で成り立てば，点 $(rx,ry)$ で使って $g'(r)=0$．よって $g(r)=g(1)=f(x,y)$ で，$f$ は $k$ 次同次である．\n\n(2) 被積分関数は正で，$x\\to+0$ では $x^{s-1}$，$x\\to\\infty$ では $x^{s-1-m}$ と同じ速さなので，収束するのは $s>0$，$s-m<0$，すなわち $\\boldsymbol{0<s<m}$ のときである．$t=\\frac{x^m}{1+x^m}$ とおくと，$x=\\left(\\frac t{1-t}\\right)^{1/m}$，$\\frac1{1+x^m}=1-t$，$\\frac{dx}x=\\frac1m\\cdot\\frac{dt}{t(1-t)}$ なので\n\\[\\int_0^\\infty\\frac{x^{s-1}}{1+x^m}dx=\\frac1m\\int_0^1t^{\\frac sm-1}(1-t)^{-\\frac sm}dt=\\frac1m\\Gamma\\left(\\frac sm\\right)\\Gamma\\left(1-\\frac sm\\right)=\\boldsymbol{\\frac\\pi{m\\sin\\frac{\\pi s}m}}.\\]\n\n(3) $p(\\theta)=P(\\cos\\theta,\\sin\\theta)$ とおく．$p$ は $0\\le\\theta\\le\\frac\\pi2$ で連続で正だから，正の最小値と最大値をもつ．被積分関数は正なので，極座標にして\n\\[I=\\int_0^{\\pi/2}\\left(\\int_0^\\infty\\frac{r\\,dr}{1+r^kp(\\theta)}\\right)d\\theta.\\]\n$\\rho=p(\\theta)^{1/k}r$ とおくと，内側の積分は $p(\\theta)^{-2/k}\\int_0^\\infty\\frac{\\rho\\,d\\rho}{1+\\rho^k}$．(2) で $s=2$，$m=k$ とすると，これが収束するのは $\\boldsymbol{k>2}$ のときで，$J$ は有限な正の数だから，$I$ の収束も同じである．このとき\n\\[\\boldsymbol{I=\\frac\\pi{k\\sin\\frac{2\\pi}k}J}.\\]\n\n(4) $P$ は連続な $4$ 次同次の関数で，$x,y\\ge0$，$(x,y)\\ne(0,0)$ で正である．$k=4$ なので，$\\frac\\pi{4\\sin\\frac\\pi2}=\\frac\\pi4$．また，$u=\\tan\\theta$ とおいて\n\\[J=\\int_0^{\\pi/2}\\frac{d\\theta}{\\cos^2\\theta+\\cos\\theta\\sin\\theta+\\sin^2\\theta}=\\int_0^\\infty\\frac{du}{1+u+u^2}=\\frac2{\\sqrt3}\\left[\\arctan\\frac{2u+1}{\\sqrt3}\\right]_0^\\infty=\\frac2{\\sqrt3}\\left(\\frac\\pi2-\\frac\\pi6\\right)=\\frac{2\\pi}{3\\sqrt3}.\\]\nよって $I=\\frac\\pi4\\cdot\\frac{2\\pi}{3\\sqrt3}=\\boldsymbol{\\frac{\\pi^2}{6\\sqrt3}}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $g(\\lambda)=\\lambda^{-k}f(\\lambda x,\\lambda y)$ とおくと $g'(\\lambda)=\\lambda^{-k-1}(xf_x+yf_y-kf)(\\lambda x,\\lambda y)$．\n(2) $0$ で $x^{s-1}$，$\\infty$ で $x^{s-1-m}$．$x=\\left(\\frac t{1-t}\\right)^{1/m}$，$dx=\\frac1mt^{1/m-1}(1-t)^{-1/m-1}dt$．値 $\\frac1mB\\left(\\frac sm,1-\\frac sm\\right)$．\n(3) $m=4,s=1$：$\\frac\\pi{4\\sin(\\pi/4)}$．$m=3,s=\\frac32$：$\\frac\\pi{3\\sin(\\pi/2)}$．"
+   "tex": "(3) では極座標にすると，$P=r^kP(\\cos\\theta,\\sin\\theta)$ となる．$\\theta$ を固定して $r$ を定数倍すると，$r$ についての積分は (2) の形になる．"
   },
   "methods": [],
   "tags": [

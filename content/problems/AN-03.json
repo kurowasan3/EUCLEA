@@ -16074,23 +16074,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "補解析集合の成分は可算個を除いて零集合で，一般の $\\omega_1$ 分解ではこれが破れることを示す",
-  "topic": "補解析集合の成分は可算個を除いて零集合で，一般の $\\omega_1$ 分解ではこれが破れることを示す",
+  "theme": "最初の非可算順序数の個数だけのボレル集合への分割",
+  "topic": "最初の非可算順序数の個数だけのボレル集合への分割",
   "statement": {
-   "tex": "$E\\subseteq\\mathbb{R}^n$ を有界な補解析集合，$E_\\xi$（$\\xi<\\omega_1$）をその成分とする．$E$ は可測であり，境界性定理（$E$ に含まれるボレル集合は可算個の成分の和に含まれる）を用いてよい．\n\\begin{enumerate}\n\\item $\\mu\\bigl(\\bigcup_{\\xi<\\eta}E_\\xi\\bigr)=\\mu(E)$ となる可算順序数 $\\eta$ が存在することを示せ．\n\\item (1) から，$\\mu(E_\\xi)>0$ となる $\\xi$ は可算個しかなく，$E\\setminus\\bigcup_{\\xi<\\eta}E_\\xi$ は零集合であることを示せ．\n\\item 連続体仮説の下で，$[0,1]=\\bigcup_{\\xi<\\omega_1}\\{x_\\xi\\}$ と 1 点集合に分けると，各成分は零集合だが (1) の結論は成り立たないことを確かめ，(1) の証明で補解析集合であることがどこで効いているか述べよ．\n\\end{enumerate}"
+   "tex": "$\\omega_1$ を最小の非可算順序数とする．$\\omega_1$ より小さい順序数は可算で，可算個の，$\\omega_1$ より小さい順序数の上限は $\\omega_1$ より小さい．$E\\subset\\mathbb R$ を有界な集合，$E_\\xi$（$\\xi<\\omega_1$）を，どの2つも交わらないボレル集合で，$E=\\displaystyle\\bigcup_{\\xi<\\omega_1}E_\\xi$ となるものとする（$E_\\xi=\\emptyset$ でもよい）．次の条件 (B) を考える．\n\n(B) $E$ に含まれるどのボレル集合 $B$ についても，$B\\subset\\displaystyle\\bigcup_{\\xi<\\eta}E_\\xi$ となる $\\eta<\\omega_1$ がある．\n\nルベーグ測度を $\\mu$ とする．ルベーグ可測な有界集合 $A$ について，$\\mu(A)$ は，$A$ に含まれるコンパクト集合の測度の上限に等しいことを用いてよい．\n\\begin{enumerate}\n\\item (B) が成り立ち，$E$ がルベーグ可測なら，$\\mu\\left(E\\setminus\\displaystyle\\bigcup_{\\xi<\\eta}E_\\xi\\right)=0$ となる $\\eta<\\omega_1$ があることを示せ．\n\\item (1) のとき，$\\mu(E)>0$ なら，$\\mu(E_\\xi)>0$ となる $\\xi$ があることを示せ．\n\\item (B) が成り立つとき，$E$ がボレル集合であることは，$E_\\xi\\ne\\emptyset$ となる $\\xi$ が可算個しかないことと同値であることを示せ．\n\\item $[0,1]$ の点の全体が，$\\omega_1$ より小さい順序数の全体と1対1に対応すると仮定する（連続体仮説）．(B) をみたさない $E$ と $E_\\xi$ の例で，$E$ がルベーグ可測であるが，(1)，(2)，(3) の結論がどれも成り立たないものを挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 完全集合 $P_k\\subseteq E$ で $\\mu(P_k)\\to\\mu(E)$ となるものがとれる．各 $P_k$ はボレルなので $P_k\\subseteq\\bigcup_{\\xi<\\eta_k}E_\\xi$．$\\eta=\\sup_k\\eta_k<\\omega_1$ とすれば $\\bigcup_kP_k\\subseteq\\bigcup_{\\xi<\\eta}E_\\xi\\subseteq E$ で測度が一致．　(2) 成分は互いに素なボレル集合で，$\\xi\\ge\\eta$ の成分は零集合 $E\\setminus\\bigcup_{\\xi<\\eta}E_\\xi$ に含まれる．正測度の成分は $\\xi<\\eta$ のものに限られ可算個．　(3) 任意の可算 $\\eta$ で $\\bigcup_{\\xi<\\eta}\\{x_\\xi\\}$ は可算で測度 0，全体は測度 1．(1) では境界性定理で内側の完全集合が可算個の成分に収まることが本質で，任意の $\\omega_1$ 分割ではこれが成り立たない．"
+   "tex": "(1)(2)(3) 証明 (4) 例：$E=[0,1]$，$E_\\xi=\\{x_\\xi\\}$（$\\xi\\mapsto x_\\xi$ は1対1の対応）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "完全集合による内側近似と境界性定理で可算段に押し込み，可算個の上限をとる．"
+    "tex": "(1) $k=1,2,\\dots$ に対し，コンパクト集合 $P_k\\subset E$ で，$\\mu(P_k)>\\mu(E)-\\frac1k$ となるものをとる．$P_k$ はボレル集合なので，(B) から，$P_k\\subset\\bigcup_{\\xi<\\eta_k}E_\\xi$ となる $\\eta_k<\\omega_1$ がある．$\\eta=\\sup_k\\eta_k$ とすると，$\\eta<\\omega_1$ で，すべての $k$ で $P_k\\subset\\bigcup_{\\xi<\\eta}E_\\xi$．$\\eta$ は可算なので，$\\bigcup_{\\xi<\\eta}E_\\xi$ は可算個のボレル集合の和集合で，ボレル集合である．よって\n\\[\\mu\\left(E\\setminus\\bigcup_{\\xi<\\eta}E_\\xi\\right)\\le\\mu(E)-\\mu(P_k)<\\frac1k\\]\nがすべての $k$ で成り立ち，左辺は $0$ である．\n\n(2) (1) の $\\eta$ をとると，可算加法性から $\\mu(E)=\\sum_{\\xi<\\eta}\\mu(E_\\xi)$．$\\mu(E)>0$ なら，ある $\\xi<\\eta$ で $\\mu(E_\\xi)>0$．\n\n(3) $E$ がボレル集合なら，(B) を $B=E$ に使うと，$E=\\bigcup_{\\xi<\\eta}E_\\xi$ となる $\\eta<\\omega_1$ がある．どの2つの $E_\\xi$ も交わらないので，$\\xi\\ge\\eta$ では $E_\\xi=\\emptyset$ で，$E_\\xi\\ne\\emptyset$ となる $\\xi$ は可算個である．逆に，$E_\\xi\\ne\\emptyset$ となる $\\xi$ が可算個なら，$E$ は可算個のボレル集合の和集合なので，ボレル集合である．\n\n(4) $\\xi\\mapsto x_\\xi$ を，$\\omega_1$ より小さい順序数の全体から $[0,1]$ への1対1の対応とし，$\\boldsymbol{E=[0,1]}$，$\\boldsymbol{E_\\xi=\\{x_\\xi\\}}$ とする．$E$ はルベーグ可測で，$E_\\xi$ は，どの2つも交わらないボレル集合である．\n\n・どの $\\eta<\\omega_1$ についても，$\\bigcup_{\\xi<\\eta}E_\\xi$ は可算集合で，$E\\setminus\\bigcup_{\\xi<\\eta}E_\\xi$ の測度は $1$ なので，(1) の結論は成り立たない．\n\n・$\\mu(E)=1>0$ であるが，$\\mu(E_\\xi)=0$ なので，(2) の結論は成り立たない．\n\n・$E$ はボレル集合であるが，$E_\\xi\\ne\\emptyset$ となる $\\xi$ は非可算個なので，(3) の結論は成り立たない．\n\n(B) は，$B=[0,1]$ が可算個の $E_\\xi$ で覆われないので，成り立たない．"
    }
   ],
   "idea": {
-   "tex": "完全集合による内側近似と境界性定理で可算段に押し込み，可算個の上限をとる．"
+   "tex": "$E$ を内側から可算個のコンパクト集合で近似し，それぞれに (B) を使う．得られた可算個の順序数の上限をとる．"
   },
   "methods": [],
   "tags": [

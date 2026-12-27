@@ -3579,23 +3579,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "重み付き部分和作用素 $y_n=n^{-\\alpha}\\sum_{j\\le n}x_j$：$\\alpha>1$ でヒルベルト＝シュミット，$\\alpha=2$ で固有値 $\\frac1{m^2}$（固有ベクトルの減衰 $x_n\\sim\\frac C{n^2}$）",
-  "topic": "重み付き部分和作用素 $y_n=n^{-\\alpha}\\sum_{j\\le n}x_j$：$\\alpha>1$ でヒルベルト＝シュミット，$\\alpha=2$ で固有値 $\\frac1{m^2}$（固有ベクトルの減衰 $x_n\\sim\\frac C{n^2}$）",
+  "theme": "部分和に $n^{-\\alpha}$ を掛ける作用素",
+  "topic": "部分和に $n^{-\\alpha}$ を掛ける作用素",
   "statement": {
-   "tex": "$\\ell^2$ 上で $(T_\\alpha x)_n=n^{-\\alpha}\\sum_{j=1}^nx_j$ とする．\n\\begin{enumerate}\n  \\item $T_\\alpha$ がヒルベルト＝シュミット作用素 $\\iff\\alpha>1$ を示せ．\n  \\item $\\alpha=2$ のとき，$\\lambda=\\frac1{m^2}$ に対し $x_j=0$（$j<m$），$x_m=1$ とし $\\lambda x_n=(T_2x)_n$ を解くと，$S_n=\\sum_{j\\le n}x_j$ が $S_n=S_{n-1}\\frac{n^2}{n^2-m^2}$ をみたすことを示せ．\n  \\item $S_n$ が収束し $x_n=O(n^{-2})$ となることを示し，$\\frac1{m^2}$ が固有値であることを導け．\n\\end{enumerate}"
+   "tex": "$\\alpha>0$ とし，複素数の列 $x=(x_1,x_2,\\dots)$ に対し，列 $T_\\alpha x$ を $(T_\\alpha x)_n=n^{-\\alpha}\\displaystyle\\sum_{j=1}^nx_j$ で定める．$\\ell^2$ の標準的な正規直交基底を $\\{e_j\\}$ とする．複素数 $\\lambda$ について，$T_\\alpha x=\\lambda x$ となる $0$ でない $x\\in\\ell^2$ があるとき，$\\lambda$ を $T_\\alpha$ の固有値という．\n\\begin{enumerate}\n\\item $\\displaystyle\\sum_{j=1}^\\infty\\|T_\\alpha e_j\\|^2<\\infty$ となる $\\alpha$ の範囲を求めよ．\n\\item $\\alpha>1$ のとき，$T_\\alpha$ の固有値は $\\dfrac1{m^\\alpha}$（$m=1,2,\\dots$）がすべてで，それぞれの固有空間は1次元であることを示せ．\n\\item $\\alpha=1$ のとき，$T_\\alpha$ は固有値をもたないことを示せ．\n\\item $\\alpha=2$ のとき，固有値 $1$ の固有ベクトルで，$x_1=1$ となるものを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\sum_n\\sum_{j\\le n}n^{-2\\alpha}=\\sum n^{1-2\\alpha}$　(2) 証明　(3) $\\prod_{k>m}(1-\\frac{m^2}{k^2})^{-1}$ は収束"
+   "tex": "(1) $\\alpha>1$ (2)(3) 証明 (4) $x_n=\\dfrac2{n(n+1)}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $x_n(\\frac1{m^2}-\\frac1{n^2})=\\frac{S_{n-1}}{n^2}$ で $x_n=\\frac{m^2S_{n-1}}{n^2-m^2}$．\n(3) $x_n=\\frac{m^2S_{n-1}}{n^2-m^2}=O(n^{-2})$．"
+    "tex": "(1) $T_\\alpha e_j$ の第 $n$ 成分は，$n\\ge j$ で $n^{-\\alpha}$，$n<j$ で $0$ なので\n\\[\\sum_j\\|T_\\alpha e_j\\|^2=\\sum_{n=1}^\\infty\\sum_{j=1}^nn^{-2\\alpha}=\\sum_{n=1}^\\infty n^{1-2\\alpha}.\\]\nこれが有限なのは $1-2\\alpha<-1$，すなわち $\\boldsymbol{\\alpha>1}$ のときである．\n\n$S_n=x_1+\\cdots+x_n$（$S_0=0$）とおく．$T_\\alpha x=\\lambda x$ は，すべての $n$ で $S_n=\\lambda n^\\alpha x_n$ と同値である．$\\lambda=0$ なら $S_n=0$ で，$x=0$ となるから，$0$ は固有値でない．$\\lambda\\ne0$，$x\\ne0$ とし，$x_m$ を $0$ でない最初の成分とすると，$S_m=x_m$ から $\\lambda=\\frac1{m^\\alpha}$．このとき，$n>m$ で，$S_n=\\frac{n^\\alpha}{m^\\alpha}(S_n-S_{n-1})$ から\n\\[S_n=\\frac{n^\\alpha}{n^\\alpha-m^\\alpha}S_{n-1},\\qquad x_n=\\frac{m^\\alpha}{n^\\alpha-m^\\alpha}S_{n-1}.\\qquad(*)\\]\n逆に，$x_1=\\cdots=x_{m-1}=0$ とし，$x_m$ を決めて $(*)$ で $x_n$ を定めると，$T_\\alpha x=\\frac1{m^\\alpha}x$ をみたす列になる．$\\frac1{m^\\alpha}$ は $m$ ごとに異なるので，固有値 $\\frac1{m^\\alpha}$ に対する $x$ は，$x_m$ の定数倍を除いてただ1つである．残るのは，$x\\in\\ell^2$ かどうかである．\n\n(2) $\\alpha>1$ とする．$\\frac{n^\\alpha}{n^\\alpha-m^\\alpha}=1+\\frac{m^\\alpha}{n^\\alpha-m^\\alpha}$ で，$\\sum_{n>m}\\frac{m^\\alpha}{n^\\alpha-m^\\alpha}$ は，$\\sum n^{-\\alpha}$ と比べて収束する．よって，$S_n$ は収束し，有界である．$(*)$ から，ある定数 $C$ で $|x_n|\\le Cn^{-\\alpha}$ となり，$x\\in\\ell^2$．したがって，$\\frac1{m^\\alpha}$ は固有値で，固有空間は1次元，ほかに固有値はない．\n\n(3) $\\alpha=1$ とする．固有値 $\\frac1m$ があるとし，$x_m=1$ とする．$n>m$ で $S_n=\\frac n{n-m}S_{n-1}\\ge S_{n-1}\\ge1$．さらに $\\frac n{n-m}\\ge\\frac n{n-1}$ なので，$S_n\\ge\\prod_{k=m+1}^n\\frac k{k-1}=\\frac nm$．よって $x_n=\\frac mnS_n\\ge1$ となり，$x\\in\\ell^2$ に反する．固有値はない．\n\n(4) $(*)$ で $m=1$，$\\alpha=2$ とすると，$S_1=1$，$S_n=\\frac{n^2}{(n-1)(n+1)}S_{n-1}$ なので\n\\[S_n=\\prod_{k=2}^n\\frac k{k-1}\\cdot\\frac k{k+1}=n\\cdot\\frac2{n+1}.\\]\n$x_n=\\frac{S_n}{n^2}$ から $\\boldsymbol{x_n=\\frac2{n(n+1)}}$．"
    }
   ],
   "idea": {
-   "tex": "(2) $x_n(\\frac1{m^2}-\\frac1{n^2})=\\frac{S_{n-1}}{n^2}$ で $x_n=\\frac{m^2S_{n-1}}{n^2-m^2}$．\n(3) $x_n=\\frac{m^2S_{n-1}}{n^2-m^2}=O(n^{-2})$．"
+   "tex": "$0$ でない最初の成分に注目すると，固有値の候補が決まる．部分和 $S_n$ は，$S_n=S_{n-1}\\cdot\\frac{n^\\alpha}{n^\\alpha-m^\\alpha}$ をみたし，無限積の収束の問題になる．"
   },
   "methods": [],
   "tags": [
@@ -6446,23 +6446,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "正規直交基底の摂動による稠密性の十分条件と必要十分条件",
-  "topic": "正規直交基底の摂動による稠密性の十分条件と必要十分条件",
+  "theme": "正規直交基底に近いベクトルの列",
+  "topic": "正規直交基底に近いベクトルの列",
   "statement": {
-   "tex": "$\\{u_n\\}_{n\\ge1}$ をヒルベルト空間 $H$ の正規直交基底とする．\n\\begin{enumerate}\n\\item $\\sum\\|x_n-u_n\\|^2<1$ なら $\\{x_n\\}$ の張る空間が稠密であることを示せ．\n\\item $\\sum\\|x_n-u_n\\|^2=1$ では結論が成り立たない例を挙げよ．\n\\item $t\\in\\mathbb C$ として $x_n=u_n-tu_{n+1}$ とする．張る空間が稠密となる $t$ の条件を求めよ（$t\\ne0$ では (1) の仮定が成り立たないことに注意）．\n\\end{enumerate}"
+   "tex": "$H$ を可分な無限次元の複素ヒルベルト空間，$\\{u_n\\}_{n\\ge1}$ をその正規直交基底，$\\{x_n\\}_{n\\ge1}$ を $H$ のベクトルの列とし，$\\delta=\\displaystyle\\sum_{n=1}^\\infty\\|x_n-u_n\\|^2$ とおく．$\\{x_n\\}$ の有限個の1次結合の全体を $V$ とする．有界線形作用素 $C$ が $\\sum\\|Cu_n\\|^2<\\infty$ をみたすとき，$1+C$（$1$ は恒等作用素）の値域は閉で，$1+C$ の核の次元と，値域の余次元は，有限で等しいことを用いてよい．\n\\begin{enumerate}\n\\item $\\delta<\\infty$ のとき，$\\displaystyle\\sum_{n=1}^\\infty|c_n|^2<\\infty$ をみたす複素数の列 $\\{c_n\\}$ について，$\\sum c_nx_n$ は収束することを示せ．さらに，$\\delta<1$ なら，どの $y\\in H$ も，このような $\\{c_n\\}$ により，$y=\\sum c_nx_n$ とただ1通りに表されることを示せ．\n\\item $\\delta<\\infty$ とする．$V$ が $H$ で稠密であることは，「$\\sum|c_n|^2<\\infty$，$\\sum c_nx_n=0$ なら，すべての $c_n$ が $0$」と同値であることを示せ．\n\\item $\\delta=1$ で，$V$ が稠密でない例を挙げよ．\n\\item $t$ を複素数とし，$x_n=u_n-tu_{n+1}$ とする．$V$ が稠密であるための，$t$ の必要十分条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y\\perp x_n$ $(\\forall n)$ なら $\\|y\\|^2=\\sum|\\langle y,u_n\\rangle|^2=\\sum|\\langle y,u_n-x_n\\rangle|^2\\le\\|y\\|^2\\sum\\|u_n-x_n\\|^2$ で $y=0$．　(2) $x_1=0$，$x_n=u_n$ $(n\\ge2)$．　(3) $y\\perp x_n$ は $y_n=\\bar t\\,y_{n+1}$（$y_n=\\langle y,u_n\\rangle$）．$y_n=y_1\\bar t^{-(n-1)}$ が $\\ell^2$ に入るのは $|t|>1$ のときのみ．よって稠密 $\\Leftrightarrow|t|\\le1$．"
+   "tex": "(1)(2) 証明 (3) 例：$x_1=0$，$x_n=u_n$（$n\\ge2$） (4) $|t|\\le1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "直交補空間の元を係数列で表し，$\\ell^2$ に属するかで判定する．"
+    "tex": "(1) シュワルツの不等式から\n\\[\\sum_n|c_n|\\,\\|x_n-u_n\\|\\le\\left(\\sum|c_n|^2\\right)^{1/2}\\sqrt\\delta\\]\nなので，$\\sum c_n(x_n-u_n)$ は絶対収束する．$\\sum c_nu_n$ も収束するから，$\\sum c_nx_n$ は収束する．よって，$y=\\sum c_nu_n$ に $Cy=\\sum c_n(x_n-u_n)$ を対応させると，$C$ は $\\|C\\|\\le\\sqrt\\delta$ の有界線形作用素で，$T=1+C$ とすると，$T\\left(\\sum c_nu_n\\right)=\\sum c_nx_n$．\n\n$\\delta<1$ なら $\\|C\\|<1$ なので，$T$ は有界な逆をもつ全単射である．これは，どの $y$ も $\\sum c_nx_n$ とただ1通りに表されることを意味する．\n\n(2) $\\sum\\|Cu_n\\|^2=\\delta<\\infty$ なので，用いてよい事実から，$T$ の値域 $W$ は閉で，$T$ の核の次元と $W$ の余次元は等しい．$V\\subset W$ で，$W$ の元 $\\sum c_nx_n$ は $V$ の元の極限だから，$V$ の閉包は $W$ である．よって，$V$ が稠密であることは $W=H$，すなわち $W$ の余次元が $0$ であることと同値で，$T$ の核が $\\{0\\}$ であることと同値である．これは，示す条件である．\n\n(3) $\\boldsymbol{x_1=0}$，$\\boldsymbol{x_n=u_n}$（$n\\ge2$）とすると，$\\delta=\\|u_1\\|^2=1$ で，$V$ の元は $u_1$ と直交するので，$V$ は稠密でない．\n\n(4) $y\\in H$ が $V$ と直交することは，$y_n=\\langle y,u_n\\rangle$（$\\langle\\ ,\\ \\rangle$ は第1成分について線形とする）とすると，すべての $n$ で $y_n-\\overline t\\,y_{n+1}=0$ であることと同値である．$V$ が稠密であることは，このような $y$ が $0$ だけであることと同値である．\n\n$t=0$ なら $y_n=0$ で，稠密である．$t\\ne0$ なら $y_n=\\overline t^{\\,-(n-1)}y_1$ で，$y_1\\ne0$ のとき $\\sum|y_n|^2=|y_1|^2\\sum|t|^{-2(n-1)}$ が有限になるのは，$|t|>1$ のときに限る．よって，$|t|\\le1$ なら $y=0$ で稠密，$|t|>1$ なら $0$ でない $y$ があって稠密でない．条件は $\\boldsymbol{|t|\\le1}$ である．（$t\\ne0$ では $\\delta=\\infty$ なので，(1) も (2) も使えない．）"
    }
   ],
   "idea": {
-   "tex": "直交補空間の元を係数列で表し，$\\ell^2$ に属するかで判定する．"
+   "tex": "$u_n$ を $x_n$ に写す作用素 $T$ を考えると，$T-1$ の大きさは $\\sqrt\\delta$ 以下である．$V$ が稠密かどうかは，$T$ の値域で決まる．"
   },
   "methods": [],
   "tags": [
