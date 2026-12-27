@@ -6958,23 +6958,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 40,
-  "theme": "M/M/1 待ち行列のラプラス変換解（$\\lambda=1,\\mu=2$）と極限分布",
-  "topic": "M/M/1 待ち行列のラプラス変換解（$\\lambda=1,\\mu=2$）と極限分布",
+  "theme": "1つの窓口の待ち行列",
+  "topic": "1つの窓口の待ち行列",
   "statement": {
-   "tex": "単純待ち行列 $P_0'=-\\lambda P_0+\\mu P_1$，$P_j'=-(\\lambda+\\mu)P_j+\\lambda P_{j-1}+\\mu P_{j+1}$（$j\\ge1$），$P_j(0)=\\delta_{0j}$ で $\\lambda=1$，$\\mu=2$ とする．$\\hat P_j(s)$ を $P_j$ のラプラス変換とする．\n\\begin{enumerate}\n\\item 差分方程式の有界解 $\\hat P_j(s)=\\hat P_0(s)Z(s)^j$ を与える $Z(s)$ を明示し，$\\hat P_0(s)=\\dfrac1{s+1-2Z(s)}=\\dfrac{1-Z(s)}{s}$ を確かめよ．\n\\item アーベル型定理 $\\lim_{t\\to\\infty}P_j(t)=\\lim_{s\\to0}s\\hat P_j(s)$ を用いて $p_j=\\lim P_j(t)$ を求めよ．\n\\item $\\hat P_0(s)$ を $1/s$ の級数に展開し，$P_0(t)=1-t+\\tfrac32t^2+O(t^3)$ を示せ．これを微分方程式から直接 $P_0''(0)$ を求めて確かめよ．\n\\end{enumerate}"
+   "tex": "$\\lambda,\\mu>0$ とする．1つの窓口に客が率 $\\lambda$ で到着し，窓口に客がいるとき，率 $\\mu$ で1人ずつ処理が終わって去る．時刻 $t$ に窓口にいる客（処理中の客を含む）が $j$ 人である確率 $P_j(t)$ は\n\\[P_0^\\prime=-\\lambda P_0+\\mu P_1,\\qquad P_j^\\prime=-(\\lambda+\\mu)P_j+\\lambda P_{j-1}+\\mu P_{j+1}\\quad(j\\ge1)\\]\nをみたす．$t=0$ で客は $0$ 人とする．$s>0$ に対し $\\widehat P_j(s)=\\displaystyle\\int_0^\\infty e^{-st}P_j(t)dt$ とおく．$\\widehat{P_j^\\prime}(s)=s\\widehat P_j(s)-P_j(0)$ であること，$t\\to\\infty$ のとき $P_j(t)$ が収束し，その極限が $\\displaystyle\\lim_{s\\to+0}s\\widehat P_j(s)$ に等しいことを用いてよい．\n\\begin{enumerate}\n\\item $s>0$ とする．$\\mu z^2-(\\lambda+\\mu+s)z+\\lambda=0$ は，$0<z<1$ の範囲にただ1つの解 $z=Z(s)$ をもつことを示し，$\\widehat P_j(s)=\\dfrac{1-Z(s)}sZ(s)^j$（$j\\ge0$）であることを示せ．\n\\item $p_j=\\displaystyle\\lim_{t\\to\\infty}P_j(t)$ を，$\\lambda<\\mu$ のときと $\\lambda\\ge\\mu$ のときに分けて求めよ．\n\\item 客が1人いる時刻から始めて，初めて客が $0$ 人になるまでの時間を $T$ とする（$0$ 人にならないとき $T=\\infty$，$e^{-sT}=0$ とする）．$E[e^{-sT}]$（$s>0$）を $Z(s)$ で表せ．\n\\item $T<\\infty$ である確率を求めよ．また，$\\lambda<\\mu$ のとき，$T$ の期待値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2Z^2-(s+3)Z+1=0$ の小さい根 $Z(s)=\\dfrac{s+3-\\sqrt{(s+3)^2-8}}{4}$．$2Z^2=(s+3)Z-1$ より $(1-Z)(s+1-2Z)=s$ が成り立ち二つの表示は一致．　(2) $Z(0)=\\tfrac12$ なので $p_0=1-\\tfrac12=\\tfrac12$，$p_j=\\tfrac12\\cdot(\\tfrac12)^j=(\\tfrac12)^{j+1}$．　(3) $\\hat P_0=\\tfrac1s-\\tfrac1{s^2}+\\tfrac3{s^3}+\\dots$ から主張が従う．直接には $P_0'(0)=-\\lambda=-1$，$P_0''(0)=-\\lambda P_0'(0)+\\mu P_1'(0)=\\lambda^2+\\lambda\\mu=3$．"
+   "tex": "(1) 証明 (2) $\\lambda<\\mu$ なら $p_j=\\left(1-\\dfrac\\lambda\\mu\\right)\\left(\\dfrac\\lambda\\mu\\right)^j$，$\\lambda\\ge\\mu$ なら $p_j=0$ (3) $\\dfrac\\mu\\lambda Z(s)$ (4) $\\lambda\\le\\mu$ なら $1$，$\\lambda>\\mu$ なら $\\dfrac\\mu\\lambda$．期待値は $\\dfrac1{\\mu-\\lambda}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "差分方程式の特性根のうち $|Z|<1$ のものだけが有界性と両立し，境界条件 $j=0$ から $\\hat P_0$ が決まる．"
+    "tex": "(1) $h(z)=\\mu z^2-(\\lambda+\\mu+s)z+\\lambda$ とおく．$h(0)=\\lambda>0$，$h(1)=-s<0$ で，$h(z)\\to\\infty$（$z\\to\\infty$）だから，$h$ の2つの零点は，$0<z<1$ と $z>1$ に1つずつある．前者を $Z$，後者を $Z_1$ とする．\n\n$j\\ge1$ の方程式から，$\\mu\\widehat P_{j+1}-(\\lambda+\\mu+s)\\widehat P_j+\\lambda\\widehat P_{j-1}=0$（$P_j(0)=0$ を使った）なので，$\\widehat P_j=AZ^j+BZ_1^j$（$j\\ge0$）と書ける．$0\\le P_j\\le1$ から $0\\le\\widehat P_j\\le\\frac1s$ で，$Z<1<Z_1$ だから，$B=0$ である．よって $\\widehat P_j=\\widehat P_0Z^j$．$j=0$ の方程式から $s\\widehat P_0-1=-\\lambda\\widehat P_0+\\mu\\widehat P_0Z$，すなわち $(s+\\lambda-\\mu Z)\\widehat P_0=1$．$h(Z)=0$ から\n\\[(1-Z)(s+\\lambda-\\mu Z)=s+\\lambda-(\\lambda+\\mu+s)Z+\\mu Z^2=s\\]\nなので，$\\widehat P_0=\\frac{1-Z}s$．\n\n(2) $s\\to+0$ のとき，$h$ の零点は，$\\mu z^2-(\\lambda+\\mu)z+\\lambda=(z-1)(\\mu z-\\lambda)$ の零点 $1,\\frac\\lambda\\mu$ に近づくので，小さい方の零点 $Z(s)$ は $\\min\\left\\{1,\\frac\\lambda\\mu\\right\\}$ に近づく．$p_j=\\lim_{s\\to+0}(1-Z(s))Z(s)^j$ なので，$\\boldsymbol{\\lambda<\\mu}$ \\textbf{なら} $\\boldsymbol{p_j=\\left(1-\\frac\\lambda\\mu\\right)\\left(\\frac\\lambda\\mu\\right)^j}$，$\\boldsymbol{\\lambda\\ge\\mu}$ \\textbf{なら} $\\boldsymbol{p_j=0}$．\n\n(3) $f=E[e^{-sT}]$ とおく．客が1人のとき，次の変化までの時間は率 $\\lambda+\\mu$ の指数分布に従い，$e^{-s(\\text{時間})}$ の期待値は $\\frac{\\lambda+\\mu}{\\lambda+\\mu+s}$ で，変化は，それと独立に，確率 $\\frac\\mu{\\lambda+\\mu}$ で処理の終了，確率 $\\frac\\lambda{\\lambda+\\mu}$ で到着である．到着のときは客が2人になり，$0$ 人になるまでの時間は，2人から初めて1人になるまでの時間と，1人から初めて $0$ 人になるまでの時間の和で，これらは独立で，どちらも $T$ と同じ分布に従う．よって\n\\[f=\\frac{\\mu+\\lambda f^2}{\\lambda+\\mu+s},\\qquad\\lambda f^2-(\\lambda+\\mu+s)f+\\mu=0.\\]\n$f=\\frac\\mu\\lambda z$ とおくと，これは $\\frac\\mu\\lambda h(z)=0$ となるので，$f=\\frac\\mu\\lambda Z$ か $f=\\frac\\mu\\lambda Z_1$ である．$f$ の2次式の $f=1$ での値は $-s<0$ なので，$1$ は2つの解の間にあり，$f\\le1$ だから，$\\boldsymbol{E[e^{-sT}]=\\frac\\mu\\lambda Z(s)}$．\n\n(4) $s\\to+0$ とすると，$E[e^{-sT}]\\to P(T<\\infty)$ なので，(2) の極限から $P(T<\\infty)=\\frac\\mu\\lambda\\min\\left\\{1,\\frac\\lambda\\mu\\right\\}$．すなわち，$\\boldsymbol{\\lambda\\le\\mu}$ \\textbf{なら} $\\boldsymbol1$，$\\boldsymbol{\\lambda>\\mu}$ \\textbf{なら} $\\boldsymbol{\\frac\\mu\\lambda}$．\n\n$\\lambda<\\mu$ とする．(3) の方程式を $s$ で微分すると，$(2\\lambda f-\\lambda-\\mu-s)f'=f$．$s\\to+0$ のとき $f\\to1$ なので，$f'\\to-\\frac1{\\mu-\\lambda}$．$-f'(s)=E[Te^{-sT}]$ で，$s\\to+0$ のとき，これは単調に増加して $E[T]$ に近づくので，$E[T]=\\boldsymbol{\\frac1{\\mu-\\lambda}}$．"
    }
   ],
   "idea": {
-   "tex": "差分方程式の特性根のうち $|Z|<1$ のものだけが有界性と両立し，境界条件 $j=0$ から $\\hat P_0$ が決まる．"
+   "tex": "$\\widehat P_j$ は，$j$ についての漸化式をみたし，$j$ について有界である．(3) では，最初に起こることが到着か処理の終了かで分ける．客が2人の状態から $0$ 人になるまでの時間は，$T$ と同じ分布の独立な2つの時間の和である．"
   },
   "methods": [],
   "tags": [

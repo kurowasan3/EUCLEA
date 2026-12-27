@@ -9455,23 +9455,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "アフィン（疑似キリング）ベクトル場 $x\\partial_x+2z\\partial_z$ を全測地平面と放物柱面に制限し，全測地性がないと性質が失われることを示す",
-  "topic": "アフィン（疑似キリング）ベクトル場 $x\\partial_x+2z\\partial_z$ を全測地平面と放物柱面に制限し，全測地性がないと性質が失われることを示す",
+  "theme": "放物柱面に接するアフィンベクトル場",
+  "topic": "放物柱面に接するアフィンベクトル場",
   "statement": {
-   "tex": "$\\nabla_\\mu\\nabla_\\nu\\xi^\\omega+R_{\\lambda\\mu\\nu}{}^\\omega\\xi^\\lambda=0$ を満たすベクトル場を疑似キリング（アフィン）ベクトル場という．$E^3$ で $X=x\\partial_x+2z\\partial_z$ を考える．\n\\begin{enumerate}\n\\item $X$ はアフィンだがキリングでないことを示せ．\n\\item $X$ は平面 $y=0$ と放物柱面 $S:z=x^2$ に接することを示せ．平面上で制限がアフィンであることを確かめよ．\n\\item $S$ を座標 $(x,y)$ で表すと誘導計量は $(1+4x^2)dx^2+dy^2$，制限は $\\eta=x\\partial_x$ である．$\\bar\\nabla_x\\bar\\nabla_x\\eta^x$ を計算し，$\\eta$ が $S$ のアフィンベクトル場でないことを示せ．\n\\end{enumerate}"
+   "tex": "リーマン多様体の上の $C^\\infty$ 級のベクトル場 $\\xi$ が，$\\nabla_\\mu\\nabla_\\nu\\xi^\\omega+R_{\\lambda\\mu\\nu}{}^\\omega\\xi^\\lambda=0$ をみたすとき，$\\xi$ をアフィンベクトル場という（$\\nabla$ はレビ・チビタ接続，$R$ は曲率テンソルで，計量が平坦なら $R=0$）．$E^n$ を $n$ 次元ユークリッド空間とする．$E^3$ の座標を $(x,y,z)$ とし，$S$ を，$z=x^2$ で定まる曲面に $E^3$ の計量を制限したものとする．\n\\begin{enumerate}\n\\item $E^n$ のベクトル場 $\\xi$ がアフィンベクトル場であることは，直交座標についての成分がすべて，座標の1次以下の式であることと同値であることを示せ．\n\\item $S$ のどの点でも $S$ に接する，$E^3$ のアフィンベクトル場をすべて求めよ．\n\\item $s=\\displaystyle\\int_0^x\\sqrt{1+4t^2}\\,dt$ とおく．$(s,y)$ は，$S$ の計量を $ds^2+dy^2$ と表す座標であることを示せ．また，$E^3$ のベクトル場 $x\\dfrac\\partial{\\partial x}+2z\\dfrac\\partial{\\partial z}$ の $S$ への制限は，$S$ のアフィンベクトル場でないことを示せ．\n\\item (2) のベクトル場のうち，$S$ への制限が $S$ のアフィンベクトル場となるものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 成分が一次式なので $\\partial\\partial X=0$，$R=0$ でアフィン．$\\mathcal L_X\\delta=2dx^2+4dz^2\\ne0$ でキリングでない．　(2) $X(z-x^2)=2z-2x^2$ は $S$ 上で $0$．$y=0$ 上で $X=x\\partial_x+2z\\partial_z$ は平面の一次ベクトル場でアフィン（平面は全測地的）．　(3) $\\bar\\Gamma^x_{xx}=\\frac{4x}{1+4x^2}$，$\\bar\\nabla_x\\eta^x=\\frac{1+8x^2}{1+4x^2}$，$\\bar\\nabla_x\\bar\\nabla_x\\eta^x=\\frac{8x}{(1+4x^2)^2}\\ne0$（$x\\ne0$）．$S$ は平坦なので条件は $\\bar\\nabla\\bar\\nabla\\eta=0$ で，これが破れる．"
+   "tex": "(1)(3) 証明 (2) $(p_0+p_1x)\\dfrac\\partial{\\partial x}+(q_0+q_1x+q_2y+q_3z)\\dfrac\\partial{\\partial y}+(2p_0x+2p_1z)\\dfrac\\partial{\\partial z}$（係数は定数） (4) $(q_0+q_2y)\\dfrac\\partial{\\partial y}$（$q_0,q_2$ は定数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "全測地的ならガウスの方程式で曲率が一致し，共変微分も一致するので条件がそのまま制限される．"
+    "tex": "(1) $E^n$ の直交座標では，接続の係数も曲率も $0$ なので，条件は $\\frac{\\partial^2\\xi^\\omega}{\\partial x^\\mu\\partial x^\\nu}=0$（すべての $\\mu,\\nu,\\omega$）である．これは，各成分の1階の偏導関数が定数であること，すなわち，各成分が座標の1次以下の式であることと同値である．（この証明は，計量が $\\sum(dx^\\mu)^2$ と表される連結な座標の範囲で，そのまま成り立つ．）\n\n(2) (1) から，$\\xi=P\\frac\\partial{\\partial x}+Q\\frac\\partial{\\partial y}+R\\frac\\partial{\\partial z}$（$P,Q,R$ は1次以下の式）と書ける．$S$ に接する条件は，$z=x^2$ の上で $R-2xP=0$ となることである．$P=p_0+p_1x+p_2y+p_3z$，$R=r_0+r_1x+r_2y+r_3z$ とすると，すべての $x,y$ で\n\\[r_0+r_1x+r_2y+r_3x^2=2p_0x+2p_1x^2+2p_2xy+2p_3x^3.\\]\n係数を比べて，$p_2=p_3=0$，$r_0=r_2=0$，$r_1=2p_0$，$r_3=2p_1$．$Q$ には条件がない．よって\n\\[\\boldsymbol{(p_0+p_1x)\\frac\\partial{\\partial x}+(q_0+q_1x+q_2y+q_3z)\\frac\\partial{\\partial y}+(2p_0x+2p_1z)\\frac\\partial{\\partial z}}.\\]\n\n(3) $S$ の上で $dz=2x\\,dx$ なので，計量は $(1+4x^2)dx^2+dy^2=ds^2+dy^2$．$\\frac{ds}{dx}>0$ で，$x$ が実数全体を動くとき $s$ も実数全体を動くので，$(s,y)$ は $S$ 全体の座標である．よって，$S$ は平坦で，(1) から，$S$ のアフィンベクトル場は，$(s,y)$ についての成分が $s,y$ の1次以下の式であるものである．\n\n$x\\frac\\partial{\\partial x}+2z\\frac\\partial{\\partial z}$ は，(2) で $p_1=1$，ほかを $0$ としたものである．制限の $s$ 方向の成分は，$s$ をこのベクトル場で微分した $x\\sqrt{1+4x^2}$ である．これが $s,y$ の1次以下の式なら，$y$ によらないので $\\alpha s+\\beta$ と書け，$x$ で微分して\n\\[\\sqrt{1+4x^2}+\\frac{4x^2}{\\sqrt{1+4x^2}}=\\alpha\\sqrt{1+4x^2},\\quad\\text{すなわち}\\quad1+8x^2=\\alpha(1+4x^2).\\]\n$x=0$ から $\\alpha=1$ となるが，$x\\ne0$ で成り立たない．よって，アフィンベクトル場でない．\n\n(4) (2) のベクトル場の制限の成分は，$s$ 方向が $(p_0+p_1x)\\sqrt{1+4x^2}$，$y$ 方向が $q_0+q_1x+q_2y+q_3x^2$ である．\n\n$s$ 方向の成分が $\\alpha s+\\beta$ に等しいとし，$x$ で微分して $\\sqrt{1+4x^2}$ を掛けると，$p_1(1+4x^2)+4x(p_0+p_1x)=\\alpha(1+4x^2)$．$x$ の係数から $p_0=0$，定数項から $p_1=\\alpha$，$x^2$ の係数から $8p_1=4\\alpha$ なので，$p_1=0$．\n\n$y$ 方向の成分が $s,y$ の1次以下の式なら，$q_1x+q_3x^2=\\alpha's+\\beta'$ と書ける．$x$ で微分して $q_1+2q_3x=\\alpha'\\sqrt{1+4x^2}$．2乗して係数を比べると，$q_1^2=\\alpha'^2$，$q_1q_3=0$，$q_3^2=\\alpha'^2$．よって $q_1=q_3=0$．\n\n逆に，$p_0=p_1=q_1=q_3=0$ なら，制限の成分は $0$ と $q_0+q_2y$ で，アフィンベクトル場である．よって，$\\boldsymbol{(q_0+q_2y)\\frac\\partial{\\partial y}}$（$q_0,q_2$ は定数）．"
    }
   ],
   "idea": {
-   "tex": "全測地的ならガウスの方程式で曲率が一致し，共変微分も一致するので条件がそのまま制限される．"
+   "tex": "$S$ は平坦なので，座標 $(s,y)$ について (1) が使える．制限の成分が $s,y$ の1次以下の式になる条件を，$x$ の式として調べる．"
   },
   "methods": [],
   "tags": [

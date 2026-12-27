@@ -3432,23 +3432,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\frac1{h-\\cos z}$ の極・留数と $\\int_0^{2\\pi}\\frac{d\\theta}{(h-\\cos\\theta)^2}$",
-  "topic": "$\\frac1{h-\\cos z}$ の極・留数と $\\int_0^{2\\pi}\\frac{d\\theta}{(h-\\cos\\theta)^2}$",
+  "theme": "$\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{h-\\cos\\theta}$ と複素数の $h$",
+  "topic": "$\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{h-\\cos\\theta}$ と複素数の $h$",
   "statement": {
-   "tex": "$h\\geqq0$ とし $f(z)=h-\\cos z$ とする．\n\\begin{enumerate}\n  \\item $f$ の零点を $0\\leqq h<1$，$h=1$，$h>1$ の場合に分けて求め，位数を述べよ．\n  \\item $h>1$ のとき，各零点における $\\frac1f$ の留数を求めよ．\n  \\item $h>1$ のとき $z=e^{i\\theta}$ と置換して $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{h-\\cos\\theta}=\\frac{2\\pi}{\\sqrt{h^2-1}}$ を示せ．\n  \\item $h$ で微分して $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{(h-\\cos\\theta)^2}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$h$ を，$-1$ 以上 $1$ 以下の実数でない複素数とし，$F(h)=\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{h-\\cos\\theta}$ とおく．\n\\begin{enumerate}\n\\item $z^2-2hz+1=0$ の解のうち，ちょうど1つが $|z|<1$ をみたすことを示せ．\n\\item (1) の解を $w$ とする．$n=0,1,2,\\dots$ について，$\\displaystyle\\int_0^{2\\pi}\\frac{\\cos n\\theta}{h-\\cos\\theta}d\\theta$ を $w$ と $n$ で表せ．\n\\item $h$ が $h>1$ をみたす実数のとき，$F(h)$ と $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{(h-\\cos\\theta)^2}$ を，$h$ で表せ．\n\\item $-1<x<1$ とする．$\\varepsilon>0$ として，$\\varepsilon\\to0$ のときの $F(x+i\\varepsilon)$ と $F(x-i\\varepsilon)$ の極限を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0\\leqq h<1$：$2k\\pi\\pm\\arccos h$（1位）；$h=1$：$2k\\pi$（2位）；$h>1$：$2k\\pi\\pm i\\,\\mathrm{arccosh}\\,h$（1位）　(2) $2k\\pi\\pm i\\,\\mathrm{arccosh}\\,h$ で $\\pm\\dfrac{1}{i\\sqrt{h^2-1}}$　(3) 証明　(4) $\\dfrac{2\\pi h}{(h^2-1)^{3/2}}$"
+   "tex": "(1) 証明 (2) $\\dfrac{4\\pi w^{n+1}}{1-w^2}$ (3) $\\dfrac{2\\pi}{\\sqrt{h^2-1}}$，$\\dfrac{2\\pi h}{(h^2-1)^{3/2}}$ (4) 順に $-\\dfrac{2\\pi i}{\\sqrt{1-x^2}}$，$\\dfrac{2\\pi i}{\\sqrt{1-x^2}}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\cos z=h$．$h>1$ では $\\cos(iy)=\\cosh y$．$h=1$ では $f'=\\sin z=0$．\n(2) 留数 $\\frac1{f'(z_0)}=\\frac1{\\sin z_0}$，$\\sin(2k\\pi\\pm ia)=\\pm i\\sinh a=\\pm i\\sqrt{h^2-1}$．\n(3) $h-\\cos\\theta=-\\frac{z^2-2hz+1}{2z}$，単位円内の根 $h-\\sqrt{h^2-1}$ の留数．\n(4) $-\\frac d{dh}$．"
+    "tex": "(1) 2つの解の積は $1$ なので，解は $w,\\frac1w$ と書ける．$|w|=1$ なら，$w=e^{i\\varphi}$ と書けて，$h=\\frac12\\left(w+\\frac1w\\right)=\\cos\\varphi$ となり，$h$ についての仮定に反する．よって，$|w|$ と $\\left|\\frac1w\\right|$ の一方だけが $1$ より小さい．\n\n(2) $\\theta$ を $-\\theta$ に替えると $\\sin n\\theta$ の項は消えるので，$\\cos n\\theta$ を $e^{in\\theta}$ に替えてよい．$z=e^{i\\theta}$ とすると，$d\\theta=\\frac{dz}{iz}$，$h-\\cos\\theta=-\\frac{z^2-2hz+1}{2z}=-\\frac{(z-w)(z-\\frac1w)}{2z}$ なので，積分は\n\\[-\\frac2i\\int_{|z|=1}\\frac{z^n}{(z-w)(z-\\frac1w)}dz=-4\\pi\\cdot\\frac{w^n}{w-\\frac1w}=\\boldsymbol{\\frac{4\\pi w^{n+1}}{1-w^2}}.\\]\n（$h\\ne\\infty$ なので $w\\ne0$ で，$|z|<1$ にある極は $w$ だけである．）\n\n(3) $h>1$ のとき $w=h-\\sqrt{h^2-1}$ で，$\\frac1w-w=2\\sqrt{h^2-1}$．(2) で $n=0$ として $F(h)=\\frac{4\\pi}{\\frac1w-w}=\\boldsymbol{\\frac{2\\pi}{\\sqrt{h^2-1}}}$．$h>1$ で，被積分関数とその $h$ による導関数は連続なので，積分記号のもとで微分できて\n\\[\\int_0^{2\\pi}\\frac{d\\theta}{(h-\\cos\\theta)^2}=-F'(h)=\\boldsymbol{\\frac{2\\pi h}{(h^2-1)^{3/2}}}.\\]\n\n(4) $x=\\cos\\varphi$（$0<\\varphi<\\pi$）とする．$h=x\\pm i\\varepsilon$ に対する (1) の解を $w$ とする．$\\varepsilon\\to0$ のとき，方程式の2つの解は，$z^2-2xz+1=0$ の異なる解 $e^{i\\varphi},e^{-i\\varphi}$ に近づく．$w=\\rho e^{i\\psi}$（$\\rho<1$）とすると，$\\operatorname{Im}h=\\frac12\\left(\\rho-\\frac1\\rho\\right)\\sin\\psi$ で，$\\rho-\\frac1\\rho<0$ だから，$\\operatorname{Im}w$ の符号は $\\operatorname{Im}h$ の符号と反対である．よって，$h=x+i\\varepsilon$ のとき $w\\to e^{-i\\varphi}$，$h=x-i\\varepsilon$ のとき $w\\to e^{i\\varphi}$．$F(h)=\\frac{4\\pi}{\\frac1w-w}$ なので\n\\[F(x+i\\varepsilon)\\to\\frac{4\\pi}{e^{i\\varphi}-e^{-i\\varphi}}=\\frac{2\\pi}{i\\sin\\varphi}=\\boldsymbol{-\\frac{2\\pi i}{\\sqrt{1-x^2}}},\\qquad F(x-i\\varepsilon)\\to\\boldsymbol{\\frac{2\\pi i}{\\sqrt{1-x^2}}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\cos z=h$．$h>1$ では $\\cos(iy)=\\cosh y$．$h=1$ では $f'=\\sin z=0$．\n(2) 留数 $\\frac1{f'(z_0)}=\\frac1{\\sin z_0}$，$\\sin(2k\\pi\\pm ia)=\\pm i\\sinh a=\\pm i\\sqrt{h^2-1}$．\n(3) $h-\\cos\\theta=-\\frac{z^2-2hz+1}{2z}$，単位円内の根 $h-\\sqrt{h^2-1}$ の留数．\n(4) $-\\frac d{dh}$．"
+   "tex": "2つの解の積は $1$ で，$h=\\dfrac12\\left(w+\\dfrac1w\\right)$ である．$\\cos n\\theta$ を $e^{in\\theta}$ に替えて，単位円の上の積分に直す．"
   },
   "methods": [],
   "tags": [
@@ -9871,23 +9871,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\{f:\\mathbb H\\to\\mathbb H\\}$ は（$\\infty$ を許して）正規族，$f(i)=i$ を課すとコンパクト族",
-  "topic": "$\\{f:\\mathbb H\\to\\mathbb H\\}$ は（$\\infty$ を許して）正規族，$f(i)=i$ を課すとコンパクト族",
+  "theme": "上半平面から上半平面への正則関数の列",
+  "topic": "上半平面から上半平面への正則関数の列",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathcal F=\\{f:\\mathbb H\\to\\mathbb H\\text{ 正則}\\}$ は正規族か．$\\infty$ への収束を許すかどうかで答えを分けて述べよ．\n  \\item $\\mathcal F_i=\\{f\\in\\mathcal F:f(i)=i\\}$ の任意の列は，$\\mathcal F_i$ の元に広義一様収束する部分列をもつことを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb H=\\{z\\in\\mathbb C\\mid\\operatorname{Im}z>0\\}$ とし，$\\mathbb H$ から $\\mathbb H$ への正則関数の全体を $\\mathcal F$，そのうち $f(i)=i$ をみたすものの全体を $\\mathcal F_i$ とする．領域の上で一様に有界な正則関数の列は，広義一様収束する（各コンパクト集合の上で一様収束する）部分列をもつこと（モンテルの定理）を用いてよい．\n\\begin{enumerate}\n\\item $\\mathcal F$ の列 $(f_n)$ は，次の3つのどれかが成り立つような部分列 $(f_{n_k})$ をもつことを示せ．ア：$\\mathcal F$ の元に広義一様収束する．イ：実数の定数に広義一様収束する．ウ：$|f_{n_k}|$ が，各コンパクト集合の上で一様に $\\infty$ に発散する．\n\\item $\\mathcal F_i$ のどの列も，$\\mathcal F_i$ の元に広義一様収束する部分列をもつことを示せ．\n\\item $f\\in\\mathcal F_i$ のとき，$|f^\\prime(i)|$ の最大値を求めよ．\n\\item $f\\in\\mathcal F_i$ のとき，$\\operatorname{Im}f(2i)$ の最大値と最小値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\infty$ を許せば正規族，許さなければ正規族でない（$f_n(z)=nz$）"
+   "tex": "(1)(2) 証明 (3) $1$ (4) 最大値 $2$，最小値 $\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ケーリー変換で $\\mathbb D$ への写像族に直しモンテルの定理．\n(2) 極限は $i$ で値 $i$ をとるので $\\infty$ でも実定数でもない．フルヴィッツの定理と開写像定理から値は $\\mathbb H$ に入る．"
+    "tex": "$\\mathbb D=\\{|w|<1\\}$，$\\phi(w)=\\frac{w-i}{w+i}$ とする．$\\phi$ は $\\mathbb H$ を $\\mathbb D$ の上に1対1に写し，$\\phi(i)=0$，$\\phi^{-1}(\\zeta)=\\frac{i(1+\\zeta)}{1-\\zeta}$ である．\n\n(1) $g_n=\\phi\\circ f_n$ は $\\mathbb D$ に値をとるので，モンテルの定理から，正則関数 $g$ に広義一様収束する部分列 $(g_{n_k})$ がある．$|g|\\le1$ である．\n\n・すべての点で $|g|<1$ のとき，コンパクト集合 $K$ の上で $|g|\\le\\rho<1$ となる $\\rho$ があり，大きい $k$ で，$K$ の上で $|g_{n_k}|\\le\\frac{1+\\rho}2<1$．$\\phi^{-1}$ は，コンパクト集合 $|\\zeta|\\le\\frac{1+\\rho}2$ の上で一様連続だから，$f_{n_k}=\\phi^{-1}\\circ g_{n_k}$ は，$K$ の上で $\\phi^{-1}\\circ g\\in\\mathcal F$ に一様収束する．（ア）\n\n・ある点で $|g|=1$ のとき，最大値の原理から，$g$ は絶対値 $1$ の定数 $c$ である．$c\\ne1$ なら，$\\phi^{-1}$ は $c$ の近くで連続で，$f_{n_k}$ は $\\phi^{-1}(c)$ に広義一様収束する．$c=e^{i\\alpha}$ とすると $\\phi^{-1}(c)=\\frac{i(1+e^{i\\alpha})}{1-e^{i\\alpha}}=-\\frac{\\cos\\frac\\alpha2}{\\sin\\frac\\alpha2}$ は実数である．（イ）$c=1$ なら，$|f_{n_k}|=\\frac{|1+g_{n_k}|}{|1-g_{n_k}|}$ は，各コンパクト集合の上で一様に $\\infty$ に発散する．（ウ）\n\n(2) $f_n(i)=i$ なので，イとウは起こらない．アの極限 $f\\in\\mathcal F$ は $f(i)=\\lim f_{n_k}(i)=i$ をみたすので，$\\mathcal F_i$ に属する．\n\n(3) $f\\in\\mathcal F_i$ に対し，$h=\\phi\\circ f\\circ\\phi^{-1}:\\mathbb D\\to\\mathbb D$ は $h(0)=0$ をみたし，$h'(0)=\\phi'(i)f'(i)\\frac1{\\phi'(i)}=f'(i)$．シュワルツの補題から $|f'(i)|\\le1$．$f(z)=z$ のとき $1$ なので，最大値は $\\boldsymbol1$．\n\n(4) $\\phi(2i)=\\frac13$ なので，シュワルツの補題から，$w=f(2i)$ は $\\left|\\frac{w-i}{w+i}\\right|\\le\\frac13$ をみたす．$w=x+iy$ とすると，$9\\{x^2+(y-1)^2\\}\\le x^2+(y+1)^2$，すなわち $8x^2+8y^2-20y+8\\le0$．よって $2y^2-5y+2\\le0$ で，$\\frac12\\le y\\le2$．$f(z)=z$ のとき $f(2i)=2i$，$f(z)=-\\frac1z$（$\\mathcal F_i$ に属する）のとき $f(2i)=\\frac i2$ なので，最大値は $\\boldsymbol2$，最小値は $\\boldsymbol{\\frac12}$．"
    }
   ],
   "idea": {
-   "tex": "(1) ケーリー変換で $\\mathbb D$ への写像族に直しモンテルの定理．\n(2) 極限は $i$ で値 $i$ をとるので $\\infty$ でも実定数でもない．フルヴィッツの定理と開写像定理から値は $\\mathbb H$ に入る．"
+   "tex": "$\\phi(w)=\\dfrac{w-i}{w+i}$ は，$\\mathbb H$ を単位円板の上に1対1に写す．(3)(4) では，$\\phi\\circ f\\circ\\phi^{-1}$ にシュワルツの補題を使う．"
   },
   "methods": [],
   "tags": [

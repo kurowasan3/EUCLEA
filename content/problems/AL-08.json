@@ -6122,23 +6122,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "フロベニウスの階数不等式と冪零行列の冪の階数",
-  "topic": "フロベニウスの階数不等式と冪零行列の冪の階数",
+  "theme": "積の階数の不等式",
+  "topic": "積の階数の不等式",
   "statement": {
-   "tex": "行列はすべて体 $K$ 上で，積が定義される型とする．\n\\begin{enumerate}\n  \\item $\\mathrm{rank}(AB)+\\mathrm{rank}(BC)\\leqq\\mathrm{rank}B+\\mathrm{rank}(ABC)$ を示せ．\n  \\item $B=E$ として，シルベスターの不等式 $\\mathrm{rank}(AC)\\geqq\\mathrm{rank}A+\\mathrm{rank}C-n$ を導け．\n  \\item 正方行列 $A$ について $r_k=\\mathrm{rank}A^k$ とおくと $r_k-r_{k+1}\\geqq r_{k+1}-r_{k+2}$ を示せ．\n  \\item $5$ 次の冪零行列で $(r_1,r_2,r_3)=(3,1,0)$ となるものは存在するか．$(4,1,0)$ ではどうか．\n\\end{enumerate}"
+   "tex": "行列の成分は体 $K$ の元とする．$A,B,C$ は，積 $ABC$ が定まる型の行列とし，行列 $M$ の表す線形写像の像を $\\operatorname{Im}M$，核を $\\operatorname{Ker}M$ とする．\n\\begin{enumerate}\n\\item $\\operatorname{rank}(AB)+\\operatorname{rank}(BC)\\le\\operatorname{rank}B+\\operatorname{rank}(ABC)$ を示せ．また，等号が成り立つことは，$\\operatorname{Im}B\\cap\\operatorname{Ker}A\\subset\\operatorname{Im}(BC)$ と同値であることを示せ．\n\\item (1) の等号が成り立つことは，$B=BCX+YAB$ となる行列 $X,Y$ があることと同値であることを示せ．\n\\item $n$ 次の正方行列 $A$ について，$r_k=\\operatorname{rank}A^k$（$k\\ge0$，$r_0=n$）とおく．$r_k-r_{k+1}\\ge r_{k+1}-r_{k+2}$（$k\\ge0$）を示せ．逆に，整数の列 $n=r_0\\ge r_1\\ge\\dots\\ge r_m=0$ が，$r_k-r_{k+1}\\ge r_{k+1}-r_{k+2}$（$0\\le k\\le m-2$）をみたせば，$\\operatorname{rank}A^k=r_k$（$0\\le k\\le m$）となる $n$ 次の行列 $A$ があることを示せ．\n\\item $A$ を $7$ 次の行列で，$A^3=O$，$\\operatorname{rank}A=4$ をみたすものとする．$\\operatorname{rank}A^2$ のとり得る値をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $(3,1,0)$ は存在（$J_3(0)\\oplus J_2(0)$），$(4,1,0)$ は存在しない"
+   "tex": "(1)(2)(3) 証明 (4) $1,\\ 2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $B$ の像を $U=\\mathrm{Im}B$，$U'=\\mathrm{Im}(BC)\\subset U$．$A|_U$ の像の次元 $\\mathrm{rank}(AB)=\\dim U-\\dim(U\\cap\\ker A)$，$\\mathrm{rank}(ABC)=\\dim U'-\\dim(U'\\cap\\ker A)$．$U'\\cap\\ker A\\subset U\\cap\\ker A$ から．\n(2) $\\mathrm{rank}E=n$．\n(3) (1) で $A,A^k,A$．\n(4) 差の列 $5-3,3-1,1-0=2,2,1$ は非増加．$(4,1,0)$ では $1,3,1$ で (3) に反する．"
+    "tex": "$U=\\operatorname{Im}B$，$U'=\\operatorname{Im}(BC)\\subset U$ とおく．\n\n(1) $A$ を $U,U'$ に制限して，次元の公式から\n\\[\\operatorname{rank}(AB)=\\dim U-\\dim(U\\cap\\operatorname{Ker}A),\\qquad\\operatorname{rank}(ABC)=\\dim U'-\\dim(U'\\cap\\operatorname{Ker}A).\\]\n$U'\\cap\\operatorname{Ker}A\\subset U\\cap\\operatorname{Ker}A$ なので，$\\operatorname{rank}(ABC)-\\dim U'\\ge\\operatorname{rank}(AB)-\\dim U$ で，示す不等式になる．等号は，$U'\\cap\\operatorname{Ker}A=U\\cap\\operatorname{Ker}A$，すなわち $U\\cap\\operatorname{Ker}A\\subset U'$ と同値である．\n\n(2) $B=BCX+YAB$ とする．$\\mathbf u=B\\mathbf v\\in U\\cap\\operatorname{Ker}A$ なら，$\\mathbf u=BCX\\mathbf v+YA\\mathbf u=BCX\\mathbf v\\in U'$ なので，(1) から等号が成り立つ．\n\n逆に，$U\\cap\\operatorname{Ker}A\\subset U'$ とする．$U=U'\\oplus U''$ となる $U''$ をとる．$\\mathbf u'\\in U'$，$\\mathbf u''\\in U''$ について $A\\mathbf u''=A\\mathbf u'$ なら，$\\mathbf u''-\\mathbf u'\\in U\\cap\\operatorname{Ker}A\\subset U'$ なので $\\mathbf u''\\in U'\\cap U''=0$．よって，$A$ は $U''$ の上で1対1で，$AU'\\cap AU''=0$ である．したがって，$AU'$ の上で $0$，$AU''$ の上では $A\\mathbf u''\\mapsto\\mathbf u''$ となる線形写像 $Y$ がある（$AU'\\oplus AU''$ の外へは，任意に線形に拡張する）．$\\mathbf u=\\mathbf u'+\\mathbf u''\\in U$ について，$\\mathbf u-YA\\mathbf u=\\mathbf u'\\in U'$．よって，$B-YAB$ の各列は $\\operatorname{Im}(BC)$ に属し，$B-YAB=BCX$ となる $X$ がある．\n\n(3) (1) で，$A,B,C$ をそれぞれ $A,A^k,A$ とすると，$2r_{k+1}\\le r_k+r_{k+2}$ で，示す不等式になる．\n\n逆に，$\\delta_k=r_{k-1}-r_k$（$1\\le k\\le m$）とおくと，$\\delta_1\\ge\\delta_2\\ge\\dots\\ge\\delta_m\\ge0$ で，和は $n$ である．対角線の1つ上の成分が $1$，ほかが $0$ である $j$ 次の行列を $J_j$ とし，$J_j$ を $\\delta_j-\\delta_{j+1}$ 個（$1\\le j\\le m$，$\\delta_{m+1}=0$）ずつ対角線に並べた行列を $A$ とする．次数が $k$ 以上のものの個数は $\\delta_k$ で，$A$ の次数は $\\sum_k\\delta_k=n$ である．$J_j$ の階数について，$\\operatorname{rank}J_j^{k-1}-\\operatorname{rank}J_j^k$ は，$j\\ge k$ なら $1$，$j<k$ なら $0$ なので，$\\operatorname{rank}A^{k-1}-\\operatorname{rank}A^k=\\delta_k$．$\\operatorname{rank}A^0=n=r_0$ から，$\\operatorname{rank}A^k=r_k$ である．\n\n(4) $r=\\operatorname{rank}A^2$ とすると，$(r_0,r_1,r_2,r_3)=(7,4,r,0)$ で，(3) から，とり得ることは，$3\\ge4-r\\ge r\\ge0$ と同値である．よって $1\\le r\\le2$ で，$r=\\boldsymbol{1,\\ 2}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $B$ の像を $U=\\mathrm{Im}B$，$U'=\\mathrm{Im}(BC)\\subset U$．$A|_U$ の像の次元 $\\mathrm{rank}(AB)=\\dim U-\\dim(U\\cap\\ker A)$，$\\mathrm{rank}(ABC)=\\dim U'-\\dim(U'\\cap\\ker A)$．$U'\\cap\\ker A\\subset U\\cap\\ker A$ から．\n(2) $\\mathrm{rank}E=n$．\n(3) (1) で $A,A^k,A$．\n(4) 差の列 $5-3,3-1,1-0=2,2,1$ は非増加．$(4,1,0)$ では $1,3,1$ で (3) に反する．"
+   "tex": "$A$ を $\\operatorname{Im}B$ とその部分空間 $\\operatorname{Im}(BC)$ に制限して，核の次元を比べる．(3) の逆では，対角線の1つ上に $1$ が並ぶ冪零行列を並べる．"
   },
   "methods": [],
   "tags": [

@@ -20915,23 +20915,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "特異測度の密度は a.e. 0：線分上の測度と立方体比，カントール測度の原点での発散",
-  "topic": "特異測度の密度は a.e. 0：線分上の測度と立方体比，カントール測度の原点での発散",
+  "theme": "特異な測度と区間の長さの比",
+  "topic": "特異な測度と区間の長さの比",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $\\mathbf{R}^2$ で $\\sigma$ を線分 $\\{(t,0):0\\le t\\le1\\}$ 上の 1 次元ルベーグ測度とする．点 $x$ を中心とする 1 辺 $d$ の正方形 $Q_d$ について $\\lim_{d\\to0}\\sigma(Q_d)/m(Q_d)$ を，$x$ が線分の外にある場合と線分の内点の場合で求めよ．\n\\item カントール測度 $\\mu_c$（$=\\Theta_c$）について，$x\\notin C$ なら $\\mu_c([x-r,x+r])/(2r)\\to0$，また $\\mu_c([0,r])/r$ は $r\\to0$ で有界でないことを示せ．\n\\item $\\mathbf{R}$ 上の有限な正測度 $\\nu$ がルベーグ測度と互いに特異なら，ほとんどすべての $x$ で $\\nu([x-r,x+r])/(2r)\\to0$ となることを，ヴィタリ型被覆による評価 $m(\\{x\\in K:\\limsup>\\alpha\\})\\le \\frac{3}{\\alpha}\\nu(U)$（$U\\supset K$ は開集合）を用いて示せ．\n\\end{enumerate}"
+   "tex": "$m$ を $\\mathbb R$ のルベーグ測度，$\\nu$ を $\\mathbb R$ のボレル集合の上の有限な測度とし，$I(x,r)=[x-r,x+r]$ とおく．$m(N)=0$，$\\nu(\\mathbb R\\setminus N)=0$ となるボレル集合 $N$ があるとする．次のことを用いてよい．\n\n・$\\mathbb R$ の有限個の有界な区間 $J_1,\\dots,J_k$ から，互いに交わらない区間 $J_{i_1},\\dots,J_{i_l}$ を選んで，$J_1\\cup\\dots\\cup J_k\\subset3J_{i_1}\\cup\\dots\\cup3J_{i_l}$ とできる（$3J$ は，$J$ と中心が同じで，長さが $3$ 倍の区間）．\n\n・$\\mu=m,\\nu$ とボレル集合 $B$ について，$\\mu(B)$ は，$B$ に含まれるコンパクト集合 $K$ の $\\mu(K)$ の上限であり，$B$ を含む開集合 $U$ の $\\mu(U)$ の下限である．\n\n・下の問いに現れる集合はすべてボレル集合である．\n\\begin{enumerate}\n\\item $K$ をコンパクト集合，$U$ を $K$ を含む開集合とし，$\\alpha>0$ とする．$\\displaystyle m\\left(\\left\\{x\\in K\\ \\middle|\\ \\limsup_{r\\to0}\\frac{\\nu(I(x,r))}{2r}>\\alpha\\right\\}\\right)\\le\\frac3\\alpha\\nu(U)$ を示せ．\n\\item $m$ についてほとんどすべての $x$ で，$\\displaystyle\\lim_{r\\to0}\\frac{\\nu(I(x,r))}{2r}=0$ であることを示せ．\n\\item $\\nu$ についてほとんどすべての $x$ で，$\\displaystyle\\limsup_{r\\to0}\\frac{\\nu(I(x,r))}{2r}=\\infty$ であることを示せ．\n\\item $[0,1]$ から，残っている各閉区間の中央の，長さ $\\frac13$ の割合の開区間を除くことをくり返し，$n$ 回目のあとに残る $2^n$ 個の，長さ $3^{-n}$ の閉区間のそれぞれの $\\nu$ の値が $2^{-n}$（$n\\ge0$）で，$\\nu(\\mathbb R\\setminus[0,1])=0$ であるとする（カントール測度）．$0<r\\le1$ で $\\dfrac{\\nu(I(0,r))}{r^s}$ が，正の2つの定数の間にあるような実数 $s$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 外の点では十分小さい $d$ で $\\sigma(Q_d)=0$ なので極限 $0$．内点では $\\sigma(Q_d)=d$，$m(Q_d)=d^2$ で比は $1/d\\to+\\infty$．　(2) $x\\notin C$ なら $x$ は除去区間の内点で，小さい $r$ で $\\mu_c([x-r,x+r])=0$．$r=3^{-n}$ で $\\mu_c([0,r])/r=(3/2)^n\\to\\infty$．　(3) $\\nu$ は零集合 $N$ に集中する．$K\\subset\\mathbf{R}\\setminus N$ をコンパクトとし，$\\nu(U)<\\varepsilon$ となる開集合 $U\\supset K$ をとる（$\\nu(K)=0$ と外正則性）．評価から $m(\\{x\\in K:\\limsup>\\alpha\\})\\le3\\varepsilon/\\alpha$，$\\varepsilon\\to0$ で測度 $0$．$\\alpha=1/k$ と $K$ について可算和をとる．"
+   "tex": "(1)(2)(3) 証明 (4) $s=\\dfrac{\\log2}{\\log3}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "特異測度は零集合に集中するので，その外では小さな開集合で覆え，最大関数型の評価で密度を $0$ にできる．"
+    "tex": "(1) 左辺の集合を $B$ とし，$K'\\subset B$ を任意のコンパクト集合とする．$x\\in K'$ について，$I(x,r)\\subset U$，$\\nu(I(x,r))>2\\alpha r$ となる $r>0$ がある．$K'$ は，これらの区間の内部の有限個で覆われるので，その区間から，互いに交わらない $J_1,\\dots,J_l$ を選び，$K'\\subset\\bigcup3J_i$ とできる．よって\n\\[m(K')\\le3\\sum_im(J_i)\\le\\frac3\\alpha\\sum_i\\nu(J_i)\\le\\frac3\\alpha\\nu(U).\\]\n$K'$ について上限をとると，示す不等式になる．\n\n(2) $K\\subset\\mathbb R\\setminus N$ をコンパクト集合とする．$\\nu(K)=0$ なので，どの $\\varepsilon>0$ についても，$K$ を含む開集合 $U$ で $\\nu(U)<\\varepsilon$ となるものがある．(1) から，$K$ の中で上極限が $\\alpha$ より大きい点の集合の測度は $\\frac{3\\varepsilon}\\alpha$ 以下で，$\\varepsilon$ は任意だから $0$ である．$\\alpha=1,\\frac12,\\frac13,\\dots$ について合わせると，$K$ のほとんどすべての点で，上極限は $0$，したがって極限が $0$ である．$j=1,2,\\dots$ について，$K_j\\subset[-j,j]\\setminus N$ を $m([-j,j]\\setminus K_j)<\\frac1j$ となるようにとる（$m(N)=0$ を使った）と，$\\bigcup K_j$ の補集合の $m$ による測度は $0$ なので，主張が成り立つ．\n\n(3) $\\alpha>0$，$j\\ge1$ とし\n\\[B=\\left\\{x\\in N\\ \\middle|\\ 0<r\\le\\frac1j\\text{ をみたすすべての }r\\text{ で }\\nu(I(x,r))\\le2\\alpha r\\right\\}\\]\nとおく．$r$ を決めると $\\{x\\mid\\nu(I(x,r))\\ge c\\}$ は閉集合で，$r_n$ が $r$ に減少しながら近づくとき $\\nu(I(x,r_n))\\to\\nu(I(x,r))$ だから，条件は有理数の $r$ と $r=\\frac1j$ だけで調べればよく，$B$ はボレル集合である．上極限が有限である $N$ の点は，ある整数 $\\alpha,j$ についての $B$ に属し，$\\nu(\\mathbb R\\setminus N)=0$ なので，$\\nu(B)=0$ を示せばよい．$K\\subset B$ をコンパクト集合とする．$m(K)=0$ なので，$\\varepsilon>0$ に対し，$K$ を含む開集合 $U$ で $m(U)<\\varepsilon$ となるものがある．$x\\in K$ について，$I(x,r_x)\\subset U$，$3r_x\\le\\frac1j$ となる $r_x>0$ をとると，(1) と同じように，互いに交わらない有限個の $J_i=I(x_i,r_{x_i})$ で，$K\\subset\\bigcup3J_i$ となるものがある．$3J_i=I(x_i,3r_{x_i})$ で，$x_i\\in B$ だから\n\\[\\nu(K)\\le\\sum_i\\nu(3J_i)\\le\\sum_i6\\alpha r_{x_i}=3\\alpha\\sum_im(J_i)\\le3\\alpha m(U)<3\\alpha\\varepsilon.\\]\n$\\varepsilon$ は任意なので $\\nu(K)=0$ で，$K$ について上限をとって $\\nu(B)=0$．\n\n(4) $n\\ge0$ について，$n$ 回目のあとに残る閉区間の1つは $[0,3^{-n}]$ である．\n\n$3^{-n-1}<r\\le3^{-n}$（$n\\ge0$）とする．$\\nu(\\mathbb R\\setminus[0,1])=0$ なので $\\nu(I(0,r))=\\nu([0,r])$ で，$2^{-n-1}\\le\\nu([0,r])\\le2^{-n}$．$s=\\frac{\\log2}{\\log3}$ とすると，$(3^{-n})^s=2^{-n}$ なので，$2^{-n-1}<r^s\\le2^{-n}$．よって，比は $\\frac12$ 以上 $2$ 以下である．$s$ を別の値 $s'$ に替えると，比に $r^{s-s'}$ が掛かり，$r\\to0$ で $0$ か $\\infty$ に近づくので，条件をみたさない．よって $\\boldsymbol{s=\\frac{\\log2}{\\log3}}$．"
    }
   ],
   "idea": {
-   "tex": "特異測度は零集合に集中するので，その外では小さな開集合で覆え，最大関数型の評価で密度を $0$ にできる．"
+   "tex": "(1) では，各点のまわりに，$\\nu$ の値が長さの $\\alpha$ 倍より大きい区間をとって，互いに交わらないものを選ぶ．(3) では，$m$ と $\\nu$ の役割を入れ替える．"
   },
   "methods": [],
   "tags": [

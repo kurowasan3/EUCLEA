@@ -13026,23 +13026,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "数値域の凸性．2次行列の楕円型数値域と片側移動作用素の数値域（開円板）",
-  "topic": "数値域の凸性．2次行列の楕円型数値域と片側移動作用素の数値域（開円板）",
+  "theme": "$\\langle Tx,x\\rangle$ のとる値の集合",
+  "topic": "$\\langle Tx,x\\rangle$ のとる値の集合",
   "statement": {
-   "tex": "線形作用素 $T$ の数値域を $W(T)=\\{(Tx,x);\\,x\\in\\mathcal{D}(T),\\ \\|x\\|=1\\}$ とする．$W(T)$ が凸集合であることは既知としてよい．\n\\begin{enumerate}\n\\item $A=\\begin{pmatrix}1&2\\\\0&-1\\end{pmatrix}$ について，$W(A)$ が楕円 $\\{x+iy;\\ x^2/2+y^2\\le1\\}$ に一致することを示せ（$\\theta$ ごとに $\\mathrm{Re}(e^{-i\\theta}A)$ の最大固有値を計算し，支持関数を比べよ）．\n\\item $l^2$ の移動作用素 $S(\\xi_0,\\xi_1,\\dots)=(0,\\xi_0,\\xi_1,\\dots)$ について，$W(S)$ が開円板 $\\{|z|<1\\}$ であることを示せ．\n\\item (2) から，無限次元では $W(T)$ が閉集合とは限らないことを確かめ，有限次元では $W(T)$ がコンパクトになる理由を述べよ．\n\\end{enumerate}"
+   "tex": "$H\\ne\\{0\\}$ を複素ヒルベルト空間，$T$ を $H$ の有界線形作用素とし，$W(T)=\\{\\langle Tx,x\\rangle\\mid x\\in H,\\ \\|x\\|=1\\}$ とおく（内積は第1変数について線形とする）．$W(T)$ が凸集合であることと，平面のコンパクトな凸集合 $W$ は，すべての実数 $\\theta$ についての $\\max\\{\\operatorname{Re}(e^{-i\\theta}\\lambda)\\mid\\lambda\\in W\\}$ の値で決まることを用いてよい．\n\\begin{enumerate}\n\\item $c>0$ とし，$H=\\mathbb C^2$，$T=\\begin{pmatrix}1&2c\\\\0&-1\\end{pmatrix}$ のとき，$W(T)$ を求めよ．\n\\item $\\lambda\\in W(T)$，$|\\lambda|=\\|T\\|$ なら，$\\lambda$ は $T$ の固有値であることを示せ．\n\\item $H=\\ell^2$，$S(x_1,x_2,\\dots)=(0,x_1,x_2,\\dots)$ のとき，$W(S)$ を求めよ．\n\\item 複素数 $\\lambda$ と $W(T)$ の距離を $\\delta$ とし，$\\delta>0$ とする．$T-\\lambda I$ は全単射で，$\\|(T-\\lambda I)^{-1}\\|\\le\\dfrac1\\delta$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{Re}(e^{-i\\theta}A)$ の最大固有値は $\\sqrt{2\\cos^2\\theta+\\sin^2\\theta}$ で，これは楕円 $x^2/2+y^2\\le1$ の方向 $\\theta$ の支持関数に等しい．$W(A)$ は凸コンパクトなので一致する（焦点は固有値 $\\pm1$）．　(2) $\\|x\\|=1$ で $|(Sx,x)|\\le1$，等号には $Sx=\\lambda x$ が要るが $S$ は固有値をもたないので $|(Sx,x)|<1$．逆に $|z|<1$ に対し $x=\\sqrt{1-|z|^2}\\sum_n\\bar z^ne_n$ とおくと $\\|x\\|=1$，$(Sx,x)=z$．　(3) $W(S)$ は開円板で閉でない．有限次元では単位球面がコンパクトで $x\\mapsto(Tx,x)$ が連続なので $W(T)$ はコンパクト．"
+   "tex": "(1) $\\left\\{x+iy\\ \\middle|\\ \\dfrac{x^2}{1+c^2}+\\dfrac{y^2}{c^2}\\le1\\right\\}$ (2)(4) 証明 (3) $\\{z\\in\\mathbb C\\mid|z|<1\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "凸コンパクト集合は支持関数で決まる．移動作用素ではコーシー・シュワルツの等号条件が固有ベクトルの存在に帰着する．"
+    "tex": "(1) $\\operatorname{Re}(e^{-i\\theta}\\langle Tx,x\\rangle)=\\langle T_\\theta x,x\\rangle$，$T_\\theta=\\frac12(e^{-i\\theta}T+e^{i\\theta}T^*)=\\begin{pmatrix}\\cos\\theta&ce^{-i\\theta}\\\\ce^{i\\theta}&-\\cos\\theta\\end{pmatrix}$ である．$T_\\theta$ はエルミート行列で，トレースは $0$，行列式は $-(\\cos^2\\theta+c^2)$ なので，$\\|x\\|=1$ での最大値は最大固有値 $\\sqrt{\\cos^2\\theta+c^2}$．一方，$W=\\left\\{\\frac{x^2}{1+c^2}+\\frac{y^2}{c^2}\\le1\\right\\}$ での $x\\cos\\theta+y\\sin\\theta$ の最大値は，シュワルツの不等式から $\\sqrt{(1+c^2)\\cos^2\\theta+c^2\\sin^2\\theta}=\\sqrt{\\cos^2\\theta+c^2}$ で，等しい．$\\|x\\|=1$ の全体はコンパクトなので，$W(T)$ はコンパクトな凸集合である．よって $\\boldsymbol{W(T)=\\left\\{x+iy\\ \\middle|\\ \\frac{x^2}{1+c^2}+\\frac{y^2}{c^2}\\le1\\right\\}}$．\n\n(2) $\\lambda=\\langle Tx,x\\rangle$，$\\|x\\|=1$ とすると，$|\\lambda|\\le\\|Tx\\|\\|x\\|\\le\\|T\\|=|\\lambda|$ なので，シュワルツの不等式の等号が成り立ち，$Tx=\\mu x$ となる $\\mu$ がある．$\\lambda=\\langle\\mu x,x\\rangle=\\mu$ なので，$\\lambda$ は固有値である．\n\n(3) $\\|Sx\\|=\\|x\\|$ なので $\\|S\\|=1$ で，$W(S)\\subset\\{|z|\\le1\\}$．$Sx=\\lambda x$ とすると，$0=\\lambda x_1$，$x_n=\\lambda x_{n+1}$ で，$\\lambda=0$ でも $\\lambda\\ne0$ でも $x=0$ となるので，$S$ は固有値をもたない．(2) から，$|\\lambda|=1$ の $\\lambda$ は $W(S)$ に属さない．逆に，$|z|<1$ とし，$x_n=\\sqrt{1-|z|^2}\\,\\overline z^{\\,n-1}$ とする（$\\overline z^{\\,0}=1$）と，$\\|x\\|^2=(1-|z|^2)\\sum_{n\\ge1}|z|^{2(n-1)}=1$ で\n\\[\\langle Sx,x\\rangle=\\sum_{n\\ge1}x_n\\overline{x_{n+1}}=(1-|z|^2)\\sum_{n\\ge1}\\overline z^{\\,n-1}z^n=z.\\]\nよって $\\boldsymbol{W(S)=\\{|z|<1\\}}$．（無限次元では，$W(T)$ は閉集合とは限らない．）\n\n(4) $\\|x\\|=1$ について，$\\|(T-\\lambda I)x\\|\\ge|\\langle(T-\\lambda I)x,x\\rangle|=|\\langle Tx,x\\rangle-\\lambda|\\ge\\delta$．よって，すべての $x$ で $\\|(T-\\lambda I)x\\|\\ge\\delta\\|x\\|$ で，$T-\\lambda I$ は1対1である．$(T-\\lambda I)x_n$ が収束すれば，$x_n$ はコーシー列なので収束し，$T-\\lambda I$ の像は閉部分空間である．$y$ が像と直交するなら，$\\langle(T-\\lambda I)y,y\\rangle=0$ で，$y\\ne0$ なら $\\left|\\left\\langle(T-\\lambda I)\\frac y{\\|y\\|},\\frac y{\\|y\\|}\\right\\rangle\\right|\\ge\\delta>0$ に反するので，$y=0$．よって，像は $H$ 全体で，$T-\\lambda I$ は全単射である．不等式 $\\|(T-\\lambda I)x\\|\\ge\\delta\\|x\\|$ から $\\|(T-\\lambda I)^{-1}\\|\\le\\frac1\\delta$．"
    }
   ],
   "idea": {
-   "tex": "凸コンパクト集合は支持関数で決まる．移動作用素ではコーシー・シュワルツの等号条件が固有ベクトルの存在に帰着する．"
+   "tex": "(1) では，$\\operatorname{Re}(e^{-i\\theta}\\langle Tx,x\\rangle)$ の最大値を，エルミート行列の最大固有値として求める．(2) は，シュワルツの不等式の等号の条件を使う．"
   },
   "methods": [],
   "tags": [
@@ -16175,23 +16175,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "可換な射影の積と和の射影公式．非可換な射影と和が閉でない部分空間",
-  "topic": "可換な射影の積と和の射影公式．非可換な射影と和が閉でない部分空間",
+  "theme": "2つの射影の積と，部分空間の和",
+  "topic": "2つの射影の積と，部分空間の和",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $P_1P_2=P_2P_1$ のとき $P_1P_2=\\mathrm{proj}(\\mathrm{K}_1\\cap\\mathrm{K}_2)$，$\\mathrm{K}_1+\\mathrm{K}_2$ は閉で $\\mathrm{proj}(\\mathrm{K}_1+\\mathrm{K}_2)=P_1+P_2-P_1P_2$ を示せ．\n\\item $\\mathbb{C}^2$ で $\\mathrm{K}_1=\\mathrm{span}\\{(1,0)\\}$，$\\mathrm{K}_2=\\mathrm{span}\\{(1,1)\\}$ とするとき $P_1P_2$ を計算し射影でないことを示せ．\n\\item $\\mathrm{H}=l^2\\oplus l^2$，$\\mathrm{K}_1=l^2\\oplus0$，$\\mathrm{K}_2=\\{(x,Dx)\\}$（$D=\\mathrm{diag}(1/n)$）とすると $\\mathrm{K}_1+\\mathrm{K}_2$ は閉でないことを示せ．\n\\end{enumerate}"
+   "tex": "$H$ を複素ヒルベルト空間とし，閉部分空間 $K$ の上への直交射影を，単に射影という．有界線形作用素 $P$ が射影であることは，$P^2=P=P^*$ と同値である．$K_1,K_2$ を $H$ の閉部分空間，$P_1,P_2$ をその上への射影とし，$K_1+K_2=\\{x+y\\mid x\\in K_1,\\ y\\in K_2\\}$ とする．\n\\begin{enumerate}\n\\item $P_1P_2$ が射影であることは，$P_1P_2=P_2P_1$ と同値であることを示せ．また，このとき，$P_1P_2$ は $K_1\\cap K_2$ の上への射影であることを示せ．\n\\item $P_1P_2=P_2P_1$ のとき，$K_1+K_2$ は閉部分空間で，その上への射影は $P_1+P_2-P_1P_2$ であることを示せ．\n\\item $\\|P_1P_2\\|<1$ のとき，$K_1\\cap K_2=\\{0\\}$ で，$K_1+K_2$ は閉部分空間であることを示せ．\n\\item $H=\\ell^2\\oplus\\ell^2$，$K_1=\\{(x,0)\\mid x\\in\\ell^2\\}$，$K_2=\\left\\{(x,Dx)\\ \\middle|\\ x\\in\\ell^2\\right\\}$，$D(x_1,x_2,x_3,\\dots)=\\left(x_1,\\frac{x_2}2,\\frac{x_3}3,\\dots\\right)$ とする．$K_1\\cap K_2=\\{0\\}$ だが，$K_1+K_2$ は閉部分空間でないことを示し，$\\|P_1P_2\\|$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $Q=P_1P_2$ はエルミットかつべき等で値域は $\\mathrm{K}_1\\cap\\mathrm{K}_2$．$P_1+P_2-P_1P_2=I-(I-P_1)(I-P_2)$ は射影で値域は $\\mathrm{K}_1+\\mathrm{K}_2$（$x=P_1x+P_2(I-P_1)x$）．　(2) $P_1P_2=\\frac12\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$ はエルミットでなく射影でない．　(3) $\\mathrm{K}_1+\\mathrm{K}_2=l^2\\oplus\\mathcal{R}(D)$ で $\\mathcal{R}(D)$ は閉でない．"
+   "tex": "(1)(2)(3) 証明 (4) 証明，$\\|P_1P_2\\|=1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "可換なら $(I-P_1)(I-P_2)$ も射影になり，和の補空間への射影を与える．"
+    "tex": "(1) $P=P_1P_2$ とおくと，$P^*=P_2P_1$．$P$ が射影なら $P=P^*$ なので，$P_1P_2=P_2P_1$．逆に，$P_1P_2=P_2P_1$ なら，$P^*=P$，$P^2=P_1P_2P_1P_2=P_1^2P_2^2=P$ なので，射影である．このとき，$P$ の像は，$P=P_1P_2=P_2P_1$ から $K_1\\cap K_2$ に含まれ，$x\\in K_1\\cap K_2$ なら $Px=x$ なので，像は $K_1\\cap K_2$ である．\n\n(2) $I-P_1$ と $I-P_2$ は可換な射影なので，(1) から，$(I-P_1)(I-P_2)$ は射影で，$P'=I-(I-P_1)(I-P_2)=P_1+P_2-P_1P_2$ も射影である．$P'x=P_1x+P_2(I-P_1)x$（可換性を使った）なので，$P'$ の像は $K_1+K_2$ に含まれる．$x\\in K_1$ なら $P'x=x+P_2x-P_2P_1x=x$，$y\\in K_2$ なら $P'y=P_1y+y-P_1y=y$ なので，像は $K_1+K_2$ を含む．射影の像は閉部分空間なので，主張が成り立つ．\n\n(3) $c=\\|P_1P_2\\|<1$ とする．$x\\in K_1\\cap K_2$ なら $\\|x\\|=\\|P_1P_2x\\|\\le c\\|x\\|$ なので $x=0$．$x\\in K_1$，$y\\in K_2$ について，$|\\langle x,y\\rangle|=|\\langle P_1x,P_2y\\rangle|=|\\langle x,P_1P_2y\\rangle|\\le c\\|x\\|\\|y\\|$ なので\n\\[\\|x+y\\|^2\\ge\\|x\\|^2+\\|y\\|^2-2c\\|x\\|\\|y\\|\\ge(1-c)(\\|x\\|^2+\\|y\\|^2).\\]\n$x_n+y_n$（$x_n\\in K_1$，$y_n\\in K_2$）が収束するとき，これはコーシー列で，不等式を差に使うと，$(x_n),(y_n)$ もコーシー列である．$K_1,K_2$ は閉だから，それぞれの中で収束し，$x_n+y_n$ の極限は $K_1+K_2$ に属する．\n\n(4) $\\|Dx\\|\\le\\|x\\|$ で $D$ は連続なので，そのグラフ $K_2$ は閉部分空間である．$(x,Dx)\\in K_1$ なら $Dx=0$，したがって $x=0$ なので，$K_1\\cap K_2=\\{0\\}$．$K_1+K_2=\\{(x,y)\\mid x\\in\\ell^2,\\ y\\in D\\ell^2\\}$ である．$a=\\left(1,\\frac12,\\frac13,\\dots\\right)\\in\\ell^2$ は，はじめの $n$ 項だけを残した数列（$D\\ell^2$ に属する）の極限だが，$a=Dx$ なら $x=(1,1,1,\\dots)\\notin\\ell^2$ なので，$a\\notin D\\ell^2$．よって，$(0,a)$ は，$K_1+K_2$ の閉包に属するが $K_1+K_2$ に属さず，$K_1+K_2$ は閉でない．\n\n(3) から $\\|P_1P_2\\|\\ge1$ で，射影のノルムは $1$ 以下なので $\\|P_1P_2\\|\\le\\|P_1\\|\\|P_2\\|\\le1$．よって $\\boldsymbol{\\|P_1P_2\\|=1}$．"
    }
   ],
   "idea": {
-   "tex": "可換なら $(I-P_1)(I-P_2)$ も射影になり，和の補空間への射影を与える．"
+   "tex": "(2) では，$(I-P_1)(I-P_2)$ に (1) を使う．(3) では，$x\\in K_1$，$y\\in K_2$ について $|\\langle x,y\\rangle|\\le\\|P_1P_2\\|\\|x\\|\\|y\\|$ である．"
   },
   "methods": [],
   "tags": [
