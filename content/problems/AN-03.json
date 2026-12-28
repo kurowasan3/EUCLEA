@@ -2491,23 +2491,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 40,
-  "theme": "片側極限が至る所存在する関数：不連続点は高々可算",
-  "topic": "片側極限が至る所存在する関数：不連続点は高々可算",
+  "theme": "各点で片側極限をもつ関数",
+  "topic": "各点で片側極限をもつ関数",
   "statement": {
-   "tex": "$f:\\mathbb R\\to\\mathbb R$ が各点で有限な右極限 $\\ell_+(x)$ と左極限 $\\ell_-(x)$ をもつとする．\n\\begin{enumerate}\n  \\item $f$ は有界区間上で有界であることを示せ．\n  \\item 任意の $\\varepsilon>0$ と有界閉区間 $[a,b]$ に対し，$|\\ell_+(x)-\\ell_-(x)|>\\varepsilon$ または $|f(x)-\\ell_\\pm(x)|>\\varepsilon$ となる $x\\in[a,b]$ は有限個であることを示し，$f$ の不連続点は高々可算であることを導け．\n  \\item 有理数を $q_1,q_2,\\dots$ と並べ $f(x)=\\sum_{q_n\\leqq x}2^{-n}$ とする．$f$ は仮定を満たし，不連続点がちょうど $\\mathbb Q$ であることを示せ．\n\\end{enumerate}"
+   "tex": "$a<b$ とする．$f:[a,b]\\to\\mathbb R$ が，$[a,b)$ の各点 $x$ で有限な右極限 $f(x+0)$ をもち，$(a,b]$ の各点 $x$ で有限な左極限 $f(x-0)$ をもつとき，$f$ は性質 (P) をもつという．$[a,b]$ を有限個の点で分け，分点を除いた各開区間の上で一定である関数を，階段関数という．\n\\begin{enumerate}\n\\item $f$ が性質 (P) をもつことは，$f$ に $[a,b]$ の上で一様に収束する階段関数の列があることと同値であることを示せ．\n\\item $f$ が性質 (P) をもつとき，$f$ は有界で，$f$ の不連続な点は，有限個か，可算無限個であることを示せ．\n\\item $f$ が性質 (P) をもつとき，$f$ はリーマン積分可能で，$F(x)=\\displaystyle\\int_a^xf(t)dt$ とすると，$a<x<b$ で，$F$ の右微分係数は $f(x+0)$，左微分係数は $f(x-0)$ であることを示せ．\n\\item $[0,1]$ の上の関数で，次をみたすものの例を，それぞれ挙げよ：(i) 性質 (P) をもち，不連続な点の全体が $[0,1]$ の有理数の全体である．(ii) リーマン積分可能だが，性質 (P) をもたない．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明"
+   "tex": "(1)(2)(3) 証明 (4) 例：(i) $[0,1]$ の有理数を $q_1,q_2,\\dots$ と並べて，$f(q_n)=\\dfrac1n$，無理数で $f(x)=0$ (ii) $f(0)=0$，$f(x)=\\sin\\dfrac1x$（$x>0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 各点 $x$ に，$(x-\\delta,x)$ と $(x,x+\\delta)$ で $f$ が $\\ell_\\pm\\pm1$ の範囲に入る $\\delta_x$ をとり，コンパクト性で有限被覆．\n(2) 各点 $x$ の穴あき近傍 $(x-\\delta,x)\\cup(x,x+\\delta)$ で $f$ の振動が $<\\varepsilon$ となる $\\delta$ がとれる．その近傍内の点 $y\\ne x$ では条件は成り立たない．有限被覆で，条件を満たす点は各近傍の中心のみ．$\\varepsilon=\\frac1m$ の和集合が不連続点．\n(3) 単調増加なので片側極限が存在．$q_n$ で $2^{-n}$ の跳び，無理数では $\\sum_{|q_n-x|<\\delta}2^{-n}\\to0$ で連続．"
+    "tex": "(1) $f$ が性質 (P) をもつとし，$\\varepsilon>0$ とする．各 $x\\in[a,b]$ について，$\\delta_x>0$ を，$(x-\\delta_x,x)\\cap[a,b]$ の2点，$(x,x+\\delta_x)\\cap[a,b]$ の2点での $f$ の値の差が，どちらも $\\varepsilon$ より小さくなるようにとる．$[a,b]$ は，有限個の $(x_j-\\delta_{x_j},x_j+\\delta_{x_j})$ で覆われる．これらの区間の端点で $[a,b]$ に属するものと，$x_j$，$a,b$ の全体を分点とすると，隣り合う分点の間の開区間は，ある $(x_j-\\delta_{x_j},x_j)$ か $(x_j,x_j+\\delta_{x_j})$ に含まれる．各開区間では，その中の1点での $f$ の値を，分点では $f$ の値をとる階段関数を $\\varphi$ とすると，$|f-\\varphi|<\\varepsilon$ である．$\\varepsilon=\\frac1n$ として，列が得られる．\n\n逆に，階段関数 $\\varphi_n$ が $f$ に一様に収束するとする．$\\varepsilon>0$ に対し，$|f-\\varphi_n|<\\varepsilon$ となる $n$ をとる．$x\\in[a,b)$ について，$\\varphi_n$ は，ある $(x,x+\\delta)$ で一定なので，そこでの $f$ の値の差は $2\\varepsilon$ より小さい．よって，コーシーの条件から $f(x+0)$ が存在する．左極限も同じである．\n\n(2) (1) の $\\varphi_n$ をとる．階段関数は有界なので，$f$ は有界である．$D$ を，すべての $\\varphi_n$ の分点の和集合とすると，$D$ は有限集合か可算無限集合である．$x\\notin D$ なら，すべての $\\varphi_n$ は $x$ で連続なので，その一様な極限 $f$ も $x$ で連続である．よって，不連続な点は $D$ に含まれる．\n\n(3) $\\varepsilon>0$ に対し，$|f-\\varphi|<\\varepsilon$ となる階段関数 $\\varphi$ をとると，$\\varphi\\pm\\varepsilon$ は $f$ を上下からはさむ階段関数で，積分の差は $2\\varepsilon(b-a)$ なので，$f$ はリーマン積分可能である．$a<x<b$ とし，$\\varepsilon>0$ に対し，$(x,x+\\delta)$ で $|f(t)-f(x+0)|<\\varepsilon$ となる $\\delta$ をとると，$0<h<\\delta$ のとき\n\\[\\left|\\frac{F(x+h)-F(x)}h-f(x+0)\\right|=\\left|\\frac1h\\int_x^{x+h}\\{f(t)-f(x+0)\\}dt\\right|\\le\\varepsilon.\\]\nよって，右微分係数は $f(x+0)$ である．左微分係数も同じである．\n\n(4) (i) $[0,1]$ の有理数を $q_1,q_2,\\dots$ と並べ，$\\boldsymbol{f(q_n)=\\frac1n}$，\\textbf{無理数で} $\\boldsymbol{f(x)=0}$ とする．$\\varepsilon>0$ に対し，$f\\ge\\varepsilon$ となる点は有限個なので，どの $x$ についても，$x$ の近くの $x$ 以外の点で $0\\le f<\\varepsilon$ となる．よって，片側極限はすべて $0$ で，$f$ が $x$ で連続であることは $f(x)=0$，すなわち $x$ が無理数であることと同値である．\n\n(ii) $\\boldsymbol{f(0)=0,\\ f(x)=\\sin\\frac1x\\ (x>0)}$ とする．$x\\to+0$ で極限をもたないので，性質 (P) をもたない．$|f|\\le1$ で，$\\varepsilon>0$ に対し，$[\\varepsilon,1]$ では連続なので，$[0,\\varepsilon]$ での上下の和の差が $2\\varepsilon$ 以下，$[\\varepsilon,1]$ での差が $\\varepsilon$ 以下となる分割がある．よって，リーマン積分可能である．"
    }
   ],
   "idea": {
-   "tex": "(1) 各点 $x$ に，$(x-\\delta,x)$ と $(x,x+\\delta)$ で $f$ が $\\ell_\\pm\\pm1$ の範囲に入る $\\delta_x$ をとり，コンパクト性で有限被覆．\n(2) 各点 $x$ の穴あき近傍 $(x-\\delta,x)\\cup(x,x+\\delta)$ で $f$ の振動が $<\\varepsilon$ となる $\\delta$ がとれる．その近傍内の点 $y\\ne x$ では条件は成り立たない．有限被覆で，条件を満たす点は各近傍の中心のみ．$\\varepsilon=\\frac1m$ の和集合が不連続点．\n(3) 単調増加なので片側極限が存在．$q_n$ で $2^{-n}$ の跳び，無理数では $\\sum_{|q_n-x|<\\delta}2^{-n}\\to0$ で連続．"
+   "tex": "(1) では，各点の両側に，$f$ の値の変動が $\\varepsilon$ より小さい開区間をとり，$[a,b]$ のコンパクト性を使う．(2)(3) では，(1) の階段関数を使う．"
   },
   "methods": [],
   "tags": [

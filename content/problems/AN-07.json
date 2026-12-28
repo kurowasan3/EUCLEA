@@ -2782,23 +2782,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 45,
-  "theme": "反応拡散方程式 $u_t=u_{xx}+Ru-u^3$（$(0,L)$，ディリクレ）：$R<(\\frac\\pi L)^2$ で $\\|u\\|_2$ は指数減衰，リャプノフ汎関数 $E(u)=\\int\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4$",
-  "topic": "反応拡散方程式 $u_t=u_{xx}+Ru-u^3$（$(0,L)$，ディリクレ）：$R<(\\frac\\pi L)^2$ で $\\|u\\|_2$ は指数減衰，リャプノフ汎関数 $E(u)=\\int\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4$",
+  "theme": "3次の項をもつ拡散方程式の解の大きさ",
+  "topic": "3次の項をもつ拡散方程式の解の大きさ",
   "statement": {
-   "tex": "$u_t=u_{xx}+Ru-u^3$（$0<x<L$），$u(t,0)=u(t,L)=0$ の滑らかな解を考える．\n\\begin{enumerate}\n  \\item $\\frac d{dt}\\frac12\\|u\\|_2^2\\le(R-\\frac{\\pi^2}{L^2})\\|u\\|_2^2$ を示し，$R<\\frac{\\pi^2}{L^2}$ なら $\\|u(t)\\|_2\\le e^{-(\\pi^2/L^2-R)t}\\|u(0)\\|_2$ を示せ．\n  \\item $E(u)=\\int_0^L\\left(\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4\\right)dx$ について $\\frac d{dt}E=-\\int u_t^2$ を示せ．\n  \\item $R>\\frac{\\pi^2}{L^2}$ のとき，$u=\\varepsilon\\sin\\frac{\\pi x}L$（$\\varepsilon$ 小）で $E<0=E(0)$ となることを示し，$0$ に収束しない解があることを説明せよ．\n\\end{enumerate}"
+   "tex": "$L>0$，$R\\in\\mathbb R$ とし，$u(t,x)$ を，$t\\ge0$，$0\\le x\\le L$ で $C^\\infty$ 級の実数値関数で\n\\[u_t=u_{xx}+Ru-u^3\\quad(0<x<L),\\qquad u(t,0)=u(t,L)=0\\]\nをみたすものとする．$y(t)=\\displaystyle\\int_0^Lu(t,x)^2dx$，$\\mu=R-\\dfrac{\\pi^2}{L^2}$ とおく．$v(0)=v(L)=0$ をみたす $C^1$ 級の関数 $v$ について $\\displaystyle\\int_0^Lv^{\\prime2}dx\\ge\\frac{\\pi^2}{L^2}\\int_0^Lv^2dx$ であることと，任意の $C^\\infty$ 級の初期値（$x=0,L$ で，解が $C^\\infty$ 級であるための条件をみたすもの．$\\sin\\dfrac{\\pi x}L$ の定数倍はこれをみたす）に対し，解がただ1つあることを用いてよい．\n\\begin{enumerate}\n\\item $y^\\prime\\le2\\mu y-\\dfrac2Ly^2$ を示せ．\n\\item $\\mu<0$ のとき $y(t)\\le e^{2\\mu t}y(0)$，$\\mu=0$ のとき $y(t)\\le\\dfrac L{2t}$（$t>0$）であることを示せ．また，$\\mu>0$ のとき，$\\displaystyle\\limsup_{t\\to\\infty}y(t)\\le\\mu L$ であることを示せ．\n\\item $e(t)=\\displaystyle\\int_0^L\\left(\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4\\right)dx$ は，$t$ について増加しないことを示せ．また，$e(0)<0$ なら $R>0$ で，すべての $t\\ge0$ で $y(t)\\ge\\dfrac{2|e(0)|}R$ であることを示せ．\n\\item 「どの解についても，$t\\to\\infty$ のとき $y(t)\\to0$ となる」ための，$R$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $E(\\varepsilon\\phi)=\\frac{\\varepsilon^2}2(\\frac{\\pi^2}{L^2}-R)\\|\\phi\\|^2+O(\\varepsilon^4)<0$；$E$ は減少するので $0$ に近づけない"
+   "tex": "(1)(2)(3) 証明 (4) $R\\le\\dfrac{\\pi^2}{L^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int u\\,u_{xx}=-\\int u_x^2\\le-\\frac{\\pi^2}{L^2}\\int u^2$（ポアンカレ），$-\\int u^4\\le0$．\n(2) $\\int u_xu_{xt}=-\\int u_{xx}u_t$．"
+    "tex": "(1) $u$ を掛けて積分し，境界で $u=0$ であることを使って部分積分すると\n\\[\\frac12y'=\\int_0^Lu\\,u_tdx=-\\int_0^Lu_x^2dx+Ry-\\int_0^Lu^4dx\\le\\mu y-\\int_0^Lu^4dx.\\]\nコーシー・シュワルツの不等式から $y^2=\\left(\\int_0^L1\\cdot u^2dx\\right)^2\\le L\\int_0^Lu^4dx$ なので，$y'\\le2\\mu y-\\frac2Ly^2$．\n\n(2) ある時刻 $t_0$ で $y(t_0)=0$ なら，$u(t_0,x)=0$ で，解の一意性から，その後もずっと $0$ なので，$y>0$ の範囲で考えればよい．\n\n$\\mu<0$ のとき，$y'\\le2\\mu y$ から $(e^{-2\\mu t}y)'\\le0$ で，$y(t)\\le e^{2\\mu t}y(0)$．\n\n$\\mu=0$ のとき，$\\left(\\frac1y\\right)'=-\\frac{y'}{y^2}\\ge\\frac2L$ なので，$\\frac1{y(t)}\\ge\\frac1{y(0)}+\\frac{2t}L\\ge\\frac{2t}L$．\n\n$\\mu>0$ のとき，$w=\\frac1y$ とすると $w'\\ge-2\\mu w+\\frac2L$ で，$(e^{2\\mu t}w)'\\ge\\frac2Le^{2\\mu t}$ から，$w(t)\\ge\\frac1{\\mu L}(1-e^{-2\\mu t})$．よって，$y(t)\\le\\frac{\\mu L}{1-e^{-2\\mu t}}$ で，$\\limsup_{t\\to\\infty}y(t)\\le\\mu L$．\n\n(3) $u_t$ も $x=0,L$ で $0$ なので，部分積分により\n\\[e'(t)=\\int_0^L(u_xu_{xt}-Ruu_t+u^3u_t)dx=-\\int_0^L(u_{xx}+Ru-u^3)u_tdx=-\\int_0^Lu_t^2dx\\le0.\\]\nよって，$e(t)$ は増加しない．$e(0)<0$ とすると，$t\\ge0$ で\n\\[-\\frac R2y(t)\\le e(t)\\le e(0)<0\\]\nなので，$R\\,y(t)\\ge2|e(0)|>0$．よって，$R>0$ で，$y(t)\\ge\\frac{2|e(0)|}R$．\n\n(4) $R\\le\\frac{\\pi^2}{L^2}$ なら $\\mu\\le0$ で，(2) から $y(t)\\to0$ である．$R>\\frac{\\pi^2}{L^2}$ とし，$u(0,x)=\\eta\\sin\\frac{\\pi x}L$（$\\eta>0$）とすると\n\\[e(0)=\\frac{\\eta^2}2\\left(\\frac{\\pi^2}{L^2}-R\\right)\\frac L2+\\frac{\\eta^4}4\\int_0^L\\sin^4\\frac{\\pi x}Ldx\\]\nで，$\\eta$ が十分小さければ $e(0)<0$ である．(3) から，この解では $y(t)$ は $0$ に近づかない．よって，条件は $\\boldsymbol{R\\le\\frac{\\pi^2}{L^2}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int u\\,u_{xx}=-\\int u_x^2\\le-\\frac{\\pi^2}{L^2}\\int u^2$（ポアンカレ），$-\\int u^4\\le0$．\n(2) $\\int u_xu_{xt}=-\\int u_{xx}u_t$．"
+   "tex": "(1) では，方程式に $u$ を掛けて積分し，$\\displaystyle\\int u^4dx$ をコーシー・シュワルツの不等式で下から評価する．(3) では，$e^\\prime(t)=-\\displaystyle\\int_0^Lu_t^2dx$ を示す．"
   },
   "methods": [],
   "tags": [

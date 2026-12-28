@@ -8603,23 +8603,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "2次アーラン寿命の再生計数過程がポアソン過程にならないことを独立増分の破れで示す",
-  "topic": "2次アーラン寿命の再生計数過程がポアソン過程にならないことを独立増分の破れで示す",
+  "theme": "1つおきに数えるポアソン過程",
+  "topic": "1つおきに数えるポアソン過程",
   "statement": {
-   "tex": "$K=F$ が密度 $te^{-t}$ の2次アーラン分布である再生過程の計数過程 $N(t)$ を考える．\n\\begin{enumerate}\n\\item $\\Pr\\{N(t)=n\\}$ を求めよ（ヒント：率 $1$ のポアソン過程 $M(t)$ で $N(t)=\\lfloor M(t)/2\\rfloor$）．\n\\item $\\Pr\\{N(1)=0\\}$，$\\Pr\\{N(2)-N(1)=0\\}$，$\\Pr\\{N(1)=0,\\ N(2)-N(1)=0\\}$ を求めよ．\n\\item (2) から $N(t)$ が独立増分をもたず，ポアソン過程でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "$M(t)$（$t\\ge0$）を，率 $1$ のポアソン過程（$M(0)=0$）とし，$N(t)$ を，$\\dfrac{M(t)}2$ の整数部分とする．すなわち，$N(t)$ は，到着を1つおきに数えた個数である．$\\varepsilon$ を，$M(t)$ と独立で，$0,1$ の値をそれぞれ確率 $\\dfrac12$ でとる確率変数とし，$N^*(t)$ を，$\\dfrac{M(t)+\\varepsilon}2$ の整数部分とする．\n\\begin{enumerate}\n\\item $P(N(t)=n)$（$n=0,1,2,\\dots$）を求めよ．また，$E[N(t)]$ を求めよ．\n\\item $P(N(1)=0)$，$P(N(2)-N(1)=0)$，$P(N(1)=0,\\ N(2)-N(1)=0)$ を求め，2つの事象 $N(1)=0$，$N(2)-N(1)=0$ が独立であるかを調べよ．\n\\item $t\\to\\infty$ のときの，$\\dfrac{V[N(t)]}{E[N(t)]}$ の極限を求めよ．\n\\item $s\\ge0$，$t>0$ とする．$N^*(s+t)-N^*(s)$ の分布は $s$ によらないことを示し，その期待値を求めよ．また，$N^*(1)$ と $N^*(2)-N^*(1)$ は独立か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\Pr\\{N(t)=n\\}=e^{-t}\\left\\{\\frac{t^{2n}}{(2n)!}+\\frac{t^{2n+1}}{(2n+1)!}\\right\\}$．　(2) $\\Pr\\{N(1)=0\\}=2e^{-1}$，$\\Pr\\{N(2)-N(1)=0\\}=e^{-1}\\left(\\frac32+\\frac{e^{-2}}2\\right)$，同時確率は $\\Pr\\{N(2)=0\\}=3e^{-2}$．　(3) 積は $3e^{-2}+e^{-4}\\ne3e^{-2}$ なので独立でない．"
+   "tex": "(1) $e^{-t}\\left(\\dfrac{t^{2n}}{(2n)!}+\\dfrac{t^{2n+1}}{(2n+1)!}\\right)$，$\\dfrac t2-\\dfrac{1-e^{-2t}}4$ (2) $2e^{-1}$，$\\dfrac{3e^{-1}+e^{-3}}2$，$3e^{-2}$，独立でない (3) $\\dfrac12$ (4) 証明，$\\dfrac t2$，独立でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$M(1)$ の偶奇で場合分けし，偶数なら $(1,2]$ の到着が $1$ 個以下，奇数なら $0$ 個のとき $N$ は増えない．$\\Pr\\{M(1)\\text{ が偶数}\\}=(1+e^{-2})/2$．"
+    "tex": "(1) $N(t)=n$ は $M(t)=2n$ または $2n+1$ と同じなので，$P(N(t)=n)=\\boldsymbol{e^{-t}\\left(\\frac{t^{2n}}{(2n)!}+\\frac{t^{2n+1}}{(2n+1)!}\\right)}$．$N(t)=\\frac{M(t)}2-\\frac{1-(-1)^{M(t)}}4$ で，$E[M(t)]=t$，$E[(-1)^{M(t)}]=e^{-t}\\sum\\frac{(-t)^k}{k!}=e^{-2t}$ なので，$E[N(t)]=\\boldsymbol{\\frac t2-\\frac{1-e^{-2t}}4}$．\n\n(2) (1) から，$P(N(1)=0)=\\boldsymbol{2e^{-1}}$．$P(N(1)=0,\\ N(2)-N(1)=0)=P(N(2)=0)=e^{-2}(1+2)=\\boldsymbol{3e^{-2}}$．\n\n$K=M(2)-M(1)$ は $M(1)$ と独立で，平均 $1$ のポアソン分布に従う．$N(2)-N(1)=0$ は，$M(1)$ が偶数なら $K\\le1$，奇数なら $K=0$ と同じである．$M(1)$ が偶数である確率は $\\frac{1+E[(-1)^{M(1)}]}2=\\frac{1+e^{-2}}2$ なので\n\\[P(N(2)-N(1)=0)=\\frac{1+e^{-2}}2\\cdot2e^{-1}+\\frac{1-e^{-2}}2\\cdot e^{-1}=\\boldsymbol{\\frac{3e^{-1}+e^{-3}}2}.\\]\n$2e^{-1}\\cdot\\frac{3e^{-1}+e^{-3}}2=3e^{-2}+e^{-4}\\ne3e^{-2}$ なので，\\textbf{独立でない}．\n\n(3) $Y=\\frac{1-(-1)^{M(t)}}4$ とすると，$0\\le Y\\le\\frac12$ なので $V[Y]\\le\\frac14$．$N(t)=\\frac{M(t)}2-Y$ と，$V\\left[\\frac{M(t)}2\\right]=\\frac t4$ から\n\\[\\left|V[N(t)]-\\frac t4\\right|\\le V[Y]+2\\sqrt{\\frac t4}\\sqrt{V[Y]}\\le\\frac14+\\frac{\\sqrt t}2.\\]\nよって $\\frac{V[N(t)]}t\\to\\frac14$．(1) から $\\frac{E[N(t)]}t\\to\\frac12$ なので，極限は $\\boldsymbol{\\frac12}$ である．\n\n(4) $M(s)+\\varepsilon$ を $2$ で割った余りを $\\varepsilon_s$ とする．$\\varepsilon$ は $M(s)$ と独立なので，$M(s)$ の値によらず，$\\varepsilon_s$ は $0,1$ をそれぞれ確率 $\\frac12$ でとる．$K=M(s+t)-M(s)$ は，$(M(s),\\varepsilon)$ と独立で，平均 $t$ のポアソン分布に従う．$N^*(s+t)-N^*(s)$ は，$\\frac{\\varepsilon_s+K}2$ の整数部分に等しいので，その分布は $s$ によらず，$N^*(t)$ の分布に等しい（$s=0$ とすると $\\varepsilon_0=\\varepsilon$，$N^*(0)=0$）．\n\n$N^*(t)=\\frac{M(t)+\\varepsilon-\\varepsilon_t}2$ で，$E[\\varepsilon]=E[\\varepsilon_t]=\\frac12$ なので，期待値は $\\boldsymbol{\\frac t2}$ である．\n\n$P(N^*(t)=0)=\\frac12P(M(t)\\le1)+\\frac12P(M(t)=0)=e^{-t}\\left(1+\\frac t2\\right)$．$N^*(1)=0$ かつ $N^*(2)-N^*(1)=0$ は $N^*(2)=0$ と同じで，その確率は $2e^{-2}$．一方，$P(N^*(1)=0)P(N^*(2)-N^*(1)=0)=\\left(\\frac32e^{-1}\\right)^2=\\frac94e^{-2}$．よって，\\textbf{独立でない}．"
    }
   ],
   "idea": {
-   "tex": "$M(1)$ の偶奇で場合分けし，偶数なら $(1,2]$ の到着が $1$ 個以下，奇数なら $0$ 個のとき $N$ は増えない．$\\Pr\\{M(1)\\text{ が偶数}\\}=(1+e^{-2})/2$．"
+   "tex": "$N(t)=\\dfrac{M(t)}2-\\dfrac{1-(-1)^{M(t)}}4$ と書ける．(4) では，$M(s)+\\varepsilon$ の偶奇の分布と，$M(s+t)-M(s)$ との独立性を調べる．"
   },
   "methods": [],
   "tags": [

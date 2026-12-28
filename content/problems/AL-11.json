@@ -1358,23 +1358,23 @@
   "field": "AL-11",
   "level": 4,
   "minutes": 45,
-  "theme": "有限体上の 2 次曲線・2 次曲面の点の個数：$x^2+y^2=c$ は $p-\\left(\\frac{-1}p\\right)$，$x^2+y^2+z^2=1$ は $p^2+\\left(\\frac{-1}p\\right)p$",
-  "topic": "有限体上の 2 次曲線・2 次曲面の点の個数：$x^2+y^2=c$ は $p-\\left(\\frac{-1}p\\right)$，$x^2+y^2+z^2=1$ は $p^2+\\left(\\frac{-1}p\\right)p$",
+  "theme": "有限体の上の，平方の和の方程式",
+  "topic": "有限体の上の，平方の和の方程式",
   "statement": {
-   "tex": "$p$ を奇素数，$\\left(\\frac{-1}p\\right)=(-1)^{(p-1)/2}$ とする．\n\\begin{enumerate}\n  \\item $c\\in\\mathbb F_p^\\times$ に対し，$x^2+y^2=c$ の $\\mathbb F_p^2$ における解の個数が $p-\\left(\\frac{-1}p\\right)$ であることを示せ（$p\\equiv1\\bmod4$ では $\\mathbb F_p$ に $i$ があることを使え）．\n  \\item $x^2+y^2=0$ の解の個数を求めよ．\n  \\item $x^2+y^2+z^2=1$ の $\\mathbb F_p^3$ における解の個数を求めよ．\n\\end{enumerate}"
+   "tex": "$F$ を，$q$ 個の元からなる有限体とし，$q$ は奇数とする．$a\\in F$ に対し，$\\chi(a)$ を，$a=0$ なら $0$，$a$ が $0$ でない平方なら $1$，平方でなければ $-1$ と定め，$\\varepsilon=\\chi(-1)$ とおく．$n\\ge1$，$c\\in F$ に対し，$x_1^2+\\dots+x_n^2=c$ の，$F^n$ での解の個数を $N_n(c)$ とする．\n\\begin{enumerate}\n\\item $c\\ne0$ のとき $N_2(c)=q-\\varepsilon$ であることを示せ．また，$N_2(0)$ を求めよ．\n\\item $N_{n+2}(c)=(q-\\varepsilon)q^n+\\varepsilon q\\,N_n(c)$ を示せ．\n\\item $m\\ge1$ とする．$N_{2m+1}(c)$ と，$N_{2m}(c)$ を求めよ．\n\\item $F$ の元を成分とする3次の行列 $A$ で，$\\,^tAA=E$ をみたすものの個数を求めよ．$F$ の上の2次元のベクトル空間の，退化していない対称双線形形式は，ある基底に関する行列の行列式が $0$ でない平方であれば，適当な基底で単位行列で表されることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $p\\equiv1$：$2p-1$，$p\\equiv3$：$1$　(3) $p^2+\\left(\\frac{-1}p\\right)p$"
+   "tex": "(1) 証明，$N_2(0)=q+\\varepsilon(q-1)$ (2) 証明 (3) $N_{2m+1}(c)=q^{2m}+\\varepsilon^m\\chi(c)q^m$，$N_{2m}(c)=q^{2m-1}-\\varepsilon^mq^{m-1}$（$c\\ne0$），$N_{2m}(0)=q^{2m-1}+\\varepsilon^m(q-1)q^{m-1}$ (4) $2q(q^2-1)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $p\\equiv1$：$u=x+iy,v=x-iy$ で $uv=c$，解 $p-1$ 個．$p\\equiv3$：$\\mathbb F_{p^2}=\\mathbb F_p(i)$ のノルム写像 $N(x+iy)=x^2+y^2$ は $\\mathbb F_{p^2}^\\times\\to\\mathbb F_p^\\times$ の全射で各ファイバーは $\\frac{p^2-1}{p-1}=p+1$ 個．\n(2) $p\\equiv1$：$uv=0$ で $2p-1$．$p\\equiv3$：$(0,0)$ のみ．\n(3) $z$ ごとに $x^2+y^2=1-z^2$ の解を数える．$1-z^2=0$ となる $z$ は 2 個．$N=2N_0+(p-2)N_c=2(2p-1\\text{ or }1)+(p-2)(p\\mp1)$ を整理．"
+    "tex": "(1) $\\varepsilon=1$ のとき，$i^2=-1$ となる $i\\in F$ があり，$u=x+iy$，$v=x-iy$ は座標の変換で，方程式は $uv=c$ となる．$c\\ne0$ なら解は $q-1$ 個，$c=0$ なら $2q-1$ 個である．\n\n$\\varepsilon=-1$ のとき，$F(i)$（$i^2=-1$）は $q^2$ 個の元からなる体で，$x+iy\\mapsto(x+iy)^q=x-iy$ は $F$ の上の自己同型である（$F$ の元を動かさない，恒等写像でない自己同型なので）．よって，$x^2+y^2=(x+iy)^{q+1}$ である．$F(i)^\\times$ は位数 $q^2-1$ の巡回群なので，$z\\mapsto z^{q+1}$ の像は，位数 $q-1$ の部分群 $F^\\times$ で，各元の逆像は $q+1$ 個である．よって，$c\\ne0$ なら解は $q+1$ 個，$c=0$ なら $1$ 個である．\n\nどちらの場合も，$c\\ne0$ なら $N_2(c)=q-\\varepsilon$，$N_2(0)=\\boldsymbol{q+\\varepsilon(q-1)}$ である．\n\n(2) (1) から，$N_2(s)$ は，$s\\ne0$ なら $q-\\varepsilon$，$s=0$ なら $(q-\\varepsilon)+\\varepsilon q$ である．$(x_1,\\dots,x_n)\\in F^n$ を決めると，$x_{n+1}^2+x_{n+2}^2=c-(x_1^2+\\dots+x_n^2)$ の解の個数は，$q-\\varepsilon$ に，$x_1^2+\\dots+x_n^2=c$ のときだけ $\\varepsilon q$ を加えたものである．$q^n$ 個の $(x_1,\\dots,x_n)$ について加えて，$N_{n+2}(c)=(q-\\varepsilon)q^n+\\varepsilon q\\,N_n(c)$．\n\n(3) $N_1(c)=1+\\chi(c)$ である．$D_n(c)=N_n(c)-q^{n-1}$ とおくと，(2) から\n\\[D_{n+2}(c)=(q-\\varepsilon)q^n+\\varepsilon q\\{q^{n-1}+D_n(c)\\}-q^{n+1}=\\varepsilon q\\,D_n(c).\\]\n$D_1(c)=\\chi(c)$ なので，$\\boldsymbol{N_{2m+1}(c)=q^{2m}+\\varepsilon^m\\chi(c)q^m}$．また，$D_2(c)=-\\varepsilon$（$c\\ne0$），$D_2(0)=\\varepsilon(q-1)$ なので\n\\[\\boldsymbol{N_{2m}(c)=q^{2m-1}-\\varepsilon^mq^{m-1}\\ (c\\ne0),\\qquad N_{2m}(0)=q^{2m-1}+\\varepsilon^m(q-1)q^{m-1}}.\\]\n\n(4) $F^3$ の標準的な双線形形式を $(\\ ,\\ )$ とする．$A$ の列を $a_1,a_2,a_3$ とすると，条件は $(a_i,a_i)=1$，$(a_i,a_j)=0$（$i\\ne j$）である．$a_1$ の選び方は $N_3(1)=q^2+\\varepsilon q$ 通りである．\n\n$a_1$ を決める．$(a_1,a_1)=1\\ne0$ なので，$F^3$ は，$a_1$ の張る空間と，$W=\\{x\\mid(a_1,x)=0\\}$ の直和で，$W$ は2次元である．$a_1$ と $W$ の基底を並べた正則行列を $P$ とすると，$W$ の上の形式の行列の行列式は $\\det(\\,^tPP)=(\\det P)^2$ で，$0$ でない平方である．よって，$W$ の適当な基底で，形式は単位行列で表され，$(a_2,a_2)=1$ となる $a_2\\in W$ は $N_2(1)=q-\\varepsilon$ 個である．$a_2$ を決めると，$W$ の中で $a_2$ と直交する元は，その基底で $a_2=(s,t)$ とすると $(-t,s)$ の定数倍で，$(a_3,a_3)=1$ となるのは $\\pm(-t,s)$ の $2$ 個である．よって，個数は，$\\varepsilon^2=1$ から\n\\[(q^2+\\varepsilon q)(q-\\varepsilon)\\cdot2=\\boldsymbol{2q(q^2-1)}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $p\\equiv1$：$u=x+iy,v=x-iy$ で $uv=c$，解 $p-1$ 個．$p\\equiv3$：$\\mathbb F_{p^2}=\\mathbb F_p(i)$ のノルム写像 $N(x+iy)=x^2+y^2$ は $\\mathbb F_{p^2}^\\times\\to\\mathbb F_p^\\times$ の全射で各ファイバーは $\\frac{p^2-1}{p-1}=p+1$ 個．\n(2) $p\\equiv1$：$uv=0$ で $2p-1$．$p\\equiv3$：$(0,0)$ のみ．\n(3) $z$ ごとに $x^2+y^2=1-z^2$ の解を数える．$1-z^2=0$ となる $z$ は 2 個．$N=2N_0+(p-2)N_c=2(2p-1\\text{ or }1)+(p-2)(p\\mp1)$ を整理．"
+   "tex": "(1) では，$-1$ が平方のときは因数分解し，平方でないときは $q^2$ 個の元からなる体のノルムを使う．(4) では，行列の列を順に選ぶ．"
   },
   "methods": [],
   "tags": [

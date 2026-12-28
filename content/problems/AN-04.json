@@ -2821,23 +2821,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\frac{e^{iz^3}}z$ の扇形積分路と $\\int_0^\\infty\\frac{\\sin x^3}xdx$，$\\int_0^\\infty\\frac{\\cos x^3-e^{-x^3}}xdx$",
-  "topic": "$\\frac{e^{iz^3}}z$ の扇形積分路と $\\int_0^\\infty\\frac{\\sin x^3}xdx$，$\\int_0^\\infty\\frac{\\cos x^3-e^{-x^3}}xdx$",
+  "theme": "べき乗を含む振動する積分",
+  "topic": "べき乗を含む振動する積分",
   "statement": {
-   "tex": "$f(z)=\\dfrac{e^{iz^3}}z$ を $\\varepsilon\\leqq|z|\\leqq R$，$0\\leqq\\arg z\\leqq\\frac\\pi6$ の扇形の境界で積分する．\n\\begin{enumerate}\n  \\item $0\\leqq\\theta\\leqq\\frac\\pi6$ で $\\sin3\\theta\\geqq\\frac{6\\theta}\\pi$ を用いて，大きい弧上の積分が $0$ に収束することを示せ．\n  \\item 小さい弧上の積分の極限を求めよ．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x^3}xdx$ と $\\displaystyle\\int_0^\\infty\\frac{\\cos x^3-e^{-x^3}}xdx$ を求めよ．\n\\end{enumerate}"
+   "tex": "積分 $\\displaystyle\\int_0^\\infty$ は，$\\displaystyle\\lim_{\\varepsilon\\to+0,\\,R\\to\\infty}\\int_\\varepsilon^R$ を表す．$\\gamma=-\\displaystyle\\int_0^\\infty e^{-t}\\log t\\,dt$ とおく．\n\\begin{enumerate}\n\\item 扇形 $\\varepsilon\\le|z|\\le R$，$0\\le\\arg z\\le\\dfrac\\pi6$ の境界に沿った $\\dfrac{e^{iz^3}}z$ の積分を考える．$|z|=R$ の部分の積分は $R\\to\\infty$ で $0$ に近づくことを示し，$|z|=\\varepsilon$ の部分を $\\arg z$ が増加する向きに動くときの積分の，$\\varepsilon\\to+0$ での極限を求めよ．\n\\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x^3}xdx$ と $\\displaystyle\\int_0^\\infty\\frac{\\cos x^3-e^{-x^3}}xdx$ を求めよ．\n\\item $a>0$ とする．$\\displaystyle\\int_0^\\infty\\frac{\\sin x^a}xdx$ を求めよ．\n\\item $a,b>0$ とする．$\\displaystyle\\int_0^\\infty\\frac{\\cos x^a-e^{-x^b}}xdx$ を，$a,b,\\gamma$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\varepsilon\\to0$ で（反時計回りに）$\\frac{\\pi i}6$　(3) $\\dfrac\\pi6$，$0$"
+   "tex": "(1) 証明，$\\dfrac{\\pi i}6$ (2) $\\dfrac\\pi6$，$0$ (3) $\\dfrac\\pi{2a}$ (4) $\\gamma\\left(\\dfrac1b-\\dfrac1a\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|e^{iz^3}|=e^{-R^3\\sin3\\theta}$，$\\left|\\int\\right|\\leqq\\int_0^{\\pi/6}e^{-6R^3\\theta/\\pi}d\\theta\\leqq\\frac{\\pi}{6R^3}$．\n(2) $f=\\frac1z+O(z^2)$．\n(3) 斜辺 $z=re^{i\\pi/6}$ で $z^3=ir^3$，$e^{iz^3}=e^{-r^3}$，$\\frac{dz}z=\\frac{dr}r$．コーシーの定理より $\\int_0^\\infty\\frac{e^{ix^3}-e^{-x^3}}xdx=\\frac{\\pi i}6$．虚部と実部．"
+    "tex": "(1) $z=Re^{i\\theta}$ とすると，$|e^{iz^3}|=e^{-R^3\\sin3\\theta}$，$\\frac{dz}z=i\\,d\\theta$．$0\\le3\\theta\\le\\frac\\pi2$ で，$\\sin$ は上に凸なので，$\\sin3\\theta\\ge\\frac2\\pi\\cdot3\\theta=\\frac{6\\theta}\\pi$．よって，$|z|=R$ の部分の積分の絶対値は\n\\[\\int_0^{\\pi/6}e^{-R^3\\sin3\\theta}d\\theta\\le\\int_0^{\\pi/6}e^{-6R^3\\theta/\\pi}d\\theta\\le\\frac\\pi{6R^3}\\to0.\\]\n$|z|=\\varepsilon$ の部分の積分は $i\\int_0^{\\pi/6}e^{i\\varepsilon^3e^{3i\\theta}}d\\theta$ で，被積分関数は $\\varepsilon\\to+0$ で $1$ に一様に収束するので，極限は $\\boldsymbol{\\frac{\\pi i}6}$．\n\n(2) $\\arg z=\\frac\\pi6$ の部分では，$z=xe^{\\pi i/6}$ とすると，$z^3=ix^3$，$\\frac{dz}z=\\frac{dx}x$，$e^{iz^3}=e^{-x^3}$．扇形の中で $\\frac{e^{iz^3}}z$ は正則なので，コーシーの積分定理から\n\\[\\int_\\varepsilon^R\\frac{e^{ix^3}}xdx+(|z|=R\\text{ の部分})-\\int_\\varepsilon^R\\frac{e^{-x^3}}xdx-(|z|=\\varepsilon\\text{ の部分})=0\\]\n（弧の部分は，どちらも $\\arg z$ が増加する向きの積分）．(1) から\n\\[\\int_0^\\infty\\frac{e^{ix^3}-e^{-x^3}}xdx=\\frac{\\pi i}6.\\]\n虚部と実部をとって，順に $\\boldsymbol{\\frac\\pi6}$，$\\boldsymbol0$．\n\n(3) $t=x^a$ とすると，$\\frac{dx}x=\\frac1a\\cdot\\frac{dt}t$ なので，$\\int_\\varepsilon^R\\frac{\\sin x^a}xdx=\\frac1a\\int_{\\varepsilon^a}^{R^a}\\frac{\\sin t}tdt$．$a=3$ の場合を (2) と比べると，$\\int_0^\\infty\\frac{\\sin t}tdt=3\\cdot\\frac\\pi6=\\frac\\pi2$．よって，積分は $\\boldsymbol{\\frac\\pi{2a}}$．\n\n(4) 部分積分により，$\\varepsilon\\to+0$ のとき\n\\[\\int_\\varepsilon^\\infty\\frac{e^{-t}}tdt=-e^{-\\varepsilon}\\log\\varepsilon+\\int_\\varepsilon^\\infty e^{-t}\\log t\\,dt=-\\log\\varepsilon-\\gamma+o(1)\\qquad\\cdots(*)\\]\n（$(1-e^{-\\varepsilon})\\log\\varepsilon\\to0$）．(2) と同じおきかえで，$\\int_0^\\infty\\frac{\\cos t-e^{-t}}tdt=3\\int_0^\\infty\\frac{\\cos x^3-e^{-x^3}}xdx=0$ なので，$(*)$ から，$\\int_\\varepsilon^\\infty\\frac{\\cos t}tdt=-\\log\\varepsilon-\\gamma+o(1)$ も成り立つ（$\\int_\\varepsilon^\\infty\\frac{\\cos t}tdt$ は，部分積分から収束する）．よって\n\\[\\int_\\varepsilon^\\infty\\frac{\\cos x^a}xdx=\\frac1a\\int_{\\varepsilon^a}^\\infty\\frac{\\cos t}tdt=-\\log\\varepsilon-\\frac\\gamma a+o(1),\\qquad\\int_\\varepsilon^\\infty\\frac{e^{-x^b}}xdx=-\\log\\varepsilon-\\frac\\gamma b+o(1).\\]\n差をとって $\\varepsilon\\to+0$ とすると，積分は $\\boldsymbol{\\gamma\\left(\\frac1b-\\frac1a\\right)}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $|e^{iz^3}|=e^{-R^3\\sin3\\theta}$，$\\left|\\int\\right|\\leqq\\int_0^{\\pi/6}e^{-6R^3\\theta/\\pi}d\\theta\\leqq\\frac{\\pi}{6R^3}$．\n(2) $f=\\frac1z+O(z^2)$．\n(3) 斜辺 $z=re^{i\\pi/6}$ で $z^3=ir^3$，$e^{iz^3}=e^{-r^3}$，$\\frac{dz}z=\\frac{dr}r$．コーシーの定理より $\\int_0^\\infty\\frac{e^{ix^3}-e^{-x^3}}xdx=\\frac{\\pi i}6$．虚部と実部．"
+   "tex": "(1) では，$0\\le\\theta\\le\\dfrac\\pi6$ で $\\sin3\\theta\\ge\\dfrac{6\\theta}\\pi$ であることを使う．(3)(4) では，$t=x^a$，$t=x^b$ とおきかえる．(4) では，$\\displaystyle\\int_\\varepsilon^\\infty\\frac{e^{-t}}tdt$ の，$\\varepsilon\\to+0$ での様子を調べる．"
   },
   "methods": [],
   "tags": [
@@ -17156,23 +17156,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$|f|$ が $|z-a|$ について単調なら $f=c(z-a)^n$：$g=f/(z-a)^n$ に最大値・最小値原理",
-  "topic": "$|f|$ が $|z-a|$ について単調なら $f=c(z-a)^n$：$g=f/(z-a)^n$ に最大値・最小値原理",
+  "theme": "円周の上で絶対値が一定の正則関数",
+  "topic": "円周の上で絶対値が一定の正則関数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $|z_1-a|\\le|z_2-a|\\Rightarrow|f(z_1)|\\le|f(z_2)|$ をみたす整関数を全て求めよ．\n  \\item $|z_1-a|=|z_2-a|\\Rightarrow|f(z_1)|=|f(z_2)|$ だけをみたす整関数を全て求めよ．\n\\end{enumerate}"
+   "tex": "$C=\\{z\\in\\mathbb C\\mid|z|=1\\}$，$\\mathbb D=\\{z\\in\\mathbb C\\mid|z|<1\\}$ とする．\n\\begin{enumerate}\n\\item 整関数 $f$ で，$C$ の上で $|f(z)|=1$ であるものをすべて求めよ．\n\\item $\\overline{\\mathbb D}=\\mathbb D\\cup C$ を含む開集合の上で正則な関数 $f$ で，$C$ の上で $|f(z)|=1$ であるものは，$\\mathbb D$ の点 $\\alpha_1,\\dots,\\alpha_m$（$m\\ge0$，等しいものがあってもよい）と $|c|=1$ により，$\\overline{\\mathbb D}$ の上で，$f(z)=c\\displaystyle\\prod_{k=1}^m\\frac{z-\\alpha_k}{1-\\overline{\\alpha_k}z}$ と表されることを示せ．\n\\item $0<r<R$ とし，$f$ を，$\\{z\\mid r\\le|z|\\le R\\}$ を含む連結な開集合の上で正則で，$r\\le|z|\\le R$ で $0$ にならない関数とする．$|f|$ が，$|z|=r$ の上で一定で，$|z|=R$ の上でも一定であるとき，$f$ をすべて求めよ．\n\\item $\\mathbb C\\setminus\\{0\\}$ の上で正則な関数 $f$ が $0$ にならず，$C$ の上で $|f(z)|=1$ であっても，$f$ は，(3) で求めた形の関数であるとは限らないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) $c(z-a)^n$（$c\\in\\mathbb C$，$n\\ge0$）"
+   "tex": "(1) $f(z)=cz^n$（$|c|=1$，$n=0,1,2,\\dots$） (2) 証明 (3) $f(z)=cz^n$（$c\\ne0$，$n$ は整数） (4) 例：$f(z)=e^{z-1/z}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $|f|$ が各円周上で一定．$f\\not\\equiv0$ なら $a$ 以外に零点はない（零点の円周全体が零点になる）．$g=f/(z-a)^n$ は零点なしで各円周上 $|g|$ 一定，最大値・最小値原理で $|g|$ は円板上一定，$g$ は定数．"
+    "tex": "まず (2) を示し，それを (1) に使う．\n\n(2) $f$ は $C$ の上で $0$ にならないので，$\\mathbb D$ の中の零点は有限個である（無限個あれば，$\\overline{\\mathbb D}$ に集積して $f=0$ となる）．重複をこめて $\\alpha_1,\\dots,\\alpha_m$ とし，$b(z)=\\prod_{k=1}^m\\frac{z-\\alpha_k}{1-\\overline{\\alpha_k}z}$ とおく．$|z|=1$ のとき $|1-\\overline{\\alpha_k}z|=|\\bar z-\\overline{\\alpha_k}|=|z-\\alpha_k|$ なので，$|b(z)|=1$ である．$g=\\frac fb$ は，$\\overline{\\mathbb D}$ を含む開集合の上の正則関数に延長され，$\\overline{\\mathbb D}$ で $0$ にならず，$C$ の上で $|g|=1$ である．最大値の原理を $g$ と $\\frac1g$ に使って，$\\mathbb D$ で $|g|\\le1$，$\\left|\\frac1g\\right|\\le1$，すなわち $|g|=1$ である．よって $g$ は定数 $c$（$|c|=1$）で，$f=cb$．\n\n(1) (2) から，$\\overline{\\mathbb D}$ の上で $f=c\\prod\\frac{z-\\alpha_k}{1-\\overline{\\alpha_k}z}$ である．一致の定理から，この式は，右辺の分母が $0$ でないすべての $z$ で成り立つ．$\\alpha_k\\ne0$ となる $k$ があれば，$z\\to\\frac1{\\overline{\\alpha_k}}$ のとき，右辺の分子は $0$ に近づかない（$\\left|\\frac1{\\overline{\\alpha_k}}\\right|>1$ で，零点は $\\mathbb D$ の中にある）ので，$|f|\\to\\infty$ となり，$f$ が整関数であることに反する．よって，すべての $\\alpha_k$ は $0$ で，$\\boldsymbol{f(z)=cz^n}$（$\\boldsymbol{|c|=1}$，$\\boldsymbol{n=0,1,2,\\dots}$）．逆に，これらは条件をみたす．\n\n(3) $|z|=r$，$|z|=R$ での $|f|$ の値を $M_1,M_2$ とする．$f$ は $0$ にならないので $M_1,M_2>0$ で，$\\log|f(z)|$ は調和関数である．$B=\\frac{\\log M_2-\\log M_1}{\\log R-\\log r}$，$A=\\log M_1-B\\log r$ とすると，調和関数 $\\log|f(z)|-B\\log|z|-A$ は，2つの円周の上で $0$ なので，最大値・最小値の原理から，$r\\le|z|\\le R$ で $0$ である．すなわち $|f(z)|=e^A|z|^B$．\n\n円環の中で，局所的に $z^B=e^{B\\log z}$ の枝をとると，$\\frac{f(z)}{z^B}$ は絶対値が一定の正則関数なので，局所的に定数である．微分して，円環の全体で $\\frac{f'(z)}{f(z)}=\\frac Bz$．$|z|=\\rho$（$r<\\rho<R$）に沿って積分すると，$\\frac1{2\\pi i}\\oint\\frac{f'}fdz=B$ で，左辺は，$f(z)$ が原点のまわりを回る回数なので整数である．よって $B=n$ は整数で，$\\left(\\frac f{z^n}\\right)'=0$ から，$\\boldsymbol{f(z)=cz^n}$（$\\boldsymbol{c\\ne0}$，$\\boldsymbol n$ \\textbf{は整数}）．逆に，これらは条件をみたす．\n\n(4) $\\boldsymbol{f(z)=e^{z-1/z}}$ とする．$f$ は $\\mathbb C\\setminus\\{0\\}$ で正則で，$0$ にならない．$|z|=1$ のとき $\\frac1z=\\bar z$ なので，$z-\\frac1z=2i\\operatorname{Im}z$ で，$|f(z)|=1$ である．$z>0$ が実数で $z\\to\\infty$ のとき，$f(z)$ はどの $z^n$ よりも速く大きくなるので，$f$ は $cz^n$ の形ではない．"
    }
   ],
   "idea": {
-   "tex": "(2) $|f|$ が各円周上で一定．$f\\not\\equiv0$ なら $a$ 以外に零点はない（零点の円周全体が零点になる）．$g=f/(z-a)^n$ は零点なしで各円周上 $|g|$ 一定，最大値・最小値原理で $|g|$ は円板上一定，$g$ は定数．"
+   "tex": "(1)(2) では，$\\mathbb D$ の中の零点を取り除いて，最大値の原理を，関数とその逆数に使う．(3) では，$\\log|f(z)|-B\\log|z|$ が，2つの円周の上で同じ定数になるように $B$ を選ぶ．"
   },
   "methods": [],
   "tags": [

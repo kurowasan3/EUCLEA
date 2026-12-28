@@ -1558,23 +1558,23 @@
   "field": "AG-62",
   "level": 4,
   "minutes": 40,
-  "theme": "積が零になる行列の組の多様体：既約成分の個数と次元の非一様性",
-  "topic": "積が零になる行列の組の多様体：既約成分の個数と次元の非一様性",
+  "theme": "積が零になる行列の組",
+  "topic": "積が零になる行列の組",
   "statement": {
-   "tex": "$\\mathbb{P}=\\mathbb{P}^{n^2-1}$ を $n\\times n$ 複素行列（非零）のスカラー倍の類全体とし，$\\Sigma_n=\\{([A],[B])\\mid AB=0\\}\\subset\\mathbb{P}\\times\\mathbb{P}$ とおく（$n\\ge2$）．\n\\begin{enumerate}\n\\item $n=2$ のとき，$A=uv^{T}$，$B=wx^{T}$ と書いて $\\Sigma_2$ が既約で $\\dim\\Sigma_2=3$ であることを示せ．\n\\item 一般の $n$ に対し，$1\\le r\\le n-1$ について $\\Sigma_{n,r}=\\overline{\\{\\operatorname{rank}A=r,\\ \\operatorname{rank}B=n-r\\}}$ とおく．$\\Sigma_n=\\bigcup_r\\Sigma_{n,r}$ が既約分解であることを認めて，$\\dim\\Sigma_{n,r}=n^2+r(n-r)-2$ を示せ．\n\\item $n=4$ のとき $\\Sigma_4$ の既約成分の次元をすべて求め，$\\Sigma_4$ が等次元でないことを確かめよ．\n\\end{enumerate}"
+   "tex": "$K$ を体とし，$n\\ge2$ とする．$n$ 次の正方行列の組の集合 $\\Sigma=\\{(A,B)\\mid A,B\\in M_n(K),\\ AB=O\\}$ を考え，$0\\le r\\le n$ に対し，$\\Sigma_r=\\{(A,B)\\in\\Sigma\\mid\\operatorname{rank}A\\le r,\\ \\operatorname{rank}B\\le n-r\\}$ とおく．(1)(2)(3) では $K=\\mathbb C$ とし，次元は，複素数体の上の代数多様体としての次元とする．\n\\begin{enumerate}\n\\item $\\Sigma=\\Sigma_0\\cup\\Sigma_1\\cup\\dots\\cup\\Sigma_n$ であり，$\\Sigma_r$ は，正則行列 $g$ と，$n\\times r$ 行列 $X$，$(n-r)\\times n$ 行列 $Y$ を用いて，$A=X\\cdot(g\\text{ の第 }1\\text{ 行から第 }r\\text{ 行})$，$B=(g^{-1}\\text{ の第 }r+1\\text{ 列から第 }n\\text{ 列})\\cdot Y$ と表される組 $(A,B)$ の全体に等しいことを示せ．ただし，$r=0$ のときは $A=O$，$r=n$ のときは $B=O$ と読む．\n\\item $\\Sigma_0,\\dots,\\Sigma_n$ は，$\\Sigma$ の既約成分の全体であることを示せ．\n\\item $\\Sigma_r$ の次元を求めよ．\n\\item $K$ が $q$ 個の元からなる有限体で，$n=2$ のとき，$\\Sigma$ の元の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 階数 $1$ の行列は $uv^{T}$ の形で，$AB=u(v^{T}w)x^{T}=0\\iff v^{T}w=0$．$([u],[v],[w],[x])\\in(\\mathbb{P}^1)^4$ のうち $v^{T}w=0$ を満たす部分は $[v]$ から $[w]$ が一意に決まるので $(\\mathbb{P}^1)^3$ と同型で既約，$\\dim=3$．　(2) 階数 $r$ の $A$ 全体（アフィン）は次元 $n^2-(n-r)^2$．$A$ を固定すると $B$ の各列は $(n-r)$ 次元の $\\ker A$ に入るので $B$ の動く空間は次元 $n(n-r)$ で，その一般元の階数は $n-r$．アフィン次元は $n^2-(n-r)^2+n(n-r)=n^2+r(n-r)$，射影化で $2$ 減る．　(3) $r=1,2,3$ に対しそれぞれ $17,18,17$．よって成分は $3$ 個で次元が揃わない．"
+   "tex": "(1)(2) 証明 (3) $n^2+r(n-r)$ (4) $q^5+3q^4-2q^3-2q^2+q$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "階数で層別し，$B$ の像が $\\ker A$ に入るという線形条件で次元を数える．"
+    "tex": "(1) $AB=O$ は $\\operatorname{im}B\\subset\\ker A$ と同値で，このとき $\\operatorname{rank}B\\le n-\\operatorname{rank}A$ なので，$r=\\operatorname{rank}A$ とすると $(A,B)\\in\\Sigma_r$．よって $\\Sigma=\\bigcup\\Sigma_r$ である．\n\n$g$ の第 $1$ 行から第 $r$ 行を並べた行列を $g_1$，$g^{-1}$ の第 $r+1$ 列から第 $n$ 列を並べた行列を $h_2$ とする．$gg^{-1}=E$ から $g_1h_2=O$ なので，$A=Xg_1$，$B=h_2Y$ は $AB=O$ をみたし，階数は，それぞれ $r$ 以下，$n-r$ 以下である．逆に，$(A,B)\\in\\Sigma_r$ とする．$\\dim\\operatorname{im}B\\le n-r\\le\\dim\\ker A$ なので，$\\operatorname{im}B\\subset W\\subset\\ker A$，$\\dim W=n-r$ となる $W$ がある．$W$ の基底を第 $r+1$ 列から第 $n$ 列とする正則行列を $g^{-1}$ とすると，$\\operatorname{im}B\\subset W$ から $B=h_2Y$ と書け，$Ag^{-1}$ の第 $r+1$ 列以降は $0$ なので，$Ag^{-1}=(X\\ O)$，すなわち $A=Xg_1$ と書ける．\n\n(2) $\\Sigma_r$ は，小行列式の条件で定まる閉集合である．(1) から，$\\Sigma_r$ は，既約な多様体 $GL_n(\\mathbb C)\\times\\mathbb C^{nr}\\times\\mathbb C^{(n-r)n}$ の，正則写像による像なので，既約である．$\\Sigma_r$ は，(1) で $X,Y$ の階数を最大にとると，$\\operatorname{rank}A=r$，$\\operatorname{rank}B=n-r$ である組を含む．$\\Sigma_r\\subset\\Sigma_s$ なら，この組から $r\\le s$，$n-r\\le n-s$ となり，$r=s$ である．よって，$\\Sigma$ は，互いに包含関係のない既約な閉集合 $\\Sigma_0,\\dots,\\Sigma_n$ の和集合で，これらが既約成分の全体である．\n\n(3) 既約な多様体の間の全射な正則写像 $\\varphi:Y\\to Z$ について，$Z$ のある空でない開集合の点 $z$ では $\\dim\\varphi^{-1}(z)=\\dim Y-\\dim Z$ であること（ファイバーの次元定理）を，(1) の写像に使う．定義域の次元は $n^2+nr+n(n-r)=2n^2$ である．$\\operatorname{rank}A=r$，$\\operatorname{rank}B=n-r$ である組の全体は，$\\Sigma_r$ の空でない開集合で，その点の逆像を考える．このとき $W=\\operatorname{im}B=\\ker A$ と決まり，$g$ は，$g^{-1}$ の第 $r+1$ 列以降が $W$ の基底であるものの全体を動く．$W$ が $n-r$ 個の列で張られるので，$g^{-1}$ の自由度は，第 $1$ 列から第 $r$ 列が $nr$，残りが $(n-r)^2$ で，合わせて $n^2-r(n-r)$ である．$g$ を決めると，$g_1$ の行，$h_2$ の列は1次独立なので，$X,Y$ は1通りに決まる．よって\n\\[\\dim\\Sigma_r=2n^2-\\{n^2-r(n-r)\\}=\\boldsymbol{n^2+r(n-r)}.\\]\n\n(4) $A$ を決めると，$B$ の各列は $\\ker A$ の元なので，$\\operatorname{rank}A=r$ のとき，$B$ は $q^{2(2-r)}$ 個ある．階数 $0$ の行列は $1$ 個，階数 $2$ の行列は $(q^2-1)(q^2-q)$ 個，全部で $q^4$ 個なので，階数 $1$ の行列は $q^4-1-(q^2-1)(q^2-q)=(q^2-1)(q+1)$ 個である．よって，個数は\n\\[q^4+(q^2-1)(q+1)q^2+(q^2-1)(q^2-q)=\\boldsymbol{q^5+3q^4-2q^3-2q^2+q}.\\]"
    }
   ],
   "idea": {
-   "tex": "階数で層別し，$B$ の像が $\\ker A$ に入るという線形条件で次元を数える．"
+   "tex": "$AB=O$ は $\\operatorname{im}B\\subset\\ker A$ と同値である．$\\operatorname{im}B\\subset W\\subset\\ker A$ となる $n-r$ 次元の部分空間 $W$ をとる．(3) では，(1) の表し方の自由度を引く．"
   },
   "methods": [],
   "tags": [

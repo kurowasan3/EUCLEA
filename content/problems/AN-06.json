@@ -1981,23 +1981,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 40,
-  "theme": "1-リプシッツ関数族での $\\|g\\|_1\\ge\\varphi(\\|g\\|_\\infty)$ の最良関数とアスコリによる位相の一致",
-  "topic": "1-リプシッツ関数族での $\\|g\\|_1\\ge\\varphi(\\|g\\|_\\infty)$ の最良関数とアスコリによる位相の一致",
+  "theme": "傾きが $1$ 以下の関数の2つのノルム",
+  "topic": "傾きが $1$ 以下の関数の2つのノルム",
   "statement": {
-   "tex": "$Y=\\{g\\in C[0,1]\\mid |g(x)-g(y)|\\le|x-y|\\}$ とし，$\\|g\\|_1=\\int_0^1|g|$，$\\|g\\|_\\infty=\\max|g|$ とする．\n\\begin{enumerate}\n  \\item $g\\in Y$，$\\|g\\|_\\infty=M$ のとき $\\|g\\|_1\\ge\\varphi(M)$ が成り立つ最良の関数 $\\varphi$ を求めよ（等号成立例も挙げよ）．\n  \\item $Y$ 上では $\\|\\cdot\\|_1$ と $\\|\\cdot\\|_\\infty$ の定める位相が一致することを示せ．\n  \\item $\\{g\\in Y\\mid |g(0)|\\le1\\}$ が $\\|\\cdot\\|_\\infty$ についてコンパクトであることを示せ．\n\\end{enumerate}"
+   "tex": "$Y$ を，$[0,1]$ の上の実数値関数 $g$ で，$|g(x)-g(y)|\\le|x-y|$（$0\\le x,y\\le1$）をみたすものの全体とする．$\\|g\\|_1=\\displaystyle\\int_0^1|g(x)|dx$，$\\|g\\|_\\infty=\\displaystyle\\max_{0\\le x\\le1}|g(x)|$ とする．\n\\begin{enumerate}\n\\item $M>0$ とする．$\\|g\\|_\\infty=M$ をみたす $g\\in Y$ の中での，$\\|g\\|_1$ の最小値と，最小値をとる $g$ をすべて求めよ．\n\\item $g_1,g_2,\\dots\\in Y$，$g\\in Y$ について，$\\|g_n-g\\|_1\\to0$ と $\\|g_n-g\\|_\\infty\\to0$ は同値であることを示せ．また，$Y$ を，$[0,1]$ の上の連続関数の全体に替えると，これは成り立つか．\n\\item $\\{g\\in Y\\mid\\|g\\|_1\\le1\\}$ は，$\\|\\ \\|_\\infty$ の定める距離についてコンパクトであることを示せ．\n\\item $\\displaystyle\\int_0^1g(x)dx=0$ をみたす $g\\in Y$ の中での，$\\|g\\|_\\infty$ の最大値と，最大値をとる $g$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\varphi(M)=\\frac{M^2}2$（$M\\le1$），$M-\\frac12$（$M\\ge1$）；等号は $g(x)=\\max(M-x,0)$　(2)(3) 証明"
+   "tex": "(1) $0<M\\le1$ のとき $\\dfrac{M^2}2$，$M\\ge1$ のとき $M-\\dfrac12$．$g$ は，$\\pm\\max\\{M-x,0\\}$，$\\pm\\max\\{M-(1-x),0\\}$ (2) 証明，成り立たない（例：$g_n(x)=x^n$，$g=0$） (3) 証明 (4) $\\dfrac12$，$g(x)=\\pm\\left(x-\\dfrac12\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|g(x_0)|=M$ とすると $|g(x)|\\ge M-|x-x_0|$．下からの積分は $x_0$ が端点のとき最小で，$\\int_0^1\\max(M-u,0)du$．$g=\\max(M-x,0)$ は $Y$ に属し等号．\n(2) $g,h\\in Y$ なら $\\frac{g-h}2\\in Y$ なので (1) より $\\|g-h\\|_1\\ge2\\varphi\\left(\\frac{\\|g-h\\|_\\infty}2\\right)$，特に $\\|g-h\\|_\\infty\\le2$ では $\\|g-h\\|_1\\ge\\frac{\\|g-h\\|_\\infty^2}4$．逆向きは常に $\\|\\cdot\\|_1\\le\\|\\cdot\\|_\\infty$．\n(3) 一様有界（$|g|\\le2$）かつ同程度連続，$Y$ は一様収束で閉じる．アスコリ＝アルツェラ．"
+    "tex": "(1) $|g(x_0)|=M$ とすると，$|g(x)|\\ge\\max\\{M-|x-x_0|,0\\}$ である．$\\varphi(M)=\\int_0^1\\max\\{M-t,0\\}dt$ とすると，これは，$M\\le1$ のとき $\\frac{M^2}2$，$M\\ge1$ のとき $M-\\frac12$ である．\n\\[\\int_0^1\\max\\{M-|x-x_0|,0\\}dx=\\int_0^{x_0}\\max\\{M-t,0\\}dt+\\int_0^{1-x_0}\\max\\{M-t,0\\}dt\\]\nで，$h(t)=\\max\\{M-t,0\\}$ は減少するので，$\\int_0^{1-x_0}h(t)dt\\ge\\int_{x_0}^1h(t)dt$．よって $\\|g\\|_1\\ge\\varphi(M)$ である．\n\n等号が成り立つとする．$\\int_0^{1-x_0}\\{h(t)-h(t+x_0)\\}dt=0$ で，$h$ は $[0,M]$ で狭義に減少するので，$t=0$ の近くで，$x_0>0$ なら $h(t)>h(t+x_0)$．よって，$1-x_0=0$ か $x_0=0$ である．また，$|g(x)|=\\max\\{M-|x-x_0|,0\\}$ が成り立つ．右辺は，$0$ になるまで正で，そこから先は $0$ なので，連続な $g$ の符号は一定である．逆に，これらの関数は $Y$ に属し，等号が成り立つ．よって，最小値は，$\\boldsymbol{0<M\\le1}$ \\textbf{のとき} $\\boldsymbol{\\frac{M^2}2}$，$\\boldsymbol{M\\ge1}$ \\textbf{のとき} $\\boldsymbol{M-\\frac12}$ で，$g$ は $\\boldsymbol{\\pm\\max\\{M-x,0\\}}$，$\\boldsymbol{\\pm\\max\\{M-(1-x),0\\}}$ である．\n\n(2) $\\|g_n-g\\|_1\\le\\|g_n-g\\|_\\infty$ なので，$\\|g_n-g\\|_\\infty\\to0$ なら $\\|g_n-g\\|_1\\to0$．逆に，$\\frac{g_n-g}2\\in Y$ なので，(1) から $\\|g_n-g\\|_1\\ge2\\varphi\\left(\\frac{\\|g_n-g\\|_\\infty}2\\right)$（$g_n=g$ なら両辺 $0$ とする）．$\\varphi$ は狭義に増加し，正なので，$\\|g_n-g\\|_\\infty\\ge\\delta>0$ となる $n$ が無限個あれば，$\\|g_n-g\\|_1\\ge2\\varphi\\left(\\frac\\delta2\\right)>0$ がそれらの $n$ で成り立ち，$\\|g_n-g\\|_1\\to0$ に反する．\n\n連続関数の全体では\\textbf{成り立たない}．$\\boldsymbol{g_n(x)=x^n,\\ g=0}$ とすると，$\\|g_n\\|_1=\\frac1{n+1}\\to0$，$\\|g_n\\|_\\infty=1$．\n\n(3) $\\|g\\|_1\\le1$ なら，(1) から $\\varphi(\\|g\\|_\\infty)\\le1$ で，$\\varphi(M)>1$（$M>\\frac32$）だから，$\\|g\\|_\\infty\\le\\frac32$ である．よって，この集合は一様に有界で，$|g(x)-g(y)|\\le|x-y|$ から同程度連続なので，アスコリ・アルツェラの定理から，どの列も一様に収束する部分列をもつ．$|g(x)-g(y)|\\le|x-y|$ と $\\|g\\|_1\\le1$ は一様収束の極限で保たれるので，極限もこの集合に属する．よって，コンパクトである．\n\n(4) $\\int_0^1g\\,dx=0$ なので，$0\\le x_0\\le1$ について\n\\[|g(x_0)|=\\left|\\int_0^1\\{g(x_0)-g(y)\\}dy\\right|\\le\\int_0^1|x_0-y|dy=\\frac{x_0^2+(1-x_0)^2}2\\le\\frac12.\\]\n等号が成り立つのは，$x_0=0$ か $1$ で，$g(x_0)-g(y)$ が，$y$ によらず一定の符号で，$|g(x_0)-g(y)|=|x_0-y|$ となるときである．このとき $g$ は傾き $1$ か $-1$ の1次関数で，平均が $0$ だから $g(x)=\\pm\\left(x-\\frac12\\right)$．逆に，これは条件をみたす．よって，最大値は $\\boldsymbol{\\frac12}$ で，$\\boldsymbol{g(x)=\\pm\\left(x-\\frac12\\right)}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $|g(x_0)|=M$ とすると $|g(x)|\\ge M-|x-x_0|$．下からの積分は $x_0$ が端点のとき最小で，$\\int_0^1\\max(M-u,0)du$．$g=\\max(M-x,0)$ は $Y$ に属し等号．\n(2) $g,h\\in Y$ なら $\\frac{g-h}2\\in Y$ なので (1) より $\\|g-h\\|_1\\ge2\\varphi\\left(\\frac{\\|g-h\\|_\\infty}2\\right)$，特に $\\|g-h\\|_\\infty\\le2$ では $\\|g-h\\|_1\\ge\\frac{\\|g-h\\|_\\infty^2}4$．逆向きは常に $\\|\\cdot\\|_1\\le\\|\\cdot\\|_\\infty$．\n(3) 一様有界（$|g|\\le2$）かつ同程度連続，$Y$ は一様収束で閉じる．アスコリ＝アルツェラ．"
+   "tex": "(1) では，$|g(x_0)|=M$ となる $x_0$ をとり，$|g(x)|\\ge M-|x-x_0|$ を使う．(2) では，$g,h\\in Y$ なら $\\dfrac{g-h}2\\in Y$ であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -4660,23 +4660,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "$S^\\perp=\\{0\\}\\Rightarrow S$ 稠密は完備性が必要：$c_{00}$ で $a=(1/n)$ に直交する部分空間は閉で真部分だが直交補空間は $\\{0\\}$",
-  "topic": "$S^\\perp=\\{0\\}\\Rightarrow S$ 稠密は完備性が必要：$c_{00}$ で $a=(1/n)$ に直交する部分空間は閉で真部分だが直交補空間は $\\{0\\}$",
+  "theme": "直交補空間と完備性",
+  "topic": "直交補空間と完備性",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item ヒルベルト空間 $H$ の部分空間 $S$ について $(S^\\perp)^\\perp=\\overline S$ を示せ．\n  \\item $V=c_{00}$（有限個以外 0 の実数列）に $\\ell^2$ の内積を入れる．$a=(1/n)_n\\in\\ell^2$ とし $S=\\{x\\in V:\\sum x_n/n=0\\}$ とおく．$S$ は $V$ で閉じた真部分空間で，$V$ における直交補空間は $\\{0\\}$ であることを示せ．\n\\end{enumerate}"
+   "tex": "$V$ を複素数の上の内積空間とし，内積 $(x,y)$ は $x$ について線形とする．部分空間 $S\\subset V$ に対し，$S^\\perp=\\{y\\in V\\mid\\text{すべての }x\\in S\\text{ について }(x,y)=0\\}$ とする．$V$ は，あるヒルベルト空間 $H$ に，内積を保って，稠密な部分空間として含まれることを用いてよい．\n\\begin{enumerate}\n\\item $V$ が完備なら，どの部分空間 $S$ についても，$(S^\\perp)^\\perp$ は $S$ の閉包 $\\overline S$ に等しいことを示せ．\n\\item $V$ を，有限個の項を除いて $0$ である複素数列の全体とし，$(x,y)=\\sum x_n\\overline{y_n}$ とする．$S=\\left\\{x\\in V\\,\\middle|\\,\\displaystyle\\sum_n\\frac{x_n}n=0\\right\\}$ とするとき，$S$ は $V$ の閉部分空間で，$S\\ne V$，$S^\\perp=\\{0\\}$ であることを示せ．\n\\item 「$V$ の閉部分空間 $S$ が $S\\ne V$ をみたせば，$S^\\perp\\ne\\{0\\}$ である」が成り立つとする．$V$ は完備であることを示せ．\n\\item 「$V$ の上のどの連続な線形汎関数 $l$ についても，$l(x)=(x,y)$（$x\\in V$）となる $y\\in V$ がある」が成り立つことは，$V$ が完備であることと同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 下の解説"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 射影定理で $H=\\overline S\\oplus\\overline S^\\perp$，$S^\\perp=\\overline S^\\perp$．\n(2) $x\\mapsto\\langle x,a\\rangle$ は連続なので $S$ は閉，$e_1\\notin S$．$y\\in V$ が $S$ に直交するとき，$ne_n-me_m\\in S$ から $ny_n=my_m$，よって $y_n=c/n$．有限台なので $c=0$．"
+    "tex": "(1) 内積の連続性から $S^\\perp=\\overline S^\\perp$ で，$\\overline S\\subset(S^\\perp)^\\perp$ である．$x\\in(S^\\perp)^\\perp$ とする．$\\overline S$ は完備な空間 $V$ の閉部分空間なので，射影定理から $x=u+v$，$u\\in\\overline S$，$v\\in\\overline S^\\perp=S^\\perp$ と書ける．$x,u\\in(S^\\perp)^\\perp$ から $v\\in(S^\\perp)^\\perp$ で，$(v,v)=0$．よって $x=u\\in\\overline S$．\n\n(2) $a=\\left(\\frac1n\\right)\\in\\ell^2$ とすると，コーシー・シュワルツの不等式から，$x\\mapsto\\sum\\frac{x_n}n$ は $V$ の上で連続なので，$S$ は閉部分空間である．第 $n$ 項だけが $1$ の列を $e_n$ とすると，$e_1\\notin S$ なので $S\\ne V$．$y\\in S^\\perp$ とする．$ne_n-e_1\\in S$ なので，$n\\overline{y_n}=\\overline{y_1}$，すなわち $y_n=\\frac{y_1}n$．$y$ は有限個の項を除いて $0$ なので，$y_1=0$ で，$y=0$ である．\n\n(3) $V$ が完備でないとすると，$V\\ne H$ なので，$a\\in H$，$a\\notin V$ がある．$S=\\{x\\in V\\mid(x,a)=0\\}$ とすると，$S$ は $V$ の閉部分空間である．$V$ は $H$ で稠密で，$a\\ne0$ だから，$S\\ne V$ である（$S=V$ なら，$a$ は $H$ のすべての元に垂直になる）．\n\n$S$ が $A=\\{x\\in H\\mid(x,a)=0\\}$ で稠密であることを示す．$v_0\\in V$ を，$(v_0,a)=1$ となるようにとる．$x\\in A$ に対し，$x_m\\in V$，$x_m\\to x$ とすると，$x_m-(x_m,a)v_0\\in S$ で，$(x_m,a)\\to(x,a)=0$ から，これは $x$ に収束する．\n\n$y\\in V$ が $S$ に垂直とすると，連続性から $y$ は $A$ に垂直である．(1) を $H$ と，$a$ の張る（有限次元で閉じた）部分空間に使うと，$y$ は $a$ の定数倍である．$a\\notin V$ なので $y=0$．よって $S^\\perp=\\{0\\}$ となり，仮定に反する．\n\n(4) $V$ が完備なら，リースの表現定理により成り立つ．逆に，$V$ が完備でないとし，(3) の $a$ をとって，$l(x)=(x,a)$（$x\\in V$）とする．$l$ は $V$ の上の連続な線形汎関数である．$l(x)=(x,y)$（$x\\in V$）となる $y\\in V$ があれば，$a-y$ は，$H$ で稠密な $V$ に垂直なので $0$ で，$a=y\\in V$ となって矛盾する．よって，同値である．"
    }
   ],
   "idea": {
-   "tex": "(1) 射影定理で $H=\\overline S\\oplus\\overline S^\\perp$，$S^\\perp=\\overline S^\\perp$．\n(2) $x\\mapsto\\langle x,a\\rangle$ は連続なので $S$ は閉，$e_1\\notin S$．$y\\in V$ が $S$ に直交するとき，$ne_n-me_m\\in S$ から $ny_n=my_m$，よって $y_n=c/n$．有限台なので $c=0$．"
+   "tex": "(3) では，$V$ が完備でないとして，$V$ に属さない $a\\in H$ をとり，$S=\\{x\\in V\\mid(x,a)=0\\}$ を考える．$S$ が，$H$ の中での $a$ の直交補空間で稠密であることを示す．"
   },
   "methods": [],
   "tags": [

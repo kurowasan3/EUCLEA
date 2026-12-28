@@ -2244,23 +2244,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "陰関数定理が使える点・使えない点と $\\iint x e^{-y}\\sin y\\,y^{-3/2}$",
-  "topic": "陰関数定理が使える点・使えない点と $\\iint x e^{-y}\\sin y\\,y^{-3/2}$",
+  "theme": "方程式 $\\dfrac xy+\\dfrac yz+\\dfrac zx=3$",
+  "topic": "方程式 $\\dfrac xy+\\dfrac yz+\\dfrac zx=3$",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\frac xy+\\frac yz+\\frac zx=3$ について，点 $(1,-1,2+\\sqrt5)$ の近くで $C^1$ 級関数 $z=f(x,y)$ が一意に定まることを示し，$f_x(1,-1),\\ f_y(1,-1)$ を求めよ．\n  \\item 同じ方程式について，点 $(1,1,1)$ の近くでは $z=f(x,y)$ と表せないことを示せ．\n  \\item $D=\\{x\\geqq0,\\ y\\geqq x^2\\}$ として $\\displaystyle\\iint_D\\frac{xe^{-y}\\sin y}{y^{3/2}}dxdy$ を求めよ．\n\\end{enumerate}"
+   "tex": "$xyz\\ne0$ をみたす実数の組 $(x,y,z)$ で，$\\dfrac xy+\\dfrac yz+\\dfrac zx=3$ をみたすものの全体を $S$ とする．\n\\begin{enumerate}\n\\item 点 $(1,-1,2+\\sqrt5)$ の近くで，$S$ は $C^\\infty$ 級の関数 $z=f(x,y)$ のグラフであることを示し，$f_x(1,-1)$，$f_y(1,-1)$ を求めよ．\n\\item $F(x,y,z)=\\dfrac xy+\\dfrac yz+\\dfrac zx$ とおく．$S$ の点で $F_z=0$ となるものをすべて求めよ．\n\\item (2) で求めた点のうち，$y=1$ であるもののそれぞれについて，その点の近くで $S$ はどのような集合かを調べ，$z=f(x,y)$，$y=g(x,z)$，$x=h(y,z)$ の形の $C^\\infty$ 級関数のグラフとして表せるものがあるかを答えよ．\n\\item $S$ の点で，$x,y,z$ が，$1$ 以外の正の公約数をもたない整数であるものは，無限個あることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f_x=\\dfrac52+\\dfrac{11\\sqrt5}{10}$，$f_y=\\dfrac12+\\dfrac{\\sqrt5}{10}$　(2) 証明　(3) $\\dfrac{\\sqrt\\pi}{2}2^{-1/4}\\sin\\dfrac\\pi8\\approx0.285185$"
+   "tex": "(1) 証明，$f_x=\\dfrac52+\\dfrac{11\\sqrt5}{10}$，$f_y=\\dfrac12+\\dfrac{\\sqrt5}{10}$ (2) $(t,t,t)$ と $(4t,t,-2t)$（$t\\ne0$） (3) $(1,1,1)$ の近くでは，$S$ は直線 $x=y=z$ の一部で，どの形にも表せない．$(4,1,-2)$ の近くでは，$S$ は曲面で，$y=g(x,z)$，$x=h(y,z)$ の形に表せるが，$z=f(x,y)$ の形には表せない (4) 証明（例：$(k,-k^2(k+1),(k+1)^2)$，$k=1,2,\\dots$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $F_z=-\\frac y{z^2}+\\frac1x=\\frac1{z^2}+1\\ne0$．$f_x=-F_x/F_z$ などを代入して計算．\n(2) $x,y,z>0$ では相加相乗平均より左辺 $\\geqq3$，等号は $x=y=z$ のときのみ．$(1,1,1)$ の近くで $x\\ne y$ なら解がない．（実際 $F_z(1,1,1)=0$．）\n(3) 先に $x$ で積分：$\\int_0^{\\sqrt y}x\\,dx=\\frac y2$．$\\frac12\\int_0^\\infty y^{-1/2}e^{-y}\\sin y\\,dy=\\frac12\\mathrm{Im}\\,\\Gamma(\\tfrac12)(1-i)^{-1/2}$，$(1-i)^{-1/2}=2^{-1/4}e^{i\\pi/8}$．"
+    "tex": "$xyz$ を掛けると，方程式は\n\\[yz^2+(x^2-3xy)z+xy^2=0\\qquad\\cdots(*)\\]\nとなり，$z$ の2次方程式とみた判別式は\n\\[D=x^2(x-3y)^2-4xy^3=x(x^3-6x^2y+9xy^2-4y^3)=x(x-y)^2(x-4y)\\]\nである．$xy\\ne0$ なら，$(*)$ の解 $z$ は $0$ でない．$F_z=\\frac1x-\\frac y{z^2}$ で，$xz^2F_z=z^2-xy$．また，$(*)$ の左辺を $G$ とすると，$G=xyz(F-3)$ なので，$S$ の上で $G_z=xyzF_z$ で，$F_z=0$ は，$z$ が $(*)$ の重解であること，すなわち $D=0$ と同値である．\n\n(1) $x=1,y=-1$ のとき，$(*)$ は $-z^2+4z+1=0$ で，$z=2\\pm\\sqrt5$ なので，$(1,-1,2+\\sqrt5)\\in S$．$D=1\\cdot4\\cdot5=20\\ne0$ から $F_z\\ne0$ なので，陰関数定理により，$C^\\infty$ 級の関数 $z=f(x,y)$ がある．$z=2+\\sqrt5$ とすると，$G_z=2yz+x^2-3xy=-2z+4=-2\\sqrt5$，$G_x=(2x-3y)z+y^2=5z+1=11+5\\sqrt5$，$G_y=z^2-3xz+2xy=z^2-3z-2=(4z+1)-3z-2=z-1=1+\\sqrt5$．よって\n\\[f_x=-\\frac{G_x}{G_z}=\\frac{11+5\\sqrt5}{2\\sqrt5}=\\boldsymbol{\\frac52+\\frac{11\\sqrt5}{10}},\\qquad f_y=-\\frac{G_y}{G_z}=\\frac{1+\\sqrt5}{2\\sqrt5}=\\boldsymbol{\\frac12+\\frac{\\sqrt5}{10}}.\\]\n\n(2) $D=0$ は $x=y$ か $x=4y$ である．重解は $z=-\\frac{x^2-3xy}{2y}$ で，$x=y=t$ なら $z=t$，$x=4t$，$y=t$ なら $z=-2t$．よって，$\\boldsymbol{(t,t,t)}$ \\textbf{と} $\\boldsymbol{(4t,t,-2t)}$（$\\boldsymbol{t\\ne0}$）である．\n\n(3) $(1,1,1)$ の近くでは，$x>0$，$x-4y<0$ なので，$x\\ne y$ なら $D<0$ で，解 $z$ はない．$x=y$ なら $z=x$ だけである．よって，$S$ は，この点の近くで，\\textbf{直線 $\\boldsymbol{x=y=z}$ の一部}である．$z=f(x,y)$ のグラフなら，$(1,1)$ の近くのすべての $(x,y)$ について $S$ の点があるはずなので，この形には表せない．$y=g(x,z)$，$x=h(y,z)$ も同じで，\\textbf{どの形にも表せない}．\n\n$(4,1,-2)$ では，$F_x=\\frac1y-\\frac z{x^2}=1+\\frac18\\ne0$，$F_y=-\\frac x{y^2}+\\frac1z=-4-\\frac12\\ne0$ なので，陰関数定理により，$S$ は，この点の近くで曲面で，$\\boldsymbol{x=h(y,z)}$，$\\boldsymbol{y=g(x,z)}$ \\textbf{の形に表せる}．一方，$x<4y$（$x>0$，$x\\ne y$）なら $D<0$ で，$S$ の点はないので，$\\boldsymbol{z=f(x,y)}$ \\textbf{の形には表せない}．\n\n(4) $k$ を正の整数とし，$x=1$，$y=-k(k+1)$ とすると，$1-4y=(2k+1)^2$，$1-y=k^2+k+1$ から，$\\sqrt D=(k^2+k+1)(2k+1)=2k^3+3k^2+3k+1$ で，$(*)$ の1つの解は\n\\[z=\\frac{-(1-3y)-\\sqrt D}{2y}=\\frac{(3k^2+3k+1)+(2k^3+3k^2+3k+1)}{2k(k+1)}=\\frac{2(k+1)^3}{2k(k+1)}=\\frac{(k+1)^2}k\\]\nである．方程式は $x,y,z$ を同じ数倍しても変わらないので，$k$ 倍して，$\\boldsymbol{(k,-k^2(k+1),(k+1)^2)}$ は $S$ の点である．$k$ と $(k+1)^2$ は互いに素なので，$1$ 以外の正の公約数はなく，$k$ が異なれば点は異なるから，無限個ある．"
    }
   ],
   "idea": {
-   "tex": "(1) $F_z=-\\frac y{z^2}+\\frac1x=\\frac1{z^2}+1\\ne0$．$f_x=-F_x/F_z$ などを代入して計算．\n(2) $x,y,z>0$ では相加相乗平均より左辺 $\\geqq3$，等号は $x=y=z$ のときのみ．$(1,1,1)$ の近くで $x\\ne y$ なら解がない．（実際 $F_z(1,1,1)=0$．）\n(3) 先に $x$ で積分：$\\int_0^{\\sqrt y}x\\,dx=\\frac y2$．$\\frac12\\int_0^\\infty y^{-1/2}e^{-y}\\sin y\\,dy=\\frac12\\mathrm{Im}\\,\\Gamma(\\tfrac12)(1-i)^{-1/2}$，$(1-i)^{-1/2}=2^{-1/4}e^{i\\pi/8}$．"
+   "tex": "方程式を $z$ についての2次方程式とみると，判別式は $x(x-y)^2(x-4y)$ である．(4) では，$x=1$ として，判別式が有理数の2乗になる $y$ を探す．"
   },
   "methods": [],
   "tags": [
