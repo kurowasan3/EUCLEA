@@ -2968,23 +2968,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "$C[0,1]$ に含まれる $L^2$ の閉部分空間は有限次元：閉グラフ定理で $\\|f\\|_\\infty\\le C\\|f\\|_2$，正規直交系の個数 $N\\le C^2$，三角多項式での最良性",
-  "topic": "$C[0,1]$ に含まれる $L^2$ の閉部分空間は有限次元：閉グラフ定理で $\\|f\\|_\\infty\\le C\\|f\\|_2$，正規直交系の個数 $N\\le C^2$，三角多項式での最良性",
+  "theme": "連続関数からなる $L^2$ の部分空間",
+  "topic": "連続関数からなる $L^2$ の部分空間",
   "statement": {
-   "tex": "$E\\subset L^2[0,1]$ を閉部分空間で，すべての元が連続関数とする．\n\\begin{enumerate}\n  \\item 閉グラフ定理により $\\|f\\|_\\infty\\le C\\|f\\|_2$（$f\\in E$）を示せ．\n  \\item $E$ の正規直交系 $f_1,\\dots,f_N$ に対し $\\sum|f_i(x)|^2\\le C^2$ を示し，$N\\le C^2$ を導け．\n  \\item $E=\\mathrm{span}\\{e^{2\\pi ikx}\\}_{k=1}^N$ のとき最良の $C$ を求め，(2) の評価が等号に近いことを確かめよ．\n\\end{enumerate}"
+   "tex": "$[0,1]$ の上の複素数値関数を考え，$\\|f\\|_2=\\left(\\displaystyle\\int_0^1|f|^2dx\\right)^{1/2}$，$\\|f\\|_\\infty=\\displaystyle\\max_{0\\le x\\le1}|f(x)|$ とする．$E\\ne\\{0\\}$ を，$L^2[0,1]$ の閉部分空間で，すべての元が連続関数（で表される）とし，$C(E)$ を，すべての $f\\in E$ について $\\|f\\|_\\infty\\le C\\|f\\|_2$ となる定数 $C$ の最小値とする（そのような $C$ がなければ $C(E)=\\infty$ とする）．\n\\begin{enumerate}\n\\item 閉グラフの定理を用いて，$C(E)<\\infty$ を示せ．\n\\item $E$ は有限次元で，$\\dim E\\le C(E)^2$ であることを示せ．\n\\item $f_1,\\dots,f_n$ を $E$ の正規直交基底とする．$C(E)^2=\\displaystyle\\max_{0\\le x\\le1}\\sum_{i=1}^n|f_i(x)|^2$ であることを示せ．また，$C(E)^2=\\dim E$ となるための条件を，$f_1,\\dots,f_n$ で表せ．\n\\item $n$ を正の整数とする．$E$ が，$e^{2\\pi ikx}$（$k=1,\\dots,n$）の張る空間のときと，次数が $n-1$ 以下の多項式の全体のときのそれぞれについて，$C(E)$ を求めよ．ルジャンドルの多項式 $P_k$（$k$ 次）が，$\\displaystyle\\int_{-1}^1P_kP_l\\,dt=\\frac{2\\delta_{kl}}{2k+1}$，$|P_k(t)|\\le1$（$|t|\\le1$），$P_k(1)=1$ をみたすことを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $C=\\sqrt N$"
+   "tex": "(1)(2) 証明 (3) 証明，$\\displaystyle\\sum_{i=1}^n|f_i(x)|^2$ が $x$ によらず一定であること (4) $\\sqrt n$，$n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 包含 $E\\to C[0,1]$ のグラフが閉（$L^2$ 収束と一様収束の極限は a.e. 一致）．\n(2) 固定 $x$ で $g=\\sum\\overline{f_i(x)}f_i$，$|g(x)|=\\sum|f_i(x)|^2\\le C\\|g\\|_2=C(\\sum|f_i(x)|^2)^{1/2}$．積分して $N\\le C^2$．\n(3) $x=0$ で $\\sum|a_k|\\le\\sqrt N\\|a\\|$．"
+    "tex": "(1) $E$ は $L^2[0,1]$ のノルムで，$C[0,1]$ は $\\|\\ \\|_\\infty$ でバナッハ空間である．$\\iota:E\\to C[0,1]$ を，$f$ を表す連続関数を対応させる写像とする（連続関数は，ほとんどすべての点で等しければ等しいので，1通りに決まる）．$f_k\\to f$（$E$ で），$\\iota f_k\\to h$（$C[0,1]$ で）とすると，$\\|f_k-h\\|_2\\le\\|f_k-h\\|_\\infty\\to0$ なので，$f=h$ で，グラフは閉じている．閉グラフの定理から $\\iota$ は有界で，$\\|f\\|_\\infty\\le C\\|f\\|_2$ となる $C$ がある．最小値は，$\\iota$ の作用素ノルムである．\n\n(2) $f_1,\\dots,f_N\\in E$ を正規直交系とし，$x\\in[0,1]$ を固定する．$g=\\sum_i\\overline{f_i(x)}f_i\\in E$ とすると，$g(x)=\\sum_i|f_i(x)|^2$，$\\|g\\|_2^2=\\sum_i|f_i(x)|^2$．$|g(x)|\\le C(E)\\|g\\|_2$ から\n\\[\\sum_{i=1}^N|f_i(x)|^2\\le C(E)\\left(\\sum_{i=1}^N|f_i(x)|^2\\right)^{1/2},\\quad\\text{よって}\\quad\\sum_{i=1}^N|f_i(x)|^2\\le C(E)^2.\\]\n$x$ について $0$ から $1$ まで積分すると，$N\\le C(E)^2$．正規直交系の元の個数が有界なので，$E$ は有限次元で，$N=\\dim E$ とできるから，$\\dim E\\le C(E)^2$．\n\n(3) $S(x)=\\sum_{i=1}^n|f_i(x)|^2$ とする．(2) から $\\max S\\le C(E)^2$．逆に，$f=\\sum c_if_i$ とすると，コーシー・シュワルツの不等式から\n\\[|f(x)|\\le\\left(\\sum|c_i|^2\\right)^{1/2}S(x)^{1/2}\\le(\\max S)^{1/2}\\|f\\|_2\\]\nなので，$C(E)^2\\le\\max S$．よって $C(E)^2=\\max S$ である．\n\n$\\int_0^1S\\,dx=n=\\dim E$ なので，$\\max S=n$ は，連続関数 $S$ の最大値と平均値が等しいこと，すなわち，$\\boldsymbol{\\sum_{i=1}^n|f_i(x)|^2}$ \\textbf{が} $\\boldsymbol{x}$ \\textbf{によらず一定であること}と同値である．\n\n(4) $e^{2\\pi ikx}$（$k=1,\\dots,n$）は正規直交系で，$S(x)=n$ なので，$C(E)=\\boldsymbol{\\sqrt n}$．\n\n次数が $n-1$ 以下の多項式の全体では，$f_k(x)=\\sqrt{2k+1}\\,P_k(2x-1)$（$k=0,\\dots,n-1$）が正規直交基底である（$t=2x-1$ とすると，$\\int_0^1f_kf_l\\,dx=\\frac12\\sqrt{(2k+1)(2l+1)}\\int_{-1}^1P_kP_l\\,dt=\\delta_{kl}$）．$|P_k|\\le1$，$P_k(1)=1$ から\n\\[\\max S=S(1)=\\sum_{k=0}^{n-1}(2k+1)=n^2\\]\nなので，$C(E)=\\boldsymbol{n}$．"
    }
   ],
   "idea": {
-   "tex": "(1) 包含 $E\\to C[0,1]$ のグラフが閉（$L^2$ 収束と一様収束の極限は a.e. 一致）．\n(2) 固定 $x$ で $g=\\sum\\overline{f_i(x)}f_i$，$|g(x)|=\\sum|f_i(x)|^2\\le C\\|g\\|_2=C(\\sum|f_i(x)|^2)^{1/2}$．積分して $N\\le C^2$．\n(3) $x=0$ で $\\sum|a_k|\\le\\sqrt N\\|a\\|$．"
+   "tex": "(2) では，$x$ を固定し，$g=\\displaystyle\\sum_i\\overline{f_i(x)}f_i$ に不等式を使ってから，$x$ について積分する．(3) では，コーシー・シュワルツの不等式を使う．"
   },
   "methods": [],
   "tags": [
@@ -24165,23 +24165,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "コンパクト作用素の固有空間の有限次元性：$\\min(s,t)$ 核の固有値とヒルベルト・シュミット評価",
-  "topic": "コンパクト作用素の固有空間の有限次元性：$\\min(s,t)$ 核の固有値とヒルベルト・シュミット評価",
+  "theme": "積分作用素の固有値の重複度",
+  "topic": "積分作用素の固有値の重複度",
   "statement": {
-   "tex": "$L^2(0,1)$ 上で $(Tx)(s)=\\int_0^1\\min(s,t)x(t)\\,dt$ とする．\n\\begin{enumerate}\n\\item $\\phi_k(s)=\\sin((k-\\tfrac12)\\pi s)$ が固有関数であることを確かめ，固有値 $\\lambda_k$ を求めよ．\n\\item ヒルベルト・シュミット作用素 $T$ に対し $\\dim\\mathcal{N}(T-\\lambda I)\\le\\|T\\|_{HS}^2/|\\lambda|^2$ を示し，$\\|T\\|_{HS}^2=\\int\\!\\!\\int\\min(s,t)^2=\\sum\\lambda_k^2$ の値を求めて各固有値が単純であることを導け．\n\\item $\\lambda=0$ では $\\mathcal{N}(T)$ が無限次元になりうるコンパクト作用素の例を挙げよ．\n\\end{enumerate}"
+   "tex": "ヒルベルト空間 $L^2(0,1)$ の上の作用素 $T$ を，$(Tx)(s)=\\displaystyle\\int_0^1\\min(s,t)\\,x(t)\\,dt$ で定める．$k(s,t)\\in L^2((0,1)\\times(0,1))$ を核とする積分作用素 $(Kx)(s)=\\displaystyle\\int_0^1k(s,t)x(t)dt$ について，$\\|K\\|_2^2=\\displaystyle\\int_0^1\\!\\!\\int_0^1|k(s,t)|^2ds\\,dt$ とおくと，どの正規直交基底 $\\{e_n\\}$ についても $\\displaystyle\\sum_n\\|Ke_n\\|^2=\\|K\\|_2^2$ であり，$K$ はコンパクト作用素である．\n\\begin{enumerate}\n\\item $T$ の固有値と固有空間をすべて求めよ（$0$ が固有値であるかどうかも調べよ）．\n\\item 上の積分作用素 $K$ と $\\lambda\\ne0$ について，$K$ の固有値 $\\lambda$ の固有空間の次元は，$\\dfrac{\\|K\\|_2^2}{|\\lambda|^2}$ 以下であることを示せ．\n\\item $\\displaystyle\\sum_{k=1}^\\infty\\frac1{(2k-1)^4}$ の値を，$T$ を用いて求めよ．自己共役なコンパクト作用素の固有ベクトルからなる正規直交基底が存在することを用いてよい．\n\\item $A$ を，ヒルベルト空間の上のコンパクト作用素（自己共役とは限らない）とし，$\\varepsilon>0$ とする．$|\\lambda|\\ge\\varepsilon$ をみたす $A$ の固有値 $\\lambda$ は有限個で，それぞれの固有空間は有限次元であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $T\\phi_k=\\lambda_k\\phi_k$，$\\lambda_k=\\frac1{(k-\\frac12)^2\\pi^2}$　(2) $\\mathcal{N}(T-\\lambda I)$ の正規直交基底 $f_1,\\dots,f_m$ に対し $m|\\lambda|^2=\\sum\\|Tf_i\\|^2\\le\\|T\\|_{HS}^2$．$\\|T\\|_{HS}^2=\\tfrac16=\\sum_k\\frac{16}{(2k-1)^4\\pi^4}$．$\\lambda_1^2=\\frac{16}{\\pi^4}\\approx0.164$ で $\\frac{1/6}{0.164}\\approx1.01<2$，$\\lambda_1$ の固有空間は 1 次元．さらに $\\{\\sqrt2\\phi_k\\}$ は $L^2(0,1)$ の完全正規直交系で $\\lambda_k$ は相異なるので，どの固有値も単純　(3) $T=\\mathrm{diag}(1,0,\\tfrac13,0,\\tfrac15,0,\\dots)$ は $\\mathcal{N}(T)=\\overline{\\mathrm{span}}\\{e_{2n}\\}$"
+   "tex": "(1) 固有値は $\\lambda_k=\\dfrac4{(2k-1)^2\\pi^2}$（$k=1,2,\\dots$）で，固有空間は $\\sin\\dfrac{(2k-1)\\pi s}2$ の張る1次元の空間．$0$ は固有値でない (2) 証明 (3) $\\dfrac{\\pi^4}{96}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "固有空間の正規直交基底でヒルベルト・シュミットノルムを下から評価すると次元が抑えられる．"
+    "tex": "(1) $y=Tx$ とすると\n\\[y(s)=\\int_0^st\\,x(t)dt+s\\int_s^1x(t)dt.\\]\n$y$ は連続で，$y(0)=0$．ほとんどすべての $s$ で $y'(s)=\\int_s^1x(t)dt$ で，右辺は連続なので，$y$ は $C^1$ 級，$y'(1)=0$ で，ほとんどすべての $s$ で $y''=-x$ である．\n\n$Tx=0$ なら，$y=0$ から $x=-y''=0$ なので，$0$ は固有値でない．$\\lambda\\ne0$，$Tx=\\lambda x$，$x\\ne0$ とする．$x=\\frac y\\lambda$ は $C^1$ 級で，$y'=\\int_s^1x\\,dt$ から $y$ は $C^2$ 級となり，$\\lambda x''=-x$，$x(0)=0$，$x'(1)=0$ が成り立つ．$\\frac1\\lambda=\\mu^2$（$\\mu\\in\\mathbb C$，$\\mu\\ne0$）とすると，$x(0)=0$ から $x=c\\sin\\mu s$ で，$x'(1)=c\\mu\\cos\\mu=0$．$\\cos\\mu=0$ の解は $\\mu=\\frac{(2k-1)\\pi}2$（$k$ は整数）で，$\\mu$ と $-\\mu$ は同じ $\\lambda$ を与える．逆に，$x=\\sin\\frac{(2k-1)\\pi s}2$ とすると，$\\lambda x''=-x$，$x(0)=0$，$x'(1)=0$ から，$z=Tx-\\lambda x$ は $z''=0$，$z(0)=0$，$z'(1)=0$ をみたし，$z=0$ である．よって，固有値は $\\boldsymbol{\\lambda_k=\\frac4{(2k-1)^2\\pi^2}}$（$k=1,2,\\dots$）で，固有空間は，$\\boldsymbol{\\sin\\frac{(2k-1)\\pi s}2}$ \\textbf{の張る1次元の空間}である．\n\n(2) 固有空間の正規直交系 $f_1,\\dots,f_m$ を，正規直交基底に延長すると\n\\[m|\\lambda|^2=\\sum_{i=1}^m\\|Kf_i\\|^2\\le\\|K\\|_2^2.\\]\nよって，正規直交系の元の個数は $\\frac{\\|K\\|_2^2}{|\\lambda|^2}$ 以下で，次元もこれ以下である．\n\n(3) $\\min(s,t)$ は実数値で対称なので，$T$ は自己共役なコンパクト作用素である．固有ベクトルからなる正規直交基底をとると，(1) から，それぞれの $\\lambda_k$ について1つずつの固有ベクトルからなる（$0$ は固有値でない）．よって $\\sum_k\\lambda_k^2=\\|T\\|_2^2$．\n\\[\\|T\\|_2^2=\\int_0^1\\!\\!\\int_0^1\\min(s,t)^2ds\\,dt=2\\int_0^1\\!\\!\\int_0^ts^2ds\\,dt=2\\int_0^1\\frac{t^3}3dt=\\frac16.\\]\n$\\lambda_k^2=\\frac{16}{(2k-1)^4\\pi^4}$ なので，$\\sum_{k=1}^\\infty\\frac1{(2k-1)^4}=\\frac{\\pi^4}{16}\\cdot\\frac16=\\boldsymbol{\\frac{\\pi^4}{96}}$．\n\n(4) 主張が成り立たないとする．異なる固有値に属する固有ベクトルは1次独立なので，1次独立な $x_1,x_2,\\dots$ と，$|\\lambda_n|\\ge\\varepsilon$ となる $\\lambda_n$ で，$Ax_n=\\lambda_nx_n$ となるものがある（$\\lambda_n$ には等しいものがあってもよい）．$x_1,\\dots,x_n$ の張る空間を $E_n$ とし，$y_n$ を，$E_{n-1}$ に垂直な $E_n$ の単位ベクトルとする（$E_0=\\{0\\}$）．$y_n=cx_n+u$（$u\\in E_{n-1}$）と書くと，$Ay_n-\\lambda_ny_n=Au-\\lambda_nu\\in E_{n-1}$ である（$AE_{n-1}\\subset E_{n-1}$）．$l<n$ なら $Ay_l\\in E_l\\subset E_{n-1}$ なので\n\\[Ay_n-Ay_l=\\lambda_ny_n-v,\\qquad v\\in E_{n-1}\\]\nと書け，$\\|Ay_n-Ay_l\\|^2=|\\lambda_n|^2+\\|v\\|^2\\ge\\varepsilon^2$．よって，$\\{Ay_n\\}$ は収束する部分列をもたない．$\\|y_n\\|=1$ だから，これは，$A$ がコンパクトであることに反する．"
    }
   ],
   "idea": {
-   "tex": "固有空間の正規直交基底でヒルベルト・シュミットノルムを下から評価すると次元が抑えられる．"
+   "tex": "(1) では，$Tx=\\lambda x$ を2回微分する．(4) では，1次独立な固有ベクトルが無限個あるとして，それらを順に直交化し，像の間の距離を下から評価する．"
   },
   "methods": [],
   "tags": [

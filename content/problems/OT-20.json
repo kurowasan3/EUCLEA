@@ -8650,23 +8650,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 40,
-  "theme": "II型計数管で記録間隔の分布を区間ごとに求め，平均と分散を数値で確かめる",
-  "topic": "II型計数管で記録間隔の分布を区間ごとに求め，平均と分散を数値で確かめる",
+  "theme": "到着のたびに休止が延びる計数器",
+  "topic": "到着のたびに休止が延びる計数器",
   "statement": {
-   "tex": "率 $\\lambda=2$ のポアソン到着を，各到着の後 $\\alpha=1$ の間（記録の有無によらず）ロックされる II 型計数管で記録する．$K(t)=1-e^{-2t}$ で，再生密度は $U'(t)=2e^{-2t}$（$t<1$），$2e^{-2}$（$t\\ge1$）である．\n\\begin{enumerate}\n\\item $\\hat U(s)$ を計算し，$\\hat F(s)=\\dfrac{\\lambda e^{-(\\lambda+s)\\alpha}}{s+\\lambda e^{-(\\lambda+s)\\alpha}}$ を導け．\n\\item 記録間隔 $T_n$（$n\\ge2$）の平均と分散を求めよ．\n\\item $F(t)$ を $1\\le t<2$ および $2\\le t<3$ で具体的に求めよ．\n\\end{enumerate}"
+   "tex": "粒子が，率 $\\lambda>0$ のポアソン過程に従って計数器に到着する．$\\alpha>0$ とする．粒子が到着すると，記録されるかどうかによらず，その到着から時間 $\\alpha$ の間，計数器は記録ができない状態になる．すなわち，到着した粒子は，直前の時間 $\\alpha$ の間にほかの到着がないときにだけ記録される．ある粒子が記録されてから，次に粒子が記録されるまでの時間を $T$ とする．到着の間隔は，互いに独立で，率 $\\lambda$ の指数分布に従う．\n\\begin{enumerate}\n\\item $s>0$ のとき，$E[e^{-sT}]=\\dfrac{\\lambda e^{-(\\lambda+s)\\alpha}}{s+\\lambda e^{-(\\lambda+s)\\alpha}}$ であることを示せ．\n\\item $T$ の期待値と分散を求めよ．また，$\\alpha$ を固定して $\\lambda$ を動かすとき，$\\dfrac1{E[T]}$ の最大値を求めよ．\n\\item $c=\\lambda e^{-\\lambda\\alpha}$ とおく．$t\\ge0$ のとき，$P(T\\le t)=\\displaystyle\\sum_{1\\le j\\le t/\\alpha}(-1)^{j-1}\\frac{c^j(t-j\\alpha)^j}{j!}$ であることを示せ．連続関数で，$t\\to\\infty$ のとき指数関数の定数倍で押さえられるものは，そのラプラス変換で決まることを用いてよい．\n\\item $\\alpha$ を固定して $\\lambda\\to\\infty$ とするとき，$\\dfrac T{E[T]}$ の分布が収束する先を求めよ．$[0,\\infty)$ の上の確率分布の列について，ラプラス変換 $E[e^{-s\\,\\cdot}]$ が，すべての $s>0$ で，ある確率分布のラプラス変換に収束すれば，分布はその確率分布に収束することを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\hat U(s)=\\frac{\\lambda(s+\\lambda e^{-(\\lambda+s)\\alpha})}{s(s+\\lambda)}$ と $\\hat U=\\hat K/(1-\\hat F)$ より従う．　(2) $\\mu=\\dfrac{e^{\\lambda\\alpha}}\\lambda=\\dfrac{e^2}2\\approx3.69$，$\\mathrm{Var}=\\mu(\\mu-2\\alpha)=\\dfrac{e^4}4-e^2\\approx6.26$．　(3) $t<1$ で $F=0$，$1\\le t<2$ で $F(t)=2e^{-2}(t-1)$，$2\\le t<3$ で $F(t)=2e^{-2}(t-1)-2e^{-4}(t-2)^2$．"
+   "tex": "(1)(3) 証明 (2) $E[T]=\\dfrac{e^{\\lambda\\alpha}}\\lambda$，分散は $\\dfrac{e^{\\lambda\\alpha}}\\lambda\\left(\\dfrac{e^{\\lambda\\alpha}}\\lambda-2\\alpha\\right)$，最大値は $\\dfrac1{e\\alpha}$ (4) 平均 $1$ の指数分布"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\hat F(s)/s$ を $\\sum_j(-1)^{j-1}\\lambda^je^{-j(\\lambda+s)\\alpha}/s^{j+1}$ と展開して項別に逆変換する．"
+    "tex": "(1) 記録の後の到着間隔を $X_1,X_2,\\dots$ とし，$X_j>\\alpha$ となる最小の $j$ を $J$ とすると，$T=X_1+\\dots+X_J$ である．$J=j$ は，$X_1,\\dots,X_{j-1}\\le\\alpha$，$X_j>\\alpha$ と同じなので，$A=E[e^{-sX_1};X_1>\\alpha]$，$B=E[e^{-sX_1};X_1\\le\\alpha]$（それぞれの事象の上の期待値）とすると，独立性から\n\\[E[e^{-sT}]=\\sum_{j=1}^\\infty B^{j-1}A=\\frac A{1-B}.\\]\n$A=\\int_\\alpha^\\infty\\lambda e^{-(\\lambda+s)x}dx=\\frac{\\lambda e^{-(\\lambda+s)\\alpha}}{\\lambda+s}$，$B=\\frac{\\lambda\\{1-e^{-(\\lambda+s)\\alpha}\\}}{\\lambda+s}$ なので\n\\[\\frac A{1-B}=\\frac{\\lambda e^{-(\\lambda+s)\\alpha}}{\\lambda+s-\\lambda+\\lambda e^{-(\\lambda+s)\\alpha}}=\\frac{\\lambda e^{-(\\lambda+s)\\alpha}}{s+\\lambda e^{-(\\lambda+s)\\alpha}}.\\]\n\n(2) $\\mu=\\frac{e^{\\lambda\\alpha}}\\lambda$ とおくと，(1) から\n\\[E[e^{-sT}]=\\frac1{1+\\mu se^{\\alpha s}}=1-\\mu se^{\\alpha s}+\\mu^2s^2e^{2\\alpha s}-\\cdots=1-\\mu s+(\\mu^2-\\mu\\alpha)s^2+O(s^3).\\]\n$J$ は幾何分布に従い，$T\\le(J-1)\\alpha+X_J$ なので，$T$ のすべての次数のモーメントは有限で，左辺は $1-E[T]s+\\frac{E[T^2]}2s^2+O(s^3)$ である．よって $E[T]=\\mu=\\boldsymbol{\\frac{e^{\\lambda\\alpha}}\\lambda}$，$E[T^2]=2\\mu^2-2\\mu\\alpha$ で，分散は $\\mu^2-2\\mu\\alpha=\\boldsymbol{\\frac{e^{\\lambda\\alpha}}\\lambda\\left(\\frac{e^{\\lambda\\alpha}}\\lambda-2\\alpha\\right)}$．\n\n$\\frac1{E[T]}=\\lambda e^{-\\lambda\\alpha}$ の $\\lambda$ についての導関数は $(1-\\lambda\\alpha)e^{-\\lambda\\alpha}$ なので，$\\lambda=\\frac1\\alpha$ で最大値 $\\boldsymbol{\\frac1{e\\alpha}}$ をとる．\n\n(3) 右辺を $G(t)$ とおく．$(t)_+=\\max\\{t,0\\}$ とすると，$G(t)=\\sum_{j=1}^\\infty(-1)^{j-1}\\frac{c^j\\{(t-j\\alpha)_+\\}^j}{j!}$ で，各項は連続，有界な範囲の $t$ では有限個の項だけが $0$ でないから，$G$ は連続である．$|G(t)|\\le\\sum_j\\frac{(ct)^j}{j!}\\le e^{ct}$．$s>c$ のとき，項別に積分できて（各項の絶対値の積分の和は $\\sum_j\\frac{c^je^{-j\\alpha s}}{s^{j+1}}<\\infty$）\n\\[\\int_0^\\infty e^{-st}G(t)dt=\\sum_{j=1}^\\infty(-1)^{j-1}\\frac{c^je^{-j\\alpha s}}{s^{j+1}}=\\frac1s\\cdot\\frac{ce^{-\\alpha s}}{s+ce^{-\\alpha s}}.\\]\n一方，$T$ の分布関数 $P(T\\le t)$ について，$\\int_0^\\infty e^{-st}P(T\\le t)dt=E\\left[\\int_T^\\infty e^{-st}dt\\right]=\\frac1sE[e^{-sT}]$ で，$ce^{-\\alpha s}=\\lambda e^{-(\\lambda+s)\\alpha}$ だから，(1) により，これは上の式に等しい．$T$ は，連続な分布に従う $X_1,\\dots,X_j$ の和を，$J=j$ の場合ごとに合わせたものなので，1点の値をとる確率は $0$ で，$P(T\\le t)$ は連続である．よって，用いてよい事実から，$P(T\\le t)=G(t)$．\n\n(4) $\\mu=\\frac{e^{\\lambda\\alpha}}\\lambda$ とすると，(2) の式から\n\\[E\\left[e^{-sT/\\mu}\\right]=\\frac1{1+se^{\\alpha s/\\mu}}.\\]\n$\\lambda\\to\\infty$ のとき $\\mu\\to\\infty$ なので，右辺は $\\frac1{1+s}$ に近づく．これは，平均 $1$ の指数分布のラプラス変換 $\\int_0^\\infty e^{-sx}e^{-x}dx$ に等しい．よって，$\\frac T{E[T]}$ の分布は，\\textbf{平均} $\\boldsymbol1$ \\textbf{の指数分布}に収束する．"
    }
   ],
   "idea": {
-   "tex": "$\\hat F(s)/s$ を $\\sum_j(-1)^{j-1}\\lambda^je^{-j(\\lambda+s)\\alpha}/s^{j+1}$ と展開して項別に逆変換する．"
+   "tex": "記録された粒子の後の到着間隔を $X_1,X_2,\\dots$ とすると，次に記録されるのは，$X_j>\\alpha$ となる最初の $j$ の到着である．(2)(4) では，$\\dfrac1{E[e^{-sT}]}$ が簡単な形になることを使う．"
   },
   "methods": [],
   "tags": [

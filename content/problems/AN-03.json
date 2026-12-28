@@ -18001,23 +18001,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "ベールの特徴付け：カントール集合の端点の特性関数は第1級でない",
-  "topic": "ベールの特徴付け：カントール集合の端点の特性関数は第1級でない",
+  "theme": "集合の特性関数と，連続関数の列の極限",
+  "topic": "集合の特性関数と，連続関数の列の極限",
   "statement": {
-   "tex": "ベールの定理：$f:\\mathbf{R}\\to\\mathbf{R}$ が第1級ベール関数 $\\iff$ 任意の空でない完全集合 $P$ に対し $f|_P$ が $P$ の点で連続な点をもつ．これを用いよ．\n\\begin{enumerate}\n\\item $A=\\{1/n:n\\ge1\\}$ のとき $\\mathbf{1}_A$ の不連続点集合を求め，第1級であることを示せ．\n\\item カントール集合 $C$ の端点（区間の端点として現れる点）全体を $E$ とする．$\\mathbf{1}_E$ は第1級ベール関数でないことを示せ．\n\\item $\\mathbf{1}_C$ は第1級ベール関数であることを示し，不連続点集合が非可算でもよいことを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ から $\\mathbb R$ への関数で，$\\mathbb R$ の上の連続関数の列の，各点での極限となるものの全体を $\\mathcal B_1$ とする．$A\\subset\\mathbb R$ に対し，$A$ の上で $1$，$A$ の外で $0$ となる関数を $\\mathbf 1_A$ と書く．可算個の閉集合の和集合を $F_\\sigma$ 集合，可算個の開集合の共通部分を $G_\\delta$ 集合という．$\\mathbb R$ の空でない閉集合 $C$ について，$C$ の中で稠密な，$C$ の開集合の可算個の共通部分は，$C$ の中で稠密であること（ベールの定理）を用いてよい．\n\\begin{enumerate}\n\\item $\\mathbf 1_A\\in\\mathcal B_1$ なら，$A$ は，$F_\\sigma$ 集合であり，かつ $G_\\delta$ 集合であることを示せ．\n\\item (1) の逆が成り立つことを示せ．\n\\item $C$ をカントール集合とし，$E$ を，$C$ を作るときに $[0,1]$ から除かれる開区間の端点の全体とする．$\\mathbf 1_C$，$\\mathbf 1_E$，$\\mathbf 1_{C\\setminus E}$ のうち，$\\mathcal B_1$ に属するものをすべて求めよ．\n\\item $\\mathcal B_1$ の関数の列の，各点での極限となる関数の全体を $\\mathcal B_2$ とする．(3) の3つの関数は，すべて $\\mathcal B_2$ に属することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 不連続点集合 $A\\cup\\{0\\}$．完全集合 $P$ 上で不連続点は可算なので，$P$ （ベール空間）の点で連続な点がある．　(2) $E$ と $C\\setminus E$ はともに $C$ で稠密なので，$\\mathbf{1}_E|_C$ は $C$ のどの点でも不連続．　(3) $C$ は閉なので $\\mathbf{1}_C$ は上半連続，$\\mathbf{1}_C=\\lim\\max(0,1-k\\,\\mathrm{dist}(x,C))$．不連続点集合は $C$（非可算）．"
+   "tex": "(1)(2)(4) 証明 (3) $\\mathbf 1_C$ だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "完全集合上で稠密・余稠密な集合の特性関数は至る所不連続となる．"
+    "tex": "(1) 連続関数 $f_n$ が $\\mathbf 1_A$ に各点で収束するとする．$x\\in A$ は，ある $N$ があって，$n\\ge N$ なら $f_n(x)\\ge\\frac12$ となることと同値である（$x\\in A$ なら $f_n(x)\\to1$，$x\\notin A$ なら $f_n(x)\\to0$）．よって\n\\[A=\\bigcup_{N=1}^\\infty\\bigcap_{n\\ge N}\\left\\{x\\,\\middle|\\,f_n(x)\\ge\\frac12\\right\\}\\]\nで，$\\bigcap$ の部分は閉集合なので，$A$ は $F_\\sigma$ 集合である．$1-f_n$ は $\\mathbf 1_{\\mathbb R\\setminus A}$ に収束するので，$\\mathbb R\\setminus A$ も $F_\\sigma$ 集合で，その補集合 $A$ は $G_\\delta$ 集合である．\n\n(2) $A$ が $F_\\sigma$ 集合かつ $G_\\delta$ 集合とすると，$A=\\bigcup F_n$，$\\mathbb R\\setminus A=\\bigcup H_n$ となる閉集合 $F_n,H_n$ がある．$F_1\\cup\\dots\\cup F_n$，$H_1\\cup\\dots\\cup H_n$ に替えて，どちらも $n$ について増加するとしてよい．$A=\\emptyset$ か $A=\\mathbb R$ なら $\\mathbf 1_A$ は連続なので，そうでないとし，番号をずらして，$F_n,H_n$ は空でないとしてよい．点 $x$ と集合 $S$ の距離を $d(x,S)$ とし\n\\[f_n(x)=\\frac{d(x,H_n)}{d(x,F_n)+d(x,H_n)}\\]\nとおく．$F_n,H_n$ は交わらない閉集合なので，分母は $0$ にならず，$f_n$ は連続で，$F_n$ の上で $1$，$H_n$ の上で $0$ である．$x\\in A$ なら，ある番号から先で $x\\in F_n$ なので $f_n(x)=1$，$x\\notin A$ なら，ある番号から先で $f_n(x)=0$．よって $f_n\\to\\mathbf 1_A$ で，$\\mathbf 1_A\\in\\mathcal B_1$．\n\n(3) 閉集合 $C$ は $F_\\sigma$ 集合である．また，$C=\\bigcap_n\\left\\{x\\mid d(x,C)<\\frac1n\\right\\}$ なので，$G_\\delta$ 集合でもある．(2) から $\\mathbf 1_C\\in\\mathcal B_1$．\n\n$E$ は $C$ の可算部分集合である．$n$ 回目に残る各区間の端点は，$0,1$ を除いて $E$ に属し，$C$ の点からの距離が $3^{-n}$ 以下の $E$ の点があるので，$E$ は $C$ の中で稠密である（$0,1$ を端点にもつ区間でも，もう一方の端点は，$n\\ge1$ なら $E$ に属する）．$C$ には孤立点がないので，$E$ の各点 $e$ について，$C\\setminus\\{e\\}$ は $C$ の中で稠密な，$C$ の開集合である．よって，ベールの定理から，$C\\setminus E=\\bigcap_{e\\in E}(C\\setminus\\{e\\})$ は $C$ の中で稠密である．\n\n$\\mathbf 1_E\\in\\mathcal B_1$ とすると，(1) から $E=\\bigcap U_n$（$U_n$ は $\\mathbb R$ の開集合）と書ける．$U_n\\cap C$ は，$E$ を含むので，$C$ の中で稠密な，$C$ の開集合である．$C\\setminus\\{e\\}$（$e\\in E$）と合わせると，可算個の，稠密な開集合の共通部分 $E\\cap(C\\setminus E)=\\emptyset$ が $C$ の中で稠密となって，矛盾する．よって $\\mathbf 1_E\\notin\\mathcal B_1$．$\\mathcal B_1$ の2つの関数の差は $\\mathcal B_1$ に属し，$\\mathbf 1_E=\\mathbf 1_C-\\mathbf 1_{C\\setminus E}$ なので，$\\mathbf 1_{C\\setminus E}\\notin\\mathcal B_1$．したがって，$\\boldsymbol{\\mathbf 1_C}$ \\textbf{だけ}である．\n\n(4) $E=\\{e_1,e_2,\\dots\\}$ とし，$E_n=\\{e_1,\\dots,e_n\\}$ とする．$E_n$ は閉集合なので，(3) の $C$ の場合と同じ理由で $\\mathbf 1_{E_n}\\in\\mathcal B_1$．$n\\to\\infty$ のとき $\\mathbf 1_{E_n}\\to\\mathbf 1_E$ なので，$\\mathbf 1_E\\in\\mathcal B_2$．また，$\\mathbf 1_C-\\mathbf 1_{E_n}\\in\\mathcal B_1$ は $\\mathbf 1_{C\\setminus E}$ に収束するので，$\\mathbf 1_{C\\setminus E}\\in\\mathcal B_2$．$\\mathbf 1_C\\in\\mathcal B_1\\subset\\mathcal B_2$ である．"
    }
   ],
   "idea": {
-   "tex": "完全集合上で稠密・余稠密な集合の特性関数は至る所不連続となる．"
+   "tex": "(2) では，$A$ と，その補集合を，それぞれ増加する閉集合の列の和集合で表し，$A$ の側の閉集合で $1$，補集合の側の閉集合で $0$ となる連続関数を作る．(3) では，$E$ と $C\\setminus E$ がどちらも $C$ の中で稠密であることを使う．"
   },
   "methods": [],
   "tags": [

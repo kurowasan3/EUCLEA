@@ -3009,23 +3009,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\log(2\\sin x)=-\\sum\\frac{\\cos2kx}k$ とその積分への応用",
-  "topic": "$\\log(2\\sin x)=-\\sum\\frac{\\cos2kx}k$ とその積分への応用",
+  "theme": "$\\log(\\sin x)$ の級数と積分",
+  "topic": "$\\log(\\sin x)$ の級数と積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $|w|<1$ で $-\\log(1-w)=\\sum_{k\\geqq1}\\frac{w^k}k$（主枝）を用い，$0<x<\\pi$ で $\\log(2\\sin x)=-\\sum_{k\\geqq1}\\frac{\\cos2kx}k$ を導け（$w=re^{2ix}$，$r\\uparrow1$ とせよ）．\n  \\item $\\displaystyle\\int_0^\\pi\\log(\\sin x)dx$ と，$m\\geqq1$ に対し $\\displaystyle\\int_0^\\pi\\log(\\sin x)\\cos2mx\\,dx$ を求めよ．\n  \\item $\\displaystyle\\int_0^\\pi x\\log(\\sin x)dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$|w|<1$ のとき，$-\\log(1-w)=\\displaystyle\\sum_{k=1}^\\infty\\frac{w^k}k$（主値）である．$\\displaystyle\\sum_{k=1}^\\infty\\frac1{k^2}=\\frac{\\pi^2}6$ を用いてよい．\n\\begin{enumerate}\n\\item $0<x<\\pi$ のとき，$\\log(2\\sin x)=-\\displaystyle\\sum_{k=1}^\\infty\\frac{\\cos2kx}k$ であることを示せ．\n\\item $\\displaystyle\\int_0^\\pi\\log(\\sin x)dx$ と，$m\\ge1$ に対する $\\displaystyle\\int_0^\\pi\\log(\\sin x)\\cos2mx\\,dx$ を求めよ．\n\\item $\\displaystyle\\int_0^\\pi\\{\\log(\\sin x)\\}^2dx$ を求めよ．\n\\item $\\displaystyle\\int_0^{\\pi/2}x\\log(\\sin x)dx$ を，$\\displaystyle\\sum_{k=1}^\\infty\\frac1{k^3}=\\zeta(3)$ を用いて表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $-\\pi\\log2$；$-\\dfrac\\pi{2m}$　(3) $-\\dfrac{\\pi^2}2\\log2$"
+   "tex": "(1) 証明 (2) $-\\pi\\log2$，$-\\dfrac\\pi{2m}$ (3) $\\pi(\\log2)^2+\\dfrac{\\pi^3}{12}$ (4) $\\dfrac7{16}\\zeta(3)-\\dfrac{\\pi^2}8\\log2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathrm{Re}\\,(-\\log(1-e^{2ix}))=-\\log|1-e^{2ix}|=-\\log(2\\sin x)$．$r\\uparrow1$ はアーベルの定理（右辺の級数は $x\\notin\\pi\\mathbb Z$ で収束）．\n(2) 級数は $L^2$ で収束（係数 $\\frac1k$ は2乗総和可能）するので項別積分してよい．$\\int_0^\\pi\\cos2kx\\cos2mx\\,dx=\\frac\\pi2\\delta_{km}$．\n(3) $x\\mapsto\\pi-x$ で $I=\\int(\\pi-x)\\log\\sin x$，$2I=\\pi\\int\\log\\sin x$．"
+    "tex": "(1) $0<x<\\pi$ とし，$\\theta=2x$ とする．$\\left|\\sum_{k=1}^Ke^{ik\\theta}\\right|=\\left|\\frac{e^{i\\theta}(e^{iK\\theta}-1)}{e^{i\\theta}-1}\\right|\\le\\frac2{|e^{i\\theta}-1|}$ は $K$ について有界で，$\\frac1k$ は単調に $0$ に近づくので，ディリクレの判定法から，$\\sum\\frac{e^{ik\\theta}}k$ は収束する．アーベルの定理から\n\\[\\sum_{k=1}^\\infty\\frac{e^{ik\\theta}}k=\\lim_{r\\to1-0}\\sum_{k=1}^\\infty\\frac{r^ke^{ik\\theta}}k=\\lim_{r\\to1-0}\\{-\\log(1-re^{i\\theta})\\}=-\\log(1-e^{i\\theta})\\]\n（$1-re^{i\\theta}$ の実部は正，$1-e^{i\\theta}$ の実部も正なので，主値の対数は連続である）．実部をとって，$|1-e^{2ix}|=|e^{-ix}-e^{ix}|=2\\sin x$ から，$\\sum\\frac{\\cos2kx}k=-\\log(2\\sin x)$．\n\n(2) $\\int_0^\\pi\\cos2kx\\cos2lx\\,dx$ は，$k,l\\ge1$ について，$k=l$ なら $\\frac\\pi2$，$k\\ne l$ なら $0$ である．$\\sum\\frac1{k^2}<\\infty$ なので，$s_K(x)=-\\sum_{k=1}^K\\frac{\\cos2kx}k$ は $L^2(0,\\pi)$ のコーシー列で，ある $h\\in L^2(0,\\pi)$ に $L^2$ で収束する．部分列は，ほとんどすべての $x$ で $h(x)$ に収束するので，(1) から $h(x)=\\log(2\\sin x)$．よって，$\\log(2\\sin x)\\in L^2(0,\\pi)$ で，$L^2(0,\\pi)$ の関数を掛けた積分は，項別に計算してよい．$1$ を掛けて $\\int_0^\\pi\\log(2\\sin x)dx=0$ なので\n\\[\\int_0^\\pi\\log(\\sin x)dx=\\boldsymbol{-\\pi\\log2}.\\]\n$\\cos2mx$ を掛けて，$\\int_0^\\pi\\log2\\cos2mx\\,dx=0$ から\n\\[\\int_0^\\pi\\log(\\sin x)\\cos2mx\\,dx=-\\frac1m\\cdot\\frac\\pi2=\\boldsymbol{-\\frac\\pi{2m}}.\\]\n\n(3) $\\log(\\sin x)=-\\log2+h(x)$ で，$\\int_0^\\pi h\\,dx=0$，$\\int_0^\\pi h^2dx=\\sum_{k=1}^\\infty\\frac1{k^2}\\cdot\\frac\\pi2=\\frac{\\pi^3}{12}$（$s_K\\to h$ が $L^2$ での収束なので，$\\|s_K\\|^2\\to\\|h\\|^2$）．よって\n\\[\\int_0^\\pi\\{\\log(\\sin x)\\}^2dx=\\boldsymbol{\\pi(\\log2)^2+\\frac{\\pi^3}{12}}.\\]\n\n(4) (2) から，$\\left(0,\\frac\\pi2\\right)$ の上でも $s_K\\to h$ は $L^2$ での収束なので，$x$ を掛けて項別に積分してよい．部分積分により\n\\[\\int_0^{\\pi/2}x\\cos2kx\\,dx=\\left[\\frac{x\\sin2kx}{2k}+\\frac{\\cos2kx}{4k^2}\\right]_0^{\\pi/2}=\\frac{(-1)^k-1}{4k^2}\\]\nで，これは，$k$ が偶数なら $0$，奇数なら $-\\frac1{2k^2}$ である．よって\n\\[\\int_0^{\\pi/2}x\\log(\\sin x)dx=-\\frac{\\pi^2}8\\log2+\\frac12\\sum_{k:\\text{奇数}}\\frac1{k^3}.\\]\n$\\sum_{k:\\text{奇数}}\\frac1{k^3}=\\zeta(3)-\\sum_{l=1}^\\infty\\frac1{(2l)^3}=\\frac78\\zeta(3)$ なので，積分は $\\boldsymbol{\\frac7{16}\\zeta(3)-\\frac{\\pi^2}8\\log2}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathrm{Re}\\,(-\\log(1-e^{2ix}))=-\\log|1-e^{2ix}|=-\\log(2\\sin x)$．$r\\uparrow1$ はアーベルの定理（右辺の級数は $x\\notin\\pi\\mathbb Z$ で収束）．\n(2) 級数は $L^2$ で収束（係数 $\\frac1k$ は2乗総和可能）するので項別積分してよい．$\\int_0^\\pi\\cos2kx\\cos2mx\\,dx=\\frac\\pi2\\delta_{km}$．\n(3) $x\\mapsto\\pi-x$ で $I=\\int(\\pi-x)\\log\\sin x$，$2I=\\pi\\int\\log\\sin x$．"
+   "tex": "(1) では，$w=re^{2ix}$ として，$r\\to1$ とする．(2) 以降では，級数が $L^2(0,\\pi)$ で収束することを使って，項別に積分する．"
   },
   "methods": [],
   "tags": [
@@ -16263,23 +16263,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "穴あき円板は円環と等角同値でない（除去可能特異点），穴あき円板の自己等角写像は回転のみ",
-  "topic": "穴あき円板は円環と等角同値でない（除去可能特異点），穴あき円板の自己等角写像は回転のみ",
+  "theme": "点を除いた領域の，正則な全単射",
+  "topic": "点を除いた領域の，正則な全単射",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 穴あき円板 $\\{0<|z|<1\\}$ から円環 $\\{1<|z|<2\\}$ への全単射正則写像が存在しないことを示せ．\n  \\item 穴あき円板の全単射正則な自己写像は $z\\mapsto e^{i\\theta}z$ に限ることを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb D=\\{z\\in\\mathbb C\\mid|z|<1\\}$ とする．領域 $\\Omega$ から領域 $\\Omega'$ への全単射な正則関数の逆は正則である．$\\Omega$ から $\\Omega$ への全単射な正則関数を，$\\Omega$ の自己同型という．$\\mathbb D$ の自己同型は，$z\\mapsto e^{i\\theta}\\dfrac{z-c}{1-\\bar cz}$（$\\theta\\in\\mathbb R$，$c\\in\\mathbb D$）の形のものがすべてであることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb D\\setminus\\{0\\}$ から $\\{z\\mid1<|z|<2\\}$ への全単射な正則関数はないことを示せ．\n\\item $A$ を，$\\mathbb D$ の有限個の点からなる集合とする．$\\mathbb D\\setminus A$ の自己同型は，$A$ を $A$ に写す，$\\mathbb D$ の自己同型の制限であることを示せ．\n\\item $a,b$ を，$\\mathbb D$ の異なる2点とする．$\\mathbb D\\setminus\\{0\\}$ の自己同型と，$\\mathbb D\\setminus\\{a,b\\}$ の自己同型の個数を，それぞれ調べよ．\n\\item $\\mathbb C\\setminus\\{0\\}$ の自己同型をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 写像は有界で 0 は除去可能，延長した $f(0)$ は円環の閉包内で，開写像定理と単射性で矛盾　(2) 0 が除去可能で $f(0)=0$，円板の自己同型で 0 を固定するので回転"
+   "tex": "(1)(2) 証明 (3) $\\mathbb D\\setminus\\{0\\}$ では $z\\mapsto e^{i\\theta}z$ の全体で，無限個．$\\mathbb D\\setminus\\{a,b\\}$ では $2$ 個 (4) $z\\mapsto cz$ と $z\\mapsto\\dfrac cz$（$c\\ne0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(0)$ が円環内なら単射性に反し，$|f(0)|=1$ または $2$ なら開写像定理に反する．"
+    "tex": "次のことを使う．$g$ を，領域 $\\Omega$ の上の正則関数で，$\\Omega$ から1点 $\\alpha$ を除いたところで単射であるものとする．$\\beta\\in\\Omega$，$\\beta\\ne\\alpha$ なら，$g(\\alpha)\\ne g(\\beta)$ である．$\\cdots(*)$\n\n実際，$g(\\alpha)=g(\\beta)=v$ とすると，$\\alpha,\\beta$ の交わらない近傍 $U,V$ について，$g(U),g(V)$ は，開写像定理により，どちらも $v$ の近傍を含む．$v$ に近い $v'\\ne v$ を，$g$ は $U\\setminus\\{\\alpha\\}$ と $V$ の両方でとることになり，単射であることに反する．\n\n(1) $f$ をそのような関数とする．$f$ は有界なので，$0$ は除去可能な特異点で，$f$ は $\\mathbb D$ の上の正則関数に延長される．$f(0)$ は，値の極限なので，$1\\le|f(0)|\\le2$ をみたす．$1<|f(0)|<2$ なら，$f(0)=f(\\beta)$ となる $\\beta\\in\\mathbb D\\setminus\\{0\\}$ があり，$(*)$ に反する．$|f(0)|=1$ か $2$ なら，$f$ は定数でないので，開写像定理から，$f(\\mathbb D)$ は $f(0)$ の近傍を含み，$|w|<1$ または $|w|>2$ となる値 $w$ を，$0$ 以外の点でとることになって，矛盾する．\n\n(2) $f$ を $\\mathbb D\\setminus A$ の自己同型とする．$|f|<1$ なので，$A$ の点は除去可能な特異点で，$f$ は $\\mathbb D$ の上の正則関数 $F$ に延長される．$|F|\\le1$ で，$F$ は定数でないから，最大値の原理により $|F|<1$，すなわち $F:\\mathbb D\\to\\mathbb D$ である．$f$ の逆 $g$ も，同じように $G:\\mathbb D\\to\\mathbb D$ に延長される．$G(F(z))$ は $\\mathbb D$ の上の正則関数で，$\\mathbb D\\setminus A$ の上で $z$ に等しいので，連続性から $\\mathbb D$ 全体で $z$ に等しい．$F(G(z))=z$ も同じである．よって，$F$ は $\\mathbb D$ の自己同型で，$\\mathbb D\\setminus A$ を $\\mathbb D\\setminus A$ に写すから，$A$ を $A$ に写す．\n\n(3) (2) から，$\\mathbb D\\setminus\\{0\\}$ の自己同型は，$0$ を $0$ に写す $\\mathbb D$ の自己同型で，$c=0$ となるから，$\\boldsymbol{z\\mapsto e^{i\\theta}z}$ の全体で，\\textbf{無限個}ある．\n\n$\\mathbb D\\setminus\\{a,b\\}$ の自己同型は，$\\{a,b\\}$ を $\\{a,b\\}$ に写す $\\mathbb D$ の自己同型 $F$ である．$\\mathbb D$ の自己同型 $\\varphi$ で，$\\varphi(a)=0$ となるものをとり，$F$ を $\\varphi\\circ F\\circ\\varphi^{-1}$ に替えて，$a=0$，$b\\ne0$ としてよい．$F(0)=0$，$F(b)=b$ なら，$F(z)=e^{i\\theta}z$ と $F(b)=b$ から，$F(z)=z$ である．$\\psi(z)=\\frac{b-z}{1-\\bar bz}$ は $\\mathbb D$ の自己同型で，$\\psi(0)=b$，$\\psi(b)=0$ である．$F(0)=b$，$F(b)=0$ なら，$\\psi^{-1}\\circ F$ は $0$ と $b$ を動かさないので，$F=\\psi$．よって，自己同型は，恒等写像と $\\psi$ の $\\boldsymbol2$ \\textbf{個}である．\n\n(4) $f$ を $\\mathbb C\\setminus\\{0\\}$ の自己同型とする．$f$ は，$|z|=1$ の近くの開集合の像を，$0<|z|<\\frac12$ ではとらないので，$0$ のまわりで値が稠密でなく，カソラーティ・ワイエルシュトラスの定理から，$0$ は真性特異点でない．よって，$z\\to0$ で $f(z)$ は，有限の値か $\\infty$ に近づく．有限の値 $v$ に近づくとき，$v\\ne0$ なら，$v=f(\\beta)$ となる $\\beta\\ne0$ があって $(*)$ に反するので，$v=0$ である．\n\n・$f(z)\\to0$ のとき：$f$ は $f(0)=0$ として整関数に延長される．$\\infty$ のまわりでも，同じ理由で，$f$ は真性特異点をもたないので，整関数 $f$ は多項式である．$f$ は $\\mathbb C\\setminus\\{0\\}$ で $0$ にならないから，$f(z)=cz^m$（$c\\ne0$，$m\\ge1$）で，単射であることから $m=1$．\n\n・$f(z)\\to\\infty$ のとき：$\\frac1f$ も $\\mathbb C\\setminus\\{0\\}$ の自己同型で，$z\\to0$ で $0$ に近づくので，$\\frac1f=c'z$ である．\n\n逆に，$z\\mapsto cz$，$z\\mapsto\\frac cz$（$c\\ne0$）は自己同型である．よって，$\\boldsymbol{z\\mapsto cz}$ \\textbf{と} $\\boldsymbol{z\\mapsto\\frac cz}$（$c\\ne0$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f(0)$ が円環内なら単射性に反し，$|f(0)|=1$ または $2$ なら開写像定理に反する．"
+   "tex": "有界な正則関数の孤立特異点は除去できる．延長した関数が，除いた点でとる値が，もとの値域に属すると，その値を2か所でとることになり，単射であることに反する．"
   },
   "methods": [],
   "tags": [

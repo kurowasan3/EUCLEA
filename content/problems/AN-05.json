@@ -10373,23 +10373,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "線形化で判定できない退化平衡点をもつ振り子型系 p'=-sin^3 phi cos phi",
-  "topic": "線形化で判定できない退化平衡点をもつ振り子型系 p'=-sin^3 phi cos phi",
+  "theme": "線形化で決まらない平衡点",
+  "topic": "線形化で決まらない平衡点",
   "statement": {
-   "tex": "$\\varphi'=p,\\ p'=-\\sin^3\\varphi\\cos\\varphi$ を考える．\n\\begin{enumerate}\n\\item 保存量 $H(\\varphi,p)$ を求めよ．\n\\item 一周期 $0\\le\\varphi<\\pi$ 内の平衡点を求め，線形化の固有値を求めよ．線形化で分類できない点を $H$ を用いて分類せよ．\n\\item 鞍点を結ぶセパラトリクスを $p$ を $\\varphi$ の式で表せ．\n\\end{enumerate}"
+   "tex": "微分方程式 $\\varphi^\\prime=p$，$p^\\prime=-\\sin^3\\varphi\\cos\\varphi$ を考える．\n\\begin{enumerate}\n\\item 平衡点をすべて求め，それぞれで，右辺を線形化した行列の固有値を求めよ．\n\\item $H(\\varphi,p)=\\dfrac{p^2}2+\\dfrac{\\sin^4\\varphi}4$ は，解に沿って一定であることを示せ．また，$0<a<\\dfrac\\pi2$ とするとき，$t=0$ で $\\varphi=a$，$p=0$ である解は，周期的であることを示せ．\n\\item $t=0$ で $\\varphi=0$，$p=\\dfrac1{\\sqrt2}$ である解について，$p$ を $\\varphi$ で表し，$t\\to\\infty$ と $t\\to-\\infty$ のときの $(\\varphi,p)$ の極限を求めよ．\n\\item (2) の解の周期を $T(a)$ とする．$a\\to+0$ のときの $aT(a)$ の極限を，$I=\\displaystyle\\int_0^1\\frac{du}{\\sqrt{1-u^4}}$ で表せ．また，$a\\to\\dfrac\\pi2-0$ のとき，$T(a)\\to\\infty$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $H=\\frac{p^2}{2}+\\frac{\\sin^4\\varphi}{4}$．　(2) $\\varphi=0$：固有値 $0,0$（線形化は冪零で判定不能）．$H$ が狭義極小なので非線形中心．$\\varphi=\\frac\\pi2$：固有値 $\\pm1$ の鞍点．　(3) $H=\\frac14$ より $p=\\pm\\cos\\varphi\\sqrt{\\frac{1+\\sin^2\\varphi}{2}}$．"
+   "tex": "(1) $k$ を整数として，$(k\\pi,0)$ では $0$（重複度 $2$），$\\left(k\\pi+\\dfrac\\pi2,0\\right)$ では $\\pm1$ (2) 証明 (3) $p=\\cos\\varphi\\sqrt{\\dfrac{1+\\sin^2\\varphi}2}$，$t\\to\\infty$ で $\\left(\\dfrac\\pi2,0\\right)$，$t\\to-\\infty$ で $\\left(-\\dfrac\\pi2,0\\right)$ (4) $4\\sqrt2\\,I$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$V=\\frac{\\sin^4\\varphi}{4}$ は $\\varphi=0$ で 4 次の極小なので線形化では情報が得られない．"
+    "tex": "(1) 平衡点は，$p=0$，$\\sin^3\\varphi\\cos\\varphi=0$ から，$(k\\pi,0)$ と $\\left(k\\pi+\\frac\\pi2,0\\right)$（$k$ は整数）である．$q(\\varphi)=-\\sin^3\\varphi\\cos\\varphi$ とすると，$q'(\\varphi)=-3\\sin^2\\varphi\\cos^2\\varphi+\\sin^4\\varphi$ で，線形化の行列は $\\begin{pmatrix}0&1\\\\q'(\\varphi)&0\\end{pmatrix}$，固有値は $\\pm\\sqrt{q'(\\varphi)}$ である．よって，$\\boldsymbol{(k\\pi,0)}$ \\textbf{では} $\\boldsymbol0$（重複度 $2$），$\\boldsymbol{\\left(k\\pi+\\frac\\pi2,0\\right)}$ \\textbf{では} $\\boldsymbol{\\pm1}$ である．\n\n(2) $\\frac{dH}{dt}=pp'+\\sin^3\\varphi\\cos\\varphi\\cdot\\varphi'=0$ なので，$H$ は一定である．\n\n$|\\varphi'|=|p|\\le\\sqrt{2H}$，$|p'|\\le1$ なので，解は有限の時刻で発散せず，すべての時刻で存在する．(2) の解では $H=\\frac{\\sin^4a}4$ で，$\\sin^4\\varphi\\le\\sin^4a$ だから，$|\\varphi|\\le a$ の範囲を動く．$t=0$ で $p'=-\\sin^3a\\cos a<0$ なので，$t>0$ が小さいとき $p<0$ で，$\\varphi$ は減少する．$p<0$ である間は，$p=-\\sqrt{\\frac{\\sin^4a-\\sin^4\\varphi}2}$ で，$\\varphi$ が $a$ から $-a$ まで動くのにかかる時間は\n\\[\\int_{-a}^a\\frac{\\sqrt2\\,d\\varphi}{\\sqrt{\\sin^4a-\\sin^4\\varphi}}\\]\nである．$\\sin^4a-\\sin^4\\varphi$ は，$\\varphi=\\pm a$ で1位の零点をもつ（微分係数 $\\mp4\\sin^3a\\cos a\\ne0$）ので，この広義積分は有限の値 $\\tau$ である．よって，$t=\\tau$ で $\\varphi=-a$，$p=0$ となる．方程式は $(\\varphi,p)\\mapsto(-\\varphi,-p)$ で変わらないので，解の一意性から，$(\\varphi(t+\\tau),p(t+\\tau))=(-\\varphi(t),-p(t))$ で，$(\\varphi,p)$ は周期 $2\\tau$ をもつ．\n\n(3) $H=\\frac14$ なので，$p^2=\\frac{1-\\sin^4\\varphi}2=\\cos^2\\varphi\\cdot\\frac{1+\\sin^2\\varphi}2$．$\\left(\\pm\\frac\\pi2,0\\right)$ は平衡点で，解の一意性から，この解は有限の時刻でこれらに達しない．$|\\varphi|<\\frac\\pi2$ では $p\\ne0$ で，$t=0$ で $p>0$ だから，すべての時刻で $|\\varphi|<\\frac\\pi2$，$p>0$ で\n\\[\\boldsymbol{p=\\cos\\varphi\\sqrt{\\frac{1+\\sin^2\\varphi}2}}.\\]\n$\\varphi$ は単調に増加し，有界なので，$t\\to\\infty$ で極限 $\\varphi_\\infty\\in\\left(0,\\frac\\pi2\\right]$ をもつ．$\\varphi_\\infty<\\frac\\pi2$ なら，$\\varphi'=p$ は正の値に近づくので，$\\varphi$ は有界でなくなり，矛盾する．よって $\\varphi_\\infty=\\frac\\pi2$ で，$p\\to0$．$t\\to-\\infty$ も同じである．したがって，極限は，$\\boldsymbol{t\\to\\infty}$ \\textbf{で} $\\boldsymbol{\\left(\\frac\\pi2,0\\right)}$，$\\boldsymbol{t\\to-\\infty}$ \\textbf{で} $\\boldsymbol{\\left(-\\frac\\pi2,0\\right)}$ である．\n\n(4) (2) の解は，$0<t<\\tau$ で $p<0$，$\\tau<t<2\\tau$ で $p>0$ なので，$t=0$ と同じ状態に初めて戻るのは $t=2\\tau$ で，$T(a)=2\\tau$ である．被積分関数は偶関数なので，$\\sin\\varphi=u\\sin a$ とおくと，$d\\varphi=\\frac{\\sin a\\,du}{\\sqrt{1-u^2\\sin^2a}}$ から\n\\[T(a)=4\\sqrt2\\int_0^a\\frac{d\\varphi}{\\sqrt{\\sin^4a-\\sin^4\\varphi}}=\\frac{4\\sqrt2}{\\sin a}\\int_0^1\\frac{du}{\\sqrt{1-u^4}\\sqrt{1-u^2\\sin^2a}}.\\]\n$1\\le\\frac1{\\sqrt{1-u^2\\sin^2a}}\\le\\frac1{\\cos a}$ なので，積分は $I$ 以上 $\\frac I{\\cos a}$ 以下で，$a\\to+0$ で $I$ に近づく．$\\frac a{\\sin a}\\to1$ だから，$aT(a)\\to\\boldsymbol{4\\sqrt2\\,I}$．\n\n$0<\\delta<1$ とする．$1-u^4=(1-u^2)(1+u^2)\\le2(1-u^2)$ なので\n\\[T(a)\\ge4\\sqrt2\\int_0^{1-\\delta}\\frac{du}{\\sqrt{2(1-u^2)}\\sqrt{1-u^2\\sin^2a}}\\ \\longrightarrow\\ 4\\int_0^{1-\\delta}\\frac{du}{1-u^2}\\qquad\\left(a\\to\\frac\\pi2-0\\right).\\]\n右辺は，$\\delta$ を小さくすると，いくらでも大きくなるので，$T(a)\\to\\infty$ である．"
    }
   ],
   "idea": {
-   "tex": "$V=\\frac{\\sin^4\\varphi}{4}$ は $\\varphi=0$ で 4 次の極小なので線形化では情報が得られない．"
+   "tex": "解は，$H$ の値が一定の曲線の上を動く．(4) では，$H$ が一定であることから $dt$ を $d\\varphi$ で表し，$\\sin\\varphi=u\\sin a$ とおく．"
   },
   "methods": [],
   "tags": [
