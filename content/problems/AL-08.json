@@ -26756,23 +26756,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "核と像の条件から冪零形を決定：$\\ker T=\\mathrm{im}\\,T^2$ でも $\\ker T^2=\\mathrm{im}\\,T$ でも $n\\equiv0\\pmod3$ でジョルダン形は $J_3(0)^{\\oplus n/3}$",
-  "topic": "核と像の条件から冪零形を決定：$\\ker T=\\mathrm{im}\\,T^2$ でも $\\ker T^2=\\mathrm{im}\\,T$ でも $n\\equiv0\\pmod3$ でジョルダン形は $J_3(0)^{\\oplus n/3}$",
+  "theme": "核と像が一致する線形変換",
+  "topic": "核と像が一致する線形変換",
   "statement": {
-   "tex": "$\\dim V=n\\ge1$，$T:V\\to V$ 線形とする．\n\\begin{enumerate}\n  \\item $\\ker T=\\mathrm{im}\\,T^2$ なら $T^3=0$ で，$n$ が 3 の倍数，ジョルダン形が $J_3(0)^{\\oplus n/3}$ であることを示せ．\n  \\item $\\ker T^2=\\mathrm{im}\\,T$ でも同じ結論になることを示せ．\n\\end{enumerate}"
+   "tex": "$V\\ne\\{0\\}$ を体 $K$ の上のベクトル空間，$T:V\\to V$ を線形変換とする．固有値 $0$ の，$s$ 次のジョルダン細胞を $J_s$ とする．\n\\begin{enumerate}\n\\item $\\ker T=\\operatorname{im}T^2$ とする．$V$ の元の族 $\\{u_i\\}_{i\\in I}$ で，$u_i,Tu_i,T^2u_i$（$i\\in I$）の全体が $V$ の基底になるものがあることを示せ．$V$ の次元は無限でもよい．\n\\item $V$ は $n$ 次元とし，$a,b$ を正の整数とする．$\\ker T^a=\\operatorname{im}T^b$ であるための条件を，$T$ のジョルダン標準形で表せ．\n\\item (2) の条件が成り立つとき，$ST=TS$ をみたす線形変換 $S:V\\to V$ の全体の次元を，$n,a,b$ で表せ．\n\\item $K$ は $q$ 個の元からなる有限体で，$V$ は3次元とする．$\\ker T=\\operatorname{im}T^2$ をみたす $T$ の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) $J_3(0)^{\\oplus n/3}$"
+   "tex": "(1) 証明 (2) $n$ が $a+b$ の倍数で，$T$ のジョルダン標準形が $J_{a+b}$ を $\\dfrac n{a+b}$ 個並べたものであること (3) $\\dfrac{n^2}{a+b}$ (4) $q(q^2-1)(q^3-1)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $T(T^2v)=0$ で $T^3=0$．ブロックの大きさを $s_i\\le3$ とすると $\\dim\\ker T=\\#\\{i\\}$，$\\dim\\mathrm{im}\\,T^2=\\#\\{s_i=3\\}$．\n(2) $\\dim\\ker T^2=\\sum\\min(s_i,2)$，$\\dim\\mathrm{im}\\,T=\\sum(s_i-1)$．差 $\\sum(\\min(s_i,2)-s_i+1)$ が 0 になるのは全部 $s_i=3$．"
+    "tex": "(1) $\\ker T=\\operatorname{im}T^2$ の基底は，$\\{T^2u_i\\}_{i\\in I}$ の形にとれる．\n\n1次独立であること：有限和 $\\sum(\\alpha_iu_i+\\beta_iTu_i+\\gamma_iT^2u_i)=0$ とする．$T^2v\\in\\operatorname{im}T^2=\\ker T$ なので $T^3=0$ である．$T^2$ を施すと $\\sum\\alpha_iT^2u_i=0$ から $\\alpha_i=0$，次に $T$ を施すと $\\beta_i=0$，残りから $\\gamma_i=0$．\n\n$V$ を張ること：$v\\in V$ とする．$T^2v\\in\\ker T$ なので，$T^2v=\\sum\\alpha_iT^2u_i$ と書け，$v'=v-\\sum\\alpha_iu_i$ は $T^2v'=0$ をみたす．$Tv'\\in\\ker T$ なので，$Tv'=\\sum\\beta_iT^2u_i$ と書け，$v''=v'-\\sum\\beta_iTu_i$ は $Tv''=0$ をみたす．よって $v''=\\sum\\gamma_iT^2u_i$ と書け，$v$ は $u_i,Tu_i,T^2u_i$ の1次結合である．\n\n(2) $\\ker T^a=\\operatorname{im}T^b$ とする．$T^{a+b}=0$ なので，固有値は $0$ だけで，$T$ はジョルダン標準形をもつ．ジョルダン細胞の大きさを $s_1,\\dots,s_r$ とすると，$s_i\\le a+b$ で\n\\[\\dim\\ker T^a=\\sum_i\\min\\{s_i,a\\},\\qquad\\dim\\operatorname{im}T^b=\\sum_i\\max\\{s_i-b,0\\}.\\]\n$1\\le s\\le a+b$ のとき，$s\\le b$ なら $\\min\\{s,a\\}>0=\\max\\{s-b,0\\}$，$s>b$ なら，$s-b\\le a$，$s-b<s$ から $\\min\\{s,a\\}\\ge s-b$ で，等号は $s-b=a$ のときだけである．よって，次元が等しければ，$s_i=a+b$（すべての $i$）である．\n\n逆に，$s_i=a+b$ なら，$T^{a+b}=0$ から $\\operatorname{im}T^b\\subset\\ker T^a$ で，次元が等しいので，一致する．したがって，条件は，\\textbf{$\\boldsymbol n$ が $\\boldsymbol{a+b}$ の倍数で，ジョルダン標準形が $\\boldsymbol{J_{a+b}}$ を $\\boldsymbol{\\frac n{a+b}}$ 個並べたものであること}である．\n\n(3) $m=a+b$，$k=\\frac nm$ とする．(2) から，$u_1,\\dots,u_k\\in V$ で，$T^ju_i$（$0\\le j<m$，$1\\le i\\le k$）が $V$ の基底になるものがある．$S$ が $T$ と可換なら，$S(T^ju_i)=T^jSu_i$ なので，$S$ は $Su_1,\\dots,Su_k$ で決まる．逆に，$w_1,\\dots,w_k\\in V$ を任意にとり，$S(T^ju_i)=T^jw_i$ とすると，$j<m-1$ では $ST(T^ju_i)=T^{j+1}w_i=TS(T^ju_i)$，$j=m-1$ では $ST(T^{m-1}u_i)=0=T^mw_i=TS(T^{m-1}u_i)$ なので，$S$ は $T$ と可換である．よって，次元は $k\\dim V=\\frac nm\\cdot n=\\boldsymbol{\\frac{n^2}{a+b}}$．\n\n(4) (1) から，$\\ker T=\\operatorname{im}T^2$ は，$u,Tu,T^2u$ が $V$ の基底で $T^3=0$ となる $u$ があることと同値である（逆は，(2) の $a=1$，$b=2$ の場合）．$V$ の基底の順序のついた組 $(v_1,v_2,v_3)$ は $(q^3-1)(q^3-q)(q^3-q^2)$ 個あり，それぞれに，$Tv_1=v_2$，$Tv_2=v_3$，$Tv_3=0$ となる $T$ を対応させる．$T$ を1つ固定したとき，対応する組は，$u,Tu,T^2u$ が基底になる $u$ と1対1に対応する．$u,Tu,T^2u$ が基底であることは，$T^2u\\ne0$ と同値で（(1) の1次独立の証明），$\\ker T^2$ は2次元だから，そのような $u$ は $q^3-q^2$ 個である．よって，$T$ の個数は $(q^3-1)(q^3-q)=\\boldsymbol{q(q^2-1)(q^3-1)}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $T(T^2v)=0$ で $T^3=0$．ブロックの大きさを $s_i\\le3$ とすると $\\dim\\ker T=\\#\\{i\\}$，$\\dim\\mathrm{im}\\,T^2=\\#\\{s_i=3\\}$．\n(2) $\\dim\\ker T^2=\\sum\\min(s_i,2)$，$\\dim\\mathrm{im}\\,T=\\sum(s_i-1)$．差 $\\sum(\\min(s_i,2)-s_i+1)$ が 0 になるのは全部 $s_i=3$．"
+   "tex": "(1) では，$T^2u_i$ が $\\ker T$ の基底になるように $u_i$ をとる．(2) では，$\\ker T^a$ と $\\operatorname{im}T^b$ の次元を，ジョルダン細胞ごとに比べる．(4) では，$u,Tu,T^2u$ が基底になる $u$ の個数を使う．"
   },
   "methods": [],
   "tags": [

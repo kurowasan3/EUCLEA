@@ -3808,23 +3808,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sum\\frac1{|\\alpha_n|}<\\infty$ の無限積と $\\frac{\\sin\\pi z}{\\pi z}=\\prod(1-\\frac{z^2}{n^2})$ からのウォリスの公式",
-  "topic": "$\\sum\\frac1{|\\alpha_n|}<\\infty$ の無限積と $\\frac{\\sin\\pi z}{\\pi z}=\\prod(1-\\frac{z^2}{n^2})$ からのウォリスの公式",
+  "theme": "無限積で表される整関数",
+  "topic": "無限積で表される整関数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\alpha_n\\ne0$ で $\\sum\\frac1{|\\alpha_n|}<\\infty$ なら $\\prod_{n}\\left(1-\\frac z{\\alpha_n}\\right)$ が $\\mathbb C$ 上広義一様収束し，零点がちょうど $\\alpha_n$ である整関数を定めることを示せ．\n  \\item $\\frac{\\sin\\pi z}{\\pi z}=\\prod_{n\\geqq1}\\left(1-\\frac{z^2}{n^2}\\right)$ を認めて，$\\prod_{n\\geqq1}\\left(1-\\frac1{4n^2}\\right)$ と $\\prod_{n\\geqq2}\\left(1-\\frac1{n^2}\\right)$ を求めよ．\n  \\item (2) の第1式からウォリスの公式 $\\frac\\pi2=\\prod_{n\\geqq1}\\frac{(2n)^2}{(2n-1)(2n+1)}$ を導け．\n\\end{enumerate}"
+   "tex": "$\\alpha_1,\\alpha_2,\\dots$ を $0$ でない複素数とし，$\\displaystyle\\sum_{n=1}^\\infty\\frac1{|\\alpha_n|}<\\infty$ とする．$f(z)=\\displaystyle\\lim_{N\\to\\infty}\\prod_{n=1}^N\\left(1-\\frac z{\\alpha_n}\\right)$ とおく．(3)(4) では，$\\dfrac{\\sin\\pi z}{\\pi z}=\\displaystyle\\prod_{n=1}^\\infty\\left(1-\\frac{z^2}{n^2}\\right)$ を用いてよい．\n\\begin{enumerate}\n\\item 極限は $\\mathbb C$ の任意の有界集合の上で一様に収束し，$f$ は整関数であることを示せ．また，$f(z)=0$ となるのは，$z$ が $\\alpha_1,\\alpha_2,\\dots$ のどれかに等しいときに限ることを示せ．\n\\item 任意の $\\varepsilon>0$ について，定数 $C$ があって，すべての $z$ で $|f(z)|\\le Ce^{\\varepsilon|z|}$ となることを示せ．\n\\item $\\displaystyle\\prod_{n=1}^\\infty\\left(1-\\frac1{4n^2}\\right)$，$\\displaystyle\\prod_{n=2}^\\infty\\left(1-\\frac1{n^2}\\right)$，$\\displaystyle\\prod_{n=1}^\\infty\\left(1+\\frac1{n^4}\\right)$ を求めよ．\n\\item $k\\ge1$ とする．$1\\le n_1<n_2<\\dots<n_k$ をみたす整数の組の全体にわたる和 $\\displaystyle\\sum\\frac1{n_1^2n_2^2\\cdots n_k^2}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\dfrac2\\pi$，$\\dfrac12$　(3) 証明"
+   "tex": "(1)(2) 証明 (3) $\\dfrac2\\pi$，$\\dfrac12$，$\\dfrac{\\cosh\\sqrt2\\pi-\\cos\\sqrt2\\pi}{2\\pi^2}$ (4) $\\dfrac{\\pi^{2k}}{(2k+1)!}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|z|\\leqq R$ で $\\sum\\frac{|z|}{|\\alpha_n|}$ が一様収束，$\\prod(1+u_n)$ は $\\sum|u_n|<\\infty$ で一様収束．\n(2) $z=\\frac12$：$\\frac{\\sin\\frac\\pi2}{\\frac\\pi2}$．$z\\to1$：$\\frac{\\sin\\pi z}{\\pi z(1-z^2)}\\to\\frac12$．\n(3) $1-\\frac1{4n^2}=\\frac{(2n-1)(2n+1)}{(2n)^2}$．"
+    "tex": "$P_N(z)=\\prod_{n=1}^N\\left(1-\\frac z{\\alpha_n}\\right)$ とする．\n\n(1) $|z|\\le R$ とする．$1+x\\le e^x$ から，$|P_N(z)|\\le\\exp\\left(\\sum_{n=1}^N\\frac{|z|}{|\\alpha_n|}\\right)\\le M$，$M=\\exp\\left(R\\sum_{n=1}^\\infty\\frac1{|\\alpha_n|}\\right)$ なので\n\\[|P_n(z)-P_{n-1}(z)|=|P_{n-1}(z)|\\frac{|z|}{|\\alpha_n|}\\le\\frac{MR}{|\\alpha_n|}.\\]\n右辺の和は収束するので，$P_N$ は $|z|\\le R$ で一様に収束する．よって，$f$ は整関数である．\n\n$z=\\alpha_n$ なら，$N\\ge n$ で $P_N(z)=0$ なので，$f(z)=0$．$z$ がどの $\\alpha_n$ とも等しくないとする．$\\sum_{n>m}\\frac{|z|}{|\\alpha_n|}<\\frac12$ となる $m$ をとる．$0\\le x_n$，$\\sum x_n<\\frac12$ のとき，帰納法により $\\prod(1-x_n)\\ge1-\\sum x_n>\\frac12$ なので，$N>m$ で\n\\[|P_N(z)|\\ge|P_m(z)|\\prod_{n=m+1}^N\\left(1-\\frac{|z|}{|\\alpha_n|}\\right)\\ge\\frac12|P_m(z)|>0.\\]\nよって $f(z)\\ne0$ である．\n\n(2) $\\sum_{n>m}\\frac1{|\\alpha_n|}<\\frac\\varepsilon2$ となる $m$ をとると，(1) と同じ評価から $|f(z)|\\le|P_m(z)|e^{\\varepsilon|z|/2}$．$P_m$ は多項式なので，$|P_m(z)|e^{-\\varepsilon|z|/2}$ は $\\mathbb C$ の上で有界で，その上限を $C$ とすればよい．\n\n(3) 公式で $z=\\frac12$ とすると，1つ目は $\\frac{\\sin(\\pi/2)}{\\pi/2}=\\boldsymbol{\\frac2\\pi}$．公式の両辺を，$z\\ne1$ で $1-z^2$ で割って，$z\\to1$ とする．(1) を $\\alpha_n$ が $4,9,16,\\dots$ の場合（変数は $z^2$）に使うと，$\\prod_{n\\ge2}\\left(1-\\frac{z^2}{n^2}\\right)$ は連続なので，2つ目は\n\\[\\lim_{z\\to1}\\frac{\\sin\\pi z}{\\pi z(1-z)(1+z)}=\\frac1{2\\pi}\\lim_{z\\to1}\\frac{\\sin\\pi(1-z)}{1-z}=\\boldsymbol{\\frac12}.\\]\n$1+\\frac1{n^4}=\\left|1-\\frac i{n^2}\\right|^2$ なので，$z=\\frac{1+i}{\\sqrt2}$（$z^2=i$）とすると，3つ目は $\\left|\\frac{\\sin\\pi z}{\\pi z}\\right|^2$ である．$|\\sin(x+iy)|^2=\\sin^2x+\\sinh^2y=\\frac{\\cosh2y-\\cos2x}2$ に $x=y=\\frac\\pi{\\sqrt2}$ を代入し，$|\\pi z|^2=\\pi^2$ から，$\\boldsymbol{\\frac{\\cosh\\sqrt2\\pi-\\cos\\sqrt2\\pi}{2\\pi^2}}$．\n\n(4) $g(w)=\\prod_{n=1}^\\infty\\left(1-\\frac w{n^2}\\right)$ とする．(1) から，$g$ は整関数で，$\\prod_{n=1}^N\\left(1-\\frac w{n^2}\\right)$ は，有界集合の上で一様に $g$ に収束する．コーシーの積分公式から，$w^k$ の係数も収束する．左の多項式の $w^k$ の係数は\n\\[(-1)^k\\sum_{1\\le n_1<\\dots<n_k\\le N}\\frac1{n_1^2\\cdots n_k^2}\\]\nなので，求める和は，$g$ の $w^k$ の係数の $(-1)^k$ 倍である．一方，$g(z^2)=\\frac{\\sin\\pi z}{\\pi z}=\\sum_{k=0}^\\infty\\frac{(-1)^k\\pi^{2k}z^{2k}}{(2k+1)!}$ なので，$g$ の $w^k$ の係数は $\\frac{(-1)^k\\pi^{2k}}{(2k+1)!}$ である．よって，和は $\\boldsymbol{\\frac{\\pi^{2k}}{(2k+1)!}}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $|z|\\leqq R$ で $\\sum\\frac{|z|}{|\\alpha_n|}$ が一様収束，$\\prod(1+u_n)$ は $\\sum|u_n|<\\infty$ で一様収束．\n(2) $z=\\frac12$：$\\frac{\\sin\\frac\\pi2}{\\frac\\pi2}$．$z\\to1$：$\\frac{\\sin\\pi z}{\\pi z(1-z^2)}\\to\\frac12$．\n(3) $1-\\frac1{4n^2}=\\frac{(2n-1)(2n+1)}{(2n)^2}$．"
+   "tex": "(2) では，有限個の因子を除いて，残りの $\\displaystyle\\sum\\frac1{|\\alpha_n|}$ を小さくする．(4) では，$\\displaystyle\\prod\\left(1-\\frac w{n^2}\\right)$ の，$w$ についての係数を2通りに表す．"
   },
   "methods": [],
   "tags": [
@@ -17720,23 +17720,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "真性特異点の留数を変数変換で：$\\oint_{|z|=1}e^{1/\\sin z}dz=2\\pi i\\int_0^1I_0(t)dt$，$\\oint e^{1/\\sinh z}dz=2\\pi i\\int_0^1J_0(t)dt$",
-  "topic": "真性特異点の留数を変数変換で：$\\oint_{|z|=1}e^{1/\\sin z}dz=2\\pi i\\int_0^1I_0(t)dt$，$\\oint e^{1/\\sinh z}dz=2\\pi i\\int_0^1J_0(t)dt$",
+  "theme": "真性特異点での留数と変数変換",
+  "topic": "真性特異点での留数と変数変換",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $w=\\sin z$ と置換して $\\mathrm{Res}_{z=0}e^{1/\\sin z}=\\mathrm{Res}_{w=0}\\frac{e^{1/w}}{\\sqrt{1-w^2}}$ を示せ．\n  \\item この留数が $\\sum_{m\\ge0}\\frac1{(2m+1)4^m(m!)^2}=\\int_0^1I_0(t)dt$ であることを示せ．\n  \\item $\\oint_{|z|=1}e^{1/\\sinh z}dz$ を同様に求めよ．\n\\end{enumerate}"
+   "tex": "$\\operatorname{Res}_{z=0}F(z)$ を，$0$ を孤立特異点とする関数 $F$ の，ローラン展開の $\\dfrac1z$ の係数とする．円は，正の向きに1周する．$I(t)=\\displaystyle\\sum_{m=0}^\\infty\\frac{(t/2)^{2m}}{(m!)^2}$ とおく．\n\\begin{enumerate}\n\\item $\\varphi$ を，$0$ の近くで正則で，$\\varphi(0)=0$，$\\varphi^\\prime(0)\\ne0$ をみたす関数とし，$G$ を，$0$ を孤立特異点とする関数とする．$\\operatorname{Res}_{z=0}G(\\varphi(z))\\varphi^\\prime(z)=\\operatorname{Res}_{w=0}G(w)$ を示せ．\n\\item $\\displaystyle\\oint_{|z|=1}e^{1/\\tan z}dz$ と $\\displaystyle\\oint_{|z|=1}e^{1/(e^z-1)}dz$ を求めよ．\n\\item $\\displaystyle\\oint_{|z|=1}e^{1/\\sin z}dz=2\\pi i\\int_0^1I(t)\\,dt$ を示せ．\n\\item $N$ を正の整数とする．$\\displaystyle\\oint_{|z|=(N+\\frac12)\\pi}e^{1/\\sin z}dz$ を，$S=\\displaystyle\\int_0^1I(t)\\,dt$ と $N$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\oint e^{1/\\sin z}dz=2\\pi i\\int_0^1I_0(t)dt\\approx6.827i$　(3) $2\\pi i\\int_0^1J_0(t)dt\\approx5.779i$"
+   "tex": "(1)(3) 証明 (2) $2\\pi i\\sin1$，$2\\pi i\\left(1-\\dfrac1e\\right)$ (4) $(-1)^N\\,2\\pi iS$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $e^{1/w}=\\sum\\frac{w^{-k}}{k!}$，$(1-w^2)^{-1/2}=\\sum\\binom{2m}m\\frac{w^{2m}}{4^m}$ の積の $w^{-1}$ 係数は $k=2m+1$．$I_0(t)=\\sum\\frac{(t/2)^{2m}}{(m!)^2}$．\n(3) $(1+w^2)^{-1/2}$ で符号が交代．"
+    "tex": "(1) $G(w)=\\sum_{n=-\\infty}^\\infty c_nw^n$ とし，$H(w)=\\sum_{n\\ne-1}\\frac{c_n}{n+1}w^{n+1}$ とおくと，$H$ は $0<|w|<\\delta$ で正則で，$G(w)=\\frac{c_{-1}}w+H'(w)$．$\\varphi'(0)\\ne0$ なので，$0$ に十分近い $z\\ne0$ で $\\varphi(z)\\ne0$，$|\\varphi(z)|<\\delta$ で\n\\[G(\\varphi(z))\\varphi'(z)=c_{-1}\\frac{\\varphi'(z)}{\\varphi(z)}+\\{H(\\varphi(z))\\}'.\\]\n正則関数の導関数の，小さい円に沿った積分は $0$ なので，第2項の留数は $0$ である．$\\varphi(z)=z\\psi(z)$，$\\psi(0)\\ne0$ と書くと，$\\frac{\\varphi'}\\varphi=\\frac1z+\\frac{\\psi'}\\psi$ の留数は $1$ である．よって，左辺は $c_{-1}$，すなわち右辺に等しい．\n\n(2) $|z|\\le1$ で，$\\frac1{\\tan z}=\\frac{\\cos z}{\\sin z}$ の特異点は $z=0$ だけ，$e^z=1$ となるのも $z=0$ だけなので，どちらの積分も，$0$ での留数の $2\\pi i$ 倍である．\n\n$w=\\tan z$ とすると，$w'=1+w^2$ なので，(1) を $G(w)=\\frac{e^{1/w}}{1+w^2}$ に使って\n\\[\\operatorname{Res}_{z=0}e^{1/\\tan z}=\\operatorname{Res}_{w=0}\\sum_{k\\ge0}\\frac{w^{-k}}{k!}\\sum_{m\\ge0}(-1)^mw^{2m}=\\sum_{m\\ge0}\\frac{(-1)^m}{(2m+1)!}=\\sin1\\]\n（$w^{-1}$ の係数は，$k=2m+1$ の項の和である）．$w=e^z-1$ とすると，$w'=1+w$ なので，$G(w)=\\frac{e^{1/w}}{1+w}$ から\n\\[\\operatorname{Res}_{z=0}e^{1/(e^z-1)}=\\sum_{m\\ge0}\\frac{(-1)^m}{(m+1)!}=1-\\frac1e.\\]\nよって，積分は，順に $\\boldsymbol{2\\pi i\\sin1}$，$\\boldsymbol{2\\pi i\\left(1-\\frac1e\\right)}$．\n\n(3) $|z|\\le1$ で $\\sin z=0$ となるのは $z=0$ だけである．$w=\\sin z$ とすると，$0$ の近くで $w'=\\cos z=\\sqrt{1-w^2}$（$w=0$ で $1$ となる枝）なので，$G(w)=\\frac{e^{1/w}}{\\sqrt{1-w^2}}$ とする．二項級数から $\\frac1{\\sqrt{1-w^2}}=\\sum_{m\\ge0}\\frac{(2m)!}{4^m(m!)^2}w^{2m}$ なので\n\\[\\operatorname{Res}_{z=0}e^{1/\\sin z}=\\sum_{m\\ge0}\\frac{(2m)!}{4^m(m!)^2}\\cdot\\frac1{(2m+1)!}=\\sum_{m\\ge0}\\frac1{(2m+1)4^m(m!)^2}.\\]\n$I(t)$ の級数は $0\\le t\\le1$ で一様収束するので，項別に積分して，$\\int_0^1I(t)dt=\\sum_{m\\ge0}\\frac1{4^m(m!)^2(2m+1)}$．これは留数に等しい．\n\n(4) $|z|<\\left(N+\\frac12\\right)\\pi$ での特異点は，$\\sin z=0$ となる $z=k\\pi$（$-N\\le k\\le N$）である．$z=k\\pi+u$ とすると，$\\sin z=(-1)^k\\sin u$ なので，$k$ が偶数なら，留数は $S$．$k$ が奇数なら，$e^{-1/\\sin u}$ の $u=0$ での留数で，$u=-v$ とすると，(1) を $\\varphi(v)=-v$ に使って，$e^{1/\\sin v}\\cdot(-1)$ の留数 $-S$ に等しい．よって，留数の和は\n\\[S\\sum_{k=-N}^N(-1)^k=S\\{1+2(-1+1-\\cdots)\\}=(-1)^NS\\]\n（$N$ が偶数なら $1$，奇数なら $1-2=-1$）で，積分は $\\boldsymbol{(-1)^N\\,2\\pi iS}$．"
    }
   ],
   "idea": {
-   "tex": "(2) $e^{1/w}=\\sum\\frac{w^{-k}}{k!}$，$(1-w^2)^{-1/2}=\\sum\\binom{2m}m\\frac{w^{2m}}{4^m}$ の積の $w^{-1}$ 係数は $k=2m+1$．$I_0(t)=\\sum\\frac{(t/2)^{2m}}{(m!)^2}$．\n(3) $(1+w^2)^{-1/2}$ で符号が交代．"
+   "tex": "(1) では，$G$ をローラン展開し，$\\dfrac1w$ 以外の項は原始関数をもつことを使う．(2)(3) では，$w=\\tan z$，$w=e^z-1$，$w=\\sin z$ とおく．(4) では，$\\sin(z+k\\pi)=(-1)^k\\sin z$ を使う．"
   },
   "methods": [],
   "tags": [

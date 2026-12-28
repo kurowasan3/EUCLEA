@@ -5977,23 +5977,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "共円的対応を u=e^{-ρ} のヘッセ行列で特徴づけ，ユークリッド空間で決定",
-  "topic": "共円的対応を u=e^{-ρ} のヘッセ行列で特徴づけ，ユークリッド空間で決定",
+  "theme": "ユークリッド空間の共円的な計量",
+  "topic": "ユークリッド空間の共円的な計量",
   "statement": {
-   "tex": "$g^*=e^{2\\rho}g$，$\\rho_{\\lambda\\mu}=\\nabla_\\lambda\\rho_\\mu-\\rho_\\lambda\\rho_\\mu+\\frac12\\rho_\\varepsilon\\rho^\\varepsilon g_{\\lambda\\mu}$ とし，$\\rho_{\\lambda\\mu}=\\sigma g_{\\lambda\\mu}$ を満たす共形的対応を共円的という（$n>2$）．\n\\begin{enumerate}\n\\item $u=e^{-\\rho}$ とおくと $\\rho_{\\lambda\\mu}=-\\frac1u\\nabla_\\lambda\\nabla_\\mu u+\\frac{|\\nabla u|^2}{2u^2}g_{\\lambda\\mu}$ となることを示し，共円的 ⟺ $\\nabla_\\lambda\\nabla_\\mu u=\\tau g_{\\lambda\\mu}$ を導け．\n\\item $E^n$ からの共円的対応 $g^*=\\delta/u^2$ をすべて求めよ．\n\\item $E^3$ で $u=1+|x|^2$ のとき $g^*$ のスカラー曲率を求め，$g^*$ が定曲率であることを確かめよ．\n\\end{enumerate}"
+   "tex": "$n\\ge3$ とし，$\\mathbb R^n$ の標準的な計量を $\\delta$，標準的な内積を $\\langle\\ ,\\ \\rangle$ とする．$g$ をリーマン計量，$\\rho$ を $C^\\infty$ 級の関数とし，$g^*=e^{2\\rho}g$ とする．$\\nabla$ を $g$ の共変微分とし，関数 $h$ の2階の共変微分を $\\nabla^2h$ と書く．ある関数 $\\sigma$ について\n\\[\\nabla^2\\rho-d\\rho\\otimes d\\rho+\\frac12|d\\rho|^2g=\\sigma g\\]\nが成り立つとき，$g^*$ は $g$ と共円的であるという．$u>0$ を $\\mathbb R^n$ の開集合の上の関数とするとき，計量 $\\dfrac1{u^2}\\delta$ の，$\\delta$ について正規直交であるベクトル $X,Y$ の張る平面の断面曲率は，$u\\{\\nabla^2u(X,X)+\\nabla^2u(Y,Y)\\}-|\\nabla u|^2$ である（右辺は，$\\delta$ について計算する）．\n\\begin{enumerate}\n\\item $u=e^{-\\rho}$ とおく．$g^*$ が $g$ と共円的であることは，ある関数 $\\tau$ について $\\nabla^2u=\\tau g$ が成り立つことと同値であることを示せ．\n\\item $D$ を $\\mathbb R^n$ の連結な開集合とする．$D$ の上で $\\delta$ と共円的な計量 $\\dfrac1{u^2}\\delta$（$u>0$）について，$u$ をすべて求めよ．\n\\item (2) の計量の断面曲率は一定であることを示し，その値を求めよ．また，$D=\\mathbb R^n$ のとき，その値の符号としてありうるものをすべて求めよ．\n\\item $\\mathbb R^n$ の全体で定義された，$\\delta$ と共円的な計量で，完備であるものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\rho_\\lambda=-u_\\lambda/u$ を代入すると $u_\\lambda u_\\mu/u^2$ の項が打ち消し合う．　(2) $\\partial_\\lambda\\partial_\\mu u=\\tau\\delta_{\\lambda\\mu}$ から $u=a|x|^2+\\langle b,x\\rangle+c$．　(3) $R^*=24$，断面曲率 $4$（$Ric^*=8g^*$）．"
+   "tex": "(1) 証明 (2) $u=a|x|^2+\\langle b,x\\rangle+c$（$a,c\\in\\mathbb R$，$b\\in\\mathbb R^n$，$D$ の上で $u>0$ であるもの） (3) 証明，$4ac-|b|^2$，$0$ と正 (4) $\\delta$ の正の定数倍だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\partial_\\lambda\\partial_\\mu u$ が対角かつ成分が等しいことから，$u$ は $|x|^2$ の 1 次式と 1 次関数の和．"
+    "tex": "(1) $\\rho=-\\log u$ から $d\\rho=-\\frac{du}u$，$\\nabla^2\\rho=-\\frac{\\nabla^2u}u+\\frac{du\\otimes du}{u^2}$ なので\n\\[\\nabla^2\\rho-d\\rho\\otimes d\\rho+\\frac12|d\\rho|^2g=-\\frac1u\\nabla^2u+\\frac{|du|^2}{2u^2}g.\\]\nこれが $\\sigma g$ に等しいことは，$\\nabla^2u=\\tau g$，$\\tau=\\frac{|du|^2}{2u}-\\sigma u$ と同値である．\n\n(2) (1) から，条件は $\\partial_\\lambda\\partial_\\mu u=\\tau\\delta_{\\lambda\\mu}$ である．$\\lambda\\ne\\mu$ とすると，$\\partial_\\lambda\\partial_\\mu u=0$，$\\tau=\\partial_\\mu^2u$ なので，$\\partial_\\lambda\\tau=\\partial_\\mu(\\partial_\\lambda\\partial_\\mu u)=0$．$\\lambda$ は任意なので，$D$ の連結性から，$\\tau$ は定数である．$\\tau=2a$ とすると，$u-a|x|^2$ の2階の偏導関数はすべて $0$ なので，1階の偏導関数は定数で，$u-a|x|^2=\\langle b,x\\rangle+c$．逆に，このような $u$ は条件をみたす．よって，$\\boldsymbol{u=a|x|^2+\\langle b,x\\rangle+c}$（$D$ の上で $u>0$ であるもの）である．\n\n(3) $\\nabla^2u=2a\\delta$，$\\nabla u=2ax+b$ なので，断面曲率は，平面によらず\n\\[u\\cdot4a-|2ax+b|^2=4a^2|x|^2+4a\\langle b,x\\rangle+4ac-4a^2|x|^2-4a\\langle b,x\\rangle-|b|^2=\\boldsymbol{4ac-|b|^2}\\]\nで，一定である．\n\n$D=\\mathbb R^n$ とし，$\\mathbb R^n$ の全体で $u>0$ とする．$a=0$ なら，$b\\ne0$ のとき $u$ は負の値をとるので，$b=0$，$c>0$ で，断面曲率は $0$ である．$a\\ne0$ なら，$|x|\\to\\infty$ での符号から $a>0$ で\n\\[u=a\\left|x+\\frac b{2a}\\right|^2+\\frac{4ac-|b|^2}{4a}\\]\nの最小値が正であることから，$4ac-|b|^2>0$．実際に，$u=1$，$u=1+|x|^2$ で，それぞれ $0$，$4$ となる．よって，ありうるのは，$\\boldsymbol0$ \\textbf{と正}である．\n\n(4) (3) から，$u=c$（$c>0$ は定数）か，$a>0$ である．$u=c$ のとき，計量は $\\frac1{c^2}\\delta$ で，完備である．$a>0$ とする．$e$ を単位ベクトルとし，曲線 $x=se$（$s\\ge0$）を考える．この計量での長さは $\\int_0^\\infty\\frac{ds}{u(se)}$ で，$u(se)=as^2+\\langle b,e\\rangle s+c$ は正の値だけをとる，$s$ の2次式なので，有限である．よって，点列 $x_k=ke$ は，この計量の距離についてコーシー列である．一方，$x_k$ は $\\mathbb R^n$ の中で収束しない（計量の定める距離の位相は，もとの位相に等しい）ので，完備でない．したがって，求めるものは，$\\boldsymbol\\delta$ \\textbf{の正の定数倍だけ}である．"
    }
   ],
   "idea": {
-   "tex": "$\\partial_\\lambda\\partial_\\mu u$ が対角かつ成分が等しいことから，$u$ は $|x|^2$ の 1 次式と 1 次関数の和．"
+   "tex": "(2) では，$\\partial_\\lambda\\partial_\\mu u=\\tau\\delta_{\\lambda\\mu}$ をもう1回微分して，$\\tau$ が定数であることを示す．(4) では，原点から無限遠に向かう半直線の長さを調べる．"
   },
   "methods": [],
   "tags": [

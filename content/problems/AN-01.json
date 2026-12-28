@@ -4039,23 +4039,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "べき乗の塔 $a_{n+1}=c^{a_n}$ の収束：$1<c\\leqq e^{1/e}$ と $\\sqrt2^{\\sqrt2^{\\cdots}}=2$",
-  "topic": "べき乗の塔 $a_{n+1}=c^{a_n}$ の収束：$1<c\\leqq e^{1/e}$ と $\\sqrt2^{\\sqrt2^{\\cdots}}=2$",
+  "theme": "べき乗のくり返しで定まる数列",
+  "topic": "べき乗のくり返しで定まる数列",
   "statement": {
-   "tex": "$c>1$ とし $a_1=1$，$a_{n+1}=c^{a_n}$ とする．\n\\begin{enumerate}\n  \\item $x^{1/x}$（$x>0$）の最大値が $e^{1/e}$ であることを示せ．\n  \\item $c^x=x$ が正の解をもつ $\\iff c\\leqq e^{1/e}$ を示せ．\n  \\item $1<c\\leqq e^{1/e}$ なら $\\{a_n\\}$ は単調増加で，$c^x=x$ の最小の解に収束することを示せ．\n  \\item $c=\\sqrt2$ のとき極限が $4$ でなく $2$ であることを示せ．$c=e^{1/e}$ のときの極限と，$c>e^{1/e}$ のときの挙動を答えよ．\n\\end{enumerate}"
+   "tex": "$c>1$ とし，数列 $\\{a_n\\}$ を，$a_1=1$，$a_{n+1}=c^{a_n}$ で定める．\n\\begin{enumerate}\n\\item 方程式 $c^x=x$ の実数解の個数を，$c$ の値で分けて求めよ．\n\\item $\\{a_n\\}$ が収束するための $c$ の条件を求めよ．また，収束するとき，極限は，$c^x=x$ の最小の解であることを示せ．\n\\item $c=\\sqrt2$ のとき，$\\displaystyle L=\\lim_{n\\to\\infty}a_n$ と，$\\displaystyle\\lim_{n\\to\\infty}\\frac{L-a_{n+1}}{L-a_n}$ を求めよ．\n\\item (1) で，解がちょうど $1$ 個となる $c$ について，$\\{a_n\\}$ は収束することを確かめ，$\\displaystyle L=\\lim_{n\\to\\infty}a_n$ と，$\\displaystyle\\lim_{n\\to\\infty}n(L-a_n)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $c=e^{1/e}$ で $e$；$c>e^{1/e}$ で $+\\infty$ に発散"
+   "tex": "(1) $1<c<e^{1/e}$ のとき $2$ 個，$c=e^{1/e}$ のとき $1$ 個，$c>e^{1/e}$ のとき $0$ 個 (2) $1<c\\le e^{1/e}$，証明 (3) $L=2$，極限は $\\log2$ (4) $c=e^{1/e}$ で，$L=e$，極限は $2e$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac{\\log x}x$ の最大は $x=e$ で $\\frac1e$．\n(2) $c^x=x\\iff\\log c=\\frac{\\log x}x$．\n(3) 最小の解 $x^*$ について，$a_n<x^*\\Rightarrow a_{n+1}=c^{a_n}<c^{x^*}=x^*$．増加は帰納法．単調有界で収束し極限は解，かつ $\\leqq x^*$．\n(4) $\\sqrt2^x=x$ の解は $2,4$．$a_n<2$ を保つ．$c>e^{1/e}$ では固定点がなく，収束すれば極限が固定点になり矛盾．"
+    "tex": "(1) $c^x>0$ なので，解は正で，$c^x=x$ は $\\log c=\\frac{\\log x}x$ と同値である．$g(x)=\\frac{\\log x}x$ とすると，$g'(x)=\\frac{1-\\log x}{x^2}$ なので，$g$ は $0<x\\le e$ で増加，$x\\ge e$ で減少し，$g(e)=\\frac1e$，$x\\to+0$ で $g\\to-\\infty$，$x\\to\\infty$ で $g\\to0$，$x>e$ で $g>0$ である．$\\log c>0$ だから，解の個数は，$\\boldsymbol{1<c<e^{1/e}}$ \\textbf{のとき} $\\boldsymbol2$ \\textbf{個}，$\\boldsymbol{c=e^{1/e}}$ \\textbf{のとき} $\\boldsymbol1$ \\textbf{個}（$x=e$），$\\boldsymbol{c>e^{1/e}}$ \\textbf{のとき} $\\boldsymbol0$ \\textbf{個}である．\n\n(2) $a_n\\to L$ なら，$c^x$ の連続性から $c^L=L$ なので，(1) から $c\\le e^{1/e}$ である．\n\n逆に，$1<c\\le e^{1/e}$ とし，最小の解を $x_0$ とする．$x_0=c^{x_0}>1$ である．$a_1=1<x_0$ で，$a_n<x_0$ なら $a_{n+1}=c^{a_n}<c^{x_0}=x_0$ だから，すべての $n$ で $a_n<x_0$．$a_2=c>1=a_1$ で，$a_{n+1}>a_n$ なら $c^{a_{n+1}}>c^{a_n}$ だから，$\\{a_n\\}$ は増加する．よって，$\\{a_n\\}$ は収束し，極限 $L\\le x_0$ は $c^x=x$ の解だから，$L=x_0$ である．したがって，条件は $\\boldsymbol{1<c\\le e^{1/e}}$ で，極限は最小の解である．\n\n(3) $\\log\\sqrt2=\\frac{\\log2}2=\\frac{\\log4}4$ なので，(1) から，解は $2,4$ の2つで，(2) から $\\boldsymbol{L=2}$．$h(x)=(\\sqrt2)^x$ とすると，$h(2)=2$，$a_n<2$，$a_n\\to2$ なので\n\\[\\frac{2-a_{n+1}}{2-a_n}=\\frac{h(2)-h(a_n)}{2-a_n}\\to h'(2)=2\\log\\sqrt2=\\boldsymbol{\\log2}.\\]\n\n(4) (1) から $c=e^{1/e}$ で，解は $e$ だけなので，(2) から $\\{a_n\\}$ は収束して，$\\boldsymbol{L=e}$ である．$\\delta_n=e-a_n>0$ とすると，$\\delta_n\\to0$ で，$a_{n+1}=e^{a_n/e}=e\\cdot e^{-\\delta_n/e}$ なので\n\\[\\delta_{n+1}=e(1-e^{-\\delta_n/e})=\\delta_n-\\frac{\\delta_n^2}{2e}+O(\\delta_n^3).\\]\nよって，$\\frac{\\delta_{n+1}}{\\delta_n}\\to1$ で\n\\[\\frac1{\\delta_{n+1}}-\\frac1{\\delta_n}=\\frac{\\delta_n-\\delta_{n+1}}{\\delta_n\\delta_{n+1}}=\\frac{\\frac1{2e}+O(\\delta_n)}{\\delta_{n+1}/\\delta_n}\\to\\frac1{2e}.\\]\n差が $\\frac1{2e}$ に収束するので，その平均も $\\frac1{2e}$ に収束し，$\\frac1{n\\delta_n}=\\frac1n\\left\\{\\frac1{\\delta_1}+\\sum_{k=1}^{n-1}\\left(\\frac1{\\delta_{k+1}}-\\frac1{\\delta_k}\\right)\\right\\}\\to\\frac1{2e}$．したがって，$n(L-a_n)\\to\\boldsymbol{2e}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac{\\log x}x$ の最大は $x=e$ で $\\frac1e$．\n(2) $c^x=x\\iff\\log c=\\frac{\\log x}x$．\n(3) 最小の解 $x^*$ について，$a_n<x^*\\Rightarrow a_{n+1}=c^{a_n}<c^{x^*}=x^*$．増加は帰納法．単調有界で収束し極限は解，かつ $\\leqq x^*$．\n(4) $\\sqrt2^x=x$ の解は $2,4$．$a_n<2$ を保つ．$c>e^{1/e}$ では固定点がなく，収束すれば極限が固定点になり矛盾．"
+   "tex": "(1) では，$c^x=x$ を $\\log c=\\dfrac{\\log x}x$ と書きかえる．(4) では，$\\delta_n=e-a_n$ とおいて，$\\dfrac1{\\delta_{n+1}}-\\dfrac1{\\delta_n}$ の極限を調べる．"
   },
   "methods": [],
   "tags": [

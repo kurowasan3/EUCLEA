@@ -16889,23 +16889,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "立方体の回転群の置換表現：面 6 枚は指標 $(6,2,2,0,0)$ で $1+V+W_2$（2 次元既約），頂点 8 個は $(8,0,0,2,0)$ で $1+\\varepsilon+V+V\\otimes\\varepsilon$",
-  "topic": "立方体の回転群の置換表現：面 6 枚は指標 $(6,2,2,0,0)$ で $1+V+W_2$（2 次元既約），頂点 8 個は $(8,0,0,2,0)$ で $1+\\varepsilon+V+V\\otimes\\varepsilon$",
+  "theme": "立方体の回転群の置換表現",
+  "topic": "立方体の回転群の置換表現",
   "statement": {
-   "tex": "立方体の回転群 $G\\cong S_4$（類：恒等，面 $90^\\circ$，面 $180^\\circ$，頂点 $120^\\circ$，辺 $180^\\circ$）を考える．\n\\begin{enumerate}\n  \\item 幾何的表現 $V$ の指標を求めよ．\n  \\item 面の置換表現を既約分解せよ．\n  \\item 頂点の置換表現を既約分解せよ．\n\\end{enumerate}"
+   "tex": "$G$ を，原点を中心とする立方体（頂点は $(\\pm1,\\pm1,\\pm1)$）を自分自身に写す回転の全体のなす群とする．$G$ は4次対称群と同型で，その共役類と既約指標（複素数の上）は，次の表のとおりである．類は，順に，恒等変換，面の中心を通る軸の $\\pm90^\\circ$ の回転，同じ軸の $180^\\circ$ の回転，頂点を通る軸の $\\pm120^\\circ$ の回転，辺の中点を通る軸の $180^\\circ$ の回転で，元の個数は $1,6,3,8,6$ である．\n\\[\\begin{array}{c|rrrrr}&1&90^\\circ&180^\\circ(\\text{面})&120^\\circ&180^\\circ(\\text{辺})\\\\\\hline\\chi_1&1&1&1&1&1\\\\\\chi_2&1&-1&1&1&-1\\\\\\chi_3&2&0&2&-1&0\\\\\\chi_4&3&1&-1&0&-1\\\\\\chi_5&3&-1&-1&0&1\\end{array}\\]\n面の集合の上の複素数値関数の空間を $\\mathcal F$，頂点の集合の上の複素数値関数の空間を $\\mathcal V$，辺の集合の上の複素数値関数の空間を $\\mathcal E$ とし，$G$ を，$(g\\cdot f)(x)=f(g^{-1}x)$ により作用させる．\n\\begin{enumerate}\n\\item $\\mathcal F,\\mathcal V,\\mathcal E$ の指標を，それぞれ $\\chi_1,\\dots,\\chi_5$ の和で表せ．\n\\item $\\mathcal V$ を，$G$ の作用で保たれる既約な部分空間の直和に分解せよ．各部分空間を，頂点の座標 $x,y,z$ の関数で具体的に与え，その指標が $\\chi_1,\\dots,\\chi_5$ のどれであるかも答えよ．\n\\item 線形写像 $A:\\mathcal V\\to\\mathcal V$ を，$(Af)(v)=$（辺で $v$ と結ばれた3つの頂点での $f$ の値の和）で定める．$A$ の固有値を，重複度とともにすべて求めよ．\n\\item 線形写像 $T:\\mathcal F\\to\\mathcal F$ を，$(Tf)(S)=$（面 $S$ と辺を共有する4つの面での $f$ の値の平均）で定める．ある1つの面 $S_0$ で $1$，ほかの面で $0$ である関数を $f_0$ とするとき，$T^nf_0$（$n\\ge1$）を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(3,1,-1,0,-1)$　(2) $1+V+W_2$　(3) $1+\\varepsilon+V+V\\otimes\\varepsilon$"
+   "tex": "(1) $\\mathcal F:\\chi_1+\\chi_3+\\chi_4$，$\\mathcal V:\\chi_1+\\chi_2+\\chi_4+\\chi_5$，$\\mathcal E:\\chi_1+\\chi_3+\\chi_4+2\\chi_5$ (2) 定数関数の空間（$\\chi_1$），$xyz$ の張る空間（$\\chi_2$），$x,y,z$ の張る空間（$\\chi_4$），$yz,zx,xy$ の張る空間（$\\chi_5$）の直和 (3) $3$（1重），$1$（3重），$-1$（3重），$-3$（1重） (4) $S_0$ とその向かいの面で $\\dfrac16+\\dfrac13\\left(-\\dfrac12\\right)^n$，ほかの4つの面で $\\dfrac16-\\dfrac16\\left(-\\dfrac12\\right)^n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\langle\\chi,\\chi_V\\rangle=\\frac{18+12-6}{24}=1$．"
+    "tex": "(1) 指標の値は，動かない面，頂点，辺の個数である．$\\pm90^\\circ$ と $180^\\circ$ の面の軸の回転は，2つの面だけを動かさず，頂点と辺はすべて動かす．$120^\\circ$ の回転は，2つの頂点だけを，辺の軸の回転は，2つの辺だけを動かさない．よって，指標は，順に\n\\[\\mathcal F:(6,2,2,0,0),\\qquad\\mathcal V:(8,0,0,2,0),\\qquad\\mathcal E:(12,0,0,0,2).\\]\n内積 $\\frac1{24}\\sum$（元の個数）$\\times$（指標の積）を計算すると\n\\[\\begin{array}{c|ccccc}&\\chi_1&\\chi_2&\\chi_3&\\chi_4&\\chi_5\\\\\\hline\\mathcal F&\\frac{6+12+6}{24}=1&\\frac{6-12+6}{24}=0&\\frac{12+12}{24}=1&\\frac{18+12-6}{24}=1&\\frac{18-12-6}{24}=0\\\\\\mathcal V&\\frac{8+16}{24}=1&\\frac{8+16}{24}=1&\\frac{16-16}{24}=0&\\frac{24}{24}=1&\\frac{24}{24}=1\\\\\\mathcal E&\\frac{12+12}{24}=1&\\frac{12-12}{24}=0&\\frac{24}{24}=1&\\frac{36-12}{24}=1&\\frac{36+12}{24}=2\\end{array}\\]\nよって，$\\boldsymbol{\\mathcal F:\\chi_1+\\chi_3+\\chi_4}$，$\\boldsymbol{\\mathcal V:\\chi_1+\\chi_2+\\chi_4+\\chi_5}$，$\\boldsymbol{\\mathcal E:\\chi_1+\\chi_3+\\chi_4+2\\chi_5}$．\n\n(2) 頂点の上の $8$ 個の関数 $1,\\ x,y,z,\\ yz,zx,xy,\\ xyz$ は，内積 $\\sum_vf(v)\\overline{g(v)}$ について互いに直交する（異なる2つの積は，$x^2=y^2=z^2=1$ から，定数でない単項式に等しく，その和は $0$）ので，$\\mathcal V$ の基底である．$G$ の元は，座標を，符号を除いて入れ替えるので，$x,y,z$ の張る空間，$yz,zx,xy$ の張る空間，$xyz$ の張る空間を，それぞれ保つ．\n\n$z$ 軸のまわりの $90^\\circ$ の回転は，$x,y$ を，一方の符号を変えて入れ替えるので，$xyz$ を $-xyz$ に写し，$x,y,z$ の張る空間でのトレースは $1$，$yz,zx,xy$ の張る空間でのトレースは $-1$ である（$xy\\mapsto-xy$ で，$yz,zx$ は，符号を除いて入れ替わる）．(1) から，$\\mathcal V$ には，$\\chi_1,\\chi_2,\\chi_4,\\chi_5$ が1つずつ現れる．1次元の空間は，定数関数の空間が $\\chi_1$ なので，\\textbf{$\\boldsymbol{xyz}$ の張る空間が} $\\boldsymbol{\\chi_2}$ である．3次元の2つの空間の指標の和は $\\chi_4+\\chi_5$ で，$\\chi_4,\\chi_5$ は既約で次数 $3$ だから，それぞれの指標は $\\chi_4$ か $\\chi_5$ であり，$90^\\circ$ の回転でのトレースから，\\textbf{$\\boldsymbol{x,y,z}$ の張る空間が} $\\boldsymbol{\\chi_4}$，\\textbf{$\\boldsymbol{yz,zx,xy}$ の張る空間が} $\\boldsymbol{\\chi_5}$ である．$\\mathcal V$ は，これらと，\\textbf{定数関数の空間}（$\\boldsymbol{\\chi_1}$）の直和である．\n\n(3) $v=(x,y,z)$ と辺で結ばれた頂点は $(-x,y,z),(x,-y,z),(x,y,-z)$ である．よって，$A$ は，$d$ 個の座標の積（$d=0,1,2,3$）を，$(3-d)-d=3-2d$ 倍する．(2) の基底について，$d=0,1,2,3$ のものは $1,3,3,1$ 個なので，固有値は，$\\boldsymbol3$（\\textbf{1重}），$\\boldsymbol1$（\\textbf{3重}），$\\boldsymbol{-1}$（\\textbf{3重}），$\\boldsymbol{-3}$（\\textbf{1重}）である．\n\n(4) 面 $S$ と辺を共有しないのは，$S$ 自身と，向かいの面 $S'$ だけである．$f$ が，向かい合う面で符号が反対の値をとるなら，$S,S'$ 以外の4つの面での和は $0$ なので，$Tf=0$．$f$ が，向かい合う面で等しい値 $a,b,c$ をとり，$a+b+c=0$ なら，$a$ をとる面での $Tf$ の値は $\\frac{2b+2c}4=-\\frac a2$ なので，$Tf=-\\frac12f$．定数関数では $Tf=f$．\n\n$f_0$ を，これらの和で表す．$S_0$ で $\\frac12$，向かいの面で $-\\frac12$，ほかで $0$ の関数を $h$，$S_0$ とその向かいの面で $\\frac13$，ほかの面で $-\\frac16$ の関数を $k$ とすると，$f_0=\\frac16+k+h$ である（$S_0$ では $\\frac16+\\frac13+\\frac12=1$，向かいの面では $\\frac16+\\frac13-\\frac12=0$，ほかでは $\\frac16-\\frac16=0$）．$n\\ge1$ で $T^nf_0=\\frac16+\\left(-\\frac12\\right)^nk$ なので，$T^nf_0$ の値は，$\\boldsymbol{S_0}$ \\textbf{とその向かいの面で} $\\boldsymbol{\\frac16+\\frac13\\left(-\\frac12\\right)^n}$，\\textbf{ほかの4つの面で} $\\boldsymbol{\\frac16-\\frac16\\left(-\\frac12\\right)^n}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\langle\\chi,\\chi_V\\rangle=\\frac{18+12-6}{24}=1$．"
+   "tex": "置換表現の指標は，動かない元の個数である．(3)(4) では，座標の関数や，向かい合う面で値が等しい関数，符号が反対の関数に分けて計算する．"
   },
   "methods": [],
   "tags": [
