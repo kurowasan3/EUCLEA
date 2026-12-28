@@ -5884,23 +5884,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "立体射影による面積形式の引き戻し：$\\pi^*\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$ は外向きの面積形式の $-1$ 倍，$S^2\\setminus N$ 上で積分 $-4\\pi$，完全形式だが非コンパクトなので矛盾しない",
-  "topic": "立体射影による面積形式の引き戻し：$\\pi^*\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$ は外向きの面積形式の $-1$ 倍，$S^2\\setminus N$ 上で積分 $-4\\pi$，完全形式だが非コンパクトなので矛盾しない",
+  "theme": "立体射影と面積要素",
+  "topic": "立体射影と面積要素",
   "statement": {
-   "tex": "$\\pi(x,y,z)=\\left(\\frac x{1-z},\\frac y{1-z}\\right)$ を $S^2\\setminus\\{N\\}$ に制限し，$\\omega=\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$ とする．\n\\begin{enumerate}\n  \\item $\\pi^*\\omega$ を外向きの面積形式 $dA$ で表せ．\n  \\item $\\int_{S^2\\setminus N}\\pi^*\\omega$ を求めよ．\n  \\item $\\omega$ は $\\mathbb R^2$ 上で完全なのに (2) が 0 でないのはなぜか．\n\\end{enumerate}"
+   "tex": "$S^2=\\{(x,y,z)\\mid x^2+y^2+z^2=1\\}$，$N=(0,0,1)$ とし，$\\pi:S^2\\setminus\\{N\\}\\to\\mathbb R^2$ を $\\pi(x,y,z)=\\left(\\dfrac x{1-z},\\dfrac y{1-z}\\right)$ で定める．$\\mathbb R^2$ の座標を $(u,v)$ とし\n\\[\\omega=\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}\\]\nとする．$S^2$ には，外向きの法線から定まる向きを入れ，その面積要素を $dA$ とする．球座標 $x=\\sin\\theta\\cos\\varphi$，$y=\\sin\\theta\\sin\\varphi$，$z=\\cos\\theta$ では，$dA=\\sin\\theta\\,d\\theta\\wedge d\\varphi$ である．\n\\begin{enumerate}\n\\item $\\pi^*\\omega$ を $dA$ で表し，$\\displaystyle\\int_{S^2\\setminus\\{N\\}}\\pi^*\\omega$ を求めよ．\n\\item $\\eta=\\dfrac{2(u\\,dv-v\\,du)}{1+u^2+v^2}$ とする．$d\\eta=\\omega$ を示し，原点を中心とする半径 $\\rho$ の円周を正の向きに1周する積分 $\\displaystyle\\int\\eta$ を求めよ．\n\\item $d\\xi=\\pi^*\\omega$ となる，$S^2\\setminus\\{N\\}$ の上の $C^\\infty$ 級の1次微分形式 $\\xi$ は，どれも，$S^2$ の上の $C^\\infty$ 級の1次微分形式に延長できないことを示せ．\n\\item $m\\ge1$ とし，$P(w)$ を，複素数を係数とする $m$ 次の多項式とする．$\\mathbb R^2$ を，$w=u+iv$ により $\\mathbb C$ とみて，$P$ を $\\mathbb R^2$ から $\\mathbb R^2$ への写像と考える．$\\displaystyle\\int_{\\mathbb R^2}P^*\\omega$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-dA$　(2) $-4\\pi$　(3) $S^2\\setminus N$ はコンパクトでなくストークスが使えない"
+   "tex": "(1) $\\pi^*\\omega=-dA$，$-4\\pi$ (2) 証明，$\\dfrac{4\\pi\\rho^2}{1+\\rho^2}$ (3) 証明 (4) $4\\pi m$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 球座標 $(\\theta,\\varphi)$ で $\\pi^*\\omega=-\\sin\\theta\\,d\\theta\\wedge d\\varphi$．立体射影は向きを逆にする．"
+    "tex": "(1) $\\frac{\\sin\\theta}{1-\\cos\\theta}=\\cot\\frac\\theta2$ なので，$\\rho=\\cot\\frac\\theta2$ とすると，$(u,v)=\\rho(\\cos\\varphi,\\sin\\varphi)$．$du\\wedge dv=\\rho\\,d\\rho\\wedge d\\varphi$，$1+\\rho^2=\\frac1{\\sin^2(\\theta/2)}$，$d\\rho=-\\frac{d\\theta}{2\\sin^2(\\theta/2)}$ から\n\\[\\pi^*\\omega=4\\sin^4\\frac\\theta2\\cdot\\cot\\frac\\theta2\\cdot\\left(-\\frac{1}{2\\sin^2(\\theta/2)}\\right)d\\theta\\wedge d\\varphi=-2\\sin\\frac\\theta2\\cos\\frac\\theta2\\,d\\theta\\wedge d\\varphi=-\\sin\\theta\\,d\\theta\\wedge d\\varphi.\\]\nよって，$0<\\theta<\\pi$ で $\\pi^*\\omega=-dA$ で，両辺は点 $(0,0,-1)$ でも連続だから，$S^2\\setminus\\{N\\}$ 全体で $\\boldsymbol{\\pi^*\\omega=-dA}$．1点の面積は $0$ なので，積分は $\\boldsymbol{-4\\pi}$ である．\n\n(2) $s=u^2+v^2$ とすると\n\\[d\\eta=\\frac{4\\,du\\wedge dv}{1+s}-\\frac{2(2u\\,du+2v\\,dv)\\wedge(u\\,dv-v\\,du)}{(1+s)^2}=\\frac{4\\,du\\wedge dv}{1+s}-\\frac{4s\\,du\\wedge dv}{(1+s)^2}=\\frac{4\\,du\\wedge dv}{(1+s)^2}=\\omega.\\]\n半径 $\\rho$ の円周の上では，$(u,v)=\\rho(\\cos\\varphi,\\sin\\varphi)$ から $u\\,dv-v\\,du=\\rho^2d\\varphi$ なので，積分は $\\frac{2\\rho^2}{1+\\rho^2}\\cdot2\\pi=\\boldsymbol{\\frac{4\\pi\\rho^2}{1+\\rho^2}}$．\n\n(3) $\\xi$ が，$S^2$ の上の $C^\\infty$ 級の1次微分形式 $\\tilde\\xi$ に延長できたとする．$S^2\\setminus\\{N\\}$ で $d\\tilde\\xi=\\pi^*\\omega=-dA$ で，両辺は $N$ でも連続だから，$S^2$ 全体で $d\\tilde\\xi=-dA$．$S^2$ はコンパクトで境界がないので，ストークスの定理から\n\\[0=\\int_{S^2}d\\tilde\\xi=-\\int_{S^2}dA=-4\\pi\\]\nとなって，矛盾する．\n\n(4) (2) から，$P^*\\omega=d(P^*\\eta)$．半径 $r$ の円板を $D_r$ とすると，ストークスの定理から $\\int_{D_r}P^*\\omega=\\int_{|w|=r}P^*\\eta$．$P$ の零点は有限個なので，$r$ が十分大きければ，$|w|=r$ の上で $P\\ne0$ である．そこで，$P(re^{it})=\\rho(t)e^{i\\psi(t)}$（$\\rho>0$，$\\psi$ は $C^\\infty$ 級）と書くと，$P^*(u\\,dv-v\\,du)=\\rho(t)^2\\psi'(t)dt$ なので\n\\[\\int_{|w|=r}P^*\\eta=\\int_0^{2\\pi}\\frac{2\\rho(t)^2}{1+\\rho(t)^2}\\psi'(t)dt=2\\{\\psi(2\\pi)-\\psi(0)\\}-\\int_0^{2\\pi}\\frac{2\\psi'(t)}{1+\\rho(t)^2}dt.\\]\n$r$ が十分大きければ，$P$ の $m$ 個の零点はすべて $|w|<r$ にあるので，偏角の原理から $\\psi(2\\pi)-\\psi(0)=2\\pi m$．また，$i\\psi'(t)+\\frac{\\rho'(t)}{\\rho(t)}=\\frac{iwP'(w)}{P(w)}$（$w=re^{it}$）で，$w\\to\\infty$ のとき $\\frac{wP'(w)}{P(w)}\\to m$ だから，$\\psi'$ は有界で，$\\rho(t)=|P(re^{it})|\\to\\infty$（$t$ について一様）なので，右辺の第2項は $0$ に近づく．$P^*\\omega$ は，正則関数 $P$ について $\\frac{4|P'(w)|^2}{(1+|P(w)|^2)^2}du\\wedge dv$ で，負でないので，$r\\to\\infty$ として，積分は $\\boldsymbol{4\\pi m}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 球座標 $(\\theta,\\varphi)$ で $\\pi^*\\omega=-\\sin\\theta\\,d\\theta\\wedge d\\varphi$．立体射影は向きを逆にする．"
+   "tex": "(1) では，球座標で $u=\\cot\\dfrac\\theta2\\cos\\varphi$，$v=\\cot\\dfrac\\theta2\\sin\\varphi$ となることを使う．(3)(4) では，ストークスの定理を使う．(4) では，大きい円周の上での $P^*\\eta$ の積分の極限を，$P$ の偏角の変化から求める．"
   },
   "methods": [],
   "tags": [

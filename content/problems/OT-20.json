@@ -6347,23 +6347,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "ポアソン到着の待ち行列の稼働期間：母関数方程式 $g=s e^{\\lambda(g-1)}$ とボレル・タナー分布",
-  "topic": "ポアソン到着の待ち行列の稼働期間：母関数方程式 $g=s e^{\\lambda(g-1)}$ とボレル・タナー分布",
+  "theme": "窓口が空になるまでの時間の分布",
+  "topic": "窓口が空になるまでの時間の分布",
   "statement": {
-   "tex": "$X(n)$ を平均 $\\lambda$（$0<\\lambda<1$）のポアソン分布に従う i.i.d. 列，$S(n)=X(1)+\\dots+X(n)$ とし，正の整数 $i$ に対して $N=\\min\\{n:i+S(n)\\le n\\}$ とおく（1 単位時間に 1 人処理する窓口に $i$ 人がいる状態から，空になるまでの時間）．\n\\begin{enumerate}\n\\item $E[s^N]=g(s)^i$，$g=se^{\\lambda(g-1)}$ を用いて，ラグランジュの反転公式から $\\Pr\\{N=n\\}=\\dfrac{i}{n}\\,e^{-\\lambda n}\\dfrac{(\\lambda n)^{n-i}}{(n-i)!}$（$n\\ge i$）を導け．\n\\item $E[N]=\\dfrac{i}{1-\\lambda}$ を示せ．\n\\item $\\lambda=\\tfrac12$，$i=2$ のとき $\\Pr\\{N=2\\}$，$\\Pr\\{N=3\\}$ を求め，最初の数ステップを直接数え上げて確かめよ．\n\\end{enumerate}"
+   "tex": "$X(1),X(2),\\dots$ を，$0$ 以上の整数の値をとる，独立で同じ分布に従う確率変数とし，$S(n)=X(1)+\\dots+X(n)$，$S(0)=0$ とする．整数 $i\\ge0$ に対し，$N_i$ を，$i+S(n)\\le n$ となる最小の整数 $n\\ge0$ とする（そのような $n$ がなければ $N_i=\\infty$）．$N_i$ は，$1$ 単位時間に1人を処理する窓口に，はじめ $i$ 人がいて，$n$ 番目の単位時間に $X(n)$ 人が到着するとき，初めて窓口が空になる時刻である．\n\\begin{enumerate}\n\\item $n\\ge1$，$i\\ge0$ のとき，$P(N_i=n)=\\dfrac inP(S(n)=n-i)$ であることを示せ．\n\\item $X(n)$ が平均 $\\lambda>0$ のポアソン分布に従うとする．$i\\ge1$ のとき，$P(N_i=n)$ を求めよ．\n\\item $X(n)$ が平均 $\\lambda$（$0<\\lambda<1$）のポアソン分布に従うとする．$P(N_i<\\infty)=1$ であることを示し，$N_i$ の期待値を求めよ．\n\\item $X(n)$ が平均 $\\lambda>1$ のポアソン分布に従うとする．$e^{\\lambda(q-1)}=q$，$0<q<1$ をみたす $q$ がただ1つあることと，$\\lambda q<1$ であることを示せ．また，$P(N_i<\\infty)$ を $q$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $g=s\\,\\psi(g)$，$\\psi(w)=e^{\\lambda(w-1)}$ に対し $[s^n]g^i=\\frac in[w^{n-i}]\\psi(w)^n=\\frac ine^{-\\lambda n}\\frac{(\\lambda n)^{n-i}}{(n-i)!}$．　(2) $g'(1)=1+\\lambda g'(1)$ より $g'(1)=\\frac1{1-\\lambda}$，$E[N]=ig'(1)=\\frac{i}{1-\\lambda}$．　(3) $\\Pr\\{N=2\\}=e^{-1}$（$X(1)=X(2)=0$），$\\Pr\\{N=3\\}=e^{-3/2}$（$X(1)+X(2)+X(3)=1$ かつ途中で空にならない配置は 3 通り中 2 通りで $2\\cdot\\tfrac12e^{-3/2}$）．"
+   "tex": "(1) 証明 (2) $n\\ge i$ のとき $\\dfrac ine^{-\\lambda n}\\dfrac{(\\lambda n)^{n-i}}{(n-i)!}$，$n<i$ のとき $0$ (3) 証明，$\\dfrac i{1-\\lambda}$ (4) 証明，$q^i$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "関数方程式 $g=s\\psi(g)$ はラグランジュ反転で係数が直接読める．$i$ 人の稼働期間は 1 人分の独立和．"
+    "tex": "(1) $i=0$ のとき，$N_0=0$ なので，両辺とも $0$ である．以下 $i\\ge1$ とし，$n$ についての帰納法で，すべての $i$ について示す．\n\n$n=1$ のとき，$N_i=1$ は $i+X(1)\\le1$，すなわち $i=1$，$X(1)=0$ と同値である．$i=1$ なら，両辺は $P(X(1)=0)$，$i\\ge2$ なら，両辺は $0$（$P(S(1)=1-i)=0$）である．\n\n$n\\ge2$ とし，$n-1$ で成り立つとする．$X(1)=k$ のとき，1単位時間の後に $i+k-1\\ge0$ 人がいて，その後の到着は $X(1)$ と独立で，同じ分布に従うから\n\\[P(N_i=n)=\\sum_{k\\ge0}P(X(1)=k)P(N_{i+k-1}=n-1)=\\sum_{k\\ge0}P(X(1)=k)\\frac{i+k-1}{n-1}P(S(n-1)=n-i-k)\\]\n（$i=1$，$k=0$ の項も，$N_0=0$ から，両方とも $0$ で正しい）．$P(X(1)=k)P(S(n-1)=n-i-k)=P(X(1)=k,\\ S(n)=n-i)$ なので，事象 $S(n)=n-i$ の上の期待値を $E[\\ \\cdot\\ ;S(n)=n-i]$ と書くと\n\\[P(N_i=n)=\\frac1{n-1}E[i-1+X(1);S(n)=n-i].\\]\n$X(1),\\dots,X(n)$ は対称なので，$E[X(1);S(n)=n-i]=\\frac1nE[S(n);S(n)=n-i]=\\frac{n-i}nP(S(n)=n-i)$．よって\n\\[P(N_i=n)=\\frac1{n-1}\\left(i-1+\\frac{n-i}n\\right)P(S(n)=n-i)=\\frac inP(S(n)=n-i).\\]\n\n(2) $S(n)$ は平均 $\\lambda n$ のポアソン分布に従うので，(1) から，$\\boldsymbol{n\\ge i}$ \\textbf{のとき} $\\boldsymbol{\\frac ine^{-\\lambda n}\\frac{(\\lambda n)^{n-i}}{(n-i)!}}$，$\\boldsymbol{n<i}$ \\textbf{のとき} $\\boldsymbol0$ である．\n\n(3) $i\\ge1$ とする（$i=0$ なら $N_0=0$ で，下の式は正しい）．$N_i>n$ なら $S(n)>n-i$ なので，$r>1$ について\n\\[P(N_i>n)\\le P(S(n)\\ge n-i)\\le r^{-(n-i)}E[r^{S(n)}]=r^i\\left(\\frac{e^{\\lambda(r-1)}}r\\right)^n.\\]\n$\\frac{e^{\\lambda(r-1)}}r$ は，$r=1$ で値が $1$，微分係数が $\\lambda-1<0$ なので，$1$ より少し大きい $r$ をとると，$1$ より小さい．よって，$P(N_i>n)$ は，公比が $1$ より小さい等比数列で押さえられ，$P(N_i<\\infty)=1$ で，$E[N_i]=\\sum_{n\\ge0}P(N_i>n)<\\infty$．\n\n$i+S(n)-n$ は，1回に多くて $1$ しか減らないので，$i$ 人から $0$ 人になるまでの時間は，$i$ 人から初めて $i-1$ 人になるまで，$i-1$ 人から初めて $i-2$ 人になるまで，…の時間の和で，どれも $N_1$ と同じ分布に従う．よって $E[N_i]=iE[N_1]$．最初の1単位時間の後には $X(1)$ 人がいるので，$E[N_1]=1+E[X(1)]E[N_1]=1+\\lambda E[N_1]$．$E[N_1]$ は有限なので，$E[N_1]=\\frac1{1-\\lambda}$ で，$E[N_i]=\\boldsymbol{\\frac i{1-\\lambda}}$．\n\n(4) $h(w)=e^{\\lambda(w-1)}-w$ とする．$h(0)>0$，$h(1)=0$，$h'(1)=\\lambda-1>0$ なので，$1$ より少し小さい $w$ で $h(w)<0$ で，$0<q<1$，$h(q)=0$ となる $q$ がある．$h$ は狭義の凸関数なので，零点は2つ以下で，$q$ はただ1つである．$h(q)=h(1)=0$ と狭義の凸性から，$h'(q)<0$，すなわち $\\lambda e^{\\lambda(q-1)}=\\lambda q<1$．\n\n$\\mu=\\lambda q$ とする．$i\\ge1$ のとき，$q^n=e^{\\lambda(q-1)n}$ から $e^{-\\lambda n}=q^ne^{-\\mu n}$ なので\n\\[\\frac ine^{-\\lambda n}\\frac{(\\lambda n)^{n-i}}{(n-i)!}=\\frac inq^ne^{-\\mu n}\\frac{(\\mu n)^{n-i}q^{-(n-i)}}{(n-i)!}=q^i\\cdot\\frac ine^{-\\mu n}\\frac{(\\mu n)^{n-i}}{(n-i)!}.\\]\n$0<\\mu<1$ なので，(2)(3) を平均 $\\mu$ の場合に使うと，右辺の，$q^i$ 以外の部分の，$n\\ge i$ についての和は $1$ である．よって $P(N_i<\\infty)=\\boldsymbol{q^i}$（$i=0$ でも正しい）．"
    }
   ],
   "idea": {
-   "tex": "関数方程式 $g=s\\psi(g)$ はラグランジュ反転で係数が直接読める．$i$ 人の稼働期間は 1 人分の独立和．"
+   "tex": "(1) では，$X(1)$ の値で場合を分け，$n$ についての帰納法を使う．$S(n)$ の値を決めたときの $X(1)$ の条件つき期待値は，$\\dfrac{S(n)}n$ である．(4) では，(2) の式を，平均 $\\lambda q$ の場合の式と比べる．"
   },
   "methods": [],
   "tags": [

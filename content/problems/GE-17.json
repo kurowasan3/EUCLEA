@@ -3902,23 +3902,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 35,
-  "theme": "平行曲面の主曲率とシュタイナーの面積公式",
-  "topic": "平行曲面の主曲率とシュタイナーの面積公式",
+  "theme": "平行な曲面の面積と体積",
+  "topic": "平行な曲面の面積と体積",
   "statement": {
-   "tex": "閉曲面 $S$ に外向き単位法線 $N$ をとり，形作用素を $-dN$，主曲率を $\\kappa_1,\\kappa_2$ とする（この規約で半径 $R$ の球面は $\\kappa_i=-1/R$）．$S_t=\\{X+tN\\}$ とする．\n\\begin{enumerate}\n\\item $S_t$ の主曲率が $\\dfrac{\\kappa_i}{1-t\\kappa_i}$ であることを示し，ガウス曲率 $K_t$ を求めよ．\n\\item 面積要素が $dA_t=(1-2tH+t^2K)\\,dA$（$H=(\\kappa_1+\\kappa_2)/2$）であることを示し，シュタイナーの公式 $\\operatorname{Area}(S_t)=\\operatorname{Area}(S)-2t\\int_SH\\,dA+2\\pi\\chi(S)t^2$ を導け．\n\\item 球面と半径 $R$ の円柱（長さ $\\ell$ の部分）で (1)(2) を確かめよ．\n\\end{enumerate}"
+   "tex": "$S$ を，$\\mathbb R^3$ の中の，連結で向きのついた $C^\\infty$ 級の閉曲面とし，$X$ を $S$ の点の位置ベクトル，$N$ を外向きの単位法線ベクトルとする．$-dN$ の固有値 $\\kappa_1,\\kappa_2$ を $S$ の主曲率とし，$H=\\dfrac{\\kappa_1+\\kappa_2}2$，$K=\\kappa_1\\kappa_2$ とする（半径 $R$ の球面では $\\kappa_1=\\kappa_2=-\\dfrac1R$）．$S$ の面積を $A$，$S$ の囲む体積を $V$，オイラー標数を $\\chi$ とする．$t\\ge0$ に対し，$S$ の点 $X$ に $X+tN$ を対応させる写像の像を $S_t$ とする．次のことを用いてよい．\n\n・ある $t_0>0$ があって，$0\\le t<t_0$ のとき，$S_t$ は閉曲面で，$S\\times[0,t]\\to\\mathbb R^3$，$(X,s)\\mapsto X+sN$ は，$S$ と $S_t$ の間の部分への，向きを保つ微分同相写像である．$S$ のすべての点で $K>0$ なら，$\\kappa_1,\\kappa_2<0$ で，$t_0=\\infty$ とできる．\n\n・（等周不等式）閉曲面の面積 $a$ と，囲む体積 $b$ について，$a^3\\ge36\\pi b^2$．\n\\begin{enumerate}\n\\item $0\\le t<t_0$ とする．$S_t$ の，点 $X+tN$ での外向きの単位法線ベクトルは $N$ であることを示し，$S_t$ の主曲率を，$\\kappa_1,\\kappa_2,t$ で表せ．\n\\item $0\\le t<t_0$ とする．$S_t$ の面積を，$A$，$\\chi$，$t$ と $\\displaystyle\\int_SH\\,dA$ で表せ．\n\\item $0\\le t<t_0$ とする．$S_t$ の囲む体積を，$A,V,\\chi,t$ と $\\displaystyle\\int_SH\\,dA$ で表せ．\n\\item $S$ のすべての点で $K>0$ とする．$\\left(\\displaystyle\\int_SH\\,dA\\right)^2\\ge4\\pi A$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 主方向で $dX_t=(1-t\\kappa_i)dX$，$dN$ は不変なので主曲率は $\\kappa_i/(1-t\\kappa_i)$．$K_t=\\dfrac{K}{1-2tH+t^2K}$．　(2) $dA_t=(1-t\\kappa_1)(1-t\\kappa_2)dA$ とガウス・ボネ．　(3) 球面：$4\\pi(R+t)^2=4\\pi R^2+8\\pi Rt+4\\pi t^2$．円柱：主曲率 $-1/(R+t)$ と $0$，面積 $2\\pi(R+t)\\ell$（側面のみ）．"
+   "tex": "(1) 証明，$\\dfrac{\\kappa_1}{1-t\\kappa_1},\\ \\dfrac{\\kappa_2}{1-t\\kappa_2}$ (2) $A-2t\\displaystyle\\int_SH\\,dA+2\\pi\\chi t^2$ (3) $V+At-t^2\\displaystyle\\int_SH\\,dA+\\dfrac{2\\pi\\chi}3t^3$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "法線は平行曲面でも同じなので，伸縮率 $1-t\\kappa_i$ だけが変わる．"
+    "tex": "$X_t=X+tN$ とおく．\n\n(1) $\\mathbf e_1,\\mathbf e_2$ を，$S$ の点での，主方向の正規直交基底とする．$dN(\\mathbf e_i)=-\\kappa_i\\mathbf e_i$ なので，$dX_t(\\mathbf e_i)=(1-t\\kappa_i)\\mathbf e_i$．$0\\le s\\le t$ で $(X,s)\\mapsto X+sN$ は微分同相写像なので，$1-s\\kappa_i\\ne0$ で，$s=0$ で $1$ だから，$1-t\\kappa_i>0$ である．よって，$S_t$ の接平面は $\\mathbf e_1,\\mathbf e_2$ で張られ，$N$ に垂直である．$S_t$ は，$S$ と $S_t$ の間の部分の外側の境界で，$s$ が増える方向 $N$ が外向きだから，外向きの単位法線ベクトルは $N$ である．\n\n$S_t$ の点での接ベクトル $\\mathbf e_i=dX_t\\left(\\frac{\\mathbf e_i}{1-t\\kappa_i}\\right)$ の方向への，法線 $N$ の微分は，$dN\\left(\\frac{\\mathbf e_i}{1-t\\kappa_i}\\right)=-\\frac{\\kappa_i}{1-t\\kappa_i}\\mathbf e_i$．よって，主曲率は $\\boldsymbol{\\frac{\\kappa_1}{1-t\\kappa_1},\\ \\frac{\\kappa_2}{1-t\\kappa_2}}$ である．\n\n(2) $dX_t$ は，$\\mathbf e_1,\\mathbf e_2$ の方向の長さを，それぞれ $1-t\\kappa_1,1-t\\kappa_2>0$ 倍するので，面積要素は $(1-t\\kappa_1)(1-t\\kappa_2)dA=(1-2tH+t^2K)dA$ になる．$S\\to S_t$ は1対1なので，積分して，ガウス・ボンネの定理 $\\int_SK\\,dA=2\\pi\\chi$ を使うと，$S_t$ の面積は\n\\[A_t=\\boldsymbol{A-2t\\int_SH\\,dA+2\\pi\\chi t^2}.\\]\n\n(3) $(X,s)\\mapsto X+sN$ の微分は，$\\mathbf e_i$ を $(1-s\\kappa_i)\\mathbf e_i$ に，$s$ 方向の単位ベクトルを $N$ に写すので，体積を $(1-s\\kappa_1)(1-s\\kappa_2)$ 倍する．よって，$S$ と $S_t$ の間の部分の体積は $\\int_0^tA_s\\,ds$ で，$S_t$ の囲む体積は\n\\[V_t=V+\\int_0^tA_s\\,ds=\\boldsymbol{V+At-t^2\\int_SH\\,dA+\\frac{2\\pi\\chi}3t^3}.\\]\n\n(4) $K>0$ なので，$\\int_SK\\,dA=2\\pi\\chi>0$．連結で向きのついた閉曲面の $\\chi$ は $2$ 以下の偶数なので，$\\chi=2$．$m=-\\int_SH\\,dA$ とおくと，(2)(3) から，すべての $t\\ge0$ で\n\\[A_t=4\\pi t^2+2mt+A,\\qquad V_t=\\frac{4\\pi}3t^3+mt^2+At+V.\\]\n等周不等式から，$A_t^3-36\\pi V_t^2\\ge0$．左辺を $t$ の多項式として展開する．$t^6$ の係数は $(4\\pi)^3-36\\pi\\cdot\\frac{16\\pi^2}9=0$，$t^5$ の係数は $3(4\\pi)^2\\cdot2m-36\\pi\\cdot2\\cdot\\frac{4\\pi}3m=96\\pi^2m-96\\pi^2m=0$ で，$t^4$ の係数は\n\\[3(4\\pi)^2A+3\\cdot4\\pi(2m)^2-36\\pi\\left(m^2+2\\cdot\\frac{4\\pi}3A\\right)=48\\pi^2A+48\\pi m^2-36\\pi m^2-96\\pi^2A=12\\pi(m^2-4\\pi A).\\]\n左辺は，$t\\to\\infty$ のときも $0$ 以上なので，$t^4$ で割って $t\\to\\infty$ とすると，$12\\pi(m^2-4\\pi A)\\ge0$．よって，$\\left(\\int_SH\\,dA\\right)^2=m^2\\ge4\\pi A$ である（球面では等号が成り立つ）．"
    }
   ],
   "idea": {
-   "tex": "法線は平行曲面でも同じなので，伸縮率 $1-t\\kappa_i$ だけが変わる．"
+   "tex": "主方向では，写像 $X\\mapsto X+tN$ は，長さを $1-t\\kappa_i$ 倍する．(4) では，すべての $t\\ge0$ について，$S_t$ に等周不等式を使い，$t\\to\\infty$ のときの両辺の差を調べる．"
   },
   "methods": [],
   "tags": [

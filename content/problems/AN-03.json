@@ -2585,23 +2585,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 45,
-  "theme": "ランダウ核 $c_n(1-x^2)^n$ によるワイエルシュトラスの多項式近似定理",
-  "topic": "ランダウ核 $c_n(1-x^2)^n$ によるワイエルシュトラスの多項式近似定理",
+  "theme": "多項式の核による近似",
+  "topic": "多項式の核による近似",
   "statement": {
-   "tex": "$L_n(x)=c_n(1-x^2)^n$（$|x|\\leqq1$），$L_n=0$（$|x|>1$）で，$c_n$ は $\\int L_n=1$ となるよう定める．\n\\begin{enumerate}\n  \\item $c_n\\leqq\\sqrt n$（例えば $\\int_{-1}^1(1-x^2)^ndx\\geqq\\int_{|x|\\leqq1/\\sqrt n}(1-nx^2)dx$ を用いて）を示せ．\n  \\item $0<\\delta<1$ に対し $\\sup_{\\delta\\leqq|x|\\leqq1}L_n(x)\\to0$ を示せ．\n  \\item $f$ が $[-\\frac12,\\frac12]$ の外で $0$ となる $\\mathbb R$ 上の連続関数なら，$p_n(x)=\\int f(y)L_n(x-y)dy$ は $[-\\frac12,\\frac12]$ 上で $x$ の多項式であり，$f$ に一様収束することを示せ．\n  \\item (3) を用いて，有界閉区間上の連続関数は多項式で一様近似できることを示せ．\n\\end{enumerate}"
+   "tex": "正の整数 $n$ に対し，$L_n(x)=c_n(1-x^2)^n$（$|x|\\le1$），$L_n(x)=0$（$|x|>1$）とする．定数 $c_n>0$ は，$\\displaystyle\\int_{-1}^1L_n(x)dx=1$ となるように定める．\n\\begin{enumerate}\n\\item $c_n\\le\\sqrt n$ を示せ．また，$0<\\delta<1$ のとき，$\\displaystyle\\sup_{\\delta\\le|x|\\le1}L_n(x)\\to0$（$n\\to\\infty$）を示せ．\n\\item $f$ を，$\\left[-\\dfrac12,\\dfrac12\\right]$ の外で $0$ となる，$\\mathbb R$ の上の連続関数とし，$p_n(x)=\\displaystyle\\int_{-1/2}^{1/2}f(y)L_n(x-y)dy$ とする．$\\left[-\\dfrac12,\\dfrac12\\right]$ の上で，$p_n$ は多項式で表され，$f$ に一様収束することを示せ．\n\\item 有界閉区間の上の連続関数は，多項式で一様に近似できることを示せ．\n\\item $f$ を $[0,1]$ の上の実数値連続関数とする．$\\displaystyle\\int_0^1f(x)x^{2n}dx=0$ がすべての整数 $n\\ge0$ について成り立つなら，$f$ は恒等的に $0$ であることを示せ．また，$[0,1]$ を $[-1,1]$ に替えると，この主張は成り立つか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3)(4) 証明"
+   "tex": "(1)(2)(3) 証明 (4) 証明，成り立たない（例：$f(x)=x$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(1-x^2)^n\\geqq1-nx^2$（ベルヌーイ），積分 $\\frac4{3\\sqrt n}>\\frac1{\\sqrt n}$．\n(2) $L_n\\leqq\\sqrt n(1-\\delta^2)^n\\to0$．\n(3) $|x|,|y|\\leqq\\frac12$ なら $|x-y|\\leqq1$ で $L_n(x-y)=c_n(1-(x-y)^2)^n$ は $x$ の多項式．一様連続性と (2) で近似単位元の議論．\n(4) 区間をアフィン変換し，端点で1次関数を引いて $0$ に延長．"
+    "tex": "(1) $0\\le s\\le1$ のとき $(1-s)^n\\ge1-ns$（$n$ についての帰納法による）なので\n\\[\\int_{-1}^1(1-x^2)^ndx\\ge\\int_{-1/\\sqrt n}^{1/\\sqrt n}(1-nx^2)dx=\\frac2{\\sqrt n}-\\frac2{3\\sqrt n}=\\frac4{3\\sqrt n}>\\frac1{\\sqrt n}.\\]\nよって $c_n\\le\\sqrt n$．$\\delta\\le|x|\\le1$ のとき，$0\\le L_n(x)\\le\\sqrt n(1-\\delta^2)^n$ で，$0\\le1-\\delta^2<1$ だから，右辺は $0$ に近づく．\n\n(2) $|x|\\le\\frac12$，$|y|\\le\\frac12$ なら $|x-y|\\le1$ なので，$L_n(x-y)=c_n\\{1-(x-y)^2\\}^n$ は，$y$ の連続関数を係数とする，$x$ の多項式である．よって，$p_n$ は $\\left[-\\frac12,\\frac12\\right]$ の上で $x$ の多項式である．\n\n$|x|\\le\\frac12$ とする．$f$ は $\\left[-\\frac12,\\frac12\\right]$ の外で，$L_n$ は $[-1,1]$ の外で $0$ なので，$p_n(x)=\\int_{-1}^1f(x-s)L_n(s)ds$ と書け\n\\[p_n(x)-f(x)=\\int_{-1}^1\\{f(x-s)-f(x)\\}L_n(s)ds.\\]\n$\\varepsilon>0$ とする．$f$ は $\\mathbb R$ で一様連続なので，$0<\\delta<1$ を，$|s|\\le\\delta$ なら，すべての $x$ で $|f(x-s)-f(x)|<\\varepsilon$ となるようにとれる．$M=\\max|f|$ とすると\n\\[|p_n(x)-f(x)|\\le\\varepsilon\\int_{|s|\\le\\delta}L_n(s)ds+2M\\int_{\\delta\\le|s|\\le1}L_n(s)ds\\le\\varepsilon+4M\\sup_{\\delta\\le|s|\\le1}L_n(s).\\]\n(1) から，$n$ が十分大きければ，右辺は，$x$ によらず $2\\varepsilon$ より小さい．よって，一様収束する．\n\n(3) $g$ を $[a,b]$（$a<b$）の上の連続関数とする．$x$ の1次式による変数変換で，多項式は多項式に移るので，$[a,b]=\\left[-\\frac12,\\frac12\\right]$ としてよい．$l$ を，$l\\left(\\pm\\frac12\\right)=g\\left(\\pm\\frac12\\right)$ となる，次数が $1$ 以下の多項式とする．$g-l$ は，両端で $0$ なので，区間の外で $0$ とおくと，$\\mathbb R$ の上の連続関数になる．(2) から，これは多項式で一様に近似でき，$l$ を加えると，$g$ が多項式で一様に近似できる．\n\n(4) $g(t)=f(\\sqrt t)$ は，$[0,1]$ の上の連続関数なので，$\\varepsilon>0$ に対し，$[0,1]$ で $|g-q|<\\varepsilon$ となる実数係数の多項式 $q$ がある（$g$ は実数値なので，$q$ の係数を実部で置き換えてよい）．$t=x^2$ として，$[0,1]$ で $|f(x)-q(x^2)|<\\varepsilon$．仮定から $\\int_0^1f(x)q(x^2)dx=0$ なので\n\\[\\int_0^1f(x)^2dx=\\int_0^1f(x)\\{f(x)-q(x^2)\\}dx\\le\\varepsilon\\int_0^1|f(x)|dx.\\]\n$\\varepsilon$ は任意だから，$\\int_0^1f(x)^2dx=0$ で，$f$ は連続なので，恒等的に $0$ である．\n\n$[-1,1]$ に替えると，$f(x)=x$ は，$x\\cdot x^{2n}$ が奇関数なので，すべての $n$ で条件をみたすが，$0$ でない．よって，\\textbf{成り立たない}．"
    }
   ],
   "idea": {
-   "tex": "(1) $(1-x^2)^n\\geqq1-nx^2$（ベルヌーイ），積分 $\\frac4{3\\sqrt n}>\\frac1{\\sqrt n}$．\n(2) $L_n\\leqq\\sqrt n(1-\\delta^2)^n\\to0$．\n(3) $|x|,|y|\\leqq\\frac12$ なら $|x-y|\\leqq1$ で $L_n(x-y)=c_n(1-(x-y)^2)^n$ は $x$ の多項式．一様連続性と (2) で近似単位元の議論．\n(4) 区間をアフィン変換し，端点で1次関数を引いて $0$ に延長．"
+   "tex": "(1) では，$(1-x^2)^n\\ge1-nx^2$ を使う．(2) では，積分を，$|x-y|$ が小さい部分と，そうでない部分に分ける．(4) では，$f(\\sqrt t)$ を多項式で近似する．"
   },
   "methods": [],
   "tags": [
