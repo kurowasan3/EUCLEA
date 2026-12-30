@@ -2714,23 +2714,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sin$ の多項式近似の次数・$\\int_0^\\infty(\\int_y^\\infty e^{-x^2}dx)^2dy$・臨界点が直線をなす関数",
-  "topic": "$\\sin$ の多項式近似の次数・$\\int_0^\\infty(\\int_y^\\infty e^{-x^2}dx)^2dy$・臨界点が直線をなす関数",
+  "theme": "$x^2y\\,e^{-x^2-y^2}$ の極値",
+  "topic": "$x^2y\\,e^{-x^2-y^2}$ の極値",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $[-1,1]$ 上で $|\\sin x-p(x)|\\leqq10^{-4}$ となるテイラー多項式 $p$ の最小次数を求めよ．\n  \\item $F(y)=\\int_y^\\infty e^{-x^2}dx$ として $\\displaystyle\\int_0^\\infty F(y)^2dy$ を求めよ．\n  \\item $f(x,y)=x^2ye^{-x^2-y^2}$ の臨界点をすべて求め，極値かどうか判定せよ．\n\\end{enumerate}"
+   "tex": "$f(x,y)=x^2y\\,e^{-x^2-y^2}$ とする．関数 $h$ が点 $P$ で極小であるとは，$P$ の近くのすべての点で $h$ の値が $h(P)$ 以上であることをいい，極大も同じように定める（等しい値をとる点があってもよい）．\n\\begin{enumerate}\n\\item $f$ の偏導関数がともに $0$ となる点をすべて求め，それぞれで $f$ が極大か，極小か，どちらでもないかを判定せよ．\n\\item $r>0$ とする．$x^2+y^2\\le r^2$ での $f$ の最大値を求めよ．\n\\item $n\\ge1$，$a_1,\\dots,a_n>0$ とし，$b=a_1+\\dots+a_n$ とおく．$\\mathbb R^n$ の上の関数 $|x_1|^{a_1}\\cdots|x_n|^{a_n}e^{-(x_1^2+\\dots+x_n^2)}$ の最大値を求めよ．\n\\item $C^\\infty$ 級の関数 $h(x,y)$ で，点 $(0,1)$ での値と，1次と2次のすべての偏微分係数が，$f$ と等しいが，点 $(0,1)$ で極大でも極小でもないものの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 7次　(2) $\\dfrac{\\sqrt\\pi}2\\left(1-\\dfrac1{\\sqrt2}\\right)$　(3) $(\\pm1,\\frac1{\\sqrt2})$ で極大 $\\frac1{\\sqrt2}e^{-3/2}$，$(\\pm1,-\\frac1{\\sqrt2})$ で極小；$y$ 軸上の点 $(0,y)$ は臨界点で，$y>0$ なら極小（広義），$y<0$ なら極大（広義），原点は極値でない"
+   "tex": "(1) $\\left(\\pm1,\\dfrac1{\\sqrt2}\\right)$ で極大，$\\left(\\pm1,-\\dfrac1{\\sqrt2}\\right)$ で極小，$(0,y)$ は，$y>0$ で極小，$y<0$ で極大，$y=0$ でどちらでもない (2) $r\\le\\sqrt{\\dfrac32}$ のとき $\\dfrac{2r^3}{3\\sqrt3}e^{-r^2}$，$r\\ge\\sqrt{\\dfrac32}$ のとき $\\dfrac1{\\sqrt2}e^{-3/2}$ (3) $\\left(\\dfrac1{2e}\\right)^{b/2}\\displaystyle\\prod_{i=1}^na_i^{a_i/2}$ (4) 例：$h(x,y)=\\dfrac{x^2}e-(y-1)^4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 5次まででは誤差は $x=1$ で $|\\sin1-(1-\\frac16+\\frac1{120})|\\approx1.96\\times10^{-4}$．7次なら交代級数で $\\leqq\\frac1{9!}<3\\times10^{-6}$．\n(2) 部分積分：$\\int_0^\\infty F^2=[yF^2]_0^\\infty+\\int_0^\\infty2ye^{-y^2}F\\,dy=F(0)-\\int_0^\\infty e^{-2y^2}dy=\\frac{\\sqrt\\pi}2-\\frac{\\sqrt\\pi}{2\\sqrt2}$．\n(3) $f_x=2xy(1-x^2)e^{\\cdots}$，$f_y=x^2(1-2y^2)e^{\\cdots}$．$x=0$ なら両方 $0$．$y$ 軸の近くで $f$ の符号は $y$ の符号と一致．"
+    "tex": "(1) $f_x=2xy(1-x^2)e^{-x^2-y^2}$，$f_y=x^2(1-2y^2)e^{-x^2-y^2}$ である．$x\\ne0$ なら，$f_y=0$ から $y=\\pm\\frac1{\\sqrt2}$ で，$f_x=0$ から $x=\\pm1$．$x=0$ なら，どちらも $0$ である．よって，求める点は $\\left(\\pm1,\\pm\\frac1{\\sqrt2}\\right)$（複号は任意）と，$(0,y)$ のすべてである．\n\n$x^2e^{-x^2}$ は $x=\\pm1$ だけで最大値 $\\frac1e$ をとり，$ye^{-y^2}$ は $y=\\frac1{\\sqrt2}$ で最大値，$y=-\\frac1{\\sqrt2}$ で最小値をとる．$f$ はこれらの積なので，$\\boldsymbol{\\left(\\pm1,\\frac1{\\sqrt2}\\right)}$ \\textbf{で極大}，$\\boldsymbol{\\left(\\pm1,-\\frac1{\\sqrt2}\\right)}$ \\textbf{で極小}である．$(0,y_0)$ では $f=0$ で，$y_0>0$ なら，その近くで $f\\ge0$ だから\\textbf{極小}，$y_0<0$ なら，$f\\le0$ だから\\textbf{極大}である．$(0,0)$ の近くでは，$f$ は，$x\\ne0$ で，$y>0$ なら正，$y<0$ なら負なので，\\textbf{どちらでもない}．\n\n(2) $x=\\rho\\cos\\theta$，$y=\\rho\\sin\\theta$ とすると，$f=\\rho^3e^{-\\rho^2}\\cos^2\\theta\\sin\\theta$ である．$v=\\sin\\theta$ とすると，$(1-v^2)v$ の $-1\\le v\\le1$ での最大値は，$v=\\frac1{\\sqrt3}$ のときの $\\frac2{3\\sqrt3}$ である．よって，$f$ の最大値は，$0\\le\\rho\\le r$ での $\\frac2{3\\sqrt3}\\rho^3e^{-\\rho^2}$ の最大値である．$(\\rho^3e^{-\\rho^2})'=\\rho^2(3-2\\rho^2)e^{-\\rho^2}$ なので，$\\boldsymbol{r\\le\\sqrt{\\frac32}}$ \\textbf{のとき} $\\boldsymbol{\\frac{2r^3}{3\\sqrt3}e^{-r^2}}$，$\\boldsymbol{r\\ge\\sqrt{\\frac32}}$ \\textbf{のとき}，$\\frac2{3\\sqrt3}\\left(\\frac32\\right)^{3/2}e^{-3/2}=\\boldsymbol{\\frac1{\\sqrt2}e^{-3/2}}$ である．\n\n(3) この関数は，$0$ 以上の関数 $|x_i|^{a_i}e^{-x_i^2}$ の積で，変数は独立に動く．$t>0$ で $(t^{a_i}e^{-t^2})'=t^{a_i-1}(a_i-2t^2)e^{-t^2}$ なので，$|x_i|=\\sqrt{\\frac{a_i}2}$ で最大値 $\\left(\\frac{a_i}2\\right)^{a_i/2}e^{-a_i/2}=\\left(\\frac{a_i}{2e}\\right)^{a_i/2}$ をとる．よって，最大値は\n\\[\\prod_{i=1}^n\\left(\\frac{a_i}{2e}\\right)^{a_i/2}=\\boldsymbol{\\left(\\frac1{2e}\\right)^{b/2}\\prod_{i=1}^na_i^{a_i/2}}.\\]\n\n(4) $f=x^2\\cdot ye^{-x^2-y^2}$ なので，$(0,1)$ で $f=f_x=f_y=0$，$f_{xx}=2e^{-1}$，$f_{xy}=f_{yy}=0$ である．$\\boldsymbol{h(x,y)=\\frac{x^2}e-(y-1)^4}$ とすると，$(0,1)$ での値と1次，2次の偏微分係数は $f$ と等しい．$h(x,1)>0$（$x\\ne0$），$h(0,y)<0$（$y\\ne1$），$h(0,1)=0$ なので，$(0,1)$ で極大でも極小でもない．"
    }
   ],
   "idea": {
-   "tex": "(1) 5次まででは誤差は $x=1$ で $|\\sin1-(1-\\frac16+\\frac1{120})|\\approx1.96\\times10^{-4}$．7次なら交代級数で $\\leqq\\frac1{9!}<3\\times10^{-6}$．\n(2) 部分積分：$\\int_0^\\infty F^2=[yF^2]_0^\\infty+\\int_0^\\infty2ye^{-y^2}F\\,dy=F(0)-\\int_0^\\infty e^{-2y^2}dy=\\frac{\\sqrt\\pi}2-\\frac{\\sqrt\\pi}{2\\sqrt2}$．\n(3) $f_x=2xy(1-x^2)e^{\\cdots}$，$f_y=x^2(1-2y^2)e^{\\cdots}$．$x=0$ なら両方 $0$．$y$ 軸の近くで $f$ の符号は $y$ の符号と一致．"
+   "tex": "(1) の $x=0$ の点では，$f$ の符号を直接調べる．(2) では，原点からの距離を決めて，その円周の上での最大値をまず求める．"
   },
   "methods": [],
   "tags": [

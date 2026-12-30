@@ -1919,23 +1919,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "アルティン–シュライアー多項式 $x^3-x-1$ の根の平方の最小多項式",
-  "topic": "アルティン–シュライアー多項式 $x^3-x-1$ の根の平方の最小多項式",
+  "theme": "有限体の上の多項式 $x^p-x-c$",
+  "topic": "有限体の上の多項式 $x^p-x-c$",
   "statement": {
-   "tex": "$f=x^3-x-1\\in\\mathbb F_3[x]$，$\\theta$ をその根とする．\n\\begin{enumerate}\n  \\item $f$ は既約で，根は $\\theta,\\theta+1,\\theta+2$ であることを示せ．\n  \\item $\\mathrm{Gal}(\\mathbb F_3(\\theta)/\\mathbb F_3)$ の生成元（フロベニウス）が $\\theta\\mapsto\\theta+1$ と作用することを示せ．\n  \\item $\\theta^2$ の $\\mathbb F_3$ 上の最小多項式を求めよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$q=p^n$（$n\\ge1$）とし，$\\mathbb F_q$ を $q$ 個の元からなる体とする．$c\\in\\mathbb F_q$ に対し，$T(c)=c+c^p+c^{p^2}+\\dots+c^{p^{n-1}}$ とおく．\n\\begin{enumerate}\n\\item $a\\in\\mathbb F_p$，$a\\ne0$ とする．$x^p-x-a$ は $\\mathbb F_p$ の上で既約であることを示せ．また，その根の1つを $\\theta$ とするとき，$\\mathbb F_p(\\theta)$ の自己同型 $s\\mapsto s^p$ による $\\theta$ の像を，$\\theta$ と $a$ の1次式で表せ．\n\\item $p=3$ とし，$\\theta$ を $x^3-x-1$ の根とする．$\\theta^2$ の $\\mathbb F_3$ の上の最小多項式を求めよ．\n\\item $c\\in\\mathbb F_q$ とする．$x^p-x-c$ は，$T(c)=0$ なら $\\mathbb F_q$ の元を係数とする1次式の積に分解し，$T(c)\\ne0$ なら $\\mathbb F_q$ の上で既約であることを示せ．\n\\item $p=3$ とし，$\\theta$ を $x^3-x-1$ の根とする．$\\theta$ の，乗法群 $\\mathbb F_3(\\theta)^\\times$ での位数を求めよ．また，$x^3-x-1$ が $\\mathbb F_{3^n}$ の上で既約となる $n$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $y^3+y^2+y+2$"
+   "tex": "(1) 証明，$\\theta+a$ (2) $y^3+y^2+y+2$ (3) 証明 (4) 位数は $13$，$n$ は $3$ の倍数でない正の整数"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(a)=a^3-a-1=-1\\ne0$（$a\\in\\mathbb F_3$，フェルマー）．3次で根がないので既約．$(\\theta+1)^3-(\\theta+1)-1=\\theta^3+1-\\theta-1-1=f(\\theta)=0$．\n(2) $\\theta^3=\\theta+1$．\n(3) 共役は $\\theta^2,(\\theta+1)^2,(\\theta+2)^2$．$\\theta^3=\\theta+1$ を使って基本対称式を計算：和 $=3\\theta^2+6\\theta+5\\equiv2$，2つずつの積の和 $\\equiv1$，積 $\\equiv1$．よって $y^3-2y^2+y-1=y^3+y^2+y+2$．"
+    "tex": "$f(x)=x^p-x-c$ とする．標数 $p$ では $f(x+j)=f(x)+j^p-j=f(x)$（$j\\in\\mathbb F_p$）なので，$\\theta$ が根なら，$f$ の根は $\\theta+j$（$j\\in\\mathbb F_p$）の $p$ 個である．次のことを示しておく．\n\n($*$) $c\\in\\mathbb F_q$ で，$f$ が $\\mathbb F_q$ に根をもたなければ，$f$ は $\\mathbb F_q$ の上で既約である．\n\n$f$ の，$\\mathbb F_q$ の上の既約な因子を $g$，次数を $d$ とすると，$g$ の根の和は，$d\\theta+l$（$l\\in\\mathbb F_p$）の形で，$\\mathbb F_q$ に属する．$1\\le d<p$ なら，$d$ は $\\mathbb F_q$ で可逆なので $\\theta\\in\\mathbb F_q$ となり，仮定に反する．よって $d=p$ で，$f$ は既約である．\n\n(1) $s\\in\\mathbb F_p$ なら $s^p-s-a=-a\\ne0$ なので，$x^p-x-a$ は $\\mathbb F_p$ に根をもたない．($*$)（$q=p$）から既約である．$\\theta^p=\\theta+a$ なので，像は $\\boldsymbol{\\theta+a}$ である．\n\n(2) (1) から，$\\theta$ の共役は $\\theta,\\theta+1,\\theta+2$ なので，$\\theta^2$ の共役は $\\theta^2,(\\theta+1)^2,(\\theta+2)^2$ である．$x^3-x-1$ の根を $t_1,t_2,t_3$ とすると，$t_1+t_2+t_3=0$，$t_1t_2+t_2t_3+t_3t_1=-1$，$t_1t_2t_3=1$ なので，$t_1^2+t_2^2+t_3^2=0+2=2$，$t_1^2t_2^2+t_2^2t_3^2+t_3^2t_1^2=(-1)^2-2\\cdot1\\cdot0=1$，$t_1^2t_2^2t_3^2=1$．よって，$\\theta^2$ は $y^3-2y^2+y-1=y^3+y^2+y+2$ の根である．$\\theta^2\\in\\mathbb F_3$ なら，$\\theta$ の次数は $2$ 以下となって矛盾するので，$\\theta^2$ の次数は $[\\mathbb F_3(\\theta):\\mathbb F_3]=3$ の約数で $1$ でなく，$3$ である．よって，最小多項式は $\\boldsymbol{y^3+y^2+y+2}$．\n\n(3) $\\wp(s)=s^p-s$ は，$\\mathbb F_q$ から $\\mathbb F_q$ への加法群の準同型で，核は $\\mathbb F_p$ なので，像の元の個数は $\\frac qp=p^{n-1}$ である．$T$ も加法群の準同型で，$T(s^p)=T(s)$（$s^{p^n}=s$）から $T(\\wp(s))=0$，すなわち，$\\wp$ の像は $T$ の核に含まれる．$T(c)=0$ は $c$ についての $p^{n-1}$ 次の方程式なので，$T$ の核の元は $p^{n-1}$ 個以下である．よって，$\\wp$ の像は $T$ の核と一致する．\n\n$T(c)=0$ なら，$\\wp(\\theta)=c$ となる $\\theta\\in\\mathbb F_q$ があり，$f(x)=\\prod_{j\\in\\mathbb F_p}(x-\\theta-j)$ と分解する．$T(c)\\ne0$ なら，$f$ は $\\mathbb F_q$ に根をもたないので，($*$) から既約である．\n\n(4) $\\theta$ の共役は $\\theta,\\theta^3,\\theta^9$ で，その積は，$x^3-x-1$ の根の積 $1$ である．よって $\\theta^{13}=1$ で，$13$ は素数，$\\theta\\ne1$ だから，位数は $\\boldsymbol{13}$ である．$c=1$ のとき，$\\mathbb F_{3^n}$ で $T(1)=n$ なので，(3) から，既約となるのは，$n$ が $\\mathbb F_3$ で $0$ でないとき，すなわち，\\textbf{$\\boldsymbol n$ が $\\boldsymbol3$ の倍数でない正の整数}のときである．"
    }
   ],
   "idea": {
-   "tex": "(1) $f(a)=a^3-a-1=-1\\ne0$（$a\\in\\mathbb F_3$，フェルマー）．3次で根がないので既約．$(\\theta+1)^3-(\\theta+1)-1=\\theta^3+1-\\theta-1-1=f(\\theta)=0$．\n(2) $\\theta^3=\\theta+1$．\n(3) 共役は $\\theta^2,(\\theta+1)^2,(\\theta+2)^2$．$\\theta^3=\\theta+1$ を使って基本対称式を計算：和 $=3\\theta^2+6\\theta+5\\equiv2$，2つずつの積の和 $\\equiv1$，積 $\\equiv1$．よって $y^3-2y^2+y-1=y^3+y^2+y+2$．"
+   "tex": "$\\theta$ が根なら，$\\theta+1,\\dots,\\theta+p-1$ も根である．(3) では，$s\\mapsto s^p-s$ の像と，$T$ の核を，元の個数で比べる．(4) では，$\\theta$ の共役の積を考える．"
   },
   "methods": [],
   "tags": [

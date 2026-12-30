@@ -3061,23 +3061,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "整数行列がトーラス $\\mathbb R^2/\\mathbb Z^2$ に誘導する写像：全単射 $\\iff\\det=\\pm1$，一般に $|\\det|$ 対1",
-  "topic": "整数行列がトーラス $\\mathbb R^2/\\mathbb Z^2$ に誘導する写像：全単射 $\\iff\\det=\\pm1$，一般に $|\\det|$ 対1",
+  "theme": "整数行列が定めるトーラスの写像",
+  "topic": "整数行列が定めるトーラスの写像",
   "statement": {
-   "tex": "$\\mathbb T=\\mathbb R^2/\\mathbb Z^2$ とし，整数行列 $M$ に対し $f_M(\\overline{\\boldsymbol x})=\\overline{M\\boldsymbol x}$ とする．\n\\begin{enumerate}\n  \\item $f_M$ が well-defined な連続写像であることを示せ（$\\mathbb T$ には商位相を入れる）．\n  \\item $f_M$ が全単射 $\\iff\\det M=\\pm1$ を示し，そのとき同相写像であることを示せ．\n  \\item $\\det M\\ne0$ のとき，$f_M$ は全射で，各点の逆像がちょうど $|\\det M|$ 点であることを示せ．\n  \\item $M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ と $M=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$ について (2)(3) を確かめよ．\n\\end{enumerate}"
+   "tex": "$n\\ge1$ とし，$\\mathbb T^n=\\mathbb R^n/\\mathbb Z^n$ に商位相を入れ，$x\\in\\mathbb R^n$ の類を $\\bar x$ と書く．整数を成分とする $n$ 次の正方行列 $M$ に対し，$f_M(\\bar x)=\\overline{Mx}$ とおく．$E$ を単位行列とする．\n\\begin{enumerate}\n\\item $f_M$ は，代表元のとり方によらずに定まる連続写像であることを示せ．また，$f_M$ が全単射であるための，$M$ の条件を求め，このとき $f_M$ は同相写像であることを示せ．\n\\item $\\det M\\ne0$ とする．$\\mathbb T^n$ の各点の，$f_M$ による逆像の点の個数を求めよ．\n\\item $f_M$ で動かない点が有限個であるための，$M$ の条件と，そのときの動かない点の個数を求めよ．また，$n=2$，$M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ のとき，$f_M$ を $3$ 回合成した写像で動かない点の個数を求めよ．\n\\item $M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ とする．$f_M$ を何回か（$1$ 回以上）合成した写像で動かない $\\mathbb T^2$ の点は，$x$ の成分がすべて有理数である $\\bar x$ の全体であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) 前者は同相（猫写像），後者は2対1"
+   "tex": "(1) 証明，$\\det M=\\pm1$ (2) $|\\det M|$ 個 (3) $\\det(M-E)\\ne0$，$|\\det(M-E)|$ 個，$16$ 個 (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol x-\\boldsymbol x'\\in\\mathbb Z^2\\Rightarrow M\\boldsymbol x-M\\boldsymbol x'\\in\\mathbb Z^2$．連続性は商写像の普遍性．\n(2) $\\det=\\pm1$ なら $M^{-1}$ も整数行列で逆写像を誘導．コンパクトからハウスドルフへの連続全単射でもある．\n(3) 逆像は $M^{-1}\\mathbb Z^2/\\mathbb Z^2$ の元の数 $=[\\mathbb Z^2:M\\mathbb Z^2]=|\\det M|$．\n(4) $\\det=1$ と $2$．"
+    "tex": "(1) $x-x'\\in\\mathbb Z^n$ なら $Mx-Mx'\\in\\mathbb Z^n$ なので，$f_M$ は定まる．$\\pi:\\mathbb R^n\\to\\mathbb T^n$ を射影とすると，$f_M\\circ\\pi=\\pi\\circ M$ は連続なので，商位相の定義から $f_M$ は連続である．整数を成分とする $n$ 次の正方行列 $M,M^\\prime$ について，$f_{MM^\\prime}=f_M\\circ f_{M^\\prime}$ である．\n\n$\\det M=\\pm1$ なら，$M^{-1}$ も整数行列で，$f_{M^{-1}}$ は $f_M$ の連続な逆写像だから，$f_M$ は同相写像である．逆に，$f_M$ が全単射とする．$\\det M=0$ なら，$Mv=0$，$v\\ne0$ となる $v\\in\\mathbb R^n$ があり，$\\overline{sv}$（$s\\in\\mathbb R$）は $\\bar0$ に写る．$s$ が小さい正の数のとき $sv\\notin\\mathbb Z^n$ なので，単射であることに反する．$\\det M\\ne0$ のとき，各 $l\\in\\mathbb Z^n$ について $\\overline{M^{-1}l}$ は $\\bar0$ に写るので，単射であることから $M^{-1}l\\in\\mathbb Z^n$．よって $M^{-1}$ は整数行列で，$\\det M\\cdot\\det M^{-1}=1$ から $\\det M=\\pm1$ である．条件は $\\boldsymbol{\\det M=\\pm1}$ である．\n\n(2) $f_M$ は群の準同型で，$M$ は $\\mathbb R^n$ の上で全射だから，$f_M$ は全射である．よって，各点の逆像の個数は，核 $M^{-1}\\mathbb Z^n/\\mathbb Z^n$ の元の個数に等しい．$M$ を掛けると，これは $\\mathbb Z^n/M\\mathbb Z^n$ と同型である．整数行列 $P,Q$（$\\det P,\\det Q=\\pm1$）により $PMQ$ を対角行列 $\\operatorname{diag}(d_1,\\dots,d_n)$ にすると，$\\mathbb Z^n/M\\mathbb Z^n\\cong\\bigoplus\\mathbb Z/d_i\\mathbb Z$ で，個数は $|d_1\\cdots d_n|=\\boldsymbol{|\\det M|}$ である．\n\n(3) $f_M(\\bar x)=\\bar x$ は $(M-E)x\\in\\mathbb Z^n$，すなわち $f_{M-E}(\\bar x)=\\bar0$ と同値である．$\\det(M-E)\\ne0$ なら，(2) から $|\\det(M-E)|$ 個である．$\\det(M-E)=0$ なら，(1) のように，$(M-E)v=0$，$v\\ne0$ となる $v$ について，$\\overline{sv}$ はすべて動かず，$s$ が十分小さい正の数の範囲で互いに異なるので，無限個ある．よって，条件は $\\boldsymbol{\\det(M-E)\\ne0}$ で，個数は $\\boldsymbol{|\\det(M-E)|}$ である．\n\n$M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ のとき，$f_M$ を $3$ 回合成した写像は $f_{M^3}$ で，$M^3=\\begin{pmatrix}13&8\\\\8&5\\end{pmatrix}$．$\\det(M^3-E)=12\\cdot4-64=-16$ なので，個数は $\\boldsymbol{16}$ である．\n\n(4) $x$ の成分が有理数とし，$N$ を分母の公倍数とする．$\\left(\\frac1N\\mathbb Z\\right)^2/\\mathbb Z^2$ は有限集合で，$f_M$ はこれをそれ自身に写す．$\\det M=1$ なので $f_M$ は単射で，この有限集合の置換だから，何回か合成すると恒等写像になる．よって，$\\bar x$ は条件をみたす．\n\n逆に，$k\\ge1$，$f_{M^k}(\\bar x)=\\bar x$ とする．$M$ の固有値は $\\frac{3\\pm\\sqrt5}2$ で，正で $1$ でないので，$M^k$ の固有値も $1$ でなく，$\\det(M^k-E)\\ne0$ である．$(M^k-E)x=l\\in\\mathbb Z^2$ なので，$x=(M^k-E)^{-1}l$ の成分は有理数である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\boldsymbol x-\\boldsymbol x'\\in\\mathbb Z^2\\Rightarrow M\\boldsymbol x-M\\boldsymbol x'\\in\\mathbb Z^2$．連続性は商写像の普遍性．\n(2) $\\det=\\pm1$ なら $M^{-1}$ も整数行列で逆写像を誘導．コンパクトからハウスドルフへの連続全単射でもある．\n(3) 逆像は $M^{-1}\\mathbb Z^2/\\mathbb Z^2$ の元の数 $=[\\mathbb Z^2:M\\mathbb Z^2]=|\\det M|$．\n(4) $\\det=1$ と $2$．"
+   "tex": "(2) では，$f_M$ の核が $M^{-1}\\mathbb Z^n/\\mathbb Z^n$ であることと，整数行列の単因子を使う．(3) では，$f_M(\\bar x)=\\bar x$ を $f_{M-E}(\\bar x)=\\bar0$ と書きかえる．"
   },
   "methods": [],
   "tags": [

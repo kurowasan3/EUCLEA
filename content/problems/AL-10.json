@@ -4770,23 +4770,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$R=k[x,y,z]$ で $\\mathrm{Tor}_i^R(R/(x,y),R/(x,y))\\cong\\Lambda^i(k[z]^2)$：$k[z],k[z]^2,k[z]$",
-  "topic": "$R=k[x,y,z]$ で $\\mathrm{Tor}_i^R(R/(x,y),R/(x,y))\\cong\\Lambda^i(k[z]^2)$：$k[z],k[z]^2,k[z]$",
+  "theme": "2つのイデアルと Tor",
+  "topic": "2つのイデアルと Tor",
   "statement": {
-   "tex": "$k$ を体，$R=k[x,y,z]$，$I=(x,y)$ とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Tor}_i^R(R/I,R/I)$ を求めよ．\n  \\item $\\mathrm{Tor}_i^R(R/(x,y),R/(y,z))$ を求めよ．\n\\end{enumerate}"
+   "tex": "環は可換とし，$k$ を体とする．$k[x_1,\\dots,x_n]$ の部分集合 $\\{x_i\\mid i\\in A\\}$ で生成されるイデアルを $I_A$ とする（$A\\subset\\{1,\\dots,n\\}$，$I_\\emptyset=0$）．正則列のコシュル複体が，その列の生成するイデアルによる剰余環の自由分解を与えることを用いてよい．\n\\begin{enumerate}\n\\item $R$ を環，$I,J$ をそのイデアルとする．$\\operatorname{Tor}_1^R(R/I,R/J)\\cong(I\\cap J)/IJ$ を示せ．\n\\item $R=k[x_1,\\dots,x_n]$，$A,B\\subset\\{1,\\dots,n\\}$ とする．すべての $i\\ge0$ について $\\operatorname{Tor}_i^R(R/I_A,R/I_B)$ を求めよ．\n\\item (2) の記号で，$I_A\\cap I_B=I_AI_B$ となるための，$A,B$ の条件を求めよ．\n\\item $R=k[x,y,z,w]$，$I=(x,y)\\cap(z,w)$，$J=(x-z,y-w)$ とする．$i=0,1,2,\\dots$ について，$k$ の上のベクトル空間 $\\operatorname{Tor}_i^R(R/I,R/J)$ の次元を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $i=0,1,2$ で $k[z],\\ k[z]^2,\\ k[z]$，$i\\ge3$ で 0　(2) $i=0,1$ で $k$，$i\\ge2$ で 0"
+   "tex": "(1) 証明 (2) $m$ を $A\\cap B$ の元の個数とすると，$(R/I_{A\\cup B})^{\\binom mi}$（$i>m$ では $0$） (3) $A\\cap B=\\emptyset$ (4) $i=0$ で $3$，$i=1$ で $1$，$i\\ge2$ で $0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) コシュル複体 $R\\to R^2\\to R$ に $R/I=k[z]$ をテンソルすると微分は 0．\n(2) $\\otimes R/(y,z)=k[x]$ で $k[x]\\xrightarrow{(0,x)}k[x]^2\\xrightarrow{(x\\ 0)}k[x]$．"
+    "tex": "(1) 完全列 $0\\to I\\to R\\to R/I\\to0$ に $R/J$ をテンソルすると，$\\operatorname{Tor}_1^R(R,R/J)=0$ から\n\\[0\\to\\operatorname{Tor}_1^R(R/I,R/J)\\to I/IJ\\to R/J\\]\nは完全である．$I/IJ\\to R/J$ は，$a\\in I$ の類を $a$ の類に写すので，その核は $(I\\cap J)/IJ$ である．\n\n(2) $x_i$（$i\\in A$）は正則列なので，そのコシュル複体 $K$ は $R/I_A$ の自由分解である．$R'=R/I_B$ とすると，$K\\otimes R/I_B$ は，$R'$ の元 $x_i$（$i\\in A$）の像についてのコシュル複体である．$i\\in A\\cap B$ の像は $0$ で，$i\\in A\\setminus B$ の像は，多項式環 $R'$ の変数である．よって，この複体は，$A\\setminus B$ の変数のコシュル複体 $K'$ と，微分がすべて $0$ で，次数 $i$ の部分が階数 $\\binom mi$ の自由加群である複体との，テンソル積である．微分が $0$ なので，そのホモロジー群は，$K'$ のホモロジー群の直和で，$K'$ のホモロジー群は，次数 $0$ の $R'/(x_i\\mid i\\in A\\setminus B)=R/I_{A\\cup B}$ だけである．よって\n\\[\\operatorname{Tor}_i^R(R/I_A,R/I_B)\\cong\\boldsymbol{(R/I_{A\\cup B})^{\\binom mi}}\\quad(m\\text{ は }A\\cap B\\text{ の元の個数}).\\]\n\n(3) (1) から，$I_A\\cap I_B=I_AI_B$ は $\\operatorname{Tor}_1^R(R/I_A,R/I_B)=0$ と同値である．(2) から，これは $(R/I_{A\\cup B})^m$ で，$R/I_{A\\cup B}\\ne0$ なので，条件は $m=0$，すなわち $\\boldsymbol{A\\cap B=\\emptyset}$ である．\n\n(4) $P=(x,y)$，$Q=(z,w)$ とすると，$P+Q=(x,y,z,w)$ なので，$0\\to R/I\\to R/P\\oplus R/Q\\to k\\to0$ は完全である（写像は，$a\\mapsto(a,a)$ と $(a,b)\\mapsto a-b$）．$T_i(M)=\\operatorname{Tor}_i^R(M,R/J)$ とおく．$x-z,y-w$ は，$R$ の変数にとれるので正則列で，そのコシュル複体に $M$ をテンソルして $T_i(M)$ が計算できる．\n\n$M=R/P=k[z,w]$ では，$x-z,y-w$ は $-z,-w$ となり，正則列なので，$T_0=k$，$T_i=0$（$i\\ge1$）．$R/Q$ でも同じである．$M=k$ では，微分はすべて $0$ で，$T_0,T_1,T_2$ の次元は $1,2,1$，$i\\ge3$ では $0$ である．長い完全列は\n\\[0\\to T_2(R/I)\\to0\\to k\\to T_1(R/I)\\to0\\to k^2\\to T_0(R/I)\\to k^2\\to k\\to0\\]\nとなる．よって，次元は，$T_2(R/I)$ が $0$，$T_1(R/I)$ が $1$，$T_0(R/I)$ が $2+2-1=3$ で，$i\\ge3$ では，コシュル複体の長さが $2$ なので $0$ である．すなわち，$\\boldsymbol{i=0}$ \\textbf{で} $\\boldsymbol3$，$\\boldsymbol{i=1}$ \\textbf{で} $\\boldsymbol1$，$\\boldsymbol{i\\ge2}$ \\textbf{で} $\\boldsymbol0$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) コシュル複体 $R\\to R^2\\to R$ に $R/I=k[z]$ をテンソルすると微分は 0．\n(2) $\\otimes R/(y,z)=k[x]$ で $k[x]\\xrightarrow{(0,x)}k[x]^2\\xrightarrow{(x\\ 0)}k[x]$．"
+   "tex": "(2) では，$R/I_A$ のコシュル複体に $R/I_B$ をテンソルすると，$A\\cap B$ に対応する変数は $0$ になる．(4) では，完全列 $0\\to R/I\\to R/(x,y)\\oplus R/(z,w)\\to k\\to0$ を使う．"
   },
   "methods": [],
   "tags": [
@@ -9940,23 +9940,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "カルタン・ブラウアー・フアの定理と四元数体での具体例",
-  "topic": "カルタン・ブラウアー・フアの定理と四元数体での具体例",
+  "theme": "共役で不変な部分斜体",
+  "topic": "共役で不変な部分斜体",
   "statement": {
-   "tex": "$\\mathbb{H}$ を実四元数体とする．\n\\begin{enumerate}\n\\item $(1+j)\\,i\\,(1+j)^{-1}$ を計算し，部分体 $\\mathbf{R}(i)=\\mathbf{R}+\\mathbf{R}i$ がすべての内部自己同型で不変ではないことを示せ．\n\\item 斜体 $D$ の真の部分斜体 $C$ が $aCa^{-1}=C$ ($\\forall a\\in D^{\\times}$) をみたせば $C$ は $D$ の中心に含まれることを証明せよ．\n\\item $\\mathbf{R}$ を含む $\\mathbb{H}$ の部分斜体で，すべての内部自己同型で不変なものをすべて求めよ．\n\\end{enumerate}"
+   "tex": "積が可換とは限らない体を斜体といい，斜体 $D$ の中心を $Z(D)=\\{z\\in D\\mid\\text{すべての }d\\in D\\text{ について }zd=dz\\}$ とする．$a,c\\in D$，$a\\ne0$ のとき，$aca^{-1}$ を $c$ の共役という．$\\mathbb H=\\mathbb R+\\mathbb Ri+\\mathbb Rj+\\mathbb Rk$ を四元数体とする．元の個数が有限の斜体は可換であることを用いてよい．\n\\begin{enumerate}\n\\item $C$ を $D$ の部分斜体で，$C\\ne D$ とする．$0$ でないすべての $a\\in D$ について $aCa^{-1}=C$ なら，$C\\subset Z(D)$ であることを示せ．\n\\item $\\mathbb R$ を含む $\\mathbb H$ の部分斜体をすべて求めよ．そのうち，$0$ でないすべての $a\\in\\mathbb H$ について $aCa^{-1}=C$ をみたすもの $C$ をすべて求めよ．\n\\item $c\\in D$，$c\\notin Z(D)$ とする．$c$ の共役をすべて含む $D$ の部分斜体は，$D$ だけであることを示せ．\n\\item $c\\in D$，$c\\notin Z(D)$ とする．$c$ の共役は無限個あることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(1+j)^{-1}=(1-j)/2$，$(1+j)i(1-j)=(i-k)(1-j)=-2k$ より値は $-k\\notin\\mathbf{R}(i)$．　(2) $C\\not\\subset Z(D)$ とし $c\\in C$，$a\\in D$ で $aca^{-1}\\ne c$ とする．$c_1=aca^{-1}$，$c_2=(1+a)c(1+a)^{-1}$ は $C$ の元で $(c_2-c_1)a=c-c_2$，$c_2\\ne c_1$ から $a\\in C$．$c$ と可換な $b$ についても $b-a\\in C$ で $b\\in C$．よって $C=D$ となり矛盾．　(3) (2) より不変な真の部分斜体は中心 $\\mathbf{R}$ に含まれるので，$\\mathbf{R}$ を含むものは $\\mathbf{R}$ 自身．答は $\\mathbf{R}$ と $\\mathbb{H}$（$\\mathbf{R}$ を含む条件を外すと $\\mathbf{Q}$ など $\\mathbf{R}$ の任意の部分体も不変）．"
+   "tex": "(1)(3)(4) 証明 (2) $\\mathbb R$，$\\mathbb R+\\mathbb Ru$（$u$ は $u^2=-1$ をみたす $\\mathbb H$ の元），$\\mathbb H$ で，条件をみたすものは $\\mathbb R$ と $\\mathbb H$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$c$ と非可換な元がすべて $C$ に入ることを示し，可換な元は非可換な元との差で処理する．"
+    "tex": "(1) $C\\not\\subset Z(D)$ として，$C=D$ を導く．$c\\in C$，$c\\notin Z(D)$ をとる．$a\\in D$ が $ac\\ne ca$ をみたすとする．$a\\ne0,-1$ なので，$c_1=aca^{-1}$，$c_2=(1+a)c(1+a)^{-1}$ は $C$ の元である．$c_1a=ac$，$c_2(1+a)=c+ac$ から\n\\[(c_2-c_1)a=c-c_2.\\]\n$c_2=c_1$ なら $c=c_2=c_1$ となり，$ac=ca$ に反する．よって $a=(c_2-c_1)^{-1}(c-c_2)\\in C$ である．次に，$b\\in D$ が $bc=cb$ をみたすとする．$c\\notin Z(D)$ なので，$ac\\ne ca$ となる $a$ がある．$a+b$ も $c$ と可換でないので，$a,a+b\\in C$ で，$b\\in C$．よって $C=D$ である．\n\n(2) $C$ を，$\\mathbb R$ を含む $\\mathbb H$ の部分斜体とする．$\\mathbb H$ は，$C$ の元を左から掛けることにより $C$ の上のベクトル空間で，$4=\\dim_{\\mathbb R}\\mathbb H=\\dim_{\\mathbb R}C\\cdot\\dim_C\\mathbb H$．よって，$\\dim_{\\mathbb R}C$ は $1,2,4$ のどれかで，$1,4$ のときは $C=\\mathbb R,\\mathbb H$ である．$2$ のとき，$C$ は，実数でない元を含み，実部を引いて実数倍すると，$u=pi+qj+rk$，$p^2+q^2+r^2=1$ を含む．$u^2=-1$ なので，$C=\\mathbb R+\\mathbb Ru$ である．逆に，$u^2=-1$ なら，$\\mathbb R+\\mathbb Ru$ は $\\mathbb C$ と同型な部分斜体である．よって，部分斜体は $\\boldsymbol{\\mathbb R}$，$\\boldsymbol{\\mathbb R+\\mathbb Ru}$（$\\boldsymbol{u^2=-1}$），$\\boldsymbol{\\mathbb H}$ である．\n\n$Z(\\mathbb H)=\\mathbb R$ なので，(1) から，条件をみたすものは $\\mathbb R$ に含まれるか，$\\mathbb H$ である．よって，$\\boldsymbol{\\mathbb R}$ \\textbf{と} $\\boldsymbol{\\mathbb H}$ である（この2つは条件をみたす）．\n\n(3) $c$ の共役をすべて含む部分斜体全部の共通部分を $C$ とする．$C$ も $c$ の共役をすべて含む部分斜体である．$a\\ne0$ とすると，$aCa^{-1}$ は部分斜体で，$c$ の共役 $c'$ について $c'=a(a^{-1}c'a)a^{-1}\\in aCa^{-1}$ だから，$C\\subset aCa^{-1}$．$a$ を $a^{-1}$ に替えて，$C\\subset a^{-1}Ca$，すなわち $aCa^{-1}\\subset C$．よって $aCa^{-1}=C$ で，$c\\in C$，$c\\notin Z(D)$ だから，(1) により $C=D$ である．\n\n(4) $K=\\{d\\in D\\mid dc=cd\\}$ は $D$ の部分斜体で，$c\\notin Z(D)$ から $K\\ne D$ である．$aca^{-1}=bcb^{-1}$ は $b^{-1}a\\in K$ と同値なので，共役の個数は，$D^\\times=D\\setminus\\{0\\}$ の $aK^\\times$ の形の剰余類の個数に等しい．\n\n$K$ が無限個の元をもつとする．$v\\in D$，$v\\notin K$ をとる．$s,t\\in K$ について，$v+s$ と $v+t$ が同じ剰余類に属せば，$v+s=(v+t)m$，$m\\in K$ で，$v(1-m)=tm-s\\in K$．$m\\ne1$ なら $v\\in K$ となるので，$m=1$，$s=t$ である．よって，剰余類は無限個ある．\n\n$K$ の元が有限個とする．剰余類も有限個なら，$D$ の元は有限個で，$D$ は可換になり，$c\\notin Z(D)$ に反する．よって，どちらの場合も共役は無限個ある．"
    }
   ],
   "idea": {
-   "tex": "$c$ と非可換な元がすべて $C$ に入ることを示し，可換な元は非可換な元との差で処理する．"
+   "tex": "(1) では，$C$ の元 $c$ と可換でない $a$ について，$aca^{-1}$ と $(1+a)c(1+a)^{-1}$ を比べて，$a\\in C$ を導く．(4) では，$c$ と可換な元の全体を $K$ とし，$D$ を $K$ の上のベクトル空間とみる．"
   },
   "methods": [],
   "tags": [

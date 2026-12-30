@@ -10477,23 +10477,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "ワイエルシュトラス関数 Σa^n cos(p^n πx)：ap<1 なら C^1，ap>1+3π/2 での定数と有界変動でないこと",
-  "topic": "ワイエルシュトラス関数 Σa^n cos(p^n πx)：ap<1 なら C^1，ap>1+3π/2 での定数と有界変動でないこと",
+  "theme": "$\\sum a^n\\cos(p^n\\pi x)$ のなめらかさ",
+  "topic": "$\\sum a^n\\cos(p^n\\pi x)$ のなめらかさ",
   "statement": {
-   "tex": "$0<a<1$，$p$ を正の奇数とし $F(x)=\\sum_{n=0}^{\\infty}a^n\\cos(p^n\\pi x)$ とおく．\n\\begin{enumerate}\n\\item $ap<1$ なら $F$ は $\\mathbf{R}$ 上 $C^1$ 級であることを示せ．\n\\item $ap>1+\\frac{3\\pi}{2}$ のとき，各 $x$ と各 $m$ に対し $0<|h_m|\\le\\frac{3}{2p^m}$ なる $h_m$ を選んで $\\left|\\frac{F(x+h_m)-F(x)}{h_m}\\right|>\\left(\\frac23-\\frac{\\pi}{ap-1}\\right)(ap)^m$ とできる（これは認めてよい）．$a=\\frac12$ のとき条件をみたす最小の奇数 $p$ と，そのときの定数 $\\frac23-\\frac{\\pi}{ap-1}$ の値（小数第 3 位まで）を求めよ．\n\\item (2) の条件の下で $F$ はどの区間でも有界変動でないことを示せ．\n\\end{enumerate}"
+   "tex": "$0<a<1$，$p$ を $3$ 以上の奇数とし，$F(x)=\\displaystyle\\sum_{n=0}^\\infty a^n\\cos(p^n\\pi x)$（$x\\in\\mathbb R$）とおく．\n\\begin{enumerate}\n\\item $ap<1$ なら，$F$ は $C^1$ 級であることを示せ．\n\\item $ap>1+\\dfrac{3\\pi}2$ とする．各 $x\\in\\mathbb R$ と各整数 $m\\ge0$ に対し，$\\dfrac1{2p^m}\\le h_m\\le\\dfrac3{2p^m}$ をみたす $h_m$ で，$\\left|\\dfrac{F(x+h_m)-F(x)}{h_m}\\right|\\ge\\left(\\dfrac23-\\dfrac\\pi{ap-1}\\right)(ap)^m$ となるものがあることを示せ．また，$F$ はどの点でも微分可能でないことを示せ．\n\\item $ap>1$ とし，$s=\\dfrac{\\log(1/a)}{\\log p}$ とおく．ある定数 $K$ について，すべての $x,y$ で $|F(x)-F(y)|\\le K|x-y|^s$ であることを示せ．\n\\item $ap>1+\\dfrac{3\\pi}2$ とする．実数 $r>0$ について，「ある定数 $K$ について，$|x-y|\\le1$ をみたすすべての $x,y$ で $|F(x)-F(y)|\\le K|x-y|^r$ である」が成り立つための，$r$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 項別微分の級数 $-\\sum \\pi (ap)^n\\sin(p^n\\pi x)$ は $\\sum (ap)^n<\\infty$ により一様収束するので $F\\in C^1$．　(2) $p/2>1+3\\pi/2\\approx5.712$ より $p>11.42$，最小の奇数は $p=13$．定数は $\\frac23-\\frac{\\pi}{5.5}\\approx0.095$．　(3) (2) より各点で $|$差分商$|\\to\\infty$ となる列があり，$F$ はどの点でも微分可能でない．有界変動関数はほとんどいたるところ微分可能なので，どの区間でも有界変動でない．"
+   "tex": "(1)(2)(3) 証明 (4) $r\\le\\dfrac{\\log(1/a)}{\\log p}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "第 $m$ 項までの和は $\\pi(ap)^m/(ap-1)$ で抑え，残りの項は $p^m h$ を整数にそろえて同符号にする．"
+    "tex": "(1) 項別に微分した級数 $-\\pi\\sum(ap)^n\\sin(p^n\\pi x)$ は，$\\sum(ap)^n<\\infty$ なので一様収束する．もとの級数も一様収束するので，$F$ は $C^1$ 級である．\n\n(2) $p^mx=l+\\xi$，$l$ は整数，$-\\frac12\\le\\xi\\le\\frac12$ とし，$h=h_m=\\frac{1-\\xi}{p^m}$ とすると，$\\frac1{2p^m}\\le h\\le\\frac3{2p^m}$ で，$p^m(x+h)=l+1$ である．\n\n$n<m$ の項では，$|\\cos u-\\cos v|\\le|u-v|$ から\n\\[\\left|\\sum_{n<m}a^n\\frac{\\cos(p^n\\pi(x+h))-\\cos(p^n\\pi x)}h\\right|\\le\\pi\\sum_{n<m}(ap)^n\\le\\frac{\\pi(ap)^m}{ap-1}.\\]\n$n\\ge m$ の項では，$p^{n-m}$ は奇数なので，$\\cos(p^n\\pi(x+h))=\\cos(p^{n-m}(l+1)\\pi)=(-1)^{l+1}$，$\\cos(p^n\\pi x)=\\cos(p^{n-m}l\\pi+p^{n-m}\\xi\\pi)=(-1)^l\\cos(p^{n-m}\\xi\\pi)$．よって，その和は\n\\[(-1)^{l+1}\\sum_{n\\ge m}a^n\\frac{1+\\cos(p^{n-m}\\xi\\pi)}h\\]\nで，各項の分子は $0$ 以上，$n=m$ では $|\\xi|\\le\\frac12$ から $1$ 以上である．よって，絶対値は $\\frac{a^m}h\\ge\\frac23(ap)^m$ 以上である．2つを合わせて，不等式が成り立つ．\n\n$ap>1+\\frac{3\\pi}2$ なので，$\\frac23-\\frac\\pi{ap-1}>0$ である．$m\\to\\infty$ のとき $h_m\\to0$ で，差分商の絶対値は限りなく大きくなるから，$F$ は $x$ で微分可能でない．\n\n(3) $h=|x-y|$ とする．$h>1$ なら $|F(x)-F(y)|\\le\\frac2{1-a}\\le\\frac2{1-a}h^s$ である．$0<h\\le1$ とし，$p^{-N-1}<h\\le p^{-N}$ となる整数 $N\\ge0$ をとる．$n\\le N$ の項は $a^np^n\\pi h$ 以下，$n>N$ の項は $2a^n$ 以下なので\n\\[|F(x)-F(y)|\\le\\pi h\\frac{(ap)^{N+1}}{ap-1}+\\frac{2a^{N+1}}{1-a}\\le\\left(\\frac{\\pi ap}{ap-1}+\\frac{2a}{1-a}\\right)a^N\\]\n（$hp^N\\le1$ を使った）．$a=p^{-s}$ なので，$a^N=p^{-sN}=p^s(p^{-N-1})^s<p^sh^s$．よって，$K$ がある（$h=0$ では明らかである）．\n\n(4) $r\\le s$ なら，$|x-y|\\le1$ のとき $|x-y|^s\\le|x-y|^r$ なので，(3) から成り立つ．成り立つとする．(2) の $x$ を1つ決め，$\\kappa=\\frac23-\\frac\\pi{ap-1}>0$ とすると，$h_m\\le1$ となるすべての $m\\ge1$ で\n\\[\\kappa(ap)^mh_m\\le|F(x+h_m)-F(x)|\\le Kh_m^r.\\]\n$h_m\\ge\\frac1{2p^m}$ から左辺は $\\frac\\kappa2a^m=\\frac\\kappa2p^{-sm}$ 以上，$h_m\\le\\frac3{2p^m}$ から右辺は $K\\left(\\frac32\\right)^rp^{-rm}$ 以下である．よって，$p^{(r-s)m}$ は $m$ について有界で，$r\\le s$ である．条件は $\\boldsymbol{r\\le\\frac{\\log(1/a)}{\\log p}}$ である．"
    }
   ],
   "idea": {
-   "tex": "第 $m$ 項までの和は $\\pi(ap)^m/(ap-1)$ で抑え，残りの項は $p^m h$ を整数にそろえて同符号にする．"
+   "tex": "(2) では，$p^mx$ に最も近い整数 $l$ をとり，$p^m(x+h_m)=l+1$ となるように $h_m$ を選ぶ．(3) では，和を $n\\le N$ と $n>N$ に分け，$p^{-N}$ が $|x-y|$ と同じくらいになるように $N$ を選ぶ．"
   },
   "methods": [],
   "tags": [

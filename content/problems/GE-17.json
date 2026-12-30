@@ -1693,23 +1693,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 45,
-  "theme": "回転面の測地線とクレローの関係 $r\\cos\\psi=$ 一定：懸垂面の腰を越えない測地線",
-  "topic": "回転面の測地線とクレローの関係 $r\\cos\\psi=$ 一定：懸垂面の腰を越えない測地線",
+  "theme": "回転面の測地線",
+  "topic": "回転面の測地線",
   "statement": {
-   "tex": "回転面 $M:x^2+y^2=f(z)^2$（$f>0$）上の測地線 $\\gamma$ について，$r=f(z)$ を回転軸からの距離，$\\psi$ を $\\gamma$ と緯線（平行円）のなす角とする．\n\\begin{enumerate}\n  \\item 測地線に沿って $r\\cos\\psi$ が一定（クレローの関係）であることを示せ．\n  \\item 緯線 $z=z_0$ が測地線であるための条件を求めよ．\n  \\item 懸垂面 $f(z)=\\cosh z$ において，緯線 $z=z_0>0$ に接する測地線は腰 $z=0$ を横切らないことを示せ．また腰を角 $\\psi_0\\in(0,\\frac\\pi2]$ で横切る測地線はどうなるか．\n\\end{enumerate}"
+   "tex": "$f(z)$ を $\\mathbb R$ の上の正の $C^\\infty$ 級の関数とし，回転面 $S:x^2+y^2=f(z)^2$ の点を $(f(z)\\cos\\theta,f(z)\\sin\\theta,z)$ と表す．$S$ の上の曲線 $z=$ 一定 を緯線という．測地線は，長さをパラメータ $t$ にもち，加速度ベクトルがつねに $S$ に垂直な曲線とする．(3)(4) では $f(z)=\\cosh z$ とし，$S$ の上の測地線はすべての実数 $t$ に対して定まることと，1点での位置と速度ベクトルで測地線がただ1つに決まることを用いてよい．\n\\begin{enumerate}\n\\item 測地線に沿って，$f(z)^2\\dfrac{d\\theta}{dt}$ は一定であることを示せ．また，測地線と緯線のなす角を $\\psi$（$0\\le\\psi\\le\\dfrac\\pi2$）とすると，$f(z)\\cos\\psi$ は一定であることを示せ．\n\\item 緯線 $z=z_0$ が測地線であるための条件を求めよ．\n\\item $f(z)=\\cosh z$ とする．$z_0>0$，$0<\\psi_0<\\dfrac\\pi2$ とし，$t=0$ で高さ $z_0$ の点を通り，そこで緯線と角 $\\psi_0$ をなし，$z$ が減少する向きに進む測地線を考える．$c=\\cosh z_0\\cos\\psi_0$ とおく．$t\\ge0$ での $z(t)$ の増減と，$t\\to\\infty$ での $z(t)$ の極限を，$c$ の値で場合を分けて求めよ．\n\\item (3) の測地線で，$c=1$，$\\theta(0)=0$ で，$\\theta$ が増加するとき，$z$ と $\\theta$ の関係式を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $f'(z_0)=0$　(3) 証明；$r\\ge\\cos\\psi_0$ が常に満たされ転回点がないので，両方向に $z\\to\\pm\\infty$ へ進む"
+   "tex": "(1) 証明 (2) $f^\\prime(z_0)=0$ (3) $c<1$ のとき，つねに減少して $-\\infty$ に発散する．$c=1$ のとき，つねに減少して $0$ に収束する．$c>1$ のとき，$\\cosh z=c$ となる正の $z$ まで減少し，そのあと増加して $\\infty$ に発散する (4) $\\tanh\\dfrac z2=e^{-\\theta}\\tanh\\dfrac{z_0}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 回転対称性によるネーターの定理：角運動量 $r^2\\dot\\theta=r|\\dot\\gamma|\\cos\\psi$ が保存（測地線方程式の $\\theta$ 成分）．\n(2) 緯線の加速度は軸に向かう水平方向で，これが法線に平行 $\\iff$ 法線が水平 $\\iff f'=0$．\n(3) 定数 $c=\\cosh z_0>1$．$r\\cos\\psi=c$ より $r\\ge c$ で，$z$ は $|z|\\ge z_0$ の範囲に留まる．腰を通る場合 $c=\\cos\\psi_0\\le1\\le r$ なので $\\cos\\psi=c/r<1$（$\\psi_0<\\frac\\pi2$）か $0$（子午線）で緯線に接することがない．"
+    "tex": "$t$ についての微分を $\\dot{\\ }$ で表す．\n\n(1) $e=(-\\sin\\theta,\\cos\\theta,0)$ は緯線の方向の単位ベクトルで，$S$ に接する．$\\gamma=(f\\cos\\theta,f\\sin\\theta,z)$ について，$\\gamma\\cdot e=0$，$\\dot\\gamma\\cdot e=f\\dot\\theta$ で\n\\[\\frac d{dt}(f^2\\dot\\theta)=\\frac d{dt}(\\dot\\gamma\\cdot fe)=\\ddot\\gamma\\cdot fe+\\dot\\gamma\\cdot\\frac d{dt}(fe).\\]\n$fe=(-y,x,0)$ なので，最後の項は $-\\dot x\\dot y+\\dot y\\dot x=0$．測地線では $\\ddot\\gamma\\cdot e=0$ だから，$f^2\\dot\\theta$ は一定である．$|\\dot\\gamma|=1$ から $\\cos\\psi=|\\dot\\gamma\\cdot e|=f|\\dot\\theta|$ なので，$f\\cos\\psi=|f^2\\dot\\theta|$ も一定である．\n\n(2) 緯線を長さをパラメータとして進むとき，加速度ベクトルは，$(-\\cos\\theta,-\\sin\\theta,0)$ の正の定数倍である．これは緯線に垂直なので，$S$ に垂直であることは，もう1つの接ベクトル $(f'\\cos\\theta,f'\\sin\\theta,1)$ に垂直であること，すなわち $\\boldsymbol{f'(z_0)=0}$ と同値である．\n\n(3) $|\\dot\\gamma|^2=f^2\\dot\\theta^2+(1+f'^2)\\dot z^2=1$ で，$f=\\cosh z$ では $1+f'^2=\\cosh^2z$，(1) から $f^2|\\dot\\theta|=c$ なので\n\\[\\dot z^2=\\frac{\\cosh^2z-c^2}{\\cosh^4z}.\\qquad\\cdots(*)\\]\n$0<c<\\cosh z_0$ で，$\\dot z(0)<0$ である．\n\n\\textbf{$\\boldsymbol{c<1}$ のとき}．$(*)$ の右辺は $0$ にならないので，$\\dot z<0$ のままである．$z$ が有限の値 $z_1$ に収束すれば，$\\dot z$ は $0$ でない値に収束して矛盾する．よって，つねに減少して $\\boldsymbol{-\\infty}$ \\textbf{に発散する}．\n\n\\textbf{$\\boldsymbol{c=1}$ のとき}．緯線 $z=0$ は，(2) から測地線である．ある時刻で $z=0$ となれば，$(*)$ からそこで $\\dot z=0$ となり，速度ベクトルは緯線 $z=0$ に接するので，測地線は緯線 $z=0$ と一致して矛盾する．よって，つねに $z>0$，$\\dot z=-\\frac{\\sinh z}{\\cosh^2z}<0$ で，減少する．極限は，$\\dot z$ の極限が $0$ になる値なので，$\\boldsymbol0$ である．\n\n\\textbf{$\\boldsymbol{c>1}$ のとき}．$z_1>0$ を $\\cosh z_1=c$ とする．$(*)$ から $\\cosh z\\ge c$ なので，つねに $z\\ge z_1$ である．$(*)$ の右辺を $G(z)$ とすると，$G(z_1)=0$，$G'(z_1)=\\frac{2\\sinh z_1}{c^3}>0$ なので，$\\int_{z_1}^{z_0}\\frac{dz}{\\sqrt{G(z)}}$ は収束し，減少を続ければ，有限の時刻 $t_1$ で $z=z_1$ となる（$\\dot z<0$ のまま $z_1$ より大きい値に収束することは，$\\dot z\\to0$ にならないので，ない）．$t_1$ で測地線は緯線 $z=z_1$ に接する．この点を通る平面（回転軸を含むもの）についての対称移動は，$S$ を $S$ に写し，測地線を測地線に写すので，1点での位置と速度ベクトルで決まることから，$z(t_1+u)=z(t_1-u)$ である．よって，$t_1$ のあと，$z$ は増加し，$\\dot z=0$ となるのは $z=z_1$ のときだけだから，増加を続ける．有限の値に収束すれば $\\dot z$ が正の値に収束して矛盾するので，$\\boldsymbol\\infty$ \\textbf{に発散する}．\n\n(4) $\\dot\\theta=\\frac1{\\cosh^2z}$，$\\dot z=-\\frac{\\sinh z}{\\cosh^2z}$ なので，$\\frac{d\\theta}{dz}=-\\frac1{\\sinh z}$．$\\frac d{dz}\\log\\tanh\\frac z2=\\frac1{\\sinh z}$ だから，$\\theta=\\log\\tanh\\frac{z_0}2-\\log\\tanh\\frac z2$，すなわち\n\\[\\boldsymbol{\\tanh\\frac z2=e^{-\\theta}\\tanh\\frac{z_0}2}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 回転対称性によるネーターの定理：角運動量 $r^2\\dot\\theta=r|\\dot\\gamma|\\cos\\psi$ が保存（測地線方程式の $\\theta$ 成分）．\n(2) 緯線の加速度は軸に向かう水平方向で，これが法線に平行 $\\iff$ 法線が水平 $\\iff f'=0$．\n(3) 定数 $c=\\cosh z_0>1$．$r\\cos\\psi=c$ より $r\\ge c$ で，$z$ は $|z|\\ge z_0$ の範囲に留まる．腰を通る場合 $c=\\cos\\psi_0\\le1\\le r$ なので $\\cos\\psi=c/r<1$（$\\psi_0<\\frac\\pi2$）か $0$（子午線）で緯線に接することがない．"
+   "tex": "(1) では，加速度ベクトルが，緯線の方向のベクトルに垂直であることを使う．(3) では，速さが $1$ であることと合わせて，$\\left(\\dfrac{dz}{dt}\\right)^2$ を $z$ と $c$ で表す．"
   },
   "methods": [],
   "tags": [

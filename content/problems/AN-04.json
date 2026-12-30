@@ -16921,23 +16921,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "$|f|\\le C|z|^\\alpha$ の穴あき円板の関数：零点の位数 $\\ge\\lceil\\alpha\\rceil$ で $|f(\\frac12)|\\le C2^{-\\lceil\\alpha\\rceil}$．$4|z|^{\\pi/2}$ で 1，$3|z|^e$ で $\\frac38$",
-  "topic": "$|f|\\le C|z|^\\alpha$ の穴あき円板の関数：零点の位数 $\\ge\\lceil\\alpha\\rceil$ で $|f(\\frac12)|\\le C2^{-\\lceil\\alpha\\rceil}$．$4|z|^{\\pi/2}$ で 1，$3|z|^e$ で $\\frac38$",
+  "theme": "べき乗でおさえられた正則関数",
+  "topic": "べき乗でおさえられた正則関数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $0<|z|<1$ で正則かつ $|f(z)|\\le4|z|^{\\pi/2}$ をみたす $f$ について $\\sup|f(\\frac12)|$ を求めよ．\n  \\item $|f(z)|\\le3|z|^e$ のとき $\\sup|f(\\frac12)|$ を求めよ．\n\\end{enumerate}"
+   "tex": "$C>0$，$\\alpha\\in\\mathbb R$ とし，$\\alpha$ 以上の最小の整数を $m$ とする．\n\\begin{enumerate}\n\\item $0<|z|<1$ で正則で，$|f(z)|\\le C|z|^\\alpha$ をみたす関数 $f$ について，$\\left|f\\left(\\dfrac12\\right)\\right|$ の最大値と，最大値をとる $f$ をすべて求めよ．\n\\item $\\mathbb C\\setminus\\{0\\}$ で正則で，すべての $z\\ne0$ で $|f(z)|\\le C|z|^\\alpha$ をみたす関数 $f$ をすべて求めよ．\n\\item $|z|<1$ から，$-1<x\\le0$ をみたす実数 $x$ を除いた領域で正則で，$|f(z)|\\le C|z|^\\alpha$ をみたす関数 $f$ について，$\\left|f\\left(\\dfrac12\\right)\\right|$ の最大値を求めよ．\n\\item (1) の条件に，さらに $f\\left(\\dfrac14\\right)=0$ を加えたとき，$\\left|f\\left(\\dfrac12\\right)\\right|$ の最大値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 1（$f=4z^2$）　(2) $\\frac38$（$f=3z^3$）"
+   "tex": "(1) $\\dfrac C{2^m}$，$f(z)=cz^m$（$|c|=C$） (2) $\\alpha$ が整数のとき $f(z)=cz^\\alpha$（$|c|\\le C$），整数でないとき $f=0$ (3) $\\dfrac C{2^\\alpha}$ (4) $\\dfrac{2C}{7\\cdot2^m}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "0 は除去可能で，$|f|\\le C|z|^\\alpha$ から位数 $m=\\lceil\\alpha\\rceil$ 以上の零点．$g=f/z^m$ は $|z|\\to1$ で $|g|\\le C$，最大値原理で $|g|\\le C$．"
+    "tex": "$m-1<\\alpha\\le m$ である．\n\n(1) $g(z)=\\frac{f(z)}{z^m}$ とすると，$|g(z)|\\le C|z|^{\\alpha-m}$ で，$\\alpha-m>-1$ だから，$z\\to0$ のとき $zg(z)\\to0$．よって，$0$ は $g$ の除去可能な特異点で，$g$ は $|z|<1$ で正則な関数に延長される．$0<r<1$ とすると，最大値の原理から，$|z|\\le r$ で $|g(z)|\\le Cr^{\\alpha-m}$．$r\\to1$ として，$|z|<1$ で $|g(z)|\\le C$．よって $\\left|f\\left(\\frac12\\right)\\right|\\le\\frac C{2^m}$ である．\n\n等号が成り立てば，$|g|$ は内部の点 $\\frac12$ で最大値 $C$ をとるので，$g$ は定数で，$f(z)=cz^m$（$|c|=C$）である．逆に，このとき，$0<|z|<1$ で $|f(z)|=C|z|^m\\le C|z|^\\alpha$ なので，条件をみたす．よって，最大値は $\\boldsymbol{\\frac C{2^m}}$ で，$\\boldsymbol{f(z)=cz^m}$（$\\boldsymbol{|c|=C}$）である．\n\n(2) (1) と同じように，$g(z)=\\frac{f(z)}{z^m}$ は整関数に延長される．$|g(z)|\\le C|z|^{\\alpha-m}$ で，$\\alpha-m\\le0$ なので，$g$ は $|z|\\ge1$ で有界，したがって全平面で有界で，リウヴィルの定理から定数 $c$ である．$\\alpha<m$ なら，$z\\to\\infty$ で $g(z)\\to0$ から $c=0$ である．$\\alpha=m$ なら $|c|\\le C$ である．よって，\\textbf{$\\boldsymbol\\alpha$ が整数のとき $\\boldsymbol{f(z)=cz^\\alpha}$（$\\boldsymbol{|c|\\le C}$），整数でないとき $\\boldsymbol{f=0}$} である．逆に，これらは条件をみたす．\n\n(3) 仮定から $\\left|f\\left(\\frac12\\right)\\right|\\le\\frac C{2^\\alpha}$ である．この領域では $\\log z$ の主値が正則なので，$f(z)=Ce^{\\alpha\\log z}$ は正則で，$|f(z)|=C|z|^\\alpha$ だから，等号が成り立つ．最大値は $\\boldsymbol{\\frac C{2^\\alpha}}$ である．\n\n(4) $b(z)=\\dfrac{z-\\frac14}{1-\\frac z4}$ とする．$|z|=1$ のとき，$\\left|1-\\frac z4\\right|=\\left|\\bar z-\\frac14\\right|=\\left|z-\\frac14\\right|$ なので $|b(z)|=1$ で，$b$ の零点は $\\frac14$ だけ（1位）である．(1) の $g$ は $|z|<1$ で $|g|\\le C$，$g\\left(\\frac14\\right)=0$ をみたすので，$h=\\frac gb$ は $|z|<1$ で正則である．$|z|=r$ の上で $|h|\\le\\frac C{\\min_{|z|=r}|b|}$ で，$r\\to1$ のとき分母は $1$ に近づくから，最大値の原理により，$|z|<1$ で $|h|\\le C$．よって\n\\[\\left|f\\left(\\frac12\\right)\\right|\\le\\frac C{2^m}\\left|b\\left(\\frac12\\right)\\right|=\\frac C{2^m}\\cdot\\frac{\\frac14}{\\frac78}=\\frac{2C}{7\\cdot2^m}.\\]\n$f(z)=Cz^mb(z)$ とすると，$|z|<1$ で $|b(z)|\\le1$ なので条件をみたし，等号が成り立つ．最大値は $\\boldsymbol{\\frac{2C}{7\\cdot2^m}}$ である．"
    }
   ],
   "idea": {
-   "tex": "0 は除去可能で，$|f|\\le C|z|^\\alpha$ から位数 $m=\\lceil\\alpha\\rceil$ 以上の零点．$g=f/z^m$ は $|z|\\to1$ で $|g|\\le C$，最大値原理で $|g|\\le C$．"
+   "tex": "$g(z)=\\dfrac{f(z)}{z^m}$ は，原点で除去可能な特異点をもつ．(4) では，$|z|=1$ の上で絶対値が $1$ で，$\\dfrac14$ で $0$ になる1次分数関数で割る．"
   },
   "methods": [],
   "tags": [
@@ -18613,23 +18613,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "接する 2 円の三日月形：$\\{|z+1|>1,|z+2|<2\\}$ は $\\frac1z$ で帯 $-\\frac12<\\mathrm{Re}w<-\\frac14$，$\\{|z-i|<1,|z-\\frac i2|>\\frac12\\}$ は横の帯 $-1<\\mathrm{Im}w<-\\frac12$",
-  "topic": "接する 2 円の三日月形：$\\{|z+1|>1,|z+2|<2\\}$ は $\\frac1z$ で帯 $-\\frac12<\\mathrm{Re}w<-\\frac14$，$\\{|z-i|<1,|z-\\frac i2|>\\frac12\\}$ は横の帯 $-1<\\mathrm{Im}w<-\\frac12$",
+  "theme": "2つの円で囲まれた領域の等角写像",
+  "topic": "2つの円で囲まれた領域の等角写像",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $G=\\{|z+1|>1,\\ |z+2|<2\\}$ を単位円板に写す等角写像を構成せよ．\n  \\item $G'=\\{|z-i|<1,\\ |z-\\frac i2|>\\frac12\\}$ を単位円板に写す等角写像を構成せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb D=\\{z\\in\\mathbb C\\mid|z|<1\\}$ とし，領域 $U$ から領域 $V$ への正則な全単射を，$U$ から $V$ への等角写像という．$0<a<b$ とし，$G=\\{z\\in\\mathbb C\\mid|z-b|<b,\\ |z-a|>a\\}$ とおく．$\\mathbb D$ から $\\mathbb D$ への等角写像は，1次分数変換であることを用いてよい．\n\\begin{enumerate}\n\\item $G$ から $\\mathbb D$ への等角写像を1つ求めよ．\n\\item $\\{z\\in\\mathbb C\\mid|z-i|<\\sqrt2,\\ |z+i|<\\sqrt2\\}$ から $\\mathbb D$ への等角写像 $f$ で，$f(0)=0$，$f^\\prime(0)>0$ をみたすものを求めよ．\n\\item $\\varphi$ を，$G$ から $\\mathbb D$ への任意の等角写像とする．$z$ が，$G$ の中で，$\\operatorname{Im}z>0$ をみたしながら $0$ に近づくとき，$\\varphi(z)$ は収束することを示せ．$\\operatorname{Im}z<0$ をみたしながら $0$ に近づくときも同じであることと，2つの極限は異なることを示せ．\n\\item 1次分数変換で，$G$ の像がちょうど $G$ となるものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\zeta=e^{i\\pi(4/z+2)}$，$\\frac{\\zeta-i}{\\zeta+i}$　(2) $\\zeta=e^{2\\pi(1/z+i)}$，$\\frac{\\zeta-i}{\\zeta+i}$"
+   "tex": "(1) 例：$\\zeta=\\exp\\left(\\dfrac{2\\pi iab}{b-a}\\left(\\dfrac1z-\\dfrac1{2b}\\right)\\right)$ として $\\dfrac{\\zeta-i}{\\zeta+i}$ (2) $f(z)=\\dfrac{2z}{1+z^2}$ (3) 証明 (4) $s$ を実数として，$z\\mapsto\\dfrac z{1+isz}$ と $z\\mapsto\\dfrac z{(\\gamma+is)z-1}$（$\\gamma=\\dfrac1{2a}+\\dfrac1{2b}$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|z+a|=a$ は $\\frac1z$ で $\\mathrm{Re}w=-\\frac1{2a}$．(2) $|z-ia|=a$ は $\\mathrm{Im}w=-\\frac1{2a}$，$e^{2\\pi(w+i)}$ で帯を上半平面へ．"
+    "tex": "(1) $w=\\frac1z$ とする．$c>0$ のとき，$|z-c|<c$ は $|z|^2<2c\\operatorname{Re}z$，すなわち $\\operatorname{Re}\\frac1z=\\frac{\\operatorname{Re}z}{|z|^2}>\\frac1{2c}$ と同値なので，$G$ は $B=\\left\\{w\\,\\middle|\\,\\frac1{2b}<\\operatorname{Re}w<\\frac1{2a}\\right\\}$ に写る．$B$ の幅は $\\frac{b-a}{2ab}$ なので，$\\zeta=\\exp\\left(\\frac{2\\pi iab}{b-a}\\left(w-\\frac1{2b}\\right)\\right)$ とすると，$\\zeta$ の偏角は $\\frac{2\\pi ab}{b-a}\\left(\\operatorname{Re}w-\\frac1{2b}\\right)$ で $0$ から $\\pi$ まで，絶対値は $\\operatorname{Im}w$ によりすべての正の数をとり，$B$ は上半平面に1対1に写る．上半平面は $\\frac{\\zeta-i}{\\zeta+i}$ で $\\mathbb D$ に写る．よって\n\\[\\boldsymbol{z\\mapsto\\frac{\\zeta-i}{\\zeta+i},\\qquad\\zeta=\\exp\\left(\\frac{2\\pi iab}{b-a}\\left(\\frac1z-\\frac1{2b}\\right)\\right)}.\\]\n\n(2) 2つの円は $z=\\pm1$ で交わる．$w=\\frac{1+z}{1-z}$ は，$-1,1$ を $0,\\infty$ に写し，2つの円の弧を，$0$ から出る半直線に写す．領域の境界は，虚軸と $z=iy$，$y=\\pm(\\sqrt2-1)$ で交わり，$w=\\frac{1+iy}{1-iy}$ の偏角は $2\\arctan y=\\pm\\frac\\pi4$ である．$0$ は $1$ に写るので，領域は $|\\arg w|<\\frac\\pi4$ に写る．$w^2$ はこれを $\\operatorname{Re}w^2>0$ に1対1に写し，$\\frac{w^2-1}{w^2+1}$ は $\\mathbb D$ に写す．よって\n\\[f(z)=\\frac{(1+z)^2-(1-z)^2}{(1+z)^2+(1-z)^2}=\\frac{2z}{1+z^2}\\]\nは等角写像で，$f(0)=0$，$f'(0)=2>0$ である．このような等角写像が2つあれば，$h=f_2\\circ f_1^{-1}$ は，$\\mathbb D$ から $\\mathbb D$ への等角写像で $h(0)=0$，$h'(0)>0$ である．シュワルツの補題を $h$ と $h^{-1}$ に使うと $|h'(0)|=1$ で，$h'(0)=1$，$h(z)=z$ となるので，ただ1つである．よって $\\boldsymbol{f(z)=\\frac{2z}{1+z^2}}$．\n\n(3) (1) の写像を $\\varphi_0$ とする．$z\\in G$，$z\\to0$ のとき $|w|\\to\\infty$ で，$\\operatorname{Re}w$ は有界だから，$|\\operatorname{Im}w|\\to\\infty$ である．$\\operatorname{Im}w=-\\frac{\\operatorname{Im}z}{|z|^2}$ なので，$\\operatorname{Im}z>0$ なら $\\operatorname{Im}w\\to-\\infty$ で，$|\\zeta|=\\exp\\left(-\\frac{2\\pi ab}{b-a}\\operatorname{Im}w\\right)\\to\\infty$，$\\varphi_0(z)\\to1$．$\\operatorname{Im}z<0$ なら $\\zeta\\to0$ で，$\\varphi_0(z)\\to-1$．\n\n任意の $\\varphi$ について，$T=\\varphi\\circ\\varphi_0^{-1}$ は $\\mathbb D$ から $\\mathbb D$ への等角写像なので，1次分数変換で，$|z|\\le1$ の上で連続な単射に延長される（$\\mathbb D$ を $\\mathbb D$ に写すので，$|z|\\le1$ に極はない）．よって，$\\varphi(z)=T(\\varphi_0(z))$ は，それぞれ $T(1),T(-1)$ に収束し，$T(1)\\ne T(-1)$ である．\n\n(4) $w=\\frac1z$ により，$B$ を $B$ に写す1次分数変換 $S$ を求めればよい．$S$ は，$\\mathbb C\\cup\\{\\infty\\}$ での $B$ の境界，すなわち2本の直線 $\\operatorname{Re}w=\\frac1{2a},\\frac1{2b}$ と $\\infty$ の合併を，それ自身に写す．$S$ は円または直線を円または直線に写し，この境界に含まれる円または直線は，この2本の直線（と $\\infty$）だけなので，$S$ は2本の直線を2本の直線に写し，その共通の点 $\\infty$ を $\\infty$ に写す．よって $S(w)=pw+r$ で，虚軸に平行な直線を虚軸に平行な直線に写すので $p$ は実数，$B$ の幅を変えないので $p=\\pm1$ である．$p=1$ なら $r=is$（$s$ は実数），$p=-1$ なら，2本の直線を入れ替えるので $\\operatorname{Re}r=\\gamma=\\frac1{2a}+\\frac1{2b}$ で，$r=\\gamma+is$ である．逆に，これらは $B$ を $B$ に写す．$z$ にもどすと，$\\frac1{\\frac1z+is}$，$\\frac1{-\\frac1z+\\gamma+is}$ から\n\\[\\boldsymbol{z\\mapsto\\frac z{1+isz},\\qquad z\\mapsto\\frac z{(\\gamma+is)z-1}\\qquad(s\\text{ は実数})}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $|z+a|=a$ は $\\frac1z$ で $\\mathrm{Re}w=-\\frac1{2a}$．(2) $|z-ia|=a$ は $\\mathrm{Im}w=-\\frac1{2a}$，$e^{2\\pi(w+i)}$ で帯を上半平面へ．"
+   "tex": "(1)(3)(4) では，$w=\\dfrac1z$ により，$G$ を2本の平行な直線の間の領域に写す．(2) では，2つの円の交点を $0$ と $\\infty$ に写す．"
   },
   "methods": [],
   "tags": [

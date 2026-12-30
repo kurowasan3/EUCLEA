@@ -1355,23 +1355,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "二面体群 $D_n$ の 2 次元表現 $\\rho_k$ の既約性の分類と $\\rho_k\\cong\\rho_{n-k}$，次元の 2 乗和",
-  "topic": "二面体群 $D_n$ の 2 次元表現 $\\rho_k$ の既約性の分類と $\\rho_k\\cong\\rho_{n-k}$，次元の 2 乗和",
+  "theme": "二面体群の2次元表現",
+  "topic": "二面体群の2次元表現",
   "statement": {
-   "tex": "$D_n=\\langle\\sigma,\\tau\\mid\\sigma^n=\\tau^2=e,\\tau\\sigma\\tau=\\sigma^{-1}\\rangle$（$n\\ge3$）に対し，$\\rho_k(\\sigma)=R_{2\\pi k/n}$（回転），$\\rho_k(\\tau)=\\mathrm{diag}(-1,1)$ とする（$0\\le k<n$）．\n\\begin{enumerate}\n  \\item $\\rho_k$ が $\\mathbb C$ 上既約であるための条件を求めよ．\n  \\item $\\rho_k\\cong\\rho_{n-k}$ を示せ．\n  \\item 互いに非同型な 2 次元既約表現の個数と 1 次元表現の個数を $n$ の偶奇で求め，次元の 2 乗和が $|D_n|=2n$ になることを確かめよ．\n\\end{enumerate}"
+   "tex": "$n\\ge3$ とし，$D_n=\\langle\\sigma,\\tau\\mid\\sigma^n=\\tau^2=1,\\ \\tau\\sigma\\tau=\\sigma^{-1}\\rangle$（位数 $2n$）とする．整数 $k$ に対し，2次元の複素表現 $\\rho_k$ を\n\\[\\rho_k(\\sigma)=\\begin{pmatrix}\\cos\\frac{2\\pi k}n&-\\sin\\frac{2\\pi k}n\\\\\\sin\\frac{2\\pi k}n&\\cos\\frac{2\\pi k}n\\end{pmatrix},\\qquad\\rho_k(\\tau)=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\]\nで定める．複素表現は指標で同型を除いて決まることと，既約表現の次元の2乗の和が群の位数に等しいことを用いてよい．\n\\begin{enumerate}\n\\item $\\rho_k$ が既約であるための，$k$ の条件を求めよ．\n\\item $\\rho_k$ と $\\rho_l$ が同型であるための，$k,l$ の条件を求めよ．\n\\item $\\rho_k\\otimes\\rho_l$ と，$\\rho_a\\oplus\\rho_b$ が同型になる整数 $a,b$ を，$k,l$ で表せ．また，$\\rho_1\\otimes\\rho_1$ を既約表現の直和に分解せよ（$n$ で場合を分けよ）．\n\\item $D_n$ の既約表現を，同型なものは同じとみなして，すべて求めよ．また，そのうち単射であるものの個数を，$1\\le k<n$ で $n$ と互いに素な整数 $k$ の個数 $\\phi(n)$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2k\\not\\equiv0\\pmod n$　(2) 証明　(3) $n$ 奇数：2 次元 $\\frac{n-1}2$ 個，1 次元 2 個．$n$ 偶数：2 次元 $\\frac{n-2}2$ 個，1 次元 4 個"
+   "tex": "(1) $2k$ が $n$ で割り切れないこと (2) $k-l$ または $k+l$ が $n$ で割り切れること (3) $a=k+l$，$b=k-l$．$1$ を自明な表現，$\\varepsilon$ を $\\varepsilon(\\sigma)=1$，$\\varepsilon(\\tau)=-1$ である1次元の表現とすると，$n\\ne4$ では $\\rho_2\\oplus1\\oplus\\varepsilon$，$n=4$ では $1\\oplus\\varepsilon\\oplus\\eta\\oplus\\varepsilon\\eta$（$\\eta(\\sigma)=-1$，$\\eta(\\tau)=1$） (4) $\\rho_k$（$1\\le k<\\dfrac n2$）と，$1,\\varepsilon$，$n$ が偶数のときはさらに $\\eta,\\varepsilon\\eta$．単射であるものは $\\dfrac{\\phi(n)}2$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\rho_k(\\sigma)$ の固有ベクトルは $(1,\\mp i)$ で固有値 $e^{\\pm2\\pi ik/n}$．$\\rho_k(\\tau)$ はこの 2 つを入れ替えるので，両者が相異なる（$e^{2\\pi ik/n}\\neq e^{-2\\pi ik/n}$）とき共通の不変直線はない．等しいときは $\\rho_k(\\sigma)=\\pm E$ で可約．\n(2) $\\rho_{n-k}(\\sigma)=R_{-2\\pi k/n}=\\rho_k(\\tau)\\rho_k(\\sigma)\\rho_k(\\tau)^{-1}$，$\\rho_k(\\tau)$ で共役．\n(3) $n$ 奇数：$2\\cdot1+\\frac{n-1}2\\cdot4=2n$．偶数：$4+\\frac{n-2}2\\cdot4=2n$．"
+    "tex": "$\\rho_k(\\tau\\sigma^j)$ の行列式は $-1$ で，$\\rho_k(\\tau\\sigma^j)^2=E$ だから，固有値は $1,-1$ で，トレースは $0$ である．よって，$\\rho_k$ の指標 $\\chi_k$ は\n\\[\\chi_k(\\sigma^j)=2\\cos\\frac{2\\pi jk}n,\\qquad\\chi_k(\\tau\\sigma^j)=0.\\]\n\n(1) $\\rho_k(\\sigma)$ は，$v_\\pm=\\begin{pmatrix}1\\\\\\mp i\\end{pmatrix}$ を固有値 $e^{\\pm2\\pi ik/n}$ の固有ベクトルにもち，$\\rho_k(\\tau)v_\\pm=v_\\mp$ である．$2k$ が $n$ で割り切れなければ，2つの固有値は異なり，$\\rho_k(\\sigma)$ で保たれる1次元の部分空間は $\\mathbb Cv_+,\\mathbb Cv_-$ だけで，どちらも $\\rho_k(\\tau)$ で保たれないので，既約である．割り切れれば，$\\rho_k(\\sigma)=\\pm E$ なので，$\\rho_k(\\tau)$ の固有ベクトルの張る空間が保たれ，既約でない．よって，条件は，\\textbf{$\\boldsymbol{2k}$ が $\\boldsymbol n$ で割り切れないこと}である．\n\n(2) 同型なら $\\chi_k(\\sigma)=\\chi_l(\\sigma)$ から $\\cos\\frac{2\\pi k}n=\\cos\\frac{2\\pi l}n$ で，$k\\equiv\\pm l\\pmod n$．逆に，このとき $\\chi_k=\\chi_l$ なので，同型である．よって，条件は，\\textbf{$\\boldsymbol{k-l}$ または $\\boldsymbol{k+l}$ が $\\boldsymbol n$ で割り切れること}である．\n\n(3) $\\rho_k\\otimes\\rho_l$ の指標は $\\chi_k\\chi_l$ で，$\\tau\\sigma^j$ では $0$，$\\sigma^j$ では\n\\[4\\cos\\frac{2\\pi jk}n\\cos\\frac{2\\pi jl}n=2\\cos\\frac{2\\pi j(k+l)}n+2\\cos\\frac{2\\pi j(k-l)}n=\\chi_{k+l}(\\sigma^j)+\\chi_{k-l}(\\sigma^j)\\]\nなので，$\\boldsymbol{a=k+l,\\ b=k-l}$ とすればよい．\n\n$k=l=1$ とすると，$\\rho_1\\otimes\\rho_1\\cong\\rho_2\\oplus\\rho_0$ で，$\\rho_0(\\sigma)=E$ から $\\rho_0=1\\oplus\\varepsilon$ である．$n\\ge3$ なので，$4$ が $n$ で割り切れるのは $n=4$ のときだけである．よって，(1) から，$\\boldsymbol{n\\ne4}$ \\textbf{では} $\\boldsymbol{\\rho_2\\oplus1\\oplus\\varepsilon}$ が分解である．$n=4$ では $\\rho_2(\\sigma)=-E$ なので，$\\eta(\\sigma)=-1$，$\\eta(\\tau)=1$ として $\\rho_2=\\eta\\oplus\\varepsilon\\eta$ で，分解は $\\boldsymbol{1\\oplus\\varepsilon\\oplus\\eta\\oplus\\varepsilon\\eta}$ である．\n\n(4) 1次元の表現では，$\\sigma$ と $\\sigma^{-1}$ の値が等しいので $\\sigma$ の値は $\\pm1$，$\\tau$ の値も $\\pm1$ で，$\\sigma^n=1$ から，$n$ が奇数なら $\\sigma$ の値は $1$ である．よって，1次元の表現は，$n$ が奇数なら $1,\\varepsilon$ の $2$ 個，偶数なら $1,\\varepsilon,\\eta,\\varepsilon\\eta$ の $4$ 個である．(1)(2) から，$\\rho_k$（$1\\le k<\\frac n2$）は，既約で，互いに同型でない．次元の2乗の和は，$n$ が奇数なら $2+4\\cdot\\frac{n-1}2=2n$，偶数なら $4+4\\cdot\\frac{n-2}2=2n$ で，$D_n$ の位数に等しいので，これで全部である．すなわち，\\textbf{$\\boldsymbol{\\rho_k}$（$\\boldsymbol{1\\le k<\\frac n2}$）と，$\\boldsymbol{1,\\varepsilon}$，$\\boldsymbol n$ が偶数のときはさらに $\\boldsymbol{\\eta,\\varepsilon\\eta}$} である．\n\n1次元の表現では，$\\sigma^2$ の値は $1$ で，$n\\ge3$ から $\\sigma^2\\ne1$ なので，単射でない．$\\rho_k(\\tau\\sigma^j)$ の行列式は $-1$ なので $E$ でなく，$\\rho_k$ が単射であることは，$\\rho_k(\\sigma)$ の位数が $n$ であること，すなわち $k$ と $n$ が互いに素であることと同値である．$n\\ge3$ なので，$\\frac n2$ と $n$ は（$n$ が偶数のとき）互いに素でなく，$k$ と $n-k$ は同時に $n$ と互いに素だから，$1\\le k<\\frac n2$ での個数は $\\boldsymbol{\\frac{\\phi(n)}2}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\rho_k(\\sigma)$ の固有ベクトルは $(1,\\mp i)$ で固有値 $e^{\\pm2\\pi ik/n}$．$\\rho_k(\\tau)$ はこの 2 つを入れ替えるので，両者が相異なる（$e^{2\\pi ik/n}\\neq e^{-2\\pi ik/n}$）とき共通の不変直線はない．等しいときは $\\rho_k(\\sigma)=\\pm E$ で可約．\n(2) $\\rho_{n-k}(\\sigma)=R_{-2\\pi k/n}=\\rho_k(\\tau)\\rho_k(\\sigma)\\rho_k(\\tau)^{-1}$，$\\rho_k(\\tau)$ で共役．\n(3) $n$ 奇数：$2\\cdot1+\\frac{n-1}2\\cdot4=2n$．偶数：$4+\\frac{n-2}2\\cdot4=2n$．"
+   "tex": "$\\rho_k(\\sigma)$ の固有値は $e^{\\pm2\\pi ik/n}$ で，$\\rho_k(\\tau)$ は2つの固有ベクトルを入れ替える．(2)(3) では，指標 $\\operatorname{tr}\\rho_k(\\sigma^j)=2\\cos\\dfrac{2\\pi jk}n$ を使う．"
   },
   "methods": [],
   "tags": [

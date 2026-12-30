@@ -13113,23 +13113,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$f\\in L^p\\iff|\\int_a^bf|^p\\le(g(b)-g(a))|b-a|^{p-1}$（$g$ 単調増加），$p=2$ で $g=\\int_0^xf^2$",
-  "topic": "$f\\in L^p\\iff|\\int_a^bf|^p\\le(g(b)-g(a))|b-a|^{p-1}$（$g$ 単調増加），$p=2$ で $g=\\int_0^xf^2$",
+  "theme": "増分の大きさと $L^p$ に属する関数",
+  "topic": "増分の大きさと $L^p$ に属する関数",
   "statement": {
-   "tex": "$f\\in L^1[0,1]$，$1<p<\\infty$ とする．\n\\begin{enumerate}\n  \\item $f\\in L^2$ $\\iff$ $\\left|\\int_a^bf\\right|^2\\le(g(b)-g(a))|b-a|$ となる単調増加な $g$ が存在する，を示せ．\n  \\item (1) を $L^p$ に一般化せよ．\n\\end{enumerate}"
+   "tex": "$1<p<\\infty$ とする．実数値関数 $F$ と，$[0,1]$ の分割 $\\Delta:0=x_0<x_1<\\dots<x_m=1$ に対し\n\\[V_p(F,\\Delta)=\\sum_{i=1}^m\\frac{|F(x_i)-F(x_{i-1})|^p}{(x_i-x_{i-1})^{p-1}}\\]\nとおく（$p=1$ のときも同じ式で定める）．単調に増加する関数は，ほとんどすべての点で微分可能で，$\\displaystyle\\int_0^1g^\\prime dx\\le g(1)-g(0)$ であることを用いてよい．\n\\begin{enumerate}\n\\item $f\\in L^1[0,1]$ とする．$f\\in L^p[0,1]$ であることは，$\\left|\\displaystyle\\int_a^bf\\,dx\\right|^p\\le\\{g(b)-g(a)\\}(b-a)^{p-1}$（$0\\le a<b\\le1$）をみたす，広義に増加する関数 $g:[0,1]\\to\\mathbb R$ があることと同値であることを示せ．\n\\item $f\\in L^p[0,1]$ とする．(1) の不等式をみたす，広義に増加する $g$ のすべてについての，$g(1)-g(0)$ の最小値を求めよ．\n\\item $F:[0,1]\\to\\mathbb R$ を任意の関数とし，ある $K$ について，すべての分割 $\\Delta$ で $V_p(F,\\Delta)\\le K$ であるとする．$F$ は絶対連続で，$F^\\prime\\in L^p[0,1]$，$\\displaystyle\\int_0^1|F^\\prime|^pdx\\le K$ であることを示せ．\n\\item すべての分割 $\\Delta$ で $V_1(F,\\Delta)\\le K$ であるが，絶対連続でない連続関数 $F$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\left|\\int_a^bf\\right|^p\\le(g(b)-g(a))|b-a|^{p-1}$"
+   "tex": "(1)(3) 証明 (2) $\\displaystyle\\int_0^1|f|^pdx$ (4) 例：カントール関数"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\Rightarrow$：$g(x)=\\int_0^x|f|^p$ とヘルダー．\n$\\Leftarrow$：$g'$ は a.e. 存在し可積分，$\\left|\\frac1h\\int_x^{x+h}f\\right|^p\\le\\frac{g(x+h)-g(x)}h$ で $h\\to0$ として $|f|^p\\le g'$．"
+    "tex": "$\\frac1p+\\frac1q=1$ とする．\n\n(1) $f\\in L^p$ なら，$g(x)=\\int_0^x|f|^pdy$ とすると，ヘルダーの不等式から $\\left|\\int_a^bf\\,dx\\right|^p\\le\\int_a^b|f|^pdx\\cdot(b-a)^{p/q}$ で，$\\frac pq=p-1$ なので，不等式が成り立つ．\n\n逆に，$g$ があるとする．$0<x<x+h<1$ のとき，不等式を $h^p$ で割ると\n\\[\\left|\\frac1h\\int_x^{x+h}f\\,dy\\right|^p\\le\\frac{g(x+h)-g(x)}h.\\]\nほとんどすべての $x$ で，$h\\to+0$ のとき，左辺は $|f(x)|^p$ に，右辺は $g'(x)$ に近づくので，$|f|^p\\le g'$．よって $\\int_0^1|f|^pdx\\le\\int_0^1g'dx\\le g(1)-g(0)<\\infty$ で，$f\\in L^p$ である．\n\n(2) (1) の後半から，条件をみたす $g$ について $g(1)-g(0)\\ge\\int_0^1|f|^pdx$ で，$g(x)=\\int_0^x|f|^pdy$ では等号が成り立つ．よって，最小値は $\\boldsymbol{\\int_0^1|f|^pdx}$ である．\n\n(3) $(a_1,b_1),\\dots,(a_l,b_l)$ を，$[0,1]$ の中の互いに交わらない開区間とする．これらの端点と $0,1$ を分点とする分割を考えると，和の各項は $0$ 以上なので，$\\sum_i\\frac{|F(b_i)-F(a_i)|^p}{(b_i-a_i)^{p-1}}\\le K$ である．$(b_i-a_i)^{1/q}\\cdot(b_i-a_i)^{-1/q}=1$ として，ヘルダーの不等式から（$\\frac pq=p-1$）\n\\[\\sum_i|F(b_i)-F(a_i)|\\le\\left(\\sum_i\\frac{|F(b_i)-F(a_i)|^p}{(b_i-a_i)^{p-1}}\\right)^{1/p}\\left(\\sum_i(b_i-a_i)\\right)^{1/q}\\le K^{1/p}\\left(\\sum_i(b_i-a_i)\\right)^{1/q}.\\]\n右辺は，$\\sum(b_i-a_i)$ を小さくすると，いくらでも小さくなるので，$F$ は絶対連続である．よって，$f=F'\\in L^1$ で，$F(b)-F(a)=\\int_a^bf\\,dx$ である．\n\n$g(0)=0$ とし，$0<x\\le1$ に対し，$g(x)$ を，$[0,x]$ の分割についての同じ形の和の上限とする．$[0,x]$ の分割は，$1$ を分点に加えて $[0,1]$ の分割になるので，$g(x)\\le K$ である．$a<b$ のとき，$[0,a]$ の分割に $b$ を加えると $[0,b]$ の分割になるので，$g(b)\\ge g(a)+\\frac{|F(b)-F(a)|^p}{(b-a)^{p-1}}$．よって，$g$ は広義に増加し，(1) の不等式をみたす．(1)(2) から，$f\\in L^p$，$\\int_0^1|f|^pdx\\le g(1)-g(0)\\le K$ である．\n\n(4) $\\boldsymbol F$ \\textbf{をカントール関数}とする．$F$ は連続で広義に増加し，$F(0)=0$，$F(1)=1$ なので，すべての分割で $V_1(F,\\Delta)=\\sum\\{F(x_i)-F(x_{i-1})\\}=1$ である．一方，$F$ は，カントール集合の補集合の各区間の上で一定なので，ほとんどすべての点で $F'=0$ である．絶対連続なら $1=F(1)-F(0)=\\int_0^1F'dx=0$ となって矛盾するので，$F$ は絶対連続でない．"
    }
   ],
   "idea": {
-   "tex": "$\\Rightarrow$：$g(x)=\\int_0^x|f|^p$ とヘルダー．\n$\\Leftarrow$：$g'$ は a.e. 存在し可積分，$\\left|\\frac1h\\int_x^{x+h}f\\right|^p\\le\\frac{g(x+h)-g(x)}h$ で $h\\to0$ として $|f|^p\\le g'$．"
+   "tex": "(1) では，ヘルダーの不等式と，ほとんどすべての点で $f(x)=\\displaystyle\\lim_{h\\to+0}\\frac1h\\int_x^{x+h}f\\,dy$ であることを使う．(3) では，$[0,x]$ の分割についての和の上限を $g(x)$ とする．"
   },
   "methods": [],
   "tags": [

@@ -7553,23 +7553,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "フロケ変換による定係数化とマルクス・山辺の例（瞬間固有値が安定でも解が増大する）",
-  "topic": "フロケ変換による定係数化とマルクス・山辺の例（瞬間固有値が安定でも解が増大する）",
+  "theme": "周期的な係数をもつ線形方程式の安定性",
+  "topic": "周期的な係数をもつ線形方程式の安定性",
   "statement": {
-   "tex": "$A(t)=\\begin{pmatrix}-1+\\frac32\\cos^2t & 1-\\frac32\\cos t\\sin t\\\\ -1-\\frac32\\sin t\\cos t & -1+\\frac32\\sin^2t\\end{pmatrix}$ とし，$x'=A(t)x$ を考える（$A$ は周期 $\\pi$，したがって周期 $2\\pi$ でもある）．\n\\begin{enumerate}\n\\item 各 $t$ で $A(t)$ の固有値は $t$ によらず実部が負であることを示せ．\n\\item $R(t)=\\begin{pmatrix}\\cos t&\\sin t\\\\-\\sin t&\\cos t\\end{pmatrix}$ とし $x=R(t)y$ とおくとき，$y$ のみたす方程式が定係数系 $y'=By$ になることを示し $B$ を求めよ．\n\\item 周期 $2\\pi$ に関するモノドロミー行列の固有値（特性乗数）を求め，$t\\to\\infty$ で非有界な解が存在することを示せ．\n\\end{enumerate}"
+   "tex": "$a$ を実数とし\n\\[A(t)=\\begin{pmatrix}-1+a\\cos^2t&1-a\\cos t\\sin t\\\\-1-a\\cos t\\sin t&-1+a\\sin^2t\\end{pmatrix}\\]\nとおき，微分方程式 $x^\\prime=A(t)x$（$x(t)\\in\\mathbb R^2$）を考える．$|x|$ はユークリッドの長さとする．\n\\begin{enumerate}\n\\item すべての $t$ で，$A(t)$ の固有値の実部がすべて負となるための，$a$ の条件を求めよ．\n\\item $R(t)=\\begin{pmatrix}\\cos t&\\sin t\\\\-\\sin t&\\cos t\\end{pmatrix}$ とし，$x=R(t)y$ とおく．$y$ のみたす微分方程式を求めよ．\n\\item すべての解が $t\\to\\infty$ で $0$ に近づくための，$a$ の条件を求めよ．また，(1) の条件をみたすが，$t\\ge0$ で有界でない解があるための，$a$ の条件を求めよ．\n\\item $B(t)$ を，$t\\ge0$ で連続な，実数を成分とする $n$ 次の正方行列とし，対称行列 $\\dfrac12\\{B(t)+\\,^tB(t)\\}$ の最大の固有値を $\\mu(t)$ とする．$x^\\prime=B(t)x$ の解は $|x(t)|\\le|x(0)|\\exp\\displaystyle\\int_0^t\\mu(\\tau)d\\tau$（$t\\ge0$）をみたすことを示せ．また，$B(t)=A(t)$ のときの $\\mu(t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{tr}A=-\\frac12$，$\\det A=\\frac12$ より固有方程式 $2\\lambda^2+\\lambda+1=0$，$\\lambda=\\frac{-1\\pm i\\sqrt7}{4}$ で実部 $-\\frac14<0$．　(2) $y'=R^{-1}(AR-R')y$ を計算して $B=\\begin{pmatrix}\\frac12&0\\\\0&-1\\end{pmatrix}$．　(3) 基本行列 $X(t)=R(t)e^{tB}$，$R(t+2\\pi)=R(t)$ より $M=e^{2\\pi B}$，乗数は $e^{\\pi},e^{-2\\pi}$．$e^{\\pi}>1$ に対応する解 $x=e^{t/2}(\\cos t,-\\sin t)^{T}$（符号を変えた $e^{t/2}(-\\cos t,\\sin t)^T$ も解）は $|x|=e^{t/2}\\to\\infty$．"
+   "tex": "(1) $a<2$ (2) $y^\\prime=\\begin{pmatrix}a-1&0\\\\0&-1\\end{pmatrix}y$ (3) $a<1$，$1<a<2$ (4) 証明，$\\mu(t)=\\max\\{a-1,-1\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x=\\Phi(t)y$ により $y'=\\Phi^{-1}(A\\Phi-\\Phi')y$ となる．周期行列 $\\Phi=R$ で定係数化でき，乗数は $e^{2\\pi B}$ の固有値で決まり，瞬間固有値では安定性は判定できない．"
+    "tex": "$c=\\cos t$，$s=\\sin t$ と書く．\n\n(1) $\\operatorname{tr}A(t)=a-2$，\n\\[\\det A(t)=(1-ac^2)(1-as^2)+(1-acs)(1+acs)=1-a+a^2c^2s^2+1-a^2c^2s^2=2-a.\\]\n固有値は $\\lambda^2+(2-a)\\lambda+(2-a)=0$ の解である．実数係数の2次方程式 $\\lambda^2+\\beta\\lambda+\\gamma=0$ の解の実部がすべて負であることは，$\\beta>0$，$\\gamma>0$ と同値なので，条件は $\\boldsymbol{a<2}$ である．\n\n(2) $R'y+Ry'=ARy$ から $y'=R^{-1}(AR-R')y$ である．$r_1=\\begin{pmatrix}c\\\\-s\\end{pmatrix}$，$r_2=\\begin{pmatrix}s\\\\c\\end{pmatrix}$ を $R$ の列とし，$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ とすると，$A(t)=-E+J+a\\,r_1\\,^tr_1$ である（$r_1\\,^tr_1=\\begin{pmatrix}c^2&-cs\\\\-cs&s^2\\end{pmatrix}$）．また，$r_1'=\\begin{pmatrix}-s\\\\-c\\end{pmatrix}=Jr_1$，$r_2'=\\begin{pmatrix}c\\\\-s\\end{pmatrix}=Jr_2$ なので，$R'=JR$．$r_1,r_2$ は正規直交基底だから，$AR-R'$ の列は $(a-1)r_1$，$-r_2$ で\n\\[\\boldsymbol{y'=\\begin{pmatrix}a-1&0\\\\0&-1\\end{pmatrix}y}.\\]\n\n(3) $y(t)=\\begin{pmatrix}p\\,e^{(a-1)t}\\\\q\\,e^{-t}\\end{pmatrix}$（$p,q$ は定数）で，$R(t)$ は直交行列なので $|x(t)|=|y(t)|$ である．よって，すべての解が $0$ に近づくための条件は $a-1<0$，すなわち $\\boldsymbol{a<1}$ である．また，$t\\ge0$ で有界でない解があることは $a>1$ と同値なので，(1) と合わせて，条件は $\\boldsymbol{1<a<2}$ である．\n\n(4) $S(t)=\\frac12\\{B(t)+\\,^tB(t)\\}$ とすると\n\\[\\frac d{dt}|x|^2=2\\,^txB(t)x=2\\,^txS(t)x\\le2\\mu(t)|x|^2.\\]\n$\\mu(t)$ は連続（対称行列の最大の固有値は，$|v|=1$ での $\\,^tvS(t)v$ の最大値なので，$S(t)$ について連続）だから，$|x(t)|^2\\exp\\left(-2\\int_0^t\\mu(\\tau)d\\tau\\right)$ の導関数は $0$ 以下で，この関数は増加しない．よって，不等式が成り立つ．\n\n$B(t)=A(t)$ のとき，$J$ は交代行列なので $S(t)=-E+a\\,r_1\\,^tr_1$ で，$S(t)r_1=(a-1)r_1$，$S(t)r_2=-r_2$ である．よって $\\boldsymbol{\\mu(t)=\\max\\{a-1,-1\\}}$ である．"
    }
   ],
   "idea": {
-   "tex": "$x=\\Phi(t)y$ により $y'=\\Phi^{-1}(A\\Phi-\\Phi')y$ となる．周期行列 $\\Phi=R$ で定係数化でき，乗数は $e^{2\\pi B}$ の固有値で決まり，瞬間固有値では安定性は判定できない．"
+   "tex": "(1) では，$A(t)$ のトレースと行列式が $t$ によらないことを使う．(4) では，$|x|^2$ を微分する．$A(t)$ の対称部分は，$-E$ と，階数が $1$ 以下の対称行列の和である．"
   },
   "methods": [],
   "tags": [
