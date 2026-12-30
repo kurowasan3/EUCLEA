@@ -9872,23 +9872,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "ドリフト付きブラウン運動の最大値の分布（鏡像原理と測度変換）",
-  "topic": "ドリフト付きブラウン運動の最大値の分布（鏡像原理と測度変換）",
+  "theme": "ドリフトのあるブラウン運動の最大値",
+  "topic": "ドリフトのあるブラウン運動の最大値",
   "statement": {
-   "tex": "$W$ を $W(0)=0$ の標準ウィーナー過程，$M_t=\\max_{0\\le s\\le t}W(s)$ とする．\n\\begin{enumerate}\n\\item $a>0$，$b\\le a$ のとき $\\Pr\\{M_t\\ge a,\\ W(t)\\le b\\}=\\Pr\\{W(t)\\ge2a-b\\}$ を示し，$M_t$ の密度と $E M_t$ を求めよ．\n\\item $X(s)=W(s)+\\mu s$ について，(1) の結合分布に $e^{\\mu W(t)-\\mu^2t/2}$ を掛ける測度変換を用いて\n$\\Pr\\{\\max_{s\\le t}X(s)\\ge a\\}=\\bar\\Phi\\!\\left(\\dfrac{a-\\mu t}{\\sqrt t}\\right)+e^{2\\mu a}\\bar\\Phi\\!\\left(\\dfrac{a+\\mu t}{\\sqrt t}\\right)$ を示せ（$\\bar\\Phi=1-\\Phi$）．\n\\item $\\mu<0$ のとき，$X$ がいつかは $a$ に到達する確率を求めよ．\n\\end{enumerate}"
+   "tex": "$W(s)$（$s\\ge0$）を，$W(0)=0$ の標準ブラウン運動とし，$\\mu$ を実数，$X(s)=W(s)+\\mu s$ とおく．$t>0$ とし，$\\overline\\Phi(x)$ を，標準正規分布に従う確率変数が $x$ 以上となる確率とする．時刻 $t$ までの道の有界な関数 $F$ について，$E[F(X)]=E[F(W)e^{\\mu W(t)-\\mu^2t/2}]$ であることと，$W$ が初めて $a$ に達した時刻から先の道を，$a$ に関して折り返しても，分布は変わらないことを用いてよい．$a>0$ とする．\n\\begin{enumerate}\n\\item $b\\le a$ のとき，$P\\left(\\displaystyle\\max_{0\\le s\\le t}W(s)\\ge a,\\ W(t)\\le b\\right)=P(W(t)\\ge2a-b)$ を示せ．また，$E\\left[\\displaystyle\\max_{0\\le s\\le t}W(s)\\right]$ を求めよ．\n\\item $b<a$ とする．$X(t)=b$ のときに，$\\displaystyle\\max_{0\\le s\\le t}X(s)\\ge a$ となる条件つき確率を求めよ．\n\\item $P\\left(\\displaystyle\\max_{0\\le s\\le t}X(s)\\ge a\\right)=\\overline\\Phi\\left(\\frac{a-\\mu t}{\\sqrt t}\\right)+e^{2\\mu a}\\,\\overline\\Phi\\left(\\frac{a+\\mu t}{\\sqrt t}\\right)$ を示せ．\n\\item $\\mu<0$ とする．$S=\\displaystyle\\sup_{s\\ge0}X(s)$ の分布と，$E[S]$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $T_a$ 以後の道を $a$ で折り返すと $\\{M_t\\ge a,W(t)\\le b\\}$ と $\\{W(t)\\ge2a-b\\}$ が 1 対 1 に対応する．$M_t$ の密度は $\\sqrt{\\dfrac{2}{\\pi t}}e^{-a^2/(2t)}$ $(a>0)$，$E M_t=\\sqrt{2t/\\pi}$．　(2) $\\Pr\\{X(t)\\ge a\\}+\\int_{-\\infty}^ae^{\\mu b-\\mu^2t/2}\\varphi_t(2a-b)\\,db$ の第 2 項が $e^{2\\mu a}\\bar\\Phi((a+\\mu t)/\\sqrt t)$ になる．　(3) $t\\to\\infty$ で $e^{2\\mu a}=e^{-2|\\mu|a}$．"
+   "tex": "(1) 証明，$\\sqrt{\\dfrac{2t}\\pi}$ (2) $e^{-2a(a-b)/t}$ (3) 証明 (4) $P(S\\ge a)=e^{-2|\\mu|a}$（$a>0$），すなわち平均 $\\dfrac1{2|\\mu|}$ の指数分布，$E[S]=\\dfrac1{2|\\mu|}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ドリフトなしの鏡像原理で $(M_t,W(t))$ の結合分布を出し，ギルサノフ型の重みで傾ける．$\\mu=0$ で原題の $2\\Pr\\{W(t)\\ge a\\}$ に戻る．sympy 数値積分とモンテカルロで確認した．"
+    "tex": "$W(t)$ の密度を $p_t(x)=\\frac1{\\sqrt{2\\pi t}}e^{-x^2/(2t)}$ とし，$M=\\max_{0\\le s\\le t}W(s)$ とする．\n\n(1) $W$ が初めて $a$ に達する時刻から先の道を $a$ に関して折り返した道を $\\widetilde W$ とする．$M\\ge a$ のとき，$\\widetilde W(t)=2a-W(t)$ である．$\\widetilde W$ は $W$ と同じ分布に従い，最大値が $a$ 以上かどうかは折り返しで変わらない（どちらの道も，同じ時刻に初めて $a$ に達する）ので\n\\[P(M\\ge a,\\ W(t)\\le b)=P(M\\ge a,\\ \\widetilde W(t)\\ge2a-b)=P(M\\ge a,\\ W(t)\\ge2a-b)\\]\nである．$2a-b\\ge a$ なので，$W(t)\\ge2a-b$ なら $M\\ge a$ で，右辺は $P(W(t)\\ge2a-b)$ である．\n\n$b=a$ とすると，$P(M\\ge a)=P(M\\ge a,W(t)\\le a)+P(W(t)>a)=2P(W(t)\\ge a)=P(|W(t)|\\ge a)$ である．よって，$M$ は $|W(t)|$ と同じ分布に従い，$E[M]=E|W(t)|=2\\int_0^\\infty xp_t(x)\\,dx=2\\sqrt{\\frac t{2\\pi}}=\\boldsymbol{\\sqrt{\\frac{2t}\\pi}}$ である．\n\n(2) (1) の式を $b$ で微分すると，$W(t)$ が $b$ の近くにあり，$M\\ge a$ となる確率の密度は $p_t(2a-b)$ である．よって，$\\mu=0$ のとき，条件つき確率は\n\\[\\frac{p_t(2a-b)}{p_t(b)}=\\exp\\left(-\\frac{(2a-b)^2-b^2}{2t}\\right)=e^{-2a(a-b)/t}\\]\nである．一般の $\\mu$ では，与えられた事実から，$X(t)$ が $b$ の近くにあり，最大値が $a$ 以上となる確率の密度は $e^{\\mu b-\\mu^2t/2}p_t(2a-b)$，$X(t)$ の密度は $e^{\\mu b-\\mu^2t/2}p_t(b)$ なので，比は同じである．よって，条件つき確率は $\\boldsymbol{e^{-2a(a-b)/t}}$ である．\n\n(3) $X(t)\\ge a$ なら，最大値は $a$ 以上である．$X(t)$ の密度は $p_t(b-\\mu t)$ なので，(2) から\n\\[P\\left(\\max_{0\\le s\\le t}X(s)\\ge a\\right)=P(X(t)\\ge a)+\\int_{-\\infty}^ae^{-2a(a-b)/t}p_t(b-\\mu t)\\,db\\]\nである．第1項は $\\overline\\Phi\\left(\\frac{a-\\mu t}{\\sqrt t}\\right)$ である．$(b-\\mu t)^2+4a(a-b)=(b-2a-\\mu t)^2-4a\\mu t$ なので，第2項の被積分関数は $e^{2\\mu a}p_t(b-2a-\\mu t)$ で，積分は\n\\[e^{2\\mu a}P(2a+\\mu t+W(t)\\le a)=e^{2\\mu a}P(W(t)\\le-a-\\mu t)=e^{2\\mu a}\\,\\overline\\Phi\\left(\\frac{a+\\mu t}{\\sqrt t}\\right)\\]\nである．よって示された．\n\n(4) $a'>0$ とする．$t\\to\\infty$ のとき，事象 $\\left\\{\\max_{0\\le s\\le t}X(s)\\ge a'\\right\\}$ は増大し，その和は，$X$ がいつかは $a'$ に達する事象である．$\\mu<0$ なので，$\\frac{a'-\\mu t}{\\sqrt t}\\to\\infty$，$\\frac{a'+\\mu t}{\\sqrt t}\\to-\\infty$ で，(3) から，この確率は $e^{2\\mu a'}=e^{-2|\\mu|a'}$ である．$S>a'$ なら $X$ は $a'$ に達し，$a'$ に達すれば $S\\ge a'$ なので，$P(S>a')\\le e^{-2|\\mu|a'}\\le P(S\\ge a')$ である．$e^{-2|\\mu|a'}$ は $a'$ について連続なので，$a'$ を $a$ に下と上から近づけて，$P(S\\ge a)=\\boldsymbol{e^{-2|\\mu|a}}$（$a>0$）である．すなわち，$S$ は平均 $\\frac1{2|\\mu|}$ の指数分布に従い，$E[S]=\\int_0^\\infty P(S\\ge a)\\,da=\\boldsymbol{\\frac1{2|\\mu|}}$ である．"
    }
   ],
   "idea": {
-   "tex": "ドリフトなしの鏡像原理で $(M_t,W(t))$ の結合分布を出し，ギルサノフ型の重みで傾ける．$\\mu=0$ で原題の $2\\Pr\\{W(t)\\ge a\\}$ に戻る．sympy 数値積分とモンテカルロで確認した．"
+   "tex": "(2) では，まず $\\mu=0$ の場合を (1) から求め，$e^{\\mu W(t)-\\mu^2t/2}$ が $W(t)$ だけで決まることを使う．(3) では，(2) の確率を $X(t)$ の密度で積分する．"
   },
   "methods": [],
   "tags": [

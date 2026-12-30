@@ -10608,23 +10608,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "ポアンカレ・ベンディクソンと一意な周期軌道：$\\dot r=r(1-r^2(1+\\sin^2\\theta))$，$\\dot\\theta=1$；$w=1/r^2$ は線形方程式で周期解 $r^2=1/(\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}{4})$",
-  "topic": "ポアンカレ・ベンディクソンと一意な周期軌道：$\\dot r=r(1-r^2(1+\\sin^2\\theta))$，$\\dot\\theta=1$；$w=1/r^2$ は線形方程式で周期解 $r^2=1/(\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}{4})$",
+  "theme": "平面の微分方程式系の周期軌道",
+  "topic": "平面の微分方程式系の周期軌道",
   "statement": {
-   "tex": "$\\dot x=x-y-x(x^2+2y^2)$，$\\dot y=x+y-y(x^2+2y^2)$ を考える．\n\\begin{enumerate}\n  \\item 極座標で $\\dot r$，$\\dot\\theta$ を求め，原点が唯一の平衡点であることを示せ．\n  \\item 円環 $\\frac1{\\sqrt2}\\le r\\le1$ が正不変であることを示し，周期軌道の存在を示せ．\n  \\item $w=1/r^2$ とおいて $\\theta$ についての線形方程式に帰着させ，周期軌道が一意であることを示しその式を求めよ．\n\\end{enumerate}"
+   "tex": "微分方程式系 $\\dfrac{dx}{dt}=x-y-x(x^2+2y^2)$，$\\dfrac{dy}{dt}=x+y-y(x^2+2y^2)$ を考える．$x=r\\cos\\theta$，$y=r\\sin\\theta$ とする．\n\\begin{enumerate}\n\\item $\\dfrac{dr}{dt},\\dfrac{d\\theta}{dt}$ を $r,\\theta$ で表せ．また，平衡点をすべて求めよ．\n\\item 原点以外の点を通る解について，$w=\\dfrac1{r^2}$ を $\\theta$ の関数とみて，$w$ がみたす微分方程式を求め，その一般解を求めよ．\n\\item 原点以外の周期軌道は，ただ1つであることを示し，その軌道を $x,y$ の方程式で表せ．また，その軌道が囲む部分の面積を求めよ．\n\\item (3) の周期軌道を $\\gamma$ とする．$t=0$ で，原点でも $\\gamma$ の点でもない点を通る解は，$t\\to\\infty$ のとき $\\gamma$ に近づくことを示せ．また，$t$ を $0$ から減らしていくときの振る舞いを，$\\gamma$ の内側から出る場合と外側から出る場合に分けて答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dot r=r(1-r^2(1+\\sin^2\\theta))$，$\\dot\\theta=1$　(2) $r=\\frac1{\\sqrt2}$ で $\\dot r\\ge0$，$r=1$ で $\\dot r\\le0$；境界で等号は孤立点のみで内向き，ポアンカレ・ベンディクソン　(3) $\\frac{dw}{d\\theta}=-2w+3-\\cos2\\theta$；周期解は $w=\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}{4}$ のみ（同次解 $Ce^{-2\\theta}$ は周期的でない）"
+   "tex": "(1) $\\dfrac{dr}{dt}=r\\{1-r^2(1+\\sin^2\\theta)\\}$，$\\dfrac{d\\theta}{dt}=1$，原点だけ (2) $\\dfrac{dw}{d\\theta}=-2w+3-\\cos2\\theta$，$w=\\dfrac32-\\dfrac{\\cos2\\theta+\\sin2\\theta}4+Ce^{-2\\theta}$ (3) 証明，$5x^2-2xy+7y^2=4$，$\\dfrac{4\\pi}{\\sqrt{34}}$ (4) 証明；内側：$t\\to-\\infty$ のとき原点に近づく，外側：ある有限の負の時刻に近づくとき，原点からの距離が無限大になる"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=r^2$ のベルヌーイ型方程式を $w=1/u$ で線形化．"
+    "tex": "(1) $r\\frac{dr}{dt}=x\\frac{dx}{dt}+y\\frac{dy}{dt}=r^2-r^2(x^2+2y^2)$，$r^2\\frac{d\\theta}{dt}=x\\frac{dy}{dt}-y\\frac{dx}{dt}=r^2$ なので，$x^2+2y^2=r^2(1+\\sin^2\\theta)$ から\n\\[\\boldsymbol{\\frac{dr}{dt}=r\\{1-r^2(1+\\sin^2\\theta)\\}},\\qquad\\boldsymbol{\\frac{d\\theta}{dt}=1}\\]\nである．$r>0$ では $\\frac{d\\theta}{dt}=1\\ne0$ なので，平衡点は\\textbf{原点だけ}である．\n\n(2) $\\frac{d\\theta}{dt}=1$ なので\n\\[\\frac{dw}{d\\theta}=-\\frac2{r^3}\\frac{dr}{dt}=-2w+2(1+\\sin^2\\theta)=\\boldsymbol{-2w+3-\\cos2\\theta}\\]\nである．$w=\\frac32+A\\cos2\\theta+B\\sin2\\theta$ を代入すると，$2B=-2A-1$，$-2A=-2B$ なので，$A=B=-\\frac14$ である．同次方程式の解は $Ce^{-2\\theta}$ なので，一般解は $\\boldsymbol{w=\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}4+Ce^{-2\\theta}}$ である．\n\n(3) $\\frac{d\\theta}{dt}=1$ なので，原点以外の周期軌道は原点のまわりを回る．解が周期 $T>0$ をもつとすると，$T=2\\pi m$（$m$ は正の整数）で，$w(\\theta+2\\pi m)=w(\\theta)$ から $C=0$ である．逆に，$C=0$ のとき，$w\\ge\\frac32-\\frac{\\sqrt2}4>0$ なので，$r=w^{-1/2}$ は周期 $2\\pi$ の解を与える．よって，周期軌道はただ1つである．$r^2w=1$ から\n\\[\\frac32(x^2+y^2)-\\frac14(x^2-y^2)-\\frac12xy=1,\\qquad\\text{すなわち}\\quad\\boldsymbol{5x^2-2xy+7y^2=4}\\]\nである．これは楕円で，行列 $\\frac14\\begin{pmatrix}5&-1\\\\-1&7\\end{pmatrix}$ の行列式は $\\frac{34}{16}$ なので，面積は $\\frac\\pi{\\sqrt{34/16}}=\\boldsymbol{\\frac{4\\pi}{\\sqrt{34}}}$ である．\n\n(4) $w_0(\\theta)=\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}4$ とする．$t=0$ での角を $\\theta_0$ とすると，$\\theta=\\theta_0+t$，$w=w_0(\\theta)+Ce^{-2\\theta}$ で，内側から出るとき $w>w_0$ なので $C>0$，外側から出るとき $C<0$ である．\n\n$t$ が増えるとき，$C<0$ でも，$w(\\theta_0)>0$ と $w=w_0+Ce^{-2\\theta}$ について，$w=0$ となる点では $\\frac{dw}{d\\theta}=3-\\cos2\\theta>0$ なので，$w$ が正から $0$ になることはない．よって，解はすべての $t\\ge0$ で存在し，$w-w_0=Ce^{-2\\theta}\\to0$ なので，$r$ と，同じ角の $\\gamma$ の点の原点からの距離 $w_0^{-1/2}$ の差は $0$ に収束する．すなわち，解は $\\gamma$ に近づく．\n\n$t$ を減らすとき，\\textbf{内側から出る場合}は，$C>0$ なので，$w>0$ のまま $t\\to-\\infty$ で $w\\to\\infty$，すなわち $r\\to0$ となり，\\textbf{原点に近づく}．\\textbf{外側から出る場合}は，$C<0$ で，$w_0$ は有界なので，$t$ を減らすと，ある有限の時刻 $t_1<0$ で，初めて $w=0$ となる．$t\\to t_1+0$ のとき $r=w^{-1/2}\\to\\infty$ なので，\\textbf{有限の時刻に近づくとき，原点からの距離が無限大になる}．"
    }
   ],
   "idea": {
-   "tex": "$u=r^2$ のベルヌーイ型方程式を $w=1/u$ で線形化．"
+   "tex": "(3) では，$w$ が $\\theta$ について周期 $2\\pi$ をもつ条件を考える．(4) では，一般解の $Ce^{-2\\theta}$ の項の符号と大きさを調べる．"
   },
   "methods": [],
   "tags": [

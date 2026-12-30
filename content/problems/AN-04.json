@@ -5970,23 +5970,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "共役を含む周回積分と (sin x/x)^4 の積分",
-  "topic": "共役を含む周回積分と (sin x/x)^4 の積分",
+  "theme": "共役を含む周回積分と $\\left(\\dfrac{\\sin x}x\\right)^n$ の積分",
+  "topic": "共役を含む周回積分と $\\left(\\dfrac{\\sin x}x\\right)^n$ の積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $\\displaystyle\\oint_{|z|=1}\\frac{z^4}{(2\\bar z^2+3)^2(\\bar z^3+2)^2}\\,dz$ を計算せよ（被積分関数は有理型でない）．\n\\item 留数計算により $\\displaystyle\\int_0^\\infty\\left(\\frac{\\sin x}{x}\\right)^4dx$ を求めよ．\n\\item (2) と同じ方法で $\\displaystyle\\int_0^\\infty\\left(\\frac{\\sin x}{x}\\right)^3dx$ を求め，比較せよ．\n\\end{enumerate}"
+   "tex": "積分の向きは，円周では正の向きとする．$n\\ge2$ を整数とし，$I_n=\\displaystyle\\int_0^\\infty\\left(\\frac{\\sin x}x\\right)^n\\,dx$ とおく．\n\\begin{enumerate}\n\\item $\\displaystyle\\oint_{|z|=1}\\frac{z^4}{(2\\overline z^2+3)^2(\\overline z^3+2)^2}\\,dz$ を求めよ．\n\\item $a$ を実数とし，直線 $\\operatorname{Im}z=1$ を左から右へ進む積分を考える．$\\displaystyle\\int_{\\operatorname{Im}z=1}\\frac{e^{iaz}}{z^n}\\,dz$ を，$a\\ge0$ のときと $a<0$ のときに分けて求めよ．\n\\item $I_n=\\dfrac\\pi{2^n(n-1)!}\\displaystyle\\sum_{0\\le k<n/2}(-1)^k\\binom nk(n-2k)^{n-1}$ を示し，$I_3,I_4$ を求めよ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}\\sqrt n\\,I_n$ を求めよ．$0\\le x\\le1$ のとき $\\dfrac{\\sin x}x\\le e^{-x^2/6}$ であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac{2\\pi i}{27}$　(2) $\\dfrac{\\pi}{3}$　(3) $\\dfrac{3\\pi}{8}$"
+   "tex": "(1) $\\dfrac{2\\pi i}{27}$ (2) $a\\ge0$ のとき $0$，$a<0$ のとき $-\\dfrac{2\\pi i(ia)^{n-1}}{(n-1)!}$ (3) 証明，$I_3=\\dfrac{3\\pi}8$，$I_4=\\dfrac\\pi3$ (4) $\\sqrt{\\dfrac{3\\pi}2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 円周上 $\\bar z=1/z$ で被積分関数は $\\frac{z^{14}}{(3z^2+2)^2(2z^3+1)^2}$，極はすべて単位円内なので $\\infty$ での留数，すなわち $1/z$ の係数 $\\frac{1}{27}$．(2) $\\sin^4x=\\frac{3-4\\cos2x+\\cos4x}{8}$ として $\\mathrm{Re}$ をとり，原点の極を半円で避ける．"
+    "tex": "(1) $|z|=1$ の上で $\\overline z=\\frac1z$ なので，被積分関数は $h(z)=\\frac{z^{14}}{(3z^2+2)^2(2z^3+1)^2}$ に等しい．$h$ の極はすべて $|z|<1$ にあるので，積分は，$|z|>1$ での展開の $\\frac1z$ の係数の $2\\pi i$ 倍である．\n\\[h(z)=\\frac{z^4}{36}\\left(1+\\frac2{3z^2}\\right)^{-2}\\left(1+\\frac1{2z^3}\\right)^{-2}=\\frac{z^4}{36}\\left(1-\\frac4{3z^2}+\\cdots\\right)\\left(1-\\frac1{z^3}+\\cdots\\right)\\]\nで，省いた項は，それぞれ $z^{-4}$ 以下，$z^{-6}$ 以下の次数なので，$z^{-5}$ の係数は $\\frac43$ である．よって，積分は $2\\pi i\\cdot\\frac1{36}\\cdot\\frac43=\\boldsymbol{\\frac{2\\pi i}{27}}$ である．\n\n(2) $|e^{iaz}|=e^{-a\\operatorname{Im}z}$ である．$a\\ge0$ のとき，$\\operatorname{Im}z\\ge1$ で $|e^{iaz}|\\le1$ なので，直線の一部と，その上側の半径 $\\rho$ の半円で閉じると，$n\\ge2$ から半円の上の積分は $\\rho\\to\\infty$ のとき $0$ に収束する．内部に極はないので，積分は $\\boldsymbol0$ である．$a<0$ のとき，$\\operatorname{Im}z\\le1$ で $|e^{iaz}|\\le e^{-a}$ なので，下側の半円で閉じると，内部の極は $0$ だけで，負の向きに回るので，積分は，$\\frac{e^{iaz}}{z^n}$ の $0$ での留数 $\\frac{(ia)^{n-1}}{(n-1)!}$ の $-2\\pi i$ 倍，すなわち $\\boldsymbol{-\\frac{2\\pi i(ia)^{n-1}}{(n-1)!}}$ である．\n\n(3) $\\left(\\frac{\\sin z}z\\right)^n$ は整関数で，$0\\le\\operatorname{Im}z\\le1$ で $|z|\\to\\infty$ のとき $\\frac1{|z|^n}$ の定数倍以下なので，実軸の上の積分は，直線 $\\operatorname{Im}z=1$ の上の積分に等しい．偶関数なので $2I_n$ はこの積分で，$\\sin^nz=\\frac1{(2i)^n}\\sum_{k=0}^n(-1)^k\\binom nke^{i(n-2k)z}$ と (2) から，$n-2k<0$ の項だけが残って\n\\[2I_n=\\frac1{(2i)^n}\\sum_{n/2<k\\le n}(-1)^k\\binom nk\\left(-\\frac{2\\pi i\\cdot i^{n-1}(n-2k)^{n-1}}{(n-1)!}\\right)=-\\frac{2\\pi}{2^n(n-1)!}\\sum_{n/2<k\\le n}(-1)^k\\binom nk(n-2k)^{n-1}\\]\nである．$k$ を $n-k$ に替えると，$(-1)^{n-k}(2k-n)^{n-1}=(-1)^{n-k+n-1}(n-2k)^{n-1}=-(-1)^k(n-2k)^{n-1}$ なので，示すべき式になる．$n=3,4$ とすると\n\\[I_3=\\frac\\pi{8\\cdot2}(9-3)=\\boldsymbol{\\frac{3\\pi}8},\\qquad I_4=\\frac\\pi{16\\cdot6}(64-4\\cdot8)=\\boldsymbol{\\frac\\pi3}.\\]\n\n(4) $\\varphi(x)=\\frac{\\sin x}x$ とする．$x\\ge1$ のとき $|\\varphi(x)|\\le\\frac1x$ で，$|\\varphi|$ は $[1,\\infty)$ で連続で，$1$ より小さく，$x\\to\\infty$ のとき $0$ に収束するので，最大値 $q<1$ をもつ．よって，$\\left|\\int_1^\\infty\\varphi^n\\,dx\\right|\\le q^{n-2}\\int_1^\\infty\\frac{dx}{x^2}=q^{n-2}$ で，$\\sqrt n$ 倍しても $0$ に収束する．\n\n$x=\\frac y{\\sqrt n}$ とおくと，$\\sqrt n\\int_0^1\\varphi^n\\,dx=\\int_0^{\\sqrt n}\\varphi\\left(\\frac y{\\sqrt n}\\right)^n\\,dy$ である．$\\varphi(x)=1-\\frac{x^2}6+O(x^4)$ なので，$y$ を固定すると，被積分関数は $e^{-y^2/6}$ に収束する．与えられた不等式から，被積分関数は $e^{-y^2/6}$ 以下なので，ルベーグの収束定理から，極限は $\\int_0^\\infty e^{-y^2/6}\\,dy=\\frac{\\sqrt{6\\pi}}2=\\boldsymbol{\\sqrt{\\frac{3\\pi}2}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 円周上 $\\bar z=1/z$ で被積分関数は $\\frac{z^{14}}{(3z^2+2)^2(2z^3+1)^2}$，極はすべて単位円内なので $\\infty$ での留数，すなわち $1/z$ の係数 $\\frac{1}{27}$．(2) $\\sin^4x=\\frac{3-4\\cos2x+\\cos4x}{8}$ として $\\mathrm{Re}$ をとり，原点の極を半円で避ける．"
+   "tex": "(1) では，$|z|=1$ の上で $\\overline z=\\dfrac1z$ であることを使い，$z=\\infty$ の近くでの展開を調べる．(3) では，$\\left(\\dfrac{\\sin z}z\\right)^n$ が整関数であることから，積分路を実軸から直線 $\\operatorname{Im}z=1$ に移す．(4) では，$x=\\dfrac y{\\sqrt n}$ とおく．"
   },
   "methods": [],
   "tags": [
@@ -9495,23 +9495,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "円環領域の双正則同値とモジュラス・自己同型群",
-  "topic": "円環領域の双正則同値とモジュラス・自己同型群",
+  "theme": "円環領域の間の正則写像",
+  "topic": "円環領域の間の正則写像",
   "statement": {
-   "tex": "$A(r,R)=\\{r<|z|<R\\}$ とする．\n\\begin{enumerate}\n\\item $A(r_1,R_1)$ と $A(r_2,R_2)$ が双正則であることと $R_1/r_1=R_2/r_2$ が同値であることを示せ．\n\\item $A(1,2)$ の自己同型をすべて求めよ．\n\\item $A(1,e)$，$A(e,e^2)$，$A(1,2)$ のうち互いに双正則なものの組を答えよ．\n\\end{enumerate}"
+   "tex": "$R>1$ に対し，$A(R)=\\{z\\in\\mathbb C\\mid1<|z|<R\\}$ とおく．領域 $D$ から領域 $D^\\prime$ への全単射の正則写像があるとき，$D$ と $D^\\prime$ は同型であるという（逆写像も正則である）．$D$ から $D$ への全単射の正則写像を，$D$ の自己同型という．\n\\begin{enumerate}\n\\item $R_1,R_2>1$ とし，正則写像 $f:A(R_1)\\to A(R_2)$ は，$|z|\\to1$ のとき $|f(z)|\\to1$，$|z|\\to R_1$ のとき $|f(z)|\\to R_2$ をみたすとする．ある正の整数 $n$ と，$|a|=1$ となる $a$ により，$f(z)=az^n$，$R_2=R_1^n$ と表されることを示せ．\n\\item $f:A(R_1)\\to A(R_2)$ が全単射の正則写像なら，$f$ または $\\dfrac{R_2}f$ は，(1) の条件をみたすことを示せ．また，$A(R_1)$ と $A(R_2)$ が同型であるための条件を求めよ．\n\\item $A(R)$ の自己同型をすべて求めよ．また，恒等写像でない自己同型のうち，$A(R)$ の中に固定点をもつものをすべて求め，固定点の個数を答えよ．\n\\item $A(R)$，$\\{z\\mid0<|z|<1\\}$，$\\{z\\mid z\\ne0\\}$ のどの2つも，同型でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 拡大縮小で $r_i=1$ とする．双正則 $f$ は境界成分を境界成分に写す．必要なら $1/z$ と合成し，$u=\\log|f|-\\frac{\\log R_2}{\\log R_1}\\log|z|$ が調和で境界で $0$ なので $u\\equiv0$．よって $|f|=|z|^c$ で，$f$ が単射なので $c=1$，$R_1=R_2$．　(2) $z\\mapsto e^{i\\theta}z$ と $z\\mapsto2e^{i\\theta}/z$．　(3) $A(1,e)$ と $A(e,e^2)$ のみ（比 $e$）．$A(1,2)$ は比 $2$．"
+   "tex": "(1)(4) 証明 (2) 証明，$R_1=R_2$ (3) $az$ と $\\dfrac{aR}z$（$|a|=1$）；$\\dfrac{aR}z$，$2$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\log|f|$ と $\\log|z|$ の比較で調和関数の最大値原理を使う．"
+    "tex": "(1) $c=\\frac{\\log R_2}{\\log R_1}>0$，$u(z)=\\log|f(z)|-c\\log|z|$ とする．$f$ は $0$ にならないので，$u$ は $A(R_1)$ で調和で，$|z|\\to1$，$|z|\\to R_1$ のどちらでも $0$ に近づく．最大値・最小値の原理から $u=0$，すなわち $|f(z)|=|z|^c$ である．$\\frac{f'}f$ の実部と虚部は $\\log|f|$ の偏導関数で決まるので，$\\frac{f'(z)}{f(z)}=\\frac cz$ である（$\\log|z|$ のときの $\\frac1z$ の $c$ 倍）．$1<\\rho<R_1$ として，円 $|z|=\\rho$ に沿って積分すると，$\\frac1{2\\pi i}\\oint\\frac{f'}f\\,dz=c$ で，左辺は $f$ の偏角の変化量を $2\\pi$ で割ったものなので整数である．よって，$c$ は正の整数 $n$ で，$\\left(\\frac f{z^n}\\right)'=0$ から $f=az^n$ である．$|f|=|z|^n$ から $|a|=1$ で，$R_2=R_1^c=R_1^n$ である．\n\n(2) $1<s<\\sqrt{R_2}$ とし，$K=\\{w\\mid s\\le|w|\\le R_2/s\\}$ とする．$K$ はコンパクトで，$f^{-1}$ は連続なので，$f^{-1}(K)$ は $A(R_1)$ のコンパクト集合である．よって，$|z|$ が $1$ に十分近いとき，$f(z)\\notin K$ で，$\\{1<|z|<1+\\delta\\}$ は連結なので，その像は $\\{|w|<s\\}$ か $\\{|w|>R_2/s\\}$ の一方に含まれる．$s$ は $1$ にいくらでも近くとれるので，$|z|\\to1$ のとき，$|f(z)|\\to1$ または $|f(z)|\\to R_2$ である．同様に，$|z|\\to R_1$ のときも，$|f(z)|\\to1$ または $|f(z)|\\to R_2$ である．\n\n両方で同じ値 $1$ に近づくなら，$|f|>1$ なので $|f|$ は $A(R_1)$ の中で最大値をとり，最大値の原理から $f$ は定数となって矛盾する．両方で $R_2$ に近づくなら，$\\frac{R_2}f$ に同じ議論を使って矛盾する．よって，2つの極限は異なり，$f$ または $\\frac{R_2}f$ が (1) の条件をみたす．\n\n$f$ が全単射なら，(1) から，$f$ または $\\frac{R_2}f$ は $az^n$ で，単射なので $n=1$，$R_1=R_2$ である．逆に $R_1=R_2$ なら，恒等写像がある．よって，条件は $\\boldsymbol{R_1=R_2}$ である．\n\n(3) (2) から，自己同型は $\\boldsymbol{az}$ と $\\boldsymbol{\\frac{aR}z}$（$|a|=1$）で，どちらも $A(R)$ の自己同型である．$az$（$a\\ne1$）は，$z\\ne0$ に固定点をもたない．$\\frac{aR}z$ の固定点は $z^2=aR$ となる $z$ で，$|z|=\\sqrt R$ なので，どちらも $A(R)$ に属する．よって，固定点をもつのは $\\boldsymbol{\\frac{aR}z}$ で，固定点は $\\boldsymbol2$ \\textbf{個}である．\n\n(4) $D^*=\\{0<|z|<1\\}$，$\\mathbb C^*=\\{z\\ne0\\}$ とする．$\\mathbb C^*$ から有界な領域への正則写像は，$0$ が除去可能な特異点なので，$\\mathbb C$ 全体の有界な正則関数に延び，リウビルの定理から定数である．よって，$\\mathbb C^*$ は，$A(R)$ とも $D^*$ とも同型でない．\n\n$f:D^*\\to A(R)$ を全単射の正則写像とする．$f$ は有界なので，$0$ は除去可能な特異点で，$\\{|z|<1\\}$ の正則関数に延び，$1\\le|f(0)|\\le R$ である．$f$ は定数でないので，$f$ による $0$ の近くの像は，$f(0)$ の近くの点をすべて含む．$|f(0)|$ が $1$ か $R$ なら，$z\\ne0$ での値が $A(R)$ に属することに反する．$f(0)\\in A(R)$ なら，$f(z_0)=f(0)$ となる $z_0\\in D^*$ があり，$z_0$ の近くの像と $0$ の近くの像は，どちらも $f(0)$ の近くの点をすべて含むので，$f$ が $D^*$ で単射であることに反する．よって，$D^*$ と $A(R)$ は同型でない．"
    }
   ],
   "idea": {
-   "tex": "$\\log|f|$ と $\\log|z|$ の比較で調和関数の最大値原理を使う．"
+   "tex": "(1) では，$\\log|f(z)|-c\\log|z|$ が境界で $0$ に近づくように定数 $c$ をとる．(4) では，除去可能な特異点を使う．"
   },
   "methods": [],
   "tags": [

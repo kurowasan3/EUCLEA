@@ -2545,23 +2545,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "両側シフト $U$ による平均 $\\frac1{n+1}\\sum U^kTU^{-k}$：階数 1 で正確に $\\frac1{n+1}$，コンパクトならノルム収束，射影 $P_{\\ge0}$ では強収束のみ",
-  "topic": "両側シフト $U$ による平均 $\\frac1{n+1}\\sum U^kTU^{-k}$：階数 1 で正確に $\\frac1{n+1}$，コンパクトならノルム収束，射影 $P_{\\ge0}$ では強収束のみ",
+  "theme": "両側シフトによる作用素の平均",
+  "topic": "両側シフトによる作用素の平均",
   "statement": {
-   "tex": "$\\{e_m\\}_{m\\in\\mathbb Z}$ を $H$ の正規直交基底，$Ue_m=e_{m+1}$，$A_n(T)=\\frac1{n+1}\\sum_{k=0}^nU^kTU^{-k}$ とする．\n\\begin{enumerate}\n  \\item $Tx=\\langle x,e_i\\rangle e_j$ のとき $\\|A_n(T)\\|=\\frac1{n+1}$ を示せ．\n  \\item $T$ がコンパクトならば $\\|A_n(T)\\|\\to0$ を示せ．\n  \\item $P$ を $\\{e_m\\}_{m\\ge0}$ の張る空間への直交射影とするとき，$A_n(P)$ は対角作用素であることを示し，$\\|A_n(P)\\|=1$ だが各 $x$ で $A_n(P)x\\to0$（強収束）であることを示せ．\n\\end{enumerate}"
+   "tex": "$H$ を複素ヒルベルト空間，$\\{e_m\\}_{m\\in\\mathbb Z}$ をその正規直交基底とし，$U$ を，$Ue_m=e_{m+1}$ となるユニタリ作用素とする．有界線形作用素 $T:H\\to H$ と整数 $n\\ge0$ に対し，$A_n(T)=\\dfrac1{n+1}\\displaystyle\\sum_{k=0}^nU^kTU^{-k}$ とおく．\n\\begin{enumerate}\n\\item $i,j\\in\\mathbb Z$ とし，$Tx=\\langle x,e_i\\rangle e_j$ のとき，$\\|A_n(T)\\|$ を求めよ．また，$T$ がコンパクト作用素なら，$\\|A_n(T)\\|\\to0$ であることを示せ．\n\\item $P$ を，$m\\ge0$ となる $e_m$ の全体が張る閉部分空間への直交射影とする．すべての $x\\in H$ で $A_n(P)x\\to0$ であるが，$\\|A_n(P)\\|=1$ であることを示せ．\n\\item コンパクトでない $T$ で，$\\|A_n(T)\\|\\to0$ となる例を挙げよ．\n\\item $T,S$ を有界線形作用素とし，すべての $x\\in H$ で $A_n(T)x\\to Sx$ とする．$SU=US$ であることを示せ．また，$S$ がコンパクト作用素なら，$S=0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $A_n(P)e_m=c_m^{(n)}e_m$，$c_m^{(n)}=\\frac{\\min(\\max(m+1,0),n+1)}{n+1}$"
+   "tex": "(1) $\\dfrac1{n+1}$，証明 (2)(4) 証明 (3) 例：$Te_m=(-1)^me_m$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A_n(T)$ は $e_{i+k}\\mapsto\\frac1{n+1}e_{j+k}$（$0\\le k\\le n$）で他は $0$，正規直交系を正規直交系に移すので部分等長の $\\frac1{n+1}$ 倍．\n(2) 有限階数作用素はノルム稠密，$\\|A_n(T)\\|\\le\\|T\\|$ で $\\varepsilon/2$ 論法．\n(3) $U^kPU^{-k}$ は $\\{e_m\\}_{m\\ge k}$ への射影．$m\\ge n$ で $c_m=1$．固定した $m$ で $c_m\\to0$，$\\|x\\|$ の裾で評価．"
+    "tex": "$U^k$ はユニタリなので，$\\|A_n(T)\\|\\le\\|T\\|$ で，$A_n$ は $T$ について線形である．\n\n(1) $U^kTU^{-k}x=\\langle U^{-k}x,e_i\\rangle U^ke_j=\\langle x,e_{i+k}\\rangle e_{j+k}$ なので，$A_n(T)x=\\frac1{n+1}\\sum_{k=0}^n\\langle x,e_{i+k}\\rangle e_{j+k}$ である．$e_{j+k}$ は正規直交なので，$\\|A_n(T)x\\|^2=\\frac1{(n+1)^2}\\sum_{k=0}^n|\\langle x,e_{i+k}\\rangle|^2\\le\\frac{\\|x\\|^2}{(n+1)^2}$ で，$x=e_i$ のとき等号が成り立つ．よって，$\\|A_n(T)\\|=\\boldsymbol{\\frac1{n+1}}$ である．\n\n$T$ をコンパクトとし，$\\varepsilon>0$ とする．$Q_N$ を $e_{-N},\\dots,e_N$ が張る部分空間への直交射影とすると，$T$ はコンパクトなので，$\\|T-Q_NT\\|\\to0$ で，$T^*$ もコンパクトなので，$\\|T-TQ_N\\|=\\|T^*-Q_NT^*\\|\\to0$ である．よって，$\\|T-Q_NTQ_N\\|<\\varepsilon$ となる $N$ がある．$Q_NTQ_N$ は，$x\\mapsto\\langle x,e_i\\rangle e_j$ の形の作用素の有限個の1次結合なので，前半から $\\|A_n(Q_NTQ_N)\\|\\to0$ である．よって，$\\limsup\\|A_n(T)\\|\\le\\varepsilon$ で，$\\varepsilon$ は任意なので，$\\|A_n(T)\\|\\to0$ である．\n\n(2) $U^kPU^{-k}$ は，$m\\ge k$ となる $e_m$ が張る閉部分空間への直交射影なので，$A_n(P)e_m=c_m^{(n)}e_m$ で，$c_m^{(n)}$ は，$0\\le k\\le n$，$k\\le m$ となる $k$ の個数を $n+1$ で割ったものである．$0\\le c_m^{(n)}\\le1$ で，$m\\ge n$ のとき $c_m^{(n)}=1$ なので，$\\|A_n(P)\\|=1$ である．\n\n$m$ を固定すると，$0\\le c_m^{(n)}\\le\\frac{|m|+1}{n+1}\\to0$ である．$x=\\sum x_me_m$ とすると，どの $N$ についても\n\\[\\|A_n(P)x\\|^2=\\sum_m(c_m^{(n)})^2|x_m|^2\\le\\sum_{|m|\\le N}(c_m^{(n)})^2|x_m|^2+\\sum_{|m|>N}|x_m|^2\\]\nなので，$n\\to\\infty$，$N\\to\\infty$ の順に極限をとると，$A_n(P)x\\to0$ である．\n\n(3) $\\boldsymbol{Te_m=(-1)^me_m}$ とする．$T^2$ は恒等作用素なので，$H$ が無限次元であることから，$T$ はコンパクトでない．$U^kTU^{-k}e_m=(-1)^{m-k}e_m=(-1)^kTe_m$ なので，$A_n(T)=\\frac1{n+1}\\left(\\sum_{k=0}^n(-1)^k\\right)T$ で，$\\|A_n(T)\\|\\le\\frac1{n+1}\\to0$ である．\n\n(4) $UA_n(T)U^{-1}-A_n(T)=\\frac1{n+1}(U^{n+1}TU^{-(n+1)}-T)$ なので，このノルムは $\\frac{2\\|T\\|}{n+1}$ 以下で，$0$ に収束する．一方，$x\\in H$ について，$UA_n(T)U^{-1}x-A_n(T)x\\to USU^{-1}x-Sx$ である．よって，$USU^{-1}=S$，すなわち $US=SU$ である．\n\n$S$ がコンパクトなら，(1) から $\\|A_n(S)\\|\\to0$ である．一方，$U^kSU^{-k}=S$ なので，$A_n(S)=S$ である．よって，$S=0$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $A_n(T)$ は $e_{i+k}\\mapsto\\frac1{n+1}e_{j+k}$（$0\\le k\\le n$）で他は $0$，正規直交系を正規直交系に移すので部分等長の $\\frac1{n+1}$ 倍．\n(2) 有限階数作用素はノルム稠密，$\\|A_n(T)\\|\\le\\|T\\|$ で $\\varepsilon/2$ 論法．\n(3) $U^kPU^{-k}$ は $\\{e_m\\}_{m\\ge k}$ への射影．$m\\ge n$ で $c_m=1$．固定した $m$ で $c_m\\to0$，$\\|x\\|$ の裾で評価．"
+   "tex": "(1) では，まず有限階数の場合を考え，コンパクト作用素を有限階数の作用素で近似する．(4) では，$UA_n(T)U^{-1}-A_n(T)$ を計算する．"
   },
   "methods": [],
   "tags": [
@@ -13167,23 +13167,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "等距離作用素のウォルド分解．移動作用素の 2 乗と指数 2 倍写像の具体的分解",
-  "topic": "等距離作用素のウォルド分解．移動作用素の 2 乗と指数 2 倍写像の具体的分解",
+  "theme": "等距離作用素の分解",
+  "topic": "等距離作用素の分解",
   "statement": {
-   "tex": "$U$ を可分ヒルベルト空間 $\\mathrm{H}$ の等距離作用素とし，$\\mathrm{G}=\\mathcal{R}(U)^\\perp$ とおく．\n\\begin{enumerate}\n\\item $\\mathrm{H}_0=\\bigcap_{k\\ge0}U^k\\mathrm{H}$ とすると，$\\mathrm{H}=\\mathrm{H}_0\\oplus\\bigoplus_{k\\ge0}U^k\\mathrm{G}$ であり，$U|_{\\mathrm{H}_0}$ はユニタリであることを示せ．\n\\item $l^2$ の移動作用素 $S$ に対し $U=S^2$ とするとき，$\\dim\\mathrm{G}$ と $\\mathrm{H}_0$ を求め，$U$ が $S$ の何個の直和とユニタリ同値かを答えよ．\n\\item $l^2$ の正規直交基底 $e_0,e_1,\\dots$ に対し $Ue_n=e_{2n+1}$ で定まる等距離作用素の $\\mathrm{G}$ と $\\mathrm{H}_0$ を求めよ．\n\\end{enumerate}"
+   "tex": "$H$ を可分な複素ヒルベルト空間とし，$U:H\\to H$ を，$\\|Ux\\|=\\|x\\|$ をみたす線形作用素とする．$G=(UH)^\\perp$，$H_0=\\displaystyle\\bigcap_{k\\ge0}U^kH$ とおく．$\\mathbb N_0=\\{0,1,2,\\dots\\}$ とし，$\\ell^2$ の標準的な正規直交基底を $e_0,e_1,\\dots$，$S$ を $Se_n=e_{n+1}$ となる作用素とする．$2$ つの作用素が，全単射の等距離写像で移り合うとき，ユニタリ同値であるという．\n\\begin{enumerate}\n\\item $H$ は，$H_0$ と $U^kG$（$k\\ge0$）の直交直和であり，$U$ の $H_0$ への制限は，$H_0$ から $H_0$ への全射であることを示せ．\n\\item $H_0=\\{0\\}$，$G\\ne\\{0\\}$ のとき，$U$ は，$\\dim G$ 個（可算無限個の場合を含む）の $S$ の直和とユニタリ同値であることを示せ．\n\\item $\\varphi:\\mathbb N_0\\to\\mathbb N_0$ を単射とし，$H=\\ell^2$，$Ue_n=e_{\\varphi(n)}$ とする．$\\varphi(n)=2n+1$ のときと，$\\varphi(n)=2n$ のときのそれぞれについて，$\\dim G$ と $H_0$ を求めよ．\n\\item $H_0=\\{0\\}$ で，$d=\\dim G$ は有限とする．$W^2=U$ となる等距離の線形作用素 $W:H\\to H$ があるための，$d$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $U^k\\mathrm{G}$ は互いに直交し（$j<k$ なら $U^k\\mathrm{G}\\subset U^{j+1}\\mathrm{H}\\perp U^j\\mathrm{G}$），$U^n\\mathrm{H}=\\bigoplus_{k\\ge n}U^k\\mathrm{G}\\oplus\\mathrm{H}_0$ の形から直和分解が従う．$U\\mathrm{H}_0=\\mathrm{H}_0$ で等距離かつ全射なのでユニタリ．　(2) $\\mathrm{G}=\\ker S^{*2}=\\mathrm{span}\\{e_0,e_1\\}$，$\\dim\\mathrm{G}=2$，$\\mathrm{H}_0=\\{0\\}$．$U$ は $S\\oplus S$ とユニタリ同値．　(3) $\\mathrm{G}=\\overline{\\mathrm{span}}\\{e_{2m}\\}$（無限次元），$U^k\\mathrm{H}$ は添字 $n$ で $n+1$ が $2^k$ で割り切れるものの閉包なので $\\mathrm{H}_0=\\{0\\}$．$U$ は可算無限個の $S$ の直和．"
+   "tex": "(1)(2) 証明 (3) $\\varphi(n)=2n+1$：$\\dim G$ は可算無限，$H_0=\\{0\\}$；$\\varphi(n)=2n$：$\\dim G$ は可算無限，$H_0$ は $e_0$ が張る1次元部分空間 (4) $d$ が偶数であること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "さまよい部分空間 $\\mathrm{G}$ の像 $U^k\\mathrm{G}$ が直交すること，残りが $\\bigcap U^k\\mathrm{H}$ であることを用いる．"
+    "tex": "$U$ は内積を保ち，$U^kH$ は閉部分空間で，$k$ について減少する．\n\n(1) $H=G\\oplus UH$（直交直和）で，$U^k$ は内積を保つので，$U^kH=U^kG\\oplus U^{k+1}H$ である．よって，どの $n$ についても\n\\[H=G\\oplus UG\\oplus\\dots\\oplus U^{n-1}G\\oplus U^nH\\]\nで，$U^kG$ は互いに直交する．$x\\in H$ がすべての $U^kG$ と直交することは，すべての $n$ で $x\\in U^nH$ であること，すなわち $x\\in H_0$ と同値である．よって，$H$ は $H_0$ と $U^kG$（$k\\ge0$）の直交直和である．\n\n$U$ は単射なので，$UH_0=\\bigcap_{k\\ge0}U^{k+1}H=\\bigcap_{k\\ge1}U^kH=H_0$ である．よって，$U$ の $H_0$ への制限は $H_0$ から $H_0$ への全射である．\n\n(2) $\\{g_i\\}$ を $G$ の正規直交基底とする．(1) から，$U^kg_i$（$k\\ge0$）の全体は $H$ の正規直交基底である．$i$ を固定し，$\\{U^kg_i\\}_{k\\ge0}$ が張る閉部分空間を $H_i$ とすると，$H$ は $H_i$ の直交直和で，$U^kg_i\\mapsto e_k$ は $H_i$ から $\\ell^2$ への全単射の等距離写像であり，$U$ を $S$ に移す．よって示された．\n\n(3) $U^kH$ は，$n\\in\\varphi^k(\\mathbb N_0)$ となる $e_n$ が張る閉部分空間なので，$G$ は $n\\notin\\varphi(\\mathbb N_0)$ となる $e_n$ が，$H_0$ は $n\\in\\bigcap_k\\varphi^k(\\mathbb N_0)$ となる $e_n$ が張る閉部分空間である．\n\n$\\varphi(n)=2n+1$ のとき，$\\varphi(\\mathbb N_0)$ は奇数の全体なので，$\\boldsymbol{\\dim G}$ \\textbf{は可算無限}である．$\\varphi(n)+1=2(n+1)$ なので，$\\varphi^k(\\mathbb N_0)$ は，$n+1$ が $2^k$ の倍数となる $n$ の全体で，すべての $k$ でこれをみたす $n$ はないので，$\\boldsymbol{H_0=\\{0\\}}$ である．$\\varphi(n)=2n$ のとき，$\\varphi(\\mathbb N_0)$ は偶数の全体なので，$\\boldsymbol{\\dim G}$ \\textbf{は可算無限}である．$\\varphi^k(\\mathbb N_0)$ は $2^k$ の倍数の全体なので，$\\boldsymbol{H_0}$ \\textbf{は} $\\boldsymbol{e_0}$ \\textbf{が張る1次元部分空間}である．\n\n(4) $W$ があるとし，$G'=(WH)^\\perp$ とする．$H=G'\\oplus WH=G'\\oplus WG'\\oplus W^2H$ なので，$G=(W^2H)^\\perp=G'\\oplus WG'$ で，$d=2\\dim G'$ は偶数である．\n\n逆に，$d=2e$ とする．$d=0$ なら，(1) から $H=H_0=\\{0\\}$ で，$W=0$ とすればよい．$e\\ge1$ とする．$S^2$ について，$(S^2\\ell^2)^\\perp$ は $e_0,e_1$ が張る $2$ 次元の部分空間で，$\\bigcap_kS^{2k}\\ell^2=\\{0\\}$ なので，(2) から，$S^2$ は $S$ の $2$ 個の直和とユニタリ同値である．$W'$ を $S$ の $e$ 個の直和とすると，$W'^2$ は $S$ の $2e$ 個の直和とユニタリ同値で，(2) から $U$ ともユニタリ同値である．その同値を与える写像で $W'$ を $H$ に移せば，$W^2=U$ となる $W$ が得られる．よって，条件は，$\\boldsymbol d$ \\textbf{が偶数であること}である．"
    }
   ],
   "idea": {
-   "tex": "さまよい部分空間 $\\mathrm{G}$ の像 $U^k\\mathrm{G}$ が直交すること，残りが $\\bigcap U^k\\mathrm{H}$ であることを用いる．"
+   "tex": "(1) では，$U^nH=U^nG\\oplus U^{n+1}H$ を繰り返し使う．(4) では，$(W^2H)^\\perp$ を $(WH)^\\perp$ で表す．"
   },
   "methods": [],
   "tags": [

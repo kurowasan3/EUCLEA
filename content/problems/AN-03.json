@@ -15134,23 +15134,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\sin(x^\\alpha)$ の $(0,\\infty)$ での可積分性：$L^1\\iff\\alpha<-1$，広義積分の収束 $\\iff|\\alpha|>1$（$u=x^\\alpha$ とディリクレ判定）",
-  "topic": "$\\sin(x^\\alpha)$ の $(0,\\infty)$ での可積分性：$L^1\\iff\\alpha<-1$，広義積分の収束 $\\iff|\\alpha|>1$（$u=x^\\alpha$ とディリクレ判定）",
+  "theme": "$\\sin(x^\\alpha)$ の積分",
+  "topic": "$\\sin(x^\\alpha)$ の積分",
   "statement": {
-   "tex": "$f(x)=\\sin(x^\\alpha)$（$x>0$）とする．\n\\begin{enumerate}\n  \\item $f\\in L^1(0,\\infty)$ となる $\\alpha$ を求めよ．\n  \\item $\\int_0^\\infty f$ が広義積分として収束する $\\alpha$ を求めよ．\n\\end{enumerate}"
+   "tex": "$\\alpha$ を実数とし，$f(x)=\\sin(x^\\alpha)$（$x>0$）とおく．$\\Gamma(s)=\\displaystyle\\int_0^\\infty x^{s-1}e^{-x}\\,dx$（$s>0$）とする．$\\displaystyle\\int_0^\\infty$ は，$\\displaystyle\\lim_{\\varepsilon\\to+0,\\,M\\to\\infty}\\int_\\varepsilon^M$ を表す．\n\\begin{enumerate}\n\\item $p\\ge1$ とする．$\\displaystyle\\int_0^\\infty|f(x)|^p\\,dx<\\infty$ となる $\\alpha$ の範囲を求めよ．\n\\item $\\displaystyle\\int_0^\\infty f(x)\\,dx$ が収束する $\\alpha$ の範囲を求めよ．\n\\item $0<s<1$ のとき，$\\displaystyle\\int_0^\\infty u^{s-1}\\sin u\\,du=\\Gamma(s)\\sin\\dfrac{\\pi s}2$，$\\displaystyle\\int_0^\\infty u^{s-1}\\cos u\\,du=\\Gamma(s)\\cos\\dfrac{\\pi s}2$ であることを示せ．\n\\item (2) の範囲の $\\alpha$ について，$\\displaystyle\\int_0^\\infty f(x)\\,dx$ の値を，$\\Gamma$ と $\\alpha$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\alpha<-1$　(2) $|\\alpha|>1$"
+   "tex": "(1) $\\alpha<-\\dfrac1p$ (2) $|\\alpha|>1$ (3) 証明 (4) $\\Gamma\\left(1+\\dfrac1\\alpha\\right)\\sin\\dfrac\\pi{2|\\alpha|}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\alpha>0$：$u=x^\\alpha$ で $\\frac1\\alpha\\int\\sin u\\,u^{1/\\alpha-1}du$，$\\alpha>1$ で $u^{1/\\alpha-1}\\downarrow0$ でディリクレ判定，$|\\sin u|$ は非可積分．$\\alpha<0$：無限遠で $\\sin x^\\alpha\\sim x^\\alpha$．$\\alpha=0$ は定数．"
+    "tex": "(1) $|f|\\le1$ なので，$(0,1)$ の上の積分は有限である．$\\alpha=0$ のとき，$f$ は $0$ でない定数で，積分は $\\infty$ である．$\\alpha<0$ のとき，$x\\to\\infty$ で $x^\\alpha\\to0$，$\\frac{\\sin(x^\\alpha)}{x^\\alpha}\\to1$ なので，積分が有限であることは，$\\int_1^\\infty x^{\\alpha p}dx<\\infty$，すなわち $\\alpha p<-1$ と同値である．$\\alpha>0$ のとき，$u=x^\\alpha$ とおくと\n\\[\\int_1^\\infty|f|^p\\,dx=\\frac1\\alpha\\int_1^\\infty|\\sin u|^pu^{1/\\alpha-1}\\,du\\ge\\frac1\\alpha\\int_1^\\infty|\\sin u|^pu^{-1}\\,du=\\infty\\]\nである（$[k\\pi,(k+1)\\pi]$ の上の積分は $\\frac1{(k+1)\\pi}\\int_0^\\pi\\sin^pu\\,du$ 以上）．よって，範囲は $\\boldsymbol{\\alpha<-\\frac1p}$ である．\n\n(2) $(0,1)$ の上の積分は，いつも収束する．$\\alpha\\le0$ のとき，$f$ は $x$ が大きいところで一定の符号をもつ（$\\alpha=0$ なら正の定数，$\\alpha<0$ なら $0<x^\\alpha<1$）ので，収束は (1) の $p=1$ の場合と同じで，$\\alpha<-1$ である．$\\alpha>0$ のとき，$\\int_1^Mf\\,dx=\\frac1\\alpha\\int_1^{M^\\alpha}u^{1/\\alpha-1}\\sin u\\,du$ である．$\\alpha>1$ なら，$u^{1/\\alpha-1}$ は単調に減少して $0$ に収束し，$\\sin u$ の積分は有界なので，ディリクレの判定法から収束する．$0<\\alpha\\le1$ なら，$u^{1/\\alpha-1}\\ge1$（$u\\ge1$）で，$\\left|\\int_{k\\pi}^{(k+1)\\pi}u^{1/\\alpha-1}\\sin u\\,du\\right|\\ge2$ なので，収束しない．よって，範囲は $\\boldsymbol{|\\alpha|>1}$ である．\n\n(3) $0<\\varepsilon<\\rho$ とし，$z^{s-1}e^{-z}$（$0\\le\\arg z\\le\\frac\\pi2$）を，実軸の $\\varepsilon$ から $\\rho$，円弧，虚軸の $i\\rho$ から $i\\varepsilon$，円弧と回る路に沿って積分すると，$0$ である．半径 $\\varepsilon$ の円弧の上の積分は，絶対値が $\\frac\\pi2\\varepsilon^s$ 以下で，$0$ に収束する．半径 $\\rho$ の円弧の上の積分は，$\\cos\\theta\\ge1-\\frac{2\\theta}\\pi$ から，絶対値が $\\rho^s\\int_0^{\\pi/2}e^{-\\rho(1-2\\theta/\\pi)}d\\theta\\le\\frac\\pi2\\rho^{s-1}$ 以下で，$s<1$ なので $0$ に収束する．虚軸の上で $z=iu$ とおくと，$z^{s-1}\\,dz=i^su^{s-1}\\,du$（$i^s=e^{i\\pi s/2}$）なので\n\\[\\Gamma(s)=e^{i\\pi s/2}\\int_0^\\infty u^{s-1}e^{-iu}\\,du\\]\nである．$e^{-i\\pi s/2}$ を掛けて，実部と，虚部の $-1$ 倍を比べれば，2つの式が得られる．\n\n(4) $s=\\frac1\\alpha$ とする．$\\alpha>1$ のとき，$u=x^\\alpha$ とおくと，(3) から $\\int_0^\\infty f\\,dx=s\\int_0^\\infty u^{s-1}\\sin u\\,du=s\\Gamma(s)\\sin\\frac{\\pi s}2=\\Gamma(1+s)\\sin\\frac{\\pi s}2$ である．\n\n$\\alpha<-1$ のとき，$-1<s<0$ で，$u=x^\\alpha$ は減少するので，$\\int_0^\\infty f\\,dx=-s\\int_0^\\infty u^{s-1}\\sin u\\,du$ である．部分積分すると，$u\\to0$ で $u^s\\sin u\\to0$（$s>-1$），$u\\to\\infty$ で $u^s\\sin u\\to0$（$s<0$）なので\n\\[-s\\int_0^\\infty u^{s-1}\\sin u\\,du=\\int_0^\\infty u^s\\cos u\\,du=\\Gamma(s+1)\\cos\\frac{\\pi(s+1)}2=-\\Gamma(1+s)\\sin\\frac{\\pi s}2\\]\nである（(3) を $s+1$ に使った）．$s=-\\frac1{|\\alpha|}$ なので，どちらの場合も，値は $\\boldsymbol{\\Gamma\\left(1+\\frac1\\alpha\\right)\\sin\\frac\\pi{2|\\alpha|}}$ である．"
    }
   ],
   "idea": {
-   "tex": "$\\alpha>0$：$u=x^\\alpha$ で $\\frac1\\alpha\\int\\sin u\\,u^{1/\\alpha-1}du$，$\\alpha>1$ で $u^{1/\\alpha-1}\\downarrow0$ でディリクレ判定，$|\\sin u|$ は非可積分．$\\alpha<0$：無限遠で $\\sin x^\\alpha\\sim x^\\alpha$．$\\alpha=0$ は定数．"
+   "tex": "$\\alpha>0$ のときは，$u=x^\\alpha$ とおく．$\\alpha<0$ のときは，$x$ が大きいところで $\\sin(x^\\alpha)$ と $x^\\alpha$ を比べる．(3) では，$z^{s-1}e^{-z}$ を，$4$ 分円の周に沿って積分する．"
   },
   "methods": [],
   "tags": [

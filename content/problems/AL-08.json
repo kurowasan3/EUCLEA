@@ -11998,23 +11998,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathrm{Ker}f=\\mathrm{Im}f^2$ を満たす変換：$f^3=0$ とジョルダン細胞がすべてサイズ 3",
-  "topic": "$\\mathrm{Ker}f=\\mathrm{Im}f^2$ を満たす変換：$f^3=0$ とジョルダン細胞がすべてサイズ 3",
+  "theme": "$\\mathrm{Ker}f=\\mathrm{Im}f^m$ となる線形変換",
+  "topic": "$\\mathrm{Ker}f=\\mathrm{Im}f^m$ となる線形変換",
   "statement": {
-   "tex": "$V$ を $\\{0\\}$ でない有限次元複素ベクトル空間，$f$ を $\\mathrm{Ker}f=\\mathrm{Im}f^2$ を満たす線形変換とする．\n\\begin{enumerate}\n  \\item $f^3=0$ を示せ．\n  \\item $\\mathrm{Ker}f^2=\\mathrm{Im}f$ を示せ．\n  \\item $f$ のジョルダン細胞はすべてサイズ $3$ であることを示し，$\\dim V$ が $3$ の倍数であることを導け．\n  \\item $\\dim V=6$ のとき，適当な基底で $f$ の表現行列を書け．\n\\end{enumerate}"
+   "tex": "$V$ を，体 $K$ 上の $n$ 次元ベクトル空間（$n\\ge1$），$m$ を正の整数とし，$f:V\\to V$ を，$\\operatorname{Ker}f=\\operatorname{Im}f^m$ をみたす線形変換とする．$r=\\dim\\operatorname{Ker}f$ とおく．\n\\begin{enumerate}\n\\item $f^{m+1}=0$ であり，$r\\ge1$ であることを示せ．\n\\item $f^mw_1,\\dots,f^mw_r$ が $\\operatorname{Ker}f$ の基底となるように $w_1,\\dots,w_r\\in V$ をとる．$f^jw_i$（$0\\le j\\le m$，$1\\le i\\le r$）は $V$ の基底であり，$n=(m+1)r$ であることを示せ．\n\\item $0\\le j\\le m+1$ のとき，$\\operatorname{Ker}f^j=\\operatorname{Im}f^{m+1-j}$ であることを示せ．ただし，$f^0$ は恒等写像とする．また，線形変換 $h:V\\to V$ が $h^{m+1}=0$，$\\dim\\operatorname{Ker}h=\\dfrac n{m+1}$ をみたすなら，$\\operatorname{Ker}h=\\operatorname{Im}h^m$ であることを示せ．\n\\item $fg=gf$ となる線形変換 $g:V\\to V$ の全体のなすベクトル空間の次元を，$n,m$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $J_3(0)\\oplus J_3(0)$"
+   "tex": "(1)(2)(3) 証明 (4) $\\dfrac{n^2}{m+1}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f^3(V)=f(\\mathrm{Im}f^2)=f(\\mathrm{Ker}f)=0$．\n(3) $f$ はべき零．サイズ $k_i$ の細胞の個数を数えると $\\dim\\mathrm{Ker}f=$ 細胞の個数，$\\dim\\mathrm{Im}f^2=$ サイズ $3$（$\\le3$ なので $=3$ のもの）の細胞の個数．等しいのですべてサイズ $3$．\n(2) サイズ 3 の細胞ごとに $\\mathrm{Ker}f^2=\\mathrm{Im}f$（2 次元）．\n(4) 各細胞の基底 $f^2\\boldsymbol w,f\\boldsymbol w,\\boldsymbol w$．"
+    "tex": "線形変換 $h$ と $j\\ge0$ について，$h^j$ は $\\operatorname{Ker}h^{j+1}$ を $\\operatorname{Ker}h$ に移し，その制限の核は $\\operatorname{Ker}h^j$ なので，$\\dim\\operatorname{Ker}h^{j+1}-\\dim\\operatorname{Ker}h^j\\le\\dim\\operatorname{Ker}h$ である．$\\cdots(*)$\n\n(1) $f^{m+1}(V)=f(\\operatorname{Im}f^m)=f(\\operatorname{Ker}f)=\\{0\\}$ である．$r=0$ なら $f$ は単射で，$f^{m+1}$ も単射となり，$V\\ne\\{0\\}$ に反する．\n\n(2) $\\sum_{j,i}c_{ji}f^jw_i=0$ で，$0$ でない $c_{ji}$ があるとする．$c_{ji}\\ne0$ となる $i$ がある最小の $j$ を $j_0$ とし，両辺に $f^{m-j_0}$ を施すと，$f^{m+1}=0$ から $\\sum_ic_{j_0i}f^mw_i=0$ となる．$f^mw_i$ は1次独立なので，すべての $c_{j_0i}=0$ となって矛盾する．よって，$(m+1)r$ 個のベクトル $f^jw_i$ は1次独立で，$n\\ge(m+1)r$ である．一方，$V=\\operatorname{Ker}f^{m+1}$ なので，$(*)$ を $j=0,\\dots,m$ について加えると，$n\\le(m+1)r$ である．よって，$n=(m+1)r$ で，$f^jw_i$ は $V$ の基底である．\n\n(3) $V$ の元を $v=\\sum_{l,i}c_{li}f^lw_i$ と表す．$f^jv=\\sum_{l\\le m-j}\\sum_ic_{li}f^{l+j}w_i$ で，現れるベクトルは基底の一部なので，$f^jv=0$ は，$l\\le m-j$ のすべての $c_{li}$ が $0$ であること，すなわち，$v$ が $f^lw_i$（$l\\ge m+1-j$）の1次結合であることと同値である．これらの1次結合の全体は $\\operatorname{Im}f^{m+1-j}$ なので，示された．\n\n$h$ が条件をみたすとする．$V=\\operatorname{Ker}h^{m+1}$ なので，$(*)$ を加えると $n\\le(m+1)\\dim\\operatorname{Ker}h=n$ となり，$(*)$ の等号がすべての $j=0,\\dots,m$ で成り立つ．$j=m$ のとき，等号は，$h^m$ が $V=\\operatorname{Ker}h^{m+1}$ を $\\operatorname{Ker}h$ の全体に移すことを意味するので，$\\operatorname{Im}h^m=\\operatorname{Ker}h$ である．\n\n(4) $fg=gf$ なら，$g(f^jw_i)=f^j(gw_i)$ なので，$g$ は $gw_1,\\dots,gw_r$ で決まる．逆に，$v_1,\\dots,v_r\\in V$ を任意にとり，$g(f^jw_i)=f^jv_i$（$0\\le j\\le m$）で線形変換 $g$ を定めると，$j<m$ のとき $g(f\\cdot f^jw_i)=f^{j+1}v_i=f(g(f^jw_i))$ で，$j=m$ のとき，$g(f^{m+1}w_i)=0=f^{m+1}v_i=f(g(f^mw_i))$ なので，$gf=fg$ である．よって，$g$ の全体は $V^r$ と同型で，次元は $rn=\\boldsymbol{\\frac{n^2}{m+1}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f^3(V)=f(\\mathrm{Im}f^2)=f(\\mathrm{Ker}f)=0$．\n(3) $f$ はべき零．サイズ $k_i$ の細胞の個数を数えると $\\dim\\mathrm{Ker}f=$ 細胞の個数，$\\dim\\mathrm{Im}f^2=$ サイズ $3$（$\\le3$ なので $=3$ のもの）の細胞の個数．等しいのですべてサイズ $3$．\n(2) サイズ 3 の細胞ごとに $\\mathrm{Ker}f^2=\\mathrm{Im}f$（2 次元）．\n(4) 各細胞の基底 $f^2\\boldsymbol w,f\\boldsymbol w,\\boldsymbol w$．"
+   "tex": "(2) では，1次関係式に $f$ の累乗を掛けて1次独立性を示し，$\\dim\\operatorname{Ker}f^{j+1}-\\dim\\operatorname{Ker}f^j\\le r$ から個数を比べる．(4) では，$g$ が $w_1,\\dots,w_r$ の行き先で決まることを使う．"
   },
   "methods": [],
   "tags": [
