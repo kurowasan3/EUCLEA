@@ -2122,23 +2122,23 @@
   "field": "AG-62",
   "level": 4,
   "minutes": 40,
-  "theme": "AB=BA=0 の行列対の多様体：成分の個数と次元",
-  "topic": "AB=BA=0 の行列対の多様体：成分の個数と次元",
+  "theme": "$AB=BA=O$ をみたす行列の組",
+  "topic": "$AB=BA=O$ をみたす行列の組",
   "statement": {
-   "tex": "$X_n=\\{(A,B)\\in M_n(\\mathbb{C})^2: AB=BA=0\\}$ とする．\n\\begin{enumerate}\n\\item $0\\le r\\le n$ に対し $Z_r=\\{(A,B)\\in X_n:\\operatorname{rank}A=r,\\ \\operatorname{rank}B=n-r\\}$ の次元が $n^2$ であることを示せ．\n\\item $X_n=\\bigcup_r\\overline{Z_r}$ を示し，$X_n$ の既約成分がちょうど $n+1$ 個であることを示せ．\n\\item $n=2$ の成分 $\\overline{Z_1}$ を，$A=uv^{\\top}$，$B=wz^{\\top}$ と書いたときの条件で記述し，次元 4 を確かめよ．\n\\end{enumerate}"
+   "tex": "$n\\ge1$ とし，$X=\\{(A,B)\\mid A,B\\text{ は }n\\text{ 次の複素行列},\\ AB=BA=O\\}$ とする．$G=GL_n(\\mathbb C)\\times GL_n(\\mathbb C)$ を，$(g,h)\\cdot(A,B)=(gAh^{-1},hBg^{-1})$ により $X$ に作用させる．$r,s\\ge0$ に対し，$X_{r,s}=\\{(A,B)\\in X\\mid\\operatorname{rank}A=r,\\ \\operatorname{rank}B=s\\}$ とする．$m$ 次の複素行列のうち階数が $s$ のものの全体の次元は $s(2m-s)$ であること，$G$ の軌道の，$X$ での閉包（ザリスキー位相でも通常の位相でも同じである）は既約な代数的集合で，軌道と同じ次元をもつことを用いてよい．\n\\begin{enumerate}\n\\item $X_{r,s}$ が空でないための $r,s$ の条件を求めよ．また，そのとき，$X_{r,s}$ は $G$ の1つの軌道であることを示せ．\n\\item (1) の条件のもとで，$X_{r,s}$ の次元を求めよ．\n\\item $X_{r,s}$ の閉包は，(1) の条件をみたす $(r^\\prime,s^\\prime)$ のうち，$r^\\prime\\le r$，$s^\\prime\\le s$ であるものすべてについての $X_{r^\\prime,s^\\prime}$ の和集合であることを示せ．\n\\item $X$ の既約成分の個数と，それぞれの次元を求めよ．また，異なる2つの既約成分の共通部分の次元としてとりうる値を，すべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 階数 $r$ の $A$ 全体は $r(2n-r)$ 次元．$A$ を固定すると $B$ は $\\operatorname{im}A\\subset\\ker B$，$\\operatorname{im}B\\subset\\ker A$ を満たし $\\operatorname{Hom}(\\mathbb{C}^n/\\operatorname{im}A,\\ker A)$ の元，その中で階数 $n-r$ は開．$r(2n-r)+(n-r)^2=n^2$．　(2) $\\operatorname{rank}A+\\operatorname{rank}B\\le n$ なので任意の点は $\\operatorname{rank}A=r$ かつ $\\operatorname{rank}B\\le n-r$ で，$B$ を摂動して $\\overline{Z_r}$ に入る．各 $\\overline{Z_r}$ は既約で同次元 $n^2$，互いに異なる（一般点の階数対が違う）ので包含関係はない．　(3) $v^{\\top}w=0,\\ z^{\\top}u=0$．$A$ に 3 次元，$B$ は核と像の直線が固定され 1 次元，計 4．"
+   "tex": "(1) $r+s\\le n$，証明 (2) $n^2-(n-r-s)^2$ (3) 証明 (4) $n+1$ 個，どれも $n^2$，$n^2-j^2$（$j=1,2,\\dots,n$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "階数で層別し，各層をグラスマン的なファイバー束として次元を数える．"
+    "tex": "$E_r$ を $r$ 次の単位行列とする．\n\n(1) $AB=O$ から $\\operatorname{im}B\\subset\\ker A$ なので，$s\\le n-r$ である．\n\n$r+s\\le n$ とする．$(A,B)\\in X_{r,s}$ に対し，$gAh^{-1}=\\begin{pmatrix}E_r&O\\\\O&O\\end{pmatrix}$ となる $g,h$ があるので，はじめから $A$ はこの形としてよい．$AB=O$ から $B$ の上の $r$ 行は $0$，$BA=O$ から左の $r$ 列は $0$ なので，$B=\\begin{pmatrix}O&O\\\\O&B'\\end{pmatrix}$ で，$B'$ は階数 $s$ の $n-r$ 次の行列である．$g=\\begin{pmatrix}E_r&O\\\\O&g'\\end{pmatrix}$，$h=\\begin{pmatrix}E_r&O\\\\O&h'\\end{pmatrix}$ は $A$ を変えず，$B'$ を $h'B'g'^{-1}$ に変えるので，$B'$ を，右下に $E_s$ をもち，ほかが $0$ の行列にできる．よって，$X_{r,s}$ のどの元も\n\\[A=\\operatorname{diag}(\\underbrace{1,\\dots,1}_r,0,\\dots,0),\\qquad B=\\operatorname{diag}(0,\\dots,0,\\underbrace{1,\\dots,1}_s)\\qquad\\cdots(*)\\]\nと同じ軌道に属し，この組は $X_{r,s}$ の元である．作用は階数を変えないので，$X_{r,s}$ は1つの軌道である．条件は $\\boldsymbol{r+s\\le n}$ である．\n\n(2) 階数 $r$ の $A$ の全体の次元は $r(2n-r)$ である．$A$ を1つ決めると，(1) の計算から，$B$ の全体は，階数 $s$ の $n-r$ 次の行列の全体と対応し，次元は $s(2n-2r-s)$ である（$A$ は1つの軌道を動くので，$A$ によらない）．よって，次元は\n\\[r(2n-r)+s(2n-2r-s)=2n(r+s)-(r+s)^2=\\boldsymbol{n^2-(n-r-s)^2}.\\]\n\n(3) 階数が $r$ 以下という条件は，小行列式が $0$ という条件なので，閉じた条件である．$X$ も閉集合なので，$X_{r,s}$ の閉包の元は，$X$ に属し，$\\operatorname{rank}A\\le r$，$\\operatorname{rank}B\\le s$ をみたす．\n\n逆に，$r'\\le r$，$s'\\le s$ とし，$(*)$ の $A$ の $1$ のうち $r-r'$ 個と，$B$ の $1$ のうち $s-s'$ 個を $\\varepsilon\\ne0$ でおきかえた組は，$X_{r,s}$ に属し，$\\varepsilon\\to0$ のとき $X_{r',s'}$ の元に近づく．閉包は $G$ の作用で保たれ，$X_{r',s'}$ は1つの軌道なので，$X_{r',s'}$ は閉包に含まれる．\n\n(4) (3) から，$X_{r,s}$ の閉包が $X_{r',s'}$ の閉包に含まれるのは，$r\\le r'$，$s\\le s'$ のときである．$X$ は，有限個の既約な閉集合 $\\overline{X_{r,s}}$（$r+s\\le n$）の和集合なので，既約成分は，このうち極大なもの，すなわち $r+s=n$ のものである．よって，$\\overline{X_{r,n-r}}$（$r=0,1,\\dots,n$）の $\\boldsymbol{n+1}$ \\textbf{個}で，次元は，(2) から，\\textbf{どれも} $\\boldsymbol{n^2}$ である．\n\n$r<r'$ のとき，(3) から\n\\[\\overline{X_{r,n-r}}\\cap\\overline{X_{r',n-r'}}=\\{(A,B)\\in X\\mid\\operatorname{rank}A\\le r,\\ \\operatorname{rank}B\\le n-r'\\}=\\overline{X_{r,n-r'}}\\]\nで，$j=r'-r$ とすると，次元は $n^2-(n-r-(n-r'))^2=n^2-j^2$ である．$j$ は $1$ から $n$ までのすべての値をとるので，とりうる値は $\\boldsymbol{n^2-j^2}$（$\\boldsymbol{j=1,2,\\dots,n}$）である．"
    }
   ],
   "idea": {
-   "tex": "階数で層別し，各層をグラスマン的なファイバー束として次元を数える．"
+   "tex": "(1) では，まず $A$ を，左上に単位行列をもつ標準形に直し，そのとき $B$ がどのような形になるかを調べる．(3) では，対角行列の成分を $0$ に近づける．"
   },
   "methods": [],
   "tags": [

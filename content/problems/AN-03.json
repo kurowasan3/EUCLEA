@@ -12596,23 +12596,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "ワイエルシュトラス型関数 $\\sum2^{-n}\\cos(10^nx)$ の連続性（M 判定法）とヘルダー指数 $\\alpha=\\log_{10}2$",
-  "topic": "ワイエルシュトラス型関数 $\\sum2^{-n}\\cos(10^nx)$ の連続性（M 判定法）とヘルダー指数 $\\alpha=\\log_{10}2$",
+  "theme": "関数 $\\displaystyle\\sum2^{-n}\\cos(10^nx)$ の滑らかさ",
+  "topic": "関数 $\\displaystyle\\sum2^{-n}\\cos(10^nx)$ の滑らかさ",
   "statement": {
-   "tex": "$f(x)=\\sum_{n\\ge0}2^{-n}\\cos(10^nx)$ とする．\n\\begin{enumerate}\n  \\item $f$ が連続であることを示せ．\n  \\item $|f(x)-f(y)|\\le C|x-y|^\\alpha$（$\\alpha=\\log_{10}2$）を示せ．\n  \\item 項別微分した級数が収束しないことを確かめ，$f$ が至る所微分不可能であることの証明の方針を述べよ．\n\\end{enumerate}"
+   "tex": "$f(x)=\\displaystyle\\sum_{n=0}^\\infty2^{-n}\\cos(10^nx)$（$x$ は実数）とする．急減少関数 $K:\\mathbb R\\to\\mathbb C$ で，$\\kappa(\\xi)=\\displaystyle\\int_{-\\infty}^\\infty K(t)e^{it\\xi}dt$ とするとき，$\\kappa(1)=1$ で，$\\dfrac12<\\xi<2$ でない実数 $\\xi$ では $\\kappa(\\xi)=0$ となるものがあることを用いてよい．\n\\begin{enumerate}\n\\item $f$ は連続であることを示せ．\n\\item すべての実数 $x,y$ について $|f(x)-f(y)|\\le C|x-y|^\\alpha$ となる定数 $C$ があるような，$0<\\alpha\\le1$ の最大値を求めよ．\n\\item $m$ を $0$ 以上の整数とする．$\\displaystyle\\int_{-\\infty}^\\infty f(x+10^{-m}t)K(t)dt$ を，$x$ と $m$ で表せ．\n\\item $f$ は，どの点でも微分できないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $|x-y|\\approx10^{-N}$ で $n<N$ の項は $10^n|x-y|$，$n\\ge N$ の項は $2^{-n}$ で評価し，ともに $2^{-N}$ 程度"
+   "tex": "(1)(4) 証明 (2) $\\alpha=\\log_{10}2$ (3) $2^{-m-1}e^{i10^mx}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ワイエルシュトラスの M 判定法．(3) $2^{-n}10^n\\to\\infty$．"
+    "tex": "(1) $|2^{-n}\\cos(10^nx)|\\le2^{-n}$ で，$\\sum2^{-n}$ は収束するので，級数は一様収束し，各項は連続なので，$f$ は連続である．\n\n(3) $K$ は可積分で，級数は一様収束するので，項別に積分できる．$\\cos v=\\frac{e^{iv}+e^{-iv}}2$ から\n\\[\\int_{-\\infty}^\\infty\\cos\\left(10^n(x+10^{-m}t)\\right)K(t)dt=\\frac12\\left\\{e^{i10^nx}\\kappa(10^{n-m})+e^{-i10^nx}\\kappa(-10^{n-m})\\right\\}\\]\nで，$\\kappa(-10^{n-m})=0$，$\\kappa(10^{n-m})$ は $n=m$ のとき $1$，それ以外のとき $0$ である（$10^{\\pm1}$ などは，$\\frac12$ と $2$ の間にない）．よって，積分は $\\boldsymbol{2^{-m-1}e^{i10^mx}}$ である．\n\n次のことを示す．ある点 $x$ と $C>0$，$0<\\beta\\le1$ について，$|h|\\le1$ で $|f(x+h)-f(x)|\\le C|h|^\\beta$ なら，$\\beta\\le\\log_{10}2$ である．$\\cdots(*)$\n\n$|f|\\le2$ なので，$|h|>1$ では $|f(x+h)-f(x)|\\le4\\le4|h|^\\beta$ である．$C$ を $4$ 以上にとり直すと，すべての $h$ で不等式が成り立つ．$\\int K(t)dt=\\kappa(0)=0$ なので，(3) から\n\\[2^{-m-1}=\\left|\\int_{-\\infty}^\\infty\\{f(x+10^{-m}t)-f(x)\\}K(t)dt\\right|\\le C\\,10^{-m\\beta}\\int_{-\\infty}^\\infty|t|^\\beta|K(t)|dt.\\]\n右辺の積分は有限なので，$\\left(\\frac{10^\\beta}2\\right)^m$ は $m$ について有界で，$10^\\beta\\le2$，$\\beta\\le\\log_{10}2$ である．\n\n(2) $\\alpha=\\log_{10}2$ とすると，$10^\\alpha=2$ である．$|x-y|\\ge1$ なら，$|f(x)-f(y)|\\le4\\le4|x-y|^\\alpha$ である．$0<|x-y|<1$ とし，$10^{-N-1}<|x-y|\\le10^{-N}$ となる整数 $N\\ge0$ をとる．$|\\cos u-\\cos v|\\le|u-v|$ と $|\\cos u-\\cos v|\\le2$ から\n\\[|f(x)-f(y)|\\le\\sum_{n=0}^N2^{-n}10^n|x-y|+\\sum_{n>N}2\\cdot2^{-n}\\le\\frac54\\cdot5^N\\cdot10^{-N}+2\\cdot2^{-N}=\\frac{13}4\\cdot2^{-N}.\\]\n$2^{-N}=2\\cdot10^{-(N+1)\\alpha}<2|x-y|^\\alpha$ なので，$C=\\frac{13}2$ で成り立つ．$(*)$ から，これより大きい指数では成り立たないので，最大値は $\\boldsymbol{\\alpha=\\log_{10}2}$ である．\n\n(4) $f$ が点 $x$ で微分できるとすると，$0$ に近い $h\\ne0$ で $\\left|\\frac{f(x+h)-f(x)}h\\right|$ は有界で，$f$ は有界だから，ある $C$ について，$|h|\\le1$ で $|f(x+h)-f(x)|\\le C|h|$ である．$(*)$ から $1\\le\\log_{10}2$ となって矛盾する．よって，$f$ はどの点でも微分できない．"
    }
   ],
   "idea": {
-   "tex": "(1) ワイエルシュトラスの M 判定法．(3) $2^{-n}10^n\\to\\infty$．"
+   "tex": "(2) では，$10^{-N-1}<|x-y|\\le10^{-N}$ のとき，$n\\le N$ の項と $n>N$ の項に分ける．最大であることと (4) は，(3) と $\\displaystyle\\int K(t)dt=\\kappa(0)=0$ を使う．"
   },
   "methods": [],
   "tags": [

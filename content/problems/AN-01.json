@@ -4086,23 +4086,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "部分和 $S_n\\to\\infty$ に対する $\\sum a_n/S_n^\\alpha$ の収束（アーベル＝ディニ）",
-  "topic": "部分和 $S_n\\to\\infty$ に対する $\\sum a_n/S_n^\\alpha$ の収束（アーベル＝ディニ）",
+  "theme": "部分和や残りで割った級数",
+  "topic": "部分和や残りで割った級数",
   "statement": {
-   "tex": "$a_n>0$，$S_n=a_1+\\cdots+a_n$，$S_n\\to\\infty$ とする．\n\\begin{enumerate}\n  \\item $\\alpha>1$ のとき $\\displaystyle\\sum_{n\\ge2}\\frac{a_n}{S_n^\\alpha}$ が収束することを示せ．\n  \\item $\\alpha=1$ のとき $\\displaystyle\\sum\\frac{a_n}{S_n}$ が発散することを示せ．\n  \\item $\\displaystyle\\sum\\frac{a_n}{S_n^\\alpha}$ が収束する $\\alpha$ の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "$a_n>0$（$n=1,2,\\dots$），$S_n=a_1+\\dots+a_n$ とし，$\\alpha$ を実数とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が発散するとき，$\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{S_n^\\alpha}$ が収束するような $\\alpha$ の範囲を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が収束するとき，$r_n=\\displaystyle\\sum_{k=n}^\\infty a_k$ とする．$\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{r_n^\\alpha}$ が収束するような $\\alpha$ の範囲を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が発散するとき，$0$ に収束する正の数の列 $b_n$ で，$\\displaystyle\\sum_{n=1}^\\infty a_nb_n$ が発散するものがあることを示せ．また，$\\displaystyle\\sum_{n=1}^\\infty a_n$ が収束するとき，限りなく大きくなる正の数の列 $c_n$ で，$\\displaystyle\\sum_{n=1}^\\infty a_nc_n$ が収束するものがあることを示せ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が発散し，$a_1>1$ であるとする．$\\beta>1$ なら $\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{S_n(\\log S_n)^\\beta}$ は収束することを示せ．また，$\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{S_n\\log S_n}$ が収束する例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\alpha>1$"
+   "tex": "(1) $\\alpha>1$ (2) $\\alpha<1$ (3) 証明 (4) 証明，例：$S_n=2^{2^n}$ となる $a_n$（$a_1=4$，$a_n=2^{2^n}-2^{2^{n-1}}$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $S_{n-1}\\le x\\le S_n$ で $x^{-\\alpha}\\ge S_n^{-\\alpha}$ なので $\\frac{a_n}{S_n^\\alpha}\\le\\int_{S_{n-1}}^{S_n}x^{-\\alpha}dx$．和は $\\int_{S_1}^\\infty x^{-\\alpha}dx<\\infty$ で抑えられる．\n(2) $m>n$ で $\\sum_{k=n+1}^m\\frac{a_k}{S_k}\\ge\\frac{S_m-S_n}{S_m}=1-\\frac{S_n}{S_m}$．$m\\to\\infty$ で $1$ に近づくのでコーシー条件が破れる．\n(3) $\\alpha<1$ では $S_n\\ge1$ となる $n$ 以降 $\\frac{a_n}{S_n^\\alpha}\\ge\\frac{a_n}{S_n}$．(2) より発散．"
+    "tex": "(1) $\\alpha>1$ のとき，$n\\ge2$ で，$S_{n-1}\\le x\\le S_n$ なら $x^{-\\alpha}\\ge S_n^{-\\alpha}$ なので\n\\[\\sum_{n=2}^N\\frac{a_n}{S_n^\\alpha}\\le\\sum_{n=2}^N\\int_{S_{n-1}}^{S_n}x^{-\\alpha}dx\\le\\int_{S_1}^\\infty x^{-\\alpha}dx<\\infty\\]\nで，収束する．$\\alpha=1$ のとき，$N<M$ に対し\n\\[\\sum_{n=N+1}^M\\frac{a_n}{S_n}\\ge\\frac{S_M-S_N}{S_M}=1-\\frac{S_N}{S_M}\\]\nで，$M\\to\\infty$ のとき右辺は $1$ に近づくので，どの $N$ についても，$N+1$ 番目から先の和は $1$ 以上（または無限大）で，発散する．$\\alpha<1$ のとき，$S_n\\ge1$ となる $n$ では $\\frac{a_n}{S_n^\\alpha}\\ge\\frac{a_n}{S_n}$ なので，発散する．よって，$\\boldsymbol{\\alpha>1}$ である．\n\n(2) $r_n>0$ は減少して $0$ に収束し，$a_n=r_n-r_{n+1}$ である．$0\\le\\alpha<1$ のとき，$r_{n+1}\\le x\\le r_n$，$x>0$ なら $x^{-\\alpha}\\ge r_n^{-\\alpha}$ なので\n\\[\\sum_{n=1}^N\\frac{a_n}{r_n^\\alpha}\\le\\int_0^{r_1}x^{-\\alpha}dx<\\infty\\]\nで，収束する．$\\alpha<0$ のとき，$r_n^{-\\alpha}\\le r_1^{-\\alpha}$ なので，$\\sum a_n$ と比べて収束する．$\\alpha=1$ のとき，$N<M$ に対し\n\\[\\sum_{n=N}^{M-1}\\frac{a_n}{r_n}\\ge\\frac{r_N-r_M}{r_N}=1-\\frac{r_M}{r_N}\\to1\\qquad(M\\to\\infty)\\]\nなので，(1) と同じように発散する．$\\alpha>1$ のとき，$r_n\\le1$ となる $n$ では $\\frac{a_n}{r_n^\\alpha}\\ge\\frac{a_n}{r_n}$ なので，発散する．よって，$\\boldsymbol{\\alpha<1}$ である．\n\n(3) $\\sum a_n$ が発散するとき，$b_n=\\frac1{S_n}$ とすると，$b_n\\to0$ で，(1) から $\\sum a_nb_n$ は発散する．$\\sum a_n$ が収束するとき，$c_n=\\frac1{\\sqrt{r_n}}$ とすると，$c_n\\to\\infty$ で，(2) から $\\sum a_nc_n$ は収束する．\n\n(4) $S_n\\ge a_1>1$ なので，各項は定義される．$x>1$ で $\\frac1{x(\\log x)^\\beta}$ は減少するので，(1) と同じように\n\\[\\sum_{n=2}^N\\frac{a_n}{S_n(\\log S_n)^\\beta}\\le\\int_{S_1}^\\infty\\frac{dx}{x(\\log x)^\\beta}=\\frac{(\\log S_1)^{1-\\beta}}{\\beta-1}<\\infty\\]\nで，収束する．\n\n$\\boldsymbol{a_1=4}$，$\\boldsymbol{a_n=2^{2^n}-2^{2^{n-1}}}$（$n\\ge2$）とすると，$S_n=2^{2^n}\\to\\infty$，$a_1>1$ で，$a_n\\le S_n$ から\n\\[\\frac{a_n}{S_n\\log S_n}\\le\\frac1{\\log S_n}=\\frac1{2^n\\log2}\\]\nなので，収束する．"
    }
   ],
   "idea": {
-   "tex": "(1) $S_{n-1}\\le x\\le S_n$ で $x^{-\\alpha}\\ge S_n^{-\\alpha}$ なので $\\frac{a_n}{S_n^\\alpha}\\le\\int_{S_{n-1}}^{S_n}x^{-\\alpha}dx$．和は $\\int_{S_1}^\\infty x^{-\\alpha}dx<\\infty$ で抑えられる．\n(2) $m>n$ で $\\sum_{k=n+1}^m\\frac{a_k}{S_k}\\ge\\frac{S_m-S_n}{S_m}=1-\\frac{S_n}{S_m}$．$m\\to\\infty$ で $1$ に近づくのでコーシー条件が破れる．\n(3) $\\alpha<1$ では $S_n\\ge1$ となる $n$ 以降 $\\frac{a_n}{S_n^\\alpha}\\ge\\frac{a_n}{S_n}$．(2) より発散．"
+   "tex": "$S_{n-1}\\le x\\le S_n$ や $r_{n+1}\\le x\\le r_n$ で，$x^{-\\alpha}$ の積分と比べる．$\\alpha=1$ のときは，$N$ 番目から先の和が小さくならないことを示す．"
   },
   "methods": [],
   "tags": [

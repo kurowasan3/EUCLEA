@@ -4890,23 +4890,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "上昇か 0 への復帰かの連鎖で正・零・一時的をすべて実現する",
-  "topic": "上昇か 0 への復帰かの連鎖で正・零・一時的をすべて実現する",
+  "theme": "1つ進むか0に戻るマルコフ連鎖",
+  "topic": "1つ進むか0に戻るマルコフ連鎖",
   "statement": {
-   "tex": "$P_{i,i+1}=a_i$，$P_{i,0}=1-a_i$（$0<a_i<1$，$i=0,1,2,\\dots$）の既約連鎖を考え，$\\beta_0=1$，$\\beta_n=\\prod_{k=0}^{n-1}a_k$ とする．\n\\begin{enumerate}\n\\item 状態 $0$ の最初の再帰時間 $T$ について $\\Pr\\{T>n\\}=\\beta_n$ を示し，再帰的 $\\iff\\beta_n\\to0$，正 $\\iff\\sum_n\\beta_n<\\infty$ を導け．\n\\item $a_i=\\frac{i+1}{i+3}$ のとき正であることを示し，定常分布を求めよ．\n\\item $a_i=1-\\frac1{(i+2)^2}$ の場合と $a_i=\\sqrt{\\frac{i+1}{i+2}}$ の場合を判定せよ．前者では $f_{0,0}$ も求めよ．\n\\end{enumerate}"
+   "tex": "$0<a_i<1$（$i=0,1,2,\\dots$）とし，状態 $0,1,2,\\dots$ をもち，$i$ から，確率 $a_i$ で $i+1$ に，確率 $1-a_i$ で $0$ に移るマルコフ連鎖 $X_0,X_1,X_2,\\dots$ を考える．$\\beta_0=1$，$\\beta_n=a_0a_1\\cdots a_{n-1}$（$n\\ge1$）とおく．$X_0=0$ のとき，$n\\ge1$ で $X_n=0$ となる最小の $n$ を $T$（なければ $\\infty$）とする．$P(T<\\infty)=1$ のとき再帰的，再帰的で $E[T]<\\infty$ のとき正再帰的，再帰的で $E[T]=\\infty$ のとき零再帰的という．この連鎖は，どの状態からどの状態へも移ることができ，周期は $1$ である．既約で非周期的な連鎖について，正再帰的であることと定常分布があることは同値で，そのとき定常分布 $\\pi$ はただ1つで，どの初期分布でも $P(X_n=i)\\to\\pi_i$ であることを用いてよい．\n\\begin{enumerate}\n\\item 再帰的であるための条件と，正再帰的であるための条件を，$\\beta_n$ を用いて表せ．\n\\item $\\pi_0,\\pi_1,\\pi_2,\\dots$ を確率分布とする．$a_i$ を適当に選んで，$\\pi$ がこの連鎖の定常分布となるようにできるための，$\\pi$ の条件を求めよ．\n\\item $s>0$，$a_i=\\left(\\dfrac{i+1}{i+2}\\right)^s$ のとき，連鎖が正再帰的，零再帰的，再帰的でない，のどれであるかを，$s$ によって分けて答えよ．また，正再帰的なとき，$\\displaystyle\\lim_{n\\to\\infty}P(X_n=0)$ を求めよ．級数の形で答えてよい．\n\\item $a_i=1-\\dfrac1{(i+2)^2}$ のとき，$X_0=0$ から出発して，$0$ に戻る回数（$n\\ge1$ で $X_n=0$ となる $n$ の個数）の平均を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $T>n$ は最初の $n$ 歩がすべて上昇する事象．$f_{0,0}=1-\\lim\\beta_n$，$\\mu_0=\\sum_{n\\geqq0}\\Pr\\{T>n\\}=\\sum\\beta_n$．　(2) $\\beta_n=\\frac{2}{(n+1)(n+2)}$，$\\mu_0=2$，$\\pi_n=\\beta_n/\\mu_0=\\frac1{(n+1)(n+2)}$．　(3) 前者は $\\beta_n=\\frac{n+2}{2(n+1)}\\to\\frac12$ で一時的，$f_{0,0}=1/2$．後者は $\\beta_n=(n+1)^{-1/2}\\to0$ かつ $\\sum\\beta_n=\\infty$ で零．"
+   "tex": "(1) 再帰的：$\\beta_n\\to0$，正再帰的：$\\displaystyle\\sum_{n=0}^\\infty\\beta_n<\\infty$ (2) $\\pi_0>\\pi_1>\\pi_2>\\cdots>0$ (3) $s>1$ のとき正再帰的，$0<s\\le1$ のとき零再帰的，$\\left(\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^s}\\right)^{-1}$ (4) $1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "定常方程式は $\\pi_n=\\pi_{n-1}a_{n-1}$ より $\\pi_n=\\pi_0\\beta_n$．積は望遠鏡型に簡約される．"
+    "tex": "(1) $T>n$ は，はじめの $n$ 回がすべて $1$ つ進むことなので，$P(T>n)=\\beta_n$ である．$P(T=\\infty)=\\lim\\beta_n$ から，再帰的であるための条件は $\\boldsymbol{\\beta_n\\to0}$ である．$E[T]=\\sum_{n=0}^\\infty P(T>n)=\\sum_{n=0}^\\infty\\beta_n$ で（$P(T=\\infty)>0$ のときは，どちらも無限大である），$\\sum\\beta_n<\\infty$ なら $\\beta_n\\to0$ なので，正再帰的であるための条件は $\\boldsymbol{\\sum_{n=0}^\\infty\\beta_n<\\infty}$ である．\n\n(2) $\\pi$ が定常分布であることは，$\\pi_{i+1}=a_i\\pi_i$（$i\\ge0$）と $\\pi_0=\\sum_i(1-a_i)\\pi_i$ が成り立つことである．1つ目の式から，$\\pi_0=0$ なら，すべて $0$ になって確率分布でないので，$\\pi_0>0$ で，$0<a_i<1$ から $\\pi_i>\\pi_{i+1}>0$ である．逆に，$\\pi_0>\\pi_1>\\cdots>0$ なら，$a_i=\\frac{\\pi_{i+1}}{\\pi_i}$ とすると，$0<a_i<1$ で，1つ目の式が成り立ち，$\\sum_i(1-a_i)\\pi_i=\\sum_i(\\pi_i-\\pi_{i+1})=\\pi_0$（$\\pi_i\\to0$）なので，2つ目の式も成り立つ．よって，条件は $\\boldsymbol{\\pi_0>\\pi_1>\\pi_2>\\cdots>0}$ である．\n\n(3) $\\beta_n=\\left(\\frac12\\cdot\\frac23\\cdots\\frac n{n+1}\\right)^s=\\frac1{(n+1)^s}$ である．$s>0$ なので $\\beta_n\\to0$ で，つねに再帰的である．$\\sum\\beta_n=\\sum_{n=1}^\\infty\\frac1{n^s}$ は，$s>1$ のとき収束し，$0<s\\le1$ のとき発散する．よって，$\\boldsymbol{s>1}$ \\textbf{のとき正再帰的，}$\\boldsymbol{0<s\\le1}$ \\textbf{のとき零再帰的}である．\n\n$s>1$ のとき，(2) の1つ目の式から $\\pi_n=\\beta_n\\pi_0$ で，$\\sum\\pi_n=1$ から $\\pi_0=\\left(\\sum_{n=0}^\\infty\\beta_n\\right)^{-1}$ である．よって，極限は $\\pi_0=\\boldsymbol{\\left(\\sum_{n=1}^\\infty\\frac1{n^s}\\right)^{-1}}$ である．\n\n(4) $a_i=\\frac{(i+1)(i+3)}{(i+2)^2}=\\frac{i+1}{i+2}\\cdot\\frac{i+3}{i+2}$ なので，$\\beta_n=\\frac1{n+1}\\cdot\\frac{n+2}2\\to\\frac12$ である．$0$ に戻る確率は $P(T<\\infty)=1-\\frac12=\\frac12$ である．$0$ に戻るたびに，マルコフ性から，過去と独立に同じ状況がくり返されるので，$0$ に $k$ 回以上戻る確率は $\\frac1{2^k}$ である．よって，回数の平均は $\\sum_{k=1}^\\infty\\frac1{2^k}=\\boldsymbol1$ である．"
    }
   ],
   "idea": {
-   "tex": "定常方程式は $\\pi_n=\\pi_{n-1}a_{n-1}$ より $\\pi_n=\\pi_0\\beta_n$．積は望遠鏡型に簡約される．"
+   "tex": "(1) では，$P(T>n)$ を $\\beta_n$ で表す．(2) では，$\\pi_{i+1}=a_i\\pi_i$ を使う．(4) では，$0$ に戻る確率を求め，戻るたびに同じ状況がくり返されることを使う．"
   },
   "methods": [],
   "tags": [

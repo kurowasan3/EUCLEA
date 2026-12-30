@@ -5036,23 +5036,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "作用素ノルムの計算：$C[0,1]$ 上の積分作用素 $\\int_0^tf$ はノルム 1，$L^2(0,1)$ 上のヴォルテラ作用素はノルム $\\frac2\\pi$，$L^2$ 上の $t$ 倍はノルム 1 だが達成されない",
-  "topic": "作用素ノルムの計算：$C[0,1]$ 上の積分作用素 $\\int_0^tf$ はノルム 1，$L^2(0,1)$ 上のヴォルテラ作用素はノルム $\\frac2\\pi$，$L^2$ 上の $t$ 倍はノルム 1 だが達成されない",
+  "theme": "積分作用素と掛け算作用素のノルム",
+  "topic": "積分作用素と掛け算作用素のノルム",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $C[0,1]$（上限ノルム）上の $(Vf)(t)=\\int_0^tf(s)ds$ の作用素ノルムを求めよ．\n  \\item $L^2(0,1)$ 上の同じ $V$ の作用素ノルムが $\\frac2\\pi$ であることを，$V^*V$ の固有値問題から示せ．\n  \\item $L^2(0,1)$ 上の $(Mf)(t)=tf(t)$ のノルムは 1 だが，$\\|Mf\\|=\\|f\\|$ となる $f\\ne0$ はないことを示せ．\n\\end{enumerate}"
+   "tex": "$(Vf)(t)=\\displaystyle\\int_0^tf(s)ds$（$0\\le t\\le1$）とする．$C[0,1]$ は複素数値連続関数の空間で，ノルムは $|f|$ の最大値とし，$L^2=L^2(0,1)$ も複素数値とする．有界線形作用素 $T$ のノルムを $\\|T\\|$，$L^2$ の上の作用素の共役作用素を $T^*$ とする．$L^2$ の上の $V$ はコンパクトである．$L^2$ の上のコンパクトな作用素 $T$ が $TT^*=T^*T$ をみたすとき，$\\|T\\|$ は $T$ の固有値の絶対値の最大値に等しいことを用いてよい（固有値がなければ $T=0$ である）．\n\\begin{enumerate}\n\\item $n\\ge1$ とする．$C[0,1]$ の上の $V^n$ のノルムを求めよ．\n\\item $L^2$ の上の $V$ のノルムを求めよ．\n\\item $m$ を $[0,1]$ の上の複素数値連続関数とし，$L^2$ の上の作用素 $T$ を $(Tf)(t)=m(t)f(t)$ とする．$\\|T\\|$ を求めよ．また，$\\|Tf\\|=\\|T\\|\\|f\\|$，$f\\ne0$ となる $f\\in L^2$ があるための，$m$ の条件を求めよ．\n\\item $L^2$ の上の $V+V^*$ と $V-V^*$ のノルムを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1$　(2) $\\frac2\\pi$　(3) 下の解説"
+   "tex": "(1) $\\dfrac1{n!}$ (2) $\\dfrac2\\pi$ (3) $|m|$ の最大値 $\\mu$，$|m(t)|=\\mu$ となる $t$ の全体の測度が正であること (4) $1$，$\\dfrac2\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\|Vf\\|\\le\\|f\\|$，$f=1$ で等号．\n(2) $V^*Vf=\\lambda f$ は $\\lambda f''=-f$，$f(1)=0$，$f'(0)=0$ で $\\lambda=\\frac{4}{(2k+1)^2\\pi^2}$．\n(3) $\\int(1-t^2)|f|^2>0$．$f=\\mathbf 1_{[1-\\varepsilon,1]}$ で比が 1 に近づく．"
+    "tex": "(1) くり返し積分から $(V^nf)(t)=\\int_0^t\\frac{(t-s)^{n-1}}{(n-1)!}f(s)ds$ なので，$|f|\\le1$ なら $|(V^nf)(t)|\\le\\frac{t^n}{n!}\\le\\frac1{n!}$ である．$f=1$ のとき $(V^nf)(1)=\\frac1{n!}$ なので，ノルムは $\\boldsymbol{\\frac1{n!}}$ である．\n\n(2) $(V^*f)(t)=\\int_t^1f(s)ds$ である．$V^*V$ はコンパクトな自己共役作用素で，$\\|V\\|^2=\\|V^*V\\|$ は，固有値の絶対値の最大値である．$V^*Vf=\\lambda f$，$f\\ne0$ とする．微分すると $-Vf=\\lambda f'$ なので，$\\lambda=0$ なら $Vf=0$，$f=0$ となって矛盾する．$\\lambda\\ne0$ なら，右辺が滑らかになっていくので $f$ は滑らかで\n\\[-f=\\lambda f'',\\qquad f(1)=0,\\qquad f'(0)=0\\]\nであり，逆に，これをみたす $f$ は $V^*Vf=\\lambda f$ をみたす．$\\lambda(f,f)=\\|Vf\\|^2>0$ なので $\\lambda>0$ で，$f=C\\cos\\frac t{\\sqrt\\lambda}$，$\\cos\\frac1{\\sqrt\\lambda}=0$ から，$\\lambda=\\frac4{(2k+1)^2\\pi^2}$（$k=0,1,\\dots$）である．最大値は $\\frac4{\\pi^2}$ なので，$\\|V\\|=\\boldsymbol{\\frac2\\pi}$ である．\n\n(3) $\\mu$ を $|m|$ の最大値とすると，$\\|Tf\\|^2=\\int|m|^2|f|^2dt\\le\\mu^2\\|f\\|^2$ である．$\\varepsilon>0$ に対し，$|m|>\\mu-\\varepsilon$ となる $t$ の全体は，空でない，$[0,1]$ での開集合なので，測度が正で，その定義関数を $f$ とすると，$\\|Tf\\|\\ge(\\mu-\\varepsilon)\\|f\\|$（$\\varepsilon\\le\\mu$ のとき）である．$\\mu=0$ のときは明らかなので，$\\|T\\|=\\boldsymbol\\mu$（\\textbf{$\\boldsymbol{|m|}$ の最大値}）である．\n\n$\\|Tf\\|=\\mu\\|f\\|$ は，$\\int(\\mu^2-|m|^2)|f|^2dt=0$ と同値で，被積分関数は $0$ 以上なので，$f$ が，$|m(t)|<\\mu$ となるほとんどすべての $t$ で $0$ であることと同値である．そのような $f\\ne0$ があるための条件は，$\\boldsymbol{|m(t)|=\\mu}$ \\textbf{となる} $\\boldsymbol t$ \\textbf{の全体の測度が正であること}である．\n\n(4) $(V+V^*)f=\\int_0^1f(s)ds$ は，定数関数の全体への直交射影なので，ノルムは $\\boldsymbol1$ である．\n\n$T=V-V^*$ とすると，$T^*=-T$ なので，$TT^*=T^*T$ で，$T$ はコンパクトである．$Tf=\\lambda f$，$f\\ne0$ とする．$(Tf)(t)=\\int_0^tf\\,ds-\\int_t^1f\\,ds$ の導関数は $2f$ なので，$\\lambda=0$ なら $f=0$ となって矛盾する．$\\lambda\\ne0$ なら，$f$ は滑らかで\n\\[\\lambda f'=2f,\\qquad\\lambda f(0)=-\\int_0^1f\\,ds,\\qquad\\lambda f(1)=\\int_0^1f\\,ds.\\]\nよって，$f=Ce^{2t/\\lambda}$ で，$f(1)=-f(0)$ から $e^{2/\\lambda}=-1$，$\\frac2\\lambda=(2k+1)\\pi i$（$k$ は整数）である．逆に，このとき，$Tf-\\lambda f$ は，導関数が $0$ なので定数で，$t=0$ と $t=1$ での値の和は $-\\int_0^1f\\,ds+\\int_0^1f\\,ds-\\lambda\\{f(0)+f(1)\\}=0$ だから，$0$ である．よって，固有値は $\\frac2{(2k+1)\\pi i}$ で，絶対値の最大値は $\\frac2\\pi$ なので，$\\|V-V^*\\|=\\boldsymbol{\\frac2\\pi}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\|Vf\\|\\le\\|f\\|$，$f=1$ で等号．\n(2) $V^*Vf=\\lambda f$ は $\\lambda f''=-f$，$f(1)=0$，$f'(0)=0$ で $\\lambda=\\frac{4}{(2k+1)^2\\pi^2}$．\n(3) $\\int(1-t^2)|f|^2>0$．$f=\\mathbf 1_{[1-\\varepsilon,1]}$ で比が 1 に近づく．"
+   "tex": "(2) では，$\\|V\\|^2=\\|V^*V\\|$ を使い，$V^*V$ の固有値を，微分方程式の境界値問題を解いて求める．(4) では，$V+V^*$ が何を表すかを調べ，$V-V^*$ には (2) と同じ方法を使う．"
   },
   "methods": [],
   "tags": [
@@ -29006,23 +29006,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "リースの補題と距離1が達成されない部分空間",
-  "topic": "リースの補題と距離1が達成されない部分空間",
+  "theme": "閉部分空間との距離が1の単位ベクトル",
+  "topic": "閉部分空間との距離が1の単位ベクトル",
   "statement": {
-   "tex": "\n\\begin{enumerate}\n\\item $C[0,1]$（上限ノルム）で多項式全体が稠密な真部分空間であることを述べよ．\n\\item ヒルベルト空間の閉真部分空間 $M$ には $\\|x\\|=1$，$\\operatorname{dist}(x,M)=1$ となる $x$ があることを示せ．\n\\item $X=\\{f\\in C[0,1]:f(0)=0\\}$，$M=\\{f\\in X:\\int_0^1f=0\\}$ とする．$\\operatorname{dist}(x,M)=|\\int_0^1x|$ を示し，$\\|x\\|=1$ で距離 1 を達成する $x$ が存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$X$ を実数体上のノルム空間とし，部分空間 $M$ と $x\\in X$ に対し，$d(x,M)=\\displaystyle\\inf_{y\\in M}\\|x-y\\|$ とする．$0$ でない有界線形汎関数 $\\varphi:X\\to\\mathbb R$ に対し，$\\|\\varphi\\|=\\displaystyle\\sup_{\\|x\\|\\le1}|\\varphi(x)|$，$\\ker\\varphi=\\{x\\mid\\varphi(x)=0\\}$ とする．\n\\begin{enumerate}\n\\item $d(x,\\ker\\varphi)=\\dfrac{|\\varphi(x)|}{\\|\\varphi\\|}$ を示せ．\n\\item $\\|x\\|=1$，$d(x,\\ker\\varphi)=1$ となる $x$ があるための，$\\varphi$ の条件を，$\\|\\varphi\\|$ を用いて述べよ．\n\\item $X=\\{x\\in C[0,1]\\mid x(0)=0\\}$，$\\|x\\|=\\displaystyle\\max_{0\\le t\\le1}|x(t)|$，$\\varphi(x)=\\displaystyle\\int_0^1x(t)dt$ とする．$\\|\\varphi\\|$ を求めよ．また，$\\|x\\|=1$，$d(x,\\ker\\varphi)=1$ となる $x\\in X$ はあるか．\n\\item $X$ は回帰的なバナッハ空間で，$M$ は $X$ と異なる閉部分空間とする．$\\|x\\|=1$，$d(x,M)=1$ となる $x$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) ワイエルシュトラス．$|x|$ の非多項式性などで真．　(2) $M^\\perp$ の単位ベクトル．　(3) $\\varphi(f)=\\int f$ は $X$ 上ノルム 1（$f(0)=0$ でも 1 に近づけられる）で，$\\operatorname{dist}(x,\\ker\\varphi)=|\\varphi(x)|/\\|\\varphi\\|$．$\\|x\\|=1$，$x(0)=0$ なら連続性で $|\\int x|<1$．"
+   "tex": "(1) 証明 (2) $|\\varphi(x)|=\\|\\varphi\\|$，$\\|x\\|=1$ となる $x$ があること (3) $1$，ない (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "超平面への距離は汎関数の値をノルムで割ったもの．"
+    "tex": "(1) $y\\in\\ker\\varphi$ なら，$|\\varphi(x)|=|\\varphi(x-y)|\\le\\|\\varphi\\|\\|x-y\\|$ なので，$d(x,\\ker\\varphi)\\ge\\frac{|\\varphi(x)|}{\\|\\varphi\\|}$ である．逆に，$\\|u\\|\\le1$，$\\varphi(u)\\ne0$ とすると，$y=x-\\frac{\\varphi(x)}{\\varphi(u)}u\\in\\ker\\varphi$ なので，$d(x,\\ker\\varphi)\\le\\|x-y\\|\\le\\frac{|\\varphi(x)|}{|\\varphi(u)|}$ である．$|\\varphi(u)|$ を $\\|\\varphi\\|$ に近づけると，$d(x,\\ker\\varphi)\\le\\frac{|\\varphi(x)|}{\\|\\varphi\\|}$ である．\n\n(2) (1) から，$\\|x\\|=1$，$d(x,\\ker\\varphi)=1$ であることは，$\\|x\\|=1$，$|\\varphi(x)|=\\|\\varphi\\|$ であることと同値である．よって，条件は，$\\boldsymbol{|\\varphi(x)|=\\|\\varphi\\|}$，$\\boldsymbol{\\|x\\|=1}$ \\textbf{となる} $\\boldsymbol x$ \\textbf{があること}である．\n\n(3) $|\\varphi(x)|\\le\\int_0^1|x(t)|dt\\le\\|x\\|$ なので $\\|\\varphi\\|\\le1$ である．$x_n(t)=\\min(nt,1)$ は，$x_n\\in X$，$\\|x_n\\|=1$，$\\varphi(x_n)=1-\\frac1{2n}$ なので，$\\|\\varphi\\|=\\boldsymbol1$ である．$\\|x\\|=1$ とすると，$x(0)=0$ で $x$ は連続だから，$0$ の近くで $|x(t)|<\\frac12$ となり，$|\\varphi(x)|\\le\\int_0^1|x(t)|dt<1$ である．(2) から，そのような $x$ は\\textbf{ない}．\n\n(4) $M$ は $X$ と異なる閉部分空間なので，ハーン・バナッハの定理から，$M$ の上で $0$ となり，$\\|\\varphi\\|=1$ である有界線形汎関数 $\\varphi$ がある．$X$ の双対空間 $X^*$ とその元 $\\varphi$ にハーン・バナッハの定理を使うと，$X^*$ の上の有界線形汎関数 $\\Phi$ で，$\\|\\Phi\\|=1$，$\\Phi(\\varphi)=\\|\\varphi\\|=1$ となるものがある．$X$ は回帰的なので，ある $x\\in X$ について，すべての $\\psi\\in X^*$ で $\\Phi(\\psi)=\\psi(x)$ となり，$\\|x\\|=\\|\\Phi\\|=1$，$\\varphi(x)=1$ である．$M\\subset\\ker\\varphi$ と (1) から，$d(x,M)\\ge d(x,\\ker\\varphi)=1$ で，$0\\in M$ から $d(x,M)\\le\\|x\\|=1$ である．よって $d(x,M)=1$ である．"
    }
   ],
   "idea": {
-   "tex": "超平面への距離は汎関数の値をノルムで割ったもの．"
+   "tex": "(1) では，$\\varphi(u)\\ne0$ となる $u$ に対し，$x-\\dfrac{\\varphi(x)}{\\varphi(u)}u\\in\\ker\\varphi$ を使う．(4) では，ハーン・バナッハの定理から，$M$ の上で $0$ となる汎関数をとる．"
   },
   "methods": [],
   "tags": [

@@ -14289,23 +14289,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "穴あき円板で単射なら円板で単射，境界円で単射な正則関数は内部でも単射（偏角原理）",
-  "topic": "穴あき円板で単射なら円板で単射，境界円で単射な正則関数は内部でも単射（偏角原理）",
+  "theme": "円板の上の正則関数が単射である条件",
+  "topic": "円板の上の正則関数が単射である条件",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb D$ で正則な $f$ が $\\mathbb D\\setminus\\{0\\}$ で単射なら $\\mathbb D$ で単射であることを示せ．\n  \\item $\\overline{\\mathbb D}$ の近傍で正則な $f$ が単位円周上で単射なら，$\\mathbb D$ 上で単射であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb D=\\{|z|<1\\}$，$\\overline{\\mathbb D}=\\{|z|\\le1\\}$ とする．単純閉曲線 $\\Gamma$ は内点をもたない閉集合で，$\\Gamma$ の上にない点のまわりの $\\Gamma$ の回転数は $0,1,-1$ のどれかであることを用いてよい．\n\\begin{enumerate}\n\\item $f$ は $\\mathbb D$ で正則で，$\\mathbb D$ から $0$ を除いた集合の上で単射とする．$f$ は $\\mathbb D$ の上で単射であることを示せ．\n\\item $f$ は，$\\overline{\\mathbb D}$ を含む開集合で正則で，円周 $|z|=1$ の上で単射とする．$f$ は $\\mathbb D$ の上で単射であることを示せ．\n\\item (2) の逆は成り立たないことを，$\\overline{\\mathbb D}$ を含む開集合で正則で，$\\mathbb D$ の上で単射であるが，$|z|=1$ の上では単射でない関数の例を挙げて示せ．\n\\item $n\\ge2$ を整数，$a$ を複素数とする．$f(z)=z+az^n$ が $\\mathbb D$ の上で単射であるための，$a$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $f(\\partial\\mathbb D)$ は単純閉曲線，偏角原理で内部の各値をちょうど 1 回とる"
+   "tex": "(1)(2) 証明 (3) 例：$f(z)=e^{\\pi z}$ (4) $|a|\\le\\dfrac1n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(0)=f(a)$（$a\\ne0$）なら $0$ と $a$ の近傍の像は開集合で交わり，$0$ 以外の 2 点で同じ値をとる．"
+    "tex": "定数でない正則関数は，開集合を開集合に移す（開写像定理）．(1)(2) の仮定から，$f$ は定数でない．\n\n(1) $f(z_1)=f(z_2)=v$，$z_1\\ne z_2$ とすると，仮定から，一方は $0$ で，$z_1=0$，$z_2\\ne0$ としてよい．$0$ と $z_2$ の，$\\mathbb D$ の中の交わらない開近傍 $N_1,N_2$ をとると，$f(N_1)\\cap f(N_2)$ は $v$ を含む開集合なので，$v$ 以外の点 $v'$ を含む．$v'=f(z_1')=f(z_2')$，$z_i'\\in N_i$ とする．$z_1'\\ne0$（$f(0)=v\\ne v'$），$z_1'\\ne z_2'$ で，$N_2$ を $0$ を含まないようにとっておけば $z_2'\\ne0$ なので，仮定に反する．\n\n(2) $\\Gamma=f(\\{|z|=1\\})$ は単純閉曲線である．$v\\notin\\Gamma$ のとき，偏角の原理から，$\\mathbb D$ での $f(z)-v$ の零点の個数（重複度をこめる）は，$\\Gamma$ の $v$ のまわりの回転数に等しく，$0$ 以上なので，$0$ か $1$ である．$\\cdots(*)$\n\n$f(z_1)=f(z_2)=v$，$z_1\\ne z_2$，$z_1,z_2\\in\\mathbb D$ とする．$z_1,z_2$ の，$\\mathbb D$ の中の交わらない開近傍 $N_1,N_2$ をとると，$f(N_1)\\cap f(N_2)$ は，空でない開集合で，$\\Gamma$ は内点をもたないので，$\\Gamma$ の上にない点 $v'$ を含む．$f(z)=v'$ は $N_1$ と $N_2$ に1つずつ解をもち，$(*)$ に反する．よって，$f$ は $\\mathbb D$ の上で単射である．\n\n(3) $\\boldsymbol{f(z)=e^{\\pi z}}$ とする．$f(z)=f(w)$ は，$z-w=2ki$（$k$ は整数）と同値である．$z,w\\in\\mathbb D$ なら $|z-w|<2$ なので，$k=0$ で，$\\mathbb D$ の上で単射である．一方，$f(i)=f(-i)=-1$ なので，$|z|=1$ の上では単射でない．\n\n(4) $|a|>\\frac1n$ とする．$f'(z)=1+naz^{n-1}$ は，$|z|^{n-1}=\\frac1{n|a|}<1$ となる零点 $z_0\\in\\mathbb D$ をもつ．$f$ は定数でなく，$f(z)-f(z_0)$ は $z_0$ で2位以上の零点をもつので，$z_0$ の近くで単射でない．\n\n$|a|\\le\\frac1n$ とする．$z,w\\in\\mathbb D$，$z\\ne w$ のとき\n\\[\\left|\\frac{f(z)-f(w)}{z-w}\\right|=\\left|1+a\\sum_{j=0}^{n-1}z^jw^{n-1-j}\\right|\\ge1-|a|\\sum_{j=0}^{n-1}|z|^j|w|^{n-1-j}.\\]\n$|z|,|w|<1$，$n\\ge2$ なので，和は $n$ より小さく，右辺は正である（$a=0$ のときも正である）．よって，$f$ は単射である．条件は $\\boldsymbol{|a|\\le\\frac1n}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f(0)=f(a)$（$a\\ne0$）なら $0$ と $a$ の近傍の像は開集合で交わり，$0$ 以外の 2 点で同じ値をとる．"
+   "tex": "(1)(2) では，定数でない正則関数が開集合を開集合に移すことを使って，同じ値をとる2点を少し動かす．(4) では，$f^\\prime$ の零点と，$\\dfrac{f(z)-f(w)}{z-w}$ を調べる．"
   },
   "methods": [],
   "tags": [
@@ -14665,23 +14665,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "右半平面のシュワルツ・ピック：$|f'(z)|\\le\\frac{\\mathrm{Re}f(z)}{\\mathrm{Re}z}$，$f(1)=1$，$f'(1)=1$ なら $f=z$，$f(1)=2$ なら $|f'(1)|\\le2$",
-  "topic": "右半平面のシュワルツ・ピック：$|f'(z)|\\le\\frac{\\mathrm{Re}f(z)}{\\mathrm{Re}z}$，$f(1)=1$，$f'(1)=1$ なら $f=z$，$f(1)=2$ なら $|f'(1)|\\le2$",
+  "theme": "右半平面を右半平面に移す正則関数",
+  "topic": "右半平面を右半平面に移す正則関数",
   "statement": {
-   "tex": "$H=\\{\\mathrm{Re}z>0\\}$，$f:H\\to H$ を正則とする．\n\\begin{enumerate}\n  \\item $f(1)=1$，$f'(1)=1$ なら $f(z)=z$ を示せ．\n  \\item $|f'(z)|\\le\\frac{\\mathrm{Re}f(z)}{\\mathrm{Re}z}$ を示せ．\n  \\item $f(1)=2$ のとき $|f'(1)|$ の最大値と等号を与える $f$ を求めよ．\n\\end{enumerate}"
+   "tex": "$H=\\{z\\in\\mathbb C\\mid\\operatorname{Re}z>0\\}$ とし，$f$ を，$H$ から $H$ への正則関数とする．\n\\begin{enumerate}\n\\item すべての $z,w\\in H$ で，$\\left|\\dfrac{f(z)-f(w)}{f(z)+\\overline{f(w)}}\\right|\\le\\left|\\dfrac{z-w}{z+\\overline w}\\right|$ であることと，$|f^\\prime(z)|\\le\\dfrac{\\operatorname{Re}f(z)}{\\operatorname{Re}z}$ であることを示せ．\n\\item $f$ が，異なる2点 $a,b\\in H$ で $f(a)=a$，$f(b)=b$ をみたすとき，$f(z)=z$ であることを示せ．\n\\item $f(1)=2$ をみたす $f$ について，$|f^\\prime(1)|$ の最大値を求めよ．また，$f(1)=2$ で，$f^\\prime(1)$ がその最大値に等しい $f$ をすべて求めよ．\n\\item $f(1)=1$ をみたす $f$ について，$f(2)$ のとりうる値の全体を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $2$，$f(z)=2z$"
+   "tex": "(1)(2) 証明 (3) $2$，$f(z)=2z$ (4) $\\left|w-\\dfrac54\\right|\\le\\dfrac34$ をみたす $w$ の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\phi(z)=\\frac{z-1}{z+1}$ で円板に写しシュワルツの補題．\n(2) 一般の点で $\\phi_a(z)=\\frac{z-a}{z+\\bar a}$ を使いシュワルツ・ピック．"
+    "tex": "$a\\in H$ に対し，$\\phi_a(z)=\\frac{z-a}{z+\\bar a}$ とする．$|z+\\bar a|^2-|z-a|^2=4\\operatorname{Re}z\\operatorname{Re}a$ なので，$z\\in H$ と $|\\phi_a(z)|<1$ は同値で，$\\phi_a$ は，$H$ から単位円板 $\\mathbb D$ への全単射な正則関数で，$\\phi_a(a)=0$，$\\phi_a'(a)=\\frac1{2\\operatorname{Re}a}$ である．\n\n(1) $w\\in H$ に対し，$F=\\phi_{f(w)}\\circ f\\circ\\phi_w^{-1}$ は，$\\mathbb D$ から $\\mathbb D$ への正則関数で，$F(0)=0$ である．シュワルツの補題から $|F(\\zeta)|\\le|\\zeta|$，$|F'(0)|\\le1$ である．$\\zeta=\\phi_w(z)$ とすると，$|\\phi_{f(w)}(f(z))|\\le|\\phi_w(z)|$ で，1つ目の不等式である．また\n\\[F'(0)=\\frac1{2\\operatorname{Re}f(w)}\\cdot f'(w)\\cdot2\\operatorname{Re}w\\qquad\\cdots(*)\\]\nなので，$|F'(0)|\\le1$ から2つ目の不等式を得る．\n\n(2) $w=a$ として，$F=\\phi_a\\circ f\\circ\\phi_a^{-1}$ は，$F(0)=0$，$F(\\phi_a(b))=\\phi_a(b)$，$\\phi_a(b)\\ne0$ をみたす．シュワルツの補題の等号の場合から $F(\\zeta)=e^{i\\theta}\\zeta$ で，$e^{i\\theta}=1$ である．よって $F$ は恒等写像で，$f(z)=z$ である．\n\n(3) (1) から $|f'(1)|\\le2$ で，$f(z)=2z$ で等号が成り立つので，最大値は $\\boldsymbol2$ である．$f(1)=2$，$f'(1)=2$ なら，$w=1$ として，$(*)$ から $F'(0)=\\frac14\\cdot2\\cdot2=1$ なので，シュワルツの補題の等号の場合から $F(\\zeta)=\\zeta$ である．よって，$f=\\phi_2^{-1}\\circ\\phi_1$ で，$\\phi_2(2z)=\\frac{2z-2}{2z+2}=\\phi_1(z)$ だから，$\\boldsymbol{f(z)=2z}$ だけである．\n\n(4) $w=f(2)$ とすると，(1) から $\\left|\\frac{w-1}{w+1}\\right|\\le\\frac13$ である．逆に，$|c|\\le1$ とし，$f=\\phi_1^{-1}\\circ(c\\,\\phi_1)$ とすると，$f$ は $H$ から $H$ への正則関数で，$f(1)=1$，$\\phi_1(f(2))=\\frac c3$ である．よって，$f(2)$ のとりうる値の全体は，$9|w-1|^2\\le|w+1|^2$ をみたす $w$ の全体である．整理すると，$8|w|^2-20\\operatorname{Re}w+8\\le0$，すなわち\n\\[\\boldsymbol{\\left|w-\\frac54\\right|\\le\\frac34}\\]\nである．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\phi(z)=\\frac{z-1}{z+1}$ で円板に写しシュワルツの補題．\n(2) 一般の点で $\\phi_a(z)=\\frac{z-a}{z+\\bar a}$ を使いシュワルツ・ピック．"
+   "tex": "$a\\in H$ に対し，$\\phi_a(z)=\\dfrac{z-a}{z+\\overline a}$ は，$H$ を単位円板に移す．$\\phi_{f(w)}\\circ f\\circ\\phi_w^{-1}$ にシュワルツの補題を使う．"
   },
   "methods": [],
   "tags": [

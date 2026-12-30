@@ -3654,23 +3654,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "3次同次式の等高線 $\\{f=1\\}$ の有界性と極座標による面積 $\\frac12\\int f(\\cos\\theta,\\sin\\theta)^{-2/3}d\\theta$",
-  "topic": "3次同次式の等高線 $\\{f=1\\}$ の有界性と極座標による面積 $\\frac12\\int f(\\cos\\theta,\\sin\\theta)^{-2/3}d\\theta$",
+  "theme": "3次の同次式で囲まれた部分の面積",
+  "topic": "3次の同次式で囲まれた部分の面積",
   "statement": {
-   "tex": "$f(x,y)=a_0x^3+a_1x^2y+a_2xy^2+a_3y^3$ とし $C=\\{(x,y)\\mid x,y\\geqq0,\\ f(x,y)=1\\}$，$D=\\{(x,y)\\mid x,y\\geqq0,\\ f(x,y)\\leqq1\\}$ とする．\n\\begin{enumerate}\n  \\item $C$ が有界 $\\iff$ $f>0$ が四分円弧 $\\{(\\cos\\theta,\\sin\\theta)\\mid0\\leqq\\theta\\leqq\\frac\\pi2\\}$ 上で成り立つ，を示せ．\n  \\item (1) の条件の下で $C$ は極座標で $r=f(\\cos\\theta,\\sin\\theta)^{-1/3}$ と表され，$D$ の面積が $\\frac12\\int_0^{\\pi/2}f(\\cos\\theta,\\sin\\theta)^{-2/3}d\\theta$ であることを示せ．\n  \\item $f=x^3+y^3$ のとき $D$ の面積をガンマ関数で表せ．\n\\end{enumerate}"
+   "tex": "$f(x,y)$ を，実数係数の3次の同次多項式とし，$C=\\{(x,y)\\mid x\\ge0,\\ y\\ge0,\\ f(x,y)=1\\}$，$D=\\{(x,y)\\mid x\\ge0,\\ y\\ge0,\\ f(x,y)\\le1\\}$ とする．$g(\\theta)=f(\\cos\\theta,\\sin\\theta)$ とおく．$s>0$ に対し，$\\Gamma(s)=\\displaystyle\\int_0^\\infty t^{s-1}e^{-t}dt$ とする．(2)(3)(4) では，$0\\le\\theta\\le\\dfrac\\pi2$ で $g(\\theta)>0$ とする．\n\\begin{enumerate}\n\\item $C$ が空でない有界集合であることと，$0\\le\\theta\\le\\dfrac\\pi2$ で $g(\\theta)>0$ であることは，同値であることを示せ．また，$C$ が有界であっても，$g(\\theta)>0$ とならない $\\theta$ がある $f$ の例を挙げよ．\n\\item $D$ の面積 $\\mathcal A$ を，$g$ を用いた定積分で表せ．\n\\item $\\displaystyle\\iint_{x\\ge0,\\ y\\ge0}e^{-f(x,y)}dx\\,dy$ を，$\\mathcal A$ と $\\Gamma$ を用いて表せ．\n\\item $a,b>0$，$f(x,y)=ax^3+by^3$ のとき，$\\mathcal A$ を $a,b$ と $\\Gamma$ を用いて表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\dfrac{\\Gamma(\\frac13)\\Gamma(\\frac43)}{3\\Gamma(\\frac53)}=\\dfrac{\\Gamma(\\frac13)^2}{6\\Gamma(\\frac23)}\\approx0.8833$"
+   "tex": "(1) 証明，例：$f=-x^3-y^3$ (2) $\\dfrac12\\displaystyle\\int_0^{\\pi/2}g(\\theta)^{-2/3}d\\theta$ (3) $\\Gamma\\left(\\dfrac53\\right)\\mathcal A$ (4) $\\dfrac{\\Gamma\\left(\\frac43\\right)^2}{\\Gamma\\left(\\frac53\\right)(ab)^{1/3}}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 同次性 $f(r\\omega)=r^3f(\\omega)$．$f(\\omega)\\leqq0$ となる方向では $C$ と交わらないか，$f(\\omega)\\to0$ 方向で $r\\to\\infty$．逆はコンパクトな弧上で $f\\geqq m>0$ から $r\\leqq m^{-1/3}$．\n(2) 方向 $\\omega$ の半直線と $C$ はただ1点 $r=f(\\omega)^{-1/3}$．$\\iint_D=\\int\\int_0^{r(\\theta)}r\\,drd\\theta$．\n(3) $\\int_0^1(1-x^3)^{1/3}dx=\\frac13B(\\frac13,\\frac43)$．"
+    "tex": "極座標で $f(r\\cos\\theta,r\\sin\\theta)=r^3g(\\theta)$ で，$g$ は連続である．方向 $\\theta$ の半直線の上に $C$ の点があるのは，$g(\\theta)>0$ のときで，$r=g(\\theta)^{-1/3}$ のただ1点である．$\\cdots(*)$\n\n(1) $0\\le\\theta\\le\\frac\\pi2$ で $g(\\theta)>0$ なら，$g$ は正の最小値 $\\mu$ をもち，$(*)$ から，$C$ は空でなく，$r\\le\\mu^{-1/3}$ なので有界である．\n\n逆に，$C$ が空でなく，$g(\\theta)\\le0$ となる $\\theta$ があるとする．$(*)$ から $g(\\theta_1)>0$ となる $\\theta_1$ がある．$g(\\theta)\\le0$ となる $\\theta$ のうち，$\\theta_1$ に最も近いもの（の1つ）を $\\theta_0$ とすると，連続性から $g(\\theta_0)=0$ で，$\\theta_0$ と $\\theta_1$ の間では $g>0$ である．$\\theta_1$ の側から $\\theta\\to\\theta_0$ とすると，$g(\\theta)\\to0$ で，$(*)$ の $r=g(\\theta)^{-1/3}$ は限りなく大きくなるので，$C$ は有界でない．よって，同値である．\n\n$\\boldsymbol{f=-x^3-y^3}$ のとき，$C$ は空集合で有界であるが，$g(\\theta)<0$ である．\n\n(2) $D$ は，極座標で $0\\le\\theta\\le\\frac\\pi2$，$0\\le r\\le g(\\theta)^{-1/3}$ と表されるので\n\\[\\mathcal A=\\int_0^{\\pi/2}\\int_0^{g(\\theta)^{-1/3}}r\\,dr\\,d\\theta=\\boldsymbol{\\frac12\\int_0^{\\pi/2}g(\\theta)^{-2/3}d\\theta}.\\]\n\n(3) 被積分関数は正なので，極座標で，$r$ について先に積分できる．$t=r^3g(\\theta)$ とすると，$r\\,dr=\\frac13g(\\theta)^{-2/3}t^{-1/3}dt$ なので\n\\[\\iint e^{-f}dx\\,dy=\\int_0^{\\pi/2}\\int_0^\\infty e^{-r^3g(\\theta)}r\\,dr\\,d\\theta=\\frac13\\Gamma\\left(\\frac23\\right)\\int_0^{\\pi/2}g(\\theta)^{-2/3}d\\theta=\\frac23\\Gamma\\left(\\frac23\\right)\\mathcal A=\\boldsymbol{\\Gamma\\left(\\frac53\\right)\\mathcal A}.\\]\n\n(4) $u=ax^3$ とすると，$\\int_0^\\infty e^{-ax^3}dx=\\frac13a^{-1/3}\\Gamma\\left(\\frac13\\right)=a^{-1/3}\\Gamma\\left(\\frac43\\right)$ である．$e^{-f}=e^{-ax^3}e^{-by^3}$ なので，(3) の左辺は $(ab)^{-1/3}\\Gamma\\left(\\frac43\\right)^2$ で\n\\[\\mathcal A=\\boldsymbol{\\frac{\\Gamma\\left(\\frac43\\right)^2}{\\Gamma\\left(\\frac53\\right)(ab)^{1/3}}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 同次性 $f(r\\omega)=r^3f(\\omega)$．$f(\\omega)\\leqq0$ となる方向では $C$ と交わらないか，$f(\\omega)\\to0$ 方向で $r\\to\\infty$．逆はコンパクトな弧上で $f\\geqq m>0$ から $r\\leqq m^{-1/3}$．\n(2) 方向 $\\omega$ の半直線と $C$ はただ1点 $r=f(\\omega)^{-1/3}$．$\\iint_D=\\int\\int_0^{r(\\theta)}r\\,drd\\theta$．\n(3) $\\int_0^1(1-x^3)^{1/3}dx=\\frac13B(\\frac13,\\frac43)$．"
+   "tex": "$f(r\\cos\\theta,r\\sin\\theta)=r^3g(\\theta)$ を使う．(1) では，$g$ が正の値と $0$ 以下の値の両方をとるとき，$g(\\theta)$ が正のまま $0$ に近づく $\\theta$ の列があることに注意する．(3) は，極座標で $r$ について先に積分する．"
   },
   "methods": [],
   "tags": [

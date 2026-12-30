@@ -11194,23 +11194,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 40,
-  "theme": "曲率テンソルの3次不変量 K(p)：局所対称空間で恒等的に0",
-  "topic": "曲率テンソルの3次不変量 K(p)：局所対称空間で恒等的に0",
+  "theme": "曲率テンソルの長さのラプラシアン",
+  "topic": "曲率テンソルの長さのラプラシアン",
   "statement": {
-   "tex": "曲率の符号を単位球面で $R_{abcd}=g_{ad}g_{bc}-g_{ac}g_{bd}$，$R_{bc}=g^{ad}R_{abcd}$ となるようにとり，\n$K=R_{\\alpha\\beta}R^{\\alpha\\lambda\\mu\\nu}R^\\beta{}_{\\lambda\\mu\\nu}+\\frac12R^{\\lambda\\mu\\rho\\sigma}R_{\\lambda\\mu\\alpha\\beta}R^{\\alpha\\beta}{}_{\\rho\\sigma}+2R^{\\lambda\\alpha\\mu\\beta}R_{\\lambda\\rho\\mu\\sigma}R^\\rho{}_\\alpha{}^\\sigma{}_\\beta$ とおく．\n\\begin{enumerate}\n\\item 第 2 ビアンキ恒等式とリッチの恒等式から，各点で $\\frac12\\Delta\\|R\\|^2=\\|\\nabla R\\|^2-2\\|\\nabla^\\lambda R_{\\lambda\\mu\\nu\\omega}\\|^2+2K+2\\nabla_\\lambda(R^{\\lambda\\mu\\nu\\omega}\\nabla^\\alpha R_{\\alpha\\mu\\nu\\omega})$ の形の等式が成り立つことを説明し，閉向き付け $M$ で $\\int\\{K-\\|\\nabla^\\lambda R_{\\lambda\\mu\\nu\\omega}\\|^2\\}d\\sigma=-\\frac12\\int\\|\\nabla R\\|^2d\\sigma$ を導け．\n\\item 局所対称空間（$\\nabla R=0$）では各点で $K=0$ となることを示せ．\n\\item 単位球面 $S^n$ で $K$ の 3 つの項をそれぞれ $n$ の式で求め，和が 0 となることを確かめよ．\n\\end{enumerate}"
+   "tex": "$M$ を，向きのついた連結な閉リーマン多様体，$n\\ge2$ をその次元，$d\\sigma$ を体積要素とする．同じ添字が上下にあるときは和をとり，添字は計量 $g_{ab}$ で上げ下げする．曲率テンソル $R_{abcd}$ は，$R_{abcd}=-R_{bacd}=-R_{abdc}=R_{cdab}$ と，$\\nabla_eR_{abcd}+\\nabla_aR_{becd}+\\nabla_bR_{eacd}=0$ をみたす．テンソル $T_{ab\\cdots}$ に対し，$|T|^2=T_{ab\\cdots}T^{ab\\cdots}$ とし，$\\Delta=\\nabla^a\\nabla_a$ とする．$P_{bcd}=\\nabla^aR_{abcd}$，\n\\[K=R^{abcd}(\\nabla^e\\nabla_a-\\nabla_a\\nabla^e)R_{ebcd}\\]\nとおく．$\\nabla_e\\nabla_a-\\nabla_a\\nabla_e$ をテンソルに施したものは，そのテンソルと曲率テンソルの積の縮約の，計量で決まる係数による和で表される（リッチの恒等式）ことを用いてよい．したがって，$K$ の各点での値は，その点での $g_{ab}$ と $R_{abcd}$ の値だけで決まり，$R_{abcd}$ について3次の同次式である．\n\\begin{enumerate}\n\\item $\\dfrac12\\Delta|R|^2=|\\nabla R|^2+2R^{abcd}\\nabla^e\\nabla_aR_{ebcd}$ を示せ．\n\\item $\\displaystyle\\int_M|\\nabla R|^2d\\sigma=2\\int_M|P|^2d\\sigma-2\\int_MK\\,d\\sigma$ を示せ．また，$P=0$ で，$M$ の各点で $K\\ge0$ なら，$\\nabla R=0$ であることを示せ．\n\\item $M$ の上の関数 $\\kappa$ により $R_{abcd}=\\kappa(g_{ad}g_{bc}-g_{ac}g_{bd})$ と表されるとする（半径 $1$ の球面では $\\kappa=1$ である）．$K$ を求めよ．また，$|\\nabla R|^2$ と $|P|^2$ を，$n$ と $|\\nabla\\kappa|^2$ で表せ．\n\\item (3) で $n\\ge3$ なら，$\\kappa$ は定数であることを，(2) を用いて示せ．また，$n=2$ のとき，同じ方法では何もわからないことを確かめよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $R^{\\lambda\\mu\\nu\\omega}\\nabla^\\alpha\\nabla_\\alpha R_{\\lambda\\mu\\nu\\omega}=2R^{\\lambda\\mu\\nu\\omega}\\nabla^\\alpha\\nabla_\\lambda R_{\\alpha\\mu\\nu\\omega}$（ビアンキ），リッチの恒等式で順序を入れ替えると曲率の 3 次項が $2K$ となる．発散項を積分して $0=\\int\\|\\nabla R\\|^2-2\\int\\|\\nabla^\\lambda R_{\\lambda\\dots}\\|^2+2\\int K$　(2) 等式の $K$ 以外の項がすべて 0　(3) $\\|R\\|^2=2n(n-1)$．第 1 項 $2n(n-1)^2$，第 2 項 $-2n(n-1)$，第 3 項 $-2n(n-1)(n-2)$，和は $2n(n-1)\\{(n-1)-1-(n-2)\\}=0$"
+   "tex": "(1)(2) 証明 (3) $K=0$，$|\\nabla R|^2=2n(n-1)|\\nabla\\kappa|^2$，$|P|^2=2(n-1)|\\nabla\\kappa|^2$ (4) 証明，$n=2$ では (2) の両辺がつねに等しい"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\|R\\|^2$ のラプラシアンの計算で曲率の 3 次項が現れる．"
+    "tex": "(1) $\\frac12\\Delta|R|^2=\\nabla^e(R^{abcd}\\nabla_eR_{abcd})=|\\nabla R|^2+R^{abcd}\\nabla^e\\nabla_eR_{abcd}$ である．恒等式から\n\\[\\nabla_eR_{abcd}=-\\nabla_aR_{becd}-\\nabla_bR_{eacd}=\\nabla_aR_{ebcd}-\\nabla_bR_{eacd}\\]\nなので，$R^{abcd}\\nabla^e\\nabla_eR_{abcd}=R^{abcd}\\nabla^e\\nabla_aR_{ebcd}-R^{abcd}\\nabla^e\\nabla_bR_{eacd}$ である．第2項は，$a$ と $b$ を入れ替え，$R^{bacd}=-R^{abcd}$ を使うと，第1項に等しい．よって示された．\n\n(2) $K$ の定義から，$R^{abcd}\\nabla^e\\nabla_aR_{ebcd}=K+R^{abcd}\\nabla_a\\nabla^eR_{ebcd}=K+R^{abcd}\\nabla_aP_{bcd}$ で\n\\[R^{abcd}\\nabla_aP_{bcd}=\\nabla_a(R^{abcd}P_{bcd})-(\\nabla_aR^{abcd})P_{bcd}=\\nabla_a(R^{abcd}P_{bcd})-|P|^2.\\]\n(1) に代入して\n\\[\\frac12\\Delta|R|^2=|\\nabla R|^2+2K-2|P|^2+2\\nabla_a(R^{abcd}P_{bcd}).\\]\n$M$ は閉多様体なので，左辺と，右辺の最後の項の積分は，発散定理から $0$ である．よって，$\\int|\\nabla R|^2d\\sigma=2\\int|P|^2d\\sigma-2\\int K\\,d\\sigma$ である．$P=0$，$K\\ge0$ なら，左辺は $0$ 以上，右辺は $0$ 以下なので，$\\int|\\nabla R|^2d\\sigma=0$ で，$\\nabla R=0$ である．\n\n(3) $G_{abcd}=g_{ad}g_{bc}-g_{ac}g_{bd}$ とする．$K$ の値は，その点での $g_{ab}$ と $R_{abcd}$ だけで決まり，3次の同次式なので，$R=\\kappa G$ のとき，$K=\\kappa^3K_0$ で，$K_0$ は，$R=G$ のときの値，すなわち，$n$ 次元の半径 $1$ の球面での $K$ の値である．球面では $R=G$ で，$\\nabla g=0$ から $\\nabla R=0$ なので，$K_0=0$ である．よって $\\boldsymbol{K=0}$ である．\n\n$|G|^2=2(g_{ad}g_{bc}g^{ad}g^{bc}-g_{ad}g_{bc}g^{ac}g^{bd})=2(n^2-n)$ で，$\\nabla_eR_{abcd}=(\\nabla_e\\kappa)G_{abcd}$ なので，$|\\nabla R|^2=\\boldsymbol{2n(n-1)|\\nabla\\kappa|^2}$ である．また，$P_{bcd}=\\nabla^a\\kappa\\,G_{abcd}=g_{bc}\\nabla_d\\kappa-g_{bd}\\nabla_c\\kappa$ なので\n\\[|P|^2=2\\left(n|\\nabla\\kappa|^2-|\\nabla\\kappa|^2\\right)=\\boldsymbol{2(n-1)|\\nabla\\kappa|^2}.\\]\n\n(4) (2) に代入すると，$2n(n-1)\\int|\\nabla\\kappa|^2d\\sigma=4(n-1)\\int|\\nabla\\kappa|^2d\\sigma$，すなわち\n\\[2(n-1)(n-2)\\int_M|\\nabla\\kappa|^2d\\sigma=0\\]\nである．$n\\ge3$ なら $\\nabla\\kappa=0$ で，$M$ は連結なので，$\\kappa$ は定数である．$n=2$ のとき，左辺の係数は $0$ なので，(2) の両辺はつねに等しく，$\\kappa$ についての条件は得られない．（実際，2次元では $R_{abcd}$ はつねに (3) の形で，$\\kappa$ はガウス曲率であり，定数とは限らない．）"
    }
   ],
   "idea": {
-   "tex": "$\\|R\\|^2$ のラプラシアンの計算で曲率の 3 次項が現れる．"
+   "tex": "(1) では，$\\nabla_eR_{abcd}$ を，微分についての恒等式で書き換える．(2) では，発散の積分が $0$ であることを使う．(3) の $K$ は，$\\nabla R=0$ である半径 $1$ の球面と比べて求める．"
   },
   "methods": [],
   "tags": [
