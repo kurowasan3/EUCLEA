@@ -12314,23 +12314,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Q\\cap[0,1]$ の並べ方と級数：$\\sum f(k)$ は常に発散，$\\sum f(k)^k$ は並べ方で発散・収束の両方が可能",
-  "topic": "$\\mathbb Q\\cap[0,1]$ の並べ方と級数：$\\sum f(k)$ は常に発散，$\\sum f(k)^k$ は並べ方で発散・収束の両方が可能",
+  "theme": "有理数の並べ方と級数の収束",
+  "topic": "有理数の並べ方と級数の収束",
   "statement": {
-   "tex": "$f:\\mathbb N\\to\\mathbb Q\\cap[0,1]$ を全単射とする．\n\\begin{enumerate}\n  \\item $\\sum f(k)$ はどの $f$ でも発散することを示せ．\n  \\item $\\sum f(k)^k$ が発散する $f$ を構成せよ．\n  \\item $\\sum f(k)^k$ が収束する $f$ を構成せよ．\n\\end{enumerate}"
+   "tex": "$Q=\\{q\\mid q\\text{ は有理数},\\ 0\\le q\\le1\\}$ とし，$f$ は，正の整数の全体から $Q$ への全単射を表すものとする．$p_1,p_2,\\dots$ を正の数の列とする．\n\\begin{enumerate}\n\\item どの $f$ についても，$\\displaystyle\\sum_{k=1}^\\infty f(k)$ は発散することを示せ．\n\\item $p_1,p_2,\\dots$ をどのように定めても，それに応じて $f$ をうまく選ぶと，$\\displaystyle\\sum_{k=1}^\\infty f(k)^{p_k}$ が発散することを示せ．\n\\item $\\displaystyle\\sum_{k=1}^\\infty f(k)^{p_k}$ が収束するような $f$ があるための，$p_1,p_2,\\dots$ の条件を求めよ．\n\\item $\\displaystyle\\lim_{k\\to\\infty}f(k)^k=0$ であるが，$\\displaystyle\\sum_{k=1}^\\infty f(k)^k$ は発散するような $f$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) 位置 $k$ に $1-\\frac1k$ を多く置く（$(1-\\frac1k)^k\\to\\frac1e$）　(3) $\\frac12$ 以上の有理数 $r_j$ を $r_j^{k}<2^{-j}$ となる十分後ろの位置 $k$ に置き，残りを $\\frac12$ 以下で埋める"
+   "tex": "(1)(2)(4) 証明 (3) $p_1,p_2,\\dots$ が上に有界でないこと"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac12$ 以上の値を無限回とる．(3) 1 自身は 1 項だけ寄与．"
+    "tex": "$Q$ の元に番号をつけて，$q_1=1,\\ q_2,\\ q_3,\\dots$ とする．\n\n(1) $f(k)\\ge\\frac12$ となる $k$ は無限個あるので，一般項は $0$ に収束せず，発散する．\n\n(2) $k$ が奇数のとき，$f(k)$ を，まだ使っていない $Q$ の元で，$2^{-1/p_k}$ 以上 $1$ 未満のものとする．$2^{-1/p_k}<1$ なので，そのような元は無限個あり，選べる．$k$ が偶数のとき，まだ使っていない元のうち番号が最小のものを $f(k)$ とする．どの元もいつかは使われるので，$f$ は全単射である．奇数の $k$ で $f(k)^{p_k}\\ge\\frac12$ なので，級数は発散する．\n\n(3) $p_k\\le B$（すべての $k$）とする．どの $f$ についても，$f(k)\\ge\\frac12$ となる $k$ が無限個あり，そのとき $f(k)^{p_k}\\ge2^{-B}$ なので，級数は発散する．\n\n逆に，$p_1,p_2,\\dots$ は上に有界でないとする．$f(1)=q_1=1$ とする．$k\\ge2$ について，順に次のように決める．まだ使っていない元のうち番号が最小のものを $q$（$0\\le q<1$）とし，それまでに (ア) を使った回数を $j-1$ とする．\n\n(ア) $q^{p_k}\\le2^{-j}$ なら，$f(k)=q$ とする．\n\n(イ) そうでないなら，$f(k)$ を，まだ使っていない $Q$ の元で，$0<f(k)\\le2^{-k/p_k}$，$f(k)\\ne q$ となるものとする．そのような元は無限個あるので選べる．\n\n(イ) が続く間，$q$ と $j$ は変わらない．$q=0$ なら (ア) になる．$0<q<1$ なら，$p_k$ は上に有界でないので，$q^{p_k}\\le2^{-j}$ となる $k$ がいくらでも先にあり，いつかは (ア) が使われる．よって，(ア) は無限回使われ，そのたびに番号が最小の元が使われるので，$f$ は全単射である．(ア) の項の和は $\\sum_j2^{-j}$ 以下，(イ) の項の和は $\\sum_k2^{-k}$ 以下なので，級数は収束する．よって，条件は，$\\boldsymbol{p_1,p_2,\\dots}$ \\textbf{が上に有界でないこと}である．\n\n(4) $f(1)=1$ とする．$k\\ge2$ が偶数のとき，(3) の手続き（$p_k=k$）で $f(k)$ を決める．$k\\ge3$ が奇数のとき，$f(k)$ を，まだ使っていない $Q$ の元で\n\\[\\left(\\frac1{2k}\\right)^{1/k}<f(k)<\\left(\\frac1k\\right)^{1/k}\\]\nをみたし，番号が最小の使っていない元 $q$ とは異なるものとする．この範囲の有理数は無限個あるので選べる．偶数の $k$ について $p_k=k$ は上に有界でないので，(3) と同じように，$f$ は全単射で，偶数の $k$ の項の和は収束する．とくに，偶数の $k$ で $f(k)^k\\to0$ である．奇数の $k\\ge3$ で $\\frac1{2k}<f(k)^k<\\frac1k$ なので，$f(k)^k\\to0$ であるが，その和は発散する．よって，条件をみたす．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac12$ 以上の値を無限回とる．(3) 1 自身は 1 項だけ寄与．"
+   "tex": "$k=1,2,\\dots$ の順に $f(k)$ を決める．$Q$ の元に番号をつけておき，まだ使っていないもののうち番号が最小のものを，$p_k$ が十分大きいときに使う．それ以外のときは，十分小さい数を使う．"
   },
   "methods": [],
   "tags": [
@@ -14335,23 +14335,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "集合の密度：$\\bigcup(\\frac1{2n+1},\\frac1{2n})$ は 0 で密度 $\\frac14$，$\\bigcup(2^{-2n-1},2^{-2n})$ では片側の比が $\\frac23$ と $\\frac13$ の間で振動し密度なし",
-  "topic": "集合の密度：$\\bigcup(\\frac1{2n+1},\\frac1{2n})$ は 0 で密度 $\\frac14$，$\\bigcup(2^{-2n-1},2^{-2n})$ では片側の比が $\\frac23$ と $\\frac13$ の間で振動し密度なし",
+  "theme": "1点における集合の密度",
+  "topic": "1点における集合の密度",
   "statement": {
-   "tex": "密度 $\\delta(x)=\\lim_{h\\to0}\\frac{m(E\\cap(x-h,x+h))}{2h}$ とする．\n\\begin{enumerate}\n  \\item $\\delta=\\mathbf 1_E$ a.e. を示せ．\n  \\item $E=\\bigcup_n(\\frac1{2n+1},\\frac1{2n})$ の 0 での密度を求めよ．\n  \\item $E=\\bigcup_n(2^{-2n-1},2^{-2n})$ では 0 での密度が存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ のルベーグ測度を $m$ とする．可測集合 $E\\subset\\mathbb R$ と点 $x$ について，$\\displaystyle\\lim_{h\\to+0}\\frac{m(E\\cap(x-h,x+h))}{2h}$ が存在するとき，この値を $x$ における $E$ の密度という．ほとんどすべての $x\\in E$ で $E$ の密度は $1$ である（ルベーグの密度定理）ことを用いてよい．\n\\begin{enumerate}\n\\item $E=\\displaystyle\\bigcup_{n=1}^\\infty\\left(\\frac1{2n+1},\\frac1{2n}\\right)$ の，$0$ における密度を求めよ．\n\\item $E=\\displaystyle\\bigcup_{n=0}^\\infty(2^{-2n-1},2^{-2n})$ とし，$0<h\\le1$ で $\\rho(h)=\\dfrac{m(E\\cap(0,h))}h$ とする．$0$ に収束する正の数の列 $h_j$ により $\\displaystyle\\lim_{j\\to\\infty}\\rho(h_j)$ と表される値の全体を求めよ．また，$0$ における $E$ の密度はないことを示せ．\n\\item $0\\le\\lambda\\le1$ とする．$0$ における密度が $\\lambda$ である可測集合の例を挙げよ．\n\\item $0<c<1$ とする．$\\mathbb R$ の可測集合 $E$ で，すべての有界な開区間 $J$ について $m(E\\cap J)=c\\,m(J)$ となるものはないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\frac14$　(3) $h=2^{-2N}$ で片側比 $\\frac23$，$h=2^{-2N-1}$ で $\\frac13$"
+   "tex": "(1) $\\dfrac14$ (2) $\\left[\\dfrac13,\\dfrac23\\right]$，証明 (3) 例：$\\displaystyle\\bigcup_{n=1}^\\infty\\left(\\frac1{n+1},\\frac1{n+1}+\\frac\\lambda{n(n+1)}\\right)$ とこれを $x\\mapsto-x$ で移したものの和集合 (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ルベーグの微分定理を $\\mathbf 1_E$ に．\n(2) $m(E\\cap(0,h))\\approx\\sum_{n\\ge N}\\frac1{4n^2}\\approx\\frac h2$．"
+    "tex": "(3) を先に示す．$n\\ge1$ について，$\\left(\\frac1{n+1},\\frac1n\\right)$ の長さは $\\frac1{n(n+1)}$ である．$E_+=\\bigcup_{n=1}^\\infty\\left(\\frac1{n+1},\\frac1{n+1}+\\frac\\lambda{n(n+1)}\\right)$ とすると，$m\\left(E_+\\cap\\left(0,\\frac1N\\right)\\right)=\\sum_{n\\ge N}\\frac\\lambda{n(n+1)}=\\frac\\lambda N$ である．$\\frac1{N+1}\\le h\\le\\frac1N$ のとき\n\\[\\frac{\\lambda N}{N+1}\\le\\frac1h\\cdot\\frac\\lambda{N+1}\\le\\frac{m(E_+\\cap(0,h))}h\\le\\frac1h\\cdot\\frac\\lambda N\\le\\frac{\\lambda(N+1)}N\\]\nなので，$h\\to+0$ のとき，この比は $\\lambda$ に収束する．よって，$\\boldsymbol{E=E_+\\cup(-E_+)}$（$-E_+$ は $x\\mapsto-x$ で移したもの）の，$0$ における密度は $\\frac{\\lambda+\\lambda}2=\\lambda$ である．\n\n(1) $E\\cap\\left(0,\\frac1{2N}\\right)$ の測度は $\\sum_{n\\ge N}\\frac1{2n(2n+1)}$ である．$\\frac1{2n(2n+1)}$ は，$\\frac12\\left\\{\\frac1{(2n-1)2n}+\\frac1{2n(2n+1)}\\right\\}$ より小さく，$\\frac12\\left\\{\\frac1{2n(2n+1)}+\\frac1{(2n+1)(2n+2)}\\right\\}$ より大きいので，和は $\\frac12\\cdot\\frac1{2N}$ より大きく，$\\frac12\\cdot\\frac1{2N-1}$ より小さい．$\\frac1{2N+2}\\le h\\le\\frac1{2N}$ のとき\n\\[2N\\cdot\\frac1{2(2N+2)}\\le\\frac{m(E\\cap(0,h))}h\\le(2N+2)\\cdot\\frac1{2(2N-1)}\\]\nで，両端は $\\frac12$ に収束する．$E$ は負の数を含まないので，密度は $\\frac12\\cdot\\frac12=\\boldsymbol{\\frac14}$ である．\n\n(2) $x\\in E$ と $\\frac x4\\in E$ は，$0<x<1$ で同値なので，$\\rho\\left(\\frac h4\\right)=\\rho(h)$ である．よって，$h\\to+0$ のときの $\\rho$ の値の様子は，$\\left[\\frac14,1\\right]$ での $\\rho$ の値だけで決まる．$m(E\\cap(0,1))=\\sum_{n=0}^\\infty2^{-2n-1}=\\frac23$，$m\\left(E\\cap\\left(0,\\frac12\\right)\\right)=\\frac23-\\frac12=\\frac16$ なので，$\\frac12\\le h\\le1$ で $\\rho(h)=\\frac{h-\\frac13}h=1-\\frac1{3h}$，$\\frac14\\le h\\le\\frac12$ で $\\rho(h)=\\frac1{6h}$ である．$\\rho$ は連続で，$\\left[\\frac14,1\\right]$ での値の全体は $\\left[\\frac13,\\frac23\\right]$ である．\n\n各値 $\\rho(h_0)$ は，$h_j=4^{-j}h_0$ により極限として表される．逆に，極限は $\\left[\\frac13,\\frac23\\right]$ に属する．よって，全体は $\\boldsymbol{\\left[\\frac13,\\frac23\\right]}$ である．$E$ は負の数を含まないので，$\\frac{m(E\\cap(-h,h))}{2h}=\\frac{\\rho(h)}2$ で，これは $h\\to+0$ で収束しないので，密度はない．\n\n(4) そのような $E$ があるとする．$J=(x-h,x+h)$ とすると，すべての点で，$E$ の密度は $c$ である．$m(E\\cap(0,1))=c>0$ なので，$E$ の測度は正で，密度定理から，密度が $1$ である点がある．$c<1$ なので矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(1) ルベーグの微分定理を $\\mathbf 1_E$ に．\n(2) $m(E\\cap(0,h))\\approx\\sum_{n\\ge N}\\frac1{4n^2}\\approx\\frac h2$．"
+   "tex": "(1)(3) では，$\\dfrac1{N+1}\\le h\\le\\dfrac1N$ となる $N$ をとり，$E\\cap(0,h)$ の測度を上下から評価する．(2) では，$\\rho(h)$ と $\\rho\\left(\\dfrac h4\\right)$ を比べる．"
   },
   "methods": [],
   "tags": [

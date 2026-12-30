@@ -8226,23 +8226,23 @@
   "field": "GE-17",
   "level": 4,
   "minutes": 40,
-  "theme": "双曲多角形の基本領域の面積と Gauss-Bonnet による Euler 標数",
-  "topic": "双曲多角形の基本領域の面積と Gauss-Bonnet による Euler 標数",
+  "theme": "双曲平面の多角形の面積と商曲面",
+  "topic": "双曲平面の多角形の面積と商曲面",
   "statement": {
-   "tex": "上半平面 $\\mathbb H$（計量 $y^{-2}(dx^2+dy^2)$）内の領域を考える．$\\Gamma$ は捩れのない離散群で $S=\\mathbb H/\\Gamma$ が滑らかな曲面となり，$D$ がその基本領域であるとする．\n\\begin{enumerate}\n  \\item $D_1=\\{|x|\\leqq1,\\ |z-\\frac12|\\geqq\\frac12,\\ |z+\\frac12|\\geqq\\frac12\\}$ の面積を求め，$\\chi(S)$ を求めよ．\n  \\item $D_2=\\{|x|\\leqq2,\\ |z-c|\\geqq\\frac12\\ (c=\\pm\\frac12,\\pm\\frac32)\\}$ について同様に $\\chi(S)$ を求めよ．\n  \\item $D_3=\\{|x|\\leqq1,\\ |z-c|\\geqq\\frac12\\ (c=\\pm\\frac12,\\pm1)\\}$ の面積を求め，$D_3$ は捩れのない群の基本領域になりえないことを示せ．\n\\end{enumerate}"
+   "tex": "上半平面 $\\mathbb H=\\{z=x+iy\\mid y>0\\}$ に計量 $\\dfrac{dx^2+dy^2}{y^2}$ を入れる．測地線は，実軸と直交する半円と，実軸に垂直な半直線である．実軸上の点または $\\infty$ を理想頂点とよび，そこでの内角は $0$ とする．$\\Gamma$ を，単位元以外の元が $\\mathbb H$ に不動点をもたない，向きを保つ等長変換のなす離散群とし，$S=\\mathbb H/\\Gamma$ とする．$S$ の面積が有限のとき，オイラー標数 $\\chi(S)$ は整数で，$S$ の面積は $-2\\pi\\chi(S)$ であることと，$\\Gamma$ の基本領域の面積は $S$ の面積に等しいことを用いてよい．\n\\begin{enumerate}\n\\item $\\infty$ を1つの理想頂点とし，ほかの2つの頂点での内角が $\\alpha,\\beta$（$0$ でもよい）である測地三角形の面積は，$\\pi-\\alpha-\\beta$ であることを示せ．また，内角が $\\alpha,\\beta,\\gamma$ で，頂点がすべて $\\mathbb H$ にある測地三角形の面積を求めよ．\n\\item $N$ を正の整数とし，$D$ を，$|x|\\le N$ で，すべての整数 $j$（$-N\\le j\\le N-1$）について $\\left|z-\\left(j+\\dfrac12\\right)\\right|\\ge\\dfrac12$ をみたす $z\\in\\mathbb H$ の全体とする．$D$ の面積を求めよ．また，$D$ が $\\Gamma$ の基本領域であるとき，$\\chi(S)$ を求めよ．\n\\item $D$ を，$|x|\\le1$ で，$c=\\pm\\dfrac12,\\pm1$ のすべてについて $|z-c|\\ge\\dfrac12$ をみたす $z\\in\\mathbb H$ の全体とする．$D$ の面積を求め，$D$ は，どの $\\Gamma$ の基本領域でもないことを示せ．\n\\item $g$ を正の整数とし，$\\Gamma$ の基本領域が，頂点がすべて $\\mathbb H$ にある凸な測地 $4g$ 角形で，その内角の和が $2\\pi$ であるとする．$S$ の面積と $\\chi(S)$ を $g$ で表せ．また，$g=1$ の場合は起こらないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 4 つの理想頂点 $\\infty,\\pm1,0$ で面積 $2\\pi$，$\\chi=-1$（3 点穴あき球面）　(2) 6 つの理想頂点で面積 $4\\pi$，$\\chi=-2$　(3) 頂点 $\\infty,0$（理想），$(\\pm1,\\frac12)$（角 $\\frac\\pi2$），$(\\pm\\frac34,\\frac{\\sqrt3}4)$（角 $\\frac{2\\pi}3$）で面積 $4\\pi-\\frac{7\\pi}3=\\frac{5\\pi}3$；$\\chi=-\\frac56$ は整数でない"
+   "tex": "(1) 証明，$\\pi-\\alpha-\\beta-\\gamma$ (2) $2\\pi N$，$\\chi(S)=-N$ (3) $\\dfrac{5\\pi}3$，証明 (4) $4\\pi(g-1)$，$\\chi(S)=2-2g$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$n$ 角形の面積は $(n-2)\\pi-\\sum(\\text{内角})$．$S$ 上で $K\\equiv-1$ なので Gauss--Bonnet より $\\chi(S)=-\\mathrm{Area}/2\\pi$（カスプがあっても有限面積なら成立）．"
+    "tex": "(1) $\\infty$ を通る2辺は，$x=x_1$，$x=x_2$（$x_1<x_2$）の上にあり，残りの辺は，実軸上の点 $c$ を中心とする半径 $\\rho$ の半円の上にある．面積要素は $\\frac{dx\\,dy}{y^2}$ なので，面積は\n\\[\\int_{x_1}^{x_2}\\int_{\\sqrt{\\rho^2-(x-c)^2}}^\\infty\\frac{dy}{y^2}dx=\\int_{x_1}^{x_2}\\frac{dx}{\\sqrt{\\rho^2-(x-c)^2}}=\\varphi_1-\\varphi_2\\]\nである．ここで，$x_i=c+\\rho\\cos\\varphi_i$（$0\\le\\varphi_2<\\varphi_1\\le\\pi$）とした．計量は，ユークリッド計量の正の関数倍なので，角はユークリッド平面での角に等しい．半円の，偏角 $\\varphi$ の点での接線と鉛直方向のなす角から，$x=x_1$ での内角は $\\alpha=\\pi-\\varphi_1$，$x=x_2$ での内角は $\\beta=\\varphi_2$ である．よって，面積は $\\pi-\\alpha-\\beta$ である．\n\n頂点 $A,B,C$ がすべて $\\mathbb H$ にあり，内角がそれぞれ $\\alpha,\\beta,\\gamma$ とする．$A$ から $B$ への辺を $B$ の側に延長した先の理想頂点を $\\Omega$ とする．上半平面の向きを保つ等長変換で $\\Omega$ を $\\infty$ に移せるので，前半が使える．$\\angle BC\\Omega=\\delta$ とすると，三角形 $AC\\Omega$ の面積は $\\pi-\\alpha-(\\gamma+\\delta)$，三角形 $BC\\Omega$ の面積は $\\pi-(\\pi-\\beta)-\\delta=\\beta-\\delta$ である．$ABC$ の面積は，その差で，$\\boldsymbol{\\pi-\\alpha-\\beta-\\gamma}$ である．\n\n(2) $j\\le x\\le j+1$ の部分は，$\\infty,j,j+1$ を理想頂点とする三角形で，(1) から面積は $\\pi$ である．これが $2N$ 個あるので，面積は $\\boldsymbol{2\\pi N}$ である．基本領域なら，$-2\\pi\\chi(S)=2\\pi N$ から $\\chi(S)=\\boldsymbol{-N}$ である．\n\n(3) $D$ は $y$ 軸について対称である．$x\\ge0$ の部分の下の境界は，中心 $\\frac12$ と中心 $1$ の半径 $\\frac12$ の円の，上にあるほうで，2つの円は $x=\\frac34$ で交わるので，$0\\le x\\le\\frac34$ で中心 $\\frac12$ の円，$\\frac34\\le x\\le1$ で中心 $1$ の円である（中心が負の円は，$x>0$ の部分に入らない）．(1) と同じように，$\\varphi$ の変化を求めると，$0\\le x\\le\\frac34$ では $\\varphi$ は $\\pi$ から $\\frac\\pi3$ まで，$\\frac34\\le x\\le1$ では $\\frac{2\\pi}3$ から $\\frac\\pi2$ までなので，面積は\n\\[2\\left(\\frac{2\\pi}3+\\frac\\pi6\\right)=\\boldsymbol{\\frac{5\\pi}3}\\]\nである．$D$ が $\\Gamma$ の基本領域なら，$\\chi(S)=-\\frac56$ となり，整数であることに反する．\n\n(4) 凸な $4g$ 角形を，1つの頂点からの対角線で $4g-2$ 個の三角形に分けると，(1) から，面積は $(4g-2)\\pi-2\\pi=\\boldsymbol{4\\pi(g-1)}$ である．$-2\\pi\\chi(S)=4\\pi(g-1)$ から，$\\chi(S)=\\boldsymbol{2-2g}$ である．$g=1$ なら面積は $0$ となるが，四角形の面積は正なので矛盾する．よって，$g=1$ の場合は起こらない．"
    }
   ],
   "idea": {
-   "tex": "$n$ 角形の面積は $(n-2)\\pi-\\sum(\\text{内角})$．$S$ 上で $K\\equiv-1$ なので Gauss--Bonnet より $\\chi(S)=-\\mathrm{Area}/2\\pi$（カスプがあっても有限面積なら成立）．"
+   "tex": "(1) では，面積要素 $\\dfrac{dx\\,dy}{y^2}$ を $y$ について先に積分する．後半は，辺を延長して理想頂点を作り，2つの三角形の差として表す．"
   },
   "methods": [],
   "tags": [

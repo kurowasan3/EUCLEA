@@ -7622,23 +7622,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 40,
-  "theme": "球面の赤道を回転キリング場で変分し，第2変分の積分項と境界項が打ち消し合うことを確かめる",
-  "topic": "球面の赤道を回転キリング場で変分し，第2変分の積分項と境界項が打ち消し合うことを確かめる",
+  "theme": "キリングベクトル場と第2変分",
+  "topic": "キリングベクトル場と第2変分",
   "statement": {
-   "tex": "単位球面 $S^2$ の赤道 $c(u)=(\\cos u,\\sin u,0)$，$0\\le u\\le L$（$0<L<\\pi$）と，$x$ 軸まわりの回転のキリング場 $Y=(0,-z,y)$ を考える．単位速度測地線の第 2 変分公式を\n$L''(0)=\\langle\\dot c,\\nabla_YY\\rangle\\big|_0^L+\\int_0^L\\left(\\|\\nabla_{\\dot c}Y^\\perp\\|^2-K\\|Y^\\perp\\|^2\\right)du$\nとする（$Y^\\perp$ は $Y$ の $\\dot c$ に直交する成分）．\n\\begin{enumerate}\n\\item $Y$ を変分ベクトルとする変分曲線はすべて大円の弧で長さ一定であることを示し，$L''(0)=0$ を結論せよ．\n\\item 積分項 $I(L)$ を計算せよ．\n\\item 境界項を計算し，(2) と合わせて $L''(0)=0$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$M$ をリーマン多様体，$c:[0,L]\\to M$ を，$|\\dot c|=1$ の測地線とする．$R$ を曲率テンソルとし，単位球面では，$\\dot c$ と直交する $W$ について $R(W,\\dot c)\\dot c=W$ となる符号とする．$c$ に沿うベクトル場 $V$ に対し，$V^\\prime=\\nabla_{\\dot c}V$，$V^\\perp=V-\\langle V,\\dot c\\rangle\\dot c$ とし\n\\[I(V)=\\int_0^L\\left(|(V^\\perp)^\\prime|^2-\\langle R(V^\\perp,\\dot c)\\dot c,V^\\perp\\rangle\\right)du\\]\nとおく．$Y$ を $M$ のキリングベクトル場とする．すなわち，すべてのベクトル場 $V,W$ について $\\langle\\nabla_VY,W\\rangle+\\langle V,\\nabla_WY\\rangle=0$ である．$Y$ を $c$ に制限したものは，ヤコビの方程式 $Y^{\\prime\\prime}+R(Y,\\dot c)\\dot c=0$ をみたすことを用いてよい．\n\\begin{enumerate}\n\\item $\\langle Y,\\dot c\\rangle$ は $c$ に沿って一定であることを示せ．\n\\item $I(Y)+\\Big[\\langle\\dot c,\\nabla_YY\\rangle\\Big]_0^L=0$ を示せ．\n\\item $M$ を単位球面 $x^2+y^2+z^2=1$，$c(u)=(\\cos u,\\sin u,0)$，$Y=(0,-z,y)$ とする．$I(Y)$ と $\\langle\\dot c,\\nabla_YY\\rangle$ を計算し，(2) を確かめよ．\n\\item (3) の $M,c$ で，$L>\\pi$ とする．端点を動かさない $c$ の変分で，$c$ より短い曲線を含むものがあることを示せ．端点を動かさない変分の変分ベクトル場が $V$ のとき，曲線の長さの第1変分は $0$，第2変分は $I(V)$ であることと，$V(0)=V(L)=\\mathbf0$ となる $C^\\infty$ 級の $V$ はこのような変分の変分ベクトル場になることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 変分 $\\alpha(u,v)=(\\cos u,\\sin u\\cos v,\\sin u\\sin v)$ は回転で写した大円で長さ $L$．　(2) $Y=\\sin u\\,N$，$N=(0,0,1)$ で $I(L)=\\int_0^L(\\cos^2u-\\sin^2u)du=\\frac{\\sin2L}{2}$．　(3) 空間の加速度 $(0,-\\sin u,0)$ の接成分は $(\\sin^2u\\cos u,-\\sin u\\cos^2u,0)$，$\\langle\\dot c,\\nabla_YY\\rangle=-\\sin u\\cos u$．境界項 $=-\\frac{\\sin2L}{2}$ で和は $0$．"
+   "tex": "(1)(2)(4) 証明 (3) $I(Y)=\\dfrac12\\sin2L$，$\\langle\\dot c,\\nabla_YY\\rangle=-\\sin u\\cos u$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\nabla_YY$ は回転軌道の加速度の接成分．一般にはキリング場で $\\langle\\dot c,\\nabla_{\\dot c}Y\\rangle=0$ を使い部分積分すればヤコビ方程式により積分項と境界項が相殺する．"
+    "tex": "(1) $\\nabla_{\\dot c}\\dot c=0$ なので，$\\langle Y,\\dot c\\rangle'=\\langle\\nabla_{\\dot c}Y,\\dot c\\rangle$ である．キリングベクトル場の条件で $V=W=\\dot c$ とすると，$2\\langle\\nabla_{\\dot c}Y,\\dot c\\rangle=0$ なので，一定である．\n\n(2) $\\langle Y,\\dot c\\rangle=k$（定数）とすると，$Y^\\perp=Y-k\\dot c$ で，$(Y^\\perp)'=Y'$，$(Y^\\perp)''=Y''$ である．$R(\\dot c,\\dot c)\\dot c=0$ なので，$R(Y^\\perp,\\dot c)\\dot c=R(Y,\\dot c)\\dot c=-Y''$ である．よって\n\\[I(Y)=\\int_0^L\\left(\\langle Y',(Y^\\perp)'\\rangle+\\langle Y'',Y^\\perp\\rangle\\right)du=\\Big[\\langle Y',Y^\\perp\\rangle\\Big]_0^L\\]\nである．(1) から $\\langle Y',\\dot c\\rangle=0$ なので，$\\langle Y',Y^\\perp\\rangle=\\langle Y',Y\\rangle$ である．キリングベクトル場の条件で $V=\\dot c$，$W=Y$ とすると，$\\langle Y',Y\\rangle=\\langle\\nabla_{\\dot c}Y,Y\\rangle=-\\langle\\dot c,\\nabla_YY\\rangle$ である．よって，$I(Y)=-\\Big[\\langle\\dot c,\\nabla_YY\\rangle\\Big]_0^L$ である．\n\n(3) $c$ の上で $Y=(0,0,\\sin u)$ で，$N=(0,0,1)$ は $c$ に沿って平行，$\\dot c$ と直交するので，$Y^\\perp=(\\sin u)N$，$(Y^\\perp)'=(\\cos u)N$ である．よって\n\\[I(Y)=\\int_0^L(\\cos^2u-\\sin^2u)du=\\boldsymbol{\\frac12\\sin2L}.\\]\n\n$Y$ は $x$ 軸のまわりの回転の速度ベクトルで，$c(u)$ を通る軌道は $(\\cos u,\\sin u\\cos v,\\sin u\\sin v)$ である．$\\nabla_YY$ は，$v=0$ での加速度 $(0,-\\sin u,0)$ の，球面に接する成分なので，$\\dot c=(-\\sin u,\\cos u,0)$ との内積は $\\langle\\dot c,\\nabla_YY\\rangle=\\boldsymbol{-\\sin u\\cos u}=-\\frac12\\sin2u$ である．$\\Big[-\\frac12\\sin2u\\Big]_0^L=-\\frac12\\sin2L$ なので，$I(Y)$ との和は $0$ で，(2) が確かめられた．\n\n(4) $V=\\sin\\frac{\\pi u}L\\,N$ とすると，$V(0)=V(L)=\\mathbf0$，$V^\\perp=V$ で\n\\[I(V)=\\int_0^L\\left(\\frac{\\pi^2}{L^2}\\cos^2\\frac{\\pi u}L-\\sin^2\\frac{\\pi u}L\\right)du=\\frac L2\\left(\\frac{\\pi^2}{L^2}-1\\right)<0\\]\nである．$V$ を変分ベクトル場とする，端点を動かさない変分をとり，変分のパラメータを $\\varepsilon$，曲線の長さを $\\Lambda(\\varepsilon)$ とすると，$\\Lambda'(0)=0$，$\\Lambda''(0)=I(V)<0$ なので，$0$ に近い $\\varepsilon\\ne0$ で $\\Lambda(\\varepsilon)<\\Lambda(0)$ である．よって示された．"
    }
   ],
   "idea": {
-   "tex": "$\\nabla_YY$ は回転軌道の加速度の接成分．一般にはキリング場で $\\langle\\dot c,\\nabla_{\\dot c}Y\\rangle=0$ を使い部分積分すればヤコビ方程式により積分項と境界項が相殺する．"
+   "tex": "(2) では，(1) から $(Y^\\perp)^\\prime=Y^\\prime$ となることを使い，$I(Y)$ を部分積分する．(4) では，$V=\\sin\\dfrac{\\pi u}L\\,(0,0,1)$ を考える．"
   },
   "methods": [],
   "tags": [

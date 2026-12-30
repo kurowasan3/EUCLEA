@@ -6064,23 +6064,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "コーシー・ポンペイウ公式による dbar 方程式の具体解",
-  "topic": "コーシー・ポンペイウ公式による dbar 方程式の具体解",
+  "theme": "円板での $\\dfrac{\\partial u}{\\partial\\overline z}=f$ の解",
+  "topic": "円板での $\\dfrac{\\partial u}{\\partial\\overline z}=f$ の解",
   "statement": {
-   "tex": "$D=\\{|z|<1\\}$，$f\\in C^\\infty(\\overline D)$ に対し $h(z)=\\dfrac{1}{2\\pi i}\\displaystyle\\int_D\\frac{f(\\zeta)}{\\zeta-z}\\,d\\zeta\\wedge d\\bar\\zeta$ とおく．\n\\begin{enumerate}\n\\item コーシー・ポンペイウの公式を用いて $\\partial_{\\bar z}h=f$（$z\\in D$）を示せ．\n\\item $f\\equiv1$ および $f(\\zeta)=\\zeta$ のとき，$h(z)$ を $|z|<1$ と $|z|>1$ の両方で求めよ．\n\\item $\\partial_{\\bar z}u=1$ を $D$ で満たし，$\\partial D$ 上で $u=0$ となる $u\\in C^1(\\overline D)$ は存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$D=\\{z\\in\\mathbb C\\mid|z|<1\\}$ とし，$\\dfrac{\\partial}{\\partial\\overline z}=\\dfrac12\\left(\\dfrac\\partial{\\partial x}+i\\dfrac\\partial{\\partial y}\\right)$，$dA$ を面積要素とする．$f$ を $z$ と $\\overline z$ の多項式とし，$|z|\\ne1$ となる複素数 $z$ に対し\n\\[h(z)=\\frac1\\pi\\iint_D\\frac{f(\\zeta)}{z-\\zeta}dA(\\zeta)\\]\nとおく．$\\overline D$ を含む開集合で $C^1$ 級の関数 $u$ について，次の公式を用いてよい．$|z|<1$ のとき $u(z)$，$|z|>1$ のとき $0$ が，\n$\\displaystyle\\frac1{2\\pi i}\\int_{|\\zeta|=1}\\frac{u(\\zeta)}{\\zeta-z}d\\zeta+\\frac1\\pi\\iint_D\\frac1{z-\\zeta}\\frac{\\partial u}{\\partial\\overline\\zeta}(\\zeta)dA(\\zeta)$ に等しい．また，$\\displaystyle\\int_{|\\zeta|=1}u\\,d\\zeta=2i\\iint_D\\frac{\\partial u}{\\partial\\overline\\zeta}dA$ である．\n\\begin{enumerate}\n\\item $m,n$ を $0$ 以上の整数とし，$f(z)=z^m\\overline z^n$ とする．$h(z)$ を，$|z|<1$ と $|z|>1$ のそれぞれで求めよ．\n\\item $f$ を $z$ と $\\overline z$ の任意の多項式とする．$D$ で $\\dfrac{\\partial h}{\\partial\\overline z}=f$ であることを示せ．また，$|z|>1$ で，$h(z)$ を $z$ の負のべきの級数で表せ．\n\\item $f$ を $z$ と $\\overline z$ の多項式とする．$\\overline D$ を含む開集合で $C^1$ 級の $u$ で，$D$ で $\\dfrac{\\partial u}{\\partial\\overline z}=f$，$|z|=1$ で $u=0$ となるものがあることと，すべての整数 $k\\ge0$ で $\\displaystyle\\iint_D\\zeta^kf(\\zeta)dA(\\zeta)=0$ であることは，同値であることを示せ．\n\\item $c$ を複素数とし，$f(z)=|z|^2-c$ とする．(3) の $u$ があるような $c$ を求め，そのときの $u$ を $D$ で求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 公式を $\\partial_{\\bar z}$ で微分　(2) $f=1$：$h=\\bar z$（内），$1/z$（外）；$f=\\zeta$：$h=|z|^2-1$（内），$0$（外）　(3) $\\oint_{\\partial D}u\\,dz=\\int_Dd(u\\,dz)=2i\\cdot\\pi\\neq0$ に矛盾"
+   "tex": "(1) $m\\le n$ のとき，$|z|<1$ で $\\dfrac{z^m\\overline z^{n+1}}{n+1}$，$|z|>1$ で $\\dfrac{z^{m-n-1}}{n+1}$．$m>n$ のとき，$|z|<1$ で $\\dfrac{z^m\\overline z^{n+1}-z^{m-n-1}}{n+1}$，$|z|>1$ で $0$ (2) 証明，$h(z)=\\dfrac1\\pi\\displaystyle\\sum_{k=0}^\\infty\\left(\\iint_D\\zeta^kf(\\zeta)dA(\\zeta)\\right)z^{-k-1}$ (3) 証明 (4) $c=\\dfrac12$，$u=\\dfrac12\\overline z(|z|^2-1)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$d\\zeta\\wedge d\\bar\\zeta=-2i\\,dA$ より $h=\\frac1\\pi\\int_D\\frac{f(\\zeta)}{z-\\zeta}dA$．$\\frac1\\pi\\int_D\\frac{dA}{z-\\zeta}$ は内部で $\\bar z$，外部で $1/z$．$\\zeta/(z-\\zeta)=z/(z-\\zeta)-1$．(3) $d(u\\,dz)=\\partial_{\\bar z}u\\,d\\bar z\\wedge dz=2i\\,dA$．"
+    "tex": "(1) $u(z)=\\frac{z^m\\overline z^{n+1}}{n+1}$ とすると，$\\frac{\\partial u}{\\partial\\overline z}=z^m\\overline z^n$ である．$|\\zeta|=1$ で $u(\\zeta)=\\frac{\\zeta^{m-n-1}}{n+1}$ なので，$J(z)=\\frac1{2\\pi i}\\int_{|\\zeta|=1}\\frac{\\zeta^{m-n-1}}{\\zeta-z}d\\zeta$ とすると，公式から，$|z|<1$ で $h=u-\\frac J{n+1}$，$|z|>1$ で $h=-\\frac J{n+1}$ である．\n\n$m>n$ のとき，$\\zeta^{m-n-1}$ は正則なので，$|z|<1$ で $J=z^{m-n-1}$，$|z|>1$ で $J=0$ である．$m\\le n$ のとき，$l=n+1-m\\ge1$ とすると，被積分関数 $\\frac1{\\zeta^l(\\zeta-z)}$ は $|\\zeta|\\to\\infty$ で $|\\zeta|^{-2}$ 程度以下なので，すべての極での留数の和は $0$ である．$|z|<1$ なら，極はすべて円の内部にあるので $J=0$ である．$|z|>1$ なら，円の内部の極は $\\zeta=0$ だけで，$J$ は $\\zeta=z$ での留数の符号をかえたもの $-z^{-l}$ である．以上から\n\\[\\boldsymbol{m\\le n:\\ h=\\frac{z^m\\overline z^{n+1}}{n+1}\\ (|z|<1),\\quad\\frac{z^{m-n-1}}{n+1}\\ (|z|>1)}\\]\n\\[\\boldsymbol{m>n:\\ h=\\frac{z^m\\overline z^{n+1}-z^{m-n-1}}{n+1}\\ (|z|<1),\\quad0\\ (|z|>1)}\\]\nである．\n\n(2) $z^{m-n-1}$（$m>n$）は正則なので，(1) から，$f=z^m\\overline z^n$ のとき $D$ で $\\frac{\\partial h}{\\partial\\overline z}=f$ である．$h$ は $f$ について線形なので，任意の多項式で成り立つ．\n\n$|z|>1$，$|\\zeta|<1$ のとき，$\\frac1{z-\\zeta}=\\sum_{k=0}^\\infty\\zeta^kz^{-k-1}$ は $\\zeta$ について一様収束するので\n\\[\\boldsymbol{h(z)=\\frac1\\pi\\sum_{k=0}^\\infty\\left(\\iint_D\\zeta^kf(\\zeta)dA(\\zeta)\\right)z^{-k-1}}.\\]\n\n(3) $u$ があるとする．$\\frac{\\partial}{\\partial\\overline\\zeta}(\\zeta^ku)=\\zeta^kf$ なので，2つ目の公式を $\\zeta^ku$ に使うと，$0=\\int_{|\\zeta|=1}\\zeta^ku\\,d\\zeta=2i\\iint_D\\zeta^kf\\,dA$ である．\n\n逆に，すべての $k$ で積分が $0$ とする．(2) から $|z|>1$ で $h=0$ である．(1) から，$D$ での $h$ は多項式で，それを平面全体の多項式とみたものを $u$ とする．$D$ で $\\frac{\\partial u}{\\partial\\overline z}=f$ である．(1) のそれぞれの場合に，$|z|=1$ では，$D$ での式と $|z|>1$ での式の値は一致する（$m\\le n$ のとき，$|z|=1$ で $z^m\\overline z^{n+1}=z^{m-n-1}$，$m>n$ のとき，どちらも $0$）．$h$ は $f$ について線形なので，$|z|=1$ での $u$ の値は，$|z|>1$ での $h$ の式（$z$ の負のべきの有限和）の値に等しい．その式は $|z|>1$ で $0$ なので，$|z|=1$ でも $0$ である．よって，$u$ が条件をみたす．\n\n(4) $\\iint_D\\zeta^k(|\\zeta|^2-c)dA$ は，極座標で偏角について積分すると，$k\\ge1$ のとき $0$ で，$k=0$ のとき $2\\pi\\left(\\frac14-\\frac c2\\right)$ である．よって，(3) から $\\boldsymbol{c=\\frac12}$ である．(1) から\n\\[u=h=\\frac{z\\overline z^2}2-\\frac12\\overline z=\\boldsymbol{\\frac12\\overline z(|z|^2-1)}\\]\nである．このような $u$ は $D$ ではただ1つである．実際，2つの差は，$D$ で正則，$\\overline D$ で連続で，$|z|=1$ で $0$ なので，最大値の原理から $0$ である．"
    }
   ],
   "idea": {
-   "tex": "$d\\zeta\\wedge d\\bar\\zeta=-2i\\,dA$ より $h=\\frac1\\pi\\int_D\\frac{f(\\zeta)}{z-\\zeta}dA$．$\\frac1\\pi\\int_D\\frac{dA}{z-\\zeta}$ は内部で $\\bar z$，外部で $1/z$．$\\zeta/(z-\\zeta)=z/(z-\\zeta)-1$．(3) $d(u\\,dz)=\\partial_{\\bar z}u\\,d\\bar z\\wedge dz=2i\\,dA$．"
+   "tex": "(1) では，$\\dfrac{\\partial u}{\\partial\\overline z}=f$ となる多項式 $u$ に公式を使う．$|\\zeta|=1$ では $\\overline\\zeta=\\zeta^{-1}$ である．(3) では，$h$ が候補になる．"
   },
   "methods": [],
   "tags": [
@@ -8461,23 +8461,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "シュワルツ・ピックによる f'(0) の範囲と縮小写像の不動点",
-  "topic": "シュワルツ・ピックによる f'(0) の範囲と縮小写像の不動点",
+  "theme": "単位円板の正則写像と不動点",
+  "topic": "単位円板の正則写像と不動点",
   "statement": {
-   "tex": "$\\mathbb{D}=\\{|z|<1\\}$ とする．\n\\begin{enumerate}\n\\item $f:\\mathbb{D}\\to\\overline{\\mathbb{D}}$ が正則で $f(0)=0$，$f(1/2)=1/3$ のとき，$|f'(0)|$ のとりうる値の範囲を求めよ．\n\\item $f$ が $|z|\\le1$ の近傍で正則で $|f|\\le c<1$ を満たせば，$f(z)=z$ は $\\mathbb{D}$ にただ 1 つの解をもつことを示せ．\n\\item $f(z)=(z^2+1)/3$ に (2) を適用し，その不動点を求めよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb D=\\{z\\in\\mathbb C\\mid|z|<1\\}$ とする．シュワルツの補題と，正則写像 $g:\\mathbb D\\to\\mathbb D$ と $z,w\\in\\mathbb D$ について $\\left|\\dfrac{g(z)-g(w)}{1-\\overline{g(w)}g(z)}\\right|\\le\\left|\\dfrac{z-w}{1-\\overline wz}\\right|$ が成り立つこと（シュワルツ・ピックの定理）を用いてよい．$f$ の $n$ 回の合成を $f^{[n]}$ と書く．\n\\begin{enumerate}\n\\item 正則写像 $f:\\mathbb D\\to\\mathbb D$ が $f(0)=0$，$f\\left(\\dfrac12\\right)=\\dfrac13$ をみたすとき，$f^\\prime(0)$ のとりうる値の全体を求めよ．\n\\item $0<c<1$ とし，正則写像 $f:\\mathbb D\\to\\mathbb D$ は，すべての $z\\in\\mathbb D$ で $|f(z)|\\le c$ をみたすとする．$f(p)=p$ となる $p\\in\\mathbb D$ がただ1つあることを示せ．\n\\item (2) の $f,p$ について，すべての $z\\in\\mathbb D$ で $\\displaystyle\\lim_{n\\to\\infty}f^{[n]}(z)=p$ であることを示せ．また，$f(z)=\\dfrac{z^2+1}3$ のとき，$p$ を求めよ．\n\\item 恒等写像でない正則写像 $f:\\mathbb D\\to\\mathbb D$ について，$f(p)=p$ となる $p\\in\\mathbb D$ は1つ以下であることを示せ．また，そのような $p$ がない $f$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $g(z)=f(z)/z$ は $\\mathbb{D}$ から $\\overline{\\mathbb{D}}$ への正則写像で $g(1/2)=2/3$．$|g|\\equiv$ 定数 $<1$ でなければシュワルツ・ピックより $\\left|\\frac{g(0)-2/3}{1-\\frac23\\overline{g(0)}}\\right|\\le\\frac12$．この円板は実軸に関して対称で実軸と $[1/4,7/8]$ で交わる．よって $1/4\\le|f'(0)|\\le7/8$（端点はブラシュケ因子で達成）．　(2) $|z|=1$ 上で $|f(z)|<1=|z|$ なのでルーシェの定理より $z-f(z)$ と $z$ の零点数は等しく 1 個．　(3) $|f|\\le2/3$，$z^2-3z+1=0$ より $z=(3-\\sqrt5)/2$．"
+   "tex": "(1) $\\left|w-\\dfrac9{16}\\right|\\le\\dfrac5{16}$ をみたす複素数 $w$ の全体 (2) 証明 (3) 証明，$p=\\dfrac{3-\\sqrt5}2$ (4) 証明，例：$f(z)=\\dfrac{z+1}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f(z)/z$ にシュワルツ・ピックを適用し，ルーシェの定理で不動点を数える．"
+    "tex": "(1) $g(z)=\\frac{f(z)}z$（$g(0)=f'(0)$）は $\\mathbb D$ で正則で，シュワルツの補題から $|g|\\le1$，$g\\left(\\frac12\\right)=\\frac23$ である．最大値の原理から $|g|<1$ なので，シュワルツ・ピックの定理から，$w=f'(0)=g(0)$ は\n\\[\\left|\\frac{w-\\frac23}{1-\\frac23w}\\right|\\le\\frac12\\]\nをみたす．両辺に分母を掛けて2乗すると，$4|3w-2|^2\\le|3-2w|^2$，すなわち $32|w|^2-36\\operatorname{Re}w+7\\le0$ で，$\\left|w-\\frac9{16}\\right|^2\\le\\frac{81}{256}-\\frac7{32}=\\frac{25}{256}$ である．\n\n逆に，$w$ がこれをみたすとする．$\\eta=\\frac{w-\\frac23}{1-\\frac23w}$ とすると $|\\eta|\\le\\frac12$ である．$h(z)=-2\\eta\\,\\frac{z-\\frac12}{1-\\frac12z}$ は，$\\mathbb D$ で $|h|<1$，$h(0)=\\eta$，$h\\left(\\frac12\\right)=0$ をみたす．$g(z)=\\frac{h(z)+\\frac23}{1+\\frac23h(z)}$ とすると，$|g|<1$，$g\\left(\\frac12\\right)=\\frac23$，$g(0)=\\frac{\\eta+\\frac23}{1+\\frac23\\eta}=w$ なので，$f(z)=zg(z)$ が条件をみたし，$f'(0)=w$ である．よって，全体は $\\boldsymbol{\\left|w-\\frac9{16}\\right|\\le\\frac5{16}}$ をみたす $w$ の全体である．\n\n(2) $c<\\rho<1$ とする．$|z|=\\rho$ で $|f(z)|\\le c<\\rho=|z|$ なので，ルーシェの定理から，$z-f(z)$ の $|z|<\\rho$ での零点の個数は，$z$ の零点の個数 $1$ に等しい．$\\rho$ は $1$ にいくらでも近くとれるので，$\\mathbb D$ で $f(p)=p$ となる $p$ はただ1つである．\n\n(3) $\\varphi(z)=\\frac{z-p}{1-\\overline pz}$ とする．$\\varphi$ は $\\mathbb D$ から $\\mathbb D$ への全単射で，逆写像も正則である．$F=\\varphi\\circ f\\circ\\varphi^{-1}$ とすると，$F(0)=0$ である．$\\varphi$ は $|z|\\le c$ をみたす $z$ の全体（コンパクト集合）で連続で $|\\varphi|<1$ なので，そこでの $|\\varphi|$ の最大値 $c'$ は $1$ より小さく，$|F|\\le c'$ である．$c'=0$ なら $F=0$ で，$c'>0$ なら，$\\frac F{c'}$ にシュワルツの補題を使って，$|F(z)|\\le c'|z|$ である．よって，$|F^{[n]}(z)|\\le c'^n|z|\\to0$ で，$f^{[n]}(z)=\\varphi^{-1}(F^{[n]}(\\varphi(z)))\\to\\varphi^{-1}(0)=p$ である．\n\n$f(z)=\\frac{z^2+1}3$ は，$|f|\\le\\frac23$ をみたす．$z^2-3z+1=0$ の解のうち，$\\mathbb D$ に属するものは $\\boldsymbol{p=\\frac{3-\\sqrt5}2}$ である．\n\n(4) 異なる $p,q\\in\\mathbb D$ で，$f(p)=p$，$f(q)=q$ とする．(3) の $F$ は，$F(0)=0$ で，$\\zeta=\\varphi(q)\\ne0$ について $F(\\zeta)=\\zeta$ なので，シュワルツの補題の等号の場合から，$F(z)=\\lambda z$（$|\\lambda|=1$）で，$\\lambda=1$ である．よって $F$ は恒等写像で，$f$ も恒等写像となって矛盾する．\n\n$\\boldsymbol{f(z)=\\frac{z+1}2}$ は，$|f(z)|\\le\\frac{|z|+1}2<1$ をみたし，$f(z)=z$ の解は $z=1$ だけなので，$\\mathbb D$ には不動点がない．"
    }
   ],
   "idea": {
-   "tex": "$f(z)/z$ にシュワルツ・ピックを適用し，ルーシェの定理で不動点を数える．"
+   "tex": "(1) では，$g(z)=\\dfrac{f(z)}z$ を考える．(3)(4) では，$p$ を $0$ に移す $\\varphi(z)=\\dfrac{z-p}{1-\\overline pz}$ を使って，不動点が $0$ の場合に直す．"
   },
   "methods": [],
   "tags": [

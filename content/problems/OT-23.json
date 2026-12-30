@@ -1797,23 +1797,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 40,
-  "theme": "ガウスパルスで駆動される調和振動子の遷移確率（ポアソン分布）",
-  "topic": "ガウスパルスで駆動される調和振動子の遷移確率（ポアソン分布）",
+  "theme": "外力を受ける調和振動子",
+  "topic": "外力を受ける調和振動子",
   "statement": {
-   "tex": "$\\hbar=1$ とし，$H(t)=\\omega a^\\dagger a+f(t)(a+a^\\dagger)$，$f(t)=F_0e^{-t^2/\\tau^2}$ とする．$t=-\\infty$ で基底状態 $|0\\rangle$ にあった系が $t=+\\infty$ で $|n\\rangle$ にある確率 $P_n$ を求めよ．（相互作用描像の時間発展演算子が変位演算子と位相の積になることを用いてよい．）"
+   "tex": "$\\hbar=1$ とする．$a,a^\\dagger$ を，$[a,a^\\dagger]=1$ をみたす消滅演算子と生成演算子，$|0\\rangle$ を，$a|0\\rangle=0$ となる長さ $1$ の状態，$|n\\rangle=\\dfrac{(a^\\dagger)^n}{\\sqrt{n!}}|0\\rangle$ とする．$\\omega>0$ とし，$f(t)$ を実数値の連続関数，$H(t)=\\omega a^\\dagger a+f(t)(a+a^\\dagger)$ とする．$[a,(a^\\dagger)^n]=n(a^\\dagger)^{n-1}$ を用いてよく，級数は項別に計算してよい．(2)(3)(4) では，$F,\\sigma>0$，$f(t)=Fe^{-t^2/\\sigma^2}$ とし，(1) で求めた状態で $t_0\\to-\\infty$，$t\\to\\infty$ とした極限を考える．$\\displaystyle\\int_{-\\infty}^\\infty e^{-t^2/\\sigma^2+i\\omega t}dt=\\sqrt\\pi\\,\\sigma e^{-\\omega^2\\sigma^2/4}$ を用いてよい．\n\\begin{enumerate}\n\\item $\\zeta(t),\\gamma(t)$ を複素数値の $C^1$ 級関数とする．$|\\Psi(t)\\rangle=\\gamma(t)e^{\\zeta(t)a^\\dagger}|0\\rangle$ が $i\\dfrac d{dt}|\\Psi(t)\\rangle=H(t)|\\Psi(t)\\rangle$ をみたすための，$\\zeta,\\gamma$ の微分方程式を求めよ．また，時刻 $t_0$ で $|\\Psi(t_0)\\rangle=|0\\rangle$ のとき，$\\zeta(t)$ を積分で表せ．\n\\item 時刻 $t$ に状態 $|n\\rangle$ が観測される確率 $|\\langle n|\\Psi(t)\\rangle|^2$ の極限 $P_n$ を求めよ．\n\\item $\\displaystyle\\sum_{n=0}^\\infty\\omega nP_n$ を求めよ．また，$F$ と $\\omega$ を固定して $\\sigma$ を動かすとき，これが最大となる $\\sigma$ を求めよ．\n\\item $G>0$ を固定し，$F=\\dfrac G{\\sqrt\\pi\\,\\sigma}$ とする．$\\sigma\\to+0$ のときと，$\\sigma\\to\\infty$ のときの $P_0$ の極限を，それぞれ求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "$P_n=e^{-|\\alpha|^2}\\dfrac{|\\alpha|^{2n}}{n!}$，$|\\alpha|=\\sqrt\\pi\\,F_0\\tau\\,e^{-\\omega^2\\tau^2/4}$"
+   "tex": "(1) $i\\zeta^\\prime=\\omega\\zeta+f$，$i\\gamma^\\prime=f\\zeta\\gamma$，$\\zeta(t)=-i\\displaystyle\\int_{t_0}^te^{-i\\omega(t-s)}f(s)ds$ (2) $P_n=e^{-\\nu}\\dfrac{\\nu^n}{n!}$，$\\nu=\\pi F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}$ (3) $\\omega\\nu=\\pi\\omega F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}$，$\\sigma=\\dfrac{\\sqrt2}\\omega$ (4) $\\sigma\\to+0$ のとき $e^{-G^2}$，$\\sigma\\to\\infty$ のとき $1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "相互作用描像で $V_I(t)=f(t)(ae^{-i\\omega t}+a^\\dagger e^{i\\omega t})$．$[V_I(t),V_I(s)]$ は c 数なのでマグヌス展開は2次で止まり，$U_I=e^{i\\phi}D(\\alpha)$，$\\alpha=-i\\int f(t)e^{i\\omega t}dt$．\n$\\int e^{-t^2/\\tau^2+i\\omega t}dt=\\sqrt\\pi\\tau e^{-\\omega^2\\tau^2/4}$．\n$D(\\alpha)|0\\rangle$ はコヒーレント状態で $|\\langle n|\\alpha\\rangle|^2=e^{-|\\alpha|^2}|\\alpha|^{2n}/n!$．"
+    "tex": "(1) $|\\zeta)=e^{\\zeta a^\\dagger}|0\\rangle=\\sum_n\\frac{\\zeta^n}{n!}(a^\\dagger)^n|0\\rangle$ と書く．$a(a^\\dagger)^n|0\\rangle=n(a^\\dagger)^{n-1}|0\\rangle$ なので，$a|\\zeta)=\\zeta|\\zeta)$ である．よって\n\\[H|\\Psi\\rangle=\\gamma\\{(\\omega\\zeta+f)a^\\dagger+f\\zeta\\}|\\zeta),\\qquad i\\frac d{dt}|\\Psi\\rangle=\\{i\\gamma'+i\\gamma\\zeta'a^\\dagger\\}|\\zeta)\\]\nである．$|\\zeta)$ と $a^\\dagger|\\zeta)$ は1次独立（$|0\\rangle$ の係数は $1$ と $0$ で，$a^\\dagger|\\zeta)\\ne0$）なので，$\\gamma\\ne0$ のもとで，方程式は\n\\[\\boldsymbol{i\\zeta'=\\omega\\zeta+f,\\qquad i\\gamma'=f\\zeta\\gamma}\\]\nである．（$\\gamma$ は，1点で $0$ なら恒等的に $0$ で，$|\\Psi\\rangle=0$ となるので除く．）$|\\Psi(t_0)\\rangle=|0\\rangle$ から $\\zeta(t_0)=0$，$\\gamma(t_0)=1$ である．$(e^{i\\omega t}\\zeta)'=-ie^{i\\omega t}f$ を積分して\n\\[\\boldsymbol{\\zeta(t)=-i\\int_{t_0}^te^{-i\\omega(t-s)}f(s)ds}.\\]\n\n(2) $|\\Psi(t)\\rangle=\\gamma\\sum_n\\frac{\\zeta^n}{\\sqrt{n!}}|n\\rangle$ で，$|n\\rangle$ は正規直交系なので，$|\\langle n|\\Psi(t)\\rangle|^2=|\\gamma|^2\\frac{|\\zeta|^{2n}}{n!}$ である．$H(t)$ はエルミートなので，長さは一定で $1$ である．実際，$\\frac d{dt}\\log|\\gamma|^2=2\\operatorname{Re}(-if\\zeta)=2f\\operatorname{Im}\\zeta$ と $\\frac d{dt}|\\zeta|^2=2\\operatorname{Re}(\\overline\\zeta\\zeta')=2\\operatorname{Re}(-if\\overline\\zeta)=-2f\\operatorname{Im}\\zeta$ から，$|\\gamma|^2e^{|\\zeta|^2}$ は一定で $1$ である．よって，$|\\langle n|\\Psi(t)\\rangle|^2=e^{-|\\zeta|^2}\\frac{|\\zeta|^{2n}}{n!}$ である．\n\n$|\\zeta(t)|=\\left|\\int_{t_0}^te^{i\\omega s}f(s)ds\\right|$ は，$t_0\\to-\\infty$，$t\\to\\infty$ で $\\sqrt\\pi F\\sigma e^{-\\omega^2\\sigma^2/4}$ に収束するので\n\\[\\boldsymbol{P_n=e^{-\\nu}\\frac{\\nu^n}{n!},\\qquad\\nu=\\pi F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}}.\\]\n\n(3) $P_n$ は平均 $\\nu$ のポアソン分布なので，和は $\\boldsymbol{\\omega\\nu=\\pi\\omega F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}}$ である．$w=\\sigma^2$ とすると，$we^{-\\omega^2w/2}$ の導関数は $\\left(1-\\frac{\\omega^2w}2\\right)e^{-\\omega^2w/2}$ で，$w=\\frac2{\\omega^2}$ で最大となる．よって，$\\boldsymbol{\\sigma=\\frac{\\sqrt2}\\omega}$ である．\n\n(4) $\\nu=G^2e^{-\\omega^2\\sigma^2/2}$，$P_0=e^{-\\nu}$ である．$\\sigma\\to+0$ のとき $\\nu\\to G^2$ なので，$P_0\\to\\boldsymbol{e^{-G^2}}$ である．$\\sigma\\to\\infty$ のとき $\\nu\\to0$ なので，$P_0\\to\\boldsymbol1$ である．（外力の時間についての積分は $G$ で一定であるが，ゆっくり変わる外力のもとでは，はじめの状態 $|0\\rangle$ に戻る確率が $1$ に近づく．）"
    }
   ],
   "idea": {
-   "tex": "相互作用描像で $V_I(t)=f(t)(ae^{-i\\omega t}+a^\\dagger e^{i\\omega t})$．$[V_I(t),V_I(s)]$ は c 数なのでマグヌス展開は2次で止まり，$U_I=e^{i\\phi}D(\\alpha)$，$\\alpha=-i\\int f(t)e^{i\\omega t}dt$．\n$\\int e^{-t^2/\\tau^2+i\\omega t}dt=\\sqrt\\pi\\tau e^{-\\omega^2\\tau^2/4}$．\n$D(\\alpha)|0\\rangle$ はコヒーレント状態で $|\\langle n|\\alpha\\rangle|^2=e^{-|\\alpha|^2}|\\alpha|^{2n}/n!$．"
+   "tex": "(1) では，$ae^{\\zeta a^\\dagger}|0\\rangle=\\zeta e^{\\zeta a^\\dagger}|0\\rangle$ を示し，$e^{\\zeta a^\\dagger}|0\\rangle$ と $a^\\dagger e^{\\zeta a^\\dagger}|0\\rangle$ の係数を比べる．(2) では，$|\\Psi(t)\\rangle$ の長さが一定であることを使う．"
   },
   "methods": [],
   "tags": [

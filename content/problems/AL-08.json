@@ -4665,23 +4665,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "部分等長作用素：$A^*A$ が射影 ⟺ $AA^*A=A$",
-  "topic": "部分等長作用素：$A^*A$ が射影 ⟺ $AA^*A=A$",
+  "theme": "$AA^*A=A$ をみたす行列",
+  "topic": "$AA^*A=A$ をみたす行列",
   "statement": {
-   "tex": "$A$ を $n$ 次複素行列とする．\n\\begin{enumerate}\n  \\item $P=A^*A$ が $P^2=P$ を満たすことと $AA^*A=A$ が同値であることを示せ．\n  \\item このとき $Q=AA^*$ も射影であり $\\mathrm{rank}P=\\mathrm{rank}Q$ であることを示せ．\n  \\item このとき $A$ の特異値は $0$ か $1$ であり，固有値は $|\\lambda|\\leqq1$ を満たすことを示せ．\n  \\item $A=\\begin{pmatrix}\\frac12&\\frac{\\sqrt3}2\\\\0&0\\end{pmatrix}$ が (1) の条件を満たすことを確かめ，固有値を求めよ．\n\\end{enumerate}"
+   "tex": "$n$ 次複素正方行列 $A$ が $AA^*A=A$ をみたすとき，$A$ を部分等長行列という（$A^*$ は $A$ の共役転置）．$\\mathbb C^n$ の標準内積とノルムを考える．$P^2=P=P^*$ をみたす行列 $P$ を射影行列という．\n\\begin{enumerate}\n\\item 次の3つは同値であることを示せ．(ア) $A$ は部分等長行列である．(イ) $A^*A$ は射影行列である．(ウ) $\\ker A$ と直交するすべての $\\mathbf x$ で $\\|A\\mathbf x\\|=\\|\\mathbf x\\|$ である．\n\\item $A$ を部分等長行列とする．$A$ の固有値の絶対値は $1$ 以下であることを示せ．また，$A\\mathbf v=\\lambda\\mathbf v$，$|\\lambda|=1$ なら，$A^*\\mathbf v=\\overline\\lambda\\mathbf v$ であることを示せ．\n\\item $A,B$ を部分等長行列とする．$AB$ が部分等長行列であることと，$A^*A$ と $BB^*$ が可換であることは，同値であることを示せ．\n\\item $A$ は部分等長行列であるが，$A^2$ は部分等長行列でない2次の行列の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) 固有値 $\\frac12,0$"
+   "tex": "(1)(2)(3) 証明 (4) 例：$\\begin{pmatrix}\\frac12&\\frac{\\sqrt3}2\\\\0&0\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\Leftarrow$：$P^2=A^*(AA^*A)=A^*A$．$\\Rightarrow$：$B=AA^*A-A$ とおくと $B^*B=P^3-2P^2+P=O$ より $B=O$．\n(2) $Q^2=(AA^*A)A^*=AA^*$．$\\mathrm{rank}A^*A=\\mathrm{rank}A=\\mathrm{rank}AA^*$．\n(3) 特異値の2乗は $P$ の固有値で $0$ か $1$．$Av=\\lambda v$ なら $|\\lambda|^2|v|^2=\\langle Pv,v\\rangle\\leqq|v|^2$．\n(4) $A^*A=vv^*$（$v=(\\frac12,\\frac{\\sqrt3}2)$，単位ベクトル）は射影．"
+    "tex": "行列 $C$ について，$C^*C=O$ なら，$\\|C\\mathbf x\\|^2=(C^*C\\mathbf x,\\mathbf x)=0$ なので，$C=O$ である．$\\cdots(*)$\n\n(1) (ア)$\\Rightarrow$(イ)：$(A^*A)^2=A^*(AA^*A)=A^*A$ で，$A^*A$ はエルミート行列なので，射影行列である．\n\n(イ)$\\Rightarrow$(ウ)：$P=A^*A$ とする．$(*)$ と同じ計算から，$\\ker P=\\ker A$ である．$P$ は $\\ker P$ の直交補空間への正射影なので，$\\mathbf x\\perp\\ker A$ なら $P\\mathbf x=\\mathbf x$ で，$\\|A\\mathbf x\\|^2=(P\\mathbf x,\\mathbf x)=\\|\\mathbf x\\|^2$ である．\n\n(ウ)$\\Rightarrow$(ア)：$A^*A$ は，$\\ker A$ の上で $0$ で，エルミート行列なので，$W=(\\ker A)^\\perp$ を $W$ に移す．$\\mathbf x\\in W$ で $(A^*A\\mathbf x,\\mathbf x)=(\\mathbf x,\\mathbf x)$ で，$A^*A$ の $W$ への制限はエルミートで固有値はすべて $1$ となるので，恒等写像である．よって，$\\mathbf x=\\mathbf x_0+\\mathbf x_1$（$\\mathbf x_0\\in\\ker A$，$\\mathbf x_1\\in W$）とすると，$AA^*A\\mathbf x=A\\mathbf x_1=A\\mathbf x$ である．\n\n(2) $P=A^*A$ は射影行列なので，$\\|A\\mathbf v\\|^2=(P\\mathbf v,\\mathbf v)=\\|P\\mathbf v\\|^2\\le\\|\\mathbf v\\|^2$ で，$A\\mathbf v=\\lambda\\mathbf v$，$\\mathbf v\\ne\\mathbf0$ なら $|\\lambda|\\le1$ である．$|\\lambda|=1$ なら，$\\|P\\mathbf v\\|=\\|\\mathbf v\\|$ なので $P\\mathbf v=\\mathbf v$ で，$\\mathbf v=A^*A\\mathbf v=\\lambda A^*\\mathbf v$，すなわち $A^*\\mathbf v=\\lambda^{-1}\\mathbf v=\\overline\\lambda\\mathbf v$ である．\n\n(3) $P=A^*A$，$Q=BB^*$ とする．$B^*$ も $B^*BB^*=B^*$ をみたすので，(1) から $P,Q$ は射影行列で，$AP=A$，$QB=B$ である．\n\n$PQ=QP$ なら，$(AB)(AB)^*(AB)=AQPB=APQB=AB$ なので，$AB$ は部分等長行列である．\n\n逆に，$AB$ が部分等長行列なら，$AQPB=AB$ である．左から $A^*$，右から $B^*$ を掛けて，$PQPQ=PQ$ である．$C=PQ-QPQ$ とすると，$C=(E-Q)PQ$ で\n\\[C^*C=QP(E-Q)PQ=QPQ-QPQPQ=QPQ-Q(PQPQ)=O\\]\nなので，$(*)$ から $PQ=QPQ$ である．右辺はエルミート行列なので，$PQ=(PQ)^*=QP$ である．\n\n(4) $\\boldsymbol{A=\\begin{pmatrix}\\frac12&\\frac{\\sqrt3}2\\\\0&0\\end{pmatrix}}$ とすると，$AA^*=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ なので，$AA^*A=A$ で，部分等長行列である．$A^2=\\frac12A$ で，$A^2(A^2)^*A^2=\\frac18A\\ne\\frac12A$ なので，$A^2$ は部分等長行列でない．（$A^*A=\\frac14\\begin{pmatrix}1&\\sqrt3\\\\\\sqrt3&3\\end{pmatrix}$ と $AA^*$ は可換でなく，(3) と合っている．）"
    }
   ],
   "idea": {
-   "tex": "(1) $\\Leftarrow$：$P^2=A^*(AA^*A)=A^*A$．$\\Rightarrow$：$B=AA^*A-A$ とおくと $B^*B=P^3-2P^2+P=O$ より $B=O$．\n(2) $Q^2=(AA^*A)A^*=AA^*$．$\\mathrm{rank}A^*A=\\mathrm{rank}A=\\mathrm{rank}AA^*$．\n(3) 特異値の2乗は $P$ の固有値で $0$ か $1$．$Av=\\lambda v$ なら $|\\lambda|^2|v|^2=\\langle Pv,v\\rangle\\leqq|v|^2$．\n(4) $A^*A=vv^*$（$v=(\\frac12,\\frac{\\sqrt3}2)$，単位ベクトル）は射影．"
+   "tex": "$C^*C=O$ なら $C=O$ であることをくり返し使う．(3) では，$P=A^*A$，$Q=BB^*$ として，$PQPQ=PQ$ を導く．"
   },
   "methods": [],
   "tags": [

@@ -9496,23 +9496,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "臨界フェラー分枝拡散のラプラス変換，消滅確率，ヤグロム極限",
-  "topic": "臨界フェラー分枝拡散のラプラス変換，消滅確率，ヤグロム極限",
+  "theme": "臨界な枝分かれ拡散の消滅",
+  "topic": "臨界な枝分かれ拡散の消滅",
   "statement": {
-   "tex": "密度 $f(x;y,t)$ $(x,y>0)$ が前向き方程式 $\\dfrac{\\partial f}{\\partial t}=\\alpha\\dfrac{\\partial^2}{\\partial y^2}(yf)$（$\\alpha>0$，すなわち $\\S15$ 例題 3 で $\\beta=0$ の臨界の場合）と，$X(0)=x$ および $y\\to0,\\infty$ での適当な境界条件を満たすとする．$X(t)=0$ は吸収状態とし，$\\psi(\\theta,t)=E\\{e^{-\\theta X(t)}\\mid X(0)=x\\}$（$0$ での原子を含む）とおく．\n\\begin{enumerate}\n\\item $\\psi$ が $\\psi_t+\\alpha\\theta^2\\psi_\\theta=0$ を満たすことを用いて $\\psi=\\exp\\left\\{-\\dfrac{x\\theta}{1+\\alpha\\theta t}\\right\\}$ を示し，$E X(t)$，$\\mathrm{Var}\\,X(t)$ を求めよ．\n\\item 時刻 $t$ までに消滅する確率 $\\Pr\\{X(t)=0\\}$ を求め，いつかは消滅することを示せ．\n\\item $X(t)>0$ という条件の下での $X(t)/t$ の分布が $t\\to\\infty$ で平均 $\\alpha$ の指数分布に収束することを示せ．\n\\end{enumerate}"
+   "tex": "$\\alpha>0$，$x>0$ とする．$X(t)$（$t\\ge0$）は，$X(0)=x$ で，$0$ 以上の値をとる確率過程とし，一度 $0$ になると，その後はずっと $0$ であるとする．$\\theta\\ge0$，$t\\ge0$ について $\\psi(\\theta,t)=E[e^{-\\theta X(t)}]$ とおき，$\\psi$ は，$\\theta\\ge0$，$t\\ge0$ で $C^1$ 級で\n\\[\\frac{\\partial\\psi}{\\partial t}+\\alpha\\theta^2\\frac{\\partial\\psi}{\\partial\\theta}=0\\]\nをみたすとする．$[0,\\infty)$ の上の確率分布は，ラプラス変換 $\\theta\\mapsto E[e^{-\\theta X}]$ で決まり，ラプラス変換が各 $\\theta\\ge0$ で，ある確率分布のラプラス変換に収束すれば，分布はその確率分布に収束することを用いてよい．平均 $\\mu$ の指数分布のラプラス変換は $\\dfrac1{1+\\mu\\theta}$ である．\n\\begin{enumerate}\n\\item $\\psi(\\theta,t)$ を求め，$X(t)$ の平均と分散を求めよ．\n\\item $P(X(t)=0)$ を求めよ．また，$\\tau$ を，$X(t)=0$ となる最初の時刻とする．$P(\\tau<\\infty)=1$ であるが，$E[\\tau]=\\infty$ であることを示せ．ただし，$P(\\tau\\le t)=P(X(t)=0)$ であることを用いてよい．\n\\item $t>0$ とする．$X(t)$ は，ある $\\lambda,\\mu>0$ について，平均 $\\lambda$ のポアソン分布に従う $M$ と，$M$ とも互いにも独立な，平均 $\\mu$ の指数分布に従う $Z_1,Z_2,\\dots$ による $Z_1+\\dots+Z_M$（$M=0$ のときは $0$）と同じ分布をもつことを示し，$\\lambda,\\mu$ を求めよ．\n\\item $X(t)>0$ という条件のもとでの $\\dfrac{X(t)}t$ の分布は，$t\\to\\infty$ のとき，どのような分布に収束するか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 特性曲線 $d\\theta/dt=\\alpha\\theta^2$ に沿って $\\theta/(1+\\alpha\\theta t)$ が保存され，$\\psi(\\theta,0)=e^{-x\\theta}$ から結論を得る．$EX(t)=x$，$\\mathrm{Var}\\,X(t)=2\\alpha xt$．　(2) $\\Pr\\{X(t)=0\\}=\\lim_{\\theta\\to\\infty}\\psi=e^{-x/(\\alpha t)}\\to1$．　(3) $\\theta\\mapsto\\theta/t$ として $\\dfrac{\\psi(\\theta/t,t)-e^{-x/(\\alpha t)}}{1-e^{-x/(\\alpha t)}}\\to\\dfrac{1}{1+\\alpha\\theta}$ で，これは平均 $\\alpha$ の指数分布のラプラス変換である．"
+   "tex": "(1) $\\exp\\left(-\\dfrac{x\\theta}{1+\\alpha\\theta t}\\right)$，平均 $x$，分散 $2\\alpha xt$ (2) $e^{-x/(\\alpha t)}$（$t>0$），$P(X(0)=0)=0$，証明 (3) 証明，$\\lambda=\\dfrac x{\\alpha t}$，$\\mu=\\alpha t$ (4) 平均 $\\alpha$ の指数分布"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ラプラス変換で 1 階偏微分方程式に落として特性曲線で解く．条件付き極限は分子・分母を $x/t$ の 1 次まで展開する．"
+    "tex": "(1) $\\theta_0\\ge0$，$t_0>0$ とする．$\\theta(t)=\\frac{\\theta_0}{1+\\alpha\\theta_0(t_0-t)}$（$0\\le t\\le t_0$）とすると，$\\theta(t_0)=\\theta_0$，$\\theta'(t)=\\alpha\\theta(t)^2$ なので，$\\frac d{dt}\\psi(\\theta(t),t)=\\psi_t+\\alpha\\theta^2\\psi_\\theta=0$ である．よって\n\\[\\psi(\\theta_0,t_0)=\\psi(\\theta(0),0)=e^{-x\\theta(0)}=\\exp\\left(-\\frac{x\\theta_0}{1+\\alpha\\theta_0t_0}\\right)\\]\nで，$\\psi(\\theta,t)=\\boldsymbol{\\exp\\left(-\\frac{x\\theta}{1+\\alpha\\theta t}\\right)}$ である（$t=0$ でも成り立つ）．\n\n$\\log\\psi=-x\\theta+\\alpha xt\\theta^2+O(\\theta^3)$（$\\theta\\to0$）である．$\\psi$ は $\\theta=0$ の近くで何回でも微分できる関数で表されるので，$-\\psi_\\theta(0,t)$ と $\\psi_{\\theta\\theta}(0,t)$ は，$X(t)$ の平均と2乗の平均である．よって，$\\log\\psi$ の $\\theta$ の係数の符号をかえた $\\boldsymbol x$ が平均，$\\theta^2$ の係数の $2$ 倍 $\\boldsymbol{2\\alpha xt}$ が分散である．\n\n(2) $\\theta\\to\\infty$ のとき，$e^{-\\theta X(t)}$ は，$X(t)=0$ なら $1$，$X(t)>0$ なら $0$ に収束し，$1$ 以下なので，$P(X(t)=0)=\\lim_{\\theta\\to\\infty}\\psi(\\theta,t)=\\boldsymbol{e^{-x/(\\alpha t)}}$（$t>0$）である．$t=0$ では $0$ である．\n\n$P(\\tau<\\infty)=\\lim_{t\\to\\infty}P(\\tau\\le t)=\\lim_{t\\to\\infty}e^{-x/(\\alpha t)}=1$ である．$0\\le v\\le1$ で $1-e^{-v}\\ge\\frac v2$ なので，$t\\ge\\frac x\\alpha$ のとき $P(\\tau>t)=1-e^{-x/(\\alpha t)}\\ge\\frac x{2\\alpha t}$ で\n\\[E[\\tau]=\\int_0^\\infty P(\\tau>t)dt\\ge\\int_{x/\\alpha}^\\infty\\frac x{2\\alpha t}dt=\\infty.\\]\n\n(3) $Z_1+\\dots+Z_M$ のラプラス変換は\n\\[\\sum_{k=0}^\\infty e^{-\\lambda}\\frac{\\lambda^k}{k!}\\left(\\frac1{1+\\mu\\theta}\\right)^k=\\exp\\left(-\\lambda+\\frac\\lambda{1+\\mu\\theta}\\right)=\\exp\\left(-\\frac{\\lambda\\mu\\theta}{1+\\mu\\theta}\\right)\\]\nである．$\\boldsymbol{\\mu=\\alpha t}$，$\\boldsymbol{\\lambda=\\frac x{\\alpha t}}$ とすると，$\\lambda\\mu=x$ なので，(1) の $\\psi(\\theta,t)$ と一致する．ラプラス変換が等しいので，分布は同じである．\n\n(4) $X(t)=0$ のとき $e^{-\\theta X(t)/t}=1$ なので，条件つき分布のラプラス変換は\n\\[\\frac{\\psi\\left(\\frac\\theta t,t\\right)-P(X(t)=0)}{1-P(X(t)=0)}=\\frac{\\exp\\left(-\\frac xt\\cdot\\frac\\theta{1+\\alpha\\theta}\\right)-\\exp\\left(-\\frac x{\\alpha t}\\right)}{1-\\exp\\left(-\\frac x{\\alpha t}\\right)}\\]\nである．分母と分子に $t$ を掛けて $t\\to\\infty$ とすると，分母は $\\frac x\\alpha$，分子は $\\frac x\\alpha-\\frac{x\\theta}{1+\\alpha\\theta}=\\frac x{\\alpha(1+\\alpha\\theta)}$ に収束する．よって，極限は $\\frac1{1+\\alpha\\theta}$ で，\\textbf{平均} $\\boldsymbol\\alpha$ \\textbf{の指数分布}に収束する．"
    }
   ],
   "idea": {
-   "tex": "ラプラス変換で 1 階偏微分方程式に落として特性曲線で解く．条件付き極限は分子・分母を $x/t$ の 1 次まで展開する．"
+   "tex": "(1) では，$\\dfrac{d\\theta}{dt}=\\alpha\\theta^2$ となる曲線の上で $\\psi$ が一定であることを使う．(2) では，$\\theta\\to\\infty$ とする．(4) では，(3) で $\\lambda\\to0$ となることに注目してもよい．"
   },
   "methods": [],
   "tags": [
