@@ -3391,23 +3391,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 45,
-  "theme": "ドノホー＝スタークの不確定性：$\\|P_AP_B\\|_{HS}=\\sqrt{\\frac{|A||B|}{2\\pi}}$，$\\varepsilon$ 集中なら $|A||B|\\ge2\\pi(1-2\\varepsilon)^2$，$A=B=[-1,1]$ では完全集中不可",
-  "topic": "ドノホー＝スタークの不確定性：$\\|P_AP_B\\|_{HS}=\\sqrt{\\frac{|A||B|}{2\\pi}}$，$\\varepsilon$ 集中なら $|A||B|\\ge2\\pi(1-2\\varepsilon)^2$，$A=B=[-1,1]$ では完全集中不可",
+  "theme": "関数とフーリエ変換の同時の集中",
+  "topic": "関数とフーリエ変換の同時の集中",
   "statement": {
-   "tex": "$\\hat f(\\xi)=\\frac1{\\sqrt{2\\pi}}\\int f(x)e^{-ix\\xi}dx$，$P_Au=\\chi_Au$，$\\widehat{P_Bu}=\\chi_B\\hat u$ とする．\n\\begin{enumerate}\n  \\item $P_AP_B$ は核 $\\chi_A(x)\\frac1{2\\pi}\\int_B e^{i(x-y)\\xi}d\\xi$ の積分作用素で，ヒルベルト＝シュミットノルムが $\\sqrt{\\frac{|A||B|}{2\\pi}}$ であることを示せ．\n  \\item $\\|f\\|=1$，$\\|(1-P_A)f\\|\\le\\varepsilon$，$\\|(1-P_B)f\\|\\le\\varepsilon$ なら $\\|P_AP_Bf\\|\\ge1-2\\varepsilon$ を示し，$|A||B|\\ge2\\pi(1-2\\varepsilon)^2$ を導け．\n  \\item $A=B=[-1,1]$ のとき $\\|P_AP_B\\|<1$ を示し，時間・周波数の両方に完全に集中する $f$ がないことを導け．\n\\end{enumerate}"
+   "tex": "$L^2=L^2(\\mathbb R)$ とし，ノルムを $\\|\\cdot\\|$，フーリエ変換を $\\widehat f(\\xi)=\\dfrac1{\\sqrt{2\\pi}}\\displaystyle\\int_{-\\infty}^\\infty f(x)e^{-ix\\xi}dx$（$L^2$ に拡張したもの）とする．可測集合 $A\\subset\\mathbb R$ の測度を $|A|$，定義関数を $\\chi_A$ とし，$L^2$ の作用素 $P_A,Q_B$ を $P_Af=\\chi_Af$，$\\widehat{Q_Bf}=\\chi_B\\widehat f$ で定める．$T$ が，核 $K(x,y)$ の積分作用素で，$\\|T\\|_2^2=\\displaystyle\\iint|K(x,y)|^2dx\\,dy<\\infty$ のとき，$T$ はコンパクトで，作用素ノルムは $\\|T\\|\\le\\|T\\|_2$ をみたすことを用いてよい．\n\\begin{enumerate}\n\\item $|A|,|B|<\\infty$ のとき，$P_AQ_B$ は積分作用素で，$\\|P_AQ_B\\|_2=\\sqrt{\\dfrac{|A||B|}{2\\pi}}$ であることを示せ．\n\\item $|A|,|B|<\\infty$，$\\varepsilon,\\delta\\ge0$，$\\varepsilon+\\delta<1$ とする．$\\|f\\|=1$，$\\|f-P_Af\\|\\le\\varepsilon$，$\\|f-Q_Bf\\|\\le\\delta$ となる $f\\in L^2$ があれば，$|A||B|\\ge2\\pi(1-\\varepsilon-\\delta)^2$ であることを示せ．\n\\item $A$ は有界で，$|\\mathbb R\\setminus B|>0$ とする．$P_Af=f$，$Q_Bf=f$ となる $f\\in L^2$ は，$0$ だけであることを示せ．\n\\item $A$ は有界で，$|B|<\\infty$ とする．ある定数 $C$ について，すべての $f\\in L^2$ で，$\\|f\\|^2\\le C\\left(\\displaystyle\\int_{\\mathbb R\\setminus A}|f|^2dx+\\int_{\\mathbb R\\setminus B}|\\widehat f|^2d\\xi\\right)$ となることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $\\|P_AP_B\\|\\le\\sqrt{\\frac4{2\\pi}}\\approx0.80$"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $f-P_AP_Bf=(1-P_A)f+P_A(1-P_B)f$．$\\|P_AP_B\\|\\le\\|P_AP_B\\|_{HS}$．"
+    "tex": "プランシュレルの定理から，フーリエ変換はノルムを変えないので，$P_A$ と $Q_B$ は直交射影である．\n\n(1) $f\\in L^2$ のとき，$|B|<\\infty$ なので $\\chi_B\\widehat f$ は可積分で，$\\chi_B(\\xi)e^{ix\\xi}$ は $\\xi$ の $L^2$ の関数である．$k(v)=\\frac1{2\\pi}\\int_Be^{iv\\xi}d\\xi$ とすると，フーリエ変換の逆変換と，内積を変えないことから\n\\[P_AQ_Bf(x)=\\chi_A(x)\\frac1{\\sqrt{2\\pi}}\\int_B\\widehat f(\\xi)e^{ix\\xi}d\\xi=\\chi_A(x)\\int_{-\\infty}^\\infty k(x-y)f(y)dy\\]\nとなるので，$P_AQ_B$ は，核 $K(x,y)=\\chi_A(x)k(x-y)$ の積分作用素である．$k$ は，$\\frac1{\\sqrt{2\\pi}}\\chi_B$ のフーリエ逆変換なので，$\\int|k|^2dv=\\frac{|B|}{2\\pi}$ で\n\\[\\|P_AQ_B\\|_2^2=\\int_A\\left(\\int_{-\\infty}^\\infty|k(x-y)|^2dy\\right)dx=\\frac{|A||B|}{2\\pi},\\qquad\\|P_AQ_B\\|_2=\\boldsymbol{\\sqrt{\\frac{|A||B|}{2\\pi}}}.\\]\n\n(2) $f-P_AQ_Bf=(f-P_Af)+P_A(f-Q_Bf)$ なので，$\\|f-P_AQ_Bf\\|\\le\\varepsilon+\\delta$ で，$\\|P_AQ_Bf\\|\\ge1-\\varepsilon-\\delta>0$ である．一方，$\\|P_AQ_Bf\\|\\le\\|P_AQ_B\\|\\le\\|P_AQ_B\\|_2$ なので，(1) から $\\sqrt{\\frac{|A||B|}{2\\pi}}\\ge1-\\varepsilon-\\delta$ で，2乗して示された．\n\n(3) $f$ は，有界な集合 $A$ の外で $0$ なので，可積分で\n\\[\\widehat f(\\zeta)=\\frac1{\\sqrt{2\\pi}}\\int_Af(x)e^{-ix\\zeta}dx\\qquad(\\zeta\\in\\mathbb C)\\]\nは整関数である．$Q_Bf=f$ から，$\\widehat f$ は，$\\mathbb R\\setminus B$ のほとんどすべての点で $0$ である．$|\\mathbb R\\setminus B|>0$ なので，$\\widehat f$ の実数の零点の全体は測度が正で，有限の範囲に非可算個の零点があり，零点が集積する．一致の定理から $\\widehat f=0$ で，$f=0$ である．\n\n(4) $T=P_AQ_B$ とする．$P_A,Q_B$ は直交射影なので $\\|T\\|\\le1$ である．$\\|T\\|=1$ とすると，$T$ はコンパクトなので，$\\|f\\|=1$，$\\|Tf\\|=1$ となる $f$ がある（$\\|f_n\\|=1$，$\\|Tf_n\\|\\to1$ となる列の，弱収束する部分列の極限を $f$ とすると，$Tf_n\\to Tf$ なので $\\|Tf\\|=1$ で，$\\|f\\|\\le1$ から $\\|f\\|=1$ である）．$1=\\|P_AQ_Bf\\|\\le\\|Q_Bf\\|\\le\\|f\\|=1$ なので，$Q_Bf=f$，$P_Af=f$ となる．$|B|<\\infty$ から $|\\mathbb R\\setminus B|>0$ なので，(3) から $f=0$ となって矛盾する．よって，$\\kappa=\\|T\\|<1$ である．\n\n(2) の分解から，任意の $f\\in L^2$ で\n\\[(1-\\kappa)\\|f\\|\\le\\|f-P_AQ_Bf\\|\\le\\|f-P_Af\\|+\\|f-Q_Bf\\|.\\]\n両辺を2乗し，$(u+v)^2\\le2(u^2+v^2)$ と，$\\|f-Q_Bf\\|^2=\\int_{\\mathbb R\\setminus B}|\\widehat f|^2d\\xi$ を使うと，$C=\\frac2{(1-\\kappa)^2}$ で成り立つ．"
    }
   ],
   "idea": {
-   "tex": "(2) $f-P_AP_Bf=(1-P_A)f+P_A(1-P_B)f$．$\\|P_AP_B\\|\\le\\|P_AP_B\\|_{HS}$．"
+   "tex": "(2) では，$f-P_AQ_Bf=(f-P_Af)+P_A(f-Q_Bf)$ を使う．(3) では，$\\widehat f$ が整関数に拡張されることを使う．(4) では，$\\|P_AQ_B\\|<1$ を示す．"
   },
   "methods": [],
   "tags": [
@@ -12462,23 +12462,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "直交級数による完備性判定：余弦級数の和の非有界性",
-  "topic": "直交級数による完備性判定：余弦級数の和の非有界性",
+  "theme": "直交級数の収束と内積空間の完備性",
+  "topic": "直交級数の収束と内積空間の完備性",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 有限列空間 $H_0$ で $x_n=\\frac1ne_n$ は直交系で $\\sum\\|x_n\\|^2<\\infty$ だが $\\sum x_n$ は $H_0$ で強収束しないことを示せ．\n\\item $C[0,1]$（$L^2$ ノルム）で $x_n(t)=\\frac{\\cos n\\pi t}n$ は直交系である．$\\sum\\|x_n\\|^2$ を求め，$L^2$ 極限が $-\\log(2\\sin\\frac{\\pi t}2)$ であることを用いて $\\sum x_n$ が $C[0,1]$ で収束しないことを示せ．\n\\item 同じ空間で $\\sum_n\\frac{\\sin n\\pi t}n$ は $L^2$ で $\\frac\\pi2(1-t)$ に収束する．これは $C[0,1]$ の中で収束しているといえるか．\n\\end{enumerate}"
+   "tex": "$H$ を複素数体上の内積空間とする．$H$ の元の列 $x_1,x_2,\\dots$ が，$(x_m,x_n)=0$（$m\\ne n$）と $\\displaystyle\\sum_{n=1}^\\infty\\|x_n\\|^2<\\infty$ をみたすとき，条件 (O) をみたすという．$H$ の完備化を $\\widehat H$ とする．$\\widehat H$ はヒルベルト空間で，$H$ は $\\widehat H$ の稠密な部分空間である．(3)(4) では，$C[0,1]$ を，区間 $[0,1]$ の上の複素数値連続関数の全体とし，内積を $(f,g)=\\displaystyle\\int_0^1f\\,\\overline g\\,dt$ とする．\n\\begin{enumerate}\n\\item $H$ が完備なら，条件 (O) をみたす任意の列について，$\\displaystyle\\sum_{n=1}^\\infty x_n$ は $H$ で収束することを示せ．\n\\item $H$ が完備でないなら，条件 (O) をみたす列で，$\\displaystyle\\sum_{n=1}^\\infty x_n$ が $H$ で収束しないものがあることを示せ．\n\\item $C[0,1]$ で $\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin n\\pi t}n$ は収束するか．収束するときは，その和を求めよ．$\\sqrt2\\sin n\\pi t$（$n\\ge1$）が $L^2(0,1)$ の完全正規直交系であることを用いてよい．\n\\item $s$ を実数とする．$C[0,1]$ で $\\displaystyle\\sum_{n=1}^\\infty\\frac{\\cos n\\pi t}{n^s}$ が収束するような $s$ の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 部分和は $\\ell^2$ で $(\\frac1n)\\notin H_0$ に収束．　(2) $\\|x_n\\|^2=\\frac1{2n^2}$，$\\sum=\\frac{\\pi^2}{12}$；極限は $t\\to0$ で非有界なので連続関数と a.e. 一致しない．　(3) いえる．極限 $\\frac\\pi2(1-t)$ は連続（$t=0$ での各点の値 $0$ との違いは測度 $0$）．"
+   "tex": "(1)(2) 証明 (3) 収束し，和は $\\dfrac\\pi2(1-t)$ (4) $s>1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "パーセヴァルで $\\int_0^1\\log^2(2\\sin\\frac{\\pi t}2)dt=\\frac{\\pi^2}{12}$．$L^2$ の同値類が連続な代表元をもつかが判定の鍵．"
+    "tex": "(1) 部分和を $s_N$ とすると，$M<N$ のとき，直交性から $\\|s_N-s_M\\|^2=\\sum_{n=M+1}^N\\|x_n\\|^2$ で，$M\\to\\infty$ のとき $0$ に近づく．$s_N$ はコーシー列なので，$H$ が完備なら収束する．\n\n(2) $x\\in\\widehat H$，$x\\notin H$ をとる．$H$ の互いに直交する元 $y_1,y_2,\\dots$ を，$r_n=x-(y_1+\\dots+y_n)$ が $y_1,\\dots,y_n$ と直交し，$\\|r_n\\|\\le\\frac1n$ となるように，順に作る（$r_0=x$ とする）．\n\n$y_1,\\dots,y_{n-1}$ まで決まったとし，$K$ を，$y_1,\\dots,y_{n-1}$ と直交する $\\widehat H$ の元の全体とする．$r_{n-1}\\in K$ で，$x\\notin H$ なので $r_{n-1}\\ne0$ である．$H\\cap K$ は $K$ で稠密である．実際，$K$ の元に近づく $H$ の列から，$y_1,\\dots,y_{n-1}$ の張る部分空間への直交射影を引くと，$H\\cap K$ の列になり，極限は変わらない．よって，$\\|r_{n-1}-y\\|\\le\\frac1n$ となる $y\\in H\\cap K$，$y\\ne0$ がある．$y_n$ を，$r_{n-1}$ の，$y$ の張る1次元の部分空間への直交射影とすると，$y_n\\in H\\cap K$ で，$r_n=r_{n-1}-y_n$ は $y_1,\\dots,y_n$ と直交し，$\\|r_n\\|\\le\\|r_{n-1}-y\\|\\le\\frac1n$ である．\n\nこのとき，$\\sum_{n=1}^N\\|y_n\\|^2=\\|x\\|^2-\\|r_N\\|^2\\le\\|x\\|^2$ なので，$y_1,y_2,\\dots$ は条件 (O) をみたす．$\\widehat H$ では $\\sum y_n=x$ で，極限はただ1つだから，$x\\notin H$ により，$H$ では収束しない．\n\n(3) $g(t)=\\frac\\pi2(1-t)$ とすると，部分積分から\n\\[2\\int_0^1g(t)\\sin n\\pi t\\,dt=\\pi\\left[-\\frac{(1-t)\\cos n\\pi t}{n\\pi}\\right]_0^1-\\pi\\int_0^1\\frac{\\cos n\\pi t}{n\\pi}dt=\\frac1n\\]\nなので，$\\sum\\frac{\\sin n\\pi t}n$ は，完全正規直交系 $\\sqrt2\\sin n\\pi t$ による $g$ の展開で，$L^2(0,1)$ で $g$ に収束する．$g\\in C[0,1]$ なので，$C[0,1]$ で\\textbf{収束し，和は} $\\boldsymbol{\\frac\\pi2(1-t)}$ である．\n\n(4) $\\|\\cos n\\pi t\\|^2=\\frac12$ で，項は互いに直交する．$s>1$ なら，級数は一様収束し，和は連続なので，$C[0,1]$ で収束する．\n\n$s\\le1$ で，和 $g\\in C[0,1]$ に収束するとする．$g$ を，偶関数で周期 $2$ の連続関数に拡張すると，内積の連続性から，$g$ のフーリエ級数は $\\sum_{n=1}^\\infty\\frac{\\cos n\\pi t}{n^s}$（定数項は $0$）である．フェイェールの定理から，$t=0$ で\n\\[\\sum_{n=1}^{N-1}\\left(1-\\frac nN\\right)\\frac1{n^s}\\to g(0)\\qquad(N\\to\\infty)\\]\nとなる．ところが，左辺は $\\frac12\\sum_{1\\le n\\le N/2}\\frac1{n^s}$（$N\\ge2$）以上で，$s\\le1$ のとき限りなく大きくなるので，矛盾する．よって，範囲は $\\boldsymbol{s>1}$ である．"
    }
   ],
   "idea": {
-   "tex": "パーセヴァルで $\\int_0^1\\log^2(2\\sin\\frac{\\pi t}2)dt=\\frac{\\pi^2}{12}$．$L^2$ の同値類が連続な代表元をもつかが判定の鍵．"
+   "tex": "(2) では，$\\widehat H$ の元で $H$ に属さない $x$ をとり，$x$ を，$H$ の互いに直交する元の和で近似していく．(4) では，和が連続関数になると仮定して，フェイェールの定理を $t=0$ で使う．"
   },
   "methods": [],
   "tags": [

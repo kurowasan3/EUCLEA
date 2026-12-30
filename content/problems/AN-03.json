@@ -3243,23 +3243,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 45,
-  "theme": "スケーリング核 $\\psi(ax)$：$a\\to\\infty$ で近似単位元 $a\\int f\\psi(ax)\\to f(0)\\int\\psi$，$a\\to0$ で $\\int f\\psi(ax)\\to L\\psi(0)$，$\\int_0^\\infty\\frac{\\sin x}xe^{-ax}=\\frac\\pi2-\\arctan a$",
-  "topic": "スケーリング核 $\\psi(ax)$：$a\\to\\infty$ で近似単位元 $a\\int f\\psi(ax)\\to f(0)\\int\\psi$，$a\\to0$ で $\\int f\\psi(ax)\\to L\\psi(0)$，$\\int_0^\\infty\\frac{\\sin x}xe^{-ax}=\\frac\\pi2-\\arctan a$",
+  "theme": "伸び縮みさせた関数を掛けた積分の極限",
+  "topic": "伸び縮みさせた関数を掛けた積分の極限",
   "statement": {
-   "tex": "$\\psi\\in C^1[0,\\infty)$ で $\\psi,\\psi'$ が可積分とする．\n\\begin{enumerate}\n  \\item $\\lim_{x\\to\\infty}\\psi(x)=0$ を示せ．\n  \\item $f$ が有界連続ならば $\\lim_{a\\to\\infty}a\\int_0^\\infty f(x)\\psi(ax)dx=f(0)\\int_0^\\infty\\psi$ を示せ．\n  \\item $f$ が有界可測で $F(x)=\\int_0^xf\\to L$ のとき，$\\int_0^\\infty f(x)\\psi(ax)dx=-a\\int_0^\\infty F(x)\\psi'(ax)dx$ を示し，$a\\to+0$ の極限が $L\\psi(0)$ となることを示せ．\n  \\item $f=\\frac{\\sin x}x$，$\\psi=e^{-x}$ で $\\int_0^\\infty\\frac{\\sin x}xe^{-ax}dx=\\frac\\pi2-\\arctan a$ を用いて (3) を確かめよ．\n\\end{enumerate}"
+   "tex": "$\\psi$ は $[0,\\infty)$ で $C^1$ 級の関数で，$\\psi$ と $\\psi^\\prime$ は $[0,\\infty)$ でルベーグ可積分とする．$f$ は $[0,\\infty)$ の上の有界な可測関数とし，$F(x)=\\displaystyle\\int_0^xf(t)dt$ とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\lim_{x\\to\\infty}\\psi(x)=0$ を示せ．\n\\item $f$ が $x=0$ で連続なとき，$\\displaystyle\\lim_{a\\to\\infty}a\\int_0^\\infty f(x)\\psi(ax)dx$ を，$f(0)$ と $\\psi$ を用いて表せ．\n\\item $x\\to\\infty$ のとき $F(x)$ が有限の値 $\\ell$ に収束するとする．$\\displaystyle\\lim_{a\\to+0}\\int_0^\\infty f(x)\\psi(ax)dx$ を，$\\ell$ と $\\psi$ を用いて表せ．\n\\item $a>0$ のとき，$\\displaystyle\\int_0^\\infty\\frac{\\sin x}xe^{-ax}dx$ を求めよ．また，これを用いて，$\\displaystyle\\lim_{M\\to\\infty}\\int_0^M\\frac{\\sin x}xdx$ を求めよ．さらに，$\\displaystyle\\lim_{a\\to+0}\\int_0^\\infty f(x)e^{-ax}dx$ は存在するが，$x\\to\\infty$ のとき $F(x)$ が収束しない $f$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $a\\to0$ で $\\frac\\pi2=L\\psi(0)$"
+   "tex": "(1) 証明 (2) $f(0)\\displaystyle\\int_0^\\infty\\psi(u)du$ (3) $\\ell\\,\\psi(0)$ (4) $\\dfrac\\pi2-\\arctan a$，$\\dfrac\\pi2$，例：$f(x)=\\cos x$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\psi(x)=\\psi(0)+\\int_0^x\\psi'$ は極限をもち，$\\psi$ 可積分から $0$．\n(2) $x=u/a$：$\\int f(\\frac ua)\\psi(u)du$，優収束．\n(3) 部分積分（境界項は $F$ 有界と $\\psi\\to0$ で消える）．$x=u/a$ で $-\\int F(\\frac ua)\\psi'(u)du\\to-L\\int\\psi'=L\\psi(0)$．"
+    "tex": "(1) $\\psi(x)=\\psi(0)+\\int_0^x\\psi'(t)dt$ で，$\\psi'$ は可積分なので，$x\\to\\infty$ で $\\psi(x)$ は有限の値に収束する．その値が $0$ でなければ，$|\\psi|$ は十分大きい $x$ で正の定数以上になり，可積分でない．よって，極限は $0$ である．\n\n(2) $u=ax$ とすると，$a\\int_0^\\infty f(x)\\psi(ax)dx=\\int_0^\\infty f\\left(\\frac ua\\right)\\psi(u)du$ である．$|f|\\le K$ とすると，被積分関数の絶対値は，可積分な $K|\\psi(u)|$ 以下で，$a\\to\\infty$ のとき $f(0)\\psi(u)$ に収束する．ルベーグの収束定理から，極限は $\\boldsymbol{f(0)\\int_0^\\infty\\psi(u)du}$ である．\n\n(3) $F$ は，有界な可測関数の積分なので，有界な区間で絶対連続で，ほとんどすべての $x$ で $F'=f$ である．また，収束するので有界である．部分積分から\n\\[\\int_0^Nf(x)\\psi(ax)dx=F(N)\\psi(aN)-a\\int_0^NF(x)\\psi'(ax)dx.\\]\n$N\\to\\infty$ とすると，(1) から $F(N)\\psi(aN)\\to0$ なので\n\\[\\int_0^\\infty f(x)\\psi(ax)dx=-a\\int_0^\\infty F(x)\\psi'(ax)dx=-\\int_0^\\infty F\\left(\\frac ua\\right)\\psi'(u)du.\\]\n$F$ は有界で，$u>0$ のとき，$a\\to+0$ で $F\\left(\\frac ua\\right)\\to\\ell$ なので，ルベーグの収束定理から，極限は $-\\ell\\int_0^\\infty\\psi'(u)du=\\boldsymbol{\\ell\\,\\psi(0)}$ である．\n\n(4) $I(a)=\\int_0^\\infty\\frac{\\sin x}xe^{-ax}dx$ とする．$a\\ge a_0>0$ で，被積分関数の $a$ についての導関数 $-\\sin x\\,e^{-ax}$ の絶対値は $e^{-a_0x}$ 以下なので，積分の中で微分できて，$I'(a)=-\\int_0^\\infty\\sin x\\,e^{-ax}dx=-\\frac1{1+a^2}$ である．$|I(a)|\\le\\int_0^\\infty e^{-ax}dx=\\frac1a$ から，$a\\to\\infty$ で $I(a)\\to0$ なので，$I(a)=\\boldsymbol{\\frac\\pi2-\\arctan a}$ である．\n\n$f(x)=\\frac{\\sin x}x$（$f(0)=1$）は有界な連続関数である．$M<N$ のとき，部分積分から\n\\[\\int_M^N\\frac{\\sin x}xdx=\\left[-\\frac{\\cos x}x\\right]_M^N-\\int_M^N\\frac{\\cos x}{x^2}dx\\]\nで，絶対値は $\\frac1M+\\frac1N+\\int_M^N\\frac{dx}{x^2}=\\frac2M$ 以下なので，$F(x)$ は有限の値 $\\ell$ に収束する．$\\psi(x)=e^{-x}$ として (3) を使うと，$\\ell=\\lim_{a\\to+0}I(a)=\\boldsymbol{\\frac\\pi2}$ である．\n\n$\\boldsymbol{f(x)=\\cos x}$ とすると，$F(x)=\\sin x$ は収束しないが，$\\int_0^\\infty\\cos x\\,e^{-ax}dx=\\frac a{1+a^2}\\to0$（$a\\to+0$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\psi(x)=\\psi(0)+\\int_0^x\\psi'$ は極限をもち，$\\psi$ 可積分から $0$．\n(2) $x=u/a$：$\\int f(\\frac ua)\\psi(u)du$，優収束．\n(3) 部分積分（境界項は $F$ 有界と $\\psi\\to0$ で消える）．$x=u/a$ で $-\\int F(\\frac ua)\\psi'(u)du\\to-L\\int\\psi'=L\\psi(0)$．"
+   "tex": "(1) では，$\\psi(x)=\\psi(0)+\\displaystyle\\int_0^x\\psi^\\prime(t)dt$ を使う．(2)(3) では，$u=ax$ とおき，(3) では，その前に部分積分をする．(4) のはじめの積分は，$a$ で微分する．"
   },
   "methods": [],
   "tags": [

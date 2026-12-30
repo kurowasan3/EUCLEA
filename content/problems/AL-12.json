@@ -3470,23 +3470,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "$k(x)$ の自己同型群の固定体：$\\{x,-x,\\frac1x,-\\frac1x\\}$ で $k(x^2+x^{-2})$，$\\sigma(x)=\\frac1{1-x}$ で $k\\bigl(\\frac{x^3-3x+1}{x(x-1)}\\bigr)$",
-  "topic": "$k(x)$ の自己同型群の固定体：$\\{x,-x,\\frac1x,-\\frac1x\\}$ で $k(x^2+x^{-2})$，$\\sigma(x)=\\frac1{1-x}$ で $k\\bigl(\\frac{x^3-3x+1}{x(x-1)}\\bigr)$",
+  "theme": "$k(x)$ の自己同型の有限群と固定体",
+  "topic": "$k(x)$ の自己同型の有限群と固定体",
   "statement": {
-   "tex": "$k$ を標数 2 でない体とする．\n\\begin{enumerate}\n  \\item $\\alpha(x)=-x$，$\\beta(x)=1/x$ が生成する $\\mathrm{Aut}(k(x)/k)$ の部分群 $V$ はクラインの四元群であることを示し，固定体が $k(x^2+x^{-2})$ であることを示せ．\n  \\item $\\sigma(x)=\\frac1{1-x}$ の生成する位数 3 の群の固定体を $k(u)$，$u=x+\\sigma(x)+\\sigma^2(x)$ の形で求め，$u$ を簡単な有理式で表せ．\n\\end{enumerate}"
+   "tex": "$k$ を体とし，$k(x)$ を1変数の有理関数体とする．$ad-bc\\ne0$ となる $a,b,c,d\\in k$ に対し，$k$ の元を動かさず，$x$ を $\\dfrac{ax+b}{cx+d}$ に移す $k(x)$ の自己同型がある．$u=\\dfrac{P(x)}{Q(x)}$（$P,Q$ は共通因子をもたない多項式で，$u\\notin k$）のとき，$[k(x):k(u)]$ は，$P$ と $Q$ の次数の大きい方に等しいことを用いてよい．固定体は $k(v)$ の形で答えよ．\n\\begin{enumerate}\n\\item $k$ の標数は $2$ でないとする．$\\alpha(x)=-x$，$\\beta(x)=\\dfrac1x$ で定まる自己同型 $\\alpha,\\beta$ の生成する群の位数と，その固定体を求めよ．\n\\item $\\sigma(x)=\\dfrac1{1-x}$ とする．$\\sigma$ の位数を求め，$\\sigma$ の固定体は，$u=x+\\sigma(x)+\\sigma^2(x)$ として $k(u)$ であることを示せ．また，$u$ を1つの分数式で表せ．\n\\item (2) の $\\sigma$ と，$\\tau(x)=\\dfrac1x$ の生成する群の位数を求めよ．また，固定体を，(2) の $u$ を用いて表せ．\n\\item $k$ を $q$ 個の元からなる有限体とする．$x\\mapsto ax+b$（$a,b\\in k$，$a\\ne0$）の形の自己同型の全体のなす群の固定体を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t=x^2+x^{-2}$，$[k(x):k(t)]=4$　(2) $u=\\dfrac{x^3-3x+1}{x(x-1)}$"
+   "tex": "(1) $4$，$k(x^2+x^{-2})$ (2) $3$，証明，$u=\\dfrac{x^3-3x+1}{x(x-1)}$ (3) $6$，$k(u(3-u))$ (4) $k\\left((x^q-x)^{q-1}\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x$ は $X^4-tX^2+1$ の根なので $[k(x):k(t)]\\le4=|V|$．$t$ は $V$ で不変．\n(2) リュロートの定理の系：有理式 $u=f/g$ に対し $[k(x):k(u)]=\\max(\\deg f,\\deg g)=3$．"
+    "tex": "有限群 $G$ の固定体を $F$ とすると，アルティンの定理から $[k(x):F]=|G|$ である．$G$ で動かない $v\\notin k$ について，$k(v)\\subset F$ なので，$[k(x):k(v)]=|G|$ なら $F=k(v)$ である．$\\cdots(*)$\n\n(1) $\\alpha^2=\\beta^2=1$ で，$\\alpha\\beta$ と $\\beta\\alpha$ はどちらも $x$ を $-\\frac1x$ に移すので，群は $\\{1,\\alpha,\\beta,\\alpha\\beta\\}$ である．$x$ の像 $x,-x,\\frac1x,-\\frac1x$ は，標数が $2$ でないので異なり，位数は $\\boldsymbol4$ である．$v=x^2+x^{-2}=\\frac{x^4+1}{x^2}$ は $\\alpha,\\beta$ で動かず，分母と分子は共通因子をもたないので，$[k(x):k(v)]=4$ である．$(*)$ から，固定体は $\\boldsymbol{k(x^2+x^{-2})}$ である．\n\n(2) $\\sigma^2(x)=\\frac1{1-\\sigma(x)}=\\frac{x-1}x$，$\\sigma^3(x)=\\frac{\\sigma(x)-1}{\\sigma(x)}=1-(1-x)=x$ なので，位数は $\\boldsymbol3$ である．$u$ は $\\sigma$ で動かず\n\\[u=x-\\frac1{x-1}+\\frac{x-1}x=\\boldsymbol{\\frac{x^3-3x+1}{x(x-1)}}.\\]\n分子は $x=0$ で $1$，$x=1$ で $-1$ なので，分母と共通因子をもたない．よって $[k(x):k(u)]=3$ で，$(*)$ から，固定体は $k(u)$ である．\n\n(3) $\\tau\\sigma\\tau$ は，$x$ を，$\\tau$ で $\\frac1x$，$\\sigma$ で $1-x$，と移して計算すると，$\\tau\\sigma\\tau(x)=\\tau(\\sigma(\\tau(x)))=\\tau(1-x)=\\frac{x-1}x=\\sigma^2(x)$ なので，$\\tau\\sigma\\tau=\\sigma^{-1}$ である．よって，群は $\\{\\sigma^i\\tau^j\\mid0\\le i\\le2,\\ 0\\le j\\le1\\}$ で，$\\tau$ は，$x$ を $\\frac1x$ に移すので $1,\\sigma,\\sigma^2$ と異なる．したがって，位数は $\\boldsymbol6$ である．\n\\[\\tau(u)=\\frac{x^{-3}-3x^{-1}+1}{x^{-1}(x^{-1}-1)}=\\frac{1-3x^2+x^3}{x(1-x)},\\qquad u+\\tau(u)=\\frac{(x^3-3x+1)-(x^3-3x^2+1)}{x(x-1)}=3.\\]\n$v=u(3-u)=u\\,\\tau(u)$ は，$\\sigma$ でも $\\tau$ でも動かない．$v$ は $u$ の2次式なので，$k(u)$ を有理関数体とみて，用いてよい事実から $[k(u):k(v)]=2$ で，$[k(x):k(v)]=6$ である．よって，固定体は $\\boldsymbol{k(u(3-u))}$ である．\n\n(4) 群の位数は $q(q-1)$ である．$w=x^q-x$ とすると，$k$ の元は $c^q=c$ をみたすので，$x\\mapsto ax+b$ で，$w$ は $(ax+b)^q-(ax+b)=a(x^q-x)=aw$ に移る．$a^{q-1}=1$ なので，$v=w^{q-1}$ は動かない．$v$ は $x$ の $q(q-1)$ 次の多項式なので，$[k(x):k(v)]=q(q-1)$ である．よって，固定体は $\\boldsymbol{k\\left((x^q-x)^{q-1}\\right)}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $x$ は $X^4-tX^2+1$ の根なので $[k(x):k(t)]\\le4=|V|$．$t$ は $V$ で不変．\n(2) リュロートの定理の系：有理式 $u=f/g$ に対し $[k(x):k(u)]=\\max(\\deg f,\\deg g)=3$．"
+   "tex": "有限群 $G$ の固定体を $F$ とすると，$[k(x):F]$ は $G$ の位数に等しい．$G$ で動かない $v$ で，$[k(x):k(v)]$ が $G$ の位数に等しいものを見つける．(3) では，$\\tau(u)$ を $u$ で表す．"
   },
   "methods": [],
   "tags": [

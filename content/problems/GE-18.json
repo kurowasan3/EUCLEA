@@ -7528,23 +7528,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 40,
-  "theme": "正規座標での平行移動の成分展開：成分のユークリッドノルムは 1+s^2ρ/6 で変わるが g ノルムは不変",
-  "topic": "正規座標での平行移動の成分展開：成分のユークリッドノルムは 1+s^2ρ/6 で変わるが g ノルムは不変",
+  "theme": "曲面の正規座標と平行移動の成分",
+  "topic": "曲面の正規座標と平行移動の成分",
   "statement": {
-   "tex": "単位球面 $S^2$ の北極 $q$ を原点とする標準座標系 $(x^1,x^2)$ をとり，$g(q)=\\delta$ とする．測地線 $c:x=(s,0)$（$s$ は弧長）に沿って $Y=(0,1)\\in T_q$ を平行移動したものを $Z(s)=(\\zeta^1(s),\\zeta^2(s))$ とする．\n\\begin{enumerate}\n\\item $\\zeta(s)=\\left(0,\\frac{s}{\\sin s}\\right)$ を示せ．\n\\item 成分のユークリッドノルム $|\\zeta(s)|_E=\\sqrt{(\\zeta^1)^2+(\\zeta^2)^2}$ を展開して $1+\\frac{s^2}{6}\\rho(X,Y)+O(s^3)$（$X=(1,0)$）と一致することを確かめよ．一方，リーマン計量での長さ $\\|Z(s)\\|_g$ は一定であることを示せ．\n\\item 曲率 $-1$ の双曲平面で同じ計算をして $|\\zeta(s)|_E$ を求め，展開式を確かめよ．\n\\end{enumerate}"
+   "tex": "2次元のリーマン多様体の点 $q$ を原点とする正規座標 $(x^1,x^2)$（$q$ で計量が単位行列になるもの）が，$(x^1)^2+(x^2)^2<\\rho^2$ で定義されているとする．$x^1=r\\cos\\varphi$，$x^2=r\\sin\\varphi$ とすると，計量は，$0<r<\\rho$ で，$dr^2+J(r,\\varphi)^2d\\varphi^2$（$J>0$）の形になり，$\\varphi$ を固定すると，$J$ は $r=0$ まで滑らかに延び，$J=0$，$\\dfrac{\\partial J}{\\partial r}=1$（$r=0$），$\\dfrac{\\partial^2J}{\\partial r^2}=-\\mathcal KJ$ をみたすことを用いてよい．$\\mathcal K$ はガウス曲率である．$q$ での接ベクトル $Y=\\eta^1\\dfrac\\partial{\\partial x^1}+\\eta^2\\dfrac\\partial{\\partial x^2}$ を，測地線 $c(s)=(s\\cos\\varphi,s\\sin\\varphi)$（$0\\le s<\\rho$）に沿って平行移動したものを $\\zeta^1(s)\\dfrac\\partial{\\partial x^1}+\\zeta^2(s)\\dfrac\\partial{\\partial x^2}$ とし，$|\\zeta(s)|=\\sqrt{\\zeta^1(s)^2+\\zeta^2(s)^2}$ とおく．\n\\begin{enumerate}\n\\item $\\varphi=0$，$(\\eta^1,\\eta^2)=(0,1)$ のとき，$(\\zeta^1(s),\\zeta^2(s))$ を $J$ で表せ．\n\\item $\\mathcal K$ が定数のとき，(1) の $\\zeta^2(s)$ を求めよ．\n\\item (1) の $\\zeta^2(s)$ を，$q$ での曲率 $\\mathcal K(q)$ を用いて，$s\\to0$ のとき $s^2$ の項まで展開せよ（誤差は $O(s^3)$）．\n\\item すべての $\\varphi$，$Y$，$0\\le s<\\rho$ について $|\\zeta(s)|=|\\zeta(0)|$ であることは，$(x^1)^2+(x^2)^2<\\rho^2$ で $\\mathcal K=0$ であることと同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 極座標で $\\partial_\\theta=s\\,\\partial_{x^2}$（$(s,0)$ で），$\\frac{1}{\\sin s}\\partial_\\theta$ は子午線に沿って平行な単位ベクトルだから $Z=\\frac{s}{\\sin s}\\partial_{x^2}$．　(2) $\\frac{s}{\\sin s}=1+\\frac{s^2}{6}+O(s^4)$，$\\rho=1$ で一致．$\\|Z\\|_g=1$（平行移動は等長）．　(3) $|\\zeta|_E=\\frac{s}{\\sinh s}=1-\\frac{s^2}{6}+O(s^4)$，$\\rho=-1$ で一致．"
+   "tex": "(1) $\\left(0,\\dfrac s{J(s,0)}\\right)$（$s=0$ では $(0,1)$） (2) $\\mathcal K>0$ のとき $\\dfrac{\\sqrt{\\mathcal K}\\,s}{\\sin\\sqrt{\\mathcal K}\\,s}$，$\\mathcal K=0$ のとき $1$，$\\mathcal K<0$ のとき $\\dfrac{\\sqrt{-\\mathcal K}\\,s}{\\sinh\\sqrt{-\\mathcal K}\\,s}$ (3) $1+\\dfrac{\\mathcal K(q)}6s^2+O(s^3)$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "平行移動の式 $\\dot\\zeta^\\kappa+\\Gamma^\\kappa_{\\mu\\nu}\\dot x^\\mu\\zeta^\\nu=0$ で $\\Gamma^2_{12}(s,0)=\\frac{s\\cot s-1}{s}$ を使っても確かめられる．"
+    "tex": "(1) $c'(s)=\\frac\\partial{\\partial r}$ は，測地線の速度ベクトルなので，$c$ に沿って平行である．平行移動は長さと角を変えず，連続なので，$c'(s)$ に直交する単位ベクトルを，$c$ に沿って連続に選んだものも平行である．$0<s<\\rho$ で，$\\frac1J\\frac\\partial{\\partial\\varphi}$ は，そのような単位ベクトルである．$\\varphi=0$ の上の点 $(s,0)$ では $\\frac\\partial{\\partial\\varphi}=s\\frac\\partial{\\partial x^2}$ なので，これは $\\frac s{J(s,0)}\\frac\\partial{\\partial x^2}$ で，$s\\to0$ のとき，$\\frac{J(s,0)}s\\to1$ から $\\frac\\partial{\\partial x^2}$ に近づく．よって，$Y=\\frac\\partial{\\partial x^2}$ の平行移動はこれに等しく，$(\\zeta^1,\\zeta^2)=\\boldsymbol{\\left(0,\\frac s{J(s,0)}\\right)}$ である．\n\n(2) $J''=-\\mathcal KJ$，$J(0)=0$，$J'(0)=1$ を解くと，$\\mathcal K>0$ のとき $J=\\frac{\\sin\\sqrt{\\mathcal K}\\,s}{\\sqrt{\\mathcal K}}$，$\\mathcal K=0$ のとき $J=s$，$\\mathcal K<0$ のとき $J=\\frac{\\sinh\\sqrt{-\\mathcal K}\\,s}{\\sqrt{-\\mathcal K}}$ である．よって，$\\zeta^2(s)$ は，$\\mathcal K>0$ \\textbf{のとき} $\\boldsymbol{\\frac{\\sqrt{\\mathcal K}\\,s}{\\sin\\sqrt{\\mathcal K}\\,s}}$，$\\mathcal K=0$ \\textbf{のとき} $\\boldsymbol1$，$\\mathcal K<0$ \\textbf{のとき} $\\boldsymbol{\\frac{\\sqrt{-\\mathcal K}\\,s}{\\sinh\\sqrt{-\\mathcal K}\\,s}}$ である（$s=0$ では極限の値 $1$ とする）．\n\n(3) $J(s)=J(s,0)$ とする．$J''=-\\mathcal KJ$ から $J''(0)=0$，微分して $J^{\\prime\\prime\\prime}(0)=-\\mathcal K(q)J'(0)=-\\mathcal K(q)$ なので，$J(s)=s-\\frac{\\mathcal K(q)}6s^3+O(s^4)$ である．よって，$\\zeta^2(s)=\\frac s{J(s)}=\\boldsymbol{1+\\frac{\\mathcal K(q)}6s^2+O(s^3)}$ である．\n\n(4) 正規座標を原点のまわりに回転したものも正規座標で，$|\\zeta|$ は回転で変わらないので，(1) は，どの $\\varphi$ でも，$\\frac{s}{J(s,\\varphi)}$ として成り立つ．$Y$ を，$c'(0)$ の方向の成分 $\\lambda$ と，それに直交する方向の成分 $\\mu$ に分けると，$c'(s)$ の成分は $(\\cos\\varphi,\\sin\\varphi)$ で一定なので\n\\[|\\zeta(s)|^2=\\lambda^2+\\mu^2\\left(\\frac s{J(s,\\varphi)}\\right)^2.\\]\nよって，すべての $\\varphi,Y,s$ で $|\\zeta(s)|=|\\zeta(0)|$ であることは，$0<s<\\rho$ のすべての $(s,\\varphi)$ で $J(s,\\varphi)=s$ であることと同値である．\n\n$J=s$ なら，$\\mathcal K=-\\frac1J\\frac{\\partial^2J}{\\partial r^2}=0$ が $r>0$ で成り立ち，連続性から $q$ でも $\\mathcal K=0$ である．逆に，$\\mathcal K=0$ なら，$\\frac{\\partial^2J}{\\partial r^2}=0$ と $r=0$ での値から $J=r$ である．よって，2つの条件は同値である．"
    }
   ],
   "idea": {
-   "tex": "平行移動の式 $\\dot\\zeta^\\kappa+\\Gamma^\\kappa_{\\mu\\nu}\\dot x^\\mu\\zeta^\\nu=0$ で $\\Gamma^2_{12}(s,0)=\\frac{s\\cot s-1}{s}$ を使っても確かめられる．"
+   "tex": "(1) では，測地線に沿って平行な，測地線に直交する単位ベクトルを，$\\dfrac\\partial{\\partial\\varphi}$ で表す．(4) では，$Y$ を，測地線の方向と，それに直交する方向に分ける．"
   },
   "methods": [],
   "tags": [

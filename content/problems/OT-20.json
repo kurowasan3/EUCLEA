@@ -9919,23 +9919,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "対称区間からの脱出時間のラプラス変換・モーメント・裾の漸近",
-  "topic": "対称区間からの脱出時間のラプラス変換・モーメント・裾の漸近",
+  "theme": "ブラウン運動が区間から出る時刻",
+  "topic": "ブラウン運動が区間から出る時刻",
   "statement": {
-   "tex": "標準ウィーナー過程 $X$ を $X(0)=x$（$|x|<y$）から出発させ，区間 $(-y,y)$ に対する最小通過時間を $T$ とする．\n\\begin{enumerate}\n\\item $E\\{e^{-\\theta T}\\}=\\dfrac{\\cosh(x\\sqrt{2\\theta})}{\\cosh(y\\sqrt{2\\theta})}$ を示せ．\n\\item $E T$ を求め，$x=0$ のとき $E T^2$，$\\mathrm{Var}\\,T$ を求めよ．\n\\item $\\Pr\\{\\max_{0\\le s\\le t}|X(s)|<y\\}=\\dfrac4\\pi\\sum_{n=0}^\\infty\\dfrac{(-1)^n}{2n+1}\\cos\\dfrac{(2n+1)\\pi x}{2y}\\exp\\left\\{-\\dfrac{(2n+1)^2\\pi^2t}{8y^2}\\right\\}$ を用いて，$t\\to\\infty$ での減衰率を答え，$x=0$，$y=1$，$t=1$ の値を小数第 4 位まで求めよ．\n\\end{enumerate}"
+   "tex": "$y>0$，$|x|<y$ とし，$X_t$（$t\\ge0$）を，$X_0=x$ である標準ブラウン運動，$T$ を，$|X_t|=y$ となる最初の時刻（そのような $t$ がなければ $T=\\infty$）とする．$c$ を実数，$u$ を，$\\mathbb R$ の上の $C^2$ 級の関数で $\\dfrac12u^{\\prime\\prime}=-cu$ をみたすものとするとき，すべての $t\\ge0$ で\n\\[E\\left[e^{c\\min(t,T)}u\\left(X_{\\min(t,T)}\\right)\\right]=u(x)\\qquad\\cdots(*)\\]\nであることを用いてよい．$T=\\infty$ のとき，$\\theta>0$ に対し $e^{-\\theta T}=0$ とする．\n\\begin{enumerate}\n\\item $\\theta>0$ のとき，$E[e^{-\\theta T}]$ を求めよ．\n\\item $P(T<\\infty)=1$ を示し，$E[T]$ と $E[T^2]$ を求めよ．\n\\item $c>0$ とする．$E[e^{cT}]<\\infty$ となる $c$ の範囲と，そのときの $E[e^{cT}]$ を求めよ．\n\\item $\\displaystyle\\lim_{t\\to\\infty}\\frac1t\\log P(T>t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\tfrac12u''=\\theta u$，$u(\\pm y)=1$ の偶関数解である．　(2) $E T=y^2-x^2$．$x=0$ で $E T^2=\\dfrac{5y^4}{3}$，$\\mathrm{Var}\\,T=\\dfrac{2y^4}{3}$．　(3) 減衰率は $\\dfrac{\\pi^2}{8y^2}$（主要項 $\\dfrac4\\pi\\cos\\dfrac{\\pi x}{2y}e^{-\\pi^2t/(8y^2)}$）．値は $\\approx0.3708$（第 1 項のみで $0.37078$，第 2 項の寄与は $10^{-5}$ 程度）．"
+   "tex": "(1) $\\dfrac{\\cosh x\\sqrt{2\\theta}}{\\cosh y\\sqrt{2\\theta}}$ (2) 証明，$E[T]=y^2-x^2$，$E[T^2]=\\dfrac{x^4-6x^2y^2+5y^4}3$ (3) $0<c<\\dfrac{\\pi^2}{8y^2}$，$\\dfrac{\\cos x\\sqrt{2c}}{\\cos y\\sqrt{2c}}$ (4) $-\\dfrac{\\pi^2}{8y^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\mathrm{sech}$ を $\\theta$ で展開してモーメントを得る．級数は熱方程式の固有関数展開で，第 1 固有値が減衰率を決める．"
+    "tex": "(1) $c=-\\theta$，$u(z)=\\cosh z\\sqrt{2\\theta}$ として $(*)$ を使う．$|X_{\\min(t,T)}|\\le y$ なので，$(*)$ の左辺の中は $0$ 以上 $\\cosh y\\sqrt{2\\theta}$ 以下である．$t\\to\\infty$ のとき，$T<\\infty$ なら $e^{-\\theta T}\\cosh y\\sqrt{2\\theta}$ に，$T=\\infty$ なら $0$ に収束するので，有界収束定理から $\\cosh y\\sqrt{2\\theta}\\,E[e^{-\\theta T}]=\\cosh x\\sqrt{2\\theta}$，すなわち $E[e^{-\\theta T}]=\\boldsymbol{\\frac{\\cosh x\\sqrt{2\\theta}}{\\cosh y\\sqrt{2\\theta}}}$ である．\n\n(2) $\\theta\\to+0$ のとき，$e^{-\\theta T}$ は，$T<\\infty$ なら $1$ に，$T=\\infty$ なら $0$ に収束するので，$P(T<\\infty)=\\lim_{\\theta\\to+0}E[e^{-\\theta T}]=1$ である．(1) の右辺を $\\Lambda(\\theta)$ とすると，$\\cosh z\\sqrt{2\\theta}=1+z^2\\theta+\\frac{z^4}6\\theta^2+\\cdots$ なので，$\\Lambda$ は $\\theta=0$ の近くでべき級数に展開でき\n\\[\\Lambda(\\theta)=\\left(1+x^2\\theta+\\frac{x^4}6\\theta^2+\\cdots\\right)\\left(1-y^2\\theta+\\frac{5y^4}6\\theta^2+\\cdots\\right)=1-(y^2-x^2)\\theta+\\frac{x^4-6x^2y^2+5y^4}6\\theta^2+\\cdots.\\]\n$\\theta>0$ では，$\\Lambda'(\\theta)=-E[Te^{-\\theta T}]$，$\\Lambda''(\\theta)=E[T^2e^{-\\theta T}]$ である．$\\theta\\to+0$ とすると，単調収束定理から，$E[T]=-\\Lambda'(0)=\\boldsymbol{y^2-x^2}$，$E[T^2]=\\Lambda''(0)=\\boldsymbol{\\frac{x^4-6x^2y^2+5y^4}3}$ である．\n\n(3) $c_0=\\frac{\\pi^2}{8y^2}$ とする．$0<c<c_0$ のとき，$y\\sqrt{2c}<\\frac\\pi2$ なので，$u(z)=\\cos z\\sqrt{2c}$ は，$|z|\\le y$ で $\\cos y\\sqrt{2c}>0$ 以上，$1$ 以下である．$(*)$ から $\\cos y\\sqrt{2c}\\,E[e^{c\\min(t,T)}]\\le u(x)$ で，$t\\to\\infty$ とすると，単調収束定理から $E[e^{cT}]<\\infty$ である．$(*)$ の左辺の中は，可積分な $e^{cT}$ 以下なので，$t\\to\\infty$ とすると，ルベーグの収束定理から $\\cos y\\sqrt{2c}\\,E[e^{cT}]=\\cos x\\sqrt{2c}$ である．\n\n$c\\ge c_0$ のとき，$0<c'<c_0$ なら $E[e^{cT}]\\ge E[e^{c'T}]=\\frac{\\cos x\\sqrt{2c'}}{\\cos y\\sqrt{2c'}}$ である．$c'\\to c_0$ とすると，分母は $0$ に，分子は $\\cos\\frac{\\pi x}{2y}>0$ に近づくので，$E[e^{cT}]=\\infty$ である．よって，範囲は $\\boldsymbol{0<c<\\frac{\\pi^2}{8y^2}}$ で，$E[e^{cT}]=\\boldsymbol{\\frac{\\cos x\\sqrt{2c}}{\\cos y\\sqrt{2c}}}$ である．\n\n(4) $0<c<c_0$ のとき，$P(T>t)\\le e^{-ct}E[e^{cT}]$ なので，$\\frac1t\\log P(T>t)\\le-c+\\frac1t\\log E[e^{cT}]$ で，$t\\to\\infty$，$c\\to c_0$ とすると，上極限は $-c_0$ 以下である．\n\n$c=c_0$，$u(z)=\\cos\\frac{\\pi z}{2y}$ とすると，$u(\\pm y)=0$ なので，$(*)$ から\n\\[\\cos\\frac{\\pi x}{2y}=E\\left[e^{c_0t}u(X_t)1_{\\{T>t\\}}\\right]\\le e^{c_0t}P(T>t)\\]\nとなり，$P(T>t)\\ge e^{-c_0t}\\cos\\frac{\\pi x}{2y}$，$\\cos\\frac{\\pi x}{2y}>0$ である．よって，下極限は $-c_0$ 以上で，極限は $\\boldsymbol{-\\frac{\\pi^2}{8y^2}}$ である．"
    }
   ],
   "idea": {
-   "tex": "$\\mathrm{sech}$ を $\\theta$ で展開してモーメントを得る．級数は熱方程式の固有関数展開で，第 1 固有値が減衰率を決める．"
+   "tex": "(2) では，(1) を $\\theta$ の $2$ 次の項まで展開する．(3) では，$\\cos\\sqrt{2c}\\,z$ が $|z|\\le y$ で正である範囲で $(*)$ を使う．(4) では，上からの評価に (3) を，下からの評価に，境界で $0$ になる $u$ についての $(*)$ を使う．"
   },
   "methods": [],
   "tags": [

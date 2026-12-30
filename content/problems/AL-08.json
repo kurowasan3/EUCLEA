@@ -12985,23 +12985,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$V=W_1+W_2$（直和でない）不変部分空間：最小多項式は最小公倍元，固有多項式は $\\chi_V\\chi_{W_1\\cap W_2}=\\chi_{W_1}\\chi_{W_2}$",
-  "topic": "$V=W_1+W_2$（直和でない）不変部分空間：最小多項式は最小公倍元，固有多項式は $\\chi_V\\chi_{W_1\\cap W_2}=\\chi_{W_1}\\chi_{W_2}$",
+  "theme": "2つの不変部分空間の和と線形変換",
+  "topic": "2つの不変部分空間の和と線形変換",
   "statement": {
-   "tex": "$f$ を有限次元複素ベクトル空間 $V$ の線形変換，$W_1,W_2$ を $f$ 不変部分空間で $V=W_1+W_2$ とする．\n\\begin{enumerate}\n  \\item $f$ の最小多項式は $f|_{W_1},f|_{W_2}$ の最小多項式の最小公倍元であることを示せ．\n  \\item $W_{12}=W_1\\cap W_2$ とするとき，固有多項式について $\\chi_f\\cdot\\chi_{f|W_{12}}=\\chi_{f|W_1}\\cdot\\chi_{f|W_2}$ を示せ．\n  \\item $V=\\mathbb C^3$，$f=\\begin{pmatrix}1&1&0\\\\0&1&0\\\\0&0&2\\end{pmatrix}$，$W_1=\\langle\\boldsymbol e_1,\\boldsymbol e_3\\rangle$，$W_2=\\langle\\boldsymbol e_1,\\boldsymbol e_2\\rangle$ で (1)(2) を確かめよ．\n\\end{enumerate}"
+   "tex": "$V$ を有限次元複素ベクトル空間，$f$ を $V$ の線形変換とし，$W_1,W_2$ を，$f(W_i)\\subset W_i$，$V=W_1+W_2$ をみたす部分空間とする．$W=W_1\\cap W_2$ とし，$f$ の $W_1,W_2,W$ への制限を $f_1,f_2,f_0$ とする．線形変換 $g$ の固有多項式を $\\chi_g$，最小多項式を $m_g$ と書く（$0$ 次元の空間では，どちらも $1$ とする）．\n\\begin{enumerate}\n\\item $m_f$ は，$m_{f_1}$ と $m_{f_2}$ の最小公倍元であることを示せ．\n\\item $\\chi_f$ を，$\\chi_{f_1},\\chi_{f_2},\\chi_{f_0}$ で表せ．\n\\item $f$ が対角化可能であることと，$f_1$ と $f_2$ がどちらも対角化可能であることは，同値であることを示せ．\n\\item $f_1,f_2,f_0$ のジョルダン標準形はそれぞれ一致するが，$f$ のジョルダン標準形は異なるような，2組の例 $(V,f,W_1,W_2)$ を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $f|_{W_1}$：$(x-1)(x-2)$，$f|_{W_2}$：$(x-1)^2$，$W_{12}=\\langle\\boldsymbol e_1\\rangle$：$x-1$；$\\chi_f=(x-1)^2(x-2)$"
+   "tex": "(1)(3) 証明 (2) $\\chi_f=\\dfrac{\\chi_{f_1}\\chi_{f_2}}{\\chi_{f_0}}$ (4) 例：$V=\\mathbb C^4$，$W_1=\\langle e_1,e_2,e_3\\rangle$ とし，1組目は $f(e_2)=f(e_4)=e_1$，$f(e_1)=f(e_3)=0$，$W_2=\\langle e_1,e_4\\rangle$，2組目は $f(e_2)=e_1$，$f(e_4)=e_3$，$f(e_1)=f(e_3)=0$，$W_2=\\langle e_3,e_4\\rangle$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $P=\\mathrm{lcm}$ は $W_1,W_2$ を消すので $V$ を消す．逆に $f$ の最小多項式は各制限を消す．\n(2) 完全列 $0\\to W_{12}\\to W_1\\oplus W_2\\to V\\to0$（$(w_1,w_2)\\mapsto w_1-w_2$）は $f$ と可換．固有多項式は短完全列で乗法的．\n(3) $(x-1)^2(x-2)\\cdot(x-1)=(x-1)(x-2)\\cdot(x-1)^2$．"
+    "tex": "(1) 多項式 $P$ について，$V=W_1+W_2$ なので，$P(f)=0$ は，$P(f)$ が $W_1$ と $W_2$ の上で $0$ であること，すなわち $P(f_1)=0$ かつ $P(f_2)=0$ と同値である．これは，$P$ が $m_{f_1}$ と $m_{f_2}$ の公倍元であることと同値なので，最高次の係数が $1$ で次数が最小のものを考えて，$m_f$ は $m_{f_1}$ と $m_{f_2}$ の最小公倍元である．\n\n(2) $W$ の基底 $\\mathcal B_0$ に $\\mathcal B_1$ を加えて $W_1$ の基底，$\\mathcal B_2$ を加えて $W_2$ の基底とする．$\\mathcal B_0\\cup\\mathcal B_1\\cup\\mathcal B_2$ は $V$ を張り，$\\dim V=\\dim W_1+\\dim W_2-\\dim W$ と同じ個数なので，$V$ の基底である．$W,W_1,W_2$ は $f$ で保たれるので，この基底についての $f$ の行列は\n\\[\\begin{pmatrix}A_0&*&*\\\\O&A_1&O\\\\O&O&A_2\\end{pmatrix}\\]\nの形で，$f_0,f_1,f_2$ の行列は，それぞれ $A_0$，$\\begin{pmatrix}A_0&*\\\\O&A_1\\end{pmatrix}$，$\\begin{pmatrix}A_0&*\\\\O&A_2\\end{pmatrix}$ である．$A_i$ の固有多項式を $\\chi_i$ とすると，$\\chi_f=\\chi_0\\chi_1\\chi_2$，$\\chi_{f_1}=\\chi_0\\chi_1$，$\\chi_{f_2}=\\chi_0\\chi_2$，$\\chi_{f_0}=\\chi_0$ なので，$\\boldsymbol{\\chi_f=\\frac{\\chi_{f_1}\\chi_{f_2}}{\\chi_{f_0}}}$ である．\n\n(3) 対角化可能であることは，最小多項式が重根をもたないことと同値である．(1) から，$m_f$ が重根をもたないことは，$m_{f_1}$ と $m_{f_2}$ がどちらも重根をもたないことと同値なので，示された．\n\n(4) $\\boldsymbol{V=\\mathbb C^4}$，$\\boldsymbol{W_1=\\langle e_1,e_2,e_3\\rangle}$ とし，$f(e_1)=f(e_3)=0$ とする．\n\n\\textbf{1組目}：$\\boldsymbol{f(e_2)=f(e_4)=e_1}$，$\\boldsymbol{W_2=\\langle e_1,e_4\\rangle}$．\\textbf{2組目}：$\\boldsymbol{f(e_2)=e_1}$，$\\boldsymbol{f(e_4)=e_3}$，$\\boldsymbol{W_2=\\langle e_3,e_4\\rangle}$．\n\nどちらも，$W_1,W_2$ は $f$ で保たれ，$V=W_1+W_2$ で，$W$ は，1組目では $\\langle e_1\\rangle$，2組目では $\\langle e_3\\rangle$ である．固有値はすべて $0$ で，$f_1$ の細胞の大きさは $2,1$，$f_2$ は $2$，$f_0$ は $1$ なので，ジョルダン標準形はそれぞれ一致する．$f$ の像は，1組目では $\\langle e_1\\rangle$，2組目では $\\langle e_1,e_3\\rangle$ で，次元が異なるので，$f$ のジョルダン標準形は異なる（細胞の大きさは，$2,1,1$ と $2,2$ である）．"
    }
   ],
   "idea": {
-   "tex": "(1) $P=\\mathrm{lcm}$ は $W_1,W_2$ を消すので $V$ を消す．逆に $f$ の最小多項式は各制限を消す．\n(2) 完全列 $0\\to W_{12}\\to W_1\\oplus W_2\\to V\\to0$（$(w_1,w_2)\\mapsto w_1-w_2$）は $f$ と可換．固有多項式は短完全列で乗法的．\n(3) $(x-1)^2(x-2)\\cdot(x-1)=(x-1)(x-2)\\cdot(x-1)^2$．"
+   "tex": "(2) では，$W$ の基底を，$W_1$ の基底と $W_2$ の基底に延長する．(4) では，べき零な線形変換で，$W$ が，$f_1$ の像に含まれるものと含まれないものを作る．"
   },
   "methods": [],
   "tags": [
