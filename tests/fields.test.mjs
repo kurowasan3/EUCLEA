@@ -66,7 +66,7 @@ ok(idx.fields.filter(f => f.subject === '幾何').every(f => f.group) && idx.fie
 // ---- 環論から移した問題：問題 ID は変えず field だけ AG-62。人の単元の割り当ては付けない
 const ag = J('content/problems/AG-62.json'), al = J('content/problems/AL-10.json');
 ok(ag.length === 127 && ag.every(p => p.field === 'AG-62' && /^AL-RNG-\d+$/.test(p.id)), `AG-62：127問・ID は AL-RNG- のまま（${ag.length}）`);
-ok(al.length === 520 && al.every(p => p.field === 'AL-10'), `AL-10：520問（${al.length}）`);
+ok(al.length === 521 && al.every(p => p.field === 'AL-10'), `AL-10：521問（${al.length}）`);
 ok(!ag.some(p => al.some(q => q.id === p.id)), '同じ問題が両方にない');
 const syl = J('content/syllabus.json');
 const sag = syl.fields.find(f => f.field === 'AG-62');

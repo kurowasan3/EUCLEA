@@ -295,5 +295,16 @@ for (const { file, doc } of docs) {
   ok(threw, '数列：項数の上限（400）を超える設定は作らない');
 }
 
+// 解説を小問の枠に分ける処理：別行立ての数式の枠の直後の「(2)」も見出しにする。参照の「(1) により」では区切らない
+{
+  const src = (await import('fs')).readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const fn = src.match(/function solutionSections\(html\) \{[\s\S]*?\n\}/)[0];
+  const split = new Function('const ANSWER_BOLD = /\\\\boldsymbol/, splitAnswerLine = h => ({ pre: "", ans: h });' + fn + 'return solutionSections')();
+  const heads = h => [...split(h).matchAll(/class="sh">([^<]*)/g)].map(m => m[1]).join();
+  ok(heads('(1) 甲<div class="dm">\\[x\\]</div>(2) 乙') === '(1),(2)', '別行立ての数式の直後の小問も枠に分ける');
+  ok(heads('(1) 甲<div class="dm">\\[x\\]</div>(2) により乙') === '(1)', '「(2) により」のような参照では区切らない');
+  ok(!/例：\$0<x/.test(src), '用語の説明の不等号がタグとして消えない');
+}
+
 console.log(`${n - bad}/${n} 件通過`);
 process.exitCode = bad ? 1 : 0;

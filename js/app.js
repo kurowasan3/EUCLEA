@@ -293,6 +293,9 @@ function relTime(t) {
 }
 
 const view = $('#view');
+// 演習の画面（上の段 .player-top がある）かどうかを body の in-player で示す。上部の帯「EUCLEA」を隠し、× の段を固定するのに使う。
+// CSS の :has() だけで決めると、iOS のホーム画面アプリで ::before の表示が切り替わらないことがある（Lemma で起きた）
+new MutationObserver(() => document.body.classList.toggle('in-player', !!view.querySelector('.player-top'))).observe(view, { childList: true, subtree: true });
 
 // 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（入試問題＋内蔵の練習問題）。内訳が要る所ではこれを使う
 function countLabel() {
@@ -1124,10 +1127,16 @@ async function openCollection(id) {
   const steps = M_CAT.pickCollection(state, col, state.practice.size);
   startSession(steps, { collection: id, size: state.practice.size });
 }
+// 題名の数式が答えを明かしている疑いのある問題（e.tl）は、解くまで一覧でタグを題名の代わりに出す
+function titleHTML(e) {
+  const solved = !!state.problems[e.id];
+  if (e.tl && !solved) return `${(e.tg || []).slice(0, 3).map(esc).join('・') || esc(e.id)}<span class="muted small note">題名は解いた後に表示</span>`;
+  return e.th || esc(e.id);
+}
 function resRow(e, note = '') {
   const f = fieldByKey[e.f] || {};
   return `<button class="res-row" data-pid="${esc(e.id)}">
-        <span class="nm">${e.th || esc(e.id)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
+        <span class="nm">${titleHTML(e)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
         <span class="muted small"><span class="rid">${esc(e.id)}</span>　${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${levelNameOf(e.lv, e.f)}</span>${valueChip(e)} ${reviewTag(e)}${state.problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
       </button>`;
 }
@@ -1523,6 +1532,8 @@ function solutionSections(html) {
     const tag = m[1] && m[1].toLowerCase();
     if (tag && /^(div|ol|ul|li|table|tr|td|span|details|p)$/.test(tag) && !tok.endsWith('/>')) depth += tok[1] === '/' ? -1 : 1;
     cur += tok;
+    // 別行立ての数式や表のすぐ後の「(2) …」も行頭とみなす（データでは枠の直後の改行が省かれている）。「(2) により」のような参照は除く
+    if (tag && depth === 0 && tok[1] === '/' && /^\s*\(\d+\)(?!\s*(?:により|によれば|によって|より|から|の|を|と|に|で|は|が|も|，|、|．))/.test(html.slice(m.index + tok.length))) { lines.push({ sep, html: cur }); cur = ''; sep = 'br'; }
   }
   lines.push({ sep, html: cur });
   const secs = []; let sec = null, next = 1;
@@ -1572,7 +1583,7 @@ function solutionSections(html) {
 // 大学で習う用語が出てきたら、高校の言葉で説明を添える
 const GLOSSARY = [
   ['有界', 'ある定数 $M$ があって，すべてについて $|\\text{値}|\\leqq M$ となること（ある範囲からはみ出さないこと）。「上に有界」は ある定数以下、「下に有界」は ある定数以上 に収まること。'],
-  ['上限', '（大学の用語として）値の全体以上になる数のうち最小のもの。最大値がなくても決まる。例：$0<x<1$ の上限は $1$。'],
+  ['上限', '（大学の用語として）値の全体以上になる数のうち最小のもの。最大値がなくても決まる。例：$0\\lt x\\lt1$ の上限は $1$。'],
   ['下限', '（大学の用語として）値の全体以下になる数のうち最大のもの。例：$x>0$ の下限は $0$。'],
   ['単射', '異なるものには異なる値が対応すること（$x\\neq x\'\\Rightarrow f(x)\\neq f(x\')$）。'],
   ['全単射', '「異なるものには異なる値」かつ「どの値も必ず現れる」こと。1対1の対応。'],
@@ -2327,10 +2338,11 @@ function renderWritten(step, e) {
 
   function solutionHTML() {
     return `<div class="solution fade-in" id="solbox">
-        <div class="title">解答・解説</div>
+        <div class="title">${b.ol ? '解答の要点' : '解答・解説'}</div>
+        ${b.ol ? '<p class="muted small outline-note">この問題の解説は要点だけで、証明や計算の途中は省かれています。上の答えと合わせて、省かれた部分を自分で補ってください。</p>' : ''}
         <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
         ${b.af ? answerFigureHTML(b.af) : ''}
-        ${b.k ? `<div class="keypoint"><b>核となるアイデア</b>${b.k}</div>` : ''}
+        ${b.k && !b.ol ? `<div class="keypoint"><b>核となるアイデア</b>${b.k}</div>` : ''}
         ${techChipsHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
@@ -3168,7 +3180,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">EUCLEA v0.16.0（エンジン v${VERSION}）</div>
+      <div class="kicker">EUCLEA v0.17.0（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>

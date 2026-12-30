@@ -1079,6 +1079,64 @@
   }
  },
  {
+  "id": "AL-03-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AL-10",
+  "level": 4,
+  "minutes": 40,
+  "theme": "同じ単項イデアルを生成する2元は単元倍か",
+  "topic": "同じ単項イデアルを生成する2元は単元倍か",
+  "statement": {
+   "tex": "環はすべて単位元をもつ可換環とする．環 $R$ の元 $a,b$ が\\textbf{同伴}であるとは，$b=ua$ となる単元 $u\\in R$ があることをいう．$a,b$ が同伴なら $(a)=(b)$ である．逆に，\n\n（＊）$(a)=(b)$ となる任意の $a,b\\in R$ は同伴である\n\nが成り立つかを調べる．位相空間 $X$ に対し，$C(X)$ を $X$ 上の実数値連続関数全体のなす環とする．\n\\begin{enumerate}\n\\item $R$ が整域のとき，および $R$ が局所環（極大イデアルがただ1つの環）のとき，（＊）が成り立つことを示せ．\n\\item 有限個の元からなる環では（＊）が成り立つことを示せ．有限環が有限個の局所環の直積に同型であることは用いてよい．\n\\item $R=C([0,3])$ では（＊）が成り立たないことを示せ．\n\\item $X$ をカントール集合とする．$X$ はコンパクト距離空間で，開かつ閉な集合の全体が開基をなす．$C(X)$ では（＊）が成り立つことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 証明 (3) 例：$a$ は $[0,1]$ で $1-t$，$[1,2]$ で $0$，$[2,3]$ で $t-2$；$b$ は $[0,2]$ で $a$ と等しく $[2,3]$ で $-a$ (4) 証明（開かつ閉な集合の上で単元を貼り合わせる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　$(a)=(b)$ なら $b=ca$，$a=db$ となる $c,d\\in R$ があり，$a=dca$，すなわち\n\\[(1-cd)a=0.\\qquad(\\text{ア})\\]\n$a$ が零因子でなければ $cd=1$ となって終わる．問題は $a$ が零因子のときで，$c$ 自身は単元でなくてもよい．$c$ を「$a$ に掛けた結果を変えずに」単元に取り替えられるかを考える．\n\n(1) \\textbf{整域}　$a=0$ なら $b=ca=0$ で，$u=1$ とすればよい．$a\\ne0$ なら（ア）から $cd=1$ なので $c$ は単元で，$b=ca$．\n\n\\textbf{局所環}　極大イデアルを $\\mathfrak m$ とする．単元でない元は，それが生成する真のイデアルを含む極大イデアル，すなわち $\\mathfrak m$ に属する．$c\\notin\\mathfrak m$ なら $c$ は単元で，$b=ca$．$c\\in\\mathfrak m$ なら $cd\\in\\mathfrak m$ で，$1-cd\\notin\\mathfrak m$（属すれば $1\\in\\mathfrak m$ となる）だから $1-cd$ は単元である．（ア）から $a=0$，$b=ca=0$ となり，$u=1$ とすればよい．\n\n(2) $R=R_1\\times\\dots\\times R_m$（$R_i$ は局所環）とし，$a=(a_i)$，$b=(b_i)$ とする．$b=ca$，$a=db$ の成分を見ると，$R_i$ で $(a_i)=(b_i)$．(1) により $b_i=u_ia_i$ となる単元 $u_i\\in R_i$ がある．$u=(u_i)$ は $R$ の単元（逆元は $(u_i^{-1})$）で，$b=ua$．\n\n(3) $a,b,c\\in C([0,3])$ を次で定める．\n\\[a(t)=\\begin{cases}1-t&(0\\le t\\le1)\\\\0&(1\\le t\\le2)\\\\t-2&(2\\le t\\le3)\\end{cases}\\qquad b(t)=\\begin{cases}a(t)&(0\\le t\\le2)\\\\-a(t)&(2\\le t\\le3)\\end{cases}\\qquad c(t)=\\begin{cases}1&(0\\le t\\le1)\\\\3-2t&(1\\le t\\le2)\\\\-1&(2\\le t\\le3)\\end{cases}\\]\n継ぎ目での値が一致するので，いずれも連続である．$[0,1]$ で $c=1$，$[2,3]$ で $c=-1$，$[1,2]$ で $a=b=0$ だから，$b=ca$ かつ $a=cb$．よって $(a)=(b)$．\n\n単元 $u$ で $b=ua$ となるものがあったとする．$[0,1)$ では $a\\ne0$，$b=a$ なので $u=1$，$(2,3]$ では $a\\ne0$，$b=-a$ なので $u=-1$．$u$ は $[0,3]$ で連続だから，中間値の定理により $u(t_0)=0$ となる $t_0$ がある．すると任意の $v\\in C([0,3])$ で $(uv)(t_0)=0\\ne1$ となり，$u$ が単元であることに反する．よって $a,b$ は同伴でない．\n\n(4) $C(X)$ の元 $u$ が単元であることは，$u$ が $X$ 上で $0$ にならないことと同値である（$0$ にならなければ $\\frac1u$ は連続）．$b=ca$，$a=db$ とする．$S=\\{x\\in X\\mid a(x)\\ne0\\}$ の上では（ア）から $c(x)d(x)=1$．$cd$ は連続なので，$S$ の閉包 $K$ の上でも $cd=1$ であり，とくに $K$ 上で $c\\ne0$．よって $K$ は開集合 $G=\\{x\\in X\\mid c(x)\\ne0\\}$ に含まれる．\n\n開かつ閉な集合の全体が開基をなすから，各 $x\\in K$ に対し $x\\in V_x\\subset G$ となる開かつ閉な $V_x$ がある．$K$ はコンパクト空間 $X$ の閉集合なのでコンパクトで，有限個の $V_{x_1},\\dots,V_{x_m}$ で覆える．$V=V_{x_1}\\cup\\dots\\cup V_{x_m}$ は，有限個の和なので開かつ閉で，$K\\subset V\\subset G$ である（$K=\\emptyset$ のときは $V=\\emptyset$ とする）．\n\\[u(x)=\\begin{cases}c(x)&(x\\in V)\\\\1&(x\\notin V)\\end{cases}\\]\nとおく．$V$ も補集合も開集合なので $u$ は連続で，$V\\subset G$ から $u$ は $0$ にならない．よって $u$ は単元である．$V$ 上では $ua=ca=b$．$V$ の外では，$S\\subset V$ なので $a=0$，したがって $b=ca=0$ で，$ua=0=b$．以上から $b=ua$．\n\n\\textbf{比較}　(3) と (4) では環の作り方は同じで，違うのは空間 $X$ の位相だけである．$[0,3]$ では，離れた2つの部分 $[0,1)$ と $(2,3]$ が，$a=0$ の区間 $[1,2]$ を通じて連結につながっているため，$u$ の符号を途中で変えられない．カントール集合では，いつでも空間を開かつ閉な2つの部分に切り離して，別々に単元を選べる．(2) で直積の成分ごとに単元を選んだことは，これと同じ操作である．"
+   }
+  ],
+  "idea": {
+   "tex": "$b=ca$，$a=db$ からわかるのは，$a\\ne0$ の場所で $cd=1$ となることだけである．その場所の外で $c$ を単元に直せるかどうかは，連続関数環では「空間を切り離せるか」という位相の問題になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：b=ca，a=db から (1-cd)a=0．整域なら a=0 または cd=1．局所環なら c が単元か，cd が極大イデアルに入り 1-cd が単元で a=b=0．\n(2) 記述：局所環の直積では，成分ごとに (1) の単元をとって並べればよい．\n(3) 記述：a=1-t, 0, t-2，b=a（[0,2] 上），b=-a（[2,3] 上）．c=1, 3-2t, -1 で b=ca, a=cb．単元 u で b=ua なら u は [0,1) で 1，(2,3] で -1 となり中間値の定理で零点をもち矛盾．\n(4) 記述：K を {a≠0} の閉包とすると K 上 cd=1．K を含み c≠0 の開集合に含まれる開かつ閉な V をコンパクト性でとり，u=c（V 上），u=1（V の外）とする．"
+  },
+  "technique_main": "ring-quotient-ideal",
+  "technique_support": [
+   "finite-to-infinite-compactness",
+   "counterexample-design",
+   "connectedness-invariant"
+  ],
+  "methods": [],
+  "tags": [
+   "単項イデアル",
+   "同伴",
+   "局所環",
+   "連続関数環",
+   "カントール集合",
+   "連結性"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AL-RNG-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1563,23 +1621,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "結節点3次曲線の正規化と素イデアルの分裂",
-  "topic": "結節点3次曲線の正規化と素イデアルの分裂",
+  "theme": "曲線 $Y^2=X^2(X+1)$ の座標環",
+  "topic": "曲線 $Y^2=X^2(X+1)$ の座標環",
   "statement": {
-   "tex": "$A=\\mathbb C[x,y]=\\mathbb C[X,Y]/(Y^2-X^2(X+1))$，$B=\\mathbb C[t]$ とし，$\\varphi:A\\to B$ を $x\\mapsto t^2-1$，$y\\mapsto t(t^2-1)$ で定める．\n\\begin{enumerate}\n  \\item $\\varphi$ は well-defined な単射で，$B$ は $A$ の商体の中で $A$ 上整であることを示せ（$t=y/x$）．\n  \\item 極大イデアル $\\mathfrak m=(x,y)$ の上にある $B$ の素イデアルをすべて求めよ．\n  \\item $A$ は正規環でないことを示せ．\n\\end{enumerate}"
+   "tex": "$A=\\mathbb C[X,Y]/(Y^2-X^2(X+1))$ とし，$X,Y$ の類を $x,y$ とする．$B=\\mathbb C[t]$ とし，環準同型 $\\varphi:A\\to B$ を，$\\varphi(x)=t^2-1$，$\\varphi(y)=t(t^2-1)$ で定める．$B$ は，その商体 $\\mathbb C(t)$ の中で整閉であることを用いてよい．\n\\begin{enumerate}\n\\item $\\varphi$ は単射で，その像は $\\{p\\in B\\mid p(1)=p(-1)\\}$ であることを示せ．\n\\item (1) により $A$ を $B$ の部分環とみなす．$A$ の商体は $\\mathbb C(t)$ で，その中での $A$ の整閉包は $B$ であることを示せ．\n\\item $A$ の極大イデアル $\\mathfrak m$ のそれぞれについて，$\\mathfrak n\\cap A=\\mathfrak m$ となる $B$ の極大イデアル $\\mathfrak n$ の個数を求めよ．\n\\item $\\{b\\in B\\mid bB\\subset A\\}$ を求めよ．また，$B/A$ の $\\mathbb C$ 上の次元を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $(t-1)B,\\ (t+1)B$ の2つ　(3) $t=y/x\\notin A$ だが $A$ 上整"
+   "tex": "(1)(2) 証明 (3) $\\mathfrak m=(x,y)$ のとき $2$ 個，ほかは $1$ 個 (4) $(t^2-1)B$，$1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y^2=t^2(t^2-1)^2=x^2(x+1)$．$A$ は整域（$Y^2-X^2(X+1)$ は既約）で $\\dim1$，$\\varphi$ の像も1次元なので核は $0$．$t^2=x+1$ より $t$ は $A$ 上整．$t=y/x$ は $\\varphi$ を通して商体に入る．\n(2) $\\mathfrak m B=(t^2-1,t(t^2-1))=(t^2-1)$．その上の素イデアルは $(t-1)$，$(t+1)$．\n(3) $t\\in\\mathrm{Frac}A$ は整だが $t\\notin A$：$A$ の元は $\\mathbb C[t]$ 内で $p(t^2)+t(t^2-1)q(t^2)$ の形で，$t$ をこの形に書けない（$t=1$ と $t=-1$ で同じ値をとる関数しか $A$ に入らない，$t(1)\\ne t(-1)$）．"
+    "tex": "(1) $y^2=x^2(x+1)$ なので，$A$ の元は $f(x)+g(x)y$（$f,g$ は多項式）と書け，$\\varphi$ による像は $f(t^2-1)+t(t^2-1)g(t^2-1)$ である．第1項は偶数次だけ，第2項は奇数次だけからなるので，像が $0$ なら $f=g=0$ で，$\\varphi$ は単射である．\n\n像の元の $t=1,-1$ での値は，どちらも $f(0)$ である．逆に，$p(1)=p(-1)$ とし，$p(t)=a(t^2)+t\\,b(t^2)$（$a,b$ は多項式）と書くと，$p(1)-p(-1)=2b(1)=0$ なので，$b(s)=(s-1)c(s)$．$f(X)=a(X+1)$，$g(X)=c(X+1)$ とすれば，$p=\\varphi(f(x)+g(x)y)$ である．\n\n(2) $t=\\frac yx$ なので，$A$ の商体は $t$ を含み，$\\mathbb C(t)$ に等しい．$t$ は，$A$ の元を係数とする $T^2-(x+1)=0$ の根なので，$A$ 上整で，$B=A[t]$ の元はすべて $A$ 上整である．逆に，$\\mathbb C(t)$ の元が $A$ 上整なら，$B$ 上整で，$B$ は整閉だから $B$ に属する．よって，整閉包は $B$ である．（$t\\notin A$ なので，$A$ は整閉でない．）\n\n(3) $B$ は $A$ 上整なので，$A$ の極大イデアルは，どれも $B$ のある極大イデアル $(t-c)B$（$c\\in\\mathbb C$）と $A$ の共通部分である．$(t-c)B\\cap A$ は，$t=c$ での値が $0$ である $A$ の元の全体なので，$c\\ne c'$ について，$(t-c)B\\cap A=(t-c')B\\cap A$ となるのは，すべての $p\\in A$ で $p(c)=p(c')$ のときに限る（一方の極大イデアルに属する $p-p(c)$ が，他方にも属する）．$x=t^2-1$ から $c'=-c$ で，$y=t(t^2-1)$ から $c(c^2-1)=0$．$c\\ne c'$ だから $c=\\pm1$ で，このとき，実際に等しい．それは $x,y$ が $0$ になる点なので $\\mathfrak m=(x,y)$ である．よって，$\\boldsymbol{\\mathfrak m=(x,y)}$ \\textbf{のとき2個，ほかは1個}である．\n\n(4) $bB\\subset A$ なら，$b\\in A$，$tb\\in A$ なので，$b(1)=b(-1)$，$b(1)=-b(-1)$ で，$b(1)=b(-1)=0$．逆に，$b(\\pm1)=0$ なら，$bB$ の元は $\\pm1$ で $0$ となり，$A$ に属する．よって，求める集合は $\\boldsymbol{(t^2-1)B}$．また，$p\\mapsto p(1)-p(-1)$ は，$B$ から $\\mathbb C$ への全射線形写像で，核は $A$ なので，$B/A$ の次元は $\\boldsymbol1$．"
    }
   ],
   "idea": {
-   "tex": "(1) $y^2=t^2(t^2-1)^2=x^2(x+1)$．$A$ は整域（$Y^2-X^2(X+1)$ は既約）で $\\dim1$，$\\varphi$ の像も1次元なので核は $0$．$t^2=x+1$ より $t$ は $A$ 上整．$t=y/x$ は $\\varphi$ を通して商体に入る．\n(2) $\\mathfrak m B=(t^2-1,t(t^2-1))=(t^2-1)$．その上の素イデアルは $(t-1)$，$(t+1)$．\n(3) $t\\in\\mathrm{Frac}A$ は整だが $t\\notin A$：$A$ の元は $\\mathbb C[t]$ 内で $p(t^2)+t(t^2-1)q(t^2)$ の形で，$t$ をこの形に書けない（$t=1$ と $t=-1$ で同じ値をとる関数しか $A$ に入らない，$t(1)\\ne t(-1)$）．"
+   "tex": "$A$ の元は $f(x)+g(x)y$ と書ける．$\\varphi$ で写すと，$t$ の偶数次の部分と奇数次の部分に分かれる．"
   },
   "methods": [],
   "tags": [
@@ -1704,10 +1762,10 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "$xy=zw$ の座標環：非 UFD と非単項な高さ1素イデアル",
-  "topic": "$xy=zw$ の座標環：非 UFD と非単項な高さ1素イデアル",
+  "theme": "$xy=zw$ で定まる環",
+  "topic": "$xy=zw$ で定まる環",
   "statement": {
-   "tex": "$R=\\mathbb C[x,y,z,w]/(xy-zw)$ とする．\n\\begin{enumerate}\n  \\item $R$ は整域だが UFD でないことを示せ．\n  \\item $\\mathfrak p=(x,z)$ は $R$ の素イデアルであることを示せ．\n  \\item $\\mathfrak p$ は単項イデアルでないことを示せ．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb C[x,y,z,w]/(xy-zw)$ とし，$x,y,z,w$ の $R$ での類も同じ文字で表す．\n\\begin{enumerate}\n\\item $R$ は整域であることを示せ．\n\\item $R$ で $x$ は既約元だが素元でないことを示せ．\n\\item $\\mathfrak p=(x,z)$ と $\\mathfrak q=(x,w)$ は素イデアルであることを示し，どちらも単項イデアルでないことを示せ．\n\\item $(x)=\\mathfrak p\\cap\\mathfrak q$ であることと，$(x)\\ne\\mathfrak p\\mathfrak q$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "証明"
@@ -1716,11 +1774,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $xy-zw$ は既約で整域．$R$ は次数つきで，$x,y,z,w$ は次数1なので（単元は定数のみ）既約．$xy=zw$ で $x$ は $z,w$ のどちらとも同伴でない（次数1の元として線形独立）．よって分解が一意でない．\n(2) $R/\\mathfrak p\\cong\\mathbb C[y,w]$（$x=z=0$ で関係式が消える），整域．\n(3) 単項なら生成元 $f$ は $\\mathfrak p$ の次数最小部分を生成するが，$\\mathfrak p$ の次数1部分は $\\langle x,z\\rangle$ で2次元．$\\mathfrak p=(f)$ なら次数1部分は $\\mathbb Cf$ で1次元，矛盾．"
+    "tex": "$xy-zw$ は同次式なので，$R$ は $d$ 次の部分 $R_d$ の直和である．$R_0=\\mathbb C$ で，$R_1$ は $x,y,z,w$ を基底とする．\n\n(1) $xy-zw$ は，$x$ の1次式で，係数 $y$ と $zw$ は $\\mathbb C[y,z,w]$ で共通因子をもたないので，既約である．$\\mathbb C[x,y,z,w]$ は一意分解整域なので，$(xy-zw)$ は素イデアルで，$R$ は整域である．\n\n(2) $x=fg$（$f,g\\in R$）とする．$R$ は整域なので，$f,g$ の最低次の部分の積も，最高次の部分の積も $0$ でない．$x$ は1次の同次元だから，$f,g$ はどちらも同次元で，次数の和は $1$ である．よって，一方は $R_0=\\mathbb C$ の $0$ でない元，すなわち単元で，$x$ は既約元である（$x$ は1次なので単元でない）．\n\n$R/(x)\\cong\\mathbb C[y,z,w]/(zw)$ では，$z,w$ は $0$ でないが $zw=0$ なので，整域でない．よって，$x$ は素元でない．\n\n(3) $x=z=0$ とすると関係式 $xy-zw$ は $0$ になるので，$R/\\mathfrak p\\cong\\mathbb C[y,w]$．同じように $R/\\mathfrak q\\cong\\mathbb C[y,z]$．どちらも整域なので，$\\mathfrak p,\\mathfrak q$ は素イデアルである．\n\n$\\mathfrak p=(f)$ とすると，$x=fg$ となる $g\\in R$ がある．(2) から，$f$ か $g$ は単元である．$f$ が単元なら $\\mathfrak p=R$ となり矛盾する．$g$ が単元なら，$\\mathfrak p=(x)$ となるが，$\\mathfrak p$ は素イデアルなので $x$ が素元となり，(2) に反する．$\\mathfrak q$ についても同じである．\n\n(4) $R/(x)\\cong\\mathbb C[y,z,w]/(zw)$ で，$\\mathfrak p,\\mathfrak q$ の像は $(z),(w)$ である．$\\mathbb C[y,z,w]$ で $z$ と $w$ の両方で割り切れる多項式は $zw$ で割り切れるので，$(z)\\cap(w)=(zw)$，すなわち $R/(x)$ では $0$ である．$\\mathfrak p,\\mathfrak q$ はどちらも $(x)$ を含むので，$\\mathfrak p\\cap\\mathfrak q=(x)$．\n\n一方，$\\mathfrak p\\mathfrak q=(x^2,xw,xz,zw)$ で，$zw=xy$ なので，$\\mathfrak p\\mathfrak q=x\\,(x,y,z,w)$．これが $(x)$ に等しければ，$x=xh$ となる $h\\in(x,y,z,w)$ があり，$R$ は整域なので $h=1$．しかし，$(x,y,z,w)$ の元の $0$ 次の部分は $0$ なので，矛盾する．よって $\\mathfrak p\\mathfrak q\\ne(x)$．"
    }
   ],
   "idea": {
-   "tex": "(1) $xy-zw$ は既約で整域．$R$ は次数つきで，$x,y,z,w$ は次数1なので（単元は定数のみ）既約．$xy=zw$ で $x$ は $z,w$ のどちらとも同伴でない（次数1の元として線形独立）．よって分解が一意でない．\n(2) $R/\\mathfrak p\\cong\\mathbb C[y,w]$（$x=z=0$ で関係式が消える），整域．\n(3) 単項なら生成元 $f$ は $\\mathfrak p$ の次数最小部分を生成するが，$\\mathfrak p$ の次数1部分は $\\langle x,z\\rangle$ で2次元．$\\mathfrak p=(f)$ なら次数1部分は $\\mathbb Cf$ で1次元，矛盾．"
+   "tex": "$xy-zw$ は2次の同次式なので，$R$ の元は次数ごとに分けられ，1次の部分は $x,y,z,w$ を基底とする4次元の空間である．既約であることも，単項でないことも，1次の部分を見れば分かる．"
   },
   "methods": [],
   "tags": [
@@ -2456,23 +2514,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "結節点つき 3 次曲線の座標環 $K[X,Y]/(Y^2-X^2(X+1))$：整域性・非整閉性・整閉包 $K[t]$",
-  "topic": "結節点つき 3 次曲線の座標環 $K[X,Y]/(Y^2-X^2(X+1))$：整域性・非整閉性・整閉包 $K[t]$",
+  "theme": "結節点をもつ3次曲線の座標環",
+  "topic": "結節点をもつ3次曲線の座標環",
   "statement": {
-   "tex": "$K$ を標数 $0$ の体，$R=K[X,Y]/(Y^2-X^2(X+1))$，$x,y$ を $X,Y$ の像とする．\n\\begin{enumerate}\n  \\item $\\varphi:K[X,Y]\\to K[t]$，$X\\mapsto t^2-1$，$Y\\mapsto t^3-t$ の核が $(Y^2-X^2(X+1))$ であることを示し，$R$ が整域であることを導け．\n  \\item $R$ の商体で $\\theta=y/x$ は $R$ 上整であるが $R$ に属さないことを示せ．\n  \\item $R$ の整閉包が $K[\\theta]\\cong K[t]$ であることを示せ．\n\\end{enumerate}"
+   "tex": "$K$ を標数が $2$ でない体，$R=K[X,Y]/(Y^2-X^2(X+1))$ とし，$X,Y$ の像を $x,y$ とする．環準同型 $\\varphi:K[X,Y]\\to K[t]$ を，$\\varphi(X)=t^2-1$，$\\varphi(Y)=t^3-t$ で定める．\n\\begin{enumerate}\n\\item $\\varphi$ の核は $(Y^2-X^2(X+1))$ であることを示し，$R$ は整域であることを示せ．\n\\item $\\varphi$ の像は $\\{f\\in K[t]\\mid f(1)=f(-1)\\}$ であることを示せ．\n\\item $R$ の商体の中での $R$ の整閉包を求め，$R$ は整閉でないことを示せ．\n\\item (2) で $R$ を $K[t]$ の部分環とみて，$R$ の整閉包 $\\widetilde R$ について，$\\{r\\in R\\mid r\\widetilde R\\subset R\\}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "すべて証明．$\\theta^2=x+1$；整閉包 $K[t]$"
+   "tex": "(1)(2) 証明 (3) 整閉包は $K[t]$（$t=\\dfrac yx$），証明 (4) $(t^2-1)K[t]$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 核に入ることは代入で確認．$g\\in\\ker\\varphi$ を $Y$ について $Y^2-X^2(X+1)$ で割ると $g\\equiv a(X)+b(X)Y$．$\\varphi$：$a(t^2-1)+b(t^2-1)(t^3-t)=0$ で，偶関数部分と奇関数部分から $a=b=0$．$R\\cong\\mathrm{Im}\\varphi\\subset K[t]$．\n(2) $\\theta=t$，$t^2-(x+1)=0$ で整．$t\\in K[t^2-1,t^3-t]$ なら次数 1 の元が必要だが，生成元の単項式は次数 $0$ または $\\ge2$ のみ．\n(3) $R\\subset K[t]$，$K[t]$ は $R[t]$ に等しく有限生成 $R$ 加群（$t^2=x+1$）なので整．$K[t]$ は UFD で整閉．商体も一致（$t=y/x$）．"
+    "tex": "(1) $h=Y^2-X^2(X+1)$ とする．$\\varphi(h)=t^2(t^2-1)^2-(t^2-1)^2t^2=0$ なので，$(h)\\subset\\ker\\varphi$．$g\\in\\ker\\varphi$ とし，$h$ で割って，$g=hq+a(X)+b(X)Y$ とする（$h$ は $Y$ について最高次の係数が $1$ の2次式である）．すると\n\\[a(t^2-1)+b(t^2-1)(t^2-1)t=0.\\]\n第1項は $t$ の偶数次の項だけ，第2項は奇数次の項だけからなるので，どちらも $0$ で，$a=b=0$．よって $g\\in(h)$．したがって，$R$ は $K[t]$ の部分環 $\\operatorname{Im}\\varphi$ と同型で，整域である．\n\n(2) $\\varphi(X),\\varphi(Y)$ は $t=\\pm1$ で $0$ なので，$\\operatorname{Im}\\varphi$ の元は $t=1$ と $t=-1$ で同じ値をとる．逆に，$f(1)=f(-1)=c$ とする．$1\\ne-1$ なので，$f-c=(t^2-1)k(t)$ と書ける．$k$ を偶数次と奇数次に分けて $k(t)=p(t^2)+tq(t^2)$ とすると\n\\[f=c+(t^2-1)p(t^2)+(t^3-t)q(t^2)=\\varphi\\bigl(c+Xp(X+1)+Yq(X+1)\\bigr)\\in\\operatorname{Im}\\varphi.\\]\n\n(3) (1) から，$R=\\operatorname{Im}\\varphi\\subset K[t]$ とみる．$t=\\frac{t^3-t}{t^2-1}=\\frac yx$ は $R$ の商体に入るので，商体は $K(t)$ である．$t^2-(x+1)=0$ なので $t$ は $R$ の上で整で，$K[t]$ の元はすべて $R$ の上で整である．逆に，$K(t)$ の元が $R$ の上で整なら，$K[t]$ の上で整で，$K[t]$ は素元分解整域だから整閉なので，$K[t]$ に入る．よって，整閉包は $\\boldsymbol{K[t]}$ である．$t$ は $t=1$ と $t=-1$ で異なる値をとるので，(2) から $t\\notin R$ で，$R$ は整閉でない．\n\n(4) $\\widetilde R=K[t]$ である．$r\\in(t^2-1)K[t]$ なら，$r$ と $K[t]$ の元の積は $t=\\pm1$ で $0$ になるので，(2) から $R$ に入る．逆に，$rK[t]\\subset R$ とすると，$r\\in R$，$rt\\in R$ から，$r(1)=r(-1)$，$r(1)=-r(-1)$．標数は $2$ でないので $r(1)=r(-1)=0$ で，$r\\in(t^2-1)K[t]$．よって，$\\boldsymbol{(t^2-1)K[t]}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 核に入ることは代入で確認．$g\\in\\ker\\varphi$ を $Y$ について $Y^2-X^2(X+1)$ で割ると $g\\equiv a(X)+b(X)Y$．$\\varphi$：$a(t^2-1)+b(t^2-1)(t^3-t)=0$ で，偶関数部分と奇関数部分から $a=b=0$．$R\\cong\\mathrm{Im}\\varphi\\subset K[t]$．\n(2) $\\theta=t$，$t^2-(x+1)=0$ で整．$t\\in K[t^2-1,t^3-t]$ なら次数 1 の元が必要だが，生成元の単項式は次数 $0$ または $\\ge2$ のみ．\n(3) $R\\subset K[t]$，$K[t]$ は $R[t]$ に等しく有限生成 $R$ 加群（$t^2=x+1$）なので整．$K[t]$ は UFD で整閉．商体も一致（$t=y/x$）．"
+   "tex": "$t=\\pm1$ は，どちらも曲線の結節点 $(0,0)$ に写る．したがって，曲線の上の関数は $t=1$ と $t=-1$ で同じ値をとり，$R$ と $K[t]$ の違いはこの条件だけである．"
   },
   "methods": [],
   "tags": [
@@ -2644,23 +2702,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb Z[x]$ に単項な極大イデアルはない一方，$\\mathbb Z_{(p)}[x]/(px-1)\\cong\\mathbb Q$，$k[[t]][x]/(tx-1)\\cong k((t))$",
-  "topic": "$\\mathbb Z[x]$ に単項な極大イデアルはない一方，$\\mathbb Z_{(p)}[x]/(px-1)\\cong\\mathbb Q$，$k[[t]][x]/(tx-1)\\cong k((t))$",
+  "theme": "多項式環の，1つの元で生成される極大イデアル",
+  "topic": "多項式環の，1つの元で生成される極大イデアル",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb Z[x]$ の極大イデアルは単項イデアルでないことを示せ．\n  \\item $\\mathbb Z_{(p)}[x]/(px-1)\\cong\\mathbb Q$ を示し，$(px-1)$ が極大イデアルであることを導け．\n  \\item 体 $k$ 上の形式的べき級数環 $k[[t]]$ に対し，$k[[t]][x]$ のイデアル $(tx-1)$，$(x)$，$(x-t)$ のうち極大なものを決定せよ．\n\\end{enumerate}"
+   "tex": "$R$ を，体でない単項イデアル整域とし，$K$ を $R$ の商体とする．$R$ の素元は，単元倍の違いを除いて数えるものとする．\n\\begin{enumerate}\n\\item $\\mathbb Z[x]$ の極大イデアルは，1つの元では生成されないことを示せ．\n\\item $R$ の素元が有限個 $p_1,\\dots,p_r$ だけであるとし，$P=p_1\\cdots p_r$ とする．$R[x]/(Px-1)\\cong K$ を示し，$R[x]$ には，1つの元で生成される極大イデアルがあることを示せ．\n\\item $R$ の素元が無限個あるとき，$R[x]$ の極大イデアルは，1つの元では生成されないことを示せ．\n\\item $k$ を体とし，$R=k[[t]]$ とする．$f\\in R[x]$ について，$(f)$ が $R[x]$ の極大イデアルであることは，$f$ の係数を $t=0$ とした多項式が $k$ の $0$ でない定数で，かつ $f$ が $K[x]$ で既約であることと同値であることを示せ．また，$x-t$，$tx-1$，$tx^2-1$，$t^2x^2-1$ のうち，生成するイデアルが極大であるものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $(tx-1)$ は極大（剰余環 $k((t))$）．$(x)$，$(x-t)$ は剰余環 $k[[t]]$ で極大でない"
+   "tex": "(1)(2)(3) 証明 (4) 証明，$tx-1$ と $tx^2-1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathfrak m=(f)$ 極大とすると $\\mathfrak m\\cap\\mathbb Z=(p)$（$\\mathbb Z[x]/\\mathfrak m$ は有限体）．$p\\in(f)$ から $f$ は定数 $\\pm p$，しかし $\\mathbb Z[x]/(p)=\\mathbb F_p[x]$ は体でない．\n(2) $x\\mapsto\\frac1p$ で $\\mathbb Z_{(p)}[\\frac1p]=\\mathbb Q$．核は $(px-1)$（$\\deg$ に関する割り算）．\n(3) $x\\mapsto t^{-1}$ で $k[[t]][t^{-1}]=k((t))$．"
+    "tex": "はじめに，次を示す．$(f)$ を $R[x]$ の極大イデアルとすると，$f$ の次数は正で，$R$ の素元 $p$ のすべてについて，$f$ を $p$ を法として考えたものは，$R/(p)$ の $0$ でない定数である．$\\cdots(*)$\n\n$f=c\\in R$ とする．$c=0$ なら $R[x]/(f)=R[x]$，$c$ が $0$ でも単元でもなければ $R[x]/(f)=(R/(c))[x]$ で，どちらも，$x$ が逆元をもたないので体でない．$c$ が単元なら $(f)$ は環全体である．よって，$f$ の次数は正である．$R[x]$ は整域なので，$(f)$ の $0$ でない元の次数は $f$ の次数以上で，$p\\notin(f)$．$R[x]/(f)$ は体だから，$pg+fh=1$ となる $g,h\\in R[x]$ がある．$p$ を法として $\\bar f\\bar h=1$ で，$R/(p)$ は体だから，$\\bar f$ は $0$ でない定数である．\n\n(1) $(f)$ が極大なら，$(*)$ から，$f$ の最高次の係数は，すべての素数で割り切れる．$0$ でない整数で，そのようなものはないので，矛盾する．\n\n(2) $x\\mapsto\\frac1P$ により，$R$ の上の準同型 $\\varphi:R[x]\\to K$ を定める．$K$ の元は $\\frac ab$ と書け，$b$ は，単元と $p_1,\\dots,p_r$ の積だから，ある $m$ について $P^m$ を割り切る．よって，$\\frac ab=\\frac{a'}{P^m}$ の形で，$\\varphi$ は全射である．$\\varphi(F)=0$ とする．$K[x]$ で，$F=(Px-1)G$ となる $G=\\sum_{i=0}^{n}c_ix^i$ がある．$F$ の係数を低い方から見ると，$-c_0\\in R$，$Pc_{i-1}-c_i\\in R$（$1\\le i\\le n$）なので，順に $c_i\\in R$ となり，$F\\in(Px-1)$．よって $R[x]/(Px-1)\\cong K$ で，これは体だから，$(Px-1)$ は極大である．\n\n(3) $(f)$ が極大なら，$(*)$ から，$f$ の最高次の係数は，$0$ でなく，すべての素元で割り切れる．$R$ の $0$ でない元は，単元と有限個の素元の積に一意に表されるので，素元が無限個あれば矛盾する．\n\n(4) $R$ の素元は $t$ だけで，$R/(t)=k$ である．$(f)$ が極大なら，$(*)$ から前半の条件が成り立つ．$pg+fh=1$（$p=t$）から $t$ は $R[x]/(f)$ で逆元をもち，$K=R\\left[\\frac1t\\right]$ だから，$R[x]/(f)=R[x]\\left[\\frac1t\\right]/(f)=K[x]/(f)$．これが体なので，$f$ は $K[x]$ で既約である．\n\n逆に，2つの条件をみたすとする．$t=0$ とした多項式を $c\\in k$，$c\\ne0$ とすると，$f=c+tg$（$g\\in R[x]$）と書けるので，$t$ は $R[x]/(f)$ で逆元 $-c^{-1}g$ をもつ．よって，上と同じように $R[x]/(f)=K[x]/(f)$ で，$f$ は既約だから，これは体である．\n\n$x-t$ は，$t=0$ とすると $x$ なので，極大でない．ほかの3つは，$t=0$ とすると $-1$ である．$tx-1$ は1次式なので，$K$ で既約である．$tx^2-1$ が既約でなければ，$K$ の元 $u$ で $u^2=\\frac1t$ となるものがあるが，$u$ の最低次の項の次数を $m$ とすると $2m=-1$ となるので，矛盾する．よって，既約である．$t^2x^2-1=(tx-1)(tx+1)$ は既約でない．したがって，$\\boldsymbol{tx-1}$ と $\\boldsymbol{tx^2-1}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathfrak m=(f)$ 極大とすると $\\mathfrak m\\cap\\mathbb Z=(p)$（$\\mathbb Z[x]/\\mathfrak m$ は有限体）．$p\\in(f)$ から $f$ は定数 $\\pm p$，しかし $\\mathbb Z[x]/(p)=\\mathbb F_p[x]$ は体でない．\n(2) $x\\mapsto\\frac1p$ で $\\mathbb Z_{(p)}[\\frac1p]=\\mathbb Q$．核は $(px-1)$（$\\deg$ に関する割り算）．\n(3) $x\\mapsto t^{-1}$ で $k[[t]][t^{-1}]=k((t))$．"
+   "tex": "$(f)$ が極大で，$f$ の次数が正なら，$R$ の素元 $p$ は $(f)$ に属さないので，$R[x]/(f)$ で逆元をもつ．$pg+fh=1$ の係数を $p$ を法として考えると，$f$ は，$p$ を法として定数になる．"
   },
   "methods": [],
   "tags": [
@@ -2738,23 +2796,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb Q[x]$ のイデアル $I$ に対する $J=I\\cap\\mathbb Z[x]$：$\\mathbb Z[x]/J$ の捩れなし性と一意性，$(2x-1,3y-1)$ の例",
-  "topic": "$\\mathbb Q[x]$ のイデアル $I$ に対する $J=I\\cap\\mathbb Z[x]$：$\\mathbb Z[x]/J$ の捩れなし性と一意性，$(2x-1,3y-1)$ の例",
+  "theme": "$\\mathbb Q$ 係数のイデアルと $\\mathbb Z$ 係数の多項式",
+  "topic": "$\\mathbb Q$ 係数のイデアルと $\\mathbb Z$ 係数の多項式",
   "statement": {
-   "tex": "$R=\\mathbb Z$，$K=\\mathbb Q$ とし，$K[x_1,\\dots,x_n]$ のイデアル $I$ に対して $J=I\\cap R[x_1,\\dots,x_n]$ とする．\n\\begin{enumerate}\n  \\item $J$ は $K[x]$ で $I$ を生成し，$R[x]/J$ は $\\mathbb Z$ 加群として捩れをもたないことを示せ．\n  \\item この 2 条件をみたす $R[x]$ のイデアルは $J$ に限ることを示せ．\n  \\item $I=(x-\\frac12,\\ y-\\frac13)\\subset\\mathbb Q[x,y]$ について $J=(2x-1,3y-1)$ を示せ．$J'=(2(2x-1),3y-1)$ では何が破れるか．\n\\end{enumerate}"
+   "tex": "$A=\\mathbb Z[x_1,\\dots,x_n]$，$B=\\mathbb Q[x_1,\\dots,x_n]$（$n\\ge1$）とする．$\\mathbb Z$ 加群 $M$ が，$m\\in\\mathbb Z$，$m\\ne0$，$u\\in M$，$mu=0$ なら $u=0$ をみたすとき，$M$ は捩れをもたないという．\n\\begin{enumerate}\n\\item $I$ を $B$ のイデアルとし，$J=I\\cap A$ とする．$J$ は，$B$ で $I$ を生成し，$A/J$ が捩れをもたないような，$A$ のただ1つのイデアルであることを示せ．\n\\item $I$ に $I\\cap A$ を対応させる写像は，$B$ の素イデアルの全体から，$A$ の素イデアル $P$ で $P\\cap\\mathbb Z=0$ をみたすものの全体への，全単射であることを示せ．\n\\item $n=1$，$f\\in\\mathbb Z[x_1]$，$f\\ne0$ とし，$I$ を，$f$ で生成される $B$ のイデアルとする．$I\\cap A$ が $f$ で生成される $A$ のイデアルに等しいための，$f$ の条件を求めよ．\n\\item $n=2$ とし，$x_1,x_2$ を $x,y$ と書く．$a,b$ を正の整数とするとき，$\\left(x-\\dfrac1a,\\ y-\\dfrac1b\\right)\\cap A$ の生成元を求めよ．また，$A$ の元 $f,g$ で，$B$ で $f,g$ の生成するイデアルを $I$ とするとき，$I\\cap A$ が $A$ で $f,g$ の生成するイデアルと異なるものの例を，$f$ の係数の最大公約数も $g$ の係数の最大公約数も $1$ であるものの中から挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $J'$ は $I$ を生成するが $\\mathbb Z[x,y]/J'$ に捩れ（$2x-1$ の像の $2$ 倍が $0$）"
+   "tex": "(1)(2) 証明 (3) $f$ の係数の最大公約数が $1$ であること (4) $ax-1,\\ by-1$，例：$f=x+y$，$g=x-y$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 生成：$f\\in I$ の分母を払えば $J$ に入る．捩れなし：$mf\\in J$（$m\\neq0$）なら $f\\in I\\cap R[x]=J$．\n(2) $J''$ が 2 条件を満たせば $J''\\subset J$，逆に $f\\in J$ に対し $mf\\in J''$（生成から）となる $m$ があり捩れなしで $f\\in J''$．\n(3) $\\mathbb Z[x,y]/(2x-1,3y-1)\\cong\\mathbb Z[\\frac12,\\frac13]\\subset\\mathbb Q$ は捩れなし．$J'$ では $2x-1\\notin J'$ だが $2(2x-1)\\in J'$．"
+    "tex": "(1) $f\\in I$ に，係数の分母を払う正の整数 $m$ を掛けると，$mf\\in J$，$f=\\frac1m(mf)$ なので，$J$ は $B$ で $I$ を生成する．$f\\in A$，$m\\ne0$，$mf\\in J$ なら，$f=\\frac1m(mf)\\in I$ なので $f\\in J$ で，$A/J$ は捩れをもたない．\n\n$J'$ も2つの条件をみたすとする．$J'\\subset I\\cap A=J$ である．$f\\in J$ なら，$J'$ は $B$ で $I$ を生成するので，$f=\\sum_ib_ig_i$（$b_i\\in B$，$g_i\\in J'$）と書け，$b_i$ の分母を払う $m\\ne0$ により $mf\\in J'$ である．$A/J'$ は捩れをもたないので $f\\in J'$ である．よって $J'=J$ である．\n\n(2) $I$ を $B$ の素イデアルとすると，$I\\cap A$ は $A$ の素イデアルで，$I$ は $0$ でない有理数を含まないので，$I\\cap\\mathbb Z=0$ である．(1) から，$I$ は $I\\cap A$ で生成されるので，写像は単射である．\n\n$P$ を，$P\\cap\\mathbb Z=0$ となる $A$ の素イデアルとし，$I=\\left\\{\\frac gm\\,\\middle|\\,g\\in P,\\ m\\in\\mathbb Z,\\ m\\ne0\\right\\}$ とすると，$I$ は $P$ が $B$ で生成するイデアルである．$m\\ne0$，$mf\\in P$ なら，$m\\notin P$ なので $f\\in P$ で，$A/P$ は捩れをもたない．(1) から $I\\cap A=P$ である．$1\\notin P$ なので $I\\ne B$ である．$u,v\\in B$，$uv\\in I$ とし，分母を払って $mu,m'v\\in A$ とすると，$(mu)(m'v)\\in I\\cap A=P$ なので，$mu\\in P$ または $m'v\\in P$ で，$u\\in I$ または $v\\in I$ である．よって $I$ は素イデアルで，写像は全射である．\n\n(3) $f$ の係数の最大公約数を $c$ とし，$f=cf_0$ とする．$h\\in I\\cap A$，$h\\ne0$ とすると，$h=f_0k$（$k\\in B$）と書ける．$k=\\frac qsk_0$（$q,s$ は互いに素な整数で $s>0$，$k_0\\in A$ は係数の最大公約数が $1$）とすると，ガウスの補題から $f_0k_0$ の係数の最大公約数は $1$ で，$sh=qf_0k_0$ の係数の最大公約数は $|q|$ だから，$s$ は $q$ を割り切り，$s=1$ である．よって $k\\in A$ で，$I\\cap A$ は $f_0$ で生成される．$f_0$ が $A$ で $f$ の倍元であることは $c=1$ と同値なので，条件は，\\textbf{$\\boldsymbol f$ の係数の最大公約数が $\\boldsymbol1$ であること}である．\n\n(4) $J'$ を，$A$ で $ax-1,\\ by-1$ の生成するイデアルとする．$J'$ は，$B$ で $\\left(x-\\frac1a,\\ y-\\frac1b\\right)$ を生成する．整域 $D$ と $0$ でない $d\\in D$ について，$D[t]/(dt-1)$ は，$D$ に $\\frac1d$ を加えた，商体の部分環と同型なので，$A/J'\\cong\\mathbb Z\\left[\\frac1a\\right][y]/(by-1)\\cong\\mathbb Z\\left[\\frac1a,\\frac1b\\right]\\subset\\mathbb Q$ で，捩れをもたない．(1) から，求めるイデアルは $J'$ で，生成元は $\\boldsymbol{ax-1,\\ by-1}$ である．\n\n$\\boldsymbol{f=x+y}$，$\\boldsymbol{g=x-y}$ とすると，$f+g=2x$，$f-g=2y$ なので，$I=(x,y)$ で，$x\\in I\\cap A$ である．$x=uf+vg$（$u,v\\in A$）とすると，1次の項を比べて，$u,v$ の定数項 $u_0,v_0$ は $u_0+v_0=1$，$u_0-v_0=0$ をみたすが，これは整数の解をもたない．よって，$I\\cap A$ は $f,g$ の生成するイデアルと異なる．"
    }
   ],
   "idea": {
-   "tex": "(1) 生成：$f\\in I$ の分母を払えば $J$ に入る．捩れなし：$mf\\in J$（$m\\neq0$）なら $f\\in I\\cap R[x]=J$．\n(2) $J''$ が 2 条件を満たせば $J''\\subset J$，逆に $f\\in J$ に対し $mf\\in J''$（生成から）となる $m$ があり捩れなしで $f\\in J''$．\n(3) $\\mathbb Z[x,y]/(2x-1,3y-1)\\cong\\mathbb Z[\\frac12,\\frac13]\\subset\\mathbb Q$ は捩れなし．$J'$ では $2x-1\\notin J'$ だが $2(2x-1)\\in J'$．"
+   "tex": "(1) では，$B$ の元に適当な正の整数を掛けると $A$ の元になることを使う．(3) では，係数の最大公約数が $1$ の多項式の積についてのガウスの補題を使う．(4) では，剰余環を $\\mathbb Q$ の部分環とみる．"
   },
   "methods": [],
   "tags": [
@@ -3020,23 +3078,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "整拡大 $\\mathbb Z\\subset\\mathbb Z[i]$ での横たわり・比較不能性の確認と，非整拡大 $\\mathbb Z\\subset\\mathbb Z[x]$，$K[x]\\subset K[x,y]$ での破綻",
-  "topic": "整拡大 $\\mathbb Z\\subset\\mathbb Z[i]$ での横たわり・比較不能性の確認と，非整拡大 $\\mathbb Z\\subset\\mathbb Z[x]$，$K[x]\\subset K[x,y]$ での破綻",
+  "theme": "整拡大と素イデアル",
+  "topic": "整拡大と素イデアル",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb Z[i]$ の非零イデアル $I$ について $I\\cap\\mathbb Z\\neq0$ を示せ（ノルムを用いよ）．\n  \\item $2,3,5$ の上にある $\\mathbb Z[i]$ の素イデアルをすべて求め，それらが互いに包含関係にないことを確かめよ．\n  \\item $\\mathbb Z\\subset\\mathbb Z[x]$ で，$(0)\\subsetneq(2x-1)$ はともに $\\mathbb Z$ と $0$ で交わる素イデアルであることを示し，比較不能性が成り立たないことを確かめよ．\n  \\item $K[x]\\subset K[x,y]$ で $(y)\\cap K[x]=0$ を示し，(1) に相当する性質が成り立たない理由を説明せよ．\n\\end{enumerate}"
+   "tex": "環は $1$ をもつ可換環とする．環 $B$ とその部分環 $A$ について，$B$ のすべての元が，最高次の係数が $1$ の $A$ 係数の多項式の根であるとき，$B$ は $A$ 上整であるという．$B$ の素イデアル $P$ が $P\\cap A=\\mathfrak p$ をみたすとき，$P$ は $\\mathfrak p$ の上にあるという．\n\\begin{enumerate}\n\\item $B$ は $A$ 上整とする．$B$ が整域で，$I$ が $B$ の $0$ でないイデアルなら，$I\\cap A\\ne0$ であることを示せ．また，$B$ が整域とは限らないとき，$B$ の素イデアル $P\\subset P^\\prime$ が，どちらも $\\mathfrak p$ の上にあれば，$P=P^\\prime$ であることを示せ．\n\\item 素数 $p$ に対し，$(p)\\subset\\mathbb Z$ の上にある $\\mathbb Z[i]$ の素イデアルの個数を求めよ．\n\\item $\\mathbb Z$ の任意の素イデアル $\\mathfrak p$ に対し，$\\mathfrak p$ の上にある $\\mathbb Z[x]$ の素イデアル $P,P^\\prime$ で，$P\\subsetneq P^\\prime$ となるものがあることを示せ．\n\\item $B$ が $A$ 上整なら，$A$ の任意の素イデアル $\\mathfrak p$ に対し，$\\mathfrak p$ の上にある $B$ の素イデアルがあることを示せ．また，$\\mathbb Z$ の素イデアルのうち，その上に $\\mathbb Z\\left[\\dfrac16\\right]$ の素イデアルがないものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0\\ne\\alpha\\in I$ で $\\alpha\\bar\\alpha\\in I\\cap\\mathbb Z$　(2) $2$：$(1+i)$；$3$：$(3)$；$5$：$(2+i),(2-i)$　(3)(4) 証明（$K(x,y)/K(x)$ は超越拡大）"
+   "tex": "(1)(3) 証明 (2) $p=2$ のとき $1$，$p\\equiv1\\pmod4$ のとき $2$，$p\\equiv3\\pmod4$ のとき $1$ (4) 証明，$(2),(3)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 分岐・惰性・分解．$(2+i)$ と $(2-i)$ はともに極大で異なる．\n(3) $\\mathbb Z[x]/(2x-1)\\cong\\mathbb Z[\\frac12]$ は整域，$(2x-1)\\cap\\mathbb Z=0$．\n(4) $y$ は $K(x)$ 上超越的．"
+    "tex": "(1) $0\\ne b\\in I$ とし，$b^n+a_1b^{n-1}+\\dots+a_n=0$（$a_i\\in A$）を，次数 $n$ が最小の関係式とする．$a_n=0$ なら，$n=1$ のとき $b=0$，$n\\ge2$ のとき，$B$ が整域なので $b$ で割って次数の小さい関係式が得られ，どちらも矛盾する．よって，$a_n=-b(b^{n-1}+\\dots+a_{n-1})$ は $I\\cap A$ の $0$ でない元である．\n\n後半を示す．$A/\\mathfrak p$ は整域 $B/P$ の部分環とみなせて，$B/P$ は $A/\\mathfrak p$ 上整である．$P\\ne P'$ なら，$P'/P$ は $0$ でないイデアルなので，前半から，$a\\in P'\\cap A$，$a\\notin P$ となる $a\\in A$ がある．$P'\\cap A=\\mathfrak p\\subset P$ に反する．\n\n(2) $(p)$ の上にある素イデアルは $p$ を含む．逆に，$p$ を含む素イデアルと $\\mathbb Z$ の共通部分は，$(p)$ を含み，$1$ を含まないので，$(p)$ である．よって，求める個数は，$\\mathbb Z[i]/(p)\\cong\\mathbb F_p[x]/(x^2+1)$ の素イデアルの個数で，$x^2+1$ の $\\mathbb F_p[x]$ での異なる既約因子の個数に等しい．$p=2$ のとき $x^2+1=(x+1)^2$ である．$p$ が奇数のとき，$-1$ が $\\mathbb F_p$ で平方数であることは $p\\equiv1\\pmod4$ と同値で，そのとき $x^2+1$ は異なる2つの1次式の積，そうでないとき既約である．よって，$\\boldsymbol{p=2}$ \\textbf{のとき} $\\boldsymbol1$，$\\boldsymbol{p\\equiv1\\pmod4}$ \\textbf{のとき} $\\boldsymbol2$，$\\boldsymbol{p\\equiv3\\pmod4}$ \\textbf{のとき} $\\boldsymbol1$ である．\n\n(3) $\\mathfrak p=0$ のとき，$P=0$，$P'=(x)$ とすると，$\\mathbb Z[x]/(x)\\cong\\mathbb Z$ は整域なので $P'$ は素イデアルで，$P'\\cap\\mathbb Z=0$ である．$\\mathfrak p=(p)$ のとき，$P=(p)$，$P'=(p,x)$ とすると，剰余環は $\\mathbb F_p[x]$ と $\\mathbb F_p$ で，どちらも整域なので，$P,P'$ は素イデアルである．どちらも $p$ を含み $1$ を含まないので，$\\mathbb Z$ との共通部分は $(p)$ である．どの場合も $P\\subsetneq P'$ である．\n\n(4) $b\\in\\mathfrak pB\\cap A$ とし，$b=\\sum_{i=1}^mp_ib_i$（$p_i\\in\\mathfrak p$，$b_i\\in B$）とする．$b_i$ は $A$ 上整なので，$M=A[b_1,\\dots,b_m]$ は，有限個の元 $w_1,\\dots,w_r$（$b_i$ たちの次数の限られた単項式）で生成される $A$ 加群で，$bM\\subset\\mathfrak pM$ である．$bw_j=\\sum_kc_{jk}w_k$（$c_{jk}\\in\\mathfrak p$）と書き，行列 $bE-(c_{jk})$ の余因子行列を掛けると，$\\det(bE-(c_{jk}))$ は，すべての $w_k$ に掛けると $0$ で，$1\\in M$ なので $0$ である．展開すると，$b^r+c_1b^{r-1}+\\dots+c_r=0$（$c_i\\in\\mathfrak p$）となる．$b\\in A$ だから $b^r\\in\\mathfrak p$，$b\\in\\mathfrak p$ である．よって，$\\mathfrak pB\\cap A=\\mathfrak p$ である．\n\n$S=A\\setminus\\mathfrak p$ とすると，$S$ は積で閉じていて $1$ を含み，$\\mathfrak pB\\cap S=\\emptyset$ である．ツォルンの補題から，$\\mathfrak pB$ を含み $S$ と交わらないイデアルのうち，極大なもの $P$ がある．$P$ は素イデアルである．実際，$u,v\\notin P$ なら，$P+uB$ と $P+vB$ は $S$ の元 $s,s'$ を含み，$ss'\\in P+uvB$，$ss'\\in S$ なので，$uv\\notin P$ である．$P\\cap S=\\emptyset$，$\\mathfrak p\\subset P$ から，$P\\cap A=\\mathfrak p$ である．\n\n$\\mathbb Z\\left[\\frac16\\right]$ では $2$ と $3$ は可逆なので，$(2),(3)$ の上に素イデアルはない．$0$ の上には $0$ がある．$p\\ne2,3$ のとき，$p\\,\\mathbb Z\\left[\\frac16\\right]$ による剰余環は，$6$ が $\\mathbb F_p$ で可逆なので $\\mathbb F_p$ と同型で，$p\\,\\mathbb Z\\left[\\frac16\\right]$ は $(p)$ の上にある素イデアルである．よって，求めるものは $\\boldsymbol{(2),(3)}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) 分岐・惰性・分解．$(2+i)$ と $(2-i)$ はともに極大で異なる．\n(3) $\\mathbb Z[x]/(2x-1)\\cong\\mathbb Z[\\frac12]$ は整域，$(2x-1)\\cap\\mathbb Z=0$．\n(4) $y$ は $K(x)$ 上超越的．"
+   "tex": "(1) では，$I$ の元のみたす次数最小の関係式の定数項を考え，後半では $B/P$ に前半を使う．(4) では，$\\mathfrak pB\\cap A=\\mathfrak p$ を示し，$\\mathfrak pB$ を含み $A\\setminus\\mathfrak p$ と交わらないイデアルのうち，極大なものをとる．"
   },
   "methods": [],
   "tags": [
@@ -3208,23 +3266,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "離散付値環上の 2 次拡大：$\\mathbb Z_{(2)}[\\sqrt2]$（アイゼンシュタイン）と $\\mathbb Z_{(2)}[i]$ は DVR，$\\mathbb Z_{(2)}[\\sqrt{-3}]$ は極大イデアルが非単項で DVR でない",
-  "topic": "離散付値環上の 2 次拡大：$\\mathbb Z_{(2)}[\\sqrt2]$（アイゼンシュタイン）と $\\mathbb Z_{(2)}[i]$ は DVR，$\\mathbb Z_{(2)}[\\sqrt{-3}]$ は極大イデアルが非単項で DVR でない",
+  "theme": "$\\mathbb Z_{(2)}$ に平方根を加えた環",
+  "topic": "$\\mathbb Z_{(2)}$ に平方根を加えた環",
   "statement": {
-   "tex": "$R=\\mathbb Z_{(2)}$（$2$ で局所化した離散付値環）とする．\n\\begin{enumerate}\n  \\item $S=R[X]/(X^2-2)\\cong R[\\sqrt2]$ は離散付値環で，素元は $\\sqrt2$ であることを示せ．\n  \\item $R[i]$ も離散付値環であることを示し，素元を答えよ．\n  \\item $R[\\sqrt{-3}]$ は局所環だが離散付値環でないことを示せ（$\\frac{1+\\sqrt{-3}}2$ と極大イデアル $(2,1+\\sqrt{-3})$ を考えよ）．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb Z_{(2)}$ を，分母が奇数の分数で表される有理数の全体とする．$d$ を，$0,1$ と異なる，平方因子をもたない整数とし，$S=R[\\sqrt d]=\\{a+b\\sqrt d\\mid a,b\\in R\\}$ とする．離散付値環とは，極大イデアルがただ1つで，それが $0$ でない単項イデアルである，ネーター整域のこととし，極大イデアルの生成元を素元という．$S$ や，$S$ を含む (4) の環 $T$ はネーター整域で，そのどの極大イデアルも $2$ を含むことを用いてよい．\n\\begin{enumerate}\n\\item $d$ が偶数のとき，$S$ は離散付値環であることを示し，素元を1つ求めよ．\n\\item $d$ を $4$ で割った余りが $3$ のとき，$S$ は離散付値環であることを示し，素元を1つ求めよ．\n\\item $d$ を $4$ で割った余りが $1$ のとき，$S$ の極大イデアルはただ1つであるが，$S$ は離散付値環でないことを示せ．\n\\item $d$ を $4$ で割った余りが $1$ のとき，$\\omega=\\dfrac{1+\\sqrt d}2$，$T=R[\\omega]=\\{a+b\\omega\\mid a,b\\in R\\}$ とする．$T$ の極大イデアルの個数を求め，$T$ が離散付値環となるための，$d$ の必要十分条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 素元 $1+i$　(3) 整閉でない（$\\frac{1+\\sqrt{-3}}2\\notin R[\\sqrt{-3}]$ だが整）．極大イデアルは単項でない"
+   "tex": "(1) 証明，$\\sqrt d$ (2) 証明，$1+\\sqrt d$ (3) 証明 (4) $d$ を $8$ で割った余りが $1$ なら $2$ 個，$5$ なら $1$ 個．条件は，$d$ を $8$ で割った余りが $5$ であること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 剰余環 $S/(\\sqrt2)=R/(2)=\\mathbb F_2$ で極大イデアル $(\\sqrt2)$．任意のイデアルが $(\\sqrt2)^k$．局所性：$a+b\\sqrt2$ が $\\sqrt2\\nmid$ なら $a$ は単数で $a^2-2b^2$ も単数．\n(2) $(1+i)^2=2i$．$S/(1+i)=\\mathbb F_2$．\n(3) $R[\\sqrt{-3}]/(2,1+\\sqrt{-3})=\\mathbb F_2$．離散付値環は整閉．"
+    "tex": "$R/2R$ は2個の元からなる体 $\\mathbb F_2$ で，$S/2S\\cong\\mathbb F_2[X]/(X^2-d)$ である．$\\mathbb F_2$ では $X^2-d=(X-d)^2$ なので，$S/2S$ の極大イデアルは $X-d$ の類の生成するものだけである．極大イデアルは $2$ を含むので，$S$ の極大イデアルは $\\mathfrak m=(2,\\ \\sqrt d-d)$ だけである．$d$ が偶数なら $\\mathfrak m=(2,\\sqrt d)$，奇数なら $\\mathfrak m=(2,1+\\sqrt d)$ と書ける．\n\n(1) $d=2d'$ とすると，$d$ は $4$ で割り切れないので，$d'$ は奇数で，$R$ の単元である．$2=d'^{-1}(\\sqrt d)^2\\in(\\sqrt d)$ なので，$\\mathfrak m=(\\sqrt d)$．よって，$S$ は離散付値環で，素元は $\\boldsymbol{\\sqrt d}$．\n\n(2) $(1+\\sqrt d)(1-\\sqrt d)=1-d$ で，$d$ を $4$ で割った余りは $3$ だから，$1-d$ は $2$ と奇数の積である．よって $2\\in(1+\\sqrt d)$，$\\mathfrak m=(1+\\sqrt d)$ で，$S$ は離散付値環，素元は $\\boldsymbol{1+\\sqrt d}$．\n\n(3) 極大イデアルがただ1つであることは，はじめに示した．$\\mathfrak m=(2,1+\\sqrt d)$ で，$(1+\\sqrt d)^2=2(1+\\sqrt d)+(d-1)$，$d-1\\in4R$ なので\n\\[\\mathfrak m^2=(4,\\ 2(1+\\sqrt d),\\ (1+\\sqrt d)^2)=(4,\\ 2(1+\\sqrt d))=2\\mathfrak m.\\]\n$\\mathfrak m=(t)$ とすると，$t^2S=2tS$ で，$S$ は整域，$t\\ne0$ だから，$tS=2S$，すなわち $\\mathfrak m=2S$．しかし，$1+\\sqrt d\\in\\mathfrak m$ は，$1\\notin2R$ なので $2S$ に属さない．矛盾するので，$\\mathfrak m$ は単項イデアルでなく，$S$ は離散付値環でない．\n\n(4) $e=\\frac{d-1}4$（整数）とすると，$\\omega^2=\\omega+e$ なので，$T/2T\\cong\\mathbb F_2[X]/(X^2-X-e)$ である．\n\n・$e$ が奇数（$d$ を $8$ で割った余りが $5$）のとき，$X^2+X+1$ は $\\mathbb F_2$ に根をもたず既約なので，$T/2T$ は体である．極大イデアルは $2T$ の \\textbf{1個}だけで，$T$ は離散付値環である．\n\n・$e$ が偶数（$d$ を $8$ で割った余りが $1$）のとき，$X^2-X=X(X-1)$ なので，$T/2T$ の極大イデアルは2個で，$T$ の極大イデアルは $(2,\\omega)$，$(2,\\omega-1)$ の \\textbf{2個}である．よって，$T$ は離散付値環でない．\n\n条件は，\\textbf{$\\boldsymbol d$ を $\\boldsymbol8$ で割った余りが $\\boldsymbol5$ であること}である．"
    }
   ],
   "idea": {
-   "tex": "(1) 剰余環 $S/(\\sqrt2)=R/(2)=\\mathbb F_2$ で極大イデアル $(\\sqrt2)$．任意のイデアルが $(\\sqrt2)^k$．局所性：$a+b\\sqrt2$ が $\\sqrt2\\nmid$ なら $a$ は単数で $a^2-2b^2$ も単数．\n(2) $(1+i)^2=2i$．$S/(1+i)=\\mathbb F_2$．\n(3) $R[\\sqrt{-3}]/(2,1+\\sqrt{-3})=\\mathbb F_2$．離散付値環は整閉．"
+   "tex": "極大イデアルは $2$ を含むので，$S/2S$ の極大イデアルと対応する．(3) では，極大イデアル $\\mathfrak m$ について $\\mathfrak m^2=2\\mathfrak m$ となることを使う．"
   },
   "methods": [],
   "tags": [
@@ -3302,23 +3360,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "平面曲線の重複度とヒルベルト関数：$\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$ は $y-x^2$ で 1，$y^2-x^3$（尖点）と $y^2-x^2-x^3$（結節点）で 2，$xy(x-y)$ で 3",
-  "topic": "平面曲線の重複度とヒルベルト関数：$\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$ は $y-x^2$ で 1，$y^2-x^3$（尖点）と $y^2-x^2-x^3$（結節点）で 2，$xy(x-y)$ で 3",
+  "theme": "平面曲線の特異点と $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$",
+  "topic": "平面曲線の特異点と $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$",
   "statement": {
-   "tex": "$f\\in\\mathbb C[x,y]$，$f(0,0)=0$，$A=\\mathbb C[x,y]/(f)$，$\\mathfrak m=(\\bar x,\\bar y)$，$\\mathfrak p=(x,y)$ とし，$f\\in\\mathfrak p^\\ell\\setminus\\mathfrak p^{\\ell+1}$ とする．$A/\\mathfrak m^n\\cong\\mathbb C[x,y]/(\\mathfrak p^n+(f))$ は既知としてよい．\n\\begin{enumerate}\n  \\item $n\\ge\\ell$ のとき $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}=\\ell$ を示せ（$\\mathfrak p^n/\\mathfrak p^{n+1}$ の次元 $n+1$ から $f$ の倍数の分 $n-\\ell+1$ を引く）．\n  \\item $f=y-x^2,\\ y^2-x^3,\\ y^2-x^2-x^3,\\ xy(x-y)$ について $\\ell$ と $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$（すべての $n\\ge0$）を求めよ．\n  \\item 尖点と結節点は (2) の数列では区別できないことを確かめ，接錐（$f$ の最低次部分）で区別せよ．\n\\end{enumerate}"
+   "tex": "$f\\in\\mathbb C[x,y]$，$f(0,0)=0$，$f\\ne0$ とし，$A=\\mathbb C[x,y]/(f)$，$\\mathfrak m=(\\bar x,\\bar y)$，$\\mathfrak p=(x,y)$ とする．$f$ の最低次の部分を $f_\\ell$，その次数を $\\ell\\ge1$ とする．\n\\begin{enumerate}\n\\item $n\\ge\\ell$ のとき $\\dim_{\\mathbb C}\\mathfrak m^n/\\mathfrak m^{n+1}=\\ell$，$0\\le n<\\ell$ のとき $n+1$ であることを示せ．\n\\item $f=y-x^2$，$y^2-x^3$，$y^2-x^2-x^3$，$xy(x-y)$ のそれぞれについて，$\\ell$ と，すべての $n\\ge0$ での $\\dim\\mathfrak m^n/\\mathfrak m^{n+1}$ を求めよ．\n\\item 環 $\\operatorname{gr}A=\\bigoplus_{n\\ge0}\\mathfrak m^n/\\mathfrak m^{n+1}$（積は $A$ の積から定まる）は $\\mathbb C[x,y]/(f_\\ell)$ と同型であることを示せ．これを用いて，(2) の数列では区別できない $y^2-x^3$ と $y^2-x^2-x^3$ を区別せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\ell=1$：常に 1；尖点・結節点：$\\ell=2$，$n=0$ で 1，$n\\ge1$ で 2；$xy(x-y)$：$\\ell=3$，$1,2,3,3,\\dots$　(3) 接錐 $y^2$（重直線）と $y^2-x^2$（2 直線）"
+   "tex": "(1) 証明 (2) 順に $\\ell=1$：$1,1,1,\\dots$／$\\ell=2$：$1,2,2,\\dots$／$\\ell=2$：$1,2,2,\\dots$／$\\ell=3$：$1,2,3,3,\\dots$ (3) 証明，$\\operatorname{gr}A$ が $0$ でないべき零元をもつかどうかで区別できる"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathfrak p^n/\\mathfrak p^{n+1}$ から $f\\cdot(\\mathfrak p^{n-\\ell}/\\mathfrak p^{n-\\ell+1})$ の像（最低次部分 $f_\\ell$ の倍数）を除く．$n+1-(n-\\ell+1)=\\ell$．\n(2) $n<\\ell$ では $n+1$．"
+    "tex": "$n$ 次の同次式の空間を $P_n$ とする．$\\dim P_n=n+1$．\n\n\\textbf{準備}　$h\\in P_n$ を $\\mathfrak m^n/\\mathfrak m^{n+1}$ の元に移す写像 $\\theta_n:P_n\\to\\mathfrak m^n/\\mathfrak m^{n+1}$ は全射である（$\\mathfrak m^n$ は $\\bar x,\\bar y$ の $n$ 次の単項式で生成され，係数の定数項以外は $\\mathfrak m^{n+1}$ に入る）．その核が $f_\\ell P_{n-\\ell}$（$n<\\ell$ なら $0$）であることを示す．\n\n$\\theta_n(h)=0$ とすると，$h\\in\\mathfrak p^{n+1}+(f)$ なので，$h=gf+r$（$r\\in\\mathfrak p^{n+1}$）と書ける．$h\\ne0$ なら，$gf=h-r$ の最低次の部分は $h$ である．$g$ の最低次の部分を $g_m$ とすると，$\\mathbb C[x,y]$ は整域なので，$gf$ の最低次の部分は $g_mf_\\ell$．よって $h=g_mf_\\ell$，$m=n-\\ell\\ge0$ となる．\n\n逆に，$h=gf_\\ell$（$g\\in P_{n-\\ell}$）なら，$h-gf=-g(f-f_\\ell)\\in\\mathfrak p^{n+1}$ なので，$\\theta_n(h)=0$．\n\n(1) 準備から，$n\\ge\\ell$ では\n\\[\\dim\\mathfrak m^n/\\mathfrak m^{n+1}=\\dim P_n-\\dim P_{n-\\ell}=(n+1)-(n-\\ell+1)=\\ell,\\]\n$n<\\ell$ では $\\dim P_n=n+1$．\n\n(2) $f_\\ell$ は順に $y$，$y^2$，$y^2-x^2$，$xy(x-y)$ である．(1) から\n\n・$y-x^2$：$\\boldsymbol{\\ell=1}$，すべての $n$ で $1$．\n\n・$y^2-x^3$ と $y^2-x^2-x^3$：$\\boldsymbol{\\ell=2}$，$n=0$ で $1$，$n\\ge1$ で $2$．\n\n・$xy(x-y)$：$\\boldsymbol{\\ell=3}$，$n=0,1$ で順に $1,2$，$n\\ge2$ で $3$．\n\n(3) $\\theta_n$ を合わせた写像 $\\theta:\\mathbb C[x,y]=\\bigoplus P_n\\to\\operatorname{gr}A$ は，積を保つので全射の環準同型である．準備により，核は $\\bigoplus_nf_\\ell P_{n-\\ell}=(f_\\ell)$ なので，$\\operatorname{gr}A\\cong\\mathbb C[x,y]/(f_\\ell)$．\n\n・$f=y^2-x^3$：$\\operatorname{gr}A\\cong\\mathbb C[x,y]/(y^2)$ で，$\\bar y\\ne0$，$\\bar y^2=0$ だから，$0$ でないべき零元がある．\n\n・$f=y^2-x^2-x^3$：$\\operatorname{gr}A\\cong\\mathbb C[x,y]/((y-x)(y+x))$．$h^k$ が $(y-x)(y+x)$ で割り切れれば，$y-x$ と $y+x$ は互いに素な既約元なので，$h$ も割り切れる．よって，$0$ でないべき零元はない．\n\nしたがって，2つの環 $A$ の間に，$\\mathfrak m$ どうしを対応させる同型はない．最低次の部分 $f_\\ell=0$ は原点での接線を表し，前者は重なった1本の直線，後者は異なる2本の直線である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathfrak p^n/\\mathfrak p^{n+1}$ から $f\\cdot(\\mathfrak p^{n-\\ell}/\\mathfrak p^{n-\\ell+1})$ の像（最低次部分 $f_\\ell$ の倍数）を除く．$n+1-(n-\\ell+1)=\\ell$．\n(2) $n<\\ell$ では $n+1$．"
+   "tex": "$\\mathfrak m^n/\\mathfrak m^{n+1}$ は，$n$ 次の同次式のうち，$f$ の倍数の最低次の部分として現れるものを $0$ とみなした空間である．多項式の積の最低次の部分は，最低次の部分の積なので，$0$ になるのは $f_\\ell$ の倍数だけになる．"
   },
   "methods": [],
   "tags": [
@@ -3490,23 +3548,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "$y^2=F(x)$ の座標環の正規性：結節点 $y^2=x^2(x+1)$ は $\\frac yx$ が整で正規化 $\\mathbb C[t]$（$x=t^2-1,y=t(t^2-1)$），$y^2=x^3-x$ は正規",
-  "topic": "$y^2=F(x)$ の座標環の正規性：結節点 $y^2=x^2(x+1)$ は $\\frac yx$ が整で正規化 $\\mathbb C[t]$（$x=t^2-1,y=t(t^2-1)$），$y^2=x^3-x$ は正規",
+  "theme": "$y^2=F(x)$ の座標環の整閉包",
+  "topic": "$y^2=F(x)$ の座標環の整閉包",
   "statement": {
-   "tex": "$R_F=\\mathbb C[x,y]/(y^2-F(x))$ とする．\n\\begin{enumerate}\n  \\item $F=x^2(x+1)$ のとき $t=\\frac yx$ は $R_F$ の商体の元で $t^2=x+1$ をみたし，$R_F$ は正規でないことを示せ．\n  \\item 同じく $R_F$ の正規化が $\\mathbb C[t]$ で，$x=t^2-1$，$y=t(t^2-1)$ と表されることを示せ．\n  \\item $F=x^3-x$（平方因子なし）のとき，$R_F$ は正規であることの理由を述べよ（ヤコビ判定で非特異）．\n\\end{enumerate}"
+   "tex": "$F(x)\\in\\mathbb C[x]$ を，定数でなく，多項式の2乗でもない多項式とし，$R_F=\\mathbb C[x,y]/(y^2-F(x))$ とする．$R_F$ の元は，$a(x)+b(x)y$（$a,b\\in\\mathbb C[x]$）とただ1通りに表される．\n\\begin{enumerate}\n\\item $R_F$ は整域であることを示せ．\n\\item $F(x)=G(x)^2H(x)$ とし，$H(x)$ は定数でなく，重根をもたないとする．$R_F$ の商体の中での整閉包は，$z=\\dfrac y{G(x)}$ として，$\\mathbb C[x]+\\mathbb C[x]z$ であることを示せ．\n\\item $R_F$ が整閉であるための必要十分条件を，$F(x)$ の根で述べよ．\n\\item $F(x)=x^2(x+1)$ のとき，$R_F$ の整閉包は，1変数の多項式環と同型であることを示せ．また，$F(x)=x^3-x$ のとき，$R_F$ は整閉か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t\\notin R_F$ だが整　(2) 証明　(3) 特異点なし（$y=0$ かつ $F'(x)=0$ の共通解なし）なので 1 次元の非特異な整域は正規"
+   "tex": "(1)(2) 証明 (3) $F(x)$ が重根をもたないこと (4) 証明，整閉である"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $R_F$ の元は $a(x)+b(x)y$，$t=\\frac yx$ はこの形でない．\n(2) $\\mathbb C[t]$ は正規で $R_F\\subset\\mathbb C[t]$ は整拡大，商体が一致．"
+    "tex": "(1) $y^2-F(x)$ が $\\mathbb C[x,y]$ で既約であることを示せばよい（$\\mathbb C[x,y]$ は一意分解整域である）．$y$ について2次で，最高次の係数は $1$ なので，既約でなければ $(y-A(x))(y+A(x))$ と分解し，$F=A^2$ となって仮定に反する．\n\n(2) $S=\\mathbb C[x]+\\mathbb C[x]z$ とおく．$z^2=\\frac{F}{G^2}=H(x)$ なので，$S$ は環で，$z$ は $\\mathbb C[x]$ の上で整だから，$S$ は $R_F$ の上で整である．$y=G(x)z$ から $R_F\\subset S$ で，商体はどちらも $\\mathbb C(x)+\\mathbb C(x)z$ である．よって，$S$ が整閉であることを示せばよい．\n\n$u=a+bz$（$a,b\\in\\mathbb C(x)$）が $S$ の上で整とする．$S$ は $\\mathbb C[x]$ の上で整なので，$u$ は $\\mathbb C[x]$ の上で整である．$z\\mapsto-z$ で定まる商体の自己同型は $\\mathbb C[x]$ を動かさないので，$u'=a-bz$ も $\\mathbb C[x]$ の上で整で\n\\[u+u'=2a,\\qquad uu'=a^2-b^2H\\]\nも整である．これらは $\\mathbb C(x)$ に属し，$\\mathbb C[x]$ は整閉なので，多項式である．よって，$a\\in\\mathbb C[x]$，$b^2H\\in\\mathbb C[x]$．$b$ の既約分数の分母が1次式 $x-c$ で割り切れるなら，$b^2H$ が多項式だから $H$ は $(x-c)^2$ で割り切れることになり，$H$ が重根をもたないことに反する．よって $b\\in\\mathbb C[x]$ で，$u\\in S$．\n\n(3) $F$ の重根をまとめれば，$F=G^2H$（$H$ は重根をもたない）と書ける．$F$ は2乗でないので，$H$ は定数でない（定数は複素数の2乗である）．(2) から，$R_F$ が整閉であることは，$S=R_F$，すなわち $z=\\frac y{G(x)}\\in R_F$ と同値で，表し方がただ1通りであることから，これは $G$ が定数であることと同値である．よって，条件は，$F(x)$ \\textbf{が重根をもたないこと}である．\n\n(4) $F(x)=x^2(x+1)$ では，$G=x$，$H=x+1$，$z=\\frac yx$ で，$z^2=x+1$．よって $x=z^2-1\\in\\mathbb C[z]$ で，整閉包は $\\mathbb C[x]+\\mathbb C[x]z=\\mathbb C[z]$．$z$ は $\\mathbb C$ の上で代数的でないので，これは1変数の多項式環である．\n\n$F(x)=x^3-x=x(x-1)(x+1)$ は重根をもたないので，(3) から，$R_F$ は\\textbf{整閉である}．"
    }
   ],
   "idea": {
-   "tex": "(1) $R_F$ の元は $a(x)+b(x)y$，$t=\\frac yx$ はこの形でない．\n(2) $\\mathbb C[t]$ は正規で $R_F\\subset\\mathbb C[t]$ は整拡大，商体が一致．"
+   "tex": "商体の元 $a+bz$ が整なら，$z$ を $-z$ に替えた元との和と積も整で，$x$ の有理式なので多項式になる．積から $b^2H$ が多項式と分かり，$H$ に重根がないことから $b$ も多項式になる．"
   },
   "methods": [],
   "tags": [
@@ -3678,23 +3736,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 45,
-  "theme": "標数 2 の微分 $D=y\\partial_x$ on $k[x,y]$：$D^2=0$，$\\ker D=k[x^2,y]$，$\\mathrm{Im}D=y\\,k[x^2,y]$，ホモロジー $\\ker D/\\mathrm{Im}D\\cong k[x^2]$",
-  "topic": "標数 2 の微分 $D=y\\partial_x$ on $k[x,y]$：$D^2=0$，$\\ker D=k[x^2,y]$，$\\mathrm{Im}D=y\\,k[x^2,y]$，ホモロジー $\\ker D/\\mathrm{Im}D\\cong k[x^2]$",
+  "theme": "標数 $p$ の多項式環の微分",
+  "topic": "標数 $p$ の多項式環の微分",
   "statement": {
-   "tex": "$k$ を標数 2 の体とし，$k[x,y]$ の $k$ 線形微分 $D$ を $D(x)=y$，$D(y)=0$ で定める．\n\\begin{enumerate}\n  \\item $D(x^ay^b)=ax^{a-1}y^{b+1}$ を示し，$D^2=0$ を示せ．\n  \\item $\\ker D$ と $\\mathrm{Im}D$ を求めよ．\n  \\item $\\ker D$ は環で $\\mathrm{Im}D$ はそのイデアルであることを示し，$H=\\ker D/\\mathrm{Im}D$ の環構造を決定せよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$k$ を標数 $p$ の体とし，$A=k[x,y]$ の $k$ 線形な微分 $D$（$D(fg)=fD(g)+D(f)g$ をみたす写像）を，$D(x)=y$，$D(y)=0$ で定める．\n\\begin{enumerate}\n\\item $D^p=0$ を示せ．\n\\item $D$ の核 $Z$ と，$D^{p-1}$ の像 $B$ を求めよ．\n\\item $Z$ は $A$ の部分環，$B$ は $Z$ のイデアルであることを示し，$Z/B$ がどのような環か答えよ．\n\\item $Z/B$ が整域であるような $p$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\ker D=k[x^2,y]$，$\\mathrm{Im}D=y\\,k[x^2,y]$　(3) $H\\cong k[x^2]$"
+   "tex": "(1) 証明 (2) $Z=k[x^p,y]$，$B=y^{p-1}k[x^p,y]$ (3) 証明，$Z/B\\cong k[s,t]/(t^{p-1})$（$s,t$ は変数） (4) $p=2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $D^2(x^ay^b)=a(a-1)x^{a-2}y^{b+2}=0$（$a(a-1)$ は偶数）．\n(2) $a$ 奇数の単項式の像は $x^{a-1}y^{b+1}$．\n(3) ライプニッツ則で $D(fg)=fDg$（$f\\in\\ker D$）．"
+    "tex": "(1) 積の規則から，$D(x^a)=ax^{a-1}y$（$a\\ge1$）で，$D(y)=0$ だから $D(x^ay^b)=ax^{a-1}y^{b+1}$．くり返して\n\\[D^p(x^ay^b)=a(a-1)\\cdots(a-p+1)x^{a-p}y^{b+p}\\]\n（$a<p$ なら $0$）．連続する $p$ 個の整数の積は $p$ の倍数なので，これは $0$ である．単項式は $A$ の基底なので $D^p=0$．\n\n(2) $S=k[x^p,y]$ とおく．$D(x^p)=px^{p-1}y=0$，$D(y)=0$ なので，$S$ の元 $g$ では $D(g)=0$ で，積の規則から $D(gf)=gD(f)$（$f\\in A$）．よって，$D$ は $S$ 線形である．$A$ の元は，$f=\\sum_{a=0}^{p-1}g_ax^a$（$g_a\\in S$）とただ1通りに表され\n\\[D(f)=\\sum_{a=1}^{p-1}ag_ay\\,x^{a-1},\\qquad D^{p-1}(f)=(p-1)!\\,g_{p-1}y^{p-1}.\\]\n$1\\le a\\le p-1$ では，$a$ は $k$ で $0$ でないので，$D(f)=0$ となるのは，$g_1=\\cdots=g_{p-1}=0$，すなわち $f\\in S$ のときである．よって $\\boldsymbol{Z=k[x^p,y]}$．また，$(p-1)!$ は $k$ で $0$ でなく，$g_{p-1}$ は $S$ の任意の元だから，$\\boldsymbol{B=y^{p-1}k[x^p,y]}$．\n\n(3) $f,g\\in Z$ なら，$D(f-g)=0$，$D(fg)=fD(g)+D(f)g=0$ で，$1\\in Z$ だから，$Z$ は部分環である．(2) から，$B$ は $y^{p-1}$ が生成する $Z$ のイデアルである．$x^p,y$ は $k$ 上代数的に独立なので，$Z$ は，$s=x^p$，$t=y$ を変数とする多項式環で，$\\boldsymbol{Z/B\\cong k[s,t]/(t^{p-1})}$．\n\n(4) $p\\ge3$ なら，$t\\ne0$，$t^{p-1}=0$ なので，整域でない．$p=2$ なら $Z/B\\cong k[s,t]/(t)\\cong k[s]$ で，整域である．よって $\\boldsymbol{p=2}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $D^2(x^ay^b)=a(a-1)x^{a-2}y^{b+2}=0$（$a(a-1)$ は偶数）．\n(2) $a$ 奇数の単項式の像は $x^{a-1}y^{b+1}$．\n(3) ライプニッツ則で $D(fg)=fDg$（$f\\in\\ker D$）．"
+   "tex": "$D$ は $x^p$ と $y$ を定数のように扱うので，$k[x^p,y]$ の上の線形写像になる．$A$ は $k[x^p,y]$ の上で $1,x,\\dots,x^{p-1}$ を基底にもつので，この $p$ 個の行き先だけを調べればよい．"
   },
   "methods": [],
   "tags": [
@@ -3913,23 +3971,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "$A=k[x,y]$ で $\\mathrm{Tor}_i^A(k,A/(x))$：コシュル複体から $k,k,0$",
-  "topic": "$A=k[x,y]$ で $\\mathrm{Tor}_i^A(k,A/(x))$：コシュル複体から $k,k,0$",
+  "theme": "2変数多項式環の上のTor",
+  "topic": "2変数多項式環の上のTor",
   "statement": {
-   "tex": "$k$ を体，$A=k[x,y]$，$k=A/(x,y)$ とする．\n\\begin{enumerate}\n  \\item $k$ のコシュル分解を書け．\n  \\item $\\mathrm{Tor}_i^A(k,A/(x))$ を $i\\ge0$ についてすべて求めよ．\n  \\item $\\mathrm{Tor}_i^A(A/(x),A/(y))$ を求めよ．\n\\end{enumerate}"
+   "tex": "$k$ を体，$A=k[x,y]$ とし，$k$ を，$A/(x,y)$ として $A$ 加群とみる．\n\\begin{enumerate}\n\\item $0\\to A\\xrightarrow{d_2}A^2\\xrightarrow{d_1}A\\to k\\to0$，$d_2(c)=(-yc,xc)$，$d_1(a,b)=xa+yb$ は完全であることを示せ．\n\\item $\\operatorname{Tor}_i^A(k,A/(x))$（$i\\ge0$）を求めよ．\n\\item $\\operatorname{Tor}_i^A(A/(x),A/(y))$（$i\\ge0$）を求めよ．\n\\item $\\operatorname{Tor}_i^A(k,k)$（$i\\ge0$）を求め，$k$ は，長さ $1$ 以下の自由分解 $0\\to F_1\\to F_0\\to k\\to0$ をもたないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0\\to A\\xrightarrow{(-y,x)^{\\mathsf T}}A^2\\xrightarrow{(x\\ y)}A\\to k\\to0$　(2) $i=0,1$ で $k$，$i\\ge2$ で 0　(3) $i=0$ で $k$，$i\\ge1$ で 0"
+   "tex": "(1) 証明 (2) $i=0,1$ で $k$，$i\\ge2$ で $0$ (3) $i=0$ で $k$，$i\\ge1$ で $0$ (4) $i=0,1,2$ で $k,k^2,k$，$i\\ge3$ で $0$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\otimes A/(x)=k[y]$ で $k[y]\\xrightarrow{(-y,0)}k[y]^2\\xrightarrow{(0\\ y)}k[y]$．$H_1=k[y]/(y)$．\n(3) $0\\to A\\xrightarrow{x}A$ に $A/(y)$ をテンソルすると $x$ は $k[x]$ 上単射．"
+    "tex": "(1) $d_1$ の像は $(x,y)$ で，$A\\to k$ の核に等しい．$d_2$ は，$A$ が整域なので単射である．$d_1d_2(c)=-xyc+xyc=0$．$d_1(a,b)=0$ とすると，$xa=-yb$ で，$x$ は $yb$ を割り切り，$x$ と $y$ は互いに素な素元だから，$b=xc$（$c\\in A$）．このとき $a=-yc$ で，$(a,b)=d_2(c)$．よって，完全である．\n\n(2) (1) の分解に $A/(x)=k[y]$ をテンソルすると，$x$ を掛ける写像は $0$ になり\n\\[0\\to k[y]\\xrightarrow{c\\mapsto(-yc,0)}k[y]^2\\xrightarrow{(a,b)\\mapsto yb}k[y]\\to0.\\]\n$\\operatorname{Tor}_0=k[y]/(y)=k$．$(a,b)\\mapsto yb$ の核は $\\{(a,0)\\}$，$c\\mapsto(-yc,0)$ の像は $\\{(a,0)\\mid a\\in(y)\\}$ なので，$\\operatorname{Tor}_1=k[y]/(y)=k$．$c\\mapsto(-yc,0)$ は単射なので，$\\operatorname{Tor}_2=0$．よって，$\\boldsymbol{i=0,1}$ で $\\boldsymbol k$，$\\boldsymbol{i\\ge2}$ で $\\boldsymbol0$．\n\n(3) $A/(x)$ の自由分解 $0\\to A\\xrightarrow{x}A\\to A/(x)\\to0$ に $A/(y)=k[x]$ をテンソルすると，$k[x]\\xrightarrow{x}k[x]$ で，これは単射である．よって，$\\boldsymbol{i=0}$ で $k[x]/(x)=\\boldsymbol k$，$\\boldsymbol{i\\ge1}$ で $\\boldsymbol0$．\n\n(4) (1) の分解に $k=A/(x,y)$ をテンソルすると，$x,y$ を掛ける写像はすべて $0$ になり，$0\\to k\\xrightarrow0k^2\\xrightarrow0k\\to0$．よって，$\\boldsymbol{i=0,1,2}$ で $\\boldsymbol{k,k^2,k}$，$\\boldsymbol{i\\ge3}$ で $\\boldsymbol0$．\n\n自由分解 $0\\to F_1\\to F_0\\to k\\to0$ があれば，$\\operatorname{Tor}_2^A(k,k)$ は，これから計算して $0$ になる．$\\operatorname{Tor}_2^A(k,k)=k\\ne0$ に反するので，そのような自由分解はない．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\otimes A/(x)=k[y]$ で $k[y]\\xrightarrow{(-y,0)}k[y]^2\\xrightarrow{(0\\ y)}k[y]$．$H_1=k[y]/(y)$．\n(3) $0\\to A\\xrightarrow{x}A$ に $A/(y)$ をテンソルすると $x$ は $k[x]$ 上単射．"
+   "tex": "自由分解にテンソル積をとってホモロジーを計算する．$x$ や $y$ を掛ける写像が，テンソル積をとったあとも単射のままか，$0$ になってしまうかで，結果が分かれる．"
   },
   "methods": [],
   "tags": [
@@ -4007,23 +4065,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$ で $\\mathrm{Ext}^i_R(I,R)$：$R,0,\\mathbb Q$",
-  "topic": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$ で $\\mathrm{Ext}^i_R(I,R)$：$R,0,\\mathbb Q$",
+  "theme": "多項式環の極大イデアルの Ext",
+  "topic": "多項式環の極大イデアルの Ext",
   "statement": {
-   "tex": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$，$k=R/I$ とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Ext}^i_R(k,R)$ をコシュル複体で求めよ．\n  \\item 完全列 $0\\to I\\to R\\to k\\to0$ を用いて $\\mathrm{Ext}^i_R(I,R)$（$i=0,1,2$）を求め，$\\mathbb Q$ 上の次元を答えよ．\n\\end{enumerate}"
+   "tex": "$k$ を体，$R=k[x_1,\\dots,x_n]$（$n\\ge1$），$I=(x_1,\\dots,x_n)$ とし，$k=R/I$ を $R$ 加群とみなす．$K_p$ を，$e_{i_1}\\wedge\\dots\\wedge e_{i_p}$（$i_1<\\dots<i_p$）を基底とする自由 $R$ 加群とし，$d(e_{i_1}\\wedge\\dots\\wedge e_{i_p})=\\displaystyle\\sum_{s=1}^p(-1)^{s-1}x_{i_s}\\,e_{i_1}\\wedge\\dots\\wedge\\widehat{e_{i_s}}\\wedge\\dots\\wedge e_{i_p}$（$\\widehat{\\ \\ }$ は，その因子を除くことを表す）とすると，$0\\to K_n\\to\\dots\\to K_1\\to K_0\\to k\\to0$ は完全である．また，$R$ 加群 $M$ に対し，複体 $\\operatorname{Hom}_R(K_\\bullet,M)$ の $i$ 次のコホモロジー群は，$K_\\bullet\\otimes_RM$ の $n-i$ 次のホモロジー群と同型であることを用いてよい．\n\\begin{enumerate}\n\\item $\\operatorname{Ext}^i_R(k,R)$ をすべての $i\\ge0$ について求めよ．\n\\item $n\\ge2$ とする．$\\operatorname{Ext}^i_R(I,R)$ をすべての $i\\ge0$ について求めよ．\n\\item $I$ の射影次元（$I$ の射影分解の長さの最小値）を求めよ．また，$I$ が射影加群となる $n$ をすべて求めよ．\n\\item $n=2$ とする．$\\operatorname{Hom}_R(I,I)$ を求めよ．また，$\\operatorname{Ext}^1_R(I,I)$ の，$k$ 上の次元を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $i=3$ で $k$，それ以外 0　(2) $\\mathrm{Hom}(I,R)\\cong R$，$\\mathrm{Ext}^1=0$，$\\mathrm{Ext}^2\\cong k$（次元 1）"
+   "tex": "(1) $i=n$ のとき $k$，それ以外は $0$ (2) $i=0$ のとき $R$，$i=n-1$ のとき $k$，それ以外は $0$ (3) $n-1$，$n=1$ (4) $R$，$2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\mathrm{Ext}^i(I,R)\\cong\\mathrm{Ext}^{i+1}(k,R)$（$i\\ge1$），$\\mathrm{Hom}(I,R)=R$ は $\\mathrm{depth}\\ge2$ による．"
+    "tex": "(1) $K_\\bullet$ は $k$ の自由分解なので，$\\operatorname{Ext}^i_R(k,R)$ は $\\operatorname{Hom}_R(K_\\bullet,R)$ の $i$ 次のコホモロジー群で，$K_\\bullet$ の $n-i$ 次のホモロジー群と同型である．よって，$i=n$ \\textbf{のとき} $\\boldsymbol k$，\\textbf{それ以外は} $\\boldsymbol0$ である．\n\n(2) $0\\to I\\to R\\to k\\to0$ から\n\\[0\\to\\operatorname{Hom}_R(k,R)\\to R\\to\\operatorname{Hom}_R(I,R)\\to\\operatorname{Ext}^1_R(k,R)\\to0,\\qquad\\operatorname{Ext}^i_R(I,R)\\cong\\operatorname{Ext}^{i+1}_R(k,R)\\ (i\\ge1)\\]\nを得る（$i\\ge1$ で $\\operatorname{Ext}^i_R(R,R)=0$）．$n\\ge2$ なので，(1) から $\\operatorname{Hom}_R(k,R)=\\operatorname{Ext}^1_R(k,R)=0$ である．よって，$i=0$ \\textbf{のとき} $\\boldsymbol R$，$i=n-1$ \\textbf{のとき} $\\boldsymbol k$，\\textbf{それ以外は} $\\boldsymbol0$ である．\n\n(3) $0\\to K_n\\to\\dots\\to K_1\\to I\\to0$ は完全なので，$I$ の射影次元は $n-1$ 以下である．$n\\ge2$ のとき，(2) から $\\operatorname{Ext}^{n-1}_R(I,R)\\ne0$ なので，$n-1$ 以上である．$n=1$ のとき，$I=x_1R\\cong R$ は自由で，射影次元は $0$ である．よって，射影次元は $\\boldsymbol{n-1}$ で，$I$ が射影加群となるのは $\\boldsymbol{n=1}$ のときだけである．\n\n(4) $I\\subset R$ から $\\operatorname{Hom}_R(I,I)\\subset\\operatorname{Hom}_R(I,R)$ で，(2) から，$\\operatorname{Hom}_R(I,R)$ の元は，$R$ の元を掛ける写像である．$R$ のどの元を掛けても $I$ は $I$ に移るので，$\\operatorname{Hom}_R(I,I)\\cong\\boldsymbol R$ である．\n\n$0\\to I\\to R\\to k\\to0$ から，$\\operatorname{Ext}^1_R(R,I)=\\operatorname{Ext}^2_R(R,I)=0$ により，$\\operatorname{Ext}^1_R(I,I)\\cong\\operatorname{Ext}^2_R(k,I)$ である．これは，$K_\\bullet\\otimes_RI$ の $0$ 次のホモロジー群 $I/(x_1I+x_2I)=I/I^2$ と同型で，$x_1,x_2$ の類を基底とするので，次元は $\\boldsymbol2$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\mathrm{Ext}^i(I,R)\\cong\\mathrm{Ext}^{i+1}(k,R)$（$i\\ge1$），$\\mathrm{Hom}(I,R)=R$ は $\\mathrm{depth}\\ge2$ による．"
+   "tex": "(2) では，$0\\to I\\to R\\to k\\to0$ から得られる長い完全列を使う．(4) では，$\\operatorname{Ext}^1_R(I,I)\\cong\\operatorname{Ext}^2_R(k,I)$ を示して，$K_\\bullet\\otimes_RI$ の $0$ 次のホモロジー群を求める．"
   },
   "methods": [],
   "tags": [
@@ -4054,23 +4112,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Z[x]/(30,x^2+1)$ の素イデアル 4 個と，素イデアルがちょうど 3 個の整域（階数 2 の付値環）",
-  "topic": "$\\mathbb Z[x]/(30,x^2+1)$ の素イデアル 4 個と，素イデアルがちょうど 3 個の整域（階数 2 の付値環）",
+  "theme": "素イデアルをすべて求める",
+  "topic": "素イデアルをすべて求める",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb Z[x]/(30,x^2+1)$ の素イデアルをすべて求めよ．\n  \\item この環は被約か．\n  \\item 素イデアルがちょうど 3 個ある整域の例を挙げよ．\n\\end{enumerate}"
+   "tex": "環はすべて，$1$ をもつ可換環とする．素数 $p$ について，$x^2\\equiv-1\\pmod p$ が解をもつのは，$p=2$ のときと，$p\\equiv1\\pmod4$ のときに限ることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb Z[x]/(30,x^2+1)$ の素イデアルをすべて求めよ．\n\\item $n\\ge2$ を整数とする．$\\mathbb Z[x]/(n,x^2+1)$ の素イデアルの個数を，$n$ の異なる素因数の個数を用いて表せ（重複は数えない）．また，この環が $0$ 以外のべき零元をもたないための，$n$ の条件を求めよ．\n\\item $k$ を正の整数とする．素イデアルをちょうど $k$ 個もつ整域の例を挙げよ．\n\\item $F=\\mathbb Q(s)$ を1変数の有理関数体とし，$V\\subset F$ を，分母が $s=0$ で $0$ にならない分数で表される元の全体とする．$F$ の元を係数とする形式的べき級数 $f=\\sum_{i\\ge0}f_it^i\\in F[[t]]$ のうち，$f_0\\in V$ であるものの全体のなす環を $R$ とする．$R$ の素イデアルをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(2,x+1)$，$(3)$，$(5,x-2)$，$(5,x-3)$　(2) 被約でない（$x+1$ が冪零）　(3) 例：$\\mathbb Q[[t]]$ と $\\mathbb Q$ 上の付値を組み合わせた階数 2 の付値環 $\\{f\\in\\mathbb Q(s)[[t]]:f(0)\\in\\mathbb Q[s]_{(s)}\\}$"
+   "tex": "(1) $(2,x+1),\\ (3),\\ (5,x-2),\\ (5,x-3)$ (2) $4$ で割って $1$ 余る異なる素因数の個数の $2$ 倍と，それ以外の異なる素因数の個数の和．$n$ が，異なる奇素数の積であること (3) 例：$k-1$ 個の異なる素数 $p_1,\\dots,p_{k-1}$ のどれでも割り切れない整数を分母とする分数の全体 (4) $\\{0\\}$，$\\{f\\in R\\mid f_0=0\\}$，$\\{f\\in R\\mid f_0\\in sV\\}$ の3つ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 中国剰余定理で $\\mathbb F_2[x]/(x+1)^2\\times\\mathbb F_3[x]/(x^2+1)\\times\\mathbb F_5[x]/((x-2)(x-3))$．\n(3) 素イデアルは $0\\subset(t)\\subset\\mathfrak m$．"
+    "tex": "(1) (2) の前半の考え方による．$30$ の素因数は $2,3,5$ である．素イデアルは $2,3,5$ のちょうど1つを含む（積 $30=0$ を含むので1つ以上を含み，2つを含めば $1$ を含む）．\n\n・$2$ を含むもの：$\\mathbb F_2[x]/(x+1)^2$ の素イデアルと対応し，$(2,x+1)$ だけ．\n\n・$3$ を含むもの：$x^2+1$ は $\\mathbb F_3$ で既約なので，$\\mathbb F_3[x]/(x^2+1)$ は体で，$(3)$ だけ．\n\n・$5$ を含むもの：$x^2+1=(x-2)(x-3)$ なので，$(5,x-2)$，$(5,x-3)$．\n\nよって，$\\boldsymbol{(2,x+1),\\ (3),\\ (5,x-2),\\ (5,x-3)}$ の4つである．\n\n(2) (1) と同じように，素イデアルは，$n$ の素因数 $p$ をちょうど1つ含み，$p$ を含むものは，$\\mathbb F_p[x]/(x^2+1)$ の素イデアル，すなわち，$x^2+1$ の $\\mathbb F_p$ での異なる既約因子と対応する．$p\\equiv1\\pmod4$ なら，異なる2つの根 $\\pm c$ があるので2個，$p=2$ なら $(x+1)^2$ から1個，$p\\equiv3\\pmod4$ なら既約なので1個である．よって，個数は，\\textbf{$\\boldsymbol4$ で割って $\\boldsymbol1$ 余る異なる素因数の個数の $\\boldsymbol2$ 倍と，それ以外の異なる素因数の個数の和}である．\n\n環の元は，$a+bx$（$a,b\\in\\mathbb Z/n$）と一意に表される．$p^2$ が $n$ を割り切る素数 $p$ があれば，$\\frac np$ は $0$ でなく，$\\left(\\frac np\\right)^2=n\\cdot\\frac n{p^2}=0$．$n=2m$ なら，$m(x+1)\\ne0$ で，$\\{m(x+1)\\}^2=m^2(x^2+1+2x)=nm\\,x=0$．どちらの場合も，$0$ でないべき零元がある．逆に，$n$ が異なる奇素数 $p_1,\\dots,p_r$ の積なら，中国剰余定理から，環は $\\mathbb F_{p_i}[x]/(x^2+1)$ の直積である．$p_i$ は奇数で，$x^2+1$ は重複する因子をもたないので，これは体か，2つの体の直積で，$0$ 以外のべき零元をもたない．よって，条件は，$\\boldsymbol{n}$ \\textbf{が異なる奇素数の積であること}である．\n\n(3) $p_1,\\dots,p_{k-1}$ を異なる素数とし，\\textbf{どの} $\\boldsymbol{p_i}$ \\textbf{でも割り切れない整数を分母とする分数の全体}を $R_k$ とする（$k=1$ のときは $\\mathbb Q$）．$R_k$ は $\\mathbb Q$ の部分環で，整域である．$R_k$ の素イデアル $\\mathfrak p$ について，$\\mathfrak p\\cap\\mathbb Z$ は $\\mathbb Z$ の素イデアルで，$\\frac ab\\in\\mathfrak p$ と $a\\in\\mathfrak p$ は同値だから，$\\mathfrak p$ は $\\mathfrak p\\cap\\mathbb Z$ で決まる．$p_1,\\dots,p_{k-1}$ 以外の素数は $R_k$ の単元なので，$\\mathfrak p\\cap\\mathbb Z$ は $(0),(p_1),\\dots,(p_{k-1})$ のどれかである．$R_k/p_iR_k\\cong\\mathbb F_{p_i}$ だから，$p_iR_k$ は素イデアルで，互いに異なる．よって，素イデアルはちょうど $k$ 個である．\n\n(4) $P=\\{f\\in R\\mid f_0=0\\}=tF[[t]]$ とおく．$f\\mapsto f_0$ により $R/P\\cong V$ なので，$P$ は素イデアルで，$P$ を含む素イデアルは $V$ の素イデアルと対応する．$V$ の $0$ でない元は $s^mu$（$m\\ge0$，$u$ は $V$ の単元）と書ける．$V$ の $0$ でない素イデアルは，$s^mu$ の形の元を含むので $s$ を含み，$V/sV\\cong\\mathbb Q$ は体だから，$sV$ に等しい．よって，$P$ を含む素イデアルは，$P$ と $M=\\{f\\in R\\mid f_0\\in sV\\}$ の2つである．\n\n$\\mathfrak p\\ne\\{0\\}$ を素イデアルとし，$0\\ne f\\in\\mathfrak p$ とする．$f=t^mv$（$m\\ge0$，$v$ は $F[[t]]$ の単元）と書ける．$g=th\\in P$（$h\\in F[[t]]$）とすると\n\\[g^{m+1}=t^{m+1}h^{m+1}=f\\cdot tv^{-1}h^{m+1}\\]\nで，$tv^{-1}h^{m+1}\\in tF[[t]]\\subset R$ なので，$g^{m+1}\\in\\mathfrak p$，よって $g\\in\\mathfrak p$．すなわち $P\\subset\\mathfrak p$ である．$R$ は整域なので，$\\{0\\}$ も素イデアルである．よって，$\\boldsymbol{\\{0\\},\\ \\{f\\in R\\mid f_0=0\\},\\ \\{f\\in R\\mid f_0\\in sV\\}}$ の3つである．"
    }
   ],
   "idea": {
-   "tex": "(1) 中国剰余定理で $\\mathbb F_2[x]/(x+1)^2\\times\\mathbb F_3[x]/(x^2+1)\\times\\mathbb F_5[x]/((x-2)(x-3))$．\n(3) 素イデアルは $0\\subset(t)\\subset\\mathfrak m$．"
+   "tex": "(1)(2) では，素イデアルは，$n$ の素因数 $p$ を1つだけ含むので，$\\mathbb F_p[x]/(x^2+1)$ を調べる．(4) では，$0$ でない素イデアルが，定数項が $0$ の元をすべて含むことを示す．"
   },
   "methods": [],
   "tags": [
@@ -4195,23 +4253,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Z[\\sqrt{-5}]$ の $I=(3,1+\\sqrt{-5})$：素イデアル・非単項・射影的，$I^2=(2-\\sqrt{-5})$",
-  "topic": "$\\mathbb Z[\\sqrt{-5}]$ の $I=(3,1+\\sqrt{-5})$：素イデアル・非単項・射影的，$I^2=(2-\\sqrt{-5})$",
+  "theme": "$\\mathbb Z[\\sqrt{-5}]$ のイデアル $(3,1+\\sqrt{-5})$",
+  "topic": "$\\mathbb Z[\\sqrt{-5}]$ のイデアル $(3,1+\\sqrt{-5})$",
   "statement": {
-   "tex": "$R=\\mathbb Z[\\sqrt{-5}]$，$I=(3,1+\\sqrt{-5})$ とする．\n\\begin{enumerate}\n  \\item $R/I$ を求め，$I$ が素イデアルであることを示せ．\n  \\item $I$ は単項イデアルでないことを示せ．\n  \\item $I\\bar I=(3)$ を示し，$I$ が射影的 $R$ 加群であることを示せ．\n  \\item $I^2$ が単項イデアルであることを示し，生成元を求めよ．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb Z[\\sqrt{-5}]$，$I=(3,1+\\sqrt{-5})$，$\\bar I=(3,1-\\sqrt{-5})$ とする．\n\\begin{enumerate}\n\\item $R/I$ を求め，$I$ が素イデアルであることを示せ．\n\\item $I$ は単項イデアルでないことを示せ．\n\\item $I\\bar I=(3)$ を示し，$I$ が射影的 $R$ 加群であることを示せ．\n\\item $I^2$ が単項イデアルであることを示し，生成元を1つ求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb F_3$　(2) ノルム 3 の元がない　(4) $I^2=(2-\\sqrt{-5})$"
+   "tex": "(1) $R/I\\cong\\mathbb F_3$，証明 (2)(3) 証明 (4) $I^2=(2-\\sqrt{-5})$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sqrt{-5}\\equiv-1$，$-5\\equiv1\\pmod3$ と整合．\n(4) $I^2=(9,3+3\\sqrt{-5},-4+2\\sqrt{-5})$．各生成元を $2-\\sqrt{-5}$ で割ると $2+\\sqrt{-5}$，$-1+\\sqrt{-5}$，$-2$．ノルムがともに 9．"
+    "tex": "$\\theta=\\sqrt{-5}$ とし，$N(a+b\\theta)=a^2+5b^2$ とおく．$N(\\alpha\\beta)=N(\\alpha)N(\\beta)$ である．\n\n(1) $R\\cong\\mathbb Z[X]/(X^2+5)$ なので，$R/I\\cong\\mathbb Z[X]/(X^2+5,3,1+X)$．$X=-1$ とおくと $X^2+5=6$ だから，これは $\\mathbb Z/(6,3)=\\mathbb Z/3\\mathbb Z$．よって $\\boldsymbol{R/I\\cong\\mathbb F_3}$ で，体だから，$I$ は極大イデアル，とくに素イデアルである．\n\n(2) $I=(\\alpha)$ とする．$\\alpha$ は $3$ と $1+\\theta$ を割り切るので，$N(\\alpha)$ は $N(3)=9$ と $N(1+\\theta)=6$ の公約数で，$1$ か $3$ である．$N(\\alpha)=1$ なら $\\alpha=\\pm1$ で $I=R$ となり，(1) に反する．$a^2+5b^2=3$ となる整数 $a,b$ はないので，$N(\\alpha)=3$ もない．よって，$I$ は単項でない．\n\n(3) $I\\bar I$ は，$9,\\ 3(1-\\theta),\\ 3(1+\\theta),\\ (1+\\theta)(1-\\theta)=6$ で生成される．どれも $3$ の倍数で，$9-6=3$ だから，$I\\bar I=(3)$．\n\n$p:R^2\\to I$，$p(r,s)=3r+(1+\\theta)s$ は全射である．$z\\in I$ に対し\n\\[\\sigma(z)=\\left(z,\\ -\\frac{z(1-\\theta)}3\\right)\\]\nとおく．$z(1-\\theta)\\in I\\bar I=(3)$ なので $\\sigma(z)\\in R^2$ で，$\\sigma$ は $R$ 加群の準同型である．\n\\[p(\\sigma(z))=3z-\\frac{(1+\\theta)(1-\\theta)}3z=3z-2z=z\\]\nだから，$I$ は自由加群 $R^2$ の直和因子と同型で，射影的である．\n\n(4) $I^2$ は $9$，$3(1+\\theta)$，$(1+\\theta)^2=-4+2\\theta$ で生成される．\n\\[9=(2-\\theta)(2+\\theta),\\quad3(1+\\theta)=(2-\\theta)(-1+\\theta),\\quad-4+2\\theta=(2-\\theta)\\cdot(-2)\\]\nなので，$I^2\\subset(2-\\theta)$．また\n\\[9-3(1+\\theta)+(-4+2\\theta)=2-\\theta\\]\nだから，$2-\\theta\\in I^2$．よって $\\boldsymbol{I^2=(2-\\sqrt{-5})}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\sqrt{-5}\\equiv-1$，$-5\\equiv1\\pmod3$ と整合．\n(4) $I^2=(9,3+3\\sqrt{-5},-4+2\\sqrt{-5})$．各生成元を $2-\\sqrt{-5}$ で割ると $2+\\sqrt{-5}$，$-1+\\sqrt{-5}$，$-2$．ノルムがともに 9．"
+   "tex": "単項かどうかは，ノルムが $3$ の元があるかどうかで判定できる．$I\\bar I=(3)$ は，$\\frac13\\bar I$ が $I$ の逆の働きをすることを表し，これから $I$ が自由加群の直和因子になる．"
   },
   "methods": [],
   "tags": [
@@ -4336,23 +4394,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$ で $\\dim\\mathrm{Tor}_1^R(R/I,I)=3$，$\\dim\\mathrm{Tor}_2^R(R/I,I)=1$",
-  "topic": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$ で $\\dim\\mathrm{Tor}_1^R(R/I,I)=3$，$\\dim\\mathrm{Tor}_2^R(R/I,I)=1$",
+  "theme": "多項式環の極大イデアルとトーション",
+  "topic": "多項式環の極大イデアルとトーション",
   "statement": {
-   "tex": "$R=\\mathbb Q[x,y,z]$，$I=(x,y,z)$，$k=R/I$ とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Tor}_i^R(k,k)$ の次元を求めよ．\n  \\item $\\mathrm{Tor}_i^R(k,I)$（$i=0,1,2$）の次元を求めよ．\n\\end{enumerate}"
+   "tex": "$K$ を体，$R=K[x,y,z]$，$I=(x,y,z)$ とし，$k=R/I$ とみなす．$x,y,z$ に関するコシュル複体\n\\[0\\to R\\to R^3\\to R^3\\to R\\to k\\to0\\]\nは完全で，$R$ の間の写像を表す行列の成分は，$0,\\pm x,\\pm y,\\pm z$ のどれかである．これを用いてよい．$R$ 加群 $M$ に対し $t_i(M)=\\dim_K\\operatorname{Tor}_i^R(k,M)$ とおく．\n\\begin{enumerate}\n\\item $t_i(k)$（$i\\ge0$）を求めよ．\n\\item $t_i(I)$（$i\\ge0$）を求めよ．\n\\item $t_i(I^2)$（$i\\ge0$）を求めよ．\n\\item $I^2$ の，有限階数の自由加群による分解 $0\\to F_l\\to\\cdots\\to F_0\\to I^2\\to0$ の長さ $l$ の最小値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\binom3i$（$i=0,\\ldots,3$）　(2) 3，3，1"
+   "tex": "(1) $i=0,1,2,3$ の順に $1,3,3,1$，ほかは $0$ (2) $i=0,1,2$ の順に $3,3,1$，ほかは $0$ (3) $i=0,1,2$ の順に $6,8,3$，ほかは $0$ (4) $2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) コシュル複体を $k$ にテンソルすると微分が 0．\n(2) $0\\to I\\to R\\to k\\to0$ から $\\mathrm{Tor}_i(k,I)\\cong\\mathrm{Tor}_{i+1}(k,k)$（$i\\ge1$），$k\\otimes I=I/I^2$ は 3 次元．"
+    "tex": "コシュル複体の $i$ 番目の自由加群（階数 $\\binom3i$）を $K_i$ とする．\n\n(1) $K_\\bullet$ に $k$ をテンソルすると，写像の行列の成分は $I$ に属するので，写像はすべて $0$ になる．よって $\\operatorname{Tor}_i(k,k)\\cong k^{\\binom3i}$ で，$i=0,1,2,3$ の順に $\\boldsymbol{1,3,3,1}$，$i\\ge4$ では $0$．\n\n(2) $0\\to I\\to R\\to k\\to0$ の長完全系列で，$i\\ge1$ のとき $\\operatorname{Tor}_i(k,R)=0$ だから，$i\\ge1$ では $\\operatorname{Tor}_i(k,I)\\cong\\operatorname{Tor}_{i+1}(k,k)$．また，$\\operatorname{Tor}_0(k,I)=I/I^2$ は，$x,y,z$ の類を基底とする3次元の空間である．よって，$i=0,1,2$ の順に $\\boldsymbol{3,3,1}$，$i\\ge3$ では $0$．\n\n(3) $x,y,z$ の次数を $1$ とし，$K_i$ の基底の次数を $i$ とすると，コシュル複体の写像は次数を保つ．$\\operatorname{Tor}_i(k,M)$ は $K_\\bullet\\otimes M$ の $i$ 番目のホモロジーなので，次数つきの加群 $M$ については次数がつき，$M$ に関する写像も次数を保つ．\n\n・$K_i\\otimes I^2$ の元の次数は $i+2$ 以上なので，$\\operatorname{Tor}_i(k,I^2)$ には，次数 $i+2$ 以上の元しかない．\n\n・(1) から $\\operatorname{Tor}_i(k,k)$ は次数 $i$ だけからなり，(2) から $\\operatorname{Tor}_i(k,I)$ は次数 $i+1$ だけからなる（(2) の同型は次数を保つ）．\n\nよって，写像 $\\operatorname{Tor}_i(k,I^2)\\to\\operatorname{Tor}_i(k,I)$ はすべて $0$ で，$0\\to I^2\\to I\\to I/I^2\\to0$ の長完全系列は，短い完全系列\n\\[0\\to\\operatorname{Tor}_{i+1}(k,I)\\to\\operatorname{Tor}_{i+1}(k,I/I^2)\\to\\operatorname{Tor}_i(k,I^2)\\to0\\qquad(i\\ge0)\\]\nに分かれる．$I/I^2\\cong k^3$ なので，$t_i(I^2)=3\\binom3{i+1}-\\binom3{i+2}$．$i=0,1,2$ の順に $9-3,\\ 9-1,\\ 3-0$，すなわち $\\boldsymbol{6,8,3}$ で，$i\\ge3$ では $0$．\n\n(4) 長さ $l$ の自由分解があれば，$i>l$ で $\\operatorname{Tor}_i(k,I^2)=0$ である．$t_2(I^2)=3\\ne0$ なので $l\\ge2$．\n\n長さ $2$ の分解があることを示す．$k$ は，コシュル複体から長さ $3$ の自由分解をもつので，$i\\ge4$ ですべての加群 $N$ について $\\operatorname{Ext}^i(k,N)=0$．$0\\to I/I^2\\to R/I^2\\to k\\to0$ と $I/I^2\\cong k^3$ から，$i\\ge4$ で $\\operatorname{Ext}^i(R/I^2,N)=0$．$0\\to I^2\\to R\\to R/I^2\\to0$ から，$i\\ge3$ で $\\operatorname{Ext}^i(I^2,N)=0$．よって，$R$ はネーター環なので，有限階数の自由加群による完全系列 $0\\to F_2\\to F_1\\to F_0\\to I^2\\to0$（$F_0,F_1$ は自由，$F_2$ は核）をとると，$F_2$ は射影加群である．しかも $F_0,F_1$ を，次数つきで，生成元の個数が最小になるようにとると，$F_2$ は次数つきの有限生成の射影加群である．$k\\otimes F_2$ の基底の，次数を保つ持ち上げ $R^m\\to F_2$ は，次数についての帰納法から全射で，$F_2$ は射影加群なので分裂し，核 $N$ は $k\\otimes N=0$ をみたす次数つきの有限生成加群だから $N=0$（最も低い次数の元は $IN$ に属さない）．よって，$F_2$ は自由である．以上から，最小値は $\\boldsymbol2$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) コシュル複体を $k$ にテンソルすると微分が 0．\n(2) $0\\to I\\to R\\to k\\to0$ から $\\mathrm{Tor}_i(k,I)\\cong\\mathrm{Tor}_{i+1}(k,k)$（$i\\ge1$），$k\\otimes I=I/I^2$ は 3 次元．"
+   "tex": "コシュル複体は次数つきの複体である．$i$ 番目の自由加群の基底の次数を $i$ とすると，$\\operatorname{Tor}_i(k,I^2)$ には次数が $i+2$ 以上の元しか現れない．これで，長完全系列の写像の多くが $0$ になる．"
   },
   "methods": [],
   "tags": [
@@ -4712,23 +4770,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$R=k[x,y,z]$ で $\\mathrm{Tor}_i^R(R/(x,y),R/(x,y))\\cong\\Lambda^i(k[z]^2)$：$k[z],k[z]^2,k[z]$",
-  "topic": "$R=k[x,y,z]$ で $\\mathrm{Tor}_i^R(R/(x,y),R/(x,y))\\cong\\Lambda^i(k[z]^2)$：$k[z],k[z]^2,k[z]$",
+  "theme": "2つのイデアルと Tor",
+  "topic": "2つのイデアルと Tor",
   "statement": {
-   "tex": "$k$ を体，$R=k[x,y,z]$，$I=(x,y)$ とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Tor}_i^R(R/I,R/I)$ を求めよ．\n  \\item $\\mathrm{Tor}_i^R(R/(x,y),R/(y,z))$ を求めよ．\n\\end{enumerate}"
+   "tex": "環は可換とし，$k$ を体とする．$k[x_1,\\dots,x_n]$ の部分集合 $\\{x_i\\mid i\\in A\\}$ で生成されるイデアルを $I_A$ とする（$A\\subset\\{1,\\dots,n\\}$，$I_\\emptyset=0$）．正則列のコシュル複体が，その列の生成するイデアルによる剰余環の自由分解を与えることを用いてよい．\n\\begin{enumerate}\n\\item $R$ を環，$I,J$ をそのイデアルとする．$\\operatorname{Tor}_1^R(R/I,R/J)\\cong(I\\cap J)/IJ$ を示せ．\n\\item $R=k[x_1,\\dots,x_n]$，$A,B\\subset\\{1,\\dots,n\\}$ とする．すべての $i\\ge0$ について $\\operatorname{Tor}_i^R(R/I_A,R/I_B)$ を求めよ．\n\\item (2) の記号で，$I_A\\cap I_B=I_AI_B$ となるための，$A,B$ の条件を求めよ．\n\\item $R=k[x,y,z,w]$，$I=(x,y)\\cap(z,w)$，$J=(x-z,y-w)$ とする．$i=0,1,2,\\dots$ について，$k$ の上のベクトル空間 $\\operatorname{Tor}_i^R(R/I,R/J)$ の次元を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $i=0,1,2$ で $k[z],\\ k[z]^2,\\ k[z]$，$i\\ge3$ で 0　(2) $i=0,1$ で $k$，$i\\ge2$ で 0"
+   "tex": "(1) 証明 (2) $m$ を $A\\cap B$ の元の個数とすると，$(R/I_{A\\cup B})^{\\binom mi}$（$i>m$ では $0$） (3) $A\\cap B=\\emptyset$ (4) $i=0$ で $3$，$i=1$ で $1$，$i\\ge2$ で $0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) コシュル複体 $R\\to R^2\\to R$ に $R/I=k[z]$ をテンソルすると微分は 0．\n(2) $\\otimes R/(y,z)=k[x]$ で $k[x]\\xrightarrow{(0,x)}k[x]^2\\xrightarrow{(x\\ 0)}k[x]$．"
+    "tex": "(1) 完全列 $0\\to I\\to R\\to R/I\\to0$ に $R/J$ をテンソルすると，$\\operatorname{Tor}_1^R(R,R/J)=0$ から\n\\[0\\to\\operatorname{Tor}_1^R(R/I,R/J)\\to I/IJ\\to R/J\\]\nは完全である．$I/IJ\\to R/J$ は，$a\\in I$ の類を $a$ の類に写すので，その核は $(I\\cap J)/IJ$ である．\n\n(2) $x_i$（$i\\in A$）は正則列なので，そのコシュル複体 $K$ は $R/I_A$ の自由分解である．$R'=R/I_B$ とすると，$K\\otimes R/I_B$ は，$R'$ の元 $x_i$（$i\\in A$）の像についてのコシュル複体である．$i\\in A\\cap B$ の像は $0$ で，$i\\in A\\setminus B$ の像は，多項式環 $R'$ の変数である．よって，この複体は，$A\\setminus B$ の変数のコシュル複体 $K'$ と，微分がすべて $0$ で，次数 $i$ の部分が階数 $\\binom mi$ の自由加群である複体との，テンソル積である．微分が $0$ なので，そのホモロジー群は，$K'$ のホモロジー群の直和で，$K'$ のホモロジー群は，次数 $0$ の $R'/(x_i\\mid i\\in A\\setminus B)=R/I_{A\\cup B}$ だけである．よって\n\\[\\operatorname{Tor}_i^R(R/I_A,R/I_B)\\cong\\boldsymbol{(R/I_{A\\cup B})^{\\binom mi}}\\quad(m\\text{ は }A\\cap B\\text{ の元の個数}).\\]\n\n(3) (1) から，$I_A\\cap I_B=I_AI_B$ は $\\operatorname{Tor}_1^R(R/I_A,R/I_B)=0$ と同値である．(2) から，これは $(R/I_{A\\cup B})^m$ で，$R/I_{A\\cup B}\\ne0$ なので，条件は $m=0$，すなわち $\\boldsymbol{A\\cap B=\\emptyset}$ である．\n\n(4) $P=(x,y)$，$Q=(z,w)$ とすると，$P+Q=(x,y,z,w)$ なので，$0\\to R/I\\to R/P\\oplus R/Q\\to k\\to0$ は完全である（写像は，$a\\mapsto(a,a)$ と $(a,b)\\mapsto a-b$）．$T_i(M)=\\operatorname{Tor}_i^R(M,R/J)$ とおく．$x-z,y-w$ は，$R$ の変数にとれるので正則列で，そのコシュル複体に $M$ をテンソルして $T_i(M)$ が計算できる．\n\n$M=R/P=k[z,w]$ では，$x-z,y-w$ は $-z,-w$ となり，正則列なので，$T_0=k$，$T_i=0$（$i\\ge1$）．$R/Q$ でも同じである．$M=k$ では，微分はすべて $0$ で，$T_0,T_1,T_2$ の次元は $1,2,1$，$i\\ge3$ では $0$ である．長い完全列は\n\\[0\\to T_2(R/I)\\to0\\to k\\to T_1(R/I)\\to0\\to k^2\\to T_0(R/I)\\to k^2\\to k\\to0\\]\nとなる．よって，次元は，$T_2(R/I)$ が $0$，$T_1(R/I)$ が $1$，$T_0(R/I)$ が $2+2-1=3$ で，$i\\ge3$ では，コシュル複体の長さが $2$ なので $0$ である．すなわち，$\\boldsymbol{i=0}$ \\textbf{で} $\\boldsymbol3$，$\\boldsymbol{i=1}$ \\textbf{で} $\\boldsymbol1$，$\\boldsymbol{i\\ge2}$ \\textbf{で} $\\boldsymbol0$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) コシュル複体 $R\\to R^2\\to R$ に $R/I=k[z]$ をテンソルすると微分は 0．\n(2) $\\otimes R/(y,z)=k[x]$ で $k[x]\\xrightarrow{(0,x)}k[x]^2\\xrightarrow{(x\\ 0)}k[x]$．"
+   "tex": "(2) では，$R/I_A$ のコシュル複体に $R/I_B$ をテンソルすると，$A\\cap B$ に対応する変数は $0$ になる．(4) では，完全列 $0\\to R/I\\to R/(x,y)\\oplus R/(z,w)\\to k\\to0$ を使う．"
   },
   "methods": [],
   "tags": [
@@ -4853,23 +4911,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "有限集合上の関数環の極大イデアルは $M_x$ のみ，$\\mathbb R^{\\mathbb N}$ では有限台関数を含む極大イデアル（自由超フィルター）が $M_x$ と異なる",
-  "topic": "有限集合上の関数環の極大イデアルは $M_x$ のみ，$\\mathbb R^{\\mathbb N}$ では有限台関数を含む極大イデアル（自由超フィルター）が $M_x$ と異なる",
+  "theme": "実数値関数のなす環の極大イデアル",
+  "topic": "実数値関数のなす環の極大イデアル",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $X$ が有限集合のとき，関数環 $S=\\mathbb R^X$ の極大イデアルは $M_x=\\{f:f(x)=0\\}$ に限ることを示せ．\n  \\item $X=\\mathbb N$ のとき，有限台の関数全体 $I$ がイデアルで，どの $M_x$ にも含まれないことを示せ．\n  \\item $I$ を含む極大イデアルが存在し，それはどの $M_x$ とも異なることを示せ．\n\\end{enumerate}"
+   "tex": "空でない集合 $X$ に対し，$X$ から $\\mathbb R$ への写像の全体を，値の和と積により環とみなし，$\\mathbb R^X$ と書く．$x\\in X$ に対し $M_x=\\{f\\mid f(x)=0\\}$ とし，有限個の点を除いて $0$ となる関数の全体を $I$ とする．\n\\begin{enumerate}\n\\item $X$ が $n$ 個の元からなるとき，$\\mathbb R^X$ のイデアルの個数と，極大イデアルの個数を求めよ．\n\\item 任意の $X$ について，$\\mathbb R^X$ の素イデアルは極大イデアルであることを示せ．\n\\item $M$ を $\\mathbb R^X$ の極大イデアルとする．$M$ が，ある $x\\in X$ についての $M_x$ に等しいことは，$I\\not\\subset M$ と同値であることを示せ．\n\\item $X$ が無限集合のとき，どの $M_x$ とも異なる極大イデアルがあることを示せ．また，$X=\\mathbb N$ で，$M$ がそのような極大イデアルのとき，$c\\in\\mathbb R$ に，$c$ に値が等しい定数関数の類を対応させる写像 $\\mathbb R\\to\\mathbb R^{\\mathbb N}/M$ は，全射でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathbf 1_{\\{x\\}}\\in I$ だが $\\notin M_x$　(3) ツォルンの補題．$M\\supset I\\not\\subset M_x$"
+   "tex": "(1) $2^n$ 個，$n$ 個 (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $M$ がどの $M_x$ にも含まれなければ各 $x$ で $f_x(x)\\ne0$ の $f_x\\in M$ があり，$\\sum f_x^2$ は単元．"
+    "tex": "部分集合 $T$ の上で $1$，ほかで $0$ となる関数を $1_T$ とする．\n\n(1) $K$ をイデアルとし，$T$ を，$f(x)\\ne0$ となる $f\\in K$ がある $x$ の全体とする．$x\\in T$ なら，そのような $f$ に $\\frac1{f(x)}1_{\\{x\\}}$ を掛けて，$1_{\\{x\\}}\\in K$ である．$X$ は有限なので，$T$ の外で $0$ となる関数は，$1_{\\{x\\}}$（$x\\in T$）の定数倍の和で，$K$ に属する．逆に，$K$ の元は $T$ の外で $0$ である．よって，$K$ は $T$ の外で $0$ となる関数の全体で，イデアルは $X$ の部分集合と1対1に対応し，$\\boldsymbol{2^n}$ 個ある．極大イデアルは，$T$ が $X$ から1点を除いた集合のとき，すなわち $M_x$ で，$\\boldsymbol n$ \\textbf{個}ある．\n\n(2) $P$ を素イデアル，$f\\notin P$ とする．$f(x)\\ne0$ のとき $g(x)=\\frac1{f(x)}$，$f(x)=0$ のとき $g(x)=0$ とすると，$f^2g=f$ なので，$f(fg-1)=0\\in P$ である．$f\\notin P$ から $fg-1\\in P$ で，$f$ は剰余環 $\\mathbb R^X/P$ で可逆である．よって，$\\mathbb R^X/P$ は体で，$P$ は極大である．\n\n(3) $M=M_x$ なら，$1_{\\{x\\}}\\in I$，$1_{\\{x\\}}\\notin M$ なので，$I\\not\\subset M$ である．逆に，$I\\not\\subset M$ とする．$I$ の元は $1_{\\{x\\}}$ の定数倍の有限個の和なので，$1_{\\{x\\}}\\notin M$ となる $x$ がある．$1_{\\{x\\}}(1-1_{\\{x\\}})=0\\in M$ で，$M$ は素イデアルなので，$1-1_{\\{x\\}}\\in M$ である．$f\\in M_x$ なら $f=f(1-1_{\\{x\\}})\\in M$ なので，$M_x\\subset M$ である．$f\\mapsto f(x)$ により $\\mathbb R^X/M_x\\cong\\mathbb R$ なので $M_x$ は極大で，$M=M_x$ である．\n\n(4) $X$ が無限集合なら，定数関数 $1$ は $I$ に属さないので，$I$ は $\\mathbb R^X$ と異なるイデアルで，ツォルンの補題から，$I$ を含む極大イデアル $M$ がある．(3) から，$M$ はどの $M_x$ とも異なる．\n\n$X=\\mathbb N$，$M$ をどの $M_x$ とも異なる極大イデアルとすると，(3) から $I\\subset M$ である．$f(n)=n$ とし，$f$ の類が，ある定数関数 $c$ の類に等しいとすると，$f-c\\in M$ である．$f-c$ が $0$ となる点は1つ以下で，その点の全体を $T$ とすると，$1_T\\in I\\subset M$ なので，$h=(f-c)^2+1_T\\in M$ である．$h$ はどの点でも正なので可逆で，$M=\\mathbb R^{\\mathbb N}$ となって矛盾する．よって，$f$ の類は像に属さず，全射でない．"
    }
   ],
   "idea": {
-   "tex": "(1) $M$ がどの $M_x$ にも含まれなければ各 $x$ で $f_x(x)\\ne0$ の $f_x\\in M$ があり，$\\sum f_x^2$ は単元．"
+   "tex": "部分集合 $T$ の上で $1$，ほかで $0$ となる関数 $1_T$ を使う．(2) では，$f$ に対し，$f^2g=f$ となる $g$ をとる．(4) の後半では，$f(n)=n$ で定まる関数を考える．"
   },
   "methods": [],
   "tags": [
@@ -5699,23 +5757,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "PID $R\\subset S\\subset F$ の中間環は局所化：$\\alpha=\\frac ab$（既約分数）なら $\\frac1b\\in S$，$k[x^2,x^3]\\subset k[x]$ では不成立",
-  "topic": "PID $R\\subset S\\subset F$ の中間環は局所化：$\\alpha=\\frac ab$（既約分数）なら $\\frac1b\\in S$，$k[x^2,x^3]\\subset k[x]$ では不成立",
+  "theme": "整域とその商体の間にある環",
+  "topic": "整域とその商体の間にある環",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $R$ が PID，$F$ がその商体，$R\\subset S\\subset F$ を中間環とする．$\\alpha=\\frac ab\\in S$（$\\gcd(a,b)=1$）なら $\\frac1b\\in S$ を示せ．\n  \\item (1) から $S=T^{-1}R$（$T$ は $S$ の単元となる $R$ の元全体）を示せ．\n  \\item $R=k[x^2,x^3]$，$S=k[x]$ で (1) が成り立たないことを示せ．\n\\end{enumerate}"
+   "tex": "$R$ を整域，$F$ を $R$ の商体とし，$R\\subset S\\subset F$ となる環 $S$ を考える．$S$ の可逆元となる $R$ の元の全体を $T_S$ とし，$R$ の，$0$ を含まず，$1$ を含み，積で閉じた部分集合 $T$ に対し，$T^{-1}R=\\left\\{\\frac ab\\mid a\\in R,\\ b\\in T\\right\\}$ とおく．(1)，(2) では，$R$ は PID（すべてのイデアルが1つの元で生成される整域）とする．\n\\begin{enumerate}\n\\item $a,b\\in R$，$b\\ne0$ が，可逆元以外の公約数をもたず，$\\frac ab\\in S$ なら，$\\frac1b\\in S$ であることを示せ．\n\\item $S=T_S^{-1}R$ であることを示し，$S$ も PID であることを示せ．\n\\item $\\mathbb Q$ の部分環（$1$ を含むもの）の全体は，素数の集合の全体と1対1に対応することを示せ．\n\\item $k$ を体とし，$R=k[x^2,x^3]$，$S=k[x]$ とする．$S$ は，$R$ のどの $T$ による $T^{-1}R$ とも一致しないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $ua+vb=1$ から $\\frac1b=u\\alpha+v\\in S$　(3) $x=\\frac{x^3}{x^2}$ だが $S$ の単元は定数のみで $x\\notin R$"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $x$ をどう分数表示しても分母が $S$ の単元なら $x\\in R$ となって矛盾．"
+    "tex": "(1) $a,b$ の生成するイデアルは1つの元 $d$ で生成され，$d$ は $a,b$ の公約数なので可逆元である．よって，$ua+vb=1$ となる $u,v\\in R$ があり，$\\frac1b=u\\cdot\\frac ab+v\\in S$．\n\n(2) $b\\in T_S$ なら $\\frac1b\\in S$ なので，$T_S^{-1}R\\subset S$．逆に，$\\alpha\\in S$ とする．$R$ は一意分解整域なので，$\\alpha=\\frac ab$ と，可逆元以外の公約数をもたない $a,b$ で表せる．(1) から $\\frac1b\\in S$ なので $b\\in T_S$ で，$\\alpha\\in T_S^{-1}R$．よって $S=T_S^{-1}R$ である．\n\n$J$ を $S$ のイデアルとする．$J\\cap R$ は $R$ のイデアルなので，1つの元 $c$ で生成される．$\\frac ab\\in J$（$a\\in R$，$b\\in T_S$）なら，$a=b\\cdot\\frac ab\\in J\\cap R$ なので，$a=ca'$（$a'\\in R$）で，$\\frac ab=c\\cdot\\frac{a'}b\\in cS$．よって $J=cS$ で，$S$ は PID である．\n\n(3) $\\mathbb Q$ の部分環 $S$ は $\\mathbb Z$ を含み，$\\mathbb Z$ は PID である．$S$ に対し，$P_S=\\{p\\mid p\\text{ は素数},\\ \\frac1p\\in S\\}$ とおく．整数 $b\\ne0$ について，$\\frac1b\\in S$ であることは，$b$ のすべての素因数が $P_S$ に属することと同値である（$p\\mid b$ なら $\\frac1p=\\frac bp\\cdot\\frac1b$）．よって，$T_S$ は $P_S$ で決まり，(2) から $S=T_S^{-1}\\mathbb Z$ も $P_S$ で決まるので，$S\\mapsto P_S$ は単射である．\n\n逆に，素数の集合 $P$ に対し，$P$ の素数だけの積（$1$ を含む）の全体を $T$ とすると，$S=T^{-1}\\mathbb Z$ は部分環である．$P\\subset P_S$ で，素数 $q\\notin P$ について $\\frac1q=\\frac ab$（$b\\in T$）とすると $b=qa$ となり，$b$ の素因数がすべて $P$ に属することに反する．よって $P_S=P$ で，全射である．\n\n(4) $T^{-1}R=S$ となる $T$ があるとする．$b\\in T$ なら $\\frac1b\\in S$ なので，$b$ は $k[x]$ の可逆元，すなわち $0$ でない定数である．$k\\subset R$ だから，$T^{-1}R=R$．しかし，$R$ の元には $x$ の1次の項がないので，$x\\in S$ は $R$ に属さず，$S\\ne R$ となって矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(3) $x$ をどう分数表示しても分母が $S$ の単元なら $x\\in R$ となって矛盾．"
+   "tex": "PID では，公約数のない $a,b$ に対して $ua+vb=1$ となる $u,v$ がある．両辺を $b$ で割れば，$\\frac1b$ が $\\frac ab$ と $R$ の元で表される．"
   },
   "methods": [],
   "tags": [
@@ -5840,23 +5898,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "楕円曲線の座標環で 2 乗が単項になる非単項素イデアル",
-  "topic": "楕円曲線の座標環で 2 乗が単項になる非単項素イデアル",
+  "theme": "楕円曲線の座標環の素イデアル",
+  "topic": "楕円曲線の座標環の素イデアル",
   "statement": {
-   "tex": "$R=\\mathbb Q[x,y]/(y^2-x(x-1)(x-2))$，$\\mathfrak p=(x-1,y)R$ とする．\n\\begin{enumerate}\n  \\item $R/\\mathfrak p\\cong\\mathbb Q$ を示し，$\\mathfrak p$ が極大イデアルであることを示せ．\n  \\item $\\mathfrak p^2=(x-1)R$ を示し，$\\dim_{\\mathbb Q}R/\\mathfrak p^2$ を求めよ．\n  \\item 自己同型 $\\sigma:y\\mapsto-y$ と $\\sigma(\\mathfrak p)=\\mathfrak p$ を用いて，$\\mathfrak p$ が単項でないことを示せ．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb Q[x,y]/(y^2-x(x-1)(x-2))$，$\\mathfrak p=(x-1,y)R$ とする．$R$ の元は，$h_0(x)+h_1(x)y$（$h_0,h_1\\in\\mathbb Q[x]$）の形にただ1通りに書ける．\n\\begin{enumerate}\n\\item $R/\\mathfrak p\\cong\\mathbb Q$ を示し，$\\mathfrak p$ が極大イデアルであることを示せ．\n\\item $\\mathfrak p^2=(x-1)R$ を示し，$\\dim_{\\mathbb Q}R/\\mathfrak p^2$ を求めよ．\n\\item $\\sigma(y)=-y$ で定まる $R$ の $\\mathbb Q[x]$ 上の自己同型 $\\sigma$ と，$N(h)=h\\,\\sigma(h)$ を用いて，$\\mathfrak p$ が単項イデアルでないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x=1,y=0$ は曲線上の有理点で，$R/\\mathfrak p=\\mathbb Q[x,y]/(x-1,y)=\\mathbb Q$　(2) $y^2=(x-1)((x-1)^2-1)$ より $x-1=(x-1)^3-y^2\\in\\mathfrak p^2$．逆に $\\mathfrak p^2$ の生成元 $(x-1)^2,(x-1)y,y^2$ は $x-1$ の倍数．$R/(x-1)\\cong\\mathbb Q[y]/(y^2)$ で次元 $2$　(3) $\\mathfrak p=(h)$ とすると $(\\sigma h)=(h)$ で $\\sigma h=uh$（$u\\in R^\\times=\\mathbb Q^\\times$）．$h=h_0(x)+h_1(x)y$ で $u=\\pm1$．$h^2$ と $x-1$ が同伴なのでノルム $N(h)=h_0^2-h_1^2x(x-1)(x-2)$ が $(x-1)$ の定数倍となるが，次数の偶奇から不可能"
+   "tex": "(1) 証明 (2) 証明，$2$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$R$ は $\\mathbb Q[x]$ 上 $1,y$ を基底とする自由加群で，ノルム $N(h)=h\\,\\sigma(h)$ が乗法的．$\\mathfrak p^2=(x-1)$ からノルム次数を比べる．"
+    "tex": "$x(x-1)(x-2)$ は $\\mathbb Q[x]$ の元の平方でないので，$y^2-x(x-1)(x-2)$ は既約で，$R$ は整域である．$t=x-1$ とおくと，$x(x-2)=t^2-1$ なので，$R$ では $y^2=t(t^2-1)=t^3-t$．\n\n(1) $x=1$，$y=0$ は $y^2=x(x-1)(x-2)$ をみたすので，$y^2-x(x-1)(x-2)\\in(x-1,y)$．よって $R/\\mathfrak p\\cong\\mathbb Q[x,y]/(x-1,y)\\cong\\mathbb Q$．これは体なので，$\\mathfrak p$ は極大イデアルである．\n\n(2) $\\mathfrak p^2$ は $t^2,ty,y^2$ で生成される．$y^2=t(t^2-1)$ なので，どれも $t$ の倍数で，$\\mathfrak p^2\\subset(t)$．逆に，$t=t\\cdot t^2-y^2\\in\\mathfrak p^2$ なので，$(t)\\subset\\mathfrak p^2$．よって $\\mathfrak p^2=(x-1)R$．\n\n$R/\\mathfrak p^2=R/(x-1)\\cong\\mathbb Q[y]/(y^2)$ なので，次元は $\\boldsymbol2$ である．\n\n(3) $h=h_0+h_1y$ とすると\n\\[N(h)=h_0^2-h_1^2y^2=h_0^2-h_1^2\\,x(x-1)(x-2)\\in\\mathbb Q[x]\\]\nで，$\\sigma$ は環の準同型だから $N(gh)=N(g)N(h)$．$u$ が $R$ の単数なら $N(u)N(u^{-1})=1$ なので，$N(u)$ は $\\mathbb Q[x]$ の単数，すなわち $0$ でない定数である．\n\n$\\mathfrak p=(h)$ と仮定する．(2) から $(h^2)=\\mathfrak p^2=(t)$ で，$R$ は整域だから，$h^2=ut$ となる単数 $u$ がある．ノルムをとると $N(h)^2=N(u)N(t)=N(u)t^2$．$N(u)$ は定数なので，$N(h)$ は $x$ について1次である．\n\nところが，$h_0^2$ の次数は偶数，$h_1^2x(x-1)(x-2)$ の次数は $3$ 以上の奇数（それぞれ $0$ でない場合）なので，最高次の項は打ち消し合わず，$N(h)$ の次数は，偶数か $3$ 以上の奇数である．$1$ にはならないので，矛盾する．よって，$\\mathfrak p$ は単項イデアルでない．"
    }
   ],
   "idea": {
-   "tex": "$R$ は $\\mathbb Q[x]$ 上 $1,y$ を基底とする自由加群で，ノルム $N(h)=h\\,\\sigma(h)$ が乗法的．$\\mathfrak p^2=(x-1)$ からノルム次数を比べる．"
+   "tex": "$\\mathfrak p=(h)$ なら，$\\mathfrak p^2=(x-1)$ から $h^2$ は $x-1$ の単数倍になり，$N(h)$ は $x$ の1次式でなければならない．一方，$N(h)$ の次数は，曲線の式が3次であるために，$1$ になれない．"
   },
   "methods": [],
   "tags": [
@@ -6498,23 +6556,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "2元 n 次形式の重根軌跡：判別式・3重根・2つの2重根の次数",
-  "topic": "2元 n 次形式の重根軌跡：判別式・3重根・2つの2重根の次数",
+  "theme": "重い根をもつ多項式の集合",
+  "topic": "重い根をもつ多項式の集合",
   "statement": {
-   "tex": "$\\mathcal P\\cong\\mathbb{P}^n$ を $2$ 変数 $n$ 次形式の射影空間とする．\n\\begin{enumerate}\n\\item 重根を持つ形式の軌跡 $\\Delta$ が $\\mathbb{P}^1\\times\\mathbb{P}^{n-2}\\to\\mathcal P$，$(l,g)\\mapsto l^2g$ の像として既約で，次元 $n-1$，次数 $2n-2$ であることを示せ．\n\\item $3$ 重根を持つ形式の軌跡 $\\Delta_3$（$n\\ge3$）の次元と次数を求めよ．$n=3$ では何という曲線か．\n\\item $n=4$ で $l^2m^2$ の形の形式全体の次元と次数を求めよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とし，$V_n$ を，複素数を係数とする $n$ 次以下の多項式（$0$ を含む）の全体とする．$2\\le k\\le n$ とし，$0$ でない $f\\in V_n$ が，ある $a\\in\\mathbb C$ について $(x-a)^k$ で割り切れるとき，$f$ は $k$ 重以上の根をもつという．$f_1,\\dots,f_k\\in V_n$ に対し，$f_j$ の $i-1$ 階の導関数を $(i,j)$ 成分とする $k$ 次の行列の行列式を $w(x)$ とする．\n\\begin{enumerate}\n\\item $f_1,\\dots,f_k$ が1次独立であるとする．$w$ は，$0$ でない，$k(n-k+1)$ 次以下の多項式であることを示せ．\n\\item $f_1,\\dots,f_k$ が1次独立であるとする．$c_1f_1+\\dots+c_kf_k$（$(c_1,\\dots,c_k)\\ne(0,\\dots,0)$）が $(x-a)^k$ で割り切れるような $c_1,\\dots,c_k$ があることは，$w(a)=0$ と同値であることを示せ．\n\\item $n=3$，$k=2$ とする．$f_1=x^3+1$，$f_2=x^2$ について，$c_1f_1+c_2f_2$ が $2$ 重以上の根をもつような比 $c_1:c_2$ をすべて求めよ．\n\\item $V_4$ の $0$ でない多項式 $f=a_4x^4+a_3x^3+a_2x^2+a_1x+a_0$ で，$V_2$ の多項式の2乗の定数倍であり，$a_4=a_0$，$a_2=0$ をみたすものを，定数倍を除いてすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 写像は双有理（一般の元の重根は一つ）で像は既約．超平面の引き戻しは $2h_1+h_2$，$\\deg=\\int(2h_1+h_2)^{n-1}=2(n-1)$．　(2) $(l,g)\\mapsto l^3g$ で次元 $n-2$，$\\deg=\\int(3h_1+h_2)^{n-2}=3(n-2)$．$n=3$ ではねじれ $3$ 次曲線（$l^3$ 全体）．　(3) $\\mathbb{P}^1\\times\\mathbb{P}^1\\to\\mathbb{P}^4$ は一般に $2:1$，$\\frac12\\int(2h_1+2h_2)^2=4$，次元 $2$．"
+   "tex": "(1)(2) 証明 (3) $0:1$ と，$1:\\left(-\\dfrac{3\\alpha}2\\right)$（$\\alpha$ は $2$ の3乗根の $3$ 個） (4) $(x^2\\pm\\sqrt2\\,x-1)^2$，$(x^2\\pm\\sqrt2\\,ix+1)^2$ の $4$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "パラメータ空間からの写像の次数で像の次数を計算する．"
+    "tex": "(1) $f_1,\\dots,f_k$ の張る空間の基底をとりかえると，$w$ は $0$ でない定数倍になるだけなので，$f_j$ の次数 $d_j$ がすべて異なり，最高次の係数が $1$ であるとしてよい（次数が等しい2つがあれば，一方から他方の定数倍を引いて次数を下げることをくり返す）．$w$ の展開の各項の次数は $\\sum d_j-(0+1+\\dots+(k-1))$ 以下で，この次数の係数は，$d_j(d_j-1)\\cdots(d_j-i+2)$ を $(i,j)$ 成分とする行列の行列式である．第 $i$ 行は，$d_j$ の $i-1$ 次式（最高次の係数は $1$）の値なので，これは，ファンデルモンドの行列式 $\\prod_{i<j}(d_j-d_i)\\ne0$ に等しい．よって $w\\ne0$ で，$d_j$ は異なる $n$ 以下の整数だから\n\\[\\deg w=\\sum_jd_j-\\frac{k(k-1)}2\\le\\{n+(n-1)+\\dots+(n-k+1)\\}-\\frac{k(k-1)}2=k(n-k+1).\\]\n\n(2) $f$ が $(x-a)^k$ で割り切れることは，$f(a)=f'(a)=\\dots=f^{(k-1)}(a)=0$ と同値である．$f=\\sum c_jf_j$ とすると，これは，$c_1,\\dots,c_k$ についての連立1次方程式 $\\sum_jf_j^{(i-1)}(a)c_j=0$（$i=1,\\dots,k$）で，$(0,\\dots,0)$ 以外の解があることは，係数の行列式 $w(a)$ が $0$ であることと同値である．\n\n(3) $w=f_1f_2'-f_1'f_2=(x^3+1)2x-3x^2\\cdot x^2=x(2-x^3)$ である．(2) から，$2$ 重以上の根は，$x=0$ か，$x^3=2$ をみたす $x=\\alpha$ に限る．$x=0$ のとき，$f_1(0)=1$ から $c_1=0$ で，比は $\\boldsymbol{0:1}$．$x=\\alpha$ のとき，$c_1f_1(\\alpha)+c_2f_2(\\alpha)=3c_1+\\alpha^2c_2=0$ から $\\frac{c_2}{c_1}=-\\frac3{\\alpha^2}=-\\frac{3\\alpha}{\\alpha^3}=-\\frac{3\\alpha}2$．よって，比は $\\boldsymbol{1:\\left(-\\frac{3\\alpha}2\\right)}$（$\\alpha$ は $2$ の3乗根の $3$ 個）である．\n\n(4) $f$ は，$(ax^2+bx+c)^2$ の定数倍で\n\\[(ax^2+bx+c)^2=a^2x^4+2abx^3+(b^2+2ac)x^2+2bcx+c^2.\\]\n条件は $a^2=c^2$，$b^2=-2ac$ である．$a=0$ なら $c=0$，$b=0$ となるので，$a\\ne0$ で，定数倍を除いて $a=1$ としてよい．$c=-1$ なら $b=\\pm\\sqrt2$，$c=1$ なら $b=\\pm\\sqrt2\\,i$．よって，$\\boldsymbol{(x^2\\pm\\sqrt2\\,x-1)^2}$，$\\boldsymbol{(x^2\\pm\\sqrt2\\,ix+1)^2}$ の $4$ 個である．"
    }
   ],
   "idea": {
-   "tex": "パラメータ空間からの写像の次数で像の次数を計算する．"
+   "tex": "(1) では，$f_1,\\dots,f_k$ を，1次結合でおきかえて，次数がすべて異なるようにする．(2) では，$f$ が $(x-a)^k$ で割り切れることを，$k-1$ 階までの導関数の値で表す．"
   },
   "methods": [],
   "tags": [
@@ -6780,23 +6838,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "2次正方行列のべき零錐：A^2 の成分の生成するイデアルと根基",
-  "topic": "2次正方行列のべき零錐：A^2 の成分の生成するイデアルと根基",
+  "theme": "$A^2=O$ で定まるイデアル",
+  "topic": "$A^2=O$ で定まるイデアル",
   "statement": {
-   "tex": "$R=\\mathbb{C}[a,b,c,d]$，$A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ とし，$I$ を $A^2$ の 4 成分で生成されるイデアルとする．$X=V(I)\\subset\\mathbb{A}^4$，$J=I(X)$ とおく．\n\\begin{enumerate}\n\\item $X=\\{\\operatorname{tr}A=\\det A=0\\}$ であり，既約な 2 次元多様体であることを示せ．\n\\item $J=(a+d,\\ ad-bc)$ であり，$I\\ne J$ を示せ．\n\\item $(a+d)^m\\in I$ となる最小の $m$ と，$(ad-bc)^m\\in I$ となる最小の $m$ を求めよ．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb C[a,b,c,d]$，$A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ とし，$A^2$ の $4$ つの成分で生成される $R$ のイデアルを $I$ とする．$X\\subset\\mathbb C^4$ を，$I$ のすべての元の共通零点の全体とし，$J$ を，$X$ の上で $0$ となる多項式の全体とする．$t=a+d$，$D=ad-bc$ とおく．\n\\begin{enumerate}\n\\item $X=\\{t=D=0\\}$ を示せ．また，$J=(t,D)$ で，$J$ は素イデアルであることを示せ．\n\\item $t^m\\in I$ となる最小の正の整数 $m$ を求めよ．\n\\item $D^m\\in I$ となる最小の正の整数 $m$ を求めよ．\n\\item $R/I$ の，$m$ 次の斉次式で代表される元の全体の，$\\mathbb C$ 上の次元を，すべての $m\\ge0$ について求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $A^2=(\\operatorname{tr}A)A-(\\det A)I$ よりべき零 $\\iff$ 固有値が 0．$d=-a$ を代入すると $a^2+bc=0$ で，これは $\\mathbb{A}^3$ の既約な 2 次錐．　(2) $(a+d,ad-bc)$ による商は $\\mathbb{C}[a,b,c]/(a^2+bc)$ で整域なので素イデアル，よって $J$ に一致．$I$ は 2 次斉次元で生成されるので 1 次の $a+d$ を含まない．　(3) $(a+d)^2\\notin I$，$(a+d)^3\\in I$ より $m=3$．$ad-bc\\notin I$，$(ad-bc)^2\\in I$ より $m=2$．"
+   "tex": "(1) 証明 (2) $3$ (3) $2$ (4) $m=0$ のとき $1$，$m=1$ のとき $4$，$m=2$ のとき $6$，$m\\ge3$ のとき $2m+1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ケーリー・ハミルトンで $A^2$ を $\\operatorname{tr},\\det$ で書き，次数の比較とグレブナー基底で判定．"
+    "tex": "ケーリー・ハミルトンの定理から $A^2=tA-DE$ なので\n\\[I=(ta-D,\\ tb,\\ tc,\\ td-D).\\qquad\\cdots(*)\\]\n\n(1) $t=D=0$ なら $A^2=O$ である．逆に，$A^2=O$ なら，$A$ の固有値はすべて $0$ なので，$t=D=0$ である．よって $X=\\{t=D=0\\}$ である．$d=-a$ を代入して，$R/(t,D)\\cong\\mathbb C[a,b,c]/(a^2+bc)$ である．$a^2+bc$ は，$b$ の1次式で，係数 $c$ と $a^2$ は共通因子をもたないので，既約である．よって，$R/(t,D)$ は整域で，$(t,D)$ は素イデアルである．ヒルベルトの零点定理から，$J$ は $(t,D)$ の根基で，$(t,D)$ に等しい．\n\n(2)(3) $R/I$ での等式を $\\equiv$ で表す．$(*)$ から\n\\[ta\\equiv td\\equiv D,\\qquad tb\\equiv tc\\equiv0,\\qquad t^2=ta+td\\equiv2D.\\]\n$tD=tad-tbc\\equiv(ta)d\\equiv Dd$ で，同じように $tD\\equiv Da$ である．加えて，$2tD\\equiv D(a+d)=tD$ なので\n\\[tD\\equiv0,\\qquad Da\\equiv Dd\\equiv0,\\qquad Db\\equiv(ta)b=a(tb)\\equiv0,\\qquad Dc\\equiv0.\\qquad\\cdots(**)\\]\nよって，$t^3\\equiv2tD\\equiv0$，$D^2\\equiv(Da)d-(Db)c\\equiv0$ である．\n\n$I$ の2次の斉次式は，$(*)$ の4つの生成元の1次結合 $t(\\alpha a+\\beta b+\\gamma c+\\delta d)-(\\alpha+\\delta)D$ である．$D\\in I$ とすると，$t(\\alpha a+\\beta b+\\gamma c+\\delta d)=(1+\\alpha+\\delta)D$ となる．$D=ad-bc$ は $t$ で割り切れない（$d=-a$ とすると $-a^2-bc\\ne0$）ので，$1+\\alpha+\\delta=0$，$\\alpha=\\beta=\\gamma=\\delta=0$ となって矛盾する．よって，$D\\notin I$ で，$t^2\\equiv2D$ から $t^2\\notin I$，したがって $t\\notin I$ である．以上から，(2) は $\\boldsymbol3$，(3) は $\\boldsymbol2$ である．\n\n(4) $m$ 次の部分の次元は，$R/J$ と $J/I$ の $m$ 次の部分の次元の和である．$R/J\\cong\\mathbb C[a,b,c]/(a^2+bc)$ では，$a^2$ を $-bc$ でおきかえると，$b^ic^j$（$i+j=m$）と $ab^ic^j$（$i+j=m-1$）が $m$ 次の部分の基底になる（$a$ について2次以上の項を割り算で消した余りはただ1つに決まる）ので，次元は $(m+1)+m=2m+1$ である．\n\n$J/I$ は $t$ と $D$ で生成される．1次の部分は $t$ で張られ，$I$ に1次式はないので，次元は $1$ である．2次の部分は，$ta,tb,tc,td,D$ で張られ，$D$ の定数倍だけになり，$D\\not\\equiv0$ なので，次元は $1$ である．$t$ と2次式の積は，$ta\\equiv td\\equiv D$，$tb\\equiv tc\\equiv0$ により $D$ と1次式の積になり，これは $(**)$ から $0$ なので，3次以上の部分は $0$ である．\n\nよって，$\\boldsymbol{m=0}$ \\textbf{のとき} $\\boldsymbol1$，$\\boldsymbol{m=1}$ \\textbf{のとき} $\\boldsymbol4$，$\\boldsymbol{m=2}$ \\textbf{のとき} $\\boldsymbol6$，$\\boldsymbol{m\\ge3}$ \\textbf{のとき} $\\boldsymbol{2m+1}$ である．"
    }
   ],
   "idea": {
-   "tex": "ケーリー・ハミルトンで $A^2$ を $\\operatorname{tr},\\det$ で書き，次数の比較とグレブナー基底で判定．"
+   "tex": "$A^2=tA-DE$ を使って $I$ の生成元を $t,D$ で表し，$R/I$ での関係式を導く．(4) では，$R/J$ と $J/I$ に分けて次元を求める．"
   },
   "methods": [],
   "tags": [
@@ -7250,23 +7308,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "自由結合環 $\\mathbb Z\\langle x,y\\rangle$ は $\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ を含む（$x_k=xy^k$ で単語が一意に読める），可換多項式環では不成立",
-  "topic": "自由結合環 $\\mathbb Z\\langle x,y\\rangle$ は $\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ を含む（$x_k=xy^k$ で単語が一意に読める），可換多項式環では不成立",
+  "theme": "非可換多項式環の部分環",
+  "topic": "非可換多項式環の部分環",
   "statement": {
-   "tex": "$R=\\mathbb Z\\langle x,y\\rangle$ を 2 元の自由結合環とする．\n\\begin{enumerate}\n  \\item $u_k=xy^k$（$k=1,\\dots,n$）が生成する部分環が $n$ 元の自由結合環と同型であることを示せ．\n  \\item 可換な多項式環 $\\mathbb Z[x,y]$ は 3 変数の多項式環を部分環として含むか（超越次数で）判定せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ を，$x_1,\\dots,x_n$ の単語（積の順序を区別し，空の単語 $1$ を含む）の全体を $\\mathbb Z$ 上の基底とし，単語をつなぐことを積とする環とする．\n\\begin{enumerate}\n\\item $\\mathbb Z\\langle x,y\\rangle$ の中で，$u_k=xy^k$（$k=1,\\dots,n$）と $1$ が生成する部分環は，$\\mathbb Z\\langle x_1,\\dots,x_n\\rangle$ と同型であることを示せ．\n\\item 可換な多項式環 $\\mathbb Z[x,y]$ は，$3$ 変数の多項式環 $\\mathbb Z[x_1,x_2,x_3]$ と同型な部分環を含むか．\n\\item $\\mathbb Z\\langle x,y\\rangle$ の中で，$x,\\ xy,\\ yx$ と $1$ が生成する部分環は，$x_1\\mapsto x$，$x_2\\mapsto xy$，$x_3\\mapsto yx$ により $\\mathbb Z\\langle x_1,x_2,x_3\\rangle$ と同型になるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u$ の単語は $x$ の位置で区切られ，元の添字列が一意に読み取れる　(2) 含まない（3 元は代数的に従属）"
+   "tex": "(1) 証明 (2) 含まない (3) ならない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\mathbb Q(x,y)$ の超越次数は 2．"
+    "tex": "(1) $\\Phi:\\mathbb Z\\langle x_1,\\dots,x_n\\rangle\\to\\mathbb Z\\langle x,y\\rangle$ を，$\\Phi(x_k)=u_k$ で定まる環準同型とする．像は $1,u_1,\\dots,u_n$ の生成する部分環なので，$\\Phi$ が単射であることを示せばよい．\n\n$\\Phi$ は，単語 $x_{k_1}x_{k_2}\\cdots x_{k_r}$ を，単語 $xy^{k_1}xy^{k_2}\\cdots xy^{k_r}$ に写す．この単語から，$x$ の個数として $r$ が，$i$ 番目の $x$ のすぐ後に続く $y$ の個数として $k_i$ が読み取れる．よって，$\\Phi$ は，異なる単語を異なる単語に写す．$\\mathbb Z\\langle x,y\\rangle$ の異なる単語は1次独立なので，$\\Phi$ は単射である．\n\n(2) $\\mathbb Z[x_1,x_2,x_3]$ と同型な部分環があるとすると，$x_1,x_2,x_3$ に対応する3つの元 $p_1,p_2,p_3$ は，整数係数の $0$ でない多項式の関係をもたない．分母を払えば，$\\mathbb Q$ 上でも代数的に独立である．しかし，$\\mathbb Q(x,y)$ の $\\mathbb Q$ 上の超越次数は $2$ なので，$3$ つの元は代数的に従属で，矛盾する．よって，\\textbf{含まない}．\n\n(3) $x\\cdot yx=xyx=xy\\cdot x$ なので，$x_1x_3$ と $x_2x_1$ は，どちらも単語 $xyx$ に写る．$x_1x_3\\ne x_2x_1$ なので，この写像は単射でなく，同型に\\textbf{ならない}．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\mathbb Q(x,y)$ の超越次数は 2．"
+   "tex": "$u_k$ をいくつかつないだ単語は，$x$ の位置で区切れば，どの $u_k$ をどの順につないだかが分かる．このように読み方が1通りなら，異なる積は異なる単語になり，1次独立になる．"
   },
   "methods": [],
   "tags": [
@@ -7391,23 +7449,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "錐の次数と射影の写像度：次数が下がる例",
-  "topic": "錐の次数と射影の写像度：次数が下がる例",
+  "theme": "空間の3次曲線の射影",
+  "topic": "空間の3次曲線の射影",
   "statement": {
-   "tex": "$Z\\subset\\mathbb{P}^n$ を次数 $d$ の射影多様体，$P\\notin Z$，$PZ$ を $P$ と $Z$ の点を結ぶ直線の和とする．\n\\begin{enumerate}\n\\item $\\deg(PZ)\\cdot\\deg(\\pi_P|_Z)=d$（$\\pi_P$ は $P$ からの射影）を説明し，$\\deg(PZ)\\le d$ を導け．\n\\item $Z=\\{x_0x_1=x_2^2,\\ x_3=0\\}\\subset\\mathbb{P}^3$，$P=(1:-1:0:0)$ のとき $PZ$ とその次数を求めよ．\n\\item 捩れ $3$ 次曲線と一般の点 $P$ では $\\deg(PZ)=3$ となることを説明せよ．\n\\end{enumerate}"
+   "tex": "複素数体の上で考える．$\\nu(s,t)=(s^3,s^2t,st^2,t^3)$ とし，$C=\\{[\\nu(s,t)]\\mid[s:t]\\in\\mathbb P^1\\}\\subset\\mathbb P^3$ とする．$C$ の異なる2点を結ぶ直線を割線，$\\frac{\\partial\\nu}{\\partial s}(s,t)$ と $\\frac{\\partial\\nu}{\\partial t}(s,t)$ の張る直線を，点 $[\\nu(s,t)]$ での $C$ の接線という．$P=[p_0:p_1:p_2:p_3]$ を，$C$ に属さない点とする．\n\\begin{enumerate}\n\\item 2次式 $q(s,t)=as^2+bst+ct^2$ で，$ap_0+bp_1+cp_2=0$，$ap_1+bp_2+cp_3=0$ をみたすものは，定数倍を除いて，ちょうど1つあることを示せ．\n\\item $P$ を通る $C$ の割線または接線は，合わせてちょうど1本であることを示せ．また，それが接線であるための条件を，$p_0,p_1,p_2,p_3$ の方程式で表せ．\n\\item $[x_0:x_1:x_2:x_3]\\mapsto[x_0+x_3:x_1:x_2]$ による $C$ の像と，$[x_0:x_1:x_2:x_3]\\mapsto[x_0:x_2:x_3]$ による $C$ の像を，それぞれ，$\\mathbb P^2$ の曲線の方程式で表せ．\n\\item $P$ と $C$ の点を結ぶ直線の和集合は，既約な3次の斉次式の零点の全体であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $PZ$ の一般の超平面切断は，$P$ を通らない超平面上で $\\pi_P(Z)$ の錐の切断となり，$\\deg PZ=\\deg\\pi_P(Z)$．射影公式で $\\deg\\pi_P(Z)\\cdot\\deg(\\pi_P|_Z)=d$．　(2) $P$ は平面 $x_3=0$ 上で $2$ 次曲線外（$x_0x_1=-1\\ne0$）．$PZ$ は平面 $x_3=0$ で次数 $1$（射影は $2$ 対 $1$）．　(3) 一般の点からの射影は双有理（結節点をもつ平面 $3$ 次曲線へ）なので次数 $3$．"
+   "tex": "(1) 証明 (2) 証明，$(p_0p_3-p_1p_2)^2=4(p_0p_2-p_1^2)(p_1p_3-p_2^2)$ (3) $\\mathbb P^2$ の座標を $[X:Y:Z]$ として，$XYZ=Y^3+Z^3$，$XZ^2=Y^3$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "錐の次数は射影像の次数で，射影の写像度だけ下がる．"
+    "tex": "(1) 条件は，$(a,b,c)$ が $(p_0,p_1,p_2)$ と $(p_1,p_2,p_3)$ に直交することである．この2つのベクトルが1次独立なら，解は1次元である．1次従属であるとする．$(p_0,p_1,p_2)=0$ なら，$P=[0:0:0:1]\\in C$ で，仮定に反する．そうでなければ，$(p_1,p_2,p_3)=\\lambda(p_0,p_1,p_2)$ と書け，$P=[1:\\lambda:\\lambda^2:\\lambda^3]\\in C$ となって，仮定に反する．よって，解は定数倍を除いてちょうど1つである．\n\n(2) $q=as^2+bst+ct^2\\ne0$ に対し，$\\mathbb C^4$ の部分空間\n\\[W_q=\\{x\\mid ax_0+bx_1+cx_2=0,\\ ax_1+bx_2+cx_3=0\\}\\]\nを考える．2つの式は1次独立（$a,b,c$ の中で $0$ でない最初のものの位置がずれる）なので，$\\dim W_q=2$ である．$x=\\nu(s,t)$ を代入すると，左辺は $s\\,q(s,t)$，$t\\,q(s,t)$ となる．\n\n$q$ が異なる2根 $[s_1:t_1],[s_2:t_2]\\in\\mathbb P^1$ をもつとき，$\\nu(s_1,t_1),\\nu(s_2,t_2)\\in W_q$ で，この2つは1次独立だから（$C$ の異なる点なので），$W_q$ は，2点を結ぶ割線を表す．$q$ が重根 $[s_1:t_1]$ をもつとき，$q$ とその1階の偏導関数は $(s_1,t_1)$ で $0$ なので，$sq,tq$ の偏導関数も $0$ で，$\\frac{\\partial\\nu}{\\partial s}(s_1,t_1),\\frac{\\partial\\nu}{\\partial t}(s_1,t_1)\\in W_q$．これらは $(3s^2,2st,t^2,0)$，$(0,s^2,2st,3t^2)$ で，1次独立だから，$W_q$ は $[\\nu(s_1,t_1)]$ での接線を表す．\n\n$C$ の点の組（異なる2点，または重複した1点）に，それを根とする $q$ を対応させると，どの割線，接線も，ある $q$ により $W_q$ で表される．$P\\in W_q$ は，$q$ が $P$ について (1) の条件をみたすことと同じである．よって，(1) から，$P$ を通る割線または接線を表す $q$ は，定数倍を除いてちょうど1つで，そのような直線は，ちょうど1本である．また，それが接線であるのは，$q$ が重根をもつときに限る．\n\n(1) の解は，2つのベクトルの外積 $(a,b,c)=(p_1p_3-p_2^2,\\ p_1p_2-p_0p_3,\\ p_0p_2-p_1^2)$ である．接線であることは $b^2=4ac$，すなわち\n\\[\\boldsymbol{(p_0p_3-p_1p_2)^2=4(p_0p_2-p_1^2)(p_1p_3-p_2^2)}\\]\nと同値である．\n\n(3) 1つ目の像は，$X=s^3+t^3$，$Y=s^2t$，$Z=st^2$ で，$YZ=s^3t^3$，$Y^3+Z^3=s^3t^3(s^3+t^3)$ から，$XYZ=Y^3+Z^3$ をみたす．逆に，$XYZ=Y^3+Z^3$ とする．$Y=0$ なら $Z=0$ で，$[1:0:0]$ は $[s:t]=[1:0]$ の像である．$Y\\ne0$ なら $Z\\ne0$（$Z=0$ なら $Y=0$）で，$[s:t]=[Y:Z]$ とすると，像は $[Y^3+Z^3:Y^2Z:YZ^2]=[XYZ:Y^2Z:YZ^2]=[X:Y:Z]$．よって，像は $\\boldsymbol{XYZ=Y^3+Z^3}$ である．\n\n2つ目の像は，$X=s^3$，$Y=st^2$，$Z=t^3$ で，$XZ^2=s^3t^6=Y^3$．逆に，$XZ^2=Y^3$ で，$Z=0$ なら $Y=0$ で，$[1:0:0]$ は $[1:0]$ の像，$Z\\ne0$ なら，$[s:t]=[Y:Z]$ の像は $[Y^3:YZ^2:Z^3]=[X:Y:Z]$．よって，像は $\\boldsymbol{XZ^2=Y^3}$ である．\n\n(4) $s,t$ の正則な1次変換 $g$ について，$s^3,s^2t,st^2,t^3$ は3次式の全体の基底なので，$\\nu(g(s,t))=\\rho(g)\\nu(s,t)$ となる正則な行列 $\\rho(g)$ がある．$\\rho(g)$ は $C$ を $C$ に写し，割線を割線に，接線を接線に写す．示す性質は，$\\mathbb P^3$ の1次変換で変わらないので，$P$ を $\\rho(g)P$ に替えてよい．\n\n$P$ が割線の上にあるとき，2つの交点のパラメータを $[1:0],[0:1]$ に移して，$P=[p_0:0:0:p_3]$ としてよい．$P\\notin C$ から $p_0p_3\\ne0$．$(s,t)\\mapsto(\\lambda s,t)$ により $p_0$ は $\\lambda^3$ 倍になるので，$P=[1:0:0:-1]$ としてよい．$P$ が接線の上にあるとき，接点のパラメータを $[1:0]$ に移すと，接線は $(1,0,0,0),(0,1,0,0)$ で張られ，$P=[p_0:p_1:0:0]$，$p_1\\ne0$．$(s,t)\\mapsto(s+\\lambda t,t)$ により，$s^3$ は $s^3+3\\lambda s^2t+\\cdots$，$s^2t$ は $s^2t+\\cdots$ になるので，$P$ は $[p_0+3\\lambda p_1:p_1:0:0]$ に移る．よって，$P=[0:1:0:0]$ としてよい．\n\n(3) の2つの写像を $\\pi$ とすると，$\\pi$ は，それぞれ，$P=[1:0:0:-1]$，$P=[0:1:0:0]$ だけで定まらず，$x,x'\\ne P$ について，$\\pi(x)=\\pi(x')$ は，$x,x',P$ が1直線上にあることと同値である．よって，$P$ と $C$ の点を結ぶ直線の和集合は，$P$ と，$\\pi(x)\\in\\pi(C)$ となる $x$ の全体で，$\\pi(C)$ の方程式 $F(X,Y,Z)=0$ に $\\pi$ の1次式を代入した3次式の零点の全体である．代入する3つの1次式は1次独立なので，$F$ が既約なら，この3次式も既約である（1次式を座標にとりかえられる）．$F=XYZ-Y^3-Z^3$ は，$X$ について1次で，係数 $YZ$ と $Y^3+Z^3$ は共通因子をもたないので既約，$F=XZ^2-Y^3$ も，$Z^2$ と $Y^3$ が共通因子をもたないので既約である．"
    }
   ],
   "idea": {
-   "tex": "錐の次数は射影像の次数で，射影の写像度だけ下がる．"
+   "tex": "(2) では，$q$ の根が，$P$ を通る割線と $C$ の交点のパラメータになる．(4) では，$s,t$ の1次変換を使って，$P$ を (3) の2つの場合に帰着させる．"
   },
   "methods": [],
   "tags": [
@@ -7671,25 +7729,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-10",
-  "level": 4,
+  "level": 3,
   "minutes": 35,
-  "theme": "C[x,y]/(x^2-y^m) の分類を Tjurina 数で行い，Tjurina 数が等しい x^2-y^7 と x^3-y^4 を重複度で区別する",
-  "topic": "C[x,y]/(x^2-y^m) の分類を Tjurina 数で行い，Tjurina 数が等しい x^2-y^7 と x^3-y^4 を重複度で区別する",
+  "theme": "平面曲線の座標環を区別する不変量",
+  "topic": "平面曲線の座標環を区別する不変量",
   "statement": {
-   "tex": "$R_m=\\mathbb{C}[x,y]/(x^2-y^m)$ とする．\n\\begin{enumerate}\n\\item $R_m$ が整域になる $m$ を答えよ．\n\\item $m\\ge2$ のとき $\\dim_{\\mathbb{C}}\\mathbb{C}[x,y]/(x^2-y^m,\\,x,\\,y^{m-1})$（Tjurina 数）を求め，$R_1,\\dots,R_6$ が互いに同型でないことを示せ．\n\\item $\\mathbb{C}[x,y]/(x^2-y^7)$ と $\\mathbb{C}[x,y]/(x^3-y^4)$ はどちらも整域で Tjurina 数が等しいが同型でないことを，特異点での $\\dim\\mathfrak{m}^2/\\mathfrak{m}^3$ を比べて示せ．\n\\end{enumerate}"
+   "tex": "$f\\in\\mathbb C[x,y]$ に対し $R_f=\\mathbb C[x,y]/(f)$，$\\tau(f)=\\dim_{\\mathbb C}\\mathbb C[x,y]/(f,f_x,f_y)$ とおく（$f_x,f_y$ は偏微分）．微分加群 $\\Omega_{R_f}$ が $(R_f\\,dx\\oplus R_f\\,dy)/(f_x\\,dx+f_y\\,dy)$ であることと，有限表示加群のフィッティングイデアルが表示のとり方によらないことは用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb C[x,y]/(x^2-y^m)$ が整域になる正の整数 $m$ をすべて求めよ．\n\\item $R_f\\cong R_g$（$\\mathbb C$ 代数の同型）なら $\\tau(f)=\\tau(g)$ であることを示し，$m=1,2,\\dots,6$ についての $\\mathbb C[x,y]/(x^2-y^m)$ が互いに同型でないことを導け．\n\\item $\\mathbb C[x,y]/(x^2-y^7)$ と $\\mathbb C[x,y]/(x^3-y^4)$ は，どちらも整域で $\\tau$ が等しいが，同型でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x^2-y^m$ が既約な $m$，すなわち $m$ が奇数．　(2) $m-1$．$R_1\\cong\\mathbb{C}[y]$ は特異点なし，$m\\ge2$ では特異点は原点のみで，その局所環の Tjurina 数 $m-1$ が $1,\\dots,5$ と異なる．　(3) Tjurina 数はともに 6．$x^2-y^7$ では $x^2\\in\\mathfrak{m}^3$ で $\\dim\\mathfrak{m}^2/\\mathfrak{m}^3=2$，$x^3-y^4$ では 3 次以上の関係しかなく $3$．重複度 2 と 3 で異なる．"
+   "tex": "(1) $m$ が奇数 (2) 証明（$\\tau(x^2-y^m)=m-1$） (3) 証明（$\\tau$ はともに $6$．特異点の極大イデアル $\\mathfrak m$ について $\\dim\\mathfrak m^2/\\mathfrak m^3$ が $2$ と $3$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "環同型は特異点を特異点に写し，局所環の不変量を保つ．"
+    "tex": "(1) $\\mathbb C[x,y]$ は一意分解環なので，$R_f$ が整域であることは $f$ が既約であることと同値である．$m$ が偶数なら $x^2-y^m=(x-y^{m/2})(x+y^{m/2})$ で既約でない．$m$ が奇数のとき，$x^2-y^m$ を $x$ の2次式とみると，$y^m$ は $\\mathbb C(y)$ の平方ではない（平方なら $y$ で割り切れる回数が偶数になる）ので，$\\mathbb C(y)$ に根をもたず，$\\mathbb C(y)[x]$ で既約である．$x$ について最高次の係数が $1$ だから，ガウスの補題により $\\mathbb C[x,y]$ でも既約である．よって $\\boldsymbol m$ \\textbf{が奇数}．\n\n(2) $\\Omega_{R_f}$ は，生成元が $dx,dy$ の2つ，関係式が $f_x\\,dx+f_y\\,dy=0$ の1つで表示されるので，1番目のフィッティングイデアル（表示行列 $(f_x\\ f_y)$ の $1$ 次の小行列式で生成されるイデアル）は $(f_x,f_y)R_f$ である．$\\mathbb C$ 代数の同型 $R_f\\cong R_g$ は微分加群の同型を導き，フィッティングイデアルは表示によらないから，$(f_x,f_y)R_f$ を $(g_x,g_y)R_g$ に移す．よって剰余環 $\\mathbb C[x,y]/(f,f_x,f_y)$ と $\\mathbb C[x,y]/(g,g_x,g_y)$ は同型で，$\\tau(f)=\\tau(g)$．\n\n$f=x^2-y^m$ では，$(f,f_x,f_y)=(x^2-y^m,x,y^{m-1})=(x,y^{m-1})$ なので，剰余環は $\\mathbb C[y]/(y^{m-1})$ で，$\\tau(f)=m-1$（$m=1$ なら $0$）．$m=1,\\dots,6$ で値がすべて異なるので，互いに同型でない．\n\n(3) $x^2-y^7$ は (1) により既約である．$x^3-y^4$ は $x$ の3次式で，$y^4$ は $\\mathbb C(y)$ の立方ではない（$4$ は $3$ の倍数でない）から根をもたず，(1) と同じように既約である．よって，どちらも整域である．\n\n$\\tau(x^2-y^7)=\\dim\\mathbb C[x,y]/(x,y^6)=6$．$x^3-y^4$ では $(f,f_x,f_y)=(x^2,y^3)$（$x^3-y^4$ はこのイデアルに入る）なので，$\\tau=2\\cdot3=6$．\n\n$R=R_f$ とする．$R/(f_x,f_y)R$ の極大イデアルは，どちらの例でも原点の $\\mathfrak m=(x,y)R$ だけである．(2) により，同型があれば，$R/(f_x,f_y)R$ の同型を導くので，原点の $\\mathfrak m$ は原点の $\\mathfrak m$ に移り，$\\dim\\mathfrak m^2/\\mathfrak m^3$ は等しくなるはずである．$f\\in(x,y)^2$ なので\n\\[\\mathfrak m^2/\\mathfrak m^3\\cong(x,y)^2/\\bigl((x,y)^3+(f)\\bigr).\\]\n$(x,y)^2/(x,y)^3$ は $x^2,xy,y^2$ の張る3次元の空間である．$f=x^2-y^7$ では $f\\equiv x^2$ なので，次元は $3-1=2$．$f=x^3-y^4$ では $f\\in(x,y)^3$ なので，次元は $3$．よって同型でない．"
    }
   ],
   "idea": {
-   "tex": "環同型は特異点を特異点に写し，局所環の不変量を保つ．"
+   "tex": "環だけから決まる量を見つけるのが要点である．$(f_x,f_y)$ は座標の選び方に依存するように見えるが，$R_f$ の中では微分加群から決まる．$\\tau$ で区別できないときは，特異点での $\\mathfrak m^2/\\mathfrak m^3$ を見る．"
   },
   "methods": [],
   "tags": [
@@ -9459,23 +9517,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Z[\\sqrt{-5}]$ のイデアル分解：$\\mathfrak p=(2,1+\\sqrt{-5})$ は単項でない素イデアルで $(2)=\\mathfrak p^2$，$(3)=\\mathfrak q\\mathfrak q'$，$(6)=\\mathfrak p^2\\mathfrak q\\mathfrak q'$ で元の分解の非一意性が解消される",
-  "topic": "$\\mathbb Z[\\sqrt{-5}]$ のイデアル分解：$\\mathfrak p=(2,1+\\sqrt{-5})$ は単項でない素イデアルで $(2)=\\mathfrak p^2$，$(3)=\\mathfrak q\\mathfrak q'$，$(6)=\\mathfrak p^2\\mathfrak q\\mathfrak q'$ で元の分解の非一意性が解消される",
+  "theme": "$\\mathbb Z[\\sqrt{-5}]$ のイデアルの分解",
+  "topic": "$\\mathbb Z[\\sqrt{-5}]$ のイデアルの分解",
   "statement": {
-   "tex": "$R=\\mathbb Z[\\sqrt{-5}]$ とする．\n\\begin{enumerate}\n  \\item $\\mathfrak p=(2,1+\\sqrt{-5})$ が指数 2 の素イデアルで単項でないことを示せ．\n  \\item $\\mathfrak p^2=(2)$ を示せ．\n  \\item $\\mathfrak q=(3,1+\\sqrt{-5})$，$\\mathfrak q'=(3,1-\\sqrt{-5})$ について $\\mathfrak q\\mathfrak q'=(3)$ を示し，$(6)$ の素イデアル分解を書け．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb Z[\\sqrt{-5}]$ とし，$N(a+b\\sqrt{-5})=a^2+5b^2$（$a,b\\in\\mathbb Z$）とする．$N$ は積を保つ．また\n\\[\\mathfrak p=(2,1+\\sqrt{-5}),\\qquad\\mathfrak q=(3,1+\\sqrt{-5}),\\qquad\\mathfrak q'=(3,1-\\sqrt{-5})\\]\nとする．\n\\begin{enumerate}\n\\item $R/\\mathfrak p$，$R/\\mathfrak q$，$R/\\mathfrak q^\\prime$ を求め，$\\mathfrak p,\\mathfrak q,\\mathfrak q^\\prime$ は素イデアルであることを示せ．\n\\item $\\mathfrak p,\\mathfrak q,\\mathfrak q^\\prime$ は，どれも単項イデアルでないことを示せ．\n\\item $\\mathfrak p^2$，$\\mathfrak q\\mathfrak q^\\prime$，$\\mathfrak p\\mathfrak q$，$\\mathfrak p\\mathfrak q^\\prime$ は，どれも単項イデアルであることを示し，それぞれの生成元を1つ求めよ．\n\\item $6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5})$ は，$6$ を，それ以上分解できない元の積に2通りに分解したものであることを示し，2つの分解が，イデアルの分解としては同じものになることを説明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 下の解説，$(6)=\\mathfrak p^2\\mathfrak q\\mathfrak q'$"
+   "tex": "(1) $R/\\mathfrak p\\cong\\mathbb Z/2\\mathbb Z$，$R/\\mathfrak q\\cong R/\\mathfrak q^\\prime\\cong\\mathbb Z/3\\mathbb Z$，証明 (2) 証明 (3) 順に $2$，$3$，$1+\\sqrt{-5}$，$1-\\sqrt{-5}$ (4) 証明，どちらも $\\mathfrak p^2\\mathfrak q\\mathfrak q^\\prime$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $R/\\mathfrak p\\cong\\mathbb F_2$．単項なら生成元のノルムは 2 だがノルム 2 の元はない．\n(2) $\\mathfrak p^2=(4,2+2\\sqrt{-5},-4+2\\sqrt{-5})\\ni2$ で，すべての生成元が 2 の倍数．\n(3) $\\mathfrak q\\mathfrak q'\\ni9,6$ で $3$ を含む．$(2)(3)=(1+\\sqrt{-5})(1-\\sqrt{-5})$ の両辺が $\\mathfrak p^2\\mathfrak q\\mathfrak q'$．"
+    "tex": "(1) $R\\cong\\mathbb Z[X]/(X^2+5)$ なので\n\\[R/\\mathfrak p\\cong\\mathbb Z[X]/(X^2+5,2,1+X)\\cong\\mathbb Z/(6,2)=\\boldsymbol{\\mathbb Z/2\\mathbb Z}\\]\n（$X=-1$ とすると $X^2+5=6$）．同じように，$R/\\mathfrak q\\cong\\mathbb Z/(6,3)=\\boldsymbol{\\mathbb Z/3\\mathbb Z}$，$R/\\mathfrak q'\\cong\\mathbb Z/(6,3)=\\boldsymbol{\\mathbb Z/3\\mathbb Z}$（$X=1$ とする）．どれも体なので，3つは極大イデアルで，素イデアルである．\n\n(2) $a^2+5b^2=2$，$a^2+5b^2=3$ をみたす整数 $a,b$ はない．$\\mathfrak p=(\\alpha)$ とすると，$2=\\alpha\\beta$，$1+\\sqrt{-5}=\\alpha\\gamma$ となる $\\beta,\\gamma\\in R$ があり，$N(\\alpha)$ は $N(2)=4$ と $N(1+\\sqrt{-5})=6$ の公約数なので，$1$ か $2$ である．$2$ にはならないので $N(\\alpha)=1$，$\\alpha=\\pm1$ となり，$\\mathfrak p=R$ で，(1) に反する．$\\mathfrak q=(\\alpha)$ とすると，$N(\\alpha)$ は $9$ と $6$ の公約数で，$1$ か $3$ だが，$3$ にはならないので，同じように $\\mathfrak q=R$ となり矛盾する．$\\mathfrak q'$ も同じである．\n\n(3) $\\omega=1+\\sqrt{-5}$，$\\overline\\omega=1-\\sqrt{-5}$ とおくと，$\\omega+\\overline\\omega=2$，$\\omega\\overline\\omega=6$ である．また，$\\overline\\omega=2-\\omega\\in\\mathfrak p$ なので，$\\mathfrak p=(2,\\overline\\omega)$ でもある．\n\n・$\\mathfrak p^2=(2,\\omega)(2,\\overline\\omega)=(4,2\\omega,2\\overline\\omega,6)$．生成元はすべて $2$ の倍数で，$6-4=2$ を含むので，$\\mathfrak p^2=\\boldsymbol{(2)}$．\n\n・$\\mathfrak q\\mathfrak q'=(3,\\omega)(3,\\overline\\omega)=(9,3\\omega,3\\overline\\omega,6)$．生成元はすべて $3$ の倍数で，$9-6=3$ を含むので，$\\mathfrak q\\mathfrak q'=\\boldsymbol{(3)}$．\n\n・$\\mathfrak p\\mathfrak q=(2,\\omega)(3,\\omega)=(6,2\\omega,3\\omega,\\omega^2)$．$6=\\omega\\overline\\omega$ なので，生成元はすべて $\\omega$ の倍数で，$3\\omega-2\\omega=\\omega$ を含むので，$\\mathfrak p\\mathfrak q=\\boldsymbol{(1+\\sqrt{-5})}$．\n\n・$\\mathfrak p\\mathfrak q'=(2,\\overline\\omega)(3,\\overline\\omega)$ も，同じ計算で $\\boldsymbol{(1-\\sqrt{-5})}$．\n\n(4) $N(2)=4$，$N(3)=9$，$N(\\omega)=N(\\overline\\omega)=6$ である．これらのどれかが，単元でない2つの元の積になるなら，その2つのノルムは $1$ より大きく，積が $4,9,6$ だから，ノルムが $2$ か $3$ の元があることになり，矛盾する．よって，4つの元はそれ以上分解できない．$R$ の単元は，ノルムが $1$ の $\\pm1$ だけなので，$2$ は $\\pm\\omega,\\pm\\overline\\omega$ と一致せず，2つの分解は本質的に異なる．\n\n(3) から，イデアルとしては\n\\[(2)(3)=\\mathfrak p^2\\cdot\\mathfrak q\\mathfrak q',\\qquad(\\omega)(\\overline\\omega)=\\mathfrak p\\mathfrak q\\cdot\\mathfrak p\\mathfrak q'\\]\nで，どちらも同じ素イデアルの積 $\\boldsymbol{\\mathfrak p^2\\mathfrak q\\mathfrak q'}$ である．2通りの分解は，4つの素イデアルを2つずつまとめる，まとめ方の違いである．"
    }
   ],
   "idea": {
-   "tex": "(1) $R/\\mathfrak p\\cong\\mathbb F_2$．単項なら生成元のノルムは 2 だがノルム 2 の元はない．\n(2) $\\mathfrak p^2=(4,2+2\\sqrt{-5},-4+2\\sqrt{-5})\\ni2$ で，すべての生成元が 2 の倍数．\n(3) $\\mathfrak q\\mathfrak q'\\ni9,6$ で $3$ を含む．$(2)(3)=(1+\\sqrt{-5})(1-\\sqrt{-5})$ の両辺が $\\mathfrak p^2\\mathfrak q\\mathfrak q'$．"
+   "tex": "ノルムが $2$ や $3$ の元はないので，$2,3$ などはそれ以上分解できず，$\\mathfrak p$ なども単項でない．イデアルまで広げると，$2$ や $3$ はさらに分解でき，その組み合わせ方の違いが2通りの分解になる．"
   },
   "methods": [],
   "tags": [
@@ -9882,23 +9940,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "カルタン・ブラウアー・フアの定理と四元数体での具体例",
-  "topic": "カルタン・ブラウアー・フアの定理と四元数体での具体例",
+  "theme": "共役で不変な部分斜体",
+  "topic": "共役で不変な部分斜体",
   "statement": {
-   "tex": "$\\mathbb{H}$ を実四元数体とする．\n\\begin{enumerate}\n\\item $(1+j)\\,i\\,(1+j)^{-1}$ を計算し，部分体 $\\mathbf{R}(i)=\\mathbf{R}+\\mathbf{R}i$ がすべての内部自己同型で不変ではないことを示せ．\n\\item 斜体 $D$ の真の部分斜体 $C$ が $aCa^{-1}=C$ ($\\forall a\\in D^{\\times}$) をみたせば $C$ は $D$ の中心に含まれることを証明せよ．\n\\item $\\mathbf{R}$ を含む $\\mathbb{H}$ の部分斜体で，すべての内部自己同型で不変なものをすべて求めよ．\n\\end{enumerate}"
+   "tex": "積が可換とは限らない体を斜体といい，斜体 $D$ の中心を $Z(D)=\\{z\\in D\\mid\\text{すべての }d\\in D\\text{ について }zd=dz\\}$ とする．$a,c\\in D$，$a\\ne0$ のとき，$aca^{-1}$ を $c$ の共役という．$\\mathbb H=\\mathbb R+\\mathbb Ri+\\mathbb Rj+\\mathbb Rk$ を四元数体とする．元の個数が有限の斜体は可換であることを用いてよい．\n\\begin{enumerate}\n\\item $C$ を $D$ の部分斜体で，$C\\ne D$ とする．$0$ でないすべての $a\\in D$ について $aCa^{-1}=C$ なら，$C\\subset Z(D)$ であることを示せ．\n\\item $\\mathbb R$ を含む $\\mathbb H$ の部分斜体をすべて求めよ．そのうち，$0$ でないすべての $a\\in\\mathbb H$ について $aCa^{-1}=C$ をみたすもの $C$ をすべて求めよ．\n\\item $c\\in D$，$c\\notin Z(D)$ とする．$c$ の共役をすべて含む $D$ の部分斜体は，$D$ だけであることを示せ．\n\\item $c\\in D$，$c\\notin Z(D)$ とする．$c$ の共役は無限個あることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(1+j)^{-1}=(1-j)/2$，$(1+j)i(1-j)=(i-k)(1-j)=-2k$ より値は $-k\\notin\\mathbf{R}(i)$．　(2) $C\\not\\subset Z(D)$ とし $c\\in C$，$a\\in D$ で $aca^{-1}\\ne c$ とする．$c_1=aca^{-1}$，$c_2=(1+a)c(1+a)^{-1}$ は $C$ の元で $(c_2-c_1)a=c-c_2$，$c_2\\ne c_1$ から $a\\in C$．$c$ と可換な $b$ についても $b-a\\in C$ で $b\\in C$．よって $C=D$ となり矛盾．　(3) (2) より不変な真の部分斜体は中心 $\\mathbf{R}$ に含まれるので，$\\mathbf{R}$ を含むものは $\\mathbf{R}$ 自身．答は $\\mathbf{R}$ と $\\mathbb{H}$（$\\mathbf{R}$ を含む条件を外すと $\\mathbf{Q}$ など $\\mathbf{R}$ の任意の部分体も不変）．"
+   "tex": "(1)(3)(4) 証明 (2) $\\mathbb R$，$\\mathbb R+\\mathbb Ru$（$u$ は $u^2=-1$ をみたす $\\mathbb H$ の元），$\\mathbb H$ で，条件をみたすものは $\\mathbb R$ と $\\mathbb H$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$c$ と非可換な元がすべて $C$ に入ることを示し，可換な元は非可換な元との差で処理する．"
+    "tex": "(1) $C\\not\\subset Z(D)$ として，$C=D$ を導く．$c\\in C$，$c\\notin Z(D)$ をとる．$a\\in D$ が $ac\\ne ca$ をみたすとする．$a\\ne0,-1$ なので，$c_1=aca^{-1}$，$c_2=(1+a)c(1+a)^{-1}$ は $C$ の元である．$c_1a=ac$，$c_2(1+a)=c+ac$ から\n\\[(c_2-c_1)a=c-c_2.\\]\n$c_2=c_1$ なら $c=c_2=c_1$ となり，$ac=ca$ に反する．よって $a=(c_2-c_1)^{-1}(c-c_2)\\in C$ である．次に，$b\\in D$ が $bc=cb$ をみたすとする．$c\\notin Z(D)$ なので，$ac\\ne ca$ となる $a$ がある．$a+b$ も $c$ と可換でないので，$a,a+b\\in C$ で，$b\\in C$．よって $C=D$ である．\n\n(2) $C$ を，$\\mathbb R$ を含む $\\mathbb H$ の部分斜体とする．$\\mathbb H$ は，$C$ の元を左から掛けることにより $C$ の上のベクトル空間で，$4=\\dim_{\\mathbb R}\\mathbb H=\\dim_{\\mathbb R}C\\cdot\\dim_C\\mathbb H$．よって，$\\dim_{\\mathbb R}C$ は $1,2,4$ のどれかで，$1,4$ のときは $C=\\mathbb R,\\mathbb H$ である．$2$ のとき，$C$ は，実数でない元を含み，実部を引いて実数倍すると，$u=pi+qj+rk$，$p^2+q^2+r^2=1$ を含む．$u^2=-1$ なので，$C=\\mathbb R+\\mathbb Ru$ である．逆に，$u^2=-1$ なら，$\\mathbb R+\\mathbb Ru$ は $\\mathbb C$ と同型な部分斜体である．よって，部分斜体は $\\boldsymbol{\\mathbb R}$，$\\boldsymbol{\\mathbb R+\\mathbb Ru}$（$\\boldsymbol{u^2=-1}$），$\\boldsymbol{\\mathbb H}$ である．\n\n$Z(\\mathbb H)=\\mathbb R$ なので，(1) から，条件をみたすものは $\\mathbb R$ に含まれるか，$\\mathbb H$ である．よって，$\\boldsymbol{\\mathbb R}$ \\textbf{と} $\\boldsymbol{\\mathbb H}$ である（この2つは条件をみたす）．\n\n(3) $c$ の共役をすべて含む部分斜体全部の共通部分を $C$ とする．$C$ も $c$ の共役をすべて含む部分斜体である．$a\\ne0$ とすると，$aCa^{-1}$ は部分斜体で，$c$ の共役 $c'$ について $c'=a(a^{-1}c'a)a^{-1}\\in aCa^{-1}$ だから，$C\\subset aCa^{-1}$．$a$ を $a^{-1}$ に替えて，$C\\subset a^{-1}Ca$，すなわち $aCa^{-1}\\subset C$．よって $aCa^{-1}=C$ で，$c\\in C$，$c\\notin Z(D)$ だから，(1) により $C=D$ である．\n\n(4) $K=\\{d\\in D\\mid dc=cd\\}$ は $D$ の部分斜体で，$c\\notin Z(D)$ から $K\\ne D$ である．$aca^{-1}=bcb^{-1}$ は $b^{-1}a\\in K$ と同値なので，共役の個数は，$D^\\times=D\\setminus\\{0\\}$ の $aK^\\times$ の形の剰余類の個数に等しい．\n\n$K$ が無限個の元をもつとする．$v\\in D$，$v\\notin K$ をとる．$s,t\\in K$ について，$v+s$ と $v+t$ が同じ剰余類に属せば，$v+s=(v+t)m$，$m\\in K$ で，$v(1-m)=tm-s\\in K$．$m\\ne1$ なら $v\\in K$ となるので，$m=1$，$s=t$ である．よって，剰余類は無限個ある．\n\n$K$ の元が有限個とする．剰余類も有限個なら，$D$ の元は有限個で，$D$ は可換になり，$c\\notin Z(D)$ に反する．よって，どちらの場合も共役は無限個ある．"
    }
   ],
   "idea": {
-   "tex": "$c$ と非可換な元がすべて $C$ に入ることを示し，可換な元は非可換な元との差で処理する．"
+   "tex": "(1) では，$C$ の元 $c$ と可換でない $a$ について，$aca^{-1}$ と $(1+a)c(1+a)^{-1}$ を比べて，$a\\in C$ を導く．(4) では，$c$ と可換な元の全体を $K$ とし，$D$ を $K$ の上のベクトル空間とみる．"
   },
   "methods": [],
   "tags": [
@@ -10117,23 +10175,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "Z[√-2] での具体的なユークリッド除算と Z[√-5], Z[(1+√-19)/2] の非ノルムユークリッド性",
-  "topic": "Z[√-2] での具体的なユークリッド除算と Z[√-5], Z[(1+√-19)/2] の非ノルムユークリッド性",
+  "theme": "虚2次体の整数環での割り算",
+  "topic": "虚2次体の整数環での割り算",
   "statement": {
-   "tex": "虚二次体の整環でノルム $g(a)=a\\bar{a}$ を用いたユークリッド除算を考える．\n\\begin{enumerate}\n\\item $\\mathbf{Z}[\\sqrt{-2}]$ において $a=5+7\\sqrt{-2}$ を $b=1+2\\sqrt{-2}$ で割り，$a=bq+r$，$g(r)<g(b)$ をみたす $q,r$ のうち $g(r)$ が最小のものを求めよ．また $g(r)<g(b)$ をみたす別の組を 1 つ挙げよ．\n\\item $\\mathbf{Z}[\\sqrt{-5}]$ はノルムに関してユークリッド環でないことを，商体の点 $(1+\\sqrt{-5})/2$ を用いて示せ．\n\\item $R_{-19}=\\mathbf{Z}[(1+\\sqrt{-19})/2]$ について，格子点からの最大距離 $r$ を求め，ノルムに関するユークリッド環でないことを示せ．\n\\end{enumerate}"
+   "tex": "$m$ を平方因子をもたない正の整数とし，$\\mathbb Q(\\sqrt{-m})$ の整数環を $R_m$ とする．$m\\equiv3\\pmod4$ のとき $R_m=\\mathbb Z+\\mathbb Z\\,\\dfrac{1+\\sqrt{-m}}2$，それ以外のとき $R_m=\\mathbb Z+\\mathbb Z\\sqrt{-m}$ である．$N(z)=|z|^2$ とする．任意の $\\alpha,\\beta\\in R_m$（$\\beta\\ne0$）に対し，$\\alpha=\\beta q+r$，$N(r)<N(\\beta)$ となる $q,r\\in R_m$ があるとき，$R_m$ は条件 (N) をみたすという．$\\beta\\ne0$ のとき，$R_m/\\beta R_m$ の元の個数は $N(\\beta)$ であることを用いてよい．\n\\begin{enumerate}\n\\item $m=2$，$\\alpha=5+7\\sqrt{-2}$，$\\beta=1+2\\sqrt{-2}$ とする．$\\alpha=\\beta q+r$，$N(r)<N(\\beta)$ となる $q,r\\in R_2$ の組をすべて求めよ．\n\\item $m\\equiv1,2\\pmod4$ のとき，$R_m$ が条件 (N) をみたすような $m$ をすべて求めよ．\n\\item $m\\equiv3\\pmod4$ のとき，$R_m$ が条件 (N) をみたすような $m$ をすべて求めよ．\n\\item $0$ でない $R_{19}$ の元に $0$ 以上の整数を対応させる関数 $g$ で，次の性質をもつものはないことを示せ：任意の $\\alpha,\\beta\\in R_{19}$（$\\beta\\ne0$）に対し，$\\alpha=\\beta q+r$ で，$r=0$ または $g(r)<g(\\beta)$ となる $q,r\\in R_{19}$ がある．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a/b=(11-\\sqrt{-2})/3$．$q=4$，$r=1-\\sqrt{-2}$，$g(r)=3<9$ が最小．別の組 $q=3$，$r=2+\\sqrt{-2}$，$g(r)=6$．　(2) 点 $x=(1+\\sqrt{-5})/2$ から格子 $\\mathbf{Z}+\\mathbf{Z}\\sqrt{-5}$ への距離の 2 乗の最小値は $1/4+5/4=3/2\\ge1$．よって $g(x-x')<1$ となる $x'$ がない．　(3) $r=(1-m)/(4\\sqrt{-m})=20/(4\\sqrt{19})=5/\\sqrt{19}\\approx1.147>1$．外心で条件が破れる．"
+   "tex": "(1) $(q,r)=(4,\\,1-\\sqrt{-2}),\\ (3,\\,2+\\sqrt{-2})$ (2) $m=1,2$ (3) $m=3,7,11$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ユークリッド性は「商体の任意の点が格子点から距離 1 未満」と同値で，基本領域の外接円半径で判定する．"
+    "tex": "(1) $\\frac\\alpha\\beta=\\frac{(5+7\\sqrt{-2})(1-2\\sqrt{-2})}9=\\frac{11-\\sqrt{-2}}3$ である．$q=u+v\\sqrt{-2}$ とすると，条件は $\\left(u-\\frac{11}3\\right)^2+2\\left(v+\\frac13\\right)^2<1$ である．$v=0$ なら $\\left(u-\\frac{11}3\\right)^2<\\frac79$ から $u=3,4$．$v=-1$ なら $\\left(u-\\frac{11}3\\right)^2<\\frac19$ で，$u$ はない．ほかの $v$ では，$2\\left(v+\\frac13\\right)^2>1$ である．よって，$\\boldsymbol{(q,r)=(4,\\,1-\\sqrt{-2}),\\ (3,\\,2+\\sqrt{-2})}$ である．\n\n条件 (N) は，$\\frac\\alpha\\beta$ を考えると，任意の $z\\in\\mathbb Q(\\sqrt{-m})$ に，$|z-q|<1$ となる $q\\in R_m$ があることと同値である．\n\n(2) $R_m$ は，縦と横の長さが $1$ と $\\sqrt m$ の長方形の頂点の全体である．どの点も，それを含む長方形の頂点のどれかとの距離の2乗が $\\frac14+\\frac m4$ 以下で，中心 $\\frac{1+\\sqrt{-m}}2\\in\\mathbb Q(\\sqrt{-m})$ では，最も近い点との距離の2乗が $\\frac{1+m}4$ である．よって，条件は $\\frac{1+m}4<1$，すなわち $m<3$ で，$\\boldsymbol{m=1,2}$ である．\n\n(3) 平面は，$0,1,\\frac{1+\\sqrt{-m}}2$ を頂点とする三角形と，それを平行移動や $180^\\circ$ 回転したものに分けられ，頂点の全体は $R_m$ である．この三角形は，$m\\ge3$ なので鋭角三角形で，外心 $c$ は $\\frac12+yi$ の形で，$\\frac14+y^2=\\left(\\frac{\\sqrt m}2-y\\right)^2$ から $y=\\frac{m-1}{4\\sqrt m}$，外接円の半径 $\\rho$ は\n\\[\\rho^2=\\frac14+\\frac{(m-1)^2}{16m}=\\frac{(m+1)^2}{16m}.\\]\n$c=\\frac12+\\frac{m-1}{4m}\\sqrt{-m}\\in\\mathbb Q(\\sqrt{-m})$ である．\n\n鋭角三角形の点は，3つの頂点のどれかとの距離が $\\rho$ 以下である（外心と各辺の中点を結んで三角形を3つに分けると，頂点 $P$ を含む部分は，外心と $P$ を直径の両端とする円に含まれる）．また，$c$ に最も近い $R_m$ の点との距離は $\\rho$ である．実際，$R_m$ の点の虚部は $\\frac{\\sqrt m}2$ の整数倍で，虚部が $0$ と $\\frac{\\sqrt m}2$ の点で $c$ に最も近いものは3つの頂点で，ほかの点との虚部の差は $\\frac{\\sqrt m}2+y$ 以上または $\\sqrt m-y$ 以上で，$\\frac{\\sqrt m}2+y=\\frac{3m-1}{4\\sqrt m}\\ge\\frac{m+1}{4\\sqrt m}=\\rho$，$\\sqrt m-y=\\frac{3m+1}{4\\sqrt m}>\\rho$ である．\n\nよって，条件は $\\rho<1$，すなわち $m^2-14m+1<0$ で，$m\\le13$．$m\\equiv3\\pmod4$ で平方因子をもたないものは $\\boldsymbol{m=3,7,11}$ である．\n\n(4) そのような $g$ があるとする．$N\\left(u+v\\frac{1+\\sqrt{-19}}2\\right)=\\left(u+\\frac v2\\right)^2+\\frac{19}4v^2$ は，$v\\ne0$ なら $4$ より大きく，$v=0$ なら平方数なので，$N$ の値に $2,3$ はなく，可逆元（$N=1$）は $\\pm1$ だけである．\n\n$0$ でも可逆元でもない元のうち，$g$ の値が最小のものの1つを $\\beta$ とする．任意の $\\alpha$ について，$\\alpha=\\beta q+r$ で，$r=0$ または $g(r)<g(\\beta)$ となるものがあり，$\\beta$ のとり方から，$r$ は $0$ か可逆元，すなわち $0,1,-1$ のどれかである．よって，$R_{19}/\\beta R_{19}$ の元の個数は $3$ 以下で，$N(\\beta)\\le3$ である．$N(\\beta)\\ne0,2,3$ なので $N(\\beta)=1$ となり，$\\beta$ は可逆元となって矛盾する．"
    }
   ],
   "idea": {
-   "tex": "ユークリッド性は「商体の任意の点が格子点から距離 1 未満」と同値で，基本領域の外接円半径で判定する．"
+   "tex": "条件 (N) は，$\\mathbb Q(\\sqrt{-m})$ のどの元にも，距離が $1$ より小さい $R_m$ の点があることと同値である．(4) では，$0$ でも可逆元でもない元のうち，$g$ の値が最小の $\\beta$ をとり，$\\beta$ で割った余りを考える．"
   },
   "methods": [],
   "tags": [
@@ -10493,23 +10551,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "行列式の技法 (ab=b ならば (1-a)b=0) の具体例と有限生成の必要性",
-  "topic": "行列式の技法 (ab=b ならば (1-a)b=0) の具体例と有限生成の必要性",
+  "theme": "$\\mathfrak a\\mathfrak b=\\mathfrak b$ をみたすイデアルと有限生成の仮定",
+  "topic": "$\\mathfrak a\\mathfrak b=\\mathfrak b$ をみたすイデアルと有限生成の仮定",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $R=\\mathbf{Z}/12\\mathbf{Z}$，$\\mathfrak{a}=\\mathfrak{b}=(3)$ とする．$\\mathfrak{a}\\mathfrak{b}=\\mathfrak{b}$ を確かめ，$(1-a)\\mathfrak{b}=0$ をみたす $a\\in\\mathfrak{a}$ をすべて求めよ．\n\\item 可換環 $R$ のイデアル $\\mathfrak{a}$ と有限生成イデアル $\\mathfrak{b}$ について $\\mathfrak{a}\\mathfrak{b}=\\mathfrak{b}$ ならば，$(1-a)\\mathfrak{b}=0$ をみたす $a\\in\\mathfrak{a}$ が存在することを証明せよ．\n\\item 体 $k$ 上の環 $R=\\bigcup_{n\\ge1}k[[t^{1/n}]]$ と，正の位数の元全体 $\\mathfrak{m}$ について $\\mathfrak{m}^2=\\mathfrak{m}$ だが，$(1-a)\\mathfrak{m}=0$ となる $a\\in\\mathfrak{m}$ はないことを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $R=\\mathbb Z/12\\mathbb Z$，$\\mathfrak a=\\mathfrak b=(3)$ とする．$\\mathfrak a\\mathfrak b=\\mathfrak b$ を確かめ，$(1-a)\\mathfrak b=0$ をみたす $a\\in\\mathfrak a$ をすべて求めよ．\n\\item 可換環 $R$ のイデアル $\\mathfrak a$ と，有限生成イデアル $\\mathfrak b$ について，$\\mathfrak a\\mathfrak b=\\mathfrak b$ ならば，$(1-a)\\mathfrak b=0$ をみたす $a\\in\\mathfrak a$ が存在することを示せ．\n\\item $k$ を体とし，環 $R=\\bigcup_{n\\ge1}k[[t^{1/n}]]$ を考える．$0$ と，最低次の項の次数が正である元の全体を $\\mathfrak m$ とする（$\\mathfrak m$ は $R$ のイデアルである）．$\\mathfrak m^2=\\mathfrak m$ だが，$(1-a)\\mathfrak m=0$ となる $a\\in\\mathfrak m$ がないことを示せ．また，$\\mathfrak m$ が有限生成でないことを導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $3\\cdot3=9$，$9\\cdot3=27=3$ より $(9)=(3)$．条件をみたすのは $a=9$ のみ（$9$ は冪等元）．　(2) 生成元 $b_1,\\dots,b_r$ について $b_i=\\sum a_{ij}b_j$ ($a_{ij}\\in\\mathfrak{a}$)．$d=\\det(I-(a_{ij}))$ とすると $db_i=0$ で，$d\\equiv1\\pmod{\\mathfrak{a}}$．$a=1-d$ とおく．　(3) $t^{q}=t^{q/2}t^{q/2}$ より $\\mathfrak{m}=\\mathfrak{m}^2$．$a\\in\\mathfrak{m}$ なら $1-a$ は単数で，$(1-a)\\mathfrak{m}=\\mathfrak{m}\\neq0$．$\\mathfrak{m}$ は有限生成でない．"
+   "tex": "(1) $a=9$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ケーリー・ハミルトン型の行列式の技法で，有限生成性が本質的に使われる．"
+    "tex": "(1) $\\mathfrak a\\mathfrak b=(9)$．$9\\cdot3=27=3$ なので $3\\in(9)$ で，$(9)=(3)$．よって $\\mathfrak a\\mathfrak b=\\mathfrak b$．$a\\in\\{0,3,6,9\\}$ について，$(1-a)\\mathfrak b=0$ は $3(1-a)\\equiv0\\pmod{12}$，すなわち $a\\equiv1\\pmod4$ と同値なので，$\\boldsymbol{a=9}$ だけである．\n\n(2) $\\mathfrak b=(b_1,\\dots,b_r)$ とする．$b_i\\in\\mathfrak b=\\mathfrak a\\mathfrak b$ なので，$b_i=\\sum_ja_{ij}b_j$ となる $a_{ij}\\in\\mathfrak a$ がある．$M=(\\delta_{ij}-a_{ij})$，$b={}^t(b_1,\\dots,b_r)$ とおくと $Mb=0$．左から $M$ の余因子行列を掛けると，$d=\\det M$ として $db=0$，すなわち，すべての $i$ で $db_i=0$．よって $d\\mathfrak b=0$．\n\n$M$ の成分は $\\mathfrak a$ を法として単位行列と等しいので，$d\\equiv1\\pmod{\\mathfrak a}$．$a=1-d$ とおくと，$a\\in\\mathfrak a$ で $(1-a)\\mathfrak b=0$．\n\n(3) $R$ の有限個の元は，$n$ を公倍数にとれば，1つの $k[[t^{1/n}]]$ に入る．\n\n\\textbf{2乗が変わらないこと}　$\\mathfrak m^2\\subset\\mathfrak m$ は明らかである．$f\\in\\mathfrak m$，$f\\ne0$ とし，最低次の項の次数を $c>0$ とすると，$f=t^cg$（$g\\in R$）と書ける．$t^{c/2}\\in\\mathfrak m$，$t^{c/2}g\\in\\mathfrak m$ なので，$f=t^{c/2}\\cdot t^{c/2}g\\in\\mathfrak m^2$．\n\n\\textbf{条件をみたす元がないこと}　$a\\in\\mathfrak m$ とし，$a\\in k[[t^{1/n}]]$ とする．$a$ の定数項は $0$ なので，$1-a$ は $k[[t^{1/n}]]$ の中に逆元 $1+a+a^2+\\cdots$ をもつ．よって $1-a$ は $R$ の単数で，$(1-a)\\mathfrak m=\\mathfrak m\\ne0$．\n\n\\textbf{有限生成でないこと}　もし $\\mathfrak m$ が有限生成なら，(2) を $\\mathfrak a=\\mathfrak b=\\mathfrak m$ に使って，$(1-a)\\mathfrak m=0$ となる $a\\in\\mathfrak m$ があることになり，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "ケーリー・ハミルトン型の行列式の技法で，有限生成性が本質的に使われる．"
+   "tex": "$\\mathfrak b$ の生成元は，$\\mathfrak a$ の元を係数として，生成元自身で表される．この連立方程式の行列式を掛けると，生成元がすべて消える．生成元が有限個でなければ，行列式が作れない．"
   },
   "methods": [],
   "tags": [
@@ -11527,23 +11585,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "複素共役でねじった歪ローラン級数環 C((X;σ)) の逆元と中心",
-  "topic": "複素共役でねじった歪ローラン級数環 C((X;σ)) の逆元と中心",
+  "theme": "係数と非可換な形式的べき級数の環",
+  "topic": "係数と非可換な形式的べき級数の環",
   "statement": {
-   "tex": "$\\sigma$ を複素共役とし，$\\mathbf{C}$ 係数の形式的ローラン級数全体に $Xa=\\bar{a}X$ ($a\\in\\mathbf{C}$) で積を入れた環を $D$ とする．\n\\begin{enumerate}\n\\item $D$ において $(1+iX)^{-1}$ を $X^3$ の項まで求め，可換な場合の $(1+iX)^{-1}$ と比較せよ．\n\\item $D$ が斜体であることを示せ．\n\\item $D$ の中心を求めよ．\n\\end{enumerate}"
+   "tex": "有限個を除いて負の番号の係数が $0$ である形式的な級数 $\\sum_{n\\ge N}a_nX^n$（$N\\in\\mathbb Z$，$a_n\\in\\mathbb C$）の全体 $D$ に，係数ごとの和と，$Xa=\\bar aX$（$a\\in\\mathbb C$）で定まる積\n\\[\\Bigl(\\sum a_mX^m\\Bigr)\\Bigl(\\sum b_nX^n\\Bigr)=\\sum_{m,n}a_m\\sigma^m(b_n)X^{m+n}\\qquad(\\sigma(b)=\\bar b)\\]\nを入れる．$D$ が結合的な環であることは用いてよい．\n\\begin{enumerate}\n\\item $D$ の $0$ でない元は，すべて逆元をもつことを示せ．また，$(1+iX)^{-1}$ を求めよ．\n\\item $D$ の中心 $Z$ を求め，$Z$ の上のベクトル空間としての $D$ の次元を求めよ．\n\\item $x^2=-1$ をみたす $x\\in D$ をすべて求めよ．\n\\item $y^2=X$ をみたす $y\\in D$ の個数と，$y^2=1+X$ をみたす $y\\in D$ の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(1+iX)\\sum b_nX^n=1$ で $b_{n+1}+i\\bar{b}_n=0$ より $1-iX+X^2-iX^3+\\cdots$．可換なら $1-iX-X^2+iX^3+\\cdots$．　(2) 定数項が $0$ でない冪級数は漸化式で逆元が求まり，$X$ の冪も可逆．　(3) $c\\sum a_nX^n=\\sum a_nX^nc$ から奇数次の係数は $0$，$X$ との可換性から係数は実数．中心は $\\mathbf{R}((X^2))$．"
+   "tex": "(1) 証明，$\\displaystyle\\sum_{k=0}^\\infty(X^{2k}-iX^{2k+1})$ (2) $Z$ は，実数を係数とし，$X$ の偶数乗だけが現れる級数の全体．次元は $4$ (3) $p,q$ を，$Z$ の元で負のべきが現れないものとして，$x=\\pm\\sqrt{1+(p^2+q^2)X^2}\\,i+pX+qiX$（根号は，定数項が正の平方根） (4) $0$ 個，$2$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$Xa=\\bar{a}X$ を使って係数を左に集め，次数ごとに比較する．"
+    "tex": "$0$ でない元 $f=\\sum_{n\\ge N}a_nX^n$（$a_N\\ne0$）に対し，$v(f)=N$ とおく．積の最低次の係数は $a_M\\sigma^M(b_N)\\ne0$ なので，$v(fg)=v(f)+v(g)$ である．\n\n(1) $f=a_NX^N(1-h)$，$v(h)\\ge1$（または $h=0$）と書ける（$a_NX^N$ は，逆元 $X^{-N}a_N^{-1}$ をもつ）．$v(h^k)\\ge k$ なので，$g=\\sum_{k\\ge0}h^k$ は，各次数の係数が有限和で定まる $D$ の元で，$(1-h)g=g(1-h)=1$．よって $f$ は逆元をもつ．\n\n$(iX)^2=i\\,(Xi)X=i(-i)X^2=X^2$ なので，$(1+iX)(1-iX)=1-X^2$．$X^2$ は $\\mathbb C$ とも $X$ とも可換なので\n\\[(1+iX)^{-1}=(1-iX)(1-X^2)^{-1}=\\boldsymbol{\\sum_{k=0}^\\infty(X^{2k}-iX^{2k+1})}.\\]\n\n(2) $f=\\sum a_nX^n$ が中心の元なら，$if=fi$ から，$ia_n=a_n\\sigma^n(i)$ で，奇数の $n$ では $a_n=0$．$Xf=fX$ から，$\\bar a_n=a_n$．逆に，\\textbf{実数を係数とし，$\\boldsymbol X$ の偶数乗だけが現れる級数}は，$\\mathbb C$ とも $X$ とも可換で，すべての元と可換である（積の係数は有限和なので，$aX^n$ の形の元と可換であれば十分である）．\n\n$D$ の元は，偶数次の部分と奇数次の部分に分け，さらに係数を実部と虚部に分けると，$\\alpha+\\beta i+pX+qiX$（$\\alpha,\\beta,p,q\\in Z$）とただ1通りに書ける．よって，次元は $\\boldsymbol4$ である．\n\n(3) $x=\\alpha+\\beta i+pX+qiX$ とし，$x_0=\\beta i+pX+qiX$ とおく．$i^2=-1$，$(iX)^2=X^2$ で，$i,X,iX$ の異なる2つは，積の順序を変えると符号が変わる（$Xi=-iX$，$i(iX)=-X$，$(iX)i=X$，$X(iX)=-iX^2$，$(iX)X=iX^2$）ので\n\\[x_0^2=-\\beta^2+(p^2+q^2)X^2\\in Z,\\qquad x^2=\\alpha^2+x_0^2+2\\alpha x_0.\\]\n$x^2=-1$ なら $\\alpha x_0=0$ である．$x_0=0$ なら $\\alpha^2=-1$ だが，$Z$ の $0$ でない元の2乗の最低次の係数は正なので，これは不可能である．よって $\\alpha=0$ で，条件は\n\\[\\beta^2=1+(p^2+q^2)X^2.\\]\n$(p,q)\\ne(0,0)$ のとき，$p^2+q^2$ の最低次の係数は，実数の2乗か，その和で，正だから，$v(p^2+q^2)=2\\min\\{v(p),v(q)\\}$ で，$p,q$ は偶数次だけなので，これは $4$ の倍数である．よって，$v\\bigl((p^2+q^2)X^2\\bigr)$ は $4$ で割って $2$ 余る．これが負なら，右辺の $v$ はこの値に等しいが，左辺の $v$ は $2v(\\beta)$ で $4$ の倍数だから，矛盾する．よって，$p,q$ には負のべきが現れない．逆に，$p,q$ に負のべきが現れなければ，右辺は定数項が $1$ で，$Z$ の中に平方根をもつ（$\\sqrt{1+w}$ の展開の $w$ に，定数項のない級数を代入する）．$Z$ は体なので，$\\beta$ はその平方根の $\\pm1$ 倍である．したがって，$\\boldsymbol{x=\\pm\\sqrt{1+(p^2+q^2)X^2}\\,i+pX+qiX}$（$p,q$ は，$Z$ の元で負のべきが現れないもの）である．\n\n(4) $y^2=X$ なら，$2v(y)=1$ となって不可能である．よって，$\\boldsymbol0$ \\textbf{個}．\n\n$y^2=1+X$ なら，$y$ は $1+X$ と可換なので，$X$ と可換である．$X$ と可換な元は，(2) と同じ計算で，実数を係数とする級数の全体 $K$ である．$K$ は可換な体で，$\\sqrt{1+w}$ の展開から，$1+X$ の平方根を含むので，解はちょうど $\\boldsymbol2$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "$Xa=\\bar{a}X$ を使って係数を左に集め，次数ごとに比較する．"
+   "tex": "(3) では，$x=\\alpha+\\beta i+pX+qiX$（$\\alpha,\\beta,p,q\\in Z$）と書いて2乗する．(4) では，$y$ は $y^2$ と可換であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -12749,23 +12807,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "二重中心化 $E_B(P)\\cong A$ に生成加群・射影性の仮定が必要であることを例で示す",
-  "topic": "二重中心化 $E_B(P)\\cong A$ に生成加群・射影性の仮定が必要であることを例で示す",
+  "theme": "加群の自己準同型環と可換な写像",
+  "topic": "加群の自己準同型環と可換な写像",
   "statement": {
-   "tex": "$A$-加群 $P$ と $B=E_A(P)$ について，$P$ は $B$-加群でもある．$A$-生成加群なら $P$ は有限生成射影的 $B$-加群で $E_B(P)\\cong A$ となることが知られている．\n\\begin{enumerate}\n\\item $A=\\mathbb{Z}$，$P=\\mathbb{Z}^2$ のとき $B=M_2(\\mathbb{Z})$ であり，$E_B(P)$ がスカラー $\\mathbb{Z}$ に一致することを計算で確かめよ．\n\\item $A=\\mathbb{Z}\\times\\mathbb{Z}$，$P=\\mathbb{Z}\\times0$ のとき，$P$ は $A$-有限生成射影的だが $A$-生成加群でないこと，および $E_B(P)\\not\\cong A$ を示せ．\n\\item $A=\\mathbb{Z}/4\\mathbb{Z}$，$P=\\mathbb{Z}/2\\mathbb{Z}$ のとき $B$ と $E_B(P)$ を求め，自然な写像 $A\\to E_B(P)$ の核を答えよ．\n\\end{enumerate}"
+   "tex": "$A$ を可換環，$P$ を $A$ 加群とし，$P$ の $A$ 準同型 $P\\to P$ の全体のなす環を $B$ とする．加法群 $P$ の自己準同型 $\\varphi$ で，すべての $b\\in B$ と可換であるもの（$\\varphi b=b\\varphi$）の全体を $C$ とする．$a\\in A$ に，$a$ 倍写像 $P\\to P$ を対応させると，環の準同型 $\\iota:A\\to C$ が得られる．\n\\begin{enumerate}\n\\item 有限個の $A$ 準同型 $f_i:P\\to A$ と $x_i\\in P$ で，$\\displaystyle\\sum_if_i(x_i)=1$ となるものがあるとき，$\\iota$ は同型であることを示せ．\n\\item $A=\\mathbb Z$，$P=\\mathbb Z\\oplus\\mathbb Q$ のとき，$C$ を求めよ．\n\\item $A=\\mathbb Z/4\\mathbb Z$，$P=\\mathbb Z/2\\mathbb Z$ のとき，$\\iota$ は単射か，全射か．\n\\item $A=\\mathbb Z$，$P=\\mathbb Q$ のとき，$\\iota$ は単射か，全射か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $E_B(P)$ はすべての $2\\times2$ 整数行列と可換な $\\mathrm{End}(\\mathbb{Z}^2)$ の元．行列単位 $E_{ij}$ と可換という条件から $\\begin{pmatrix}a&0\\\\0&a\\end{pmatrix}$ に限る．よって $E_B(P)\\cong\\mathbb{Z}=A$．　(2) $P=Ae$，$e=(1,0)$ で射影的．$\\mathrm{Hom}_A(P,A)$ の像は $\\mathbb{Z}\\times0\\neq A$ なので生成加群でない．$B=E_A(P)\\cong\\mathbb{Z}$，$E_B(P)=\\mathrm{End}_{\\mathbb{Z}}(\\mathbb{Z})\\cong\\mathbb{Z}\\not\\cong\\mathbb{Z}\\times\\mathbb{Z}$（冪等元の個数が異なる）．　(3) $B=\\mathbb{F}_2$，$E_B(P)=\\mathbb{F}_2$，核は $2A$．"
+   "tex": "(1) 証明 (2) 整数倍写像の全体（$\\mathbb Z$ と同型） (3) 単射でないが，全射である (4) 単射であるが，全射でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) は中心化環の計算．(2)(3) は $A$-生成加群でないと $A\\to E_B(P)$ が忠実にも全射にもならないことを示す．"
+    "tex": "(1) $a\\in A$ が $\\iota(a)=0$ をみたせば，$a=\\sum_if_i(ax_i)=0$ なので，$\\iota$ は単射である．\n\n$\\varphi\\in C$ とする．$a$ 倍写像は $B$ に属するので，$\\varphi$ は $A$ 準同型である．$x\\in P$ と $A$ 準同型 $f:P\\to A$ に対し，$b(y)=f(y)x$ とすると $b\\in B$ で，$\\varphi b=b\\varphi$ から，すべての $y\\in P$ で $f(y)\\varphi(x)=f(\\varphi(y))x$．$f=f_i$，$y=x_i$ として加えると\n\\[\\varphi(x)=\\left\\{\\sum_if_i(\\varphi(x_i))\\right\\}x.\\]\n$\\{\\ \\}$ の中は $x$ によらない $A$ の元 $a$ なので，$\\varphi=\\iota(a)$ で，$\\iota$ は全射である．\n\n(2) $f:\\mathbb Z\\oplus\\mathbb Q\\to\\mathbb Z$ を第1成分への射影，$x=(1,0)$ とすると $f(x)=1$ なので，(1) から，$C$ は\\textbf{整数倍写像の全体}で，$\\mathbb Z$ と同型である．\n\n(3) $P$ の加法群としての自己準同型は，$0$ と恒等写像だけで，どちらも $A$ 準同型である．よって $C=\\{0,1\\}$．$\\iota$ は $2$ の類を $0$ に写すので\\textbf{単射でない}が，$1$ の類を恒等写像に写すので\\textbf{全射である}．\n\n(4) $\\mathbb Q$ の加法群としての自己準同型 $\\varphi$ は，$\\varphi(1)=c$ とすると，正の整数 $n$ について $n\\varphi\\left(\\frac mn\\right)=\\varphi(m)=mc$ なので，$c$ 倍写像である．よって，$B$ は有理数倍写像の全体で，可換だから，$C$ も有理数倍写像の全体である．$\\iota$ は，$0$ でない整数の倍写像が $0$ でないので\\textbf{単射である}が，$\\frac12$ 倍写像は像に属さないので\\textbf{全射でない}．（(3) でも (4) でも，(1) の仮定は成り立たない．$A$ 準同型 $P\\to A$ の値は，(3) では $2$ の倍数の類だけ，(4) では $0$ だけである．）"
    }
   ],
   "idea": {
-   "tex": "(1) は中心化環の計算．(2)(3) は $A$-生成加群でないと $A\\to E_B(P)$ が忠実にも全射にもならないことを示す．"
+   "tex": "$f:P\\to A$ と $x\\in P$ から，$y\\mapsto f(y)x$ という $B$ の元が作れる．$\\varphi\\in C$ は，これらとも可換である．"
   },
   "methods": [],
   "tags": [
@@ -13266,23 +13324,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "有限生成射影加群のトレースイデアルと零化イデアルによる環の直積分解",
-  "topic": "有限生成射影加群のトレースイデアルと零化イデアルによる環の直積分解",
+  "theme": "有限生成射影加群のトレースイデアル",
+  "topic": "有限生成射影加群のトレースイデアル",
   "statement": {
-   "tex": "$P$ を可換環 $R$ 上の有限生成射影加群，$\\tau(P)=\\sum_{\\xi\\in P^*}\\xi(P)$，$\\mathrm{ann}(P)=\\{a\\in R\\mid aP=0\\}$ とする．$R=\\tau(P)+\\mathrm{ann}(P)$ が成り立つことが知られている．\n\\begin{enumerate}\n\\item $\\tau(P)\\,\\mathrm{ann}(P)=0$ を示し，$R=\\tau(P)\\oplus\\mathrm{ann}(P)$ が環の直積分解を与える，すなわち冪等元 $e$ で $\\tau(P)=Re$，$\\mathrm{ann}(P)=R(1-e)$ となるものがあることを示せ．\n\\item $R=\\mathbb{Z}/12\\mathbb{Z}$，$P=4R$ について $\\tau(P)$，$\\mathrm{ann}(P)$，$e$ を求めよ．\n\\item $R=\\mathbb{Z}/4\\mathbb{Z}$，$P=\\mathbb{Z}/2\\mathbb{Z}$ について $\\tau(P)+\\mathrm{ann}(P)$ を求め，射影性の仮定が必要であることを確かめよ．\n\\end{enumerate}"
+   "tex": "$R$ を（単位元をもつ）可換環，$P$ を $R$ 加群とし，$P^*=\\operatorname{Hom}_R(P,R)$ とする．$\\xi(x)$（$\\xi\\in P^*$，$x\\in P$）の有限和の全体を $\\tau(P)$，$aP=0$ となる $a\\in R$ の全体を $\\operatorname{ann}(P)$ とする．どちらも $R$ のイデアルである．\n\\begin{enumerate}\n\\item $P$ が有限生成射影加群のとき，$R=\\tau(P)+\\operatorname{ann}(P)$ を示せ．\n\\item (1) の仮定のもとで，$\\tau(P)=Re$，$\\operatorname{ann}(P)=R(1-e)$ となる $e\\in R$，$e^2=e$ がただ1つあることを示せ．また，$R=\\mathbb Z/12\\mathbb Z$，$P=4R$ のとき，$P$ は射影加群であることを示し，$e$ を求めよ．\n\\item $P$ は有限生成射影加群で，$\\operatorname{ann}(P)=0$ とする．ある正の整数 $n$ と $R$ 加群 $Q$ により，$P^n\\cong R\\oplus Q$ となることを示せ．\n\\item 「有限生成である」と「射影加群である」の一方だけを仮定したのでは，(1) の等式が成り立つとは限らないことを，それぞれ例を挙げて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a\\in\\mathrm{ann}(P)$ なら $a\\xi(x)=\\xi(ax)=0$ で積は $0$．$1=t+u$（$t\\in\\tau$，$u\\in\\mathrm{ann}$）とすると，$t^2=t(1-u)=t$，$tu=0$．$e=t$ とおけば $x\\in\\tau$ について $x=x(t+u)=xt$（$xu=0$）なので $\\tau=Re$，同様に $\\mathrm{ann}=R(1-e)$．　(2) $P=4R=\\{0,4,8\\}\\cong\\mathbb{Z}/3$．$\\tau(P)=4R$，$\\mathrm{ann}(P)=\\{0,3,6,9\\}=9R$，$e=4$（$1=4+9$）．　(3) $\\mathrm{Hom}(\\mathbb{Z}/2,\\mathbb{Z}/4)$ の像は $2R$ なので $\\tau=2R$，$\\mathrm{ann}=2R$，和は $2R\\neq R$．$\\mathbb{Z}/2$ は $\\mathbb{Z}/4$ 上射影的でない．"
+   "tex": "(1)(3) 証明 (2) 証明，$e=4$ (4) 例：$R=\\mathbb Z/4\\mathbb Z$，$P=\\mathbb Z/2\\mathbb Z$ と，$K$ を体，$R$ を $K$ の元の列の全体，$P$ を有限個を除いて $0$ である列の全体としたもの"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\tau\\cdot\\mathrm{ann}=0$ と $\\tau+\\mathrm{ann}=R$ から $1$ の分解が直交冪等元を与える．"
+    "tex": "(1) $P$ の生成元 $x_1,\\dots,x_n$ をとり，$\\pi:R^n\\to P$ を $\\pi(r_1,\\dots,r_n)=\\sum r_ix_i$ とする．$P$ は射影加群なので，$\\pi s=1$ となる準同型 $s:P\\to R^n$ がある．$s=(\\xi_1,\\dots,\\xi_n)$ とすると，$\\xi_i\\in P^*$ で，すべての $x\\in P$ について $x=\\sum_i\\xi_i(x)x_i$ である．$a_{ij}=\\xi_i(x_j)\\in\\tau(P)$ とすると，$\\sum_i(\\delta_{ij}-a_{ij})x_i=0$（$j=1,\\dots,n$）である．行列 $(\\delta_{ij}-a_{ij})$ の余因子行列を掛けると，$D=\\det(\\delta_{ij}-a_{ij})$ として，$Dx_i=0$（すべての $i$），すなわち $D\\in\\operatorname{ann}(P)$ である．行列式を展開すると，$D=1-a$，$a\\in\\tau(P)$ なので，$1=a+D\\in\\tau(P)+\\operatorname{ann}(P)$ である．よって示された．\n\n(2) $b\\in\\operatorname{ann}(P)$ なら，$b\\,\\xi(x)=\\xi(bx)=0$ なので，$\\tau(P)\\operatorname{ann}(P)=0$ である．(1) から $1=e+u$，$e\\in\\tau(P)$，$u\\in\\operatorname{ann}(P)$ とすると，$eu=0$ から $e^2=e(1-u)=e$ である．$x\\in\\tau(P)$ なら，$xu=0$ から $x=xe$ なので，$\\tau(P)=Re$ である．$x\\in\\operatorname{ann}(P)$ なら，$xe=0$ から $x=xu$ なので，$\\operatorname{ann}(P)=Ru=R(1-e)$ である．$e'$ も条件をみたすなら，$e'\\in Re$ から $e'=e'e$，$e\\in Re'$ から $e=ee'$ なので，$e'=e$ である．\n\n$R=\\mathbb Z/12\\mathbb Z$ で，$4^2=4$ なので，$R=4R\\oplus9R$（$9=1-4$）で，$P=4R$ は自由加群の直和因子だから射影加群である．$P^*$ は包含写像 $4R\\to R$ を含むので $\\tau(P)\\supset4R$ で，$\\xi(x)=\\xi(4x)=4\\xi(x)$（$x\\in4R$）から $\\tau(P)\\subset4R$ である．よって $\\tau(P)=4R$，$\\boldsymbol{e=4}$ である．（$\\operatorname{ann}(P)=9R=\\{0,3,6,9\\}$ である．）\n\n(3) (1) から $\\tau(P)=R$ なので，$1=\\sum_{i=1}^n\\xi_i(x_i)$ となる $n$，$\\xi_i\\in P^*$，$x_i\\in P$ がある．$\\Xi:P^n\\to R$ を $\\Xi(y_1,\\dots,y_n)=\\sum\\xi_i(y_i)$ とすると，$\\Xi(x_1,\\dots,x_n)=1$ で，$r\\mapsto r(x_1,\\dots,x_n)$ は $\\Xi$ の右からの逆写像である．よって，$Q=\\ker\\Xi$ として，$P^n\\cong R\\oplus Q$ である．\n\n(4) $\\boldsymbol{R=\\mathbb Z/4\\mathbb Z}$，$\\boldsymbol{P=\\mathbb Z/2\\mathbb Z}$ とする．$P$ は有限生成である．$P\\to R$ の準同型の像は，$2$ 倍すると $0$ になる元の全体 $2R$ に含まれ，$1\\mapsto2$ は準同型なので，$\\tau(P)=2R$ である．$\\operatorname{ann}(P)=2R$ で，和は $2R\\ne R$ である．\n\n$K$ を体，$R$ を $K$ の元の列 $(a_1,a_2,\\dots)$ の全体（成分ごとの演算），$P$ を，有限個を除いて $a_k=0$ である列の全体とする．第 $k$ 成分だけが $1$ の列を $e_k$ とすると，$e_k^2=e_k$ から $Re_k$ は射影加群で，$P=\\bigoplus_kRe_k$ も射影加群である．$\\xi\\in P^*$，$x\\in P$ とすると，ある $N$ について $x=(e_1+\\dots+e_N)x$ なので，$\\xi(x)=(e_1+\\dots+e_N)\\xi(x)\\in P$ で，$\\tau(P)\\subset P$ である．$aP=0$ なら，$ae_k=0$（すべての $k$）から $a=0$ なので，$\\operatorname{ann}(P)=0$ である．よって，$\\tau(P)+\\operatorname{ann}(P)\\subset P\\ne R$ である．"
    }
   ],
   "idea": {
-   "tex": "$\\tau\\cdot\\mathrm{ann}=0$ と $\\tau+\\mathrm{ann}=R$ から $1$ の分解が直交冪等元を与える．"
+   "tex": "(1) では，$x=\\displaystyle\\sum\\xi_i(x)x_i$ となる $x_i\\in P$，$\\xi_i\\in P^*$ をとり，行列式を使って，$(1-a)P=0$ となる $a\\in\\tau(P)$ を作る．"
   },
   "methods": [],
   "tags": [
@@ -14629,23 +14687,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "コシュール関係：$k[x,y,z]$ の $R^3\\to(x,y,z)$ の核は 3 つの関係 $(y,-x,0),(z,0,-x),(0,z,-y)$ で生成され自由でない；$(x,y)\\subset k[x,y]$ は自由加群でない",
-  "topic": "コシュール関係：$k[x,y,z]$ の $R^3\\to(x,y,z)$ の核は 3 つの関係 $(y,-x,0),(z,0,-x),(0,z,-y)$ で生成され自由でない；$(x,y)\\subset k[x,y]$ は自由加群でない",
+  "theme": "$x,y,z$ の間の関係式の加群",
+  "topic": "$x,y,z$ の間の関係式の加群",
   "statement": {
-   "tex": "$R=k[x,y,z]$，$F:R^3\\to I=(x,y,z)$，$(f,g,h)\\mapsto xf+yg+zh$ とする．\n\\begin{enumerate}\n  \\item $k[x,y]$ のイデアル $(x,y)$ が自由加群でないことを示せ．\n  \\item $\\ker F$ が $r_1=(y,-x,0)$，$r_2=(z,0,-x)$，$r_3=(0,z,-y)$ で生成されることを示せ．\n  \\item $zr_1-yr_2+xr_3=0$ を確かめ，$\\ker F$ が自由でないことを説明せよ．\n\\end{enumerate}"
+   "tex": "$k$ を体，$R=k[x,y,z]$ とし，$F:R^3\\to R$，$F(f,g,h)=xf+yg+zh$ とする．\n\\begin{enumerate}\n\\item $k[x,y]$ のイデアル $(x,y)$ は，自由加群でないことを示せ．\n\\item $\\operatorname{Ker}F$ は，$r_1=(y,-x,0)$，$r_2=(z,0,-x)$，$r_3=(0,z,-y)$ で生成されることを示せ．\n\\item $zr_1-yr_2+xr_3=0$ を確かめ，$\\operatorname{Ker}F$ が自由加群でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 2 元 $x,y$ は $y\\cdot x-x\\cdot y=0$ で一次従属，階数 1 なら単項　(2) 下の解説　(3) 階数 2 で最小生成元が 3 個"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $xf+yg+zh=0$ なら $z\\mid xf+yg$ の議論で帰着（コシュール複体の完全性）．"
+    "tex": "(1) $I=(x,y)$ が自由加群とする．$I$ のどの2元 $a,b$ にも，$b\\cdot a-a\\cdot b=0$ という関係があるので，基底の元は2つ以上ない．$I\\ne0$ だから，$I$ は1つの元 $d$ で生成される．$d$ は $x$ と $y$ の両方を割り切るので，$0$ でない定数である．すると $1\\in I$ となり，$I$ の元の定数項が $0$ であることに反する．\n\n(2) $F(r_i)=0$ は，代入して分かる．$xf+yg+zh=0$ とする．$x=y=0$ とおくと $zh(0,0,z)=0$ なので，$h(0,0,z)=0$．よって $h=-(xa+yb)$ となる $a,b\\in R$ がある．\n\\[(f,g,h)-ar_2-br_3=(f',g',0)\\]\nとおくと，これも $\\operatorname{Ker}F$ の元で，$xf'+yg'=0$．$x$ は $yg'$ を割り切り，$R$ は一意分解整域で $x,y$ は互いに素だから，$g'=-xc$ と書ける．このとき $f'=yc$ なので，$(f',g',0)=cr_1$．したがって，$(f,g,h)=cr_1+ar_2+br_3$．\n\n(3) $zr_1-yr_2+xr_3=(zy-yz,\\ -zx+xz,\\ yx-xy)=0$．\n\n$N=\\operatorname{Ker}F$ が自由加群とする．$R$ の商体を $K$ とすると，$K\\otimes_RN$ は，$F$ の定める全射線形写像 $K^3\\to K$ の核なので，2次元である．よって，$N$ の階数は $2$ で，$\\mathfrak m=(x,y,z)$ とすると，$N/\\mathfrak mN$ は $k$ の上で2次元である．\n\n一方，$r_1,r_2,r_3$ の成分はどれも $\\mathfrak m$ に入るので，(2) から $N\\subset\\mathfrak mR^3$，したがって $\\mathfrak mN\\subset\\mathfrak m^2R^3$．$c_1,c_2,c_3\\in k$ で $c_1r_1+c_2r_2+c_3r_3\\in\\mathfrak mN$ とすると\n\\[(c_1y+c_2z,\\ -c_1x+c_3z,\\ -c_2x-c_3y)\\in\\mathfrak m^2R^3.\\]\n各成分は1次以下の項だけからなるので $0$ で，$c_1=c_2=c_3=0$．よって，$r_1,r_2,r_3$ の類は $N/\\mathfrak mN$ で1次独立で，次元は $3$ 以上となり，矛盾する．したがって，$N$ は自由加群でない．"
    }
   ],
   "idea": {
-   "tex": "(2) $xf+yg+zh=0$ なら $z\\mid xf+yg$ の議論で帰着（コシュール複体の完全性）．"
+   "tex": "$xf+yg+zh=0$ で $x=y=0$ とおくと，$h$ が $x,y$ で生成されるイデアルに入ることが分かる．$r_2,r_3$ を使って $h$ を消せば，変数の少ない場合になる．自由でないことは，商体の上の次元と，極大イデアルで割ったときの次元の食い違いから示す．"
   },
   "methods": [],
   "tags": [
@@ -15569,23 +15627,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "完全整閉性と整閉性：$\\mathbb{Z}[\\sqrt{-3}]$ と 2 階の付値環",
-  "topic": "完全整閉性と整閉性：$\\mathbb{Z}[\\sqrt{-3}]$ と 2 階の付値環",
+  "theme": "べきの分母が増えない元と整閉性",
+  "topic": "べきの分母が増えない元と整閉性",
   "statement": {
-   "tex": "ネーター整域 $R$ の整閉性は次の条件 (C) と同値：「商体の元 $a$ が，ある $c\\neq0$ で $ca^i\\in R$（$i\\ge1$）を満たせば $a\\in R$」．\n\\begin{enumerate}\n\\item (C) ならば整閉であることを示せ．\n\\item $R=\\mathbb{Z}[\\sqrt{-3}]$，$a=\\frac{1+\\sqrt{-3}}{2}$，$c=2$ について $ca^i\\in R$ を示し，$R$ が整閉でないことを結論せよ．\n\\item $V=K[x]_{(x)}+yK(x)[y]_{(y)}$ は整閉（付値環）だが，$a=1/x$，$c=y$ が (C) を破ることを示せ．なぜネーター性の仮定が必要か．\n\\end{enumerate}"
+   "tex": "整域 $R$ とその商体の元 $a$ について，条件「ある $c\\in R$，$c\\ne0$ があって，すべての $i\\ge1$ で $ca^i\\in R$」を (P) とよぶ．\n\\begin{enumerate}\n\\item $a$ が $R$ の上で整なら，(P) をみたすことを示せ．\n\\item $R$ がネーター環なら，(P) をみたす $a$ は $R$ の上で整であることを示せ．\n\\item $R=\\mathbb Z[\\sqrt{-3}]$ のとき，(P) をみたす $a$ をすべて求めよ．$\\mathbb Z\\left[\\dfrac{1+\\sqrt{-3}}2\\right]$ が単項イデアル整域であることを用いてよい．\n\\item $K$ を体とし，$K(x)$ を係数とする $y$ の有理式で，$y=0$ で分母が $0$ にならないものの全体を $B$ とする．$B$ の元で，$y=0$ とした値が，$x=0$ で分母が $0$ にならない $x$ の有理式であるものの全体を $V$ とする．$V$ は整閉だが，$V$ の元でない $a$ で (P) をみたすものがあることを示せ．$V$ はネーター環か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a$ が次数 $n$ の整方程式を満たせば $R[a]=\\sum_{i<n}Ra^i$ で，$a=b/s$ に対し $c=s^{n-1}$ がすべての $a^i$ を $R$ に入れる．　(2) $a^i\\in\\mathbb{Z}[a]$ かつ $2\\mathbb{Z}[a]\\subset R$（$2a=1+\\sqrt{-3}$）．$a\\notin R$．　(3) $yx^{-n}\\in yK(x)[y]_{(y)}\\subset V$，$1/x\\notin V$．$V$ は 2 階の付値環でネーターでない．(C) から整閉は一般に従うが，逆はネーター性（$R[a]$ が有限生成であること）を要する．"
+   "tex": "(1)(2) 証明 (3) $\\mathbb Z\\left[\\dfrac{1+\\sqrt{-3}}2\\right]$ の元のすべて (4) 証明，ネーター環でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "整閉 $\\Rightarrow$ (C) は $R[a]\\subset c^{-1}R$ の有限生成性を使うのでネーター性が必要．"
+    "tex": "(1) $a^n=r_{n-1}a^{n-1}+\\cdots+r_0$（$r_j\\in R$）とすると，すべての $a^i$ は $1,a,\\dots,a^{n-1}$ の $R$ を係数とする1次結合である．$a=\\frac bs$（$b,s\\in R$，$s\\ne0$）と書き，$c=s^{n-1}$ とすると，$ca^j\\in R$（$0\\le j\\le n-1$）なので，すべての $i$ で $ca^i\\in R$．\n\n(2) (P) から，$R[a]\\subset c^{-1}R$．$c^{-1}R$ は1つの元で生成される $R$ 加群で，$R$ はネーター環なので，部分加群 $R[a]$ は有限生成である．生成元は $a$ の有限個の多項式で書けるので，ある $n$ について $R[a]$ は $1,a,\\dots,a^{n-1}$ で生成される．$a^n$ をこれらの1次結合で表せば，$a$ は $R$ の上で整である．\n\n(3) $S=\\mathbb Z\\left[\\frac{1+\\sqrt{-3}}2\\right]$ とおく．$S$ の元は $\\frac{u+v\\sqrt{-3}}2$（$u,v$ は偶奇の等しい整数）と書けるので，$2S\\subset R$．$a\\in S$ なら $a^i\\in S$ なので，$c=2$ として (P) がみたされる．\n\n逆に，$a$ が (P) をみたせば，$R\\subset S$ で，$S$ の商体は $R$ の商体と等しいので，$a$ は $S$ についても (P) をみたす．$S$ は単項イデアル整域なのでネーター環で，整閉である．(2) から $a$ は $S$ の上で整だから，$a\\in S$．よって，求める $a$ は $\\boldsymbol{\\mathbb Z\\left[\\frac{1+\\sqrt{-3}}2\\right]}$ \\textbf{の元のすべて}である．\n\n(4) $V$ の商体は $K(x,y)$ である．$f\\in K(x,y)$，$f\\ne0$ なら，$f\\in V$ または $\\frac1f\\in V$ であることを示す．$f=y^mg$（$m$ は整数，$g,\\frac1g\\in B$）と書く．$m>0$ なら，$y=0$ とした値は $0$ なので $f\\in V$．$m<0$ なら同じように $\\frac1f\\in V$．$m=0$ なら，$y=0$ とした値 $h(x)$ は $0$ でない $x$ の有理式で，$h$ か $\\frac1h$ は $x=0$ で分母が $0$ にならないので，$f\\in V$ または $\\frac1f\\in V$．\n\n$f$ が $V$ の上で整で $f^n=v_{n-1}f^{n-1}+\\cdots+v_0$（$v_j\\in V$）とし，$f\\notin V$ とすると，$\\frac1f\\in V$ なので，$f=v_{n-1}+v_{n-2}\\frac1f+\\cdots+v_0\\frac1{f^{n-1}}\\in V$ となり，矛盾する．よって，$V$ は整閉である．\n\n$a=\\frac1x$，$c=y$ とすると，$a\\notin V$ で，すべての $i$ で $ca^i=\\frac y{x^i}$ は $y=0$ で値 $0$ をとるので $V$ に属する．よって，$a$ は (P) をみたす．$V$ がネーター環なら，(2) から $a$ は $V$ の上で整で，$V$ は整閉だから $a\\in V$ となり，矛盾する．よって，$V$ は\\textbf{ネーター環でない}．"
    }
   ],
   "idea": {
-   "tex": "整閉 $\\Rightarrow$ (C) は $R[a]\\subset c^{-1}R$ の有限生成性を使うのでネーター性が必要．"
+   "tex": "(P) は，$R[a]$ が $c^{-1}R$ に含まれることと同じである．$R$ がネーター環なら，そこから $R[a]$ が有限生成であることが出る．(4) では，$y$ を何度 $x$ で割っても $V$ に残ることを使う．"
   },
   "methods": [],
   "tags": [
@@ -16415,23 +16473,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "分岐と判別式：$\\mathbb{Z}[\\sqrt[3]{2}]$ での確認",
-  "topic": "分岐と判別式：$\\mathbb{Z}[\\sqrt[3]{2}]$ での確認",
+  "theme": "$\\mathbb Z[\\sqrt[3]2]$ での素数の分解",
+  "topic": "$\\mathbb Z[\\sqrt[3]2]$ での素数の分解",
   "statement": {
-   "tex": "$R$ が標数 0 のデデキント環で $\\mathbb{Z}$ 上有限生成のとき，素数 $p$ が $R$ で分岐することと $p\\mid D_{\\mathbb{Z}}(R)$ は同値である．$R=\\mathbb{Z}[\\theta]$，$\\theta=\\sqrt[3]{2}$ とする（$R$ は $\\mathbb{Q}(\\theta)$ の整数環であることを用いてよい）．\n\\begin{enumerate}\n\\item 基底 $1,\\theta,\\theta^2$ に関する $D_{\\mathbb{Z}}(R)$ を求めよ．\n\\item $p=2,3$ について $pR$ の素イデアル分解を $x^3-2\\bmod p$ の分解から求め，分岐することを確かめよ．\n\\item $p=5$ が分岐しないことを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\theta=\\sqrt[3]2$，$R=\\mathbb Z[\\theta]$ とする．$R$ は $\\mathbb Q(\\theta)$ の整数環で，次のことが成り立つ．これらを用いてよい．\n\n素数 $p$ について，$x^3-2$ が $\\mathbb F_p$（$p$ を法とする整数の体）の上で $g_1^{e_1}\\cdots g_r^{e_r}$（$g_i$ は最高次の係数が $1$ の異なる既約多項式）と分解するとき，$\\mathfrak p_i=(p,\\ g_i(\\theta))$（$g_i(\\theta)$ は，$g_i$ の係数を整数で表した多項式の $\\theta$ での値）とおくと，$\\mathfrak p_1,\\dots,\\mathfrak p_r$ は異なる素イデアルで，$pR=\\mathfrak p_1^{e_1}\\cdots\\mathfrak p_r^{e_r}$，$|R/\\mathfrak p_i|=p^{\\deg g_i}$ である．\n\\begin{enumerate}\n\\item $\\alpha\\in\\mathbb Q(\\theta)$ を掛ける $\\mathbb Q$ 線形写像のトレースを $\\operatorname{Tr}(\\alpha)$ とする．$\\operatorname{Tr}(\\theta^{i+j})$（$i,j=0,1,2$）を成分とする3次の行列の行列式を求めよ．\n\\item $pR$ が，ある素イデアルの2乗で割り切れる素数 $p$ をすべて求め，そのときの $pR$ の素イデアル分解を求めよ．\n\\item $p\\ge5$ とする．$pR$ の分解に現れる素イデアルの個数と，それぞれの $|R/\\mathfrak p_i|$ を，$p$ を $3$ で割った余りと，$2^{\\frac{p-1}3}$（$p\\equiv1\\pmod3$ のとき）を $p$ で割った余りによって，場合を分けて求めよ．\n\\item $p=5,7,31$ のそれぞれについて，$pR$ を素イデアルの積に分解せよ．素イデアルは，$(p,\\ g(\\theta))$ の形で，具体的な $g$ により表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{Tr}(1)=3$，$\\mathrm{Tr}(\\theta)=\\mathrm{Tr}(\\theta^2)=0$，$\\mathrm{Tr}(\\theta^3)=6$，$\\mathrm{Tr}(\\theta^4)=0$ より $D=-108=-2^2\\cdot3^3$．　(2) $x^3-2\\equiv x^3\\pmod2$ で $2R=(\\theta)^3$．$x^3-2\\equiv(x+1)^3\\pmod3$ で $3R=(3,\\theta+1)^3$．　(3) $x^3-2\\equiv(x+2)(x^2-2x-1)\\pmod5$ で後者は既約，$5R=\\mathfrak{p}_1\\mathfrak{p}_2$ で指数はすべて 1．$5\\nmid108$ と整合．"
+   "tex": "(1) $-108$ (2) $p=2,3$，$2R=(\\theta)^3$，$3R=(3,\\theta+1)^3$ (3) $p\\equiv2\\pmod3$：2個で，$p$ と $p^2$．$p\\equiv1\\pmod3$：$2^{\\frac{p-1}3}\\equiv1$ なら3個で，どれも $p$，そうでなければ1個で，$p^3$ (4) $5R=(5,\\theta+2)(5,\\theta^2+3\\theta+4)$，$7R$ は素イデアル，$31R=(31,\\theta-4)(31,\\theta-7)(31,\\theta-20)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "デデキント・クンマーの定理で分解を読み，判別式の素因数と照合する．"
+    "tex": "(1) 基底 $1,\\theta,\\theta^2$ で計算すると，$\\operatorname{Tr}(1)=3$，$\\operatorname{Tr}(\\theta)=\\operatorname{Tr}(\\theta^2)=0$，$\\operatorname{Tr}(\\theta^3)=\\operatorname{Tr}(2)=6$，$\\operatorname{Tr}(\\theta^4)=2\\operatorname{Tr}(\\theta)=0$．よって\n\\[\\begin{vmatrix}3&0&0\\\\0&0&6\\\\0&6&0\\end{vmatrix}=\\boldsymbol{-108}.\\]\n\n(2) $x^3-2$ が $\\mathbb F_p$ の上で重根をもつ $p$ を求める．$3x^2$ と共通の根をもつのは，$p=3$ か，$x=0$ が根，すなわち $p=2$ のときである．既約多項式の2乗で割り切れれば重根をもつので，求める $p$ は $\\boldsymbol{2,3}$ に限る．$\\mathbb F_2$ の上では $x^3$，$\\mathbb F_3$ の上では $x^3-2=x^3+1=(x+1)^3$．よって，$\\boldsymbol{2R=(2,\\theta)^3=(\\theta)^3}$（$2=\\theta^3$ なので $(2,\\theta)=(\\theta)$），$\\boldsymbol{3R=(3,\\theta+1)^3}$．（これらは，(1) の値の素因数である．）\n\n(3) $\\mathbb F_p$ の $0$ でない元の全体 $G$ は，位数 $p-1$ の巡回群である．(2) から，分解に2乗は現れない．\n\n・$p\\equiv2\\pmod3$ のとき，$3$ は $p-1$ と互いに素なので，3乗は $G$ の全単射である．よって，$x^3=2$ の根は $\\mathbb F_p$ にちょうど1個で，$x^3-2$ は1次式と既約な2次式の積である．素イデアルは\\textbf{2個}で，$|R/\\mathfrak p_i|$ は $\\boldsymbol p$ \\textbf{と} $\\boldsymbol{p^2}$．\n\n・$p\\equiv1\\pmod3$ のとき，$G$ は $1$ の3乗根を3個含む．$2$ が3乗の元であることは，$2^{\\frac{p-1}3}=1$ と同値である（$G$ の生成元を $h$，$2=h^k$ とすると，どちらも $k$ が $3$ の倍数であることと同値である）．このとき，根は $\\mathbb F_p$ に3個あり，素イデアルは\\textbf{3個}で，$|R/\\mathfrak p_i|$ はどれも $\\boldsymbol p$．そうでなければ，根がないので，3次式 $x^3-2$ は既約で，素イデアルは\\textbf{1個}，$|R/\\mathfrak p_1|=\\boldsymbol{p^3}$．\n\n(4) $\\mathbb F_5$ の上では $3^3=27=2$ なので，$x^3-2=(x+2)(x^2+3x+4)$ で，$\\boldsymbol{5R=(5,\\theta+2)(5,\\theta^2+3\\theta+4)}$．\n\n$p=7$ では $2^2=4\\ne1$ なので，$\\boldsymbol{7R}$ \\textbf{は素イデアル}である．\n\n$p=31$ では $2^{10}=1024=33\\cdot31+1$ なので，3個の1次式の積になる．$4^3=64=2$ で，$5^3=125=1$ だから，根は $4,\\ 4\\cdot5=20,\\ 20\\cdot5=100=7$．よって $\\boldsymbol{31R=(31,\\theta-4)(31,\\theta-7)(31,\\theta-20)}$．"
    }
   ],
   "idea": {
-   "tex": "デデキント・クンマーの定理で分解を読み，判別式の素因数と照合する．"
+   "tex": "$\\mathbb F_p$ の $0$ でない元の全体は，位数 $p-1$ の巡回群である．$2$ が3乗の元であるかどうかと，$1$ の3乗根の個数を調べる．"
   },
   "methods": [],
   "tags": [
@@ -18154,23 +18212,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "加群の圏の特徴づけ：射影的小生成素と自己準同型環",
-  "topic": "加群の圏の特徴づけ：射影的小生成素と自己準同型環",
+  "theme": "べき等元と加群の復元",
+  "topic": "べき等元と加群の復元",
   "statement": {
-   "tex": "圏 $\\mathcal{C}$ が直和をもつアーベル圏で，$H^P=\\mathrm{hom}(P,-)$ が忠実完全で直和を保つ対象 $P$ をもてば，$\\mathcal{C}$ は $\\mathrm{End}(P)$ 上の右加群の圏と同値である．\n\\begin{enumerate}\n\\item $\\mathcal{C}$ を左 $M_2(\\mathbf{Q})$ 加群の圏，$P=\\mathbf{Q}^2$ とする．$\\mathrm{End}(P)$ と $\\dim_{\\mathbf{Q}}\\mathrm{Hom}(P,M_2(\\mathbf{Q}))$ を求めよ．\n\\item (1) の $P$ が条件をみたすことを確かめ，得られる同値を述べよ．\n\\item $\\mathcal{C}$ を $\\mathbf{Z}/4$ 加群の圏とするとき，$P=\\mathbf{Z}/2$ は条件をみたさないことを示せ．\n\\end{enumerate}"
+   "tex": "環は $1$ をもつ（可換とは限らない）環とし，加群は，$1$ が恒等写像として働く左加群とする．$R$ を環，$e\\in R$ を $e^2=e$ をみたす元とし，$S=eRe$ とおく．$S$ は，$e$ を単位元とする環である．$R$ 加群 $M$ に対し，$eM=\\{em\\mid m\\in M\\}$ は $S$ 加群である．$ReR$ を，$xey$（$x,y\\in R$）の有限和の全体とする．\n\\begin{enumerate}\n\\item $M$ を $R$ 加群とする．$f\\mapsto f(e)$ は，$\\operatorname{Hom}_R(Re,M)$ から $eM$ への，加法群の同型であることを示せ．また，$R$ 加群の完全系列 $0\\to L\\to M\\to N\\to0$ から，完全系列 $0\\to eL\\to eM\\to eN\\to0$ が得られることを示せ．\n\\item $ReR=R$ であるとする．どの $R$ 加群 $M$ についても，$re\\otimes m\\mapsto rm$（$r\\in R$，$m\\in eM$）で定まる写像 $Re\\otimes_SeM\\to M$ は，同型であることを示せ．\n\\item $K$ を体とし，$n\\ge1$ とする．$M_n(K)$ 加群は，すべて，$K^n$（列ベクトルの空間）の直和と同型であることを示せ．\n\\item $ReR=R$ であることは，「$eM=0$ となる $R$ 加群 $M$ は $0$ だけである」ことと同値であることを示せ．また，$K$ を体とし，$R$ を，$K$ の元を成分とする2次の上三角行列の全体とするとき，$ReR=R$ となる $e$（$e^2=e$）をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{End}(P)=\\mathbf{Q}$（シューアの補題と $\\mathbf{Q}$ 上の分裂），$\\mathrm{Hom}(P,M_2(\\mathbf{Q}))\\cong\\mathrm{Hom}(P,P^2)$ は $2$ 次元．　(2) $M_2(\\mathbf{Q})$ は半単純なので $H^P$ は完全，$P$ は生成素なので忠実，有限生成なので直和を保つ．同値は $V\\mapsto\\mathrm{Hom}(P,V)$ で $\\mathbf{Q}$ ベクトル空間の圏へ．　(3) $H^{\\mathbf{Z}/2}$ は $0\\to\\mathbf{Z}/2\\to\\mathbf{Z}/4\\to\\mathbf{Z}/2\\to0$ を $0\\to\\mathbf{Z}/2\\xrightarrow{\\cong}\\mathbf{Z}/2\\xrightarrow{0}\\mathbf{Z}/2$ に写し完全でない．"
+   "tex": "(1)(2)(3) 証明 (4) 証明，$e$ が単位行列のときだけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$P$ が射影的・生成素・コンパクトであることを確かめる．"
+    "tex": "(1) $(f+f')(e)=f(e)+f'(e)$ なので，この写像は和を保つ．$f\\in\\operatorname{Hom}_R(Re,M)$ なら，$f(e)=f(e\\cdot e)=ef(e)\\in eM$．$f(re)=rf(e)$ なので，$f$ は $f(e)$ で決まり，単射である．$m\\in eM$ に対し，$f(x)=xm$（$x\\in Re$）は $R$ 加群の準同型で，$f(e)=em=m$．よって全射である．\n\n$L$ を $M$ の部分加群とみて，$\\varphi:M\\to N$ とする．$eL\\subset eM$ である．$n\\in eN$ は，$n=\\varphi(m)$ と書け，$n=en=\\varphi(em)$ なので，$eM\\to eN$ は全射である．$m\\in eM$，$\\varphi(m)=0$ なら，$m\\in L$ で，$m=em\\in eL$．よって，完全である．\n\n(2) $re=r'e$，$m\\in eM$ なら，$rm=rem=r'em=r'm$ で，$S$ の作用とも両立するので，写像 $\\Phi$ は定まる．$1=\\sum_ix_iey_i$ とする．$m\\in M$ について，$m=\\sum_ix_i(ey_im)$，$ey_im\\in eM$ なので，$\\Phi\\left(\\sum_ix_ie\\otimes ey_im\\right)=m$ で，$\\Phi$ は全射である．\n\n$\\Phi\\left(\\sum_jr_j\\otimes m_j\\right)=0$（$r_j\\in Re$，$m_j\\in eM$），すなわち $\\sum_jr_jm_j=0$ とする．$ey_ir_j\\in eRe=S$ なので\n\\[\\sum_jr_j\\otimes m_j=\\sum_{i,j}x_ie\\,(ey_ir_j)\\otimes m_j=\\sum_ix_ie\\otimes ey_i\\Bigl(\\sum_jr_jm_j\\Bigr)=0.\\]\nよって，$\\Phi$ は単射である．\n\n(3) $R=M_n(K)$ とし，$(i,j)$ 成分だけが $1$ の行列を $E_{ij}$，$e=E_{11}$ とする．$\\sum_iE_{i1}eE_{1i}=\\sum_iE_{ii}=1$ なので，$ReR=R$．$S=eRe=KE_{11}\\cong K$ は体で，$Re$ は，第1列以外が $0$ の行列の全体だから，$R$ 加群として $K^n$ と同型である．$M$ を $R$ 加群とし，$K$ の上のベクトル空間 $eM$ の基底を $\\{m_\\lambda\\}$ とすると，(2) から\n\\[M\\cong Re\\otimes_KeM=\\bigoplus_\\lambda Re\\otimes m_\\lambda\\cong\\bigoplus_\\lambda K^n.\\]\n\n(4) $ReR=R$ とする．$eM=0$ なら，(2) から $M\\cong Re\\otimes_S0=0$．逆に，$ReR\\ne R$ なら，$ReR$ は両側イデアルなので，$M=R/ReR\\ne0$ は $R$ 加群で，$er\\in ReR$（$r\\in R$）から $eM=0$ である．よって，同値である．\n\n$R$ を上三角行列の環とし，$e^2=e\\in R$ とする．上三角行列に $(1,1)$ 成分，$(2,2)$ 成分を対応させる写像は，どちらも環の準同型 $\\chi_1,\\chi_2:R\\to K$ である．$\\chi_i(e)=0$ なら，$\\chi_i(ReR)=0$ となって，$ReR\\ne R$．よって，$ReR=R$ なら，$\\chi_i(e)\\ne0$ で，$\\chi_i(e)^2=\\chi_i(e)$ から，$\\chi_1(e)=\\chi_2(e)=1$．このとき，$e$ の行列式は $1$ で，$e$ は正則だから，$e^2=e$ より $e=1$．逆に，$e=1$ なら $ReR=R$ である．したがって，\\textbf{$\\boldsymbol e$ が単位行列のときだけ}である．"
    }
   ],
   "idea": {
-   "tex": "$P$ が射影的・生成素・コンパクトであることを確かめる．"
+   "tex": "(2) では，$1=\\displaystyle\\sum_ix_iey_i$ と書いて，単射であることも，この式を使って示す．(3) では，$e$ を，$(1,1)$ 成分だけが $1$ の行列とする．(4) では，$R/ReR$ を調べる．"
   },
   "methods": [],
   "tags": [
@@ -19188,23 +19246,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "超越次数が等しい整域間の全射は同型：無限超越次数での反例付き",
-  "topic": "超越次数が等しい整域間の全射は同型：無限超越次数での反例付き",
+  "theme": "整域の全射準同型と超越次数",
+  "topic": "整域の全射準同型と超越次数",
   "statement": {
-   "tex": "$R,R'$ は体 $K$ を含む整域，商体を $L,L'$ とする．\n\\begin{enumerate}\n\\item $P\\neq0$ を $R$ の素イデアルとするとき，$\\operatorname{trdeg}_K\\operatorname{Frac}(R/P)<\\operatorname{trdeg}_KL$ を，$R/P$ の代数的独立元の持ち上げと $P$ の元 $x\\neq0$ を用いて示せ（$\\operatorname{trdeg}_KL<\\infty$ とする）．\n\\item $\\operatorname{trdeg}_KL=\\operatorname{trdeg}_KL'<\\infty$ のとき，$K$ 上の全射準同型 $\\varphi:R\\to R'$ は同型であることを示せ．\n\\item $R=R'=K[x_1,x_2,\\dots]$（無限変数）のとき，全射だが単射でない $K$ 準同型を構成せよ．\n\\end{enumerate}"
+   "tex": "$K$ を体とする．$K$ を含む整域 $R$ について，$R$ の商体の $K$ 上の超越次数を $t(R)$ とする．$R,R^\\prime$ を $K$ を含む整域とし，$K$ の元を動かさない環の準同型を $K$ 準同型という．\n\\begin{enumerate}\n\\item $t(R)<\\infty$ とし，$P\\ne0$ を $R$ の素イデアルとする．$K$ は $R/P$ に含まれるとみなせることと，$t(R/P)<t(R)$ を示せ．\n\\item $t(R)=t(R^\\prime)<\\infty$ のとき，全射な $K$ 準同型 $R\\to R^\\prime$ は同型であることを示せ．\n\\item $t(R)$ が有限でないとき，全射な $K$ 準同型 $R\\to R$ で，同型でないものの例を挙げよ．\n\\item $s$ を変数とする．$K[s]$ から $K[s^2,s^3]$ への全射な $K$ 準同型はあるか．また，2変数の多項式環 $K[x,y]$ から $K[s^2,s^3]$ への全射な $K$ 準同型はあるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\bar a_1,\\dots,\\bar a_m$ を $R/P$ の代数的独立元，$a_i$ を持ち上げとする．$F(a,x)=0$ となる最小次数の $F\\neq0$ をとり $F=F_0(a)+xG(a,x)$ と書くと，$F_0(\\bar a)=0$ より $F_0=0$，整域なので $G(a,x)=0$ で次数の最小性に反する．よって $a_1,\\dots,a_m,x$ は代数的独立で $m+1\\le\\operatorname{trdeg}L$．　(2) $\\ker\\varphi$ は素イデアルで $R/\\ker\\varphi\\cong R'$．$\\ker\\varphi\\neq0$ なら (1) より超越次数が下がり矛盾．　(3) $x_1\\mapsto0$，$x_{i+1}\\mapsto x_i$．全射で $x_1\\in\\ker$．"
+   "tex": "(1)(2) 証明 (3) 例：$R=K[x_1,x_2,\\dots]$（変数は無限個），$x_1\\mapsto0$，$x_{i+1}\\mapsto x_i$（$i\\ge1$） (4) $K[s]$ からはない．$K[x,y]$ からはある"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "零でない素イデアルで割ると超越次数が真に下がる．無限次では等号の比較が意味をなさない．"
+    "tex": "(1) $P\\cap K$ は $0$ でない元を含まない（含めば，それは $R$ の可逆元で，$P=R$ となる）ので，$K\\to R/P$ は単射である．\n\n$\\bar a_1,\\dots,\\bar a_m\\in R/P$ を $K$ 上代数的に独立な元とし，$a_i\\in R$ をその持ち上げ，$x\\in P$，$x\\ne0$ とする．$a_1,\\dots,a_m,x$ が代数的に独立でないとし，$F(a_1,\\dots,a_m,x)=0$ となる $0$ でない多項式 $F(X_1,\\dots,X_m,Y)$ のうち，次数が最小のものをとる．$F=F_0(X_1,\\dots,X_m)+YG(X_1,\\dots,X_m,Y)$ と書くと，$R/P$ で $F_0(\\bar a_1,\\dots,\\bar a_m)=0$ なので $F_0=0$ である．よって $G\\ne0$，$xG(a_1,\\dots,a_m,x)=0$ で，$R$ は整域だから $G(a_1,\\dots,a_m,x)=0$ となり，次数の最小性に反する．したがって，$a_1,\\dots,a_m,x$ は代数的に独立で，$m+1\\le t(R)$ である．\n\n$R/P$ の商体は $R/P$ の元で生成されるので，その超越基底は $R/P$ の中からとれる．よって，$t(R/P)$ は有限で，$t(R/P)+1\\le t(R)$ である．\n\n(2) $\\varphi:R\\to R'$ を全射な $K$ 準同型とし，$P$ をその核とする．$R/P\\cong R'$ は整域なので $P$ は素イデアルである．$P\\ne0$ なら，(1) から $t(R')=t(R/P)<t(R)$ となって矛盾する．よって $P=0$ で，$\\varphi$ は同型である．\n\n(3) $\\boldsymbol{R=K[x_1,x_2,\\dots]}$ とし，$\\boldsymbol{x_1\\mapsto0}$，$\\boldsymbol{x_{i+1}\\mapsto x_i}$（$\\boldsymbol{i\\ge1}$）で $K$ 準同型を定める．すべての $x_i$ が像に入るので全射で，$x_1$ が核に入るので同型でない．\n\n(4) $K[s^2,s^3]$ の商体は $\\frac{s^3}{s^2}=s$ を含むので $K(s)$ で，$t(K[s^2,s^3])=1=t(K[s])$ である．よって，全射な $K$ 準同型 $K[s]\\to K[s^2,s^3]$ があれば，(2) から同型である．$K[s]$ では素元分解の一意性が成り立つ．ところが，$K[s^2,s^3]$ は，$s$ について1次の項をもたない多項式の全体なので，次数 $1$ の元をもたず，次数 $2,3$ の元 $s^2,s^3$ は，可逆でない2つの元の積に分解されない．$s^6=s^2\\cdot s^2\\cdot s^2=s^3\\cdot s^3$ は，因子の個数の異なる2つの分解なので，一意性が成り立たず，矛盾する．よって，$K[s]$ \\textbf{からはない}．\n\n$x\\mapsto s^2$，$y\\mapsto s^3$ で定まる $K$ 準同型は全射なので，$K[x,y]$ \\textbf{からはある}．"
    }
   ],
   "idea": {
-   "tex": "零でない素イデアルで割ると超越次数が真に下がる．無限次では等号の比較が意味をなさない．"
+   "tex": "(1) では，$R/P$ の代数的に独立な元を $R$ の元に持ち上げ，それに $P$ の $0$ でない元を加えたものが，代数的に独立であることを示す．(4) では，$K[s^2,s^3]$ で素元分解の一意性が成り立つかどうかを調べる．"
   },
   "methods": [],
   "tags": [
@@ -19235,23 +19293,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$R=\\mathbb Z+x\\mathbb Q[x]$ はネーター的でない：$(x)\\subsetneq(\\frac x2)\\subsetneq(\\frac x4)\\subsetneq\\cdots$，$x=2\\cdot\\frac x2=2^2\\cdot\\frac x4=\\cdots$ で既約元の積に書けない",
-  "topic": "$R=\\mathbb Z+x\\mathbb Q[x]$ はネーター的でない：$(x)\\subsetneq(\\frac x2)\\subsetneq(\\frac x4)\\subsetneq\\cdots$，$x=2\\cdot\\frac x2=2^2\\cdot\\frac x4=\\cdots$ で既約元の積に書けない",
+  "theme": "環 $\\mathbb Z+x\\mathbb Q[x]$",
+  "topic": "環 $\\mathbb Z+x\\mathbb Q[x]$",
   "statement": {
-   "tex": "$R=\\mathbb Z+x\\mathbb Q[x]$ とする．\n\\begin{enumerate}\n  \\item $(\\frac x{2^k})$ が真に増大する列であることを示せ．\n  \\item $x$ が既約元の積に分解しないことを示せ．\n  \\item $R$ が UFD でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "$R$ を，定数項が整数である有理数係数の多項式の全体とする．$R$ は $\\mathbb Q[x]$ の部分環である．$0$ でも可逆元でもない $R$ の元 $f$ が，$f=gh$（$g,h\\in R$）なら $g$ か $h$ が可逆元であるという条件をみたすとき，$f$ を既約元という．\n\\begin{enumerate}\n\\item $R$ の可逆元と既約元をすべて求めよ．\n\\item $x$ は，有限個の既約元の積で表せないことを示せ．\n\\item $R$ のイデアル $\\{f\\in R\\mid f(0)=0\\}$ は，有限個の元で生成されないことを示せ．\n\\item $R$ の有限個の元で生成されるイデアルは，1つの元で生成されることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\frac x{2^{k+1}}=\\frac x{2^k}\\cdot\\frac12$ で $\\frac12\\notin R$　(2) 定数項 0 の元は $2\\cdot\\frac f2$ と分解でき既約でない　(3) (2)"
+   "tex": "(1) 可逆元は $\\pm1$．既約元は，$\\pm p$（$p$ は素数）と，$\\mathbb Q[x]$ で既約で定数項が $\\pm1$ の多項式 (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 分解の因子のうち定数項 0 のものが必ずあり，それが既約でない．"
+    "tex": "(1) $f\\in R$ が可逆なら，次数から $f$ は定数で，$f$ と $\\frac1f$ が整数だから，$f=\\pm1$ である．よって，可逆元は $\\boldsymbol{\\pm1}$ である．\n\n定数の元が既約であるのは，整数として既約なとき，すなわち $\\pm p$ のときである（定数の因子は定数である）．$f$ を定数でない元とする．$f(0)=0$ なら，$f=2\\cdot\\frac f2$ で，$2$ も $\\frac f2$ も $R$ の可逆でない元なので，$f$ は既約でない．$f(0)=m\\ne0,\\pm1$ なら，$f=m\\cdot\\frac fm$ で，$\\frac fm\\in R$（定数項は $1$）も $m$ も可逆でないので，既約でない．\n\n$f(0)=\\pm1$ とする．$f$ が $\\mathbb Q[x]$ で既約でなければ，$f=gh$（$g,h$ は1次以上）で，$g(0)\\ne0$ だから，$g$ を $\\frac g{g(0)}$，$h$ を $g(0)h$ でおきかえて，$g(0)=1$，$h(0)=\\pm1$ としてよく，$g,h\\in R$ なので，$f$ は $R$ でも既約でない．$f$ が $\\mathbb Q[x]$ で既約なら，$f=gh$（$g,h\\in R$）のとき，一方は定数で，それは $f(0)=\\pm1$ を割り切る整数だから $\\pm1$ で，可逆である．よって，$f$ は $R$ で既約である．\n\n以上から，既約元は，\\textbf{$\\boldsymbol{\\pm p}$（$\\boldsymbol p$ は素数）と，$\\boldsymbol{\\mathbb Q[x]}$ で既約で定数項が $\\boldsymbol{\\pm1}$ の多項式}である．\n\n(2) (1) から，既約元の定数項は $0$ でないので，既約元の有限個の積の定数項も $0$ でない．$x$ の定数項は $0$ なので，$x$ はそのような積でない．\n\n(3) $f_1,\\dots,f_r$ で生成されるとする．$f_i$ の1次の係数の分母を払う正の整数を $m$ とする．$\\sum_ig_if_i$（$g_i\\in R$）の1次の係数は，$f_i(0)=0$ だから，$\\sum_ig_i(0)\\cdot(f_i\\text{ の1次の係数})$ で，$g_i(0)$ は整数なので，$\\frac1m$ の整数倍である．ところが，$\\frac x{2m}$ は，このイデアルに属し，1次の係数は $\\frac1{2m}$ なので矛盾する．\n\n(4) 2つの元で生成されるイデアルについて示せば，元の個数についての帰納法で示される．$f,g\\in R$ とする．一方が $0$ なら明らかなので，どちらも $0$ でないとする．$\\mathbb Q[x]$ での最大公約元を $h$ とし，$f=hf_1$，$g=hg_1$ とする．$f_1,g_1$ は $\\mathbb Q[x]$ で互いに素なので，$f_1(0),g_1(0)$ の少なくとも一方は $0$ でない．$h$ を $0$ でない有理数倍して，$f_1(0),g_1(0)$ が最大公約数 $1$ の整数であるとしてよい．このとき $f_1,g_1\\in R$ である．\n\n$1=uf_1+vg_1$ となる $u,v\\in\\mathbb Q[x]$ と，$1=mf_1(0)+ng_1(0)$ となる整数 $m,n$ がある．$w=1-(mf_1+ng_1)$ は定数項が $0$ で，$w=wuf_1+wvg_1$，$wu,wv\\in R$ なので\n\\[1=(m+wu)f_1+(n+wv)g_1,\\qquad m+wu,\\ n+wv\\in R.\\]\n$h$ を掛けると，$h=(m+wu)f+(n+wv)g$ となり，$h$ は $R$ の元で，$f,g$ の生成するイデアルに属する．$f=f_1h$，$g=g_1h$ なので，このイデアルは $h$ で生成される．"
    }
   ],
   "idea": {
-   "tex": "(2) 分解の因子のうち定数項 0 のものが必ずあり，それが既約でない．"
+   "tex": "(1) では，定数項が $0$ の元は $2$ で割り切れることに注意する．(4) では，2つの元 $f,g$ の $\\mathbb Q[x]$ での最大公約元 $h$ を，$\\dfrac fh,\\dfrac gh$ の定数項が互いに素な整数になるように選ぶ．"
   },
   "methods": [],
   "tags": [
@@ -19799,23 +19857,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "ウェダーバーンの定理の類等式による証明と F3 上の四元数環の零因子",
-  "topic": "ウェダーバーンの定理の類等式による証明と F3 上の四元数環の零因子",
+  "theme": "有限個の元からなる斜体",
+  "topic": "有限個の元からなる斜体",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 有限斜体 $D$ の中心を $\\mathbf{F}_q$，$[D:\\mathbf{F}_q]=n$ として類等式 $q^n-1=(q-1)+\\sum\\frac{q^n-1}{q^d-1}$ を導き，$\\Phi_n(q)\\mid q-1$ から $n=1$ を示せ．\n\\item $q=2$ のとき $\\Phi_n(2)$ を $n=2,\\dots,6$ について求め，$|\\Phi_n(q)|>q-1$ を確かめよ．\n\\item $\\mathbf{F}_3$ 上の四元数環 $(-1,-1)_{\\mathbf{F}_3}$（$i^2=j^2=-1,\\ ij=-ji$）で $1+i+j$ が零因子であることを示せ．これが (1) と整合することを説明せよ．\n\\end{enumerate}"
+   "tex": "斜体とは，$0$ でないすべての元が積について逆元をもつ，$0$ と異なる単位元をもつ環（積は可換とは限らない）のことである．$n\\ge1$ に対し，$1$ の原始 $n$ 乗根 $\\zeta$ のすべてにわたる積 $\\Phi_n(X)=\\displaystyle\\prod_\\zeta(X-\\zeta)$ は整数係数の多項式で，$X^n-1=\\displaystyle\\prod_{d\\mid n}\\Phi_d(X)$ であることを用いてよい．$q\\ge2$ を整数とする．\n\\begin{enumerate}\n\\item $n\\ge2$ のとき，$|\\Phi_n(q)|>q-1$ を示せ．また，$d$ が $n$ の約数で $d<n$ のとき，$\\dfrac{q^n-1}{q^d-1}$ は整数で，$\\Phi_n(q)$ の倍数であることを示せ．\n\\item 有限個の元からなる斜体 $D$ は可換であることを示せ．\n\\item $p$ を奇数の素数とし，$A$ を，$1,i,j,ij$ を基底とする $\\mathbb F_p$ 上のベクトル空間に，$i^2=j^2=-1$，$ij=-ji$ で積を定めた環とする．$A$ は $\\mathbb F_p$ の元を成分とする $2$ 次の行列の全体のなす環と同型であることを示せ．\n\\item $D$ を斜体とし，$1$ を $p$ 個加えると $0$ になる素数 $p$ があるとする．$D$ の $0$ でない元のなす群の有限部分群は巡回群であることを示せ．また，$p$ についての仮定がないと，これが成り立たない例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 非中心元の中心化環は $q^d$ 個（$d\\mid n$，$d<n$）．各項と $q^n-1$ が $\\Phi_n(q)$ で割れ，$|q-\\zeta|>q-1$ から $n=1$．　(2) $3,7,5,31,3$ でいずれも $>1$．　(3) $(1+i+j)(1-i-j)=1+1+1=3=0$（$ij+ji=0$）．有限斜体は可換なので非可換な四元数環は斜体になりえず，零因子をもつ（実際 $M_2(\\mathbf{F}_3)$ と同型）．"
+   "tex": "(1)(2)(3) 証明 (4) 証明，例：実数体上の四元数環の $\\{\\pm1,\\pm i,\\pm j,\\pm ij\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "共役類の大きさは中心化環の指数．$\\Phi_n(q)=\\prod|q-\\zeta|$ を評価する．"
+    "tex": "(1) $\\zeta\\ne1$，$|\\zeta|=1$ なので，$|q-\\zeta|>q-1\\ge1$ である（$\\operatorname{Re}\\zeta<1$ から $|q-\\zeta|\\ge q-\\operatorname{Re}\\zeta>q-1$）．よって，$|\\Phi_n(q)|=\\prod|q-\\zeta|>q-1$ である．\n\n$X^n-1$ と $X^d-1$ は，それぞれ，$n$ の約数，$d$ の約数にわたる $\\Phi_e(X)$ の積で，$d$ の約数は $n$ の約数で $n$ と異なる．よって，$\\frac{X^n-1}{X^d-1}$ は，$\\Phi_n(X)$ と整数係数の多項式の積である．$X=q$ とすればよい．\n\n(2) $D$ の中心を $Z$ とすると，$Z$ は有限体で，$Z$ の元の個数を $q$ とする．$D$ は $Z$ 上の有限次元のベクトル空間で，次元を $n$ とすると，$D$ の元は $q^n$ 個である．$n\\ge2$ として矛盾を導く．\n\n$a\\in D$ と可換な元の全体 $C(a)$ は，$Z$ を含む斜体で，元の個数は $q^{d}$（$d=d(a)$）である．$D$ は $C(a)$ 上の（左）ベクトル空間なので，$q^n$ は $q^d$ の累乗で，$d$ は $n$ の約数である．$D^\\times=D\\setminus\\{0\\}$ の中で，$a\\ne0$ の共役類の元の個数は $\\frac{q^n-1}{q^d-1}$ で，$a\\notin Z$ なら $d<n$ である．$Z\\setminus\\{0\\}$ の元は1つだけで共役類をなすので\n\\[q^n-1=(q-1)+\\sum\\frac{q^n-1}{q^d-1}\\]\n（和は，$2$ つ以上の元からなる共役類にわたり，$d$ は $n$ の約数で $d<n$）である．(1) から，$q^n-1$ と和の各項は $\\Phi_n(q)$ の倍数なので，$q-1>0$ も $\\Phi_n(q)$ の倍数となり，$|\\Phi_n(q)|\\le q-1$ となって (1) に反する．よって，$n=1$，$D=Z$ で，可換である．\n\n(3) $a^2$（$a\\in\\mathbb F_p$）の値は $\\frac{p+1}2$ 個，$-1-b^2$ の値も $\\frac{p+1}2$ 個で，合計は $p$ より大きいので，$a^2=-1-b^2$ となる $a,b$ がある．\n\\[I=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix},\\quad J=\\begin{pmatrix}a&b\\\\b&-a\\end{pmatrix},\\quad IJ=\\begin{pmatrix}-b&a\\\\a&b\\end{pmatrix}\\]\nとすると，$I^2=-E$，$J^2=(a^2+b^2)E=-E$，$JI=-IJ$ である．よって，$1,i,j,ij$ を $E,I,J,IJ$ に移す線形写像は環の準同型である．$xE+yI+zJ+wIJ=O$ とすると，対角成分の和から $2x=0$，$(2,1)$ 成分と $(1,2)$ 成分の差から $2y=0$ で，$p$ は奇数なので $x=y=0$ である．残りは $za-wb=0$，$zb+wa=0$ で，係数の行列式は $a^2+b^2=-1\\ne0$ なので，$z=w=0$ である．よって，準同型は単射で，どちらも $\\mathbb F_p$ 上 $4$ 次元なので，同型である．\n\n(4) $G$ を有限部分群とする．$D$ は $\\mathbb F_p$ を（中心に）含む．$G$ の元の，$\\mathbb F_p$ の元を係数とする1次結合の全体 $B$ は，有限個の元からなる環である．$b\\in B$，$b\\ne0$ とすると，$B\\to B$，$x\\mapsto bx$ は単射なので全射で，$bx=1$ となる $x\\in B$ がある．よって，$B$ は有限個の元からなる斜体で，(2) から体である．体の $0$ でない元のなす群の有限部分群は巡回群なので，$G$ は巡回群である．\n\n実数体上の四元数環（$i^2=j^2=-1$，$ij=-ji$）は斜体で，$\\boldsymbol{\\{\\pm1,\\pm i,\\pm j,\\pm ij\\}}$ は，可換でない有限部分群なので，巡回群でない．"
    }
   ],
   "idea": {
-   "tex": "共役類の大きさは中心化環の指数．$\\Phi_n(q)=\\prod|q-\\zeta|$ を評価する．"
+   "tex": "(2) では，$D$ の中心の元の個数を $q$ とし，$D$ の $0$ でない元のなす群を共役類に分ける．(3) では，$a^2+b^2=-1$ となる $a,b\\in\\mathbb F_p$ を使って行列を作る．"
   },
   "methods": [],
   "tags": [
@@ -19940,23 +19998,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Z[\\sqrt{-6}]$ のイデアル分解：$6=2\\cdot3=-(\\sqrt{-6})^2$，$P_2=(2,\\sqrt{-6})$，$P_3=(3,\\sqrt{-6})$ で $P_2^2=(2)$，$P_3^2=(3)$，$P_2P_3=(\\sqrt{-6})$",
-  "topic": "$\\mathbb Z[\\sqrt{-6}]$ のイデアル分解：$6=2\\cdot3=-(\\sqrt{-6})^2$，$P_2=(2,\\sqrt{-6})$，$P_3=(3,\\sqrt{-6})$ で $P_2^2=(2)$，$P_3^2=(3)$，$P_2P_3=(\\sqrt{-6})$",
+  "theme": "$\\mathbb Z[\\sqrt{-6}]$ のイデアルと2次形式",
+  "topic": "$\\mathbb Z[\\sqrt{-6}]$ のイデアルと2次形式",
   "statement": {
-   "tex": "$R=\\mathbb Z[\\sqrt{-6}]$ とする．\n\\begin{enumerate}\n  \\item $2,3,\\sqrt{-6}$ が既約であることを示せ．\n  \\item $P_2=(2,\\sqrt{-6})$ が単項でないことを示せ．\n  \\item $P_2^2$，$P_3^2$，$P_2P_3$ を求め，$(6)$ の素イデアル分解を書け．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb Z[\\sqrt{-6}]$ とし，$P_2=(2,\\sqrt{-6})$，$P_3=(3,\\sqrt{-6})$ とする．$z=a+b\\sqrt{-6}$（$a,b$ は有理数）に対し，$N(z)=a^2+6b^2$ とする．$R$ の $0$ でないイデアル $J$ に対し，$N(J)$ を $R/J$ の元の個数とすると，$N(JJ^\\prime)=N(J)N(J^\\prime)$ で，$z\\in R$，$z\\ne0$ のとき $N(zR)=N(z)$ であることを用いてよい．\n\\begin{enumerate}\n\\item $P_2^2,\\ P_3^2,\\ P_2P_3$ はどれも単項イデアルであることを示し，生成元を求めよ．また，$P_2$ は単項イデアルでないことを示せ．\n\\item $a,b$ を有理数とし，$z=a+b\\sqrt{-6}$ とする．$N(z-q)<1$ または $N(2z-q)<1$ となる $q\\in R$ があることを示せ．\n\\item $R$ の $0$ でないイデアル $J$ は，ある $c\\in\\mathbb Q(\\sqrt{-6})$，$c\\ne0$ により，$J=cR$ または $J=cP_2$ と表されることを示せ．\n\\item $p$ を $5$ 以上の素数とし，$n^2+6$ が $p$ の倍数となる整数 $n$ があるとする．$p=a^2+6b^2$ となる整数 $a,b$ があるか，$p=2a^2+3b^2$ となる整数 $a,b$ があるかの，ちょうど一方が成り立つことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) ノルム $a^2+6b^2$ は 2,3 をとらない　(2) 生成元のノルムは 4 と 6 を割り 2 となるが不可能　(3) $(2)$，$(3)$，$(\\sqrt{-6})$；$(6)=P_2^2P_3^2$"
+   "tex": "(1) 順に $2,\\ 3,\\ \\sqrt{-6}$，証明 (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $P_2^2=(4,2\\sqrt{-6},-6)=(2)(2,\\sqrt{-6},3)=(2)$．"
+    "tex": "(1) $P_2^2=(4,2\\sqrt{-6},-6)$ で，$2=6-4$ を含み，すべての生成元は $2$ の倍数なので，$P_2^2=\\boldsymbol2R$ である．$P_3^2=(9,3\\sqrt{-6},-6)$ で，$3=9-6$ を含み，生成元は $3$ の倍数なので，$P_3^2=\\boldsymbol3R$ である．$P_2P_3=(6,2\\sqrt{-6},3\\sqrt{-6},-6)$ で，$\\sqrt{-6}=3\\sqrt{-6}-2\\sqrt{-6}$ を含み，$6=-(\\sqrt{-6})^2$ なので，$P_2P_3=\\boldsymbol{\\sqrt{-6}}\\,R$ である．\n\n$N(P_2)^2=N(2R)=4$ から $N(P_2)=2$ である．$P_2=zR$ なら $N(z)=2$ であるが，$a^2+6b^2=2$ となる整数 $a,b$ はないので，単項イデアルでない．\n\n(2) $q$ に $R$ の元を加えて調整し，$|a|\\le\\frac12$，$|b|\\le\\frac12$ としてよい．$|b|<\\frac1{2\\sqrt2}$ なら，$N(z)<\\frac14+\\frac68=1$ なので，$q=0$ でよい．$\\frac1{2\\sqrt2}\\le|b|\\le\\frac12$ なら，$2|b|$ と $1$ の差は $1-\\frac1{\\sqrt2}$ 以下で，これは $0.3$ より小さい．$2a$ との差が $\\frac12$ 以下の整数 $a'$ と，$b'=\\pm1$（$b$ と同じ符号）により $q=a'+b'\\sqrt{-6}$ とすると，$N(2z-q)<\\frac14+6\\cdot0.09=0.79<1$ である．\n\n(3) $J$ の $0$ でない元のうち，$N$ が最小のもの（の1つ）を $w$ とする．$y\\in J$ をとり，$z=\\frac yw$ に (2) を使うと，ある $q\\in R$ で，$N(y-qw)<N(w)$ または $N(2y-qw)<N(w)$ である．$y-qw,2y-qw\\in J$ なので，$w$ のとり方から，$y=qw$ または $2y=qw$ である．どちらの場合も $2y\\in wR$ なので，$J'=\\frac2wJ$ は $R$ のイデアルで，$w\\in J$ から $2\\in J'$ である．\n\n$2$ を含むイデアルは，$R/2R=\\{0,1,\\sqrt{-6},1+\\sqrt{-6}\\}$ のイデアルに対応する．$(1+\\sqrt{-6})^2=-5+2\\sqrt{-6}$ は $R/2R$ で $1$ なので，$1$ と $1+\\sqrt{-6}$ は可逆で，$R/2R$ のイデアルは，$0$，$\\{0,\\sqrt{-6}\\}$，全体だけである．よって，$J'$ は $2R,P_2,R$ のどれかで，$J=\\frac w2J'$ から示された．\n\n(4) $P=(p,n+\\sqrt{-6})$ とする．$n+\\sqrt{-6}\\notin pR$ なので，$P\\ne pR$ である．$P$ と $\\overline P=(p,n-\\sqrt{-6})$ の積の生成元は，$p^2$，$p(n\\pm\\sqrt{-6})$，$n^2+6$ で，すべて $pR$ に属するので，$P\\ne R$ である（$P=R$ なら $\\overline P=R$ となって，積は $R$ である）．$pR\\subsetneq P\\subsetneq R$ で，$N(pR)=p^2$ なので，$N(P)=p$ である．\n\n(3) から，$P=cR$ または $P=cP_2$ である．前者なら，$c\\in R$ で，$c=a+b\\sqrt{-6}$ とすると，$p=N(P)=a^2+6b^2$ である．後者なら，$PP_2=cP_2^2=2cR$ で，$2c\\in R$ である．$2c=a'+b\\sqrt{-6}$ とすると，$2p=N(P)N(P_2)=a'^2+6b^2$ なので，$a'$ は偶数で，$a'=2a$ とすると $p=2a^2+3b^2$ である．\n\n$p=a^2+6b^2$ なら，$p$ は $3$ の倍数でないので，$p\\equiv a^2\\equiv1\\pmod3$ である．$p=2a^2+3b^2$ なら，$p\\equiv2a^2\\equiv2\\pmod3$ である．よって，両方が成り立つことはない．"
    }
   ],
   "idea": {
-   "tex": "(3) $P_2^2=(4,2\\sqrt{-6},-6)=(2)(2,\\sqrt{-6},3)=(2)$．"
+   "tex": "(3) では，$J$ の $0$ でない元のうち $N$ が最小のものをとり，$J$ のほかの元との比に (2) を使う．(4) では，$N(P)=p$ となるイデアル $P$ を作り，(3) を使う．"
   },
   "methods": [],
   "tags": [
@@ -20175,23 +20233,23 @@
   "field": "AL-10",
   "level": 3,
   "minutes": 30,
-  "theme": "ベールの判定法の適用：$\\mathbb Z/4$ は自分自身上入射的（イデアル $0,(2),\\mathbb Z/4$ を確認），$\\mathbb Z/4$ 上 $\\mathbb Z/2$ は $(2)\\to\\mathbb Z/2$，$2\\mapsto1$ が延長できず入射的でない",
-  "topic": "ベールの判定法の適用：$\\mathbb Z/4$ は自分自身上入射的（イデアル $0,(2),\\mathbb Z/4$ を確認），$\\mathbb Z/4$ 上 $\\mathbb Z/2$ は $(2)\\to\\mathbb Z/2$，$2\\mapsto1$ が延長できず入射的でない",
+  "theme": "ベールの判定法と入射加群",
+  "topic": "ベールの判定法と入射加群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb Z/4$ が $\\mathbb Z/4$ 加群として入射的であることをベールの判定法で示せ．\n  \\item $\\mathbb Z/2$ が $\\mathbb Z/4$ 加群として入射的でないことを示せ．\n  \\item PID 上では可除なら入射的であることを判定法から導け．\n\\end{enumerate}"
+   "tex": "次のベールの判定法を用いてよい：可換環 $R$ 上の加群 $M$ が入射的であることは，$R$ のすべてのイデアル $I$ と準同型 $I\\to M$ について，それが $R\\to M$ に延長できることと同値である．\n\\begin{enumerate}\n\\item $\\mathbb Z/4$ が $\\mathbb Z/4$ 加群として入射的であることを示せ．\n\\item $\\mathbb Z/2$ が $\\mathbb Z/4$ 加群として入射的でないことを示せ．\n\\item $R$ を単項イデアル整域とする．$R$ 加群 $M$ が可除（すべての $a\\in R\\setminus\\{0\\}$ について $aM=M$）なら，入射的であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(2)\\to\\mathbb Z/4$ の準同型は $2\\mapsto0$ か $2$，どちらも延長できる　(2) $2y=1$ が $\\mathbb Z/2$ で解けない　(3) イデアル $(a)$ からの写像は $a$ の像を $a$ で割れば延長"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2\\mapsto2$ は $1\\mapsto1$ で延長．"
+    "tex": "準同型 $g:R\\to M$ は $y=g(1)$ で決まり，$g(r)=ry$ である．\n\n(1) $\\mathbb Z/4$ のイデアルは $0,(2),\\mathbb Z/4$ である．$0$ からの写像は零写像で延長でき，$\\mathbb Z/4$ からの写像は延長の必要がない．$\\varphi:(2)\\to\\mathbb Z/4$ について，$2\\varphi(2)=\\varphi(4)=\\varphi(0)=0$ なので，$\\varphi(2)=0$ または $2$．$\\varphi(2)=0$ なら $g=0$，$\\varphi(2)=2$ なら $g(r)=r$ が延長である．よって判定法により入射的である．\n\n(2) $(2)=\\{0,2\\}\\subset\\mathbb Z/4$ から $\\mathbb Z/2$ への写像 $\\varphi(0)=0$，$\\varphi(2)=1$ は，$\\mathbb Z/4$ 加群の準同型である（$(2)\\cong\\mathbb Z/2$ の同型写像）．延長 $g:\\mathbb Z/4\\to\\mathbb Z/2$ があれば，$1=\\varphi(2)=g(2)=2g(1)=0$ となって矛盾する．よって入射的でない．\n\n(3) $R$ のイデアルは $(a)$ の形である．準同型 $\\varphi:(a)\\to M$ をとる．$a=0$ なら $\\varphi=0$ で，零写像が延長である．$a\\ne0$ なら，$M$ は可除なので $ay=\\varphi(a)$ となる $y\\in M$ がある．$g(r)=ry$ とおくと，$g(ra)=ray=r\\varphi(a)=\\varphi(ra)$ で，$g$ は $\\varphi$ の延長である．よって判定法により $M$ は入射的である．"
    }
   ],
   "idea": {
-   "tex": "(1) $2\\mapsto2$ は $1\\mapsto1$ で延長．"
+   "tex": "$R\\to M$ の準同型は $1$ の行き先 $y$ で決まる．よって，単項イデアル $(a)$ からの写像を延長できることは，方程式 $ay=\\varphi(a)$ が解けることと同じである．"
   },
   "methods": [],
   "tags": [
@@ -21632,23 +21690,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "馬蹄形補題を $0\\to\\mathbf{Z}_2\\to\\mathbf{Z}_4\\to\\mathbf{Z}_2\\to0$ で実行し，中央の分解から $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})$ を読む",
-  "topic": "馬蹄形補題を $0\\to\\mathbf{Z}_2\\to\\mathbf{Z}_4\\to\\mathbf{Z}_2\\to0$ で実行し，中央の分解から $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})$ を読む",
+  "theme": "巡回群の巡回群による拡大",
+  "topic": "巡回群の巡回群による拡大",
   "statement": {
-   "tex": "完全系列 $0\\to\\mathbf{Z}_2\\xrightarrow{i}\\mathbf{Z}_4\\xrightarrow{j}\\mathbf{Z}_2\\to0$（$i(1)=2$，$j$ は還元）と，両端の射影的分解 $0\\to\\mathbf{Z}\\xrightarrow{2}\\mathbf{Z}\\to\\mathbf{Z}_2\\to0$ を用いる．\n\\begin{enumerate}\n\\item 持ち上げ $\\phi(1)=1\\in\\mathbf{Z}_4$ をとり，$X_0=\\mathbf{Z}\\oplus\\mathbf{Z}$ と $d_0:X_0\\to\\mathbf{Z}_4$ を馬蹄形補題の方法で作り，$X_1=\\operatorname{Ker}d_0$ の基底と $d_1$ の行列を求めよ．\n\\item $i_1:\\mathbf{Z}\\to X_1$，$j_1:X_1\\to\\mathbf{Z}$ を基底に関する行列で求め，$0\\to\\mathbf{Z}\\to X_1\\to\\mathbf{Z}\\to0$ が完全であることを確かめよ．\n\\item 中央の分解に $\\operatorname{Hom}(-,\\mathbf{Z})$ を施して $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})$ を計算せよ．\n\\end{enumerate}"
+   "tex": "$m,n$ を正の整数，$c$ を整数とし，$\\mathbb Z^2$ を $(m,0)$ と $(-c,n)$ の生成する部分群で割った商群を $E_c$ とする．$(x,y)\\in\\mathbb Z^2$ の類を $[x,y]$ と書き，$i(x\\bmod m)=[x,0]$，$j([x,y])=y\\bmod n$ とおく．完全系列 $0\\to A\\to E\\xrightarrow{q}B\\to0$ は，$qs$ が $B$ の恒等写像となる準同型 $s:B\\to E$ があるとき，分裂するという．\n\\begin{enumerate}\n\\item $0\\to\\mathbb Z/m\\mathbb Z\\xrightarrow{i}E_c\\xrightarrow{j}\\mathbb Z/n\\mathbb Z\\to0$ は完全系列であることを示せ．また，どの完全系列 $0\\to\\mathbb Z/m\\mathbb Z\\xrightarrow{i^\\prime}E\\xrightarrow{j^\\prime}\\mathbb Z/n\\mathbb Z\\to0$（$E$ は可換群）についても，ある $c$ と同型 $\\theta:E_c\\to E$ で，$\\theta i=i^\\prime$，$j^\\prime\\theta=j$ となるものがあることを示せ．\n\\item $E_c$ を，$2$ つ以下の巡回群の直和で表せ．\n\\item $E_c$ の射影的分解を1つ作り，$\\operatorname{Ext}^1_{\\mathbb Z}(E_c,\\mathbb Z)\\cong E_c$ を示せ．\n\\item (1) の完全系列が分裂するための，$c$ の条件を求めよ．また，$m=n=4$ のとき，$E_c$ と同型になる群をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $d_0(a,b)=i(a \\bmod 2)+\\phi(b)=2a+b \\bmod 4$．核の基底 $u=(1,-2)$，$v=(0,4)$（指数 $4$）で $d_1=\\begin{pmatrix}1&0\\\\-2&4\\end{pmatrix}$．　(2) $d_1 i_1(1)=i_0d'_1(1)=(2,0)=2u+v$ より $i_1=\\begin{pmatrix}2\\\\1\\end{pmatrix}$．$j_0(a,b)=b$ で $j_0d_1=(-2,4)=2\\cdot(-1,2)$ より $j_1=(-1\\ \\ 2)$．$j_1i_1=-2+2=0$，$i_1$ は単射，$j_1$ は全射（$\\gcd(1,2)=1$），階数から完全．　(3) $d_1^{T}=\\begin{pmatrix}1&-2\\\\0&4\\end{pmatrix}$ のスミス標準形は $\\mathrm{diag}(1,4)$ で $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})\\cong\\mathbf{Z}_4$．"
+   "tex": "(1) 証明 (2) $g=\\gcd(m,n,c)$ として，$\\mathbb Z/g\\mathbb Z\\oplus\\mathbb Z/\\dfrac{mn}g\\mathbb Z$ (3) 証明 (4) $c$ が $\\gcd(m,n)$ の倍数であること，$(\\mathbb Z/4\\mathbb Z)^2$，$\\mathbb Z/2\\mathbb Z\\oplus\\mathbb Z/8\\mathbb Z$，$\\mathbb Z/16\\mathbb Z$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$d_0=i\\,d'_0\\,l_0+\\phi\\,j_0$ で全射を作り，核を計算する．$i_1,j_1$ は $d_1$ の単射性を用いて一意に決まる．"
+    "tex": "(1) $i,j$ は，関係 $(m,0)$，$(-c,n)$ と矛盾しないので定義され，$j$ は全射，$ji=0$ である．$[x,0]=0$ なら，$(x,0)=u(m,0)+v(-c,n)$ となる整数 $u,v$ があり，$v=0$，$x=um$ なので，$i$ は単射である．$j([x,y])=0$ なら，$y=nk$ と書けて，$[x,nk]=[x+kc,0]$ なので，$i$ の像に属する．よって完全である．\n\n後半を示す．$j'(e)=1$ となる $e\\in E$ をとる．$j'(ne)=0$ なので，$ne=i'(c)$ となる整数 $c$ がある（$i'(x\\bmod m)$ を $i'(x)$ と書く）．$(x,y)\\mapsto i'(x)+ye$ は，$(m,0)$ を $0$ に，$(-c,n)$ を $-i'(c)+ne=0$ に移すので，準同型 $\\theta:E_c\\to E$ を引き起こし，$\\theta i=i'$，$j'\\theta=j$ である．$z\\in E$ に対し，$j'(z)=y\\bmod n$ とすると，$z-ye$ は $i'$ の像に属するので，$\\theta$ は全射である．$E_c$ と $E$ の位数はどちらも $mn$ なので，$\\theta$ は同型である．\n\n(2) 関係を列に並べた行列は $M=\\begin{pmatrix}m&-c\\\\0&n\\end{pmatrix}$ で，成分の最大公約数は $g=\\gcd(m,n,c)$，行列式は $mn$ なので，単因子は $g$，$\\frac{mn}g$ である．よって\n\\[E_c\\cong\\boldsymbol{\\mathbb Z/g\\mathbb Z\\oplus\\mathbb Z/\\tfrac{mn}g\\mathbb Z}.\\]\n\n(3) $\\det M=mn\\ne0$ なので，$M$ の定める写像 $\\mathbb Z^2\\to\\mathbb Z^2$ は単射で\n\\[0\\to\\mathbb Z^2\\xrightarrow{M}\\mathbb Z^2\\to E_c\\to0\\]\nは射影的（自由）分解である．$\\operatorname{Hom}(-,\\mathbb Z)$ を施すと，$M$ は転置 ${}^tM:\\mathbb Z^2\\to\\mathbb Z^2$ になり，$\\operatorname{Ext}^1_{\\mathbb Z}(E_c,\\mathbb Z)=\\mathbb Z^2/{}^tM\\mathbb Z^2$ である．${}^tM$ と $M$ の単因子は等しいので，これは $E_c$ と同型である．\n\n(4) 分裂することは，$j(e)=1$，$ne=0$ となる $e\\in E_c$ があることと同値である．$j(e)=1$ となる $e$ は $[x,1]$（$x$ は整数）と表され，$n[x,1]=[nx,n]=[nx+c,0]$ である．これが $0$ であることは，$i$ が単射なので，$nx+c$ が $m$ の倍数であることと同値である．このような $x$ があるための条件は，$\\boldsymbol c$ \\textbf{が} $\\boldsymbol{\\gcd(m,n)}$ \\textbf{の倍数であること}である．\n\n$m=n=4$ のとき，$g=\\gcd(4,c)$ は，$c$ が $4$ の倍数，$4$ の倍数でない偶数，奇数のとき，それぞれ $4,2,1$ である．(2) から，$E_c$ は $\\boldsymbol{(\\mathbb Z/4\\mathbb Z)^2}$，$\\boldsymbol{\\mathbb Z/2\\mathbb Z\\oplus\\mathbb Z/8\\mathbb Z}$，$\\boldsymbol{\\mathbb Z/16\\mathbb Z}$ のどれかで，すべて現れる．"
    }
   ],
   "idea": {
-   "tex": "$d_0=i\\,d'_0\\,l_0+\\phi\\,j_0$ で全射を作り，核を計算する．$i_1,j_1$ は $d_1$ の単射性を用いて一意に決まる．"
+   "tex": "(1) の後半では，$j^\\prime(e)=1$ となる $e$ をとり，$ne$ を $i^\\prime$ の像として表す．(2)(3) では，関係を並べた行列とその転置の単因子を考える．"
   },
   "methods": [],
   "tags": [
@@ -21820,23 +21878,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "$0\\to\\mathbf{Z}_2\\to\\mathbf{Z}_8\\to\\mathbf{Z}_4\\to0$ と $B=\\mathbf{Z}_6$ の Tor–テンソル 6 項完全系列の全写像の決定",
-  "topic": "$0\\to\\mathbf{Z}_2\\to\\mathbf{Z}_8\\to\\mathbf{Z}_4\\to0$ と $B=\\mathbf{Z}_6$ の Tor–テンソル 6 項完全系列の全写像の決定",
+  "theme": "巡回群の拡大と Tor",
+  "topic": "巡回群の拡大と Tor",
   "statement": {
-   "tex": "完全系列 $0\\to A'\\to A\\to A''\\to0$ から 6 項完全系列 $0\\to A'*B\\to A*B\\to A''*B\\to A'\\otimes B\\to A\\otimes B\\to A''\\otimes B\\to0$ が得られる．\n$0\\to\\mathbf{Z}_2\\xrightarrow{\\times4}\\mathbf{Z}_8\\to\\mathbf{Z}_4\\to0$（後半は還元）と $B=\\mathbf{Z}_6$ について：\n\\begin{enumerate}\n\\item 6 つの群をすべて求めよ．\n\\item 巡回群の準同形 $\\mathbf{Z}_m\\to\\mathbf{Z}_n$，$1\\mapsto k$ の分解への持ち上げ $(f_0,f_1)=(k,km/n)$ を用いて，$\\operatorname{Tor}$ の間の写像と $\\otimes$ の間の写像を求めよ．\n\\item 連結写像 $\\mathbf{Z}_4*\\mathbf{Z}_6\\to\\mathbf{Z}_2\\otimes\\mathbf{Z}_6$ が同形であることを完全性から結論せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb Z_n=\\mathbb Z/n\\mathbb Z$（$n\\ge1$）とし，アーベル群 $B$ に対し $B[n]=\\{x\\in B\\mid nx=0\\}$ とする．$\\operatorname{Tor}$ は $\\operatorname{Tor}_1^{\\mathbb Z}$ を表す．$a,b\\ge1$ とし，$\\mathbb Z_a\\to\\mathbb Z_{ab}$ を $1\\mapsto b$，$\\mathbb Z_{ab}\\to\\mathbb Z_b$ を $1\\mapsto1$ で定めると，$0\\to\\mathbb Z_a\\to\\mathbb Z_{ab}\\to\\mathbb Z_b\\to0$ は完全である．これから，完全列\n\\[0\\to\\operatorname{Tor}(\\mathbb Z_a,B)\\to\\operatorname{Tor}(\\mathbb Z_{ab},B)\\to\\operatorname{Tor}(\\mathbb Z_b,B)\\xrightarrow{\\delta}\\mathbb Z_a\\otimes B\\to\\mathbb Z_{ab}\\otimes B\\to\\mathbb Z_b\\otimes B\\to0\\]\nが得られる．\n\\begin{enumerate}\n\\item $\\operatorname{Tor}(\\mathbb Z_n,B)\\cong B[n]$，$\\mathbb Z_n\\otimes B\\cong B/nB$ を示せ．また，$1\\mapsto k$ で定まる準同型 $\\mathbb Z_m\\to\\mathbb Z_n$ が引き起こす $B[m]\\to B[n]$，$B/mB\\to B/nB$ を求めよ．\n\\item 上の完全列の，$\\delta$ 以外の4つの写像を，$B[n]$，$B/nB$ の間の写像として表せ．また，$\\delta$ のかわりに，$B[b]\\to B/aB$，$x\\mapsto x+aB$ を入れた列も完全であることを，直接示せ．\n\\item $B=\\mathbb Z_c$（$c\\ge1$）とする．$\\delta=0$ となるための条件と，$\\delta$ が同型となるための条件を，$a,b,c$ で表せ．\n\\item $\\mathbb Z_{ab}$ が，部分群 $\\mathbb Z_a$ と，もう1つの部分群の直和となることは，すべての $c\\ge1$ について，$B=\\mathbb Z_c$ のとき $\\delta=0$ であることと同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) すべて $\\mathbf{Z}_2$．$\\operatorname{Tor}(\\mathbf{Z}_n,\\mathbf{Z}_6)=\\{x\\in\\mathbf{Z}_6:nx=0\\}=\\{0,3\\}$（$n=2,8,4$），$\\mathbf{Z}_n\\otimes\\mathbf{Z}_6=\\mathbf{Z}_2$．　(2) $\\operatorname{Tor}$ への誘導写像は $f_1$ 倍．$\\mathbf{Z}_2\\to\\mathbf{Z}_8$ は $f_1=4\\cdot2/8=1$ で同形，$\\mathbf{Z}_8\\to\\mathbf{Z}_4$ は $f_1=8/4=2$ で $3\\mapsto6=0$ の零写像．$\\otimes$ では $f_0$ 倍：$\\mathbf{Z}_2\\otimes\\mathbf{Z}_6\\to\\mathbf{Z}_8\\otimes\\mathbf{Z}_6$ は $4$ 倍で零写像，$\\mathbf{Z}_8\\otimes\\mathbf{Z}_6\\to\\mathbf{Z}_4\\otimes\\mathbf{Z}_6$ は $1$ 倍で同形．　(3) 連結写像の直前 $A*B\\to A''*B$ が零なので連結写像は単射，直後 $A'\\otimes B\\to A\\otimes B$ が零なので全射．よって同形．"
+   "tex": "(1) 証明，$x\\mapsto\\dfrac{km}nx$，$x+mB\\mapsto kx+nB$ (2) 順に，包含写像 $B[a]\\to B[ab]$，$x\\mapsto ax$，$x+aB\\mapsto bx+abB$，$x+abB\\mapsto x+bB$，証明 (3) $\\delta=0$ は，$\\gcd(a,c)\\gcd(b,c)$ が $c$ の約数であること．同型は，$\\gcd(a,c)=\\gcd(b,c)$ で，これを $g$ とすると $g$ と $\\dfrac cg$ が互いに素であること (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\operatorname{Tor}(\\mathbf{Z}_m,B)=\\operatorname{Ker}(m:B\\to B)$ と同一視すると誘導写像は $f_1$ 倍．"
+    "tex": "(1) $0\\to\\mathbb Z\\xrightarrow n\\mathbb Z\\to\\mathbb Z_n\\to0$ は $\\mathbb Z_n$ の自由分解で，$B$ をテンソルすると $B\\xrightarrow nB$ となる．その核が $\\operatorname{Tor}(\\mathbb Z_n,B)$，余核が $\\mathbb Z_n\\otimes B$ なので，$B[n]$，$B/nB$ と同型である．\n\n$1\\mapsto k$ が定まるのは $n\\mid km$ のときである．分解の間の写像として，次数 $0$ では $k$ 倍，次数 $1$ では $\\frac{km}n$ 倍をとると，$n\\cdot\\frac{km}n=k\\cdot m$ なので可換である．よって，引き起こす写像は，$B[m]\\to B[n]$ では $\\boldsymbol{x\\mapsto\\frac{km}nx}$，$B/mB\\to B/nB$ では $\\boldsymbol{x+mB\\mapsto kx+nB}$ である．\n\n(2) $\\mathbb Z_a\\to\\mathbb Z_{ab}$ では $k=b$，$\\frac{km}n=\\frac{ba}{ab}=1$，$\\mathbb Z_{ab}\\to\\mathbb Z_b$ では $k=1$，$\\frac{km}n=\\frac{ab}b=a$ なので，順に，\\textbf{包含写像} $\\boldsymbol{B[a]\\to B[ab]}$，$\\boldsymbol{B[ab]\\to B[b],\\ x\\mapsto ax}$，$\\boldsymbol{x+aB\\mapsto bx+abB}$，$\\boldsymbol{x+abB\\mapsto x+bB}$ である．\n\n$\\delta'(x)=x+aB$（$x\\in B[b]$）とする．$\\delta$ を含まない部分の完全性は，もとの列からわかるので，$B[b]$ と $B/aB$ での完全性を示せばよい．$x\\in B[b]$，$\\delta'(x)=0$ は，$x=ay$，$aby=0$，すなわち $x=ay$，$y\\in B[ab]$ となる $y$ があることと同じで，これは $B[ab]\\to B[b]$ の像である．$x+aB$ の $b$ 倍が $abB$ に属することは，$bx=aby$，すなわち $x-ay\\in B[b]$ となる $y$ があることと同じで，これは $x+aB$ が $\\delta'$ の像に属することである．\n\n(3) $\\delta$ と $\\delta'$ の核は，どちらも $B[ab]\\to B[b]$ の像，像は，どちらも $B/aB\\to B/abB$ の核なので，$\\delta=0$，$\\delta$ が同型であることは，$\\delta'$ についての同じ条件と同値である．$B=\\mathbb Z_c$，$g_a=\\gcd(a,c)$，$g_b=\\gcd(b,c)$ とする．$B[b]$ は $\\frac c{g_b}$ の生成する位数 $g_b$ の群，$aB=g_aB$ で，$B/aB\\cong\\mathbb Z_{g_a}$ である．よって，$\\delta'=0$ は，$g_a\\mid\\frac c{g_b}$，すなわち\\textbf{$\\boldsymbol{\\gcd(a,c)\\gcd(b,c)}$ が $\\boldsymbol c$ の約数であること}と同値である．\n\n$\\delta'$ の像は，$\\mathbb Z_{g_a}$ の中で $\\frac c{g_b}$ の生成する部分群である．$\\delta'$ が同型であることは，$g_a=g_b$（位数が等しい）で，$\\frac c{g_b}$ が $\\mathbb Z_{g_a}$ を生成すること，すなわち，\\textbf{$\\boldsymbol{\\gcd(a,c)=\\gcd(b,c)=g}$ で，$\\boldsymbol g$ と $\\boldsymbol{\\frac cg}$ が互いに素であること}と同値である．\n\n(4) 直和になるとすると，$\\mathbb Z_a\\to\\mathbb Z_{ab}$ は左逆写像をもつので，$\\mathbb Z_a\\otimes B\\to\\mathbb Z_{ab}\\otimes B$ も左逆写像をもち，単射である．完全性から $\\delta=0$ である．逆に，すべての $c$ で $\\delta=0$ とする．$c=a$ とすると，(3) から $a\\gcd(b,a)$ は $a$ の約数で，$\\gcd(a,b)=1$ である．このとき，$\\mathbb Z_{ab}$ の位数 $a$ の部分群（$\\mathbb Z_a$ の像）と位数 $b$ の部分群は，共通部分が $0$ で，位数の積が $ab$ だから，$\\mathbb Z_{ab}$ はその直和である．"
    }
   ],
   "idea": {
-   "tex": "$\\operatorname{Tor}(\\mathbf{Z}_m,B)=\\operatorname{Ker}(m:B\\to B)$ と同一視すると誘導写像は $f_1$ 倍．"
+   "tex": "(1) では，$0\\to\\mathbb Z\\xrightarrow n\\mathbb Z\\to\\mathbb Z_n\\to0$ を使い，$\\mathbb Z_m\\to\\mathbb Z_n$ を分解の間の写像に持ち上げる．(3) では，完全性から，$\\delta$ の核と像の元の個数が (2) の写像のものと等しいことを使う．"
   },
   "methods": [],
   "tags": [
@@ -21961,23 +22019,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "y^3=x^n 型平面曲線の delta 不変量による分類",
-  "topic": "y^3=x^n 型平面曲線の delta 不変量による分類",
+  "theme": "平面曲線 $y^3=x^n$ の分類",
+  "topic": "平面曲線 $y^3=x^n$ の分類",
   "statement": {
-   "tex": "$D_n=V(y^3-x^n)\\subset\\mathbb{A}^2_{\\mathbb{C}}$（$n\\ge1$）とする．\n\\begin{enumerate}\n\\item $3\\nmid n$ のとき $t\\mapsto(t^3,t^n)$ が $D_n$ の正規化を与えることを示し，原点の $\\delta$ 不変量 $\\delta=\\dim\\mathbb{C}[t]/\\mathbb{C}[t^3,t^n]$ が $n-1$ であることを示せ．\n\\item $D_4\\not\\cong D_5$ を示せ．\n\\item $n=3m$ のとき $D_n$ の既約成分の個数を求め，$D_{3m}$ は $3\\nmid n'$ なる $D_{n'}$ と同型でないことを示せ．\n\\end{enumerate}"
+   "tex": "$n\\ge1$ に対し，$D_n=\\{(x,y)\\in\\mathbb C^2\\mid y^3=x^n\\}$ とし，座標環を $A_n=\\mathbb C[x,y]/(y^3-x^n)$ とする．\n\\begin{enumerate}\n\\item $n$ が $3$ の倍数でないとき，$x\\mapsto t^3$，$y\\mapsto t^n$ により $A_n\\cong\\mathbb C[t^3,t^n]$ で，$\\mathbb C[t]$ がその整閉包であることを示せ．また，$\\delta_n=\\dim_{\\mathbb C}\\mathbb C[t]/\\mathbb C[t^3,t^n]$ を求めよ．\n\\item $D_4$ と $D_5$ は，代数多様体として同型でないことを示せ．\n\\item $n=3m$ のとき，$D_n$ の既約成分の個数を求めよ．また，$D_{3m}$ は，$3$ の倍数でない $n^{\\prime}$ についての $D_{n^{\\prime}}$ と同型でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 写像は全単射で双有理（$t=y^a/x^b$ の形で表せる）．$\\delta$ は半群 $\\langle3,n\\rangle$ の空隙数 $(3-1)(n-1)/2=n-1$．　(2) 特異点は原点のみで，$\\delta$ は $3$ と $4$ で異なる（空隙は $\\{1,2,5\\}$ と $\\{1,2,4,7\\}$）．　(3) $y^3-x^{3m}=\\prod_{k=0}^2(y-\\omega^kx^m)$ で 3 成分．$D_{n'}$ は既約．"
+   "tex": "(1) 証明，$\\delta_n=n-1$ (2) 証明 (3) $3$ 個，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "特異点の解析的不変量（$\\delta$，分枝数）を比較する．"
+    "tex": "(1) \\textbf{同型}　$\\Phi:\\mathbb C[x,y]\\to\\mathbb C[t]$，$\\Phi(x)=t^3$，$\\Phi(y)=t^n$ の核は，$y^3-x^n$ を含む素イデアルである．$n$ は $3$ の倍数でないので，$x^n$ は $\\mathbb C(x)$ の中で3乗にならない．よって，$y$ の3次式 $y^3-x^n$ は $\\mathbb C(x)$ に解をもたず，$\\mathbb C(x)$ 上既約で，ガウスの補題から $\\mathbb C[x,y]$ でも既約である．$\\Phi$ の像は体でないから，核は極大イデアルでない．したがって，核は $(y^3-x^n)$ に等しく，$A_n\\cong\\mathbb C[t^3,t^n]$．\n\n\\textbf{整閉包}　$3a+nb=1$ となる整数 $a,b$ があるので，$t=(t^3)^a(t^n)^b$ は $\\mathbb C[t^3,t^n]$ の商体に入り，商体は $\\mathbb C(t)$ である．$t$ は $T^3-t^3=0$ をみたすので，$\\mathbb C[t]$ は $\\mathbb C[t^3,t^n]$ の上で整である．$\\mathbb C[t]$ は整閉だから，これが整閉包である．\n\n\\textbf{次元}　$\\mathbb C[t^3,t^n]$ は，$k=3i+nj$（$i,j\\ge0$）の形の $k$ についての $t^k$ で張られる．$3$ で割った余りで分けると，$0,n,2n$ の余りはすべて異なり，それぞれの類でこの形に書けるのは，$0,n,2n$ 以上の数である．よって，書けない $k\\ge0$ の個数は $\\left\\lfloor\\frac n3\\right\\rfloor+\\left\\lfloor\\frac{2n}3\\right\\rfloor$．$n=3q+1$ なら $q+2q=n-1$，$n=3q+2$ なら $q+(2q+1)=n-1$ なので，$\\boldsymbol{\\delta_n=n-1}$．\n\n(2) $D_4\\cong D_5$ なら，座標環が $\\mathbb C$ 代数として同型で，整閉包も対応するので，$\\delta_4=\\delta_5$ となる．しかし，(1) から $\\delta_4=3$，$\\delta_5=4$ なので，矛盾する．\n\n(3) $\\omega=e^{2\\pi i/3}$ とすると\n\\[y^3-x^{3m}=(y-x^m)(y-\\omega x^m)(y-\\omega^2x^m).\\]\n各因子は $y$ の1次式で既約，互いに定数倍でないので，既約成分は $\\boldsymbol3$ 個である．一方，$n'$ が $3$ の倍数でなければ，(1) から $A_{n'}$ は整域で，$D_{n'}$ は既約である．既約成分の個数は同型で変わらないので，$D_{3m}$ と $D_{n'}$ は同型でない．"
    }
   ],
   "idea": {
-   "tex": "特異点の解析的不変量（$\\delta$，分枝数）を比較する．"
+   "tex": "座標環を1変数の多項式環の部分環とみると，どの次数の $t^k$ が足りないかを数えるだけになる．足りない個数は，座標環とその整閉包だけで決まるので，同型で変わらない量である．"
   },
   "methods": [],
   "tags": [
@@ -22055,23 +22113,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "Q(cbrt 12) の整数環と指数の決定",
-  "topic": "Q(cbrt 12) の整数環と指数の決定",
+  "theme": "立方根を含む3次体の整数環",
+  "topic": "立方根を含む3次体の整数環",
   "statement": {
-   "tex": "$\\theta=\\sqrt[3]{12}$，$K=\\mathbb{Q}(\\theta)$ とする．\n\\begin{enumerate}\n\\item $\\operatorname{disc}(x^3-12)$ を求め，素因数分解せよ．\n\\item $\\theta^2/2$ の最小多項式を求め，代数的整数であることを示せ．\n\\item $\\mathcal O_K=\\mathbb{Z}[\\theta,\\theta^2/2]$ を示し，$K$ の判別式を求めよ．\n\\end{enumerate}"
+   "tex": "3次体 $K$ の整数環を $O_K$，判別式を $d_K$ とする．$\\alpha\\in O_K$ が，整数係数で最高次の係数が $1$ の既約な3次式 $f$ の根で，$K=\\mathbb Q(\\alpha)$ のとき，次のことを用いてよい．\n\n・$f$ の判別式は，$[O_K:\\mathbb Z[\\alpha]]^2d_K$ に等しい．$f=x^3-m$ の判別式は $-27m^2$ である．\n\n・素数 $p$ について，$f$ の $x^2,x$ の係数と定数項が $p$ で割り切れ，定数項が $p^2$ で割り切れないとき，$p$ は $[O_K:\\mathbb Z[\\alpha]]$ を割り切らない．\n\n$\\theta=\\sqrt[3]{12}$，$K=\\mathbb Q(\\theta)$，$\\eta=\\dfrac{\\theta^2}2$ とする．\n\\begin{enumerate}\n\\item $\\eta\\in O_K$ と，$R=\\{a+b\\theta+c\\eta\\mid a,b,c\\in\\mathbb Z\\}$ が環であることを示せ．\n\\item $O_K=R$ を示し，$d_K$ を求めよ．\n\\item $a,b,c$ を整数とし，$\\alpha=a+b\\theta+c\\eta$ とする．$b,c$ の少なくとも一方が $0$ でないとき，$[O_K:\\mathbb Z[\\alpha]]$ を $b,c$ で表せ．また，$O_K=\\mathbb Z[\\alpha]$ となる $\\alpha$ を1つ求めよ．\n\\item $F=\\mathbb Q(\\sqrt[3]{175})$ とする．$O_F=\\mathbb Z[\\alpha]$ となる $\\alpha\\in O_F$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-27\\cdot144=-3888=-2^4\\cdot3^5$．　(2) $(\\theta^2/2)^3=144/8=18$ より $x^3-18$．　(3) $x^3-12$ は 3 で Eisenstein なので 3 は指数を割らない．指数$^2\\mid16$ で指数 $\\ge2$．指数 4 なら $d_K=-243$ で 2 は不分岐だが，$v_2(\\theta^3)=2$ より 2 は完全分岐で矛盾．よって指数 2，$d_K=-972$．"
+   "tex": "(1)(4) 証明 (2) 証明，$d_K=-972$ (3) $|2b^3-3c^3|$，例：$\\alpha=\\theta+\\eta$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "判別式と指数の関係，Eisenstein 条件，分岐による排除．"
+    "tex": "(1) $\\eta^3=\\frac{144}8=18$ なので，$\\eta$ は $x^3-18$ の根で，$O_K$ に属する．$\\theta^2=2\\eta$，$\\theta\\eta=\\frac{\\theta^3}2=6$，$\\eta^2=\\frac{\\theta^4}4=3\\theta$ なので，$R$ は積で閉じており，環である．\n\n(2) $x^3-12$ は $p=3$ について，$x^3-18$ は $p=2$ について，用いてよい事実の条件をみたす（とくに既約である）．よって，$[O_K:\\mathbb Z[\\theta]]$ は $3$ で，$[O_K:\\mathbb Z[\\eta]]$ は $2$ で割り切れない．$R$ は $\\mathbb Z[\\theta]$ と $\\mathbb Z[\\eta]$ を含むので，$[O_K:R]$ はこの2つの数の約数で，$2$ でも $3$ でも割り切れない．一方，$x^3-12$ の判別式は $-27\\cdot144=-2^4\\cdot3^5$ なので，$[O_K:\\mathbb Z[\\theta]]$ の素因数は $2$ と $3$ だけである．よって $[O_K:R]=1$ で，$O_K=R$．\n\n$\\mathbb Z[\\theta]$ は $1,\\theta,\\theta^2=2\\eta$ を基底とするので，$[R:\\mathbb Z[\\theta]]=2$．よって $d_K=\\frac{-3888}{2^2}=\\boldsymbol{-972}$．\n\n(3) $\\mathbb Z[\\alpha]=\\mathbb Z[\\alpha-a]$ なので，$a=0$ としてよい．$\\alpha^2=2b^2\\eta+12bc+3c^2\\theta$ である．$\\alpha$ は有理数でなく，$K$ の次数は素数 $3$ なので $K=\\mathbb Q(\\alpha)$ で，$\\mathbb Z[\\alpha]$ は $1,\\alpha,\\alpha^2$ を基底とする．$O_K$ の基底 $1,\\theta,\\eta$ で表した係数の行列式から\n\\[[O_K:\\mathbb Z[\\alpha]]=\\left|\\det\\begin{pmatrix}1&0&0\\\\0&b&c\\\\12bc&3c^2&2b^2\\end{pmatrix}\\right|=\\boldsymbol{|2b^3-3c^3|}.\\]\n$b=c=1$ のとき $1$ なので，$\\boldsymbol{\\alpha=\\theta+\\eta}$ とすれば $O_K=\\mathbb Z[\\alpha]$．\n\n(4) $\\theta=\\sqrt[3]{175}$，$\\eta=\\frac{\\theta^2}5$ とおく．$175=7\\cdot5^2$ なので，$\\eta^3=\\frac{175^2}{125}=245=5\\cdot7^2$ で，$\\theta^2=5\\eta$，$\\theta\\eta=35$，$\\eta^2=7\\theta$．よって $R=\\{a+b\\theta+c\\eta\\mid a,b,c\\in\\mathbb Z\\}$ は，$O_F$ に含まれる環である．$x^3-175$ は $p=7$ について，$x^3-245$ は $p=5$ について，用いてよい事実の条件をみたす．また，$\\theta-1$ は $(x+1)^3-175=x^3+3x^2+3x-174$ の根で，$174=3\\cdot58$ は $9$ で割り切れないので，$p=3$ について条件をみたし，$\\mathbb Z[\\theta-1]=\\mathbb Z[\\theta]$．$x^3-175$ の判別式 $-27\\cdot175^2$ の素因数は $3,5,7$ だけなので，(2) と同じように $O_F=R$．\n\n$O_F=\\mathbb Z[\\alpha]$，$\\alpha=a+b\\theta+c\\eta$ とする．$\\alpha^2$ の $\\theta,\\eta$ の係数は，$a=0$ としたとき，$7c^2,5b^2$ なので，(3) と同じように $|5b^3-7c^3|=1$．よって $5b^3\\equiv\\pm1\\pmod7$ で，$3$ を掛けて $b^3\\equiv\\pm3\\pmod7$．しかし，整数の3乗を $7$ で割った余りは $0,1,6$ だけなので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "判別式と指数の関係，Eisenstein 条件，分岐による排除．"
+   "tex": "$\\theta$ と $\\eta$ の最小多項式は，それぞれ別の素数について，用いてよい事実の条件をみたす．(4) では，$175=7\\cdot5^2$ について (1)〜(3) と同じ計算をし，$7$ を法として考える．"
   },
   "methods": [],
   "tags": [
@@ -22102,23 +22160,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "平面曲線の特異点の不変量による同型類の判別",
-  "topic": "平面曲線の特異点の不変量による同型類の判別",
+  "theme": "曲線 $y^a=x^b$ の同型類",
+  "topic": "曲線 $y^a=x^b$ の同型類",
   "statement": {
-   "tex": "$\\mathbb A^2_{\\mathbb C}$ 内の曲線 $X_1=V(y-x^3)$，$X_2=V(y^2-x^3)$，$X_3=V(y^2-x^2-x^3)$，$X_4=V(y^2-x^5)$，$X_5=V(y^3-x^4)$ を考える．\n\\begin{enumerate}\n  \\item $X_2,X_4,X_5$ の座標環が $\\mathbb C[t^2,t^3]$，$\\mathbb C[t^2,t^5]$，$\\mathbb C[t^3,t^4]$ と同型であることを示し，$\\delta=\\dim_{\\mathbb C}\\mathbb C[t]/R$ をそれぞれ求めよ．\n  \\item $X_1,\\dots,X_5$ はどの二つも同型でないことを示せ．\n  \\item $X_2\\to X_1$ のような全単射な射は存在するが同型でないことを，正規化 $\\mathbb A^1\\to X_2$ を例に説明せよ．\n\\end{enumerate}"
+   "tex": "$a,b$ を，$2\\le a<b$ をみたす互いに素な整数とし，$R_{a,b}=\\mathbb C[x,y]/(y^a-x^b)$ とおく．$1$ 変数の多項式環 $\\mathbb C[t]$ は整閉であること，$\\mathbb C[t]$ の $\\mathbb C$ 上の自己同型は $t\\mapsto ct+d$（$c\\ne0$）で与えられることを用いてよい．\n\\begin{enumerate}\n\\item $x\\mapsto t^a$，$y\\mapsto t^b$ により，$R_{a,b}$ は $\\mathbb C[t]$ の部分環 $\\mathbb C[t^a,t^b]$ と同型であることを示せ．\n\\item (1) の同型で $R_{a,b}\\subset\\mathbb C[t]$ とみるとき，$\\dim_{\\mathbb C}\\mathbb C[t]/R_{a,b}$ を求めよ．\n\\item $R_{a,b}$ と $R_{a',b'}$ が $\\mathbb C$ 上の環として同型なのは，$(a,b)=(a',b')$ のときに限ることを示せ．\n\\item $R'=\\mathbb C[x,y]/(y^2-x^2-x^3)$ は，$x\\mapsto t^2-1$，$y\\mapsto t(t^2-1)$ により $\\{f\\in\\mathbb C[t]\\mid f(1)=f(-1)\\}$ と同型で，$\\dim_{\\mathbb C}\\mathbb C[t]/R'=\\dim_{\\mathbb C}\\mathbb C[t]/R_{2,3}$ であるが，$R'$ と $R_{2,3}$ は同型でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\delta=1,2,3$（数値半群の欠落 $\\{1\\}$，$\\{1,3\\}$，$\\{1,2,5\\}$）　(2) $X_1$ は非特異，$X_3$ は特異点で 2 本の分枝（結節点），$X_2,X_4,X_5$ は分枝 1 本で $\\delta$ が異なる　(3) $t\\mapsto(t^2,t^3)$ は全単射だが逆写像は多項式でない"
+   "tex": "(1)(3)(4) 証明 (2) $\\dfrac{(a-1)(b-1)}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\delta$ と分枝数は特異点の局所環の同型不変量．$X_3$ の正規化は $t\\mapsto(t^2-1,t(t^2-1))$ で $\\delta=1$ だが 2 点が 1 点に写る．"
+    "tex": "(1) $(t^b)^a=(t^a)^b$ なので，準同型 $R_{a,b}\\to\\mathbb C[t^a,t^b]$ が定まり，全射である．$y^a=x^b$ を使うと，$R_{a,b}$ の元は $x^iy^j$（$i\\ge0$，$0\\le j<a$）の1次結合で書ける．$x^iy^j$ の像は $t^{ai+bj}$ で，$ai+bj=ai'+bj'$ なら，$a,b$ が互いに素だから $j\\equiv j'\\pmod a$，したがって $j=j'$，$i=i'$．よって，像は1次独立で，準同型は単射である．\n\n(2) (1) から，$R_{a,b}$ は $t^{ai+bj}$（$i\\ge0$，$0\\le j<a$）で張られる．求める次元は，この形に書けない $0$ 以上の整数の個数である．$bj$（$0\\le j<a$）は，$a$ で割った余りがすべて異なり，余りが $bj$ と等しい整数のうち，書けないのは $bj$ より小さいもので，$\\left[\\frac{bj}a\\right]$ 個ある．$1\\le j\\le a-1$ では $\\frac{bj}a$ は整数でないので\n\\[\\left[\\frac{bj}a\\right]+\\left[\\frac{b(a-j)}a\\right]=b-1.\\]\n$j=1,\\dots,a-1$ について加えると，求める和の2倍が $(a-1)(b-1)$ となるので，次元は $\\boldsymbol{\\frac{(a-1)(b-1)}2}$．\n\n(3) $\\varphi:R_{a,b}\\to R_{a',b'}$ を同型とする．$ub-va=1$ となる正の整数 $u,v$ をとると $t=\\frac{(t^b)^u}{(t^a)^v}$ なので，$R_{a,b}$ の商体は $\\mathbb C(t)$ で，$t$ は $R_{a,b}$ の上で整（$t^a\\in R_{a,b}$）だから，$R_{a,b}$ の整閉包は $\\mathbb C[t]$ である．$R_{a',b'}$ も同じなので，$\\varphi$ は $\\mathbb C[t]$ の自己同型 $t\\mapsto ct+d$ に延びる．\n\n$\\mathfrak c=\\{f\\in\\mathbb C[t]\\mid f\\,\\mathbb C[t]\\subset R_{a,b}\\}$ は $\\mathbb C[t]$ のイデアルである．(2) から，十分大きいすべての $n$ で $t^n\\in R_{a,b}$ なので，$\\mathfrak c$ は $t$ のあるべきを含む．また，$a\\ge2$ から $t\\notin R_{a,b}$ なので，$1\\notin\\mathfrak c$．よって，$\\mathfrak c$ の元に共通な零点は $t=0$ だけである．$R_{a',b'}$ でも同じで，$\\varphi$ はこれらのイデアルを対応させるので，$t=0$ を保ち，$d=0$．よって $\\varphi(t^n)=c^nt^n$ で，$t^n\\in R_{a,b}$ と $t^n\\in R_{a',b'}$ は同値である（どちらの環も，含まれる $t^n$ で張られる）．\n\n$t^n\\in R_{a,b}$ となる最小の $n\\ge1$ は $a$ で，$a$ の倍数でない最小の $n$ は $b$ である．よって，$a=a'$，$b=b'$．\n\n(4) $\\{t(t^2-1)\\}^2=t^2(t^2-1)^2=x^2(x+1)$ なので，準同型が定まる．$R'$ の元は $p(x)+q(x)y$（$p,q$ は多項式）と書け，その像は $p(t^2-1)+t(t^2-1)q(t^2-1)$ である．偶関数の部分と奇関数の部分に分けると，像が $0$ なら $p=q=0$ なので，単射である．$f\\in\\mathbb C[t]$ を $f=A(t^2)+tB(t^2)$ と書くと，$f(1)=f(-1)$ は $B(1)=0$，すなわち $B(t^2)$ が $t^2-1$ で割り切れることと同値なので，像は $\\{f\\mid f(1)=f(-1)\\}$ である．よって $\\dim\\mathbb C[t]/R'=1$ で，(2) の $\\frac{(2-1)(3-1)}2=1$ と等しい．\n\n同型 $R_{2,3}\\to R'$ があれば，(3) と同じように整閉包 $\\mathbb C[t]$ の自己同型 $\\psi:t\\mapsto ct+d$ に延びる（$R'$ でも $\\frac yx$ の像が $t$ で，$t^2=x+1$ から整閉包は $\\mathbb C[t]$）．$R'$ の元はすべて $t=1$ と $t=-1$ で同じ値をとるので，$R_{2,3}$ の元はすべて，異なる2点 $c+d,-c+d$ で同じ値をとる．しかし，$t^2,t^3$ の値がともに等しい2点は，$0$ でなければ比 $\\frac{t^3}{t^2}=t$ が等しく，一方が $0$ なら他方も $0$ なので，一致する．これは矛盾である．"
    }
   ],
   "idea": {
-   "tex": "$\\delta$ と分枝数は特異点の局所環の同型不変量．$X_3$ の正規化は $t\\mapsto(t^2-1,t(t^2-1))$ で $\\delta=1$ だが 2 点が 1 点に写る．"
+   "tex": "$R_{a,b}$ は，$ai+bj$ の形の指数の $t^n$ で張られる．環の同型は整閉包 $\\mathbb C[t]$ の同型に延び，特別な点 $t=0$ を保つので，$t\\mapsto ct$ の形に限られる．"
   },
   "methods": [],
   "tags": [
@@ -24076,23 +24134,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$R=\\mathbb Z[x]$，$I=(2,x)$ はねじれなしだが $I\\otimes I\\to I$ は単射でない（$2\\otimes x-x\\otimes2\\ne0$）；PID ならねじれなしは平坦",
-  "topic": "$R=\\mathbb Z[x]$，$I=(2,x)$ はねじれなしだが $I\\otimes I\\to I$ は単射でない（$2\\otimes x-x\\otimes2\\ne0$）；PID ならねじれなしは平坦",
+  "theme": "イデアルのテンソル積とねじれ",
+  "topic": "イデアルのテンソル積とねじれ",
   "statement": {
-   "tex": "$R=\\mathbb Z[x]$，$I=(2,x)$ とする．\n\\begin{enumerate}\n  \\item $I/I^2$ が $\\mathbb F_2$ 上 $2,x$ の像を基底とする 2 次元ベクトル空間であることを示せ．\n  \\item 座標 $\\bar a=(a_1,a_2)$ を用いた $\\beta(a,b)=a_1b_2$ が $R$ 双線形写像 $I\\times I\\to\\mathbb F_2$ であることを示し，$2\\otimes x-x\\otimes2\\ne0$ を導け．\n  \\item 包含 $I\\hookrightarrow R$ に $\\otimes_RI$ を施した写像が単射でないことを結論し，$R$ が PID ならこのような例が存在しない理由を述べよ．\n\\end{enumerate}"
+   "tex": "$R=\\mathbb Z[x]$，$I=(2,x)\\subset R$ とし，$u=2\\otimes x-x\\otimes2\\in I\\otimes_RI$ とする．$m:I\\otimes_RI\\to R$ を，$m(p\\otimes q)=pq$ で定まる準同型とする．\n\\begin{enumerate}\n\\item $2a+xb=0$ となる $(a,b)\\in R^2$ をすべて求めよ．また，$p=2a+xb\\in I$（$a,b\\in R$）のとき，$a(0)\\bmod2$ と $b(0)\\bmod2$ は，$p$ だけで決まることを示せ．\n\\item $2u=xu=0$ と，$u\\ne0$ を示せ．\n\\item $m$ の核を求めよ．\n\\item $S$ を単項イデアル整域，$J$ を $S$ のイデアル，$M$ を $S$ 加群で，$s\\in S$，$y\\in M$，$sy=0$ なら $s=0$ または $y=0$ となるものとする．$J\\otimes_SM\\to M$，$s\\otimes y\\mapsto sy$ は単射であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $I/I^2=I/(4,2x,x^2)$，元は $2a+xb$ の $a(0),b(0)\\bmod2$ で決まる　(2) $r\\in R$ は $I/I^2$ に $r\\bmod I\\in\\mathbb F_2$ で作用；$\\beta(2,x)=1$，$\\beta(x,2)=0$　(3) 像は $2x-x\\cdot2=0$；PID 上ねじれなしは平坦"
+   "tex": "(1) $(a,b)=(xc,-2c)$（$c\\in R$），証明 (2)(4) 証明 (3) $\\{0,u\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "テンソル積の非零性は双線形写像で検出する．"
+    "tex": "(1) $2a=-xb$ とすると，$x=0$ として $2a(0)=0$，$a(0)=0$ なので，$a=xc$（$c\\in R$）と書けて，$b=-2c$ である．逆に，これは条件をみたす．よって，$\\boldsymbol{(a,b)=(xc,-2c)}$（$\\boldsymbol{c\\in R}$）である．\n\n$2a+xb=2a'+xb'$ なら，$a-a'=xc$，$b-b'=-2c$ となる $c\\in R$ があるので，$a(0)=a'(0)$，$b(0)\\equiv b'(0)\\pmod2$ である．よって，$p$ だけで決まる．\n\n(2) $2(2\\otimes x)=2\\otimes2x=x(2\\otimes2)$，$2(x\\otimes2)=2x\\otimes2=x(2\\otimes2)$ なので，$2u=0$ である．$x(2\\otimes x)=2x\\otimes x=2(x\\otimes x)$，$x(x\\otimes2)=x\\otimes2x=2(x\\otimes x)$ なので，$xu=0$ である．\n\n$p=2a+xb$ に対し，$p_1=a(0)\\bmod2$，$p_2=b(0)\\bmod2$ とする．$R/I\\cong\\mathbb F_2$ で，$r\\in R$ は $R/I$ に $r(0)\\bmod2$ を掛けることで作用する．$rp=2(ra)+x(rb)$ なので，$(rp)_i=r(0)p_i$ で，$p\\mapsto p_i$ は $R$ 準同型 $I\\to R/I$ である．よって，$(p,q)\\mapsto p_1q_2$ は $R$ 双線形写像で，準同型 $B:I\\otimes_RI\\to R/I$ を定める．$2=2\\cdot1+x\\cdot0$，$x=2\\cdot0+x\\cdot1$ から，$B(2\\otimes x)=1$，$B(x\\otimes2)=0$ なので，$B(u)=1\\ne0$，$u\\ne0$ である．\n\n(3) $I$ は $2,x$ で生成されるので，$I\\otimes_RI$ の元は $2\\otimes p+x\\otimes q$（$p,q\\in I$）と表される．これが $m$ の核に属するとすると，$2p+xq=0$ なので，(1) から $p=xc$，$q=-2c$（$c\\in R$）で\n\\[2\\otimes xc-x\\otimes2c=c(2\\otimes x-x\\otimes2)=cu\\]\nである．(2) から，$cu=(c(0)\\bmod2)u$ なので，$0$ か $u$ である．$m(u)=2x-2x=0$ なので，核は $\\boldsymbol{\\{0,u\\}}$ である．\n\n(4) $J=(c)$ とする．$c=0$ なら $J\\otimes_SM=0$ である．$c\\ne0$ とする．$J$ は $c$ で生成されるので，$J\\otimes_SM$ の元は $\\sum_is_ic\\otimes y_i=c\\otimes\\sum_is_iy_i$ から，$c\\otimes y$（$y\\in M$）と表される．その像 $cy$ が $0$ なら，仮定から $y=0$ で，$c\\otimes y=0$ である．よって，単射である．"
    }
   ],
   "idea": {
-   "tex": "テンソル積の非零性は双線形写像で検出する．"
+   "tex": "(2) の $u\\ne0$ は，$R$ 双線形写像 $I\\times I\\to R/I$ で，$u$ の行き先が $0$ でないものを作って示す．(3) では，$I\\otimes_RI$ の元を $2\\otimes p+x\\otimes q$ の形に表す．"
   },
   "methods": [],
   "tags": [
@@ -24452,23 +24510,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Z[2^{1/2},2^{1/4},2^{1/8},\\dots]$ は非ネーター：$I=I^2$ となるイデアル",
-  "topic": "$\\mathbb Z[2^{1/2},2^{1/4},2^{1/8},\\dots]$ は非ネーター：$I=I^2$ となるイデアル",
+  "theme": "2のべき根をすべて加えた環",
+  "topic": "2のべき根をすべて加えた環",
   "statement": {
-   "tex": "$R=\\bigcup_{k\\ge1}\\mathbb Z[2^{1/2^k}]\\subset\\mathbb R$ とする．\n\\begin{enumerate}\n  \\item イデアルの列 $(2^{1/2})\\subseteq(2^{1/4})\\subseteq\\dots$ が真に増加することを示せ．\n  \\item $I=(2^{1/2^k}:k\\ge1)$ について $I=I^2$ を示し，$I$ が有限生成でないことを示せ．\n  \\item $\\mathbb Z[2^{1/3},3^{1/3}]$ がネーター環であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\alpha_k=2^{1/2^k}$（正の実数，$k=0,1,2,\\dots$）とし，$R=\\displaystyle\\bigcup_{k\\ge1}\\mathbb Z[\\alpha_k]\\subset\\mathbb R$ とする．$\\alpha_k=\\alpha_{k+1}^2$ なので，$R$ は $\\mathbb R$ の部分環である．$I$ を，$\\alpha_1,\\alpha_2,\\dots$ が生成する $R$ のイデアルとする．\n\\begin{enumerate}\n\\item $\\alpha_k^{-1}\\notin R$（$k\\ge0$）を示し，単項イデアルの列 $(\\alpha_1)\\subset(\\alpha_2)\\subset(\\alpha_3)\\subset\\cdots$ は，真に増加することを示せ．\n\\item $I^2=I$ であり，$I$ は有限生成でないことを示せ．\n\\item $R/I$ を求め，$I$ は極大イデアルであることを示せ．\n\\item $\\mathbb Z[2^{1/3},3^{1/3}]$ はネーター環であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 2 進付値の延長 $v$ で $v(2^{1/2^k})=2^{-k}$．$2^{1/2^{k+1}}=2^{1/2^k}r$ なら $v(r)<0$ だが $r$ は $\\mathbb Z$ 上整で $v(r)\\ge0$，矛盾．　(2) $2^{1/2^k}=(2^{1/2^{k+1}})^2$．有限生成なら (1) の列が停止する．　(3) $\\mathbb Z$ 上有限生成なのでヒルベルトの基底定理．"
+   "tex": "(1)(2)(4) 証明 (3) $R/I\\cong\\mathbb Z/2\\mathbb Z$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "整元の付値は非負．$I=I^2$ と有限生成なら中山の補題からも矛盾を導ける．"
+    "tex": "(1) $\\alpha_k$ は $x^{2^k}-2=0$ の解なので，$\\mathbb Z$ の上で整で，$R$ の元はすべて $\\mathbb Z$ の上で整である．$\\alpha_k^{-1}\\in R$ とすると，$(\\alpha_k^{-1})^{2^k}=\\frac12\\in R$ も整となるが，整な有理数は整数だけなので矛盾する．よって $\\alpha_k^{-1}\\notin R$．\n\n$\\alpha_k=\\alpha_{k+1}^2$ なので $(\\alpha_k)\\subset(\\alpha_{k+1})$．等しいとすると，$\\alpha_{k+1}=\\alpha_kr$（$r\\in R$）で，$r=\\frac{\\alpha_{k+1}}{\\alpha_{k+1}^2}=\\alpha_{k+1}^{-1}$．これは $R$ に入らないので矛盾する．よって，列は真に増加する．\n\n(2) $I^2\\subset I$ は明らかである．$\\alpha_k=\\alpha_{k+1}\\cdot\\alpha_{k+1}\\in I^2$ なので，$I\\subset I^2$．よって $I^2=I$．\n\n(1) の包含から，$I=\\bigcup_k(\\alpha_k)$ である．$I$ が有限生成なら，有限個の生成元はすべて，ある $(\\alpha_k)$ に入るので，$I=(\\alpha_k)$．すると $(\\alpha_{k+1})\\subset I=(\\alpha_k)$ となり，(1) に反する．よって，$I$ は有限生成でない．\n\n(3) $R$ の元は，ある $k$ について $\\alpha_k$ の整数係数の多項式で書けるので，$I$ を法として，その定数項と合同である．よって，$\\mathbb Z\\to R/I$ は全射である．$2=\\alpha_1^2\\in I$ なので，核は $2\\mathbb Z$ を含む．また，$1\\in I$ とすると，ある $k$ について $1\\in(\\alpha_k)$，すなわち $\\alpha_k^{-1}\\in R$ となり，(1) に反する．よって $I\\ne R$ で，核は $2\\mathbb Z$ を含み $\\mathbb Z$ と異なるので，$2\\mathbb Z$ である．したがって $\\boldsymbol{R/I\\cong\\mathbb Z/2\\mathbb Z}$ で，これは体だから，$I$ は極大イデアルである．\n\n(4) $\\mathbb Z[2^{1/3},3^{1/3}]$ は，$\\mathbb Z[x,y]$ から，$x\\mapsto2^{1/3}$，$y\\mapsto3^{1/3}$ で定まる環準同型の像なので，$\\mathbb Z[x,y]$ の剰余環と同型である．$\\mathbb Z$ はネーター環なので，ヒルベルトの基底定理から $\\mathbb Z[x,y]$ はネーター環で，その剰余環もネーター環である．"
    }
   ],
   "idea": {
-   "tex": "整元の付値は非負．$I=I^2$ と有限生成なら中山の補題からも矛盾を導ける．"
+   "tex": "$R$ の元はすべて $\\mathbb Z$ の上で整である．$\\alpha_k$ の逆数が $R$ に入れば，そのべきである $\\frac12$ も整になり，有理数で整なものは整数だけであることに反する．"
   },
   "methods": [],
   "tags": [

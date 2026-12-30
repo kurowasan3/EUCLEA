@@ -2507,23 +2507,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 45,
-  "theme": "$SL_2(\\mathbb Z/p^2)$ の位数と還元写像の核 $\\{E+pX\\mid\\mathrm{tr}X\\equiv0\\}\\cong(\\mathbb Z/p)^3$",
-  "topic": "$SL_2(\\mathbb Z/p^2)$ の位数と還元写像の核 $\\{E+pX\\mid\\mathrm{tr}X\\equiv0\\}\\cong(\\mathbb Z/p)^3$",
+  "theme": "$\\mathbb Z/p^2$ 上の $SL_2$ と還元写像",
+  "topic": "$\\mathbb Z/p^2$ 上の $SL_2$ と還元写像",
   "statement": {
    "tex": "素数 $p$ に対し，還元写像 $\\varphi:SL_2(\\mathbb Z/p^2\\mathbb Z)\\to SL_2(\\mathbb Z/p\\mathbb Z)$ を考える．\n\\begin{enumerate}\n  \\item $|GL_2(\\mathbb Z/p^2\\mathbb Z)|$ を求めよ．\n  \\item $\\varphi$ が全射であることを示し，$|SL_2(\\mathbb Z/p^2\\mathbb Z)|$ を求めよ．\n  \\item $\\mathrm{Ker}\\varphi=\\{E+pX\\mid X\\in M_2(\\mathbb Z/p),\\ \\mathrm{tr}X=0\\}$ を示し，これがアーベル群 $(\\mathbb Z/p)^3$ に同型であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $p^4\\cdot(p^2-1)(p^2-p)$　(2) $p^3\\cdot p(p^2-1)$（$p=2$ で $48$，$p=3$ で $648$）　(3) 証明"
+   "tex": "(1) $p^5(p-1)^2(p+1)$ (2) $p^4(p^2-1)$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\bmod p$ で可逆な行列の持ち上げ：各成分 $p$ 通り．\n(2) $\\bar A\\in SL_2(\\mathbb F_p)$ の任意の持ち上げ $A$ は $\\det A=1+pc$．$u=(1+pc)^{-1}\\equiv1\\pmod p$ として $A\\,\\mathrm{diag}(u,1)$ は $\\det=1$ で $\\bar A$ に還元される．核の位数は $\\frac{p^4(p^2-1)(p^2-p)/(p(p-1))}{p(p^2-1)}=p^3$（$\\det:GL_2(\\mathbb Z/p^2)\\to(\\mathbb Z/p^2)^\\times$ は全射）．\n(3) $\\det(E+pX)\\equiv1+p\\,\\mathrm{tr}X\\pmod{p^2}$．$(E+pX)(E+pY)=E+p(X+Y)$．"
+    "tex": "(1) $\\mathbb Z/p^2$ の元が単数であることは，$p$ で割り切れないことと同値である．よって，$A\\in M_2(\\mathbb Z/p^2)$ が可逆であることは，$\\det A$ が $p$ で割り切れないこと，すなわち $A\\bmod p$ が可逆であることと同値である．$M_2(\\mathbb Z/p)$ の1つの元に還元される行列は，各成分に $p$ 通りの持ち上げがあるので $p^4$ 個ある．$|GL_2(\\mathbb Z/p)|=(p^2-1)(p^2-p)$ だから\n\\[|GL_2(\\mathbb Z/p^2)|=p^4(p^2-1)(p^2-p)=\\boldsymbol{p^5(p-1)^2(p+1)}.\\]\n\n(2) \\textbf{全射}　$\\bar A\\in SL_2(\\mathbb Z/p)$ とし，成分を1つずつ持ち上げて $A\\in M_2(\\mathbb Z/p^2)$ をとる．$\\det A\\equiv1\\pmod p$ なので $\\det A=1+pk$ と書ける．$A$ の第1行を $(1+pk)^{-1}=1-pk$ 倍した行列を $A'$ とすると，$\\det A'=1$ で，$1-pk\\equiv1\\pmod p$ だから，$A'$ も $\\bar A$ に還元される．よって $\\varphi$ は全射である．\n\n\\textbf{位数}　$|SL_2(\\mathbb Z/p)|=\\frac{(p^2-1)(p^2-p)}{p-1}=p(p^2-1)$．下の (3) から $|\\operatorname{Ker}\\varphi|=p^3$ なので\n\\[|SL_2(\\mathbb Z/p^2)|=p^3\\cdot p(p^2-1)=\\boldsymbol{p^4(p^2-1)}.\\]\n\n(3) $\\operatorname{Ker}\\varphi$ の元は，$E$ に還元される行列なので $E+pX$ と書ける．$pX$ は $X$ を $p$ を法として見た類だけで決まり，$X\\in M_2(\\mathbb Z/p)$ はただ1通りに決まる．$p^2=0$ から\n\\[\\det(E+pX)=1+p\\operatorname{tr}X+p^2\\det X=1+p\\operatorname{tr}X\\]\nなので，行列式が $1$ である条件は，$\\mathbb Z/p$ で $\\operatorname{tr}X=0$ となることである．よって $\\operatorname{Ker}\\varphi=\\{E+pX\\mid\\operatorname{tr}X=0\\}$．\n\nまた，$(E+pX)(E+pY)=E+p(X+Y)+p^2XY=E+p(X+Y)$ だから，$X\\mapsto E+pX$ は，加法群 $\\{X\\in M_2(\\mathbb Z/p)\\mid\\operatorname{tr}X=0\\}$ から $\\operatorname{Ker}\\varphi$ への同型写像である．$X=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ は $a,b,c$ で自由に決まるので，この群は $(\\mathbb Z/p)^3$ に同型である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\bmod p$ で可逆な行列の持ち上げ：各成分 $p$ 通り．\n(2) $\\bar A\\in SL_2(\\mathbb F_p)$ の任意の持ち上げ $A$ は $\\det A=1+pc$．$u=(1+pc)^{-1}\\equiv1\\pmod p$ として $A\\,\\mathrm{diag}(u,1)$ は $\\det=1$ で $\\bar A$ に還元される．核の位数は $\\frac{p^4(p^2-1)(p^2-p)/(p(p-1))}{p(p^2-1)}=p^3$（$\\det:GL_2(\\mathbb Z/p^2)\\to(\\mathbb Z/p^2)^\\times$ は全射）．\n(3) $\\det(E+pX)\\equiv1+p\\,\\mathrm{tr}X\\pmod{p^2}$．$(E+pX)(E+pY)=E+p(X+Y)$．"
+   "tex": "$p$ を法として可逆な行列は，$p^2$ を法としても可逆である．行列式の $p$ 倍のずれは，1つの行に $1+pk$ の形の数を掛けて直せる．核の元 $E+pX$ では，$p^2=0$ なので，積が $X$ の和に変わる．"
   },
   "methods": [],
   "tags": [
@@ -2648,23 +2648,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathbb Z^2$ の指数 $n$ の部分群の個数 $\\sigma(n)$，スミス標準形による $\\mathbb Z^2/L$ の構造",
-  "topic": "$\\mathbb Z^2$ の指数 $n$ の部分群の個数 $\\sigma(n)$，スミス標準形による $\\mathbb Z^2/L$ の構造",
+  "theme": "$\\mathbb Z^2$ の部分群と剰余群",
+  "topic": "$\\mathbb Z^2$ の部分群と剰余群",
   "statement": {
-   "tex": "$L$ を $(a,b),(c,d)$ で生成される $\\mathbb Z^2$ の部分群とする．\n\\begin{enumerate}\n  \\item $\\mathbb Z^2/L$ が有限 $\\iff ad-bc\\neq0$ を示し，そのとき位数が $|ad-bc|$ であることを示せ．\n  \\item $e=\\gcd(a,b,c,d)$ とすると $\\mathbb Z^2/L\\cong\\mathbb Z/e\\times\\mathbb Z/\\frac{|ad-bc|}e$ を示せ．\n  \\item 指数 $n$ の部分群は $\\begin{pmatrix}p&q\\\\0&r\\end{pmatrix}$（$pr=n$，$0\\le q<r$）の行で生成されるものと 1 対 1 に対応することを用いて，指数 $4$ の部分群の個数と，商が巡回群でないものの個数を求めよ．\n\\end{enumerate}"
+   "tex": "整数を成分とする2次の行列 $A$ で，$\\det A\\ne0$ のものについて，$A$ の2つの行で生成される $\\mathbb Z^2$ の部分群を $L_A$ とする．指数が有限な $\\mathbb Z^2$ の部分群は，すべてこの形であることを用いてよい．正の整数 $n$ の正の約数の和を $s(n)$ とする．\n\\begin{enumerate}\n\\item 指数が $n$ の部分群は，行列 $\\begin{pmatrix}p&q\\\\0&r\\end{pmatrix}$（$p,q,r$ は整数で，$p,r>0$，$pr=n$，$0\\le q<r$）の $L_A$ として，ただ1通りに表されることを示せ．また，$\\mathbb Z^2/L_A$ の位数は $|\\det A|$ であることを示せ．\n\\item $A$ の4つの成分の最大公約数を $e$ とすると，$\\mathbb Z^2/L_A\\cong\\mathbb Z/e\\mathbb Z\\times\\mathbb Z/\\dfrac{|\\det A|}e\\mathbb Z$ であることを示せ．\n\\item 指数が $n$ の部分群の個数を，$s$ を使って表せ．\n\\item $p$ を素数，$k\\ge1$ とする．指数が $p^k$ の部分群 $L$ のうち，$\\mathbb Z^2/L$ が巡回群であるものの個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\sigma(4)=7$ 個；商が非巡回は $2\\mathbb Z^2$ の $1$ 個"
+   "tex": "(1)(2) 証明 (3) $s(n)$ (4) $p^k+p^{k-1}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 行列 $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ に整数上の行・列基本変形（スミス標準形）を施すと $\\mathrm{diag}(e,|ad-bc|/e)$．$e$ は成分の gcd で不変．\n(3) エルミート標準形．$(p,r)=(1,4)$：4 個，$(2,2)$：2 個，$(4,1)$：1 個．非巡回 $\\iff e>1$，すなわち $L\\subset2\\mathbb Z^2$ で指数 4 なので $L=2\\mathbb Z^2$．"
+    "tex": "(1) 行を入れ替える，$-1$ 倍する，一方の整数倍を他方に加える，という変形は，$L_A$ と $|\\det A|$ を変えない．第1列に互除法を使うと，第1列は ${}^t(p,0)$（$p>0$）の形になる（$\\det A\\ne0$ なので，第1列は $\\mathbf0$ でない）．第2行を $\\pm1$ 倍して $r>0$，第2行の整数倍を第1行に加えて $0\\le q<r$ とできる．\n\nこのとき，$(x,y)\\in\\mathbb Z^2$ を，第1行の整数倍を引いて $0\\le x<p$，次に第2行の整数倍を引いて $0\\le y<r$ とできるので，剰余類は $pr$ 個以下である．この範囲の異なる $(x,y),(x',y')$ の差が $L_A$ に属し，$u(p,q)+v(0,r)$ に等しいとすると，$|x-x'|<p$ から $u=0$，$|y-y'|<r$ から $v=0$ となり，矛盾する．よって，位数は $pr=|\\det A|$ で，指数が $n$ なら $pr=n$ である．\n\n1通りであることを示す．$p$ は，$L_A$ の元の第1成分の正の最小値，$r$ は，$L_A$ の $(0,y)$ の形の元の $y$ の正の最小値で，$L_A$ だけで決まる．$(p,q),(p,q')\\in L_A$ なら，$q-q'$ は $r$ の倍数なので，$0\\le q,q'<r$ から $q=q'$．\n\n(2) 列の基本変形は，$\\mathbb Z^2$ の自己同型を引き起こすので，剰余群の同型類を変えない．行と列の基本変形は，成分の最大公約数 $e$ も変えない．基本変形で得られる行列の成分の絶対値のうち，$0$ でない最小のものを $m$ とし，それが左上にあるように変形しておく．第1行，第1列のほかの成分は $m$ の倍数である（そうでなければ，割った余りで，より小さい成分が得られる）から，$\\begin{pmatrix}m&0\\\\0&t\\end{pmatrix}$ の形にできる．第2行を第1行に加えると $(m,t)$ となるので，$t$ も $m$ の倍数である．よって $m=e$，$|t|=\\frac{|\\det A|}e$ で，$\\mathbb Z^2/L_A\\cong\\mathbb Z/e\\mathbb Z\\times\\mathbb Z/\\frac{|\\det A|}e\\mathbb Z$．\n\n(3) (1) から，$n$ の正の約数 $r$ のそれぞれに，$q$ は $r$ 通りあるので，個数は $\\sum_{r\\mid n}r=\\boldsymbol{s(n)}$．\n\n(4) $L=L_A$ とする．(2) で，$e$ は $\\frac{|\\det A|}e$ の約数なので，$\\mathbb Z^2/L$ が巡回群であることは $e=1$ と同値である（$e>1$ なら，$e$ 倍して $0$ になる元が $e^2$ 個ある）．$e$ は $p$ のべきなので，巡回群でないことは，$e$ が $p$ の倍数，すなわち $L\\subset p\\mathbb Z^2$ と同値である．$k\\ge2$ なら，このとき $L=pL'$ と書け，$L'$ の指数は $\\frac{p^k}{p^2}=p^{k-2}$ で，$L$ と $L'$ は1対1に対応する．よって，巡回群でないものは $s(p^{k-2})$ 個で，求める個数は\n\\[s(p^k)-s(p^{k-2})=p^k+p^{k-1}.\\]\n$k=1$ のとき，巡回群でないものはなく，$s(p)=p+1$ で，同じ式になる．答えは $\\boldsymbol{p^k+p^{k-1}}$．"
    }
   ],
   "idea": {
-   "tex": "(2) 行列 $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ に整数上の行・列基本変形（スミス標準形）を施すと $\\mathrm{diag}(e,|ad-bc|/e)$．$e$ は成分の gcd で不変．\n(3) エルミート標準形．$(p,r)=(1,4)$：4 個，$(2,2)$：2 個，$(4,1)$：1 個．非巡回 $\\iff e>1$，すなわち $L\\subset2\\mathbb Z^2$ で指数 4 なので $L=2\\mathbb Z^2$．"
+   "tex": "行の基本変形は $L_A$ を変えず，列の基本変形は $\\mathbb Z^2$ の自己同型にあたる．巡回群でないことは，$L\\subset p\\mathbb Z^2$ と同値になる．"
   },
   "methods": [],
   "tags": [
@@ -2789,23 +2789,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 45,
-  "theme": "$GL_2(\\mathbb C)$ の有限部分群：アーベルなら 2 元生成，$(\\mathbb Z/p)^3$ とハイゼンベルク群（$p\\ge3$）は入らないが $Q_8$ は入る",
-  "topic": "$GL_2(\\mathbb C)$ の有限部分群：アーベルなら 2 元生成，$(\\mathbb Z/p)^3$ とハイゼンベルク群（$p\\ge3$）は入らないが $Q_8$ は入る",
+  "theme": "一般線形群の有限部分群",
+  "topic": "一般線形群の有限部分群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $GL_2(\\mathbb C)$ の有限アーベル部分群は同時対角化可能であり，高々 2 つの巡回群の直積であることを示せ．特に $(\\mathbb Z/p)^3$ は $GL_2(\\mathbb C)$ に埋め込めない．\n  \\item 四元数群 $Q_8$ が $GL_2(\\mathbb C)$ に埋め込めることを具体的な行列で示せ．\n  \\item 奇素数 $p$ に対し，位数 $p^3$ の非可換群 $H$ の既約表現の次元が $1$（$p^2$ 個）と $p$（$p-1$ 個）であることを用いて，$H$ が $GL_2(\\mathbb C)$ に埋め込めないことを示せ．\n\\end{enumerate}"
+   "tex": "$GL_n(\\mathbb C)$ の部分群と同型な群を，$GL_n(\\mathbb C)$ に入る群という．有限群の，複素数体の上の有限次元表現は，既約表現の直和に分解し，既約表現の次元は群の位数の約数であることを用いてよい．$p$ は素数とする．\n\\begin{enumerate}\n\\item $GL_n(\\mathbb C)$ の有限なアーベル部分群の元は，同時に対角化できることを示せ．また，$(\\mathbb Z/p\\mathbb Z)^k$ が $GL_n(\\mathbb C)$ に入るための，$k$ の条件を求めよ．\n\\item $n<p$ のとき，$GL_n(\\mathbb C)$ の部分群で，位数が $p$ のべきであるものは，すべてアーベル群であることを示せ．\n\\item $GL_p(\\mathbb C)$ には，位数 $p^3$ の，アーベル群でない部分群があることを示せ．\n\\item 3次対称群 $S_3$，4次交代群 $A_4$，4次対称群 $S_4$ のそれぞれについて，$GL_n(\\mathbb C)$ に入る最小の $n$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $i\\mapsto\\begin{pmatrix}i&0\\\\0&-i\\end{pmatrix}$，$j\\mapsto\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$　(3) 証明"
+   "tex": "(1) 証明，$k\\le n$ (2)(3) 証明 (4) $S_3$ は $2$，$A_4$ は $3$，$S_4$ は $3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 有限位数の行列は対角化可能，可換族は同時対角化可能．対角成分ごとに $\\mathbb C^\\times$ の有限部分群（巡回）．$(\\mathbb Z/p)^3$ は 3 個未満の巡回群の積でない．\n(2) $i^2=j^2=-E$，$ij=-ji$．\n(3) 2 次元の忠実表現は 1 次元表現 2 つの和か 2 次元既約．前者は像がアーベルで忠実でない．後者は既約表現の次元が $p\\ge3$ なので不可．"
+    "tex": "(1) 有限群の元 $A$ は，ある $m\\ge1$ について $A^m=E$ をみたし，$x^m-1$ は重根をもたないので，対角化可能である．互いに可換な対角化可能な行列は，1つの固有空間がほかの行列で保たれるので，帰納法により，同時に対角化できる．\n\n$(\\mathbb Z/p\\mathbb Z)^k$ が $GL_n(\\mathbb C)$ に入れば，同時に対角化して，対角成分は $1$ の $p$ 乗根だから，元の個数は $p^k\\le p^n$ で，$k\\le n$．逆に，$1$ の $p$ 乗根を対角成分とする対角行列の全体は $(\\mathbb Z/p\\mathbb Z)^n$ と同型で，$k\\le n$ なら，その部分群がある．よって，条件は $\\boldsymbol{k\\le n}$．\n\n(2) そのような部分群を $G$ とし，$\\mathbb C^n$ を $G$ の表現とみて，既約表現の直和に分解する．既約表現の次元は $|G|$ の約数なので，$p$ のべきで，$n<p$ 以下だから，すべて $1$ である．よって，適当な基底で $G$ の元はすべて対角行列になり，$G$ はアーベル群である．\n\n(3) $\\zeta=e^{2\\pi i/p}$ とし，$\\mathbb C^p$ の標準的な基底を $e_0,\\dots,e_{p-1}$（添字は $p$ を法として考える）とする．$Se_j=e_{j+1}$，$De_j=\\zeta^je_j$ とすると，$DSe_j=\\zeta^{j+1}e_{j+1}$，$SDe_j=\\zeta^je_{j+1}$ なので，$DS=\\zeta SD$．$S^p=D^p=E$ だから，$\\{\\zeta^aS^bD^c\\mid0\\le a,b,c<p\\}$ は，積と逆元で閉じ，群をなす．$S^bD^c$ は，$b$ によって $0$ でない成分の位置が異なり，$b$ が等しければ，$\\zeta^aD^c$ の対角成分 $\\zeta^{a+cj}$ から $a,c$ が決まるので，元は $p^3$ 個ある．$DS\\ne SD$ だから，アーベル群ではない．\n\n(4) $S_3$ はアーベル群でないので，$GL_1(\\mathbb C)$ には入らない．正三角形を保つ平面の変換の群と同型なので，最小の $n$ は $\\boldsymbol2$ である．\n\n$A_4$ が $GL_2(\\mathbb C)$ に入るとする．$V=\\{1,(12)(34),(13)(24),(14)(23)\\}\\cong(\\mathbb Z/2\\mathbb Z)^2$ の像は，(1) から，同時に対角化して，$\\operatorname{diag}(\\pm1,\\pm1)$ の全体である．$V$ の $1$ 以外の3つの元は，$(123)$ による共役で互いに移るので，その像のトレースは等しいはずだが，$\\operatorname{diag}(-1,-1)$ のトレースは $-2$，$\\operatorname{diag}(1,-1)$ のトレースは $0$ なので，矛盾する．一方，$A_4$ は，正四面体を自分自身に写す回転の群と同型なので，$GL_3(\\mathbb C)$ に入る．よって，最小の $n$ は $\\boldsymbol3$ である．\n\n$S_4$ は $A_4$ を含むので，$GL_2(\\mathbb C)$ には入らない．正四面体を自分自身に写す合同変換の群と同型なので，$GL_3(\\mathbb C)$ に入り，最小の $n$ は $\\boldsymbol3$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 有限位数の行列は対角化可能，可換族は同時対角化可能．対角成分ごとに $\\mathbb C^\\times$ の有限部分群（巡回）．$(\\mathbb Z/p)^3$ は 3 個未満の巡回群の積でない．\n(2) $i^2=j^2=-E$，$ij=-ji$．\n(3) 2 次元の忠実表現は 1 次元表現 2 つの和か 2 次元既約．前者は像がアーベルで忠実でない．後者は既約表現の次元が $p\\ge3$ なので不可．"
+   "tex": "(1) では，位数が有限の行列は対角化可能であることを使う．(3) では，座標を巡回させる行列と，$1$ の $p$ 乗根を並べた対角行列を考える．(4) の $A_4$ では，$\\{1,(12)(34),(13)(24),(14)(23)\\}$ と，これを共役で入れ替える元を使う．"
   },
   "methods": [],
   "tags": [
@@ -2977,23 +2977,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 45,
-  "theme": "$SL_2(\\mathbb Z)$ の有限位数元：位数は 1,2,3,4,6，位数 4 の共役類は $\\pm\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ の 2 個；$SL_3(\\mathbb Z)$ でも位数は 1,2,3,4,6",
-  "topic": "$SL_2(\\mathbb Z)$ の有限位数元：位数は 1,2,3,4,6，位数 4 の共役類は $\\pm\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ の 2 個；$SL_3(\\mathbb Z)$ でも位数は 1,2,3,4,6",
+  "theme": "整数を成分とする行列の，有限位数の元",
+  "topic": "整数を成分とする行列の，有限位数の元",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $A\\in GL_n(\\mathbb Z)$ が有限位数 $e$ なら，固有値は 1 の冪根で，原始 $d$ 乗根が現れるのは $\\varphi(d)\\le n$ の場合に限ることを示せ．\n  \\item $SL_2(\\mathbb Z)$ の有限位数元の位数は $1,2,3,4,6$ に限ることを示せ．\n  \\item 位数 4 の元は $J=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ か $J^{-1}$ に $SL_2(\\mathbb Z)$ で共役であり，$J$ と $J^{-1}$ は共役でないことを認めて共役類の個数を答えよ．\n  \\item $SL_3(\\mathbb Z)$ の有限位数元の位数を求めよ．\n\\end{enumerate}"
+   "tex": "$\\varphi$ をオイラーの関数とする．$1$ の原始 $d$ 乗根をすべて根とする多項式 $\\Phi_d$（最高次の係数が $1$，次数 $\\varphi(d)$）が，整数を係数とし，$\\mathbb Q$ で既約であること，$\\mathbb Z[i]$ と $\\mathbb Z[\\omega]$（$\\omega$ は $1$ の原始3乗根）が単項イデアル整域であること，単項イデアル整域の上の，有限生成でねじれのない加群は自由であることを用いてよい．\n\\begin{enumerate}\n\\item $A\\in GL_n(\\mathbb Z)$ の位数が有限で，$1$ の原始 $d$ 乗根が $A$ の固有値であるとき，$\\varphi(d)\\le n$ であることを示せ．\n\\item $SL_2(\\mathbb Z)$ の有限位数の元の位数，$SL_3(\\mathbb Z)$ の有限位数の元の位数として現れるものを，それぞれすべて求めよ．\n\\item $A\\in SL_2(\\mathbb Z)$ の位数は有限で，$3$ 以上であるとする．$\\mathbf u\\in\\mathbb R^2$，$\\mathbf u\\ne\\mathbf0$ のとき，$\\mathbf u$ と $A\\mathbf u$ を並べた行列式 $\\det(\\mathbf u,A\\mathbf u)$ は $0$ でなく，その符号は $\\mathbf u$ によらないことを示せ．また，$A$ と $A^{-1}$ は $SL_2(\\mathbb Z)$ で共役でないことを示せ．\n\\item $SL_2(\\mathbb Z)$ の有限位数の元の共役類の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 固有多項式は整数係数で円分多項式の積　(2) $\\varphi(d)\\le2$ の $d=1,2,3,4,6$ の最小公倍数を取る組合せ　(3) 2 個　(4) $1,2,3,4,6$"
+   "tex": "(1)(3) 証明 (2) どちらも $1,2,3,4,6$ (4) $8$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 固有多項式 $x^2-tx+1$，$|t|\\le2$：$t=2$（$A=E$），$t=-2$（$-E$），$t=0,\\pm1$ で位数 4,6,3．\n(4) 固有多項式は 3 次で実根 $\\pm1$ をもち，残り 2 次の円分因子．"
+    "tex": "(1) 原始 $d$ 乗根 $\\zeta$ が $A$ の固有値なら，$A$ の固有多項式は，整数を係数とし，$\\zeta$ を根にもつので，$\\zeta$ の最小多項式 $\\Phi_d$ で割り切れる．次数を比べて $\\varphi(d)\\le n$．\n\n(2) $A$ の位数 $e$ が有限なら，$A$ は，重根をもたない $x^e-1$ で消えるので，対角化可能で，固有値は $1$ のべき根である．$e$ は，固有値の位数の最小公倍数に等しい．$\\varphi(d)\\le3$ となる $d$ は $1,2,3,4,6$ で，$\\varphi(d)$ は順に $1,1,2,2,2$ である（$p^k$ が $d$ を割り切れば $\\varphi(p^k)\\le\\varphi(d)$ なので，$d$ の素因数は $2,3$ だけで，$8,9$ では割り切れず，$\\varphi(12)=4$）．\n\n$n=2,3$ のとき，固有多項式は，次数の和が $n$ の $\\Phi_d$ の積で，2次の因子は多くて1つである．2次の因子がないとき，$e$ は $1$ か $2$．2次の因子 $\\Phi_d$（$d=3,4,6$）があるとき，残りの因子は，なくても，$\\Phi_1$ か $\\Phi_2$ なので，$e$ は，$d$ か，$d$ と $2$ の最小公倍数で，$3,4,6$ のどれかである．逆に，$SL_2(\\mathbb Z)$ の元 $E,\\ -E,\\ \\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix},\\ \\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix},\\ \\begin{pmatrix}0&-1\\\\1&1\\end{pmatrix}$ の固有多項式は，$(x-1)^2,(x+1)^2,\\Phi_3,\\Phi_4,\\Phi_6$ で，位数は $1,2,3,4,6$ である．これらに，対角成分として $1$ を加えて3次の行列にすれば，$SL_3(\\mathbb Z)$ の元が得られる．よって，どちらも $\\boldsymbol{1,2,3,4,6}$ である．\n\n(3) $A$ は対角化可能で，$A\\ne\\pm E$，$\\det A=1$ なので，固有値は $1,1$ でも $-1,-1$ でもなく，(2) から，固有多項式は $\\Phi_3,\\Phi_4,\\Phi_6$ のどれかで，固有値は実数でない．よって，$\\mathbf u\\ne\\mathbf0$ なら $\\mathbf u,A\\mathbf u$ は1次独立で，$\\det(\\mathbf u,A\\mathbf u)\\ne0$．$\\mathbb R^2\\setminus\\{\\mathbf0\\}$ は連結で，この値は $\\mathbf u$ について連続だから，符号は一定である．これを $\\sigma(A)$ とする．\n\n$P\\in SL_2(\\mathbb Z)$ について，$\\det(P\\mathbf u,(PAP^{-1})P\\mathbf u)=\\det P\\det(\\mathbf u,A\\mathbf u)$ なので，$\\sigma(PAP^{-1})=\\sigma(A)$．また，$\\mathbf u=A\\mathbf v$ とすると，$\\det(\\mathbf u,A^{-1}\\mathbf u)=\\det(A\\mathbf v,\\mathbf v)=-\\det(\\mathbf v,A\\mathbf v)$ なので，$\\sigma(A^{-1})=-\\sigma(A)$．よって，$A$ と $A^{-1}$ は共役でない．\n\n(4) 位数 $1$ の元は $E$ だけである．位数 $2$ の元は，対角化可能で，固有値が $\\pm1$，行列式が $1$ なので，$-E$ だけである．\n\n位数 $4$ の元について考える．固有多項式は $\\Phi_4$ なので $A^2=-E$ で，$i$ の作用を $A$ とすることで，$\\mathbb Z^2$ は $\\mathbb Z[i]$ の上の加群になる．$(a+bi)\\mathbf u=\\mathbf0$ なら $(a^2+b^2)\\mathbf u=\\mathbf0$ なので，ねじれはない．よって自由で，$\\mathbb Z$ の上の階数を比べると，階数は $1$ である．その基底を $\\mathbf u$ とすると，$\\mathbf u,A\\mathbf u$ は $\\mathbb Z$ の上の $\\mathbb Z^2$ の基底で，$P_A=(\\mathbf u,A\\mathbf u)$ とおくと，$\\det P_A=\\sigma(A)$ である．$A\\mathbf u,A^2\\mathbf u=-\\mathbf u$ から，$P_A^{-1}AP_A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$．位数 $4$ の $A,B$ について $\\sigma(A)=\\sigma(B)$ なら，$Q=P_BP_A^{-1}$ は，行列式が $1$ で，$QAQ^{-1}=B$ をみたす．(3) と合わせて，$A,B$ が共役であることは $\\sigma(A)=\\sigma(B)$ と同値である．$\\sigma(A^{-1})=-\\sigma(A)$ なので，どちらの符号も現れ，共役類は $2$ 個である．\n\n位数 $3$ の元については，$A^2+A+E=O$ なので，$\\omega$ の作用を $A$ とすれば，$\\mathbb Z[\\omega]$ について同じ議論ができ（$0$ でない $z\\in\\mathbb Z[\\omega]$ には正の整数 $z\\bar z$ がある），共役類は $2$ 個である．$A\\mapsto-A$ は，位数 $3$ の元の全体（$\\Phi_3$）と位数 $6$ の元の全体（$\\Phi_6(x)=\\Phi_3(-x)$）の，共役を保つ1対1の対応なので，位数 $6$ の元の共役類も $2$ 個である．\n\nよって，$1+1+2+2+2=\\boldsymbol8$ \\textbf{個}．"
    }
   ],
   "idea": {
-   "tex": "(2) 固有多項式 $x^2-tx+1$，$|t|\\le2$：$t=2$（$A=E$），$t=-2$（$-E$），$t=0,\\pm1$ で位数 4,6,3．\n(4) 固有多項式は 3 次で実根 $\\pm1$ をもち，残り 2 次の円分因子．"
+   "tex": "(4) では，位数が $4$（$3$）の $A$ により，$\\mathbb Z^2$ を $\\mathbb Z[i]$（$\\mathbb Z[\\omega]$）の上の加群とみる．階数 $1$ の自由加群なので，$\\mathbf u,A\\mathbf u$ が $\\mathbb Z^2$ の基底となる $\\mathbf u$ がある．"
   },
   "methods": [],
   "tags": [
@@ -3212,23 +3212,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 45,
-  "theme": "部分群がちょうど 4 個の有限群は $\\mathbb Z/p^3$ か $\\mathbb Z/pq$；非巡回群は部分群が 5 個以上（$\\mathbb Z/p\\times\\mathbb Z/p$ は $p+3$ 個）",
-  "topic": "部分群がちょうど 4 個の有限群は $\\mathbb Z/p^3$ か $\\mathbb Z/pq$；非巡回群は部分群が 5 個以上（$\\mathbb Z/p\\times\\mathbb Z/p$ は $p+3$ 個）",
+  "theme": "部分群の個数が少ない有限群",
+  "topic": "部分群の個数が少ない有限群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 巡回群 $\\mathbb Z/n$ の部分群の個数は $n$ の約数の個数であることを示せ．\n  \\item 非巡回な有限群は少なくとも 5 個の部分群をもつことを示せ（自明群，全体，相異なる巡回部分群が 3 個以上必要）．\n  \\item $\\mathbb Z/p\\times\\mathbb Z/p$ の部分群の個数を求めよ．\n  \\item 部分群をちょうど 4 個もつ有限群を決定せよ．\n\\end{enumerate}"
+   "tex": "有限群 $G$ の部分群の個数を $s(G)$ とする（$G$ 自身と単位元だけの部分群も数える）．\n\\begin{enumerate}\n\\item 位数 $n$ の巡回群 $G$ について，$s(G)$ は $n$ の正の約数の個数に等しいことを示せ．\n\\item $G$ が巡回群でないなら，$s(G)\\ge5$ であることを示せ．\n\\item $s(G)=4$ となる有限群と，$s(G)=5$ となる有限群を，それぞれすべて求めよ．\n\\item $3$ 次対称群 $S_3$，四元数群 $Q_8=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$，$(\\mathbb Z/3\\mathbb Z)^2$ の部分群の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $G=\\bigcup$ 真の巡回部分群，群は 2 つの真部分群の和集合にならない　(3) $p+3$　(4) $\\mathbb Z/p^3$，$\\mathbb Z/pq$（$p\\ne q$ 素数）"
+   "tex": "(1)(2) 証明 (3) $s(G)=4$：$\\mathbb Z/p^3\\mathbb Z$，$\\mathbb Z/pq\\mathbb Z$．$s(G)=5$：$\\mathbb Z/p^4\\mathbb Z$，$(\\mathbb Z/2\\mathbb Z)^2$（$p,q$ は異なる素数） (4) どれも $6$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 非巡回なら各元の生成する巡回群は真部分群で $G$ を覆う．2 個では覆えない（$a\\in H_1\\setminus H_2$，$b\\in H_2\\setminus H_1$ で $ab$）．\n(4) 約数がちょうど 4 個．"
+    "tex": "(1) $G=\\langle a\\rangle$ とする．$n$ の正の約数 $d$ に対し，$\\langle a^{n/d}\\rangle$ は位数 $d$ の部分群である．逆に，$H$ を位数 $d$ の部分群とすると，$H$ の元は $x^d=1$ をみたす．$x=a^k$ とすると，$kd$ は $n$ の倍数なので，$x\\in\\langle a^{n/d}\\rangle$ である．よって $H\\subset\\langle a^{n/d}\\rangle$ で，位数が等しいので一致する．したがって，部分群は約数と1対1に対応する．\n\n(2) 群 $G$ が2つの真部分群 $H,H'$ の和集合になることはない．実際，$a\\in G\\setminus H$，$b\\in G\\setminus H'$ とすると，$a\\in H'$，$b\\in H$ で，$ab\\in H$ なら $a\\in H$，$ab\\in H'$ なら $b\\in H'$ となって，どちらも矛盾する．$\\cdots(*)$\n\n$G$ は巡回群でないので，$\\{1\\}$ でなく，$G$ は，$\\{1\\}$ でない真の巡回部分群 $\\langle a\\rangle$（$a\\ne1$）の和集合である．$(*)$ から，そのような部分群は $3$ 個以上あるので，$\\{1\\}$ と $G$ を合わせて，$s(G)\\ge5$ である．\n\n(3) $s(G)=4$ なら，(2) から $G$ は巡回群で，(1) から位数の約数が $4$ 個なので，位数は $p^3$ または $pq$ である．よって，$\\boldsymbol{\\mathbb Z/p^3\\mathbb Z}$ と $\\boldsymbol{\\mathbb Z/pq\\mathbb Z}$（$p,q$ は異なる素数）である．\n\n$s(G)=5$ とする．$G$ が巡回群なら，約数が $5$ 個なので，位数は $p^4$ である．$G$ が巡回群でないとする．$\\{1\\}$ と $G$ 以外の部分群は $3$ 個で，$H_1,H_2,H_3$ とすると，(2) から $G=H_1\\cup H_2\\cup H_3$ である．$H_1\\subset H_2$ のような包含があれば，$G$ は2つの真部分群の和集合となって $(*)$ に反するので，包含はない．よって，$H_i$ は $\\{1\\}$ と自身以外の部分群をもたず，位数は素数 $p_i$ で，$H_i\\cap H_j=\\{1\\}$（$i\\ne j$）である．元の個数から\n\\[|G|=1+(p_1-1)+(p_2-1)+(p_3-1)=p_1+p_2+p_3-2.\\]\n\nある $H_i$ が正規部分群でないとする．$H_i$ と $G$ の間に部分群はないので，$H_i$ の正規化群は $H_i$ で，$H_i$ と共役な部分群は $|G|/p_i$ 個ある．これは $3$ 以下で，$1$ でも，$2$（指数 $2$ の部分群は正規）でもないので $3$ である．よって，$H_1,H_2,H_3$ は共役で，位数は等しく，$|G|=3p_i=3p_i-2$ となって矛盾する．\n\nよって，$H_1,H_2$ は正規部分群で，$H_1\\cap H_2=\\{1\\}$ なので，$H_1H_2\\cong H_1\\times H_2$ は，$H_1$ を真に含む部分群で，$G$ に等しい．$p_1\\ne p_2$ なら $G$ は巡回群となるので，$p_1=p_2=p$，$G\\cong(\\mathbb Z/p\\mathbb Z)^2$ である．$\\{1\\}$ と $G$ 以外の部分群は位数 $p$ で，その個数は $\\frac{p^2-1}{p-1}=p+1$ なので，$p+1=3$，$p=2$ である．したがって，$\\boldsymbol{\\mathbb Z/p^4\\mathbb Z}$（$p$ は素数）と $\\boldsymbol{(\\mathbb Z/2\\mathbb Z)^2}$ である．\n\n(4) $S_3$：$\\{1\\}$ と $S_3$ 以外の部分群は，位数が $2$ か $3$ である．位数 $2$ のものは互換の生成する $3$ 個，位数 $3$ のものは $1$ 個なので，合計 $\\boldsymbol6$ \\textbf{個}である．\n\n$Q_8$：位数 $2$ の元は $-1$ だけなので，位数 $2$ の部分群は $1$ 個である．位数 $4$ の部分群は，位数 $2$ の元が $1$ 個以下なので巡回群で，$\\langle i\\rangle,\\langle j\\rangle,\\langle k\\rangle$ の $3$ 個である．合計 $\\boldsymbol6$ \\textbf{個}である．\n\n$(\\mathbb Z/3\\mathbb Z)^2$：(3) の計算から，位数 $3$ の部分群は $3+1=4$ 個で，合計 $\\boldsymbol6$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "(2) 非巡回なら各元の生成する巡回群は真部分群で $G$ を覆う．2 個では覆えない（$a\\in H_1\\setminus H_2$，$b\\in H_2\\setminus H_1$ で $ab$）．\n(4) 約数がちょうど 4 個．"
+   "tex": "巡回群でない群は，真の巡回部分群の和集合である．群は2つの真部分群の和集合にはならない．$s(G)=5$ の場合は，残りの3つの部分群の位数が素数であることを示し，元の個数を数える．"
   },
   "methods": [],
   "tags": [
@@ -3304,25 +3304,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-09",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "位数 $50=2\\cdot5^2$ の群の分類：$\\mathbb Z/50,\\ \\mathbb Z/5\\times\\mathbb Z/10,\\ D_{25},\\ \\mathbb Z/5\\times D_5,\\ (\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$ の 5 種",
-  "topic": "位数 $50=2\\cdot5^2$ の群の分類：$\\mathbb Z/50,\\ \\mathbb Z/5\\times\\mathbb Z/10,\\ D_{25},\\ \\mathbb Z/5\\times D_5,\\ (\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$ の 5 種",
+  "theme": "位数 $50$ の群の分類",
+  "topic": "位数 $50$ の群の分類",
   "statement": {
-   "tex": "位数 50 の群を同型を除いてすべて決定せよ．とくに，シロー 5 部分群 $P$ への位数 2 の元の作用が $\\mathrm{Aut}(P)$ のどの共役類に属するかで場合分けせよ．"
+   "tex": "位数 $50$ の群を，同型を除いてすべて決定せよ．次の順に示せ．\n\\begin{enumerate}\n\\item シロー $5$ 部分群 $P$ は正規で，$G$ は $P$ と位数 $2$ の群の半直積であることを示す．\n\\item 位数 $2$ の元の $P$ への作用を，$\\operatorname{Aut}(P)$ の共役を除いてすべて求める．\n\\item 得られた群が互いに同型でないことを示す．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "5 種類：$\\mathbb Z/50$，$\\mathbb Z/5\\times\\mathbb Z/10$，$D_{25}$，$\\mathbb Z/5\\times D_5$，$(\\mathbb Z/5\\times\\mathbb Z/5)\\rtimes\\mathbb Z/2$（$-1$ 倍で作用）"
+   "tex": "5種類：$\\mathbb Z/50$，$\\mathbb Z/5\\times\\mathbb Z/10$，$D_{25}$，$\\mathbb Z/5\\times D_5$，$(\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$（$-1$ 倍で作用）．ここで $D_n$ は位数 $2n$ の二面体群"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$n_5=1$ で $G=P\\rtimes\\mathbb Z/2$．$P=\\mathbb Z/25$ のとき作用は自明か反転．$P=(\\mathbb Z/5)^2$ のとき位数 2 の作用は $GL_2(\\mathbb F_5)$ で $\\mathrm{diag}(1,1)$，$\\mathrm{diag}(1,-1)$，$\\mathrm{diag}(-1,-1)$ のいずれかと共役．"
+    "tex": "(1) シロー $5$ 部分群の個数 $n_5$ は $2$ の約数で $n_5\\equiv1\\pmod5$ なので，$n_5=1$．よって位数 $25$ の部分群 $P$ は正規である．位数 $2$ の元 $t$ をとると，$P\\cap\\langle t\\rangle=\\{1\\}$ で $|P||\\langle t\\rangle|=50$ だから，$G=P\\rtimes\\langle t\\rangle$．群の構造は，$P$ と，$\\varphi(x)=txt^{-1}$ で定まる $\\varphi\\in\\operatorname{Aut}(P)$（$\\varphi^2=1$）で決まる．\n\nまた，$\\psi\\in\\operatorname{Aut}(P)$ で $\\varphi$ を $\\psi\\varphi\\psi^{-1}$ に取りかえても，$(x,t^k)\\mapsto(\\psi(x),t^k)$ が半直積の同型を与える．したがって $\\varphi$ は共役を除いて考えればよい．\n\n(2) 位数が素数の平方の群は可換なので，$P\\cong\\mathbb Z/25$ または $(\\mathbb Z/5)^2$ である．\n\n\\textbf{$P=\\mathbb Z/25$}　$\\operatorname{Aut}(P)\\cong(\\mathbb Z/25)^\\times$ は位数 $20$ の巡回群で，位数 $2$ の元は $-1$ だけである．\n\n・$\\varphi=1$：$G\\cong\\mathbb Z/25\\times\\mathbb Z/2\\cong\\mathbb Z/50$．\n\n・$\\varphi=-1$：$G\\cong D_{25}$．\n\n\\textbf{$P=(\\mathbb Z/5)^2$}　$\\operatorname{Aut}(P)=GL_2(\\mathbb F_5)$．$\\varphi$ は $(x-1)(x+1)$ の根で，$\\mathbb F_5$ では $1\\ne-1$ だから，$\\varphi$ の最小多項式は異なる1次式の積である．よって $\\varphi$ は $\\mathbb F_5$ 上で対角化でき，対角成分は $\\pm1$．共役を除いて次の3つになる．\n\n・$\\operatorname{diag}(1,1)$：$G\\cong(\\mathbb Z/5)^2\\times\\mathbb Z/2\\cong\\mathbb Z/5\\times\\mathbb Z/10$．\n\n・$\\operatorname{diag}(1,-1)$：第1成分は $t$ と可換なので，$G\\cong\\mathbb Z/5\\times D_5$．\n\n・$\\operatorname{diag}(-1,-1)$：$G\\cong(\\mathbb Z/5)^2\\rtimes\\mathbb Z/2$（$-1$ 倍で作用）．\n\n(3) $P$ は $G$ のただ1つのシロー $5$ 部分群なので，$P$ が巡回群かどうかは $G$ の同型類で決まる．よって $P$ が同じ型のものどうしを，中心 $Z(G)$ の位数で比べればよい．\n\n$\\varphi\\ne1$ のとき，$xt$（$x\\in P$）は $\\varphi$ で動く $P$ の元と可換でないから，中心は $P$ に含まれ，$Z(G)=\\{x\\in P\\mid\\varphi(x)=x\\}$ である．したがって位数は\n\n・$P=\\mathbb Z/25$：$\\varphi=1$ で $50$，$\\varphi=-1$ で $1$（$2x=0$ なら $x=0$）．\n\n・$P=(\\mathbb Z/5)^2$：$\\operatorname{diag}(1,1)$ で $50$，$\\operatorname{diag}(1,-1)$ で $5$，$\\operatorname{diag}(-1,-1)$ で $1$．\n\nそれぞれの中で位数がすべて異なるので，$\\boldsymbol5$ 種類は互いに同型でない．"
    }
   ],
   "idea": {
-   "tex": "$n_5=1$ で $G=P\\rtimes\\mathbb Z/2$．$P=\\mathbb Z/25$ のとき作用は自明か反転．$P=(\\mathbb Z/5)^2$ のとき位数 2 の作用は $GL_2(\\mathbb F_5)$ で $\\mathrm{diag}(1,1)$，$\\mathrm{diag}(1,-1)$，$\\mathrm{diag}(-1,-1)$ のいずれかと共役．"
+   "tex": "作用 $\\varphi$ は $\\varphi^2=1$ をみたす $P$ の自己同型である．$P=(\\mathbb Z/5)^2$ なら $\\varphi$ は $\\mathbb F_5$ 上の行列で，$x^2-1$ が異なる1次式の積になることから対角化できる．"
   },
   "methods": [],
   "tags": [
@@ -3353,23 +3353,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "位数 $52=4\\cdot13$ の群の分類（$13\\equiv1\\pmod4$ で $\\mathbb Z/4$ が忠実に作用）：5 種",
-  "topic": "位数 $52=4\\cdot13$ の群の分類（$13\\equiv1\\pmod4$ で $\\mathbb Z/4$ が忠実に作用）：5 種",
+  "theme": "位数が素数の4倍の群",
+  "topic": "位数が素数の4倍の群",
   "statement": {
-   "tex": "位数 52 の群を同型を除いてすべて決定せよ．"
+   "tex": "$p$ を $5$ 以上の素数とする．位数 $p$ の巡回群の自己同型群は，位数 $p-1$ の巡回群であることを用いてよい．\n\\begin{enumerate}\n\\item 位数 $4p$ の群のシロー $p$ 部分群は，正規部分群であることを示せ．\n\\item 位数 $4p$ の群は，同型なものを同じとみると何種類あるか．$p$ を $4$ で割った余りで分けて答えよ．\n\\item 位数 $52$ の群のそれぞれについて，位数 $2$ の元の個数と，位数 $4$ の元の個数を求めよ．\n\\item $p=3$ のとき，(1) は成り立つか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "$\\mathbb Z/52$，$\\mathbb Z/2\\times\\mathbb Z/26$，$D_{26}\\cong\\mathbb Z/2\\times D_{13}$，$\\mathbb Z/13\\rtimes\\mathbb Z/4$（核 $\\mathbb Z/2$ で作用，ディサイクリック群），$\\mathbb Z/13\\rtimes\\mathbb Z/4$（忠実作用，フロベニウス群）の 5 種"
+   "tex": "(1) 証明 (2) 余りが $1$ なら $5$ 種類，$3$ なら $4$ 種類 (3) （位数 $2$ の元の個数，位数 $4$ の元の個数）は $(1,2),(3,0),(27,0),(1,26),(13,26)$ (4) 成り立たない（例：4次交代群）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$n_{13}=1$ で $G=\\mathbb Z/13\\rtimes Q$，$|Q|=4$．$\\mathrm{Aut}(\\mathbb Z/13)\\cong\\mathbb Z/12$ への準同型を $Q=\\mathbb Z/4$（像の位数 1,2,4）と $Q=(\\mathbb Z/2)^2$（像の位数 1,2）で分類．"
+    "tex": "(1) シロー $p$ 部分群の個数は，$4$ の約数で，$p$ で割って $1$ 余る．$p\\ge5$ なので，$2,4$ は条件をみたさず，個数は $1$ で，正規である．\n\n(2) $G$ を位数 $4p$ の群，$P$ をシロー $p$ 部分群，$Q$ をシロー $2$ 部分群（位数 $4$）とする．$P$ は正規で，$P\\cap Q=\\{e\\}$，$|PQ|=4p$ なので，$G$ は，$Q$ の共役による作用 $\\chi:Q\\to\\operatorname{Aut}(P)$ で決まる半直積である．$\\operatorname{Aut}(P)$ は位数 $p-1$ の巡回群 $C$ である．$Q$ の自己同型 $\\theta$ について，$\\chi$ と $\\chi\\circ\\theta$ の定める半直積は同型である．\n\n・$Q\\cong\\mathbb Z/4\\mathbb Z$ のとき，$\\chi$ は生成元 $q$ の像 $\\chi(q)$（$C$ の，4乗が単位元の元）で決まる．像の位数が $1$，$2$ のものは，$C$ が巡回群なので，1つずつある．像の位数が $4$ のものは，$p-1$ が $4$ の倍数のときだけあり，$\\chi(q)$ は，互いに逆の2つの元のどちらかで，$q\\mapsto q^{-1}$ で移り合うので，半直積は同型である．\n\n・$Q\\cong(\\mathbb Z/2\\mathbb Z)^2$ のとき，像は巡回群 $C$ の，2乗が単位元の元からなるので，位数は $1$ か $2$ である．像の位数が $2$ の $\\chi$ は，核（位数 $2$ の部分群）で決まり，$Q$ の自己同型群は位数 $2$ の部分群を互いに移すので，半直積は同型である．\n\n$Q$ の型は $G$ で決まり，$P$ の元のすべてと可換な $G$ の元の全体の位数は $p\\cdot|\\operatorname{Ker}\\chi|$ なので，$\\chi$ の像の位数も $G$ で決まる．よって，これらは互いに同型でない．以上から，$p$ を $4$ で割った\\textbf{余りが1なら} $\\boldsymbol5$ \\textbf{種類，3なら} $\\boldsymbol4$ \\textbf{種類}である．\n\n(3) $p=13$ なので5種類ある．$P$ の元 $g$ と $Q$ の元 $q$ について，$gq$ の位数を調べる．$q$ が $P$ に自明に作用するとき，$gq$ の2乗は $g^2q^2$ で，$q$ が $g\\mapsto g^{-1}$ と作用するとき，$(gq)^2=g\\,g^{-1}q^2=q^2$ である．\n\n・$Q\\cong\\mathbb Z/4\\mathbb Z$，像の位数 $1$：巡回群で，$\\boldsymbol{(1,2)}$．\n\n・$Q\\cong(\\mathbb Z/2\\mathbb Z)^2$，像の位数 $1$：可換群 $\\mathbb Z/13\\mathbb Z\\times(\\mathbb Z/2\\mathbb Z)^2$ で，$\\boldsymbol{(3,0)}$．\n\n・$Q\\cong(\\mathbb Z/2\\mathbb Z)^2$，像の位数 $2$：核の単位元でない元が1個，$g\\mapsto g^{-1}$ と作用する $q$ が2個あり，それぞれ13個の $gq$ の位数が $2$ なので，$1+26=27$ 個．位数 $4$ の元はない．$\\boldsymbol{(27,0)}$．\n\n・$Q=\\langle q\\rangle\\cong\\mathbb Z/4\\mathbb Z$，像の位数 $2$：$q^2$ は自明に作用するので，$gq^2$ の位数が $2$ となるのは $g=e$ の1個だけ．$gq^{\\pm1}$ の2乗は $q^2$ なので，$26$ 個すべての位数が $4$．$\\boldsymbol{(1,26)}$．\n\n・$Q=\\langle q\\rangle\\cong\\mathbb Z/4\\mathbb Z$，像の位数 $4$：$q^2$ は $g\\mapsto g^{-1}$ と作用するので，$gq^2$ の $13$ 個の位数が $2$．$gq^{\\pm1}$ の $G/P\\cong\\mathbb Z/4\\mathbb Z$ での像の位数は $4$ で，$(gq^{\\pm1})^2$ は $g'q^2$（$g'\\in P$）の形だから位数は $2$．よって，$26$ 個の位数が $4$．$\\boldsymbol{(13,26)}$．\n\n(4) \\textbf{成り立たない．}4次交代群は位数 $12$ で，長さ $3$ の巡回置換が $8$ 個あるので，シロー $3$ 部分群は $4$ 個あり，正規でない．（$p=3$ では，$4$ を $p$ で割った余りが $1$ なので，(1) の議論が使えない．）"
    }
   ],
   "idea": {
-   "tex": "$n_{13}=1$ で $G=\\mathbb Z/13\\rtimes Q$，$|Q|=4$．$\\mathrm{Aut}(\\mathbb Z/13)\\cong\\mathbb Z/12$ への準同型を $Q=\\mathbb Z/4$（像の位数 1,2,4）と $Q=(\\mathbb Z/2)^2$（像の位数 1,2）で分類．"
+   "tex": "シロー $p$ 部分群 $P$ への，シロー $2$ 部分群 $Q$ の共役による作用で群が決まる．$Q$ の型と，作用の像の位数で分ける．"
   },
   "methods": [],
   "tags": [
@@ -3447,23 +3447,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "位数 $42=2\\cdot3\\cdot7$ の群の分類：6 種（フロベニウス群 $\\mathbb Z/7\\rtimes\\mathbb Z/6$ を含む）",
-  "topic": "位数 $42=2\\cdot3\\cdot7$ の群の分類：6 種（フロベニウス群 $\\mathbb Z/7\\rtimes\\mathbb Z/6$ を含む）",
+  "theme": "位数42の群",
+  "topic": "位数42の群",
   "statement": {
-   "tex": "位数 42 の群を同型を除いてすべて決定せよ．"
+   "tex": "$G$ を位数 $42$ の群とし，$G$ のシロー $7$ 部分群の1つを $N$ とする．$\\mathbb Z/m\\mathbb Z$ を $C_m$ と書き，正 $m$ 角形を自分自身に写す平面の合同変換の群（位数 $2m$）を $D_m$，$m$ 次対称群を $S_m$ とする．$N$ の自己同型の群は $C_6$ と同型であることを用いてよい．\n\\begin{enumerate}\n\\item $N$ は $G$ の正規部分群であることを示せ．また，$G$ の位数 $6$ の部分群 $H$ があって，$G$ は $N$ と $H$ の半直積であることを示せ．\n\\item 位数 $42$ の群を，同型なものは同じとみなして，すべて求めよ．\n\\item (2) の群のそれぞれについて，位数 $2$ の元の個数と，中心の位数を求めよ．\n\\item (2) の群のうち，$S_7$ の部分群と同型なものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "$\\mathbb Z/42$，$\\mathbb Z/7\\times S_3$，$\\mathbb Z/3\\times D_7$，$D_{21}$，$\\mathbb Z/2\\times(\\mathbb Z/7\\rtimes\\mathbb Z/3)$，$\\mathbb Z/7\\rtimes\\mathbb Z/6$（忠実作用）の 6 種"
+   "tex": "(1) 証明 (2) $C_{42}$，$C_7\\times S_3$，$C_3\\times D_7$，$D_{21}$，$C_2\\times(C_7\\rtimes C_3)$，$C_7\\rtimes C_6$ の $6$ 種類（$C_7\\rtimes C_3$，$C_7\\rtimes C_6$ は，$C_3,C_6$ が，単位元だけが恒等写像として働くように作用する半直積） (3) (2) の順に，位数 $2$ の元は $1,3,7,21,1,7$ 個，中心の位数は $42,7,3,1,2,1$ (4) $C_7\\rtimes C_6$ だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$n_7=1$ で $G=\\mathbb Z/7\\rtimes H$，$|H|=6$．$H=\\mathbb Z/6$ または $S_3$ から $\\mathrm{Aut}(\\mathbb Z/7)\\cong\\mathbb Z/6$ への準同型を像の位数と核で分類．"
+    "tex": "(1) シロー $7$ 部分群の個数は，$7$ で割って $1$ 余る $6$ の約数なので $1$ で，$N$ は正規である．\n\n$G$ の元 $g$ に，$G$ の置換 $x\\mapsto gx$ の符号を対応させる準同型 $G\\to\\{1,-1\\}$ を考える．$g$ の位数が $2$ なら，この置換は互換 $21$ 個の積なので，符号は $-1$ である．よって，核 $L$ は位数 $21$ の正規部分群である．$P$ を $G$ のシロー $3$ 部分群とすると，$P$ の位数は奇数なので $P\\subset L$．したがって，$G$ のシロー $3$ 部分群の個数は，$L$ のシロー $3$ 部分群の個数で，$7$ の約数だから，$1$ か $7$ である．$7$ のとき，$P$ の正規化群の位数は $\\frac{42}7=6$ なので，これを $H$ とする．$1$ のとき，$P$ は正規なので，位数 $2$ の部分群 $Q$ をとって $H=PQ$ とすると，位数は $6$ である．$N$ と $H$ の位数は互いに素なので $N\\cap H=\\{1\\}$，$NH=G$ で，$G$ は半直積である．\n\n(2) $G$ は，$H$（$C_6$ か $S_3$）と，共役による作用 $\\varphi:H\\to\\operatorname{Aut}(N)\\cong C_6$ で決まる．また，$H\\cong G/N$ と，$\\varphi$ の像の位数（$N$ のすべての元と可換な元の全体の，$G$ での指数に等しい）は，$G$ だけで決まる．\n\n$H=C_6$ のとき，像の位数は $1,2,3,6$ である．$C_6$ には各位数の部分群が1つずつあり，像の位数が同じ2つの準同型は，$H$ の自己同型（恒等写像か，$h\\mapsto h^{-1}$）を合成すると一致する．よって，像の位数ごとに1種類の群があり，核が直積の因子として分かれるので，順に $C_{42}$，$C_3\\times D_7$，$C_2\\times(C_7\\rtimes C_3)$，$C_7\\rtimes C_6$ である．\n\n$H=S_3$ のとき，像はアーベル群なので，$\\varphi$ は，$S_3$ の，位数 $3$ の部分群による剰余群 $C_2$ を経由し，自明なものと，互換を位数 $2$ の自己同型 $x\\mapsto x^{-1}$ に写すものの2つである．前者は $C_7\\times S_3$ で，後者は，$N$ と，$S_3$ の位数 $3$ の部分群の積 $\\cong C_{21}$ に，互換が $x\\mapsto x^{-1}$ として作用するので，$D_{21}$ である．\n\nこれらは，$G/N$ と像の位数の組がすべて異なるので，互いに同型でない．よって，$\\boldsymbol{C_{42}}$，$\\boldsymbol{C_7\\times S_3}$，$\\boldsymbol{C_3\\times D_7}$，$\\boldsymbol{D_{21}}$，$\\boldsymbol{C_2\\times(C_7\\rtimes C_3)}$，$\\boldsymbol{C_7\\rtimes C_6}$ の $6$ 種類である．\n\n(3) 位数 $2$ の元の個数は，$C_{42}$ では $1$，$S_3,D_7,D_{21}$ ではそれぞれ $3,7,21$ で，奇数の位数の群との直積では変わらない．$C_2\\times(C_7\\rtimes C_3)$ では $1$ である．$C_7\\rtimes C_6$ では，シロー $2$ 部分群は位数 $2$ なので，位数 $2$ の元は互いに共役で，その1つを $h\\in H$ とする．$h$ は $N$ に $x\\mapsto x^{-1}$ として作用し，$H$ は可換だから，$h$ と可換な元 $nh'$（$n\\in N$，$h'\\in H$）は $n=n^{-1}$，すなわち $n=1$ をみたす．よって，$h$ と可換な元は $6$ 個で，個数は $\\frac{42}6=7$ である．(2) の順に $\\boldsymbol{1,3,7,21,1,7}$ \\textbf{個}である．\n\n中心は，直積では中心の直積である．$S_3,D_7,D_{21}$ の中心は自明である．$C_7\\rtimes C_3$，$C_7\\rtimes C_6$ では，中心の元 $nh'$ は，$N$ のすべての元と可換なので，$h'$ の作用は自明で，$h'=1$．さらに $n$ は $H$ の作用で動かないので $n=1$ である．よって，中心の位数は，(2) の順に $\\boldsymbol{42,7,3,1,2,1}$ である．\n\n(4) $G\\subset S_7$ とする．$N$ の生成元は，位数 $7$ なので，$7$ 個の文字の巡回置換 $\\sigma$ である．$\\sigma$ と共役な元は $6!$ 個なので，$S_7$ の中で $\\sigma$ と可換な元は $\\frac{7!}{6!}=7$ 個，すなわち $N$ の元だけである．よって，$\\varphi:H\\to\\operatorname{Aut}(N)$ は単射で，像の位数は $6$ だから，$G\\cong C_7\\rtimes C_6$ である．逆に，$\\mathbb Z/7\\mathbb Z$ の変換 $x\\mapsto ax+b$（$a\\ne0$）の全体は，$S_7$ の位数 $42$ の部分群で，$x\\mapsto ax$ の全体 $\\cong C_6$ は，$x\\mapsto x+b$ の全体に，単位元だけが恒等写像として働くように作用する．よって，$\\boldsymbol{C_7\\rtimes C_6}$ \\textbf{だけ}である．"
    }
   ],
   "idea": {
-   "tex": "$n_7=1$ で $G=\\mathbb Z/7\\rtimes H$，$|H|=6$．$H=\\mathbb Z/6$ または $S_3$ から $\\mathrm{Aut}(\\mathbb Z/7)\\cong\\mathbb Z/6$ への準同型を像の位数と核で分類．"
+   "tex": "(1) では，左からの積が引き起こす置換の符号を使って，位数 $21$ の部分群を見つける．(2) では，$H\\to\\operatorname{Aut}(N)$ の像の位数で分類する．(4) では，$S_7$ の中で，$7$ 個の文字の巡回置換と可換な元を調べる．"
   },
   "methods": [],
   "tags": [
@@ -3541,23 +3541,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "最小素因数 $p$ の巡回シロー部分群で $N_G(P)=C_G(P)$，応用：位数 $2m$（$m$ 奇数）の群は指数 2 の部分群をもつ",
-  "topic": "最小素因数 $p$ の巡回シロー部分群で $N_G(P)=C_G(P)$，応用：位数 $2m$（$m$ 奇数）の群は指数 2 の部分群をもつ",
+  "theme": "最小の素因数に対するシロー部分群",
+  "topic": "最小の素因数に対するシロー部分群",
   "statement": {
-   "tex": "$p$ を $|G|$ の最小の素因数，$P$ を巡回シロー $p$ 部分群とする．\n\\begin{enumerate}\n  \\item $N_G(P)/C_G(P)$ が $\\mathrm{Aut}(P)$ に埋め込まれ，その位数が $p$ と素であることを示せ．\n  \\item $N_G(P)=C_G(P)$ を示せ．\n  \\item $|G|=2m$（$m$ 奇数）のとき，正則表現と符号を用いて指数 2 の正規部分群の存在を示せ．\n\\end{enumerate}"
+   "tex": "$G$ を有限群，$p$ を $|G|$ の最小の素因数とし，$P$ を $G$ のシロー $p$ 部分群とする．$P$ は巡回群であるとする．$P$ の正規化群を $N$，中心化群を $Z$（$P$ のすべての元と交換する $G$ の元の全体）とする．\n\\begin{enumerate}\n\\item $N/Z$ は $\\operatorname{Aut}(P)$ の部分群と同型で，その位数は $p$ の倍数でないことを示せ．\n\\item $N=Z$ を示せ．\n\\item $|G|=2l$（$l$ は奇数）のとき，$G$ は指数 $2$ の正規部分群をもつことを，$G$ の元を左から掛けることで得られる $G$ の置換の符号を考えて示せ．\n\\item $|G|=pq$（$q$ は $p<q$ となる素数）で $G$ が可換でないとき，$G$ のシロー $p$ 部分群の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $|\\mathrm{Aut}(P)|=p^{k-1}(p-1)$ で，$|N/C|$ の素因数はすべて $>p$"
+   "tex": "(1)(2)(3) 証明 (4) $q$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $P$ は可換なので $P\\subset C$．(2) $|N/C|$ は $p-1$ と $p^{k-1}$ の両方と素．\n(3) 位数 2 の元は正則表現で $m$ 個の互換の積（奇置換）．"
+    "tex": "$|P|=p^k$ とする．\n\n(1) $n\\in N$ に，$P$ の自己同型 $x\\mapsto nxn^{-1}$ を対応させると，準同型 $N\\to\\operatorname{Aut}(P)$ が得られ，核は $Z$ である（$Z\\subset N$）．よって，$N/Z$ は $\\operatorname{Aut}(P)$ の部分群と同型である．$P$ は可換なので $P\\subset Z$ で，$|N/Z|$ は $|G|/|P|$ の約数である．$P$ はシロー部分群だから，これは $p$ の倍数でない．\n\n(2) $|N/Z|\\ne1$ とし，その素因数を $r$ とする．(1) から $r\\ne p$ で，$r$ は $|G|$ の素因数だから $r>p$．一方，$|N/Z|$ は $|\\operatorname{Aut}(P)|=p^{k-1}(p-1)$ の約数なので，$r$ は $p$ か，$p-1$ の約数で，$r\\le p$．これは矛盾である．よって $N=Z$．\n\n(3) $g\\in G$ に，$G$ の置換 $x\\mapsto gx$ の符号を対応させると，準同型 $\\varepsilon:G\\to\\{\\pm1\\}$ が得られる．シローの定理（またはコーシーの定理）から，位数 $2$ の元 $t$ がある．$x\\mapsto tx$ は，どの $x$ も動かし，2回くり返すと恒等になるので，$\\{x,tx\\}$ を入れかえる互換 $\\frac{2l}2=l$ 個の積である．$l$ は奇数なので $\\varepsilon(t)=-1$．よって，$\\varepsilon$ は全射で，その核は指数 $2$ の正規部分群である．\n\n(4) シロー $p$ 部分群の個数は，$\\frac{|G|}{|N|}$ に等しい．$|P|=p$ なので $P$ は巡回群で，(2) から $N=Z$．$|N|$ は $p$ の倍数で $pq$ の約数だから，$p$ か $pq$ である．\n\n$|N|=pq$ とすると，$Z=N=G$ で，$P$ の元はすべての元と交換する．位数 $q$ の元 $y$ と $P$ の生成元 $x$ は交換し，$G$ は $x,y$ で生成される（位数が $p$ の倍数かつ $q$ の倍数になる）ので，$G$ は可換となり，仮定に反する．よって $|N|=p$ で，個数は $\\frac{pq}p=\\boldsymbol q$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $P$ は可換なので $P\\subset C$．(2) $|N/C|$ は $p-1$ と $p^{k-1}$ の両方と素．\n(3) 位数 2 の元は正則表現で $m$ 個の互換の積（奇置換）．"
+   "tex": "巡回群の自己同型群の位数は $p^{k-1}(p-1)$ で，その素因数は $p$ 以下である．一方，$|N/Z|$ の素因数は $p$ より大きいものしかあり得ないので，両方をみたすには $1$ でなければならない．"
   },
   "methods": [],
   "tags": [
@@ -3635,23 +3635,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "位数 $110=2\\cdot5\\cdot11$ の群は 6 種（$5\\mid10$ でフロベニウス群 $\\mathbb Z/11\\rtimes\\mathbb Z/10$ が現れる）",
-  "topic": "位数 $110=2\\cdot5\\cdot11$ の群は 6 種（$5\\mid10$ でフロベニウス群 $\\mathbb Z/11\\rtimes\\mathbb Z/10$ が現れる）",
+  "theme": "位数110の群の分類",
+  "topic": "位数110の群の分類",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 $70=2\\cdot5\\cdot7$ の群は 4 種類であることを確かめよ．\n  \\item 位数 110 の群を同型を除いてすべて決定せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb Z/m\\mathbb Z$ を $C_m$，正 $m$ 角形の合同変換のなす位数 $2m$ の群を $D_m$ と書く．有限群 $G$ の正規部分群 $N$ の位数と指数が互いに素なら，$G$ の部分群 $H$ で，$G=NH$，$N\\cap H=1$ となるものがあること（シューア・ツァッセンハウスの定理）と，位数 $10$ の群は $C_{10}$ か $D_5$ と同型であることを用いてよい．\n\\begin{enumerate}\n\\item 位数 $110$ の群は，位数 $11$ の正規部分群 $N$ と位数 $10$ の部分群 $H$ の半直積であることを示せ．\n\\item 位数 $110$ の群は，同型を除いて何個あるか．$C_m$，$D_m$，それらの直積，$C_{11}$ と $C_5$ または $C_{10}$ との半直積を用いて，すべて挙げよ．\n\\item (2) の群のそれぞれについて，中心の位数と，位数 $2$ の元の個数を求めよ．\n\\item $\\mathbb Z/11\\mathbb Z$ から自身への写像 $x\\mapsto ax+b$（$a,b\\in\\mathbb Z/11\\mathbb Z$，$a\\ne0$）の全体のなす群の，共役類の個数を求めよ．また，この群は，(2) のどの群と同型か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb Z/70$，$D_{35}$，$\\mathbb Z/5\\times D_7$，$\\mathbb Z/7\\times D_5$　(2) $\\mathbb Z/110$，$D_{55}$，$\\mathbb Z/5\\times D_{11}$，$\\mathbb Z/11\\times D_5$，$\\mathbb Z/2\\times(\\mathbb Z/11\\rtimes\\mathbb Z/5)$，$\\mathbb Z/11\\rtimes\\mathbb Z/10$（忠実作用）の 6 種"
+   "tex": "(1) 証明 (2) $6$ 個．$C_{110}$，$C_5\\times D_{11}$，$C_2\\times(C_{11}\\rtimes C_5)$，$C_{11}\\rtimes C_{10}$，$C_{11}\\times D_5$，$D_{55}$（半直積は，$C_5,C_{10}$ が $C_{11}$ に忠実に作用するもの） (3) 順に，中心の位数は $110,5,2,1,11,1$，位数 $2$ の元は $1,11,1,11,5,55$ 個 (4) $11$ 個，$C_{11}\\rtimes C_{10}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $n_{11}=1$ で $G=\\mathbb Z/11\\rtimes H$（$|H|=10$）．$H=\\mathbb Z/10$ または $D_5$ から $\\mathrm{Aut}(\\mathbb Z/11)\\cong\\mathbb Z/10$ への準同型を像の位数と核で分類する．"
+    "tex": "(1) シロー $11$ 部分群の個数は，$10$ の約数で，$11$ で割って $1$ 余るので，$1$ である．よって，位数 $11$ の部分群 $N$ は正規で，指数 $10$ と位数は互いに素なので，シューア・ツァッセンハウスの定理から，$G=NH$，$N\\cap H=1$ となる位数 $10$ の部分群 $H$ がある．\n\n(2) 半直積は，準同型 $\\varphi:H\\to\\operatorname{Aut}(C_{11})\\cong C_{10}$ で決まる．$H$ の自己同型 $\\alpha$ について，$\\varphi$ と $\\varphi\\circ\\alpha$ の定める半直積は同型である．\n\n$H=C_{10}$ のとき，$\\varphi$ の像は，$C_{10}$ のただ1つの位数 $d$ の部分群（$d=1,2,5,10$）で，核は $C_{10}$ のただ1つの指数 $d$ の部分群である．像が同じ2つの $\\varphi$ は，$C_d$ の自己同型だけ異なり，$10$ と互いに素な整数を $d$ で割った余りは，$d$ と互いに素な余りのすべてをとるので，$C_{10}$ の自己同型の合成で移り合う．よって，$d$ ごとに1つの群が定まる．$d=1$ のとき $C_{110}$ である．$d=2$ のとき，$C_5$ が自明に，$C_2$ が $-1$ 倍で作用し，$C_5\\times D_{11}$ である．$d=5$ のとき，$C_2$ が自明に作用し，$C_2\\times(C_{11}\\rtimes C_5)$ である．$d=10$ のとき，忠実な作用による $C_{11}\\rtimes C_{10}$ である．\n\n$H=D_5$ のとき，像は可換なので，$\\varphi$ は，$D_5$ をその交換子群 $C_5$ で割った $C_2$ を経由する．$\\varphi$ が自明なら $C_{11}\\times D_5$ である．自明でなければ，$C_5$ は自明に，折り返しは $-1$ 倍で作用するので，$C_{11}\\times C_5\\cong C_{55}$ に，折り返しが $-1$ 倍で作用し，$D_{55}$ である．\n\n以上の $6$ 個は，(3) で求める中心の位数と位数 $2$ の元の個数の組がすべて異なるので，どの2つも同型でない．よって，$\\boldsymbol6$ \\textbf{個}で，$\\boldsymbol{C_{110}}$，$\\boldsymbol{C_5\\times D_{11}}$，$\\boldsymbol{C_2\\times(C_{11}\\rtimes C_5)}$，$\\boldsymbol{C_{11}\\rtimes C_{10}}$，$\\boldsymbol{C_{11}\\times D_5}$，$\\boldsymbol{D_{55}}$ である．\n\n(3) $m$ が奇数（$m\\ge3$）のとき，$D_m$ の中心は $1$ で，位数 $2$ の元は $m$ 個の折り返しである．$C_{11}\\rtimes C_d$（忠実な作用，$d=5,10$）の中心は $1$ である．実際，中心の元 $nh$（$n\\in C_{11}$，$h\\in C_d$）は $C_{11}$ と可換なので，$h$ は自明に作用し，$h=1$ である．$n\\ne1$ は，$C_d$ の自明でない作用で動くので，$n=1$ である．$C_{11}\\rtimes C_5$ の位数 $55$ は奇数なので，位数 $2$ の元はない．$C_{11}\\rtimes C_{10}$ の位数 $2$ の元は，シロー $2$ 部分群と1対1に対応する．$C_{10}$ の位数 $2$ の元 $h$ は $-1$ 倍で作用し，$nh$ の2乗は $n\\,(hnh^{-1})=1$ なので，$11$ 個の $nh$ はどれも位数 $2$ である．$C_{10}$ の位数 $2$ の元は $h$ だけなので，位数 $2$ の元はこの $11$ 個である．\n\n直積の中心は中心の直積なので，(2) の順に，中心の位数は $\\boldsymbol{110,5,2,1,11,1}$，位数 $2$ の元は $\\boldsymbol{1,11,1,11,5,55}$ \\textbf{個}である．\n\n(4) $x\\mapsto ax+b$ を $(a,b)$ と書く．位数は $10\\cdot11=110$ である．平行移動の全体は位数 $11$ の正規部分群で，$b=0$ の元の全体は $C_{10}$ と同型で，平行移動 $b$ を $ab$ に移すから，忠実に作用する．よって，この群は $\\boldsymbol{C_{11}\\rtimes C_{10}}$ と同型である．\n\n共役で $a$ は変わらない．$a=1$ のとき，恒等写像だけの類と，$b\\ne0$ の平行移動 $10$ 個からなる類がある（$x\\mapsto cx$ による共役で，$b$ は $cb$ に移る）．$a\\ne1$ のとき，$x\\mapsto ax+b$ は，ただ1つの不動点 $x_0$ をもち，$x\\mapsto x+x_0$ による共役で $x\\mapsto ax$ に移り合うので，$a$ ごとに1つの類になる．$a$ は $9$ 通りなので，共役類は $2+9=\\boldsymbol{11}$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "(2) $n_{11}=1$ で $G=\\mathbb Z/11\\rtimes H$（$|H|=10$）．$H=\\mathbb Z/10$ または $D_5$ から $\\mathrm{Aut}(\\mathbb Z/11)\\cong\\mathbb Z/10$ への準同型を像の位数と核で分類する．"
+   "tex": "(2) では，$H$ から $\\operatorname{Aut}(C_{11})\\cong C_{10}$ への準同型を，$H=C_{10}$ と $H=D_5$ に分けて調べる．$H$ の自己同型を合成しても，半直積は同型である．"
   },
   "methods": [],
   "tags": [
@@ -3682,23 +3682,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "$(ab)^2=a^2b^2$ なら可換，$g\\mapsto g^3$ が自己同型なら可換，指数 3 の非可換群（ハイゼンベルク群）",
-  "topic": "$(ab)^2=a^2b^2$ なら可換，$g\\mapsto g^3$ が自己同型なら可換，指数 3 の非可換群（ハイゼンベルク群）",
+  "theme": "べき乗の写像が準同型になる群",
+  "topic": "べき乗の写像が準同型になる群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item すべての $a,b\\in G$ で $(ab)^2=a^2b^2$ なら $G$ は可換であることを示せ．\n  \\item 有限群 $G$ で $g\\mapsto g^3$ が自己同型であるとき $G$ は可換であることを示せ．\n  \\item 上三角単数行列のなす $\\mathbb F_3$ 上のハイゼンベルク群は，すべての元が $g^3=e$ をみたす非可換群であることを示せ．(2) と矛盾しない理由を述べよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 群 $G$ のすべての元 $a,b$ が $(ab)^2=a^2b^2$ をみたせば，$G$ は可換であることを示せ．\n\\item 群 $G$ のすべての元 $a,b$ が $(ab)^3=a^3b^3$ をみたすとする．すべての $a,b\\in G$ について，$(ba)^2=a^2b^2$ と，$a^3b=ba^3$ が成り立つことを示せ．\n\\item 有限群 $G$ で，$g\\mapsto g^3$ が $G$ の自己同型なら，$G$ は可換であることを示せ．\n\\item すべての元 $a,b$ が $(ab)^3=a^3b^3$ をみたすが，可換でない有限群の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $g\\mapsto g^3$ は自明写像で単射でない"
+   "tex": "(1)(2)(3) 証明 (4) 例：$3$ 個の元からなる体 $\\mathbb F_3$ の元を成分とし，対角成分が $1$ の3次の上三角行列の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $abab=aabb$ から $ba=ab$．\n(2) $(ab)^3=a^3b^3$ を $a(ba)(ba)b=a\\,a^2b^2\\,b$ と比べて $(xy)^2=y^2x^2$（すべての $x,y$）．よって $(xy)^4=(y^2x^2)^2=x^4y^4$．一方 $(xy)^4=xy\\,x^3y^3$ なので $yx^3=x^3y$．3 乗は中心に入り，3 乗写像は全射なので $G$ は可換．"
+    "tex": "(1) $abab=a^2b^2$ の左から $a^{-1}$，右から $b^{-1}$ を掛けると $ba=ab$．\n\n(2) $a(ba)(ba)b=(ab)^3=a^3b^3$ の左から $a^{-1}$，右から $b^{-1}$ を掛けると，$(ba)^2=a^2b^2$．これを（＊）とする．（＊）で $a,b$ を入れかえると $(ab)^2=b^2a^2$ なので\n\\[(ab)^4=(b^2a^2)^2=(a^2)^2(b^2)^2=a^4b^4\\]\n（2つ目の等号は，（＊）で $a,b$ を $a^2,b^2$ に変えたもの）．一方，$(ab)^4=(ab)(ab)^3=ab\\,a^3b^3$．よって $a^4b^4=aba^3b^3$ で，左から $a^{-1}$，右から $b^{-3}$ を掛けて $a^3b=ba^3$．\n\n(3) $g\\mapsto g^3$ は準同型なので，(2) が使える．$x,b\\in G$ とする．$g\\mapsto g^3$ は全射なので，$x=a^3$ となる $a$ がある．(2) から $xb=a^3b=ba^3=bx$．よって，$G$ は可換である．\n\n(4) $G$ を，$\\boldsymbol{\\mathbb F_3}$ の元を成分とし，対角成分が $1$ の3次の上三角行列の全体とする．$G$ は行列の積で群をなし，位数は $27$ である．$g\\in G$ を $g=I+N$ と書くと，$N^3=O$ なので，$g^3=I+3N+3N^2+N^3=I$．よって，すべての $a,b$ で $(ab)^3=I=a^3b^3$．\n\n一方，$E_{ij}$ を，$(i,j)$ 成分だけが $1$ の行列とし，$a=I+E_{12}$，$b=I+E_{23}$ とすると，$ab=I+E_{12}+E_{23}+E_{13}$，$ba=I+E_{12}+E_{23}$ なので，$ab\\ne ba$．よって，$G$ は可換でない．（$g\\mapsto g^3$ は準同型だが，すべての元を $I$ に写すので自己同型でなく，(3) に反しない．）"
    }
   ],
   "idea": {
-   "tex": "(1) $abab=aabb$ から $ba=ab$．\n(2) $(ab)^3=a^3b^3$ を $a(ba)(ba)b=a\\,a^2b^2\\,b$ と比べて $(xy)^2=y^2x^2$（すべての $x,y$）．よって $(xy)^4=(y^2x^2)^2=x^4y^4$．一方 $(xy)^4=xy\\,x^3y^3$ なので $yx^3=x^3y$．3 乗は中心に入り，3 乗写像は全射なので $G$ は可換．"
+   "tex": "$(ab)^3=a(ba)(ba)b$ と見て両端を消すと，$ba$ の2乗の式になる．これを2回使って $(ab)^4$ を2通りに計算すると，3乗がすべての元と交換することが分かる．"
   },
   "methods": [],
   "tags": [
@@ -3964,23 +3964,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "位数 $3\\cdot5\\cdot7^2$ の群は位数 35, 21 の部分群をもつ，位数 $3\\cdot11^2$ の群 $(\\mathbb Z/11)^2\\rtimes\\mathbb Z/3$ は位数 33 の部分群をもたない",
-  "topic": "位数 $3\\cdot5\\cdot7^2$ の群は位数 35, 21 の部分群をもつ，位数 $3\\cdot11^2$ の群 $(\\mathbb Z/11)^2\\rtimes\\mathbb Z/3$ は位数 33 の部分群をもたない",
+  "theme": "2つの素数の積を位数にもつ部分群",
+  "topic": "2つの素数の積を位数にもつ部分群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $|G|=3\\cdot5\\cdot7^2$ のとき，シロー 7 部分群 $P$ は正規であることを示せ．\n  \\item $G$ は位数 35 の部分群をもつことを示せ（$5\\nmid|GL_2(\\mathbb F_7)|$ を用いよ）．\n  \\item $G$ は位数 21 の部分群をもつことを示せ．\n  \\item $\\mathbb Z/3$ が $(\\mathbb Z/11)^2$ に行列 $\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix}$ で作用する半直積は，位数 33 の部分群をもたないことを示せ．\n\\end{enumerate}"
+   "tex": "有限群 $G$ のシロー $p$ 部分群 $P$ が，$P$ の正規化群 $N_G(P)$ の中心に含まれるなら，$G$ は位数 $\\dfrac{|G|}{|P|}$ の正規部分群をもつ（バーンサイドの定理）．これを用いてよい．(1)〜(3) では，$G$ を位数 $735=3\\cdot5\\cdot7^2$ の群とする．\n\\begin{enumerate}\n\\item $G$ のシロー $7$ 部分群は，正規部分群であることを示せ．\n\\item $G$ は位数 $35$ の部分群をもつことを示せ．\n\\item $G$ は位数 $21$ の部分群をもつことを示せ．\n\\item $\\mathbb F_{11}$ の元を成分とする2次元の列ベクトルの全体を $V$，$B=\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix}$ とし，$V$ から $V$ への写像 $\\mathbf v\\mapsto B^i\\mathbf v+\\mathbf w$（$i=0,1,2$，$\\mathbf w\\in V$）の全体のなす群を $\\Gamma$ とする．$\\Gamma$ の位数を求め，$\\Gamma$ は位数 $33$ の部分群をもたないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $n_7\\mid15$，$n_7\\equiv1\\pmod7$ で $n_7=1$　(2) $P_5$ は $P$ に自明に作用し $P_5$ が中心化する位数 7 の部分群と積をとる　(3) 位数 3 の元は $GL_2(\\mathbb F_7)$ で対角化可能（$3\\mid6$）で固有直線が不変　(4) 固有多項式 $x^2+x+1$ は $\\mathbb F_{11}$ 上既約（$3\\nmid10$）で不変な位数 11 の部分群がない"
+   "tex": "(1)(2)(3) 証明 (4) $363$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $|GL_2(\\mathbb F_7)|=48\\cdot42$．$P$ が巡回なら位数 7 の部分群は一意．\n(4) 位数 33 の部分群 $H$ は $P\\cap H$（位数 11）を正規に含み，シロー 3 部分群はすべて共役．"
+    "tex": "$P$ を $G$ のシロー $7$ 部分群とする．$|P|=49$ なので，$P$ は可換である．\n\n(1) シロー $7$ 部分群の個数は，$15$ の約数で $7$ で割って $1$ 余るものだから，$1$ か $15$ である．$15$ 個とすると，$|N_G(P)|=\\frac{735}{15}=49$ で，$N_G(P)=P$．$P$ は可換だから，バーンサイドの定理により，$G$ は位数 $15$ の正規部分群 $L$ をもつ．位数 $15$ の群は巡回群で，その自己同型群の位数は $\\varphi(15)=8$．$P$ の共役による $L$ への作用は，位数 $49$ の群から位数 $8$ の群への準同型なので自明である．よって，$L$ の元は $P$ の元と可換で，$L\\subset N_G(P)=P$ となり，矛盾する．したがって，個数は $1$ で，$P$ は正規である．\n\n(2) $Q$ を位数 $5$ の部分群とする．$P$ は正規なので，$Q$ は共役により $P$ に作用する．$P$ は $\\mathbb Z/49\\mathbb Z$ か $(\\mathbb Z/7\\mathbb Z)^2$ と同型で，自己同型群の位数は，それぞれ $42$，$(49-1)(49-7)=2016$ で，どちらも $5$ の倍数でない．よって，この作用は自明で，$Q$ の元は $P$ の元と可換である．$P$ の位数 $7$ の部分群を $P_0$ とすると，$P_0Q$ は位数 $35$ の部分群である．\n\n(3) $\\langle s\\rangle$ を位数 $3$ の部分群とする．$s$ の共役で保たれる，$P$ の位数 $7$ の部分群 $P_0$ があれば，$P_0\\langle s\\rangle$ は位数 $21$ の部分群である．$P$ が巡回群なら，位数 $7$ の部分群はただ1つなので，保たれる．$P\\cong(\\mathbb Z/7\\mathbb Z)^2$ なら，$s$ の共役は，$\\mathbb F_7$ の上の2次元の空間の線形変換 $T$ で，$T^3=1$ をみたす．$\\mathbb F_7$ で $x^3-1=(x-1)(x-2)(x-4)$ なので，$(T-1)(T-2)(T-4)=0$ から，$T$ は $1,2,4$ のどれかを固有値にもち，その固有ベクトルの張る1次元の部分空間は $T$ で保たれる．\n\n(4) $B$ の固有多項式は $x^2+x+1$ なので，$B^2+B+E=O$，$B^3=E$，$B\\ne E$ で，$\\Gamma$ の位数は $3\\cdot11^2=\\boldsymbol{363}$ である．平行移動の全体 $V_0$（$i=0$ のもの）は，位数 $121$ の正規部分群で，$\\Gamma$ の，$11$ のべきを位数とする元はすべて $V_0$ に属する（$\\Gamma/V_0$ の位数は $3$）．\n\n位数 $33$ の部分群 $J$ があるとする．$J$ の位数 $11$ の部分群は $J\\cap V_0$ に含まれるので，$W=J\\cap V_0$ は位数 $11$ で，$V$ の1次元の部分空間とみなせる．$J$ には，$i\\ne0$ の元 $\\mathbf v\\mapsto B^i\\mathbf v+\\mathbf w$ があり，$W$ は $J$ の正規部分群だから，$W$ は $B^i$ で保たれる．よって，$W$ の $0$ でない元は $B^i$（$i=1,2$）の固有ベクトルで，$B=(B^i)^i$（$i=1$ は明らか，$i=2$ は $B^4=B$）の固有ベクトルでもあり，$B$ は $\\mathbb F_{11}$ に固有値 $\\lambda$ をもつ．$\\lambda^2+\\lambda+1=0$ から $\\lambda^3=1$，$\\lambda\\ne1$（$3\\ne0$）なので，$\\lambda$ は $\\mathbb F_{11}$ の $0$ でない元のなす位数 $10$ の群の，位数 $3$ の元である．$3$ は $10$ の約数でないので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(2) $|GL_2(\\mathbb F_7)|=48\\cdot42$．$P$ が巡回なら位数 7 の部分群は一意．\n(4) 位数 33 の部分群 $H$ は $P\\cap H$（位数 11）を正規に含み，シロー 3 部分群はすべて共役．"
+   "tex": "シローの定理だけでは，シロー $7$ 部分群の個数は $1$ か $15$ にしか絞れない．$15$ 個の場合は，正規化群が小さいことを使って矛盾を導く．部分群の存在は，$7$ 個の元からなる部分群が共役で保たれるかどうかで決まる．"
   },
   "methods": [],
   "tags": [
@@ -4293,23 +4293,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$|\\mathrm{Aut}(G)|=2$ の有限群は $\\mathbb Z/3,\\mathbb Z/4,\\mathbb Z/6$ のみ",
-  "topic": "$|\\mathrm{Aut}(G)|=2$ の有限群は $\\mathbb Z/3,\\mathbb Z/4,\\mathbb Z/6$ のみ",
+  "theme": "自己同型群が小さい有限群",
+  "topic": "自己同型群が小さい有限群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathrm{Aut}(G)=1$ なら $g^2=1$（すべての $g$）を示せ．\n  \\item $|\\mathrm{Aut}(G)|=2$ となる有限群 $G$ をすべて求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 群 $G$ の自己同型が恒等写像だけなら，すべての $g\\in G$ で $g^2=1$ であることを示せ．\n\\item 自己同型群の位数が $2$ である有限群 $G$ を，同型を除いてすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathbb Z/3$，$\\mathbb Z/4$，$\\mathbb Z/6$"
+   "tex": "(1) 証明 (2) $\\mathbb Z/3\\mathbb Z$，$\\mathbb Z/4\\mathbb Z$，$\\mathbb Z/6\\mathbb Z$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $G$ は可換（$\\mathrm{Inn}=1$）で反転が恒等．\n(2) 非可換なら $G/Z$ は巡回でなく $|\\mathrm{Inn}|\\ge4$．可換なら非巡回因子があると $\\mathrm{Aut}$ が大きく（例 $GL_2(\\mathbb F_p)$ を含む），巡回なら $\\varphi(n)=2$ から $n=3,4,6$．"
+    "tex": "(1) $g\\in G$ による共役 $x\\mapsto gxg^{-1}$ は自己同型なので恒等写像で，$G$ は可換群である．可換群では $x\\mapsto x^{-1}$ も自己同型なので，恒等写像であり，$g=g^{-1}$，すなわち $g^2=1$．\n\n(2) \\textbf{可換であること}　$G$ が可換でないとし，中心を $Z$ とする．$G/Z$ は，共役による自己同型の全体と同型である．$G/Z$ が巡回群なら，$G$ は $Z$ と1つの元で生成されて可換になるので，$G/Z$ は巡回群でない．位数が $3$ 以下の群は巡回群だから，$|G/Z|\\ge4$ となり，$|\\operatorname{Aut}(G)|=2$ に反する．\n\n\\textbf{巡回群であること}　$G$ は可換群なので，素数べき位数の巡回群の直積である．$G$ が巡回群でなければ，同じ素数 $p$ についての因子が2つあり，$G=\\mathbb Z/p^a\\mathbb Z\\times\\mathbb Z/p^b\\mathbb Z\\times G'$（$1\\le a\\le b$）と書ける．\n\\[\\sigma(x,y,w)=(x+y,\\,y,\\,w),\\qquad\\tau(x,y,w)=(x,\\,y+p^{b-a}x,\\,w)\\]\nとおく（$\\sigma$ では $y$ を $p^a$ を法として考える）．どちらも矛盾なく定まる準同型で，符号を変えた $(x-y,y,w)$，$(x,y-p^{b-a}x,w)$ が逆写像なので，自己同型である．$\\sigma$ は $(0,1,0)$ を動かし，$\\tau$ は $(1,0,0)$ を動かすので，どちらも恒等写像でない．$\\sigma$ は $(1,0,0)$ を動かさないので，$\\sigma\\ne\\tau$．よって $|\\operatorname{Aut}(G)|\\ge3$ となり，矛盾する．\n\n\\textbf{位数の決定}　$G=\\mathbb Z/n\\mathbb Z$ のとき，自己同型は $x\\mapsto mx$（$m$ は $n$ と互いに素）なので，$|\\operatorname{Aut}(G)|=\\varphi(n)$（オイラーの関数）．$\\varphi(n)=2$ とする．$p^e$ が $n$ をちょうど割り切るとき，$\\varphi(p^e)=p^{e-1}(p-1)$ は $2$ の約数なので，$p^e$ は $2,4,3$ のどれかである．よって $n$ は $1,2,3,4,6,12$ のどれかで，$\\varphi(n)$ は順に $1,1,2,2,2,4$．したがって $n=3,4,6$．\n\n以上から，求める群は $\\boldsymbol{\\mathbb Z/3\\mathbb Z,\\ \\mathbb Z/4\\mathbb Z,\\ \\mathbb Z/6\\mathbb Z}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $G$ は可換（$\\mathrm{Inn}=1$）で反転が恒等．\n(2) 非可換なら $G/Z$ は巡回でなく $|\\mathrm{Inn}|\\ge4$．可換なら非巡回因子があると $\\mathrm{Aut}$ が大きく（例 $GL_2(\\mathbb F_p)$ を含む），巡回なら $\\varphi(n)=2$ から $n=3,4,6$．"
+   "tex": "可換でない群には，共役という自己同型が十分たくさんある．可換群では，巡回群の直積に分けて，巡回因子が2つ以上「かみ合う」と，成分を混ぜる自己同型が作れることを使う．残るのは巡回群だけである．"
   },
   "methods": [],
   "tags": [
@@ -4716,23 +4716,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "共役類がちょうど 4 個の有限群は $\\mathbb Z/4,\\ (\\mathbb Z/2)^2,\\ D_5,\\ A_4$（類等式の単位分数解）",
-  "topic": "共役類がちょうど 4 個の有限群は $\\mathbb Z/4,\\ (\\mathbb Z/2)^2,\\ D_5,\\ A_4$（類等式の単位分数解）",
+  "theme": "共役類の個数が少ない有限群",
+  "topic": "共役類の個数が少ない有限群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 各 $s$ について，共役類がちょうど $s$ 個の有限群の位数は有限個しかないことを示せ（ランダウ）．\n  \\item 共役類がちょうど 4 個の有限群をすべて求めよ．\n\\end{enumerate}"
+   "tex": "有限群 $G$ の元 $x$ と可換な元の全体を $C(x)$ とし，$G$ の共役類の個数を $k(G)$ とする．$C(x)$ の位数が $n$ なら，$x$ の共役類の元の個数は $\\dfrac{|G|}n$ である．\n\\begin{enumerate}\n\\item $s$ を正の整数とする．$k(G)=s$ となる有限群 $G$ の位数は，有限個の値しかとらないことを示せ．\n\\item $G$ が，$|C(x)|=2$ となる元 $x$ をもつとする．$|G|=2m$（$m$ は奇数）で，$G$ は位数 $m$ の可換な正規部分群をもち，$k(G)=\\dfrac{m+3}2$ であることを示せ．\n\\item $G$ が可換でなく，$k(G)=4$ なら，$G$ の中心は単位元だけであることを示せ．\n\\item $k(G)=4$ となる有限群を，同型なものを除いてすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathbb Z/4$，$(\\mathbb Z/2)^2$，$D_5$（位数 10），$A_4$"
+   "tex": "(1)(2)(3) 証明 (4) $\\mathbb Z/4\\mathbb Z$，$\\mathbb Z/2\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，正五角形の合同変換群（位数 $10$ の二面体群），$4$ 次交代群"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 中心化群の位数 $n_1=|G|\\ge n_2\\ge n_3\\ge n_4$ で $\\sum\\frac1{n_i}=1$．解 $(4,4,4,4),(6,4,4,3),(6,6,3,3),(6,6,6,2),(8,8,4,2),(10,5,5,2),(12,4,3,3),\\ldots,(42,7,3,2)$ のうち実現するのは位数 4, 10, 12 の場合．"
+    "tex": "共役類の代表の中心化群の位数を $n_1\\ge n_2\\ge\\dots\\ge n_s$ とすると，元の個数を数えて $\\sum_{i=1}^s\\frac1{n_i}=1$ である．$\\cdots(*)$ $n_1=|G|$（単位元）としてよい．\n\n(1) $(*)$ をみたす正の整数の組が有限個であることを示せばよい．正の有理数 $a$ と正の整数 $s$ について，$\\sum_{i=1}^s\\frac1{n_i}=a$，$n_1\\ge\\dots\\ge n_s$ となる組は有限個であることを，$s$ についての帰納法で示す．$s=1$ なら高々1個である．$s\\ge2$ なら，$\\frac s{n_s}\\ge a$ なので $n_s\\le\\frac sa$ で，$n_s$ は有限個の値しかとらず，それぞれの値について，残りの $s-1$ 個の和は $a-\\frac1{n_s}$ と決まるので，帰納法の仮定から有限個である．\n\n(2) $x\\in C(x)$ で，$x$ が単位元なら $G=C(x)$ の位数は $2$ で，$x$ を単位元でない元に取り替えてよい．よって $C(x)=\\{1,x\\}$，$x^2=1$ とする．$P$ を，$x$ を含むシロー $2$ 部分群とする．$P$ の中心は単位元だけではなく，$C(x)$ に含まれるので，$\\{1,x\\}$ に等しい．よって，$x$ は $P$ の中心に属し，$P\\subset C(x)$，$|P|=2$ である．したがって，$|G|=2m$（$m$ は奇数）である．\n\n$G$ の元を左から掛ける作用で，$x$ は $G$ の元の $m$ 個の互換の積として作用し，奇置換である．よって，偶置換として作用する元の全体 $N$ は，位数 $m$ の正規部分群である．$x\\notin N$ である．$y\\in N$ に対し $\\theta(y)=xyx$ とおく．$C(x)\\cap N=\\{1\\}$ なので，$N\\to N$，$y\\mapsto y^{-1}\\theta(y)$ は単射（$y^{-1}\\theta(y)=z^{-1}\\theta(z)$ なら $\\theta(zy^{-1})=zy^{-1}$ で $z=y$）で，全射でもある．$u=y^{-1}\\theta(y)$ とすると，$\\theta(u)=\\theta(y)^{-1}y=u^{-1}$ なので，すべての $u\\in N$ で $\\theta(u)=u^{-1}$ である．$\\theta$ は準同型なので，$(uv)^{-1}=u^{-1}v^{-1}$ で，$N$ は可換である．\n\n$N$ の元の共役類は，$N$ が可換なので，$\\{u,u^{-1}\\}$ である．$m$ は奇数で，$u\\ne1$ なら $u\\ne u^{-1}$ なので，$N$ の中の共役類は $1+\\frac{m-1}2$ 個である．$x$ の共役類の元の個数は $\\frac{2m}2=m$ で，$N$ と交わらないので，$G\\setminus N$ の全体である．よって，$k(G)=1+\\frac{m-1}2+1=\\frac{m+3}2$ である．\n\n(3) 中心の位数を $z\\ge2$ とする．中心の元は1つで共役類をなし，$G$ は可換でないので，$z=2,3$ である．$z=3$ なら，残りの1つの共役類の元の個数 $|G|-3$ は $|G|$ の約数なので，$3$ の約数で，$|G|\\le6$ となる．$|G|$ は $3$ の倍数で $|G|>3$ なので $|G|=6$ となるが，中心による商群の位数は $2$ で巡回群なので，$G$ は可換となって矛盾する．$z=2$ なら，中心に属さない元の中心化群は，中心を真に含み，位数が偶数なので，$4$ 以上である．$(*)$ から $1\\le\\frac2{|G|}+\\frac14+\\frac14$ で，$|G|\\le4$ となり，可換となって矛盾する．\n\n(4) $G$ が可換なら，$k(G)=|G|=4$ で，$\\boldsymbol{\\mathbb Z/4\\mathbb Z}$ と $\\boldsymbol{\\mathbb Z/2\\mathbb Z\\times\\mathbb Z/2\\mathbb Z}$ である．$G$ は可換でないとする．(3) から，$n=|G|>n_2\\ge n_3\\ge n_4\\ge2$ で，$n_i$ は $n$ の約数である．$n_4\\ge4$ なら，$(*)$ から $\\frac1n\\ge\\frac14$ となり，$n\\le4$ となって矛盾する．よって，$n_4=2,3$ である．\n\n$n_4=2$ のとき，(2) から $\\frac{m+3}2=4$，$m=5$ である．$G$ は，位数 $5$ の部分群 $N$ と，$xux=u^{-1}$（$u\\in N$），$x^2=1$ となる $x$ で生成されるので，\\textbf{位数} $\\boldsymbol{10}$ \\textbf{の二面体群}である．\n\n$n_4=3$ のとき，$\\frac1n+\\frac1{n_2}+\\frac1{n_3}=\\frac23$ である．$n_3\\ge4$ なら $\\frac1n\\ge\\frac16$ で $n\\le6$ であるが，$n_3$ は $n$ の約数で $4\\le n_3<n\\le6$ となり，これはない．よって $n_3=3$ で，$\\frac1n+\\frac1{n_2}=\\frac13$，すなわち $(n-3)(n_2-3)=9$ である．$n>n_2$ なので $n=12$，$n_2=4$ である．共役類の元の個数は $1,3,4,4$ である．位数 $3$ の部分群 $P$ が正規なら，$P$ は共役類の和で，元の個数 $3$ は，$1$ と，$3,4,4$ のいくつかの和になって矛盾する．よって，シロー $3$ 部分群は $4$ 個で，$P$ の正規化群の位数は $3$，すなわち $P$ 自身である．$4$ 個のシロー $3$ 部分群への共役による作用の核は，$P$ に含まれる正規部分群なので，単位元だけである．よって，$G$ は $4$ 次対称群の位数 $12$ の部分群と同型で，指数 $2$ の部分群は，すべての3次の巡回置換（$2$ 乗の形に書ける）を含むので，$\\boldsymbol4$ \\textbf{次交代群}である．\n\n逆に，二面体群は，回転でない元の中心化群の位数が $2$ なので，(2) から $k=\\frac{5+3}2=4$ である．$4$ 次交代群では，$(12)(34)$ の形の3つの元は，中心化群の位数が $4$ なので1つの共役類をなす．$3$ 次の巡回置換は $8$ 個で，中心化群の位数は $3$ なので，$4$ 個ずつの2つの共役類に分かれる．単位元と合わせて，$k=4$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) 中心化群の位数 $n_1=|G|\\ge n_2\\ge n_3\\ge n_4$ で $\\sum\\frac1{n_i}=1$．解 $(4,4,4,4),(6,4,4,3),(6,6,3,3),(6,6,6,2),(8,8,4,2),(10,5,5,2),(12,4,3,3),\\ldots,(42,7,3,2)$ のうち実現するのは位数 4, 10, 12 の場合．"
+   "tex": "共役類の代表の中心化群の位数を $n_1,\\dots,n_s$ とすると，$\\displaystyle\\sum\\frac1{n_i}=1$ である．(2) では，$x$ を含むシロー $2$ 部分群を考え，次に，$G$ の元への $x$ の共役による作用を調べる．"
   },
   "methods": [],
   "tags": [
@@ -4857,23 +4857,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$p$ 群の作用で $|X^G|\\equiv|X|\\pmod p$，マッケイの証明：$x_1\\cdots x_p=e$ の解の個数 $|G|^{p-1}$ からコーシーの定理",
-  "topic": "$p$ 群の作用で $|X^G|\\equiv|X|\\pmod p$，マッケイの証明：$x_1\\cdots x_p=e$ の解の個数 $|G|^{p-1}$ からコーシーの定理",
+  "theme": "素数べきの位数の群の作用と数え上げ",
+  "topic": "素数べきの位数の群の作用と数え上げ",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 $p^n$ の群の類等式から $|Z(G)|\\equiv0\\pmod p$ を示せ．\n  \\item $p$ 群 $P$ が有限集合 $X$ に作用するとき $|X^P|\\equiv|X|\\pmod p$ を示せ．\n  \\item 有限群 $G$（$p\\mid|G|$）について $X=\\{(x_1,\\ldots,x_p):x_1\\cdots x_p=e\\}$ に $\\mathbb Z/p$ が巡回置換で作用することを用いて，位数 $p$ の元の存在（コーシーの定理）を示せ．\n\\end{enumerate}"
+   "tex": "$p$ を素数とする．群 $P$ が集合 $X$ に作用するとき，$P$ のすべての元で動かない $X$ の点の全体を $X^P$ とする．\n\\begin{enumerate}\n\\item $P$ を位数が $p$ のべきの群，$X$ を有限集合とすると，$|X^P|\\equiv|X|\\pmod p$ であることを示せ．\n\\item $P$ を位数が $p$ のべきの群，$N\\ne\\{e\\}$ を $P$ の正規部分群とすると，$N$ は，$P$ の中心に属する単位元以外の元を含むことを示せ．\n\\item $G$ を，位数が $p$ の倍数である有限群とする．$x^p=e$ をみたす $x\\in G$ の個数は，$p$ の倍数であることを示せ．\n\\item (3) の $G$ の，位数 $p$ の部分群の個数を $p$ で割った余りを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $|X|=|G|^{p-1}\\equiv0$，固定点は $(x,\\ldots,x)$ で $x^p=e$；$(e,\\ldots,e)$ 以外に固定点がある"
+   "tex": "(1)(2)(3) 証明 (4) $1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 非固定点の軌道の大きさは $p$ の倍数．"
+    "tex": "(1) $X$ は軌道に分かれる．$x$ の軌道の元の個数は，$P$ の部分群の指数なので $|P|$ の約数，すなわち $1$ か $p$ の倍数で，$1$ となるのは $x\\in X^P$ のときである．よって，$|X|$ と $|X^P|$ の差は $p$ の倍数である．\n\n(2) $P$ を，共役 $x\\mapsto gxg^{-1}$ で $N$ に作用させる．$N^P$ は，$N$ の元で $P$ の中心に属するものの全体である．$|N|$ は $|P|$ の $1$ でない約数なので $p$ の倍数で，(1) から $|N^P|$ も $p$ の倍数である．$e\\in N^P$ なので $|N^P|\\ge p\\ge2$ で，$e$ 以外の元がある．\n\n(3) $X=\\{(x_1,\\dots,x_p)\\in G^p\\mid x_1x_2\\cdots x_p=e\\}$ とする．$x_1,\\dots,x_{p-1}$ を任意に選ぶと $x_p$ がただ1つ決まるので，$|X|=|G|^{p-1}$ で，これは $p$ の倍数である．$x_1x_2\\cdots x_p=e$ なら $x_2\\cdots x_px_1=x_1^{-1}ex_1=e$ なので，$(x_1,x_2,\\dots,x_p)\\mapsto(x_2,\\dots,x_p,x_1)$ は $X$ を $X$ に写し，$p$ 回くり返すと元に戻る．これにより，位数 $p$ の巡回群が $X$ に作用する．動かない点は $x_1=\\cdots=x_p=x$，$x^p=e$ となる組なので，その個数は $x^p=e$ の解の個数で，(1) から $p$ の倍数である．\n\n(4) $x^p=e$ の解の個数を $s$，位数 $p$ の部分群の個数を $\\nu$ とする．単位元以外の解は位数 $p$ の元で，ちょうど1つの位数 $p$ の部分群（自分の生成するもの）に属し，位数 $p$ の部分群は，位数 $p$ の元を $p-1$ 個ずつ含む．よって $s-1=\\nu(p-1)$．$p$ を法とすると，(3) から左辺は $-1$，右辺は $-\\nu$ なので，$\\nu\\equiv1$．余りは $\\boldsymbol1$ である．（とくに $\\nu\\ge1$ で，$G$ は位数 $p$ の元をもつ．）"
    }
   ],
   "idea": {
-   "tex": "(2) 非固定点の軌道の大きさは $p$ の倍数．"
+   "tex": "動く点の軌道の大きさは $p$ の倍数なので，動かない点だけを数えれば $p$ で割った余りが分かる．(3) では，積が $e$ になる $p$ 個の元の組に，成分を巡回させる作用を考える．"
   },
   "methods": [],
   "tags": [
@@ -5092,23 +5092,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 $715=5\\cdot11\\cdot13$ の群：シロー 13 は中心，シロー 11 は正規，非可換群 $\\mathbb Z/13\\times(\\mathbb Z/11\\rtimes\\mathbb Z/5)$ が存在",
-  "topic": "位数 $715=5\\cdot11\\cdot13$ の群：シロー 13 は中心，シロー 11 は正規，非可換群 $\\mathbb Z/13\\times(\\mathbb Z/11\\rtimes\\mathbb Z/5)$ が存在",
+  "theme": "位数715の群",
+  "topic": "位数715の群",
   "statement": {
-   "tex": "$|G|=715=5\\cdot11\\cdot13$ とする．\n\\begin{enumerate}\n  \\item シロー 13 部分群とシロー 11 部分群が正規であることを示せ．\n  \\item シロー 13 部分群が中心に含まれることを示せ．\n  \\item 非可換な位数 715 の群が存在することを示せ．\n\\end{enumerate}"
+   "tex": "$G$ を，位数 $715=5\\cdot11\\cdot13$ の群とする．\n\\begin{enumerate}\n\\item $G$ のシロー $11$ 部分群とシロー $13$ 部分群は，どちらも正規部分群であることを示せ．\n\\item シロー $13$ 部分群は $G$ の中心に含まれることを示し，$G$ は，位数 $13$ の群と位数 $55$ の群の直積であることを示せ．\n\\item 位数 $715$ の群は，同型を除いていくつあるか．\n\\item $G$ が可換でないとき，$G$ の中心の位数と，$G$ の位数 $5$ の元の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $\\mathbb Z/13\\times(\\mathbb Z/11\\rtimes\\mathbb Z/5)$（$5\\mid10$）"
+   "tex": "(1)(2) 証明 (3) 2個 (4) 順に $13$，$44$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_{13}\\mid55$，$\\equiv1\\bmod13$ で 1；$n_{11}\\mid65$，$\\equiv1\\bmod11$ で 1．\n(2) $G/C_G(P_{13})\\hookrightarrow\\mathrm{Aut}(\\mathbb Z/13)\\cong\\mathbb Z/12$，$\\gcd(715,12)=1$．"
+    "tex": "(1) シロー $13$ 部分群の個数は，$55$ の約数 $1,5,11,55$ のうち $13$ で割って $1$ 余るもので，$55=4\\cdot13+3$ だから $1$ だけである．シロー $11$ 部分群の個数は，$65$ の約数 $1,5,13,65$ のうち $11$ で割って $1$ 余るもので，余りは $1,5,2,10$ だから $1$ だけである．よって，どちらも正規部分群である．これらを $P_{13},P_{11}$ とする．\n\n(2) 共役による作用で，準同型 $G\\to\\operatorname{Aut}(P_{13})$ が定まる．$\\operatorname{Aut}(P_{13})$ の位数は $12$ で，$715$ と互いに素だから，この準同型は自明で，$P_{13}$ は中心に含まれる．\n\n$Q$ を位数 $5$ の部分群とすると，$P_{11}$ は正規なので，$H=P_{11}Q$ は位数 $55$ の部分群である．$P_{13}\\cap H$ は自明で，$|P_{13}||H|=715$ だから $G=P_{13}H$．$P_{13}$ は中心に含まれるので，$G\\cong P_{13}\\times H$ である．\n\n(3) (2) から，位数 $55$ の群 $H$ を分類すればよい（$H$ は，$G$ を中心に含まれる $P_{13}$ で割った群と同型なので，$G$ から決まる）．$H$ の位数 $11$ の部分群 $P=\\langle u\\rangle$ は，(1) と同じ理由で正規で，$Q=\\langle v\\rangle$ を位数 $5$ の部分群とすると，$H=PQ$，$vuv^{-1}=u^c$ と書ける．$v^5=1$ から $c^5\\equiv1\\pmod{11}$ で，そのような $c$ は，$\\{1,3,4,5,9\\}$（$3$ のべき）である．\n\n・$c=1$ のとき，$H$ は可換で，$\\mathbb Z/55\\mathbb Z$ と同型である．\n\n・$c\\ne1$ のとき，$c$ のあるべきは $3$ に等しいので，$v$ をそのべき（$Q$ の生成元である）に取り替えて，$c=3$ としてよい．よって，可換でない $H$ は，同型を除いて高々1つである．実際に，$\\mathbb Z/11\\mathbb Z$ の上の変換 $z\\mapsto3^iz+j$ の全体は，位数 $55$ の可換でない群である．\n\nしたがって，位数 $715$ の群は，同型を除いて $\\boldsymbol2$ 個である．\n\n(4) $G=P_{13}\\times H$ で，$H$ は (3) の可換でない群である．$H$ の中心が自明でなければ，中心による商の位数は $1,5,11$ のどれかで，巡回群になるので，$H$ は可換になってしまう．よって，$H$ の中心は自明で，$G$ の中心は $P_{13}$，その位数は $\\boldsymbol{13}$ である．\n\n$G$ の位数 $5$ の元は，$P_{13}$ の成分が単位元なので，$H$ の元である．$H$ のシロー $5$ 部分群の個数は $1$ か $11$ で，$1$ なら $P$ と $Q$ がともに正規で $H$ が可換になるので，$11$ である．異なるものの共通部分は自明なので，位数 $5$ の元は $11\\cdot4=\\boldsymbol{44}$ 個ある．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_{13}\\mid55$，$\\equiv1\\bmod13$ で 1；$n_{11}\\mid65$，$\\equiv1\\bmod11$ で 1．\n(2) $G/C_G(P_{13})\\hookrightarrow\\mathrm{Aut}(\\mathbb Z/13)\\cong\\mathbb Z/12$，$\\gcd(715,12)=1$．"
+   "tex": "シローの定理で，部分群の個数の候補をしぼる．正規部分群への共役による作用は自己同型群への準同型になり，位数の公約数から自明かどうかが分かる．"
   },
   "methods": [],
   "tags": [
@@ -5233,23 +5233,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 $pqr$（$p<q<r$）の群は正規なシロー $r$ 部分群をもつ（元の個数の勘定）",
-  "topic": "位数 $pqr$（$p<q<r$）の群は正規なシロー $r$ 部分群をもつ（元の個数の勘定）",
+  "theme": "異なる素数の積を位数とする群",
+  "topic": "異なる素数の積を位数とする群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 $p^2q$ の群は正規なシロー部分群をもつことを示せ．\n  \\item 相異なる素数 $p<q<r$ について，位数 $pqr$ の群は正規なシロー $r$ 部分群をもつことを示せ．\n\\end{enumerate}"
+   "tex": "$p,q,r$ を素数とする．有限群 $G$ のシロー $p$ 部分群の個数を $n_p$ と書く．(2)(3)(4) では $p<q<r$ とする．\n\\begin{enumerate}\n\\item $p\\ne q$ のとき，位数 $p^2q$ の群では，$n_p=1$ または $n_q=1$ であることを示せ．\n\\item 位数 $pqr$ の群では，$n_p,n_q,n_r$ の少なくとも1つは $1$ であることを示せ．\n\\item 位数 $pqr$ の群では，$n_r=1$ であり，位数 $qr$ の正規部分群があることを示せ．\n\\item 位数 $pqr$ の群がすべて巡回群であるための，$p,q,r$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $n_r=pq$ なら位数 $r$ の元が $pq(r-1)$ 個，$n_q\\ge r$ なら位数 $q$ の元が $r(q-1)$ 個以上，$n_p\\ge q$ で位数 $p$ の元が $q(p-1)$ 個以上，合計が $pqr$ を超える"
+   "tex": "(1)(2)(3) 証明 (4) $q-1$ と $r-1$ が $p$ の倍数でなく，$r-1$ が $q$ の倍数でないこと"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) まずどれかのシロー部分群が正規であることを数え上げで示し，その積 $PQR$ の構造から $R$ の正規性を導く（$QR$ が位数 $qr$ の群で $R$ が特性部分群）．"
+    "tex": "異なる素数 $u<v$ について，位数 $uv$ の群では，$n_v$ は $u$ の約数で $v$ で割ると $1$ 余るので，$n_v=1$ である．$\\cdots(*)$\n\n(1) $n_p\\ne1$，$n_q\\ne1$ とする．$n_p$ は $q$ の約数なので $n_p=q$ で，$q\\equiv1\\pmod p$ から $q>p$ である．$n_q$ は $p^2$ の約数で $q$ で割ると $1$ 余り，$1<p<q$ なので $n_q=p^2$ である．位数 $q$ の部分群は，どの2つも単位元だけを共有するので，位数 $q$ の元は $p^2(q-1)$ 個ある．残りの元は $p^2$ 個で，シロー $p$ 部分群は位数 $q$ の元を含まないので，この $p^2$ 個の元の全体に一致し，$n_p=1$ となって矛盾する．\n\n(2) どれも $1$ でないとする．$n_r$ は $pq$ の約数で，$r$ で割ると $1$ 余り，$p,q<r$ なので $n_r=pq$ である．$n_q$ は $pr$ の約数で $q$ で割ると $1$ 余り，$p<q$ なので $n_q\\ge r$ である．$n_p$ は $qr$ の約数なので $n_p\\ge q$ である．位数が素数の部分群は，異なれば単位元だけを共有するので，元の個数は\n\\[1+pq(r-1)+r(q-1)+q(p-1)=pqr+(q-1)(r-1)>pqr\\]\n以上となって矛盾する．\n\n(3) $n_r=1$ を示す．(2) から，$n_p=1$ または $n_q=1$ の場合を考えればよい．その正規なシロー部分群を $N$，$|N|=u$（$u=p$ または $q$）とし，$v$ を $p,q$ の残りとする．$G/N$ の位数は $vr$ で，$(*)$ から位数 $r$ の正規部分群をもつ．その $G$ への逆像 $K$ は，位数 $ur$ の $G$ の正規部分群である．$(*)$ から，$K$ の位数 $r$ の部分群 $S$ はただ1つである．$g\\in G$ について，$gSg^{-1}$ は $gKg^{-1}=K$ の位数 $r$ の部分群なので，$S$ に等しい．よって，$S$ は $G$ の正規部分群で，$n_r=1$ である．\n\n$S$ を位数 $r$ の正規部分群とする．$G/S$ の位数は $pq$ で，$(*)$ から位数 $q$ の正規部分群をもつので，その $G$ への逆像は，位数 $qr$ の正規部分群である．\n\n(4) $q-1,r-1$ が $p$ の倍数でなく，$r-1$ が $q$ の倍数でないとする．(3) の位数 $qr$ の正規部分群を $K$ とする．$K$ のシロー $q$ 部分群の個数は，$r$ の約数で $q$ で割ると $1$ 余るので，仮定から $1$ である．$K$ は，位数 $q$ と $r$ の正規部分群の直積で，巡回群である．$P$ を $G$ の位数 $p$ の部分群とすると，$P$ は共役によって $K$ に作用し，$K$ の自己同型群の位数は $(q-1)(r-1)$ で，$p$ の倍数でないので，作用は自明である．よって，$G=KP$ は $K\\times P$ と同型で，巡回群である．\n\n逆に，条件が成り立たないとする．$q-1$ が $p$ の倍数，$r-1$ が $p$ の倍数，$r-1$ が $q$ の倍数のそれぞれについて，$(u,v)=(p,q),(p,r),(q,r)$ とすると，$v-1$ は $u$ の倍数である．$\\mathbb Z/v\\mathbb Z$ の自己同型群は位数 $v-1$ の巡回群なので，位数 $u$ の元をもち，これによる $\\mathbb Z/v\\mathbb Z$ と $\\mathbb Z/u\\mathbb Z$ の半直積は，位数 $uv$ の可換でない群である．これと，残りの素数を位数とする巡回群の直積は，位数 $pqr$ の巡回群でない群である．よって，条件は，$\\boldsymbol{q-1}$ \\textbf{と} $\\boldsymbol{r-1}$ \\textbf{が} $\\boldsymbol p$ \\textbf{の倍数でなく，}$\\boldsymbol{r-1}$ \\textbf{が} $\\boldsymbol q$ \\textbf{の倍数でないこと}である．"
    }
   ],
   "idea": {
-   "tex": "(2) まずどれかのシロー部分群が正規であることを数え上げで示し，その積 $PQR$ の構造から $R$ の正規性を導く（$QR$ が位数 $qr$ の群で $R$ が特性部分群）．"
+   "tex": "(2) では，どれも $1$ でないとして，位数が素数の元の個数を数える．(3) では，正規なシロー部分群による商群を考え，位数が2つの素数の積である群の場合に帰着する．"
   },
   "methods": [],
   "tags": [
@@ -5656,23 +5656,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 $n$ の群がすべて巡回 $\\iff\\gcd(n,\\varphi(n))=1$：$595,1001,255$ は巡回のみ，$105$ は非巡回群あり",
-  "topic": "位数 $n$ の群がすべて巡回 $\\iff\\gcd(n,\\varphi(n))=1$：$595,1001,255$ は巡回のみ，$105$ は非巡回群あり",
+  "theme": "位数だけで巡回群と分かる群",
+  "topic": "位数だけで巡回群と分かる群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 595 の群が位数 35 の巡回部分群をもつことを示せ．\n  \\item 位数 $1001=7\\cdot11\\cdot13$ の群は巡回群であることをシローの定理で示せ．\n  \\item $n$ が平方因子をもたないとき，位数 $n$ の群がすべて巡回 $\\iff\\gcd(n,\\varphi(n))=1$ を既知として，$595,255,105$ を判定せよ．\n\\end{enumerate}"
+   "tex": "正の整数 $n$ に対し，$1,2,\\dots,n$ のうち $n$ と互いに素なものの個数を $\\varphi(n)$ とする．位数 $m$ の巡回群の自己同型は $\\varphi(m)$ 個ある．素数 $p,q$ について，$p$ が $q-1$ を割り切るなら，可換でない位数 $pq$ の群があることを用いてよい．\n\\begin{enumerate}\n\\item 位数 $n$ の群がすべて巡回群なら，$n$ と $\\varphi(n)$ は互いに素であることを示せ．\n\\item $n$ と $\\varphi(n)$ は互いに素とする．位数 $n$ の群 $G$ の正規部分群 $N$ で，$N$ も $G/N$ も巡回群であるものがあれば，$G$ は巡回群であることを示せ．\n\\item $n$ と $\\varphi(n)$ が互いに素なら，位数 $n$ の群はすべて巡回群であることを示せ．\n\\item $105,\\ 255,\\ 595,\\ 1001$ のうち，その位数の群がすべて巡回群であるものを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $595$：$\\varphi=384$，互いに素で巡回のみ；$255$：$\\varphi=128$ で巡回のみ；$105$：$\\varphi=48$，$\\gcd=3$ で非巡回群あり"
+   "tex": "(1)(2)(3) 証明 (4) $255,\\ 595,\\ 1001$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_5=1$，$P_5P_7$ は位数 35 で巡回．\n(2) $n_7=n_{11}=n_{13}=1$．"
+    "tex": "素因数分解を考えると，$m$ が $n$ の約数なら $\\varphi(m)$ は $\\varphi(n)$ の約数である．$n$ が素数の2乗 $p^2$ で割り切れれば，$\\varphi(n)$ も $p$ で割り切れる．よって，$n$ と $\\varphi(n)$ が互いに素なら，$n$ は異なる素数の積で，$n$ の約数 $m$ についても $m$ と $\\varphi(m)$ は互いに素である．\n\n(1) $n$ と $\\varphi(n)$ が素数 $p$ で割り切れるとする．$n$ が $p^2$ で割り切れるなら，$\\mathbb Z/p\\mathbb Z\\times\\mathbb Z/\\frac np\\mathbb Z$ は，$p$ 倍して $0$ になる元が $p^2$ 個あるので，巡回群でない．$n$ が $p^2$ で割り切れないなら，$\\varphi(n)$ が $p$ で割り切れることから，$n$ の素因数 $q\\ne p$ で，$q-1$ が $p$ で割り切れるものがある（$\\varphi(n)$ は，$n$ の素因数 $q$ についての $\\varphi(q^k)=q^{k-1}(q-1)$ の積で，$q=p$ の因数は $p-1$ である）．このとき，可換でない位数 $pq$ の群と $\\mathbb Z/\\frac n{pq}\\mathbb Z$ の直積は，位数 $n$ で，巡回群でない．\n\n(2) $x\\in G$ に，$N$ の自己同型 $y\\mapsto xyx^{-1}$ を対応させる準同型の像の位数は，$n$ の約数で，$\\varphi(|N|)$ の約数，したがって $\\varphi(n)$ の約数なので，$1$ である．よって，$N$ は $G$ の中心に含まれる．$G/N$ の生成元を $gN$ とすると，$G$ の元は $g^iy$（$y\\in N$）と書けるので，$G$ は可換である．$n$ は異なる素数の積なので，各素数の位数の元の積は位数 $n$ で，$G$ は巡回群である．\n\n(3) 成り立たないとし，巡回群でない位数 $n$ の群 $G$ があるような最小の $n$ をとる．$n>1$ で，$G$ の真部分群と，$\\{e\\}$ でない正規部分群による剰余群は，位数が $n$ の真の約数なので，巡回群である．\n\n・$G$ の中心 $Z$ は $\\{e\\}$ である．$Z=G$ なら，$G$ は可換で，(2) の証明の終わりと同じように巡回群になる．$\\{e\\}\\ne Z\\ne G$ なら，$Z$ も $G/Z$ も巡回群で，(2) から $G$ は巡回群になる．どちらも矛盾である．\n\n・$M$ を極大部分群（$G$ 以外の部分群で，包含について極大なもの）とする．$M\\ne\\{e\\}$ である（$M=\\{e\\}$ なら，$e$ でない元が $G$ を生成し，巡回群になる）．$M$ は正規部分群でない．正規なら，$M$ も $G/M$ も巡回群で，(2) に反する．よって，$M$ の正規化群は $M$ で，$M$ の共役は $\\frac n{|M|}$ 個ある．\n\n・異なる極大部分群 $M_1,M_2$ の共通部分は $\\{e\\}$ である．$x\\in M_1\\cap M_2$ は，可換群 $M_1,M_2$ の元と可換で，$M_1,M_2$ は $G$ を生成するから，$x\\in Z=\\{e\\}$．\n\nしたがって，$M$ の共役に属する $e$ でない元の個数は $\\frac n{|M|}(|M|-1)=n-\\frac n{|M|}$ で，$2\\le|M|<n$ から，これは $\\frac n2$ 以上，$n-1$ 未満である．よって，$M$ のどの共役にも属さない $y\\ne e$ がある．$G$ は巡回群でないので，$y$ はある極大部分群 $M'$ に属し，$M'$ は $M$ の共役でない．$M'$ の共役に属する $e$ でない元も $\\frac n2$ 個以上あり，$M$ の共役の元とは異なる．合わせると，$e$ でない元が $n$ 個以上あることになり，矛盾する．\n\n(4) $105=3\\cdot5\\cdot7$ は $\\varphi=2\\cdot4\\cdot6=48$ で，$3$ が公約数である．$255=3\\cdot5\\cdot17$ は $\\varphi=128$，$595=5\\cdot7\\cdot17$ は $\\varphi=384=2^7\\cdot3$，$1001=7\\cdot11\\cdot13$ は $\\varphi=720=2^4\\cdot3^2\\cdot5$ で，どれも互いに素である．よって $\\boldsymbol{255,\\ 595,\\ 1001}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_5=1$，$P_5P_7$ は位数 35 で巡回．\n(2) $n_7=n_{11}=n_{13}=1$．"
+   "tex": "(3) では，巡回群でない最小の位数の群を考える．真部分群はすべて巡回群なので，異なる極大部分群の共通部分は中心に含まれる．極大部分群の共役に属する元の個数を数える．"
   },
   "methods": [],
   "tags": [
@@ -6455,23 +6455,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$p$ 奇数で位数 $p$ の部分群がただ一つの $p$ 群は巡回，$p=2$ では $Q_8$ が反例；$x^d=e$ の解が $d$ 個以下なら巡回",
-  "topic": "$p$ 奇数で位数 $p$ の部分群がただ一つの $p$ 群は巡回，$p=2$ では $Q_8$ が反例；$x^d=e$ の解が $d$ 個以下なら巡回",
+  "theme": "部分群や元の個数と巡回群",
+  "topic": "部分群や元の個数と巡回群",
   "statement": {
-   "tex": "$G$ を位数 $p^n$ の群とする．\n\\begin{enumerate}\n  \\item $|G|$ の各約数 $d$ について位数 $d$ の元が高々 $d$ 個なら $G$ は巡回であることを示せ．\n  \\item $p$ が奇素数で位数 $p$ の部分群がただ一つなら $G$ は巡回であることを既知とし，$p=2$ では $Q_8$ が反例であることを確かめよ．\n  \\item $Q_8$ が (1) の仮定をみたさないことを確かめよ．\n\\end{enumerate}"
+   "tex": "$G$ を有限群，$e$ をその単位元とする．$n$ の正の約数 $d$ についての $\\varphi(d)$ の和は $n$ に等しいこと（$\\varphi$ はオイラーの関数）を用いてよい．また，素数 $p$ のべきを位数とする群について，自明でない部分群は位数 $p$ の元を含むこと，位数が $p^n$（$n\\ge1$）なら指数 $p$ の部分群があり，それは正規であることを用いてよい．\n\\begin{enumerate}\n\\item $|G|$ のどの正の約数 $d$ についても，$x^d=e$ となる $x\\in G$ が $d$ 個以下なら，$G$ は巡回群であることを示せ．\n\\item $x,y\\in G$ とし，$z=yxy^{-1}x^{-1}$ が $x,y$ のどちらとも可換とする．正の整数 $m$ について $(xy)^m=x^my^mz^{m(m-1)/2}$ であることを示せ．\n\\item $p$ を奇数の素数，$|G|=p^n$（$n\\ge1$）とする．$G$ の位数 $p$ の部分群がただ1つなら，$G$ は巡回群であることを示せ．\n\\item $p=2$ のとき，(3) は成り立つか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $Q_8$ の位数 2 の部分群は $\\{\\pm1\\}$ のみ　(3) 位数 4 の元が 6 個"
+   "tex": "(1)(2)(3) 証明 (4) 成り立たない（例：四元数群 $\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 最大位数 $p^k$ の元 $g$ をとると全ての元が $x^{p^k}=e$ をみたし，解は $p^k$ 個以下なので $|G|=p^k$．"
+    "tex": "(1) $n=|G|$ とし，位数がちょうど $d$ の元の個数を $c(d)$ とする．位数 $d$ の元 $g$ があれば，$\\langle g\\rangle$ の $d$ 個の元はすべて $x^d=e$ の解なので，仮定から解はこれだけで，位数 $d$ の元は $\\langle g\\rangle$ の生成元 $\\varphi(d)$ 個である．よって $c(d)$ は $0$ か $\\varphi(d)$ である．$\\sum_{d\\mid n}c(d)=n=\\sum_{d\\mid n}\\varphi(d)$ なので，すべての $d$ で $c(d)=\\varphi(d)$．とくに $c(n)=\\varphi(n)\\ge1$ で，$G$ は巡回群である．\n\n(2) $yx=zxy$ で，$z$ は $x,y$ と可換なので，$y^mx=z^mxy^m$．$m=1$ のとき等式は明らかである．$m$ で成り立つとすると\n\\[(xy)^{m+1}=x^my^mz^{m(m-1)/2}xy=x^m(z^mxy^m)y\\,z^{m(m-1)/2}=x^{m+1}y^{m+1}z^{m(m+1)/2}.\\]\n\n(3) $n$ についての帰納法による．$n=1$ のときは明らかである．$n\\ge2$ とし，$G$ が巡回群でないとする．位数が素数のべきの群には指数 $p$ の部分群 $M$ があり，正規である．$M$ の位数 $p$ の部分群も1つなので，帰納法の仮定から $M=\\langle a\\rangle$ は位数 $p^{n-1}$ の巡回群である．$M$ に属さない $b$ をとると，$b^p\\in M$．$b^p$ が $M$ を生成すれば，$b$ の位数は $p^n$ で，$G$ が巡回群になるので，$b^p=a^{pk}$（$k$ は整数）と書ける．\n\n$bab^{-1}=a^r$（$r$ は整数）とおく．$z=bab^{-1}a^{-1}=a^{r-1}$ が，$a,b$ のどちらとも可換で，$z^p=e$ であることを示す．$b^p\\in M$ は $a$ と可換なので，$r^p\\equiv1\\pmod{p^{n-1}}$．$n\\ge3$ なら，$r\\equiv r^p\\equiv1\\pmod p$ である（$n=2$ なら $z^p=e$ は $a^p=e$ から明らか）．$r\\ne1$ のとき，$r=1+p^ju$（$j\\ge1$，$u$ は $p$ の倍数でない）とおくと\n\\[r^p=1+p\\cdot p^ju+\\frac{p(p-1)}2p^{2j}u^2+\\cdots+p^{pj}u^p\\]\nで，$p$ は奇数だから，第3項以降は $p^{j+2}$ の倍数である（$\\frac{p(p-1)}2$ は $p$ の倍数で，最後の項は $pj\\ge j+2$）．よって，$r^p-1$ を割り切る $p$ のべきはちょうど $p^{j+1}$ で，$j+1\\ge n-1$．したがって $z^p=a^{p(r-1)}=e$．$z\\ne e$ なら，$\\langle z\\rangle$ はただ1つの位数 $p$ の部分群なので正規で，$b$ の共役は，位数 $p-1$ の群である $\\langle z\\rangle$ の自己同型群に，位数が $p$ のべきの元として作用するから，自明である．よって $z$ は $b$ と可換で，$a$ とも可換である．\n\n$x=a^{-k}$，$y=b$ とすると，$ba^{-k}b^{-1}a^k=z^{-k}$ は $x,y$ と可換なので，(2) から\n\\[(a^{-k}b)^p=a^{-pk}b^p\\,z^{-kp(p-1)/2}=z^{-kp(p-1)/2}=e.\\]\n最後の等号では，$p$ が奇数で，$\\frac{p(p-1)}2$ が $p$ の倍数であることを使った．$a^{-k}b\\notin M$ は $e$ でないので，位数 $p$ の部分群 $\\langle a^{-k}b\\rangle$ を生成する．一方，$M\\ne\\{e\\}$ も位数 $p$ の部分群を含むので，位数 $p$ の部分群が2つあることになり，仮定に反する．\n\n(4) \\textbf{成り立たない．}四元数群 $Q=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ で，$x^2=1$ となるのは $x=\\pm1$ だけなので，位数 $2$ の部分群は $\\{\\pm1\\}$ だけである．しかし，$Q$ は可換でないので巡回群でない．（$x^4=1$ の解は $8$ 個あり，(1) の仮定もみたさない．(3) の証明では，$p=2$ のとき $\\frac{p(p-1)}2=1$ で，$z$ が消えない．）"
    }
   ],
   "idea": {
-   "tex": "(1) 最大位数 $p^k$ の元 $g$ をとると全ての元が $x^{p^k}=e$ をみたし，解は $p^k$ 個以下なので $|G|=p^k$．"
+   "tex": "(3) は $n$ についての帰納法で，指数 $p$ の部分群を巡回群 $\\langle a\\rangle$ とする．その外の元 $b$ に $a$ のべきを掛けて，$p$ 乗が $e$ になる元を作る．$p$ が奇数なら $\\frac{p(p-1)}2$ は $p$ の倍数である．"
   },
   "methods": [],
   "tags": [
@@ -6502,23 +6502,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "普遍性（任意の $h\\in H$ に一意な準同型 $\\theta(g)=h$）をもつ群は $\\mathbb Z$，2 元版は自由群 $F_2$ で非可換",
-  "topic": "普遍性（任意の $h\\in H$ に一意な準同型 $\\theta(g)=h$）をもつ群は $\\mathbb Z$，2 元版は自由群 $F_2$ で非可換",
+  "theme": "写像の性質で決まる群",
+  "topic": "写像の性質で決まる群",
   "statement": {
-   "tex": "$g\\in G$ が「任意の群 $H$ と $h\\in H$ に対し $\\theta(g)=h$ となる準同型 $\\theta:G\\to H$ がただ一つ存在する」をみたすとする．\n\\begin{enumerate}\n  \\item $G$ が可換であることを示せ．\n  \\item $G\\cong\\mathbb Z$ を示せ．\n  \\item 2 元 $g_1,g_2$ について同様の性質をもつ群は可換でないことを示せ．\n\\end{enumerate}"
+   "tex": "群 $G$ とその元 $g$ が，次の条件（＊）をみたすとする．\n\n（＊）どの群 $H$ と，どの元 $h\\in H$ に対しても，$\\theta(g)=h$ となる準同型 $\\theta:G\\to H$ がただ1つある．\n\\begin{enumerate}\n\\item $G$ は $g$ で生成されることを示せ．\n\\item $G$ はどのような群か．同型を除いて決定せよ．\n\\item 群 $G$ とその元 $g_1,g_2$ が，「どの群 $H$ と，どの元 $h_1,h_2\\in H$ に対しても，$\\theta(g_1)=h_1$，$\\theta(g_2)=h_2$ となる準同型 $\\theta:G\\to H$ がただ1つある」という条件をみたすとする．$G$ は可換でないことを示せ．また，$g_1g_2$ の位数は無限であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathbb Z\\to G$，$1\\mapsto g$ と普遍性で得る $G\\to\\mathbb Z$ が互いに逆　(3) $S_3$ への $(12),(13)$ の割り当てで像が非可換"
+   "tex": "(1) 証明 (2) $\\mathbb Z$ と同型 (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $H=G$，$h=g$ と $H=\\langle g\\rangle$ への写像の一意性から $G=\\langle g\\rangle$．"
+    "tex": "(1) $K$ を $g$ で生成される部分群，$\\iota:K\\to G$ を包含写像とする．（＊）を $H=K$，$h=g$ に使うと，$\\theta(g)=g$ となる準同型 $\\theta:G\\to K$ がある．$\\iota\\circ\\theta:G\\to G$ と恒等写像は，どちらも $g$ を $g$ に写す $G$ から $G$ への準同型なので，（＊）の一意性（$H=G$，$h=g$）から一致する．よって，$\\iota$ は全射で，$K=G$．\n\n(2) (1) から，$\\psi:\\mathbb Z\\to G$，$\\psi(n)=g^n$ は全射準同型である．（＊）を $H=\\mathbb Z$，$h=1$ に使うと，$\\theta(g)=1$ となる準同型 $\\theta:G\\to\\mathbb Z$ があり，$\\theta(\\psi(n))=n$．よって，$\\psi$ は単射でもあり，$G$ は $\\boldsymbol{\\mathbb Z}$ と同型である．（逆に，$G=\\mathbb Z$，$g=1$ は，$\\theta(n)=h^n$ により（＊）をみたす．）\n\n(3) $H=S_3$，$h_1=(1\\ 2)$，$h_2=(1\\ 3)$ とすると，$\\theta(g_1)=h_1$，$\\theta(g_2)=h_2$ となる準同型 $\\theta$ がある．$(1\\ 2)(1\\ 3)\\ne(1\\ 3)(1\\ 2)$ なので，$\\theta(g_1g_2)\\ne\\theta(g_2g_1)$．よって $g_1g_2\\ne g_2g_1$ で，$G$ は可換でない．\n\n$H=\\mathbb Z$，$h_1=1$，$h_2=0$ とすると，$\\theta(g_1)=1$，$\\theta(g_2)=0$ となる準同型 $\\theta:G\\to\\mathbb Z$ がある．$\\theta((g_1g_2)^n)=n$ なので，$n\\ge1$ で $(g_1g_2)^n$ は単位元でない．よって，$g_1g_2$ の位数は無限である．"
    }
   ],
   "idea": {
-   "tex": "(1) $H=G$，$h=g$ と $H=\\langle g\\rangle$ への写像の一意性から $G=\\langle g\\rangle$．"
+   "tex": "条件の「ある」と「ただ1つ」を別々に使う．「ただ1つ」からは，$g$ での値が等しい2つの準同型が一致することが出て，$G$ に余分な元がないことが分かる．「ある」からは，行き先の群を都合よく選んで，$G$ の性質を調べられる．"
   },
   "methods": [],
   "tags": [
@@ -6972,23 +6972,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$Q_8$ を含む最小の対称群は $S_8$：非自明な部分群がすべて中心 $\\{\\pm1\\}$ を含むので忠実な作用には正則軌道が必要",
-  "topic": "$Q_8$ を含む最小の対称群は $S_8$：非自明な部分群がすべて中心 $\\{\\pm1\\}$ を含むので忠実な作用には正則軌道が必要",
+  "theme": "四元数群を含む対称群",
+  "topic": "四元数群を含む対称群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $Q_8$ が $S_4$ の部分群と同型でないことを示せ．\n  \\item $Q_8$ の非自明な部分群はすべて $\\{\\pm1\\}$ を含むことを示せ．\n  \\item $Q_8$ が $S_n$ に埋め込める最小の $n$ は 8 であることを示せ．\n\\end{enumerate}"
+   "tex": "$Q_8=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ を四元数群とし，$S_n$ を $n$ 次対称群とする．\n\\begin{enumerate}\n\\item $Q_8$ の，単位元だけでない部分群は，すべて $-1$ を含むことを示せ．\n\\item $S_n$ が $Q_8$ と同型な部分群を含むような最小の $n$ を求めよ．\n\\item 位数 $8$ の群 $G$ で，$S_7$ が $G$ と同型な部分群を含まないものは，$Q_8$ のほかにあるか．あればすべて求めよ．位数 $8$ の群は，$\\mathbb Z/8\\mathbb Z$，$\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，$(\\mathbb Z/2\\mathbb Z)^3$，$D_4$，$Q_8$ の5種であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S_4$ のシロー 2 部分群は $D_4$　(3) 忠実な作用ではある軌道の固定部分群が自明で，その軌道の長さは 8"
+   "tex": "(1) 証明 (2) $8$ (3) ある．$\\mathbb Z/8\\mathbb Z$ だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 全ての軌道で固定部分群が非自明なら $-1$ が全ての点を固定し，作用が忠実でない．"
+    "tex": "(1) $Q_8$ の $\\pm1$ でない元は，2乗すると $-1$ になる．単位元だけでない部分群は，$-1$ か，2乗が $-1$ となる元を含むので，どちらの場合も $-1$ を含む．\n\n(2) $S_n$ が $Q_8$ と同型な部分群を含むとすると，$Q_8$ は $n$ 個の点の集合に作用し，すべての点を動かさない元は単位元だけである．どの点の固定部分群も単位元だけでないとすると，(1) から，$-1$ がすべての点を動かさないことになり，矛盾する．よって，固定部分群が $\\{1\\}$ となる点があり，その軌道の点の個数は $\\frac{|Q_8|}1=8$ である．したがって $n\\ge8$．\n\n逆に，$Q_8$ は自分自身に左からの積で作用し，単位元以外はどの点も動かすので，$S_8$ は $Q_8$ と同型な部分群を含む．よって，最小の $n$ は $\\boldsymbol8$ である．\n\n(3) \\textbf{巡回群}　$\\mathbb Z/8\\mathbb Z$ では，$0$ だけでない部分群はすべて位数 $2$ の元 $4$ を含む．よって，(2) と同じ議論で，$n\\ge8$ が必要で，$S_7$ は $\\mathbb Z/8\\mathbb Z$ と同型な部分群を含まない．\n\n残りの3種は，$S_7$ に含まれる．\n\n・$\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$：$(1\\ 2\\ 3\\ 4)$ と $(5\\ 6)$ が生成する部分群．\n\n・$(\\mathbb Z/2\\mathbb Z)^3$：$(1\\ 2)$，$(3\\ 4)$，$(5\\ 6)$ が生成する部分群．\n\n・$D_4$：正方形の4つの頂点への作用により，$S_4$ の部分群になる．\n\nよって，$Q_8$ のほかには $\\boldsymbol{\\mathbb Z/8\\mathbb Z}$ だけである．"
    }
   ],
   "idea": {
-   "tex": "(3) 全ての軌道で固定部分群が非自明なら $-1$ が全ての点を固定し，作用が忠実でない．"
+   "tex": "$S_n$ への埋め込みは，$n$ 個の点への作用で，動かさない元が単位元だけのものである．どの点の固定部分群も $-1$ を含めば，$-1$ が何も動かさないことになるので，固定部分群が自明な点が必要になる．"
   },
   "methods": [],
   "tags": [
@@ -7019,23 +7019,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "奇置換を含む置換群は指数 2 の正規部分群をもつ，位数 $2m$（$m$ 奇数）の群は指数 2 の正規部分群をもつ（ケイリー表現）",
-  "topic": "奇置換を含む置換群は指数 2 の正規部分群をもつ，位数 $2m$（$m$ 奇数）の群は指数 2 の正規部分群をもつ（ケイリー表現）",
+  "theme": "左からの積による置換の符号",
+  "topic": "左からの積による置換の符号",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 置換群 $G$ が奇置換を含めば $G\\cap A_n$ は指数 2 の正規部分群であることを示せ．\n  \\item 位数 $2m$（$m$ 奇数）の群は指数 2 の正規部分群をもつことを示せ．\n  \\item $S_3$ と $D_5$ で (2) を確かめよ．\n\\end{enumerate}"
+   "tex": "$G$ を有限群とする．$g\\in G$ に対し，$G$ の置換 $x\\mapsto gx$ を $L_g$ とし，その符号（偶置換なら $1$，奇置換なら $-1$）を $\\varepsilon(g)$ とする．$|G|=2^am$（$a\\ge0$，$m$ は奇数）とおく．シローの定理を用いてよい．\n\\begin{enumerate}\n\\item $g$ の位数を $k$ とする．$\\varepsilon(g)$ を $k$ と $|G|$ で表せ．\n\\item $\\varepsilon(g)=-1$ となる $g\\in G$ があることは，$a\\ge1$ で，$G$ のシロー $2$ 部分群が巡回群であることと同値であることを示せ．\n\\item $G$ のシロー $2$ 部分群が巡回群（$a=0$ の場合は単位元だけの群）なら，位数が奇数の元の全体は，位数 $m$ の正規部分群であることを示せ．\n\\item $4$ 次の交代群 $A_4$ には，指数 $2$ の部分群がないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) 左正則表現で位数 2 の元は $m$ 個の互換の積で奇置換　(3) $A_3$，回転部分群"
+   "tex": "(1) $(-1)^{(k-1)|G|/k}$ (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 符号の制限 $G\\to\\{\\pm1\\}$ が全射．"
+    "tex": "(1) $x,gx,g^2x,\\dots$ は，ちょうど $k$ 個の異なる元をくり返すので，$L_g$ は，共通の文字のない長さ $k$ の巡回置換 $\\frac{|G|}k$ 個の積である．長さ $k$ の巡回置換の符号は $(-1)^{k-1}$ なので，$\\boldsymbol{\\varepsilon(g)=(-1)^{(k-1)|G|/k}}$．\n\n(2) (1) から，$\\varepsilon(g)=-1$ は，$k$ が偶数で $\\frac{|G|}k$ が奇数であること，すなわち，$a\\ge1$ で $k$ が $2^a$ で割り切れることと同値である．このとき，$g^{k/2^a}$ は位数 $2^a$ の元で，シロー $2$ 部分群の1つを生成する．シロー $2$ 部分群は互いに共役なので，すべて巡回群である．逆に，$a\\ge1$ で，シロー $2$ 部分群が巡回群なら，その生成元の位数 $k=2^a$ は偶数で，$\\frac{|G|}k=m$ は奇数だから，$\\varepsilon(g)=-1$．\n\n(3) $a$ についての帰納法による．$a=0$ のとき，すべての元の位数は奇数で，$G$ 自身が求めるものである．$a\\ge1$ とする．$L_{gh}=L_gL_h$ なので，$\\varepsilon:G\\to\\{\\pm1\\}$ は準同型で，(2) から全射である．核を $K$ とすると，$K$ は $G$ の指数 $2$ の正規部分群で，$|K|=2^{a-1}m$．$K$ のシロー $2$ 部分群は，$G$ のシロー $2$ 部分群の1つに含まれるので，巡回群の部分群で，巡回群である．帰納法の仮定から，$K$ の位数が奇数の元の全体 $N$ は，位数 $m$ の部分群である．$G$ の位数が奇数の元 $g$ は，$\\varepsilon(g)$ の位数が奇数だから $\\varepsilon(g)=1$ で，$K$ に属する．よって，$N$ は $G$ の位数が奇数の元の全体である．共役で位数は変わらないので，$N$ は $G$ の正規部分群である．\n\n(4) $H$ を指数 $2$ の部分群とすると，$H$ は正規部分群で，$A_4/H$ の位数は $2$ だから，すべての $g\\in A_4$ について $g^2\\in H$．長さ $3$ の巡回置換 $c$ は，$c=(c^2)^2$ なので $H$ に属する．長さ $3$ の巡回置換は $8$ 個あるが，$|H|=6$ なので矛盾する．（$A_4$ のシロー $2$ 部分群は，位数 $4$ の巡回群でない群である．(2) から，$A_4$ ではすべての $\\varepsilon(g)$ が $1$ である．）"
    }
   ],
   "idea": {
-   "tex": "(1) 符号の制限 $G\\to\\{\\pm1\\}$ が全射．"
+   "tex": "$L_g$ は，長さ $k$ の巡回置換 $\\dfrac{|G|}k$ 個の積である．(3) では，$\\varepsilon$ の核に移り，$a$ についての帰納法を使う．"
   },
   "methods": [],
   "tags": [
@@ -7207,23 +7207,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "自由群 $F_2$ の有限指数部分群の階数と個数",
-  "topic": "自由群 $F_2$ の有限指数部分群の階数と個数",
+  "theme": "階数2の自由群の有限指数部分群",
+  "topic": "階数2の自由群の有限指数部分群",
   "statement": {
-   "tex": "$F_2=\\langle a,b\\rangle$ を階数 $2$ の自由群とする．\n\\begin{enumerate}\n\\item 指数 $k$ の部分群は階数 $k+1$ の自由群であることを，$S^1\\vee S^1$ の被覆とオイラー標数で示せ．\n\\item $\\varphi:F_2\\to\\mathbb{Z}/2$，$a\\mapsto1$，$b\\mapsto0$ の核の自由生成系を $1$ 組与えよ．\n\\item 指数 $2$ と指数 $3$ の部分群の個数を，推移的置換表現の数え上げで求めよ．\n\\end{enumerate}"
+   "tex": "$F$ を，$a,b$ を自由な生成元とする自由群とし，$F$ の指数 $n$ の部分群の個数を $N_n$ とする（$N_1=1$）．連結な有限グラフの基本群は，（辺の個数）$-$（頂点の個数）$+1$ 個の元を自由な生成元とする自由群で，全域木（すべての頂点を含む木）を1つ選ぶと，全域木に含まれない辺のそれぞれについて，全域木の中を基点からその辺の始点まで進み，その辺を通り，全域木の中を基点に戻る閉曲線を考えたものが，自由な生成元となることを用いてよい．\n\\begin{enumerate}\n\\item $F$ の指数 $n$ の部分群は自由群であることを示し，自由な生成元の個数を求めよ．\n\\item $m\\ge2$ とし，$\\varphi:F\\to\\mathbb Z/m\\mathbb Z$ を，$\\varphi(a)=1$，$\\varphi(b)=0$ となる準同型とする．$\\ker\\varphi$ の自由な生成元を1組求めよ．\n\\item $n\\ge1$ について，$\\displaystyle\\sum_{k=1}^n(n-k)!\\,N_k=n\\cdot n!$ を示し，$N_2,N_3$ を求めよ．\n\\item $F$ の指数 $3$ の部分群のうち，正規部分群の個数と，正規でない部分群の共役類の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $k$ 重被覆はオイラー標数 $-k$ のグラフで基本群の階数は $1-(-k)=k+1$．　(2) $\\{b,\\ a^2,\\ aba^{-1}\\}$．　(3) $a_n=n(n!)-\\sum_{j=1}^{n-1}(n-j)!\\,a_j$ より $a_2=3$，$a_3=13$．"
+   "tex": "(1) 証明，$n+1$ 個 (2) $a^m$，$a^kba^{-k}$（$k=0,1,\\dots,m-1$） (3) 証明，$N_2=3$，$N_3=13$ (4) 正規部分群は $4$ 個，正規でない部分群の共役類は $3$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "部分群の個数は $\\operatorname{Hom}(F_2,S_n)$ の推移的なものを $(n-1)!$ で割って数える．"
+    "tex": "(1) $X$ を，1つの頂点と2つの辺 $a,b$ からなるグラフとすると，$\\pi_1(X)=F$ である．指数 $n$ の部分群 $H$ は，$X$ の連結な $n$ 重の被覆空間 $X_H$ の基本群と同型である．$X_H$ は，頂点が $n$ 個，辺が $2n$ 個の連結なグラフなので，$H$ は自由群で，自由な生成元は $2n-n+1=\\boldsymbol{n+1}$ \\textbf{個}である．\n\n(2) $\\ker\\varphi$ に対応する被覆空間は，頂点が $0,1,\\dots,m-1$（$\\mathbb Z/m\\mathbb Z$ の元）で，頂点 $k$ から $k+1$ への辺 $a_k$ と，頂点 $k$ から $k$ への辺 $b_k$ をもつグラフである．基点を $0$ とし，全域木として $a_0,a_1,\\dots,a_{m-2}$ をとる．残りの辺は $a_{m-1}$ と $b_0,\\dots,b_{m-1}$ で，対応する閉曲線は，それぞれ $a^{m-1}\\cdot a$ と $a^k\\,b\\,a^{-k}$ である．よって，自由な生成元は $\\boldsymbol{a^m}$，$\\boldsymbol{a^kba^{-k}}$（$\\boldsymbol{k=0,1,\\dots,m-1}$）である．\n\n(3) $S_n$ を，$\\{1,\\dots,n\\}$ の置換のなす群とする．準同型 $F\\to S_n$ は，$a,b$ の行き先で決まるので $(n!)^2$ 個ある．\n\n$\\{1,\\dots,k\\}$ に推移的に作用する準同型 $F\\to S_k$ の個数を $T_k$ とする．推移的な作用に，$1$ を固定する元の全体 $H$ を対応させると，$H$ は指数 $k$ の部分群である．逆に，指数 $k$ の部分群 $H$ に対し，$F$ の $F/H$ への作用と，$H$ を $1$ に移す全単射 $F/H\\to\\{1,\\dots,k\\}$ から，$1$ を固定する元の全体が $H$ である推移的な作用が得られ，すべてこのようにしてただ1通りに得られる．全単射は $(k-1)!$ 個なので，$T_k=(k-1)!\\,N_k$ である．\n\n$F\\to S_n$ のうち，$1$ の軌道が $k$ 個の元からなるものは，軌道の選び方が $\\binom{n-1}{k-1}$ 通り，軌道への作用が $T_k$ 通り，残りの $n-k$ 個への作用が $((n-k)!)^2$ 通りなので\n\\[(n!)^2=\\sum_{k=1}^n\\binom{n-1}{k-1}(k-1)!\\,N_k\\,((n-k)!)^2=\\sum_{k=1}^n(n-1)!\\,(n-k)!\\,N_k.\\]\n$(n-1)!$ で割ると，求める式になる．$n=2$ とすると，$1+N_2=4$ から $\\boldsymbol{N_2=3}$ である．$n=3$ とすると，$2+N_2+N_3=18$ から $\\boldsymbol{N_3=13}$ である．\n\n(4) 指数 $3$ の正規部分群は，全射準同型 $F\\to\\mathbb Z/3\\mathbb Z$ の核である．準同型は $9$ 個で，全射でないのは自明なものだけなので，全射は $8$ 個ある．核が同じ全射は，$\\mathbb Z/3\\mathbb Z$ の自己同型（$2$ 個）だけ異なるので，正規部分群は $\\boldsymbol4$ \\textbf{個}である．\n\n残りの $13-4=9$ 個の部分群 $H$ は正規でない．$H$ の正規化群は $H$ を含み，$F$ ではなく，指数は $3$ の約数なので，$H$ 自身である．共役な部分群の個数は正規化群の指数で，$3$ 個である．よって，共役類は $9\\div3=\\boldsymbol3$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "部分群の個数は $\\operatorname{Hom}(F_2,S_n)$ の推移的なものを $(n-1)!$ で割って数える．"
+   "tex": "(1)(2) では，2つの円を1点でつないだグラフの被覆空間を考える．(3) では，$F$ から $n$ 次対称群への準同型を，$1$ の軌道の元の個数で分類して数える．"
   },
   "methods": [],
   "tags": [
@@ -7348,23 +7348,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 $455=5\\cdot7\\cdot13$ の群は巡回：$P_7P_{13}$ は位数 91 の正規巡回群，$\\gcd(5,\\varphi(91))=1$ で $P_5$ が中心化",
-  "topic": "位数 $455=5\\cdot7\\cdot13$ の群は巡回：$P_7P_{13}$ は位数 91 の正規巡回群，$\\gcd(5,\\varphi(91))=1$ で $P_5$ が中心化",
+  "theme": "位数だけから巡回群と分かる群",
+  "topic": "位数だけから巡回群と分かる群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 77 の群は巡回群であることを示せ．\n  \\item 位数 455 の群でシロー 7，13 部分群が正規であることを示せ．\n  \\item 位数 455 の群は巡回群であることを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $p<q$ を素数とする．位数 $pq$ の群がすべて巡回群であるための必要十分条件は，$q-1$ が $p$ で割り切れないことであることを示せ．\n\\item $G$ を位数 $455=5\\cdot7\\cdot13$ の群とする．$G$ のシロー $7$ 部分群とシロー $13$ 部分群は，どちらも正規部分群であることを示せ．\n\\item (2) の $G$ は巡回群であることを示せ．\n\\item 位数 $1365=3\\cdot5\\cdot7\\cdot13$ の群は，すべて巡回群か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $n_{13}\\mid35$，$n_7\\mid65$ で合同条件から 1　(3) $G$ は $N=P_7P_{13}\\cong\\mathbb Z/91$ に共役で作用し，$\\gcd(5,\\varphi(91))=\\gcd(5,72)=1$ で $P_5$ は $N$ を中心化"
+   "tex": "(1)(2)(3) 証明 (4) すべてが巡回群ではない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $n_5\\in\\{1,91\\}$ だが，$P_5$ が $N$ と可換なので $G=N\\times P_5$．"
+    "tex": "素数 $p$ について，シロー $p$ 部分群の個数を $n_p$ とする．$n_p\\equiv1\\pmod p$ で，$n_p$ は位数の，$p$ と素な部分を割り切る．\n\n(1) $q-1$ が $p$ で割り切れないとし，$H$ を位数 $pq$ の群とする．$n_q$ は $p$ の約数で，$1<p<q+1$ から $n_q=p$ は $q$ を法として $1$ と合同でないので，$n_q=1$．$n_p$ は $1$ か $q$ で，$q\\not\\equiv1\\pmod p$ だから $n_p=1$．よって，シロー部分群 $P$（位数 $p$），$Q$（位数 $q$）はどちらも正規で，$P\\cap Q=1$ だから，$H=P\\times Q\\cong\\mathbb Z/p\\mathbb Z\\times\\mathbb Z/q\\mathbb Z\\cong\\mathbb Z/pq\\mathbb Z$ である．\n\n逆に，$q-1$ が $p$ で割り切れるなら，$(\\mathbb Z/q\\mathbb Z)^\\times$ は位数 $q-1$ の巡回群なので，位数 $p$ の部分群 $U$ がある．$\\mathbb Z/q\\mathbb Z$ から自分自身への写像 $x\\mapsto ux+b$（$u\\in U$，$b\\in\\mathbb Z/q\\mathbb Z$）の全体は，合成で位数 $pq$ の群をなす．$u\\ne1$ とすると，$x\\mapsto ux$ と $x\\mapsto x+1$ の合成は，順序によって $ux+u$ と $ux+1$ になり，等しくない．よって，可換でなく，巡回群でない．\n\n(2) $n_{13}$ は $35$ の約数 $1,5,7,35$ のどれかで，$13$ で割った余りは $1,5,7,9$ なので，$n_{13}=1$．$n_7$ は $65$ の約数 $1,5,13,65$ のどれかで，$7$ で割った余りは $1,5,6,2$ なので，$n_7=1$．よって，どちらのシロー部分群もただ1つで，正規である．\n\n(3) シロー $7$ 部分群とシロー $13$ 部分群の積を $N$ とする．$N$ は位数 $91$ の正規部分群で，$13-1=12$ は $7$ で割り切れないので，(1) から巡回群である．$N$ の自己同型群は $(\\mathbb Z/91\\mathbb Z)^\\times$ と同型で，位数は $6\\cdot12=72$ である．\n\n$P$ をシロー $5$ 部分群とし，$P$ を共役で $N$ に作用させる準同型 $P\\to\\operatorname{Aut}(N)$ を考える．像の位数は $5$ と $72$ の公約数なので $1$ で，$P$ の元は $N$ のすべての元と交換する．$P\\cap N=1$，$|PN|=455$ なので，$G=N\\times P\\cong\\mathbb Z/91\\mathbb Z\\times\\mathbb Z/5\\mathbb Z\\cong\\mathbb Z/455\\mathbb Z$ である．\n\n(4) $7-1=6$ は $3$ で割り切れるので，(1) から，位数 $21$ の，巡回群でない群 $H$ がある．$H\\times\\mathbb Z/65\\mathbb Z$ は位数 $21\\cdot65=1365$ で，巡回群でない部分群 $H$ を含むので，巡回群でない．よって，位数 $1365$ の群は，\\textbf{すべてが巡回群ではない}．"
    }
   ],
   "idea": {
-   "tex": "(3) $n_5\\in\\{1,91\\}$ だが，$P_5$ が $N$ と可換なので $G=N\\times P_5$．"
+   "tex": "正規な巡回部分群に，ほかのシロー部分群が共役で作用する．自己同型群の位数と作用する群の位数が互いに素なら，作用は自明になり，全体は直積に分かれる．"
   },
   "methods": [],
   "tags": [
@@ -7677,23 +7677,23 @@
   "field": "AL-09",
   "level": 3,
   "minutes": 30,
-  "theme": "共役類の個数で群を決定：2 個なら $\\mathbb Z/2$，3 個なら $\\mathbb Z/3$ と $S_3$（類等式 $1=\\frac1{|G|}+\\frac1a+\\frac1b$）",
-  "topic": "共役類の個数で群を決定：2 個なら $\\mathbb Z/2$，3 個なら $\\mathbb Z/3$ と $S_3$（類等式 $1=\\frac1{|G|}+\\frac1a+\\frac1b$）",
+  "theme": "共役類の個数が少ない有限群",
+  "topic": "共役類の個数が少ない有限群",
   "statement": {
    "tex": "\\begin{enumerate}\n  \\item 共役類がちょうど 2 個の有限群をすべて求めよ．\n  \\item 共役類がちょうど 3 個の有限群をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb Z/2$　(2) $\\mathbb Z/3$，$S_3$"
+   "tex": "(1) $\\mathbb Z/2$ (2) $\\mathbb Z/3$，$S_3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "類等式を中心化群の位数 $c_i$ で $1=\\sum\\frac1{c_i}$，$c_1=|G|$ が最大．(2) $(c_i)=(3,3,3)$ または $(6,3,2)$．"
+    "tex": "$G$ の共役類の代表の中心化群の位数を $c_1=|G|$（単位元），$c_2,\\dots,c_r$ とする．共役類の元の個数は $|G|/c_i$ なので，$|G|=\\sum|G|/c_i$，すなわち $\\sum_{i=1}^r\\frac1{c_i}=1$．\n\n(1) $r=2$ なら，単位元以外の $|G|-1$ 個の元が1つの共役類になる．共役類の元の個数は $|G|$ の約数だから，$|G|-1$ は $|G|$ を割り，$|G|-(|G|-1)=1$ も割る．よって $|G|=2$ で，$G\\cong\\boldsymbol{\\mathbb Z/2}$．これは共役類をちょうど2個もつ．\n\n(2) $n=|G|$ とし，残りの中心化群の位数を $p\\ge q$ とする．$n\\ge p\\ge q$ で，$\\frac1n+\\frac1p+\\frac1q=1$．$\\frac3q\\ge1$ なので $q\\le3$ で，$q\\ge2$ である．\n\n・$q=3$：$\\frac1n+\\frac1p=\\frac23$ で $n\\ge p\\ge3$ だから，$n=p=3$．\n\n・$q=2$：$\\frac1n+\\frac1p=\\frac12$，すなわち $(n-2)(p-2)=4$．$n\\ge p$ から $(n,p)=(4,4),(6,3)$．\n\n$n=3$ なら $G\\cong\\mathbb Z/3$ で，可換なので共役類は3個ある．\n\n$n=4$ のとき，位数 $4$ の群は可換だから共役類は4個で，条件に反する．\n\n$n=6$ のとき，$G$ が可換なら共役類は6個になるので，$G$ は非可換である．位数 $6$ の非可換群は $S_3$ だけで，$S_3$ の共役類は，単位元，互換，3次の巡回置換の3個である．\n\nよって $\\boldsymbol{\\mathbb Z/3}$ と $\\boldsymbol{S_3}$．"
    }
   ],
   "idea": {
-   "tex": "類等式を中心化群の位数 $c_i$ で $1=\\sum\\frac1{c_i}$，$c_1=|G|$ が最大．(2) $(c_i)=(3,3,3)$ または $(6,3,2)$．"
+   "tex": "類等式を $|G|$ で割ると，「単位分数の和が $1$」という方程式になる．解は有限個なので，そのそれぞれが群で実現されるかを調べる．"
   },
   "methods": [],
   "tags": [
@@ -7771,23 +7771,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 $p^3$ の非可換群：$G/Z\\cong(\\mathbb Z/p)^2$，$Z=[G,G]$ は位数 $p$，共役類は $p^2+p-1$ 個（$D_4,Q_8$ で 5）",
-  "topic": "位数 $p^3$ の非可換群：$G/Z\\cong(\\mathbb Z/p)^2$，$Z=[G,G]$ は位数 $p$，共役類は $p^2+p-1$ 個（$D_4,Q_8$ で 5）",
+  "theme": "位数 $p^3$ の非可換群",
+  "topic": "位数 $p^3$ の非可換群",
   "statement": {
-   "tex": "$G$ を位数 $p^3$ の非可換群とする．\n\\begin{enumerate}\n  \\item $G/Z(G)\\cong\\mathbb Z/p\\times\\mathbb Z/p$ を示せ．\n  \\item $[G,G]=Z(G)$ を示せ．\n  \\item 共役類の個数が $p^2+p-1$ であることを示し，$D_4$ で確かめよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$G$ を位数 $p^3$ の非可換群とし，$Z$ を $G$ の中心，$[G,G]$ を交換子群とする．$1$ でない $p$ 群の中心は $1$ でないことと，位数 $p^2$ の群は可換であることを用いてよい．\n\\begin{enumerate}\n\\item $Z$ の位数は $p$ で，$G/Z\\cong(\\mathbb Z/p\\mathbb Z)^2$，$[G,G]=Z$ であることを示せ．\n\\item $G$ の共役類の個数を求めよ．\n\\item $G$ の位数 $p^2$ の部分群は，すべて $Z$ を含む正規部分群であることを示し，その個数を求めよ．\n\\item $G$ の複素数体上の既約表現の次数を，重複をこめてすべて求めよ．既約表現の個数が共役類の個数に等しいこと，1次の表現の個数が $G/[G,G]$ の位数に等しいこと，次数が $G$ の位数を割り切ること，次数の2乗の和が $G$ の位数に等しいことを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) 中心の $p$ 個と，大きさ $p$ の類が $\\frac{p^3-p}p=p^2-1$ 個"
+   "tex": "(1) 証明 (2) $p^2+p-1$ (3) 証明，$p+1$ (4) $1$ が $p^2$ 個，$p$ が $p-1$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|Z|=p$（$p^2$ なら $G/Z$ 巡回）．(2) $G/Z$ 可換で $[G,G]\\subset Z$，$G$ 非可換で非自明．(3) 非中心元の中心化群は位数 $p^2$．"
+    "tex": "(1) $Z\\ne1$ で，$G$ は可換でないので，$Z$ の位数は $p$ か $p^2$ である．$G/Z$ が巡回群なら，生成元の代表 $g$ をとると，$G$ の元はすべて $g^iz$（$z\\in Z$）と書けて互いに可換なので，$G$ は可換となって矛盾する．よって，$G/Z$ は巡回群でなく，$Z$ の位数は $p^2$ でないので，$p$ である．$G/Z$ は，位数 $p^2$ で巡回群でない可換群なので，$(\\mathbb Z/p\\mathbb Z)^2$ と同型である．$G/Z$ は可換なので $[G,G]\\subset Z$ で，$G$ は可換でないので $[G,G]\\ne1$ である．$Z$ の位数は素数 $p$ なので，$[G,G]=Z$ である．\n\n(2) $Z$ の元は，それだけで共役類になり，$p$ 個ある．$g\\notin Z$ の中心化群 $C(g)$ は，$Z$ と $g$ を含むので位数が $p$ より大きく，$g\\notin Z$ なので $G$ でない．よって，位数は $p^2$ で，$g$ の共役類は $p$ 個の元からなる．$Z$ に属さない元は $p^3-p$ 個なので，共役類の個数は $p+\\frac{p^3-p}p=\\boldsymbol{p^2+p-1}$ である．\n\n(3) $H$ を位数 $p^2$ の部分群とする．$H\\not\\supset Z$ なら，$Z$ の位数は素数なので $H\\cap Z=1$ で，$HZ$ の位数は $p^3$，$HZ=G$ である．$H$ は可換で，$Z$ の元はすべての元と可換なので，$G$ は可換となって矛盾する．よって $H\\supset Z$ で，$H$ は，可換群 $G/Z$ の部分群の逆像なので，正規である．$H$ は，$G/Z\\cong(\\mathbb Z/p\\mathbb Z)^2$ の位数 $p$ の部分群と1対1に対応する．$(\\mathbb Z/p\\mathbb Z)^2$ の $1$ でない元は $p^2-1$ 個あり，位数 $p$ の部分群は，それぞれ $1$ 以外に $p-1$ 個の元をもち，2つの共通部分は $1$ だけなので，個数は $\\frac{p^2-1}{p-1}=\\boldsymbol{p+1}$ である．\n\n(4) 1次の表現は，$G/[G,G]=G/Z$ の位数 $p^2$ 個ある．既約表現は全部で $p^2+p-1$ 個なので，次数が $2$ 以上のものは $p-1$ 個で，その次数は $p^3$ の約数だから，$p$ 以上である．それらの2乗の和は $p^3-p^2=(p-1)p^2$ で，どれも $p^2$ 以上なので，すべて $p^2$ に等しい．よって，次数は，$\\boldsymbol1$ \\textbf{が} $\\boldsymbol{p^2}$ \\textbf{個，} $\\boldsymbol p$ \\textbf{が} $\\boldsymbol{p-1}$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $|Z|=p$（$p^2$ なら $G/Z$ 巡回）．(2) $G/Z$ 可換で $[G,G]\\subset Z$，$G$ 非可換で非自明．(3) 非中心元の中心化群は位数 $p^2$．"
+   "tex": "(1) では，$G/Z$ が巡回群なら $G$ は可換であることを使う．(2) では，$Z$ に属さない元の中心化群の位数を求める．(3) では，$H\\not\\supset Z$ として $HZ$ を考える．"
   },
   "methods": [],
   "tags": [
@@ -7865,23 +7865,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 8 の群の置換表現：$S_5$ に入るのは $D_4$ のみ，$S_6$ には $\\mathbb Z/4\\times\\mathbb Z/2$，$(\\mathbb Z/2)^3$，$D_4$ が入る，$\\mathbb Z/8$ と $Q_8$ は $S_8$ が必要",
-  "topic": "位数 8 の群の置換表現：$S_5$ に入るのは $D_4$ のみ，$S_6$ には $\\mathbb Z/4\\times\\mathbb Z/2$，$(\\mathbb Z/2)^3$，$D_4$ が入る，$\\mathbb Z/8$ と $Q_8$ は $S_8$ が必要",
+  "theme": "位数8の群と対称群",
+  "topic": "位数8の群と対称群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 8 の群のうち $S_5$ の部分群と同型になるものを決定せよ．\n  \\item $S_6$ の場合を決定せよ．\n\\end{enumerate}"
+   "tex": "位数 $8$ の群は，$\\mathbb Z/8\\mathbb Z$，$\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，$(\\mathbb Z/2\\mathbb Z)^3$，正方形の合同変換群 $D_4$，四元数群 $Q_8=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ のどれかと同型である．群 $G$ が $S_n$ のある部分群と同型になるような最小の $n$ を $\\mu(G)$ とする．\n\\begin{enumerate}\n\\item $S_4$ と $S_5$ の，位数 $8$ の部分群は，どれも $D_4$ と同型であることを示せ．\n\\item $\\mu(\\mathbb Z/8\\mathbb Z)=\\mu(Q_8)=8$ であることを示せ．\n\\item $\\mu(\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z)$，$\\mu((\\mathbb Z/2\\mathbb Z)^3)$，$\\mu(D_4)$ を求めよ．\n\\item $S_7$ の位数 $8$ の部分群として現れる群を，同型を除いてすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $D_4$ のみ　(2) $\\mathbb Z/4\\times\\mathbb Z/2$（$\\langle(1234),(56)\\rangle$），$(\\mathbb Z/2)^3$（$\\langle(12),(34),(56)\\rangle$），$D_4$"
+   "tex": "(1)(2) 証明 (3) 順に $6,6,4$ (4) $\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，$(\\mathbb Z/2\\mathbb Z)^3$，$D_4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "位数 8 の元は 8 点が必要．$Q_8$ は忠実な作用に正則軌道（長さ 8）が必要．$S_5$ のシロー 2 部分群は $D_4$．"
+    "tex": "どの群 $G$ も，自分自身への掛け算によって $S_{|G|}$ の部分群と同型になるので，位数 $8$ の群では $\\mu(G)\\le8$ である．\n\n(1) $|S_4|=24=2^3\\cdot3$，$|S_5|=120=2^3\\cdot15$ なので，位数 $8$ の部分群はシロー $2$ 部分群で，互いに共役，とくに同型である．$D_4$ は，正方形の4つの頂点の置換として $S_4$ の部分群になり，$S_4\\subset S_5$ だから，どちらの群でも，位数 $8$ の部分群はすべて $D_4$ と同型である．\n\n(2) $n\\le7$ とする．置換の位数は，互いに共通の文字を含まない巡回置換に分けたときの長さの最小公倍数である．これが $8$ になるには，長さが $8$ の倍数の巡回置換が必要だから，$S_n$ に位数 $8$ の元はない．よって $\\mu(\\mathbb Z/8\\mathbb Z)=8$．\n\n$Q_8$ が $n$ 個の文字に作用しているとする．どの軌道の長さも $8$ より小さいので，どの文字の固定部分群も自明でない．$Q_8$ の自明でない部分群は，位数 $2$ の元を含み，$Q_8$ の位数 $2$ の元は $-1$ だけなので，$-1$ を含む．よって，$-1$ はすべての文字を動かさず，$Q_8\\to S_n$ は単射でない．したがって $\\mu(Q_8)=8$．\n\n(3) (1) から，$\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$ と $(\\mathbb Z/2\\mathbb Z)^3$ は，可換で $D_4$ と同型でないので，$S_5$ の部分群にならず，$\\mu\\ge6$．$S_6$ には，それぞれ\n\\[\\langle(1\\,2\\,3\\,4),(5\\,6)\\rangle,\\qquad\\langle(1\\,2),(3\\,4),(5\\,6)\\rangle\\]\nという部分群があるので，どちらも $\\boldsymbol6$ である．$D_4$ は $S_4$ の部分群と同型で，$|S_3|=6<8$ なので，$\\mu(D_4)=\\boldsymbol4$．\n\n(4) $G$ が $S_7$ の部分群と同型であることは $\\mu(G)\\le7$ と同値である（$n<n'$ なら $S_n\\subset S_{n'}$）．(2)，(3) から，$\\boldsymbol{\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z}$，$\\boldsymbol{(\\mathbb Z/2\\mathbb Z)^3}$，$\\boldsymbol{D_4}$ である．"
    }
   ],
   "idea": {
-   "tex": "位数 8 の元は 8 点が必要．$Q_8$ は忠実な作用に正則軌道（長さ 8）が必要．$S_5$ のシロー 2 部分群は $D_4$．"
+   "tex": "$S_4$ と $S_5$ では，位数 $8$ の部分群はシロー $2$ 部分群なので，すべて共役である．$Q_8$ では，自明でない部分群がどれも $-1$ を含むので，短い軌道の上では $-1$ が動かない．"
   },
   "methods": [],
   "tags": [
@@ -8288,23 +8288,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "正規な巡回部分群は交換子部分群と可換：$\\mathrm{Aut}(N)$ が可換なので $G'$ は $N$ を中心化，巡回でないと $S_4\\trianglerighteq V_4$ で不成立",
-  "topic": "正規な巡回部分群は交換子部分群と可換：$\\mathrm{Aut}(N)$ が可換なので $G'$ は $N$ を中心化，巡回でないと $S_4\\trianglerighteq V_4$ で不成立",
+  "theme": "巡回群である正規部分群と交換子部分群",
+  "topic": "巡回群である正規部分群と交換子部分群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $N$ が $G$ の巡回な正規部分群なら $G'$ の元は $N$ の元と可換であることを示せ．\n  \\item $N$ が巡回でないと成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "群 $G$ の，$xyx^{-1}y^{-1}$（$x,y\\in G$）の形の元で生成される部分群を $G^\\prime$ とし，$G^{\\prime\\prime}=(G^\\prime)^\\prime$ とおく．$G^\\prime$ と $G^{\\prime\\prime}$ は $G$ の正規部分群である．\n\\begin{enumerate}\n\\item $N$ が $G$ の正規部分群で，巡回群なら，$G^\\prime$ の元と $N$ の元は可換であることを示せ．\n\\item 群 $H$ の中心を $Z(H)$ とする．$Z(H)$ に含まれる $H$ の正規部分群 $N$ で，$H/N$ が巡回群であるものがあれば，$H$ は可換であることを示せ．\n\\item $G^{\\prime\\prime}$ と $G^\\prime/G^{\\prime\\prime}$ がどちらも巡回群なら，$G^{\\prime\\prime}$ は単位元だけからなることを示せ．\n\\item (1) は，「巡回群」を「可換群」に替えると成り立たないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 共役作用 $G\\to\\mathrm{Aut}(N)$ の像は可換なので $G'$ は核に含まれる　(2) $G=S_4$，$N=V_4$：$G'=A_4$ の $(123)$ は $V_4$ と可換でない"
+   "tex": "(1)(2)(3) 証明 (4) 例：4次対称群 $G$ と $N=\\{e,(1\\ 2)(3\\ 4),(1\\ 3)(2\\ 4),(1\\ 4)(2\\ 3)\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 巡回群の自己同型群は $(\\mathbb Z/n)^\\times$ で可換．"
+    "tex": "(1) $N=\\langle a\\rangle$ とする．$x\\in G$ について，$xax^{-1}\\in N$ なので $xax^{-1}=a^k$（$k$ は整数）と書け，$N$ の元 $a^m$ について $xa^mx^{-1}=a^{km}$ である．$y\\in G$ について $yay^{-1}=a^l$ とすると，$xyay^{-1}x^{-1}=a^{kl}=yxax^{-1}y^{-1}$．よって，$xy$ と $yx$ による共役は $N$ の上で等しく，$xyx^{-1}y^{-1}=(xy)(yx)^{-1}$ による共役は，$N$ の上で恒等写像である．$G'$ はこのような元で生成されるので，$G'$ の元と $N$ の元は可換である．\n\n(2) $H/N$ の生成元を $hN$ とすると，$H$ の元は $h^iz$（$i$ は整数，$z\\in N$）と書ける．$z,z'\\in N\\subset Z(H)$ について $h^iz\\cdot h^jz'=h^{i+j}zz'=h^jz'\\cdot h^iz$ なので，$H$ は可換である．\n\n(3) $G''$ は $G$ の正規部分群で，巡回群なので，(1) から，$G'$ の元と $G''$ の元は可換である．すなわち $G''\\subset Z(G')$．$G'/G''$ は巡回群なので，(2) を $H=G'$，$N=G''$ に使うと，$G'$ は可換である．よって，$G''=(G')'=\\{e\\}$．\n\n(4) $\\boldsymbol G$ \\textbf{を4次対称群，}$\\boldsymbol{N=\\{e,(1\\ 2)(3\\ 4),(1\\ 3)(2\\ 4),(1\\ 4)(2\\ 3)\\}}$ とする．$N$ は可換な正規部分群である．$(1\\ 2)$ と $(1\\ 3)$ の交換子 $(1\\ 2)(1\\ 3)(1\\ 2)(1\\ 3)$ は長さ $3$ の巡回置換なので，$G'$ は長さ $3$ の巡回置換 $c=(1\\ 2\\ 3)$ か，その逆元を含み，したがって $c$ を含む．$c(1\\ 2)(3\\ 4)c^{-1}=(2\\ 3)(1\\ 4)\\ne(1\\ 2)(3\\ 4)$ なので，$c$ と $(1\\ 2)(3\\ 4)$ は可換でない．"
    }
   ],
   "idea": {
-   "tex": "(1) 巡回群の自己同型群は $(\\mathbb Z/n)^\\times$ で可換．"
+   "tex": "巡回群の自己同型は，生成元を何乗するかで決まるので，自己同型群は可換である．(3) では，(1) を $N=G^{\\prime\\prime}$ に，(2) を $H=G^\\prime$ に使う．"
   },
   "methods": [],
   "tags": [
@@ -9463,23 +9463,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "一般 4 元数群 $Q_n$ の位数 4 の元の個数と自己同型群の位数，$n=3$ での例外",
-  "topic": "一般 4 元数群 $Q_n$ の位数 4 の元の個数と自己同型群の位数，$n=3$ での例外",
+  "theme": "一般4元数群とその自己同型",
+  "topic": "一般4元数群とその自己同型",
   "statement": {
-   "tex": "$n\\ge3$ に対し $Q_n=\\langle a,b\\mid a^{2^{n-1}}=1,\\ b^2=a^{2^{n-2}},\\ bab^{-1}=a^{-1}\\rangle$ とする．\n\\begin{enumerate}\n\\item $|Q_n|=2^n$ を示し，$Q_n$ の位数 $4$ の元の個数を求めよ．\n\\item $|\\mathrm{Aut}(Q_4)|$ を求めよ．\n\\item $n\\ge4$ では $|\\mathrm{Aut}(Q_n)|=2^{2n-3}$ であるが，$n=3$ ではこの式が成り立たないことを $|\\mathrm{Aut}(Q_3)|$ を求めて示し，その理由を述べよ．\n\\end{enumerate}"
+   "tex": "$n\\ge3$ とし，$Q_n$ を，生成元 $a,b$ と関係 $a^{2^{n-1}}=1$，$b^2=a^{2^{n-2}}$，$bab^{-1}=a^{-1}$ で定まる群とする．絶対値が $1$ の四元数の全体のなす群を $\\mathbb S$ とし，$i,j,k$ を四元数の単位とする．$\\operatorname{Aut}(G)$ を，群 $G$ の自己同型の全体のなす群とする．\n\\begin{enumerate}\n\\item $Q_n$ の位数は $2^n$ であることを示せ．また，$Q_n$ の，位数 $2$ の元の個数と，位数 $4$ の元の個数を求めよ．\n\\item $n\\ge4$ のとき，$\\operatorname{Aut}(Q_n)$ の位数を求めよ．\n\\item $\\operatorname{Aut}(Q_3)$ は，4次対称群と同型であることを示せ．\n\\item $Q_n$ の部分群 $H,K$ で，$H\\ne\\{1\\}$，$K\\ne\\{1\\}$，$H\\cap K=\\{1\\}$ となるものはないことを示せ．また，$Q_n$ を，その中心で割った群は，$n\\ge4$ のとき，このような部分群 $H,K$ をもつか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 元は $a^ib^e$ ($0\\le i<2^{n-1}$, $e=0,1$) の形に一意に書け $2^n$ 個．位数 $4$ の元は $a^ib$ の $2^{n-1}$ 個と $a^{\\pm2^{n-3}}$ の $2$ 個，計 $2^{n-1}+2$ 個．　(2) $32$．　(3) $|\\mathrm{Aut}(Q_3)|=24\\neq 2^3$．$n=3$ では $a$ の位数が $4$ で $a^ib$ と同じなので，$a$ の像を $a^ib$ にとる自己同型も存在し，$a\\mapsto a^i$ に限るという議論が崩れる．"
+   "tex": "(1) 証明，位数 $2$ の元は $1$ 個，位数 $4$ の元は $2^{n-1}+2$ 個 (2) $2^{2n-3}$ (3)(4) 証明，もつ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$(a^ib)^2=a^{2^{n-2}}$ から $a^ib$ の位数は $4$．自己同型は $(a,b)$ の像の組で決まる．"
+    "tex": "$N=2^{n-1}$ とおく．\n\n(1) $ba=a^{-1}b$ なので，どの元も $a^r b^e$ の形に書け，$b^2=a^{N/2}$，$a^N=1$ から，$0\\le r<N$，$e=0,1$ とできる．よって，位数は $2N=2^n$ 以下である．$\\zeta=\\cos\\frac{2\\pi}N+i\\sin\\frac{2\\pi}N\\in\\mathbb S$ とすると，$\\zeta^N=1$，$j^2=-1=\\zeta^{N/2}$，$j\\zeta j^{-1}=\\bar\\zeta=\\zeta^{-1}$ なので，$a\\mapsto\\zeta$，$b\\mapsto j$ は準同型 $Q_n\\to\\mathbb S$ を定める．$\\zeta^r$（$0\\le r<N$）は，$1,i$ の1次結合である異なる $N$ 個の元，$\\zeta^rj$ は，$j,k$ の1次結合である異なる $N$ 個の元なので，像の位数は $2N$ である．よって，$Q_n$ の位数は $2^n$ で，元は $a^r,a^rb$（$0\\le r<N$）と一意に書ける．\n\n$(a^rb)^2=a^r(ba^rb^{-1})b^2=b^2=a^{N/2}\\ne1$ なので，$a^rb$ の位数は $4$ である．$a$ の生成する巡回群の中には，位数 $2$ の元は $a^{N/2}$ だけ，位数 $4$ の元は $a^{\\pm N/4}$ の $2$ 個である．よって，位数 $2$ の元は $\\boldsymbol1$ \\textbf{個}，位数 $4$ の元は $\\boldsymbol{2^{n-1}+2}$ \\textbf{個}である．\n\n(2) $n\\ge4$ なら，$a$ の位数 $N\\ge8$ は $4$ より大きい．$\\varphi\\in\\operatorname{Aut}(Q_n)$ について，$\\varphi(a)$ の位数は $N$ なので，(1) から $\\varphi(a)=a^r$（$r$ は奇数）．$\\varphi(b)$ は，$a$ の生成する部分群（$\\varphi$ で保たれる）に属さないので，$\\varphi(b)=a^sb$ である．逆に，$r$ を奇数，$s$ を整数とすると，$(a^r)^N=1$，$(a^sb)^2=a^{N/2}=(a^r)^{N/2}$，$(a^sb)a^r(a^sb)^{-1}=a^{-r}$ なので，$a\\mapsto a^r$，$b\\mapsto a^sb$ は準同型を定め，像は $a,b$ を含むので，自己同型である．$r$ は $\\frac N2$ 通り，$s$ は $N$ 通りだから，位数は $\\frac{N^2}2=\\boldsymbol{2^{2n-3}}$ である．\n\n(3) (1) から，$Q_3$ は $\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ と同一視できる．$\\varphi\\in\\operatorname{Aut}(Q_3)$ とする．位数 $2$ の元は $-1$ だけなので，$\\varphi(-1)=-1$，$\\varphi(-q)=-\\varphi(q)$ である．よって，$\\varphi$ は $\\{\\pm i,\\pm j,\\pm k\\}$ の置換で，符号の変更と可換だから，$i,j,k$ を基底とする $\\mathbb R^3$ の線形変換 $T_\\varphi$ で，基底を，符号を除いて入れ替えるものを定める．$u=\\varphi(i)$，$v=\\varphi(j)$ は，$\\pm i,\\pm j,\\pm k$ のうちの，互いに垂直な2つで，$\\varphi(k)=uv$ は外積 $u\\times v$ に等しい．よって，$(T_\\varphi i,T_\\varphi j,T_\\varphi k)=(u,v,u\\times v)$ で，$T_\\varphi$ は回転である．$\\varphi\\mapsto T_\\varphi$ は，$8$ 個の頂点が $\\pm i\\pm j\\pm k$ である立方体を自分自身に写す回転の全体 $\\mathcal O$ への，単射な準同型である．\n\n逆に，$T\\in\\mathcal O$ は，面の中心 $\\pm i,\\pm j,\\pm k$ を入れ替える回転なので，内積と外積を保つ．$i,j,k$ の1次結合である四元数 $p,q$ の積は $pq=-p\\cdot q+p\\times q$ だから，$T$ を $T(\\pm1)=\\pm1$ と延長したものは，$Q_3$ の積を保ち，自己同型である．よって $\\operatorname{Aut}(Q_3)\\cong\\mathcal O$．\n\n$\\mathcal O$ の元 $T$ は，$i$ の行き先 $6$ 通り，それに垂直な $j$ の行き先 $4$ 通りで決まり，どの組も，$k$ の行き先を外積とすれば回転になるので，$|\\mathcal O|=24$．$\\mathcal O$ は，立方体の $4$ 本の対角線を入れ替えるので，4次対称群への準同型が得られる．その核の元 $T$ は，4つの対角線の方向 $d_1=i+j+k$，$d_2=i-j-k$，$d_3=-i+j-k$，$d_4=-i-j+k$ をそれぞれ $\\pm1$ 倍する．$d_1+d_2+d_3+d_4=0$ で，どの3つも1次独立なので，倍率はすべて等しく，$T=\\pm E$，回転だから $T=E$ である．よって，準同型は単射で，位数がどちらも $24$ だから，同型である．\n\n(4) $H,K$ が $\\{1\\}$ でなければ，位数は $2$ のべきで，$1$ より大きいので，どちらも位数 $2$ の元を含む．(1) から，位数 $2$ の元は $a^{N/2}$ だけなので，$a^{N/2}\\in H\\cap K$．よって，そのような $H,K$ はない．\n\n$n\\ge4$ とする．$a^r$ が $b$ と可換であることは $a^{2r}=1$ と同値で，$a^rb$ は $a$ と可換でない（$a\\cdot a^rb\\cdot a^{-1}=a^{r+2}b$）ので，中心は $Z=\\{1,a^{N/2}\\}$ である．$Q_n/Z$ での $a,b$ の像を $\\bar a,\\bar b$ とすると，$\\bar a$ の位数は $\\frac N2\\ge4$，$\\bar b$ の位数は $2$ で，$\\bar b$ は $\\bar a$ の生成する部分群に属さない．よって，$\\bar a$ の生成する部分群と $\\bar b$ の生成する部分群は，単位元以外の共通の元をもたない．すなわち，このような部分群を\\textbf{もつ}．"
    }
   ],
   "idea": {
-   "tex": "$(a^ib)^2=a^{2^{n-2}}$ から $a^ib$ の位数は $4$．自己同型は $(a,b)$ の像の組で決まる．"
+   "tex": "(1) では，$a\\mapsto\\cos\\dfrac{\\pi}{2^{n-2}}+i\\sin\\dfrac{\\pi}{2^{n-2}}$，$b\\mapsto j$ により，$Q_n$ を四元数の群に写す．(3) では，自己同型を，$\\mathbb R^3$ の座標軸の入れ替えと向きの変更とみて，立方体を自分自身に写す回転と対応させる．"
   },
   "methods": [],
   "tags": [
@@ -9745,23 +9745,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "推移的作用で $G_x$ の軌道数 $=$ $G$ の $X\\times X$ 上の軌道数（階数），$S_n$ の自然な作用で 2，$D_n$ の頂点作用で $\\lfloor n/2\\rfloor+1$",
-  "topic": "推移的作用で $G_x$ の軌道数 $=$ $G$ の $X\\times X$ 上の軌道数（階数），$S_n$ の自然な作用で 2，$D_n$ の頂点作用で $\\lfloor n/2\\rfloor+1$",
+  "theme": "固定部分群の軌道と $X\\times X$ の上の軌道",
+  "topic": "固定部分群の軌道と $X\\times X$ の上の軌道",
   "statement": {
-   "tex": "$G$ が $X$ に推移的に作用し，$x\\in X$ とする．\n\\begin{enumerate}\n  \\item $G_x$ の $X$ 上の軌道数が $G$ の $X\\times X$ 上の軌道数に等しいことを示せ．\n  \\item $S_n$ の $\\{1,\\dots,n\\}$ への作用でこの数を求めよ．\n  \\item $D_n$ の正 $n$ 角形の頂点への作用でこの数を求めよ．\n\\end{enumerate}"
+   "tex": "群 $G$ が集合 $X$ に推移的に作用しているとし，$x\\in X$ の固定部分群を $G_x$ とする．$X\\times X$ には $g(y,z)=(gy,gz)$ で作用させる．\n\\begin{enumerate}\n\\item $G_x$ の $X$ の上の軌道の全体と，$G$ の $X\\times X$ の上の軌道の全体の間に，全単射があることを示せ．\n\\item $n\\ge2$ とする．対称群 $S_n$ の $\\{1,\\dots,n\\}$ への自然な作用について，$X\\times X$ の上の軌道の個数を求めよ．\n\\item $n\\ge3$ とする．正 $n$ 角形の合同変換群（位数 $2n$）の，$n$ 個の頂点への作用について，$X\\times X$ の上の軌道の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) 2　(3) $\\lfloor\\frac n2\\rfloor+1$"
+   "tex": "(1) 証明 (2) $2$ (3) $\\left\\lfloor\\frac n2\\right\\rfloor+1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $G(x,y)\\leftrightarrow G_xy$ の全単射．(3) 固定部分群は鏡映 1 個，頂点は距離で分類．"
+    "tex": "(1) $G_x$ の軌道 $G_xy$ に，$G$ の軌道 $G(x,y)$ を対応させる．\n\n\\textbf{定義できること}　$y'=hy$（$h\\in G_x$）なら，$(x,y')=(hx,hy)=h(x,y)$ なので，$G(x,y')=G(x,y)$．\n\n\\textbf{単射}　$G(x,y)=G(x,y')$ なら，$g(x,y)=(x,y')$ となる $g\\in G$ がある．$gx=x$ から $g\\in G_x$ で，$y'=gy\\in G_xy$．\n\n\\textbf{全射}　$(y,z)\\in X\\times X$ とする．作用は推移的なので，$gy=x$ となる $g\\in G$ があり，$g(y,z)=(x,gz)$．よって $G(y,z)=G(x,gz)$ で，これは $G_x(gz)$ に対応する軌道である．\n\n(2) $x=n$ とすると，$G_x$ は $\\{1,\\dots,n-1\\}$ のすべての置換を含むので，$G_x$ の軌道は $\\{n\\}$ と $\\{1,\\dots,n-1\\}$ の2つ．(1) から，個数は $\\boldsymbol2$ である．\n\n(3) 頂点に，まわる順に $0,1,\\dots,n-1$ と番号をつけ，$n$ を法として考える．回転 $k\\mapsto k+1$ があるので，作用は推移的である．群の位数は $2n$ だから，$|G_0|=\\frac{2n}n=2$ で，$G_0$ は恒等変換と，頂点 $0$ を通る対称軸についての折り返し $k\\mapsto-k$ からなる．\n\nよって，$G_0$ の軌道は $\\{k,-k\\}$ の形である．$0\\le k\\le\\frac n2$ の範囲の $k$ が，各軌道にちょうど1つずつある．したがって，個数は $\\boldsymbol{\\left\\lfloor\\frac n2\\right\\rfloor+1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $G(x,y)\\leftrightarrow G_xy$ の全単射．(3) 固定部分群は鏡映 1 個，頂点は距離で分類．"
+   "tex": "推移的なら，どの組 $(y,z)$ も，第1成分を $x$ に動かせる．動かした後に残る自由度は，$x$ を固定する元だけなので，組の軌道は，第2成分を $G_x$ で動かした軌道に対応する．"
   },
   "methods": [],
   "tags": [
@@ -12189,23 +12189,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathrm{Aut}(Q_8)$ の位数 4 部分群への作用と $\\mathrm{Out}(Q_8)\\cong S_3$，$\\mathrm{Aut}(D_4)$",
-  "topic": "$\\mathrm{Aut}(Q_8)$ の位数 4 部分群への作用と $\\mathrm{Out}(Q_8)\\cong S_3$，$\\mathrm{Aut}(D_4)$",
+  "theme": "$Q_8$ と $D_4$ の自己同型群",
+  "topic": "$Q_8$ と $D_4$ の自己同型群",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $\\mathrm{Aut}(Q_8)$ は $Q_8$ の $3$ つの位数 $4$ の部分群 $\\langle i\\rangle,\\langle j\\rangle,\\langle k\\rangle$ を置換する．この作用 $\\mathrm{Aut}(Q_8)\\to S_3$ が全射で核が $\\mathcal{I}(Q_8)\\cong V_4$ であることを示し，$|\\mathrm{Aut}(Q_8)|$ と $\\mathrm{Out}(Q_8)$ を求めよ．\n\\item $|\\mathrm{Aut}(D_4)|$ を求めよ．\n\\end{enumerate}"
+   "tex": "$Q_8=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ を四元数群，$D_4=\\langle r,s\\mid r^4=s^2=1,\\ srs^{-1}=r^{-1}\\rangle$ を位数8の二面体群とする．$Q_8$ が $\\langle a,b\\mid a^4=1,\\ a^2=b^2,\\ bab^{-1}=a^{-1}\\rangle$（$a=i$，$b=j$）と表されることは用いてよい．\n\\begin{enumerate}\n\\item $|\\operatorname{Aut}(Q_8)|$ を求めよ．\n\\item $\\operatorname{Aut}(Q_8)$ は，3つの部分群 $\\langle i\\rangle,\\langle j\\rangle,\\langle k\\rangle$ の置換を引き起こす．この作用が定める準同型 $\\operatorname{Aut}(Q_8)\\to S_3$ の核が内部自己同型の全体 $\\operatorname{Inn}(Q_8)$ に等しいことを示し，$\\operatorname{Aut}(Q_8)/\\operatorname{Inn}(Q_8)\\cong S_3$ を示せ．\n\\item $|\\operatorname{Aut}(D_4)|$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $i\\mapsto j\\mapsto k$ の巡回と $i\\leftrightarrow j$，$k\\mapsto-k$ で全射．核の元は $i\\mapsto\\pm i$，$j\\mapsto\\pm j$ で $4$ 個，これは内部自己同型の全体．$|\\mathrm{Aut}(Q_8)|=24$，$\\mathrm{Out}(Q_8)\\cong S_3$．　(2) $r\\mapsto r^{\\pm1}$，$s\\mapsto r^js$ で $2\\cdot4=8$（$\\mathrm{Aut}(D_4)\\cong D_4$）．"
+   "tex": "(1) $24$ (2) 証明 (3) $8$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "特性的でない部分群の置換を通じて自己同型群を調べる．"
+    "tex": "(1) 自己同型は，生成元 $i,j$ の行き先 $(a,b)$ で決まる．位数は保たれるので，$a,b$ は位数 $4$ の元 $\\pm i,\\pm j,\\pm k$ のどれかで，$i,j$ が可換でないから $a,b$ も可換でなく，$b\\ne\\pm a$ である．\n\n逆に，$a,b\\in\\{\\pm i,\\pm j,\\pm k\\}$，$b\\ne\\pm a$ とすると，$a^2=b^2=-1$，$a^4=1$，$ba=-ab$ から $bab^{-1}=-a=a^{-1}$ で，関係式がみたされる．よって，$i\\mapsto a$，$j\\mapsto b$ となる準同型 $Q_8\\to Q_8$ がある．$\\langle a\\rangle$ は位数 $4$ で，$b$ を含まないから，像の位数は $4$ より大きい $8$ の約数，すなわち $8$ で，これは自己同型である．\n\n$a$ の選び方は $6$ 通り，$b$ の選び方は $4$ 通りなので，$|\\operatorname{Aut}(Q_8)|=\\boldsymbol{24}$．\n\n(2) $\\langle i\\rangle,\\langle j\\rangle,\\langle k\\rangle$ は，位数 $4$ の部分群のすべてなので，自己同型はこれらを置換し，準同型 $\\pi:\\operatorname{Aut}(Q_8)\\to S_3$ が定まる．\n\n$\\pi$ の核の元では $i\\mapsto\\pm i$，$j\\mapsto\\pm j$ となる．逆に，このような自己同型は $k=ij$ を $\\pm k$ に移すので，核に入る．(1) から，核の元は $2\\cdot2=4$ 個である．\n\n3つの部分群は指数 $2$ で正規なので，内部自己同型はどれも保つ．よって $\\operatorname{Inn}(Q_8)\\subset\\operatorname{Ker}\\pi$．$Q_8$ の中心は $\\{\\pm1\\}$ だから，$|\\operatorname{Inn}(Q_8)|=\\frac82=4$．したがって $\\operatorname{Ker}\\pi=\\operatorname{Inn}(Q_8)$ である．\n\n$\\pi$ の像の位数は $\\frac{24}4=6=|S_3|$ なので，$\\pi$ は全射で，準同型定理により $\\operatorname{Aut}(Q_8)/\\operatorname{Inn}(Q_8)\\cong S_3$．\n\n(3) $D_4$ の位数 $4$ の元は $r,r^{-1}$ だけなので，自己同型では $r\\mapsto r^{\\pm1}$．$s$ は $\\langle r\\rangle$ の外の元なので，$s$ の行き先も $\\langle r\\rangle$ の外の $r^ms$（$m=0,1,2,3$）である．\n\n逆に，$r'=r^{\\pm1}$，$s'=r^ms$ とすると，$r'^4=1$，$s'^2=r^m(sr^ms^{-1})s^2=r^mr^{-m}=1$，$s'r's'^{-1}=r^m(sr's^{-1})r^{-m}=r'^{-1}$ で，関係式がみたされる．$r',s'$ は $D_4$ を生成するので，$r\\mapsto r'$，$s\\mapsto s'$ は自己同型を定める．よって $|\\operatorname{Aut}(D_4)|=2\\cdot4=\\boldsymbol8$．"
    }
   ],
   "idea": {
-   "tex": "特性的でない部分群の置換を通じて自己同型群を調べる．"
+   "tex": "自己同型は生成元の行き先で決まり，行き先が同じ関係式をみたして群を生成すれば，必ず自己同型になる．したがって，自己同型の個数は，そのような行き先の選び方を数えればよい．"
   },
   "methods": [],
   "tags": [
@@ -12518,23 +12518,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$p$-群の自己同型群の位数の上界と，等号・不等号の例",
-  "topic": "$p$-群の自己同型群の位数の上界と，等号・不等号の例",
+  "theme": "$p$ 群の自己同型群の位数",
+  "topic": "$p$ 群の自己同型群の位数",
   "statement": {
-   "tex": "$d$ 元の極小生成系をもつ位数 $p^n$ の群 $G$ について，$|\\mathrm{Aut}(G)|$ は $p^{d(n-d)}\\prod_{i=0}^{d-1}(p^d-p^i)$ の約数である．\n\\begin{enumerate}\n\\item この上界が $\\mathrm{Aut}(G)\\to GL_d(\\mathbb{F}_p)=\\mathrm{Aut}(G/\\Phi(G))$ の核と像から得られることを説明せよ．\n\\item $G=\\mathbb{Z}/4\\times\\mathbb{Z}/2$，$D_4$，$Q_8$ について上界と $|\\mathrm{Aut}(G)|$ を比較せよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$G$ を位数 $p^n$ の群とし，$\\Phi$ をフラッティーニ部分群，$|G/\\Phi|=p^d$ とする．$G/\\Phi\\cong(\\mathbb Z/p\\mathbb Z)^d$ であること，また，$x_1,\\dots,x_d\\in G$ が $G$ を生成することは，$G/\\Phi$ での像が $G/\\Phi$ を生成することと同値であることを用いてよい．\n\\begin{enumerate}\n\\item $|\\operatorname{Aut}(G)|$ は $B=p^{d(n-d)}\\displaystyle\\prod_{i=0}^{d-1}(p^d-p^i)$ の約数であることを示せ．\n\\item $G$ が，$\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，位数 $8$ の二面体群 $D_4$，四元数群 $Q_8$ のそれぞれの場合に，$B$ と $|\\operatorname{Aut}(G)|$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $G/\\Phi$ は $(\\mathbb{Z}/p)^d$．核の元は生成元 $x_i$ を $x_i\\Phi$ 内に写すので高々 $|\\Phi|^d=p^{d(n-d)}$ 個．像は $GL_d(\\mathbb{F}_p)$ の部分群．　(2) 3 群とも $p=2$，$n=3$，$d=2$ で上界 $2^2\\cdot3\\cdot2=24$．$|\\mathrm{Aut}|$ はそれぞれ $8,8,24$．$Q_8$ でのみ等号．"
+   "tex": "(1) 証明 (2) $B$ はどれも $24$，$|\\operatorname{Aut}(G)|$ は順に $8,8,24$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "フラッティーニ商への制限写像．"
+    "tex": "(1) $\\Phi$ は自己同型で保たれるので，準同型 $\\rho:\\operatorname{Aut}(G)\\to\\operatorname{Aut}(G/\\Phi)\\cong GL_d(\\mathbb F_p)$ が定まる．\n\n\\textbf{像}　部分群なので，位数は $|GL_d(\\mathbb F_p)|=\\prod_{i=0}^{d-1}(p^d-p^i)$ の約数である．\n\n\\textbf{核}　$K=\\operatorname{Ker}\\rho$ とする．$G/\\Phi$ の基底の代表元 $x_1,\\dots,x_d$ をとり，$T=x_1\\Phi\\times\\cdots\\times x_d\\Phi$ とおく．$|T|=|\\Phi|^d=p^{d(n-d)}$．$\\sigma\\in K$ は各剰余類を保つので，$\\sigma\\cdot(y_1,\\dots,y_d)=(\\sigma(y_1),\\dots,\\sigma(y_d))$ により，$K$ は $T$ に作用する．$T$ のどの元 $(y_1,\\dots,y_d)$ も，$G/\\Phi$ での像が生成系なので $G$ を生成する．よって，これを動かさない $\\sigma$ は恒等写像に限る．したがって，$T$ は元の個数がどれも $|K|$ の軌道に分かれ，$|K|$ は $p^{d(n-d)}$ の約数である．\n\n$|\\operatorname{Aut}(G)|=|K|\\cdot|\\operatorname{Im}\\rho|$ なので，$|\\operatorname{Aut}(G)|$ は $B$ の約数である．\n\n(2) どの群も位数 $8$ で，巡回群でなく，2つの元で生成されるので，$p=2$，$n=3$，$d=2$ で\n\\[B=2^2(2^2-1)(2^2-2)=\\boldsymbol{24}.\\]\n\n\\textbf{アーベル群の場合}　$G=\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$，$a=(1,0)$，$b=(0,1)$ とする．自己同型は，$a$ の行き先 $a'$（位数 $4$）と，$b$ の行き先 $b'$（位数 $2$ で $\\langle a'\\rangle$ に入らない）で決まり，逆に，そのような $a',b'$ は自己同型を定める．位数 $4$ の元は $(\\pm1,0),(\\pm1,1)$ の $4$ 個で，どれも2倍は $(2,0)$ である．$b'$ は残りの位数 $2$ の元 $(0,1),(2,1)$ の $2$ 個から選べる．よって $4\\cdot2=\\boldsymbol8$．\n\n\\textbf{二面体群の場合}　$D_4=\\langle r,s\\mid r^4=s^2=1,\\ srs=r^{-1}\\rangle$．位数 $4$ の元は $r,r^{-1}$ だけなので，$r$ の行き先は $2$ 通り．$s$ の行き先は，$\\langle r\\rangle$ に入らない元 $r^is$ の $4$ 通りで，どの組合せも関係式をみたし，$D_4$ を生成するので，自己同型を定める．よって $2\\cdot4=\\boldsymbol8$．\n\n\\textbf{四元数群の場合}　$Q_8=\\langle i,j\\mid i^4=1,\\ i^2=j^2,\\ jij^{-1}=i^{-1}\\rangle$．$i$ の行き先は位数 $4$ の元の $6$ 通り，$j$ の行き先 $j'$ は，$i$ の行き先 $i'$ について $\\pm i'$ でない位数 $4$ の元の $4$ 通り．このとき，$i'^2=j'^2=-1$，$j'i'j'^{-1}=-i'=i'^{-1}$ となり，$i',j'$ は $Q_8$ を生成するので，自己同型を定める．よって $6\\cdot4=\\boldsymbol{24}$．"
    }
   ],
   "idea": {
-   "tex": "フラッティーニ商への制限写像．"
+   "tex": "自己同型は，$G/\\Phi$ という $\\mathbb F_p$ 上のベクトル空間の線形変換を引き起こす．核の元は，生成元を同じ剰余類の中で動かすだけで，その動かし方の全体に，固定点なしに作用する．"
   },
   "methods": [],
   "tags": [
@@ -12800,23 +12800,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "非可換な位数 75 の群は位数 25 の元をもたない（$\\mathrm{Aut}(\\mathbb Z/25)$ の位数 20 は 3 で割れない），位数 63 では $\\mathbb Z/7\\rtimes\\mathbb Z/9$ が位数 9 の元をもつ非可換群",
-  "topic": "非可換な位数 75 の群は位数 25 の元をもたない（$\\mathrm{Aut}(\\mathbb Z/25)$ の位数 20 は 3 で割れない），位数 63 では $\\mathbb Z/7\\rtimes\\mathbb Z/9$ が位数 9 の元をもつ非可換群",
+  "theme": "位数75，63の群",
+  "topic": "位数75，63の群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 非可換な位数 75 の群は位数 25 の元をもたないことを示せ．\n  \\item 非可換な位数 75 の群が存在することを示せ．\n  \\item 位数 63 の非可換群で位数 9 の元をもつものを構成せよ．\n\\end{enumerate}"
+   "tex": "$p,q$ は異なる素数とし，$\\mathbb F_p$ を $p$ 個の元からなる体とする．$(\\mathbb Z/p\\mathbb Z)^2$ の自己同型の群は $GL_2(\\mathbb F_p)$ で，位数は $p(p-1)^2(p+1)$ であること，位数 $p^2$ の群は可換であることを用いてよい．\n\\begin{enumerate}\n\\item 位数 $75$ の，可換でない群は，同型を除いてただ1つあることを示せ．\n\\item (1) の群の，各位数の元の個数を求めよ．\n\\item 位数 $63$ の，可換でない群を，同型なものは同じとみなして，すべて求めよ．\n\\item 位数 $p^2q$ の群がすべて可換であるための，$p,q$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $(\\mathbb Z/5)^2\\rtimes\\mathbb Z/3$（$GL_2(\\mathbb F_5)$ の位数 3 の元で作用）　(3) $\\mathbb Z/7\\rtimes\\mathbb Z/9$（生成元が位数 3 の自己同型 $x\\mapsto2x$ で作用）"
+   "tex": "(1) 証明 (2) 位数 $1$ が $1$ 個，位数 $5$ が $24$ 個，位数 $3$ が $50$ 個 (3) $\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/9\\mathbb Z$ と $\\mathbb Z/3\\mathbb Z\\times(\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/3\\mathbb Z)$ の $2$ 種類（どちらも，生成元の1つが $x\\mapsto2x$ として作用する半直積） (4) $p$ が $q-1$ の約数でなく，$q$ が $p^2-1$ の約数でないこと"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_5=1$，シロー 5 が $\\mathbb Z/25$ なら $\\mathbb Z/3$ の作用は $\\mathrm{Aut}(\\mathbb Z/25)\\cong\\mathbb Z/20$ を通り自明で可換．(3) $\\mathrm{Aut}(\\mathbb Z/7)\\cong\\mathbb Z/6$ に位数 3 の元がある．"
+    "tex": "(1) $75=3\\cdot5^2$ で，シロー $5$ 部分群の個数は，$5$ で割って $1$ 余る $3$ の約数なので $1$ である．よって，位数 $25$ の正規部分群 $P$ があり，位数 $3$ の部分群を $\\langle h\\rangle$ とすると，$G=P\\rtimes\\langle h\\rangle$ である．$P\\cong\\mathbb Z/25\\mathbb Z$ なら，自己同型の群の位数は $20$ で $3$ で割れないので，$h$ の作用は自明で，$G$ は可換になる．よって，可換でなければ $P\\cong(\\mathbb Z/5\\mathbb Z)^2$ で，$h$ の作用は，$GL_2(\\mathbb F_5)$ の位数 $3$ の元 $A$ である．\n\n$A^3=E$ で，$x^3-1=(x-1)(x^2+x+1)$．$x^2+x+1$ は $\\mathbb F_5$ に根をもたない（根は位数 $3$ の元だが，$3$ は $4$ の約数でない）ので既約である．$A$ の固有値は $x^3-1$ の根で，$1$ を固有値にもてば，固有多項式は $(x-1)^2$ となる（$\\mathbb F_5$ の外の根は，2つとも固有値になるので）．$x^3-1$ は重根をもたず $A$ は対角化可能だから，$A=E$ となって矛盾する．よって，固有多項式は $x^2+x+1$ で，$v\\ne0$ をとると，$v,Av$ は基底で，$A$ は $\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix}$ と共役である．したがって，$P$ の基底を適当にとれば $A$ はこの行列になり，$G$ は同型を除いて1つに決まる．逆に，この行列は位数 $3$ なので，半直積は可換でない位数 $75$ の群を与える．\n\n(2) $P$ の，単位元以外の $24$ 個の元の位数は $5$ である．$vh$（$v\\in P$）について，$(vh)^3=v\\cdot Av\\cdot A^2v$ で，$E+A+A^2=O$ だから単位元である．$vh^2$ も，$A^2$ が $E+A^2+A^4=O$ をみたすので，同じである．よって，位数は $\\boldsymbol1$ \\textbf{が} $\\boldsymbol1$ \\textbf{個}，$\\boldsymbol5$ \\textbf{が} $\\boldsymbol{24}$ \\textbf{個}，$\\boldsymbol3$ \\textbf{が} $\\boldsymbol{50}$ \\textbf{個}である．\n\n(3) $63=7\\cdot3^2$ で，シロー $7$ 部分群の個数は，$7$ で割って $1$ 余る $9$ の約数なので $1$ である．よって，$G=N\\rtimes H$，$N\\cong\\mathbb Z/7\\mathbb Z$，$H$ の位数は $9$ である．$N$ の自己同型の群は $x\\mapsto kx$ の全体で，位数 $6$ の巡回群だから，可換でないとき，作用 $\\varphi:H\\to\\operatorname{Aut}(N)$ の像は，位数 $3$ の部分群 $\\{1,2,4\\}$ である．\n\n$H\\cong\\mathbb Z/9\\mathbb Z$ のとき，生成元をとりかえて，生成元は $x\\mapsto2x$ として作用するとしてよく（$4$ のときは逆元をとる），群は1つに決まる．$H\\cong(\\mathbb Z/3\\mathbb Z)^2$ のとき，$\\varphi$ の核は位数 $3$ で，核の生成元 $h_1$ と，$x\\mapsto2x$ として作用する $h_2$ が $H$ の基底になるので，$G\\cong\\langle h_1\\rangle\\times(N\\rtimes\\langle h_2\\rangle)$ と決まる．2つは $H$ が異なるので同型でない．よって，$\\boldsymbol{\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/9\\mathbb Z}$ \\textbf{と} $\\boldsymbol{\\mathbb Z/3\\mathbb Z\\times(\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/3\\mathbb Z)}$ の $2$ 種類である．\n\n(4) $p\\mid q-1$ なら，$\\mathbb Z/q\\mathbb Z$ の自己同型の群は位数 $q-1$ の巡回群で，位数 $p$ の元をもつので，可換でない $\\mathbb Z/q\\mathbb Z\\rtimes\\mathbb Z/p\\mathbb Z$ があり，$\\mathbb Z/p\\mathbb Z$ との直積は，位数 $p^2q$ の可換でない群である．$q\\mid p^2-1$ なら，$GL_2(\\mathbb F_p)$ の位数は $q$ で割り切れるので，位数 $q$ の元があり，$(\\mathbb Z/p\\mathbb Z)^2\\rtimes\\mathbb Z/q\\mathbb Z$ は可換でない．\n\nどちらでもないとする．シロー $p$ 部分群の個数は $1$ か $q$ で，$p$ で割って $1$ 余るので $1$ である．シロー $q$ 部分群の個数は $1,p,p^2$ のどれかで，$q$ で割って $1$ 余る．$p$ か $p^2$ なら $q\\mid p^2-1$ となるので，$1$ である．よって，$G$ は，位数 $p^2$ と $q$ の正規部分群の直積で，どちらも可換だから，可換である．条件は，\\textbf{$\\boldsymbol p$ が $\\boldsymbol{q-1}$ の約数でなく，$\\boldsymbol q$ が $\\boldsymbol{p^2-1}$ の約数でないこと}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_5=1$，シロー 5 が $\\mathbb Z/25$ なら $\\mathbb Z/3$ の作用は $\\mathrm{Aut}(\\mathbb Z/25)\\cong\\mathbb Z/20$ を通り自明で可換．(3) $\\mathrm{Aut}(\\mathbb Z/7)\\cong\\mathbb Z/6$ に位数 3 の元がある．"
+   "tex": "(1)(3) では，シロー部分群の個数から半直積の形を導き，作用を与える準同型を分類する．(1) では，$GL_2(\\mathbb F_5)$ の位数 $3$ の元の固有多項式を調べる．"
   },
   "methods": [],
   "tags": [
@@ -12941,23 +12941,23 @@
   "field": "AL-09",
   "level": 2,
   "minutes": 25,
-  "theme": "位数 $175=5^2\\cdot7$ と $245=5\\cdot7^2$ の群は可換で，それぞれ 2 種類",
-  "topic": "位数 $175=5^2\\cdot7$ と $245=5\\cdot7^2$ の群は可換で，それぞれ 2 種類",
+  "theme": "位数 $175$ と $245$ の群",
+  "topic": "位数 $175$ と $245$ の群",
   "statement": {
    "tex": "\\begin{enumerate}\n  \\item 位数 175 の群は $\\mathbb Z/7\\times\\mathbb Z/25$ か $\\mathbb Z/7\\times(\\mathbb Z/5)^2$ に同型であることを示せ．\n  \\item 位数 245 の群を分類せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\mathbb Z/5\\times\\mathbb Z/49$，$\\mathbb Z/5\\times(\\mathbb Z/7)^2$"
+   "tex": "(1) 証明 (2) $\\mathbb Z/5\\times\\mathbb Z/49$ と $\\mathbb Z/5\\times(\\mathbb Z/7)^2$ の2種類"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $n_7\\mid5$，$\\equiv1\\pmod7$ で 1；$n_5\\mid49$，$\\equiv1\\pmod5$ で 1．直積で，位数 $p^2$ の群は可換．"
+    "tex": "\\textbf{共通の準備}　$|G|$ が2つの素数 $p,q$ だけで割れるとし，シロー $p$ 部分群 $P$ とシロー $q$ 部分群 $Q$ がどちらもただ1つとする．このとき $P,Q$ は正規で，$P\\cap Q=\\{1\\}$．$x\\in P$，$y\\in Q$ に対し，$xyx^{-1}y^{-1}$ は $P$ にも $Q$ にも入るので $1$ である．よって $P$ と $Q$ の元は可換で，$|P||Q|=|G|$ だから $G\\cong P\\times Q$．\n\nまた，位数が素数の平方 $p^2$ の群は可換で，$\\mathbb Z/p^2$ か $(\\mathbb Z/p)^2$ に同型である．\n\n(1) $175=5^2\\cdot7$．シロー $7$ 部分群の個数 $n_7$ は $25$ の約数 $1,5,25$ で，$7$ で割った余りは $1,5,4$．$n_7\\equiv1\\pmod7$ だから $n_7=1$．$n_5$ は $7$ の約数 $1,7$ で，$7\\equiv2\\pmod5$ だから $n_5=1$．準備により，$G$ は位数 $7$ の群と位数 $25$ の群の直積で，$\\mathbb Z/7\\times\\mathbb Z/25$ か $\\mathbb Z/7\\times(\\mathbb Z/5)^2$ に同型である．\n\n(2) $245=5\\cdot7^2$．$n_7$ は $5$ の約数 $1,5$ で，$5\\not\\equiv1\\pmod7$ だから $n_7=1$．$n_5$ は $49$ の約数 $1,7,49$ で，$5$ で割った余りは $1,2,4$ だから $n_5=1$．よって $G$ は $\\boldsymbol{\\mathbb Z/5\\times\\mathbb Z/49}$ か $\\boldsymbol{\\mathbb Z/5\\times(\\mathbb Z/7)^2}$ に同型である．前者は位数 $49$ の元をもち，後者はもたないので，2つは同型でない．"
    }
   ],
   "idea": {
-   "tex": "(2) $n_7\\mid5$，$\\equiv1\\pmod7$ で 1；$n_5\\mid49$，$\\equiv1\\pmod5$ で 1．直積で，位数 $p^2$ の群は可換．"
+   "tex": "シロー部分群がどちらもただ1つなら，どちらも正規で，群はその直積になる．位数 $p^2$ の群は可換なので，分類が終わる．"
   },
   "methods": [],
   "tags": [
@@ -13317,23 +13317,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\prod\\mathbb Z/\\bigoplus\\mathbb Z$ の元 $(1!,2!,3!,\\dots)$ の類は全ての $n$ で割り切れる，したがってこの商は有限生成でない",
-  "topic": "$\\prod\\mathbb Z/\\bigoplus\\mathbb Z$ の元 $(1!,2!,3!,\\dots)$ の類は全ての $n$ で割り切れる，したがってこの商は有限生成でない",
+  "theme": "整数の直積を直和で割った群",
+  "topic": "整数の直積を直和で割った群",
   "statement": {
-   "tex": "$Q=\\prod_{\\mathbb N}\\mathbb Z/\\bigoplus_{\\mathbb N}\\mathbb Z$ とする．\n\\begin{enumerate}\n  \\item $x=(1!,2!,3!,\\dots)$ の類が $Q$ で全ての正整数 $n$ で割り切れることを示せ．\n  \\item $Q$ が有限生成でないことを示せ．\n  \\item $Q$ がねじれをもたないことを示せ．\n\\end{enumerate}"
+   "tex": "$P$ を整数の数列 $(x_1,x_2,x_3,\\dots)$ の全体のなす加法群，$S$ を，有限個を除いて $0$ である数列の全体のなす部分群とし，$Q=P/S$ とする．可換群の元 $x$ が正の整数 $n$ で割り切れるとは，$x=ny$ となる元 $y$ があることをいう．\n\\begin{enumerate}\n\\item $Q$ の $0$ でない元の位数は無限であることを示せ．また，数列 $(1!,2!,3!,\\dots)$ の定める $Q$ の元は，$0$ でなく，すべての正の整数で割り切れることを示せ．\n\\item $Q$ は有限生成でないことを示せ．\n\\item $Q$ から整数の加法群 $\\mathbb Z$ への準同型は，$0$ だけであることを示せ．\n\\item $P=S\\oplus D$ となる部分群 $D$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(k!/n)_{k\\ge n}$ と前の有限項の調整で $ny\\equiv x$　(3) $ny\\in\\bigoplus$ なら $y$ の成分はほとんど全て 0"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 有限生成可換群の非零元は無限に割り切れない（ねじれのない部分は自由）．"
+    "tex": "(1) $x\\in P$ の類が，$n\\ge1$ について $n$ 倍すると $0$ になるとする．$nx\\in S$ なので，有限個を除いて $nx_k=0$，すなわち $x_k=0$ で，$x\\in S$．よって，$0$ でない元の位数は無限である．\n\n$x_k=k!$ とする．$x_k\\ne0$ なので，$x$ の類は $0$ でない．$n\\ge1$ に対し，$k\\ge n$ で $y_k=\\frac{k!}n$，$k<n$ で $y_k=0$ とすると，$y\\in P$ で，$x-ny$ は有限個を除いて $0$ だから，$Q$ で $x=ny$ である．\n\n(2) $Q$ が有限生成なら，(1) の前半から，ねじれのない有限生成可換群なので，ある $r$ について $\\mathbb Z^r$ と同型である．$\\mathbb Z^r$ の元 $(c_1,\\dots,c_r)\\ne0$ は，$n>\\max|c_i|$ である $n$ で割り切れないので，(1) の後半に反する．\n\n(3) $f:P\\to\\mathbb Z$ を，$S$ の上で $0$ である準同型とし，$f=0$ を示せばよい．$x\\in P$ とする．$2^n$ と $3^n$ は互いに素なので，$x_n=2^na_n+3^nb_n$ となる整数 $a_n,b_n$ がある．$u=(2^na_n)$，$v=(3^nb_n)$ とおくと，$x=u+v$ である．どの $k\\ge1$ についても，$u$ のはじめの $k-1$ 項を $0$ に替えた数列 $u'$ は，$u-u'\\in S$ で，すべての項が $2^k$ の倍数だから，$u'=2^kw$（$w\\in P$）と書ける．よって $f(u)=f(u')=2^kf(w)$ は $2^k$ の倍数である．$k$ は任意なので $f(u)=0$．同じように，$f(v)$ はすべての $3^k$ の倍数なので $f(v)=0$．よって $f(x)=0$．\n\n(4) $P=S\\oplus D$ とすると，$D\\cong P/S=Q$ なので，(1) から，$D$ は，すべての正の整数で割り切れる，$0$ でない元 $x$ をもつ．$D\\subset P$ なので，$x$ の各項 $x_k$ は，すべての正の整数で割り切れる整数，すなわち $0$ である．よって $x=0$ となり，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(2) 有限生成可換群の非零元は無限に割り切れない（ねじれのない部分は自由）．"
+   "tex": "$Q$ では，数列のはじめの有限個の項は自由に変えられる．(3) では，どの整数列も $x_n=2^na_n+3^nb_n$ と書けることを使う．"
   },
   "methods": [],
   "tags": [
@@ -13740,23 +13740,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 30 の群はシロー 3, 5 部分群がともに正規で $\\mathbb Z/15$ を正規部分群にもち，$\\mathbb Z/30,D_{15},\\mathbb Z/3\\times D_5,\\mathbb Z/5\\times S_3$ の 4 種",
-  "topic": "位数 30 の群はシロー 3, 5 部分群がともに正規で $\\mathbb Z/15$ を正規部分群にもち，$\\mathbb Z/30,D_{15},\\mathbb Z/3\\times D_5,\\mathbb Z/5\\times S_3$ の 4 種",
+  "theme": "位数30の群の分類",
+  "topic": "位数30の群の分類",
   "statement": {
    "tex": "$G$ を位数 30 の群とする．\n\\begin{enumerate}\n  \\item シロー 3 部分群とシロー 5 部分群の少なくとも一方が正規であることを示せ．\n  \\item 両方とも正規であり，$G$ は位数 15 の巡回正規部分群をもつことを示せ．\n  \\item 位数 30 の群を同型を除いてすべて挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 下の解説　(3) $\\mathbb Z/30$，$D_{15}$，$\\mathbb Z/3\\times D_5$，$\\mathbb Z/5\\times S_3$"
+   "tex": "(1)(2) 証明 (3) $\\mathbb Z/30\\mathbb Z$，$D_{15}$，$\\mathbb Z/3\\mathbb Z\\times D_5$，$\\mathbb Z/5\\mathbb Z\\times S_3$ の4種（$D_n$ は位数 $2n$ の二面体群）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_3\\in\\{1,10\\}$，$n_5\\in\\{1,6\\}$．両方とも 1 でなければ位数 3 の元 20 個と位数 5 の元 24 個で 30 を超える．\n(2) 一方が正規なら $P_3P_5$ は位数 15 の部分群（位数 15 の群は巡回），指数 2 で正規．その特性部分群として $P_3,P_5$ も正規．\n(3) $G=\\mathbb Z/15\\rtimes\\mathbb Z/2$，作用は $\\mathrm{Aut}(\\mathbb Z/15)\\cong(\\mathbb Z/15)^\\times$ の位数 1 または 2 の元 $1,-1,4,11$ の 4 通り．"
+    "tex": "位数 $3,5$ のシロー部分群の個数を $n_3,n_5$ とする．\n\n(1) シローの定理から，$n_3$ は $10$ の約数で $n_3\\equiv1\\pmod3$ なので $n_3=1,10$．$n_5$ は $6$ の約数で $n_5\\equiv1\\pmod5$ なので $n_5=1,6$．どちらも $1$ でないとすると，$n_3=10$，$n_5=6$ である．素数位数の相異なる部分群は単位元だけを共有するので，位数3の元は $10\\cdot2=20$ 個，位数5の元は $6\\cdot4=24$ 個あり，合わせて $44>30$ となって矛盾する．よって，$n_3=1$ または $n_5=1$ で，少なくとも一方は正規である．\n\n(2) $P$ を位数3，$Q$ を位数5のシロー部分群とする．(1) から一方は正規なので，$H=PQ$ は部分群で，$P\\cap Q=\\{1\\}$ から位数は $15$．指数が $2$ なので，$H$ は $G$ の正規部分群である．\n\n$H$ の中では，位数3の部分群の個数は $5$ の約数で $3$ を法として $1$，位数5の部分群の個数は $3$ の約数で $5$ を法として $1$ なので，どちらも $1$ 個である．$g\\in G$ について，$gPg^{-1}$ は $gHg^{-1}=H$ の位数3の部分群だから，$gPg^{-1}=P$．よって $P$ は $G$ で正規で，$Q$ も同じである．また，$H=P\\times Q\\cong\\mathbb Z/3\\mathbb Z\\times\\mathbb Z/5\\mathbb Z\\cong\\mathbb Z/15\\mathbb Z$ で，$H$ は位数15の巡回正規部分群である．\n\n(3) $H=\\langle a\\rangle$ とし，位数2の元 $b$ をとる（コーシーの定理）．$b\\notin H$ なので $G=H\\cup Hb$ で，$bab^{-1}=a^m$ と書ける．$b^2=1$ から $m^2\\equiv1\\pmod{15}$，すなわち $m\\equiv\\pm1\\pmod3$，$m\\equiv\\pm1\\pmod5$ で，$m\\equiv1,14,4,11\\pmod{15}$ の4通りである．$m$ が決まれば $G$ の積の規則が決まる．$H=\\langle a^5\\rangle\\times\\langle a^3\\rangle$（位数3と5）への $b$ の作用を見ると\n\n・$m=1$：$b$ は $a$ と可換で，$G\\cong\\boldsymbol{\\mathbb Z/30\\mathbb Z}$．\n\n・$m=14$：$bab^{-1}=a^{-1}$ で，$G\\cong\\boldsymbol{D_{15}}$．\n\n・$m=4$：位数3の部分とは可換，位数5の部分は逆元に写すので，$G\\cong\\boldsymbol{\\mathbb Z/3\\mathbb Z\\times D_5}$．\n\n・$m=11$：位数5の部分とは可換，位数3の部分は逆元に写すので，$G\\cong\\boldsymbol{\\mathbb Z/5\\mathbb Z\\times S_3}$．\n\n中心の位数は順に $30,1,3,5$ なので，どの2つも同型でない．よって，位数30の群は，この4種である．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_3\\in\\{1,10\\}$，$n_5\\in\\{1,6\\}$．両方とも 1 でなければ位数 3 の元 20 個と位数 5 の元 24 個で 30 を超える．\n(2) 一方が正規なら $P_3P_5$ は位数 15 の部分群（位数 15 の群は巡回），指数 2 で正規．その特性部分群として $P_3,P_5$ も正規．\n(3) $G=\\mathbb Z/15\\rtimes\\mathbb Z/2$，作用は $\\mathrm{Aut}(\\mathbb Z/15)\\cong(\\mathbb Z/15)^\\times$ の位数 1 または 2 の元 $1,-1,4,11$ の 4 通り．"
+   "tex": "シロー部分群が多いと，位数3や5の元が多くなりすぎて，30個に収まらない．位数15の巡回正規部分群が見つかれば，残りは，位数2の元がその上にどう作用するかだけで決まる．"
   },
   "methods": [],
   "tags": [
@@ -14633,23 +14633,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 $105=3\\cdot5\\cdot7$：$n_5=21,n_7=15$ は同時に起こらず位数 35 の巡回正規部分群をもつ，群は $\\mathbb Z/105$ と $\\mathbb Z/35\\rtimes\\mathbb Z/3$（$\\mathbb Z/7$ に作用）の 2 種",
-  "topic": "位数 $105=3\\cdot5\\cdot7$：$n_5=21,n_7=15$ は同時に起こらず位数 35 の巡回正規部分群をもつ，群は $\\mathbb Z/105$ と $\\mathbb Z/35\\rtimes\\mathbb Z/3$（$\\mathbb Z/7$ に作用）の 2 種",
+  "theme": "位数105の群の分類",
+  "topic": "位数105の群の分類",
   "statement": {
-   "tex": "位数 105 の群 $G$ について，\n\\begin{enumerate}\n  \\item シロー 5 部分群とシロー 7 部分群の少なくとも一方は正規であることを示せ．\n  \\item $G$ は位数 35 の巡回正規部分群をもつことを示せ．\n  \\item 位数 105 の群を同型を除いて求めよ．\n\\end{enumerate}"
+   "tex": "$G$ を位数 $105=3\\cdot5\\cdot7$ の群とする．\n\\begin{enumerate}\n\\item $G$ のシロー $5$ 部分群とシロー $7$ 部分群の少なくとも一方は，$G$ の正規部分群であることを示せ．\n\\item $G$ は，位数 $35$ の巡回群を正規部分群にもつことを示せ．\n\\item 位数 $105$ の群を，同型を除いてすべて求めよ．\n\\item 可換でない位数 $105$ の群の，位数 $3$ の元の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 下の解説　(3) $\\mathbb Z/105$，$\\mathbb Z/35\\rtimes\\mathbb Z/3$（$\\mathbb Z/3$ が $\\mathbb Z/7$ に非自明，$\\mathbb Z/5$ に自明に作用）"
+   "tex": "(1)(2) 証明 (3) 位数 $105$ の巡回群と，$\\mathbb Z/5\\mathbb Z\\times H$（$H$ は位数 $21$ の可換でない群）の2つ (4) $14$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_5\\in\\{1,21\\}$，$n_7\\in\\{1,15\\}$．両方大きいと $84+90>105$．\n(2) $P_7$ が正規なら $G/P_7$（位数 15）は巡回で，$P_5P_7/P_7$ は正規．$P_5$ が正規なら $G/P_5$（位数 21）のシロー 7 部分群は正規で，$P_5P_7/P_5$ は正規．いずれも $P_5P_7$ は位数 35 の正規部分群で，位数 35 の群は巡回．\n(3) $\\mathrm{Aut}(\\mathbb Z/5)$ は位数 4 で $\\mathbb Z/3$ の作用は自明．"
+    "tex": "$P_5,P_7$ をシロー $5$，$7$ 部分群とし，個数を $n_5,n_7$ とする．\n\n(1) シローの定理から，$n_5$ は $21$ の約数で $5$ で割ると $1$ 余るので，$1$ か $21$．$n_7$ は $15$ の約数で $7$ で割ると $1$ 余るので，$1$ か $15$．どちらも $1$ でないとすると，位数 $5$ の元は $21\\cdot4=84$ 個，位数 $7$ の元は $15\\cdot6=90$ 個あり，合わせて $105$ 個を超えるので矛盾する．よって，少なくとも一方は $1$ で，そのシロー部分群は正規である．\n\n(2) $P_5$ と $P_7$ の一方は正規なので，$N=P_5P_7$ は位数 $35$ の部分群である．$N$ が正規であることを示す．$P_7$ が正規なら，$G/P_7$ は位数 $15$ の群で，シロー $5$ 部分群の個数は $3$ の約数で $5$ で割ると $1$ 余るから $1$ である．よって $N/P_7$ は正規で，$N$ も $G$ の正規部分群である．$P_5$ が正規なら，$G/P_5$ は位数 $21$ の群で，シロー $7$ 部分群の個数は $3$ の約数で $7$ で割ると $1$ 余るから $1$ である．よって，同じように $N$ は正規である．\n\n位数 $35$ の群 $N$ では，シロー $5$ 部分群の個数は $7$ の約数で $5$ で割ると $1$ 余り，シロー $7$ 部分群の個数は $5$ の約数で $7$ で割ると $1$ 余るので，どちらも $1$ である．よって，$N$ は $P_5$ と $P_7$ の直積で，$\\mathbb Z/35\\mathbb Z$ と同型である．\n\n(3) $N$ の位数 $5$，$7$ の部分群は1つずつなので，$G$ の元による共役で変わらず，$P_5,P_7$ はどちらも $G$ で正規である．$z$ を位数 $3$ の元とすると，$G$ は $N$ と $z$ で生成される．$z$ による共役は，$P_5,P_7$ の自己同型を与え，その位数は $3$ の約数である．$\\operatorname{Aut}(P_5)$ の位数は $4$ なので，$z$ は $P_5$ の元と交換する．$P_7$ の生成元を $y$ とすると，$zyz^{-1}=y^k$，$k^3\\equiv1\\pmod7$ で，$k\\equiv1,2,4$ である．\n\n・$k\\equiv1$ のとき，$z$ は $N$ の元と交換するので，$G$ は可換で，位数 $105$ の巡回群である．\n\n・$k\\equiv2$ または $4$ のとき，$z^2yz^{-2}=y^{k^2}$ で，$2^2\\equiv4$，$4^2\\equiv2$ なので，$z$ を $z^2$ に変えれば $k=2$ としてよい．$y,z$ の生成する位数 $21$ の部分群を $H$ とすると，$H$ は $y^7=z^3=1$，$zyz^{-1}=y^2$ で決まり，可換でない．$P_5$ の元は $H$ の元と交換し，$P_5\\cap H=\\{1\\}$ なので，$G=P_5\\times H$ である．\n\n$2^3\\equiv1\\pmod7$ なので，$\\mathbb Z/7\\mathbb Z$ の $2$ 倍写像は位数 $3$ の自己同型で，$H$ は半直積 $\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/3\\mathbb Z$ として実際にある．よって，位数 $105$ の群は，\\textbf{巡回群}と，$\\boldsymbol{\\mathbb Z/5\\mathbb Z\\times H}$（$H$ は位数 $21$ の可換でない群）の2つである．\n\n(4) $G=\\mathbb Z/5\\mathbb Z\\times H$ の位数 $3$ の元は，$H$ の位数 $3$ の元である．$H$ のシロー $3$ 部分群の個数は $7$ の約数で $3$ で割ると $1$ 余るので，$1$ か $7$ である．$1$ なら，$H$ は正規なシロー部分群の直積となり可換なので，$7$ である．位数 $3$ の部分群どうしの共通部分は単位元だけなので，位数 $3$ の元は $7\\cdot2=\\boldsymbol{14}$ 個である．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_5\\in\\{1,21\\}$，$n_7\\in\\{1,15\\}$．両方大きいと $84+90>105$．\n(2) $P_7$ が正規なら $G/P_7$（位数 15）は巡回で，$P_5P_7/P_7$ は正規．$P_5$ が正規なら $G/P_5$（位数 21）のシロー 7 部分群は正規で，$P_5P_7/P_5$ は正規．いずれも $P_5P_7$ は位数 35 の正規部分群で，位数 35 の群は巡回．\n(3) $\\mathrm{Aut}(\\mathbb Z/5)$ は位数 4 で $\\mathbb Z/3$ の作用は自明．"
+   "tex": "シロー部分群の個数が大きいと，位数 $5$ と位数 $7$ の元だけで $105$ 個を超えてしまう．位数 $35$ の正規部分群が見つかれば，位数 $3$ の元がその上にどう作用するかで，群の構造が決まる．"
   },
   "methods": [],
   "tags": [
@@ -14727,23 +14727,23 @@
   "field": "AL-09",
   "level": 3,
   "minutes": 30,
-  "theme": "位数 $3p$ の群の分類：$p\\equiv1\\pmod3$ なら 2 種（$57=3\\cdot19$ で $\\mathbb Z/57$ と $\\mathbb Z/19\\rtimes\\mathbb Z/3$），$p\\not\\equiv1$ なら巡回のみ（$51=3\\cdot17$）",
-  "topic": "位数 $3p$ の群の分類：$p\\equiv1\\pmod3$ なら 2 種（$57=3\\cdot19$ で $\\mathbb Z/57$ と $\\mathbb Z/19\\rtimes\\mathbb Z/3$），$p\\not\\equiv1$ なら巡回のみ（$51=3\\cdot17$）",
+  "theme": "位数 $3p$ の群",
+  "topic": "位数 $3p$ の群",
   "statement": {
    "tex": "$p>3$ を素数とする．\n\\begin{enumerate}\n  \\item 位数 $3p$ の群でシロー $p$ 部分群が正規であることを示せ．\n  \\item 位数 57 の群を同型を除いて分類せよ．\n  \\item 位数 51 の群はすべて巡回群であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $n_p\\mid3$，$n_p\\equiv1\\pmod p$　(2) $\\mathbb Z/57$，$\\mathbb Z/19\\rtimes\\mathbb Z/3$　(3) $17\\not\\equiv1\\pmod3$"
+   "tex": "(1) 証明 (2) $\\mathbb Z/57$ と，非可換な $\\mathbb Z/19\\rtimes\\mathbb Z/3$ の2種類 (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\mathrm{Aut}(\\mathbb Z/19)\\cong\\mathbb Z/18$ は位数 3 の元をもち，非自明な作用は（生成元の取り替えで）1 通り．\n(3) 作用は自明，あるいは $n_3\\mid17$，$n_3\\equiv1\\pmod3$ から $n_3=1$．"
+    "tex": "(1) シロー $p$ 部分群の個数 $n_p$ は $3$ の約数で，$n_p\\equiv1\\pmod p$．$n_p=3$ なら $p\\mid2$ となり，$p>3$ に反する．よって $n_p=1$ で，シロー $p$ 部分群は正規である．\n\n(2) $57=3\\cdot19$．(1) により，位数 $19$ の部分群 $P\\cong\\mathbb Z/19$ は正規である．位数 $3$ の部分群 $\\langle t\\rangle$ をとると，$P\\cap\\langle t\\rangle=\\{1\\}$ で $G=P\\rtimes\\langle t\\rangle$．$t$ の共役による作用は，準同型 $\\varphi:\\langle t\\rangle\\to\\operatorname{Aut}(\\mathbb Z/19)\\cong(\\mathbb Z/19)^\\times$ で決まる．\n\n$(\\mathbb Z/19)^\\times$ は位数 $18$ の巡回群なので，位数が $3$ の約数である元は，ただ1つの位数 $3$ の部分群 $\\{1,7,11\\}$ の元である（$7^2=49\\equiv11$，$7^3\\equiv77\\equiv1$）．\n\n・$\\varphi(t)=1$：$G\\cong\\mathbb Z/19\\times\\mathbb Z/3\\cong\\boldsymbol{\\mathbb Z/57}$．\n\n・$\\varphi(t)=7$ または $11$：$11\\equiv7^2$ なので，$\\varphi(t)=11$ のとき，生成元を $t'=t^2$ に取りかえると $\\varphi(t')=11^2\\equiv7$ となる．よってどちらの場合も同じ群になる．逆に，$7^3\\equiv1\\pmod{19}$ なので，$t\\mapsto(a\\mapsto7a)$ は準同型 $\\mathbb Z/3\\to\\operatorname{Aut}(\\mathbb Z/19)$ を定め，この半直積 $\\boldsymbol{\\mathbb Z/19\\rtimes\\mathbb Z/3}$ は実際に存在する．作用が自明でないので非可換で，$\\mathbb Z/57$ と同型でない．\n\n(3) $51=3\\cdot17$．(2) と同じ記号で，$\\varphi:\\langle t\\rangle\\to(\\mathbb Z/17)^\\times$ の像の位数は，$3$ と $16$ の公約数なので $1$ である．よって作用は自明で，$G\\cong\\mathbb Z/17\\times\\mathbb Z/3\\cong\\mathbb Z/51$ となり，巡回群である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\mathrm{Aut}(\\mathbb Z/19)\\cong\\mathbb Z/18$ は位数 3 の元をもち，非自明な作用は（生成元の取り替えで）1 通り．\n(3) 作用は自明，あるいは $n_3\\mid17$，$n_3\\equiv1\\pmod3$ から $n_3=1$．"
+   "tex": "正規なシロー $p$ 部分群への，位数 $3$ の群の作用を調べる．$\\operatorname{Aut}(\\mathbb Z/p)$ の位数は $p-1$ なので，非自明な作用があるかどうかは $3\\mid p-1$ で決まる．"
   },
   "methods": [],
   "tags": [
@@ -15291,23 +15291,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Z^2$ の 4 点集合への作用：可換な置換の組で $24\\times5=120$ 個，推移的なものは正則な位数 4 の可換部分群（$\\mathbb Z/4$ が 3 個，$V_4$ が 1 個）を生成する組で 42 個",
-  "topic": "$\\mathbb Z^2$ の 4 点集合への作用：可換な置換の組で $24\\times5=120$ 個，推移的なものは正則な位数 4 の可換部分群（$\\mathbb Z/4$ が 3 個，$V_4$ が 1 個）を生成する組で 42 個",
+  "theme": "$\\mathbb Z^2$ の有限集合への作用",
+  "topic": "$\\mathbb Z^2$ の有限集合への作用",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb Z$ の $\\{1,2,3,4\\}$ への作用の個数と，推移的なものの個数を求めよ．\n  \\item $\\mathbb Z^2$ の作用が可換な置換の組と 1 対 1 であることを示し，個数を求めよ．\n  \\item 推移的な $\\mathbb Z^2$ 作用の個数を求めよ．\n\\end{enumerate}"
+   "tex": "$X_n=\\{1,2,\\dots,n\\}$ とし，$S_n$ を $X_n$ の置換の全体の群とする．群の作用が推移的であるとは，どの2点も，群のある元で移り合うことをいう．作用は，$X_n$ の番号のつけかえで移り合うものも，写像として異なれば区別する．\n\\begin{enumerate}\n\\item $G$ を有限群とする．$gh=hg$ をみたす $(g,h)\\in G\\times G$ の個数は，$G$ の位数と，$G$ の共役類の個数との積に等しいことを示せ．\n\\item $\\mathbb Z^2$ の $X_4$ への作用の個数を求めよ．\n\\item $\\mathbb Z^2$ の，指数が $n$ の部分群の個数を，$n$ の正の約数を用いて表せ．\n\\item $\\mathbb Z^2$ の $X_n$ への推移的な作用の個数を求めよ．また，(2) の作用のうち，推移的でないものの個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 24，6　(2) $|G|\\cdot(\\text{共役類の数})=24\\cdot5=120$　(3) 42"
+   "tex": "(1) 証明 (2) $120$ (3) $n$ の正の約数の和 $\\sigma(n)$ (4) $(n-1)!\\,\\sigma(n)$，$78$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 推移的な可換群は位数 4 で正則．$\\mathbb Z/4$（3 個）を生成する組 $16-4=12$ 個ずつ，$V_4$ を生成する組 6 個．$36+6=42$．"
+    "tex": "(1) $g$ と可換な元の全体を $Z(g)$，$g$ の共役類を $C(g)$ とすると，$|Z(g)|=\\frac{|G|}{|C(g)|}$ である．組の個数は $\\sum_g|Z(g)|=|G|\\sum_g\\frac1{|C(g)|}$ で，1つの共役類 $C$ についての $\\frac1{|C|}$ の和は $1$ だから，$\\sum_g\\frac1{|C(g)|}$ は共役類の個数である．\n\n(2) $\\mathbb Z^2$ の作用は，準同型 $\\rho:\\mathbb Z^2\\to S_4$ と同じで，$\\rho$ は，可換な2つの元 $\\rho(1,0),\\rho(0,1)$ で決まり，逆に，可換な2つの元 $g,h$ から，$\\rho(a,b)=g^ah^b$ により $\\rho$ が決まる．$S_4$ の共役類は，巡回置換の長さの組 $4$，$3+1$，$2+2$，$2+1+1$，$1+1+1+1$ に対応して $5$ 個なので，(1) から $24\\cdot5=\\boldsymbol{120}$ である．\n\n(3) $H$ を指数 $n$ の部分群とする．$H$ の第1成分への射影の像を $a\\mathbb Z$，$H$ と $\\{0\\}\\times\\mathbb Z$ の共通部分を $\\{0\\}\\times d\\mathbb Z$ とする（指数が有限なので，$a,d>0$ ととれる）．$(a,b)\\in H$ となる $b$ は，$d$ の倍数を除いて1つに決まるので，$0\\le b<d$ とすると1つに決まり，$H$ は $(a,b)$ と $(0,d)$ で生成される．$\\mathbb Z^2$ の各元は，$H$ を法として，$(i,j)$（$0\\le i<a$，$0\\le j<d$）のちょうど1つと合同なので，$H$ の指数は $ad$ である．逆に，$ad=n$，$0\\le b<d$ をみたす $(a,b,d)$ から，このような $H$ が定まり，異なる組は異なる $H$ を与える．よって，個数は，$n$ の正の約数 $d$ についての $d$ の和，すなわち，\\textbf{$\\boldsymbol n$ の正の約数の和 $\\boldsymbol{\\sigma(n)}$} である．\n\n(4) 推移的な作用に対し，点 $1$ を動かさない元の全体 $H$ は，指数 $n$ の部分群で，$v+H\\mapsto v\\cdot1$ は，$\\mathbb Z^2/H$ から $X_n$ への全単射で，$H$ を $1$ に移し，作用と両立する．逆に，指数 $n$ の部分群 $H$ と，$H$ を $1$ に移す全単射 $\\mathbb Z^2/H\\to X_n$ から，推移的な作用で，$1$ を動かさない元の全体が $H$ であるものが定まる．$H$ を決めると，このような全単射は $(n-1)!$ 個あり，異なる全単射は異なる作用を与える（作用から，全単射 $v+H\\mapsto v\\cdot1$ が定まるので）．よって，個数は $\\boldsymbol{(n-1)!\\,\\sigma(n)}$ である．\n\n$n=4$ のとき $3!\\cdot(1+2+4)=42$ なので，推移的でないものは $120-42=\\boldsymbol{78}$ 個である．"
    }
   ],
   "idea": {
-   "tex": "(3) 推移的な可換群は位数 4 で正則．$\\mathbb Z/4$（3 個）を生成する組 $16-4=12$ 個ずつ，$V_4$ を生成する組 6 個．$36+6=42$．"
+   "tex": "(1) では，$g$ を固定したときの $h$ の個数を，$g$ の共役類の元の個数で表す．(4) では，点 $1$ を動かさない元の全体を $H$ とし，$H$ を決めたときの作用の個数を数える．"
   },
   "methods": [],
   "tags": [
@@ -15432,23 +15432,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "巡回数：位数 $255=3\\cdot5\\cdot17$ の群は巡回（$P_{17}$ 正規，$G/P_{17}$ は巡回，$\\mathrm{Aut}(\\mathbb Z/17)$ の位数 16 と 15 が互いに素），$\\gcd(n,\\varphi(n))=1$ の判定，$21$ は $\\mathbb Z/7\\rtimes\\mathbb Z/3$ がある",
-  "topic": "巡回数：位数 $255=3\\cdot5\\cdot17$ の群は巡回（$P_{17}$ 正規，$G/P_{17}$ は巡回，$\\mathrm{Aut}(\\mathbb Z/17)$ の位数 16 と 15 が互いに素），$\\gcd(n,\\varphi(n))=1$ の判定，$21$ は $\\mathbb Z/7\\rtimes\\mathbb Z/3$ がある",
+  "theme": "異なる3つの素数の積を位数とする群",
+  "topic": "異なる3つの素数の積を位数とする群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 255 の群が巡回群であることを示せ．\n  \\item 位数 33 の群が巡回であることと，位数 21 では非可換群があることを示せ．\n  \\item 「位数 $n$ の群がすべて巡回 $\\iff\\gcd(n,\\varphi(n))=1$」を認めて，$15,21,255$ を判定せよ．\n\\end{enumerate}"
+   "tex": "$p<q<r$ を素数とし，$G$ を位数 $pqr$ の群とする．素数 $l$ について，位数 $l$ の巡回群の自己同型群は，位数 $l-1$ の巡回群である．シローの定理を用いてよい．\n\\begin{enumerate}\n\\item $G$ の，位数が $p,q,r$ の部分群のうち，少なくとも1つは正規部分群であることを示せ．\n\\item $G$ の位数 $r$ の部分群は正規部分群であることを示せ．\n\\item 位数 $255$ の群は巡回群であることを示せ．\n\\item 位数 $273$ の群は，同型なものを同じとみなすと何個あるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 下の解説　(2) $11\\not\\equiv1\\pmod3$；$7\\equiv1\\pmod3$ で $\\mathbb Z/7\\rtimes\\mathbb Z/3$　(3) 巡回，非巡回あり，巡回"
+   "tex": "(1)(2)(3) 証明 (4) $5$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_{17}\\mid15$，$\\equiv1\\pmod{17}$ で $n_{17}=1$．$G/P_{17}$ は位数 15 で巡回．$G=P_{17}\\rtimes C_{15}$ の作用は $C_{15}\\to\\mathrm{Aut}(\\mathbb Z/17)\\cong\\mathbb Z/16$ で自明．\n(3) $\\varphi(255)=128$．"
+    "tex": "位数が素数 $l$ の部分群の個数を $n_l$ とする．$n_l$ は $\\frac{pqr}l$ の約数で，$n_l\\equiv1\\pmod l$ である．$n_l=1$ なら，その部分群は正規である．\n\n(1) $n_p,n_q,n_r$ がどれも $1$ でないとする．$n_r$ は $pq$ の約数で，$p,q<r$ は $r$ を法として $1$ と合同でないので，$n_r=pq$．$n_q$ は $pr$ の約数で，$p<q$ は $q$ を法として $1$ と合同でないので，$n_q\\ge r$．$n_p$ は $qr$ の約数なので $n_p\\ge q$．位数が素数の異なる部分群の共通部分は単位元だけなので，単位元と，位数が $r,q,p$ の元の個数の和は\n\\[1+pq(r-1)+r(q-1)+q(p-1)=pqr+(q-1)(r-1)>pqr\\]\n以上となり，矛盾する．\n\n(2) $n_r\\ne1$ とする．(1) から，位数が $p$ か $q$ の正規部分群 $N$ がある．$G/N$ の位数は $qr$ か $pr$ で，位数 $r$ の部分群の個数は，$r$ より小さい素数の約数で $r$ を法として $1$ と合同だから，$1$ である．その $G$ への逆像 $H$ は，$G$ の正規部分群で，位数は $pr$ か $qr$ である．同じ理由で，$H$ の位数 $r$ の部分群 $R$ はただ1つである．$g\\in G$ について $gRg^{-1}\\subset gHg^{-1}=H$ も位数 $r$ なので $gRg^{-1}=R$ となり，$R$ は $G$ の正規部分群で，$n_r=1$．矛盾する．\n\n(3) $255=3\\cdot5\\cdot17$．(2) から，位数 $17$ の部分群 $R$ は正規である．共役による $G$ から $R$ の自己同型群（位数 $16$）への準同型の像の位数は，$255$ と $16$ の公約数で $1$ だから，$R$ は $G$ の中心に含まれる．$G/R$ は位数 $15$ で，位数 $5$ の部分群の個数（$3$ の約数で $5$ を法として $1$）も，位数 $3$ の部分群の個数（$5$ の約数で $3$ を法として $1$）も $1$ なので，正規な巡回部分群の直積で，巡回群である．中心に含まれる部分群 $R$ による剰余群が巡回群なので，$G$ は可換で，位数 $3,5,17$ の元の積は位数 $255$ だから，巡回群である．\n\n(4) $273=3\\cdot7\\cdot13$．(2) から，位数 $13$ の部分群は正規である．$n_7$ は $39$ の約数で $7$ を法として $1$ と合同だから，$1,3,13,39$ のうち $1$ である．よって，2つの正規部分群の直積 $N$ は，位数 $91$ の巡回群で，$G$ の正規部分群である．$N=\\langle a\\rangle$ とし，$g$ を位数 $3$ の元とすると，$gag^{-1}=a^s$，$s^3\\equiv1\\pmod{91}$．$G$ は，$a,g$ と $s$ で決まる．逆に，$s^3\\equiv1\\pmod{91}$ をみたすどの $s$ についても，半直積として，このような群がある．\n\n$7$ を法としても $13$ を法としても，$s^3\\equiv1$ の解は $3$ 個（$3$ は $6$ と $12$ の約数）なので，$91$ を法とする解は $9$ 個である．$s$ で決まる群を $G_s$ とする．$g$ を $g^{-1}$ に替えると，$s$ は $s^{-1}$ に替わるので，$G_s\\cong G_{s^{-1}}$．逆に，$G_s\\cong G_{s'}$ なら，$N$ は位数 $91$ のただ1つの部分群だから（位数が $7$ と $13$ の部分群は1つずつで，それらで生成される），同型で $N$ は $N$ に写り，$g$ は，$g^{\\pm1}$ と $N$ の元の積に写る．$N$ は可換なので，$N$ への共役の作用を比べて $s'\\equiv s^{\\pm1}$．よって，$s=1$ の群が $1$ 個，ほかの $8$ 個の $s$ は，$s\\ne s^{-1}$（$s^2\\equiv1$ なら $s\\equiv1$）だから2個ずつ組になって $4$ 個で，合わせて $\\boldsymbol5$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_{17}\\mid15$，$\\equiv1\\pmod{17}$ で $n_{17}=1$．$G/P_{17}$ は位数 15 で巡回．$G=P_{17}\\rtimes C_{15}$ の作用は $C_{15}\\to\\mathrm{Aut}(\\mathbb Z/17)\\cong\\mathbb Z/16$ で自明．\n(3) $\\varphi(255)=128$．"
+   "tex": "(1) では，どれも正規でないとして，位数が $p,q,r$ の元の個数を数える．(4) では，$273=3\\cdot7\\cdot13$ で，位数 $91$ の巡回群への位数 $3$ の元の作用を調べる．"
   },
   "methods": [],
   "tags": [
@@ -15667,23 +15667,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数 $147=3\\cdot7^2$ の分類：シロー 7 部分群は正規，アーベル群は $\\mathbb Z/147$ と $\\mathbb Z/3\\times(\\mathbb Z/7)^2$，$3\\mid\\varphi(49)=42$ より非アーベルな $\\mathbb Z/49\\rtimes\\mathbb Z/3$ が存在",
-  "topic": "位数 $147=3\\cdot7^2$ の分類：シロー 7 部分群は正規，アーベル群は $\\mathbb Z/147$ と $\\mathbb Z/3\\times(\\mathbb Z/7)^2$，$3\\mid\\varphi(49)=42$ より非アーベルな $\\mathbb Z/49\\rtimes\\mathbb Z/3$ が存在",
+  "theme": "位数147の群",
+  "topic": "位数147の群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 147 の群のシロー 7 部分群が正規であることを示せ．\n  \\item 位数 147 のアーベル群を同型を除いて列挙せよ．\n  \\item 非アーベル群 $\\mathbb Z/49\\rtimes\\mathbb Z/3$ を構成せよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 位数147の群のシロー $7$ 部分群は正規であることを示せ．\n\\item 位数147のアーベル群を，同型なものを除いてすべて挙げよ．\n\\item 位数147の非アーベル群で，シロー $7$ 部分群が巡回群であるものを1つ構成せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $n_7\\mid3$，$n_7\\equiv1\\pmod7$ で $n_7=1$　(2) $\\mathbb Z/147$，$\\mathbb Z/3\\times\\mathbb Z/7\\times\\mathbb Z/7$　(3) $x\\mapsto18x$（$18^3\\equiv1\\pmod{49}$）"
+   "tex": "(1) 証明 (2) $\\mathbb Z/147\\mathbb Z$，$\\mathbb Z/3\\mathbb Z\\times\\mathbb Z/7\\mathbb Z\\times\\mathbb Z/7\\mathbb Z$ (3) 例：$\\mathbb Z/49\\mathbb Z$ の上の写像 $x\\mapsto18^kx+b$ の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $(\\mathbb Z/49)^\\times$ は位数 42 の巡回群で位数 3 の元 $18,30$ をもつ．"
+    "tex": "(1) シロー $7$ 部分群の個数 $n_7$ は，$147/49=3$ の約数で，$n_7\\equiv1\\pmod7$ をみたす．$1,3$ のうち条件に合うのは $1$ だけなので，$n_7=1$．共役な部分群もシロー $7$ 部分群だから，ただ1つのシロー $7$ 部分群は正規である．\n\n(2) 有限アーベル群の基本定理により，位数147のアーベル群は，位数 $3$ の群と位数 $49$ のアーベル群の直積である．位数 $49$ のアーベル群は $\\mathbb Z/49\\mathbb Z$ と $\\mathbb Z/7\\mathbb Z\\times\\mathbb Z/7\\mathbb Z$ の2つで，位数 $49$ の元の有無で区別される．$3$ と $49$ は互いに素だから，求める群は\n\\[\\boldsymbol{\\mathbb Z/147\\mathbb Z,\\qquad\\mathbb Z/3\\mathbb Z\\times\\mathbb Z/7\\mathbb Z\\times\\mathbb Z/7\\mathbb Z}\\]\nの2つである．\n\n(3) $18^2=324=6\\cdot49+30$，$18\\cdot30=540=11\\cdot49+1$ なので，$18^3\\equiv1\\pmod{49}$．$18\\not\\equiv1$ だから，$\\mathbb Z/49\\mathbb Z$ の単数 $18$ の位数は $3$ である．\n\n$\\mathbb Z/49\\mathbb Z$ から自身への写像\n\\[g_{k,b}(x)=18^kx+b\\qquad(k\\in\\mathbb Z/3\\mathbb Z,\\ b\\in\\mathbb Z/49\\mathbb Z)\\]\nの全体を $G$ とする．$g_{k,b}\\circ g_{l,c}=g_{k+l,\\,18^kc+b}$ なので，$G$ は合成で閉じている．$g_{0,0}$ は恒等写像，$g_{k,b}$ の逆写像は $g_{-k,\\,-18^{-k}b}$ だから，$G$ は群である．$g_{k,b}(0)=b$，$g_{k,b}(1)-g_{k,b}(0)=18^k$ から $k,b$ が決まるので，$|G|=3\\cdot49=147$．\n\n$g_{1,0}\\circ g_{0,1}=g_{1,18}$，$g_{0,1}\\circ g_{1,0}=g_{1,1}$ で，$18\\not\\equiv1\\pmod{49}$ だから，$G$ は非アーベル群である．シロー $7$ 部分群は $\\{g_{0,b}\\}\\cong\\mathbb Z/49\\mathbb Z$ で，巡回群である．"
    }
   ],
   "idea": {
-   "tex": "(3) $(\\mathbb Z/49)^\\times$ は位数 42 の巡回群で位数 3 の元 $18,30$ をもつ．"
+   "tex": "$147=3\\cdot7^2$ なので，シローの定理でシロー $7$ 部分群は1つに決まる．非アーベル群を作るには，位数 $3$ の元が $\\mathbb Z/49\\mathbb Z$ に自明でなく作用すればよく，$3$ 乗して $1$ になる $1$ 以外の単数を探すことになる．"
   },
   "methods": [],
   "tags": [
@@ -15761,23 +15761,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathbb Z/7\\rtimes\\mathbb Z/6$ の分類：作用の像の位数 1,2,3,6 で 4 種類，中心の位数 42,3,2,1 で区別（$\\mathbb Z/42$，$D_7\\times\\mathbb Z/3$，$(\\mathbb Z/7\\rtimes\\mathbb Z/3)\\times\\mathbb Z/2$，$\\mathrm{AGL}(1,7)$）",
-  "topic": "$\\mathbb Z/7\\rtimes\\mathbb Z/6$ の分類：作用の像の位数 1,2,3,6 で 4 種類，中心の位数 42,3,2,1 で区別（$\\mathbb Z/42$，$D_7\\times\\mathbb Z/3$，$(\\mathbb Z/7\\rtimes\\mathbb Z/3)\\times\\mathbb Z/2$，$\\mathrm{AGL}(1,7)$）",
+  "theme": "半直積 $\\mathbb Z/7\\rtimes\\mathbb Z/6$ の分類",
+  "topic": "半直積 $\\mathbb Z/7\\rtimes\\mathbb Z/6$ の分類",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $K$ が巡回群で $\\varphi_1(K)=\\varphi_2(K)$ なら $\\varphi_2=\\varphi_1\\circ\\alpha$（$\\alpha\\in\\mathrm{Aut}K$）となることを示し，$H\\rtimes_{\\varphi_1}K\\cong H\\rtimes_{\\varphi_2}K$ を導け．\n  \\item $\\mathbb Z/7\\rtimes\\mathbb Z/6$ の同型類を列挙せよ．\n  \\item それぞれの中心の位数を求め，互いに同型でないことを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $H$ を群，$K$ を\\textbf{有限}巡回群，$\\varphi_1,\\varphi_2:K\\to\\operatorname{Aut}H$ を準同型とする．$\\varphi_1(K)=\\varphi_2(K)$ ならば，$\\varphi_2=\\varphi_1\\circ\\alpha$ となる $\\alpha\\in\\operatorname{Aut}K$ があることを示し，$H\\rtimes_{\\varphi_1}K\\cong H\\rtimes_{\\varphi_2}K$ を導け．\n\\item 半直積 $\\mathbb Z/7\\rtimes_\\varphi\\mathbb Z/6$ の同型類の個数を求めよ．\n\\item (2) のそれぞれの群の中心の位数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\varphi_i$ は生成元の像で決まり，同じ像の生成元同士は $K$ の自己同型で移る；$(h,k)\\mapsto(h,\\alpha^{-1}(k))$　(2) 像の位数 1,2,3,6 の 4 種類　(3) 42，3，2，1"
+   "tex": "(1) 証明 (2) $4$ 個（$\\varphi$ の像の位数 $1,2,3,6$） (3) 像の位数 $1,2,3,6$ の順に $42,3,2,1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 中心は $\\ker\\varphi$ の部分（$\\mathbb Z/7$ 成分は作用が自明なときだけ中心に入る）．"
+    "tex": "\\textbf{方針}　(1) で「像が同じなら同型」を示して同型類の個数を上から押さえ，(3) の中心の位数で「像の位数が違えば同型でない」ことを示す．\n\n(1) $K=\\langle k\\rangle$ の位数を $n$，$\\varphi_1(K)=\\varphi_2(K)$ の位数を $m$ とする（$m\\mid n$）．$\\varphi_1(k),\\varphi_2(k)$ はどちらもこの巡回群の生成元だから，$\\varphi_2(k)=\\varphi_1(k)^s$，$\\gcd(s,m)=1$ と書ける．\n\n\\textbf{補題}　$s'\\equiv s\\pmod m$，$\\gcd(s',n)=1$ となる $s'$ がある．\n\n（証明）$n$ の素因数のうち，$m$ も $s$ も割らないものすべての積を $t$（なければ $1$）とし，$s'=s+mt$ とする．$q$ を $n$ の素因数とする．$q\\mid m$ なら $q\\nmid s$ なので $q\\nmid s'$．$q\\nmid m$，$q\\nmid s$ なら $q\\mid t$ なので $s'\\equiv s\\not\\equiv0\\pmod q$．$q\\nmid m$，$q\\mid s$ なら $q\\nmid t$ なので $s'\\equiv mt\\not\\equiv0\\pmod q$．よって $\\gcd(s',n)=1$．\n\n$\\alpha(k)=k^{s'}$ は $K$ の自己同型で，$\\varphi_1(\\alpha(k))=\\varphi_1(k)^{s'}=\\varphi_1(k)^s=\\varphi_2(k)$（$\\varphi_1(k)$ の位数は $m$）．よって $\\varphi_2=\\varphi_1\\circ\\alpha$．\n\n$\\Phi:H\\rtimes_{\\varphi_2}K\\to H\\rtimes_{\\varphi_1}K$，$\\Phi(h,x)=(h,\\alpha(x))$ は全単射で，\n\\[\\Phi\\bigl((h,x)(h',x')\\bigr)=\\bigl(h\\,\\varphi_2(x)(h'),\\alpha(xx')\\bigr)=\\bigl(h\\,\\varphi_1(\\alpha(x))(h'),\\alpha(x)\\alpha(x')\\bigr)=\\Phi(h,x)\\Phi(h',x')\\]\nだから同型である．\n\n(2) $\\operatorname{Aut}(\\mathbb Z/7)\\cong(\\mathbb Z/7)^\\times$ は位数 $6$ の巡回群なので，位数 $1,2,3,6$ の部分群を1つずつもつ．$\\mathbb Z/6$ からの準同型の像は，このどれにもなりうる（生成元を，位数がその値の元に送ればよい）．(1) により同型類は像の位数だけで決まるので，高々 $4$ 個．(3) で中心の位数がすべて異なることがわかるので，ちょうど $\\boldsymbol{4}$ 個である．順に $\\mathbb Z/42$，$D_7\\times\\mathbb Z/3$（$D_7$ は位数 $14$ の二面体群），$(\\mathbb Z/7\\rtimes\\mathbb Z/3)\\times\\mathbb Z/2$，$\\mathbb F_7$ のアフィン変換群 $\\{x\\mapsto ax+b\\}$ と同型である．\n\n(3) $\\varphi$ が自明なら群は可換なので，中心の位数は $42$．$\\varphi$ が自明でないとし，$(h,x)$ が中心に属するとする．$(h',0)$ と可換であることから $h+\\varphi(x)(h')=h'+h$，すなわち $\\varphi(x)=1$．$(0,x')$ と可換であることから $\\varphi(x')(h)=h$（$x'\\in\\mathbb Z/6$ は任意）．$\\varphi(x')$ が $c$ 倍（$c\\ne1$）となる $x'$ をとると $(c-1)h=0$ で，$c-1$ は $\\mathbb Z/7$ で可逆だから $h=0$．逆に $(0,x)$（$x\\in\\ker\\varphi$）は中心に属する．よって中心は $\\ker\\varphi$ と同型で，位数は $6/|\\varphi(K)|$，すなわち像の位数 $2,3,6$ の順に $3,2,1$．まとめて $\\boldsymbol{42,3,2,1}$．\n\n\\textbf{有限性の仮定}　(1) の $\\alpha$ の存在は，$K=\\mathbb Z$ では成り立たない．$H=\\mathbb Z/11$，$\\operatorname{Aut}H$ の位数 $5$ の元 $g$ をとり，$\\varphi_1(1)=g$，$\\varphi_2(1)=g^2$ とすると像は等しいが，$\\operatorname{Aut}\\mathbb Z=\\{\\pm1\\}$ なので $\\varphi_1\\circ\\alpha$ の $1$ での値は $g^{\\pm1}\\ne g^2$ である．この例では半直積も同型でない．どちらの群でも有限位数の元の全体は $\\mathbb Z/11$ で，剰余群 $\\mathbb Z$ の生成元が $\\mathbb Z/11$ に引き起こす作用は，一方では $g^{\\pm1}$，他方では $g^{\\pm2}$ となり，$\\operatorname{Aut}(\\mathbb Z/11)$ は可換なので同型写像で移り合わないからである．"
    }
   ],
   "idea": {
-   "tex": "(3) 中心は $\\ker\\varphi$ の部分（$\\mathbb Z/7$ 成分は作用が自明なときだけ中心に入る）．"
+   "tex": "巡回群からの作用は生成元の像で決まる．像が同じなら生成元の選び方の違いしかなく，それは $K$ の自己同型で吸収できる．吸収できることの証明に $K$ の有限性を使う．"
   },
   "methods": [],
   "tags": [
@@ -15795,7 +15795,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false
@@ -16701,23 +16701,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "位数の分類：45 は可換で 2 種類，63 は $3\\mid6$ で非可換も存在し全 4 種類（$\\mathbb Z/63$，$\\mathbb Z/3\\times\\mathbb Z/21$，$\\mathbb Z/7\\rtimes\\mathbb Z/9$，$(\\mathbb Z/7\\rtimes\\mathbb Z/3)\\times\\mathbb Z/3$）",
-  "topic": "位数の分類：45 は可換で 2 種類，63 は $3\\mid6$ で非可換も存在し全 4 種類（$\\mathbb Z/63$，$\\mathbb Z/3\\times\\mathbb Z/21$，$\\mathbb Z/7\\rtimes\\mathbb Z/9$，$(\\mathbb Z/7\\rtimes\\mathbb Z/3)\\times\\mathbb Z/3$）",
+  "theme": "位数45と63の群",
+  "topic": "位数45と63の群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 45 の群が可換であることを示せ．\n  \\item 位数 63 の非可換群を構成せよ．\n  \\item 位数 63 の群の同型類の個数を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 位数 $45$ の群は可換であることを示せ．\n\\item 位数 $63$ の可換でない群を1つ構成せよ．\n\\item 位数 $63$ の群を，同型を除いてすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $n_3=n_5=1$ で直積，位数 $p^2$ は可換　(2) $\\mathbb Z/7\\rtimes\\mathbb Z/9$　(3) 4"
+   "tex": "(1) 証明 (2) 例：$\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/9\\mathbb Z$（$\\mathbb Z/9\\mathbb Z$ の生成元が $x\\mapsto2x$ で作用） (3) $\\mathbb Z/63\\mathbb Z$，$\\mathbb Z/3\\mathbb Z\\times\\mathbb Z/21\\mathbb Z$，$\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/9\\mathbb Z$，$(\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/3\\mathbb Z)\\times\\mathbb Z/3\\mathbb Z$ の4種（半直積では，どちらも生成元が $x\\mapsto2x$ で作用する）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) シロー 3 部分群 $\\mathbb Z/9$ または $(\\mathbb Z/3)^2$ と作用の有無．"
+    "tex": "素数 $p$ のシロー部分群の個数を $n_p$ とする．\n\n(1) $n_3$ は $5$ の約数で $3$ を法として $1$，$n_5$ は $9$ の約数で $5$ を法として $1$ なので，$n_3=n_5=1$．よって，位数9の部分群 $P$ と位数5の部分群 $Q$ はともに正規で，$P\\cap Q=\\{1\\}$ から $G=P\\times Q$．位数が素数の2乗の群は可換で，$Q$ は巡回群だから，$G$ は可換である．\n\n(2) $2^3=8\\equiv1\\pmod7$ なので，$x\\mapsto2x$ は $\\mathbb Z/7\\mathbb Z$ の位数3の自己同型である．よって，$b\\in\\mathbb Z/9\\mathbb Z$ を $x\\mapsto2^bx$ に対応させる作用が定まり，$\\mathbb Z/7\\mathbb Z\\times\\mathbb Z/9\\mathbb Z$ に積\n\\[(x,b)(x',b')=(x+2^bx',\\ b+b')\\]\nを入れた半直積は，位数63の群である．$(1,0)(0,1)=(1,1)$，$(0,1)(1,0)=(2,1)$ なので，可換でない．\n\n(3) $n_7$ は $9$ の約数で $7$ を法として $1$ なので $n_7=1$．位数7の部分群 $S\\cong\\mathbb Z/7\\mathbb Z$ は正規である．位数9の部分群を $Q$ とすると，$G=S\\rtimes Q$ で，作用は準同型 $\\theta:Q\\to\\operatorname{Aut}(S)$ で決まる．$\\operatorname{Aut}(S)$ は位数6の巡回群なので，$\\theta$ の像は，自明か，位数3の部分群 $A=\\{1,2,4\\}$ である．\n\n\\textbf{Qが巡回群のとき}　$\\theta$ が自明なら $G\\cong\\boldsymbol{\\mathbb Z/63\\mathbb Z}$．自明でなければ，$\\theta$ は生成元 $1$ を $2$ か $4$ に写す．$4=2^{-1}$ なので，2つの作用は，$Q$ の自己同型 $b\\mapsto-b$ で移り合い，同型な群を与える．これは (2) の群 $\\boldsymbol{\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/9\\mathbb Z}$ である．\n\n\\textbf{Qが巡回群でないとき}　$Q\\cong(\\mathbb Z/3\\mathbb Z)^2$．$\\theta$ が自明なら $G\\cong\\boldsymbol{\\mathbb Z/3\\mathbb Z\\times\\mathbb Z/21\\mathbb Z}$．自明でなければ，$\\theta$ の核は位数3である．核の生成元 $c$ と，$\\theta(b)=2$ となる $b$ をとると，$Q=\\langle b\\rangle\\times\\langle c\\rangle$ で，$c$ は $S$ に自明に作用する．よって，$G\\cong\\boldsymbol{(\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/3\\mathbb Z)\\times\\mathbb Z/3\\mathbb Z}$ に決まる．\n\n4つの群は，可換かどうかと，位数9の部分群が巡回群かどうかの組合せがすべて異なるので，どの2つも同型でない．よって，位数63の群はこの4種である．"
    }
   ],
   "idea": {
-   "tex": "(3) シロー 3 部分群 $\\mathbb Z/9$ または $(\\mathbb Z/3)^2$ と作用の有無．"
+   "tex": "シローの定理で正規部分群を見つけ，半直積に分ける．残るのは，位数9の群が $\\mathbb Z/7\\mathbb Z$ にどう作用するかである．作用の核と，位数9の群の自己同型を使うと，見かけの違う作用が同じ群を与えることが分かる．"
   },
   "methods": [],
   "tags": [
@@ -16889,23 +16889,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "立方体の回転群の置換表現：面 6 枚は指標 $(6,2,2,0,0)$ で $1+V+W_2$（2 次元既約），頂点 8 個は $(8,0,0,2,0)$ で $1+\\varepsilon+V+V\\otimes\\varepsilon$",
-  "topic": "立方体の回転群の置換表現：面 6 枚は指標 $(6,2,2,0,0)$ で $1+V+W_2$（2 次元既約），頂点 8 個は $(8,0,0,2,0)$ で $1+\\varepsilon+V+V\\otimes\\varepsilon$",
+  "theme": "立方体の回転群の置換表現",
+  "topic": "立方体の回転群の置換表現",
   "statement": {
-   "tex": "立方体の回転群 $G\\cong S_4$（類：恒等，面 $90^\\circ$，面 $180^\\circ$，頂点 $120^\\circ$，辺 $180^\\circ$）を考える．\n\\begin{enumerate}\n  \\item 幾何的表現 $V$ の指標を求めよ．\n  \\item 面の置換表現を既約分解せよ．\n  \\item 頂点の置換表現を既約分解せよ．\n\\end{enumerate}"
+   "tex": "$G$ を，原点を中心とする立方体（頂点は $(\\pm1,\\pm1,\\pm1)$）を自分自身に写す回転の全体のなす群とする．$G$ は4次対称群と同型で，その共役類と既約指標（複素数の上）は，次の表のとおりである．類は，順に，恒等変換，面の中心を通る軸の $\\pm90^\\circ$ の回転，同じ軸の $180^\\circ$ の回転，頂点を通る軸の $\\pm120^\\circ$ の回転，辺の中点を通る軸の $180^\\circ$ の回転で，元の個数は $1,6,3,8,6$ である．\n\\[\\begin{array}{c|rrrrr}&1&90^\\circ&180^\\circ(\\text{面})&120^\\circ&180^\\circ(\\text{辺})\\\\\\hline\\chi_1&1&1&1&1&1\\\\\\chi_2&1&-1&1&1&-1\\\\\\chi_3&2&0&2&-1&0\\\\\\chi_4&3&1&-1&0&-1\\\\\\chi_5&3&-1&-1&0&1\\end{array}\\]\n面の集合の上の複素数値関数の空間を $\\mathcal F$，頂点の集合の上の複素数値関数の空間を $\\mathcal V$，辺の集合の上の複素数値関数の空間を $\\mathcal E$ とし，$G$ を，$(g\\cdot f)(x)=f(g^{-1}x)$ により作用させる．\n\\begin{enumerate}\n\\item $\\mathcal F,\\mathcal V,\\mathcal E$ の指標を，それぞれ $\\chi_1,\\dots,\\chi_5$ の和で表せ．\n\\item $\\mathcal V$ を，$G$ の作用で保たれる既約な部分空間の直和に分解せよ．各部分空間を，頂点の座標 $x,y,z$ の関数で具体的に与え，その指標が $\\chi_1,\\dots,\\chi_5$ のどれであるかも答えよ．\n\\item 線形写像 $A:\\mathcal V\\to\\mathcal V$ を，$(Af)(v)=$（辺で $v$ と結ばれた3つの頂点での $f$ の値の和）で定める．$A$ の固有値を，重複度とともにすべて求めよ．\n\\item 線形写像 $T:\\mathcal F\\to\\mathcal F$ を，$(Tf)(S)=$（面 $S$ と辺を共有する4つの面での $f$ の値の平均）で定める．ある1つの面 $S_0$ で $1$，ほかの面で $0$ である関数を $f_0$ とするとき，$T^nf_0$（$n\\ge1$）を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(3,1,-1,0,-1)$　(2) $1+V+W_2$　(3) $1+\\varepsilon+V+V\\otimes\\varepsilon$"
+   "tex": "(1) $\\mathcal F:\\chi_1+\\chi_3+\\chi_4$，$\\mathcal V:\\chi_1+\\chi_2+\\chi_4+\\chi_5$，$\\mathcal E:\\chi_1+\\chi_3+\\chi_4+2\\chi_5$ (2) 定数関数の空間（$\\chi_1$），$xyz$ の張る空間（$\\chi_2$），$x,y,z$ の張る空間（$\\chi_4$），$yz,zx,xy$ の張る空間（$\\chi_5$）の直和 (3) $3$（1重），$1$（3重），$-1$（3重），$-3$（1重） (4) $S_0$ とその向かいの面で $\\dfrac16+\\dfrac13\\left(-\\dfrac12\\right)^n$，ほかの4つの面で $\\dfrac16-\\dfrac16\\left(-\\dfrac12\\right)^n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\langle\\chi,\\chi_V\\rangle=\\frac{18+12-6}{24}=1$．"
+    "tex": "(1) 指標の値は，動かない面，頂点，辺の個数である．$\\pm90^\\circ$ と $180^\\circ$ の面の軸の回転は，2つの面だけを動かさず，頂点と辺はすべて動かす．$120^\\circ$ の回転は，2つの頂点だけを，辺の軸の回転は，2つの辺だけを動かさない．よって，指標は，順に\n\\[\\mathcal F:(6,2,2,0,0),\\qquad\\mathcal V:(8,0,0,2,0),\\qquad\\mathcal E:(12,0,0,0,2).\\]\n内積 $\\frac1{24}\\sum$（元の個数）$\\times$（指標の積）を計算すると\n\\[\\begin{array}{c|ccccc}&\\chi_1&\\chi_2&\\chi_3&\\chi_4&\\chi_5\\\\\\hline\\mathcal F&\\frac{6+12+6}{24}=1&\\frac{6-12+6}{24}=0&\\frac{12+12}{24}=1&\\frac{18+12-6}{24}=1&\\frac{18-12-6}{24}=0\\\\\\mathcal V&\\frac{8+16}{24}=1&\\frac{8+16}{24}=1&\\frac{16-16}{24}=0&\\frac{24}{24}=1&\\frac{24}{24}=1\\\\\\mathcal E&\\frac{12+12}{24}=1&\\frac{12-12}{24}=0&\\frac{24}{24}=1&\\frac{36-12}{24}=1&\\frac{36+12}{24}=2\\end{array}\\]\nよって，$\\boldsymbol{\\mathcal F:\\chi_1+\\chi_3+\\chi_4}$，$\\boldsymbol{\\mathcal V:\\chi_1+\\chi_2+\\chi_4+\\chi_5}$，$\\boldsymbol{\\mathcal E:\\chi_1+\\chi_3+\\chi_4+2\\chi_5}$．\n\n(2) 頂点の上の $8$ 個の関数 $1,\\ x,y,z,\\ yz,zx,xy,\\ xyz$ は，内積 $\\sum_vf(v)\\overline{g(v)}$ について互いに直交する（異なる2つの積は，$x^2=y^2=z^2=1$ から，定数でない単項式に等しく，その和は $0$）ので，$\\mathcal V$ の基底である．$G$ の元は，座標を，符号を除いて入れ替えるので，$x,y,z$ の張る空間，$yz,zx,xy$ の張る空間，$xyz$ の張る空間を，それぞれ保つ．\n\n$z$ 軸のまわりの $90^\\circ$ の回転は，$x,y$ を，一方の符号を変えて入れ替えるので，$xyz$ を $-xyz$ に写し，$x,y,z$ の張る空間でのトレースは $1$，$yz,zx,xy$ の張る空間でのトレースは $-1$ である（$xy\\mapsto-xy$ で，$yz,zx$ は，符号を除いて入れ替わる）．(1) から，$\\mathcal V$ には，$\\chi_1,\\chi_2,\\chi_4,\\chi_5$ が1つずつ現れる．1次元の空間は，定数関数の空間が $\\chi_1$ なので，\\textbf{$\\boldsymbol{xyz}$ の張る空間が} $\\boldsymbol{\\chi_2}$ である．3次元の2つの空間の指標の和は $\\chi_4+\\chi_5$ で，$\\chi_4,\\chi_5$ は既約で次数 $3$ だから，それぞれの指標は $\\chi_4$ か $\\chi_5$ であり，$90^\\circ$ の回転でのトレースから，\\textbf{$\\boldsymbol{x,y,z}$ の張る空間が} $\\boldsymbol{\\chi_4}$，\\textbf{$\\boldsymbol{yz,zx,xy}$ の張る空間が} $\\boldsymbol{\\chi_5}$ である．$\\mathcal V$ は，これらと，\\textbf{定数関数の空間}（$\\boldsymbol{\\chi_1}$）の直和である．\n\n(3) $v=(x,y,z)$ と辺で結ばれた頂点は $(-x,y,z),(x,-y,z),(x,y,-z)$ である．よって，$A$ は，$d$ 個の座標の積（$d=0,1,2,3$）を，$(3-d)-d=3-2d$ 倍する．(2) の基底について，$d=0,1,2,3$ のものは $1,3,3,1$ 個なので，固有値は，$\\boldsymbol3$（\\textbf{1重}），$\\boldsymbol1$（\\textbf{3重}），$\\boldsymbol{-1}$（\\textbf{3重}），$\\boldsymbol{-3}$（\\textbf{1重}）である．\n\n(4) 面 $S$ と辺を共有しないのは，$S$ 自身と，向かいの面 $S'$ だけである．$f$ が，向かい合う面で符号が反対の値をとるなら，$S,S'$ 以外の4つの面での和は $0$ なので，$Tf=0$．$f$ が，向かい合う面で等しい値 $a,b,c$ をとり，$a+b+c=0$ なら，$a$ をとる面での $Tf$ の値は $\\frac{2b+2c}4=-\\frac a2$ なので，$Tf=-\\frac12f$．定数関数では $Tf=f$．\n\n$f_0$ を，これらの和で表す．$S_0$ で $\\frac12$，向かいの面で $-\\frac12$，ほかで $0$ の関数を $h$，$S_0$ とその向かいの面で $\\frac13$，ほかの面で $-\\frac16$ の関数を $k$ とすると，$f_0=\\frac16+k+h$ である（$S_0$ では $\\frac16+\\frac13+\\frac12=1$，向かいの面では $\\frac16+\\frac13-\\frac12=0$，ほかでは $\\frac16-\\frac16=0$）．$n\\ge1$ で $T^nf_0=\\frac16+\\left(-\\frac12\\right)^nk$ なので，$T^nf_0$ の値は，$\\boldsymbol{S_0}$ \\textbf{とその向かいの面で} $\\boldsymbol{\\frac16+\\frac13\\left(-\\frac12\\right)^n}$，\\textbf{ほかの4つの面で} $\\boldsymbol{\\frac16-\\frac16\\left(-\\frac12\\right)^n}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\langle\\chi,\\chi_V\\rangle=\\frac{18+12-6}{24}=1$．"
+   "tex": "置換表現の指標は，動かない元の個数である．(3)(4) では，座標の関数や，向かい合う面で値が等しい関数，符号が反対の関数に分けて計算する．"
   },
   "methods": [],
   "tags": [
@@ -19005,23 +19005,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "位数 $432=2^4\\cdot3^3$ の単純群は存在しない：$n_3=16$ の交わり論法",
-  "topic": "位数 $432=2^4\\cdot3^3$ の単純群は存在しない：$n_3=16$ の交わり論法",
+  "theme": "位数 $2^4\\cdot3^b$ の群",
+  "topic": "位数 $2^4\\cdot3^b$ の群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 位数 432 の群で $n_3=4$ ならば，位数 18 以上の正規部分群が存在することを示せ．\n  \\item 位数 432 の群で $n_3=16$ かつシロー 3 部分群が互いに自明に交わるなら，シロー 2 部分群が正規であることを示せ．\n  \\item 位数 432 の単純群が存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$b\\ge1$ とし，$G$ を位数 $2^4\\cdot3^b$ の群，$n_3$ を $G$ のシロー $3$ 部分群の個数とする．$1$ と $G$ 以外の正規部分群をもたない，$1$ でない群を単純群という．\n\\begin{enumerate}\n\\item $n_3=16$ とする．$G$ のシロー $3$ 部分群 $P,P^\\prime$ で，共通部分の位数が $3^{b-1}$ であるものがあることを示せ．\n\\item $b=1$ のとき，$G$ は単純群でないことを示せ．\n\\item $b\\ge2$ のとき，$G$ は単純群でないことを示せ．\n\\item $b=3$ のとき，$n_3$ のとりうる値をすべて求め，それぞれの値をとる群の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) シロー 3 部分群への共役作用 $G\\to S_4$ の核の位数は $432/24=18$ 以上．　(2) 位数 3 冪の非単位元が $16\\cdot26=416$ 個，残り 16 元がちょうど 1 つのシロー 2 部分群．　(3) $P\\cap Q$ が位数 9 なら $N(P\\cap Q)$ は $P,Q$ を含み位数 $27k$（$k\\ge2$，$k\\mid16$），指数は 8 以下．単純なら $G\\hookrightarrow A_8$ だが $27\\nmid8!$．"
+   "tex": "(1)(2)(3) 証明 (4) $1,4,16$．例：順に $\\mathbb Z/432\\mathbb Z$，$A_4\\times\\mathbb Z/36\\mathbb Z$，$A_4\\times A_4\\times\\mathbb Z/3\\mathbb Z$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$n_3\\in\\{1,4,16\\}$．位数 $p^2$ の部分群は $p$ 群の中で正規．"
+    "tex": "$n_3$ は $2^4$ の約数で，$3$ で割って $1$ 余るので，$n_3=1,4,16$ である．\n\n(1) $P$ をシロー $3$ 部分群とし，ほかの $15$ 個のシロー $3$ 部分群に，$P$ を共役で作用させる．$P'$ を動かさない $P$ の元の全体は $P\\cap N(P')$ である．これは $N(P')$ の $3$ 部分群で，$P'$ は $N(P')$ の正規なシロー $3$ 部分群だから，$P'$ に含まれ，$P\\cap P'$ に等しい．よって，$P'$ の軌道の元の個数は $\\frac{3^b}{|P\\cap P'|}$ で，$P\\ne P'$ なので $3$ の倍数である．$15$ は $9$ の倍数でないので，元の個数がちょうど $3$ の軌道があり，それに属する $P'$ について $|P\\cap P'|=3^{b-1}$ である．\n\n(2) $G$ の位数は $48$ である．$n_3=1$ なら，シロー $3$ 部分群は正規である．$n_3=4$ なら，$4$ 個のシロー $3$ 部分群への共役の作用は，準同型 $G\\to S_4$ を与える．$48>24$ なので核は $1$ でなく，作用は推移的なので核は $G$ でない．$n_3=16$ なら，位数 $3$ の元は $16\\cdot2=32$ 個で，残りの元は $16$ 個である．シロー $2$ 部分群の元は，この $16$ 個に含まれるので，シロー $2$ 部分群はただ1つで，正規である．\n\n(3) $n_3=1,4$ のときは，$2^4\\cdot3^b>24$ なので，(2) と同じである．$n_3=16$ とし，(1) の $P,P'$ について $D=P\\cap P'$ とする．$b\\ge2$ なので $D\\ne1$ である．$D$ は，$3$ 群 $P$ と $P'$ の指数 $3$ の部分群なので，どちらでも正規である．よって，$D$ の正規化群 $N(D)$ は $P$ と $P'$ を含む．$N(D)$ の位数は $3^bk$（$k$ は $16$ の約数）で，シロー $3$ 部分群を2つ以上もつので，その個数は $4$ 以上で $k$ の約数である．したがって $k\\ge4$ で，$N(D)$ の指数は $4$ 以下である．$N(D)=G$ なら，$D$ は $1$ でも $G$ でもない正規部分群である．$N(D)\\ne G$ なら，$G$ は，$N(D)$ による，$4$ 個以下の剰余類に推移的に作用し，$|G|>24$ なので，この作用の核は，$1$ でも $G$ でもない正規部分群である．\n\n(4) $n_3$ は $1,4,16$ のどれかである．$\\mathbb Z/432\\mathbb Z$ では $n_3=1$ である．$A_4$ の位数は $12$ で，シロー $3$ 部分群は $4$ 個ある．直積の群のシロー $3$ 部分群は，それぞれの成分のシロー $3$ 部分群の直積なので，位数 $12\\cdot36=432$ の $A_4\\times\\mathbb Z/36\\mathbb Z$ では $n_3=4$，位数 $12\\cdot12\\cdot3=432$ の $A_4\\times A_4\\times\\mathbb Z/3\\mathbb Z$ では $n_3=16$ である．よって，$\\boldsymbol{1,4,16}$ で，例は，順に $\\boldsymbol{\\mathbb Z/432\\mathbb Z}$，$\\boldsymbol{A_4\\times\\mathbb Z/36\\mathbb Z}$，$\\boldsymbol{A_4\\times A_4\\times\\mathbb Z/3\\mathbb Z}$ である．"
    }
   ],
   "idea": {
-   "tex": "$n_3\\in\\{1,4,16\\}$．位数 $p^2$ の部分群は $p$ 群の中で正規．"
+   "tex": "(1) では，$P$ を，ほかの $15$ 個のシロー $3$ 部分群に共役で作用させる．(3) では，(1) の共通部分の正規化群の位数を調べ，$G$ を，その剰余類に作用させる．"
   },
   "methods": [],
   "tags": [
@@ -19052,23 +19052,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 40,
-  "theme": "位数 $2256=2^4\\cdot3\\cdot47$ では $n_{47}=1$：バーンサイドの転送と軌道の議論",
-  "topic": "位数 $2256=2^4\\cdot3\\cdot47$ では $n_{47}=1$：バーンサイドの転送と軌道の議論",
+  "theme": "位数 $p(p+1)$ の群",
+  "topic": "位数 $p(p+1)$ の群",
   "statement": {
-   "tex": "$G$ を位数 $2256=2^4\\cdot3\\cdot47$ の群，$P$ をシロー 47 部分群とする．\n\\begin{enumerate}\n  \\item $n_{47}=48$ と仮定すると $N_G(P)=P$ であり，バーンサイドの転送定理から位数 48 の正規部分群 $K$ が存在することを示せ．\n  \\item このとき $P$ の $K$ への共役作用が自明であることを，$K$ の非単位元が 47 個であることから示し，矛盾を導け．\n  \\item 位数 2256 の単純群が存在しないことを結論し，同じ議論が位数 $552=2^3\\cdot3\\cdot23$ にも適用できることを説明せよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$G$ を位数 $p(p+1)$ の群，$P$ を $G$ のシロー $p$ 部分群とする．バーンサイドの定理「シロー $p$ 部分群 $P$ が，その正規化群の中心に含まれるなら，$G=KP$，$K\\cap P=\\{e\\}$ となる正規部分群 $K$ がある」を用いてよい．\n\\begin{enumerate}\n\\item $P$ が $G$ の正規部分群でないとする．$P$ の正規化群は $P$ であることを示し，$G$ は位数 $p+1$ の正規部分群 $K$ をもつことを示せ．\n\\item (1) のとき，$K$ の単位元以外の元は，$P$ の元による共役ですべて移り合うことを示せ．\n\\item $p+1$ が素数のべきでなければ，$P$ は $G$ の正規部分群であることを示し，位数 $2256$ の単純群はないことを示せ．\n\\item $p+1$ が素数のべきであれば，$P$ が正規部分群でないような位数 $p(p+1)$ の群 $G$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $|N_G(P)|=2256/48=47$．$P$ は巡回で $P\\subseteq Z(N_G(P))$ なので正規 47 補群 $K$．　(2) 非自明なら 47 個の非単位元が 1 つの軌道となり，すべて同じ位数をもつので $K$ は素数冪位数だが $48$ は素数冪でない．自明なら $G=K\\times P$ で $P$ が正規，矛盾．　(3) $n_{47}=1$ で $P$ は正規．552 でも $n_{23}\\in\\{1,24\\}$ で $|K|=24$，非単位元 23 個で同じ議論．"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "位数 $p$ の群の軌道の大きさは 1 か $p$．"
+    "tex": "$|P|=p$ で，$P$ は巡回群である．\n\n(1) シロー $p$ 部分群の個数は，$p+1$ の約数で，$p$ で割ると $1$ 余る．$p+1$ 以下で $p$ で割ると $1$ 余る正の整数は $1$ と $p+1$ だけで，$P$ は正規でないから，個数は $p+1$ である．個数は $P$ の正規化群 $N$ の指数なので，$|N|=\\frac{p(p+1)}{p+1}=p$，すなわち $N=P$．$P$ は可換なので，$N=P$ の中心に含まれ，バーンサイドの定理から正規部分群 $K$ がある．$|G|=|K||P|$ なので $|K|=p+1$．\n\n(2) $P$ は，共役によって $K$ に作用し，単位元以外の $p$ 個の元の集合に作用する．軌道の大きさは $|P|=p$ の約数なので，$1$ か $p$ である．大きさ $p$ の軌道がないとすると，$P$ の元は $K$ のすべての元と交換するので，$K\\subset N=P$ となる．しかし $K\\cap P=\\{e\\}$，$|K|=p+1>1$ だから，矛盾する．よって，$p$ 個の元は1つの軌道である．\n\n(3) $P$ が正規でないとする．(2) から，$K$ の単位元以外の元は互いに共役で，すべて同じ位数をもつ．$p+1$ が素数のべきでなければ，$p+1$ は異なる2つの素因数 $r,s$ をもち，コーシーの定理から，$K$ は位数 $r$ の元と位数 $s$ の元をもつので，矛盾する．よって，$P$ は正規である．\n\n$2256=47\\cdot48$ で，$47$ は素数，$48=2^4\\cdot3$ は素数のべきでない．よって，位数 $2256$ の群は位数 $47$ の正規部分群をもち，単純群でない．\n\n(4) $q=p+1$ を素数のべきとし，$q$ 個の元からなる有限体を $\\mathbb F$ とする．$\\mathbb F$ の変換 $x\\mapsto ax+b$（$a,b\\in\\mathbb F$，$a\\ne0$）の全体を $G$ とすると，合成について群をなし，位数は $(q-1)q=p(p+1)$ である．$P=\\{x\\mapsto ax\\mid a\\ne0\\}$ は位数 $q-1=p$ の部分群なので，シロー $p$ 部分群である．$t$ を $x\\mapsto x+1$ とすると，$t$ による $x\\mapsto ax$ の共役は $x\\mapsto a(x-1)+1=ax+(1-a)$．$q-1=p\\ge2$ なので $a\\ne0,1$ となる $a$ があり，これは $P$ に属さない．よって，$P$ は正規でない．"
    }
   ],
   "idea": {
-   "tex": "位数 $p$ の群の軌道の大きさは 1 か $p$．"
+   "tex": "$P$ は $K$ の単位元以外の $p$ 個の元に共役で作用する．軌道の大きさは $1$ か $p$ なので，すべて止まっているか，1つの軌道になるかのどちらかである．1つの軌道なら，$K$ の元の位数はそろう．"
   },
   "methods": [],
   "tags": [

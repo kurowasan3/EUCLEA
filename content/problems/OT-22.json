@@ -1016,7 +1016,7 @@
   "theme": "ゲーデル数と不完全性定理の要点",
   "topic": "ゲーデル数と不完全性定理の要点",
   "statement": {
-   "tex": "有限列 $(a_1,a_2,\\dots,a_k)$（各 $a_i\\ge0$）を $\\langle a_1,\\dots,a_k\\rangle=p_1^{a_1+1}p_2^{a_2+1}\\cdots p_k^{a_k+1}$（$p_i$ は $i$ 番目の素数）で自然数に符号化する．$T$ はペアノ算術を含む，再帰的に公理化された無矛盾な理論とする．\n\\begin{enumerate}\n\\item $360$ が符号化する列の項数 $k$ と，列の第1項 $a_1$ を求めよ．\n\\item 列 $(2,0,1)$ の符号を求めよ．\n\\item 対角化補題を用いて，$T$ で証明も反証もできない文が存在すること（第一不完全性定理．$T$ の $\\omega$ 無矛盾性を仮定してよい）の要点を述べよ．\n\\item 第二不完全性定理「$T$ は自身の無矛盾性 $\\mathrm{Con}(T)$ を証明できない」を第一定理から導く要点を述べよ．\n\\end{enumerate}"
+   "tex": "有限列 $(a_1,a_2,\\dots,a_k)$（各 $a_i\\ge0$）を $\\langle a_1,\\dots,a_k\\rangle=p_1^{a_1+1}p_2^{a_2+1}\\cdots p_k^{a_k+1}$（$p_i$ は $i$ 番目の素数）で自然数に符号化する．$T$ はペアノ算術を含む，再帰的に公理化された無矛盾な理論とする．\n\\begin{enumerate}\n\\item $360$ が符号化する列の項数 $k$ と，列の第1項 $a_1$ を求めよ．\n\\item 列 $(2,0,1)$ の符号を求めよ．\n\\item 対角化補題を用いて，$T$ で証明も反証もできない文が存在すること（第一不完全性定理．$T$ の $\\omega$ 無矛盾性を仮定してよい）の要点を述べよ．\n\\item 第二不完全性定理「$T$ は自身の無矛盾性 $\\mathrm{Con}(T)$（標準的な証明可能性述語で作る）を証明できない」を第一定理から導く要点を述べよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $k=3$，$a_1=2$\n(2) $600$\n(3) 記述\n(4) 記述"
@@ -1025,7 +1025,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "方針：証明の正しさは符号の算術的性質として $T$ の中で表現できる．自己言及文を作り，証明可能性と矛盾させる．\n\n(1) $360=2^3\\cdot3^2\\cdot5^1$．列は $(2,1,0)$ なので $k=\\boldsymbol{3}$，$a_1=\\boldsymbol{2}$．\n\n(2) $2^3\\cdot3^1\\cdot5^2=\\boldsymbol{600}$．\n\n(3) 証明可能性述語 $\\mathrm{Prov}(x)$ は $\\Sigma_1$ 式で表現できる．対角化補題で $T\\vdash G\\leftrightarrow\\lnot\\mathrm{Prov}(\\ulcorner G\\urcorner)$ となる $G$ をとる．$T\\vdash G$ なら $\\mathrm{Prov}(\\ulcorner G\\urcorner)$ が真で $T$ で証明でき，$T\\vdash\\lnot G$ となって矛盾．$T\\vdash\\lnot G$ なら $T\\vdash\\mathrm{Prov}(\\ulcorner G\\urcorner)$ だが $G$ に証明はないので，$\\omega$ 無矛盾性に反する（ロッサーの工夫で単なる無矛盾性でよい）．\n\n(4) (3) の前半の議論は $T$ の中で形式化でき，$T\\vdash\\mathrm{Con}(T)\\to G$．もし $T\\vdash\\mathrm{Con}(T)$ なら $T\\vdash G$ となり (3) に反する．"
+    "tex": "方針：証明の正しさは符号の算術的性質として $T$ の中で表現できる．自己言及文を作り，証明可能性と矛盾させる．\n\n(1) $360=2^3\\cdot3^2\\cdot5^1$．列は $(2,1,0)$ なので $k=\\boldsymbol{3}$，$a_1=\\boldsymbol{2}$．\n\n(2) $2^3\\cdot3^1\\cdot5^2=\\boldsymbol{600}$．\n\n(3) 証明可能性述語 $\\mathrm{Prov}(x)$ は $\\Sigma_1$ 式で表現できる．対角化補題で $T\\vdash G\\leftrightarrow\\lnot\\mathrm{Prov}(\\ulcorner G\\urcorner)$ となる $G$ をとる．$T\\vdash G$ なら $\\mathrm{Prov}(\\ulcorner G\\urcorner)$ が真で $T$ で証明でき，$T\\vdash\\lnot G$ となって矛盾．$T\\vdash\\lnot G$ なら $T\\vdash\\mathrm{Prov}(\\ulcorner G\\urcorner)$，すなわち $T\\vdash\\exists y\\,\\mathrm{Prf}(y,\\ulcorner G\\urcorner)$（$\\mathrm{Prf}(y,x)$ は「$y$ は $x$ の証明の符号」）．一方，$T$ は無矛盾なので $G$ に証明はなく，各自然数 $n$ について $T\\vdash\\lnot\\mathrm{Prf}(n,\\ulcorner G\\urcorner)$．これは $\\omega$ 無矛盾性に反する（$G$ の代わりにロッサー文を使えば，単なる無矛盾性でよい）．\n\n(4) $\\mathrm{Con}(T)$ を $\\lnot\\mathrm{Prov}(\\ulcorner\\bot\\urcorner)$（$\\bot$ は矛盾）とする．$\\mathrm{Prov}$ を標準的に作ると，次の可導性条件が成り立つ（既知とする）．\n\n・(D1) $T\\vdash\\varphi$ なら $T\\vdash\\mathrm{Prov}(\\ulcorner\\varphi\\urcorner)$．\n\n・(D2) $T\\vdash\\mathrm{Prov}(\\ulcorner\\varphi\\to\\psi\\urcorner)\\to\\bigl(\\mathrm{Prov}(\\ulcorner\\varphi\\urcorner)\\to\\mathrm{Prov}(\\ulcorner\\psi\\urcorner)\\bigr)$．\n\n・(D3) $T\\vdash\\mathrm{Prov}(\\ulcorner\\varphi\\urcorner)\\to\\mathrm{Prov}(\\ulcorner\\mathrm{Prov}(\\ulcorner\\varphi\\urcorner)\\urcorner)$．\n\n$T\\vdash G\\to\\lnot\\mathrm{Prov}(\\ulcorner G\\urcorner)$ に (D1)(D2) を使うと，$T\\vdash\\mathrm{Prov}(\\ulcorner G\\urcorner)\\to\\mathrm{Prov}(\\ulcorner\\lnot\\mathrm{Prov}(\\ulcorner G\\urcorner)\\urcorner)$．(D3) から $T\\vdash\\mathrm{Prov}(\\ulcorner G\\urcorner)\\to\\mathrm{Prov}(\\ulcorner\\mathrm{Prov}(\\ulcorner G\\urcorner)\\urcorner)$．この2つと (D1)(D2) から $T\\vdash\\mathrm{Prov}(\\ulcorner G\\urcorner)\\to\\mathrm{Prov}(\\ulcorner\\bot\\urcorner)$．対偶をとると $T\\vdash\\mathrm{Con}(T)\\to\\lnot\\mathrm{Prov}(\\ulcorner G\\urcorner)$ で，$G$ の定義から $T\\vdash\\mathrm{Con}(T)\\to G$．もし $T\\vdash\\mathrm{Con}(T)$ なら $T\\vdash G$ となり (3) の前半（$T$ の無矛盾性だけから $T\\nvdash G$）に反する．"
    }
   ],
   "idea": {
@@ -1776,23 +1776,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 45,
-  "theme": "部分関数の最小不動点：$F(f)(n)=$「$n=0$ なら 1，さもなくば $n\\cdot f(n-1)$」の最小不動点は $n!$，クリーネ反復と最小性",
-  "topic": "部分関数の最小不動点：$F(f)(n)=$「$n=0$ なら 1，さもなくば $n\\cdot f(n-1)$」の最小不動点は $n!$，クリーネ反復と最小性",
+  "theme": "再帰的な定義と最小の不動点",
+  "topic": "再帰的な定義と最小の不動点",
   "statement": {
-   "tex": "$\\mathbb N_\\perp=\\mathbb N\\cup\\{\\perp\\}$，$\\mathbb N\\to\\mathbb N_\\perp$ の関数に $f\\sqsubseteq g\\iff\\forall n\\,(f(n)=\\perp\\text{ または }f(n)=g(n))$ で順序を入れる．$\\perp$ は「未定義」を表し，演算は $\\perp$ を含めば $\\perp$ とする．\n\\begin{enumerate}\n  \\item $F(f)(n)=\\begin{cases}1&(n=0)\\\\ n\\cdot f(n-1)&(n>0)\\end{cases}$ について，$F^k(\\perp)$ を求め，$\\sup_kF^k(\\perp)=n!$ が $F$ の最小不動点であることを示せ．\n  \\item $F_1(f)(n)=f(n)$ と $F_2(f)(n)=f(n+1)$ の不動点をすべて求め，最小不動点を答えよ．\n  \\item $F$ の不動点は $n!$ のみであることを示せ．\n\\end{enumerate}"
+   "tex": "$\\perp$ は「未定義」を表す記号とし，$D$ を，$\\mathbb N=\\{0,1,2,\\dots\\}$ から $\\mathbb N\\cup\\{\\perp\\}$ への関数の全体とする．$f,g\\in D$ について，$f(n)\\ne\\perp$ であるすべての $n$ で $f(n)=g(n)$ であるとき，$f\\sqsubseteq g$ と書く．$\\perp$ を含む計算の結果は $\\perp$ とし，値がつねに $\\perp$ の関数も $\\perp$ と書く．$f_0\\sqsubseteq f_1\\sqsubseteq\\cdots$ のとき，その上限 $\\sup_kf_k$ を，$f_k(n)\\ne\\perp$ となる $k$ があれば $f_k(n)$，なければ $\\perp$ を $n$ での値とする関数とする．写像 $\\Phi:D\\to D$ が単調であるとは，$f\\sqsubseteq g$ なら $\\Phi(f)\\sqsubseteq\\Phi(g)$ であること，連続であるとは，単調で，つねに $\\Phi(\\sup_kf_k)=\\sup_k\\Phi(f_k)$ であることをいう．$\\Phi(f)=f$ となる $f$ を $\\Phi$ の不動点という．$\\Phi^k$ は $\\Phi$ を $k$ 回合成した写像とする．\n\\begin{enumerate}\n\\item $\\Phi_1(f)(0)=1$，$\\Phi_1(f)(n)=n\\,f(n-1)$（$n\\ge1$）とする．$\\Phi_1^k(\\perp)$（$k\\ge0$）と，$\\Phi_1$ の不動点をすべて求めよ．\n\\item $\\Phi$ が連続のとき，$\\perp\\sqsubseteq\\Phi(\\perp)\\sqsubseteq\\Phi^2(\\perp)\\sqsubseteq\\cdots$ で，$\\sup_k\\Phi^k(\\perp)$ は $\\Phi$ の不動点であり，$\\Phi$ の任意の不動点 $g$ について $\\sup_k\\Phi^k(\\perp)\\sqsubseteq g$ であることを示せ．\n\\item $\\Phi_2(f)(0)=0$，$\\Phi_2(f)(n)=f(n-2)$（$n$ が正の偶数），$\\Phi_2(f)(n)=f(n+2)$（$n$ が奇数）とする．$\\Phi_2$ の不動点をすべて求め，その中で $\\sqsubseteq$ について最小のものを答えよ．\n\\item 単調な写像 $\\Phi_3:D\\to D$ で，$\\sup_k\\Phi_3^k(\\perp)$ が $\\Phi_3$ の不動点でないものの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $F^k(\\perp)(n)=n!$（$n<k$），$\\perp$（$n\\ge k$）　(2) $F_1$：すべての $f$，最小 $\\perp$．$F_2$：定数関数（$\\perp$ 含む），最小 $\\perp$　(3) 証明"
+   "tex": "(1) $\\Phi_1^k(\\perp)(n)$ は，$n<k$ のとき $n!$，$n\\ge k$ のとき $\\perp$．不動点は $f(n)=n!$ だけ (2) 証明 (3) 偶数 $n$ で $f(n)=0$，奇数 $n$ で $f(n)=c$（$c$ は，$n$ によらない自然数か $\\perp$）．最小のものは $c=\\perp$ (4) 例：$\\Phi_3(f)(1)=1$，$\\Phi_3(f)(n)=f(n-1)$（$n\\ge2$），$\\Phi_3(f)(0)$ は，すべての $n\\ge1$ で $f(n)\\ne\\perp$ なら $1$，そうでなければ $\\perp$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 帰納法．$F$ は単調かつ連続（有向上限を保つ）なのでクリーネの定理．任意の不動点 $g$ について帰納的に $F^k(\\perp)\\sqsubseteq g$．\n(2) $F_2$：$f(n)=f(n+1)$ で $f$ は定数（値 $\\perp$ も可）．\n(3) $g$ を不動点とすると $g(0)=1$，$g(n)=ng(n-1)$ で帰納法．"
+    "tex": "(1) $k$ についての帰納法で示す．$k=0$ では，値はすべて $\\perp$ である．$k$ で正しいとすると，$\\Phi_1^{k+1}(\\perp)(0)=1=0!$ で，$n\\ge1$ では $\\Phi_1^{k+1}(\\perp)(n)=n\\,\\Phi_1^k(\\perp)(n-1)$ が，$n-1<k$ なら $n\\cdot(n-1)!=n!$，$n-1\\ge k$ なら $\\perp$ である．よって，$\\boldsymbol{\\Phi_1^k(\\perp)(n)}$ \\textbf{は，} $\\boldsymbol{n<k}$ \\textbf{のとき} $\\boldsymbol{n!}$，$\\boldsymbol{n\\ge k}$ \\textbf{のとき} $\\boldsymbol\\perp$ である．\n\n$g$ を不動点とすると，$g(0)=1$，$g(n)=n\\,g(n-1)$ で，帰納法により $g(n)=n!$．逆に，これは不動点である．よって，不動点は $\\boldsymbol{f(n)=n!}$ \\textbf{だけ}である．\n\n(2) $\\perp\\sqsubseteq\\Phi(\\perp)$ は明らかで，$\\Phi$ は単調なので，$\\Phi^k(\\perp)\\sqsubseteq\\Phi^{k+1}(\\perp)$ から $\\Phi^{k+1}(\\perp)\\sqsubseteq\\Phi^{k+2}(\\perp)$ が出る．よって，列は増加する．$h=\\sup_k\\Phi^k(\\perp)$ とすると，連続性から\n\\[\\Phi(h)=\\sup_k\\Phi^{k+1}(\\perp)=\\sup_k\\Phi^k(\\perp)=h\\]\n（増加する列から最初の項を除いても，上限は変わらない）．$g$ を不動点とする．$\\perp\\sqsubseteq g$ で，$\\Phi^k(\\perp)\\sqsubseteq g$ なら $\\Phi^{k+1}(\\perp)\\sqsubseteq\\Phi(g)=g$ なので，すべての $k$ で $\\Phi^k(\\perp)\\sqsubseteq g$ である．$h(n)\\ne\\perp$ なら，ある $k$ について $h(n)=\\Phi^k(\\perp)(n)=g(n)$ なので，$h\\sqsubseteq g$ である．\n\n(3) $f$ が不動点であることは，$f(0)=0$，正の偶数 $n$ で $f(n)=f(n-2)$，奇数 $n$ で $f(n)=f(n+2)$ と同値である．よって，不動点は，\\textbf{偶数 $\\boldsymbol n$ で $\\boldsymbol{f(n)=0}$，奇数 $\\boldsymbol n$ で $\\boldsymbol{f(n)=c}$（$\\boldsymbol c$ は，$\\boldsymbol n$ によらない自然数か $\\boldsymbol\\perp$）}である．$c=\\perp$ のものは，ほかのすべての不動点 $g$ について $f\\sqsubseteq g$ をみたすので，最小のものは $\\boldsymbol{c=\\perp}$ である．\n\n(4) $\\boldsymbol{\\Phi_3(f)(1)=1}$，$\\boldsymbol{\\Phi_3(f)(n)=f(n-1)}$（$\\boldsymbol{n\\ge2}$）とし，$\\boldsymbol{\\Phi_3(f)(0)}$ \\textbf{は，すべての $\\boldsymbol{n\\ge1}$ で $\\boldsymbol{f(n)\\ne\\perp}$ なら $\\boldsymbol1$，そうでなければ $\\boldsymbol\\perp$} とする．$f\\sqsubseteq g$ で，すべての $n\\ge1$ で $f(n)\\ne\\perp$ なら，$g(n)\\ne\\perp$ なので，$\\Phi_3$ は単調である．\n\n$k\\ge1$ について，$\\Phi_3^k(\\perp)(n)$ は，$1\\le n\\le k$ で $1$，$n=0$ と $n>k$ で $\\perp$ である（帰納法による．$k+1$ 番目の $n=0$ での値は，$\\Phi_3^k(\\perp)(k+1)=\\perp$ から $\\perp$ である）．よって，$h=\\sup_k\\Phi_3^k(\\perp)$ は，$h(0)=\\perp$，$h(n)=1$（$n\\ge1$）である．ところが，$\\Phi_3(h)(0)=1\\ne h(0)$ なので，$h$ は不動点でない．"
    }
   ],
   "idea": {
-   "tex": "(1) 帰納法．$F$ は単調かつ連続（有向上限を保つ）なのでクリーネの定理．任意の不動点 $g$ について帰納的に $F^k(\\perp)\\sqsubseteq g$．\n(2) $F_2$：$f(n)=f(n+1)$ で $f$ は定数（値 $\\perp$ も可）．\n(3) $g$ を不動点とすると $g(0)=1$，$g(n)=ng(n-1)$ で帰納法．"
+   "tex": "(2) では，$k$ についての帰納法を使う．(4) では，値が，$f$ の無限個の値がすべて定まってはじめて定まるような写像を考える．"
   },
   "methods": [],
   "tags": [
@@ -2199,23 +2199,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "各変数がちょうど 1 つの規則をもつ項書き換え：合流性と，無限展開木の一致 $\\approx$ の双模倣による判定",
-  "topic": "各変数がちょうど 1 つの規則をもつ項書き換え：合流性と，無限展開木の一致 $\\approx$ の双模倣による判定",
+  "theme": "変数を置きかえる規則と，展開の一致の判定",
+  "topic": "変数を置きかえる規則と，展開の一致の判定",
   "statement": {
-   "tex": "定数 $c$，2 引数関数記号 $f$，変数 $x,y,p,q,u,v,w$ と規則 $x\\to f(y,x)$，$y\\to c$，$p\\to f(y,q)$，$q\\to c$，$u\\to f(v,w)$，$v\\to c$，$w\\to f(y,u)$ を考える．項中の変数の 1 か所を規則の右辺で置き換える関係を $\\Rightarrow$ とする．$\\alpha\\approx\\beta$ を「$\\alpha,\\beta$ から書き換えで得られる項のどの位置でも，両方で関数記号・定数が現れていればそれらは一致する」と定める．\n\\begin{enumerate}\n  \\item 各変数の規則がちょうど 1 つであることから，$\\alpha\\Leftrightarrow^*\\beta$ なら共通の $\\delta$ に $\\alpha\\Rightarrow^*\\delta$，$\\beta\\Rightarrow^*\\delta$ となることを示せ．\n  \\item $x\\approx u$ であること，$x\\not\\approx p$ であることを示せ．\n  \\item 変数の組の関係 $\\{(x,u),(x,w),(y,v),(y,y)\\}$ が「対応する規則の右辺の先頭記号が一致し，引数の組が再び関係に入る」性質（双模倣）をもつことを確かめ，この方法で $\\approx$ を判定する算法の概略を述べよ．\n\\end{enumerate}"
+   "tex": "定数 $c$，2変数の関数記号 $f$，変数 $x,y,p,q,u,v,w$ と規則\n\\[x\\to f(y,x),\\quad y\\to c,\\quad p\\to f(y,q),\\quad q\\to c,\\quad u\\to f(v,w),\\quad v\\to c,\\quad w\\to f(y,u)\\]\nを考える．項の中の変数の1か所を，その変数の規則の右辺で置きかえる関係を $\\Rightarrow$，その（$0$ 回以上の）くり返しを $\\Rightarrow^*$，$\\Rightarrow$ と逆向きの $\\Rightarrow$ を合わせてくり返す関係を $\\Leftrightarrow^*$ とする．項の中の位置を，左の引数（$L$），右の引数（$R$）に進む列で表す．$\\alpha\\approx\\beta$ とは，$\\alpha\\Rightarrow^*\\alpha'$，$\\beta\\Rightarrow^*\\beta'$ である任意の $\\alpha',\\beta'$ について，$\\alpha'$ と $\\beta'$ の同じ位置に $f$ か $c$ がともに現れていれば，それらが一致することをいう．\n\\begin{enumerate}\n\\item $\\alpha\\Leftrightarrow^*\\beta$ なら，$\\alpha\\Rightarrow^*\\delta$，$\\beta\\Rightarrow^*\\delta$ となる $\\delta$ があることを示せ．\n\\item 変数の組の集合 $B=\\{(x,u),(x,w),(y,v),(y,y)\\}$ は，「$(\\alpha,\\beta)\\in B$ なら，$\\alpha,\\beta$ の規則の右辺は，ともに $c$ であるか，ともに $f(\\cdot,\\cdot)$ の形で，左の引数の組も右の引数の組も $B$ に入る」という性質をもつことを確かめ，これを用いて $x\\approx u$ を示せ．また，$x\\approx p$ でないことを示せ．\n\\item 与えられた2つの変数 $\\alpha,\\beta$ について，$\\alpha\\approx\\beta$ かどうかを有限回の操作で判定する方法を述べ，正しいことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 異なる位置の書き換えは互いに独立で，同じ位置なら同じ規則しか適用できないので，1 歩の分岐は高々 1 歩ずつで合流する（強合流性）．これを $\\Leftrightarrow^*$ の長さに関して帰納的に用いる．　(2) $x,u$ の無限展開はともに $f(c,f(c,f(c,\\dots)))$ で一致．$p=f(c,c)$ に対し $x$ の右の子は $f$ なので位置 $R$ で $c\\ne f$．　(3) $(x,u)$：$f(y,x)$ と $f(v,w)$ で先頭一致，$(y,v),(x,w)\\in$ 関係．$(x,w)$：$f(y,x)$ と $f(y,u)$ で $(y,y),(x,u)$．$(y,v),(y,y)$：ともに $c$．算法：判定したい組から始め，規則を 1 段展開して先頭記号を比べ，引数の組を集合に加える．変数の組は有限個なので必ず停止し，矛盾がなければ $\\approx$．"
+   "tex": "(1)(2) 証明 (3) 組 $(\\alpha,\\beta)$ から始めて，規則で1段ずつ展開し，先頭の記号を比べながら，現れる引数の組を集めていく"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "規則系は正則な無限木を定め，$\\approx$ はその木の一致（双模倣）として有限の組の探索で判定できる．"
+    "tex": "(1) $\\alpha\\Rightarrow\\beta$，$\\alpha\\Rightarrow\\gamma$ とする．同じ位置の変数の置きかえなら，規則は1つなので $\\beta=\\gamma$．異なる位置なら，変数は項の末端にあって互いに影響しないので，もう一方の置きかえをそれぞれに行うと，同じ項 $\\delta$ になる．どちらの場合も，$\\beta,\\gamma$ から $1$ 回以下の置きかえで共通の $\\delta$ に着く．\n\nこれをくり返し使うと，$\\alpha\\Rightarrow^*\\beta$（$m$ 回），$\\alpha\\Rightarrow^*\\gamma$（$n$ 回）のとき，$m\\times n$ のます目を1つずつ埋めることができ，$\\beta\\Rightarrow^*\\delta$，$\\gamma\\Rightarrow^*\\delta$ となる $\\delta$ がある．これを（＊）とする．\n\n$\\alpha\\Leftrightarrow^*\\beta$ の長さ $k$ についての帰納法で示す．$k=0$ なら明らか．長さ $k-1$ で $\\alpha\\Leftrightarrow^*\\beta_1$ とし，$\\alpha\\Rightarrow^*\\delta_1$，$\\beta_1\\Rightarrow^*\\delta_1$ とする．$\\beta\\Rightarrow\\beta_1$ なら，$\\delta=\\delta_1$ でよい．$\\beta_1\\Rightarrow\\beta$ なら，$\\beta_1$ に（＊）を使って，$\\delta_1\\Rightarrow^*\\delta$，$\\beta\\Rightarrow^*\\delta$ となる $\\delta$ をとればよい．\n\n\\textbf{展開の木}　$f$ と $c$ は置きかえで変わらないので，一度現れた位置に残り続ける．（＊）により，$\\alpha$ から得られるどの2つの項でも，同じ位置に現れた記号は一致する．よって，$\\alpha$ から置きかえで現れる記号を，位置ごとに記録した木 $T_\\alpha$ が定まり，$\\alpha\\approx\\beta$ は，$T_\\alpha$ と $T_\\beta$ の両方に記号がある位置で，記号が一致することと同値である．どの規則の右辺も $c$ か $f(\\cdot,\\cdot)$ なので，変数は必ず記号に展開される．\n\n(2) \\textbf{性質の確認}\n\n・$(x,u)$：$f(y,x)$ と $f(v,w)$ で，引数の組は $(y,v)$，$(x,w)$．\n\n・$(x,w)$：$f(y,x)$ と $f(y,u)$ で，引数の組は $(y,y)$，$(x,u)$．\n\n・$(y,v)$，$(y,y)$：右辺はともに $c$．\n\n\\textbf{一致すること}　$(\\alpha,\\beta)\\in B$ なら，どの位置でも $T_\\alpha$ と $T_\\beta$ は一致することを，位置の列の長さについての帰納法で示す．長さ $0$ では，右辺の先頭の記号が同じなので一致する．長さが $1$ 以上のとき，右辺がともに $c$ なら，その位置はどちらの木にもない．ともに $f$ の形なら，最初の $L$ か $R$ で引数に進み，引数の組は $B$ に入るので，帰納法の仮定から一致する．よって，$x\\approx u$．\n\n$x\\approx p$ でないこと：$x\\Rightarrow f(y,x)\\Rightarrow f(y,f(y,x))$，$p\\Rightarrow f(y,q)\\Rightarrow f(y,c)$ なので，位置 $R$ の記号は，$T_x$ で $f$，$T_p$ で $c$ となり，一致しない．\n\n(3) \\textbf{方法}　組の集合 $S$ を $\\{(\\alpha,\\beta)\\}$ から始める．$S$ のまだ調べていない組について，2つの変数の規則の右辺を比べる．先頭の記号が異なれば，「$\\approx$ でない」と答えて終わる．ともに $c$ なら何もしない．ともに $f$ の形なら，左の引数の組と右の引数の組を $S$ に加える．調べていない組がなくなれば，「$\\approx$ である」と答える．\n\n\\textbf{終わること}　この規則の右辺の引数はすべて変数で，変数の組は $7^2$ 個しかないので，有限回で終わる．\n\n\\textbf{正しいこと}　$S$ に入る組は，$T_\\alpha$ と $T_\\beta$ の同じ位置から始まる部分を表す．よって，先頭の記号が異なる組があれば，その位置で記号が異なり，$\\alpha\\approx\\beta$ でない．「$\\approx$ である」と答えたときは，$S$ が (2) の性質をもつので，(2) と同じ帰納法により $\\alpha\\approx\\beta$ である．"
    }
   ],
   "idea": {
-   "tex": "規則系は正則な無限木を定め，$\\approx$ はその木の一致（双模倣）として有限の組の探索で判定できる．"
+   "tex": "変数ごとに規則が1つしかないので，置きかえの順番は結果に影響しない．各変数は1つの（無限かもしれない）木に展開され，$\\approx$ はその木の一致である．木が無限でも，変数の組は有限個しかないので，同じ組が再び現れたら調べ直さなくてよい．"
   },
   "methods": [],
   "tags": [
@@ -2387,23 +2387,23 @@
   "field": "OT-22",
   "level": 3,
   "minutes": 30,
-  "theme": "ベリー（リシャール）型逆理の数え上げ評価と定義可能性の非定義可能性",
-  "topic": "ベリー（リシャール）型逆理の数え上げ評価と定義可能性の非定義可能性",
+  "theme": "名前の数え上げによる逆理と「定義できる」を表す論理式の長さ",
+  "topic": "名前の数え上げによる逆理と「定義できる」を表す論理式の長さ",
   "statement": {
-   "tex": "語彙が $10^4$ 語からなる言語で，自然数の「名前」とは 1 語以上 11 語以下の語の列で，ちょうど一つの自然数を指すものとする．\n\\begin{enumerate}\n\\item 名前の総数は $N=10^4+10^8+\\dots+10^{44}$ 以下であることを示し，$0,1,\\dots,N$ の中に名前をもたない自然数が存在することを導け．\n\\item 「11 語以下で名前の付けられない最小の自然数」という句がちょうど 11 語で書けると仮定すると矛盾が生じることを説明せよ．\n\\item 算術の言語で，論理式 $D(n)$ が「$n$ は記号数 $L$ 未満の論理式で定義できる」を表すことは $L$ を十分大きくとるとできないことを，(2) の議論を形式化して示せ（記号数の勘定は概略でよい）．\n\\end{enumerate}"
+   "tex": "語彙が $10^4$ 語からなる言語で，自然数の「名前」とは $1$ 語以上 $11$ 語以下の語の列で，ちょうど1つの自然数を指すものとする．自然数は $0$ から始める．\n\\begin{enumerate}\n\\item 名前の総数は $N=10^4+10^8+\\dots+10^{44}$ 以下であることを示し，$0,1,\\dots,N$ の中に名前をもたない自然数が存在することを導け．\n\\item 「11 語以下で名前の付けられない最小の自然数」という句がちょうど $11$ 語で書けると仮定すると矛盾が生じることを説明せよ．\n\\item 算術の言語の論理式を考える（変数は，どれも1つの記号と数える）．論理式 $\\psi(n)$ が自然数 $m$ を\\textbf{定義する}とは，標準的な自然数の構造で $\\psi(n)$ をみたす $n$ が $m$ だけであることをいう．自然数 $L$ に対し，論理式 $D_L(n)$ が「$n$ は記号数 $L$ 未満のある論理式で定義される」を表すとし，$D_L$ の記号数を $\\ell$ とする．$L$ によらない定数 $c$ があって $2\\ell+c\\ge L$ となることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $k$ 語の列は $10^{4k}$ 通りなので名前は $\\sum_{k=1}^{11}10^{4k}=N$ 以下．$0,\\dots,N$ は $N+1$ 個なので名前のないものがある．$N=100010001\\dots00010000$（45 桁）　(2) (1) よりその最小数 $p$ は存在し，句自身が 11 語の名前として $p$ を指すので「名前がない」に反する　(3) $D$ が記号数 $\\ell$ の論理式なら「$\\neg D(n)$ をみたす最小の $n$」は記号数 $\\ell+c$（$c$ は定数）で書ける．$L>\\ell+c$ とすると，この $n$ は $L$ 未満の記号で定義され $D(n)$ が真となり矛盾．よって「定義可能」は同じ言語の中では表せない"
+   "tex": "(1)(2) 証明 (3) 証明（「$D_L$ をみたさない最小の $n$」を記号数 $2\\ell+c$ の論理式で書く）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "有限個の名前しかないので最小の名前なし数が存在し，その記述自体が名前になる．逆理の解消は「名前」の概念が対象言語の外にあることによる．"
+    "tex": "\\textbf{方針}　「短い名前は有限個」なので，名前のない数の最小値が存在する．その最小値を指す記述の長さを測り，それが「短い名前」に入るかどうかを調べる．\n\n(1) $k$ 語の列は $(10^4)^k=10^{4k}$ 通りあり，1つの名前は1つの自然数だけを指す．よって名前の総数，したがって名前をもつ自然数の個数は $\\sum_{k=1}^{11}10^{4k}=N$ 以下である．$0,1,\\dots,N$ は $N+1$ 個あるので，この中に名前をもたない自然数がある．\n\n(2) (1) により名前をもたない自然数の集合は空でないので，その最小数 $p$ が存在する．問題の句は $p$ をただ1つ指し，$11$ 語で書けるから，$p$ の名前である．これは $p$ が名前をもたないことに反する．（この矛盾は，「名前をもつ」という概念を，それを述べている言語自身の中で自由に使えるとした仮定から生じている．）\n\n(3) \\textbf{定義されない数があること}　記号数 $L$ 未満の論理式には $L$ 個未満の変数しか現れないので，変数の名前をつけかえて $x_1,\\dots,x_L$ だけを使うようにできる．つけかえで定義する数は変わらない．変数以外の記号は有限個なので，つけかえを除けば記号数 $L$ 未満の論理式は有限個であり，それらで定義される自然数も有限個である．よって，どれによっても定義されない自然数があり，その最小のものを $p$ とする．\n\n\\textbf{$p$ を定義する論理式}　\n\\[E(n):\\quad\\neg D_L(n)\\ \\wedge\\ \\forall m\\,\\bigl(m<n\\to D_L(m)\\bigr)\\]\nを考える．$D_L(m)$ は $D_L(n)$ の $n$ を $m$ に替えたもの（必要なら束縛変数の名前を替える）で，変数は1記号と数えるので記号数は $\\ell$ のままである．$D_L$ は2回現れるから，$E$ の記号数は $2\\ell+c$ である．$c$ は $\\neg,\\wedge,\\forall$，かっこなど残りの記号の数で，$L$ にも $D_L$ にもよらない．$E(n)$ をみたすのは「定義されない最小の数」$p$ だけなので，$E$ は $p$ を定義する．\n\nもし $2\\ell+c<L$ なら，$p$ は記号数 $L$ 未満の論理式 $E$ で定義されることになり，$p$ のとり方に反する．よって $2\\ell+c\\ge L$．\n\n\\textbf{注意}　$L$ を1つ固定すれば，定義される数は有限個 $m_1,\\dots,m_r$ なので，$D_L(n)$ は「$n=m_1\\vee\\dots\\vee n=m_r$」と書ける．つまり「表せない」のではなく，「$L$ に比べて短くは表せない」のである．$L$ も変数とする1つの論理式 $D(n,L)$ があったとすると，$L$ に数を代入した式の長さは $L$ の桁数程度しか増えないように書けるので，大きい $L$ で上の不等式に反する．この意味で，定義可能性は算術の言語の中で一様には表せない．"
    }
   ],
   "idea": {
-   "tex": "有限個の名前しかないので最小の名前なし数が存在し，その記述自体が名前になる．逆理の解消は「名前」の概念が対象言語の外にあることによる．"
+   "tex": "名前は有限個しかないので，名前のない最小の数が必ずある．その記述自身が短い名前になってしまうと矛盾する．したがって，「定義できる」を表す論理式は短くは書けない．"
   },
   "methods": [],
   "tags": [
@@ -2421,7 +2421,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false
@@ -3186,23 +3186,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "加法的・乗法的不可分順序数の形 $\\omega^\\beta$ と $\\omega^{\\omega^\\gamma}$",
-  "topic": "加法的・乗法的不可分順序数の形 $\\omega^\\beta$ と $\\omega^{\\omega^\\gamma}$",
+  "theme": "積で変わらない順序数",
+  "topic": "積で変わらない順序数",
   "statement": {
-   "tex": "加法的不可分順序数は $\\omega^\\beta$ の形であることは既知とする．$\\alpha>1$ が乗法的不可分（$\\delta$ 数）とは，$0<\\beta<\\alpha$ なら $\\beta\\alpha=\\alpha$ をみたすことをいう．\n\\begin{enumerate}\n\\item $\\omega^\\omega$ が乗法的不可分であることを確かめ，$\\omega^2$ は乗法的不可分でないことを示せ．\n\\item $\\alpha>2$ が乗法的不可分なら $\\alpha=\\omega^{\\omega^\\gamma}$ の形であることを示せ（$\\alpha=\\omega^\\beta$ と書き，$\\beta$ が加法的不可分であることを示す）．\n\\item $\\omega^{\\omega^2}$ 以下の乗法的不可分順序数をすべて挙げよ．\n\\end{enumerate}"
+   "tex": "順序数 $\\alpha>1$ が，$0<\\beta<\\alpha$ をみたすすべての順序数 $\\beta$ について $\\beta\\alpha=\\alpha$ をみたすとき，$\\alpha$ は条件 (P) をみたすという．次のことを用いてよい．\n\n・順序数 $\\alpha>0$ について，「$\\xi,\\eta<\\alpha$ なら $\\xi+\\eta<\\alpha$」，「$\\xi<\\alpha$ なら $\\xi+\\alpha=\\alpha$」，「$\\alpha=\\omega^\\beta$ となる $\\beta$ がある」は，互いに同値である．\n\n・$\\omega^\\beta\\omega^\\gamma=\\omega^{\\beta+\\gamma}$，$\\beta<\\gamma$ なら $\\omega^\\beta<\\omega^\\gamma$．どの順序数 $\\alpha>0$ についても，$\\omega^\\beta\\le\\alpha<\\omega^{\\beta+1}$ となる $\\beta$ がある．$\\beta\\le\\gamma$ なら $\\beta\\alpha\\le\\gamma\\alpha$ で，$\\alpha>0$，$\\beta<\\gamma$ なら $\\alpha\\beta<\\alpha\\gamma$ である．\n\\begin{enumerate}\n\\item (P) をみたす有限の順序数をすべて求めよ．また，$\\omega^2$ は (P) をみたすか．\n\\item $\\alpha\\ge\\omega$ が (P) をみたすなら，ある順序数 $\\gamma$ により $\\alpha=\\omega^{\\omega^\\gamma}$ と書けることを示せ．\n\\item どの順序数 $\\gamma$ についても，$\\omega^{\\omega^\\gamma}$ は (P) をみたすことを示せ．また，$\\omega^{\\omega^2}$ 以下の順序数で (P) をみたすものをすべて求めよ．\n\\item $\\alpha>1$ について，(P) をみたすことは，「$\\xi,\\eta<\\alpha$ なら $\\xi\\eta<\\alpha$」が成り立つことと同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0<\\beta<\\omega^\\omega$ なら $\\beta<\\omega^n$ でありかつ $\\beta\\geq1$ で，$\\beta\\omega^\\omega\\leq\\omega^n\\omega^\\omega=\\omega^{n+\\omega}=\\omega^\\omega$．$\\omega\\cdot\\omega^2=\\omega^3\\neq\\omega^2$　(2) $\\alpha$ が有限なら $2\\alpha\\neq\\alpha$ なので $\\alpha\\geq\\omega$．標準形の先頭を $\\omega^\\beta c$（$\\beta\\geq1$）とし，$\\omega^\\beta<\\alpha$ と仮定すると $\\omega^\\beta\\alpha$ の先頭は $\\omega^{\\beta+\\beta}c$ で $\\beta+\\beta>\\beta$ より $\\omega^\\beta\\alpha>\\alpha$ となり矛盾．よって $\\alpha=\\omega^\\beta$．$0<\\eta<\\beta$ なら $\\omega^\\eta\\omega^\\beta=\\omega^{\\eta+\\beta}=\\omega^\\beta$ より $\\eta+\\beta=\\beta$ がすべての $\\eta<\\beta$ で成り立ち $\\beta$ は加法的不可分　(3) $2,\\ \\omega,\\ \\omega^\\omega,\\ \\omega^{\\omega^2}$"
+   "tex": "(1) $2$ だけ，$\\omega^2$ はみたさない (2) 証明 (3) 証明，$2,\\ \\omega,\\ \\omega^\\omega,\\ \\omega^{\\omega^2}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "乗法を指数の加法に移すと，乗法的不可分性は指数の加法的不可分性に帰着する．$2$ は唯一の有限の例外．"
+    "tex": "(1) $\\alpha=2$ では，$\\beta=1$ だけを調べればよく，$1\\cdot2=2$ で，(P) をみたす．有限の $\\alpha\\ge3$ では，$\\beta=2$ について $2\\alpha\\ne\\alpha$ なので，みたさない．よって $\\boldsymbol2$ \\textbf{だけ}である．$\\omega^2$ では，$\\omega<\\omega^2$ だが，$\\omega\\cdot\\omega^2=\\omega^{1+2}=\\omega^3\\ne\\omega^2$ なので，\\textbf{みたさない}．\n\n(2) $\\omega^\\beta\\le\\alpha<\\omega^{\\beta+1}$ とする．$\\alpha\\ge\\omega$ なので $\\beta\\ge1$ である．$\\omega^\\beta<\\alpha$ とすると，(P) から $\\omega^\\beta\\alpha=\\alpha$．しかし，$\\omega^\\beta\\alpha>\\omega^\\beta\\omega^\\beta=\\omega^{\\beta+\\beta}\\ge\\omega^{\\beta+1}>\\alpha$ なので，矛盾する．よって $\\alpha=\\omega^\\beta$ である．\n\n$\\eta<\\beta$ とすると，$0<\\omega^\\eta<\\alpha$ なので，(P) から $\\omega^{\\eta+\\beta}=\\omega^\\eta\\omega^\\beta=\\omega^\\beta$，すなわち $\\eta+\\beta=\\beta$．$\\beta>0$ なので，用いてよい事実から，$\\beta=\\omega^\\gamma$ となる $\\gamma$ がある．\n\n(3) $\\alpha=\\omega^{\\omega^\\gamma}$ とし，$0<\\beta<\\alpha$ とする．$\\omega^\\delta\\le\\beta<\\omega^{\\delta+1}$ となる $\\delta$ をとると，$\\omega^\\delta<\\omega^{\\omega^\\gamma}$ なので $\\delta<\\omega^\\gamma$．\n\n・$\\gamma=0$ のとき，$\\alpha=\\omega$，$\\beta$ は正の整数で，$\\beta\\omega=\\omega$．\n\n・$\\gamma>0$ のとき，$1,\\delta<\\omega^\\gamma$ なので $\\delta+1<\\omega^\\gamma$ で，$(\\delta+1)+\\omega^\\gamma=\\omega^\\gamma$．よって\n\\[\\alpha=1\\cdot\\alpha\\le\\beta\\alpha\\le\\omega^{\\delta+1}\\omega^{\\omega^\\gamma}=\\omega^{(\\delta+1)+\\omega^\\gamma}=\\alpha\\]\nで，$\\beta\\alpha=\\alpha$．\n\n(1)(2) と合わせて，(P) をみたすのは，$2$ と $\\omega^{\\omega^\\gamma}$ の全体である．$\\omega^{\\omega^\\gamma}\\le\\omega^{\\omega^2}$ は $\\gamma\\le2$ と同値なので，求めるものは，$\\gamma=0,1,2$ とした $\\boldsymbol{2,\\ \\omega,\\ \\omega^\\omega,\\ \\omega^{\\omega^2}}$ である．\n\n(4) $\\alpha$ が (P) をみたすとし，$\\xi,\\eta<\\alpha$ とする．$\\xi=0$ なら $\\xi\\eta=0<\\alpha$．$\\xi>0$ なら，$\\xi\\eta<\\xi\\alpha=\\alpha$．\n\n逆に，$\\xi,\\eta<\\alpha$ なら $\\xi\\eta<\\alpha$ であるとする．$\\alpha=2$ なら (P) をみたすので，$\\alpha>2$ とする．$\\xi\\le\\eta<\\alpha$ なら，$\\xi+\\eta\\le\\eta+\\eta=\\eta\\cdot2<\\alpha$ で，$\\eta<\\xi$ のときも $\\xi+\\eta\\le\\xi\\cdot2<\\alpha$ である．よって，用いてよい事実から，$\\alpha=\\omega^\\beta$ で，$\\alpha>1$ から $\\beta>0$．$\\delta,\\varepsilon<\\beta$ なら，$\\omega^\\delta,\\omega^\\varepsilon<\\alpha$ なので，$\\omega^{\\delta+\\varepsilon}=\\omega^\\delta\\omega^\\varepsilon<\\omega^\\beta$，すなわち $\\delta+\\varepsilon<\\beta$．よって，$\\beta=\\omega^\\gamma$ となる $\\gamma$ があり，(3) から，$\\alpha$ は (P) をみたす．"
    }
   ],
   "idea": {
-   "tex": "乗法を指数の加法に移すと，乗法的不可分性は指数の加法的不可分性に帰着する．$2$ は唯一の有限の例外．"
+   "tex": "$\\omega$ のべきでは，積が指数の和になる．(2) では，まず $\\alpha$ が $\\omega$ のべきであることを示し，指数について，和についての条件を導く．"
   },
   "methods": [],
   "tags": [
@@ -3233,23 +3233,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "正規関数の不動点：最小の不動点の計算と不動点集合の閉非有界性",
-  "topic": "正規関数の不動点：最小の不動点の計算と不動点集合の閉非有界性",
+  "theme": "順序数の正規関数の不動点",
+  "topic": "順序数の正規関数の不動点",
   "statement": {
-   "tex": "$f:\\omega_1\\to\\omega_1$ が狭義単調で，極限順序数 $\\lambda<\\omega_1$ で $f(\\lambda)=\\sup_{\\xi<\\lambda}f(\\xi)$ をみたす（正規関数）とする．\n\\begin{enumerate}\n\\item $f(\\xi)=\\omega+\\xi$ と $g(\\xi)=\\omega\\cdot\\xi$ の最小の不動点，および $g$ の最小の正の不動点を求めよ．\n\\item 任意の $\\alpha<\\omega_1$ に対し $\\alpha_0=\\alpha+1$，$\\alpha_{n+1}=f(\\alpha_n)$，$\\gamma=\\sup_n\\alpha_n$ とおくと，$\\gamma>\\alpha$ は $f$ の不動点であることを示せ．これより不動点の集合は非可算で，さらに閉集合（不動点の可算列の上限も不動点）であることを示せ．\n\\item $h(\\xi)=\\omega^\\xi$ の最小の不動点 $\\varepsilon_0$ に続く 2 番目の不動点 $\\varepsilon_1$ を (2) の方法で表せ．\n\\end{enumerate}"
+   "tex": "$\\omega_1$ を最小の非可算順序数とする．可算個の可算順序数の上限は可算順序数である．可算順序数に可算順序数を対応させる関数 $f$ が，$\\xi<\\eta$ なら $f(\\xi)<f(\\eta)$ をみたし，$0$ でない極限順序数 $\\lambda<\\omega_1$ について $f(\\lambda)=\\displaystyle\\sup_{\\xi<\\lambda}f(\\xi)$ をみたすとき，$f$ を正規関数という．正規関数は $f(\\xi)\\ge\\xi$ をみたす．$f(\\xi)=\\xi$ となる $\\xi$ を $f$ の不動点という．順序数の和，積，べきについて，$\\xi\\mapsto\\omega+\\xi$，$\\xi\\mapsto\\omega\\xi$，$\\xi\\mapsto\\omega^\\xi$ が正規関数であること，結合法則，分配法則 $\\alpha(\\beta+\\gamma)=\\alpha\\beta+\\alpha\\gamma$，指数法則 $\\alpha^{\\beta+\\gamma}=\\alpha^\\beta\\alpha^\\gamma$，$\\alpha^{\\beta\\gamma}=(\\alpha^\\beta)^\\gamma$ と，割り算（$\\beta>0$ なら，$\\alpha=\\beta\\gamma+\\delta$，$\\delta<\\beta$ となる $\\gamma,\\delta$ がただ1組ある）を用いてよい．\n\\begin{enumerate}\n\\item $\\xi\\mapsto\\omega+\\xi$ と $\\xi\\mapsto\\omega\\xi$ の，可算順序数の不動点をそれぞれすべて求めよ．\n\\item $f$ を正規関数，$\\alpha<\\omega_1$ とし，$\\alpha_0=\\alpha+1$，$\\alpha_{n+1}=f(\\alpha_n)$，$\\gamma=\\displaystyle\\sup_n\\alpha_n$ とする．$\\gamma$ は，$\\alpha$ より大きい $f$ の不動点のうち，最小のものであることを示せ．\n\\item $\\xi\\mapsto\\omega^\\xi$ の最小の不動点を $\\varepsilon_0$，その次に小さい不動点を $\\varepsilon_1$ とする．$\\delta_0=\\varepsilon_0$，$\\delta_{n+1}=\\varepsilon_0^{\\delta_n}$ とするとき，$\\displaystyle\\sup_n\\delta_n=\\varepsilon_1$ であることを示せ．$\\beta,\\gamma<\\omega^\\alpha$ なら $\\beta+\\gamma<\\omega^\\alpha$ であることを用いてよい．\n\\item $f_0,f_1,f_2,\\dots$ を正規関数とする．すべての $f_n$ の不動点である可算順序数の全体は，非可算集合であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f$：$\\omega+\\xi=\\xi\\iff\\xi\\geq\\omega^2$ より $\\omega^2$．$g$：$g(0)=0$ なので $0$，正の最小は $\\omega^\\omega$　(2) $f(\\xi)\\geq\\xi$ より $\\alpha_n$ は広義増加．ある $n$ で $\\alpha_{n+1}=\\alpha_n$ ならそれが不動点．そうでなければ $\\gamma<\\omega_1$ は極限で $f(\\gamma)=\\sup f(\\alpha_n)=\\sup\\alpha_{n+1}=\\gamma$．任意の $\\alpha$ の上に不動点があり，$\\omega_1$ の正則性から非可算．不動点の可算増加列の上限 $\\delta$ で $f(\\delta)=\\sup f(\\delta_n)=\\delta$　(3) $\\varepsilon_1=\\sup\\{\\varepsilon_0+1,\\ \\omega^{\\varepsilon_0+1},\\ \\omega^{\\omega^{\\varepsilon_0+1}},\\dots\\}$"
+   "tex": "(1) $\\omega+\\xi$：$\\omega^2$ 以上の可算順序数，$\\omega\\xi$：$\\omega^\\omega\\eta$（$\\eta$ は可算順序数） (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f(\\xi)\\geq\\xi$ を使って反復列を作り，連続性で上限が不動点となる．"
+    "tex": "(1) $\\xi\\ge\\omega^2$ なら，$\\xi=\\omega^2+\\eta$ と書け（$\\omega^2$ で割って，商を $1+\\gamma'$ の形に書けばよい），$\\omega+\\omega^2=\\omega(1+\\omega)=\\omega^2$ なので，$\\omega+\\xi=\\xi$ である．$\\xi<\\omega^2$ なら，$\\xi=\\omega m+n$（$m,n<\\omega$）で，$\\omega+\\xi=\\omega(1+m)+n>\\xi$ である．よって，$\\omega+\\xi$ の不動点は，$\\boldsymbol{\\omega^2}$ \\textbf{以上の可算順序数}である．\n\n$\\omega\\,\\omega^\\omega=\\omega^{1+\\omega}=\\omega^\\omega$ なので，$\\omega(\\omega^\\omega\\eta)=\\omega^\\omega\\eta$ である．逆に，$\\omega\\xi=\\xi$ とし，$\\xi=\\omega^\\omega\\eta+\\rho$，$\\rho<\\omega^\\omega$ とする．$\\omega\\xi=\\omega^\\omega\\eta+\\omega\\rho$ で，$\\omega\\rho<\\omega^\\omega$ なので（$\\rho<\\omega^n$ となる $n<\\omega$ があり，$\\omega\\rho<\\omega^{n+1}$），割り算の一意性から $\\omega\\rho=\\rho$ である．$\\rho\\ne0$ とし，$\\omega^m\\le\\rho<\\omega^{m+1}$（$m<\\omega$）とすると，$\\omega\\rho\\ge\\omega^{m+1}>\\rho$ となって矛盾する．よって $\\rho=0$ で，$\\omega\\xi$ の不動点は $\\boldsymbol{\\omega^\\omega\\eta}$（$\\boldsymbol\\eta$ は可算順序数）である．\n\n(2) $f(\\xi)\\ge\\xi$ から $\\alpha_0\\le\\alpha_1\\le\\cdots$ で，$\\alpha<\\gamma<\\omega_1$ である．ある $n$ で $\\alpha_{n+1}=\\alpha_n$ なら，その先はすべて等しく，$\\gamma=\\alpha_n$ は不動点である．そうでなければ，$f$ は狭義に増加するので，$\\alpha_n$ は狭義に増加し，$\\gamma$ は極限順序数である．$\\xi<\\gamma$ ならある $n$ で $\\xi<\\alpha_n$ なので，$f(\\gamma)=\\sup_{\\xi<\\gamma}f(\\xi)=\\sup_nf(\\alpha_n)=\\sup_n\\alpha_{n+1}=\\gamma$ である．\n\n$\\delta>\\alpha$ を不動点とすると，$\\alpha_0=\\alpha+1\\le\\delta$ で，$\\alpha_n\\le\\delta$ なら $\\alpha_{n+1}=f(\\alpha_n)\\le f(\\delta)=\\delta$ である．よって $\\gamma\\le\\delta$ で，$\\gamma$ は最小である．\n\n(3) $\\varepsilon_0=\\omega^{\\varepsilon_0}$ から\n\\[\\delta_{n+1}=\\varepsilon_0^{\\delta_n}=(\\omega^{\\varepsilon_0})^{\\delta_n}=\\omega^{\\varepsilon_0\\delta_n}\\ge\\omega^{\\delta_n}.\\qquad\\cdots(*)\\]\n\n$\\alpha=\\varepsilon_0$，$f(\\xi)=\\omega^\\xi$ として (2) を使うと，$\\alpha_0=\\varepsilon_0+1$，$\\alpha_{n+1}=\\omega^{\\alpha_n}$，$\\sup_n\\alpha_n=\\varepsilon_1$ である．$\\alpha_0=\\varepsilon_0+1\\le\\varepsilon_0^{\\varepsilon_0}=\\delta_1$ で，$\\alpha_n\\le\\delta_{n+1}$ なら，$(*)$ から $\\alpha_{n+1}=\\omega^{\\alpha_n}\\le\\omega^{\\delta_{n+1}}\\le\\delta_{n+2}$ である．よって，$\\varepsilon_1\\le\\sup_n\\delta_n$ である．\n\n次に，$\\beta,\\gamma<\\varepsilon_1$ なら $\\beta\\gamma<\\varepsilon_1$ であることを示す．$\\varepsilon_1=\\omega^{\\varepsilon_1}$ なので，用いてよい事実から $\\beta+\\gamma<\\varepsilon_1$ である．$\\beta\\le\\omega^\\beta$，$\\gamma\\le\\omega^\\gamma$ なので，$\\beta\\gamma\\le\\omega^\\beta\\omega^\\gamma=\\omega^{\\beta+\\gamma}<\\omega^{\\varepsilon_1}=\\varepsilon_1$ である．\n\n$\\delta_0=\\varepsilon_0<\\varepsilon_1$ で，$\\delta_n<\\varepsilon_1$ なら，$\\varepsilon_0\\delta_n<\\varepsilon_1$ なので，$(*)$ から $\\delta_{n+1}=\\omega^{\\varepsilon_0\\delta_n}<\\omega^{\\varepsilon_1}=\\varepsilon_1$ である．よって $\\sup_n\\delta_n\\le\\varepsilon_1$ で，等号が成り立つ．\n\n(4) $\\alpha<\\omega_1$ とし，$\\beta_0=\\alpha+1$，$\\beta_{k+1}=\\sup_nf_n(\\beta_k)$，$\\beta=\\sup_k\\beta_k$ とする．可算個の可算順序数の上限なので，$\\beta_k$ も $\\beta$ も可算順序数である．$f_n(\\beta_k)\\ge\\beta_k$ から $\\beta_0\\le\\beta_1\\le\\cdots$ である．$n$ を決める．ある $k$ で $\\beta_k=\\beta$ なら，$f_n(\\beta)=f_n(\\beta_k)\\le\\beta_{k+1}\\le\\beta$ である．そうでなければ，$\\beta$ は極限順序数で，$\\xi<\\beta$ ならある $k$ で $\\xi<\\beta_k$ なので，$f_n(\\xi)<f_n(\\beta_k)\\le\\beta_{k+1}\\le\\beta$ となり，$f_n(\\beta)=\\sup_{\\xi<\\beta}f_n(\\xi)\\le\\beta$ である．どちらの場合も，$f_n(\\beta)\\ge\\beta$ と合わせて $f_n(\\beta)=\\beta$ である．\n\nよって，どの $\\alpha<\\omega_1$ に対しても，$\\alpha$ より大きい，共通の不動点 $\\beta<\\omega_1$ がある．共通の不動点の全体が可算集合なら，その上限は可算順序数 $\\alpha$ で，$\\alpha$ より大きい共通の不動点があることに反する．よって，非可算集合である．"
    }
   ],
   "idea": {
-   "tex": "$f(\\xi)\\geq\\xi$ を使って反復列を作り，連続性で上限が不動点となる．"
+   "tex": "(1) では，$\\xi$ を $\\omega^2$ や $\\omega^\\omega$ で割る．(3) では，$\\alpha=\\varepsilon_0$ として (2) を使い，2つの列を互いに比べる．(4) では，$\\beta_{k+1}=\\displaystyle\\sup_nf_n(\\beta_k)$ で定まる列を考える．"
   },
   "methods": [],
   "tags": [
@@ -3374,23 +3374,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "$2^{\\aleph_0}\\geq\\aleph_1$：選択公理なしの全射版と型 $\\omega$ の整列順序の個数",
-  "topic": "$2^{\\aleph_0}\\geq\\aleph_1$：選択公理なしの全射版と型 $\\omega$ の整列順序の個数",
+  "theme": "自然数の集合の上の整列順序",
+  "topic": "自然数の集合の上の整列順序",
   "statement": {
-   "tex": "$W$ を $\\omega$ 上の整列順序（$\\omega\\times\\omega$ の部分集合として表す）の全体とする．\n\\begin{enumerate}\n\\item 選択公理を使わずに，$W$ から $\\omega_1$ への全射（順序型をとる写像）が存在することを示し，$\\mathcal{P}(\\omega)$ から $\\omega_1$ への全射が存在することを導け．\n\\item 選択公理を仮定して $\\aleph_1\\leq2^{\\aleph_0}$ を導け．\n\\item 順序型がちょうど $\\omega$ である $\\omega$ 上の整列順序全体の濃度が $2^{\\aleph_0}$ であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\omega$ を自然数の全体（$0$ を含む），$\\omega_1$ を最小の非可算順序数とする．$\\omega_1$ は，可算な順序数（有限のものも含む）の全体に等しい．$\\omega$ の上の整列順序を $\\omega\\times\\omega$ の部分集合で表し，その全体を $W$ とする．$\\mathcal P(\\omega)$ は $\\omega$ の部分集合の全体で，その濃度を $2^{\\aleph_0}$ と書く．\n\\begin{enumerate}\n\\item 選択公理を使わずに，$\\mathcal P(\\omega)$ から $\\omega_1$ への全射があることを示せ．\n\\item 選択公理を使って，$\\aleph_1\\le2^{\\aleph_0}$ を示せ．また，(1) の証明で選択公理が必要ない理由を述べよ．\n\\item 順序型が $\\omega$ である $\\omega$ の上の整列順序の全体の濃度を求めよ．\n\\item $\\xi$ を，$\\omega\\le\\xi<\\omega_1$ となる順序数とする．順序型が $\\xi$ である $\\omega$ の上の整列順序の全体の濃度を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 可算無限順序数 $\\xi$ には $\\omega$ との全単射があり，それで $\\omega$ 上に型 $\\xi$ の整列順序を引き戻せる（各 $\\xi$ ごとに存在を言うだけなので選択不要）．型をとる写像 $W\\to\\omega_1\\setminus\\omega$ は全射で，型 $\\omega+\\eta$ の元を $\\eta$ に送れば $W\\to\\omega_1$ の全射になる．$\\omega\\times\\omega$ と $\\omega$ の全単射で $\\mathcal{P}(\\omega\\times\\omega)\\cong\\mathcal{P}(\\omega)$ とし，$W$ 外の元を $0$ に送る　(2) 選択公理で各 $\\xi$ の逆像から一つ選ぶと単射 $\\omega_1\\to\\mathcal{P}(\\omega)$　(3) $\\omega$ の置換 $\\sigma$ ごとに $m\\prec n\\iff\\sigma(m)<\\sigma(n)$ が型 $\\omega$ の整列順序で，置換は $2^{\\aleph_0}$ 個あり，対応は単射．上からは $|\\mathcal{P}(\\omega\\times\\omega)|=2^{\\aleph_0}$"
+   "tex": "(1) 証明 (2) 証明，理由は解説を参照 (3) $2^{\\aleph_0}$ (4) $2^{\\aleph_0}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "「各型の整列順序が存在する」ことと「型ごとに一つ選ぶ」ことの区別が選択公理の要不要を分ける．"
+    "tex": "(1) $<$ を $\\omega$ の上の整列順序とし，その順序型を $\\operatorname{ot}(<)$ とする．これは可算無限の順序数，すなわち $\\omega\\le\\operatorname{ot}(<)<\\omega_1$ をみたす順序数である．逆に，$\\omega\\le\\xi<\\omega_1$ なら，$\\xi$ は可算無限なので，全単射 $h:\\omega\\to\\xi$ があり，$m\\prec n\\iff h(m)<h(n)$ で定まる $\\omega$ の上の順序は，順序型が $\\xi$ の整列順序である．よって，$W\\ni{<}\\mapsto\\operatorname{ot}(<)$ は，$W$ から $\\{\\xi\\mid\\omega\\le\\xi<\\omega_1\\}$ への全射である．\n\n$\\omega$ 以上の順序数 $\\xi$ は，$\\xi=\\omega+\\eta$ とただ1通りに書け，$\\eta\\le\\xi<\\omega_1$ である．逆に，$\\eta<\\omega_1$ なら，$\\omega+\\eta$ は可算無限なので $\\omega+\\eta<\\omega_1$．よって，$\\omega+\\eta\\mapsto\\eta$ は，$\\{\\xi\\mid\\omega\\le\\xi<\\omega_1\\}$ から $\\omega_1$ への全射である．合成して，全射 $W\\to\\omega_1$ が得られる．$W$ に属さない $\\mathcal P(\\omega\\times\\omega)$ の元を $0$ に写すことで，全射 $\\mathcal P(\\omega\\times\\omega)\\to\\omega_1$ に広げられる．$\\omega\\times\\omega$ と $\\omega$ の間には具体的な全単射があるので，$\\mathcal P(\\omega)$ から $\\omega_1$ への全射がある．\n\n(2) (1) の全射を $F:\\mathcal P(\\omega)\\to\\omega_1$ とする．選択公理により，各 $\\eta\\in\\omega_1$ に対し，$F^{-1}(\\eta)$ の元を1つずつ選ぶと，単射 $\\omega_1\\to\\mathcal P(\\omega)$ が得られる．よって $\\aleph_1\\le2^{\\aleph_0}$．\n\n(1) では，$F$ は，与えられた順序にその順序型を対応させるという規則で，選ぶことなく定まっている．全射であることを示すときに，$\\xi$ ごとに全単射 $h$ があることを使ったが，1つの $\\xi$ について「ある」ことを使うだけで，すべての $\\xi$ について同時に $h$ を選んではいないので，選択公理は必要ない．\n\n(3) (4) で $\\xi=\\omega$ としたもので，答えは $\\boldsymbol{2^{\\aleph_0}}$ である．\n\n(4) 順序型が $\\xi$ の整列順序の全体を $W_\\xi$ とする．$W_\\xi\\subset\\mathcal P(\\omega\\times\\omega)$ なので，濃度は $2^{\\aleph_0}$ 以下である．\n\n全単射 $h:\\omega\\to\\xi$ を1つ決める．$\\omega$ の置換 $\\sigma$ に対し，$m\\prec_\\sigma n\\iff h(\\sigma(m))<h(\\sigma(n))$ とすると，$\\prec_\\sigma$ は順序型が $\\xi$ の整列順序である．$\\prec_\\sigma$ と $\\prec_\\tau$ が同じ順序なら，$h\\circ\\sigma$ と $h\\circ\\tau$ はどちらも，整列集合 $(\\omega,\\prec_\\sigma)$ から $\\xi$ への順序同型で，整列集合の間の順序同型はただ1つだから，$h\\circ\\sigma=h\\circ\\tau$，$\\sigma=\\tau$ である．よって，$\\sigma\\mapsto{\\prec_\\sigma}$ は単射である．\n\n$\\omega$ の置換は，$A\\subset\\omega$ に対し，$k\\in A$ のとき $2k$ と $2k+1$ を入れかえ，$k\\notin A$ のとき動かさないものを考えると，$2^{\\aleph_0}$ 個以上ある．したがって，$W_\\xi$ の濃度は $2^{\\aleph_0}$ 以上で，ベルンシュタインの定理から $\\boldsymbol{2^{\\aleph_0}}$ である．"
    }
   ],
   "idea": {
-   "tex": "「各型の整列順序が存在する」ことと「型ごとに一つ選ぶ」ことの区別が選択公理の要不要を分ける．"
+   "tex": "可算無限の順序数の順序は，$\\omega$ との全単射を通して，$\\omega$ の上の整列順序に写せる．同じ順序型の整列順序は，$\\omega$ の置換で互いに移り合うので，置換の個数を数えればよい．"
   },
   "methods": [],
   "tags": [
@@ -3703,23 +3703,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathrm{On}\\times\\mathrm{On}$ の標準整列順序と有限部分での番号の公式",
-  "topic": "$\\mathrm{On}\\times\\mathrm{On}$ の標準整列順序と有限部分での番号の公式",
+  "theme": "順序数の組を大きさの順に並べる",
+  "topic": "順序数の組を大きさの順に並べる",
   "statement": {
-   "tex": "$\\mathrm{On}\\times\\mathrm{On}$ 上に，$\\langle\\alpha,\\beta\\rangle\\prec\\langle\\gamma,\\delta\\rangle$ を「$\\max(\\alpha,\\beta)<\\max(\\gamma,\\delta)$，または最大値が等しく $\\beta<\\delta$，または最大値が等しく $\\beta=\\delta$ かつ $\\alpha<\\gamma$」で定める．\n\\begin{enumerate}\n\\item $\\prec$ が整列順序で，各元の前者全体が集合であることを示し，$(\\mathrm{On}\\times\\mathrm{On},\\prec)$ が $\\mathrm{On}$ と順序同型であることを示せ．\n\\item $\\omega\\times\\omega$ 上で $\\langle m,n\\rangle$ の番号（前者の個数）が $n<m$ なら $m^2+n$，$n\\geq m$ なら $n^2+n+m$ であることを示し，$\\langle3,5\\rangle$，$\\langle5,3\\rangle$ の番号を求めよ．また $\\langle\\omega,0\\rangle$ の前者全体の順序型を求めよ．\n\\item この順序を用いて $\\aleph_\\alpha\\cdot\\aleph_\\alpha=\\aleph_\\alpha$ を示せ．\n\\end{enumerate}"
+   "tex": "順序数の組について，$(\\alpha,\\beta)\\prec(\\gamma,\\delta)$ を，次のどれかが成り立つことと定める．\n\n・$\\max\\{\\alpha,\\beta\\}<\\max\\{\\gamma,\\delta\\}$\n\n・$\\max\\{\\alpha,\\beta\\}=\\max\\{\\gamma,\\delta\\}$ で，$\\beta<\\delta$\n\n・$\\max\\{\\alpha,\\beta\\}=\\max\\{\\gamma,\\delta\\}$ で，$\\beta=\\delta$，$\\alpha<\\gamma$\n\n順序数 $\\alpha$ を，$\\alpha$ より小さい順序数の全体の集合とみなす．基数は，濃度がそれより小さい順序数の濃度と等しくない順序数とし，集合 $A$ と濃度の等しい基数を $|A|$ と書く．無限の基数は，最大元をもたない順序数である．整列集合は，ただ1つの順序数と，順序を保って1対1に対応し，その順序数を順序型という．\n\\begin{enumerate}\n\\item $\\kappa$ を順序数とする．$\\prec$ は，集合 $\\kappa\\times\\kappa$ の整列順序であることを示せ．\n\\item 自然数（$0$ を含む）の組 $(m,n)$ について，$(k,l)\\prec(m,n)$ となる自然数の組 $(k,l)$ の個数を，$n<m$ の場合と $n\\ge m$ の場合に求めよ．\n\\item $\\kappa$ を無限の基数とする．$\\prec$ による $\\kappa\\times\\kappa$ の順序型は $\\kappa$ であることを示せ．\n\\item $A$ を無限集合とする．$A$ の元の有限列の全体の濃度は，$A$ の濃度に等しいことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 空でない部分類に対し，最大値の最小値，次に $\\beta$ の最小，次に $\\alpha$ の最小をとれば最小元．$\\langle\\alpha,\\beta\\rangle$ の前者は $(\\max+1)^2$ に含まれ集合．集合的な真の類の整列は $\\mathrm{On}$ と同型（ある順序数と同型なら $\\mathrm{On}\\times\\mathrm{On}$ が集合になる）　(2) 最大値 $k$ の対は $\\langle k,0\\rangle,\\dots,\\langle k,k-1\\rangle,\\langle0,k\\rangle,\\dots,\\langle k,k\\rangle$ の順で，それ以前に $k^2$ 個．$\\langle3,5\\rangle$ は $33$，$\\langle5,3\\rangle$ は $28$．$\\langle\\omega,0\\rangle$ の前者は $\\omega\\times\\omega$ 全体で型 $\\omega$　(3) 最小の反例 $\\alpha$ をとると $\\omega_\\alpha\\times\\omega_\\alpha$ の各元の前者は $(\\gamma+1)^2$（$\\gamma<\\omega_\\alpha$）に含まれ濃度 $<\\aleph_\\alpha$．よって順序型は $\\omega_\\alpha$ 以下で $\\aleph_\\alpha^2\\leq\\aleph_\\alpha$"
+   "tex": "(1)(3)(4) 証明 (2) $n<m$ のとき $m^2+n$，$n\\ge m$ のとき $n^2+n+m$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "最大値で層に分けると各層は集合で，前者は正方形に収まる．これがゲーデルの対応の核心．"
+    "tex": "(1) $(\\alpha,\\beta)$ に，3つの順序数の組 $(\\max\\{\\alpha,\\beta\\},\\beta,\\alpha)$ を対応させると，$\\prec$ は，これを左から順に比べる順序である．異なる組には異なるものが対応するので，$\\prec$ は全順序である．$\\kappa\\times\\kappa$ の空でない部分集合 $S$ について，$S$ の元のうち $\\max\\{\\alpha,\\beta\\}$ が最小のもの，その中で $\\beta$ が最小のもの，その中で $\\alpha$ が最小のものをとると，$S$ の最小元になる．よって，整列順序である．\n\n(2) 最大値が $M$ より小さい組は $M^2$ 個ある．最大値が $M$ の組は，$(M,0),(M,1),\\dots,(M,M-1),(0,M),(1,M),\\dots,(M,M)$ の順に並ぶ．$n<m$ のとき，$M=m$ で，$(m,n)$ の前に，最大値が同じ組は $n$ 個あるので，$\\boldsymbol{m^2+n}$ 個．$n\\ge m$ のとき，$M=n$ で，前に $n+m$ 個あるので，$\\boldsymbol{n^2+n+m}$ 個．\n\n(3) 順序型を $\\theta$ とする．$\\alpha\\mapsto(\\alpha,0)$ は単射なので，$|\\theta|=|\\kappa\\times\\kappa|\\ge\\kappa$ で，$\\theta\\ge\\kappa$．$\\theta=\\kappa$ とならない無限の基数があるとし，その最小のものを $\\kappa$ とする．$\\theta>\\kappa$ なので，$(\\alpha,\\beta)\\in\\kappa\\times\\kappa$ で，それより前にある組の全体の順序型が $\\kappa$ となるものがある．\n\n$\\gamma=\\max\\{\\alpha,\\beta\\}+1$ とすると，前にある組はすべて $\\gamma\\times\\gamma$ に属する．$\\kappa$ は最大元をもたないので，$\\gamma<\\kappa$ で，$|\\gamma|<\\kappa$．$\\gamma$ が有限なら，$\\gamma\\times\\gamma$ は有限である．$\\gamma$ が無限なら，$\\kappa$ が最小であることから，$|\\gamma|\\times|\\gamma|$ の順序型は $|\\gamma|$ なので，$|\\gamma\\times\\gamma|=|\\gamma|<\\kappa$．どちらの場合も，前にある組の全体の濃度は $\\kappa$ より小さく，その順序型が $\\kappa$ であることに反する．\n\n(4) $\\kappa=|A|$ とし，$A$ の代わりに $\\kappa$ で考える．(3) から，全単射 $g:\\kappa\\times\\kappa\\to\\kappa$ がある．長さ $n\\ge1$ の列の全体 $\\kappa^n$ から $\\kappa$ への単射 $g_n$ を，$g_1$ を恒等写像，$g_{n+1}(a_1,\\dots,a_{n+1})=g(g_n(a_1,\\dots,a_n),a_{n+1})$ で定める．$g_n$ が単射なら，$g_{n+1}$ も単射である．空の列には $(0,0)$ を，長さ $n\\ge1$ の列 $s$ には $(n,g_n(s))$ を対応させると，有限列の全体から $\\kappa\\times\\kappa$ への単射になる（$\\kappa$ は自然数をすべて含む）．よって，有限列の全体の濃度は $|\\kappa\\times\\kappa|=\\kappa$ 以下で，長さ $1$ の列だけで $\\kappa$ 個あるから，$\\kappa$ に等しい．"
    }
   ],
   "idea": {
-   "tex": "最大値で層に分けると各層は集合で，前者は正方形に収まる．これがゲーデルの対応の核心．"
+   "tex": "$(\\alpha,\\beta)$ より前にある組は，$\\max\\{\\alpha,\\beta\\}+1$ の2つの積に含まれる．(3) では，成り立たない最小の無限の基数を考える．"
   },
   "methods": [],
   "tags": [
@@ -4361,23 +4361,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "グラフが $\\Sigma^0_1$ の全域関数は再帰的；停止集合 $K$ の特性関数のグラフは $\\Sigma^0_1$ でない；部分関数との違い",
-  "topic": "グラフが $\\Sigma^0_1$ の全域関数は再帰的；停止集合 $K$ の特性関数のグラフは $\\Sigma^0_1$ でない；部分関数との違い",
+  "theme": "関数のグラフと計算可能性",
+  "topic": "関数のグラフと計算可能性",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 全域関数 $F:\\mathbb N^p\\to\\mathbb N$ のグラフ $\\{(\\vec l,m):F(\\vec l)=m\\}$ が $\\Sigma^0_1$ ならば，それは $\\Delta^0_1$ であり $F$ は一般帰納関数であることを示せ．\n\\item 停止集合 $K$ の特性関数 $\\chi_K$ のグラフは $\\Sigma^0_1$ でないことを示せ．\n\\item 部分関数 $\\psi$ について「グラフが $\\Sigma^0_1$」と「$\\psi$ が部分帰納関数」が同値であることを述べ，(1) の議論のどこで全域性が使われたかを指摘せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb N$ の部分集合または有限個の直積の部分集合が再帰的であるとは，属するかどうかを判定する計算の手続きがあることをいう．再帰的な集合 $R$ により $\\{\\mathbf x\\mid\\exists k\\ (\\mathbf x,k)\\in R\\}$ と表される集合を $\\Sigma^0_1$，補集合が $\\Sigma^0_1$ である集合を $\\Pi^0_1$ という．$\\mathbb N$ の部分集合で定義され，$\\mathbb N$ に値をとる関数を部分関数，$\\mathbb N$ の全体で定義されたものを全域関数という．$e$ 番目のプログラムの計算する部分関数を $\\varphi_e$ とし，計算可能な部分関数はすべてこの中に現れるとする．「$e$ 番目のプログラムが入力 $x$ について，ちょうど $s$ 段階で止まる」という関係は再帰的である．$K=\\{e\\mid\\varphi_e(e)\\text{ が定義される}\\}$ は再帰的でないことと，$\\Sigma^0_1$ かつ $\\Pi^0_1$ である集合は再帰的であることを用いてよい．関数 $\\psi$ のグラフを $\\{(x,y)\\mid\\psi(x)\\text{ が定義され，}\\psi(x)=y\\}$ とする．\n\\begin{enumerate}\n\\item 部分関数 $\\psi$ について，$\\psi$ が計算可能であることと，グラフが $\\Sigma^0_1$ であることは，同値であることを示せ．\n\\item 全域関数 $F$ のグラフが $\\Sigma^0_1$ なら，グラフは再帰的であることを示せ．\n\\item $x\\in K$ のとき $\\chi(x)=1$，$x\\notin K$ のとき $\\chi(x)=0$ とする．$\\chi$ のグラフは $\\Sigma^0_1$ でも $\\Pi^0_1$ でもないことを示せ．\n\\item グラフが再帰的な部分関数 $\\psi$ で，定義域が再帰的でなく，計算可能な全域関数に拡張できないものがあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $F(\\vec l)\\neq m\\Leftrightarrow(\\exists k)(k\\neq m\\wedge F(\\vec l)=k)$ も $\\Sigma^0_1$ で，グラフは $\\Pi^0_1$ でもある．$F(\\vec l)=(\\mu m)(F(\\vec l)=m)$ で計算でき，全域性から探索は必ず止まる．　(2) もし $\\Sigma^0_1$ なら $e\\notin K\\Leftrightarrow(e,0)\\in$ グラフ で $\\overline K$ が $\\Sigma^0_1$ となり，$K$ が再帰的になって矛盾．　(3) 同値（グラフの証拠を並列探索）．全域性は補集合の表示と $\\mu$ 探索の停止で使う．"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "全域関数ではグラフの補集合が「別の値をとる」で $\\Sigma^0_1$ に書ける．$K$ はそれが不可能な例．"
+    "tex": "(1) $\\psi$ が計算可能とし，$\\psi=\\varphi_e$ とする．$\\psi(x)=y$ は，「$e$ 番目のプログラムが入力 $x$ について，ちょうど $s$ 段階で止まり，$y$ を出力する」となる $s$ があることと同値である．かっこの中は $(x,y,s)$ について再帰的なので，グラフは $\\Sigma^0_1$ である．\n\n逆に，グラフが，再帰的な集合 $R$ により，「$(x,y,k)\\in R$ となる $k$ がある」と表されるとする．入力 $x$ について，$(y,k)$ のすべての組に番号をつけて順に調べ，はじめて $(x,y,k)\\in R$ となったときに $y$ を出力して止まる手続きを考える．$\\psi(x)$ が定義されるなら，条件をみたす組があるので止まり，出力は $\\psi(x)$ である．定義されないなら，止まらない．よって，$\\psi$ は計算可能である．\n\n(2) $F$ は全域関数なので，$F(x)\\ne y$ は，「$z\\ne y$，$F(x)=z$ となる $z$ がある」と同値である．グラフが「$(x,z,k)\\in R$ となる $k$ がある」と表されるなら，これは，「$z\\ne y$，$(x,z,k)\\in R$ となる組 $(z,k)$ がある」と同値である．組 $(z,k)$ に番号をつけて1つの自然数で表すと，グラフの補集合は $\\Sigma^0_1$ である．よって，グラフは $\\Sigma^0_1$ かつ $\\Pi^0_1$ で，再帰的である．\n\n(3) グラフが $\\Sigma^0_1$ なら，(2) から再帰的である．$x\\in K$ は $(x,1)$ がグラフに属することと同値なので，$K$ は再帰的となって矛盾する．グラフが $\\Pi^0_1$ なら，補集合は $\\Sigma^0_1$ で，$\\chi$ の値は $0,1$ だけなので，$x\\in K$ は $(x,0)$ が補集合に属すること，$x\\notin K$ は $(x,1)$ が補集合に属することと同値である．よって，$K$ もその補集合も $\\Sigma^0_1$ で，$K$ は再帰的となって矛盾する．\n\n(4) $e$ 番目のプログラムが入力 $e$ について，ちょうど $s$ 段階で止まるとき，$\\psi(e)=s$ とし，止まらないとき，$\\psi(e)$ は定義しないとする．グラフは，与えられた関係から再帰的である．定義域は $K$ で，再帰的でない．\n\n$\\psi$ が計算可能な全域関数 $F$ に拡張できるとする．$e\\in K$ なら，$\\psi(e)=F(e)$ なので，$(e,F(e))$ は $\\psi$ のグラフに属する．$e\\notin K$ なら，$\\psi(e)$ は定義されないので，$(e,F(e))$ はグラフに属さない．$F(e)$ は計算でき，グラフは再帰的なので，$e\\in K$ かどうかが判定でき，$K$ は再帰的となって矛盾する．"
    }
   ],
   "idea": {
-   "tex": "全域関数ではグラフの補集合が「別の値をとる」で $\\Sigma^0_1$ に書ける．$K$ はそれが不可能な例．"
+   "tex": "(1) では，$(y,k)$ のすべての組を順に調べる．(2) では，全域関数について，$F(x)\\ne y$ を，$F(x)$ が別の値をとることとして表す．(4) では，プログラムが止まるまでの段階の個数を値とする関数を考える．"
   },
   "methods": [],
   "tags": [
@@ -4784,23 +4784,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "対角線集合によるボレル階層の真の増大と Δ^0_{ξ+1} の新しい元",
-  "topic": "対角線集合によるボレル階層の真の増大と Δ^0_{ξ+1} の新しい元",
+  "theme": "普遍集合とボレル階層",
+  "topic": "普遍集合とボレル階層",
   "statement": {
-   "tex": "$\\mathcal{N}=\\mathbf{N}^{\\mathbf{N}}$ とし，各 $1\\le\\xi<\\omega_1$ に対し $\\Sigma^0_\\xi$ に属す $\\mathcal{N}\\times\\mathcal{N}$ の集合 $U^\\xi$ で $\\mathcal{N}$ の $\\Sigma^0_\\xi$ 集合の普遍集合となるものが存在することを認める．\n\\begin{enumerate}\n\\item $D_\\xi=\\{y\\mid (y,y)\\notin U^\\xi\\}$ は $\\Pi^0_\\xi$ に属すが $\\Sigma^0_\\xi$ に属さないことを示せ．\n\\item $C_\\xi=\\{0^\\frown y\\mid y\\in D_\\xi\\}\\cup\\{1^\\frown y\\mid y\\notin D_\\xi\\}$（$i^\\frown y$ は先頭に $i$ を付けた列）は $\\Delta^0_{\\xi+1}$ に属すが，$\\Sigma^0_\\xi$ にも $\\Pi^0_\\xi$ にも属さないことを示せ．\n\\item 以上から $\\Sigma^0_\\xi\\cup\\Pi^0_\\xi\\subsetneq\\Delta^0_{\\xi+1}$ を結論せよ．\n\\end{enumerate}"
+   "tex": "$\\mathcal N=\\mathbb N^{\\mathbb N}$ とし，$1\\le\\xi<\\omega_1$ とする．$\\mathbf{\\Sigma}^0_\\xi$ 集合 $U\\subset\\mathcal N\\times\\mathcal N$ で，$\\mathcal N$ の $\\mathbf{\\Sigma}^0_\\xi$ 集合がちょうど $U_y=\\{x\\mid(y,x)\\in U\\}$（$y\\in\\mathcal N$）の形の集合の全体になるもの（普遍集合）が存在することを認める．また，$1\\le\\eta<\\omega_1$ であるすべての $\\eta$ について，$\\mathbf{\\Sigma}^0_\\eta$，$\\mathbf{\\Pi}^0_\\eta$ が連続写像による逆像，有限個の和と共通部分で閉じていること，$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi\\subset\\mathbf{\\Delta}^0_{\\xi+1}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $D=\\{y\\in\\mathcal N\\mid(y,y)\\notin U\\}$ は，$\\mathbf{\\Pi}^0_\\xi$ に属すが，$\\mathbf{\\Sigma}^0_\\xi$ には属さないことを示せ．\n\\item $i\\in\\mathbb N$ と $y\\in\\mathcal N$ に対し，$y$ の先頭に $i$ をつけた列を $iy$ と書く．$C=\\{0y\\mid y\\in D\\}\\cup\\{1y\\mid y\\notin D\\}$ は，$\\mathbf{\\Delta}^0_{\\xi+1}$ に属すことを示せ．\n\\item $C$ は $\\mathbf{\\Sigma}^0_\\xi$ にも $\\mathbf{\\Pi}^0_\\xi$ にも属さないことを示し，$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi\\subsetneq\\mathbf{\\Delta}^0_{\\xi+1}$ を導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y\\mapsto(y,y)$ は連続で $\\Sigma^0_\\xi$ は連続逆像で閉じるので $D_\\xi\\in\\Pi^0_\\xi$．$D_\\xi\\in\\Sigma^0_\\xi$ なら $D_\\xi=U^\\xi_{y_0}$ となる $y_0$ があり $y_0\\in D_\\xi\\iff(y_0,y_0)\\in U^\\xi\\iff y_0\\notin D_\\xi$ で矛盾．　(2) $N_i=\\{z\\mid z(0)=i\\}$ は閉開で，$z\\mapsto z^-$（先頭を除く）は連続．$C_\\xi=(N_0\\cap\\{z\\mid z^-\\in D_\\xi\\})\\cup(N_1\\cap\\{z\\mid z^-\\notin D_\\xi\\})$ は $\\Sigma^0_{\\xi+1}$ かつ $\\Pi^0_{\\xi+1}$．$C_\\xi\\in\\Sigma^0_\\xi$ なら連続写像 $y\\mapsto0^\\frown y$ による逆像 $D_\\xi\\in\\Sigma^0_\\xi$ で (1) に反する．$C_\\xi\\in\\Pi^0_\\xi$ なら $y\\mapsto1^\\frown y$ による逆像 $\\mathcal{N}\\setminus D_\\xi\\in\\Pi^0_\\xi$，すなわち $D_\\xi\\in\\Sigma^0_\\xi$ で矛盾．　(3) $\\Sigma^0_\\xi\\cup\\Pi^0_\\xi\\subseteq\\Delta^0_{\\xi+1}$ は既知で，$C_\\xi$ が真の包含を与える．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "普遍集合の対角線で各類の非自己双対性を示し，閉開分割による「貼り合わせ」で両側に属さない集合を作る．"
+    "tex": "(1) $y\\mapsto(y,y)$ は連続なので，$\\{y\\mid(y,y)\\in U\\}$ は $\\mathbf{\\Sigma}^0_\\xi$ に属し，その補集合 $D$ は $\\mathbf{\\Pi}^0_\\xi$ に属す．\n\n$D$ が $\\mathbf{\\Sigma}^0_\\xi$ に属すとすると，$D=U_{y_0}$ となる $y_0$ がある．このとき\n\\[y_0\\in D\\iff(y_0,y_0)\\in U\\iff y_0\\notin D\\]\nとなって矛盾する．最初の同値は $D=U_{y_0}$，次の同値は $D$ の定義による．\n\n(2) $N_i=\\{z\\in\\mathcal N\\mid z(0)=i\\}$ は開かつ閉である．$z$ から先頭の項を除いた列を $s(z)$ とすると，$s:\\mathcal N\\to\\mathcal N$ は連続で\n\\[C=\\left(N_0\\cap s^{-1}(D)\\right)\\cup\\left(N_1\\cap s^{-1}(\\mathcal N\\setminus D)\\right).\\]\n$D$ と $\\mathcal N\\setminus D$ は，どちらも $\\mathbf{\\Delta}^0_{\\xi+1}$ に属す．$\\mathbf{\\Sigma}^0_{\\xi+1}$ も $\\mathbf{\\Pi}^0_{\\xi+1}$ も，連続写像による逆像，有限個の和と共通部分で閉じていて，開かつ閉の集合 $N_0,N_1$ を含むので，$C$ は両方に属す．よって，$C$ は $\\mathbf{\\Delta}^0_{\\xi+1}$ に属す．\n\n(3) $e_i(y)=iy$ とおくと，$e_i:\\mathcal N\\to\\mathcal N$ は連続で，$e_0^{-1}(C)=D$，$e_1^{-1}(C)=\\mathcal N\\setminus D$ である．\n\n・$C$ が $\\mathbf{\\Sigma}^0_\\xi$ に属すなら，$D=e_0^{-1}(C)$ も $\\mathbf{\\Sigma}^0_\\xi$ に属し，(1) に反する．\n\n・$C$ が $\\mathbf{\\Pi}^0_\\xi$ に属すなら，$\\mathcal N\\setminus D=e_1^{-1}(C)$ も $\\mathbf{\\Pi}^0_\\xi$ に属し，$D$ は $\\mathbf{\\Sigma}^0_\\xi$ に属すことになって，(1) に反する．\n\nよって，$C$ は $\\mathbf{\\Delta}^0_{\\xi+1}$ に属すが，$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi$ には属さない．$\\mathbf{\\Sigma}^0_\\xi\\cup\\mathbf{\\Pi}^0_\\xi\\subset\\mathbf{\\Delta}^0_{\\xi+1}$ なので，これは真の包含である．"
    }
   ],
   "idea": {
-   "tex": "普遍集合の対角線で各類の非自己双対性を示し，閉開分割による「貼り合わせ」で両側に属さない集合を作る．"
+   "tex": "(1) は，自分自身を添字とする元を見る対角線論法である．$D$ は片方の類にしか入らないので，$D$ と補集合を，互いに離れた2つの場所に並べて置くと，どちらの類にも入らない集合ができる．"
   },
   "methods": [],
   "tags": [
@@ -4925,23 +4925,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "解析集合の普遍集合の構成と，解析的だがボレルでない集合の存在",
-  "topic": "解析集合の普遍集合の構成と，解析的だがボレルでない集合の存在",
+  "theme": "ボレル集合でない解析集合",
+  "topic": "ボレル集合でない解析集合",
   "statement": {
-   "tex": "$\\mathcal{N}=\\mathbf{N}^{\\mathbf{N}}$ とし，$\\mathcal{N}\\times\\mathcal{N}\\times\\mathcal{N}$ の閉集合 $F$ で，$\\mathcal{N}\\times\\mathcal{N}$ の閉集合の普遍集合であるもの（任意の閉集合 $C\\subseteq\\mathcal{N}\\times\\mathcal{N}$ に対し $F_y=C$ なる $y$ がある）を認める．\n\\begin{enumerate}\n\\item $U=\\{(x,y)\\mid\\exists z\\ (x,z,y)\\in F\\}$ は解析集合で，$\\mathcal{N}$ の解析集合の普遍集合であることを示せ．\n\\item $D=\\{x\\mid(x,x)\\in U\\}$ は解析集合だが，補集合 $\\mathcal{N}\\setminus D$ は解析集合でないことを示せ．\n\\item $D$ はボレル集合でないこと，また $U$ もボレル集合でないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathcal N$ を，$0$ 以上の整数の無限列の全体とし，離散位相の積の位相を入れる．$\\mathcal N$ や $\\mathcal N\\times\\mathcal N$ は可算個の開集合からなる基底をもつ．$Z$ を $\\mathcal N$ または $\\mathcal N\\times\\mathcal N$ とする．$Z\\times\\mathcal N$ のある閉集合 $C$ によって $\\{x\\in Z\\mid(x,z)\\in C\\text{ となる }z\\in\\mathcal N\\text{ がある}\\}$ と表される集合を，$Z$ の解析集合という．ボレル集合は解析集合であることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathcal N\\times\\mathcal N\\times\\mathcal N$ の閉集合 $F$ で，$\\mathcal N\\times\\mathcal N$ のどの閉集合も，ある $y\\in\\mathcal N$ によって $\\{(x,z)\\mid(x,z,y)\\in F\\}$ と表されるものがあることを示せ．\n\\item $\\mathcal N\\times\\mathcal N$ の解析集合 $U$ で，$\\mathcal N$ のどの解析集合も，ある $y\\in\\mathcal N$ によって $\\{x\\mid(x,y)\\in U\\}$ と表されるものがあることを示せ．\n\\item (2) の $U$ について，$D=\\{x\\in\\mathcal N\\mid(x,x)\\in U\\}$ とおく．$D$ は解析集合だが，$\\mathcal N\\setminus D$ は解析集合でないことを示せ．\n\\item $D$ と $U$ は，どちらもボレル集合でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $U$ は閉集合の射影なので解析集合で，$U_y$ は $F_y$ の第 1 成分への射影．$\\mathcal{N}$ の解析集合 $A$ は閉集合 $C\\subseteq\\mathcal{N}\\times\\mathcal{N}$ の射影なので，$F_y=C$ なる $y$ で $U_y=A$．　(2) $D$ は $U$ の連続写像 $x\\mapsto(x,x)$ による逆像で解析的．$\\mathcal{N}\\setminus D=U_{y_0}$ なら $y_0\\in D\\iff(y_0,y_0)\\in U\\iff y_0\\in U_{y_0}\\iff y_0\\notin D$ で矛盾．　(3) $D$ がボレルなら補集合もボレルで解析的となり (2) に反する．$U$ がボレルなら連続逆像 $D$ もボレルで矛盾．"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "射影は普遍性を保つ．解析集合族は連続逆像で閉じ補集合で閉じないので，対角線集合が補解析的でない例を与える．"
+    "tex": "(1) $\\mathcal N\\times\\mathcal N$ の開集合の基底を，空集合も加えて $O_0,O_1,O_2,\\dots$ と並べる．$y=(y_0,y_1,\\dots)\\in\\mathcal N$ に対し\n\\[F=\\{(x,z,y)\\mid\\text{すべての }k\\text{ で }(x,z)\\notin O_{y_k}\\}\\]\nとおく．補集合は，$k,m$ を動かしたときの，開集合 $\\{(x,z,y)\\mid y_k=m,\\ (x,z)\\in O_m\\}$ の和なので開で，$F$ は閉である．$C$ を $\\mathcal N\\times\\mathcal N$ の閉集合とすると，$C$ の補集合は，基底に属する可算個の開集合の和なので，それらの番号を（必要なら空集合の番号やくり返しで補って）$y_0,y_1,\\dots$ と並べれば，$C=\\{(x,z)\\mid(x,z,y)\\in F\\}$ となる．\n\n(2) $U=\\{(x,y)\\mid(x,z,y)\\in F\\text{ となる }z\\in\\mathcal N\\text{ がある}\\}$ とおく．$F$ の成分の順序を入れかえた $\\{((x,y),z)\\mid(x,z,y)\\in F\\}$ は $(\\mathcal N\\times\\mathcal N)\\times\\mathcal N$ の閉集合なので，$U$ は解析集合である．$A$ を $\\mathcal N$ の解析集合とすると，$\\mathcal N\\times\\mathcal N$ の閉集合 $C$ によって $A=\\{x\\mid(x,z)\\in C\\text{ となる }z\\text{ がある}\\}$ と書ける．(1) から，$C=\\{(x,z)\\mid(x,z,y)\\in F\\}$ となる $y$ があり，このとき $A=\\{x\\mid(x,y)\\in U\\}$．\n\n(3) $D=\\{x\\mid(x,z,x)\\in F\\text{ となる }z\\text{ がある}\\}$ で，$\\{(x,z)\\mid(x,z,x)\\in F\\}$ は，連続写像 $(x,z)\\mapsto(x,z,x)$ による閉集合 $F$ の逆像だから閉である．よって，$D$ は解析集合である．\n\n$\\mathcal N\\setminus D$ が解析集合なら，(2) から，$\\mathcal N\\setminus D=\\{x\\mid(x,y)\\in U\\}$ となる $y\\in\\mathcal N$ がある．この $y$ について，$y\\notin D$ は $(y,y)\\in U$ と同値で，$D$ の定義から，これは $y\\in D$ と同値である．これは矛盾である．\n\n(4) $D$ がボレル集合なら，$\\mathcal N\\setminus D$ もボレル集合で，解析集合になり，(3) に反する．よって，$D$ はボレル集合でない．$D$ は，連続写像 $x\\mapsto(x,x)$ による $U$ の逆像なので，$U$ がボレル集合なら $D$ もボレル集合になる．よって，$U$ もボレル集合でない．"
    }
   ],
   "idea": {
-   "tex": "射影は普遍性を保つ．解析集合族は連続逆像で閉じ補集合で閉じないので，対角線集合が補解析的でない例を与える．"
+   "tex": "閉集合は，基底の開集合を可算個選んで取り除いたものなので，その番号の列 $y$ で符号化できる．解析集合は閉集合の射影なので，同じ符号が使える．あとは対角線論法である．"
   },
   "methods": [],
   "tags": [
@@ -5207,23 +5207,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "篩による解析集合の差の補解析集合による分離と，順序型の比較を狭義にすると崩れること",
-  "topic": "篩による解析集合の差の補解析集合による分離と，順序型の比較を狭義にすると崩れること",
+  "theme": "解析集合と整列集合の順序型",
+  "topic": "解析集合と整列集合の順序型",
   "statement": {
-   "tex": "$E=\\Gamma(\\mathcal{A})$，$F=\\Gamma(\\mathcal{B})$ を篩 $\\mathcal{A}=\\{A_k\\},\\mathcal{B}=\\{B_k\\}$（閉集合）で表された解析集合とする．$x\\in E\\iff A^x$ が整列でない，$x\\in F\\iff B^x$ が整列でない，とする．$\\tau(\\cdot)$ で順序型を表し，$\\tau(X)\\preceq\\tau(Y)$ を「$X$ から $Y$ への順序埋め込みが存在する」と定める．\n\\begin{enumerate}\n\\item $P=\\{x\\mid\\tau(A^x)\\preceq\\tau(B^x)\\}$，$Q=\\{x\\mid\\tau(B^x)\\preceq\\tau(A^x)\\}$，$G=(\\mathbf{R}^n\\setminus F)\\setminus P$，$H=(\\mathbf{R}^n\\setminus E)\\setminus Q$ とおく．$P,Q$ が解析集合で，$G,H$ が補解析集合，$E\\setminus F\\subseteq G$，$F\\setminus E\\subseteq H$，$G\\cap H=\\emptyset$ を示せ．\n\\item $P,Q$ を狭義の比較 $\\tau(A^x)\\prec\\tau(B^x)$，$\\tau(B^x)\\prec\\tau(A^x)$ で定めると $G\\cap H=\\emptyset$ が崩れる例を，$\\mathcal{A}=\\mathcal{B}$ として作れ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ の部分集合について，$\\mathbb R\\times\\mathbb N^{\\mathbb N}$ のボレル集合の，$\\mathbb R$ への射影として表されるものを解析集合，補集合が解析集合であるものを補解析集合という（$\\mathbb N^{\\mathbb N}$ は，$\\mathbb N$ から $\\mathbb N$ への写像の全体に，離散位相の積の位相を入れた空間）．ボレル集合は解析集合で，解析集合2つの和集合は解析集合である．有理数の全体を $r_0,r_1,\\dots$ と重複なく並べる．$\\mathbb R$ のボレル集合の列 $\\mathcal A=(A_k)_{k\\in\\mathbb N}$ と $x\\in\\mathbb R$ に対し，$\\mathcal A^x=\\{r_k\\mid x\\in A_k\\}$ とし，数の大小で順序を入れる．空集合は整列集合とする．順序集合 $S$ から $T$ への，$a<b$ なら $\\iota(a)<\\iota(b)$ をみたす写像 $\\iota$ があるとき，$S\\preceq T$ と書く．整列集合 $S,T$ については，$S\\preceq T$ か $T\\preceq S$ が成り立ち，両方が成り立つのは，$S$ と $T$ が順序集合として同型のときに限ることを用いてよい．$\\mathcal B=(B_k)$ もボレル集合の列とし，$\\mathcal A^x$ が整列集合でない $x$ の全体を $E$，$\\mathcal B^x$ が整列集合でない $x$ の全体を $F$ とする．\n\\begin{enumerate}\n\\item $E$ は解析集合であることを示せ．\n\\item $\\mathcal A^x\\preceq\\mathcal B^x$ となる $x$ の全体 $P$ は，解析集合であることを示せ．\n\\item $E\\setminus F\\subset G$，$F\\setminus E\\subset H$，$G\\cap H=\\emptyset$ となる補解析集合 $G,H$ があることを示せ．\n\\item $G_1$ を，$F$ に属さず，「$\\mathcal A^x\\preceq\\mathcal B^x$ で，$\\mathcal B^x\\preceq\\mathcal A^x$ でない」が成り立たない $x$ の全体とし，$H_1$ を，$\\mathcal A$ と $\\mathcal B$，$E$ と $F$ を入れ替えて同じように定まる集合とする．$G_1\\cap H_1$ は，どのような $x$ の全体か．また，$G_1\\cap H_1\\ne\\emptyset$ となる $\\mathcal A,\\mathcal B$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x\\in P\\iff\\exists f\\in\\mathcal{N}\\ \\forall i,j\\ [r_i\\in A^x\\to r_{f(i)}\\in B^x\\ \\wedge\\ (r_i,r_j\\in A^x\\wedge r_i<r_j\\to r_{f(i)}<r_{f(j)})]$ はボレル条件の存在量化で解析的．$Q$ も同様．$G,H$ は補解析集合と補解析集合の交わりで補解析．$x\\in E\\setminus F$ なら $A^x$ は整列でなく $B^x$ は整列なので，非整列集合は整列集合に埋め込めず $x\\notin P$，$x\\notin F$ から $x\\in G$．同様に $F\\setminus E\\subseteq H$．$x\\in G\\cap H$ なら $x\\notin E\\cup F$ で $A^x,B^x$ は共に整列，整列順序型は比較可能なので $x\\in P$ または $x\\in Q$ となり矛盾．　(2) $\\mathcal{A}=\\mathcal{B}$，$A_k=B_k=\\emptyset$（全ての $k$）とすると $E=F=\\emptyset$，$A^x=B^x=\\emptyset$ は整列で順序型は等しく，狭義の $P=Q=\\emptyset$．よって $G=H=\\mathbf{R}^n$ で $G\\cap H\\neq\\emptyset$．"
+   "tex": "(1)(2)(3) 証明 (4) $\\mathcal A^x$ と $\\mathcal B^x$ がどちらも整列集合で，互いに同型である $x$ の全体．例：すべての $k$ で $A_k=B_k=\\emptyset$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "整列集合の順序型の比較可能性と，非整列集合が整列集合に埋め込めないことを用いる．比較は等号込みでなければならない．"
+    "tex": "(1) 全順序集合が整列集合でないことは，無限に減少する列があることと同値である．よって，$x\\in E$ は，$f\\in\\mathbb N^{\\mathbb N}$ で，すべての $i$ について，$x\\in A_{f(i)}$ かつ $r_{f(i+1)}<r_{f(i)}$ となるものがあることと同値である．$i$ を決めると，この条件をみたす $(x,f)$ の全体は\n\\[\\bigcup_{k,l:\\,r_l<r_k}A_k\\times\\{f\\mid f(i)=k,\\ f(i+1)=l\\}\\]\nで，$\\mathbb R\\times\\mathbb N^{\\mathbb N}$ のボレル集合である．$i$ についての共通部分もボレル集合で，$E$ はその射影なので，解析集合である．\n\n(2) $x\\in P$ は，$f\\in\\mathbb N^{\\mathbb N}$ で，すべての $k,l$ について次の2つをみたすものがあることと同値である（$\\mathcal A^x$ に属さない $r_k$ については，$f(k)$ は何でもよい）．\n\n・$x\\in A_k$ なら，$x\\in B_{f(k)}$ である．\n\n・$x\\in A_k$，$x\\in A_l$，$r_k<r_l$ なら，$r_{f(k)}<r_{f(l)}$ である．\n\n$k,l$ を決めると，$x\\in A_k$，$x\\in A_l$ となる $(x,f)$ の全体，$x\\in B_{f(k)}$ となる $(x,f)$ の全体 $\\bigcup_mB_m\\times\\{f\\mid f(k)=m\\}$，$r_{f(k)}<r_{f(l)}$ となる $(x,f)$ の全体は，どれもボレル集合なので，2つの条件をみたす $(x,f)$ の全体もボレル集合である．$k,l$ についての共通部分もボレル集合で，$P$ はその射影なので，解析集合である．\n\n(3) $\\mathcal B^x\\preceq\\mathcal A^x$ となる $x$ の全体を $Q$ とすると，(2) と同じように解析集合である．$G$ を，$F$ にも $P$ にも属さない $x$ の全体，$H$ を，$E$ にも $Q$ にも属さない $x$ の全体とする．$G$ は，補解析集合 $\\mathbb R\\setminus F$ と $\\mathbb R\\setminus P$ の共通部分である．その補集合 $F\\cup P$ は解析集合なので，$G$ は補解析集合である．$H$ も同じである．\n\n$x\\in E\\setminus F$ とする．$\\mathcal A^x$ には無限に減少する列があり，$\\mathcal A^x\\preceq\\mathcal B^x$ なら，その像は $\\mathcal B^x$ の無限に減少する列になるが，$\\mathcal B^x$ は整列集合なので矛盾する．よって $x\\notin P$ で，$x\\in G$ である．同じように $F\\setminus E\\subset H$ である．$x\\in G\\cap H$ とすると，$x\\notin E$，$x\\notin F$ で，$\\mathcal A^x,\\mathcal B^x$ はどちらも整列集合だから，$x\\in P$ か $x\\in Q$ となり，矛盾する．よって $G\\cap H=\\emptyset$ である．\n\n(4) $x\\in G_1\\cap H_1$ なら，$x\\notin E$，$x\\notin F$ で，$\\mathcal A^x,\\mathcal B^x$ はどちらも整列集合である．このとき，$\\mathcal A^x\\preceq\\mathcal B^x$ か $\\mathcal B^x\\preceq\\mathcal A^x$ が成り立ち，一方だけが成り立つことはないので，両方が成り立ち，$\\mathcal A^x$ と $\\mathcal B^x$ は同型である．逆に，どちらも整列集合で同型なら，両方が成り立つので，$x\\in G_1\\cap H_1$ である．よって，$G_1\\cap H_1$ は，\\textbf{$\\boldsymbol{\\mathcal A^x}$ と $\\boldsymbol{\\mathcal B^x}$ がどちらも整列集合で，互いに同型である $\\boldsymbol x$ の全体}である．\n\n\\textbf{すべての $\\boldsymbol k$ で $\\boldsymbol{A_k=B_k=\\emptyset}$} とすると，すべての $x$ で $\\mathcal A^x=\\mathcal B^x=\\emptyset$ なので，$G_1\\cap H_1=\\mathbb R\\ne\\emptyset$ である．"
    }
   ],
   "idea": {
-   "tex": "整列集合の順序型の比較可能性と，非整列集合が整列集合に埋め込めないことを用いる．比較は等号込みでなければならない．"
+   "tex": "(1) では，整列集合でないことを，無限に減少する列があることと言いかえる．(3) では，(2) の $P$ と，$\\mathcal A$ と $\\mathcal B$ を入れ替えた集合を使い，整列集合でない順序集合から整列集合への，順序を保つ写像がないことに注意する．"
   },
   "methods": [],
   "tags": [
@@ -5254,23 +5254,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "普遍解析集合の偶奇分割による，ボレル集合で分離できない補解析集合の対の存在",
-  "topic": "普遍解析集合の偶奇分割による，ボレル集合で分離できない補解析集合の対の存在",
+  "theme": "解析集合の普遍集合とボレル集合による分離",
+  "topic": "解析集合の普遍集合とボレル集合による分離",
   "statement": {
-   "tex": "$U\\subseteq\\mathcal{N}\\times\\mathcal{N}$ を $\\mathcal{N}$ の解析集合の普遍集合で解析的なものとする．$y\\in\\mathcal{N}$ に対し $f_0(y)(k)=y(2k)$，$f_1(y)(k)=y(2k+1)$ とし，$U_i=\\{(x,y)\\mid(x,f_i(y))\\in U\\}$ ($i=0,1$) とおく．\n\\begin{enumerate}\n\\item $y(n)=n^2$ のとき $f_0(y)(k)$，$f_1(y)(k)$ を求めよ．また任意の解析集合 $A,B\\subseteq\\mathcal{N}$ に対し $(U_0)_y=A$，$(U_1)_y=B$ となる $y$ が存在することを示せ．\n\\item $U_0\\setminus U_1\\subseteq G$，$U_1\\setminus U_0\\subseteq H$，$G\\cap H=\\emptyset$ をみたすボレル集合 $G,H$ は存在しないことを示せ．\n\\item 互いに素な補解析集合の対で，ボレル集合で分離できないものが存在することを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathcal N$ を，$\\mathbb N=\\{0,1,2,\\dots\\}$ から $\\mathbb N$ への写像の全体に，離散位相の積の位相を入れた空間とする．$Z=\\mathcal N$ または $Z=\\mathcal N\\times\\mathcal N$ のとき，$Z\\times\\mathcal N$ のボレル集合の $Z$ への射影として表される集合を，$Z$ の解析集合といい，補集合が解析集合であるものを補解析集合という．次のことを用いてよい：ボレル集合は解析集合である．連続写像による解析集合の逆像は解析集合である．$\\mathcal N\\times\\mathcal N$ の解析集合 $U$ で，$\\mathcal N$ の解析集合の全体が，$U_y=\\{x\\mid(x,y)\\in U\\}$（$y\\in\\mathcal N$）の全体に等しいものがある．以下，そのような $U$ を1つとる．また，$V\\subset\\mathcal N\\times\\mathcal N$ に対し，$V_y=\\{x\\mid(x,y)\\in V\\}$ とする．\n\\begin{enumerate}\n\\item $D=\\{x\\in\\mathcal N\\mid(x,x)\\in U\\}$ は，解析集合であるが，ボレル集合でないことを示せ．\n\\item $\\mathcal N\\times\\mathcal N$ の解析集合 $U_0,U_1$ で，$\\mathcal N$ の任意の解析集合 $A,B$ に対し，$(U_0)_y=A$，$(U_1)_y=B$ となる $y\\in\\mathcal N$ があるものを作れ．\n\\item (2) の $U_0,U_1$ について，$U_0\\setminus U_1\\subset G$，$U_1\\setminus U_0\\subset H$，$G\\cap H=\\emptyset$ をみたすボレル集合 $G,H\\subset\\mathcal N\\times\\mathcal N$ はないことを示せ．ボレル集合は，可算順序数 $\\xi\\ge1$ で番号づけられた族 $\\boldsymbol\\Sigma_\\xi$ のどれかに属し，$V\\in\\boldsymbol\\Sigma_\\xi$ なら $V_y\\in\\boldsymbol\\Sigma_\\xi$ であることと，どの $\\xi$ についても，$\\boldsymbol\\Sigma_\\xi$ に属さない $\\mathcal N$ のボレル集合があることを用いてよい．\n\\item 任意の解析集合 $E,F\\subset\\mathcal N\\times\\mathcal N$ に対し，補解析集合 $G,H$ で，$E\\setminus F\\subset G$，$F\\setminus E\\subset H$，$G\\cap H=\\emptyset$ となるものがあることを用いて，$\\mathcal N\\times\\mathcal N$ の，互いに交わらない補解析集合 $G,H$ で，$G\\subset S$，$H\\cap S=\\emptyset$ となるボレル集合 $S$ がないものがあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f_0(y)(k)=4k^2$，$f_1(y)(k)=(2k+1)^2$．$A=U_u$，$B=U_v$ とし $y=[u_0,v_0,u_1,v_1,\\dots]$ とおけば $f_0(y)=u$，$f_1(y)=v$．　(2) そのような $G,H$ があれば $G\\in\\Sigma^0_\\xi$ なる $\\xi<\\omega_1$ がある．任意のボレル集合 $D$ に対し (1) で $A=D$，$B=\\mathcal{N}\\setminus D$ となる $y$ をとると，$D=(U_0)_y\\setminus(U_1)_y\\subseteq G_y$，$\\mathcal{N}\\setminus D\\subseteq H_y$，$G_y\\cap H_y=\\emptyset$ から $D=G_y\\in\\Sigma^0_\\xi$．全ボレル集合が $\\Sigma^0_\\xi$ となりボレル階層の真の増大に反する．　(3) $E=U_0$，$F=U_1$ に篩による分離定理を適用して得る補解析集合 $G,H$ は互いに素．ボレル集合 $S$ で $G\\subseteq S$，$H\\cap S=\\emptyset$ となるものがあれば，$S$ と $\\mathcal{N}\\setminus S$ が (2) の条件をみたし矛盾．"
+   "tex": "(1)(3)(4) 証明 (2) 例：$y_0(k)=y(2k)$，$y_1(k)=y(2k+1)$ として，$U_i=\\{(x,y)\\mid(x,y_i)\\in U\\}$（$i=0,1$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "一つのパラメータに二つの符号を偶奇で詰め，任意のボレル集合とその補集合を同時に切り口として実現する．"
+    "tex": "(1) $x\\mapsto(x,x)$ は連続で，$D$ はこの写像による $U$ の逆像なので，解析集合である．$D$ がボレル集合なら，補集合 $\\mathcal N\\setminus D$ もボレル集合で，解析集合だから，$\\mathcal N\\setminus D=U_y$ となる $y$ がある．$y\\in D$ は，$D$ の定義から $(y,y)\\in U$，すなわち $y\\in U_y=\\mathcal N\\setminus D$ と同値となり，矛盾する．\n\n(2) $y\\in\\mathcal N$ に対し，$\\boldsymbol{y_0(k)=y(2k)}$，$\\boldsymbol{y_1(k)=y(2k+1)}$ とし，$\\boldsymbol{U_i=\\{(x,y)\\mid(x,y_i)\\in U\\}}$（$\\boldsymbol{i=0,1}$）とする．$y_i$ の各成分は $y$ の1つの成分で決まるので，$(x,y)\\mapsto(x,y_i)$ は連続で，$U_i$ は，$U$ の逆像として解析集合である．$A=U_u$，$B=U_v$ となる $u,v\\in\\mathcal N$ をとり，$y(2k)=u(k)$，$y(2k+1)=v(k)$ とすると，$y_0=u$，$y_1=v$ なので，$(U_0)_y=U_u=A$，$(U_1)_y=U_v=B$ である．\n\n(3) そのような $G,H$ があるとし，$G\\in\\boldsymbol\\Sigma_\\xi$ とする．$B$ を，$\\mathcal N$ の任意のボレル集合とする．$B$ と $\\mathcal N\\setminus B$ は解析集合なので，(2) から，$(U_0)_y=B$，$(U_1)_y=\\mathcal N\\setminus B$ となる $y$ がある．$B=(U_0)_y\\setminus(U_1)_y\\subset G_y$，$\\mathcal N\\setminus B=(U_1)_y\\setminus(U_0)_y\\subset H_y$ で，$G_y\\cap H_y=\\emptyset$ なので，$G_y=B$ である．よって $B\\in\\boldsymbol\\Sigma_\\xi$ となり，$\\mathcal N$ のボレル集合がすべて $\\boldsymbol\\Sigma_\\xi$ に属することになって，矛盾する．\n\n(4) $E=U_0$，$F=U_1$ に，用いてよい事実を使うと，互いに交わらない補解析集合 $G,H$ で，$U_0\\setminus U_1\\subset G$，$U_1\\setminus U_0\\subset H$ となるものがある．$G\\subset S$，$H\\cap S=\\emptyset$ となるボレル集合 $S$ があるとすると，$S$ と，$S$ の補集合は，互いに交わらないボレル集合で，$U_0\\setminus U_1\\subset G\\subset S$，$U_1\\setminus U_0\\subset H$ は $S$ の補集合に含まれる．これは (3) に反する．よって，この $G,H$ には，そのような $S$ がない．"
    }
   ],
   "idea": {
-   "tex": "一つのパラメータに二つの符号を偶奇で詰め，任意のボレル集合とその補集合を同時に切り口として実現する．"
+   "tex": "(1) では，$D$ の補集合が解析集合なら $U_y$ の形に書けることから矛盾を導く．(3) では，ボレル集合 $B$ とその補集合が，同じ $y$ についての $(U_0)_y$，$(U_1)_y$ になるように $y$ をとる．"
   },
   "methods": [],
   "tags": [
@@ -5583,23 +5583,23 @@
   "field": "OT-22",
   "level": 2,
   "minutes": 25,
-  "theme": "遺伝的有限集合のアッカーマン符号と，要素の番号が真に小さくなること",
-  "topic": "遺伝的有限集合のアッカーマン符号と，要素の番号が真に小さくなること",
+  "theme": "遺伝的有限集合を自然数で符号化する",
+  "topic": "遺伝的有限集合を自然数で符号化する",
   "statement": {
-   "tex": "遺伝的有限集合 $x\\in V_\\omega$ に自然数 $c(x)=\\sum_{y\\in x}2^{c(y)}$ を対応させる（$c(\\emptyset)=0$）．\n\\begin{enumerate}\n\\item $y\\in x$ ならば $c(y)<c(x)$ であることを示し，$c:V_\\omega\\to\\omega$ が全単射であることを示せ．\n\\item $c(\\{\\emptyset,\\{\\emptyset\\}\\})$ と順序数 $3=\\{0,1,2\\}$ の符号 $c(3)$ を求めよ．また $c(x)=2024$ となる $x$ の要素の符号をすべて答え，$x$ の階数 $\\mathrm{rank}(x)$ を求めよ．\n\\item この $c$ を「位数」とみるとき，$x$ の要素の位数が $x$ の位数より小さいという性質が $\\in$ の整礎性から従うことを，$\\in$-帰納法を用いて説明せよ．\n\\end{enumerate}"
+   "tex": "$V_0=\\emptyset$，$V_{n+1}=\\mathcal P(V_n)$，$V_\\omega=\\bigcup_nV_n$ とし，$V_\\omega$ の元（遺伝的有限集合）$x$ に自然数 $c(x)=\\sum_{y\\in x}2^{c(y)}$ を対応させる（$c(\\emptyset)=0$）．集合 $x$ の階数を，$\\operatorname{rank}(\\emptyset)=0$，$x\\ne\\emptyset$ のとき $\\operatorname{rank}(x)=\\max_{y\\in x}(\\operatorname{rank}(y)+1)$ で定める．\n\\begin{enumerate}\n\\item $y\\in x$ なら $c(y)<c(x)$ であることを示し，$c:V_\\omega\\to\\mathbb N=\\{0,1,2,\\dots\\}$ が全単射であることを示せ．\n\\item $c(\\{\\emptyset,\\{\\emptyset\\}\\})$ と，順序数 $3=\\{0,1,2\\}$ の符号 $c(3)$ を求めよ．また，$c(x)=2024$ となる $x$ の要素の符号をすべて答え，$\\operatorname{rank}(x)$ を求めよ．\n\\item $c$ の定義の右辺には $c$ 自身が現れる．それでも，すべての $x\\in V_\\omega$ で $c(x)$ がただ1通りに定まることを示せ．また，もし $x=\\{x\\}$ となる集合があったら，この $x$ には自然数 $c(x)$ を定められないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y\\in x$ なら $c(x)\\ge2^{c(y)}>c(y)$．単射性は $\\in$-帰納法と 2 進展開の一意性から，全射性は $n$ に関する強い帰納法（$n$ の 2 進展開に現れる指数 $i<n$ に対応する集合を要素とする）から従う．　(2) $c(\\{\\emptyset,\\{\\emptyset\\}\\})=2^0+2^1=3$，$c(1)=1$，$c(2)=3$ より $c(3)=1+2+8=11$．$2024=2^3+2^5+2^6+2^7+2^8+2^9+2^{10}$ より要素の符号は $3,5,6,7,8,9,10$．これらの階数は順に $2,3,3,3,3,3,3$ なので $\\mathrm{rank}(x)=4$．　(3) 性質 $P(x)$:「$c(x)$ が定義され，$y\\in x\\Rightarrow c(y)<c(x)$」は，$x$ の全要素で $P$ が成り立てば $x$ でも成り立つ．$\\in$ の整礎性（正則性公理）により $\\in$-帰納法が使え，すべての $x$ で成立する．"
+   "tex": "(1) 証明 (2) $c(\\{\\emptyset,\\{\\emptyset\\}\\})=3$，$c(3)=11$．要素の符号は $3,5,6,7,8,9,10$，$\\operatorname{rank}(x)=4$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "符号の定義に要素の符号が 2 の指数として現れるので，$2^n>n$ から単調性が出る．"
+    "tex": "\\textbf{準備}　$V_n\\subset V_{n+1}$ である（$V_0=\\emptyset\\subset V_1$ で，$V_{n-1}\\subset V_n$ なら $\\mathcal P(V_{n-1})\\subset\\mathcal P(V_n)$）．また，$|V_{n+1}|=2^{|V_n|}$ なので，$V_n$ は有限集合である．よって，$V_\\omega$ の元は有限集合で，その要素も $V_\\omega$ に属する．\n\n(1) $y\\in x$ なら，和の1項を残して $c(x)\\ge2^{c(y)}>c(y)$（自然数 $i$ で $2^i>i$）．\n\n全単射であることは，すべての自然数 $n$ について「$c(x)=n$ となる $x\\in V_\\omega$ がちょうど1つある」ことである．$n$ についての強い帰納法で示す．$n$ より小さい自然数では正しいとし，$i<n$ に対して $c(x_i)=i$ となるただ1つの集合を $x_i$ とする．\n\n$n$ の2進展開を $n=\\sum_{i\\in I}2^i$ とする．$i\\in I$ なら $i<2^i\\le n$ である．\n\n・\\textbf{存在}　$x=\\{x_i\\mid i\\in I\\}$ とおく．有限個の $V_\\omega$ の元の集合なので，$x\\in V_\\omega$．$x_i$ は符号が異なるので互いに異なり，$c(x)=\\sum_{i\\in I}2^i=n$．\n\n・\\textbf{一意性}　$c(x)=n$ とする．$x$ の要素の符号は $n$ より小さいので，帰納法の仮定から，異なる要素は異なる符号をもつ．よって $n=\\sum_{y\\in x}2^{c(y)}$ は，異なる2のべきの和，すなわち $n$ の2進展開である．その一意性から，$x$ の要素の符号の全体は $I$ で，$x=\\{x_i\\mid i\\in I\\}$ と決まる．\n\n(2) $c(\\emptyset)=0$，$c(\\{\\emptyset\\})=2^0=1$ なので，$c(\\{\\emptyset,\\{\\emptyset\\}\\})=2^0+2^1=\\boldsymbol3$．順序数は $0=\\emptyset$，$1=\\{\\emptyset\\}$，$2=\\{\\emptyset,\\{\\emptyset\\}\\}$ で，符号は $0,1,3$ だから，$c(3)=2^0+2^1+2^3=\\boldsymbol{11}$．\n\n$2024=2^{10}+2^9+2^8+2^7+2^6+2^5+2^3$ なので，要素の符号は $\\boldsymbol{3,5,6,7,8,9,10}$．\n\n階数を符号の小さい順に求める．符号 $i$ の集合の要素の符号は，$i$ の2進展開で決まる．\n\n・符号 $0,1,2$：$\\emptyset$，$\\{x_0\\}$，$\\{x_1\\}$ で，階数は $0,1,2$．符号 $3$：$\\{x_0,x_1\\}$ で，階数は $2$．\n\n・符号 $5,6,7$：要素は $\\{0,2\\},\\{1,2\\},\\{0,1,2\\}$ の符号で，階数 $2$ の $x_2$ を含むから，階数は $3$．\n\n・符号 $8,9,10$：要素は $\\{3\\},\\{0,3\\},\\{1,3\\}$ の符号で，階数 $2$ の $x_3$ を含み，それが最大だから，階数は $3$．\n\nよって $\\operatorname{rank}(x)=3+1=\\boldsymbol4$．\n\n(3) $V_n$ のすべての元で $c$ がただ1通りに定まることを，$n$ についての帰納法で示す．$V_0$ は空なので正しい．$V_n$ で正しいとする．$x\\in V_{n+1}$ なら，$x\\subset V_n$ で，$x$ は有限集合だから，$c(x)=\\sum_{y\\in x}2^{c(y)}$ の右辺はすでに定まった自然数の有限和で，$c(x)$ はただ1通りに定まる．$x\\in V_n$ なら $x$ の要素も $V_n$ に属するので，$V_{n+1}$ の上の $c$ を $V_n$ に制限したものも同じ式をみたし，一意性から $V_n$ の上の $c$ と一致する．よって $V_\\omega$ 全体で定まる．\n\n$x=\\{x\\}$ なら，$c(x)=2^{c(x)}$ でなければならない．しかし，すべての自然数 $i$ で $2^i>i$ なので，これをみたす自然数はない．\n\n要素をたどると必ず有限回で $\\emptyset$ に行き着くこと（$\\in$ の整礎性）が，$c$ を要素の側から順に決めていけることを保証している．"
    }
   ],
   "idea": {
-   "tex": "符号の定義に要素の符号が 2 の指数として現れるので，$2^n>n$ から単調性が出る．"
+   "tex": "$c(x)$ の2進展開で $1$ が立つ位が，$x$ の要素の符号である．よって，自然数の2進展開を読むことが，集合を復元することになる．"
   },
   "methods": [],
   "tags": [
@@ -5912,23 +5912,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "V=L の下での L-最小元による一意化と，有界量化子の階層計算",
-  "topic": "V=L の下での L-最小元による一意化と，有界量化子の階層計算",
+  "theme": "構成可能な順序による一意化",
+  "topic": "構成可能な順序による一意化",
   "statement": {
-   "tex": "$V=L$ を仮定し，実数全体の上の構成可能順序 $<_L$ を用いる．次の事実を認めてよい：(i) $<_L$ は $\\Delta^1_2$，(ii) 各 $y$ について $\\{z\\mid z<_Ly\\}$ は可算で，$\\Delta^1_2$ の関係 $\\mathrm{Cd}(y,c)$「$c$ の各列 $(c)_n$ が空でない可算集合 $\\{z\\mid z\\le_Ly\\}$ を数え上げる」を満たす $c$ が一意に存在する．$k\\ge2$ とし，$E\\subseteq\\mathcal{N}\\times\\mathcal{N}$ を $\\Pi^1_k$ 集合とする．\n\\begin{enumerate}\n\\item $U=\\{(x,y)\\in E\\mid\\lnot\\exists z\\,(z<_Ly\\land(x,z)\\in E)\\}$ が $E$ の一意化であることを示せ．\n\\item $V_E=\\{(x,y)\\mid\\exists z\\,(z<_Ly\\land(x,z)\\in E)\\}$ が $\\Pi^1_k$ であることを示し，$U$ が 2 つの $\\Pi^1_k$ 集合の差であることを結論せよ．\n\\item (2) で $k=1$ の場合に同じ議論が $\\Pi^1_1$ を与えない理由を述べよ．\n\\end{enumerate}"
+   "tex": "$\\mathcal N$ を，自然数の無限列の全体（ベール空間）とする．$V=L$ を仮定し，$\\mathcal N$ の整列順序 $<_L$ で，次の性質をもつものを用いる：$\\{(z,y)\\mid z<_Ly\\}$ は $\\Delta^1_2$ 集合で，どの $y$ についても $\\{z\\mid z\\le_Ly\\}$ は可算であり，$c=((c)_0,(c)_1,\\dots)$ を $\\mathcal N$ の元の列を表す元とするとき，$\\operatorname{Cd}(y,c)$「$\\{(c)_n\\mid n\\in\\mathbb N\\}=\\{z\\mid z\\le_Ly\\}$」は $\\Delta^1_2$ である．次のことを用いてよい（$k\\ge1$）．\n\n・$\\Sigma^1_k$ 集合の補集合が $\\Pi^1_k$ 集合で，両方であるものが $\\Delta^1_k$ 集合である．$\\Sigma^1_k,\\Pi^1_k$ は，どちらも，有限個の「かつ」「または」，自然数についての $\\exists n,\\forall n$，連続写像による逆像で閉じている．$\\Sigma^1_k$ は $\\mathcal N$ の元についての $\\exists$ で，$\\Pi^1_k$ は $\\forall$ で閉じている．開集合と閉集合は $\\Delta^1_1$ 集合である．ここで，これらの類は，$\\mathcal N$ の元をパラメータとして許すもの（太字の類）とする．\n\n・$\\Sigma^1_k,\\Pi^1_k$ 集合は $\\Delta^1_{k+1}$ 集合である．$\\Sigma^1_{k+1}$ 集合は，$\\Pi^1_k$ 集合 $P$ により $\\{x\\mid\\exists w\\ (x,w)\\in P\\}$ と書ける．\n\n$E\\subset\\mathcal N\\times\\mathcal N$ に対し，$U\\subset E$ が $E$ の一意化であるとは，$(x,y)\\in E$ となる $y$ があるような $x$ のそれぞれについて，$(x,y)\\in U$ となる $y$ がちょうど1つあることをいう．\n\\begin{enumerate}\n\\item $E\\subset\\mathcal N\\times\\mathcal N$ に対し，$E^*=\\{(x,y)\\in E\\mid z<_Ly\\text{ かつ }(x,z)\\in E\\text{ となる }z\\text{ はない}\\}$ は，$E$ の一意化であることを示せ．\n\\item $k\\ge2$ とする．$E$ が $\\Delta^1_k$ 集合なら，$E^*$ も $\\Delta^1_k$ 集合であることを示せ．\n\\item $k\\ge2$ とする．$\\Sigma^1_k$ 集合 $E\\subset\\mathcal N\\times\\mathcal N$ は，$\\Sigma^1_k$ 集合である一意化をもつことを示せ．\n\\item $\\mu$ を，$\\mathcal N$ のボレル集合の上の確率測度で，どの1点の測度も $0$ であるものとする．$\\{(x,y)\\mid x<_Ly\\}$ は，$\\mu\\times\\mu$ の完備化について可測でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $<_L$ は整列なので，$E_x\\neq\\emptyset$ のとき $<_L$-最小元がただ 1 つあり，$U_x$ はちょうどその 1 点．　(2) $c$ が一意に存在するので $(x,y)\\in V_E\\iff\\forall c\\,(\\lnot\\mathrm{Cd}(y,c)\\lor\\exists n\\,((c)_n\\ne y\\land(x,(c)_n)\\in E))$．$\\lnot\\mathrm{Cd}$ は $\\Delta^1_2\\subseteq\\Pi^1_k$ ($k\\ge2$)，$\\exists n$ は自然数の量化子で $\\Pi^1_k$ を保ち，$\\lor$ と $\\forall c$ も $\\Pi^1_k$ を保つ．よって $V_E$ は $\\Pi^1_k$ で，$U=E\\setminus V_E$ は 2 つの $\\Pi^1_k$ 集合の差．　(3) $\\mathrm{Cd}$ と $<_L$ は $\\Delta^1_2$ で $\\Delta^1_1$ でないので，$k=1$ では $\\Pi^1_2$ 以上の項が混入し，$\\Pi^1_1$ に収まらない．"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$<_L$-先行者の集合が実数 1 つで符号化でき，存在量化を自然数の存在量化に落とせる．$\\Delta^1_2$ の符号化が使えるのは $k\\ge2$ のとき．"
+    "tex": "(1) $E^*\\subset E$ である．$(x,y)\\in E$ となる $y$ があるとする．$<_L$ は整列順序なので，$\\{y\\mid(x,y)\\in E\\}$ には $<_L$ についての最小の元 $y_0$ がただ1つある．$(x,y)\\in E^*$ は，$y$ がこの集合に属し，それより小さい元がこの集合にないこと，すなわち $y=y_0$ と同値である．よって，$E^*$ は $E$ の一意化である．\n\n(2) $V=\\{(x,y)\\mid z<_Ly\\text{ かつ }(x,z)\\in E\\text{ となる }z\\text{ がある}\\}$ とすると，$E^*=E\\setminus V$ なので，$V$ が $\\Delta^1_k$ 集合であることを示せばよい．どの $y$ についても，$\\{z\\mid z\\le_Ly\\}$ は空でない可算集合なので，$\\operatorname{Cd}(y,c)$ となる $c$ がある．$\\operatorname{Cd}(y,c)$ のとき，$z<_Ly$ となる $z$ の全体は，$(c)_n\\ne y$ である $(c)_n$ の全体である．よって\n\\[Q(x,y,c):\\ \\text{「ある }n\\text{ について }(c)_n\\ne y\\text{ かつ }(x,(c)_n)\\in E\\text{」}\\]\nとおくと，$\\operatorname{Cd}(y,c)$ をみたすどの $c$ についても，$(x,y)\\in V$ と $Q(x,y,c)$ は同値である．したがって\n\\[(x,y)\\in V\\iff\\exists c\\,\\{\\operatorname{Cd}(y,c)\\text{ かつ }Q(x,y,c)\\}\\iff\\forall c\\,\\{\\operatorname{Cd}(y,c)\\text{ でない，または }Q(x,y,c)\\}.\\]\n$E$ は $\\Delta^1_k$ 集合で，$(x,c)\\mapsto(x,(c)_n)$ は連続，$(c)_n\\ne y$ は開集合を定めるので，$Q$ は $\\Delta^1_k$ である（$\\Sigma^1_k$ も $\\Pi^1_k$ も $\\exists n$ で閉じている）．$k\\ge2$ なので，$\\operatorname{Cd}$ も $\\Delta^1_k$ である．よって，2つ目の式から $V$ は $\\Sigma^1_k$，3つ目の式から $V$ は $\\Pi^1_k$ で，$V$ は $\\Delta^1_k$ 集合である．\n\n(3) $\\mathcal N\\times\\mathcal N$ と $\\mathcal N$ の間の同相写像 $(y,w)\\mapsto\\langle y,w\\rangle$ を1つとる．$E$ は $\\Sigma^1_k$ 集合なので，$\\Pi^1_{k-1}$ 集合 $P\\subset\\mathcal N\\times\\mathcal N$ により\n\\[(x,y)\\in E\\iff\\exists w\\ (x,\\langle y,w\\rangle)\\in P\\]\nと書ける．$P$ は $\\Delta^1_k$ 集合なので，(2) から，$P^*$ は $\\Delta^1_k$ 集合で，(1) から $P$ の一意化である．\n\\[U=\\{(x,y)\\mid\\exists w\\ (x,\\langle y,w\\rangle)\\in P^*\\}\\]\nとおく．$U$ は，$\\Delta^1_k$ 集合から $\\exists w$ で得られるので，$\\Sigma^1_k$ 集合である．$P^*\\subset P$ から $U\\subset E$．$(x,y)\\in E$ となる $y$ がある $x$ については，$(x,v)\\in P$ となる $v$ があるので，$(x,v_0)\\in P^*$ となる $v_0$ がちょうど1つある．$v_0=\\langle y_0,w_0\\rangle$ と書くと，$(x,y)\\in U$ となる $y$ は $y_0$ だけである．よって，$U$ は $E$ の一意化である．\n\n(4) $W=\\{(x,y)\\mid x<_Ly\\}$ が可測であるとする．フビニの定理から\n\\[\\int\\mu(\\{x\\mid x<_Ly\\})\\,d\\mu(y)=(\\mu\\times\\mu)(W)=\\int\\mu(\\{y\\mid x<_Ly\\})\\,d\\mu(x)\\]\n（完備化について可測な集合では，ほとんどすべての $y$，$x$ について，切り口は $\\mu$ の完備化について可測で，この式が成り立つ）．$\\{x\\mid x<_Ly\\}$ は可算で，1点の測度は $0$ なので，左辺は $0$ である．$\\{y\\mid x<_Ly\\}$ は，可算集合 $\\{y\\mid y\\le_Lx\\}$ の補集合なので，測度は $1$ で，右辺は $1$ である．これは矛盾なので，$W$ は可測でない．"
    }
   ],
   "idea": {
-   "tex": "$<_L$-先行者の集合が実数 1 つで符号化でき，存在量化を自然数の存在量化に落とせる．$\\Delta^1_2$ の符号化が使えるのは $k\\ge2$ のとき．"
+   "tex": "(2) では，$y$ より前の元が1つの $c$ に並べられるので，「$z<_Ly$ となる $z$ がある」を，自然数についての「ある」に置き換えられる．(3) では，$E$ を $\\Pi^1_{k-1}$ 集合の射影で表し，射影する前の集合を一意化する．"
   },
   "methods": [],
   "tags": [
@@ -5959,23 +5959,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "V=L の下での Π^1_k 分離と，Σ^1_k 分離が成り立たないこと",
-  "topic": "V=L の下での Π^1_k 分離と，Σ^1_k 分離が成り立たないこと",
+  "theme": "還元性と分離性",
+  "topic": "還元性と分離性",
   "statement": {
-   "tex": "$V=L$ を仮定する．$k\\ge2$ について $\\Sigma^1_k$ が還元性をもつこと（$\\Sigma^1_k$ の一意化から従う）を認める．\n\\begin{enumerate}\n\\item 互いに素な $\\Pi^1_k$ 集合 $E,F\\subseteq\\mathcal{N}$ は $\\Delta^1_k$ 集合で分離できることを示せ．$k=2$ では $V=L$ が不要である理由も述べよ．\n\\item $\\mathcal{N}\\times\\mathcal{N}$ に $\\Sigma^1_k$ の普遍集合があることを用いて，$\\Sigma^1_k$ は分離性をもたないことを示せ．\n\\item (1)(2) から，$\\Pi^1_k$ は還元性をもたないことを結論せよ．\n\\end{enumerate}"
+   "tex": "$\\mathcal N$ を，自然数の無限列の全体（ベール空間）とする．$\\mathcal N$ の部分集合と $\\mathcal N\\times\\mathcal N$ の部分集合からなる族 $\\Gamma$ で，次をみたすものを考える：$\\Gamma$ は，2つの集合の共通部分，和集合と，連続写像による逆像で閉じており，$U\\in\\Gamma$，$U\\subset\\mathcal N\\times\\mathcal N$ で，$\\Gamma$ に属する $\\mathcal N$ の部分集合がすべて $U_p=\\{x\\mid(x,p)\\in U\\}$（$p\\in\\mathcal N$）の形に表されるものがある．$\\Gamma$ の集合の補集合の全体を $\\check\\Gamma$ とし，$\\Delta=\\Gamma\\cap\\check\\Gamma$ とする．$X$ は $\\mathcal N$ または $\\mathcal N\\times\\mathcal N$ を表す．\n\n・$\\Gamma$ が還元性をもつとは，$\\Gamma$ に属する任意の $A,B\\subset X$ に対し，$A^*\\subset A$，$B^*\\subset B$，$A^*\\cup B^*=A\\cup B$，$A^*\\cap B^*=\\emptyset$ となる $A^*,B^*\\in\\Gamma$ があることをいう．\n\n・$\\Gamma$ が分離性をもつとは，$\\Gamma$ に属し，$A\\cap B=\\emptyset$ である任意の $A,B\\subset X$ に対し，$A\\subset D$，$D\\cap B=\\emptyset$ となる $D\\in\\Delta$ があることをいう．\n\\begin{enumerate}\n\\item $\\Gamma$ が還元性をもてば，$\\check\\Gamma$ は分離性をもつことを示せ．\n\\item $\\Gamma$ は，還元性と分離性の両方をもつことはないことを示せ．\n\\item 開集合の全体は，上の $\\Gamma$ の条件をみたす．開集合の全体が還元性をもつことを示し，次のそれぞれが正しいかを答えよ：(i) $\\mathcal N$ の交わらない2つの閉集合は，開かつ閉である集合で分離できる．(ii) $\\mathcal N$ または $\\mathcal N\\times\\mathcal N$ の交わらない2つの開集合は，開かつ閉である集合で分離できる．\n\\item $V=L$ を仮定する．$k\\ge2$ のとき，$\\Sigma^1_k$ 集合の全体は，$\\Gamma$ の条件をみたし，$\\Sigma^1_k$ 集合 $E\\subset X\\times\\mathcal N$ は，$\\Sigma^1_k$ 集合である一意化 $E^*$ をもつ．すなわち，$E^*\\subset E$ で，$(x,y)\\in E$ となる $y$ がある $x$ のそれぞれについて，$(x,y)\\in E^*$ となる $y$ がちょうど1つある（$\\mathcal N\\times\\mathcal N\\times\\mathcal N$ の部分集合は，$\\mathcal N\\times\\mathcal N$ と $\\mathcal N$ の同相写像により，$\\mathcal N\\times\\mathcal N$ の部分集合とみなす）．閉集合が $\\Sigma^1_k$ 集合であることも用いて，$k\\ge2$ のとき，$\\Sigma^1_k$ 集合の全体と $\\Pi^1_k$ 集合（$\\Sigma^1_k$ 集合の補集合）の全体が，それぞれ，還元性をもつか，分離性をもつかを答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathcal{N}\\setminus E$，$\\mathcal{N}\\setminus F$ は $\\Sigma^1_k$ で和が全体．還元 $A',B'$ は全体の分割なので互いの補集合で $\\Delta^1_k$．$G=B'$ とすれば $E\\subseteq G$，$G\\cap F=\\emptyset$．$k=2$ では $\\Sigma^1_2$ の還元性が近藤の一意化から ZFC で得られる．　(2) 普遍集合 $U$（切り口 $U_p=\\{x\\mid(x,p)\\in U\\}$）と同相 $y\\mapsto((y)_0,(y)_1)$ をとり，$A=\\{(x,y)\\mid x\\in U_{(y)_0}\\}$，$B=\\{(x,y)\\mid x\\in U_{(y)_1}\\}$ の還元 $A^*,B^*$ をとる．$A_0=\\{x\\mid(x,x)\\in A^*\\}$，$B_0=\\{x\\mid(x,x)\\in B^*\\}$ は互いに素な $\\Sigma^1_k$ 集合．$\\Delta^1_k$ 集合 $D$ が $A_0\\subseteq D$，$D\\cap B_0=\\emptyset$ を満たすとする．$U_p=\\mathcal{N}\\setminus D$，$U_r=D$ となる $p,r$ と，$(y)_0=p$，$(y)_1=r$ となる $y$ をとると $A_y\\cup B_y=\\mathcal{N}$ なので $(y,y)\\in A^*\\cup B^*$．$(y,y)\\in A^*$ なら $y\\in A_0\\subseteq D$ だが $(y,y)\\in A$ より $y\\in U_p=\\mathcal{N}\\setminus D$．$(y,y)\\in B^*$ なら $y\\in B_0$ で $y\\notin D$ だが $y\\in U_r=D$．いずれも矛盾．　(3) $\\Pi^1_k$ が還元性をもてば (1) の双対として $\\Sigma^1_k$ が分離性をもち (2) に反する．"
+   "tex": "(1)(2) 証明 (3) 証明，(i) は正しい，(ii) は正しくない (4) $\\Sigma^1_k$ は，還元性をもち，分離性をもたない．$\\Pi^1_k$ は，分離性をもち，還元性をもたない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "還元性は双対クラスの分離性を与え，普遍集合をもつクラスでは還元性と分離性は両立しない．"
+    "tex": "$y\\mapsto((y)_0,(y)_1)$ を，$\\mathcal N$ から $\\mathcal N\\times\\mathcal N$ への同相写像の1つとする．\n\n(1) $A,B\\in\\check\\Gamma$，$A\\cap B=\\emptyset$ とする．$A'=X\\setminus A$，$B'=X\\setminus B$ は $\\Gamma$ に属し，$A'\\cup B'=X$ である．還元性から，$A^*\\subset A'$，$B^*\\subset B'$，$A^*\\cup B^*=X$，$A^*\\cap B^*=\\emptyset$ となる $A^*,B^*\\in\\Gamma$ がある．$A^*$ と $B^*$ は互いの補集合なので，$\\Delta$ に属する．$D=B^*$ とすると，$D\\cap B=\\emptyset$ で，$A\\cap A^*=\\emptyset$ から $A\\subset D$ である．\n\n(2) 両方をもつとする．$A=\\{(x,y)\\mid(x,(y)_0)\\in U\\}$，$B=\\{(x,y)\\mid(x,(y)_1)\\in U\\}$ は，連続写像による $U$ の逆像なので，$\\Gamma$ に属する．還元性による $A^*,B^*$ をとり，$A_0=\\{x\\mid(x,x)\\in A^*\\}$，$B_0=\\{x\\mid(x,x)\\in B^*\\}$ とおく．$A_0,B_0$ は $\\Gamma$ に属し，交わらないので，分離性から，$A_0\\subset D$，$D\\cap B_0=\\emptyset$ となる $D\\in\\Delta$ がある．$\\mathcal N\\setminus D$ と $D$ は $\\Gamma$ に属するので，$U_p=\\mathcal N\\setminus D$，$U_r=D$ となる $p,r$ がある．$(y)_0=p$，$(y)_1=r$ となる $y\\in\\mathcal N$ をとる．\n\n$y$ は $U_p,U_r$ のどちらか一方だけに属する．$y\\notin D$ なら，$(y,y)\\in A$，$(y,y)\\notin B$ なので，$(y,y)\\in A^*$，$y\\in A_0\\subset D$ となって矛盾する．$y\\in D$ なら，$(y,y)\\in B$，$(y,y)\\notin A$ なので，$(y,y)\\in B^*$，$y\\in B_0$ となって，$D\\cap B_0=\\emptyset$ に矛盾する．\n\n(3) $X$ には，開かつ閉である集合からなる可算な開基がある．$A,B$ を開集合とし，開かつ閉である集合により $A=\\bigcup_{m\\ge1}A_m$，$B=\\bigcup_{m\\ge1}B_m$ と表す．\n\\[A^*=\\bigcup_m\\left(A_m\\setminus\\bigcup_{l<m}B_l\\right),\\qquad B^*=\\bigcup_m\\left(B_m\\setminus\\bigcup_{l\\le m}A_l\\right)\\]\nとおくと，括弧の中は開かつ閉なので，$A^*,B^*$ は開集合で，$A^*\\subset A$，$B^*\\subset B$ である．$x\\in A\\cup B$ について，$x\\in A_m$ となる最小の $m$ を $i$，$x\\in B_m$ となる最小の $m$ を $j$ とする（なければ $\\infty$ とする）と，$x\\in A^*$ は $i\\le j$（$i<\\infty$）と，$x\\in B^*$ は $j<i$ と同値である（$x\\in A_m\\setminus\\bigcup_{l<m}B_l$ となる $m$ があることは，$i\\le m\\le j$ となる $m$ で $x\\in A_m$ となるものがあること，すなわち $i\\le j$ と同値で，$B^*$ も同じである）．よって，$A^*\\cup B^*=A\\cup B$，$A^*\\cap B^*=\\emptyset$ で，還元性をもつ．\n\n(1) から，閉集合の全体は分離性をもつので，\\textbf{(i) は正しい}．(2) から，開集合の全体は分離性をもたないので，\\textbf{(ii) は正しくない}．\n\n(4) $\\Sigma^1_k$ 集合 $A,B\\subset X$ に対し，異なる2点 $c_0,c_1\\in\\mathcal N$ をとって\n\\[E=\\{(x,y)\\mid x\\in A,\\ y=c_0\\}\\cup\\{(x,y)\\mid x\\in B,\\ y=c_1\\}\\]\nとおく．$\\{c_0\\},\\{c_1\\}$ は閉集合なので，$E$ は $\\Sigma^1_k$ 集合である．その一意化 $E^*$ をとり，$A^*=\\{x\\mid(x,c_0)\\in E^*\\}$，$B^*=\\{x\\mid(x,c_1)\\in E^*\\}$ とすると，これらは，連続写像による逆像なので $\\Sigma^1_k$ 集合で，$A^*\\subset A$，$B^*\\subset B$ である．$x\\in A\\cup B$ なら，$(x,y)\\in E^*$ となる $y$ がちょうど1つあり，それは $c_0$ か $c_1$ なので，$x$ は $A^*,B^*$ のちょうど一方に属する．よって，$\\Sigma^1_k$ は還元性をもつ．(2) から分離性をもたず，(1) から $\\Pi^1_k$ は分離性をもつ．$\\Pi^1_k$ 集合の全体も $\\Gamma$ の条件をみたす（$U$ の補集合をとればよい）ので，$\\Pi^1_k$ が還元性をもてば，(1) から $\\Sigma^1_k$ が分離性をもつことになって矛盾するので，$\\Pi^1_k$ は還元性をもたない．すなわち，\\textbf{$\\boldsymbol{\\Sigma^1_k}$ は，還元性をもち，分離性をもたない．$\\boldsymbol{\\Pi^1_k}$ は，分離性をもち，還元性をもたない}．"
    }
   ],
   "idea": {
-   "tex": "還元性は双対クラスの分離性を与え，普遍集合をもつクラスでは還元性と分離性は両立しない．"
+   "tex": "(1) では，交わらない2つの集合の補集合に還元性を使う．(2) では，$U$ から，$\\mathcal N\\times\\mathcal N$ の2つの集合 $\\{(x,y)\\mid(x,(y)_0)\\in U\\}$，$\\{(x,y)\\mid(x,(y)_1)\\in U\\}$ を作って還元し，対角線 $\\{(x,x)\\}$ の上で考える．"
   },
   "methods": [],
   "tags": [
@@ -6241,23 +6241,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "V=L の下でのヴィタリ集合の Δ^1_2 性と，解析集合では不可能であること",
-  "topic": "V=L の下でのヴィタリ集合の Δ^1_2 性と，解析集合では不可能であること",
+  "theme": "$V=L$ の下での同値類の代表の選択と可測性",
+  "topic": "$V=L$ の下での同値類の代表の選択と可測性",
   "statement": {
-   "tex": "$V=L$ を仮定し，実数上の構成可能順序 $<_L$ が $\\Delta^1_2$ の整列順序であることを認める．$x\\sim y\\iff x-y\\in\\mathbb{Q}$ とし，各同値類の $<_L$-最小元からなる集合を $V_0=\\{x\\in\\mathbb{R}\\mid\\forall q\\in\\mathbb{Q}\\,\\lnot(x+q<_Lx)\\}$ とする．\n\\begin{enumerate}\n\\item $V_0$ が各同値類とちょうど 1 点で交わることと，$V_0$ が $\\Delta^1_2$ 集合であることを示せ．\n\\item 一般に，$\\mathbb{R}$ 上の可算群 $\\Gamma$ の連続な作用の軌道同値関係について，同様の選択集合が $\\Delta^1_2$ でとれることを示せ．\n\\item $V_0\\cap[0,1]$ がルベーグ可測でないことを示し，$\\Sigma^1_1$ 集合や $\\Pi^1_1$ 集合がすべてルベーグ可測であることと合わせて，$V=L$ の下で「$\\Delta^1_2$」が最良であることを説明せよ．\n\\end{enumerate}"
+   "tex": "$V=L$ を仮定し，$\\mathbb R$ の整列順序 $<_L$ で，関係 $x<_Ly$ が $\\Delta^1_2$ であるものがあることを認める．$x\\sim y\\iff x-y\\in\\mathbb Q$ とし，$V_0=\\{x\\in\\mathbb R\\mid\\text{すべての }r\\in\\mathbb Q\\text{ で }x+r<_Lx\\text{ でない}\\}$ とする．$\\Delta^1_2$ 集合の族が，補集合，可算個の共通部分，連続写像による逆像で閉じていることは用いてよい（$\\Delta^1_2$ は実数の母数を許す）．\n\\begin{enumerate}\n\\item $V_0$ が，$\\sim$ の各同値類とちょうど1点で交わることと，$\\Delta^1_2$ 集合であることを示せ．\n\\item 可算群 $\\Gamma$ が $\\mathbb R$ に連続に作用するとき，各軌道とちょうど1点で交わる $\\Delta^1_2$ 集合があることを示せ．\n\\item $\\sim$ の各同値類とちょうど1点で交わる集合は，どれもルベーグ可測でないことを示せ．$\\Sigma^1_1$ 集合と $\\Pi^1_1$ 集合がすべてルベーグ可測であることを用いて，そのような集合は $\\Sigma^1_1$ にも $\\Pi^1_1$ にもならないことを導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 各同値類は可算で $<_L$ は整列なので最小元が一意に存在し，$V_0$ はそれをちょうど 1 つずつ含む．$\\forall q\\in\\mathbb{Q}$ は自然数の量化子（$\\mathbb{Q}$ の番号付け）なので，$\\lnot(x+q<_Lx)$ が $\\Delta^1_2$ であることから $V_0$ は $\\Delta^1_2$．　(2) $\\Gamma=\\{g_0,g_1,\\dots\\}$ として $S=\\{x\\mid\\forall n\\,\\lnot(g_n\\cdot x<_Lx)\\}$．$x\\mapsto g_n\\cdot x$ が連続なので各条件は $\\Delta^1_2$ で，可算交叉により $S$ も $\\Delta^1_2$．　(3) $V_0\\cap[0,1]$ が可測とすると，平行移動 $V_0\\cap[0,1]+q$（$q\\in\\mathbb{Q}\\cap[-1,1]$）は互いに素で $[0,1]\\subseteq\\bigcup\\subseteq[-1,2]$ となり，測度が $0$ でも正でも矛盾．$V_0$ は類の代表を集めた集合なので $V_0\\cap[0,1]$ は $[0,1]$ の任意の点の類と交わる．射影集合の第 1 段 $\\Sigma^1_1$，$\\Pi^1_1$ は ZFC でルベーグ可測なので，非可測なヴィタリ集合はそこに入りえず，$\\Delta^1_2$ が最良．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "良い整列順序で各類の最小元を選ぶ．可算群なら全称量化子が自然数上になり複雑さが上がらない．"
+    "tex": "(1) $x\\in V_0$ は，$x$ の同値類 $\\{x+r\\mid r\\in\\mathbb Q\\}$ に，$<_L$ で $x$ より小さい元がないこと，すなわち $x$ がその類の最小元であることを表す．$<_L$ は整列順序なので，各類に最小元がちょうど1つある．よって $V_0$ は各類とちょうど1点で交わる．\n\n$r\\in\\mathbb Q$ を1つ決めると，$\\{x\\mid x+r<_Lx\\}$ は，$\\Delta^1_2$ 集合 $\\{(u,w)\\mid u<_Lw\\}$ の，連続写像 $x\\mapsto(x+r,x)$ による逆像なので $\\Delta^1_2$．その補集合も $\\Delta^1_2$ で，$V_0$ は，可算個の $r\\in\\mathbb Q$ についての共通部分だから $\\Delta^1_2$ である．\n\n(2) $\\Gamma=\\{g_0,g_1,\\dots\\}$ とし，$S=\\{x\\mid\\text{すべての }n\\text{ で }g_n\\cdot x<_Lx\\text{ でない}\\}$ とおく．$x$ の軌道は $\\{g_n\\cdot x\\}$ なので，$S$ は，自分の軌道の最小元である点の全体で，各軌道とちょうど1点で交わる．$x\\mapsto(g_n\\cdot x,x)$ は連続だから，(1) と同じく $S$ は $\\Delta^1_2$ である．\n\n(3) $W$ を，$\\sim$ の各同値類とちょうど1点で交わる集合とし，ルベーグ可測と仮定する．$\\lambda$ をルベーグ測度とする．\n\n・$r\\ne r'$ が有理数なら，$W+r$ と $W+r'$ は交わらない．交わる点があれば，$w+r=w'+r'$（$w,w'\\in W$）で，$w\\sim w'$ から $w=w'$，よって $r=r'$ となるからである．\n\n・どの実数も $W$ のある点と同値なので，$\\mathbb R=\\bigcup_{r\\in\\mathbb Q}(W+r)$．平行移動で測度は変わらないから，$\\lambda(W)=0$ なら $\\lambda(\\mathbb R)=0$ となって矛盾する．よって $\\lambda(W)>0$．\n\n・$W=\\bigcup_n(W\\cap[-n,n])$ なので，ある $n$ で $W_n=W\\cap[-n,n]$ の測度は正である．$r\\in\\mathbb Q\\cap[0,1]$ について，無限個の集合 $W_n+r$ は互いに交わらず，すべて $[-n,n+1]$ に含まれる．測度の和は無限大になるはずだが，$2n+1$ 以下でなければならず，矛盾する．\n\nよって $W$ はルベーグ可測でない．$\\Sigma^1_1$ 集合と $\\Pi^1_1$ 集合はすべてルベーグ可測なので，$W$ はそのどちらでもない．\n\nしたがって，$V=L$ の下では，代表の集合を $\\Delta^1_2$ にとれ（(1)），$\\Sigma^1_1$ や $\\Pi^1_1$ まで単純にすることはできない．\n\n\\textbf{注意}　$[0,1]$ の中で代表を選びたいときに，$V_0\\cap[0,1]$ をとるだけでは，一般には足りない．$<_L$ の選び方によっては，類の最小元が $[0,1]$ の外にあり，$V_0\\cap[0,1]$ がその類と交わらないことがあるからである．"
    }
   ],
   "idea": {
-   "tex": "良い整列順序で各類の最小元を選ぶ．可算群なら全称量化子が自然数上になり複雑さが上がらない．"
+   "tex": "整列順序があれば，各類から最小元を選ぶことで，選択公理を使わずに代表を定義できる．類が可算なら「最小である」という条件は可算個の条件の共通部分なので，順序の複雑さが保たれる．代表の集合が単純すぎないことは，非可測性から分かる．"
   },
   "methods": [],
   "tags": [
@@ -6382,23 +6382,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "ベルンシュタイン集合を構成し，各完全集合との共通部分が連続体濃度になることまで示す",
-  "topic": "ベルンシュタイン集合を構成し，各完全集合との共通部分が連続体濃度になることまで示す",
+  "theme": "すべての完全集合と交わる集合の構成",
+  "topic": "すべての完全集合と交わる集合の構成",
   "statement": {
-   "tex": "選択公理を仮定し，$\\mathfrak{c}=2^{\\aleph_0}$ とする．\n\\begin{enumerate}\n\\item $\\mathbb{R}$ の完全集合全体の族の濃度はちょうど $\\mathfrak{c}$ であることを示せ．\n\\item 完全集合を $\\{P_\\xi\\}_{\\xi<\\mathfrak{c}}$（$\\mathfrak{c}$ を始数とみる）と整列し，超限帰納法で相異なる点 $x_\\xi,y_\\xi\\in P_\\xi$ を選ぶことにより，$E$ も $\\mathbb{R}\\setminus E$ もすべての完全集合と交わる集合 $E$ を構成せよ．このとき $E$ と $\\mathbb{R}\\setminus E$ はどちらも完全集合を含まないことを示せ．\n\\item (2) の $E$ はすべての完全集合 $P$ に対し $|E\\cap P|=\\mathfrak{c}$ をみたすことを示せ．\n\\end{enumerate}"
+   "tex": "選択公理を仮定し，$\\mathfrak c=2^{\\aleph_0}$ を実数の全体の濃度とする．$\\mathbb R$ の，空でなく，孤立点をもたない閉集合を，完全集合という．完全集合は，カントール集合と同相な部分集合を含むことと，カントール集合 $\\mathcal K$ は $\\mathcal K\\times\\mathcal K$ と同相で，濃度が $\\mathfrak c$ であることを用いてよい．$\\mathbb R$ の部分集合 $E$ で，$E$ も $\\mathbb R\\setminus E$ もすべての完全集合と交わるものを，ベルンシュタイン集合という．濃度は，それ自身と同じ濃度をもつ最小の順序数とみなす．\n\\begin{enumerate}\n\\item 完全集合の全体の濃度は $\\mathfrak c$ であることを示せ．\n\\item ベルンシュタイン集合があることを，超限帰納法を用いて示せ．また，ベルンシュタイン集合の全体の濃度を求めよ．\n\\item $E$ をベルンシュタイン集合，$P$ を完全集合とする．$E\\cap P$ の濃度を求めよ．\n\\item $E$ をベルンシュタイン集合，$A$ を，ルベーグ測度が正の可測集合とする．$E\\cap A$ はルベーグ可測でないことを示せ．測度が正の可測集合は，測度が正の有界な閉集合を含むことと，$\\mathbb R$ の非可算な閉集合は完全集合を含むことを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 完全集合は閉集合で，補集合は有理端点の開区間の可算和だから閉集合は高々 $\\mathfrak{c}$ 個．一方 $[0,t]$（$t>0$）は相異なる完全集合なので $\\mathfrak{c}$ 個以上．　(2) $\\xi$ 段で既に選んだ点の集合 $A_\\xi$ は $|A_\\xi|\\le 2|\\xi|<\\mathfrak{c}$，完全集合は濃度 $\\mathfrak{c}$ なので $P_\\xi\\setminus A_\\xi$ から相異なる 2 点 $x_\\xi,y_\\xi$ を選べる．$E=\\{x_\\xi\\}$ とおくと $y_\\xi\\notin E$（各 $y$ は各 $x$ と異なる）．各 $P_\\xi$ は $x_\\xi\\in E$，$y_\\xi\\notin E$ を含むので，$P_\\xi\\subseteq E$ も $P_\\xi\\subseteq\\mathbb{R}\\setminus E$ も起こらない．　(3) $P$ はカントル集合 $C$ と同相な部分集合を含み，$C\\cong C\\times C$ だから $P$ は互いに素な $\\mathfrak{c}$ 個の完全集合 $Q_t$ を含む．各 $Q_t$ は $E$ と交わるので $|E\\cap P|\\ge\\mathfrak{c}$．"
+   "tex": "(1)(4) 証明 (2) 証明，$2^{\\mathfrak c}$ (3) $\\mathfrak c$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "完全集合を連続体長で整列し，各段で未使用の 2 点を選ぶ．(3) はカントル集合の自己積分解で完全集合を連続体個に割る．"
+    "tex": "(1) $\\mathbb R$ の開集合は，端点が有理数の開区間の和集合で，そのような開区間は可算個なので，開集合は $2^{\\aleph_0}=\\mathfrak c$ 個以下である．閉集合も $\\mathfrak c$ 個以下で，完全集合も $\\mathfrak c$ 個以下である．一方，$[0,t]$（$t>0$）は異なる完全集合で，$\\mathfrak c$ 個ある．よって，濃度は $\\mathfrak c$ である．\n\n(2) (1) から，完全集合の全体を $P_\\xi$（$\\xi<\\mathfrak c$）と番号づける．超限帰納法で，異なる2点 $x_\\xi,y_\\xi\\in P_\\xi$ を，$x_\\eta,y_\\eta$（$\\eta<\\xi$）のどれとも異なるように選ぶ．これは可能である．実際，$P_\\xi$ は，$\\mathcal K$ と同相な部分集合を含むので，濃度は $\\mathfrak c$ で，すでに選んだ点の集合の濃度は，$\\xi$ が有限なら有限，無限なら $|\\xi|$ 以下で，$\\xi<\\mathfrak c$ から $\\mathfrak c$ より小さいので，残りの点は2つ以上ある．\n\n$T\\subset\\{\\xi\\mid\\xi<\\mathfrak c\\}$ に対し\n\\[E_T=\\{x_\\xi\\mid\\xi\\in T\\}\\cup\\{y_\\xi\\mid\\xi\\notin T\\}\\]\nとする．選んだ点はすべて異なるので，どの $\\xi$ についても，$x_\\xi,y_\\xi$ の一方は $E_T$ に，他方は $\\mathbb R\\setminus E_T$ に属する．よって，$E_T$ はベルンシュタイン集合である．\n\n$T\\ne T'$ なら $E_T\\ne E_{T'}$ なので，ベルンシュタイン集合は $2^{\\mathfrak c}$ 個以上ある．$\\mathbb R$ の部分集合は $2^{\\mathfrak c}$ 個なので，濃度は $\\boldsymbol{2^{\\mathfrak c}}$ である．\n\n(3) $P$ は，$\\mathcal K$ と同相な部分集合を含み，$\\mathcal K$ は $\\mathcal K\\times\\mathcal K$ と同相なので，$\\{t\\}\\times\\mathcal K$（$t\\in\\mathcal K$）に対応する，互いに交わらない $\\mathfrak c$ 個の集合 $Q_t\\subset P$ がある．$Q_t$ は，$\\mathcal K$ と同相なので，コンパクトで孤立点をもたず，完全集合である．$E$ は各 $Q_t$ と交わるので，$E\\cap P$ の濃度は $\\mathfrak c$ 以上で，$\\mathbb R$ の部分集合だから $\\boldsymbol{\\mathfrak c}$ である．\n\n(4) $E\\cap A$ が可測とすると，$A\\setminus E=A\\setminus(E\\cap A)$ も可測で，2つの測度の和は $A$ の測度なので，一方の測度は正である．それを $A_0$ とする．$A_0$ は測度が正の閉集合 $F$ を含む．可算集合の測度は $0$ なので，$F$ は非可算で，完全集合 $P\\subset F\\subset A_0$ がある．$A_0=E\\cap A$ なら，$P\\subset E$ で，$\\mathbb R\\setminus E$ は $P$ と交わらない．$A_0=A\\setminus E$ なら，$E$ は $P$ と交わらない．どちらも，$E$ がベルンシュタイン集合であることに反する．よって，$E\\cap A$ は可測でない．"
    }
   ],
   "idea": {
-   "tex": "完全集合を連続体長で整列し，各段で未使用の 2 点を選ぶ．(3) はカントル集合の自己積分解で完全集合を連続体個に割る．"
+   "tex": "(2) では，完全集合に $\\mathfrak c$ より小さい順序数で番号をつけ，番号の順に，まだ使っていない2点を選ぶ．(3) では，完全集合の中に，互いに交わらない完全集合を $\\mathfrak c$ 個見つける．(4) では，$E\\cap A$ か $A\\setminus E$ の一方の測度が正であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -6523,23 +6523,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\aleph_1$ 長の行をもつウラム行列で $\\aleph_2$ の非実可測性を示し，すべての $\\aleph_n$ に拡げる",
-  "topic": "$\\aleph_1$ 長の行をもつウラム行列で $\\aleph_2$ の非実可測性を示し，すべての $\\aleph_n$ に拡げる",
+  "theme": "すべての部分集合で定義される測度と集合の濃度",
+  "topic": "すべての部分集合で定義される測度と集合の濃度",
   "statement": {
-   "tex": "前問（§14 例題17）の結果「$\\omega_1$ 上には，全部分集合で定義され 1 点集合で 0 となる可算加法的確率測度は存在しない」を用いてよい．\n\\begin{enumerate}\n\\item 各 $\\zeta<\\omega_2$ に単射 $f_\\zeta:\\zeta\\to\\omega_1$ を固定し，$\\alpha<\\omega_1$，$\\xi<\\omega_2$ に対し $A_{\\alpha,\\xi}=\\{\\zeta<\\omega_2 : \\xi<\\zeta,\\ f_\\zeta(\\xi)=\\alpha\\}$ とおく．各 $\\alpha$ で $\\xi$ について互いに素，各 $\\xi$ で $\\alpha$ について互いに素であり，$|\\omega_2\\setminus\\bigcup_{\\alpha}A_{\\alpha,\\xi}|\\le\\aleph_1$ を示せ．\n\\item $\\nu$ を $\\omega_2$ 上の 1 点集合で 0 となる可算加法的確率測度とする．濃度 $\\le\\aleph_1$ の集合は $\\nu$ 零集合であること，各 $\\xi$ で $\\nu(A_{\\alpha,\\xi})>0$ となる $\\alpha<\\omega_1$ が存在することを示せ．\n\\item (2) から矛盾を導き $\\aleph_2$ が非実可測であることを示し，帰納法ですべての $n$ について $\\aleph_n$ が非実可測であることを示せ．\n\\end{enumerate}"
+   "tex": "集合 $X$ の部分集合の全体を $P(X)$ とする．関数 $\\mu:P(X)\\to[0,\\infty)$ が，互いに交わらない可算個の集合の和について加法的で，すべての $x\\in X$ について $\\mu(\\{x\\})=0$ であるとき，$\\mu$ を $X$ 上の\\textbf{拡散測度}という．$X$ 上の拡散測度が恒等的に $0$ のものだけであるとき，$X$ を\\textbf{小さい}という．$\\kappa$ を無限濃度，$\\kappa^+$ をその次の濃度とし，濃度を，その濃度をもつ最小の順序数と同一視する．たとえば，$\\kappa^+$ は，濃度が $\\kappa$ 以下の順序数の全体である．\n\\begin{enumerate}\n\\item $X$ を小さい集合，$\\nu$ を集合 $Y$ 上の拡散測度とする．$Y$ の部分集合で，濃度が $X$ の濃度以下のものの $\\nu$ の値は $0$ であることを示せ．また，$A_x\\subset Y$（$x\\in X$）が互いに交わらず，すべての $x$ で $\\nu(A_x)=0$ なら，$\\nu\\left(\\displaystyle\\bigcup_{x\\in X}A_x\\right)=0$ であることを示せ．\n\\item 各 $\\zeta<\\kappa^+$ について，単射 $f_\\zeta:\\zeta\\to\\kappa$ を1つ選び，$\\alpha<\\kappa$，$\\xi<\\kappa^+$ に対し，$A_{\\alpha,\\xi}=\\{\\zeta<\\kappa^+\\mid\\xi<\\zeta,\\ f_\\zeta(\\xi)=\\alpha\\}$ とおく．$\\alpha$ を固定すると，$A_{\\alpha,\\xi}$（$\\xi<\\kappa^+$）は互いに交わらないことを示せ．また，$\\xi$ を固定すると，$A_{\\alpha,\\xi}$（$\\alpha<\\kappa$）は互いに交わらず，$\\kappa^+$ から $\\displaystyle\\bigcup_{\\alpha<\\kappa}A_{\\alpha,\\xi}$ を除いた集合の濃度は $\\kappa$ 以下であることを示せ．\n\\item $\\kappa$ が小さいなら，$\\kappa^+$ も小さいことを示せ．\n\\item すべての整数 $n\\ge0$ について，濃度 $\\aleph_n$ の集合は小さいことを示せ．また，濃度 $\\aleph_\\omega$（すべての $\\aleph_n$ より大きい最小の濃度）の集合も小さいことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\zeta\\in A_{\\alpha,\\xi}\\cap A_{\\alpha,\\xi'}$ なら $f_\\zeta(\\xi)=f_\\zeta(\\xi')$ で $\\xi=\\xi'$．同じ $\\xi$ で $\\alpha$ が異なれば値が異なるので互いに素．$\\zeta>\\xi$ はすべて $A_{f_\\zeta(\\xi),\\xi}$ に入るので残りは $\\xi+1$ に含まれ濃度 $\\le\\aleph_1$．　(2) $|X|\\le\\aleph_1$ で $\\nu(X)>0$ なら $X$ を $\\omega_1$ の部分集合と同一視して正規化した測度が $\\omega_1$ 上の拡散確率測度となり矛盾．よって $\\nu(\\bigcup_\\alpha A_{\\alpha,\\xi})=1$．すべての $\\alpha$ で $\\nu(A_{\\alpha,\\xi})=0$ なら $\\rho(S)=\\nu(\\bigcup_{\\alpha\\in S}A_{\\alpha,\\xi})$ が $\\omega_1$ 上の拡散確率測度となり矛盾．　(3) $\\xi\\mapsto\\alpha(\\xi)$ で $\\nu(A_{\\alpha(\\xi),\\xi})>0$ と選ぶと，$\\aleph_2$ 個の $\\xi$ を $\\aleph_1$ 個の $\\alpha$ に分けるので，ある $\\alpha_0$ に非可算個の $\\xi$ が対応する．その $A_{\\alpha_0,\\xi}$ は互いに素で正測度が非可算個あり，ある $k$ で測度 $>1/k$ のものが無限個となって矛盾．$\\aleph_n$ から $\\aleph_{n+1}$ への移行も $\\omega_1,\\omega_2$ を $\\omega_n,\\omega_{n+1}$ に替えて同じ議論で行える．"
+   "tex": "証明問題（解説参照）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "行の添字を $\\omega_1$ にしたウラム行列で，各列の和集合を $\\omega_1$ 上の測度に引き戻すことで $\\aleph_1$ の場合に帰着させる．"
+    "tex": "(1) $Z\\subset Y$ の濃度が $X$ の濃度以下とし，単射 $j:Z\\to X$ をとる．$S\\subset X$ に対し $\\mu(S)=\\nu(j^{-1}(S))$ とおくと，$\\mu$ は可算加法的で，$j^{-1}(\\{x\\})$ は空集合か1点なので，$\\mu(\\{x\\})=0$ である．よって，$\\mu$ は $X$ 上の拡散測度で，$X$ は小さいので，$\\nu(Z)=\\mu(X)=0$ である．\n\n後半では，$S\\subset X$ に対し $\\mu(S)=\\nu\\left(\\bigcup_{x\\in S}A_x\\right)$ とおく．$A_x$ は互いに交わらないので，$\\mu$ は可算加法的で，$\\mu(\\{x\\})=\\nu(A_x)=0$ である．よって，$\\mu$ は $X$ 上の拡散測度で，$\\mu(X)=0$ である．\n\n(2) $\\alpha$ を固定し，$\\zeta\\in A_{\\alpha,\\xi}\\cap A_{\\alpha,\\xi'}$ とすると，$f_\\zeta(\\xi)=\\alpha=f_\\zeta(\\xi')$ で，$f_\\zeta$ は単射なので，$\\xi=\\xi'$ である．\n\n$\\xi$ を固定すると，$\\zeta>\\xi$ について，$\\zeta\\in A_{\\alpha,\\xi}$ となる $\\alpha$ は $f_\\zeta(\\xi)$ ただ1つである．よって，$A_{\\alpha,\\xi}$（$\\alpha<\\kappa$）は互いに交わらず，和は $\\{\\zeta\\mid\\xi<\\zeta<\\kappa^+\\}$ である．除いた残りは $\\{\\zeta\\mid\\zeta\\le\\xi\\}$ で，$\\xi<\\kappa^+$ なので，濃度は $\\kappa$ 以下である．\n\n(3) $\\nu$ を $\\kappa^+$ 上の拡散測度とし，$\\nu(\\kappa^+)>0$ とする．$\\xi<\\kappa^+$ を固定する．(2) と (1) の前半から，$\\kappa^+$ から $\\bigcup_{\\alpha<\\kappa}A_{\\alpha,\\xi}$ を除いた集合の測度は $0$ なので，$\\nu\\left(\\bigcup_{\\alpha<\\kappa}A_{\\alpha,\\xi}\\right)>0$ である．$A_{\\alpha,\\xi}$（$\\alpha<\\kappa$）は互いに交わらないので，(1) の後半から，$\\nu(A_{\\alpha,\\xi})>0$ となる $\\alpha$ がある．その1つを $\\alpha(\\xi)$ とする．\n\n$\\alpha<\\kappa$ に対し $B_\\alpha=\\{\\xi<\\kappa^+\\mid\\alpha(\\xi)=\\alpha\\}$ とおくと，$\\kappa^+=\\bigcup_{\\alpha<\\kappa}B_\\alpha$ である．すべての $B_\\alpha$ が高々可算なら，$\\kappa^+\\le\\kappa\\cdot\\aleph_0=\\kappa$ となって矛盾するので，$B_\\alpha$ が非可算となる $\\alpha$ がある．この $\\alpha$ について，$A_{\\alpha,\\xi}$（$\\xi\\in B_\\alpha$）は，(2) から互いに交わらず，測度は正である．$B_\\alpha$ は，$\\nu(A_{\\alpha,\\xi})>\\frac1k$ となる $\\xi$ の集合（$k=1,2,\\dots$）の和なので，ある $k$ について，そのような $\\xi$ は無限個ある．そのうち可算無限個の和の測度は無限大となり，$\\nu(\\kappa^+)<\\infty$ に反する．よって，$\\nu(\\kappa^+)=0$ で，$\\kappa^+$ は小さい．\n\n(4) 小さいかどうかは，濃度だけで決まる（全単射で拡散測度を移せる）．可算集合の拡散測度は，可算加法性から $0$ なので，$\\aleph_0$ は小さい．(3) から，$\\aleph_n$ が小さいなら $\\aleph_{n+1}=(\\aleph_n)^+$ も小さいので，帰納法により，すべての $\\aleph_n$ は小さい．\n\n$\\nu$ を $\\aleph_\\omega$ 上の拡散測度とする．$\\aleph_\\omega=\\bigcup_{n\\ge0}\\aleph_n$ で，$\\aleph_n$ は小さいので，(1) の前半から $\\nu(\\aleph_n)=0$ である．可算個の測度 $0$ の集合の和の測度は $0$ なので，$\\nu(\\aleph_\\omega)=0$ である．よって，$\\aleph_\\omega$ も小さい．"
    }
   ],
   "idea": {
-   "tex": "行の添字を $\\omega_1$ にしたウラム行列で，各列の和集合を $\\omega_1$ 上の測度に引き戻すことで $\\aleph_1$ の場合に帰着させる．"
+   "tex": "(1) では，$Y$ の部分集合から $X$ への写像によって，$X$ 上の拡散測度を作る．(3) では，$\\kappa^+$ 個の $\\xi$ のそれぞれに，$A_{\\alpha,\\xi}$ の測度が正となる $\\alpha$ を対応させる．"
   },
   "methods": [],
   "tags": [
@@ -6617,23 +6617,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 35,
-  "theme": "集合版のベール級：$\\mathbf{R}$ では開閉集合の極限が自明になる不備とカントール空間での $\\Delta^0_2$",
-  "topic": "集合版のベール級：$\\mathbf{R}$ では開閉集合の極限が自明になる不備とカントール空間での $\\Delta^0_2$",
+  "theme": "開かつ閉な集合の列の極限",
+  "topic": "開かつ閉な集合の列の極限",
   "statement": {
-   "tex": "集合列 $A_n$ の極限 $\\lim A_n$ を $\\liminf A_n=\\limsup A_n$ のときのその集合とする．\n\\begin{enumerate}\n\\item $\\mathbf{R}$ の開かつ閉な集合は $\\emptyset,\\mathbf{R}$ のみであることから，開閉集合列の極限として得られる集合は $\\emptyset,\\mathbf{R}$ のみであることを示せ．一方 $[0,1)$ は $F_\\sigma$ かつ $G_\\delta$ であることを確かめ，「開閉集合列の極限全体 $=$ $\\Delta^0_2$ 集合全体」が $\\mathbf{R}$ では成り立たないことを結論せよ．\n\\item カントール空間 $2^{\\mathbf{N}}$ では，開閉集合 $A_n$ に対し $\\liminf A_n$ は $\\Sigma^0_2$，$\\limsup A_n$ は $\\Pi^0_2$ であることを示し，極限が存在すればそれは $\\Delta^0_2$ であることを導け．\n\\item $2^{\\mathbf{N}}$ の 1 点集合 $\\{0^\\infty\\}$ を開閉集合列の極限として表せ．\n\\end{enumerate}"
+   "tex": "位相空間 $X$ の部分集合の列 $A_1,A_2,\\dots$ について，どの $x\\in X$ も，有限個を除くすべての $A_n$ に属するか，有限個を除くすべての $A_n$ に属さないとき，前者の $x$ の全体を列の極限という．可算個の閉集合の和集合として表される集合を $F_\\sigma$ 集合，可算個の開集合の共通部分として表される集合を $G_\\delta$ 集合という．$2^{\\mathbb N}$ を，$0$ と $1$ からなる数列 $x=(x_0,x_1,\\dots)$ の全体に，積位相を入れたコンパクトな空間とする．$x$ のはじめの何項かを指定して定まる集合は開かつ閉で，これらは開集合の基をなす．\n\\begin{enumerate}\n\\item $\\mathbb R$ の，開かつ閉な集合の列の極限となる集合をすべて求めよ．また，$[0,1)$ は $F_\\sigma$ 集合でも $G_\\delta$ 集合でもあることを示せ．\n\\item $2^{\\mathbb N}$ で，$C,D$ が互いに交わらない閉集合なら，$C\\subset A$，$A\\cap D=\\emptyset$ となる開かつ閉な集合 $A$ があることを示せ．\n\\item $2^{\\mathbb N}$ の部分集合について，開かつ閉な集合の列の極限であることと，$F_\\sigma$ 集合でも $G_\\delta$ 集合でもあることは，同値であることを示せ．\n\\item $2^{\\mathbb N}$ の元のうち，有限個の項を除いて $0$ であるものの全体を $Q$ とする．$Q$ は $F_\\sigma$ 集合であるが，開かつ閉な集合の列の極限ではないことを示せ．ただし，$2^{\\mathbb N}$ の可算個の稠密な開集合の共通部分は稠密であること（ベールの定理）を用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 連結性より開閉集合は $\\emptyset,\\mathbf{R}$．その列の $\\liminf,\\limsup$ も $\\emptyset,\\mathbf{R}$．$[0,1)=\\bigcup[0,1-1/n]=\\bigcap(-1/n,1)$．　(2) $\\liminf A_n=\\bigcup_m\\bigcap_{n\\ge m}A_n$ は閉集合の可算和，$\\limsup=\\bigcap_m\\bigcup_{n\\ge m}A_n$ は開集合の可算共通部分．等しければ両方の類に属す．　(3) $A_n=\\{x:x_0=\\dots=x_n=0\\}$ は開閉で減少し，$\\bigcap A_n=\\{0^\\infty\\}$．"
+   "tex": "(1) $\\emptyset$ と $\\mathbb R$，証明 (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "特性関数の近似では連続関数が使えるが，集合の極限では開閉集合しか使えず，空間の連結性が効く．"
+    "tex": "(1) $\\mathbb R$ は連結なので，開かつ閉な集合は $\\emptyset$ と $\\mathbb R$ だけである．これらの列が極限をもつとき，1点 $x$ について，有限個を除くすべての $A_n$ が $\\mathbb R$ であるか，有限個を除くすべての $A_n$ が $\\emptyset$ なので，極限は $\\boldsymbol{\\emptyset}$ か $\\boldsymbol{\\mathbb R}$ で，どちらも（同じ集合を並べた列の）極限になる．また\n\\[[0,1)=\\bigcup_{n=1}^\\infty\\left[0,1-\\frac1n\\right]=\\bigcap_{n=1}^\\infty\\left(-\\frac1n,1\\right)\\]\nなので，$[0,1)$ は $F_\\sigma$ 集合でも $G_\\delta$ 集合でもある．（よって，$\\mathbb R$ では (3) は成り立たない．）\n\n(2) 各 $x\\in C$ は，開集合 $2^{\\mathbb N}\\setminus D$ に属するので，$x$ のはじめの何項かを指定した集合 $U_x$ で，$D$ と交わらないものがある．$C$ はコンパクト空間の閉集合なのでコンパクトで，有限個の $U_x$ で覆われる．その和集合を $A$ とすると，$A$ は，開かつ閉な集合の有限個の和集合なので開かつ閉で，$C\\subset A$，$A\\cap D=\\emptyset$．\n\n(3) $B$ を，開かつ閉な集合の列 $A_n$ の極限とすると\n\\[B=\\bigcup_{m=1}^\\infty\\bigcap_{n\\ge m}A_n=\\bigcap_{m=1}^\\infty\\bigcup_{n\\ge m}A_n.\\]\n（$x\\notin B$ なら，$x$ は有限個を除くすべての $A_n$ に属さないので，2番目の等号も成り立つ．）$\\bigcap_{n\\ge m}A_n$ は閉集合，$\\bigcup_{n\\ge m}A_n$ は開集合なので，$B$ は $F_\\sigma$ 集合でも $G_\\delta$ 集合でもある．\n\n逆に，$B$ が $F_\\sigma$ 集合でも $G_\\delta$ 集合でもあるとする．$B$ も，$B$ の補集合も，可算個の閉集合の和集合で，はじめの $n$ 個の和集合をとることで，$B=\\bigcup_nC_n$，$2^{\\mathbb N}\\setminus B=\\bigcup_nD_n$（$C_n,D_n$ は閉集合で，$n$ について増加する）と書ける．$C_n\\cap D_n=\\emptyset$ なので，(2) から，$C_n\\subset A_n$，$A_n\\cap D_n=\\emptyset$ となる開かつ閉な集合 $A_n$ がある．$x\\in B$ なら，ある $n$ から先のすべての $C_n$，したがって $A_n$ に属する．$x\\notin B$ なら，ある $n$ から先のすべての $D_n$ に属するので，$A_n$ に属さない．よって，$B$ は $A_n$ の極限である．\n\n(4) $Q$ は可算集合で，1点の集合は閉集合なので，$Q$ は $F_\\sigma$ 集合である．極限であるとすると，(3) から $Q$ は $G_\\delta$ 集合で，$Q=\\bigcap_nU_n$（$U_n$ は開集合）と書ける．はじめの何項かを指定した集合は，つねに $Q$ の元を含むので，$Q$ は稠密で，$U_n$ も稠密である．$q\\in Q$ について，$2^{\\mathbb N}\\setminus\\{q\\}$ は稠密な開集合である（はじめの何項かを指定した集合は，無限に多くの元を含む）．すると，$U_n$ と，$2^{\\mathbb N}\\setminus\\{q\\}$（$q\\in Q$）は，可算個の稠密な開集合で，その共通部分は $Q\\setminus Q=\\emptyset$ となり，ベールの定理に反する．"
    }
   ],
   "idea": {
-   "tex": "特性関数の近似では連続関数が使えるが，集合の極限では開閉集合しか使えず，空間の連結性が効く．"
+   "tex": "$F_\\sigma$ 集合でも $G_\\delta$ 集合でもある集合は，それ自身も補集合も，閉集合の増加列の和集合になる．$n$ 番目の2つの閉集合を，(2) の集合で分ける．"
   },
   "methods": [],
   "tags": [

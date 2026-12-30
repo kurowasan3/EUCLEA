@@ -1055,6 +1055,63 @@
   }
  },
  {
+  "id": "AL-06-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AL-13",
+  "level": 4,
+  "minutes": 40,
+  "theme": "完全可約性はどこまで有限群の性質か",
+  "topic": "完全可約性はどこまで有限群の性質か",
+  "statement": {
+   "tex": "$K$ を体，$G$ を群（無限群でもよい）とし，表現はすべて $K$ 上の有限次元表現とする．表現 $V$ が\\textbf{完全可約}であるとは，任意の部分表現 $W$ に対し，$V=W\\oplus W'$ となる部分表現 $W'$ があることをいう．これは $V$ が既約な部分表現の（有限個の）和で書けることと同値であり，このことは用いてよい．\n\\begin{enumerate}\n\\item $G=\\mathbb{Z}$，$K=\\mathbb{C}$ のとき，完全可約でない2次元表現の例を挙げよ．\n\\item $H$ を $G$ の指数有限の部分群とし，$m=(G:H)$ は $K$ の標数で割り切れないとする．$G$ の表現 $V$ の $H$ への制限 $V|_H$ が完全可約ならば，$V$ も完全可約であることを示せ．\n\\item $H$ を $G$ の正規部分群とする（指数は無限でもよい）．$G$ の表現 $V$ が完全可約ならば，$V|_H$ も完全可約であることを示せ．\n\\item $D_\\infty=\\langle r,s\\mid s^2=1,\\ srs^{-1}=r^{-1}\\rangle$ とし，$K=\\mathbb{C}$ とする．$D_\\infty$ の表現 $\\rho:D_\\infty\\to GL(V)$ が完全可約であるための必要十分条件を，行列 $\\rho(r)$ の条件で述べて証明せよ．また，完全可約でない2次元表現の例を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 例：$n\\mapsto\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$ (2)(3) 証明 (4) $\\rho(r)$ が対角化可能であること．例：$r\\mapsto\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$，$s\\mapsto\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　有限群に対するマシュケの定理は，射影 $\\pi$ を $\\frac1{|G|}\\sum_{g\\in G}g\\pi g^{-1}$ と平均して $G$ と可換にする．無限群ではこの和が書けない．しかし，$\\pi$ がすでに部分群 $H$ と可換なら，$g\\pi g^{-1}$ は剰余類 $gH$ だけで決まるので，平均は $(G:H)$ 個の和で済む．\n\n(1) $\\rho(n)=\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$ は $\\rho(n)\\rho(n')=\\rho(n+n')$ をみたす $\\mathbb{Z}$ の表現である．1次元部分表現は $\\rho(1)$ の固有ベクトルの張る直線で，$\\rho(1)$ の固有値は $1$ だけ，固有空間は $\\mathbb{C}\\boldsymbol e_1$ だけである．よって部分表現 $W=\\mathbb{C}\\boldsymbol e_1$ の補空間となる1次元部分表現はなく，完全可約でない．\n\n(2) $W\\subset V$ を $G$ の部分表現とする．$V|_H$ は完全可約なので，$V=W\\oplus W_1$ となる $H$ の部分表現 $W_1$ がある．この分解に沿う $W$ への射影を $\\pi$ とすると，$h\\pi h^{-1}=\\pi$（$h\\in H$）である（$h$ は $W$ も $W_1$ も保つ）．$G=\\bigsqcup_{i=1}^mg_iH$ とし，\n\\[\\tilde\\pi=\\frac1m\\sum_{i=1}^mg_i\\pi g_i^{-1}\\]\nとおく（$m$ は $K$ で可逆）．$(g_ih)\\pi(g_ih)^{-1}=g_i(h\\pi h^{-1})g_i^{-1}=g_i\\pi g_i^{-1}$ なので，各項は剰余類だけで決まり，代表のとり方によらない．\n\n・$G$ と可換：$g\\in G$ に対し $gg_1,\\dots,gg_m$ も剰余類の代表の全体なので，$g\\tilde\\pi g^{-1}=\\frac1m\\sum_i(gg_i)\\pi(gg_i)^{-1}=\\tilde\\pi$．\n\n・$W$ への射影：$W$ は $G$ で不変で，$\\pi$ の像は $W$ だから，$\\tilde\\pi$ の像は $W$ に含まれる．$w\\in W$ なら $g_i^{-1}w\\in W$ なので $g_i\\pi g_i^{-1}w=g_ig_i^{-1}w=w$，よって $\\tilde\\pi w=w$．\n\nしたがって $V=W\\oplus\\ker\\tilde\\pi$ で，$\\tilde\\pi$ が $G$ と可換だから $\\ker\\tilde\\pi$ は $G$ の部分表現である．\n\n(3) $V$ は既約な $G$ の部分表現の和なので，その1つ1つが $H$ の表現として既約表現の和であることを示せばよい．よって $V$ は $G$ の表現として既約とする．$V$ は有限次元なので，$0$ でない $H$ の部分表現のうち次元が最小のもの $W$ がとれ，$W$ は $H$ の表現として既約である．\n\n$g\\in G$ に対し $gW$ を考える．$H$ は正規だから，$h\\in H$ に対し $h(gW)=g(g^{-1}hg)W=gW$ となり，$gW$ は $H$ の部分表現である．$gW$ の $H$ の部分表現 $U$ に対し $g^{-1}U$ は $W$ の $H$ の部分表現なので，$W$ の既約性から $gW$ も既約である．$\\sum_{g\\in G}gW$ は $G$ で不変で $0$ でないから，$V$ の既約性により $V$ に等しい．$V$ は有限次元なので有限個の $gW$ の和で書ける．よって $V|_H$ は既約表現の和であり，完全可約である．\n\n(4) \\textbf{条件は「$\\rho(r)$ が対角化可能」である．} $H=\\langle r\\rangle$ とする．$srs^{-1}=r^{-1}$ から $H$ は正規で，$D_\\infty=H\\cup Hs$ なので指数は $2$ 以下である（$r\\mapsto1$，$s\\mapsto-1$ は関係式を保ち，$\\{\\pm1\\}$ への準同型を定めるので $s\\notin H$，指数はちょうど $2$）．$2$ は $\\mathbb{C}$ で可逆だから，(2) と (3) により\n\\[\\rho\\text{ が完全可約}\\iff\\rho|_H\\text{ が完全可約}.\\]\n$H$ は $r$ で生成されるので，$H$ の部分表現は $\\rho(r)$ で不変な部分空間と同じである（有限次元で $\\rho(r)$ は可逆なので，$\\rho(r)$ で不変なら $\\rho(r)^{-1}$ でも不変）．$\\mathbb{C}$ 上では，$0$ でない不変部分空間は $\\rho(r)$ の固有ベクトルを含むから，$H$ の既約表現は1次元である．よって $\\rho|_H$ が完全可約であることは，$V$ が固有ベクトルの張る直線の和であること，すなわち $\\rho(r)$ が対角化可能であることと同値である．\n\n\\textbf{例}　$R=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$，$S=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ とすると，$S^2=1$ で\n\\[SRS^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix}=R^{-1}\\]\nだから，$r\\mapsto R$，$s\\mapsto S$ は $D_\\infty$ の表現を定める．$R$ は対角化可能でないので，完全可約でない．\n\n\\textbf{仮定の役割}　$H=\\{1\\}$ とすると，$V|_H$ は単なるベクトル空間なのでつねに完全可約であり，(2) はマシュケの定理そのものになる．(2) の「$m$ が標数で割り切れない」は外せない．$K=\\mathbb{F}_p$，$G=\\mathbb{Z}/p$，$H=\\{0\\}$ とすると，(1) の行列が $n\\bmod p$ で定まる表現になり，完全可約でない．また (2) で $H$ の指数が無限のときも，$G=\\mathbb{Z}$，$H=\\{0\\}$ とすれば (1) が反例になる．"
+   }
+  ],
+  "idea": {
+   "tex": "マシュケの定理の平均化は，群全体でなく「剰余類の有限個の代表」についてできればよい．したがって有限性が必要なのは群そのものではなく，完全可約とわかっている部分群の指数である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：n を (1 n; 0 1) に写す表現．e_1 の張る直線が唯一の1次元部分表現なので補空間がない．\n(2) 記述：H と可換な W への射影 π を剰余類の代表で平均した (1/m)Σ gπg^{-1} は代表のとり方によらず，G と可換な W への射影になる．その核が補空間．\n(3) 記述：V が既約のときに示せばよい．既約な H 部分表現 W をとると gW も既約な H 部分表現で，ΣgW は G で不変なので V に等しい．\n(4) 記述：ρ(r) が対角化可能．H=<r> は指数 2 の正規部分群なので (2)(3) から V|_H の完全可約性と同値で，それは C 上で ρ(r) の対角化可能性と同じ．"
+  },
+  "technique_main": "rep-schur-maschke",
+  "technique_support": [
+   "counterexample-design",
+   "la-diagonalization"
+  ],
+  "methods": [],
+  "tags": [
+   "マシュケの定理",
+   "完全可約",
+   "平均化",
+   "指数有限の部分群",
+   "無限二面体群",
+   "クリフォードの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AL-REP-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1298,23 +1355,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "二面体群 $D_n$ の 2 次元表現 $\\rho_k$ の既約性の分類と $\\rho_k\\cong\\rho_{n-k}$，次元の 2 乗和",
-  "topic": "二面体群 $D_n$ の 2 次元表現 $\\rho_k$ の既約性の分類と $\\rho_k\\cong\\rho_{n-k}$，次元の 2 乗和",
+  "theme": "二面体群の2次元表現",
+  "topic": "二面体群の2次元表現",
   "statement": {
-   "tex": "$D_n=\\langle\\sigma,\\tau\\mid\\sigma^n=\\tau^2=e,\\tau\\sigma\\tau=\\sigma^{-1}\\rangle$（$n\\ge3$）に対し，$\\rho_k(\\sigma)=R_{2\\pi k/n}$（回転），$\\rho_k(\\tau)=\\mathrm{diag}(-1,1)$ とする（$0\\le k<n$）．\n\\begin{enumerate}\n  \\item $\\rho_k$ が $\\mathbb C$ 上既約であるための条件を求めよ．\n  \\item $\\rho_k\\cong\\rho_{n-k}$ を示せ．\n  \\item 互いに非同型な 2 次元既約表現の個数と 1 次元表現の個数を $n$ の偶奇で求め，次元の 2 乗和が $|D_n|=2n$ になることを確かめよ．\n\\end{enumerate}"
+   "tex": "$n\\ge3$ とし，$D_n=\\langle\\sigma,\\tau\\mid\\sigma^n=\\tau^2=1,\\ \\tau\\sigma\\tau=\\sigma^{-1}\\rangle$（位数 $2n$）とする．整数 $k$ に対し，2次元の複素表現 $\\rho_k$ を\n\\[\\rho_k(\\sigma)=\\begin{pmatrix}\\cos\\frac{2\\pi k}n&-\\sin\\frac{2\\pi k}n\\\\\\sin\\frac{2\\pi k}n&\\cos\\frac{2\\pi k}n\\end{pmatrix},\\qquad\\rho_k(\\tau)=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\]\nで定める．複素表現は指標で同型を除いて決まることと，既約表現の次元の2乗の和が群の位数に等しいことを用いてよい．\n\\begin{enumerate}\n\\item $\\rho_k$ が既約であるための，$k$ の条件を求めよ．\n\\item $\\rho_k$ と $\\rho_l$ が同型であるための，$k,l$ の条件を求めよ．\n\\item $\\rho_k\\otimes\\rho_l$ と，$\\rho_a\\oplus\\rho_b$ が同型になる整数 $a,b$ を，$k,l$ で表せ．また，$\\rho_1\\otimes\\rho_1$ を既約表現の直和に分解せよ（$n$ で場合を分けよ）．\n\\item $D_n$ の既約表現を，同型なものは同じとみなして，すべて求めよ．また，そのうち単射であるものの個数を，$1\\le k<n$ で $n$ と互いに素な整数 $k$ の個数 $\\phi(n)$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2k\\not\\equiv0\\pmod n$　(2) 証明　(3) $n$ 奇数：2 次元 $\\frac{n-1}2$ 個，1 次元 2 個．$n$ 偶数：2 次元 $\\frac{n-2}2$ 個，1 次元 4 個"
+   "tex": "(1) $2k$ が $n$ で割り切れないこと (2) $k-l$ または $k+l$ が $n$ で割り切れること (3) $a=k+l$，$b=k-l$．$1$ を自明な表現，$\\varepsilon$ を $\\varepsilon(\\sigma)=1$，$\\varepsilon(\\tau)=-1$ である1次元の表現とすると，$n\\ne4$ では $\\rho_2\\oplus1\\oplus\\varepsilon$，$n=4$ では $1\\oplus\\varepsilon\\oplus\\eta\\oplus\\varepsilon\\eta$（$\\eta(\\sigma)=-1$，$\\eta(\\tau)=1$） (4) $\\rho_k$（$1\\le k<\\dfrac n2$）と，$1,\\varepsilon$，$n$ が偶数のときはさらに $\\eta,\\varepsilon\\eta$．単射であるものは $\\dfrac{\\phi(n)}2$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\rho_k(\\sigma)$ の固有ベクトルは $(1,\\mp i)$ で固有値 $e^{\\pm2\\pi ik/n}$．$\\rho_k(\\tau)$ はこの 2 つを入れ替えるので，両者が相異なる（$e^{2\\pi ik/n}\\neq e^{-2\\pi ik/n}$）とき共通の不変直線はない．等しいときは $\\rho_k(\\sigma)=\\pm E$ で可約．\n(2) $\\rho_{n-k}(\\sigma)=R_{-2\\pi k/n}=\\rho_k(\\tau)\\rho_k(\\sigma)\\rho_k(\\tau)^{-1}$，$\\rho_k(\\tau)$ で共役．\n(3) $n$ 奇数：$2\\cdot1+\\frac{n-1}2\\cdot4=2n$．偶数：$4+\\frac{n-2}2\\cdot4=2n$．"
+    "tex": "$\\rho_k(\\tau\\sigma^j)$ の行列式は $-1$ で，$\\rho_k(\\tau\\sigma^j)^2=E$ だから，固有値は $1,-1$ で，トレースは $0$ である．よって，$\\rho_k$ の指標 $\\chi_k$ は\n\\[\\chi_k(\\sigma^j)=2\\cos\\frac{2\\pi jk}n,\\qquad\\chi_k(\\tau\\sigma^j)=0.\\]\n\n(1) $\\rho_k(\\sigma)$ は，$v_\\pm=\\begin{pmatrix}1\\\\\\mp i\\end{pmatrix}$ を固有値 $e^{\\pm2\\pi ik/n}$ の固有ベクトルにもち，$\\rho_k(\\tau)v_\\pm=v_\\mp$ である．$2k$ が $n$ で割り切れなければ，2つの固有値は異なり，$\\rho_k(\\sigma)$ で保たれる1次元の部分空間は $\\mathbb Cv_+,\\mathbb Cv_-$ だけで，どちらも $\\rho_k(\\tau)$ で保たれないので，既約である．割り切れれば，$\\rho_k(\\sigma)=\\pm E$ なので，$\\rho_k(\\tau)$ の固有ベクトルの張る空間が保たれ，既約でない．よって，条件は，\\textbf{$\\boldsymbol{2k}$ が $\\boldsymbol n$ で割り切れないこと}である．\n\n(2) 同型なら $\\chi_k(\\sigma)=\\chi_l(\\sigma)$ から $\\cos\\frac{2\\pi k}n=\\cos\\frac{2\\pi l}n$ で，$k\\equiv\\pm l\\pmod n$．逆に，このとき $\\chi_k=\\chi_l$ なので，同型である．よって，条件は，\\textbf{$\\boldsymbol{k-l}$ または $\\boldsymbol{k+l}$ が $\\boldsymbol n$ で割り切れること}である．\n\n(3) $\\rho_k\\otimes\\rho_l$ の指標は $\\chi_k\\chi_l$ で，$\\tau\\sigma^j$ では $0$，$\\sigma^j$ では\n\\[4\\cos\\frac{2\\pi jk}n\\cos\\frac{2\\pi jl}n=2\\cos\\frac{2\\pi j(k+l)}n+2\\cos\\frac{2\\pi j(k-l)}n=\\chi_{k+l}(\\sigma^j)+\\chi_{k-l}(\\sigma^j)\\]\nなので，$\\boldsymbol{a=k+l,\\ b=k-l}$ とすればよい．\n\n$k=l=1$ とすると，$\\rho_1\\otimes\\rho_1\\cong\\rho_2\\oplus\\rho_0$ で，$\\rho_0(\\sigma)=E$ から $\\rho_0=1\\oplus\\varepsilon$ である．$n\\ge3$ なので，$4$ が $n$ で割り切れるのは $n=4$ のときだけである．よって，(1) から，$\\boldsymbol{n\\ne4}$ \\textbf{では} $\\boldsymbol{\\rho_2\\oplus1\\oplus\\varepsilon}$ が分解である．$n=4$ では $\\rho_2(\\sigma)=-E$ なので，$\\eta(\\sigma)=-1$，$\\eta(\\tau)=1$ として $\\rho_2=\\eta\\oplus\\varepsilon\\eta$ で，分解は $\\boldsymbol{1\\oplus\\varepsilon\\oplus\\eta\\oplus\\varepsilon\\eta}$ である．\n\n(4) 1次元の表現では，$\\sigma$ と $\\sigma^{-1}$ の値が等しいので $\\sigma$ の値は $\\pm1$，$\\tau$ の値も $\\pm1$ で，$\\sigma^n=1$ から，$n$ が奇数なら $\\sigma$ の値は $1$ である．よって，1次元の表現は，$n$ が奇数なら $1,\\varepsilon$ の $2$ 個，偶数なら $1,\\varepsilon,\\eta,\\varepsilon\\eta$ の $4$ 個である．(1)(2) から，$\\rho_k$（$1\\le k<\\frac n2$）は，既約で，互いに同型でない．次元の2乗の和は，$n$ が奇数なら $2+4\\cdot\\frac{n-1}2=2n$，偶数なら $4+4\\cdot\\frac{n-2}2=2n$ で，$D_n$ の位数に等しいので，これで全部である．すなわち，\\textbf{$\\boldsymbol{\\rho_k}$（$\\boldsymbol{1\\le k<\\frac n2}$）と，$\\boldsymbol{1,\\varepsilon}$，$\\boldsymbol n$ が偶数のときはさらに $\\boldsymbol{\\eta,\\varepsilon\\eta}$} である．\n\n1次元の表現では，$\\sigma^2$ の値は $1$ で，$n\\ge3$ から $\\sigma^2\\ne1$ なので，単射でない．$\\rho_k(\\tau\\sigma^j)$ の行列式は $-1$ なので $E$ でなく，$\\rho_k$ が単射であることは，$\\rho_k(\\sigma)$ の位数が $n$ であること，すなわち $k$ と $n$ が互いに素であることと同値である．$n\\ge3$ なので，$\\frac n2$ と $n$ は（$n$ が偶数のとき）互いに素でなく，$k$ と $n-k$ は同時に $n$ と互いに素だから，$1\\le k<\\frac n2$ での個数は $\\boldsymbol{\\frac{\\phi(n)}2}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\rho_k(\\sigma)$ の固有ベクトルは $(1,\\mp i)$ で固有値 $e^{\\pm2\\pi ik/n}$．$\\rho_k(\\tau)$ はこの 2 つを入れ替えるので，両者が相異なる（$e^{2\\pi ik/n}\\neq e^{-2\\pi ik/n}$）とき共通の不変直線はない．等しいときは $\\rho_k(\\sigma)=\\pm E$ で可約．\n(2) $\\rho_{n-k}(\\sigma)=R_{-2\\pi k/n}=\\rho_k(\\tau)\\rho_k(\\sigma)\\rho_k(\\tau)^{-1}$，$\\rho_k(\\tau)$ で共役．\n(3) $n$ 奇数：$2\\cdot1+\\frac{n-1}2\\cdot4=2n$．偶数：$4+\\frac{n-2}2\\cdot4=2n$．"
+   "tex": "$\\rho_k(\\sigma)$ の固有値は $e^{\\pm2\\pi ik/n}$ で，$\\rho_k(\\tau)$ は2つの固有ベクトルを入れ替える．(2)(3) では，指標 $\\operatorname{tr}\\rho_k(\\sigma^j)=2\\cos\\dfrac{2\\pi jk}n$ を使う．"
   },
   "methods": [],
   "tags": [
@@ -1345,23 +1402,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb Z/2$ の不変式環：$(X,Y)\\mapsto(-X,-Y)$ の不変式は $X^2,XY,Y^2$（関係式付き，多項式環でない），不変体 $\\mathbb C(X^2,\\frac YX)$，モリーン級数 $\\frac{1+t^2}{(1-t^2)^2}$",
-  "topic": "$\\mathbb Z/2$ の不変式環：$(X,Y)\\mapsto(-X,-Y)$ の不変式は $X^2,XY,Y^2$（関係式付き，多項式環でない），不変体 $\\mathbb C(X^2,\\frac YX)$，モリーン級数 $\\frac{1+t^2}{(1-t^2)^2}$",
+  "theme": "符号を変える作用の不変式環と不変体",
+  "topic": "符号を変える作用の不変式環と不変体",
   "statement": {
-   "tex": "$G=\\{\\pm1\\}$ が $\\mathbb C[X,Y]$ に $(X,Y)\\mapsto(-X,-Y)$ で作用する．\n\\begin{enumerate}\n  \\item 不変式環 $\\mathbb C[X,Y]^G$ は $u=X^2,v=XY,w=Y^2$ で生成され，$v^2=uw$ をみたすことを示せ．\n  \\item $\\mathbb C[X,Y]^G$ は多項式環と同型でないことを示せ．\n  \\item モリーン級数 $\\frac1{|G|}\\sum_g\\frac1{\\det(1-tg)}$ を計算し，次数 $d$ の不変式の次元と一致することを確かめよ．\n  \\item 不変体 $\\mathbb C(X,Y)^G=\\mathbb C(X^2,\\frac YX)$ を示せ．\n\\end{enumerate}"
+   "tex": "$G=\\{\\pm1\\}$ が $\\mathbb C[X,Y]$ と $\\mathbb C(X,Y)$ に $(X,Y)\\mapsto(-X,-Y)$ で作用するとし，$R=\\mathbb C[X,Y]^G$ とする．\n\\begin{enumerate}\n\\item $R$ は，$u=X^2$，$v=XY$，$w=Y^2$ で $\\mathbb C$ 上生成されることを示せ．\n\\item $R$ は，$\\mathbb C$ 上の多項式環（変数の個数は任意）と，$\\mathbb C$ 代数として同型でないことを示せ．\n\\item $\\displaystyle\\frac12\\sum_{g\\in G}\\frac1{\\det(1-tg)}$ を計算し，$t^d$ の係数が，$R$ の $d$ 次の斉次式の空間の次元に等しいことを確かめよ．\n\\item $\\mathbb C(X,Y)^G=\\mathbb C\\left(X^2,\\dfrac YX\\right)$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\frac{1+t^2}{(1-t^2)^2}$；偶数次 $d$ で $d+1$，奇数次で $0$　(4) 証明"
+   "tex": "(1)(2) 証明 (3) $\\dfrac{1+t^2}{(1-t^2)^2}$，証明 (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 不変な単項式は偶数次．\n(2) 極大イデアル $(u,v,w)$ の $\\mathfrak m/\\mathfrak m^2$ が 3 次元だが次元（超越次数）は 2．\n(3) $\\frac12\\left(\\frac1{(1-t)^2}+\\frac1{(1+t)^2}\\right)$．\n(4) $[\\mathbb C(X,Y):\\mathbb C(X^2,Y/X)]=2$ で不変体を含む．"
+    "tex": "$-1$ は，$d$ 次の単項式を $(-1)^d$ 倍するので，$R$ は，偶数次の単項式の1次結合の全体である．\n\n(1) $u,v,w\\in R$ である．$X^iY^j$（$i+j$ は偶数）は，$i,j$ がともに偶数なら $u^{i/2}w^{j/2}$，ともに奇数なら $u^{(i-1)/2}vw^{(j-1)/2}$ と書ける．よって，$R=\\mathbb C[u,v,w]$．\n\n(2) $R$ が $n$ 変数の多項式環 $S$ と同型とする．$R$ の商体は $u,w$ という代数的に独立な2元を含み，$\\mathbb C(X,Y)$ に含まれるので，超越次数は $2$ で，$n=2$ である．$\\mathbb C$ は代数閉体だから，$S=\\mathbb C[s,t]$ のどの極大イデアルも $\\mathfrak n=(s-a,t-b)$ の形で，$\\mathfrak n/\\mathfrak n^2$ は $\\mathbb C$ 上2次元である．\n\n一方，$\\mathfrak m=(u,v,w)$ は，$R$ の定数項が $0$ の元の全体で，$R/\\mathfrak m=\\mathbb C$ だから極大イデアルである．$\\mathfrak m$ の元には2次以上の項しかないので，$\\mathfrak m^2$ の元には4次以上の項しかない．$u,v,w$ は1次独立な2次式だから，$\\mathfrak m/\\mathfrak m^2$ の中でも1次独立で，$\\dim\\mathfrak m/\\mathfrak m^2\\ge3$．これは矛盾である．\n\n(3) $\\det(1-t)=(1-t)^2$，$\\det(1+t)=(1+t)^2$ なので\n\\[\\frac12\\left(\\frac1{(1-t)^2}+\\frac1{(1+t)^2}\\right)=\\frac{(1+t)^2+(1-t)^2}{2(1-t^2)^2}=\\boldsymbol{\\frac{1+t^2}{(1-t^2)^2}}.\\]\n$\\frac1{(1-t)^2}=\\sum_d(d+1)t^d$，$\\frac1{(1+t)^2}=\\sum_d(-1)^d(d+1)t^d$ だから，$t^d$ の係数は，$d$ が偶数なら $d+1$，奇数なら $0$ である．$R$ の $d$ 次の斉次式の空間は，$d$ が偶数なら $X^d,X^{d-1}Y,\\dots,Y^d$ を基底とする $d+1$ 次元で，奇数なら $0$ なので，一致する．\n\n(4) $K=\\mathbb C\\left(X^2,\\frac YX\\right)$，$L=\\mathbb C(X,Y)$ とおく．$X^2$ と $\\frac YX$ は不変なので，$K\\subset L^G\\subset L$．$Y=X\\cdot\\frac YX$ だから $L=K(X)$ で，$X$ は $K$ 係数の2次方程式 $T^2-X^2=0$ をみたすので，$[L:K]\\le2$．アルティンの定理から $[L:L^G]=|G|=2$．よって $[L^G:K]\\le1$ で，$L^G=K$．"
    }
   ],
   "idea": {
-   "tex": "(1) 不変な単項式は偶数次．\n(2) 極大イデアル $(u,v,w)$ の $\\mathfrak m/\\mathfrak m^2$ が 3 次元だが次元（超越次数）は 2．\n(3) $\\frac12\\left(\\frac1{(1-t)^2}+\\frac1{(1+t)^2}\\right)$．\n(4) $[\\mathbb C(X,Y):\\mathbb C(X^2,Y/X)]=2$ で不変体を含む．"
+   "tex": "不変な多項式は，偶数次の単項式だけからなるものである．多項式環では，どの極大イデアルでも，生成に必要な元の個数が変数の個数に等しい．$R$ は2変数分の大きさしかないのに，生成元が3つ要る点がある．"
   },
   "methods": [],
   "tags": [
@@ -1439,23 +1496,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "レイノルズ作用素と不変式：$\\mu_2$ の $\\mathbb C[x,y]/(x^2+y^2-1)$ への $(x,y)\\mapsto(-x,-y)$ 作用の不変環 $\\mathbb C[u,v]/(v^2-u+u^2)$ は非自明な単数をもち多項式環でない",
-  "topic": "レイノルズ作用素と不変式：$\\mu_2$ の $\\mathbb C[x,y]/(x^2+y^2-1)$ への $(x,y)\\mapsto(-x,-y)$ 作用の不変環 $\\mathbb C[u,v]/(v^2-u+u^2)$ は非自明な単数をもち多項式環でない",
+  "theme": "有限群の不変式と円の座標環",
+  "topic": "有限群の不変式と円の座標環",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 有限群 $G$ が $\\mathbb C$ 代数 $A,A'$ に作用し，$f:A\\to A'$ が全射同変準同型なら $f(A^G)=A'^G$ を，レイノルズ作用素 $\\frac1{|G|}\\sum g$ を用いて示せ．\n  \\item $R=\\mathbb C[x,y]/(x^2+y^2-1)$ に $G=\\{\\pm1\\}$ が $(x,y)\\mapsto(-x,-y)$ で作用する．$R^G$ は $u=x^2,v=xy$ で生成され $v^2=u-u^2$ をみたすことを示せ．\n  \\item $s=(2u-1)+2iv$ とおくと $s$ は $R^G$ の単数であることを示し，$R^G$ が多項式環 $\\mathbb C[t]$ と同型でないことを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 有限群 $G$ が $\\mathbb C$ 代数 $A,A^{\\prime}$ に $\\mathbb C$ 代数の自己同型として作用し，$f:A\\to A^{\\prime}$ が，$G$ の作用と可換な全射準同型とする．$f(A^G)=(A^{\\prime})^G$ を示せ．\n\\item $R=\\mathbb C[x,y]/(x^2+y^2-1)$ に $G=\\{\\pm1\\}$ が $-1:(x,y)\\mapsto(-x,-y)$ で作用する．$R^G$ が $\\mathbb C$ 代数として $u=x^2$ と $v=xy$ で生成され，$v^2=u-u^2$ が成り立つことを示せ．\n\\item $s=(2u-1)+2iv$ が $R^G$ の単数であることを示し，$R^G$ が $\\mathbb C$ 代数として多項式環 $\\mathbb C[t]$ と同型でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $s\\bar s'=(2u-1)^2+4v^2=1$（$\\bar s'=(2u-1)-2iv$）で単数，多項式環の単数は定数のみ"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $R$ の元を $x,y$ の偶数次の部分で表し，$y^2=1-x^2$ を用いる．\n(3) $(2u-1)^2+4v^2=4u^2-4u+1+4u-4u^2=1$．$R^G\\cong\\mathbb C[s,s^{-1}]$．"
+    "tex": "(1) $a\\in A^G$ なら $g\\cdot f(a)=f(g\\cdot a)=f(a)$ なので，$f(A^G)\\subset(A')^G$．逆に，$a'\\in(A')^G$ とする．$f$ は全射だから $f(a)=a'$ となる $a\\in A$ がある．$\\rho(a)=\\frac1{|G|}\\sum_{g\\in G}g\\cdot a$ とおくと，$h\\in G$ を施しても和の順序が変わるだけなので，$\\rho(a)\\in A^G$．また\n\\[f(\\rho(a))=\\frac1{|G|}\\sum_{g\\in G}g\\cdot f(a)=\\frac1{|G|}\\sum_{g\\in G}a'=a'.\\]\nよって $(A')^G\\subset f(A^G)$．\n\n(2) $\\mathbb C[x,y]$ にも同じ式で $G$ を作用させる．$x^2+y^2-1$ は不変なので，$\\mathbb C[x,y]\\to R$ は作用と可換な全射準同型である．(1) により，$R^G$ は $\\mathbb C[x,y]^G$ の像である．\n\n$-1$ は単項式 $x^ay^b$ を $(-1)^{a+b}$ 倍するので，$\\mathbb C[x,y]^G$ は $a+b$ が偶数の単項式で張られる．$a,b$ がともに偶数なら $x^ay^b$ は $x^2,y^2$ の単項式，ともに奇数ならその $xy$ 倍だから，$\\mathbb C[x,y]^G$ は $x^2,xy,y^2$ で生成される．$R$ では $y^2=1-x^2=1-u$ なので，$R^G$ は $u$ と $v$ で生成される．また $v^2=x^2y^2=u(1-u)=u-u^2$．\n\n(3) $s'=(2u-1)-2iv\\in R^G$ とおくと\n\\[ss'=(2u-1)^2+4v^2=4u^2-4u+1+4(u-u^2)=1.\\]\nよって $s$ は $R^G$ の単数である．\n\n$s$ が定数でないことを示す．$R$ の元は，曲線 $x^2+y^2=1$ の点での値をもつ．$(x,y)=(1,0)$ では $u=1,v=0$ で $s=1$，$(0,1)$ では $u=v=0$ で $s=-1$ なので，$s$ は定数でない．\n\n$\\mathbb C[t]$ の単数は，次数を比べると $0$ でない定数だけである．$\\mathbb C$ 代数の同型は，単数を単数に，定数を同じ定数に移す．$R^G$ には定数でない単数 $s$ があるので，$R^G$ は $\\mathbb C[t]$ と同型でない．"
    }
   ],
   "idea": {
-   "tex": "(2) $R$ の元を $x,y$ の偶数次の部分で表し，$y^2=1-x^2$ を用いる．\n(3) $(2u-1)^2+4v^2=4u^2-4u+1+4u-4u^2=1$．$R^G\\cong\\mathbb C[s,s^{-1}]$．"
+   "tex": "有限群では，群の作用で移したものの平均をとると不変式になる．これで，商環の不変式をもとの多項式環の不変式に持ち上げられる．多項式環でないことは，定数でない単数を1つ見つければ分かる．"
   },
   "methods": [],
   "tags": [
@@ -1486,23 +1543,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "巡回商特異点の不変式モノイド：$\\sigma(x)=\\zeta^{-1}x,\\sigma(y)=\\zeta^ay$ で $n=5,a=1$ は $x^5,xy,y^5$，$a=2$ は $x^5,x^2y,xy^3,y^5$，$a=n-1$ は $n+1$ 個",
-  "topic": "巡回商特異点の不変式モノイド：$\\sigma(x)=\\zeta^{-1}x,\\sigma(y)=\\zeta^ay$ で $n=5,a=1$ は $x^5,xy,y^5$，$a=2$ は $x^5,x^2y,xy^3,y^5$，$a=n-1$ は $n+1$ 個",
+  "theme": "有限巡回群で不変な単項式",
+  "topic": "有限巡回群で不変な単項式",
   "statement": {
-   "tex": "$\\zeta=e^{2\\pi i/n}$，$\\sigma(x)=\\zeta^{-1}x$，$\\sigma(y)=\\zeta^ay$ とし，不変な単項式 $x^sy^t$（$s\\equiv at\\bmod n$）のなすモノイドの極小生成系を考える．\n\\begin{enumerate}\n  \\item $n=5,a=1$ の極小生成系を求めよ．\n  \\item $n=5,a=2$ の極小生成系を求めよ．\n  \\item 一般の $n$ で $a=n-1$ のとき極小生成系が $n+1$ 個であることを示せ．\n  \\item $R^G$ が 3 個の単項式で生成されるのは $a\\equiv1\\pmod n$ のときに限ることを，$t=1$ の最小の $s$ に注目して説明せよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とし，$a$ を，$1\\le a\\le n-1$ で，$n$ と互いに素な整数とする．$\\zeta=e^{2\\pi i/n}$ とし，$\\mathbb C[x,y]$ の自己同型 $\\sigma$ を，$\\sigma(x)=\\zeta^{-1}x$，$\\sigma(y)=\\zeta^ay$ で定める．$\\sigma$ で動かない単項式 $x^sy^t$ の指数の組 $(s,t)$ の全体を $M$ とする．$M$ の $(0,0)$ でない元で，$M$ の $(0,0)$ でない2つの元の和にならないものを，既約な元という．\n\\begin{enumerate}\n\\item $M$ の元は，既約な元の和で書けることを示せ．また，$\\sigma$ で動かない多項式の全体は，既約な元に対応する単項式で，$\\mathbb C$ 上の環として生成されることを示せ．\n\\item $(n,0),\\ (0,n),\\ (a,1)$ は既約な元であることを示せ．\n\\item $n=5$ のとき，$a=1,2,3,4$ のそれぞれについて，既約な元をすべて求めよ．\n\\item 一般の $n$ について，既約な元がちょうど3個となるための，$a$ の必要十分条件を求めよ．また，$a=n-1$ のとき，既約な元の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x^5,xy,y^5$　(2) $x^5,x^2y,xy^3,y^5$　(3) $x^{n-k}y^k$（$0\\le k\\le n$）　(4) $a\\not\\equiv1$ なら $x^ay$ と $y^n,x^n$ 以外に生成元が必要"
+   "tex": "(1)(2) 証明 (3) $(5,0),(0,5)$ のほかに，$a=1$：$(1,1)$；$a=2$：$(2,1),(1,3)$；$a=3$：$(3,1),(1,2)$；$a=4$：$(4,1),(3,2),(2,3),(1,4)$ (4) $a=1$，$n+1$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $t=1,2,3,4$ で $s=2,4,1,3$；$x^4y^2=(x^2y)^2$，$x^3y^4=(x^2y)(xy^3)$．\n(3) $s+t\\equiv0$ で次数 $n$ の単項式はすべて分解不能．"
+    "tex": "$\\sigma(x^sy^t)=\\zeta^{at-s}x^sy^t$ なので，$(s,t)\\in M$ は $s\\equiv at\\pmod n$ と同値である．\n\n(1) $(s,t)\\in M$ について，$s+t$ についての帰納法による．$(s,t)\\ne(0,0)$ が既約でなければ，$M$ の $(0,0)$ でない2つの元の和で，それぞれの $s+t$ は小さいから，既約な元の和で書け，$(s,t)$ もそうである．$\\sigma$ は単項式を定数倍するので，多項式が $\\sigma$ で動かないことは，現れる単項式がすべて $\\sigma$ で動かないことと同値である．それらは，既約な元に対応する単項式の積なので，後半も成り立つ．\n\n(2) $(s,0)\\in M$ となるのは $s$ が $n$ の倍数のとき，$(0,t)\\in M$ となるのは，$a$ が $n$ と互いに素なので，$t$ が $n$ の倍数のときである．$(n,0)$ が2つの元の和なら，どちらも $(s,0)$ の形で，$0<s<n$ となり，矛盾する．$(0,n)$ も同じである．$(a,1)$ が $(0,0)$ でない2つの元の和なら，一方は $(s,0)$（$s\\ge n$）で，$a<n$ に反する．\n\n(3) $M$ の元で，$s\\ge5$ か $t\\ge5$ のものは，$(5,0)$ か $(0,5)$ を引いても $M$ に属する．よって，$(5,0),(0,5)$ 以外の既約な元は，$0<s,t<5$ の中にある．$t=1,2,3,4$ に対する $s$（$5$ で割った余り）を調べる．\n\n・$a=1$：$s=1,2,3,4$ で，$(k,k)=k(1,1)$．既約なのは $\\boldsymbol{(1,1)}$．\n\n・$a=2$：$s=2,4,1,3$ で，$(4,2)=2(2,1)$，$(3,4)=(2,1)+(1,3)$．$(1,3)$ は，和に分けると一方が $(0,t)$（$t\\le3$）になるので既約である．既約なのは $\\boldsymbol{(2,1),(1,3)}$．\n\n・$a=3$：$s=3,1,4,2$ で，$(4,3)=(3,1)+(1,2)$，$(2,4)=2(1,2)$．$(1,2)$ は同じ理由で既約である．既約なのは $\\boldsymbol{(3,1),(1,2)}$．\n\n・$a=4$：$s=4,3,2,1$ で，どれも $s+t=5$．$M$ の元の $s+t$ は $5$ の倍数なので，どれも既約である．$\\boldsymbol{(4,1),(3,2),(2,3),(1,4)}$．\n\nどの場合も，これに $\\boldsymbol{(5,0),(0,5)}$ を加えたものが，既約な元のすべてである．\n\n(4) $a$ は $n$ と互いに素なので，$ab\\equiv1\\pmod n$，$1\\le b\\le n-1$ となる $b$ がある．$(1,b)\\in M$ で，これを2つの元の和に分けると，一方は $(0,t)$（$0<t\\le b<n$）となるので，$(1,b)$ は既約である．(2) と合わせて，既約な元がちょうど3個なら，$(1,b)$ は $(a,1)$ に等しく，$a=1$．逆に，$a=1$ なら，$0<s,t<n$ をみたす $M$ の元は $(k,k)=k(1,1)$ だけなので，(3) と同じ理由で，既約な元は $(n,0),(0,n),(1,1)$ の3個である．よって，条件は $\\boldsymbol{a=1}$．\n\n$a=n-1$ のとき，$(s,t)\\in M$ は，$s+t$ が $n$ の倍数であることと同値である．$s+t=n$ となる $n+1$ 個の元は既約である．$s+t=mn$（$m\\ge2$）となる元は，$s'\\le s$，$t'\\le t$，$s'+t'=n$ となる $(s',t')$ を引けるので，既約でない．よって，既約な元は $\\boldsymbol{n+1}$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "(2) $t=1,2,3,4$ で $s=2,4,1,3$；$x^4y^2=(x^2y)^2$，$x^3y^4=(x^2y)(xy^3)$．\n(3) $s+t\\equiv0$ で次数 $n$ の単項式はすべて分解不能．"
+   "tex": "$(s,t)\\in M$ は $s\\equiv at\\pmod n$ と同値である．$t=1$ で $s$ が最小の元と，$s=1$ で $t$ が最小の元は，どちらも既約になる．"
   },
   "methods": [],
   "tags": [
@@ -1533,23 +1590,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 45,
-  "theme": "$V^{\\otimes3}$ の $S_3$ 分解：$\\dim\\mathrm{Sym}^3V=\\binom{d+2}3$，$\\dim\\Lambda^3V=\\binom d3$，標準表現の重複度 $\\frac{d^3-\\binom{d+2}3-\\binom d3}2$；$d=2$ で $4+0+2\\cdot2$",
-  "topic": "$V^{\\otimes3}$ の $S_3$ 分解：$\\dim\\mathrm{Sym}^3V=\\binom{d+2}3$，$\\dim\\Lambda^3V=\\binom d3$，標準表現の重複度 $\\frac{d^3-\\binom{d+2}3-\\binom d3}2$；$d=2$ で $4+0+2\\cdot2$",
+  "theme": "$V^{\\otimes3}$ への3次対称群の作用",
+  "topic": "$V^{\\otimes3}$ への3次対称群の作用",
   "statement": {
-   "tex": "$\\dim V=d$ とし，$S_3$ が $V^{\\otimes3}$ に因子の置換で作用する．\n\\begin{enumerate}\n  \\item 互換 $T_1=(12)$，$T_2=(23)$ について $T_iS=a_iS$（$i=1,2$）となる非零 $S$ が存在する $(a_1,a_2)$ をすべて求めよ（$(1,-1)$ は不可能であることを $(T_1T_2)^3=1$ から示せ）．\n  \\item $\\mathrm{Sym}^3V$，$\\Lambda^3V$ の次元を求めよ．\n  \\item $S_3$ の 2 次元既約表現の重複度を求め，$d=2,3$ で値を答えよ．\n\\end{enumerate}"
+   "tex": "$V$ を $d$ 次元（$d\\ge1$）の複素ベクトル空間とし，$S_3$ が $V^{\\otimes3}$ に，3つの因子の置換で作用するとする．互換 $(1\\ 2)$，$(2\\ 3)$ の作用を $T_1,T_2$ とする．$S_3$ の既約表現は，自明表現，符号表現，2次元の既約表現の3つであることを用いてよい．\n\\begin{enumerate}\n\\item $T_1S=a_1S$，$T_2S=a_2S$ となる $S\\in V^{\\otimes3}$，$S\\ne0$ があるような複素数の組 $(a_1,a_2)$ を，$d$ の値で場合を分けて，すべて求めよ．\n\\item $(a_1,a_2)=(1,1)$ となる $S$ と $0$ の全体を $\\operatorname{Sym}^3V$，$(-1,-1)$ となる $S$ と $0$ の全体を $\\Lambda^3V$ とする．それぞれの次元を求めよ．\n\\item $V^{\\otimes3}$ を既約表現の直和に分けたとき，2次元の既約表現が現れる回数 $m$ を $d$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(1,1)$ は常に，$(-1,-1)$ は $d\\ge3$ のとき　(2) $\\binom{d+2}3$，$\\binom d3$　(3) $\\frac{d^3-\\binom{d+2}3-\\binom d3}2$；$d=2$ で 2，$d=3$ で 8"
+   "tex": "(1) $d\\le2$ なら $(1,1)$ だけ，$d\\ge3$ なら $(1,1)$ と $(-1,-1)$ (2) $\\binom{d+2}3$，$\\binom d3$ (3) $m=\\dfrac{d(d^2-1)}3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $T_1v=v$，$T_2v=-v$ なら $T_1T_2v=-v$，位数 3 の元なので $-v=v$．\n(3) 次元の比較：$d^3=\\binom{d+2}3+\\binom d3+2m$．"
+    "tex": "$V$ の基底を $e_1,\\dots,e_d$ とすると，$e_{ijk}=e_i\\otimes e_j\\otimes e_k$ は $V^{\\otimes3}$ の基底で，$S_3$ はこの基底を置換する．$S=\\sum c_{ijk}e_{ijk}$ と書く．\n\n(1) $T_i^2=1$ から $a_i=\\pm1$．$(1\\ 2)(2\\ 3)$ は位数3なので $(T_1T_2)^3=1$，したがって $(a_1a_2)^3=1$．$a_1a_2=\\pm1$ だから $a_1a_2=1$ で，$(a_1,a_2)$ は $(1,1)$ か $(-1,-1)$ である．\n\n$(1,1)$：$S=e_{111}$ がみたすので，つねにある．\n\n$(-1,-1)$：$T_1,T_2$ は $S_3$ の作用を生成するので，$c_{ijk}$ は，添字のどの2つを入れかえても符号が変わる．よって，$i,j,k$ に同じものがあれば $c_{ijk}=0$．$d\\le2$ なら必ず同じものがあるので，$S=0$．$d\\ge3$ なら，$(1,2,3)$ の置換に符号をつけた和 $\\sum_\\sigma\\operatorname{sgn}(\\sigma)e_{\\sigma(1)}\\otimes e_{\\sigma(2)}\\otimes e_{\\sigma(3)}\\ne0$ がみたす．\n\nしたがって，$\\boldsymbol{d\\le2}$ なら $\\boldsymbol{(1,1)}$ だけ，$\\boldsymbol{d\\ge3}$ なら $\\boldsymbol{(1,1)}$ と $\\boldsymbol{(-1,-1)}$ である．\n\n(2) $\\operatorname{Sym}^3V$ の元は，$c_{ijk}$ が添字の順序によらないものなので，$i\\le j\\le k$ での値で決まり，その値は任意にとれる．よって，次元は，$d$ 個から重複を許して3個を選ぶ組合せの数 $\\boldsymbol{\\binom{d+2}3}$ である．$\\Lambda^3V$ の元は，(1) から，$i<j<k$ での値で決まり，その値は任意にとれる．よって，次元は $\\boldsymbol{\\binom d3}$ である（$d\\le2$ では $0$）．\n\n(3) 有限群の複素表現は既約表現の直和に分かれる．自明表現の部分の全体は，$T_1S=T_2S=S$ となる $S$ の全体 $\\operatorname{Sym}^3V$，符号表現の部分の全体は $\\Lambda^3V$ である．残りは2次元の既約表現 $m$ 個なので\n\\[d^3=\\binom{d+2}3+\\binom d3+2m.\\]\n$\\binom{d+2}3+\\binom d3=\\frac{(d^3+3d^2+2d)+(d^3-3d^2+2d)}6=\\frac{d^3+2d}3$ だから\n\\[m=\\frac12\\left(d^3-\\frac{d^3+2d}3\\right)=\\boldsymbol{\\frac{d(d^2-1)}3}.\\]\nたとえば，$d=2$ で $m=2$，$d=3$ で $m=8$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $T_1v=v$，$T_2v=-v$ なら $T_1T_2v=-v$，位数 3 の元なので $-v=v$．\n(3) 次元の比較：$d^3=\\binom{d+2}3+\\binom d3+2m$．"
+   "tex": "$T_1,T_2$ の関係式 $(T_1T_2)^3=1$ が，固有値の組を制限する．対称なテンソルと交代的なテンソルは，基底の添字の選び方で数えられ，残りの次元が2次元の表現の分になる．"
   },
   "methods": [],
   "tags": [
@@ -1674,23 +1731,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 35,
-  "theme": "正標数の置換表現でトレース 0 部分の自明部分表現が補空間をもたない条件",
-  "topic": "正標数の置換表現でトレース 0 部分の自明部分表現が補空間をもたない条件",
+  "theme": "正標数の置換表現の部分加群",
+  "topic": "正標数の置換表現の部分加群",
   "statement": {
-   "tex": "$k=\\mathbb F_p$，$G$ を $n$ 点集合 $X$ に作用する有限群，$V\\subset k^X$ を座標和 $0$ の部分空間，$\\mathbf 1=(1,\\dots,1)$ とする．\n\\begin{enumerate}\n  \\item $p\\nmid n$ なら $k^X=k\\mathbf 1\\oplus V$ が $G$ 加群の直和分解であることを示せ．\n  \\item $p\\mid n$ かつ $G$ が二重可移であるとき，$n\\geqq3$ ならば $k\\mathbf 1\\subset V$ は $V$ 内に $G$ 安定な補空間をもたないことを示せ．また $(p,n)=(2,2)$ では補空間が存在することを確かめよ．\n  \\item 二重可移性の仮定を「可移」に弱めても，$G=\\mathbb Z/3$ が 3 点に巡回的に作用し $p=3$ の場合には補空間が存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$k$ を標数 $p$ の体とする．有限群 $G$ が，$n$ 個の元からなる集合 $X$（$n\\ge2$）に作用しているとし，$X$ の元 $x$ に対応する $e_x$ を基底とする $k$ 上の線形空間を $M$ とする．$G$ は，$ge_x=e_{gx}$ によって $M$ に線形に作用する．$V=\\left\\{\\sum a_xe_x\\ \\middle|\\ \\sum a_x=0\\right\\}$，$u=\\displaystyle\\sum_{x\\in X}e_x$ とする．$G$ の作用で自身に写る部分空間を，部分加群という．部分加群 $N\\subset M^\\prime$ の $M^\\prime$ での補空間とは，$M^\\prime=N\\oplus N^\\prime$ となる部分加群 $N^\\prime$ のことである．\n\\begin{enumerate}\n\\item $G$ の $X$ への作用は可移（どの $x,y$ にも $gx=y$ となる $g$ がある）とする．$ku$ が $M$ で補空間をもつことは，$n$ が $p$ で割り切れないことと同値であることを示せ．\n\\item $n\\ge3$ で，$n$ は $p$ で割り切れるとし，$X$ の異なる2元の組 $(x,y)$，$(x^\\prime,y^\\prime)$ について，$gx=x^\\prime$，$gy=y^\\prime$ となる $g\\in G$ がつねにあるとする．$ku\\subset V$ は，$V$ で補空間をもたないことを示せ．\n\\item $n\\ge3$ で，$n$ は $p$ で割り切れるとし，$G$ を $X$ の置換の全体とする．$M$ の部分加群をすべて求めよ．\n\\item (2) の，2元の組についての仮定を，作用が可移であるという仮定に替えると，$ku$ が $V$ で補空間をもつことがあることを，例で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $v\\mapsto\\frac1n(\\sum v_x)\\mathbf 1$ が $G$ 同変な射影　(2) 補空間 $W$ があると $G$ 同変射影 $\\pi:V\\to k\\mathbf 1$ が存在する．二重可移性から $\\pi(e_x-e_y)=c\\mathbf 1$ は $(x,y)$ によらず，$e_x-e_y=-(e_y-e_x)$ より $2c=0$．$n\\geqq3$ なら $e_x-e_y=(e_x-e_z)+(e_z-e_y)$ から $c=2c$，$c=0$ となり $\\pi(\\mathbf 1)=0$ と矛盾．$(p,n)=(2,2)$ では $V=k\\mathbf 1$ で補空間 $0$　(3) $k[\\mathbb Z/3]\\cong k[u]/(u^3)$（$u=g-1$）は一列加群で，$V=(u)$ の部分加群は $(u)\\supset(u^2)=k\\mathbf 1\\supset0$ のみ"
+   "tex": "(1)(2) 証明 (3) $0,\\ ku,\\ V,\\ M$ (4) 例：$p=2$，$n=6$ で，位数 $6$ の巡回群が $6$ 点を巡回的に動かす作用"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "同変射影の存在と補空間の存在は同値．二重可移性は差ベクトル $e_x-e_y$ の像を一定にする．$p$ 群の場合は一列加群になって分解しない．"
+    "tex": "$N'$ が $M'$ での $N$ の補空間なら，$N'$ に沿った $N$ への射影 $\\pi:M'\\to N$ は，$G$ の作用と可換である．逆に，このような射影の核は補空間である．$u$ は $G$ で動かない．\n\n(1) $\\pi:M\\to ku$ を，$G$ の作用と可換な射影とする．$\\pi(e_x)=c_xu$ とすると，$\\pi(e_{gx})=g\\pi(e_x)=c_xu$ なので，可移性から $c_x$ は $x$ によらない定数 $c$ である．$u=\\pi(u)=ncu$ なので，$k$ で $nc=1$ となり，$n$ は $p$ で割り切れない．逆に，$n$ が $p$ で割り切れないなら，$\\pi\\left(\\sum a_xe_x\\right)=\\frac1n\\left(\\sum a_x\\right)u$ は，$G$ の作用と可換な射影である．\n\n(2) $n$ は $p$ で割り切れるので，$u\\in V$ である．$\\pi:V\\to ku$ を，$G$ の作用と可換な射影とする．仮定から，$\\pi(e_x-e_y)=cu$ となる $c$ は，$x\\ne y$ によらない．$n\\ge3$ なので，異なる $x,y,z$ をとると，$e_x-e_y=(e_x-e_z)+(e_z-e_y)$ から $c=2c$，すなわち $c=0$．$V$ は $e_x-e_y$ の全体で張られるので，$\\pi=0$ となり，$\\pi(u)=u\\ne0$ に反する．\n\n(3) $N$ を，$ku$ に含まれない部分加群とする．$N$ の元 $a=\\sum a_xe_x$ で，ある $x\\ne y$ について $a_x\\ne a_y$ であるものがある．$\\tau$ を $x$ と $y$ の入れ替えとすると，$a-\\tau a=(a_x-a_y)(e_x-e_y)\\in N$ なので，$e_x-e_y\\in N$．$G$ の元で写すと，すべての差が $N$ に属するので，$V\\subset N$．$\\dim V=n-1$ なので，$N$ は $V$ か $M$ である．$ku$ に含まれる部分加群は $0$ と $ku$ だけで，$n$ は $p$ で割り切れるから $ku\\subset V$．よって，$\\boldsymbol{0,\\ ku,\\ V,\\ M}$ で，これらはすべて部分加群である（$n\\ge3$ なので $ku\\ne V$）．\n\n(4) $\\boldsymbol{p=2}$，$\\boldsymbol{n=6}$ とし，$X=\\{1,\\dots,6\\}$ に，\\textbf{位数 $\\boldsymbol6$ の巡回群}が $1\\to2\\to\\dots\\to6\\to1$ と\\textbf{巡回的に作用}するとする．作用は可移である．\n\\[N'=\\left\\{\\sum a_xe_x\\ \\middle|\\ a_1+a_3+a_5=0,\\ a_2+a_4+a_6=0\\right\\}\\]\nとおくと，巡回的に動かすと2つの条件が入れ替わるので，$N'$ は部分加群で，$V$ に含まれ，$\\dim N'=4$．$u$ では $a_1+a_3+a_5=3=1\\ne0$ なので $u\\notin N'$．$\\dim V=5$ だから，$V=ku\\oplus N'$ である．"
    }
   ],
   "idea": {
-   "tex": "同変射影の存在と補空間の存在は同値．二重可移性は差ベクトル $e_x-e_y$ の像を一定にする．$p$ 群の場合は一列加群になって分解しない．"
+   "tex": "補空間があれば，$G$ の作用と可換な，$ku$ への射影がある．基底 $e_x$ や差 $e_x-e_y$ の像を調べる．"
   },
   "methods": [],
   "tags": [
@@ -2097,23 +2154,23 @@
   "field": "AL-13",
   "level": 4,
   "minutes": 35,
-  "theme": "全元が固有値 1 をもつ表現の分解と 3 次元での反例",
-  "topic": "全元が固有値 1 をもつ表現の分解と 3 次元での反例",
+  "theme": "どの元も固有値 $1$ をもつ表現",
+  "topic": "どの元も固有値 $1$ をもつ表現",
   "statement": {
-   "tex": "$G$ を有限群とする．\n\\begin{enumerate}\n\\item $\\rho:G\\to GL_2(\\mathbb{C})$ のすべての $\\rho(g)$ が固有値 $1$ をもつならば，$\\rho$ は $1$ 次元表現の直和であることを示せ．\n\\item $A_4$ を正四面体の回転群として $\\mathbb{R}^3\\subset\\mathbb{C}^3$ に作用させた表現は，すべての元が固有値 $1$ をもつが既約であることを示せ．\n\\item (1) の状況で，$\\rho$ の像が可換群であることを $\\det\\rho$ を用いて確かめよ．\n\\end{enumerate}"
+   "tex": "$G$ を有限群，$V$ を $0$ でない有限次元の複素線形空間とし，準同型 $\\rho:G\\to GL(V)$ は，次の条件 (P) をみたすとする．\n\n(P) すべての $g\\in G$ について，$\\rho(g)$ は固有値 $1$ をもつ．\n\nすべての $g\\in G$ で $\\rho(g)v=v$ となる $v\\in V$ を，不変なベクトルという．指標の直交関係を用いてよい．\n\\begin{enumerate}\n\\item $G$ が巡回群なら，$0$ でない不変なベクトルがあることを示せ．\n\\item $\\dim V=2$ なら，$0$ でない不変なベクトルがあることと，$\\rho(G)$ が可換群であることを示せ．\n\\item $G$ が可換群で，$\\dim V=3$ であっても，$0$ でない不変なベクトルがあるとは限らないことを例で示せ．\n\\item 正四面体を，中心を動かさずにそれ自身に写す回転の全体（$12$ 個）を $G$ とし，$\\mathbb R^3$ への作用を $\\mathbb C^3$ に拡張する．この表現は (P) をみたし，既約であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\rho(g)$ の固有値は $1,\\det\\rho(g)$ で，$\\chi=1+\\det\\rho$．$\\langle\\chi,\\chi\\rangle=\\langle1,1\\rangle+\\langle\\det,\\det\\rangle+2\\operatorname{Re}\\langle1,\\det\\rangle\\ge2$ なので可約．　(2) $SO(3)$ の元は回転軸を固有値 $1$ の固有ベクトルにもつ．指標 $(3,-1,0,0)$ のノルムは $(9+3\\cdot1)/12=1$ で既約．　(3) 直和なら対角化されて可換．$\\rho\\cong1\\oplus\\det\\rho$ で像は $\\{\\operatorname{diag}(1,\\det\\rho(g))\\}$．"
+   "tex": "(1)(2)(4) 証明 (3) 例：$G=\\{\\pm1\\}\\times\\{\\pm1\\}$，$\\rho(a,b)$ は $a,b,ab$ を対角成分とする対角行列"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "指標のノルムで既約性を判定する．"
+    "tex": "(1) $G$ の生成元を $g$ とすると，$\\rho(g)v=v$ となる $v\\ne0$ がある．$G$ の元は $g^k$ なので，$\\rho(g^k)v=v$ で，$v$ は不変である．\n\n(2) $\\delta(g)=\\det\\rho(g)$ とすると，$\\delta$ は $G$ の1次元の指標である．$\\rho(g)$ の固有値は $1$ と $\\delta(g)$ なので，$\\rho$ の指標は $\\chi=1+\\delta$．自明な指標との内積は\n\\[\\frac1{|G|}\\sum_{g\\in G}\\chi(g)=1+\\frac1{|G|}\\sum_{g\\in G}\\delta(g)\\]\nで，$\\delta$ が自明なら $2$，自明でなければ $1$ である．これは $V$ の既約分解に現れる自明な表現の個数なので，$0$ でない不変なベクトル $v$ がある．指標が等しい表現は同型なので，$V$ は，自明な表現と，$\\delta$ の定める1次元の表現の直和と同型である．よって，適当な基底で，$\\rho(g)$ はすべて対角行列になり，$\\rho(G)$ は可換群である．\n\n(3) $\\boldsymbol{G=\\{\\pm1\\}\\times\\{\\pm1\\}}$ とし，$\\boldsymbol{\\rho(a,b)}$ \\textbf{を}，$\\boldsymbol{a,\\ b,\\ ab}$ \\textbf{を対角成分とする対角行列}とする．$a\\cdot b\\cdot ab=1$ なので，$a,b,ab$ がすべて $-1$ になることはなく，(P) が成り立つ．$(x,y,z)$ が不変なら，$(-1,1)$ から $x=z=0$，$(1,-1)$ から $y=0$ となるので，$0$ でない不変なベクトルはない．\n\n(4) 回転は，軸の方向のベクトルを動かさないので，(P) が成り立つ．$12$ 個の回転は，恒等変換が $1$ 個，向かい合う辺の中点を結ぶ直線を軸とする角 $\\pi$ の回転が $3$ 個，頂点と中心を通る直線を軸とする角 $\\pm\\frac{2\\pi}3$ の回転が $4\\cdot2=8$ 個である．角 $\\theta$ の回転のトレースは $1+2\\cos\\theta$ なので，指標の値は，それぞれ $3,\\ -1,\\ 0$．よって\n\\[\\frac1{12}(3^2+3\\cdot(-1)^2+8\\cdot0)=1\\]\nで，指標の自分自身との内積が $1$ だから，既約である．（既約で3次元なので，$0$ でない不変なベクトルはない．(2) の $\\dim V=2$ という仮定も，(1) の巡回群という仮定も，除くことができない．）"
    }
   ],
   "idea": {
-   "tex": "指標のノルムで既約性を判定する．"
+   "tex": "(2) では，$\\rho(g)$ の固有値は $1$ と $\\det\\rho(g)$ なので，指標が分かる．指標 $\\chi$ と自明な指標の内積が正なら，$0$ でない不変なベクトルがある．"
   },
   "methods": [],
   "tags": [
@@ -2238,8 +2295,8 @@
   "field": "AL-13",
   "level": 3,
   "minutes": 30,
-  "theme": "立方体の回転群 S_4 の面・辺上の置換表現の既約分解",
-  "topic": "立方体の回転群 S_4 の面・辺上の置換表現の既約分解",
+  "theme": "立方体の面と辺への置換表現",
+  "topic": "立方体の面と辺への置換表現",
   "statement": {
    "tex": "立方体の回転群を $S_4$ と同一視し，共役類 $e,(12),(12)(34),(123),(1234)$ をそれぞれ恒等，辺軸 $180^\\circ$，面軸 $180^\\circ$，頂点軸 $120^\\circ$，面軸 $90^\\circ$ 回転に対応させる．\n\\begin{enumerate}\n\\item 6 個の面への作用による置換表現の指標を求め，既約分解せよ．\n\\item 12 本の辺への作用による置換表現を既約分解せよ．\n\\item (1) の分解に現れる 3 次元表現が回転の幾何的表現 $\\mathbb{R}^3\\otimes\\mathbb{C}$ であることを指標で確かめよ．\n\\end{enumerate}"
   },
@@ -2250,11 +2307,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "置換表現の指標は固定点の個数．内積で重複度を求める．"
+    "tex": "共役類 $e,(12),(12)(34),(123),(1234)$ の元の個数は $1,6,3,8,6$ である．$S_4$ の既約指標を，この順に\n\\[1=(1,1,1,1,1),\\quad\\varepsilon=(1,-1,1,1,-1),\\quad W=(2,0,2,-1,0),\\]\n\\[V=(3,1,-1,0,-1),\\quad V\\otimes\\varepsilon=(3,-1,-1,0,1)\\]\nとする．指標の値はすべて実数なので，内積は $\\langle\\chi,\\psi\\rangle=\\frac1{24}\\sum(\\text{元の個数})\\chi\\psi$ である．\n\n(1) 面を固定するのは，その面の中心を通る軸のまわりの回転だけである．面軸の回転（$180^\\circ$，$90^\\circ$）は2つの面を固定し，辺軸と頂点軸の回転は面を固定しない．よって指標は $\\chi=(6,0,2,0,2)$．内積の $24$ 倍は\n\n・$1$：$6+3\\cdot2+6\\cdot2=24$．\n\n・$\\varepsilon$：$6+3\\cdot2-6\\cdot2=0$．\n\n・$W$：$12+3\\cdot2\\cdot2=24$．\n\n・$V$：$18-3\\cdot2-6\\cdot2=0$．\n\n・$V\\otimes\\varepsilon$：$18-3\\cdot2+6\\cdot2=24$．\n\nよって $\\boldsymbol{1\\oplus W\\oplus(V\\otimes\\varepsilon)}$（次元は $1+2+3=6$）．\n\n(2) 辺を（向きを逆にする場合も含めて）それ自身に移す，恒等でない回転は，その辺の中点を通る軸の $180^\\circ$ 回転だけで，その回転は軸の両端の2本の辺を固定する．よって指標は $(12,2,0,0,0)$．内積の $24$ 倍は\n\n・$1$：$12+6\\cdot2=24$．　・$\\varepsilon$：$12-6\\cdot2=0$．　・$W$：$24$．\n\n・$V$：$36+6\\cdot2=48$．　・$V\\otimes\\varepsilon$：$36-6\\cdot2=24$．\n\nよって $\\boldsymbol{1\\oplus W\\oplus2V\\oplus(V\\otimes\\varepsilon)}$（次元は $1+2+6+3=12$）．\n\n(3) 角 $\\theta$ の回転の跡は $1+2\\cos\\theta$ なので，$0^\\circ,180^\\circ,180^\\circ,120^\\circ,90^\\circ$ の順に $3,-1,-1,0,1$．これは $V\\otimes\\varepsilon$ の指標と一致する．指標が等しい表現は同型なので，(1) に現れる3次元表現は回転の幾何的表現である．"
    }
   ],
   "idea": {
-   "tex": "置換表現の指標は固定点の個数．内積で重複度を求める．"
+   "tex": "置換表現の指標は，固定される元の個数である．既約指標との内積をとれば，重複度が求まる．"
   },
   "methods": [],
   "tags": [
@@ -2567,23 +2624,23 @@
   "field": "AL-13",
   "level": 3,
   "minutes": 30,
-  "theme": "誘導指標のノルムと指数の比較を S_4 で計算",
-  "topic": "誘導指標のノルムと指数の比較を S_4 で計算",
+  "theme": "誘導指標の分解と部分群の指数",
+  "topic": "誘導指標の分解と部分群の指数",
   "statement": {
-   "tex": "有限群 $G$，部分群 $H$，$H$ の既約指標 $\\psi$ に対し $\\psi^G=\\sum d_i\\chi_i$ とすると $\\sum d_i^2\\le[G:H]$ である．\n\\begin{enumerate}\n\\item Frobenius 相互律を用いてこの不等式を示せ．\n\\item $G=S_4$，$H=S_3$（点 4 の固定群）とし，$\\psi$ を符号指標，2 次元既約指標とするときそれぞれ $\\sum d_i^2$ を求めよ．\n\\item $H=D_4$（位数 8），$\\psi=1$ のとき $\\sum d_i^2$ を求めよ．また等号 $\\sum d_i^2=[G:H]$ が成り立つ例を 1 つ挙げよ．\n\\end{enumerate}"
+   "tex": "有限群 $G$ とその部分群 $H$，$H$ の既約指標 $\\psi$ に対し，誘導指標を $\\psi^G=\\sum d_i\\chi_i$（$\\chi_i$ は $G$ の相異なる既約指標）とすると，$\\sum d_i^2\\le[G:H]$ である．\n\\begin{enumerate}\n\\item フロベニウスの相互律を用いて，この不等式を示せ．\n\\item $G=S_4$，$H=S_3$（点 $4$ の固定群）とし，$\\psi$ を符号指標，2次元既約指標とするとき，それぞれ $\\sum d_i^2$ を求めよ．\n\\item $G=S_4$，$H=D_4$（位数 $8$），$\\psi=1$ のとき $\\sum d_i^2$ を求めよ．また，等号 $\\sum d_i^2=[G:H]$ が成り立つ例を1つ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\sum d_i^2=\\langle\\psi^G,\\psi^G\\rangle=\\langle\\psi,\\psi^G|_H\\rangle\\le\\psi^G(1)/\\psi(1)=[G:H]$．　(2) 符号：$2$（$\\operatorname{sgn}+\\operatorname{std}\\otimes\\operatorname{sgn}$）．2 次元：$3$（$\\deg8=3+3+2$）．いずれも $<4$．　(3) $2<3$．$H=\\{1\\}$ なら $\\sum(\\dim\\chi_i)^2=|G|$ で等号．"
+   "tex": "(1) 証明 (2) 符号指標：$2$，2次元既約指標：$3$（$[G:H]=4$） (3) $2$（$[G:H]=3$）．等号の例は $H=\\{1\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\psi^G|_H$ における $\\psi$ の重複度は次数比以下．"
+    "tex": "(1) $\\chi_i$ は正規直交系なので $\\sum d_i^2=\\langle\\psi^G,\\psi^G\\rangle_G$．フロベニウスの相互律により，これは $\\langle\\psi,\\psi^G|_H\\rangle_H$，すなわち $\\psi^G|_H$ の中の $\\psi$ の重複度 $m$ に等しい．$\\psi^G|_H$ の次数は $\\psi^G(1)=[G:H]\\psi(1)$ で，$m\\psi(1)$ 以上だから，$m\\le[G:H]$．\n\n(2) $S_4$ の既約指標を $1,\\varepsilon,W$（2次元），$V$（標準，3次元），$V\\otimes\\varepsilon$，$S_3$ の既約指標を $1,\\varepsilon,\\rho$（2次元）とする．$S_3$ の共役類 $e,(12),(123)$ での値は $V=(3,1,0)$，$W=(2,0,-1)$，$\\rho=(2,0,-1)$ なので，制限は\n\\[1\\mapsto1,\\quad\\varepsilon\\mapsto\\varepsilon,\\quad W\\mapsto\\rho,\\quad V\\mapsto1+\\rho,\\quad V\\otimes\\varepsilon\\mapsto\\varepsilon+\\rho.\\]\n相互律により，$\\psi^G$ の中の $\\chi_i$ の重複度は，$\\chi_i|_H$ の中の $\\psi$ の重複度である．よって\n\\[\\varepsilon^G=\\varepsilon+V\\otimes\\varepsilon,\\qquad\\rho^G=W+V+V\\otimes\\varepsilon\\]\nで（次数は $4$ と $8$），$\\sum d_i^2$ は $\\boldsymbol2$ と $\\boldsymbol3$．どちらも $[G:H]=4$ より小さい．\n\n(3) $1^G$ は $G/H$（3点）への置換指標である．$D_4$ は $\\{1,2,3,4\\}$ を2組に分ける3通りの分け方の1つの固定群なので，$G/H$ への作用は，$S_4$ の，3通りの分け方への作用である．これは全射 $S_4\\to S_3$ と，$S_3$ の3点への作用の合成である．$S_3$ の3点への置換指標は $1+\\rho$ で，$\\rho$ を $S_4$ に引き戻すと2次元の既約指標 $W$ になるから，$1^G=1+W$．よって $\\sum d_i^2=\\boldsymbol2<3$．\n\n等号の例：$H=\\{1\\}$，$\\psi=1$ とすると，$\\psi^G$ は正則指標で，$d_i=\\chi_i(1)$．$\\sum\\chi_i(1)^2=|G|=[G:H]$ となる．"
    }
   ],
   "idea": {
-   "tex": "$\\psi^G|_H$ における $\\psi$ の重複度は次数比以下．"
+   "tex": "$\\sum d_i^2$ は $\\langle\\psi^G,\\psi^G\\rangle$ に等しく，相互律で「$\\psi^G$ を $H$ に制限したときの $\\psi$ の重複度」に変わる．重複度は次元を比べて押さえられる．誘導の分解も，相互律により，既約表現の制限を見れば求まる．"
   },
   "methods": [],
   "tags": [

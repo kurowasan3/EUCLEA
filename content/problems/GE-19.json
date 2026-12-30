@@ -1936,23 +1936,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "片側超曲面には余法1形式が大域的に取れない",
-  "topic": "片側超曲面には余法1形式が大域的に取れない",
+  "theme": "超曲面の接空間を核とする1次微分形式",
+  "topic": "超曲面の接空間を核とする1次微分形式",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 閉多様体 $M$ の閉超曲面 $N$ について，$N$ の近傍 $U$ 上で「$q\\in N$ で $\\theta_q\\ne0$，$\\ker\\theta_q=T_qN$」となる1形式 $\\theta$ が存在するならば，$N$ の法束は自明であることを示せ．\n  \\item $N=\\mathbb RP^1\\subset M=\\mathbb RP^2$ ではそのような $\\theta$ が存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$M$ を $2$ 次元以上の多様体，$N$ を $M$ のコンパクトな（境界のない）超曲面とする．$N$ の近傍で定義された1次微分形式 $\\theta$ で，$N$ の各点 $q$ で $\\theta_q$ の核が $T_qN$ に等しくなるものを，$N$ の定義形式とよぶ．$N$ の法束を，$q\\in N$ の上のファイバーが $T_qM/T_qN$ である直線束とする．\n\\begin{enumerate}\n\\item $N$ の定義形式があることと，$N$ の法束が自明であることは同値であることを示せ．\n\\item $M=\\mathbb{RP}^2$，$N=\\mathbb{RP}^1=\\{(x_1:x_2:x_3)\\in\\mathbb{RP}^2\\mid x_3=0\\}$ のとき，$N$ の定義形式は存在しないことを示せ．\n\\item $M$ が向き付け可能なとき，$N$ の定義形式があることと，$N$ が向き付け可能であることは同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "証明"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\theta|_N$ は $T_qM\\to\\mathbb R$ で $T_qN$ を核とするので，法束 $\\nu_q=T_qM/T_qN$ 上の至る所非零な線形形式 $\\nu\\to\\mathbb R$ を与え，$\\nu\\cong N\\times\\mathbb R$．\n(2) $\\mathbb RP^1$ の $\\mathbb RP^2$ における管状近傍はメビウスの帯で，法束は非自明（自明なら近傍が $S^1\\times(-1,1)$ で $\\mathbb RP^2\\setminus N$ が2成分になるが，$\\mathbb RP^2\\setminus\\mathbb RP^1$ は円板で連結）．(1) より $\\theta$ は存在しない．"
+    "tex": "(1) $\\theta$ を定義形式とする．$\\theta_q$ は $T_qN$ の上で $0$ なので，$T_qM/T_qN$ の上の1次関数を定め，核が $T_qN$ に等しいから，これは同型 $T_qM/T_qN\\to\\mathbb R$ である．$q$ について滑らかなので，法束は $N\\times\\mathbb R$ と同型で，自明である．\n\n逆に，法束が自明とする．管状近傍の定理から，$N$ の近傍は，$N\\times\\{0\\}$ を $N$ に対応させて $N\\times(-1,1)$ と微分同相である．$(-1,1)$ の座標を $t$ とし，$\\theta=dt$ とすると，$N$ の点での核は $T_qN$ なので，定義形式である．\n\n(2) $\\pi:S^2\\to\\mathbb{RP}^2$ を自然な2重被覆，$\\alpha(x)=-x$ とする．$\\pi\\circ\\alpha=\\pi$ である．定義形式 $\\theta$ があるとして，$\\widetilde\\theta=\\pi^*\\theta$ とおく．$\\widetilde\\theta$ は赤道 $C=\\{x_3=0\\}$ の近傍で定義され，$\\alpha^*\\widetilde\\theta=\\widetilde\\theta$．$\\pi$ は局所的に微分同相で，$\\pi(C)=N$ だから，$C$ の各点で $\\widetilde\\theta$ の核は $C$ の接線である．\n\n$q\\in C$ での $S^2$ の接ベクトルとして，$e_3=(0,0,1)$ をとる．$e_3$ は $C$ に接しないので，$h(q)=\\widetilde\\theta_q(e_3)$ は $0$ にならない連続関数である．$d\\alpha(e_3)=-e_3$（点 $-q$ での接ベクトル）なので\n\\[h(q)=(\\alpha^*\\widetilde\\theta)_q(e_3)=\\widetilde\\theta_{-q}(-e_3)=-h(-q).\\]\n$C$ は連結で，$h(q)$ と $h(-q)$ は符号が反対だから，中間値の定理により，$h$ は $C$ のどこかで $0$ になる．これは矛盾である．よって，定義形式は存在しない．\n\n(3) $M$ は $N$ の近傍に向きをもつ．$m=\\dim M$ とする．\n\n$N$ の定義形式 $\\theta$ があるとする．$q\\in N$ で，$\\theta_q(\\nu)>0$ となる $\\nu\\in T_qM$ をとり，$T_qN$ の基底 $e_1,\\dots,e_{m-1}$ が正であることを，$\\nu,e_1,\\dots,e_{m-1}$ が $M$ の正の基底であることと定める．$\\nu$ を選び直しても，差は $T_qN$ の元と正の定数倍だけなので，これは $\\nu$ によらず，$q$ について連続である．よって，$N$ は向き付け可能である．\n\n逆に，$N$ が向き付け可能とする．$N$ に向きを決め，$\\nu\\in T_qM/T_qN$（$\\nu\\ne0$）が正であることを，$T_qN$ の正の基底 $e_1,\\dots,e_{m-1}$ について $\\nu,e_1,\\dots,e_{m-1}$ が $M$ の正の基底であることと定める．これで法束の各ファイバーに，$q$ について連続に向きが付く．$M$ にリーマン計量を入れ，$N$ に垂直な長さ $1$ の正のベクトルを各点で選ぶと，$0$ にならない滑らかな切断になるので，法束は自明である．(1) から，定義形式がある．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\theta|_N$ は $T_qM\\to\\mathbb R$ で $T_qN$ を核とするので，法束 $\\nu_q=T_qM/T_qN$ 上の至る所非零な線形形式 $\\nu\\to\\mathbb R$ を与え，$\\nu\\cong N\\times\\mathbb R$．\n(2) $\\mathbb RP^1$ の $\\mathbb RP^2$ における管状近傍はメビウスの帯で，法束は非自明（自明なら近傍が $S^1\\times(-1,1)$ で $\\mathbb RP^2\\setminus N$ が2成分になるが，$\\mathbb RP^2\\setminus\\mathbb RP^1$ は円板で連結）．(1) より $\\theta$ は存在しない．"
+   "tex": "定義形式は，法束の各ファイバーに $0$ でない1次関数を連続に選ぶことと同じである．(2) では，球面に引き戻すと，赤道を半周して対蹠点に移ったときに符号が変わることになり，どこかで $0$ にならなければならない．"
   },
   "methods": [],
   "tags": [
@@ -2453,23 +2453,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 40,
-  "theme": "$S^2$ の自己写像の不動点：回転の極での微分と指数和 $=2$，不動点なし ⇒ 対蹠写像にホモトピック",
-  "topic": "$S^2$ の自己写像の不動点：回転の極での微分と指数和 $=2$，不動点なし ⇒ 対蹠写像にホモトピック",
+  "theme": "球面の自己写像の不動点",
+  "topic": "球面の自己写像の不動点",
   "statement": {
-   "tex": "$S^2\\subset\\mathbb R^3$ を単位球面とする．\n\\begin{enumerate}\n  \\item $z$ 軸まわりの角 $\\theta$（$0<\\theta<2\\pi$）の回転 $\\varphi_\\theta$ の不動点をすべて求め，各不動点 $p$ で $d(\\varphi_\\theta)_p$ の固有値と $\\mathrm{sgn}\\det(E-d(\\varphi_\\theta)_p)$ を求めよ．その和はいくらか．\n  \\item 連続写像 $\\varphi:S^2\\to S^2$ が不動点をもたなければ，$H(p,s)=\\dfrac{(1-s)\\varphi(p)-sp}{|(1-s)\\varphi(p)-sp|}$ が $\\varphi$ と対蹠写像 $-\\mathrm{id}$ のホモトピーを与えることを示せ．\n  \\item (2) と写像度を用いて，写像度 $1$ の $\\varphi:S^2\\to S^2$ は必ず不動点をもつことを示せ（$\\deg(-\\mathrm{id}_{S^2})=-1$ は既知としてよい）．\n\\end{enumerate}"
+   "tex": "$S^2\\subset\\mathbb R^3$ を単位球面とする．連続写像 $\\varphi:S^2\\to S^2$ の写像度 $\\deg\\varphi$ は，ホモトピーで変わらず，$\\deg(\\varphi\\circ\\psi)=\\deg\\varphi\\deg\\psi$，恒等写像では $1$，対蹠写像 $p\\mapsto-p$ では $-1$ であることを用いてよい．\n\\begin{enumerate}\n\\item $z$ 軸のまわりの角 $\\theta$（$0<\\theta<2\\pi$）の回転 $\\rho$ の不動点をすべて求めよ．また，各不動点 $p$ での微分 $d\\rho_p$（$p$ での接平面の線形変換）について，$\\det(I-d\\rho_p)$ を求めよ．\n\\item 連続写像 $\\varphi:S^2\\to S^2$ が不動点をもたなければ，$\\varphi$ は対蹠写像とホモトピックであることを示せ．\n\\item $\\varphi:S^2\\to S^2$ を連続写像とする．$\\varphi$ と $\\varphi\\circ\\varphi$ の少なくとも一方は，不動点をもつことを示せ．\n\\item $\\varphi\\circ\\varphi$ が不動点をもち，$\\varphi$ が不動点をもたないような，対蹠写像以外の $\\varphi$ の例を1つ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 北極・南極；固有値 $e^{\\pm i\\theta}$；符号はともに $+1$，和 $2$（$=\\chi(S^2)$）　(2)(3) 証明"
+   "tex": "(1) 不動点は $(0,0,1)$ と $(0,0,-1)$，どちらでも $2-2\\cos\\theta$ (2)(3) 証明 (4) 例：$(x,y,z)\\mapsto(-y,x,-z)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 不動点は $(0,0,\\pm1)$．接平面は $xy$ 平面で $d\\varphi$ は角 $\\theta$ の回転．$\\det(E-R_\\theta)=2-2\\cos\\theta>0$．\n(2) 分母が $0$ なら $(1-s)\\varphi(p)=sp$，ノルムから $s=\\frac12$，$\\varphi(p)=p$ で矛盾．\n(3) ホモトピー不変性で $\\deg\\varphi=-1$．"
+    "tex": "(1) $\\rho$ で動かない点は $z$ 軸の上の点だけなので，不動点は $\\boldsymbol{(0,0,1)}$ と $\\boldsymbol{(0,0,-1)}$ である．$\\rho$ は線形変換なので，微分は $\\rho$ の接平面への制限である．どちらの点の接平面も $xy$ 平面と平行で，$d\\rho_p$ は，基底 $(1,0,0),(0,1,0)$ について $\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$．よって\n\\[\\det(I-d\\rho_p)=(1-\\cos\\theta)^2+\\sin^2\\theta=\\boldsymbol{2-2\\cos\\theta}.\\]\n\n(2) $0\\le s\\le1$ に対し，$v(p,s)=(1-s)\\varphi(p)-sp$ とおく．$v(p,s)=0$ とすると，$(1-s)\\varphi(p)=sp$ で，長さを比べて $1-s=s$，$s=\\frac12$．すると $\\varphi(p)=p$ となり，仮定に反する．よって $v(p,s)\\ne0$ で，$H(p,s)=\\frac{v(p,s)}{|v(p,s)|}$ は $S^2$ への連続写像である．$H(p,0)=\\varphi(p)$，$H(p,1)=-p$ なので，$\\varphi$ は対蹠写像とホモトピックである．\n\n(3) $\\varphi$ が不動点をもたないとする．(2) から $\\deg\\varphi=-1$ なので，$\\deg(\\varphi\\circ\\varphi)=(-1)^2=1$．$\\varphi\\circ\\varphi$ も不動点をもたなければ，(2) から $\\deg(\\varphi\\circ\\varphi)=-1$ となり，矛盾する．よって，$\\varphi\\circ\\varphi$ は不動点をもつ．\n\n(4) $\\boldsymbol{\\varphi(x,y,z)=(-y,x,-z)}$ とする．$\\varphi(x,y,z)=(x,y,z)$ なら，$x=-y$，$y=x$，$z=-z$ から $x=y=z=0$ となり，$S^2$ の点でないので，不動点はない．$\\varphi\\circ\\varphi(x,y,z)=(-x,-y,z)$ は，$(0,0,\\pm1)$ を不動点にもつ．"
    }
   ],
   "idea": {
-   "tex": "(1) 不動点は $(0,0,\\pm1)$．接平面は $xy$ 平面で $d\\varphi$ は角 $\\theta$ の回転．$\\det(E-R_\\theta)=2-2\\cos\\theta>0$．\n(2) 分母が $0$ なら $(1-s)\\varphi(p)=sp$，ノルムから $s=\\frac12$，$\\varphi(p)=p$ で矛盾．\n(3) ホモトピー不変性で $\\deg\\varphi=-1$．"
+   "tex": "$\\varphi(p)\\ne p$ なら，$\\varphi(p)$ と $-p$ を結ぶ線分は原点を通らない．したがって，線分に沿って動かしてから球面に戻せば，$\\varphi$ を対蹠写像まで変形できる．"
   },
   "methods": [],
   "tags": [
@@ -2500,23 +2500,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb R^2\\setminus\\{0\\}$ 上の閉形式：$\\frac{-y\\,dx+x\\,dy}{x^2+y^2}$ は完全でなく，閉形式は周回積分 0 で完全",
-  "topic": "$\\mathbb R^2\\setminus\\{0\\}$ 上の閉形式：$\\frac{-y\\,dx+x\\,dy}{x^2+y^2}$ は完全でなく，閉形式は周回積分 0 で完全",
+  "theme": "点を除いた平面の上の閉1形式",
+  "topic": "点を除いた平面の上の閉1形式",
   "statement": {
-   "tex": "$\\Omega=\\mathbb R^2\\setminus\\{0\\}$，$\\eta=\\dfrac{-y\\,dx+x\\,dy}{x^2+y^2}$ とする．\n\\begin{enumerate}\n  \\item $d\\eta=0$ を示し，単位円周上の積分 $\\oint\\eta$ を求めて $\\eta$ が $\\Omega$ 上完全でないことを示せ．\n  \\item $\\Omega$ から負の実軸を除いた領域では $\\eta=d\\theta$（$\\theta$ は偏角）と書けることを示せ．\n  \\item $\\Omega$ 上の $C^1$ 級閉 1 形式 $\\omega$ が完全であるための必要十分条件は $\\oint_{S^1}\\omega=0$ であることを示せ．\n  \\item 任意の閉 1 形式 $\\omega$ は $\\omega=c\\,\\eta+d\\phi$ と一意的な $c$ で書けることを示せ．\n\\end{enumerate}"
+   "tex": "$\\Omega=\\mathbb R^2\\setminus\\{(0,0)\\}$ の上の1次微分形式を $\\eta=\\dfrac{-y\\,dx+x\\,dy}{x^2+y^2}$ とし，$C$ を，正の向きの単位円周とする．微分形式は $C^\\infty$ 級とする．閉1形式の閉曲線に沿った積分は，閉曲線を連続的に変形しても変わらない．また，$\\Omega$ の中のどの閉曲線も，$\\Omega$ の中で，$C$ を整数回まわる閉曲線に連続的に変形できる．これらを用いてよい．\n\\begin{enumerate}\n\\item $d\\eta=0$ を示し，$\\eta=d\\phi$ となる $\\Omega$ の上の関数 $\\phi$ はないことを示せ．\n\\item $\\Omega$ の上の閉1形式 $\\omega$ について，$\\omega=d\\phi$ となる $\\Omega$ の上の関数 $\\phi$ があることと，$\\displaystyle\\oint_C\\omega=0$ であることは，同値であることを示せ．\n\\item $\\Omega$ の上のどの閉1形式 $\\omega$ も，定数 $c$ と関数 $\\phi$ によって $\\omega=c\\,\\eta+d\\phi$ と表され，$c$ はただ1つに決まることを示せ．\n\\item $\\Omega_2=\\mathbb R^2\\setminus\\{(0,0),(3,0)\\}$ とし，$\\eta_2$ を，$\\eta$ を $x$ 方向に $3$ だけ平行移動した，$(3,0)$ の外で定義された1次微分形式とする．$\\Omega_2$ の上のどの閉1形式 $\\omega$ も，$\\omega=c_1\\eta+c_2\\eta_2+d\\phi$（$c_1,c_2$ は定数，$\\phi$ は $\\Omega_2$ の上の関数）と表されることを示し，$c_1,c_2$ を $\\omega$ の積分で表せ．$\\Omega_2$ の基本群は，除いた2点のまわりを1周ずつする閉曲線の類で生成されることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2\\pi$　(2)(3) 証明　(4) $c=\\frac1{2\\pi}\\oint_{S^1}\\omega$"
+   "tex": "(1)(2)(3) 証明 (4) 証明，$c_1=\\dfrac1{2\\pi}\\displaystyle\\oint_C\\omega$，$c_2=\\dfrac1{2\\pi}\\displaystyle\\oint_{C_2}\\omega$（$C_2$ は $(3,0)$ を中心とする正の向きの単位円周）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 直接計算．$x=\\cos t,y=\\sin t$ で $\\int_0^{2\\pi}dt$．完全なら閉曲線上の積分は $0$．\n(3) 必要は明らか．十分：$\\phi(p)=\\int_{\\gamma_p}\\omega$（$(1,0)$ から $p$ への道）が道によらないことを示す．$\\Omega$ の 2 つの道の差は単位円周の整数回の周回とホモトピックで，閉形式の積分はホモトピー不変．\n(4) $\\omega-c\\eta$ に (3)．"
+    "tex": "(1) $r^2=x^2+y^2$ とすると，$\\frac{\\partial}{\\partial x}\\frac x{r^2}=\\frac{y^2-x^2}{r^4}$，$\\frac{\\partial}{\\partial y}\\frac{-y}{r^2}=\\frac{y^2-x^2}{r^4}$ なので\n\\[d\\eta=\\left(\\frac{\\partial}{\\partial x}\\frac x{r^2}-\\frac{\\partial}{\\partial y}\\frac{-y}{r^2}\\right)dx\\wedge dy=0.\\]\n$C$ を $x=\\cos t$，$y=\\sin t$ と表すと，$\\oint_C\\eta=\\int_0^{2\\pi}(\\sin^2t+\\cos^2t)\\,dt=2\\pi$．$\\eta=d\\phi$ なら，閉曲線に沿った積分は $0$ なので，矛盾する．\n\n(2) $\\omega=d\\phi$ なら $\\oint_C\\omega=0$ である．逆に，$\\oint_C\\omega=0$ とする．$\\Omega$ の閉曲線は，$C$ を $k$ 回まわる閉曲線に変形できるので，それに沿った $\\omega$ の積分は $k\\oint_C\\omega=0$．よって，点 $p_0=(1,0)$ から $p\\in\\Omega$ までの道に沿った積分は，道によらず $p$ だけで決まる（2つの道の差は閉曲線である）．これを $\\phi(p)$ とする．$\\omega=P\\,dx+Q\\,dy$ とすると，$p$ の近くで $x$ 軸に平行な線分を道に加えて\n\\[\\frac{\\phi(x+h,y)-\\phi(x,y)}h=\\frac1h\\int_0^hP(x+s,y)\\,ds\\to P(x,y)\\quad(h\\to0).\\]\n$y$ 方向も同じで，$\\frac{\\partial\\phi}{\\partial x}=P$，$\\frac{\\partial\\phi}{\\partial y}=Q$．よって，$\\phi$ は $C^\\infty$ 級で $d\\phi=\\omega$．\n\n(3) $c=\\frac1{2\\pi}\\oint_C\\omega$ とすると，$\\omega-c\\,\\eta$ は閉で，$\\oint_C(\\omega-c\\,\\eta)=0$ だから，(2) により $\\omega-c\\,\\eta=d\\phi$ と書ける．逆に，$\\omega=c\\,\\eta+d\\phi$ なら，$C$ に沿って積分して $\\oint_C\\omega=2\\pi c$ なので，$c$ はただ1つに決まる．\n\n(4) $C_2$ を，$(3,0)$ を中心とする正の向きの単位円周とする．$C$ とその内部は $(3,0)$ を含まず，$\\eta_2$ はそこで閉だから，$C$ を1点に縮めて $\\oint_C\\eta_2=0$．同じように $\\oint_{C_2}\\eta=0$．(1) と同じ計算で $\\oint_{C_2}\\eta_2=2\\pi$．\n\\[\\boldsymbol{c_1=\\frac1{2\\pi}\\oint_C\\omega,\\qquad c_2=\\frac1{2\\pi}\\oint_{C_2}\\omega}\\]\nとし，$\\omega'=\\omega-c_1\\eta-c_2\\eta_2$ とすると，$\\omega'$ は $\\Omega_2$ の上の閉1形式で，$\\oint_C\\omega'=\\oint_{C_2}\\omega'=0$．$\\Omega_2$ のどの閉曲線も，基点からの道で $C,C_2$ とつないだ閉曲線とその逆向きを，何個か続けてたどったものに連続的に変形できる．つなぐ道の部分の積分は往復で消えるので，閉曲線に沿った $\\omega'$ の積分は，$\\oint_C\\omega'$ と $\\oint_{C_2}\\omega'$ の整数倍の和で，$0$ である．よって，(2) と同じように，$\\omega'=d\\phi$ となる $\\phi$ がある．\n\nまた，$\\omega=c_1\\eta+c_2\\eta_2+d\\phi$ を $C,C_2$ に沿って積分すると，$c_1,c_2$ は上の値に限ることが分かる．"
    }
   ],
   "idea": {
-   "tex": "(1) 直接計算．$x=\\cos t,y=\\sin t$ で $\\int_0^{2\\pi}dt$．完全なら閉曲線上の積分は $0$．\n(3) 必要は明らか．十分：$\\phi(p)=\\int_{\\gamma_p}\\omega$（$(1,0)$ から $p$ への道）が道によらないことを示す．$\\Omega$ の 2 つの道の差は単位円周の整数回の周回とホモトピックで，閉形式の積分はホモトピー不変．\n(4) $\\omega-c\\eta$ に (3)．"
+   "tex": "$\\omega=d\\phi$ となる $\\phi$ は，基点からの道に沿った積分で作る．積分が道によらないことは，どの閉曲線に沿った積分も $0$ であることと同じで，それは基本的な円周だけで確かめればよい．"
   },
   "methods": [],
   "tags": [
@@ -2641,23 +2641,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 40,
-  "theme": "境界値 $g(x,y,z)=(\\mathrm{Re}(x+iy)^3,\\mathrm{Im}(x+iy)^3,z)$ の写像度 3 と拡張の零点の存在",
-  "topic": "境界値 $g(x,y,z)=(\\mathrm{Re}(x+iy)^3,\\mathrm{Im}(x+iy)^3,z)$ の写像度 3 と拡張の零点の存在",
+  "theme": "球面での写像度と球体の中の零点",
+  "topic": "球面での写像度と球体の中の零点",
   "statement": {
-   "tex": "$S^2\\subset\\mathbb R^3$ 上で $g(x,y,z)=\\bigl(\\mathrm{Re}(x+iy)^3,\\ \\mathrm{Im}(x+iy)^3,\\ z\\bigr)$ とする．\n\\begin{enumerate}\n  \\item $g(S^2)\\subset\\mathbb R^3\\setminus\\{0\\}$ を示せ．\n  \\item $G=g/|g|:S^2\\to S^2$ の写像度を求めよ．\n  \\item 連続写像 $f:D^3\\to\\mathbb R^3$ で $f|_{S^2}=g$ となるものは必ず零点をもつことを示し，零点がちょうど 1 つの拡張の例を挙げよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R^3$ の点を $(w,t)$（$w\\in\\mathbb C$，$t\\in\\mathbb R$）と表す．$n$ を正の整数，$g(w,t)=(w^n,t)$ とし，$D^3$ を原点を中心とする半径 $1$ の閉球，$S^2$ をその境界とする．連続写像 $\\varphi:S^2\\to\\mathbb R^3\\setminus\\{\\mathbf0\\}$ に対し，$\\dfrac{\\varphi}{|\\varphi|}:S^2\\to S^2$ の写像度を $\\deg\\varphi$ と書く．$W$ が，$D^3$ の内部から互いに交わらない有限個（$0$ 個でもよい）の開球を除いたものであるとき，連続写像 $W\\cup S^2\\to\\mathbb R^3\\setminus\\{\\mathbf0\\}$ について，$S^2$ での写像度は，除いた各球の境界の球面（外向きの法線で向きをつける）での写像度の和に等しいことを用いてよい．\n\\begin{enumerate}\n\\item $\\deg(g|_{S^2})$ を求めよ．\n\\item 連続写像 $f:D^3\\to\\mathbb R^3$ が，$S^2$ の上で $g$ に等しいとする．$f$ は零点をもつことを示せ．また，零点がちょうど1個である $f$ の例を挙げよ．\n\\item (2) の $f$ が，$D^3$ の内部で $C^1$ 級で，零点でのヤコビ行列がすべて正則なら，$f$ の零点の個数は $n$ 以上であることを示せ．また，零点がちょうど $n$ 個で，$S^2$ の上では $g$ と等しいとは限らないが，$g$ との差の絶対値が $S^2$ の上で $\\dfrac1{100}$ 以下である，このような $C^1$ 級写像の例を挙げよ．\n\\item $\\varphi:\\mathbb R^3\\to\\mathbb R^3$ を，有界な連続写像とする．$g(w,t)+\\varphi(w,t)=\\mathbf0$ となる点 $(w,t)$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $3$　(3) 証明；例 $f(r\\omega)=r\\,g(\\omega)$（零点は原点のみ）"
+   "tex": "(1) $n$ (2) 証明，例：$f=g$ (3) 証明，例：$\\left(w^n-\\dfrac1{100},t\\right)$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $z=0$ なら $|x+iy|=1$ で第 1,2 成分のノルムが $1$．\n(2) 正則値として $(1,0,0)$ 方向をとると，$z=0$，$(x+iy)^3=1$ の 3 点が逆像で，各点で向きを保つ（$z\\mapsto z^3$ は正則，$z$ 成分は恒等）．\n(3) 零点がなければ $f/|f|$ が $D^3$ 上に拡張し，$G$ は零ホモトピックで写像度 $0$ となり矛盾．"
+    "tex": "(1) $S^2$ の上で $g(w,t)=\\mathbf0$ なら，$w=0$，$t=0$ となって矛盾するので，$g\\ne\\mathbf0$ である．$G=\\frac g{|g|}$ とする．$G(w,t)=(1,0)$ となるのは，$t=0$，$w^n=1$ の $n$ 個の点である．$S^2$ の，$t=0$ の近くの点を，$\\theta=\\arg w$ と $t$ で表すと，$t=0$ では $|g|=1$ なので，$G$ は，$\\theta$ を $n\\theta$ に，$t$ を，$t$ との比が $t\\to0$ で $1$ に近づく値に移す．よって，各点で，$(\\theta,t)$ についてのヤコビ行列は対角成分が $n,1$ の対角行列で，行列式は正である．したがって，写像度は $\\boldsymbol n$ である．\n\n(2) $f$ が零点をもたないなら，用いてよい事実で除く球を $0$ 個とすると，$S^2$ での写像度は $0$ となり，(1) に反する．$\\boldsymbol{f=g}$ の零点は $w^n=0$，$t=0$ から原点だけで，ちょうど1個である．\n\n(3) 零点は $S^2$ の上にはなく，ヤコビ行列が正則なので孤立している．$D^3$ はコンパクトなので，零点は有限個で，$q_1,\\dots,q_N$ とする．$q_i$ を中心とする半径 $\\varepsilon$ の球を，互いに交わらず $D^3$ の内部に含まれるようにとる．$f(q_i+x)=J_ix+o(|x|)$（$J_i$ はヤコビ行列）で，$|J_ix|\\ge\\delta|x|$ となる $\\delta>0$ があるので，$\\varepsilon$ が十分小さければ，球面 $|x|=\\varepsilon$ の上で，$J_ix+s\\{f(q_i+x)-J_ix\\}$（$0\\le s\\le1$）は $\\mathbf0$ にならない．よって，この球面での $f$ の写像度は，1次変換 $J_i$ の写像度と等しく，$\\det J_i$ の符号 $\\pm1$ である．用いてよい事実と (1) から，$n=\\sum_{i=1}^N(\\pm1)\\le N$ である．\n\n$\\boldsymbol{\\left(w^n-\\frac1{100},t\\right)}$ は，$g$ との差の絶対値が $\\frac1{100}$ で，零点は，$t=0$，$w^n=\\frac1{100}$ の $n$ 個である．$w\\mapsto w^n$ のヤコビ行列の行列式は $|nw^{n-1}|^2$ なので，零点でのヤコビ行列は正則である．\n\n(4) $|\\varphi|\\le B$ とする．$|w|^2+t^2=\\rho^2$ なら，$|w|\\ge\\frac\\rho{\\sqrt2}$ または $|t|\\ge\\frac\\rho{\\sqrt2}$ なので，$\\rho$ を十分大きくとると，半径 $\\rho$ の球面の上で $|g|>B$ である．このとき，$g+s\\varphi$（$0\\le s\\le1$）は，この球面の上で $\\mathbf0$ にならない．$x\\in S^2$ に $(g+s\\varphi)(\\rho x)$ を対応させると，$S^2$ から $\\mathbb R^3\\setminus\\{\\mathbf0\\}$ への写像のホモトピーになるので，$s=1$ のときの写像度は，$s=0$ のときの写像度に等しい．$s=0$ のとき，$g(\\rho x)=(\\rho^nw^n,\\rho t)$（$x=(w,t)$）で，$\\rho$ を $1$ まで連続に動かしても $\\mathbf0$ にならないので，写像度は (1) の $n$ である．\n\n$g+\\varphi$ が零点をもたないなら，$x\\mapsto(g+\\varphi)(\\rho x)$ は $D^3$ から $\\mathbb R^3\\setminus\\{\\mathbf0\\}$ への連続写像なので，(2) と同じように，$S^2$ での写像度は $0$ となって矛盾する．よって，零点がある．"
    }
   ],
   "idea": {
-   "tex": "(1) $z=0$ なら $|x+iy|=1$ で第 1,2 成分のノルムが $1$．\n(2) 正則値として $(1,0,0)$ 方向をとると，$z=0$，$(x+iy)^3=1$ の 3 点が逆像で，各点で向きを保つ（$z\\mapsto z^3$ は正則，$z$ 成分は恒等）．\n(3) 零点がなければ $f/|f|$ が $D^3$ 上に拡張し，$G$ は零ホモトピックで写像度 $0$ となり矛盾．"
+   "tex": "(1) では，値 $(1,0)$ の逆像を調べる．(3) では，各零点のまわりの小さい球面での写像度を求める．(4) では，半径の大きい球面の上で，$g+s\\varphi$（$0\\le s\\le1$）を考える．"
   },
   "methods": [],
   "tags": [
@@ -2735,23 +2735,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "ホップ写像 $S^3\\to S^2$ はしずめ込み，高さ関数 $|z_1|^2-|z_2|^2$ の臨界集合は 2 つの円（モース＝ボット）",
-  "topic": "ホップ写像 $S^3\\to S^2$ はしずめ込み，高さ関数 $|z_1|^2-|z_2|^2$ の臨界集合は 2 つの円（モース＝ボット）",
+  "theme": "$S^3$ から $S^2$ への写像と関数の臨界点",
+  "topic": "$S^3$ から $S^2$ への写像と関数の臨界点",
   "statement": {
-   "tex": "$S^3=\\{|z_1|^2+|z_2|^2=1\\}\\subset\\mathbb C^2$ とする．\n\\begin{enumerate}\n  \\item ホップ写像 $h(z_1,z_2)=(2z_1\\bar z_2,\\ |z_1|^2-|z_2|^2)\\in\\mathbb C\\times\\mathbb R$ の像が $S^2$ に含まれることを示し，$h:S^3\\to S^2$ のファイバーが大円であることを示せ．\n  \\item $h$ の臨界点は存在しないことを示せ．\n  \\item $F=|z_1|^2-|z_2|^2:S^3\\to\\mathbb R$ の臨界点の集合を求め，それらが孤立していないことを確かめよ．\n\\end{enumerate}"
+   "tex": "$S^3=\\{z=(z_1,z_2)\\in\\mathbb C^2\\mid|z_1|^2+|z_2|^2=1\\}$ とし，$S^2$ を $\\mathbb C\\times\\mathbb R$ の単位球面とする．\n\\[h(z_1,z_2)=\\left(2z_1\\overline{z_2},\\ |z_1|^2-|z_2|^2\\right)\\]\nとおく．$C^\\infty$ 級の関数の臨界点で，そこでの2次偏導関数の行列（局所座標による）が正則であるものを，非退化な臨界点という．\n\\begin{enumerate}\n\\item $h$ は $S^3$ を $S^2$ に写し，$h(z)=h(z^\\prime)$ となるのは，$z^\\prime=e^{i\\theta}z$ となる実数 $\\theta$ があるときに限ることを示せ．\n\\item $h:S^3\\to S^2$ の微分は，どの点でも全射であることを示せ．\n\\item $G:S^2\\to\\mathbb R$ を $C^\\infty$ 級の関数とする．$G\\circ h:S^3\\to\\mathbb R$ は，非退化な臨界点をもたないことと，臨界点を無限個もつことを示せ．\n\\item $A$ を，異なる固有値 $\\lambda_1<\\lambda_2$ をもつ2次のエルミート行列とし，$f(z)={}^t\\overline zAz$（$z$ は縦ベクトルとみなす）とする．$f:S^3\\to\\mathbb R$ の臨界点の全体を求め，それがどのような図形かを答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明（ファイバーは $\\{e^{i\\theta}(z_1,z_2)\\}$）　(2) 証明　(3) 2 つの円 $\\{|z_1|=1\\}$，$\\{|z_2|=1\\}$（最大・最小）"
+   "tex": "(1)(2)(3) 証明 (4) $A$ の固有ベクトルで長さ $1$ のもの．交わらない2つの円周（大円）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|2z_1\\bar z_2|^2+(|z_1|^2-|z_2|^2)^2=(|z_1|^2+|z_2|^2)^2$．$h(p)=h(q)\\iff q=e^{i\\theta}p$．\n(2) $S^1$ 作用に関して同変で，作用の軌道に横断的な 2 次元方向で $dh$ が全射（直接計算，例えば点 $(1,0)$ で接ベクトル $(0,w)$ が $2\\bar w$ 方向へ写る）．$U(2)$ の推移性で全点に拡張．\n(3) ラグランジュ乗数：$\\nabla F=2(z_1,-z_2)\\parallel(z_1,z_2)$ から $z_1=0$ または $z_2=0$．"
+    "tex": "(1) $|2z_1\\overline{z_2}|^2+(|z_1|^2-|z_2|^2)^2=(|z_1|^2+|z_2|^2)^2=1$ なので，$h(z)\\in S^2$．$z'=e^{i\\theta}z$ なら $h(z')=h(z)$ である．逆に，$h(z)=h(z')$ とする．$|z_1|^2+|z_2|^2=1$ と合わせて，$|z_1|=|z_1'|$，$|z_2|=|z_2'|$．$z_2=0$ なら $z_2'=0$，$|z_1|=|z_1'|=1$ で，成り立つ．$z_2\\ne0$ なら，$z_2'=e^{i\\theta}z_2$ となる $\\theta$ があり，$z_1'\\overline{z_2'}=z_1\\overline{z_2}$ から $z_1'=e^{i\\theta}z_1$．\n\n(2) $z\\in S^3$ とし，$w\\in\\mathbb C$ に対し $\\mathbf v=w(-\\overline{z_2},\\overline{z_1})$ とおく．$\\overline{z_1}\\cdot(-w\\overline{z_2})+\\overline{z_2}\\cdot w\\overline{z_1}=0$ なので，$\\mathbf v$ は $z$ と直交し，$S^3$ の接ベクトルである．$\\zeta=z_1z_2\\overline w$ とおくと，$h$ の微分による $\\mathbf v$ の像は\n\\[\\left(2(z_1^2\\overline w-\\overline{z_2}^2w),\\ -4\\operatorname{Re}\\zeta\\right)\\]\nで，$\\operatorname{Re}(z_1^2z_2^2\\overline w^2)=\\operatorname{Re}\\zeta^2=2(\\operatorname{Re}\\zeta)^2-|\\zeta|^2$ から，その長さの2乗は\n\\[4|w|^2(|z_1|^4+|z_2|^4)-8\\{2(\\operatorname{Re}\\zeta)^2-|\\zeta|^2\\}+16(\\operatorname{Re}\\zeta)^2=4|w|^2(|z_1|^2+|z_2|^2)^2=4|w|^2.\\]\nよって，$\\mathbf v$ の全体のなす実2次元の空間の上で微分は単射で，$S^2$ の接空間は2次元だから，全射である．\n\n(3) (2) と合成関数の微分から，$z$ が $G\\circ h$ の臨界点であることは，$h(z)$ が $G$ の臨界点であることと同値である．$z$ が臨界点なら，曲線 $\\theta\\mapsto e^{i\\theta}z$ の上の点はすべて $h$ の値が等しいので，臨界点である．局所座標 $x=(x_1,x_2,x_3)$ で，この曲線の上で $\\frac{\\partial(G\\circ h)}{\\partial x_i}=0$ を $\\theta$ で微分すると，2次偏導関数の行列に，曲線の $0$ でない接ベクトルを掛けたものが $\\mathbf0$ になる．よって，行列は正則でなく，$z$ は非退化でない．\n\n$S^2$ はコンパクトなので，$G$ は最大値をとる点をもち，それは臨界点である．$h$ は全射である（$S^2$ の点 $(\\eta,s)$ に対し，$s<1$ なら $z_2=\\sqrt{\\frac{1-s}2}$，$z_1=\\frac\\eta{2z_2}$ とすると，$|\\eta|^2=1-s^2$ から $|z_1|^2=\\frac{1+s}2$ で，$h(z)=(\\eta,s)$．$s=1$ なら $z=(1,0)$）．よって，$G\\circ h$ の臨界点があり，それと $e^{i\\theta}$ 倍の点はすべて臨界点なので，無限個ある．\n\n(4) $z\\in S^3$ での，接ベクトル $\\mathbf v$ 方向の $f$ の微分は，$2\\operatorname{Re}({}^t\\overline{\\mathbf v}Az)$．$z$ が臨界点であることは，$\\operatorname{Re}({}^t\\overline{\\mathbf v}z)=0$ となるすべての $\\mathbf v$ で $\\operatorname{Re}({}^t\\overline{\\mathbf v}Az)=0$ となること，すなわち，$Az$ が $z$ の実数倍であることと同値である．エルミート行列の固有値は実数なので，臨界点の全体は，$\\boldsymbol A$ \\textbf{の固有ベクトルで長さ} $\\boldsymbol1$ \\textbf{のもの}の全体である．$\\lambda_1\\ne\\lambda_2$ なので，固有空間はどちらも複素1次元で，長さ $1$ の固有ベクトル $p_1,p_2$（それぞれ $\\lambda_1,\\lambda_2$ の）により，臨界点の全体は $\\{e^{i\\theta}p_1\\}\\cup\\{e^{i\\theta}p_2\\}$ と表される．これは，\\textbf{交わらない2つの円周（大円）}で，$f$ の値は，それぞれ $\\lambda_1$（最小値），$\\lambda_2$（最大値）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $|2z_1\\bar z_2|^2+(|z_1|^2-|z_2|^2)^2=(|z_1|^2+|z_2|^2)^2$．$h(p)=h(q)\\iff q=e^{i\\theta}p$．\n(2) $S^1$ 作用に関して同変で，作用の軌道に横断的な 2 次元方向で $dh$ が全射（直接計算，例えば点 $(1,0)$ で接ベクトル $(0,w)$ が $2\\bar w$ 方向へ写る）．$U(2)$ の推移性で全点に拡張．\n(3) ラグランジュ乗数：$\\nabla F=2(z_1,-z_2)\\parallel(z_1,z_2)$ から $z_1=0$ または $z_2=0$．"
+   "tex": "$z$ と $iz$ に直交する方向のベクトルは，$w(-\\overline{z_2},\\overline{z_1})$（$w$ は複素数）と書ける．$h$ の微分は，この方向の長さをちょうど2倍にする．"
   },
   "methods": [],
   "tags": [
@@ -2876,23 +2876,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$S^n\\times\\mathbb R$ 上で $\\partial_s$ から $-\\partial_s$ への零点のないホモトピーが存在 $\\iff$ $n$ 奇数（恒等写像と対蹠写像の写像度）",
-  "topic": "$S^n\\times\\mathbb R$ 上で $\\partial_s$ から $-\\partial_s$ への零点のないホモトピーが存在 $\\iff$ $n$ 奇数（恒等写像と対蹠写像の写像度）",
+  "theme": "$S^n\\times\\mathbb R$ の零点のないベクトル場",
+  "topic": "$S^n\\times\\mathbb R$ の零点のないベクトル場",
   "statement": {
-   "tex": "$S^n\\times\\mathbb R$（$s$ を $\\mathbb R$ の座標）上の連続ベクトル場の族 $V_t$（$t\\in[0,1]$）で $V_0=\\partial_s$，$V_1=-\\partial_s$ をみたすものを考える．\n\\begin{enumerate}\n  \\item $T(S^n\\times\\mathbb R)|_{S^n\\times0}=TS^n\\oplus\\mathbb R\\cong S^n\\times\\mathbb R^{n+1}$ を $(v,a)\\mapsto v+ap$ で与えるとき，$\\partial_s,-\\partial_s$ はそれぞれ写像 $p\\mapsto p$，$p\\mapsto-p$ に対応することを示せ．\n  \\item $n$ が偶数ならば，ある $p\\in S^n$，$t\\in[0,1]$ で $V_t(p,0)=0$ となることを示せ．\n  \\item $n$ が奇数ならば，すべての $t$ で零点をもたない族が存在することを構成して示せ．\n\\end{enumerate}"
+   "tex": "$n\\ge1$ とし，$S^n\\subset\\mathbb R^{n+1}$ を単位球面，$s$ を $\\mathbb R$ の座標とする．$S^n\\times\\mathbb R$ の零点のない連続ベクトル場 $V_0,V_1$ が，零点のない連続ベクトル場の連続な族 $V_t$（$0\\le t\\le1$）で結べるとき，$V_0$ と $V_1$ は同値であるという．点 $(p,s)$ での接ベクトルを，$S^n$ の接ベクトル $v$（$p$ と直交する $\\mathbb R^{n+1}$ のベクトル）と実数 $c$ により $v+c\\dfrac{\\partial}{\\partial s}$ と表し，$\\mathbb R^{n+1}$ のベクトル $v+cp$ を対応させる．$S^n$ から $S^n$ への2つの連続写像がホモトープであることと，写像度が等しいことは同値であり，どの整数も，ある連続写像の写像度になることを用いてよい．\n\\begin{enumerate}\n\\item 零点のないベクトル場 $V$ に対し，点 $(p,0)$ での値に対応する $\\mathbb R^{n+1}$ のベクトルをその長さで割って，$S^n$ から $S^n$ への写像を作り，その写像度を $d(V)$ とする．$V_0$ と $V_1$ が同値であることと，$d(V_0)=d(V_1)$ であることは，同値であることを示せ．\n\\item $d\\left(\\dfrac{\\partial}{\\partial s}\\right)$ と $d\\left(-\\dfrac{\\partial}{\\partial s}\\right)$ を求め，$\\dfrac{\\partial}{\\partial s}$ と $-\\dfrac{\\partial}{\\partial s}$ が同値となるための，$n$ の必要十分条件を求めよ．\n\\item (2) の条件が成り立つとき，$\\dfrac{\\partial}{\\partial s}$ と $-\\dfrac{\\partial}{\\partial s}$ を結ぶ族 $V_t$ を，具体的に1つ作れ．\n\\item $X$ を，$S^n$ の連続ベクトル場（零点があってもよい）を，$s$ によらない $S^n\\times\\mathbb R$ のベクトル場とみなしたものとし，$c$ を $0$ でない実数とする．$d\\left(X+c\\dfrac{\\partial}{\\partial s}\\right)$ を求めよ．また，どの整数 $k$ についても，$d(V)=k$ となる $V$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 写像度 $1$ と $(-1)^{n+1}=-1$ の写像がホモトピックになり矛盾　(3) $V_t=\\cos(\\pi t)\\partial_s+\\sin(\\pi t)X$，$X$ は $S^n$ 上の零点のない接ベクトル場（$n=2k-1$ で $X(p)=(-p_2,p_1,\\dots,-p_{2k},p_{2k-1})$）"
+   "tex": "(1) 証明 (2) 順に $1$，$(-1)^{n+1}$，$n$ が奇数 (3) 例：$V_t=\\cos\\pi t\\,\\dfrac{\\partial}{\\partial s}+\\sin\\pi t\\,Y$，$Y(p)=(-p_2,p_1,\\dots,-p_{n+1},p_n)$ (4) $c>0$ のとき $1$，$c<0$ のとき $(-1)^{n+1}$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 零点がなければ $V_t(\\cdot,0)/|V_t|$ が $S^n\\to S^n$ のホモトピーを与える．恒等写像の写像度 $1$，対蹠写像の写像度 $(-1)^{n+1}$．\n(3) $X\\perp\\partial_s$ で長さ 1 なので $|V_t|=1$．"
+    "tex": "点 $(p,s)$ で，$v+c\\frac{\\partial}{\\partial s}\\mapsto v+cp$ は，接空間から $\\mathbb R^{n+1}$ への線形同型である（$v$ は $p$ と直交し，$\\mathbb R^{n+1}$ は $p$ と，$p$ の直交補空間の直和である）．よって，零点のない連続ベクトル場 $V$ は，連続写像 $F_V:S^n\\times\\mathbb R\\to\\mathbb R^{n+1}\\setminus\\{0\\}$ と1対1に対応し，連続な族は，このような写像のホモトピーと対応する．\n\n(1) $f_V(p)=\\frac{F_V(p,0)}{|F_V(p,0)|}$ とする．$V_0$ と $V_1$ が同値なら，$f_{V_t}$ は $f_{V_0}$ から $f_{V_1}$ へのホモトピーなので，$d(V_0)=d(V_1)$．\n\n逆に，$d(V_0)=d(V_1)$ とする．どの $V$ についても，$F_V$ は，$F_V(p,(1-t)s)$ により $(p,s)\\mapsto F_V(p,0)$ にホモトープで，これは，$F_V(p,0)$ を正の数 $(1-t)+\\frac t{|F_V(p,0)|}$ 倍するホモトピーにより，$(p,s)\\mapsto f_V(p)$ にホモトープである（どれも $\\mathbb R^{n+1}\\setminus\\{0\\}$ への写像のホモトピーである）．$f_{V_0}$ と $f_{V_1}$ は写像度が等しいのでホモトープで，つなぎ合わせると，$F_{V_0}$ と $F_{V_1}$ は $\\mathbb R^{n+1}\\setminus\\{0\\}$ への写像としてホモトープである．よって，$V_0$ と $V_1$ は同値である．\n\n(2) $\\frac{\\partial}{\\partial s},-\\frac{\\partial}{\\partial s}$ に対応する $S^n$ の写像は，$p\\mapsto p$，$p\\mapsto-p$ である．$p\\mapsto-p$ は $n+1$ 個の座標の符号の変更の合成なので，$\\boldsymbol{d\\left(\\frac{\\partial}{\\partial s}\\right)=1}$，$\\boldsymbol{d\\left(-\\frac{\\partial}{\\partial s}\\right)=(-1)^{n+1}}$．(1) から，同値となる条件は $(-1)^{n+1}=1$，すなわち $\\boldsymbol n$ \\textbf{が奇数}であることである．\n\n(3) $n$ が奇数のとき，$Y(p)=(-p_2,p_1,-p_4,p_3,\\dots,-p_{n+1},p_n)$ は $p$ と直交し，長さ $1$ なので，$S^n$ の連続ベクトル場である．\n\\[\\boldsymbol{V_t=\\cos\\pi t\\,\\frac{\\partial}{\\partial s}+\\sin\\pi t\\,Y}\\]\nとすると，$V_0=\\frac{\\partial}{\\partial s}$，$V_1=-\\frac{\\partial}{\\partial s}$ で，対応する $\\mathbb R^{n+1}$ のベクトル $\\cos\\pi t\\,p+\\sin\\pi t\\,Y(p)$ の長さは $1$ だから，零点をもたない．\n\n(4) $0\\le t\\le1$ で，$tX+c\\frac{\\partial}{\\partial s}$ は，$\\frac{\\partial}{\\partial s}$ の係数が $c\\ne0$ なので，零点をもたない．よって，$X+c\\frac{\\partial}{\\partial s}$ は $c\\frac{\\partial}{\\partial s}$ と同値で，これは，正の数倍で $\\pm\\frac{\\partial}{\\partial s}$（符号は $c$ と同じ）と同値である．(2) から，$\\boldsymbol{c>0}$ \\textbf{のとき} $\\boldsymbol1$，$\\boldsymbol{c<0}$ \\textbf{のとき} $\\boldsymbol{(-1)^{n+1}}$ である．\n\n整数 $k$ に対し，写像度が $k$ の連続写像 $f:S^n\\to S^n$ をとる．$(p,s)\\mapsto f(p)$ は $\\mathbb R^{n+1}\\setminus\\{0\\}$ への連続写像なので，はじめに述べた対応により，零点のない連続ベクトル場 $V$ を定め，$d(V)=k$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) 零点がなければ $V_t(\\cdot,0)/|V_t|$ が $S^n\\to S^n$ のホモトピーを与える．恒等写像の写像度 $1$，対蹠写像の写像度 $(-1)^{n+1}$．\n(3) $X\\perp\\partial_s$ で長さ 1 なので $|V_t|=1$．"
+   "tex": "$v+c\\,\\frac{\\partial}{\\partial s}$ に $v+cp$ を対応させると，接空間はどの点でも $\\mathbb R^{n+1}$ と同一視できる．零点のないベクトル場は，$\\mathbb R^{n+1}\\setminus\\{0\\}$ への写像と同じものになる．"
   },
   "methods": [],
   "tags": [
@@ -3017,23 +3017,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$T^2$ 上の零点のないベクトル場のホモトピー類 $\\leftrightarrow[T^2,S^1]=H^1(T^2;\\mathbb Z)=\\mathbb Z^2$，$X_{m,n}=(\\cos2\\pi(mx+ny),\\sin2\\pi(mx+ny))$",
-  "topic": "$T^2$ 上の零点のないベクトル場のホモトピー類 $\\leftrightarrow[T^2,S^1]=H^1(T^2;\\mathbb Z)=\\mathbb Z^2$，$X_{m,n}=(\\cos2\\pi(mx+ny),\\sin2\\pi(mx+ny))$",
+  "theme": "トーラスの上の零点のないベクトル場",
+  "topic": "トーラスの上の零点のないベクトル場",
   "statement": {
-   "tex": "$T^2=\\mathbb R^2/\\mathbb Z^2$ 上の零点をもたない連続ベクトル場の，零点をもたないままでのホモトピー類を考える．\n\\begin{enumerate}\n  \\item $TT^2\\cong T^2\\times\\mathbb R^2$ により，零点のないベクトル場のホモトピー類は写像 $T^2\\to S^1$ のホモトピー類と 1 対 1 に対応することを示せ．\n  \\item 定数ベクトル場はすべて互いにホモトピックであることを示せ．\n  \\item $X_{m,n}=(\\cos2\\pi(mx+ny),\\sin2\\pi(mx+ny))$ について，$(m,n)\\ne(m',n')$ なら $X_{m,n}$ と $X_{m',n'}$ はホモトピックでないことを示せ．\n  \\item （対比）$S^2$ 上では北極・南極以外で零点をもたないベクトル場のうち，北極での指数が異なるものはホモトピックでないことを説明せよ．\n\\end{enumerate}"
+   "tex": "$T^2=\\mathbb R^2/\\mathbb Z^2$ とし，座標 $x,y$ によって，$T^2$ のどの点の接平面も $\\mathbb R^2$ と同一視する．$T^2$ の上の，零点をもたない連続ベクトル場 $X,Y$ は，零点をもたないベクトル場の族 $X_s$（$0\\le s\\le1$，$X_0=X$，$X_1=Y$）で，$s$ と $T^2$ の点の組について連続なものがあるとき，同じ類に属するという．整数 $m,n$ に対し\n\\[X_{m,n}(x,y)=(\\cos2\\pi(mx+ny),\\ \\sin2\\pi(mx+ny))\\]\nとする．\n\\begin{enumerate}\n\\item 零点をもたないベクトル場の類は，連続写像 $T^2\\to S^1$ のホモトピー類と1対1に対応することを示せ．\n\\item $(m,n)\\ne(m^\\prime,n^\\prime)$ なら，$X_{m,n}$ と $X_{m^\\prime,n^\\prime}$ は異なる類に属することを示せ．\n\\item 零点をもたないどの連続ベクトル場も，ある $X_{m,n}$ と同じ類に属することを示せ．\n\\item $T^2$ の上の座標の変換 $\\sigma(x,y)=(x,-y)$ で $X_{m,n}$ を移したベクトル場 $\\sigma_*X_{m,n}$ は，どの $X_{k,l}$ と同じ類に属するか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 定数ベクトルを回転　(3) 2 つの基本ループ上の写像度 $(m,n)$ がホモトピー不変量　(4) 指数は零点を両極に保つホモトピーで不変"
+   "tex": "(1)(2)(3) 証明 (4) $X_{-m,n}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $X/|X|:T^2\\to S^1$．\n(3) $x$ 方向のループ上で $X_{m,n}$ の回転数は $m$，$y$ 方向で $n$．ホモトピー不変．\n(4) 北極の小円上の回転数が連続的に変化できない．"
+    "tex": "(1) 接平面の同一視により，ベクトル場は連続写像 $T^2\\to\\mathbb R^2$ で，零点をもたないものは $T^2\\to\\mathbb R^2\\setminus\\{0\\}$ である．$X_s=(1-s)X+s\\frac X{|X|}$ は，$X$ の正の数倍なので零点をもたず，$X$ は $\\frac X{|X|}:T^2\\to S^1$ と同じ類に属する．$X$ と $Y$ が族 $X_s$ で結ばれれば，$\\frac{X_s}{|X_s|}$ が $\\frac X{|X|}$ と $\\frac Y{|Y|}$ のホモトピーを与える．逆に，写像 $T^2\\to S^1$ のホモトピーは，零点をもたないベクトル場の族である．また，連続写像 $f:T^2\\to S^1$ は，それ自身が零点をもたないベクトル場で，$\\frac f{|f|}=f$ なので，どのホモトピー類も現れる．よって，$X\\mapsto\\frac X{|X|}$ により，類は1対1に対応する．\n\n(2) $f:T^2\\to S^1$ に対し，ループ $x\\mapsto f(x,0)$ と $y\\mapsto f(0,y)$（$0\\le x,y\\le1$）の回転数を $p(f),q(f)$ とする．回転数は整数で，ホモトピーで連続に変わるので，一定である．$X_{m,n}$ では，$x\\mapsto(\\cos2\\pi mx,\\sin2\\pi mx)$ の回転数が $m$，$y$ の方の回転数が $n$ なので，$(p,q)=(m,n)$．よって，$(m,n)\\ne(m',n')$ なら，異なる類に属する．\n\n(3) (1) から，連続写像 $f:T^2\\to S^1$ について示せばよい．$S^1$ を絶対値 $1$ の複素数の全体とみて，$m=p(f)$，$n=q(f)$ とし，$g(x,y)=f(x,y)e^{-2\\pi i(mx+ny)}$ とおく．$g$ は $T^2$ の上の連続写像で，2つのループに沿った回転数はどちらも $0$ である．$T^2$ の基本群はこの2つのループで生成されるので，$g$ は基本群に自明な写像を引き起こし，被覆写像 $\\mathbb R\\to S^1$，$r\\mapsto e^{2\\pi ir}$ について，$g=e^{2\\pi iG}$ となる連続関数 $G:T^2\\to\\mathbb R$ がある．$f_s(x,y)=e^{2\\pi i\\{(1-s)G(x,y)+mx+ny\\}}$ とすると，$f_s$ は $T^2$ の上の連続写像で，$f_0=f$，$f_1=X_{m,n}$ である．よって，$f$ は $X_{m,n}$ と同じ類に属する．\n\n(4) $\\sigma$ の微分は $(\\xi,\\eta)\\mapsto(\\xi,-\\eta)$ で，$\\sigma^{-1}(x,y)=(x,-y)$ なので\n\\[\\sigma_*X_{m,n}(x,y)=(\\cos2\\pi(mx-ny),\\,-\\sin2\\pi(mx-ny))=(\\cos2\\pi(-mx+ny),\\,\\sin2\\pi(-mx+ny)).\\]\nよって，$\\sigma_*X_{m,n}=\\boldsymbol{X_{-m,n}}$ で，これと同じ類に属し，(2) から，ほかの $X_{k,l}$ とは異なる類に属する．"
    }
   ],
   "idea": {
-   "tex": "(1) $X/|X|:T^2\\to S^1$．\n(3) $x$ 方向のループ上で $X_{m,n}$ の回転数は $m$，$y$ 方向で $n$．ホモトピー不変．\n(4) 北極の小円上の回転数が連続的に変化できない．"
+   "tex": "ベクトルの向きだけを見ると，ベクトル場は $T^2$ から円周への写像になる．2つの基本的なループに沿って，向きが何回転するかを数えると，その2つの整数で類が決まる．"
   },
   "methods": [],
   "tags": [
@@ -3064,23 +3064,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$O(n)$ の対合 $\\{A^2=I\\}$ は $n+1$ 成分でグラスマン多様体 $\\mathrm{Gr}_k(\\mathbb R^n)$（次元 $k(n-k)$），$U(n)$ の $A^3=I$ は $\\binom{n+2}2$ 成分",
-  "topic": "$O(n)$ の対合 $\\{A^2=I\\}$ は $n+1$ 成分でグラスマン多様体 $\\mathrm{Gr}_k(\\mathbb R^n)$（次元 $k(n-k)$），$U(n)$ の $A^3=I$ は $\\binom{n+2}2$ 成分",
+  "theme": "べき乗が単位行列になる直交行列とユニタリ行列",
+  "topic": "べき乗が単位行列になる直交行列とユニタリ行列",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $M=\\{A\\in O(n)\\mid A^2=I\\}$ の元は固有値 $\\pm1$ の固有空間の直交和で決まることを示し，$-1$ の重複度 $k$ で $M$ が $n+1$ 個の成分 $M_k$ に分かれることを示せ．\n  \\item $M_k\\cong\\mathrm{Gr}_k(\\mathbb R^n)\\cong O(n)/(O(k)\\times O(n-k))$ を示し，$\\dim M_k=k(n-k)$ を求めよ．\n  \\item $N=\\{A\\in U(n)\\mid A^3=I\\}$ の連結成分の個数を求めよ．\n\\end{enumerate}"
+   "tex": "$n\\ge1$ とし，$O(n)$ を $n$ 次の直交行列の全体，$SO(n)$ をそのうち行列式が $1$ のものの全体，$U(n)$ を $n$ 次のユニタリ行列の全体，$E$ を単位行列とする．$SO(n)$ と $U(n)$ は連結である．次のことを用いてよい．\n\n・$A\\in O(n)$ が $A^3=E$ をみたすなら，$P\\in O(n)$ により，$P^{-1}AP$ は，2次の行列 $\\begin{pmatrix}\\cos\\frac{2\\pi}3&-\\sin\\frac{2\\pi}3\\\\\\sin\\frac{2\\pi}3&\\cos\\frac{2\\pi}3\\end{pmatrix}$ を $k$ 個と，$1$ を $n-2k$ 個，対角線に並べた行列になる．\n\n・$G$ が $O(n)$ か $U(n)$ のとき，$\\{PAP^{-1}\\mid P\\in G\\}$ は，次元が $\\dim G-\\dim\\{P\\in G\\mid PA=AP\\}$ の多様体である．$\\dim O(n)=\\frac{n(n-1)}2$，$\\dim U(n)=n^2$ である．\n\\begin{enumerate}\n\\item $\\{A\\in O(n)\\mid A^2=E\\}$ の連結成分の個数と，それぞれの次元を求めよ．\n\\item $q\\ge1$ を整数とする．$\\{A\\in U(n)\\mid A^q=E\\}$ の連結成分の個数を求めよ．\n\\item $n=2k$（$k\\ge1$）とする．$A\\in O(n)$ が $A^3=E$ をみたし，固有値 $1$ をもたないとき，$PA=AP$ をみたす $P\\in O(n)$ の行列式は $1$ であることを示せ．\n\\item $\\{A\\in O(n)\\mid A^3=E\\}$ の連結成分の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $k(n-k)$　(3) $\\binom{n+2}2$（固有値 $1,\\omega,\\omega^2$ の重複度 $(a,b,c)$，$a+b+c=n$）"
+   "tex": "(1) $n+1$ 個で，次元は $k(n-k)$（$k=0,1,\\dots,n$） (2) $\\dbinom{n+q-1}n$ 個 (3) 証明 (4) $n$ が奇数のとき $\\dfrac{n+1}2$，偶数のとき $\\dfrac n2+2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A$ は直交かつ対称．$k$ は連続な不変量（$\\mathrm{tr}A=n-2k$）．\n(2) $A\\mapsto\\mathrm{Ker}(A+I)$．$O(n)$ が推移的に作用し固定部分群は $O(k)\\times O(n-k)$．$\\dim=\\frac{n(n-1)}2-\\frac{k(k-1)}2-\\frac{(n-k)(n-k-1)}2$．\n(3) 各重複度で $U(n)/(U(a)\\times U(b)\\times U(c))$ は連結．"
+    "tex": "どの場合も，考えている集合は，固有値の重複度によって有限個の部分に分かれる．固有値は決まった有限個の数で，行列のべき乗のトレースから重複度が決まり，トレースは連続なので，重複度は連結な集合の上で一定である．よって，各部分の連結成分を数えればよい．\n\n(1) $A^2=E$，${}^tAA=E$ から ${}^tA=A$ なので，$A$ は直交行列で対角化できる．$-1$ の重複度を $k$ とすると，この部分は $\\{PD_kP^{-1}\\mid P\\in O(n)\\}$（$D_k$ は $-1$ を $k$ 個，$1$ を $n-k$ 個並べた対角行列）である．対角成分が $\\pm1$ の対角行列 $Q$ で，$\\det Q=-1$ のものは $D_k$ と可換なので，$\\det P=-1$ のとき $P$ を $PQ$ に替えて，$P\\in SO(n)$ としてよい．よって，この部分は $SO(n)$ の連続写像による像で，連結である．成分は $k=0,1,\\dots,n$ の $\\boldsymbol{n+1}$ \\textbf{個}．$D_k$ と可換な直交行列は，$k$ 次と $n-k$ 次の直交行列を並べたものなので，次元は\n\\[\\frac{n(n-1)}2-\\frac{k(k-1)}2-\\frac{(n-k)(n-k-1)}2=\\boldsymbol{k(n-k)}.\\]\n\n(2) ユニタリ行列はユニタリ行列で対角化でき，固有値は $1$ の $q$ 乗根である．$q$ 個の $q$ 乗根の重複度 $(a_1,\\dots,a_q)$ を決めると，その部分は，1つの対角行列 $D$ による $\\{PDP^{-1}\\mid P\\in U(n)\\}$ で，$U(n)$ は連結だから，連結である．重複度の選び方は，$a_1+\\cdots+a_q=n$，$a_i\\ge0$ の解の個数で，$\\boldsymbol{\\binom{n+q-1}n}$ \\textbf{個}．\n\n(3) 固有値は $\\omega,\\overline\\omega$（$\\omega=e^{2\\pi i/3}$）だけなので，$A^2+A+E=O$．$J=\\frac1{\\sqrt3}(2A+E)$ とおくと，$J^2=\\frac13(4A^2+4A+E)=-E$．$PA=AP$ なら $PJ=JP$ である．$\\mathbb C^n$ で，$J$ の固有値 $i$ の固有空間を $V$ とすると，$J$ は実行列なので，$-i$ の固有空間は $\\overline V=\\{\\overline{\\mathbf v}\\mid\\mathbf v\\in V\\}$ で，$\\mathbb C^n=V\\oplus\\overline V$．$P$ は $V$，$\\overline V$ をそれぞれ自身に写し，$P$ も実行列なので，$\\overline V$ の上の行列式は，$V$ の上の行列式 $\\delta$ の共役である．よって $\\det P=\\delta\\overline\\delta>0$ で，$\\det P=\\pm1$ だから $\\det P=1$．\n\n(4) 用いてよい事実の $k$ ごとに分ける．その部分は，並べた行列 $R_k$ による $\\{PR_kP^{-1}\\mid P\\in O(n)\\}$ である．$0\\le2k\\le n$．\n\n・$2k<n$ のとき，$1$ を並べた部分の1か所だけを $-1$ とし，ほかの対角成分を $1$ とした対角行列は，行列式が $-1$ で，$R_k$ と可換である．(1) と同じように，この部分は連結である．\n\n・$2k=n$ のとき，$P\\in SO(n)$ によるものと，$\\det P=-1$ の $P$ によるものは，それぞれ連結である（後者は，$\\det Q=-1$ の $Q\\in O(n)$ を1つとり，$SO(n)$ の像 $\\{P(QR_kQ^{-1})P^{-1}\\}$ と書ける）．$PR_kP^{-1}=P'R_kP'^{-1}$ なら，$P'^{-1}P$ は $R_k$ と可換なので，(3) から $\\det P=\\det P'$．よって，2つは交わらない．どちらもコンパクトなので閉集合で，連結成分はちょうど2個である．\n\nよって，$n$ が奇数のとき，$k=0,1,\\dots,\\frac{n-1}2$ で $\\boldsymbol{\\frac{n+1}2}$ 個．偶数のとき，$k=0,\\dots,\\frac n2-1$ で $\\frac n2$ 個と，$k=\\frac n2$ で $2$ 個で，$\\boldsymbol{\\frac n2+2}$ 個である．"
    }
   ],
   "idea": {
-   "tex": "(1) $A$ は直交かつ対称．$k$ は連続な不変量（$\\mathrm{tr}A=n-2k$）．\n(2) $A\\mapsto\\mathrm{Ker}(A+I)$．$O(n)$ が推移的に作用し固定部分群は $O(k)\\times O(n-k)$．$\\dim=\\frac{n(n-1)}2-\\frac{k(k-1)}2-\\frac{(n-k)(n-k-1)}2$．\n(3) 各重複度で $U(n)/(U(a)\\times U(b)\\times U(c))$ は連結．"
+   "tex": "同じ固有値と重複度をもつものは，1つの行列に共役なものの全体になる．$O(n)$ は2つの連結成分をもつので，行列式が $-1$ で，その行列と可換なものがあるかどうかが問題になる．"
   },
   "methods": [],
   "tags": [
@@ -3111,23 +3111,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$S^1$ の写像 $f(\\theta)=\\theta+2\\sin\\theta$：臨界値 $\\frac{4\\pi}3-\\sqrt3,\\frac{2\\pi}3+\\sqrt3$ で正則値の逆像個数が 1 と 3，正則値だけを通る道は存在しない；閉でない部分多様体での延長不能性",
-  "topic": "$S^1$ の写像 $f(\\theta)=\\theta+2\\sin\\theta$：臨界値 $\\frac{4\\pi}3-\\sqrt3,\\frac{2\\pi}3+\\sqrt3$ で正則値の逆像個数が 1 と 3，正則値だけを通る道は存在しない；閉でない部分多様体での延長不能性",
+  "theme": "円周の写像 $\\theta\\mapsto\\theta+a\\sin\\theta$",
+  "topic": "円周の写像 $\\theta\\mapsto\\theta+a\\sin\\theta$",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $S=\\{(x,0)\\mid0<x<1\\}\\subset\\mathbb R^2$ 上の関数 $\\sin\\frac1x$ は $\\mathbb R^2$ 上の連続関数に延長できないことを示せ．閉部分多様体ならば滑らかに延長できることの証明の要点（管状近傍と 1 の分割）を述べよ．\n  \\item $f:S^1=\\mathbb R/2\\pi\\mathbb Z\\to S^1$，$f(\\theta)=\\theta+2\\sin\\theta$ の臨界点と臨界値を求めよ．\n  \\item 正則値 $y$ の逆像の個数を求め，逆像個数が異なる 2 つの正則値を正則値だけを通る道で結ぶことはできないことを示せ．\n\\end{enumerate}"
+   "tex": "$S^1=\\mathbb R/2\\pi\\mathbb Z$ とし，$a\\ge0$ に対し，$f_a:S^1\\to S^1$ を $f_a(\\theta)=\\theta+a\\sin\\theta$ で定める．$f_a^\\prime(\\theta)=0$ となる $\\theta$ を臨界点，その値を臨界値，臨界値でない点を正則値という．\n\\begin{enumerate}\n\\item $f_a$ が微分同相写像であるための，$a$ の条件を求めよ．また，$f_a$ が，微分同相写像でない同相写像となる $a$ をすべて求めよ．\n\\item $a=2$ とする．臨界値をすべて求め，$S^1$ の各点の逆像の点の個数を求めよ．\n\\item すべての $a\\ge0$ について，正則値の逆像の点の個数は奇数であることを示せ．\n\\item 任意の正の整数 $N$ に対し，$a$ を十分大きくとれば，逆像の点の個数が $N$ 以上である $f_a$ の正則値があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x\\to0$ で振動　(2) 臨界点 $\\frac{2\\pi}3,\\frac{4\\pi}3$，臨界値 $\\frac{2\\pi}3+\\sqrt3\\approx3.826$，$\\frac{4\\pi}3-\\sqrt3\\approx2.457$　(3) 区間 $(2.457,3.826)$ では 3 個，それ以外では 1 個"
+   "tex": "(1) $0\\le a<1$，$a=1$ (2) 臨界値は $\\dfrac{4\\pi}3-\\sqrt3$ と $\\dfrac{2\\pi}3+\\sqrt3$．$\\dfrac{4\\pi}3-\\sqrt3<y<\\dfrac{2\\pi}3+\\sqrt3$ では $3$ 個，2つの臨界値では $2$ 個，ほかでは $1$ 個 (3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $f'=1+2\\cos\\theta=0$．\n(3) 写像度 1 で，臨界値をまたぐごとに逆像が 2 個増減．正則値の集合上で逆像個数は局所定数（逆関数定理とコンパクト性）なので，道に沿って一定．"
+    "tex": "$F(\\theta)=\\theta+a\\sin\\theta$（$\\theta\\in\\mathbb R$）とすると，$F(\\theta+2\\pi)=F(\\theta)+2\\pi$ である．$y\\in\\mathbb R$ の類の，$f_a$ による逆像は，$F(\\theta)\\in y+2\\pi\\mathbb Z$ となる $\\theta$ の，$2\\pi\\mathbb Z$ による類の全体で，$2\\pi$ の整数倍をずらせば，$F(\\theta)=y$ となる $\\theta\\in\\mathbb R$ と1対1に対応する．よって，逆像の点の個数は，$F(\\theta)=y$ の $\\mathbb R$ での解の個数である．$\\cdots(*)$\n\n(1) $F'(\\theta)=1+a\\cos\\theta$ である．$0\\le a<1$ なら $F'>0$ で，$F$ は $\\mathbb R$ から $\\mathbb R$ への微分同相写像だから，$(*)$ から $f_a$ は全単射で，導関数が $0$ にならないので，微分同相写像である．$a=1$ なら，$F'\\ge0$ で，$F'=0$ となるのは $\\theta=\\pi+2\\pi l$（$l$ は整数）だけなので，$F$ は狭義に増加し，$f_1$ は連続な全単射で，コンパクト性から同相写像である．$f_1'(\\pi)=0$ なので微分同相写像でない．$a>1$ なら，$F'$ は正の値も負の値もとるので，$F$ は単調でなく，連続だから単射でない．よって，微分同相写像となるのは $\\boldsymbol{0\\le a<1}$，微分同相写像でない同相写像となるのは $\\boldsymbol{a=1}$ だけである．\n\n(2) $F'(\\theta)=1+2\\cos\\theta=0$ から，$0\\le\\theta<2\\pi$ では $\\theta=\\frac{2\\pi}3,\\frac{4\\pi}3$．$F$ は，$\\theta=\\frac{2\\pi}3$ で極大値 $M=\\frac{2\\pi}3+\\sqrt3=3.82\\cdots$，$\\theta=\\frac{4\\pi}3$ で極小値 $m=\\frac{4\\pi}3-\\sqrt3=2.45\\cdots$ をとり，これらが臨界値である．$F$ は，$\\left[-\\frac{2\\pi}3,\\frac{2\\pi}3\\right]$ で $m-2\\pi$ から $M$ まで増加し，$\\left[\\frac{2\\pi}3,\\frac{4\\pi}3\\right]$ で $M$ から $m$ まで減少し，$\\left[\\frac{4\\pi}3,\\frac{8\\pi}3\\right]$ で $m$ から $M+2\\pi$ まで増加する．極大値は $M+2\\pi l$，極小値は $m+2\\pi l$ で，$M<m+2\\pi$ である．よって，$M<y<m+2\\pi$ をみたす $y$ について $F(\\theta)=y$ の解は，$\\left(\\frac{4\\pi}3,\\frac{8\\pi}3\\right)$ に1つ，$m<y<M$ の $y$ については，3つの区間に1つずつ，$y=m,M$ では2つである（$\\theta<-\\frac{2\\pi}3$ では $F(\\theta)\\le M-2\\pi<m$，$\\theta>\\frac{8\\pi}3$ では $F(\\theta)\\ge m+2\\pi>M$ である）．よって，臨界値は $\\boldsymbol{\\frac{4\\pi}3-\\sqrt3}$ と $\\boldsymbol{\\frac{2\\pi}3+\\sqrt3}$ で，逆像の点の個数は，$\\boldsymbol{\\frac{4\\pi}3-\\sqrt3<y<\\frac{2\\pi}3+\\sqrt3}$ \\textbf{では} $\\boldsymbol3$ \\textbf{個，2つの臨界値では} $\\boldsymbol2$ \\textbf{個，ほかでは} $\\boldsymbol1$ \\textbf{個}である．\n\n(3) $y$ を正則値とする．$F(\\theta)=y$ の解は，$|\\theta-y|\\le a$ の範囲にあり，そこで $F'(\\theta)\\ne0$ なので孤立していて，有限個である．$\\theta\\to-\\infty$ で $F(\\theta)-y<0$，$\\theta\\to\\infty$ で $F(\\theta)-y>0$ で，$F(\\theta)-y$ は，各解の前後で符号を変え，解と解の間では符号を変えない．よって，解の個数は奇数である．\n\n(4) $a>1$ とする．$F'(\\theta)=0$ となる $\\theta_1\\in\\left(\\frac\\pi2,\\pi\\right)$，$\\cos\\theta_1=-\\frac1a$ について，$M=F(\\theta_1)=\\theta_1+\\sqrt{a^2-1}$ は極大値，$m=F(2\\pi-\\theta_1)=2\\pi-M$ は極小値である．$M-m=2M-2\\pi\\ge2\\sqrt{a^2-1}-\\pi$ は，$a\\to\\infty$ で限りなく大きくなる．$M-m>2\\pi N$ となるように $a$ をとる．$m+2\\pi N<y<M$ をみたす正則値 $y$ をとる（臨界値は，$\\mathbb R$ では $M+2\\pi l,m+2\\pi l$ だけなので，とれる）．$l=0,1,\\dots,N-1$ について，$m+2\\pi l<y<M+2\\pi l$ なので，中間値の定理から，$F(\\theta)=y$ の解が，極大点 $\\theta_1+2\\pi l$ と極小点 $2\\pi-\\theta_1+2\\pi l$ の間にある．これらは互いに異なるので，$(*)$ から，逆像の点の個数は $N$ 以上である．"
    }
   ],
   "idea": {
-   "tex": "(2) $f'=1+2\\cos\\theta=0$．\n(3) 写像度 1 で，臨界値をまたぐごとに逆像が 2 個増減．正則値の集合上で逆像個数は局所定数（逆関数定理とコンパクト性）なので，道に沿って一定．"
+   "tex": "$F(\\theta)=\\theta+a\\sin\\theta$ を $\\mathbb R$ の上の関数とみて，$\\mathbb R$ での $F(\\theta)=y$ の解の個数を数える．(4) では，$F$ の極大値と極小値の差が，$a$ とともにいくらでも大きくなることを使う．"
   },
   "methods": [],
   "tags": [
@@ -3158,23 +3158,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "行列群上のトレース関数の臨界点：$SL(2,\\mathbb R)$ では $\\pm I$，$SO(3)$ では $I$ と $\\pi$ 回転全体 $\\cong\\mathbb RP^2$（値 $3,-1$）",
-  "topic": "行列群上のトレース関数の臨界点：$SL(2,\\mathbb R)$ では $\\pm I$，$SO(3)$ では $I$ と $\\pi$ 回転全体 $\\cong\\mathbb RP^2$（値 $3,-1$）",
+  "theme": "行列の群の上のトレースの臨界点",
+  "topic": "行列の群の上のトレースの臨界点",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $G=SL(n,\\mathbb R)$ の $g$ での接空間は $\\{gX\\mid\\mathrm{tr}X=0\\}$ であることを示せ．\n  \\item $F(g)=\\mathrm{tr}\\,g$ の $SL(2,\\mathbb R)$ 上の臨界点は $\\pm I$ のみであることを示せ．\n  \\item $SO(3)$ 上で $F(g)=\\mathrm{tr}\\,g$ の臨界点は $g$ が対称のとき，すなわち $g=I$ または $\\pi$ 回転のときであることを示し，臨界値と臨界点集合を求めよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とする．多様体の上の $C^\\infty$ 級関数 $h$ の，微分 $dh$ が $0$ になる点を臨界点という．\n\\begin{enumerate}\n\\item $SL(n,\\mathbb R)$ の点 $g$ での接空間は，$\\{gX\\mid X\\text{ は }n\\text{ 次の実行列で，}\\operatorname{tr}X=0\\}$ であることを示せ．\n\\item $SL(n,\\mathbb R)$ の上の関数 $h(g)=\\operatorname{tr}g$ の臨界点をすべて求めよ．\n\\item $SO(3)$ の上の関数 $h(g)=\\operatorname{tr}g$ の臨界点の全体と，臨界点での値を求めよ．また，臨界点の全体は，1点と，$\\mathbb{RP}^2$ と同相な集合との和であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $g=I$（値 3）と $\\pi$ 回転全体 $\\cong\\mathbb RP^2$（値 $-1$）"
+   "tex": "(1) 証明 (2) $n$ が奇数なら $I$ だけ，偶数なら $\\pm I$ (3) $I$（値 $3$）と，角 $\\pi$ の回転の全体（値 $-1$），証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\det(g(I+tX))=1+t\\,\\mathrm{tr}X+O(t^2)$．\n(2) $\\mathrm{tr}(gX)=0\\ \\forall X\\ (\\mathrm{tr}X=0)\\iff g$ はスカラー，$\\det=1$ で $\\pm I$．\n(3) 接空間 $\\{gX\\mid X^T=-X\\}$，$\\mathrm{tr}(gX)=0\\ \\forall X\\iff g$ 対称．対称直交行列は固有値 $\\pm1$，$\\det=1$ から $I$ か固有値 $(1,-1,-1)$．"
+    "tex": "(1) $n$ 次の実行列の空間で，$g\\in SL(n,\\mathbb R)$ と行列 $X$ について\n\\[\\det(g+tgX)=\\det g\\cdot\\det(I+tX)=1+t\\operatorname{tr}X+O(t^2).\\]\nよって，$\\det$ の $g$ での微分は $gX\\mapsto\\operatorname{tr}X$ で，$0$ でない．$g$ は正則なので，すべての行列は $gX$ の形に書ける．したがって，$1$ は $\\det$ の正則値で，$SL(n,\\mathbb R)=\\det^{-1}(1)$ の接空間は微分の核 $\\{gX\\mid\\operatorname{tr}X=0\\}$ である．\n\n(2) $h$ は線形なので，$dh_g(gX)=\\operatorname{tr}(gX)$．(1) から，$g$ が臨界点であることは，$\\operatorname{tr}X=0$ となるすべての $X$ で $\\operatorname{tr}(gX)=0$ となることである．$E_{ij}$ を $(i,j)$ 成分だけが $1$ の行列とすると，$X=E_{ij}$（$i\\ne j$）で $g_{ji}=0$，$X=E_{ii}-E_{jj}$ で $g_{ii}=g_{jj}$．よって $g=cI$ で，$\\det g=c^n=1$．逆に，$g=cI$ なら $\\operatorname{tr}(gX)=c\\operatorname{tr}X=0$．したがって，臨界点は，$n$ が奇数なら $\\boldsymbol{g=I}$ だけ，偶数なら $\\boldsymbol{g=\\pm I}$ である．\n\n(3) $SO(3)$ の $g$ での接空間は，$\\{gX\\mid X^{\\mathsf T}=-X\\}$ である．$X=E_{ij}-E_{ji}$（$i<j$）は交代行列の空間の基底で，$\\operatorname{tr}(gX)=g_{ji}-g_{ij}$ なので，$g$ が臨界点であることは，$g$ が対称行列であることと同値である．\n\n対称な直交行列の固有値は $\\pm1$ で，直交行列で対角化でき，$\\det g=1$ だから，固有値は $1,1,1$ か $1,-1,-1$ である．前者は $g=I$．後者は，固有値 $1$ の単位固有ベクトルを $u$ とすると，$u$ を軸とする角 $\\pi$ の回転である．よって，臨界点は，$\\boldsymbol{g=I}$（値 $\\boldsymbol3$）と，角 $\\pi$ の回転の全体 $R$（値 $1-1-1=\\boldsymbol{-1}$）である．\n\n$u$ を軸とする角 $\\pi$ の回転は，$g=2uu^{\\mathsf T}-I$ と書ける．$u$ と $-u$ は同じ $g$ を与え，$g$ の固有値 $1$ の固有空間は $u$ の張る直線なので，$\\{\\pm u\\}\\mapsto2uu^{\\mathsf T}-I$ は $S^2/\\{\\pm1\\}=\\mathbb{RP}^2$ から $R$ への連続な全単射である．$\\mathbb{RP}^2$ はコンパクトで，$R$ はハウスドルフだから，これは同相写像である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\det(g(I+tX))=1+t\\,\\mathrm{tr}X+O(t^2)$．\n(2) $\\mathrm{tr}(gX)=0\\ \\forall X\\ (\\mathrm{tr}X=0)\\iff g$ はスカラー，$\\det=1$ で $\\pm I$．\n(3) 接空間 $\\{gX\\mid X^T=-X\\}$，$\\mathrm{tr}(gX)=0\\ \\forall X\\iff g$ 対称．対称直交行列は固有値 $\\pm1$，$\\det=1$ から $I$ か固有値 $(1,-1,-1)$．"
+   "tex": "接ベクトルを $gX$ と書くと，トレースの微分は $\\operatorname{tr}(gX)$ である．これが，許されるすべての $X$ で $0$ になることは，$g$ が $X$ の空間と「直交」することを表し，$g$ の形が決まる．"
   },
   "methods": [],
   "tags": [
@@ -3440,23 +3440,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "曲面 $x^4+y^4+z^4=1$ 上のモース関数 $x^2+y^2+z^2$：臨界値 $1,\\sqrt2,\\sqrt3$（個数 6,12,8），$\\chi=6-12+8=2$",
-  "topic": "曲面 $x^4+y^4+z^4=1$ 上のモース関数 $x^2+y^2+z^2$：臨界値 $1,\\sqrt2,\\sqrt3$（個数 6,12,8），$\\chi=6-12+8=2$",
+  "theme": "曲面 $x^4+y^4+z^4=1$ の上のモース関数",
+  "topic": "曲面 $x^4+y^4+z^4=1$ の上のモース関数",
   "statement": {
-   "tex": "$S=\\{x^4+y^4+z^4=1\\}\\subset\\mathbb R^3$，$f=x^2+y^2+z^2$ とする．\n\\begin{enumerate}\n  \\item $S$ はコンパクトな向き付け可能曲面であり，$S^2$ と微分同相であることを示せ（原点からの放射状射影）．\n  \\item ラグランジュの未定乗数法で $f|_S$ の臨界点をすべて求め，臨界値を答えよ．\n  \\item 各臨界点の指数を決定し，$\\chi(S)$ を計算せよ．\n\\end{enumerate}"
+   "tex": "$S=\\{(x,y,z)\\in\\mathbb R^3\\mid x^4+y^4+z^4=1\\}$ とし，$f=x^2+y^2+z^2$ を $S$ に制限した関数を考える．\n\\begin{enumerate}\n\\item $S$ はコンパクトな滑らかな曲面で，$S^2$ と微分同相であることを示せ．\n\\item $f|_S$ の臨界点をすべて求め，それぞれの臨界値を答えよ．\n\\item $f|_S$ の臨界点がすべて非退化であることを示して指数を求め，これを用いて $S$ のオイラー標数を計算せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 非零座標が $k$ 個で絶対値が等しい点：$k=1$ で 6 点（値 1），$k=2$ で 12 点（$\\sqrt2$），$k=3$ で 8 点（$\\sqrt3$）　(3) 指数 0,1,2；$\\chi=6-12+8=2$"
+   "tex": "(1) 証明 (2) $0$ でない座標が $k$ 個あり，その絶対値がすべて $k^{-1/4}$ の点．$k=1,2,3$ で順に $6,12,8$ 個，臨界値は $1,\\sqrt2,\\sqrt3$ (3) 指数は順に $0,1,2$，$\\chi(S)=2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $2x=4\\lambda x^3$ などから各非零座標で $x^2=\\frac1{2\\lambda}$ 共通，$kx^4=1$．\n(3) 最小・鞍点・最大（$f=r^2$，原点からの距離）．"
+    "tex": "$g=x^4+y^4+z^4$ とおく．\n\n(1) $\\nabla g=4(x^3,y^3,z^3)$ は，$S$ の上で $0$ にならない（$0$ なら $g=0$）．よって，$S$ は滑らかな曲面である．$S$ は閉集合で，各座標の絶対値が $1$ 以下だから，コンパクトである．\n\n$\\Phi:S\\to S^2$ を $\\Phi(p)=\\frac p{|p|}$，$\\Psi:S^2\\to S$ を $\\Psi(q)=g(q)^{-1/4}q$ とする．$q\\ne0$ で $g(q)>0$ なので，どちらも滑らかである．$g(cq)=c^4g(q)$ から $\\Psi(q)\\in S$ で，$p$ と $\\Phi(p)$ は同じ半直線の上にあり，各半直線は $S$ とも $S^2$ とも1点で交わるので，$\\Phi$ と $\\Psi$ は互いに逆写像である．よって，$S$ は $S^2$ と微分同相である．\n\n(2) $p\\in S$ が臨界点であるための条件は，$\\nabla f=\\lambda\\nabla g$ となる実数 $\\lambda$ があること，すなわち，各座標 $x_i$ について\n\\[2x_i=4\\lambda x_i^3,\\qquad x_i=0\\ \\text{または}\\ 2\\lambda x_i^2=1.\\]\nよって，$0$ でない座標の絶対値はすべて等しい．その個数を $k$ とすると，$g=1$ から $kx_i^4=1$，$x_i^2=\\frac1{\\sqrt k}$，$\\lambda=\\frac{\\sqrt k}2$．逆に，このような点は $S$ の上にあり，$\\lambda=\\frac{\\sqrt k}2$ として上の条件をみたすので，すべて臨界点である．臨界値は $f=k\\cdot\\frac1{\\sqrt k}=\\sqrt k$ である．個数は，$0$ でない座標の選び方と符号を数えて\n\n・$k=1$：$3\\cdot2=\\boldsymbol6$ 個，臨界値 $1$．\n\n・$k=2$：$3\\cdot4=\\boldsymbol{12}$ 個，臨界値 $\\sqrt2$．\n\n・$k=3$：$\\boldsymbol8$ 個，臨界値 $\\sqrt3$．\n\n(3) 臨界点 $p$ での $f|_S$ のヘッセ形式は，$f-\\lambda g$ の $\\mathbb R^3$ でのヘッセ行列を，接平面 $T_pS=\\{v\\mid\\sum x_i^3v_i=0\\}$ に制限したものである．$f-\\lambda g$ のヘッセ行列は対角行列で，成分は $2-12\\lambda x_i^2$．これは，$x_i=0$ なら $2$，$x_i\\ne0$ なら $2-6=-4$ である．\n\n・$k=1$：接平面は，$0$ である2つの座標の方向で張られる．2次形式は $2v_i^2+2v_j^2$ なので，指数は $\\boldsymbol0$．\n\n・$k=2$：$x_1,x_2\\ne0$，$x_3=0$ とすると，接平面は $(0,0,1)$ と，$x_1^3v_1+x_2^3v_2=0$ をみたす $(v_1,v_2,0)$ で張られる．2次形式は $-4(v_1^2+v_2^2)+2v_3^2$ なので，指数は $\\boldsymbol1$．ほかの場合も同じである．\n\n・$k=3$：2次形式は $-4(v_1^2+v_2^2+v_3^2)$ で，接平面の上で負定値だから，指数は $\\boldsymbol2$．\n\nどの場合も非退化なので，モース理論により\n\\[\\chi(S)=\\sum(-1)^{\\text{指数}}=6-12+8=\\boldsymbol2.\\]\nこれは，(1) の $S\\cong S^2$ と合う．"
    }
   ],
   "idea": {
-   "tex": "(2) $2x=4\\lambda x^3$ などから各非零座標で $x^2=\\frac1{2\\lambda}$ 共通，$kx^4=1$．\n(3) 最小・鞍点・最大（$f=r^2$，原点からの距離）．"
+   "tex": "$f$ は原点からの距離の2乗なので，立方体に似た曲面 $S$ の，面の中心・辺の中点・頂点にあたる所が臨界点になる．指数は，ラグランジュの未定乗数を使った2次形式を，接平面に制限して調べる．"
   },
   "methods": [],
   "tags": [
@@ -3581,23 +3581,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$SO(n)\\to S^{n-1}$（第 1 列）の切断 $\\iff$ $TS^{n-1}$ の自明化：$n=2,4$ で存在（$n=4$ は四元数），$n=3$ では毛玉の定理で存在しない",
-  "topic": "$SO(n)\\to S^{n-1}$（第 1 列）の切断 $\\iff$ $TS^{n-1}$ の自明化：$n=2,4$ で存在（$n=4$ は四元数），$n=3$ では毛玉の定理で存在しない",
+  "theme": "$SO(n)$ から球面への写像の切断",
+  "topic": "$SO(n)$ から球面への写像の切断",
   "statement": {
-   "tex": "$p:SO(n)\\to S^{n-1}$ を第 1 列への写像とする．\n\\begin{enumerate}\n  \\item $p$ の切断 $s$ が存在すること（$p\\circ s=\\mathrm{id}$）と，$S^{n-1}$ 上に各点で 1 次独立な $n-1$ 本の接ベクトル場が存在することが同値であることを示せ．\n  \\item $n=2$ と $n=4$ で切断を構成せよ．\n  \\item $n=3$ では切断が存在しないことを示せ．\n  \\item $p$ のファイバーが $SO(n-1)$ と同相であることを示せ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とし，$p:SO(n)\\to S^{n-1}$ を，行列にその第1列を対応させる写像とする．連続写像 $s:S^{n-1}\\to SO(n)$ で，$p\\circ s$ が恒等写像となるものを，$p$ の切断という．偶数次元の球面 $S^{2k}$（$k\\ge1$）の上には，どの点でも $0$ にならない連続な接ベクトル場がないことを用いてよい．\n\\begin{enumerate}\n\\item $p$ の切断があることと，$S^{n-1}$ の上に，どの点でも1次独立な $n-1$ 個の連続な接ベクトル場があることは，同値であることを示せ．\n\\item $n\\ge3$ が奇数なら，$p$ の切断はないことを示せ．\n\\item $n=4$ のとき，$p$ の切断を1つ求めよ．\n\\item $p$ の切断があれば，$SO(n)$ は $S^{n-1}\\times SO(n-1)$ と同相であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $s(v)$ の第 2〜$n$ 列が接ベクトル場（グラム＝シュミットで逆）　(2) $n=2$：$v\\mapsto\\begin{pmatrix}v_1&-v_2\\\\v_2&v_1\\end{pmatrix}$；$n=4$：$v\\mapsto(v,iv,jv,kv)$　(3) 毛玉の定理　(4) 第 1 列を固定する回転"
+   "tex": "(1)(2)(4) 証明 (3) $s(a,b,c,d)=\\begin{pmatrix}a&-b&-c&-d\\\\b&a&d&-c\\\\c&-d&a&b\\\\d&c&-b&a\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $s(v)e_1=v$，$s(v)e_k\\perp v$．逆に 1 次独立な場を正規直交化し向きを調整．"
+    "tex": "$v\\in S^{n-1}$ での接空間は，$v$ と直交するベクトルの全体である．\n\n(1) $s$ を切断とすると，$s(v)$ の第2列から第 $n$ 列は，$v$ と直交し，1次独立で，$v$ について連続なので，求める接ベクトル場である．\n\n逆に，$w_2,\\dots,w_n$ をそのような接ベクトル場とする．各点でシュミットの正規直交化を行うと，連続性を保ったまま，正規直交であるとしてよい．$v,w_2(v),\\dots,w_n(v)$ を列とする行列は直交行列で，その行列式は，$S^{n-1}$ の上の $\\pm1$ の値をとる連続関数である．$n\\ge2$ で $S^{n-1}$ は連結だから，行列式は一定である．$-1$ なら $w_n$ を $-w_n$ に替えれば $1$ になり，切断が得られる．\n\n(2) $n\\ge3$ が奇数なら，$S^{n-1}$ は偶数次元の球面なので，どの点でも $0$ にならない連続な接ベクトル場はない．切断があれば，(1) から，どの点でも1次独立な，とくに $0$ にならない接ベクトル場があることになり，矛盾する．\n\n(3) $v=(a,b,c,d)\\in S^3$ を四元数 $a+bi+cj+dk$ とみて，左から $i,j,k$ を掛けると\n\\[iv=(-b,a,-d,c),\\qquad jv=(-c,d,a,-b),\\qquad kv=(-d,-c,b,a).\\]\nこれらと $v$ を列とする行列\n\\[\\boldsymbol{s(v)=\\begin{pmatrix}a&-b&-c&-d\\\\b&a&d&-c\\\\c&-d&a&b\\\\d&c&-b&a\\end{pmatrix}}\\]\nの列は，どの2つも直交し，長さは $1$ である．行列式は $S^3$ の上で連続で $\\pm1$ の値をとり，$v=(1,0,0,0)$ では $s(v)$ は単位行列だから，つねに $1$ である．よって，$s$ は切断である．\n\n(4) $B\\in SO(n-1)$ に対し，$\\widehat B=\\begin{pmatrix}1&0\\\\0&B\\end{pmatrix}\\in SO(n)$ とおく．第1列が $e_1=(1,0,\\dots,0)$ である $SO(n)$ の元は，直交性から第1行も $(1,0,\\dots,0)$ なので，$\\widehat B$ の形である．$s$ を切断とし\n\\[\\Psi:S^{n-1}\\times SO(n-1)\\to SO(n),\\qquad\\Psi(v,B)=s(v)\\widehat B\\]\nとする．$\\Psi$ は連続である．$A\\in SO(n)$ に対し，$v=p(A)$ とすると，$s(v)^{-1}A$ の第1列は $s(v)^{-1}v=e_1$ なので，$s(v)^{-1}A=\\widehat B$ となる $B$ がただ1つあり，$A$ に $(v,B)$ を対応させる写像は連続である．$\\Psi(v,B)$ の第1列は $s(v)e_1=v$ なので，この写像は $\\Psi$ の逆写像である．よって，$\\Psi$ は同相写像である．"
    }
   ],
   "idea": {
-   "tex": "(1) $s(v)e_1=v$，$s(v)e_k\\perp v$．逆に 1 次独立な場を正規直交化し向きを調整．"
+   "tex": "第1列が $v$ である直交行列の残りの列は，$v$ と直交する，すなわち $v$ での接ベクトルである．$n=4$ では，四元数の $i,j,k$ を掛けると，$v$ と直交するベクトルが得られる．"
   },
   "methods": [],
   "tags": [
@@ -3722,23 +3722,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 45,
-  "theme": "$SU(2)\\cong S^3$ 上の平方写像 $X\\mapsto X^2$：$I$ は正則値（逆像 $\\pm I$），$-I$ の逆像はトレース 0 の元全体（2 次元球面）で正則値でない，写像度 2",
-  "topic": "$SU(2)\\cong S^3$ 上の平方写像 $X\\mapsto X^2$：$I$ は正則値（逆像 $\\pm I$），$-I$ の逆像はトレース 0 の元全体（2 次元球面）で正則値でない，写像度 2",
+  "theme": "$SU(2)$ のべき乗の写像の写像度",
+  "topic": "$SU(2)$ のべき乗の写像の写像度",
   "statement": {
-   "tex": "$f:SU(2)\\to SU(2)$，$f(X)=X^2$ とする．\n\\begin{enumerate}\n  \\item $f^{-1}(I)=\\{\\pm I\\}$ と $f^{-1}(-I)=\\{X\\mid\\mathrm{tr}X=0\\}\\cong S^2$ を示せ．\n  \\item $\\pm I$ での微分 $df(H)=\\pm2H$（左移動で同一視）を示し，$I$ が正則値であることを示せ．\n  \\item $-I$ は正則値でないことを示せ．\n  \\item $f$ の写像度を求めよ．\n\\end{enumerate}"
+   "tex": "$SU(2)$ は，向きのついた3次元閉多様体（$S^3$ と微分同相）である．$k\\ge1$ に対し，$f_k:SU(2)\\to SU(2)$，$f_k(X)=X^k$ とする．$\\mathfrak g$ を，トレースが $0$ の2次の歪エルミート行列の全体（3次元の実ベクトル空間）とし，$X$ での接ベクトルを $XA$（$A\\in\\mathfrak g$）と表して，各点の接空間を $\\mathfrak g$ と同一視する．$SU(2)$ の向きは，この同一視が $\\mathfrak g$ の1つの向きと合うように決める．\n\\begin{enumerate}\n\\item $f_2^{-1}(I)$ と $f_2^{-1}(-I)$ を求めよ．\n\\item $f_k$ の $X$ での微分は，上の同一視のもとで，$A\\mapsto\\displaystyle\\sum_{j=0}^{k-1}X^{-j}AX^j$ であることを示せ．\n\\item $-I$ は $f_2$ の正則値でないことを示せ．\n\\item $f_k$ の写像度を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 固有値 $e^{\\pm i\\theta}$，$X^2=-I\\iff\\theta=\\frac\\pi2$　(2) 確認　(3) 逆像が 2 次元で余次元が合わない　(4) 2"
+   "tex": "(1) $f_2^{-1}(I)=\\{I,-I\\}$，$f_2^{-1}(-I)$ はトレースが $0$ の元の全体 (2)(3) 証明 (4) $k$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(4) 正則値 $I$ の逆像 2 点がともに符号 $+1$（$\\det(\\pm2\\,\\mathrm{id})>0$ on 3 次元）．"
+    "tex": "$X\\in SU(2)$ の固有値は $e^{i\\theta},e^{-i\\theta}$ で，$X$ はユニタリ行列で対角化できる．\n\n(1) $X^2=I$ なら $e^{2i\\theta}=1$ なので，固有値は $1,1$ か $-1,-1$ で，対角化できるから $X=\\pm I$．よって $\\boldsymbol{f_2^{-1}(I)=\\{I,-I\\}}$．$X^2=-I$ は，$e^{2i\\theta}=-1$，すなわち固有値が $i,-i$ であることと同値で，これは $\\operatorname{tr}X=2\\cos\\theta=0$ と同値である．よって，$f_2^{-1}(-I)$ は，\\textbf{トレースが0の元の全体}である．\n\n(2) $X_t=Xe^{tA}$ とすると，$t=0$ での速度は $XA$ である．積の微分から\n\\[\\frac d{dt}X_t^k\\Big|_{t=0}=\\sum_{i=1}^{k}X^iAX^{k-i}=X^k\\sum_{i=1}^kX^{-(k-i)}AX^{k-i}=X^k\\sum_{j=0}^{k-1}X^{-j}AX^j.\\]\nこれは，$X^k$ での接ベクトルで，$\\mathfrak g$ の元 $\\sum_{j=0}^{k-1}X^{-j}AX^j$ に対応する．\n\n(3) $X=\\begin{pmatrix}i&0\\\\0&-i\\end{pmatrix}$ とすると，$X^2=-I$．$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\in\\mathfrak g$ では，$X^{-1}AX=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}=-A$ なので，$A+X^{-1}AX=0$．よって，(2) から，$f_2$ の $X$ での微分は同型でなく，$-I$ は正則値でない．\n\n(4) $0<\\beta<\\pi$ とし，$D=\\begin{pmatrix}e^{i\\beta}&0\\\\0&e^{-i\\beta}\\end{pmatrix}$ とする．$X^k=D$ なら，$X$ は $D$ と交換し，$D$ の2つの固有値は異なるので，$X$ も対角行列である．$X=\\begin{pmatrix}e^{i\\theta}&0\\\\0&e^{-i\\theta}\\end{pmatrix}$ とすると，$k\\theta\\equiv\\beta\\pmod{2\\pi}$ で，$X$ はちょうど $k$ 個ある．\n\nこのような $X$ での微分を調べる．$\\mathfrak g$ の元は $A=\\begin{pmatrix}ia&w\\\\-\\overline w&-ia\\end{pmatrix}$（$a\\in\\mathbb R$，$w\\in\\mathbb C$）と書け，$X^{-j}AX^j$ は，$a$ を変えず，$w$ を $e^{-2ij\\theta}w$ に変える．よって，(2) の写像は，$a$ を $ka$ に，$w$ を $\\left(\\sum_{j=0}^{k-1}e^{-2ij\\theta}\\right)w$ に写す．$e^{2ik\\theta}=e^{2i\\beta}\\ne1$ なので，$e^{-2i\\theta}\\ne1$ で\n\\[\\sum_{j=0}^{k-1}e^{-2ij\\theta}=\\frac{1-e^{-2ik\\theta}}{1-e^{-2i\\theta}}\\ne0.\\]\n$0$ でない複素数 $\\gamma$ を掛ける写像の，実2次元の写像としての行列式は $|\\gamma|^2>0$ なので，微分の行列式は $k|\\gamma|^2>0$ である．したがって，$D$ は正則値で，逆像の $k$ 個の点での符号はすべて $+1$ だから，写像度は $\\boldsymbol k$ である．"
    }
   ],
   "idea": {
-   "tex": "(4) 正則値 $I$ の逆像 2 点がともに符号 $+1$（$\\det(\\pm2\\,\\mathrm{id})>0$ on 3 次元）．"
+   "tex": "対角行列 $D\\ne\\pm I$ をとると，$X^k=D$ の解はすべて対角行列で，$k$ 個ある．対角行列 $X$ では，(2) の写像は，対角成分の方向と，それに直交する平面に分かれ，平面では回転と拡大になるので，向きを保つ．"
   },
   "methods": [],
   "tags": [
@@ -4568,23 +4568,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "引き戻しの単射性：全射なら沈め込みでなくてもサードの定理で形式の引き戻しは単射，非全射の包含では不成立，コホモロジーではホップ写像 $S^3\\to S^2$ で $H^2$ が消える",
-  "topic": "引き戻しの単射性：全射なら沈め込みでなくてもサードの定理で形式の引き戻しは単射，非全射の包含では不成立，コホモロジーではホップ写像 $S^3\\to S^2$ で $H^2$ が消える",
+  "theme": "微分形式の引き戻しの単射性",
+  "topic": "微分形式の引き戻しの単射性",
   "statement": {
-   "tex": "$F:M\\to N$ を滑らかな写像とする．\n\\begin{enumerate}\n  \\item $F$ が全射なら（沈め込みでなくても）$F^*:\\Omega^k(N)\\to\\Omega^k(M)$ は単射であることをサードの定理で示せ．\n  \\item 全射でないと単射性が崩れる例を挙げよ．\n  \\item 全射な沈め込みでも，コホモロジーでの $F^*:H^k_{dR}(N)\\to H^k_{dR}(M)$ が単射とは限らない例を挙げよ．\n\\end{enumerate}"
+   "tex": "多様体は，境界をもたない $C^\\infty$ 級の多様体で，可算個の開集合からなる開集合の基をもつとし，写像と微分形式は $C^\\infty$ 級とする．$M,N$ を空でない多様体，$F:M\\to N$ を写像とし，$N$ の上の $k$ 次微分形式の全体を $\\Omega^k(N)$，ド・ラームコホモロジー群を $H^k(N)$ とする．サードの定理により，$F$ の正則値の全体は $N$ で稠密である．\n\\begin{enumerate}\n\\item $F$ が全射なら，すべての $k$ について，$F^*:\\Omega^k(N)\\to\\Omega^k(M)$ は単射であることを示せ．\n\\item $F^*:\\Omega^0(N)\\to\\Omega^0(M)$ が単射であるための，$F(M)$ の条件を求めよ．\n\\item (2) の条件をみたすが，$F^*:\\Omega^1(N)\\to\\Omega^1(M)$ が単射でない $F$ の例を挙げよ．\n\\item $F$ が全射であるが，ある $k$ について $F^*:H^k(N)\\to H^k(M)$ が単射でない $F$ の例を挙げよ．また，$M,N$ が，向きのついた $n$ 次元の連結な閉多様体で，$F$ の写像度が $0$ でないとき，すべての $k$ について $F^*:H^k(N)\\to H^k(M)$ は単射であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 下の解説　(2) $(0,1)\\hookrightarrow\\mathbb R$ と台が $[2,3]$ の 1 形式　(3) ホップ写像 $S^3\\to S^2$，$k=2$"
+   "tex": "(1) 証明 (2) $F(M)$ が $N$ で稠密であること (3) 例：$F:\\mathbb R\\to\\mathbb R^2/\\mathbb Z^2$，$F(t)=(t,\\sqrt2t)$ (4) 例：$F:\\mathbb R\\to S^1$，$F(t)=(\\cos t,\\sin t)$，$k=1$．証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 正則値は稠密で，全射性から各正則値の逆像に点があり，そこで $dF$ は全射．$F^*\\omega=0$ なら正則値で $\\omega=0$，連続性で $\\omega\\equiv0$．\n(3) $H^2(S^2)=\\mathbb R$，$H^2(S^3)=0$．"
+    "tex": "(1) $F^*\\omega=0$ とする．$q\\in N$ を正則値とすると，$F$ は全射なので，$F(p)=q$ となる $p$ があり，$dF_p:T_pM\\to T_qN$ は全射である．任意の $v_1,\\dots,v_k\\in T_qN$ に対し，$dF_p(u_i)=v_i$ となる $u_i$ をとると，$\\omega_q(v_1,\\dots,v_k)=(F^*\\omega)_p(u_1,\\dots,u_k)=0$ なので，$\\omega_q=0$ である（$k=0$ のときは，$\\omega(q)=(F^*\\omega)(p)=0$ である）．正則値の全体は稠密で，$\\omega$ は連続なので，$\\omega=0$ である．\n\n(2) $F(M)$ が稠密とする．$F^*h=h\\circ F=0$ なら，$h$ は $F(M)$ の上で $0$ で，連続性から $h=0$ である．$F(M)$ が稠密でなければ，$F(M)$ と交わらない空でない開集合があり，その中に台をもつ，$0$ でない $C^\\infty$ 級の関数 $h$ をとると，$F^*h=0$ なので，単射でない．よって，条件は\\textbf{$\\boldsymbol{F(M)}$ が $\\boldsymbol N$ で稠密であること}である．\n\n(3) $\\boldsymbol{F:\\mathbb R\\to\\mathbb R^2/\\mathbb Z^2}$，$\\boldsymbol{F(t)=(t,\\sqrt2t)}$ とする．$\\sqrt2$ は無理数なので，整数 $m$ について $F(x+m)=(x,\\sqrt2x+\\sqrt2m)$ の第2成分は，$m$ を動かすと $\\mathbb R/\\mathbb Z$ で稠密である．よって，$F$ の像は稠密である．$\\mathbb R^2/\\mathbb Z^2$ の座標を $(x,y)$ とし，$\\omega=dy-\\sqrt2\\,dx$ とすると，$\\omega\\ne0$ で，$F^*\\omega=\\sqrt2\\,dt-\\sqrt2\\,dt=0$ である．\n\n(4) $\\boldsymbol{F:\\mathbb R\\to S^1}$，$\\boldsymbol{F(t)=(\\cos t,\\sin t)}$ は全射で，$H^1(S^1)\\cong\\mathbb R$，$H^1(\\mathbb R)=0$ なので，$k=1$ で単射でない．\n\n$F$ の写像度を $\\delta\\ne0$ とし，$\\omega$ を $N$ の上の $k$ 次の閉形式で，$H^k(N)$ での類が $0$ でないものとする．ポアンカレの双対定理から，$\\int_N\\omega\\wedge\\eta\\ne0$ となる $n-k$ 次の閉形式 $\\eta$ がある．$F^*\\omega=d\\beta$ とすると，$F^*\\eta$ は閉形式なので，ストークスの定理から\n\\[\\delta\\int_N\\omega\\wedge\\eta=\\int_MF^*\\omega\\wedge F^*\\eta=\\int_Md(\\beta\\wedge F^*\\eta)=0\\]\nとなって矛盾する．よって，$F^*\\omega$ の類は $0$ でなく，$F^*:H^k(N)\\to H^k(M)$ は単射である．"
    }
   ],
   "idea": {
-   "tex": "(1) 正則値は稠密で，全射性から各正則値の逆像に点があり，そこで $dF$ は全射．$F^*\\omega=0$ なら正則値で $\\omega=0$，連続性で $\\omega\\equiv0$．\n(3) $H^2(S^2)=\\mathbb R$，$H^2(S^3)=0$．"
+   "tex": "(1) では，正則値の逆像の点で，$dF$ が全射であることを使う．(3) では，トーラスの上の，傾きが無理数の直線を考える．(4) の後半では，ポアンカレの双対定理から，$\\displaystyle\\int_N\\omega\\wedge\\eta\\ne0$ となる閉形式 $\\eta$ をとる．"
   },
   "methods": [],
   "tags": [
@@ -4944,23 +4944,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb RP^2\\to\\mathbb R^4$，$[x:y:z]\\mapsto(x^2-y^2,xy,xz,yz)$（$S^2$ 上）ははめ込みで実は埋め込み；ヴェロネーゼ写像 $\\mathbb RP^2\\to\\mathbb RP^5$ もはめ込み",
-  "topic": "$\\mathbb RP^2\\to\\mathbb R^4$，$[x:y:z]\\mapsto(x^2-y^2,xy,xz,yz)$（$S^2$ 上）ははめ込みで実は埋め込み；ヴェロネーゼ写像 $\\mathbb RP^2\\to\\mathbb RP^5$ もはめ込み",
+  "theme": "射影平面から4次元空間への写像",
+  "topic": "射影平面から4次元空間への写像",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f(x,y,z)=(x^2-y^2,xy,xz,yz)$ が $S^2$ 上で対蹠点を同一視して $\\mathbb RP^2\\to\\mathbb R^4$ を定めることを示せ．\n  \\item $f$ のはめ込み性（$S^2$ の接空間上で階数 2）を示せ．\n  \\item 誘導される写像が単射であることを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $f(x,y,z)=(x^2-y^2,\\ xy,\\ xz,\\ yz)$ が，$S^2=\\{x^2+y^2+z^2=1\\}$ の対蹠点を同一視して，滑らかな写像 $\\bar f:\\mathbb{RP}^2\\to\\mathbb R^4$ を定めることを示せ．\n\\item $\\bar f$ がはめ込みであることを示せ．\n\\item $\\bar f$ が単射であることを示し，$\\bar f$ が埋め込みであることを導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 偶関数　(2)(3) 下の解説"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $Df$ を接ベクトルに制限した行列の階数を，$z=0$ と $z\\ne0$ で場合分け．数値的にも最小特異値は $\\frac12$ 程度で正．\n(3) $xz,yz,xy,x^2-y^2$ と $x^2+y^2+z^2=1$ から $(x,y,z)$ が符号を除いて決まる．"
+    "tex": "$\\zeta=x+iy$ とおくと，$\\zeta^2=(x^2-y^2)+2ixy$，$\\zeta z=xz+iyz$ なので，$f$ の値を知ることは，$(\\zeta^2,\\zeta z)$ の値を知ることと同じである．\n\n(1) $f$ の成分は2次の同次式なので $f(-p)=f(p)$．よって $\\bar f$ が定まる．射影 $\\pi:S^2\\to\\mathbb{RP}^2$ は局所微分同相で，$\\bar f\\circ\\pi=f|_{S^2}$ は滑らかだから，$\\bar f$ も滑らかである．\n\n(2) $\\pi$ は局所微分同相なので，$f|_{S^2}$ の微分が各点で単射であることを示せばよい．点 $(x,y,z)$ での接ベクトル $(a,b,c)$（$ax+by+cz=0$）が $df(a,b,c)=0$ をみたすとする．$\\eta=a+ib$ とおくと，$\\zeta^2$ と $\\zeta z$ の微分から\n\\[2\\zeta\\eta=0,\\qquad\\eta z+\\zeta c=0.\\]\n\n・$\\zeta=0$ のとき：$z=\\pm1$ なので，第2式から $\\eta=0$．接ベクトルの条件は $cz=0$ となり，$c=0$．\n\n・$\\zeta\\ne0$ のとき：第1式から $\\eta=0$，第2式から $\\zeta c=0$ で，$c=0$．\n\nどちらの場合も $(a,b,c)=0$ なので，微分は単射で，$\\bar f$ ははめ込みである．\n\n(3) $S^2$ の点 $(\\zeta,z)$，$(\\zeta',z')$ で $\\zeta^2=\\zeta'^2$，$\\zeta z=\\zeta'z'$ とする．$\\zeta'=\\pm\\zeta$ なので，必要なら $(\\zeta',z')$ を対蹠点に取りかえて，$\\zeta'=\\zeta$ としてよい（$\\zeta'z'$ は変わらない）．\n\n・$\\zeta\\ne0$ なら，$\\zeta z=\\zeta z'$ から $z=z'$．2点は一致する．\n\n・$\\zeta=0$ なら，$z,z'$ はどちらも $\\pm1$ なので，2点は同じか対蹠点である．\n\nよって $\\bar f$ は単射である．$\\mathbb{RP}^2$ はコンパクト，$\\mathbb R^4$ はハウスドルフなので，連続な単射 $\\bar f$ は像への同相写像で，(2) と合わせて埋め込みである．"
    }
   ],
   "idea": {
-   "tex": "(2) $Df$ を接ベクトルに制限した行列の階数を，$z=0$ と $z\\ne0$ で場合分け．数値的にも最小特異値は $\\frac12$ 程度で正．\n(3) $xz,yz,xy,x^2-y^2$ と $x^2+y^2+z^2=1$ から $(x,y,z)$ が符号を除いて決まる．"
+   "tex": "$\\zeta=x+iy$ とおくと，$f$ の成分は $\\zeta^2$ と $\\zeta z$ の実部・虚部（の定数倍）である．複素数の積が $0$ ならどちらかが $0$ という性質で，微分の核も，値が等しい点も調べられる．"
   },
   "methods": [],
   "tags": [
@@ -5884,23 +5884,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "立体射影による面積形式の引き戻し：$\\pi^*\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$ は外向きの面積形式の $-1$ 倍，$S^2\\setminus N$ 上で積分 $-4\\pi$，完全形式だが非コンパクトなので矛盾しない",
-  "topic": "立体射影による面積形式の引き戻し：$\\pi^*\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$ は外向きの面積形式の $-1$ 倍，$S^2\\setminus N$ 上で積分 $-4\\pi$，完全形式だが非コンパクトなので矛盾しない",
+  "theme": "立体射影と面積要素",
+  "topic": "立体射影と面積要素",
   "statement": {
-   "tex": "$\\pi(x,y,z)=\\left(\\frac x{1-z},\\frac y{1-z}\\right)$ を $S^2\\setminus\\{N\\}$ に制限し，$\\omega=\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}$ とする．\n\\begin{enumerate}\n  \\item $\\pi^*\\omega$ を外向きの面積形式 $dA$ で表せ．\n  \\item $\\int_{S^2\\setminus N}\\pi^*\\omega$ を求めよ．\n  \\item $\\omega$ は $\\mathbb R^2$ 上で完全なのに (2) が 0 でないのはなぜか．\n\\end{enumerate}"
+   "tex": "$S^2=\\{(x,y,z)\\mid x^2+y^2+z^2=1\\}$，$N=(0,0,1)$ とし，$\\pi:S^2\\setminus\\{N\\}\\to\\mathbb R^2$ を $\\pi(x,y,z)=\\left(\\dfrac x{1-z},\\dfrac y{1-z}\\right)$ で定める．$\\mathbb R^2$ の座標を $(u,v)$ とし\n\\[\\omega=\\frac{4\\,du\\wedge dv}{(1+u^2+v^2)^2}\\]\nとする．$S^2$ には，外向きの法線から定まる向きを入れ，その面積要素を $dA$ とする．球座標 $x=\\sin\\theta\\cos\\varphi$，$y=\\sin\\theta\\sin\\varphi$，$z=\\cos\\theta$ では，$dA=\\sin\\theta\\,d\\theta\\wedge d\\varphi$ である．\n\\begin{enumerate}\n\\item $\\pi^*\\omega$ を $dA$ で表し，$\\displaystyle\\int_{S^2\\setminus\\{N\\}}\\pi^*\\omega$ を求めよ．\n\\item $\\eta=\\dfrac{2(u\\,dv-v\\,du)}{1+u^2+v^2}$ とする．$d\\eta=\\omega$ を示し，原点を中心とする半径 $\\rho$ の円周を正の向きに1周する積分 $\\displaystyle\\int\\eta$ を求めよ．\n\\item $d\\xi=\\pi^*\\omega$ となる，$S^2\\setminus\\{N\\}$ の上の $C^\\infty$ 級の1次微分形式 $\\xi$ は，どれも，$S^2$ の上の $C^\\infty$ 級の1次微分形式に延長できないことを示せ．\n\\item $m\\ge1$ とし，$P(w)$ を，複素数を係数とする $m$ 次の多項式とする．$\\mathbb R^2$ を，$w=u+iv$ により $\\mathbb C$ とみて，$P$ を $\\mathbb R^2$ から $\\mathbb R^2$ への写像と考える．$\\displaystyle\\int_{\\mathbb R^2}P^*\\omega$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-dA$　(2) $-4\\pi$　(3) $S^2\\setminus N$ はコンパクトでなくストークスが使えない"
+   "tex": "(1) $\\pi^*\\omega=-dA$，$-4\\pi$ (2) 証明，$\\dfrac{4\\pi\\rho^2}{1+\\rho^2}$ (3) 証明 (4) $4\\pi m$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 球座標 $(\\theta,\\varphi)$ で $\\pi^*\\omega=-\\sin\\theta\\,d\\theta\\wedge d\\varphi$．立体射影は向きを逆にする．"
+    "tex": "(1) $\\frac{\\sin\\theta}{1-\\cos\\theta}=\\cot\\frac\\theta2$ なので，$\\rho=\\cot\\frac\\theta2$ とすると，$(u,v)=\\rho(\\cos\\varphi,\\sin\\varphi)$．$du\\wedge dv=\\rho\\,d\\rho\\wedge d\\varphi$，$1+\\rho^2=\\frac1{\\sin^2(\\theta/2)}$，$d\\rho=-\\frac{d\\theta}{2\\sin^2(\\theta/2)}$ から\n\\[\\pi^*\\omega=4\\sin^4\\frac\\theta2\\cdot\\cot\\frac\\theta2\\cdot\\left(-\\frac{1}{2\\sin^2(\\theta/2)}\\right)d\\theta\\wedge d\\varphi=-2\\sin\\frac\\theta2\\cos\\frac\\theta2\\,d\\theta\\wedge d\\varphi=-\\sin\\theta\\,d\\theta\\wedge d\\varphi.\\]\nよって，$0<\\theta<\\pi$ で $\\pi^*\\omega=-dA$ で，両辺は点 $(0,0,-1)$ でも連続だから，$S^2\\setminus\\{N\\}$ 全体で $\\boldsymbol{\\pi^*\\omega=-dA}$．1点の面積は $0$ なので，積分は $\\boldsymbol{-4\\pi}$ である．\n\n(2) $s=u^2+v^2$ とすると\n\\[d\\eta=\\frac{4\\,du\\wedge dv}{1+s}-\\frac{2(2u\\,du+2v\\,dv)\\wedge(u\\,dv-v\\,du)}{(1+s)^2}=\\frac{4\\,du\\wedge dv}{1+s}-\\frac{4s\\,du\\wedge dv}{(1+s)^2}=\\frac{4\\,du\\wedge dv}{(1+s)^2}=\\omega.\\]\n半径 $\\rho$ の円周の上では，$(u,v)=\\rho(\\cos\\varphi,\\sin\\varphi)$ から $u\\,dv-v\\,du=\\rho^2d\\varphi$ なので，積分は $\\frac{2\\rho^2}{1+\\rho^2}\\cdot2\\pi=\\boldsymbol{\\frac{4\\pi\\rho^2}{1+\\rho^2}}$．\n\n(3) $\\xi$ が，$S^2$ の上の $C^\\infty$ 級の1次微分形式 $\\tilde\\xi$ に延長できたとする．$S^2\\setminus\\{N\\}$ で $d\\tilde\\xi=\\pi^*\\omega=-dA$ で，両辺は $N$ でも連続だから，$S^2$ 全体で $d\\tilde\\xi=-dA$．$S^2$ はコンパクトで境界がないので，ストークスの定理から\n\\[0=\\int_{S^2}d\\tilde\\xi=-\\int_{S^2}dA=-4\\pi\\]\nとなって，矛盾する．\n\n(4) (2) から，$P^*\\omega=d(P^*\\eta)$．半径 $r$ の円板を $D_r$ とすると，ストークスの定理から $\\int_{D_r}P^*\\omega=\\int_{|w|=r}P^*\\eta$．$P$ の零点は有限個なので，$r$ が十分大きければ，$|w|=r$ の上で $P\\ne0$ である．そこで，$P(re^{it})=\\rho(t)e^{i\\psi(t)}$（$\\rho>0$，$\\psi$ は $C^\\infty$ 級）と書くと，$P^*(u\\,dv-v\\,du)=\\rho(t)^2\\psi'(t)dt$ なので\n\\[\\int_{|w|=r}P^*\\eta=\\int_0^{2\\pi}\\frac{2\\rho(t)^2}{1+\\rho(t)^2}\\psi'(t)dt=2\\{\\psi(2\\pi)-\\psi(0)\\}-\\int_0^{2\\pi}\\frac{2\\psi'(t)}{1+\\rho(t)^2}dt.\\]\n$r$ が十分大きければ，$P$ の $m$ 個の零点はすべて $|w|<r$ にあるので，偏角の原理から $\\psi(2\\pi)-\\psi(0)=2\\pi m$．また，$i\\psi'(t)+\\frac{\\rho'(t)}{\\rho(t)}=\\frac{iwP'(w)}{P(w)}$（$w=re^{it}$）で，$w\\to\\infty$ のとき $\\frac{wP'(w)}{P(w)}\\to m$ だから，$\\psi'$ は有界で，$\\rho(t)=|P(re^{it})|\\to\\infty$（$t$ について一様）なので，右辺の第2項は $0$ に近づく．$P^*\\omega$ は，正則関数 $P$ について $\\frac{4|P'(w)|^2}{(1+|P(w)|^2)^2}du\\wedge dv$ で，負でないので，$r\\to\\infty$ として，積分は $\\boldsymbol{4\\pi m}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 球座標 $(\\theta,\\varphi)$ で $\\pi^*\\omega=-\\sin\\theta\\,d\\theta\\wedge d\\varphi$．立体射影は向きを逆にする．"
+   "tex": "(1) では，球座標で $u=\\cot\\dfrac\\theta2\\cos\\varphi$，$v=\\cot\\dfrac\\theta2\\sin\\varphi$ となることを使う．(3)(4) では，ストークスの定理を使う．(4) では，大きい円周の上での $P^*\\eta$ の積分の極限を，$P$ の偏角の変化から求める．"
   },
   "methods": [],
   "tags": [
@@ -6448,23 +6448,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "閉 2 形式の核分布の可積分性と非閉形式の反例",
-  "topic": "閉 2 形式の核分布の可積分性と非閉形式の反例",
+  "theme": "2次微分形式の核のなす分布",
+  "topic": "2次微分形式の核のなす分布",
   "statement": {
-   "tex": "多様体 $M$ 上の 2 形式 $\\omega$ の核 $R_p=\\{v:\\omega_p(v,\\cdot)=0\\}$ の次元が一定とする．\n\\begin{enumerate}\n\\item $d\\omega=0$ なら $R$ は可積分であることを，$\\mathcal L_X\\omega=\\iota_Xd\\omega+d\\iota_X\\omega$ を用いて示せ．\n\\item $\\mathbb R^4$ 上 $\\omega=df\\wedge dg$（$df,dg$ は各点で独立）の核と葉を求めよ．\n\\item $\\mathbb R^4$ 上 $\\omega=(dx_1-x_2\\,dx_3)\\wedge dx_4$ は階数一定だが核分布が可積分でないことを示し，$d\\omega\\ne0$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$\\omega$ を，多様体 $M$ の上の2次微分形式とし，点 $p$ での核を $K_p=\\{v\\in T_pM\\mid\\omega_p(v,w)=0\\ (w\\in T_pM)\\}$ とする．$K_p$ の次元は $p$ によらず一定とし，$K_p$ の全体のなす分布を $K$ とする．$K$ に属するどのベクトル場 $X,Y$ についても $[X,Y]$ が $K$ に属するとき，$K$ は完全積分可能であるという．これは，各点の近くに，$K$ を $df_1=\\cdots=df_r=0$ で表すような，微分が1次独立な関数 $f_1,\\dots,f_r$ があることと同値である（フロベニウスの定理）．$X$ との内部積を $\\iota_X$，リー微分を $\\mathcal L_X$ と書く．$\\iota_{[X,Y]}=\\mathcal L_X\\iota_Y-\\iota_Y\\mathcal L_X$，$\\mathcal L_X=d\\iota_X+\\iota_Xd$ を用いてよい．\n\\begin{enumerate}\n\\item $K$ が完全積分可能であることと，$K$ に属するすべてのベクトル場 $X,Y$ で $\\iota_Y\\iota_Xd\\omega=0$ であることは，同値であることを示せ．\n\\item 各点の近くで，$d\\omega=\\eta\\wedge\\omega$ となる1次微分形式 $\\eta$ があるなら，$K$ は完全積分可能であることを示せ．\n\\item $K_p$ の次元が $\\dim M-2$ のとき，(2) の逆が成り立つことを示せ．\n\\item $\\mathbb R^4$ の上の $\\omega=(dx_1-x_2\\,dx_3)\\wedge dx_4$ について，$K$ は完全積分可能か．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $X,Y\\in R$ に対し $\\iota_{[X,Y]}\\omega=[\\mathcal L_X,\\iota_Y]\\omega=\\mathcal L_X\\iota_Y\\omega-\\iota_Y\\mathcal L_X\\omega=0-\\iota_Y(d\\iota_X\\omega)=0$．　(2) 核 $=\\ker df\\cap\\ker dg$，葉は $\\{f=c_1,g=c_2\\}$ の連結成分．　(3) 核は $\\theta=dx_1-x_2dx_3$ と $dx_4$ の共通零点．$\\theta\\wedge d\\theta\\wedge dx_4=-dx_1\\wedge dx_2\\wedge dx_3\\wedge dx_4\\ne0$ よりフロベニウス条件が破れる．$d\\omega=-dx_2\\wedge dx_3\\wedge dx_4$．"
+   "tex": "(1)(2)(3) 証明 (4) 完全積分可能でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "閉形式なら核の場はカルタン公式で括弧について閉じる．閉でないと接触構造が現れる．"
+    "tex": "$X$ が $K$ に属することは，$\\iota_X\\omega=0$ と同値である．\n\n(1) $X,Y$ を $K$ に属するベクトル場とする．$\\iota_X\\omega=\\iota_Y\\omega=0$ なので\n\\[\\iota_{[X,Y]}\\omega=\\mathcal L_X\\iota_Y\\omega-\\iota_Y\\mathcal L_X\\omega=-\\iota_Y(d\\iota_X\\omega+\\iota_Xd\\omega)=-\\iota_Y\\iota_Xd\\omega.\\]\nよって，$[X,Y]$ が $K$ に属することと，$\\iota_Y\\iota_Xd\\omega=0$ は同値である．\n\n(2) $X,Y$ を $K$ に属するベクトル場とすると，$\\iota_X(\\eta\\wedge\\omega)=\\eta(X)\\omega-\\eta\\wedge\\iota_X\\omega=\\eta(X)\\omega$ で，$\\iota_Y\\iota_Xd\\omega=\\eta(X)\\iota_Y\\omega=0$．(1) から，$K$ は完全積分可能である．\n\n(3) $K$ が完全積分可能とする．フロベニウスの定理から，各点の近くに，$df,dg$ が1次独立で，$K$ が $df=dg=0$ で表されるような関数 $f,g$ がある．$f,g$ を含む局所座標 $f,g,y_3,\\dots,y_k$（$k=\\dim M$）をとると，$K$ は $\\frac{\\partial}{\\partial y_3},\\dots,\\frac{\\partial}{\\partial y_k}$ で張られる．$\\omega$ は，これらとの内部積がすべて $0$ なので，$dy_j$ を含む項をもたず，$\\omega=\\rho\\,df\\wedge dg$（$\\rho$ は関数）と書ける．$K_p$ の次元は $\\dim M-2$ なので $\\rho$ は $0$ にならず，必要なら $f$ の符号を変えて $\\rho>0$ としてよい．よって\n\\[d\\omega=d\\rho\\wedge df\\wedge dg=\\frac{d\\rho}\\rho\\wedge\\omega\\]\nで，$\\eta=\\frac{d\\rho}\\rho$ とすればよい．\n\n(4) $\\theta=dx_1-x_2dx_3$ とすると，$\\theta,dx_4$ は各点で1次独立なので，$K$ は $\\theta=dx_4=0$ で表される2次元の分布で，$X=\\frac{\\partial}{\\partial x_2}$，$Y=\\frac{\\partial}{\\partial x_3}+x_2\\frac{\\partial}{\\partial x_1}$ で張られる．$[X,Y]=\\frac{\\partial}{\\partial x_1}$ で，$\\theta\\left(\\frac{\\partial}{\\partial x_1}\\right)=1\\ne0$ だから，$[X,Y]$ は $K$ に属さない．よって，$K$ は\\textbf{完全積分可能でない}．"
    }
   ],
   "idea": {
-   "tex": "閉形式なら核の場はカルタン公式で括弧について閉じる．閉でないと接触構造が現れる．"
+   "tex": "$X,Y$ が $K$ に属すれば，$\\iota_X\\omega=\\iota_Y\\omega=0$ なので，$\\iota_{[X,Y]}\\omega$ の計算で残るのは $d\\omega$ を含む項だけである．"
   },
   "methods": [],
   "tags": [
@@ -7200,23 +7200,23 @@
   "field": "GE-19",
   "level": 3,
   "minutes": 30,
-  "theme": "滑らかな位相的埋め込みと滑らかな埋め込みの違い：カスプ $t\\mapsto(t^3,t^2)$ は同相写像だがはめ込みでない，コンパクトからの単射はめ込みは埋め込み",
-  "topic": "滑らかな位相的埋め込みと滑らかな埋め込みの違い：カスプ $t\\mapsto(t^3,t^2)$ は同相写像だがはめ込みでない，コンパクトからの単射はめ込みは埋め込み",
+  "theme": "滑らかな埋め込みの条件",
+  "topic": "滑らかな埋め込みの条件",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 滑らかな埋め込みが位相的埋め込みであることを示せ．\n  \\item $\\gamma(t)=(t^3,t^2)$ が滑らかで像への同相写像だが，滑らかな埋め込みでないことを示せ．\n  \\item コンパクト多様体からの単射はめ込みが埋め込みであることを示せ．\n\\end{enumerate}"
+   "tex": "滑らかな写像 $f:M\\to N$ が\\textbf{滑らかな埋め込み}であるとは，$f$ がはめ込み（各点で微分が単射）で，$M$ から像 $f(M)$（$N$ の相対位相を入れる）への同相写像であることをいう．多様体はハウスドルフとする．\n\\begin{enumerate}\n\\item $f$ が滑らかな埋め込みなら，$f(M)$ は $N$ の部分多様体で，$f:M\\to f(M)$ は微分同相写像であることを示せ．\n\\item $\\gamma:\\mathbb R\\to\\mathbb R^2$，$\\gamma(t)=(t^3,t^2)$ が，滑らかで，像への同相写像だが，滑らかな埋め込みでないことを示せ．\n\\item $M$ がコンパクトなら，単射なはめ込み $f:M\\to N$ は滑らかな埋め込みであることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 定義　(2) $\\gamma'(0)=0$　(3) コンパクトからハウスドルフへの連続単射は像への同相"
+   "tex": "(1)(2)(3) 証明（(2) では $\\gamma^{\\prime}(0)=0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 逆写像 $(x,y)\\mapsto x^{1/3}$ は連続．"
+    "tex": "(1) $m=\\dim M$，$n=\\dim N$ とし，$p\\in M$ をとる．$f$ ははめ込みなので，逆関数の定理から，$p$ のまわりの座標 $(U,\\varphi)$ と $f(p)$ のまわりの座標 $(V,\\psi)$ で，$f(U)\\subset V$，$\\psi\\circ f\\circ\\varphi^{-1}(u)=(u,0)$ となるものがある．\n\n$f$ は像への同相写像だから，$f(U)$ は $f(M)$ の開集合で，$N$ の開集合 $W$ により $f(U)=f(M)\\cap W$ と書ける．$W'=W\\cap\\psi^{-1}\\bigl(\\varphi(U)\\times\\mathbb R^{n-m}\\bigr)$ とおくと，$W'$ は $f(p)$ を含む開集合である．このとき\n\\[f(M)\\cap W'=\\{v\\in W'\\mid\\psi(v)\\text{ の後ろの }n-m\\text{ 成分が }0\\}\\]\nが成り立つ．実際，左辺は $f(U)$ に含まれるので，後ろの成分は $0$ である．逆に，$v\\in W'$ で $\\psi(v)=(u,0)$ なら，$u\\in\\varphi(U)$ だから $v=f(\\varphi^{-1}(u))\\in f(M)$．\n\nよって $f(M)$ は部分多様体で，$u$ がその座標になる．この座標で $f$ は $u\\mapsto u$ と表されるので，$f$ も逆写像も滑らかである．\n\n(2) 成分が多項式なので $\\gamma$ は滑らかである．$(x,y)\\mapsto x^{1/3}$ は $\\mathbb R^2$ で連続で，$\\gamma(t)$ を $t$ に移すから，$\\gamma$ は単射で，逆写像は連続である．よって $\\gamma$ は像への同相写像である．しかし $\\gamma'(t)=(3t^2,2t)$ は $t=0$ で $0$ なので，$\\gamma$ ははめ込みでなく，滑らかな埋め込みでない．\n\n(3) $f$ が像への同相写像であることを示せばよい．$f$ は連続な全単射 $M\\to f(M)$ である．$M$ の閉集合 $F$ はコンパクトなので，$f(F)$ はコンパクトで，$N$ はハウスドルフだから $f(F)$ は閉集合である．よって $f$ は閉集合を $f(M)$ の閉集合に移し，逆写像は連続である．"
    }
   ],
   "idea": {
-   "tex": "(2) 逆写像 $(x,y)\\mapsto x^{1/3}$ は連続．"
+   "tex": "はめ込みは，局所的には座標平面の標準的な包含 $u\\mapsto(u,0)$ になる．像への同相であることは，$M$ の離れた部分の像が近くに戻ってこないことを保証する．"
   },
   "methods": [],
   "tags": [
@@ -7388,23 +7388,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "平面 4 節リンク機構の配置空間",
-  "topic": "平面 4 節リンク機構の配置空間",
+  "theme": "平面上の3本の棒の配置空間",
+  "topic": "平面上の3本の棒の配置空間",
   "statement": {
-   "tex": "固定点 $x_0=(0,0)$，$x_3=(d,0)$（$0<d<3$）と自由点 $x_1,x_2$ を長さ $1$ の棒 $x_0x_1$，$x_1x_2$，$x_2x_3$ で結ぶ．配置空間 $\\mathcal{C}_d=\\{(x_1,x_2)\\}\\subset\\mathbb{R}^4$ とする．\n\\begin{enumerate}\n\\item $0<d<1$ のとき $\\mathcal{C}_d$ は $2$ つの円周の非交和であることを示せ．\n\\item $1<d<3$ のとき $\\mathcal{C}_d$ は $1$ つの円周であることを示せ．\n\\item $d=3$ のとき $\\mathcal{C}_d$ を求めよ．また $d\\ne1,3$ で $\\mathcal{C}_d$ が滑らかな $1$ 次元多様体であることを正則値定理で説明せよ．\n\\end{enumerate}"
+   "tex": "$d>0$ とし，固定点 $x_0=(0,0)$，$x_3=(d,0)$ と，動く点 $x_1,x_2\\in\\mathbb R^2$ を，長さ $1$ の3本の棒 $x_0x_1$，$x_1x_2$，$x_2x_3$ で結ぶ（棒は互いに交わってよい）．条件をみたす $(x_1,x_2)$ の全体を $\\mathcal C_d\\subset\\mathbb R^4$ とする．\n\\begin{enumerate}\n\\item $0<d<1$ のとき，$\\mathcal C_d$ は，互いに交わらない2つの円周の和と同相であることを示せ．\n\\item $1<d<3$ のとき，$\\mathcal C_d$ は1つの円周と同相であることを示せ．\n\\item $\\mathcal C_3$ を求めよ．また，$0<d<3$，$d\\ne1$ のとき，$\\mathcal C_d$ が $\\mathbb R^4$ の滑らかな1次元部分多様体であることを，正則値定理を用いて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x_1$ は単位円全体を動き，$|x_1-x_3|\\in[1-d,1+d]\\subset(0,2)$ なので $x_2$ は常に $2$ つの異なる解（直線 $x_1x_3$ に関する鏡映対）．向きの符号で連続に区別でき，自明な $2$ 重被覆で $2$ 円周．　(2) $x_1$ は $|x_1-x_3|\\le2$ の弧を動き，両端で $2$ 解が一致して $1$ 円周（オイラー標数 $0$ の連結 $1$ 次元多様体）．　(3) $d=3$ では一直線の $1$ 点．$d\\ne1,3$ では $3$ 棒が一直線に並ぶ配置がなく，拘束写像の微分が全射．"
+   "tex": "(1)(2) 証明 (3) $\\mathcal C_3$ は1点 $((1,0),(2,0))$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x_1$ の可動範囲と $x_2$ の解の個数（$0,1,2$）で配置空間を被覆として記述する．"
+    "tex": "$x_1=(\\cos\\theta,\\sin\\theta)$ とし，$\\rho=|x_1-x_3|$ とおくと，$\\rho^2=1+d^2-2d\\cos\\theta$．$x_2$ は，$x_1$ と $x_3$ を中心とする半径 $1$ の2つの円の共通点である．$0<\\rho\\le2$ なら，$x_1-x_3$ を $90^\\circ$ 回転したベクトルを $w$ として\n\\[x_2^\\pm=\\frac{x_1+x_3}2\\pm\\sqrt{1-\\frac{\\rho^2}4}\\,\\frac w\\rho\\]\nの2点（$\\rho=2$ のときは1点）で，$\\rho>2$ なら共通点はない．\n\n(1) $0<d<1$ のとき，$1-d\\le\\rho\\le1+d$ なので，つねに $0<\\rho<2$．よって，$x_1$ は単位円の全体を動き，$x_2^+\\ne x_2^-$ である．$x_2^\\pm$ は $x_1$ の連続関数なので，$\\{(x_1,x_2^+)\\}$ と $\\{(x_1,x_2^-)\\}$ は，それぞれ円周の上の連続関数のグラフで，円周と同相なコンパクト集合である．2つは交わらず，合わせて $\\mathcal C_d$ になる．\n\n(2) $1<d<3$ のとき，$\\rho\\ge d-1>0$．$\\rho\\le2$ は $\\cos\\theta\\ge\\frac{d^2-3}{2d}$ と同値である．$(d+3)(d-1)>0$ と $(d-3)(d+1)<0$ から，$-1<\\frac{d^2-3}{2d}<1$．よって，$\\cos\\theta_0=\\frac{d^2-3}{2d}$，$0<\\theta_0<\\pi$ とすると，$x_1$ の動ける範囲は，弧 $-\\theta_0\\le\\theta\\le\\theta_0$ である．弧の両端で $\\rho=2$ となって $x_2^+=x_2^-$，内部では $x_2^+\\ne x_2^-$．\n\nしたがって，$\\mathcal C_d$ は，閉区間と同相な2つの弧 $\\{(x_1,x_2^+)\\}$，$\\{(x_1,x_2^-)\\}$ の和で，2つは両端の点だけを共有する．よって，1つの円周と同相である．\n\n(3) $d=3$ のとき，$\\rho\\ge3-1=2$ なので，$\\rho=2$，$\\theta=0$ に限る．よって $\\mathcal C_3$ は\\textbf{1点} $\\boldsymbol{((1,0),(2,0))}$ である．\n\n次に，$0<d<3$，$d\\ne1$ とする．$a=x_1$，$b=x_2-x_1$，$c=x_3-x_2$ とおき，$G(x_1,x_2)=(|a|^2,|b|^2,|c|^2)$ とすると，$G:\\mathbb R^4\\to\\mathbb R^3$ は滑らかで，$\\mathcal C_d=G^{-1}(1,1,1)$．$G$ の微分の3つの成分は，$(\\dot x_1,\\dot x_2)$ に対し\n\\[2a\\cdot\\dot x_1,\\qquad2b\\cdot(\\dot x_2-\\dot x_1),\\qquad-2c\\cdot\\dot x_2\\]\nである．$\\mathcal C_d$ のある点で，これらが1次従属とし，係数を $\\alpha,\\beta,\\gamma$（すべては $0$ でない）とすると，$\\dot x_1,\\dot x_2$ の係数から\n\\[\\alpha a=\\beta b,\\qquad\\beta b=\\gamma c.\\]\n$a,b,c$ は単位ベクトルなので，$|\\alpha|=|\\beta|=|\\gamma|\\ne0$ で，$b=\\pm a$，$c=\\pm a$．$a+b+c=x_3-x_0=(d,0)$ の長さは $1$ か $3$ となり，$d\\ne1,3$ に反する．\n\nよって，$\\mathcal C_d$ の各点で $G$ の微分は全射で，$(1,1,1)$ は正則値である．正則値定理から，$\\mathcal C_d$ は $\\mathbb R^4$ の $4-3=1$ 次元の滑らかな部分多様体である．"
    }
   ],
   "idea": {
-   "tex": "$x_1$ の可動範囲と $x_2$ の解の個数（$0,1,2$）で配置空間を被覆として記述する．"
+   "tex": "$x_1$ を決めると，$x_2$ は，$x_1$ と $x_3$ からの距離がどちらも $1$ の点なので，$x_1$ と $x_3$ の距離によって，2個，1個，0個になる．$x_1$ の動ける範囲の上に，2つの選び方を重ねて考える．"
   },
   "methods": [],
   "tags": [
@@ -8281,23 +8281,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "写像度の消滅：$S^2\\to T^2$ は持ち上げで度数 0，$T^2\\to S^2$ はつぶしで度数 1，$S^4\\to\\mathbb CP^2$ は $\\omega^2$ と $H^2(S^4)=0$ で度数 0",
-  "topic": "写像度の消滅：$S^2\\to T^2$ は持ち上げで度数 0，$T^2\\to S^2$ はつぶしで度数 1，$S^4\\to\\mathbb CP^2$ は $\\omega^2$ と $H^2(S^4)=0$ で度数 0",
+  "theme": "写像度とコホモロジー群",
+  "topic": "写像度とコホモロジー群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 任意の $S^2\\to T^2$ の写像度が 0 であることを示せ．\n  \\item 写像度 1 の $T^2\\to S^2$ を作れ．\n  \\item 任意の $S^4\\to\\mathbb CP^2$ の写像度が 0 であることを示せ．\n\\end{enumerate}"
+   "tex": "多様体は，連結で向きのついた $C^\\infty$ 級の閉多様体，写像は $C^\\infty$ 級とし，$H^k(M)$ をド・ラームコホモロジー群とする．同じ次元 $n$ の多様体の間の写像 $f:M\\to N$ の写像度 $\\deg f$ は，$N$ の任意の $n$ 次微分形式 $\\eta$ について $\\displaystyle\\int_Mf^*\\eta=\\deg f\\int_N\\eta$ をみたす整数である．$\\Sigma_g$ を種数 $g$ の閉曲面とし，$\\dim H^1(\\Sigma_g)=2g$ と，$0<k<n$ のとき $H^k(S^n)=0$ であることを用いてよい．$P=\\mathbb CP^2$ について，$H^2(P)$ は1次元で，その $0$ でない元 $[\\omega]$ は $\\displaystyle\\int_P\\omega\\wedge\\omega\\ne0$ をみたす．また，$0$ でない $a\\in H^k(N)$ に対し，$\\displaystyle\\int_Na\\wedge b\\ne0$ となる $b\\in H^{n-k}(N)$ があること（ポアンカレ双対定理）を用いてよい．\n\\begin{enumerate}\n\\item $f:M\\to N$ が $\\deg f\\ne0$ をみたすなら，すべての $k$ で $f^*:H^k(N)\\to H^k(M)$ は単射であることを示せ．\n\\item $n\\ge2$ とする．$f:S^n\\to N$ が $\\deg f\\ne0$ をみたすなら，$0<k<n$ で $H^k(N)=0$ であることを示せ．また，$S^2\\to\\Sigma_1$，$S^4\\to P$ の写像度は，つねに $0$ であることを示せ．\n\\item $g,h\\ge0$ とする．写像度が $0$ でない写像 $\\Sigma_g\\to\\Sigma_h$ があるための，$g,h$ の条件を求めよ．\n\\item $f:P\\to P$ の写像度は，整数の2乗であることを示せ．また，$P$ からそれ自身への，向きを逆にする微分同相写像はあるか．$H^2(P;\\mathbb Z)\\cong\\mathbb Z$ の生成元が，$[\\omega]$ の適当な定数倍で表されることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb R^2$ に持ち上がり $f^*\\omega$ は完全　(2) 1 骨格をつぶす　(3) 体積形式 $\\omega^2$，$f^*\\omega$ は $S^4$ 上で完全"
+   "tex": "(1)(2) 証明 (3) $g\\ge h$ (4) 証明，ない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $f^*\\omega=d\\eta$ なら $f^*\\omega^2=d(\\eta\\wedge f^*\\omega)$．"
+    "tex": "(1) $a\\in H^k(N)$，$a\\ne0$ とし，$\\int_Na\\wedge b\\ne0$ となる $b\\in H^{n-k}(N)$ をとる．$\\int_Mf^*a\\wedge f^*b=\\deg f\\int_Na\\wedge b\\ne0$ なので，$f^*a\\ne0$ である．\n\n(2) $0<k<n$ で $H^k(S^n)=0$ なので，(1) から $H^k(N)=0$ である．$\\dim H^1(\\Sigma_1)=2$，$\\dim H^2(P)=1$ なので，$S^2\\to\\Sigma_1$，$S^4\\to P$ の写像度は $0$ である．\n\n(3) 写像度が $0$ でない写像があれば，(1) から $2h=\\dim H^1(\\Sigma_h)\\le\\dim H^1(\\Sigma_g)=2g$ で，$g\\ge h$ である．\n\n逆に，$g\\ge h$ とする．$\\Sigma_g$ は，$\\Sigma_h$ から開円板を除いた曲面 $A$ と，$\\Sigma_{g-h}$ から開円板を除いた曲面 $B$ を，境界の円周に沿って貼ったものである．$\\Sigma_h$ の中で除いた円板を $D$ とし，$\\Sigma_g\\to\\Sigma_h$ を次のように定める．$A$ の，境界の近くを除いた部分では恒等写像とし，境界の近くの円環は，$D$ と円環を合わせた円板から中心を除いたものへ引き伸ばし，境界に近い部分と $B$ は，すべて $D$ の中心 $o$ に写す．円環を $(r,\\theta)$ と表し，$r$ だけを変える $C^\\infty$ 級の関数を使って，中心の近くで一定になるようにすれば，この写像は $C^\\infty$ 級にできる．$A$ の，恒等写像である部分の内部の点 $q$ の逆像は $q$ だけで，そこで写像は向きを保つ局所微分同相だから，$q$ の近くだけで $0$ でない2次微分形式の積分を比べて，写像度は $1$ である．よって，条件は $\\boldsymbol{g\\ge h}$．\n\n(4) $x$ を $H^2(P;\\mathbb Z)$ の生成元とする．$\\omega$ を $0$ でない定数倍でとりかえて，$[\\omega]$ が $x$ を表すとしてよい（$\\int_P\\omega\\wedge\\omega\\ne0$ は変わらない）．$f$ は $H^2(P;\\mathbb Z)$ に準同型を引き起こすので，$f^*x=mx$ となる整数 $m$ があり，ド・ラームコホモロジー群で $f^*[\\omega]=m[\\omega]$．よって\n\\[\\deg f\\int_P\\omega\\wedge\\omega=\\int_Pf^*\\omega\\wedge f^*\\omega=m^2\\int_P\\omega\\wedge\\omega\\]\nで，$\\int_P\\omega\\wedge\\omega\\ne0$ から $\\deg f=m^2$ である．向きを逆にする微分同相写像の写像度は $-1$ で，整数の2乗でないので，そのような写像は\\textbf{ない}．"
    }
   ],
   "idea": {
-   "tex": "(3) $f^*\\omega=d\\eta$ なら $f^*\\omega^2=d(\\eta\\wedge f^*\\omega)$．"
+   "tex": "(1) では，$f^*a=0$ として，$a\\wedge b$ の積分を計算する．(3) では，種数の大きい曲面の一部を1点につぶす写像を考える．"
   },
   "methods": [],
   "tags": [
@@ -8704,23 +8704,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "多様体の基本群として現れる群：2 次元では $\\mathbb Z/2$（$\\mathbb RP^2$）と $\\mathbb Z^2$ は可，$\\mathbb Z/3$ と $\\mathbb Z^3$ は不可；1 次元は $1,\\mathbb Z$",
-  "topic": "多様体の基本群として現れる群：2 次元では $\\mathbb Z/2$（$\\mathbb RP^2$）と $\\mathbb Z^2$ は可，$\\mathbb Z/3$ と $\\mathbb Z^3$ は不可；1 次元は $1,\\mathbb Z$",
+  "theme": "多様体の基本群として現れる群",
+  "topic": "多様体の基本群として現れる群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 被覆空間が滑らかな多様体になることを示せ．\n  \\item $\\mathbb Z/2,\\mathbb Z/3,\\mathbb Z^2,\\mathbb Z^3$ が 2 次元多様体の基本群になるか判定せよ．\n  \\item 1 次元の場合を答えよ．\n\\end{enumerate}"
+   "tex": "多様体は，境界をもたない，連結で第2可算なものを考える．$M$ を多様体，$\\widetilde M$ をその普遍被覆，$G=\\pi_1(M)$ とする．$G$ は $\\widetilde M$ に，単位元以外の元が不動点をもたないように作用する．次の事実を用いてよい．\n\n(a) 単連結な2次元多様体は，$S^2$ か $\\mathbb R^2$ と同相である．(b) $\\widetilde M$ が1点に縮むとき，$H_j(M;\\mathbb Z)$ は $G$ だけで決まり，$G\\cong\\mathbb Z^k$ なら $k$ 次元トーラス $T^k$ のホモロジーと同型で，$G\\cong\\mathbb Z/p\\mathbb Z$（$p$ は素数）なら，すべての奇数 $j$ で $0$ でない．係数が $\\mathbb Z/2\\mathbb Z$ のときも，$G\\cong\\mathbb Z^k$ なら $T^k$ のホモロジーと同型である．(c) $n$ 次元多様体 $M$ では，$j>n$ のとき $H_j(M;\\mathbb Z)=0$，$H_j(M;\\mathbb Z/2\\mathbb Z)=0$ で，$H_n(M;\\mathbb Z/2\\mathbb Z)\\ne0$ は $M$ がコンパクトであることと同値である．\n\\begin{enumerate}\n\\item $\\widetilde M$ が $S^2$ と同相なら，$G$ の位数は $2$ 以下であることを示せ．\n\\item $M$ は $n$ 次元で，$\\widetilde M$ は1点に縮むとする．$G\\cong\\mathbb Z^k$（$k\\ge0$）なら，$k\\le n$ であり，$k=n$ であることと，$M$ がコンパクトであることは同値であることを示せ．また，$G$ は単位元以外に位数が有限の元をもたないことを示せ．\n\\item 有限生成アーベル群のうち，ある2次元多様体の基本群と同型なものをすべて求めよ．\n\\item どの有限群も，ある多様体の基本群と同型であることを示せ．$\\mathbb R^N$ から，次元が $N-3$ 以下の有限個の線形部分空間を除いた空間は，単連結であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 均一被覆近傍でチャートを持ち上げる　(2) 可，不可，可，不可　(3) $1$，$\\mathbb Z$"
+   "tex": "(1)(2)(4) 証明 (3) 自明な群，$\\mathbb Z/2\\mathbb Z$，$\\mathbb Z$，$\\mathbb Z^2$（と同型なもの）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 曲面群は捩れがあれば $\\mathbb RP^2$ の $\\mathbb Z/2$ のみ．$\\mathbb Z^3$ は曲面群の部分群にならない．"
+    "tex": "(1) $S^2$ の同相写像 $f$ が不動点をもたないなら，$0\\le t\\le1$ で $(1-t)f(x)-tx\\ne\\mathbf0$ である（$\\mathbf0$ なら，長さを比べて $t=\\frac12$，$f(x)=x$ となる）．これを長さで割ると，$f$ と $x\\mapsto-x$ の間のホモトピーが得られるので，$\\deg f=-1$ である．$\\deg:G\\to\\{1,-1\\}$ は準同型で，単位元以外の元の作用の写像度は $-1$ なので，核は単位元だけである．よって，$G$ の位数は $2$ 以下である．\n\n(2) (b) から，$H_k(M;\\mathbb Z)\\cong H_k(T^k;\\mathbb Z)\\cong\\mathbb Z\\ne0$ なので，(c) から $k\\le n$ である．$k=n$ なら，$H_n(M;\\mathbb Z/2\\mathbb Z)\\cong H_n(T^n;\\mathbb Z/2\\mathbb Z)\\ne0$ なので，$M$ はコンパクトである．逆に，$M$ がコンパクトなら，$H_n(T^k;\\mathbb Z/2\\mathbb Z)\\cong H_n(M;\\mathbb Z/2\\mathbb Z)\\ne0$ なので $n\\le k$ で，$k=n$ である．\n\n$G$ が単位元以外に位数が有限の元をもつとすると，その累乗で，位数が素数 $p$ のものがある．それが生成する部分群 $C\\cong\\mathbb Z/p\\mathbb Z$ に対応する $M$ の被覆 $M'$ は，$n$ 次元多様体で，普遍被覆は $\\widetilde M$ である．(b) から，すべての奇数 $j$ で $H_j(M';\\mathbb Z)\\ne0$ であるが，$j>n$ のとき (c) に反する．\n\n(3) $M$ を2次元多様体，$G$ を有限生成アーベル群とする．(a) から，$\\widetilde M$ は $S^2$ か $\\mathbb R^2$ と同相である．$S^2$ のとき，(1) から，$G$ は自明か $\\mathbb Z/2\\mathbb Z$ と同型である．$\\mathbb R^2$ のとき，(2) から，$G$ は位数が有限の元を単位元以外にもたない有限生成アーベル群なので，$G\\cong\\mathbb Z^k$ で，$k\\le2$ である．よって，$G$ は，自明な群，$\\mathbb Z/2\\mathbb Z$，$\\mathbb Z$，$\\mathbb Z^2$ のどれかと同型である．逆に，これらは，それぞれ，$S^2$，射影平面，円柱 $S^1\\times\\mathbb R$，トーラス $T^2$ の基本群である．よって，求めるものは，\\textbf{自明な群，}$\\boldsymbol{\\mathbb Z/2\\mathbb Z}$，$\\boldsymbol{\\mathbb Z}$，$\\boldsymbol{\\mathbb Z^2}$ である．\n\n(4) $G$ を位数 $m$ の有限群とし，$G$ の元を $g_1,\\dots,g_m$ とする．$G$ の元で番号づけられた $\\mathbb R^3$ の点の組 $(x_g)_{g\\in G}$ の全体は $\\mathbb R^{3m}$ である．そのうち，どの2点も異なるものの全体を $W$ とする．$W$ は，$\\mathbb R^{3m}$ から，次元 $3m-3$ の線形部分空間 $\\{x_g=x_{g'}\\}$（$g\\ne g'$）を有限個除いた開集合なので，単連結な多様体である．$a\\in G$ の作用を，$a\\cdot(x_g)_g=(x_{a^{-1}g})_g$ とする．$a$ が単位元でないなら，$x_{a^{-1}g}\\ne x_g$ なので，不動点はない．有限群が，ハウスドルフ空間に，単位元以外の元が不動点をもたないように作用すると，$W\\to W/G$ は被覆写像で，$W/G$ は連結な多様体である．$W$ は単連結なので，$\\pi_1(W/G)\\cong G$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) 曲面群は捩れがあれば $\\mathbb RP^2$ の $\\mathbb Z/2$ のみ．$\\mathbb Z^3$ は曲面群の部分群にならない．"
+   "tex": "(1) では，不動点をもたない写像 $S^2\\to S^2$ の写像度を考える．(2) の後半では，素数位数の部分群に対応する被覆を考える．(4) では，$\\mathbb R^3$ の異なる $m$ 個の点の組の全体に，点の入れ替えで群を作用させる．"
   },
   "methods": [],
   "tags": [
@@ -10020,23 +10020,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 40,
-  "theme": "線形係数をもつ分布の可積分条件と積分曲面の決定",
-  "topic": "線形係数をもつ分布の可積分条件と積分曲面の決定",
+  "theme": "1次の係数をもつ平面場の積分可能性",
+  "topic": "1次の係数をもつ平面場の積分可能性",
   "statement": {
-   "tex": "$\\mathbb R^3$ 上のベクトル場 $X_1=\\partial_1+L_1\\partial_3$，$X_2=\\partial_2+L_2\\partial_3$（$L_1=x_1+px_2+qx_3$，$L_2=rx_1+sx_2+tx_3$）が張る 2 次元分布 $\\Pi$ を考える．\n\\begin{enumerate}\n  \\item $[X_1,X_2]$ を計算し，$\\Pi$ が可積分であるための $(p,q,r,s,t)$ の条件を求めよ．\n  \\item $q=0$ の場合の積分曲面を求めよ．\n  \\item $p=q=r=s=t=1$ のとき $\\Pi$ は可積分であることを確かめ，第一積分を求めて積分曲面を記述せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R^3$ のベクトル場 $X_1=\\partial_1+L_1\\partial_3$，$X_2=\\partial_2+L_2\\partial_3$，$L_1=x_1+px_2+qx_3$，$L_2=rx_1+sx_2+tx_3$ が各点で張る2次元の平面場を $\\Pi$ とする（$p,q,r,s,t$ は実数の定数）．\n\\begin{enumerate}\n\\item $[X_1,X_2]$ を計算し，$\\Pi$ が（各点を通る積分曲面をもつという意味で）積分可能であるための，$p,q,r,s,t$ の条件を求めよ．フロベニウスの定理を用いてよい．\n\\item $\\Pi$ が積分可能で，$q=0$ のとき，積分曲面を求めよ．\n\\item $p=q=r=s=t=1$ のとき，$\\Pi$ が積分可能であることを確かめ，積分曲面を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $[X_1,X_2]=\\bigl((r-p)+(t-qr)x_1+(pt-qs)x_2\\bigr)\\partial_3$ なので $r=p$ かつ $t=pq$ かつ $pt=qs$；すなわち ($r=p,\\ q=t=0$，$s$ 任意) または ($r=p,\\ s=p^2,\\ t=pq$)　(2) $x_3=\\frac12x_1^2+px_1x_2+\\frac s2x_2^2+C$　(3) 第一積分 $(x_3+x_1+x_2+1)e^{-(x_1+x_2)}$，曲面 $x_3=Ce^{x_1+x_2}-(x_1+x_2)-1$"
+   "tex": "(1) $[X_1,X_2]=\\{(r-p)+(t-qr)x_1+(pt-qs)x_2\\}\\partial_3$，条件は「$r=p$，$q=t=0$」または「$r=p$，$s=p^2$，$t=pq$」 (2) $x_3=\\frac12x_1^2+px_1x_2+\\frac s2x_2^2+C$ (3) $x_3=Ce^{x_1+x_2}-x_1-x_2-1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\partial_3$ は $\\Pi$ に含まれないので，可積分 $\\iff[X_1,X_2]\\equiv0$．(3) では $L_2=L_1$ で $u=x_1+x_2$ について $dx_3/du=u+x_3$ を解く．"
+    "tex": "(1) $[X_1,X_2]=(X_1L_2-X_2L_1)\\partial_3$ で，$X_1L_2=r+tL_1$，$X_2L_1=p+qL_2$ なので\n\\[\\boldsymbol{[X_1,X_2]=\\{(r-p)+(t-qr)x_1+(pt-qs)x_2\\}\\partial_3}\\]\n（$x_3$ の項は $tq-qt=0$ で消える）．\n\nフロベニウスの定理から，積分可能であることは，$[X_1,X_2]$ がつねに $\\Pi$ に入ることと同値である．$aX_1+bX_2$ が $\\partial_3$ の倍数になるのは $a=b=0$ のときだけなので，これは $[X_1,X_2]=0$，すなわち\n\\[r=p,\\qquad t=qr=pq,\\qquad pt=qs\\]\nと同値である．前の2つを最後の式に入れると $q(p^2-s)=0$．よって，条件は\n\n・$\\boldsymbol{r=p,\\ q=t=0}$（$s$ は任意）　または\n\n・$\\boldsymbol{r=p,\\ s=p^2,\\ t=pq}$\n\nである．\n\n(2) 積分曲面の接平面は $X_1,X_2$ で張られ，$\\partial_3$ を含まないので，曲面は局所的に $x_3=f(x_1,x_2)$ と書け，条件は $\\partial_1f=L_1$，$\\partial_2f=L_2$ である．$q=0$ なら $t=0$，$r=p$ なので\n\\[\\partial_1f=x_1+px_2,\\qquad\\partial_2f=px_1+sx_2.\\]\nよって，$\\boldsymbol{x_3=\\frac12x_1^2+px_1x_2+\\frac s2x_2^2+C}$（$C$ は定数）である．\n\n(3) $r=p$，$s=p^2$，$t=pq$ をみたすので，積分可能である．$L_1=L_2=x_1+x_2+x_3$ だから，$\\partial_1f=\\partial_2f=x_1+x_2+f$．$g=f+x_1+x_2+1$ とおくと，$\\partial_1g=\\partial_2g=g$．よって $e^{-(x_1+x_2)}g$ の偏微分はどちらも $0$ で，$g=Ce^{x_1+x_2}$．したがって\n\\[\\boldsymbol{x_3=Ce^{x_1+x_2}-x_1-x_2-1}\\quad(C\\text{ は定数})\\]\nである．"
    }
   ],
   "idea": {
-   "tex": "$\\partial_3$ は $\\Pi$ に含まれないので，可積分 $\\iff[X_1,X_2]\\equiv0$．(3) では $L_2=L_1$ で $u=x_1+x_2$ について $dx_3/du=u+x_3$ を解く．"
+   "tex": "積分曲面は $x_3=f(x_1,x_2)$ のグラフの形で，$f$ の2つの偏微分が $L_1,L_2$ で指定されている．積分可能の条件は，2階の偏微分の順序を入れかえても矛盾しないことで，$[X_1,X_2]=0$ と同じである．"
   },
   "methods": [],
   "tags": [
@@ -10819,23 +10819,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "相異なる固有値をもつ行列の集合 $\\mathcal D_n$ は判別式 $\\neq0$ の開集合で $n^2$ 次元；$n=2$ で判別式 $(a-d)^2+4bc$，連結成分は 3 個",
-  "topic": "相異なる固有値をもつ行列の集合 $\\mathcal D_n$ は判別式 $\\neq0$ の開集合で $n^2$ 次元；$n=2$ で判別式 $(a-d)^2+4bc$，連結成分は 3 個",
+  "theme": "異なる固有値をもつ実行列の全体",
+  "topic": "異なる固有値をもつ実行列の全体",
   "statement": {
-   "tex": "$\\mathcal D_n=\\{A\\in M_n(\\mathbb R):\\ A$ は相異なる $n$ 個の（複素）固有値をもつ$\\}$ とする．\n\\begin{enumerate}\n  \\item $\\mathcal D_n$ が特性多項式の判別式の非零集合として開集合であり，$n^2$ 次元多様体であることを示せ．\n  \\item $n=2$，$A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ のとき判別式を求めよ．\n  \\item $\\mathcal D_2$ の連結成分の個数を求めよ．\n\\end{enumerate}"
+   "tex": "$M_n(\\mathbb R)$ を $n$ 次の実行列の全体（$n\\ge2$）とし，$\\mathcal D_n$ を，$n$ 個の異なる複素数の固有値をもつものの全体とする．$\\mathcal D_n$ の元 $A$ は，正則な実行列 $P$ と，実数 $\\lambda_1,\\dots,\\lambda_r$ と，2次の行列 $\\begin{pmatrix}a_j&-b_j\\\\b_j&a_j\\end{pmatrix}$（$b_j>0$，$j=1,\\dots,k$，$r+2k=n$）を並べた行列 $D$ により，$A=PDP^{-1}$ と書ける．行列式が正の実行列の全体は連結で，上半平面の異なる $k$ 個の点の組の全体も連結であること，単純な固有値と，その固有ベクトルは，行列とともに連続に変わるようにとれることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathcal D_n$ は $M_n(\\mathbb R)$ の稠密な開集合であることを示せ．\n\\item $r\\ge1$ とする．$\\mathcal D_n$ の元のうち，実数の固有値がちょうど $r$ 個のものの全体は，連結であることを示せ（空でないとする）．\n\\item $n$ を偶数とする．$\\mathcal D_n$ の元のうち，実数の固有値をもたないものの全体は，ちょうど2個の連結成分をもつことを示せ．\n\\item $\\mathcal D_n$ の連結成分の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 判別式は成分の多項式なので連続，非零集合は開；$M_n\\cong\\mathbb R^{n^2}$ の開集合　(2) $(a-d)^2+4bc$　(3) $u=a-d$ として $u^2+(b+c)^2-(b-c)^2$ は符号 $(2,1)$ の 2 次形式；正の部分は連結，負の部分は $b-c>0$ と $b-c<0$ の 2 成分；計 3 個"
+   "tex": "(1)(2)(3) 証明 (4) $n$ が奇数のとき $\\dfrac{n+1}2$，偶数のとき $\\dfrac n2+2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "判別式は錐の外側（実固有値）と内側の 2 つの錐（回転の向き）に分ける．"
+    "tex": "(1) 固有多項式の判別式 $\\Delta(A)$ は，$A$ の成分の多項式で，$\\mathcal D_n=\\{\\Delta\\ne0\\}$ だから，開集合である．$A_0=\\operatorname{diag}(1,2,\\dots,n)$ では $\\Delta(A_0)\\ne0$．どの $A$ についても，$\\Delta(A+s(A_0-A))$ は $s$ の多項式で，$s=1$ で $0$ でないから，零点は有限個で，$0$ にいくらでも近い $s$ で $0$ でない．よって，$\\mathcal D_n$ は稠密である．\n\n(2) $\\lambda_1<\\cdots<\\lambda_r$ としてよい．このような $(\\lambda_1,\\dots,\\lambda_r)$ の全体は凸集合で連結，異なる $a_j+ib_j$ の組の全体も連結なので，$D$ の全体 $\\mathcal E$ は連結である．$\\det P<0$ のとき，$P$ の第1列（$\\lambda_1$ の固有ベクトル）の符号を変えた $P'$ についても $A=P'DP'^{-1}$ で，$\\det P'>0$．よって，考えている集合は，連結な集合 $\\mathcal E\\times\\{P\\mid\\det P>0\\}$ の，連続写像 $(D,P)\\mapsto PDP^{-1}$ による像で，連結である．\n\n(3) $n=2k$ とし，考えている集合を $\\mathcal C$ とする．(2) と同じように，$\\det P>0$ となる $P$ で書ける $A$ の全体 $\\mathcal C_+$ と，$\\det P<0$ となる $P$ で書ける $A$ の全体 $\\mathcal C_-$ は，どちらも連結で，空でなく，$\\mathcal C=\\mathcal C_+\\cup\\mathcal C_-$．（行列式が負の実行列の全体は，行列式が正の実行列の全体に $\\operatorname{diag}(-1,1,\\dots,1)$ を右から掛けたものなので，やはり連結である．）\n\n$\\det P$ の符号は，$A$ だけで決まることを示す．$P$ の第 $2j-1$ 列と第 $2j$ 列を $\\mathbf u_j,\\mathbf v_j$ とすると，$A\\mathbf u_j=a_j\\mathbf u_j+b_j\\mathbf v_j$，$A\\mathbf v_j=-b_j\\mathbf u_j+a_j\\mathbf v_j$ なので，$\\mathbf w_j=\\mathbf u_j-i\\mathbf v_j$ は，$A\\mathbf w_j=(a_j+ib_j)\\mathbf w_j$ をみたす固有ベクトルである．$b_j>0$ なので，固有値 $a_j+ib_j$ は，$A$ の虚部が正の固有値で，順序を除いて決まり，$\\mathbf w_j$ は $0$ でない複素数倍を除いて決まる．$\\mathbf w_j$ を $\\alpha+i\\beta$ 倍すると，$(\\mathbf u_j,\\mathbf v_j)$ は，行列式 $\\alpha^2+\\beta^2>0$ の2次の行列で変換され，$j$ の順序を入れ替えると，列は2つずつ組で入れ替わる．どちらも $\\det P$ の符号を変えない．よって，$\\mathcal C_+\\cap\\mathcal C_-=\\emptyset$ である．\n\n$A$ の近くでは，単純な固有値と固有ベクトル $\\mathbf w_j$ を連続にとれるので，$\\det P$ の符号は変わらない．よって，$\\mathcal C_+$ も $\\mathcal C_-$ も $\\mathcal C$ の開集合で，$\\mathcal C$ の連結成分はちょうど $\\mathcal C_+,\\mathcal C_-$ の2個である．\n\n(4) $\\mathcal D_n$ の中で，固有値は連続に変わり，異なるままなので，実数の固有値の個数 $r$ は局所的に一定である（実行列の実数でない固有値は，共役と対で現れる．$A$ の実数の固有値 $\\lambda$ の近くには，$A$ に近い行列の固有値がちょうど1つしかなく，それが実数でなければ，その共役も $\\lambda$ の近くの固有値になって矛盾するので，それは実数である．$A$ の実数でない固有値の近くの固有値は，実数でない）．よって，$\\mathcal D_n$ の連結成分は，$r$ ごとに数えればよい．$r$ は，$n$ と偶奇が同じで，$0\\le r\\le n$．\n\n・$n$ が奇数のとき，$r=1,3,\\dots,n$ で，(2) から，それぞれ1個，合わせて $\\boldsymbol{\\frac{n+1}2}$ 個．\n\n・$n$ が偶数のとき，$r=2,4,\\dots,n$ でそれぞれ1個，$r=0$ で (3) から2個，合わせて $\\boldsymbol{\\frac n2+2}$ 個．"
    }
   ],
   "idea": {
-   "tex": "判別式は錐の外側（実固有値）と内側の 2 つの錐（回転の向き）に分ける．"
+   "tex": "$A=PDP^{-1}$ で，$P$ の行列式の符号に注目する．実数の固有値があれば，その固有ベクトルの向きを変えて，符号を変えられる．なければ，符号は $A$ だけで決まる．"
   },
   "methods": [],
   "tags": [
@@ -11054,23 +11054,23 @@
   "field": "GE-19",
   "level": 2,
   "minutes": 25,
-  "theme": "コホモロジー類上の積分の不変性と，閉 1 形式の境界上の積分 $0$；$T^2$ の対角曲線や $\\mathbb R^2\\setminus\\{0\\}$ の単位円は $d\\theta$ の積分 $2\\pi$ で境界でない",
-  "topic": "コホモロジー類上の積分の不変性と，閉 1 形式の境界上の積分 $0$；$T^2$ の対角曲線や $\\mathbb R^2\\setminus\\{0\\}$ の単位円は $d\\theta$ の積分 $2\\pi$ で境界でない",
+  "theme": "閉形式の積分とコホモロジー類",
+  "topic": "閉形式の積分とコホモロジー類",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 閉多様体 $M^m$ 上で $\\int_M\\omega$ が $[\\omega]\\in H^m_{dR}(M)$ のみに依存することを示せ．\n  \\item 閉 1 形式 $\\omega$ と曲面 $S$ で $\\partial S=\\gamma$ のとき $\\int_\\gamma\\omega=0$ を示せ．\n  \\item $T^2$ 上の $d\\theta_1$ と曲線 $t\\mapsto(t,t)$（$0\\le t\\le2\\pi$），および $\\mathbb R^2\\setminus\\{0\\}$ の $d\\theta$ と単位円について積分を計算し，いずれの曲線も曲面の境界でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $M$ を境界のない，向き付けられたコンパクトな $m$ 次元多様体，$\\omega$ を $M$ の $m$ 次微分形式とする．$\\int_M\\omega$ が，ド・ラームコホモロジー類 $[\\omega]\\in H^m_{dR}(M)$ だけで決まることを示せ．\n\\item $N$ を多様体，$S\\subset N$ を，境界 $\\gamma=\\partial S$ をもつ向き付けられたコンパクトな曲面とし，$\\gamma$ には $S$ から定まる向きを入れる．$N$ の閉 $1$ 形式 $\\omega$ について $\\int_\\gamma\\omega=0$ を示せ．\n\\item $T^2=(\\mathbb R/2\\pi\\mathbb Z)^2$ の座標を $(\\theta_1,\\theta_2)$ とする．$T^2$ の曲線 $t\\mapsto(t,t)$（$0\\le t\\le2\\pi$）上の $d\\theta_1$ の積分と，$\\mathbb R^2\\setminus\\{0\\}$ の反時計回りの単位円上の $\\omega_0=\\frac{x\\,dy-y\\,dx}{x^2+y^2}$ の積分を求めよ．また，それぞれ $N=T^2$，$N=\\mathbb R^2\\setminus\\{0\\}$ とするとき，どちらの曲線も，(2) のような曲面 $S\\subset N$ の境界にならないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\int(\\omega+d\\eta)=\\int\\omega$（ストークス，$\\partial M=\\emptyset$）　(2) $\\int_\\gamma\\omega=\\int_Sd\\omega=0$　(3) ともに $2\\pi\\neq0$"
+   "tex": "(1)(2) 証明 (3) どちらも $2\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ストークスの定理．非零の積分は境界でないことの証拠．"
+    "tex": "(1) $m$ 次元多様体の $m$ 次形式は $d\\omega=0$ をみたすので，類 $[\\omega]$ が定まる．$[\\omega]=[\\omega']$ なら，$\\omega'-\\omega=d\\eta$ となる $m-1$ 次形式 $\\eta$ がある．$M$ は向き付けられたコンパクトな多様体で，$\\partial M=\\emptyset$ だから，ストークスの定理により\n\\[\\int_M\\omega'-\\int_M\\omega=\\int_Md\\eta=\\int_{\\partial M}\\eta=0.\\]\n\n(2) $S$ はコンパクトで向き付けられているので，ストークスの定理により $\\int_\\gamma\\omega=\\int_{\\partial S}\\omega=\\int_Sd\\omega=0$（$\\omega$ は閉形式なので $d\\omega=0$）．\n\n(3) \\textbf{トーラスの曲線}　$\\theta_1=t$ なので，$\\int d\\theta_1=\\int_0^{2\\pi}dt=\\boldsymbol{2\\pi}$．\n\n\\textbf{単位円}　$(x,y)=(\\cos t,\\sin t)$ とすると，$x\\,dy-y\\,dx=(\\cos^2t+\\sin^2t)\\,dt=dt$，$x^2+y^2=1$ なので，積分は $\\boldsymbol{2\\pi}$．\n\n\\textbf{境界にならないこと}　$d\\theta_1$ は，局所的に関数 $\\theta_1$ の微分なので閉形式である．$\\omega_0$ も，原点を除く各点の近くで，偏角の微分に等しいので閉形式である．どちらの曲線も，もし (2) のような曲面の境界なら，(2) により積分は（どちらの向きでも）$0$ になる．$2\\pi\\ne0$ なので，境界にならない．\n\n単位円は，$\\mathbb R^2$ の中では円板の境界である．$\\mathbb R^2\\setminus\\{0\\}$ では，その円板が使えない．$\\omega_0$ の積分は，この違いを検出している．"
    }
   ],
   "idea": {
-   "tex": "ストークスの定理．非零の積分は境界でないことの証拠．"
+   "tex": "ストークスの定理で，完全形式の積分は境界での積分に，境界での積分は $d\\omega$ の積分に変わる．積分が $0$ でない閉形式があれば，その曲線は境界ではない．"
   },
   "methods": [],
   "tags": [
@@ -12558,23 +12558,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "$S^3$ 上の左不変場 $U,V$ は非可積分，左右の $i$ 倍場は可換で積分曲面はトーラス",
-  "topic": "$S^3$ 上の左不変場 $U,V$ は非可積分，左右の $i$ 倍場は可換で積分曲面はトーラス",
+  "theme": "3次元球面の上のベクトル場",
+  "topic": "3次元球面の上のベクトル場",
   "statement": {
-   "tex": "$S^3\\subset\\mathbb R^4$ 上で $U=(-y,x,-w,z)$，$V=(-z,w,x,-y)$，$V'=(-y,x,w,-z)$ とする（成分は $(x,y,z,w)$ 方向）．\n\\begin{enumerate}\n  \\item $U,V$ は $S^3$ に接し各点で一次独立であることを示し，$[U,V]$ を求めよ．\n  \\item $U,V$ がともに接する 2 次元部分多様体が存在しないことを示せ．\n  \\item $[U,V']=0$ を示し，$U,V'$ が一次独立となる点の集合と，そこでの積分曲面を求めよ．\n\\end{enumerate}"
+   "tex": "$S^3=\\{(x,y,z,w)\\in\\mathbb R^4\\mid x^2+y^2+z^2+w^2=1\\}$ とし，$\\mathbb R^4$ のベクトル場\n\\[U=(-y,\\ x,\\ -w,\\ z),\\qquad V=(-z,\\ w,\\ x,\\ -y),\\qquad W=(-y,\\ x,\\ w,\\ -z)\\]\nを $S^3$ の上で考える（成分は $x,y,z,w$ の方向）．$[U,V]$ の成分は，$V$ の成分を $U$ の方向に微分したものから，$U$ の成分を $V$ の方向に微分したものを引いて得られる．$S^3$ の中の2次元部分多様体 $F$ について，$F$ のすべての点で2つのベクトル場が $F$ に接するなら，それらの括弧積も $F$ に接することを用いてよい．\n\\begin{enumerate}\n\\item $U,V,W$ は $S^3$ に接し，$U,V$ は $S^3$ の各点で1次独立であることを示せ．また，$[U,V]$ を求めよ．\n\\item すべての点で $U$ と $V$ がともに接するような，$S^3$ の中の2次元部分多様体はないことを示せ．\n\\item $[U,W]=0$ を示し，$U$ と $W$ が1次独立となる $S^3$ の点をすべて求めよ．また，このような点を通り，$U$ と $W$ がともに接する，連結でコンパクトな2次元部分多様体を求めよ．\n\\item $\\lambda$ を実数とする．$U+\\lambda W$ の $S^3$ の上の積分曲線がすべて周期をもつ（ある $T>0$ だけ進むともとの点に戻る．1点にとどまるものも含める）ような $\\lambda$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $U\\cdot p=V\\cdot p=U\\cdot V=0$，$|U|=|V|=1$．$[U,V]=(2w,2z,-2y,-2x)$．　(2) $\\det(p,U,V,[U,V])=-2\\ne0$ で $[U,V]$ は $\\mathrm{span}(U,V)$ に入らない（フロベニウス）．　(3) $U-V'=(0,0,-2w,2z)$，$U+V'=(-2y,2x,0,0)$ より独立 $\\iff$ $x^2+y^2\\ne0$ かつ $z^2+w^2\\ne0$．積分曲面はトーラス $x^2+y^2=r^2,\\ z^2+w^2=1-r^2$（$0<r<1$）．"
+   "tex": "(1) 証明，$[U,V]=(2w,\\ 2z,\\ -2y,\\ -2x)$ (2) 証明 (3) $x^2+y^2\\ne0$ かつ $z^2+w^2\\ne0$ の点．$x^2+y^2=r^2,\\ z^2+w^2=1-r^2$（$0<r<1$） (4) 有理数の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$U$ は四元数の左 $i$ 倍，$V$ は左 $j$ 倍に対応し，$V'$ は右 $i$ 倍に対応する．"
+    "tex": "$\\mathbf p=(x,y,z,w)$ とする．\n\n(1) $U\\cdot\\mathbf p=-xy+xy-zw+zw=0$，$V\\cdot\\mathbf p=-xz+yw+xz-yw=0$，$W\\cdot\\mathbf p=-xy+xy+zw-zw=0$ なので，どれも $S^3$ に接する．$U\\cdot V=yz+xw-xw-yz=0$，$|U|=|V|=1$ なので，$U,V$ は1次独立である．$V$ の成分 $(-z,w,x,-y)$ を $U$ の方向に微分すると $(w,z,-y,-x)$，$U$ の成分 $(-y,x,-w,z)$ を $V$ の方向に微分すると $(-w,-z,y,x)$ なので，$\\boldsymbol{[U,V]=(2w,\\ 2z,\\ -2y,\\ -2x)}$．\n\n(2) $[U,V]\\cdot U=-2yw+2xz+2yw-2xz=0$，$[U,V]\\cdot V=-2zw+2zw-2xy+2xy=0$ で，$|[U,V]|=2$．よって，$U,V,[U,V]$ は各点で互いに直交し，$0$ でないので，1次独立である．$U,V$ がともに接する2次元部分多様体があれば，$[U,V]$ も接して，2次元の接空間に1次独立な3個のベクトルが含まれることになり，矛盾する．\n\n(3) $U$ を $W$ の方向に微分すると $(-x,-y,z,w)$，$W$ を $U$ の方向に微分しても $(-x,-y,z,w)$ なので，$[U,W]=0$．\n\\[U+W=(-2y,2x,0,0),\\qquad U-W=(0,0,-2w,2z)\\]\nで，$U,W$ が1次独立であることは，この2つが1次独立であること，すなわち\\textbf{$\\boldsymbol{x^2+y^2\\ne0}$ かつ $\\boldsymbol{z^2+w^2\\ne0}$} と同値である．$0<r<1$ とし，$\\boldsymbol{x^2+y^2=r^2,\\ z^2+w^2=1-r^2}$ で定まるトーラスを $F_r$ とすると，$U+W$ と $U-W$ は，2つの円の方向のベクトルで，$F_r$ に接する．1次独立となる点は，$r^2=x^2+y^2$ とした $F_r$ に含まれる．\n\nほかにないことを示す．$F$ を，このような点を通る，条件をみたす部分多様体とする．$x^2+y^2$ の，$U,W$ の方向の微分は $0$ である．$F$ の，$U,W$ が1次独立な点の全体を $F'$ とすると，$F'$ の上で $U,W$ は接空間を張るので，$x^2+y^2$ は $F'$ の各連結成分で定数である．その値は $0$ と $1$ の間にあるので，$F'$ の連結成分は $F$ の閉集合でもある．$F$ は連結だから，$F$ の上で $x^2+y^2=r^2$ は一定で，$F\\subset F_r$．$F$ は，2次元のコンパクトな部分多様体なので，$F_r$ の開集合かつ閉集合で，$F_r$ は連結だから，$F=F_r$．\n\n(4) $U+\\lambda W=\\frac{1+\\lambda}2(U+W)+\\frac{1-\\lambda}2(U-W)$ の積分曲線は，$(x,y)$ を角速度 $1+\\lambda$ で，$(z,w)$ を角速度 $1-\\lambda$ で回転させたものである．$x^2+y^2\\ne0$，$z^2+w^2\\ne0$ の点を通る曲線が周期 $T>0$ をもつ条件は，$T(1+\\lambda)$ と $T(1-\\lambda)$ が，ともに $2\\pi$ の整数倍であることである．このとき，和 $2T$ と差 $2T\\lambda$ も $2\\pi$ の整数倍なので，$\\lambda=\\frac{2T\\lambda}{2T}$ は有理数である．逆に，$\\lambda=\\frac mq$（$m,q$ は整数，$q\\ge1$）なら，$T=2\\pi q$ とすると，$T(1\\pm\\lambda)=2\\pi(q\\pm m)$ なので，すべての積分曲線が周期 $T$ をもつ（$\\lambda=\\pm1$ のとき，1点にとどまるものもある）．よって，求める $\\lambda$ は，\\textbf{有理数の全体}である．"
    }
   ],
   "idea": {
-   "tex": "$U$ は四元数の左 $i$ 倍，$V$ は左 $j$ 倍に対応し，$V'$ は右 $i$ 倍に対応する．"
+   "tex": "$U+W$ と $U-W$ は，それぞれ $(x,y)$ 平面だけ，$(z,w)$ 平面だけの回転を表す．(2) では，$[U,V]$ が $U,V$ と直交することを使う．"
   },
   "methods": [],
   "tags": [

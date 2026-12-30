@@ -361,6 +361,7 @@ ok(tidy.log.length === S0().log.length && await upd(tidy, 8) === null, '前か�
 
   // バックアップで置き換え（restoreState replace）→ 同期で通り、サーバーの古い記録は持ち込まない
   const file = { ...ST.freshState(), log: [L('q30', now - 99 * 86400000)], pstat: { q30: review(null, 3, now - 99 * 86400000) } };
+  await new Promise(r => setTimeout(r, 5));   // q08 を解いた時刻と置き換えの時刻が同じミリ秒になると、q08 は「置き換えの後の記録」として残る
   oldDev.set(ST.restoreState(oldDev.get(), file, 'replace', Date.now()));
   await oldDev.sync.syncNow();
   const rs = (await srv(uid)).state;

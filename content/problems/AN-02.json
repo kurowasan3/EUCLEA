@@ -2103,23 +2103,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$u=x+y,\\ v=xy$ による2対1変換と $\\iint(x-y)^2$",
-  "topic": "$u=x+y,\\ v=xy$ による2対1変換と $\\iint(x-y)^2$",
+  "theme": "$x+y$ と $xy$ を変数にとる重積分",
+  "topic": "$x+y$ と $xy$ を変数にとる重積分",
   "statement": {
-   "tex": "$D=\\{(x,y)\\mid2\\leqq x+y\\leqq3,\\ 0\\leqq xy\\leqq1\\}$ とし，$F(x,y)=(x+y,xy)=(u,v)$ とする．\n\\begin{enumerate}\n  \\item $F$ のヤコビ行列式を求め，$F$ が $D$ から $E=[2,3]\\times[0,1]$ への2対1写像（対角線上を除く）であることを説明せよ．\n  \\item $\\displaystyle\\iint_D(x-y)^2dxdy$ を求めよ．\n  \\item $\\varphi=\\frac{1+\\sqrt5}2$ として，(2) の値を $\\varphi$ を用いて表せ．\n\\end{enumerate}"
+   "tex": "$D=\\{(x,y)\\mid2\\le x+y\\le3,\\ 0\\le xy\\le1\\}$，$E=[2,3]\\times[0,1]$ とし，$F(x,y)=(x+y,xy)=(u,v)$ とする．\n\\begin{enumerate}\n\\item $F$ のヤコビ行列式 $\\dfrac{\\partial(u,v)}{\\partial(x,y)}$ を求めよ．また，$E$ の点 $(u,v)$ のうち，$(2,1)$ 以外の点には，$F$ で写る $D$ の点がちょうど2つあることを示せ．\n\\item $I=\\displaystyle\\iint_D(x-y)^2dxdy$ を，$u$ だけの積分で表せ．\n\\item $I$ の値を，$\\varphi=\\dfrac{1+\\sqrt5}2$ を用いて表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac{\\partial(u,v)}{\\partial(x,y)}=x-y$　(2)(3) $\\dfrac{65}{12}+\\dfrac{\\sqrt5}4-4\\log\\varphi\\approx4.0508$"
+   "tex": "(1) $x-y$，証明 (2) $\\displaystyle\\frac13\\int_2^3\\left\\{u^3-(u^2-4)^{3/2}\\right\\}du$ (3) $\\dfrac{65}{12}+\\dfrac{\\sqrt5}4-4\\log\\varphi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x,y$ は $t^2-ut+v=0$ の2根で，$u^2-4v\\geqq4-4=0$ より実．$x$ と $y$ の入れ替えで2対1．\n(2) $|x-y|=\\sqrt{u^2-4v}$．$\\iint_D(x-y)^2dxdy=2\\iint_E\\frac{u^2-4v}{\\sqrt{u^2-4v}}dudv=2\\int_2^3\\int_0^1\\sqrt{u^2-4v}\\,dvdu=2\\int_2^3\\frac{u^3-(u^2-4)^{3/2}}6du$．\n$\\int_2^3(u^2-4)^{3/2}du$ は $u=2\\cosh s$ で計算し，$\\frac{65}{12}+\\frac{\\sqrt5}4+\\log\\frac4{(3+\\sqrt5)^2}$．\n(3) $\\frac{3+\\sqrt5}2=\\varphi^2$．"
+    "tex": "(1) $\\frac{\\partial(u,v)}{\\partial(x,y)}=\\begin{vmatrix}1&1\\\\y&x\\end{vmatrix}=\\boldsymbol{x-y}$．\n\n$F(x,y)=(u,v)$ は，$x,y$ が $t^2-ut+v=0$ の2つの解であることと同値である．$E$ では $u^2-4v\\ge4-4=0$ で，等号は $u=2$，$v=1$ のときだけである．よって，$(u,v)\\ne(2,1)$ なら，相異なる実数解 $\\alpha,\\beta$ があり，$F$ で写る点は $(\\alpha,\\beta)$，$(\\beta,\\alpha)$ のちょうど2つである．$(u,v)\\in E$ だから，どちらも $D$ に入る．\n\n(2) 被積分関数も $D$ も $x,y$ の入れかえで変わらないので，$I$ は，$D$ の $x>y$ の部分での積分の2倍である．そこでは $F$ は1対1で，ヤコビ行列式は $x-y=\\sqrt{u^2-4v}>0$ だから，$dxdy=\\frac{dudv}{\\sqrt{u^2-4v}}$．\n\\[I=2\\iint_E\\frac{u^2-4v}{\\sqrt{u^2-4v}}\\,dudv=2\\int_2^3\\int_0^1\\sqrt{u^2-4v}\\,dvdu=2\\int_2^3\\left[-\\frac{(u^2-4v)^{3/2}}6\\right]_{v=0}^{v=1}du.\\]\n$u>0$ なので\n\\[\\boldsymbol{I=\\frac13\\int_2^3\\left\\{u^3-(u^2-4)^{3/2}\\right\\}du}.\\]\n\n(3) $\\int_2^3u^3du=\\frac{65}4$．$J=\\int_2^3(u^2-4)^{3/2}du$，$K=\\int_2^3\\sqrt{u^2-4}\\,du$ とおく．部分積分から\n\\[J=\\left[u(u^2-4)^{3/2}\\right]_2^3-3\\int_2^3u^2\\sqrt{u^2-4}\\,du=15\\sqrt5-3(J+4K),\\]\n\\[K=\\left[u\\sqrt{u^2-4}\\right]_2^3-\\int_2^3\\frac{u^2}{\\sqrt{u^2-4}}du=3\\sqrt5-K-4\\int_2^3\\frac{du}{\\sqrt{u^2-4}}.\\]\n最後の積分は $\\left[\\log(u+\\sqrt{u^2-4})\\right]_2^3=\\log\\frac{3+\\sqrt5}2=\\log\\varphi^2=2\\log\\varphi$．よって $K=\\frac{3\\sqrt5}2-4\\log\\varphi$ で\n\\[J=\\frac{15\\sqrt5-12K}4=-\\frac{3\\sqrt5}4+12\\log\\varphi.\\]\nしたがって $I=\\frac13\\left(\\frac{65}4-J\\right)=\\boldsymbol{\\frac{65}{12}+\\frac{\\sqrt5}4-4\\log\\varphi}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $x,y$ は $t^2-ut+v=0$ の2根で，$u^2-4v\\geqq4-4=0$ より実．$x$ と $y$ の入れ替えで2対1．\n(2) $|x-y|=\\sqrt{u^2-4v}$．$\\iint_D(x-y)^2dxdy=2\\iint_E\\frac{u^2-4v}{\\sqrt{u^2-4v}}dudv=2\\int_2^3\\int_0^1\\sqrt{u^2-4v}\\,dvdu=2\\int_2^3\\frac{u^3-(u^2-4)^{3/2}}6du$．\n$\\int_2^3(u^2-4)^{3/2}du$ は $u=2\\cosh s$ で計算し，$\\frac{65}{12}+\\frac{\\sqrt5}4+\\log\\frac4{(3+\\sqrt5)^2}$．\n(3) $\\frac{3+\\sqrt5}2=\\varphi^2$．"
+   "tex": "$x,y$ は，和が $u$，積が $v$ の2数なので，2次方程式の2つの解である．$x$ と $y$ の入れかえで同じ $(u,v)$ になるので，$D$ の積分は，$x>y$ の部分の積分の2倍になる．"
   },
   "methods": [],
   "tags": [
@@ -2244,23 +2244,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "陰関数定理が使える点・使えない点と $\\iint x e^{-y}\\sin y\\,y^{-3/2}$",
-  "topic": "陰関数定理が使える点・使えない点と $\\iint x e^{-y}\\sin y\\,y^{-3/2}$",
+  "theme": "方程式 $\\dfrac xy+\\dfrac yz+\\dfrac zx=3$",
+  "topic": "方程式 $\\dfrac xy+\\dfrac yz+\\dfrac zx=3$",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\frac xy+\\frac yz+\\frac zx=3$ について，点 $(1,-1,2+\\sqrt5)$ の近くで $C^1$ 級関数 $z=f(x,y)$ が一意に定まることを示し，$f_x(1,-1),\\ f_y(1,-1)$ を求めよ．\n  \\item 同じ方程式について，点 $(1,1,1)$ の近くでは $z=f(x,y)$ と表せないことを示せ．\n  \\item $D=\\{x\\geqq0,\\ y\\geqq x^2\\}$ として $\\displaystyle\\iint_D\\frac{xe^{-y}\\sin y}{y^{3/2}}dxdy$ を求めよ．\n\\end{enumerate}"
+   "tex": "$xyz\\ne0$ をみたす実数の組 $(x,y,z)$ で，$\\dfrac xy+\\dfrac yz+\\dfrac zx=3$ をみたすものの全体を $S$ とする．\n\\begin{enumerate}\n\\item 点 $(1,-1,2+\\sqrt5)$ の近くで，$S$ は $C^\\infty$ 級の関数 $z=f(x,y)$ のグラフであることを示し，$f_x(1,-1)$，$f_y(1,-1)$ を求めよ．\n\\item $F(x,y,z)=\\dfrac xy+\\dfrac yz+\\dfrac zx$ とおく．$S$ の点で $F_z=0$ となるものをすべて求めよ．\n\\item (2) で求めた点のうち，$y=1$ であるもののそれぞれについて，その点の近くで $S$ はどのような集合かを調べ，$z=f(x,y)$，$y=g(x,z)$，$x=h(y,z)$ の形の $C^\\infty$ 級関数のグラフとして表せるものがあるかを答えよ．\n\\item $S$ の点で，$x,y,z$ が，$1$ 以外の正の公約数をもたない整数であるものは，無限個あることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f_x=\\dfrac52+\\dfrac{11\\sqrt5}{10}$，$f_y=\\dfrac12+\\dfrac{\\sqrt5}{10}$　(2) 証明　(3) $\\dfrac{\\sqrt\\pi}{2}2^{-1/4}\\sin\\dfrac\\pi8\\approx0.285185$"
+   "tex": "(1) 証明，$f_x=\\dfrac52+\\dfrac{11\\sqrt5}{10}$，$f_y=\\dfrac12+\\dfrac{\\sqrt5}{10}$ (2) $(t,t,t)$ と $(4t,t,-2t)$（$t\\ne0$） (3) $(1,1,1)$ の近くでは，$S$ は直線 $x=y=z$ の一部で，どの形にも表せない．$(4,1,-2)$ の近くでは，$S$ は曲面で，$y=g(x,z)$，$x=h(y,z)$ の形に表せるが，$z=f(x,y)$ の形には表せない (4) 証明（例：$(k,-k^2(k+1),(k+1)^2)$，$k=1,2,\\dots$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $F_z=-\\frac y{z^2}+\\frac1x=\\frac1{z^2}+1\\ne0$．$f_x=-F_x/F_z$ などを代入して計算．\n(2) $x,y,z>0$ では相加相乗平均より左辺 $\\geqq3$，等号は $x=y=z$ のときのみ．$(1,1,1)$ の近くで $x\\ne y$ なら解がない．（実際 $F_z(1,1,1)=0$．）\n(3) 先に $x$ で積分：$\\int_0^{\\sqrt y}x\\,dx=\\frac y2$．$\\frac12\\int_0^\\infty y^{-1/2}e^{-y}\\sin y\\,dy=\\frac12\\mathrm{Im}\\,\\Gamma(\\tfrac12)(1-i)^{-1/2}$，$(1-i)^{-1/2}=2^{-1/4}e^{i\\pi/8}$．"
+    "tex": "$xyz$ を掛けると，方程式は\n\\[yz^2+(x^2-3xy)z+xy^2=0\\qquad\\cdots(*)\\]\nとなり，$z$ の2次方程式とみた判別式は\n\\[D=x^2(x-3y)^2-4xy^3=x(x^3-6x^2y+9xy^2-4y^3)=x(x-y)^2(x-4y)\\]\nである．$xy\\ne0$ なら，$(*)$ の解 $z$ は $0$ でない．$F_z=\\frac1x-\\frac y{z^2}$ で，$xz^2F_z=z^2-xy$．また，$(*)$ の左辺を $G$ とすると，$G=xyz(F-3)$ なので，$S$ の上で $G_z=xyzF_z$ で，$F_z=0$ は，$z$ が $(*)$ の重解であること，すなわち $D=0$ と同値である．\n\n(1) $x=1,y=-1$ のとき，$(*)$ は $-z^2+4z+1=0$ で，$z=2\\pm\\sqrt5$ なので，$(1,-1,2+\\sqrt5)\\in S$．$D=1\\cdot4\\cdot5=20\\ne0$ から $F_z\\ne0$ なので，陰関数定理により，$C^\\infty$ 級の関数 $z=f(x,y)$ がある．$z=2+\\sqrt5$ とすると，$G_z=2yz+x^2-3xy=-2z+4=-2\\sqrt5$，$G_x=(2x-3y)z+y^2=5z+1=11+5\\sqrt5$，$G_y=z^2-3xz+2xy=z^2-3z-2=(4z+1)-3z-2=z-1=1+\\sqrt5$．よって\n\\[f_x=-\\frac{G_x}{G_z}=\\frac{11+5\\sqrt5}{2\\sqrt5}=\\boldsymbol{\\frac52+\\frac{11\\sqrt5}{10}},\\qquad f_y=-\\frac{G_y}{G_z}=\\frac{1+\\sqrt5}{2\\sqrt5}=\\boldsymbol{\\frac12+\\frac{\\sqrt5}{10}}.\\]\n\n(2) $D=0$ は $x=y$ か $x=4y$ である．重解は $z=-\\frac{x^2-3xy}{2y}$ で，$x=y=t$ なら $z=t$，$x=4t$，$y=t$ なら $z=-2t$．よって，$\\boldsymbol{(t,t,t)}$ \\textbf{と} $\\boldsymbol{(4t,t,-2t)}$（$\\boldsymbol{t\\ne0}$）である．\n\n(3) $(1,1,1)$ の近くでは，$x>0$，$x-4y<0$ なので，$x\\ne y$ なら $D<0$ で，解 $z$ はない．$x=y$ なら $z=x$ だけである．よって，$S$ は，この点の近くで，\\textbf{直線 $\\boldsymbol{x=y=z}$ の一部}である．$z=f(x,y)$ のグラフなら，$(1,1)$ の近くのすべての $(x,y)$ について $S$ の点があるはずなので，この形には表せない．$y=g(x,z)$，$x=h(y,z)$ も同じで，\\textbf{どの形にも表せない}．\n\n$(4,1,-2)$ では，$F_x=\\frac1y-\\frac z{x^2}=1+\\frac18\\ne0$，$F_y=-\\frac x{y^2}+\\frac1z=-4-\\frac12\\ne0$ なので，陰関数定理により，$S$ は，この点の近くで曲面で，$\\boldsymbol{x=h(y,z)}$，$\\boldsymbol{y=g(x,z)}$ \\textbf{の形に表せる}．一方，$x<4y$（$x>0$，$x\\ne y$）なら $D<0$ で，$S$ の点はないので，$\\boldsymbol{z=f(x,y)}$ \\textbf{の形には表せない}．\n\n(4) $k$ を正の整数とし，$x=1$，$y=-k(k+1)$ とすると，$1-4y=(2k+1)^2$，$1-y=k^2+k+1$ から，$\\sqrt D=(k^2+k+1)(2k+1)=2k^3+3k^2+3k+1$ で，$(*)$ の1つの解は\n\\[z=\\frac{-(1-3y)-\\sqrt D}{2y}=\\frac{(3k^2+3k+1)+(2k^3+3k^2+3k+1)}{2k(k+1)}=\\frac{2(k+1)^3}{2k(k+1)}=\\frac{(k+1)^2}k\\]\nである．方程式は $x,y,z$ を同じ数倍しても変わらないので，$k$ 倍して，$\\boldsymbol{(k,-k^2(k+1),(k+1)^2)}$ は $S$ の点である．$k$ と $(k+1)^2$ は互いに素なので，$1$ 以外の正の公約数はなく，$k$ が異なれば点は異なるから，無限個ある．"
    }
   ],
   "idea": {
-   "tex": "(1) $F_z=-\\frac y{z^2}+\\frac1x=\\frac1{z^2}+1\\ne0$．$f_x=-F_x/F_z$ などを代入して計算．\n(2) $x,y,z>0$ では相加相乗平均より左辺 $\\geqq3$，等号は $x=y=z$ のときのみ．$(1,1,1)$ の近くで $x\\ne y$ なら解がない．（実際 $F_z(1,1,1)=0$．）\n(3) 先に $x$ で積分：$\\int_0^{\\sqrt y}x\\,dx=\\frac y2$．$\\frac12\\int_0^\\infty y^{-1/2}e^{-y}\\sin y\\,dy=\\frac12\\mathrm{Im}\\,\\Gamma(\\tfrac12)(1-i)^{-1/2}$，$(1-i)^{-1/2}=2^{-1/4}e^{i\\pi/8}$．"
+   "tex": "方程式を $z$ についての2次方程式とみると，判別式は $x(x-y)^2(x-4y)$ である．(4) では，$x=1$ として，判別式が有理数の2乗になる $y$ を探す．"
   },
   "methods": [],
   "tags": [
@@ -2291,23 +2291,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$x^2+xy+y^2=1$ 上の $x^3+y^3$：未定乗数法の6つの臨界点の分類",
-  "topic": "$x^2+xy+y^2=1$ 上の $x^3+y^3$：未定乗数法の6つの臨界点の分類",
+  "theme": "曲線 $x^2+xy+y^2=1$ の上の $x^3+y^3$",
+  "topic": "曲線 $x^2+xy+y^2=1$ の上の $x^3+y^3$",
   "statement": {
-   "tex": "$g(x,y)=x^2+xy+y^2-1$，$f(x,y)=x^3+y^3$ とする．\n\\begin{enumerate}\n  \\item $\\nabla f=\\lambda\\nabla g$ かつ $g=0$ を満たす点をすべて求めよ．\n  \\item $s=x+y$ を用いて $f$ を $g=0$ 上で $s$ の関数として表し，$s$ の動く範囲を求めよ．\n  \\item $g=0$ 上の $f$ の最大値・最小値，および極大・極小をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$f(x,y)=x^3+y^3$ とし，$x^2+xy+y^2=1$ で定まる曲線を $C$ とする．\n\\begin{enumerate}\n\\item 未定乗数法の条件をみたす，$C$ の点をすべて求めよ．\n\\item $C$ の上での $f$ の最大値と最小値を求めよ．また，(1) の点のうち，$C$ の上で $f$ が最大にも最小にもならないものについて，$C$ の上で $f$ が極大になるか，極小になるか，どちらでもないかを判定せよ．\n\\item $c$ を実数とする．$C$ の上の点で，$f(x,y)=c$ となるものの個数を求めよ．\n\\item すべての実数 $x,y$ について $(x^3+y^3)^2\\le k(x^2+xy+y^2)^3$ が成り立つような定数 $k$ の最小値を求めよ．また，$k$ がその値のとき，等号が成り立つような $(x,y)$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x+y=\\pm\\frac1{\\sqrt2}$，$xy=-\\frac12$ の4点と $\\pm\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right)$　(2) $f=-2s^3+3s$，$|s|\\leqq\\frac2{\\sqrt3}$　(3) 最大 $\\sqrt2$（$(\\frac{1+\\sqrt5}{2\\sqrt2},\\frac{1-\\sqrt5}{2\\sqrt2})$ とその入れ替え），最小 $-\\sqrt2$；$(\\frac1{\\sqrt3},\\frac1{\\sqrt3})$ で極小 $\\frac{2\\sqrt3}9$，$-(\\frac1{\\sqrt3},\\frac1{\\sqrt3})$ で極大 $-\\frac{2\\sqrt3}9$"
+   "tex": "(1) $\\pm\\left(\\dfrac1{\\sqrt3},\\dfrac1{\\sqrt3}\\right)$，$\\pm\\left(\\dfrac{1+\\sqrt5}{2\\sqrt2},\\dfrac{1-\\sqrt5}{2\\sqrt2}\\right)$，$\\pm\\left(\\dfrac{1-\\sqrt5}{2\\sqrt2},\\dfrac{1+\\sqrt5}{2\\sqrt2}\\right)$ (2) 最大値 $\\sqrt2$，最小値 $-\\sqrt2$．$\\left(\\dfrac1{\\sqrt3},\\dfrac1{\\sqrt3}\\right)$ で極小，$-\\left(\\dfrac1{\\sqrt3},\\dfrac1{\\sqrt3}\\right)$ で極大 (3) $|c|>\\sqrt2$ のとき $0$，$|c|=\\sqrt2$ のとき $2$，$\\dfrac{2\\sqrt3}9<|c|<\\sqrt2$ のとき $4$，$|c|=\\dfrac{2\\sqrt3}9$ のとき $3$，$|c|<\\dfrac{2\\sqrt3}9$ のとき $2$ (4) $k=2$，$x^2+3xy+y^2=0$ をみたす $(x,y)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $xy=s^2-1$，$x^3+y^3=s^3-3s\\cdot xy=-2s^3+3s$．$x,y$ 実数 $\\iff s^2-4(s^2-1)\\geqq0$．\n(3) $h(s)=-2s^3+3s$ は $s=\\pm\\frac1{\\sqrt2}$ で極値 $\\pm\\sqrt2$．端点 $s=\\frac2{\\sqrt3}$（$x=y$）では $h$ は減少中なので，曲線上ではそこが極小（曲線は $s$ の端点で折り返す）．\n(1) の点は $h'(s)=0$ の点と $s$ の端点 $x=y$ に対応．"
+    "tex": "(1) $g=x^2+xy+y^2-1$ とする．$\\nabla g=(2x+y,x+2y)$ は，$(x,y)\\ne(0,0)$ では $\\mathbf0$ でない．よって，条件は，$\\nabla f=(3x^2,3y^2)$ が $\\nabla g$ に平行であること，すなわち $x^2(x+2y)=y^2(2x+y)$ である．移項して因数分解すると\n\\[x^3+2x^2y-2xy^2-y^3=(x-y)(x^2+3xy+y^2)=0.\\]\n$x=y$ のとき，$3x^2=1$ から $\\pm\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right)$．$x^2+3xy+y^2=0$ のとき，$x^2+xy+y^2=1$ との差から $xy=-\\frac12$，$(x+y)^2=1+xy=\\frac12$ なので，$x,y$ は $t^2\\mp\\frac1{\\sqrt2}t-\\frac12=0$ の2つの解である．よって\n\\[\\boldsymbol{\\pm\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right),\\quad\\pm\\left(\\frac{1+\\sqrt5}{2\\sqrt2},\\frac{1-\\sqrt5}{2\\sqrt2}\\right),\\quad\\pm\\left(\\frac{1-\\sqrt5}{2\\sqrt2},\\frac{1+\\sqrt5}{2\\sqrt2}\\right)}.\\]\n\n(2) $s=x+y$ とおくと，$C$ の上で $xy=s^2-1$．$x,y$ は $t^2-st+s^2-1=0$ の解で，実数である条件は $s^2-4(s^2-1)\\ge0$，すなわち $|s|\\le\\frac2{\\sqrt3}$ である．$|s|<\\frac2{\\sqrt3}$ のとき，$C$ の点は，$(x,y)$ とその座標を入れ替えたものの2つ，$|s|=\\frac2{\\sqrt3}$ のとき，$x=y$ の点の1つである．また\n\\[f=s^3-3s\\,xy=3s-2s^3=h(s).\\]\n$h'(s)=3-6s^2$ なので，$h$ は，$-\\frac2{\\sqrt3}\\le s\\le-\\frac1{\\sqrt2}$ で減少，$-\\frac1{\\sqrt2}\\le s\\le\\frac1{\\sqrt2}$ で増加，$\\frac1{\\sqrt2}\\le s\\le\\frac2{\\sqrt3}$ で減少し\n\\[h\\left(\\pm\\frac1{\\sqrt2}\\right)=\\pm\\sqrt2,\\qquad h\\left(\\pm\\frac2{\\sqrt3}\\right)=\\pm\\frac{2\\sqrt3}9.\\]\n$\\frac{2\\sqrt3}9<\\sqrt2$ なので，\\textbf{最大値は} $\\boldsymbol{\\sqrt2}$，\\textbf{最小値は} $\\boldsymbol{-\\sqrt2}$ で，(1) の点のうち $xy=-\\frac12$ である4点でとる．\n\n残りは $\\pm\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right)$ である．$C$ の上で $\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right)$ に近い，これと異なる点では，$s$ は $\\frac2{\\sqrt3}$ に近く，$\\frac2{\\sqrt3}$ より小さい．そこで $h$ は減少するので，$f$ の値は $\\frac{2\\sqrt3}9$ より大きい．よって，$\\boldsymbol{\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right)}$ \\textbf{で極小}となる．$f(-x,-y)=-f(x,y)$ なので，$\\boldsymbol{-\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right)}$ \\textbf{で極大}となる．\n\n(3) $f(-x,-y)=-f(x,y)$ なので，$c\\ge0$ とする．(2) の増減から，$|s|\\le\\frac2{\\sqrt3}$ での $h(s)=c$ の解は，次のようになる．\n\n・$c>\\sqrt2$：なし．\n\n・$c=\\sqrt2$：$s=\\frac1{\\sqrt2}$ だけ．\n\n・$\\frac{2\\sqrt3}9<c<\\sqrt2$：$|s|<\\frac1{\\sqrt2}$ に1つ，$\\frac1{\\sqrt2}<s<\\frac2{\\sqrt3}$ に1つ．\n\n・$c=\\frac{2\\sqrt3}9$：$|s|<\\frac1{\\sqrt2}$ に1つと，$s=\\frac2{\\sqrt3}$．\n\n・$0\\le c<\\frac{2\\sqrt3}9$：$|s|<\\frac1{\\sqrt2}$ に1つだけ（$s\\le-\\frac1{\\sqrt2}$ では $h<0$）．\n\n$C$ の点は，$|s|<\\frac2{\\sqrt3}$ の $s$ に2つ，$s=\\frac2{\\sqrt3}$ に1つ対応するので，個数は，$\\boldsymbol{|c|>\\sqrt2}$ \\textbf{のとき} $\\boldsymbol0$，$\\boldsymbol{|c|=\\sqrt2}$ \\textbf{のとき} $\\boldsymbol2$，$\\boldsymbol{\\frac{2\\sqrt3}9<|c|<\\sqrt2}$ \\textbf{のとき} $\\boldsymbol4$，$\\boldsymbol{|c|=\\frac{2\\sqrt3}9}$ \\textbf{のとき} $\\boldsymbol3$，$\\boldsymbol{|c|<\\frac{2\\sqrt3}9}$ \\textbf{のとき} $\\boldsymbol2$ である．\n\n(4) $(x,y)=(0,0)$ では，両辺とも $0$ で等しい．$(x,y)\\ne(0,0)$ とし，$\\rho=\\sqrt{x^2+xy+y^2}>0$ とすると，$\\left(\\frac x\\rho,\\frac y\\rho\\right)\\in C$ で，不等式は $f\\left(\\frac x\\rho,\\frac y\\rho\\right)^2\\le k$ となる．(2) から，左辺の最大値は $2$ なので，$k$ の最小値は $\\boldsymbol2$ である．等号は，$\\left(\\frac x\\rho,\\frac y\\rho\\right)$ が，(1) の，$x^2+3xy+y^2=0$ をみたす4点のどれかであるときに成り立つ．$C$ の点で $x^2+3xy+y^2=0$ をみたすものは，この4点だけなので，原点も合わせて，$\\boldsymbol{x^2+3xy+y^2=0}$ をみたす $(x,y)$ の全体である．"
    }
   ],
   "idea": {
-   "tex": "(2) $xy=s^2-1$，$x^3+y^3=s^3-3s\\cdot xy=-2s^3+3s$．$x,y$ 実数 $\\iff s^2-4(s^2-1)\\geqq0$．\n(3) $h(s)=-2s^3+3s$ は $s=\\pm\\frac1{\\sqrt2}$ で極値 $\\pm\\sqrt2$．端点 $s=\\frac2{\\sqrt3}$（$x=y$）では $h$ は減少中なので，曲線上ではそこが極小（曲線は $s$ の端点で折り返す）．\n(1) の点は $h'(s)=0$ の点と $s$ の端点 $x=y$ に対応．"
+   "tex": "$s=x+y$ とおくと，$C$ の上で $xy=s^2-1$ で，$f$ は $s$ の3次式になる．$s$ が動く範囲の端は $x=y$ の点で，1つの $s$ には，端を除いて，$C$ の点が2つ対応する．"
   },
   "methods": [],
   "tags": [
@@ -2714,23 +2714,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sin$ の多項式近似の次数・$\\int_0^\\infty(\\int_y^\\infty e^{-x^2}dx)^2dy$・臨界点が直線をなす関数",
-  "topic": "$\\sin$ の多項式近似の次数・$\\int_0^\\infty(\\int_y^\\infty e^{-x^2}dx)^2dy$・臨界点が直線をなす関数",
+  "theme": "$x^2y\\,e^{-x^2-y^2}$ の極値",
+  "topic": "$x^2y\\,e^{-x^2-y^2}$ の極値",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $[-1,1]$ 上で $|\\sin x-p(x)|\\leqq10^{-4}$ となるテイラー多項式 $p$ の最小次数を求めよ．\n  \\item $F(y)=\\int_y^\\infty e^{-x^2}dx$ として $\\displaystyle\\int_0^\\infty F(y)^2dy$ を求めよ．\n  \\item $f(x,y)=x^2ye^{-x^2-y^2}$ の臨界点をすべて求め，極値かどうか判定せよ．\n\\end{enumerate}"
+   "tex": "$f(x,y)=x^2y\\,e^{-x^2-y^2}$ とする．関数 $h$ が点 $P$ で極小であるとは，$P$ の近くのすべての点で $h$ の値が $h(P)$ 以上であることをいい，極大も同じように定める（等しい値をとる点があってもよい）．\n\\begin{enumerate}\n\\item $f$ の偏導関数がともに $0$ となる点をすべて求め，それぞれで $f$ が極大か，極小か，どちらでもないかを判定せよ．\n\\item $r>0$ とする．$x^2+y^2\\le r^2$ での $f$ の最大値を求めよ．\n\\item $n\\ge1$，$a_1,\\dots,a_n>0$ とし，$b=a_1+\\dots+a_n$ とおく．$\\mathbb R^n$ の上の関数 $|x_1|^{a_1}\\cdots|x_n|^{a_n}e^{-(x_1^2+\\dots+x_n^2)}$ の最大値を求めよ．\n\\item $C^\\infty$ 級の関数 $h(x,y)$ で，点 $(0,1)$ での値と，1次と2次のすべての偏微分係数が，$f$ と等しいが，点 $(0,1)$ で極大でも極小でもないものの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 7次　(2) $\\dfrac{\\sqrt\\pi}2\\left(1-\\dfrac1{\\sqrt2}\\right)$　(3) $(\\pm1,\\frac1{\\sqrt2})$ で極大 $\\frac1{\\sqrt2}e^{-3/2}$，$(\\pm1,-\\frac1{\\sqrt2})$ で極小；$y$ 軸上の点 $(0,y)$ は臨界点で，$y>0$ なら極小（広義），$y<0$ なら極大（広義），原点は極値でない"
+   "tex": "(1) $\\left(\\pm1,\\dfrac1{\\sqrt2}\\right)$ で極大，$\\left(\\pm1,-\\dfrac1{\\sqrt2}\\right)$ で極小，$(0,y)$ は，$y>0$ で極小，$y<0$ で極大，$y=0$ でどちらでもない (2) $r\\le\\sqrt{\\dfrac32}$ のとき $\\dfrac{2r^3}{3\\sqrt3}e^{-r^2}$，$r\\ge\\sqrt{\\dfrac32}$ のとき $\\dfrac1{\\sqrt2}e^{-3/2}$ (3) $\\left(\\dfrac1{2e}\\right)^{b/2}\\displaystyle\\prod_{i=1}^na_i^{a_i/2}$ (4) 例：$h(x,y)=\\dfrac{x^2}e-(y-1)^4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 5次まででは誤差は $x=1$ で $|\\sin1-(1-\\frac16+\\frac1{120})|\\approx1.96\\times10^{-4}$．7次なら交代級数で $\\leqq\\frac1{9!}<3\\times10^{-6}$．\n(2) 部分積分：$\\int_0^\\infty F^2=[yF^2]_0^\\infty+\\int_0^\\infty2ye^{-y^2}F\\,dy=F(0)-\\int_0^\\infty e^{-2y^2}dy=\\frac{\\sqrt\\pi}2-\\frac{\\sqrt\\pi}{2\\sqrt2}$．\n(3) $f_x=2xy(1-x^2)e^{\\cdots}$，$f_y=x^2(1-2y^2)e^{\\cdots}$．$x=0$ なら両方 $0$．$y$ 軸の近くで $f$ の符号は $y$ の符号と一致．"
+    "tex": "(1) $f_x=2xy(1-x^2)e^{-x^2-y^2}$，$f_y=x^2(1-2y^2)e^{-x^2-y^2}$ である．$x\\ne0$ なら，$f_y=0$ から $y=\\pm\\frac1{\\sqrt2}$ で，$f_x=0$ から $x=\\pm1$．$x=0$ なら，どちらも $0$ である．よって，求める点は $\\left(\\pm1,\\pm\\frac1{\\sqrt2}\\right)$（複号は任意）と，$(0,y)$ のすべてである．\n\n$x^2e^{-x^2}$ は $x=\\pm1$ だけで最大値 $\\frac1e$ をとり，$ye^{-y^2}$ は $y=\\frac1{\\sqrt2}$ で最大値，$y=-\\frac1{\\sqrt2}$ で最小値をとる．$f$ はこれらの積なので，$\\boldsymbol{\\left(\\pm1,\\frac1{\\sqrt2}\\right)}$ \\textbf{で極大}，$\\boldsymbol{\\left(\\pm1,-\\frac1{\\sqrt2}\\right)}$ \\textbf{で極小}である．$(0,y_0)$ では $f=0$ で，$y_0>0$ なら，その近くで $f\\ge0$ だから\\textbf{極小}，$y_0<0$ なら，$f\\le0$ だから\\textbf{極大}である．$(0,0)$ の近くでは，$f$ は，$x\\ne0$ で，$y>0$ なら正，$y<0$ なら負なので，\\textbf{どちらでもない}．\n\n(2) $x=\\rho\\cos\\theta$，$y=\\rho\\sin\\theta$ とすると，$f=\\rho^3e^{-\\rho^2}\\cos^2\\theta\\sin\\theta$ である．$v=\\sin\\theta$ とすると，$(1-v^2)v$ の $-1\\le v\\le1$ での最大値は，$v=\\frac1{\\sqrt3}$ のときの $\\frac2{3\\sqrt3}$ である．よって，$f$ の最大値は，$0\\le\\rho\\le r$ での $\\frac2{3\\sqrt3}\\rho^3e^{-\\rho^2}$ の最大値である．$(\\rho^3e^{-\\rho^2})'=\\rho^2(3-2\\rho^2)e^{-\\rho^2}$ なので，$\\boldsymbol{r\\le\\sqrt{\\frac32}}$ \\textbf{のとき} $\\boldsymbol{\\frac{2r^3}{3\\sqrt3}e^{-r^2}}$，$\\boldsymbol{r\\ge\\sqrt{\\frac32}}$ \\textbf{のとき}，$\\frac2{3\\sqrt3}\\left(\\frac32\\right)^{3/2}e^{-3/2}=\\boldsymbol{\\frac1{\\sqrt2}e^{-3/2}}$ である．\n\n(3) この関数は，$0$ 以上の関数 $|x_i|^{a_i}e^{-x_i^2}$ の積で，変数は独立に動く．$t>0$ で $(t^{a_i}e^{-t^2})'=t^{a_i-1}(a_i-2t^2)e^{-t^2}$ なので，$|x_i|=\\sqrt{\\frac{a_i}2}$ で最大値 $\\left(\\frac{a_i}2\\right)^{a_i/2}e^{-a_i/2}=\\left(\\frac{a_i}{2e}\\right)^{a_i/2}$ をとる．よって，最大値は\n\\[\\prod_{i=1}^n\\left(\\frac{a_i}{2e}\\right)^{a_i/2}=\\boldsymbol{\\left(\\frac1{2e}\\right)^{b/2}\\prod_{i=1}^na_i^{a_i/2}}.\\]\n\n(4) $f=x^2\\cdot ye^{-x^2-y^2}$ なので，$(0,1)$ で $f=f_x=f_y=0$，$f_{xx}=2e^{-1}$，$f_{xy}=f_{yy}=0$ である．$\\boldsymbol{h(x,y)=\\frac{x^2}e-(y-1)^4}$ とすると，$(0,1)$ での値と1次，2次の偏微分係数は $f$ と等しい．$h(x,1)>0$（$x\\ne0$），$h(0,y)<0$（$y\\ne1$），$h(0,1)=0$ なので，$(0,1)$ で極大でも極小でもない．"
    }
   ],
   "idea": {
-   "tex": "(1) 5次まででは誤差は $x=1$ で $|\\sin1-(1-\\frac16+\\frac1{120})|\\approx1.96\\times10^{-4}$．7次なら交代級数で $\\leqq\\frac1{9!}<3\\times10^{-6}$．\n(2) 部分積分：$\\int_0^\\infty F^2=[yF^2]_0^\\infty+\\int_0^\\infty2ye^{-y^2}F\\,dy=F(0)-\\int_0^\\infty e^{-2y^2}dy=\\frac{\\sqrt\\pi}2-\\frac{\\sqrt\\pi}{2\\sqrt2}$．\n(3) $f_x=2xy(1-x^2)e^{\\cdots}$，$f_y=x^2(1-2y^2)e^{\\cdots}$．$x=0$ なら両方 $0$．$y$ 軸の近くで $f$ の符号は $y$ の符号と一致．"
+   "tex": "(1) の $x=0$ の点では，$f$ の符号を直接調べる．(2) では，原点からの距離を決めて，その円周の上での最大値をまず求める．"
   },
   "methods": [],
   "tags": [
@@ -2808,23 +2808,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$e^{a\\arcsin x}$ の微分方程式・異方的な分母の全微分可能性・$\\iint x^b\\log y$",
-  "topic": "$e^{a\\arcsin x}$ の微分方程式・異方的な分母の全微分可能性・$\\iint x^b\\log y$",
+  "theme": "$\\dfrac{|x|^p|y|^q}{x^4+y^2}$ の原点での様子",
+  "topic": "$\\dfrac{|x|^p|y|^q}{x^4+y^2}$ の原点での様子",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $h(x)=e^{a\\arcsin x}$ が $(1-x^2)h''-xh'-a^2h=0$ を満たすことを示し，$h=\\sum c_nx^n$ の係数の漸化式を求めよ．\n  \\item $p,q>0$ とし $f(x,y)=\\dfrac{|x|^p|y|^q}{x^4+y^2}$，$f(0,0)=0$ とする．$f$ が原点で全微分可能となる条件を求めよ．\n  \\item $a>0$，$b>-1$ とし $D_\\varepsilon=\\{\\varepsilon\\leqq x\\leqq1,\\ x^a\\leqq y\\leqq1\\}$ に対し $\\lim_{\\varepsilon\\to0}\\iint_{D_\\varepsilon}x^b\\log y\\,dxdy$ を求めよ．\n\\end{enumerate}"
+   "tex": "$p,q>0$ とし，$f(x,y)=\\dfrac{|x|^p|y|^q}{x^4+y^2}$（$(x,y)\\ne(0,0)$），$f(0,0)=0$ とおく．\n\\begin{enumerate}\n\\item $f$ が原点で連続であるための，$p,q$ の条件を求めよ．\n\\item $f$ が原点で全微分可能であるための，$p,q$ の条件を求めよ．\n\\item $f$ が，原点で連続でないが，原点でのすべての方向の微分係数 $\\displaystyle\\lim_{t\\to0}\\frac{f(tu,tv)}t$（$u^2+v^2=1$）をもつための，$p,q$ の条件を求めよ．また，そのような $p,q$ の例を1つ挙げよ．\n\\item 広義積分 $\\displaystyle\\int_0^1\\!\\!\\int_0^1f(x,y)\\,dxdy$ が収束するための，$p,q$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $c_0=1,\\ c_1=a,\\ c_{n+2}=\\dfrac{n^2+a^2}{(n+1)(n+2)}c_n$　(2) $p+2q>5$ かつ $p+q>3$　(3) $-\\dfrac1{b+1}+\\dfrac1{a+b+1}+\\dfrac a{(a+b+1)^2}$"
+   "tex": "(1) $p+2q>4$ (2) $p+2q>5$ かつ $p+q>3$ (3) $p+q>3$ かつ $p+2q\\le4$，例：$p=\\dfrac{11}4$，$q=\\dfrac12$ (4) $p+2q>1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $h'=\\frac{ah}{\\sqrt{1-x^2}}$ を微分．\n(2) $|y|=\\lambda x^2$ とおくと $f=|x|^{p+2q-4}\\frac{\\lambda^q}{1+\\lambda^2}$．$q\\leqq2$ なら $\\lambda$ について有界で $\\sup f\\sim r^{p+2q-4}$，$q>2$ なら $\\lambda\\sim1/|x|$ 付近で $r^{p+q-2}$．全微分可能（偏微分は $0$）$\\iff\\sup f=o(r)$．\n(3) 内側 $\\int_{x^a}^1\\log y\\,dy=-1+x^a-ax^a\\log x$，$\\int_0^1x^b(\\cdots)dx$．"
+    "tex": "$x\\ne0$ のとき，$|y|=\\lambda x^2$ とすると $f=|x|^{p+2q-4}\\frac{\\lambda^q}{1+\\lambda^2}$ である．$0<q\\le2$ なら $\\frac{\\lambda^q}{1+\\lambda^2}\\le1$ なので\n\\[f\\le|x|^{p+2q-4}\\quad(q\\le2),\\qquad f\\le|x|^p|y|^{q-2}\\quad(q>2).\\qquad\\cdots(*)\\]\n$r=\\sqrt{x^2+y^2}$ とする．\n\n(1) $y=x^2$ とすると $f=\\frac12|x|^{p+2q-4}$ なので，連続なら $p+2q>4$ である．逆に，$p+2q>4$ とすると，$q\\le2$ なら $(*)$ から $f\\to0$，$q>2$ なら $(*)$ から $f\\le r^{p+q-2}\\to0$ である．条件は $\\boldsymbol{p+2q>4}$ である．\n\n(2) $f$ は座標軸の上で $0$ なので，原点での偏微分係数は $0$ で，全微分可能であることは，$\\frac fr\\to0$ と同値である．$y=x^2$ とすると，$r$ と $|x|$ の比は $1$ に近づくので，$p+2q-4>1$ が必要である．$y=x$ とすると $f=\\frac{|x|^{p+q-2}}{1+x^2}$ なので，$p+q-2>1$ が必要である．逆に，$p+2q>5$，$p+q>3$ とする．$q\\le2$ なら $\\frac fr\\le\\frac{|x|^{p+2q-4}}{|x|}\\to0$，$q>2$ なら $\\frac fr\\le r^{p+q-3}\\to0$ である．条件は $\\boldsymbol{p+2q>5}$ \\textbf{かつ} $\\boldsymbol{p+q>3}$ である．\n\n(3) $uv=0$ なら $f(tu,tv)=0$ で，微分係数は $0$ である．$uv\\ne0$ なら\n\\[\\frac{f(tu,tv)}t=\\frac{|t|^{p+q-2}}t\\cdot\\frac{|u|^p|v|^q}{t^2u^4+v^2}\\]\nで，第2の因子は $|u|^p|v|^{q-2}\\ne0$ に近づく．$p+q>3$ なら極限は $0$ である．$p+q=3$ なら，右極限と左極限の符号が異なり，$p+q<3$ なら発散する．よって，すべての方向の微分係数をもつことは $p+q>3$ と同値で，(1) と合わせて，条件は $\\boldsymbol{p+q>3}$ \\textbf{かつ} $\\boldsymbol{p+2q\\le4}$ である．たとえば $\\boldsymbol{p=\\frac{11}4,\\ q=\\frac12}$ とすると，$p+q=\\frac{13}4$，$p+2q=\\frac{15}4$ で，条件をみたす．\n\n(4) $f\\ge0$ なので，順に積分してよい．$0<x<1$ のとき，$y=\\lambda x^2$ とおきかえて\n\\[\\int_0^1f\\,dy=x^{p+2q-2}\\int_0^{1/x^2}\\frac{\\lambda^q}{1+\\lambda^2}d\\lambda.\\]\n$q<1$ のとき，$\\int_0^\\infty\\frac{\\lambda^q}{1+\\lambda^2}d\\lambda$ は正の数に収束するので，$x\\to0$ で，これは $x^{p+2q-2}$ の正の定数倍と同じ大きさである．$x$ について積分が収束することは，$p+2q-2>-1$，すなわち $p+2q>1$ と同値である．\n\n$q\\ge1$ のとき，$f\\le x^py^{q-2}$ と，$\\frac{\\lambda^q}{1+\\lambda^2}\\le\\lambda^{q-2}$（$\\lambda\\ge1$），$\\le1$（$\\lambda\\le1$）を使う．$q>1$ なら，$\\int_0^1f\\,dy\\le x^p\\int_0^1y^{q-2}dy$ で，収束する．$q=1$ なら，$\\int_0^1f\\,dy\\le x^p\\left(1+\\log\\frac1{x^2}\\right)$ で，$p>0$ だから収束する．このとき $p+2q>1$ も成り立つ．よって，条件は $\\boldsymbol{p+2q>1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $h'=\\frac{ah}{\\sqrt{1-x^2}}$ を微分．\n(2) $|y|=\\lambda x^2$ とおくと $f=|x|^{p+2q-4}\\frac{\\lambda^q}{1+\\lambda^2}$．$q\\leqq2$ なら $\\lambda$ について有界で $\\sup f\\sim r^{p+2q-4}$，$q>2$ なら $\\lambda\\sim1/|x|$ 付近で $r^{p+q-2}$．全微分可能（偏微分は $0$）$\\iff\\sup f=o(r)$．\n(3) 内側 $\\int_{x^a}^1\\log y\\,dy=-1+x^a-ax^a\\log x$，$\\int_0^1x^b(\\cdots)dx$．"
+   "tex": "$|y|=\\lambda x^2$ とおくと，$f=|x|^{p+2q-4}\\dfrac{\\lambda^q}{1+\\lambda^2}$ となる．$q\\le2$ のときと $q>2$ のときに分け，後者では $f\\le|x|^p|y|^{q-2}$ を使う．"
   },
   "methods": [],
   "tags": [
@@ -2900,25 +2900,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-02",
-  "level": 4,
+  "level": 3,
   "minutes": 45,
-  "theme": "変数変換 $x=\\frac{\\sin\\theta}{\\cos\\varphi},\\ y=\\frac{\\sin\\varphi}{\\cos\\theta}$ で $\\sum\\frac1{(2n+1)^2}=\\frac{\\pi^2}8$",
-  "topic": "変数変換 $x=\\frac{\\sin\\theta}{\\cos\\varphi},\\ y=\\frac{\\sin\\varphi}{\\cos\\theta}$ で $\\sum\\frac1{(2n+1)^2}=\\frac{\\pi^2}8$",
+  "theme": "三角形の上の変数変換と重積分",
+  "topic": "三角形の上の変数変換と重積分",
   "statement": {
-   "tex": "三角形 $T=\\{(\\theta,\\varphi)\\mid\\theta,\\varphi>0,\\ \\theta+\\varphi<\\pi/2\\}$ 上で $\\Phi(\\theta,\\varphi)=\\left(\\dfrac{\\sin\\theta}{\\cos\\varphi},\\dfrac{\\sin\\varphi}{\\cos\\theta}\\right)$ とする．\n\\begin{enumerate}\n  \\item $\\Phi$ のヤコビアンが $1-x^2y^2$（$(x,y)=\\Phi(\\theta,\\varphi)$）であることを示せ．\n  \\item $\\Phi$ は $T$ から $(0,1)^2$ への全単射であることを示せ．\n  \\item $\\displaystyle\\iint_{(0,1)^2}\\frac{dxdy}{1-x^2y^2}=\\frac{\\pi^2}8$ を示せ．\n  \\item 左辺を級数展開して $\\displaystyle\\sum_{n\\geqq0}\\frac1{(2n+1)^2}=\\frac{\\pi^2}8$ を導き，$\\displaystyle\\sum_{n\\geqq1}\\frac1{n^2}=\\frac{\\pi^2}6$ を示せ．\n\\end{enumerate}"
+   "tex": "三角形 $T=\\{(\\theta,\\varphi)\\mid\\theta,\\varphi>0,\\ \\theta+\\varphi<\\pi/2\\}$ の上で $\\Phi(\\theta,\\varphi)=\\left(\\dfrac{\\sin\\theta}{\\cos\\varphi},\\dfrac{\\sin\\varphi}{\\cos\\theta}\\right)$ とする．\n\\begin{enumerate}\n\\item $\\Phi$ のヤコビアンが $1-x^2y^2$（$(x,y)=\\Phi(\\theta,\\varphi)$）であることを示せ．\n\\item $\\Phi$ は $T$ から $(0,1)^2$ への全単射であることを示せ．\n\\item $\\displaystyle\\iint_{(0,1)^2}\\frac{dxdy}{1-x^2y^2}$ を求めよ．\n\\item (3) の積分を級数で表して $\\displaystyle\\sum_{n\\ge0}\\frac1{(2n+1)^2}$ の値を求め，$\\displaystyle\\sum_{n\\ge1}\\frac1{n^2}$ の値を導け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\mathrm{area}(T)=\\frac{\\pi^2}8$　(4) $\\sum\\frac1{n^2}=\\frac43\\sum\\frac1{(2n+1)^2}=\\frac{\\pi^2}6$"
+   "tex": "(1)(2) 証明 (3) $\\frac{\\pi^2}8$ (4) $\\frac{\\pi^2}8$，$\\frac{\\pi^2}6$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\det\\begin{pmatrix}\\frac{\\cos\\theta}{\\cos\\varphi}&\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\varphi}\\\\\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\theta}&\\frac{\\cos\\varphi}{\\cos\\theta}\\end{pmatrix}=1-\\tan^2\\theta\\tan^2\\varphi=1-x^2y^2$．\n(2) $\\theta+\\varphi<\\frac\\pi2\\iff\\sin\\theta<\\cos\\varphi$ かつ $\\sin\\varphi<\\cos\\theta$ なので像は $(0,1)^2$ に入る．逆写像 $\\theta=\\arctan\\left(x\\sqrt{\\frac{1-y^2}{1-x^2}}\\right)$，$\\varphi=\\arctan\\left(y\\sqrt{\\frac{1-x^2}{1-y^2}}\\right)$ が存在する．\n(3) 変数変換公式で $\\iint_T1\\,d\\theta d\\varphi$．\n(4) $\\frac1{1-x^2y^2}=\\sum(xy)^{2n}$ を項別積分（単調収束）．$\\sum\\frac1{n^2}=\\sum_{\\text{奇}}+\\frac14\\sum\\frac1{n^2}$．"
+    "tex": "(1) $\\dfrac{\\partial(x,y)}{\\partial(\\theta,\\varphi)}=\\det\\begin{pmatrix}\\dfrac{\\cos\\theta}{\\cos\\varphi}&\\dfrac{\\sin\\theta\\sin\\varphi}{\\cos^2\\varphi}\\\\\\dfrac{\\sin\\theta\\sin\\varphi}{\\cos^2\\theta}&\\dfrac{\\cos\\varphi}{\\cos\\theta}\\end{pmatrix}=1-\\tan^2\\theta\\tan^2\\varphi$．$xy=\\tan\\theta\\tan\\varphi$ なので，これは $1-x^2y^2$ に等しい．\n\n(2) \\textbf{像は $(0,1)^2$ に入る}　$(\\theta,\\varphi)\\in T$ なら $0<\\theta<\\frac\\pi2-\\varphi<\\frac\\pi2$ なので，$0<\\sin\\theta<\\sin(\\frac\\pi2-\\varphi)=\\cos\\varphi$．よって $0<x<1$．$y$ も，$\\theta$ と $\\varphi$ を入れかえて $0<y<1$．\n\n\\textbf{単射}　$(x,y)=\\Phi(\\theta,\\varphi)$ とすると $\\sin\\theta=x\\cos\\varphi$，$\\sin\\varphi=y\\cos\\theta$．2乗すると\n\\[\\sin^2\\theta=x^2(1-\\sin^2\\varphi),\\qquad\\sin^2\\varphi=y^2(1-\\sin^2\\theta).\\]\n$x^2y^2\\ne1$ なので，この連立1次方程式はただ1つの解をもち\n\\[\\sin^2\\theta=\\frac{x^2(1-y^2)}{1-x^2y^2},\\qquad\\sin^2\\varphi=\\frac{y^2(1-x^2)}{1-x^2y^2}.\\qquad(\\ast)\\]\n$\\theta,\\varphi\\in(0,\\frac\\pi2)$ なので，$\\theta,\\varphi$ は $(x,y)$ から決まる．\n\n\\textbf{全射}　$(x,y)\\in(0,1)^2$ とする．$(\\ast)$ の右辺は正で，$1$ から引くとそれぞれ $\\dfrac{1-x^2}{1-x^2y^2}>0$，$\\dfrac{1-y^2}{1-x^2y^2}>0$ なので，どちらも $(0,1)$ に入る．よって $(\\ast)$ をみたす $\\theta,\\varphi\\in(0,\\frac\\pi2)$ がある．このとき $x^2\\cos^2\\varphi=\\dfrac{x^2(1-y^2)}{1-x^2y^2}=\\sin^2\\theta$ で，両辺の平方根をとって $\\sin\\theta=x\\cos\\varphi$．同じように $\\sin\\varphi=y\\cos\\theta$．さらに $\\sin\\theta=x\\cos\\varphi<\\cos\\varphi=\\sin(\\frac\\pi2-\\varphi)$ から $\\theta<\\frac\\pi2-\\varphi$．よって $(\\theta,\\varphi)\\in T$ で，$\\Phi(\\theta,\\varphi)=(x,y)$．\n\n(3) $\\Phi$ は $C^1$ 級の全単射で，ヤコビアン $1-x^2y^2$ は正だから，逆写像も $C^1$ 級である．正の関数についての変数変換の公式により\n\\[\\iint_{(0,1)^2}\\frac{dxdy}{1-x^2y^2}=\\iint_T\\frac{1-x^2y^2}{1-x^2y^2}\\,d\\theta d\\varphi=(T\\text{ の面積})=\\frac12\\Bigl(\\frac\\pi2\\Bigr)^2=\\boldsymbol{\\frac{\\pi^2}8}.\\]\n\n(4) $(0,1)^2$ の上で $\\dfrac1{1-x^2y^2}=\\sum_{n\\ge0}x^{2n}y^{2n}$．各項は正なので，単調収束定理により項別に積分できて\n\\[\\frac{\\pi^2}8=\\sum_{n\\ge0}\\int_0^1x^{2n}dx\\int_0^1y^{2n}dy=\\sum_{n\\ge0}\\frac1{(2n+1)^2}.\\]\n$S=\\sum_{n\\ge1}\\frac1{n^2}$ は収束し，偶数の項の和は $\\sum\\frac1{(2n)^2}=\\frac S4$ なので，$S=\\dfrac{\\pi^2}8+\\dfrac S4$．よって $S=\\boldsymbol{\\dfrac{\\pi^2}6}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\det\\begin{pmatrix}\\frac{\\cos\\theta}{\\cos\\varphi}&\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\varphi}\\\\\\frac{\\sin\\theta\\sin\\varphi}{\\cos^2\\theta}&\\frac{\\cos\\varphi}{\\cos\\theta}\\end{pmatrix}=1-\\tan^2\\theta\\tan^2\\varphi=1-x^2y^2$．\n(2) $\\theta+\\varphi<\\frac\\pi2\\iff\\sin\\theta<\\cos\\varphi$ かつ $\\sin\\varphi<\\cos\\theta$ なので像は $(0,1)^2$ に入る．逆写像 $\\theta=\\arctan\\left(x\\sqrt{\\frac{1-y^2}{1-x^2}}\\right)$，$\\varphi=\\arctan\\left(y\\sqrt{\\frac{1-x^2}{1-y^2}}\\right)$ が存在する．\n(3) 変数変換公式で $\\iint_T1\\,d\\theta d\\varphi$．\n(4) $\\frac1{1-x^2y^2}=\\sum(xy)^{2n}$ を項別積分（単調収束）．$\\sum\\frac1{n^2}=\\sum_{\\text{奇}}+\\frac14\\sum\\frac1{n^2}$．"
+   "tex": "$xy=\\tan\\theta\\tan\\varphi$ なので，ヤコビアンがちょうど被積分関数の分母になり，積分は三角形の面積になる．全単射であることは，$\\sin\\theta=x\\cos\\varphi$，$\\sin\\varphi=y\\cos\\theta$ を $\\sin^2\\theta,\\sin^2\\varphi$ の連立1次方程式とみて解くと分かる．"
   },
   "methods": [],
   "tags": [
@@ -2996,23 +2996,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "回転体 $\\{\\sqrt{x^2+y^2}\\leqq ze^{-z}\\}$ 上の $\\iiint\\frac{(x^2+y^2)^\\alpha}{z^\\beta}$ の収束と値",
-  "topic": "回転体 $\\{\\sqrt{x^2+y^2}\\leqq ze^{-z}\\}$ 上の $\\iiint\\frac{(x^2+y^2)^\\alpha}{z^\\beta}$ の収束と値",
+  "theme": "回転体の上の広義積分",
+  "topic": "回転体の上の広義積分",
   "statement": {
-   "tex": "$V=\\{(x,y,z)\\mid z>0,\\ \\sqrt{x^2+y^2}\\leqq ze^{-z}\\}$ とする．\n\\begin{enumerate}\n  \\item 平面 $z=c$ による $V$ の切り口の半径が最大となる $c$ と，その半径を求めよ．\n  \\item $V$ の体積を求めよ．\n  \\item $\\displaystyle\\iiint_V\\frac{(x^2+y^2)^\\alpha}{z^\\beta}dxdydz$ が収束する条件を求め，値をガンマ関数で表せ．\n\\end{enumerate}"
+   "tex": "$V=\\{(x,y,z)\\mid z>0,\\ \\sqrt{x^2+y^2}\\le ze^{-z}\\}$ とする．ガンマ関数を $\\Gamma(p)=\\displaystyle\\int_0^\\infty s^{p-1}e^{-s}ds$（$p>0$）とする．\n\\begin{enumerate}\n\\item 平面 $z=c$（$c>0$）による $V$ の切り口の面積が最大になる $c$ を求めよ．\n\\item $\\alpha,\\beta$ を実数とする．$\\displaystyle\\iiint_V\\frac{(x^2+y^2)^\\alpha}{z^\\beta}\\,dx\\,dy\\,dz$ が収束するための $\\alpha,\\beta$ の条件を求め，そのときの値をガンマ関数で表せ．\n\\item $V$ の体積と，$V$ の重心の座標を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $c=1$，$e^{-1}$　(2) $\\dfrac\\pi4$　(3) $\\alpha>-1$ かつ $\\beta<2\\alpha+3$；$\\dfrac{\\pi}{\\alpha+1}\\cdot\\dfrac{\\Gamma(2\\alpha+3-\\beta)}{(2\\alpha+2)^{2\\alpha+3-\\beta}}$"
+   "tex": "(1) $c=1$ (2) $\\alpha>-1$ かつ $\\beta<2\\alpha+3$，値は $\\dfrac\\pi{\\alpha+1}\\cdot\\dfrac{\\Gamma(2\\alpha+3-\\beta)}{(2\\alpha+2)^{2\\alpha+3-\\beta}}$ (3) 体積 $\\dfrac\\pi4$，重心 $\\left(0,0,\\dfrac32\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "円柱座標で $\\int_0^\\infty z^{-\\beta}\\int_0^{ze^{-z}}2\\pi r^{2\\alpha+1}drdz$．内側は $\\alpha>-1$ で $\\frac{2\\pi}{2\\alpha+2}(ze^{-z})^{2\\alpha+2}$．外側 $\\int_0^\\infty z^{2\\alpha+2-\\beta}e^{-(2\\alpha+2)z}dz$ は $z\\to0$ で $2\\alpha+2-\\beta>-1$ が必要十分．$s=(2\\alpha+2)z$ でガンマ関数．(2) は $\\alpha=\\beta=0$．"
+    "tex": "(1) 切り口は半径 $r(c)=ce^{-c}$ の円板である．$r'(c)=(1-c)e^{-c}$ なので，$r$ は $c=1$ で最大になり，面積も最大になる．よって $\\boldsymbol{c=1}$．\n\n(2) 被積分関数は $0$ 以上なので，フビニ・トネリの定理により，積分は（$\\infty$ になる場合も含めて），円柱座標での\n\\[\\int_0^\\infty z^{-\\beta}\\left(\\int_0^{ze^{-z}}2\\pi r^{2\\alpha+1}dr\\right)dz\\]\nに等しい．内側の積分は，$2\\alpha+1>-1$，すなわち $\\alpha>-1$ のときだけ収束する．$\\alpha\\le-1$ なら，すべての $z>0$ で $\\infty$ なので，全体も収束しない．\n\n$\\alpha>-1$ のとき，内側は $\\frac{2\\pi}{2\\alpha+2}(ze^{-z})^{2\\alpha+2}$ なので，全体は\n\\[\\frac\\pi{\\alpha+1}\\int_0^\\infty z^{2\\alpha+2-\\beta}e^{-(2\\alpha+2)z}dz.\\]\n$2\\alpha+2>0$ なので，$z\\to\\infty$ の側はつねに収束する．$z\\to+0$ の側は，$2\\alpha+2-\\beta>-1$ のときだけ収束する．よって，条件は $\\boldsymbol{\\alpha>-1}$ かつ $\\boldsymbol{\\beta<2\\alpha+3}$ である．$s=(2\\alpha+2)z$ とおくと，値は\n\\[\\boldsymbol{\\frac\\pi{\\alpha+1}\\cdot\\frac{\\Gamma(2\\alpha+3-\\beta)}{(2\\alpha+2)^{2\\alpha+3-\\beta}}}.\\]\n\n(3) 体積は $\\alpha=\\beta=0$ の場合で，$\\pi\\cdot\\frac{\\Gamma(3)}{2^3}=\\boldsymbol{\\frac\\pi4}$．$V$ は $z$ 軸のまわりの回転で変わらないので，重心は $z$ 軸の上にある．$\\iiint_Vz\\,dx\\,dy\\,dz$ は $\\alpha=0$，$\\beta=-1$ の場合で，$\\pi\\cdot\\frac{\\Gamma(4)}{2^4}=\\frac{3\\pi}8$．よって，重心の $z$ 座標は $\\frac{3\\pi/8}{\\pi/4}=\\frac32$ で，重心は $\\boldsymbol{\\left(0,0,\\frac32\\right)}$ である．"
    }
   ],
   "idea": {
-   "tex": "円柱座標で $\\int_0^\\infty z^{-\\beta}\\int_0^{ze^{-z}}2\\pi r^{2\\alpha+1}drdz$．内側は $\\alpha>-1$ で $\\frac{2\\pi}{2\\alpha+2}(ze^{-z})^{2\\alpha+2}$．外側 $\\int_0^\\infty z^{2\\alpha+2-\\beta}e^{-(2\\alpha+2)z}dz$ は $z\\to0$ で $2\\alpha+2-\\beta>-1$ が必要十分．$s=(2\\alpha+2)z$ でガンマ関数．(2) は $\\alpha=\\beta=0$．"
+   "tex": "被積分関数は $0$ 以上なので，$z$ を決めた円板の上での積分と，$z$ での積分の順にくり返して計算してよい．収束するかどうかは，$z$ 軸の近くと，原点の近くの2か所で決まる．"
   },
   "methods": [],
   "tags": [
@@ -3043,23 +3043,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "無限遠で発散する関数の最小値と，勾配有界でもリプシッツにならない非凸領域",
-  "topic": "無限遠で発散する関数の最小値と，勾配有界でもリプシッツにならない非凸領域",
+  "theme": "勾配の大きさと関数の値の差",
+  "topic": "勾配の大きさと関数の値の差",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f$ が $\\mathbb R^2$ 上連続で $\\|(x,y)\\|\\to\\infty$ のとき $f\\to+\\infty$ なら，$f$ は最小値をとることを示せ．$f(x,y)=x^4+y^4-4xy$ の最小値と最小点を求めよ．\n  \\item $g$ が $\\mathbb R^2$ 上 $C^1$ 級で $|\\nabla g|\\leqq L$ なら $|g(p)-g(q)|\\leqq L\\|p-q\\|$ を示せ．\n  \\item 領域 $\\Omega=\\{1<\\|(x,y)\\|<2\\}\\setminus\\{(x,0)\\mid x<0\\}$ 上の偏角関数 $\\theta(x,y)\\in(-\\pi,\\pi)$ は $|\\nabla\\theta|\\leqq1$ だがリプシッツでないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\|\\ \\|$ を $\\mathbb R^m$ の標準的なノルムとする．$\\mathbb R^m$ の上の実数値関数 $f$ が，どの実数 $K$ についても，ある $R$ で「$\\|x\\|\\ge R$ なら $f(x)\\ge K$」となるとき，$\\|x\\|\\to\\infty$ で $f(x)\\to\\infty$ であるという．\n\\begin{enumerate}\n\\item $f$ が $\\mathbb R^m$ の上で連続で，$\\|x\\|\\to\\infty$ で $f(x)\\to\\infty$ なら，$f$ は最小値をとることを示せ．\n\\item $g$ が $\\mathbb R^m$ の上の $C^1$ 級の関数で，$\\|x\\|\\to\\infty$ で $\\dfrac{g(x)}{\\|x\\|}\\to\\infty$ なら，どの $\\xi\\in\\mathbb R^m$ についても，$\\nabla g(x)=\\xi$ となる $x$ があることを示せ．\n\\item $\\Omega=\\{x\\in\\mathbb R^2\\mid1<\\|x\\|<2\\}$ とし，$g$ は $\\Omega$ の上の $C^1$ 級の関数で，$\\|\\nabla g\\|\\le L$ とする．すべての $p,q\\in\\Omega$ で $|g(p)-g(q)|\\le\\dfrac\\pi2L\\|p-q\\|$ であることを示せ．\n\\item (3) の $\\Omega$ から，$\\{(x_1,0)\\mid x_1<0\\}$ を除いた領域を $\\Omega^\\prime$ とする．$\\Omega^\\prime$ の上の $C^1$ 級の関数 $g$ で，$\\|\\nabla g\\|\\le1$ であるが，どの定数 $C$ についても，ある $p,q\\in\\Omega^\\prime$ で $|g(p)-g(q)|>C\\|p-q\\|$ となるものの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最小値 $-2$，最小点 $(1,1),(-1,-1)$　(2) 証明　(3) $(-\\frac32,\\pm\\varepsilon)$ で $\\theta$ の差は $2\\pi$ に近づくが距離は $2\\varepsilon$"
+   "tex": "(1)(2)(3) 証明 (4) 例：偏角 $\\theta$（$-\\pi<\\theta<\\pi$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(p_0)$ より小さい値は有界閉集合 $\\{\\|p\\|\\leqq R\\}$ 内でしかとらない．臨界点 $x^3=y,\\ y^3=x$ から $(0,0),\\pm(1,1)$．\n(2) 線分 $p+t(q-p)$ 上で平均値の定理．\n(3) $\\nabla\\theta=\\frac{(-y,x)}{x^2+y^2}$，$|\\nabla\\theta|=\\frac1r<1$．スリットの両側の点．"
+    "tex": "(1) $K=f(0)$ とし，$\\|x\\|\\ge R$ なら $f(x)\\ge f(0)$ となる $R>0$ をとる．有界閉集合 $\\{\\|x\\|\\le R\\}$ の上で，連続関数 $f$ は最小値 $\\mu$ をとり，$\\mu\\le f(0)$．$\\|x\\|\\ge R$ では $f(x)\\ge f(0)\\ge\\mu$ なので，$\\mu$ は $\\mathbb R^m$ 全体での最小値である．\n\n(2) $f(x)=g(x)-\\langle\\xi,x\\rangle$ とおく．$\\|x\\|$ が大きいとき $g(x)\\ge(\\|\\xi\\|+1)\\|x\\|$ なので，$f(x)\\ge(\\|\\xi\\|+1)\\|x\\|-\\|\\xi\\|\\|x\\|=\\|x\\|$ で，$\\|x\\|\\to\\infty$ で $f(x)\\to\\infty$．(1) から $f$ は最小値をある点 $x$ でとり，そこで $\\nabla f(x)=\\nabla g(x)-\\xi=0$．\n\n(3) $\\Omega$ の中の区分的に $C^1$ 級の道 $\\gamma:[0,1]\\to\\Omega$ が $p$ と $q$ を結ぶなら\n\\[|g(p)-g(q)|=\\left|\\int_0^1\\langle\\nabla g(\\gamma(t)),\\gamma'(t)\\rangle dt\\right|\\le L\\cdot(\\gamma\\text{ の長さ}).\\]\nよって，長さが $\\frac\\pi2\\|p-q\\|$ 以下の道があればよい．$1<\\rho<\\min\\{\\|p\\|,\\|q\\|\\}$ となる $\\rho$ をとる．線分 $pq$ は，凸集合 $\\{\\|x\\|<2\\}$ に含まれる．線分が $\\{\\|x\\|<\\rho\\}$ と交わらなければ，線分は $\\Omega$ に含まれ，それを道とすればよい．\n\n交わるとき，線分と円 $\\|x\\|=\\rho$ の交点を，$p$ に近い方から $p',q'$ とする．線分のうち $p'$ と $q'$ の間を，円の，短い方の弧（長さが等しければどちらか）に替えた道は $\\Omega$ に含まれる．弧の中心角を $2\\varphi$（$0<\\varphi\\le\\frac\\pi2$）とすると，弧の長さは $2\\rho\\varphi$，弦の長さは $\\|p'-q'\\|=2\\rho\\sin\\varphi$．$0<\\varphi\\le\\frac\\pi2$ で $\\sin\\varphi\\ge\\frac2\\pi\\varphi$ なので，弧の長さは $\\frac\\pi2\\|p'-q'\\|$ 以下である．よって，道の長さは\n\\[\\|p-p'\\|+\\frac\\pi2\\|p'-q'\\|+\\|q'-q\\|\\le\\frac\\pi2\\|p-q\\|.\\]\n\n(4) $g$ を，$\\boldsymbol{x=(r\\cos\\theta,r\\sin\\theta)}$ \\textbf{の偏角} $\\boldsymbol\\theta$（$-\\pi<\\theta<\\pi$）とする．$\\nabla\\theta=\\frac1{r^2}(-x_2,x_1)$ なので，$\\Omega'$ で $\\|\\nabla\\theta\\|=\\frac1r<1$．$0<\\varepsilon<\\frac12$ とし，$p=\\left(-\\frac32,\\varepsilon\\right)$，$q=\\left(-\\frac32,-\\varepsilon\\right)$ とすると，どちらも $\\Omega'$ の点で，$\\|p-q\\|=2\\varepsilon$，$\\varepsilon\\to0$ で $\\theta(p)-\\theta(q)\\to2\\pi$．よって，比は $\\infty$ に発散し，どの定数 $C$ でも抑えられない．（$\\Omega'$ では，(3) の弧が，除いた線分と交わることがある．）"
    }
   ],
   "idea": {
-   "tex": "(1) $f(p_0)$ より小さい値は有界閉集合 $\\{\\|p\\|\\leqq R\\}$ 内でしかとらない．臨界点 $x^3=y,\\ y^3=x$ から $(0,0),\\pm(1,1)$．\n(2) 線分 $p+t(q-p)$ 上で平均値の定理．\n(3) $\\nabla\\theta=\\frac{(-y,x)}{x^2+y^2}$，$|\\nabla\\theta|=\\frac1r<1$．スリットの両側の点．"
+   "tex": "(2) では，$g(x)-\\langle\\xi,x\\rangle$ の最小点を考える．(3) では，線分が円の内側を通る部分を，円弧に置き換えて，道の長さを線分の長さと比べる．"
   },
   "methods": [],
   "tags": [
@@ -3231,23 +3231,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "上半平面のポアソン核 $\\frac{y}{\\pi(x^2+y^2)}$ による境界値の再現",
-  "topic": "上半平面のポアソン核 $\\frac{y}{\\pi(x^2+y^2)}$ による境界値の再現",
+  "theme": "上半平面での境界値問題",
+  "topic": "上半平面での境界値問題",
   "statement": {
-   "tex": "$P_y(x)=\\dfrac{y}{\\pi(x^2+y^2)}$（$y>0$）とし，有界連続関数 $f$ に対し $u(x,y)=\\int_{-\\infty}^\\infty P_y(x-t)f(t)dt$ とする．\n\\begin{enumerate}\n  \\item $\\int_{-\\infty}^\\infty P_y(x)dx=1$，および各 $\\delta>0$ で $\\lim_{y\\to+0}\\int_{|x|\\geqq\\delta}P_y(x)dx=0$ を示せ．\n  \\item $\\lim_{y\\to+0}u(x_0,y)=f(x_0)$ を示せ．\n  \\item $P_y(x)$ が上半平面で調和であることを示せ（したがって $u$ も調和）．\n  \\item $f(t)=\\dfrac1{1+t^2}$ のとき $u(x,y)=\\dfrac{1+y}{x^2+(1+y)^2}$ であることを，$u$ と $P_{1+y}$ の関係から示せ．\n\\end{enumerate}"
+   "tex": "$y>0$ に対し $P_y(x)=\\dfrac y{\\pi(x^2+y^2)}$ とし，$\\mathbb R$ の上の有界な連続関数 $f$ に対し，$y>0$ で $u(x,y)=\\displaystyle\\int_{-\\infty}^\\infty P_y(x-t)f(t)\\,dt$ とおく．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_{-\\infty}^\\infty P_y(x)\\,dx=1$ と，どの $\\delta>0$ についても $\\displaystyle\\lim_{y\\to+0}\\int_{|x|\\ge\\delta}P_y(x)\\,dx=0$ であることを示せ．\n\\item どの $x_0\\in\\mathbb R$ についても $\\displaystyle\\lim_{(x,y)\\to(x_0,0),\\ y>0}u(x,y)=f(x_0)$ を示せ．\n\\item $u$ は，$y>0$ で $\\dfrac{\\partial^2u}{\\partial x^2}+\\dfrac{\\partial^2u}{\\partial y^2}=0$ をみたすことを示せ．\n\\item $f(t)=\\dfrac1{1+t^2}$ のとき，$u(x,y)$ を求めよ．$\\displaystyle\\int_{-\\infty}^\\infty P_y(x)e^{-i\\xi x}dx=e^{-y|\\xi|}$ を用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3)(4) 証明"
+   "tex": "(1)(2)(3) 証明 (4) $u(x,y)=\\dfrac{1+y}{x^2+(1+y)^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int\\frac{y}{x^2+y^2}dx=\\pi$．$\\int_{|x|\\geqq\\delta}=\\frac2\\pi\\left(\\frac\\pi2-\\arctan\\frac\\delta y\\right)\\to0$．\n(2) $|u-f(x_0)|\\leqq\\int_{|t|<\\delta}P_y|f(x_0-t)-f(x_0)|+2\\sup|f|\\int_{|t|\\geqq\\delta}P_y$．\n(3) $P_y=\\frac1\\pi\\mathrm{Im}\\left(-\\frac1{x+iy}\\right)$ は正則関数の虚部．\n(4) $f=\\pi P_1$，半群性 $P_y*P_1=P_{y+1}$（フーリエ変換 $e^{-y|\\xi|}$）．"
+    "tex": "(1) $x=ys$ とおくと，$\\int_{-\\infty}^\\infty P_y(x)\\,dx=\\frac1\\pi\\int_{-\\infty}^\\infty\\frac{ds}{1+s^2}=1$．同じ置換で\n\\[\\int_{|x|\\ge\\delta}P_y(x)\\,dx=\\frac2\\pi\\int_{\\delta/y}^\\infty\\frac{ds}{1+s^2}\\to0\\qquad(y\\to+0).\\]\n\n(2) $|f|\\le M$ とする．$\\varepsilon>0$ に対し，$|t-x_0|<2\\delta$ で $|f(t)-f(x_0)|<\\varepsilon$ となる $\\delta>0$ をとる．(1) から $f(x_0)=\\int P_y(s)f(x_0)\\,ds$ なので，$|x-x_0|<\\delta$ のとき\n\\[|u(x,y)-f(x_0)|\\le\\int_{-\\infty}^\\infty P_y(s)|f(x-s)-f(x_0)|\\,ds\\le\\varepsilon\\int_{|s|<\\delta}P_y(s)\\,ds+2M\\int_{|s|\\ge\\delta}P_y(s)\\,ds.\\]\n（$|s|<\\delta$ なら $|x-s-x_0|<2\\delta$ である．）右辺の第1項は $\\varepsilon$ 以下，第2項は $y\\to+0$ で $0$ に収束する．よって，極限は $f(x_0)$ である．\n\n(3) $z=x+iy$ とすると，$-\\frac1z=\\frac{-x+iy}{x^2+y^2}$ なので，$P_y(x)=\\frac1\\pi\\operatorname{Im}\\left(-\\frac1z\\right)$．これは，$y>0$ で正則な関数の虚部だから調和である．\n\n$(x,y)$ を，$y>0$ の中のコンパクトな集合で動かす．$P_y(x-t)=\\frac1\\pi\\operatorname{Im}\\frac1{t-z}$ の $x,y$ についての2階までの偏導関数は，$P_y$ 自身が $\\frac{C}{1+t^2}$ 以下で，1階と2階は，$\\frac1{|t-z|^2}$，$\\frac2{|t-z|^3}$ 以下だから，どれも $\\frac{C'}{1+t^2}$ 以下である（$C,C'$ は，コンパクトな集合だけで決まる定数）．$f$ は有界なので，積分記号の中で2階まで微分でき\n\\[\\frac{\\partial^2u}{\\partial x^2}+\\frac{\\partial^2u}{\\partial y^2}=\\int_{-\\infty}^\\infty\\left(\\frac{\\partial^2}{\\partial x^2}+\\frac{\\partial^2}{\\partial y^2}\\right)P_y(x-t)f(t)\\,dt=0.\\]\n\n(4) $f=\\pi P_1$ なので，$u(x,y)=\\pi(P_y*P_1)(x)$（$*$ は畳み込み）．$P_y,P_1$ は可積分なので，$P_y*P_1$ も可積分で，そのフーリエ変換は，与えられた式から $e^{-y|\\xi|}e^{-|\\xi|}=e^{-(1+y)|\\xi|}$．これは $P_{1+y}$ のフーリエ変換に等しい．フーリエ変換の一意性と連続性から $P_y*P_1=P_{1+y}$．よって\n\\[\\boldsymbol{u(x,y)=\\pi P_{1+y}(x)=\\frac{1+y}{x^2+(1+y)^2}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int\\frac{y}{x^2+y^2}dx=\\pi$．$\\int_{|x|\\geqq\\delta}=\\frac2\\pi\\left(\\frac\\pi2-\\arctan\\frac\\delta y\\right)\\to0$．\n(2) $|u-f(x_0)|\\leqq\\int_{|t|<\\delta}P_y|f(x_0-t)-f(x_0)|+2\\sup|f|\\int_{|t|\\geqq\\delta}P_y$．\n(3) $P_y=\\frac1\\pi\\mathrm{Im}\\left(-\\frac1{x+iy}\\right)$ は正則関数の虚部．\n(4) $f=\\pi P_1$，半群性 $P_y*P_1=P_{y+1}$（フーリエ変換 $e^{-y|\\xi|}$）．"
+   "tex": "$P_y$ は，全体の積分が $1$ のまま，$y\\to+0$ で $0$ の近くに集中する．そのため，$u$ は $f$ の値を，$x$ のごく近くだけで平均したものに近づく．(4) では，$f$ 自身が $\\pi P_1$ であることに気づくとよい．"
   },
   "methods": [],
   "tags": [
@@ -3278,23 +3278,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "曲線 $xy(x+y)=2$ と原点の距離：最小値と各分枝の最近点",
-  "topic": "曲線 $xy(x+y)=2$ と原点の距離：最小値と各分枝の最近点",
+  "theme": "曲線 $xy(x+y)=2$ と原点を中心とする円",
+  "topic": "曲線 $xy(x+y)=2$ と原点を中心とする円",
   "statement": {
-   "tex": "$C=\\{(x,y)\\mid xy(x+y)=2\\}$ とする．\n\\begin{enumerate}\n  \\item $C$ 上の点と原点の距離に最大値がないことを示せ．\n  \\item ラグランジュの未定乗数法で臨界点を求め，距離の最小値を求めよ．\n  \\item $C$ の第1象限にない分枝上での距離の最小値を求めよ．\n\\end{enumerate}"
+   "tex": "$C=\\{(x,y)\\in\\mathbb R^2\\mid xy(x+y)=2\\}$ とする．\n\\begin{enumerate}\n\\item $C$ の点と原点の距離は，最小値をもつが，最大値をもたないことを示せ．\n\\item $C$ の点と原点の距離の最小値と，最小値をとる点をすべて求めよ．\n\\item $C$ の点のうち，$x,y$ の少なくとも一方が $0$ 以下であるものについて，原点との距離の最小値と，最小値をとる点をすべて求めよ．\n\\item $r>0$ とする．$C$ と円 $x^2+y^2=r^2$ の共有点の個数を，$r$ の値によって分けて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 例えば $x=1$，$y\\to\\infty$ に近い点列　(2) $(1,1)$ で最小値 $\\sqrt2$　(3) $\\sqrt[3]{2}\\sqrt{3}\\approx2.182$（点 $2^{1/3}\\left(\\frac{-1+\\sqrt5}2,-\\frac{1+\\sqrt5}2\\right)$ とその対称点）"
+   "tex": "(1) 証明 (2) $\\sqrt2$，点 $(1,1)$ (3) $\\sqrt3\\cdot2^{1/3}$，点 $2^{1/3}\\left(\\dfrac{-1+\\sqrt5}2,\\dfrac{-1-\\sqrt5}2\\right)$ と，その2つの座標を入れ替えた点 (4) $0<r<\\sqrt2$ のとき $0$ 個，$r=\\sqrt2$ のとき $1$ 個，$\\sqrt2<r<\\sqrt3\\cdot2^{1/3}$ のとき $2$ 個，$r=\\sqrt3\\cdot2^{1/3}$ のとき $4$ 個，$r>\\sqrt3\\cdot2^{1/3}$ のとき $6$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=\\frac1n$ のとき $y^2+\\frac yn=2n$ は解 $y\\sim\\sqrt{2n}$ をもつ．\n(2) $x=\\lambda(2xy+y^2)$，$y=\\lambda(x^2+2xy)$．辺々引くと $(x-y)(1+\\lambda(x+y))=0$．$x=y$ なら $x=1$．$x+y=-\\frac1\\lambda$ の場合が (3)．\n(3) $x+y=s$，$xy=\\frac2s$ とおくと $x^2+y^2=s^2-\\frac4s$．$s<0$ の分枝で $\\frac d{ds}=2s+\\frac4{s^2}=0$ から $s=-2^{1/3}$，$x^2+y^2=3\\cdot2^{2/3}$．第1象限の分枝は実数条件 $s^3\\geqq8$ の下で $s=2$ が最小（距離 $\\sqrt2$）．"
+    "tex": "(1) $C$ は空でない閉集合である（$(1,1)\\in C$）．$C$ と，原点を中心とし $(1,1)$ を通る円の内部と周との共通部分は，空でないコンパクト集合なので，距離はその上で最小値をもち，それは $C$ の全体での最小値である．$x>0$ を決めると，$xy^2+x^2y-2=0$ は $y$ の正の解 $y=\\frac{-x^2+\\sqrt{x^4+8x}}{2x}$ をもち，$x\\to\\infty$ とすると距離は限りなく大きくなるので，最大値はない．\n\n以下，$s=x+y$ とする．$C$ の点では $s\\ne0$，$xy=\\frac2s$ で\n\\[x^2+y^2=s^2-\\frac4s=\\rho(s).\\]\n$s\\ne0$ を決めると，$x,y$ は $t^2-st+\\frac2s=0$ の2つの解で，実数であることは $s^2-\\frac8s\\ge0$，すなわち，$s<0$ または $s\\ge2$ と同値である．$s<0$ または $s>2$ なら，解は異なり，$C$ の点は2つ，$s=2$ なら $(1,1)$ だけである．$\\cdots(*)$\n\n(2)(3) $s\\ge2$ のとき，$xy>0$，$x+y>0$ なので $x,y>0$ である．$\\rho$ は $s>0$ で増加するので，最小値は $\\rho(2)=2$ で，点は $(1,1)$ である．\n\n$s<0$ のとき，$xy<0$ で，$x,y$ の一方は負である．$\\rho'(s)=2s+\\frac4{s^2}=\\frac{2(s^3+2)}{s^2}$ なので，$\\rho$ は，$s<-2^{1/3}$ で減少，$-2^{1/3}<s<0$ で増加し，最小値は $\\rho(-2^{1/3})=2^{2/3}+2\\cdot2^{2/3}=3\\cdot2^{2/3}$ である．点は，$t^2+2^{1/3}t-2^{2/3}=0$ の解 $t=2^{1/3}\\cdot\\frac{-1\\pm\\sqrt5}2$ を座標とする2点である．\n\n$3\\cdot2^{2/3}>2$ なので，$C$ の全体での距離の最小値は $\\boldsymbol{\\sqrt2}$ で，点は $\\boldsymbol{(1,1)}$ である．(3) の最小値は $\\boldsymbol{\\sqrt3\\cdot2^{1/3}}$ で，点は $\\boldsymbol{2^{1/3}\\left(\\frac{-1+\\sqrt5}2,\\frac{-1-\\sqrt5}2\\right)}$ \\textbf{と，その2つの座標を入れ替えた点}である．\n\n(4) $\\rho(s)=r^2$ となる $s$ を数え，$(*)$ を使う．$s\\ge2$ では，$\\rho$ は $2$ から $\\infty$ まで増加するので，$r^2<2$ なら $s$ はなく，$r^2=2$ なら $s=2$（点は1つ），$r^2>2$ なら $s>2$ が1つ（点は2つ）ある．$s<0$ では，$s\\to-\\infty$ と $s\\to-0$ で $\\rho\\to\\infty$ なので，$r^2<3\\cdot2^{2/3}$ なら $s$ はなく，$r^2=3\\cdot2^{2/3}$ なら1つ（点は2つ），$r^2>3\\cdot2^{2/3}$ なら2つ（点は4つ）ある．よって，共有点の個数は，$0<r<\\sqrt2$ \\textbf{のとき} $\\boldsymbol0$ \\textbf{個，} $r=\\sqrt2$ \\textbf{のとき} $\\boldsymbol1$ \\textbf{個，} $\\sqrt2<r<\\sqrt3\\cdot2^{1/3}$ \\textbf{のとき} $\\boldsymbol2$ \\textbf{個，} $r=\\sqrt3\\cdot2^{1/3}$ \\textbf{のとき} $\\boldsymbol4$ \\textbf{個，} $r>\\sqrt3\\cdot2^{1/3}$ \\textbf{のとき} $\\boldsymbol6$ \\textbf{個}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $x=\\frac1n$ のとき $y^2+\\frac yn=2n$ は解 $y\\sim\\sqrt{2n}$ をもつ．\n(2) $x=\\lambda(2xy+y^2)$，$y=\\lambda(x^2+2xy)$．辺々引くと $(x-y)(1+\\lambda(x+y))=0$．$x=y$ なら $x=1$．$x+y=-\\frac1\\lambda$ の場合が (3)．\n(3) $x+y=s$，$xy=\\frac2s$ とおくと $x^2+y^2=s^2-\\frac4s$．$s<0$ の分枝で $\\frac d{ds}=2s+\\frac4{s^2}=0$ から $s=-2^{1/3}$，$x^2+y^2=3\\cdot2^{2/3}$．第1象限の分枝は実数条件 $s^3\\geqq8$ の下で $s=2$ が最小（距離 $\\sqrt2$）．"
+   "tex": "$s=x+y$ とおくと，$C$ の上で $xy=\\dfrac2s$ で，$x^2+y^2=s^2-\\dfrac4s$ となる．$x,y$ が実数となる $s$ の範囲に注意する．"
   },
   "methods": [],
   "tags": [
@@ -3513,23 +3513,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "半正定値な2次関数 $\\frac12\\langle Ax,x\\rangle-\\langle b,x\\rangle$ の最小点の存在条件と勾配降下法",
-  "topic": "半正定値な2次関数 $\\frac12\\langle Ax,x\\rangle-\\langle b,x\\rangle$ の最小点の存在条件と勾配降下法",
+  "theme": "2次関数の最小点と勾配降下法",
+  "topic": "2次関数の最小点と勾配降下法",
   "statement": {
-   "tex": "$A$ を $n$ 次実対称行列，$\\boldsymbol b\\in\\mathbb R^n$ とし $f(\\boldsymbol x)=\\frac12\\langle A\\boldsymbol x,\\boldsymbol x\\rangle-\\langle\\boldsymbol b,\\boldsymbol x\\rangle$ とする．\n\\begin{enumerate}\n  \\item $A$ が半正定値のとき，$f$ が最小値をもつ $\\iff\\boldsymbol b\\in\\mathrm{Im}A$ を示し，最小点全体が $\\boldsymbol x^*+\\mathrm{Ker}A$ の形であることを示せ．\n  \\item $A=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ のとき，$\\boldsymbol b=(1,1)$ と $\\boldsymbol b=(1,0)$ のそれぞれで最小値の有無を調べ，あれば最小点全体と最小値を求めよ．\n  \\item $A$ が正定値で最大固有値 $\\Lambda$ のとき，$\\boldsymbol x_{k+1}=\\boldsymbol x_k-h(A\\boldsymbol x_k-\\boldsymbol b)$ が任意の初期値で最小点に収束する $\\iff0<h<\\frac2\\Lambda$ を示せ．\n\\end{enumerate}"
+   "tex": "$A$ を $n$ 次実対称行列，$\\boldsymbol b\\in\\mathbb R^n$ とし，$f(\\boldsymbol x)=\\frac12\\langle A\\boldsymbol x,\\boldsymbol x\\rangle-\\langle\\boldsymbol b,\\boldsymbol x\\rangle$ とする．\n\\begin{enumerate}\n\\item $A$ が半正定値のとき，$f$ が最小値をもつ $\\iff\\boldsymbol b\\in\\operatorname{Im}A$ を示せ．また，最小点の1つを $\\boldsymbol x^*$ とすると，最小点の全体が $\\boldsymbol x^*+\\operatorname{Ker}A$ であることを示せ．\n\\item $A=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ のとき，$\\boldsymbol b=(1,1)$ と $\\boldsymbol b=(1,0)$ のそれぞれで最小値の有無を調べ，あれば最小点の全体と最小値を求めよ．\n\\item $A$ が正定値で最大固有値が $\\Lambda$ のとき，実数 $h$ に対し，$\\boldsymbol x_{k+1}=\\boldsymbol x_k-h(A\\boldsymbol x_k-\\boldsymbol b)$ で定まる列が任意の初期値で最小点に収束する $\\iff0<h<\\frac2\\Lambda$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\boldsymbol b=(1,1)$：最小点 $\\{x+y=1\\}$，最小値 $-\\frac12$；$\\boldsymbol b=(1,0)$：下に有界でなく最小値なし　(3) 証明"
+   "tex": "(1) 証明 (2) $\\boldsymbol b=(1,1)$：最小点は直線 $x+y=1$ の全体，最小値 $-\\frac12$．$\\boldsymbol b=(1,0)$：最小値なし (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol b=A\\boldsymbol x^*$ なら $f(\\boldsymbol x)=\\frac12\\langle A(\\boldsymbol x-\\boldsymbol x^*),\\boldsymbol x-\\boldsymbol x^*\\rangle-\\frac12\\langle A\\boldsymbol x^*,\\boldsymbol x^*\\rangle$．$\\boldsymbol b\\notin\\mathrm{Im}A=(\\mathrm{Ker}A)^\\perp$ なら $\\boldsymbol v\\in\\mathrm{Ker}A$ で $\\langle\\boldsymbol b,\\boldsymbol v\\rangle>0$，$f(t\\boldsymbol v)=-t\\langle\\boldsymbol b,\\boldsymbol v\\rangle\\to-\\infty$．\n(2) $\\boldsymbol b=(1,0)$ は $\\mathrm{Im}A=\\langle(1,1)\\rangle$ に入らない．$\\boldsymbol v=(1,-1)$ 方向で $-\\infty$．\n(3) 誤差 $\\boldsymbol e_{k+1}=(E-hA)\\boldsymbol e_k$，$|1-h\\lambda|<1$ が全固有値で必要十分．"
+    "tex": "(1) \\textbf{準備}　$A$ が半正定値のとき，$\\langle A\\boldsymbol y,\\boldsymbol y\\rangle=0\\iff A\\boldsymbol y=\\boldsymbol0$ である．実際，正規直交な固有ベクトルで $\\boldsymbol y=\\sum c_i\\boldsymbol p_i$ と表すと，$\\langle A\\boldsymbol y,\\boldsymbol y\\rangle=\\sum\\lambda_ic_i^2$（$\\lambda_i\\ge0$）が $0$ なら，すべての $i$ で $\\lambda_ic_i=0$ となる．また，$A$ は対称なので $\\operatorname{Im}A=(\\operatorname{Ker}A)^\\perp$．\n\n\\textbf{（⇐）}　$\\boldsymbol b=A\\boldsymbol x^*$ とする．$A$ は対称だから\n\\[f(\\boldsymbol x)=\\frac12\\langle A(\\boldsymbol x-\\boldsymbol x^*),\\boldsymbol x-\\boldsymbol x^*\\rangle-\\frac12\\langle A\\boldsymbol x^*,\\boldsymbol x^*\\rangle.\\qquad(\\ast)\\]\n第1項は $0$ 以上で，$\\boldsymbol x=\\boldsymbol x^*$ で $0$ なので，$f$ は最小値をもつ．最小点は第1項が $0$ になる点で，準備により $A(\\boldsymbol x-\\boldsymbol x^*)=\\boldsymbol0$ の解，すなわち $\\boldsymbol x^*+\\operatorname{Ker}A$ の全体である．\n\n\\textbf{（⇒）}　$\\boldsymbol b\\notin\\operatorname{Im}A=(\\operatorname{Ker}A)^\\perp$ なら，$\\langle\\boldsymbol b,\\boldsymbol v\\rangle\\ne0$ となる $\\boldsymbol v\\in\\operatorname{Ker}A$ があり，必要なら $-\\boldsymbol v$ に取りかえて $\\langle\\boldsymbol b,\\boldsymbol v\\rangle>0$ とできる．$f(t\\boldsymbol v)=-t\\langle\\boldsymbol b,\\boldsymbol v\\rangle\\to-\\infty$（$t\\to\\infty$）なので，最小値はない．\n\n(2) $A$ の固有値は $2,0$ で，半正定値である．$\\operatorname{Im}A$ は $(1,1)$ の定数倍の全体．\n\n・$\\boldsymbol b=(1,1)$：$A\\boldsymbol x=\\boldsymbol b$ は $x+y=1$．最小点は\\textbf{直線} $\\boldsymbol{x+y=1}$ の全体で，最小値は $(\\ast)$ から $-\\frac12\\langle\\boldsymbol b,\\boldsymbol x^*\\rangle=-\\frac12(x+y)=\\boldsymbol{-\\frac12}$．\n\n・$\\boldsymbol b=(1,0)$：$\\operatorname{Im}A$ に入らないので，\\textbf{最小値はない}．実際 $f(t,-t)=-t\\to-\\infty$．\n\n(3) $A$ は正定値なので可逆で，最小点は $\\boldsymbol x^*=A^{-1}\\boldsymbol b$ だけである．$\\boldsymbol e_k=\\boldsymbol x_k-\\boldsymbol x^*$ とおくと，$A\\boldsymbol x_k-\\boldsymbol b=A\\boldsymbol e_k$ から $\\boldsymbol e_{k+1}=(E-hA)\\boldsymbol e_k$．$A$ の正規直交な固有ベクトル $\\boldsymbol p_i$（固有値 $\\lambda_i>0$）で $\\boldsymbol e_0=\\sum c_i\\boldsymbol p_i$ と表すと\n\\[\\boldsymbol e_k=\\sum_ic_i(1-h\\lambda_i)^k\\boldsymbol p_i.\\]\n\n・すべての $i$ で $|1-h\\lambda_i|<1$ なら，どんな $\\boldsymbol e_0$ でも $\\boldsymbol e_k\\to\\boldsymbol0$．\n\n・ある $i$ で $|1-h\\lambda_i|\\ge1$ なら，$\\boldsymbol e_0=\\boldsymbol p_i$ のとき $\\|\\boldsymbol e_k\\|=|1-h\\lambda_i|^k\\ge1$ なので，$\\boldsymbol x_k$ は最小点に収束しない．\n\nよって，任意の初期値で最小点に収束する条件は，すべての $i$ で $0<h\\lambda_i<2$，すなわち $0<h<\\frac2{\\lambda_i}$ となることで，最も厳しいのは $\\lambda_i=\\Lambda$ のときだから，$0<h<\\frac2\\Lambda$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\boldsymbol b=A\\boldsymbol x^*$ なら $f(\\boldsymbol x)=\\frac12\\langle A(\\boldsymbol x-\\boldsymbol x^*),\\boldsymbol x-\\boldsymbol x^*\\rangle-\\frac12\\langle A\\boldsymbol x^*,\\boldsymbol x^*\\rangle$．$\\boldsymbol b\\notin\\mathrm{Im}A=(\\mathrm{Ker}A)^\\perp$ なら $\\boldsymbol v\\in\\mathrm{Ker}A$ で $\\langle\\boldsymbol b,\\boldsymbol v\\rangle>0$，$f(t\\boldsymbol v)=-t\\langle\\boldsymbol b,\\boldsymbol v\\rangle\\to-\\infty$．\n(2) $\\boldsymbol b=(1,0)$ は $\\mathrm{Im}A=\\langle(1,1)\\rangle$ に入らない．$\\boldsymbol v=(1,-1)$ 方向で $-\\infty$．\n(3) 誤差 $\\boldsymbol e_{k+1}=(E-hA)\\boldsymbol e_k$，$|1-h\\lambda|<1$ が全固有値で必要十分．"
+   "tex": "$\\boldsymbol b=A\\boldsymbol x^*$ と書ければ平方完成できる．書けなければ，$\\operatorname{Ker}A$ の方向に進むと2次の項が消え，1次の項だけで下がり続ける．反復法は，最小点からの誤差を固有ベクトルの方向に分けると，各方向で等比数列になる．"
   },
   "methods": [],
   "tags": [
@@ -3654,23 +3654,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "3次同次式の等高線 $\\{f=1\\}$ の有界性と極座標による面積 $\\frac12\\int f(\\cos\\theta,\\sin\\theta)^{-2/3}d\\theta$",
-  "topic": "3次同次式の等高線 $\\{f=1\\}$ の有界性と極座標による面積 $\\frac12\\int f(\\cos\\theta,\\sin\\theta)^{-2/3}d\\theta$",
+  "theme": "3次の同次式で囲まれた部分の面積",
+  "topic": "3次の同次式で囲まれた部分の面積",
   "statement": {
-   "tex": "$f(x,y)=a_0x^3+a_1x^2y+a_2xy^2+a_3y^3$ とし $C=\\{(x,y)\\mid x,y\\geqq0,\\ f(x,y)=1\\}$，$D=\\{(x,y)\\mid x,y\\geqq0,\\ f(x,y)\\leqq1\\}$ とする．\n\\begin{enumerate}\n  \\item $C$ が有界 $\\iff$ $f>0$ が四分円弧 $\\{(\\cos\\theta,\\sin\\theta)\\mid0\\leqq\\theta\\leqq\\frac\\pi2\\}$ 上で成り立つ，を示せ．\n  \\item (1) の条件の下で $C$ は極座標で $r=f(\\cos\\theta,\\sin\\theta)^{-1/3}$ と表され，$D$ の面積が $\\frac12\\int_0^{\\pi/2}f(\\cos\\theta,\\sin\\theta)^{-2/3}d\\theta$ であることを示せ．\n  \\item $f=x^3+y^3$ のとき $D$ の面積をガンマ関数で表せ．\n\\end{enumerate}"
+   "tex": "$f(x,y)$ を，実数係数の3次の同次多項式とし，$C=\\{(x,y)\\mid x\\ge0,\\ y\\ge0,\\ f(x,y)=1\\}$，$D=\\{(x,y)\\mid x\\ge0,\\ y\\ge0,\\ f(x,y)\\le1\\}$ とする．$g(\\theta)=f(\\cos\\theta,\\sin\\theta)$ とおく．$s>0$ に対し，$\\Gamma(s)=\\displaystyle\\int_0^\\infty t^{s-1}e^{-t}dt$ とする．(2)(3)(4) では，$0\\le\\theta\\le\\dfrac\\pi2$ で $g(\\theta)>0$ とする．\n\\begin{enumerate}\n\\item $C$ が空でない有界集合であることと，$0\\le\\theta\\le\\dfrac\\pi2$ で $g(\\theta)>0$ であることは，同値であることを示せ．また，$C$ が有界であっても，$g(\\theta)>0$ とならない $\\theta$ がある $f$ の例を挙げよ．\n\\item $D$ の面積 $\\mathcal A$ を，$g$ を用いた定積分で表せ．\n\\item $\\displaystyle\\iint_{x\\ge0,\\ y\\ge0}e^{-f(x,y)}dx\\,dy$ を，$\\mathcal A$ と $\\Gamma$ を用いて表せ．\n\\item $a,b>0$，$f(x,y)=ax^3+by^3$ のとき，$\\mathcal A$ を $a,b$ と $\\Gamma$ を用いて表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\dfrac{\\Gamma(\\frac13)\\Gamma(\\frac43)}{3\\Gamma(\\frac53)}=\\dfrac{\\Gamma(\\frac13)^2}{6\\Gamma(\\frac23)}\\approx0.8833$"
+   "tex": "(1) 証明，例：$f=-x^3-y^3$ (2) $\\dfrac12\\displaystyle\\int_0^{\\pi/2}g(\\theta)^{-2/3}d\\theta$ (3) $\\Gamma\\left(\\dfrac53\\right)\\mathcal A$ (4) $\\dfrac{\\Gamma\\left(\\frac43\\right)^2}{\\Gamma\\left(\\frac53\\right)(ab)^{1/3}}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 同次性 $f(r\\omega)=r^3f(\\omega)$．$f(\\omega)\\leqq0$ となる方向では $C$ と交わらないか，$f(\\omega)\\to0$ 方向で $r\\to\\infty$．逆はコンパクトな弧上で $f\\geqq m>0$ から $r\\leqq m^{-1/3}$．\n(2) 方向 $\\omega$ の半直線と $C$ はただ1点 $r=f(\\omega)^{-1/3}$．$\\iint_D=\\int\\int_0^{r(\\theta)}r\\,drd\\theta$．\n(3) $\\int_0^1(1-x^3)^{1/3}dx=\\frac13B(\\frac13,\\frac43)$．"
+    "tex": "極座標で $f(r\\cos\\theta,r\\sin\\theta)=r^3g(\\theta)$ で，$g$ は連続である．方向 $\\theta$ の半直線の上に $C$ の点があるのは，$g(\\theta)>0$ のときで，$r=g(\\theta)^{-1/3}$ のただ1点である．$\\cdots(*)$\n\n(1) $0\\le\\theta\\le\\frac\\pi2$ で $g(\\theta)>0$ なら，$g$ は正の最小値 $\\mu$ をもち，$(*)$ から，$C$ は空でなく，$r\\le\\mu^{-1/3}$ なので有界である．\n\n逆に，$C$ が空でなく，$g(\\theta)\\le0$ となる $\\theta$ があるとする．$(*)$ から $g(\\theta_1)>0$ となる $\\theta_1$ がある．$g(\\theta)\\le0$ となる $\\theta$ のうち，$\\theta_1$ に最も近いもの（の1つ）を $\\theta_0$ とすると，連続性から $g(\\theta_0)=0$ で，$\\theta_0$ と $\\theta_1$ の間では $g>0$ である．$\\theta_1$ の側から $\\theta\\to\\theta_0$ とすると，$g(\\theta)\\to0$ で，$(*)$ の $r=g(\\theta)^{-1/3}$ は限りなく大きくなるので，$C$ は有界でない．よって，同値である．\n\n$\\boldsymbol{f=-x^3-y^3}$ のとき，$C$ は空集合で有界であるが，$g(\\theta)<0$ である．\n\n(2) $D$ は，極座標で $0\\le\\theta\\le\\frac\\pi2$，$0\\le r\\le g(\\theta)^{-1/3}$ と表されるので\n\\[\\mathcal A=\\int_0^{\\pi/2}\\int_0^{g(\\theta)^{-1/3}}r\\,dr\\,d\\theta=\\boldsymbol{\\frac12\\int_0^{\\pi/2}g(\\theta)^{-2/3}d\\theta}.\\]\n\n(3) 被積分関数は正なので，極座標で，$r$ について先に積分できる．$t=r^3g(\\theta)$ とすると，$r\\,dr=\\frac13g(\\theta)^{-2/3}t^{-1/3}dt$ なので\n\\[\\iint e^{-f}dx\\,dy=\\int_0^{\\pi/2}\\int_0^\\infty e^{-r^3g(\\theta)}r\\,dr\\,d\\theta=\\frac13\\Gamma\\left(\\frac23\\right)\\int_0^{\\pi/2}g(\\theta)^{-2/3}d\\theta=\\frac23\\Gamma\\left(\\frac23\\right)\\mathcal A=\\boldsymbol{\\Gamma\\left(\\frac53\\right)\\mathcal A}.\\]\n\n(4) $u=ax^3$ とすると，$\\int_0^\\infty e^{-ax^3}dx=\\frac13a^{-1/3}\\Gamma\\left(\\frac13\\right)=a^{-1/3}\\Gamma\\left(\\frac43\\right)$ である．$e^{-f}=e^{-ax^3}e^{-by^3}$ なので，(3) の左辺は $(ab)^{-1/3}\\Gamma\\left(\\frac43\\right)^2$ で\n\\[\\mathcal A=\\boldsymbol{\\frac{\\Gamma\\left(\\frac43\\right)^2}{\\Gamma\\left(\\frac53\\right)(ab)^{1/3}}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 同次性 $f(r\\omega)=r^3f(\\omega)$．$f(\\omega)\\leqq0$ となる方向では $C$ と交わらないか，$f(\\omega)\\to0$ 方向で $r\\to\\infty$．逆はコンパクトな弧上で $f\\geqq m>0$ から $r\\leqq m^{-1/3}$．\n(2) 方向 $\\omega$ の半直線と $C$ はただ1点 $r=f(\\omega)^{-1/3}$．$\\iint_D=\\int\\int_0^{r(\\theta)}r\\,drd\\theta$．\n(3) $\\int_0^1(1-x^3)^{1/3}dx=\\frac13B(\\frac13,\\frac43)$．"
+   "tex": "$f(r\\cos\\theta,r\\sin\\theta)=r^3g(\\theta)$ を使う．(1) では，$g$ が正の値と $0$ 以下の値の両方をとるとき，$g(\\theta)$ が正のまま $0$ に近づく $\\theta$ の列があることに注意する．(3) は，極座標で $r$ について先に積分する．"
   },
   "methods": [],
   "tags": [
@@ -3936,23 +3936,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$(x^2+y^2)^a\\sin\\frac1{x^2+y^2}$ の偏微分可能性・全微分可能性・$C^1$ 級の閾値",
-  "topic": "$(x^2+y^2)^a\\sin\\frac1{x^2+y^2}$ の偏微分可能性・全微分可能性・$C^1$ 級の閾値",
+  "theme": "原点の近くで振動する2変数関数の滑らかさ",
+  "topic": "原点の近くで振動する2変数関数の滑らかさ",
   "statement": {
-   "tex": "$a>0$ とし $f(x,y)=(x^2+y^2)^a\\sin\\dfrac1{x^2+y^2}$，$f(0,0)=0$ とする．\n\\begin{enumerate}\n  \\item $f_x(0,0)$ が存在する $a$ を求めよ．\n  \\item $f$ が原点で全微分可能となる $a$ を求めよ．\n  \\item $f$ が $\\mathbb R^2$ で $C^1$ 級となる $a$ を求めよ．\n  \\item $a=1$ のとき，原点で全微分可能だが $C^1$ 級でないことを確かめよ．\n\\end{enumerate}"
+   "tex": "$a,b$ を正の数とし，$r=\\sqrt{x^2+y^2}$ として，$(x,y)\\ne(0,0)$ のとき $f(x,y)=r^{2a}\\sin\\dfrac1{r^{2b}}$，$f(0,0)=0$ とする．\n\\begin{enumerate}\n\\item $f_x(0,0)$ が存在するための $a,b$ の条件を求めよ．また，この条件が成り立つとき，$f$ は原点で全微分可能であることを示せ．\n\\item (1) の条件が成り立つとする．原点の近くで $f_x$ と $f_y$ が有界であるための条件と，$f$ が $\\mathbb R^2$ で $C^1$ 級であるための条件を，それぞれ求めよ．\n\\item $f_x$ が $\\mathbb R^2$ で定義されるとき，$f_{xx}(0,0)$ が存在するための条件を求めよ．\n\\item $f$ が，$\\mathbb R^2$ で全微分可能で，原点を中心とするある円板 $B$ と定数 $M$ について $|f(\\mathbf p)-f(\\mathbf q)|\\le M|\\mathbf p-\\mathbf q|$（$\\mathbf p,\\mathbf q\\in B$）をみたすが，$C^1$ 級でないような $(a,b)$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a>\\frac12$　(2) $a>\\frac12$　(3) $a>\\frac32$　(4) 証明"
+   "tex": "(1) $a>\\dfrac12$，証明 (2) 有界：$a\\ge b+\\dfrac12$，$C^1$ 級：$a>b+\\dfrac12$ (3) $a>b+1$ (4) $a=b+\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(x,0)=|x|^{2a}\\sin\\frac1{x^2}$，$\\frac{f(x,0)}x\\to0\\iff2a>1$．\n(2) $|f|\\leqq r^{2a}=o(r)\\iff a>\\frac12$．\n(3) $r\\ne0$ で $f_x=2ax\\,r^{2a-2}\\sin\\frac1{r^2}-2x\\,r^{2a-4}\\cos\\frac1{r^2}$．第2項は $r^{2a-3}$ 程度で振動，$\\to0\\iff a>\\frac32$．\n(4) $a=1$ で $f_x$ に $-\\frac{2x}{r^2}\\cos\\frac1{r^2}$ が残り有界でない．"
+    "tex": "原点以外では，$r_x=\\frac xr$ から\n\\[f_x=2a\\,x\\,r^{2a-2}\\sin\\frac1{r^{2b}}-2b\\,x\\,r^{2a-2b-2}\\cos\\frac1{r^{2b}}\\qquad\\cdots(*)\\]\nで，$f_y$ は $x$ を $y$ でおきかえたものである．$C^\\infty$ 級の関数の合成なので，$f$ は原点以外では $C^\\infty$ 級である．$x_j=(2\\pi j)^{-1/(2b)}$，$x_j'=\\left(2\\pi j+\\frac\\pi2\\right)^{-1/(2b)}$ とすると，$(x_j,0)$ では $\\cos=1$，$\\sin=0$，$(x_j',0)$ では $\\cos=0$，$\\sin=1$ で，どちらも原点に近づく．\n\n(1) $\\frac{f(x,0)-f(0,0)}x=\\frac{|x|^{2a}}x\\sin\\frac1{|x|^{2b}}$ である．$a>\\frac12$ なら，絶対値は $|x|^{2a-1}$ 以下なので，$0$ に収束する．$a\\le\\frac12$ なら，$x=x_j$ で $0$，$x=x_j'$ で $x_j'^{\\,2a-1}\\ge1$（$j$ が大きいとき $x_j'<1$）なので，収束しない．よって，条件は $\\boldsymbol{a>\\frac12}$ である．\n\nこのとき，$f_x(0,0)=f_y(0,0)=0$ で，$\\frac{|f(x,y)|}r\\le r^{2a-1}\\to0$ なので，$f$ は原点で全微分可能である．\n\n(2) $(*)$ の第1項の絶対値は $2ar^{2a-1}$ 以下で，$a>\\frac12$ から $0$ に収束する．第2項の絶対値は $2br^{2a-2b-1}$ 以下で，$(x_j,0)$ では $2bx_j^{2a-2b-1}$ に等しい．$2a-2b-1\\ge0$ なら，$f_x$ は原点の近くで有界で，$2a-2b-1<0$ なら有界でない．$f_y$ も同じである．よって，有界である条件は $\\boldsymbol{a\\ge b+\\frac12}$ である．\n\n$f_x(0,0)=0$ なので，$C^1$ 級である条件は，原点に近づくとき $f_x\\to0$，$f_y\\to0$ となることである．$2a-2b-1>0$ なら成り立ち，$2a-2b-1\\le0$ なら，$(x_j,0)$ で $f_x$ は $0$ に近づかない．よって，条件は $\\boldsymbol{a>b+\\frac12}$ である．\n\n(3) $a>\\frac12$ のもとで，$f_x(0,0)=0$ で，$x\\ne0$ のとき，$(*)$ から\n\\[\\frac{f_x(x,0)}x=2a|x|^{2a-2}\\sin\\frac1{|x|^{2b}}-2b|x|^{2a-2b-2}\\cos\\frac1{|x|^{2b}}\\]\nである．$a>b+1$ なら，$2a-2>2b>0$ なので，2つの項はどちらも $0$ に収束し，$f_{xx}(0,0)=0$ である．\n\n$a\\le b+1$ とする．$x=x_j$ のとき，値は $-2bx_j^{2a-2b-2}$ で，$j$ が大きいとき $-2b$ 以下である．$x_j''=(2\\pi j+\\pi)^{-1/(2b)}$ のとき，$\\sin=0$，$\\cos=-1$ なので，値は $2bx_j''^{\\,2a-2b-2}$ で，$j$ が大きいとき $2b$ 以上である．よって，収束しない．したがって，条件は $\\boldsymbol{a>b+1}$ である（このとき $a>\\frac12$ も成り立つ）．\n\n(4) $\\mathbb R^2$ で全微分可能である条件は，(1) から $a>\\frac12$ である．不等式が成り立つなら，$B$ の内部で $|f_x|\\le M$，$|f_y|\\le M$ なので，(2) から $a\\ge b+\\frac12$ である．逆に，$a\\ge b+\\frac12$ なら，原点を中心とするある円板で $|f_x|,|f_y|$ は有界で，$f$ は原点を含めて全微分可能なので，線分に沿って平均値の定理を使うと，不等式が成り立つ．$C^1$ 級でないことは $a\\le b+\\frac12$ なので，求めるものは $\\boldsymbol{a=b+\\frac12}$ をみたす $(a,b)$ の全体である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f(x,0)=|x|^{2a}\\sin\\frac1{x^2}$，$\\frac{f(x,0)}x\\to0\\iff2a>1$．\n(2) $|f|\\leqq r^{2a}=o(r)\\iff a>\\frac12$．\n(3) $r\\ne0$ で $f_x=2ax\\,r^{2a-2}\\sin\\frac1{r^2}-2x\\,r^{2a-4}\\cos\\frac1{r^2}$．第2項は $r^{2a-3}$ 程度で振動，$\\to0\\iff a>\\frac32$．\n(4) $a=1$ で $f_x$ に $-\\frac{2x}{r^2}\\cos\\frac1{r^2}$ が残り有界でない．"
+   "tex": "原点以外での $f_x$ を計算し，$r$ について次数の低い項を調べる．条件が必要であることは，$x$ 軸の上で，$\\sin$ や $\\cos$ が $\\pm1$ や $0$ になる点の列を使って示す．"
   },
   "methods": [],
   "tags": [
@@ -4500,23 +4500,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "0次同次 $f=g(y/x)$ の特徴づけと異方的な積分 $\\iint\\frac{dxdy}{1+|x|^p+|y|^q}$ の収束条件",
-  "topic": "0次同次 $f=g(y/x)$ の特徴づけと異方的な積分 $\\iint\\frac{dxdy}{1+|x|^p+|y|^q}$ の収束条件",
+  "theme": "オイラーの関係式と，異方的な広義積分",
+  "topic": "オイラーの関係式と，異方的な広義積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f(x,y)=e^{2x+3y}$ の原点での2次近似多項式を求めよ．\n  \\item $x>0$ で定義された $C^1$ 級関数 $f$ について，$f(x,y)=g\\left(\\frac yx\\right)$ と書けること $\\iff xf_x+yf_y=0$，を示せ．\n  \\item $p,q>0$ とする．$\\displaystyle\\iint_{\\mathbb R^2}\\frac{dxdy}{1+|x|^p+|y|^q}$ が収束する $\\iff\\frac1p+\\frac1q<1$ を示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $f(x,y)=e^{2x+3y}$ の，原点での2次までのテイラー多項式を求めよ．\n\\item $f$ を $\\{(x,y)\\mid x>0\\}$ で $C^1$ 級の関数とする．$f(x,y)=g\\left(\\dfrac yx\\right)$ となる $C^1$ 級関数 $g:\\mathbb R\\to\\mathbb R$ があることと，$xf_x+yf_y=0$ がつねに成り立つことは同値であることを示せ．\n\\item $p,q>0$ とする．$\\displaystyle\\iint_{\\mathbb R^2}\\frac{dxdy}{1+|x|^p+|y|^q}$ が収束するための，$p,q$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1+2x+3y+2x^2+6xy+\\frac92y^2$　(2) 証明　(3) 証明"
+   "tex": "(1) $1+2x+3y+2x^2+6xy+\\frac92y^2$ (2) 証明 (3) $\\dfrac1p+\\dfrac1q<1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $e^u=1+u+\\frac{u^2}2$，$u=2x+3y$．\n(2) $\\Rightarrow$：直接計算．$\\Leftarrow$：$s=x$，$t=\\frac yx$ とおくと $xf_x+yf_y=s\\,\\partial_s$．\n(3) 第1象限で $x=u^{2/p}$，$y=v^{2/q}$ とおくと $dxdy=\\frac4{pq}u^{\\frac2p-1}v^{\\frac2q-1}dudv$，分母 $1+u^2+v^2$．極座標で $\\int^\\infty\\rho^{\\frac2p+\\frac2q-2}\\cdot\\frac{\\rho}{\\rho^2}d\\rho$ 型，収束 $\\iff\\frac2p+\\frac2q-2<0$．"
+    "tex": "(1) $s=2x+3y$ とすると，$e^s=1+s+\\frac{s^2}2+\\cdots$ なので，$\\boldsymbol{1+2x+3y+2x^2+6xy+\\frac92y^2}$．\n\n(2) $f(x,y)=g\\left(\\frac yx\\right)$ なら，$f_x=-\\frac y{x^2}g'\\left(\\frac yx\\right)$，$f_y=\\frac1xg'\\left(\\frac yx\\right)$ なので，$xf_x+yf_y=0$．\n\n逆に，$xf_x+yf_y=0$ とする．$x>0$ と $y$ を決め，$s>0$ に対し $h(s)=f(sx,sy)$ とおくと\n\\[h'(s)=xf_x(sx,sy)+yf_y(sx,sy)=\\frac1s\\left\\{(sx)f_x(sx,sy)+(sy)f_y(sx,sy)\\right\\}=0.\\]\nよって $h$ は定数で，$s=1$ と $s=\\frac1x$ を比べて $f(x,y)=f\\left(1,\\frac yx\\right)$．$g(t)=f(1,t)$ とおくと，$g$ は $C^1$ 級で，$f(x,y)=g\\left(\\frac yx\\right)$．\n\n(3) 被積分関数は正で，対称性から，第1象限での積分を調べればよい．$x=X^{2/p}$，$y=Y^{2/q}$（$X,Y>0$）とおくと，$dxdy=\\frac4{pq}X^{\\frac2p-1}Y^{\\frac2q-1}dXdY$．続けて $X=\\rho\\cos\\theta$，$Y=\\rho\\sin\\theta$ とおくと，積分は\n\\[\\frac4{pq}\\int_0^{\\pi/2}(\\cos\\theta)^{\\frac2p-1}(\\sin\\theta)^{\\frac2q-1}d\\theta\\cdot\\int_0^\\infty\\frac{\\rho^{\\frac2p+\\frac2q-1}}{1+\\rho^2}d\\rho.\\]\n\n・$\\theta$ の積分：指数 $\\frac2p-1$，$\\frac2q-1$ は $-1$ より大きいので，正の有限の値である．\n\n・$\\rho$ の積分の $0$ の近く：指数 $\\frac2p+\\frac2q-1$ は $-1$ より大きいので，収束する．\n\n・$\\rho$ の積分の $\\infty$ の近く：被積分関数は $\\rho^{\\frac2p+\\frac2q-3}$ と同じ程度なので，収束するのは $\\frac2p+\\frac2q-3<-1$ のときに限る．\n\nよって，条件は $\\boldsymbol{\\frac1p+\\frac1q<1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $e^u=1+u+\\frac{u^2}2$，$u=2x+3y$．\n(2) $\\Rightarrow$：直接計算．$\\Leftarrow$：$s=x$，$t=\\frac yx$ とおくと $xf_x+yf_y=s\\,\\partial_s$．\n(3) 第1象限で $x=u^{2/p}$，$y=v^{2/q}$ とおくと $dxdy=\\frac4{pq}u^{\\frac2p-1}v^{\\frac2q-1}dudv$，分母 $1+u^2+v^2$．極座標で $\\int^\\infty\\rho^{\\frac2p+\\frac2q-2}\\cdot\\frac{\\rho}{\\rho^2}d\\rho$ 型，収束 $\\iff\\frac2p+\\frac2q-2<0$．"
+   "tex": "(2) の条件は，原点から出る半直線に沿って $f$ が変わらないことを表す．(3) では，$|x|^p$ と $|y|^q$ がどちらも2乗になるように変数を取りかえると，極座標が使えて，半径だけの積分の収束に帰着する．"
   },
   "methods": [],
   "tags": [
@@ -4547,23 +4547,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "1次項付きガウス積分 $\\int e^{-{}^t\\boldsymbol xA\\boldsymbol x+\\langle\\boldsymbol b,\\boldsymbol x\\rangle}$ と2次モーメント",
-  "topic": "1次項付きガウス積分 $\\int e^{-{}^t\\boldsymbol xA\\boldsymbol x+\\langle\\boldsymbol b,\\boldsymbol x\\rangle}$ と2次モーメント",
+  "theme": "$e^{-\\text{(正定値2次形式)}}$ の積分",
+  "topic": "$e^{-\\text{(正定値2次形式)}}$ の積分",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}2&-1&1\\\\-1&2&-1\\\\1&-1&2\\end{pmatrix}$，$Q(\\boldsymbol x)={}^t\\boldsymbol xA\\boldsymbol x$ とする．\n\\begin{enumerate}\n  \\item $A$ の固有値と $\\det A$，$A^{-1}$ を求めよ．\n  \\item 平方完成 $Q(\\boldsymbol x)-\\langle\\boldsymbol b,\\boldsymbol x\\rangle=Q\\left(\\boldsymbol x-\\frac12A^{-1}\\boldsymbol b\\right)-\\frac14{}^t\\boldsymbol bA^{-1}\\boldsymbol b$ を示し，$\\displaystyle\\int_{\\mathbb R^3}e^{-Q(\\boldsymbol x)+\\langle\\boldsymbol b,\\boldsymbol x\\rangle}d\\boldsymbol x$ を求めよ．\n  \\item $\\boldsymbol b=(1,0,0)$ のときの値を求めよ．\n  \\item (2) を $b_1,b_2$ で微分して $\\displaystyle\\int_{\\mathbb R^3}x_1x_2e^{-Q}d\\boldsymbol x$ を求めよ．\n\\end{enumerate}"
+   "tex": "$A$ を $n$ 次の正定値実対称行列とし，$Q_A(\\mathbf x)={}^t\\mathbf xA\\mathbf x$（$\\mathbf x={}^t(x_1,\\dots,x_n)\\in\\mathbb R^n$）とする．$\\mathbf b={}^t(b_1,\\dots,b_n)\\in\\mathbb R^n$ とし\n\\[I(\\mathbf b)=\\int_{\\mathbb R^n}e^{-Q_A(\\mathbf x)+{}^t\\mathbf b\\mathbf x}\\,d\\mathbf x\\]\nとおく．$\\displaystyle\\int_{-\\infty}^\\infty e^{-x^2}dx=\\sqrt\\pi$ であることと，$I(\\mathbf b)$ を $b_1,\\dots,b_n$ で何回でも積分記号のもとで偏微分できることを用いてよい．\n\\begin{enumerate}\n\\item $I(\\mathbf b)$ を，$A$ と $\\mathbf b$ で表せ．\n\\item $\\displaystyle\\int_{\\mathbb R^n}x_ix_je^{-Q_A(\\mathbf x)}d\\mathbf x$ を，$\\det A$ と，$A^{-1}$ の $(i,j)$ 成分 $c_{ij}$ で表せ．\n\\item $n=3$，$A=\\begin{pmatrix}2&-1&1\\\\-1&2&-1\\\\1&-1&2\\end{pmatrix}$ のとき，$\\displaystyle\\int_{\\mathbb R^3}x_1x_2e^{-Q_A(\\mathbf x)}d\\mathbf x$ と $\\displaystyle\\int_{\\mathbb R^3}x_1^2x_2^2e^{-Q_A(\\mathbf x)}d\\mathbf x$ を求めよ．\n\\item $A,B$ を $n$ 次の正定値実対称行列とする．$\\det\\dfrac{A+B}2\\ge\\sqrt{\\det A\\det B}$ を示し，等号が成り立つのは $A=B$ のときに限ることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1,1,4$；$\\det A=4$；$A^{-1}=\\frac14\\begin{pmatrix}3&1&-1\\\\1&3&1\\\\-1&1&3\\end{pmatrix}$　(2) $\\dfrac{\\pi^{3/2}}2e^{\\frac14{}^t\\boldsymbol bA^{-1}\\boldsymbol b}$　(3) $\\dfrac{\\pi^{3/2}}2e^{3/16}$　(4) $\\dfrac{\\pi^{3/2}}{16}$"
+   "tex": "(1) $\\dfrac{\\pi^{n/2}}{\\sqrt{\\det A}}e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}$ (2) $\\dfrac{\\pi^{n/2}}{2\\sqrt{\\det A}}c_{ij}$ (3) $\\dfrac{\\pi^{3/2}}{16}$，$\\dfrac{11\\pi^{3/2}}{128}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 平行移動と $\\int e^{-Q}=\\frac{\\pi^{3/2}}{\\sqrt{\\det A}}$．\n(4) $\\partial_{b_1}\\partial_{b_2}$ を $\\boldsymbol b=0$ で：$\\frac{\\pi^{3/2}}2\\cdot\\frac{(A^{-1})_{12}}2=\\frac{\\pi^{3/2}}2\\cdot\\frac18$．"
+    "tex": "(1) $\\mathbf m=\\frac12A^{-1}\\mathbf b$ とすると，$Q_A(\\mathbf x-\\mathbf m)=Q_A(\\mathbf x)-{}^t\\mathbf b\\mathbf x+\\frac14{}^t\\mathbf bA^{-1}\\mathbf b$ なので，平行移動して\n\\[I(\\mathbf b)=e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}\\int_{\\mathbb R^n}e^{-Q_A(\\mathbf x)}d\\mathbf x.\\]\n直交行列 $P$ により $A$ を対角化し，固有値を $\\mu_1,\\dots,\\mu_n>0$ とする．$\\mathbf x=P\\mathbf y$ とおくと，右辺の積分は $\\prod_i\\int_{-\\infty}^\\infty e^{-\\mu_iy^2}dy=\\prod_i\\sqrt{\\frac\\pi{\\mu_i}}=\\frac{\\pi^{n/2}}{\\sqrt{\\det A}}$．よって $\\boldsymbol{I(\\mathbf b)=\\frac{\\pi^{n/2}}{\\sqrt{\\det A}}e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}}$．\n\n(2) $I(\\mathbf b)$ を $b_i,b_j$ で偏微分して $\\mathbf b=\\mathbf0$ とすると，求める積分になる．$e^{\\frac14{}^t\\mathbf bA^{-1}\\mathbf b}$ の2次の項は $\\frac14\\sum_{k,l}c_{kl}b_kb_l$ で，$c_{kl}=c_{lk}$ だから，$b_i,b_j$ による2階の偏導関数は，$i=j$ のときも $i\\ne j$ のときも $\\frac12c_{ij}$．よって $\\boldsymbol{\\frac{\\pi^{n/2}}{2\\sqrt{\\det A}}c_{ij}}$．\n\n(3) $\\det A=4$，$A^{-1}=\\frac14\\begin{pmatrix}3&1&-1\\\\1&3&1\\\\-1&1&3\\end{pmatrix}$ である（$A$ との積で確かめられる）．(2) から，はじめの積分は $\\frac{\\pi^{3/2}}{2\\cdot2}\\cdot\\frac14=\\boldsymbol{\\frac{\\pi^{3/2}}{16}}$．\n\nあとの積分は，$I(\\mathbf b)$ を $b_1,b_2$ でそれぞれ2回偏微分して $\\mathbf b=\\mathbf0$ とした値で，$b_1^2b_2^2$ の係数の $4$ 倍である．$b_3=0$ とすると $\\frac14{}^t\\mathbf bA^{-1}\\mathbf b=\\frac{3b_1^2+2b_1b_2+3b_2^2}{16}$ で，$b_1^2b_2^2$ の項は，指数関数の展開の2次の項から出て，係数は $\\frac12\\cdot\\frac{2\\cdot3\\cdot3+2^2}{256}=\\frac{11}{256}$．よって $\\frac{\\pi^{3/2}}2\\cdot4\\cdot\\frac{11}{256}=\\boldsymbol{\\frac{11\\pi^{3/2}}{128}}$．\n\n(4) シュワルツの不等式から\n\\[\\int e^{-Q_{(A+B)/2}}d\\mathbf x=\\int e^{-Q_A/2}e^{-Q_B/2}d\\mathbf x\\le\\left(\\int e^{-Q_A}d\\mathbf x\\right)^{1/2}\\left(\\int e^{-Q_B}d\\mathbf x\\right)^{1/2}.\\]\n(1) から $\\frac{\\pi^{n/2}}{\\sqrt{\\det\\frac{A+B}2}}\\le\\frac{\\pi^{n/2}}{(\\det A\\det B)^{1/4}}$ で，示す不等式になる．等号が成り立つのは，連続関数 $e^{-Q_A/2}$ と $e^{-Q_B/2}$ が互いに定数倍のときで，$\\mathbf x=\\mathbf0$ での値はどちらも $1$ なので，$Q_A=Q_B$，すなわち $A=B$ のときに限る．（$A=B$ のとき等号が成り立つ．）"
    }
   ],
   "idea": {
-   "tex": "(2) 平行移動と $\\int e^{-Q}=\\frac{\\pi^{3/2}}{\\sqrt{\\det A}}$．\n(4) $\\partial_{b_1}\\partial_{b_2}$ を $\\boldsymbol b=0$ で：$\\frac{\\pi^{3/2}}2\\cdot\\frac{(A^{-1})_{12}}2=\\frac{\\pi^{3/2}}2\\cdot\\frac18$．"
+   "tex": "(1) は平方完成と，直交行列による対角化．(4) では，$e^{-Q_{(A+B)/2}}=e^{-Q_A/2}\\cdot e^{-Q_B/2}$ にシュワルツの不等式を使う．"
   },
   "methods": [],
   "tags": [
@@ -4639,25 +4639,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-02",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "平面 $x+y+z=0$ 上に制限した2次形式の最大・最小と固有値の交互性",
-  "topic": "平面 $x+y+z=0$ 上に制限した2次形式の最大・最小と固有値の交互性",
+  "theme": "平面に制限した2次形式の最大・最小と固有値",
+  "topic": "平面に制限した2次形式の最大・最小と固有値",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}2&1&-2\\\\1&2&-2\\\\-2&-2&1\\end{pmatrix}$，$Q(\\boldsymbol x)={}^t\\boldsymbol xA\\boldsymbol x$ とする．\n\\begin{enumerate}\n  \\item $A$ の固有値と固有ベクトルを求め，単位球面上の $Q$ の最大値・最小値を求めよ．\n  \\item 平面 $\\Pi=\\{x+y+z=0\\}$ と単位球面の交わり上での $Q$ の最大値・最小値と，それをとる点を求めよ．\n  \\item (2) の最大値・最小値を $\\mu_1\\leqq\\mu_2$，$A$ の固有値を $\\lambda_1\\leqq\\lambda_2\\leqq\\lambda_3$ とするとき $\\lambda_1\\leqq\\mu_1\\leqq\\lambda_2\\leqq\\mu_2\\leqq\\lambda_3$ を確かめ，一般にこの交互性が成り立つ理由を述べよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}2&1&-2\\\\1&2&-2\\\\-2&-2&1\\end{pmatrix}$，$Q(\\boldsymbol x)={}^t\\boldsymbol xA\\boldsymbol x$ とする．\n\\begin{enumerate}\n\\item $A$ の固有値と固有ベクトルを求め，単位球面の上での $Q$ の最大値・最小値を求めよ．\n\\item 平面 $\\Pi=\\{x+y+z=0\\}$ と単位球面の交わりの上での $Q$ の最大値・最小値と，それをとる点を求めよ．\n\\item 一般に，3次の実対称行列 $A$ の固有値を $\\lambda_1\\le\\lambda_2\\le\\lambda_3$ とし，原点を通る平面 $\\Pi$ と単位球面の交わりの上での $Q$ の最小値を $\\mu_1$，最大値を $\\mu_2$ とする．$\\lambda_1\\le\\mu_1\\le\\lambda_2\\le\\mu_2\\le\\lambda_3$ を証明し，(1)(2) の値で確かめよ．\n\\item (3) で，$\\mu_1=\\lambda_1$ かつ $\\mu_2=\\lambda_3$ となる平面 $\\Pi$ が必ず存在することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-1$：$(1,1,2)$，$1$：$(-1,1,0)$，$5$：$(-1,-1,1)$；最大 $5$，最小 $-1$　(2) 最小 $1$（$\\pm\\frac1{\\sqrt2}(-1,1,0)$），最大 $\\frac{13}3$（$\\pm\\frac1{\\sqrt6}(1,1,-2)$）　(3) $-1\\leqq1\\leqq1\\leqq\\frac{13}3\\leqq5$"
+   "tex": "(1) $-1$：${}^t(1,1,2)$，$1$：${}^t(-1,1,0)$，$5$：${}^t(-1,-1,1)$．最大値 $5$，最小値 $-1$ (2) 最小値 $1$（$\\pm\\frac1{\\sqrt2}(1,-1,0)$），最大値 $\\frac{13}3$（$\\pm\\frac1{\\sqrt6}(1,1,-2)$） (3) 証明，$-1\\le1\\le1\\le\\frac{13}3\\le5$ (4) 証明（$\\lambda_1,\\lambda_3$ の固有ベクトルが張る平面）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\Pi$ の正規直交基底 $\\frac1{\\sqrt2}(1,-1,0)$，$\\frac1{\\sqrt6}(1,1,-2)$ で $Q$ の $2\\times2$ 行列を作る：$\\mathrm{diag}(1,\\frac{13}3)$．\n(3) クーラン–フィッシャーのミニマックス原理：2次元部分空間への制限の固有値は元の固有値と交互に並ぶ．"
+    "tex": "(1) $A\\,{}^t(1,1,2)=-{}^t(1,1,2)$，$A\\,{}^t(-1,1,0)={}^t(-1,1,0)$，$A\\,{}^t(-1,-1,1)=5\\,{}^t(-1,-1,1)$ が直接の計算で分かる．3つの値が異なるので，固有値は $\\boldsymbol{-1,1,5}$ ですべてである（固有値の和 $5$ は $A$ の対角成分の和に等しい）．\n\n固有ベクトルを正規化した正規直交基底 $\\boldsymbol v_1,\\boldsymbol v_2,\\boldsymbol v_3$（固有値 $-1,1,5$ の順）で $\\boldsymbol x=\\sum c_i\\boldsymbol v_i$ と書くと，$\\sum c_i^2=1$ のとき $Q(\\boldsymbol x)=-c_1^2+c_2^2+5c_3^2$．よって最大値は $\\boldsymbol5$，最小値は $\\boldsymbol{-1}$．\n\n(2) $\\Pi$ の正規直交基底 $\\boldsymbol u_1=\\frac1{\\sqrt2}{}^t(1,-1,0)$，$\\boldsymbol u_2=\\frac1{\\sqrt6}{}^t(1,1,-2)$ をとる．$A\\boldsymbol u_1=\\boldsymbol u_1$，$A\\,{}^t(1,1,-2)={}^t(7,7,-6)$ なので\n\\[Q(\\boldsymbol u_1)=1,\\qquad Q(\\boldsymbol u_2)=\\frac{7+7+12}6=\\frac{13}3,\\qquad{}^t\\boldsymbol u_1A\\boldsymbol u_2=0.\\]\n$\\boldsymbol x=s\\boldsymbol u_1+t\\boldsymbol u_2$（$s^2+t^2=1$）では $Q(\\boldsymbol x)=s^2+\\frac{13}3t^2$．よって最小値は $\\boldsymbol1$（$t=0$，点 $\\pm\\boldsymbol u_1$），最大値は $\\boldsymbol{\\frac{13}3}$（$s=0$，点 $\\pm\\boldsymbol u_2$）．\n\n(3) $\\boldsymbol v_1,\\boldsymbol v_2,\\boldsymbol v_3$ を $\\lambda_1,\\lambda_2,\\lambda_3$ に対する固有ベクトルからなる正規直交基底とする．(1) と同じ計算で，単位ベクトル $\\boldsymbol x=\\sum c_i\\boldsymbol v_i$ について $Q(\\boldsymbol x)=\\sum\\lambda_ic_i^2$．\n\n\\textbf{両端}　$\\lambda_1\\le Q(\\boldsymbol x)\\le\\lambda_3$ がすべての単位ベクトルで成り立つので，$\\lambda_1\\le\\mu_1$，$\\mu_2\\le\\lambda_3$．\n\n\\textbf{$\\mu_1\\le\\lambda_2$}　$\\Pi$ と $\\langle\\boldsymbol v_1,\\boldsymbol v_2\\rangle$ はどちらも2次元なので，共通部分の次元は $2+2-3=1$ 以上である．そこから単位ベクトル $\\boldsymbol x=c_1\\boldsymbol v_1+c_2\\boldsymbol v_2$ をとると，$\\mu_1\\le Q(\\boldsymbol x)=\\lambda_1c_1^2+\\lambda_2c_2^2\\le\\lambda_2$．\n\n\\textbf{$\\lambda_2\\le\\mu_2$}　$\\Pi$ と $\\langle\\boldsymbol v_2,\\boldsymbol v_3\\rangle$ の共通部分から単位ベクトル $\\boldsymbol x$ をとると，$\\mu_2\\ge Q(\\boldsymbol x)=\\lambda_2c_2^2+\\lambda_3c_3^2\\ge\\lambda_2$．\n\n(1)(2) の値では $-1\\le1\\le1\\le\\frac{13}3\\le5$ となり，確かに成り立つ．\n\n(4) $\\Pi=\\langle\\boldsymbol v_1,\\boldsymbol v_3\\rangle$ とすると，$\\boldsymbol v_1,\\boldsymbol v_3\\in\\Pi$ なので $\\mu_1\\le\\lambda_1$，$\\mu_2\\ge\\lambda_3$．(3) と合わせて等号が成り立つ．\n\n\\textbf{一般化}　$n$ 次の実対称行列 $A$ の固有値を $\\lambda_1\\le\\dots\\le\\lambda_n$ とする．$n-1$ 次元の部分空間の正規直交基底を並べた $n\\times(n-1)$ 行列を $U$ とし，${}^tUAU$ の固有値を $\\mu_1\\le\\dots\\le\\mu_{n-1}$ とすると，$\\lambda_i\\le\\mu_i\\le\\lambda_{i+1}$（$1\\le i\\le n-1$）が成り立つ．部分空間の次元を数える同じ考え方で示せるが，ここでは証明を省く．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\Pi$ の正規直交基底 $\\frac1{\\sqrt2}(1,-1,0)$，$\\frac1{\\sqrt6}(1,1,-2)$ で $Q$ の $2\\times2$ 行列を作る：$\\mathrm{diag}(1,\\frac{13}3)$．\n(3) クーラン–フィッシャーのミニマックス原理：2次元部分空間への制限の固有値は元の固有値と交互に並ぶ．"
+   "tex": "3次元空間の中で，2つの平面は必ず $\\boldsymbol0$ 以外の共通のベクトルをもつ．$\\Pi$ と「2つの固有ベクトルが張る平面」の共通のベクトルで $Q$ の値を見ると，$\\lambda_2$ との大小が分かる．"
   },
   "methods": [],
   "tags": [
@@ -4828,23 +4828,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 35,
-  "theme": "$y^2-kx^2y+2x^4$ の原点：退化臨界点の $k$ による分類（全直線上で極小でも極値でない場合）",
-  "topic": "$y^2-kx^2y+2x^4$ の原点：退化臨界点の $k$ による分類（全直線上で極小でも極値でない場合）",
+  "theme": "直線の上での極小と平面での極小",
+  "topic": "直線の上での極小と平面での極小",
   "statement": {
-   "tex": "実数 $k$ に対し $f_k(x,y)=y^2-kx^2y+2x^4$ とする．\n\\begin{enumerate}\n  \\item $f_k$ の臨界点をすべて求めよ．原点のヘッセ行列式を求めよ．\n  \\item 原点を通る任意の直線に $f_k$ を制限すると，原点で極小となることを示せ．\n  \\item 原点が $f_k$ の極小点となる $k$ の範囲を求めよ（狭義極小となる範囲も答えよ）．\n\\end{enumerate}"
+   "tex": "実数 $k$ に対し，$f_k(x,y)=y^2-kx^2y+2x^4$ とおく．点 $P$ の近くの $P$ 以外のすべての点で，$P$ での値より大きい値をとるとき，$P$ を狭義の極小点といい，$P$ での値以上の値をとるとき，極小点という．\n\\begin{enumerate}\n\\item $f_k$ の臨界点（$1$ 次の偏導関数がすべて $0$ となる点）をすべて求めよ．\n\\item 原点を通るどの直線についても，$f_k$ をその直線の上に制限した関数は，原点で狭義の極小となることを示せ．\n\\item 原点が $f_k$ の極小点となる $k$ の範囲と，狭義の極小点となる $k$ の範囲を，それぞれ求めよ．\n\\item $g(x,y)$ を，原点の近くで $C^2$ 級の関数とし，原点を臨界点とする．すべての単位ベクトル $\\mathbf v$ について，$t$ の関数 $g(t\\mathbf v)$ の $t=0$ での第2次微分係数が正なら，原点は $g$ の狭義の極小点であることを示せ．また，$g=f_k$ のとき，この仮定をみたさない $\\mathbf v$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $|k|\\neq2\\sqrt2$ なら原点のみ，$|k|=2\\sqrt2$ なら曲線 $y=\\frac k2x^2$ 上の全点；ヘッセ行列式 $0$　(2) 証明　(3) $|k|\\le2\\sqrt2$ で極小，狭義極小は $|k|<2\\sqrt2$"
+   "tex": "(1) $k^2\\ne8$ のとき原点だけ，$k^2=8$ のとき曲線 $y=\\dfrac k2x^2$ の上のすべての点 (2) 証明 (3) 極小点：$|k|\\le2\\sqrt2$，狭義の極小点：$|k|<2\\sqrt2$ (4) 証明，$\\mathbf v=(\\pm1,0)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f_y=2y-kx^2=0$，$f_x=-2kxy+8x^3=0$．$y=\\frac k2x^2$ を代入：$x^3(8-k^2)=0$．$k^2\\neq8$ なら $x=0$．$k^2=8$ なら $f=(y-\\frac k2x^2)^2$ で $y=\\frac k2x^2$ 上すべて臨界点．ヘッセ行列は $\\mathrm{diag}(0,2)$．\n(2) $y=mx$：$m^2x^2-kmx^3+2x^4$（$m\\neq0$ で $x^2$ の係数正，$m=0$ で $2x^4$）．$x=0$：$y^2$．\n(3) $y$ の 2 次式として判別式 $(k^2-8)x^4$．$k^2<8$ で正定値．$k^2=8$ で $\\ge0$ だが曲線上で $0$．$k^2>8$ なら $y=\\mu x^2$（$\\mu$ を 2 根の間に）で負の値をとる．"
+    "tex": "$f_k=\\left(y-\\frac k2x^2\\right)^2+\\left(2-\\frac{k^2}4\\right)x^4$ である．$\\cdots(*)$\n\n(1) $\\frac{\\partial f_k}{\\partial y}=2y-kx^2=0$ から $y=\\frac k2x^2$ で，$\\frac{\\partial f_k}{\\partial x}=-2kxy+8x^3=(8-k^2)x^3=0$ となる．よって，$\\boldsymbol{k^2\\ne8}$ \\textbf{のとき}，$x=0$，$y=0$ で，臨界点は\\textbf{原点だけ}である．$\\boldsymbol{k^2=8}$ \\textbf{のとき}，\\textbf{曲線} $\\boldsymbol{y=\\frac k2x^2}$ \\textbf{の上のすべての点}である．\n\n(2) 直線 $x=0$ の上では $f_k=y^2$，$y=0$ の上では $f_k=2x^4$ で，どちらも原点で狭義の極小である．直線 $y=cx$（$c\\ne0$）の上では，$f_k=x^2(c^2-kcx+2x^2)$ で，$x$ が $0$ に近いとき，かっこの中は $c^2>0$ に近いので，$x\\ne0$ なら $f_k>0$ である．よって，狭義の極小である．\n\n(3) $f_k(0,0)=0$ である．$k^2<8$ のとき，$(*)$ から $f_k\\ge0$ で，$f_k=0$ となるのは，$x=0$，$y=0$ のときだけなので，狭義の極小点である．$k^2=8$ のとき，$f_k=\\left(y-\\frac k2x^2\\right)^2\\ge0$ なので極小点であるが，曲線 $y=\\frac k2x^2$ の上で $0$ なので，狭義の極小点ではない．$k^2>8$ のとき，曲線 $y=\\frac k2x^2$ の上で，$x\\ne0$ なら $f_k=\\left(2-\\frac{k^2}4\\right)x^4<0$ なので，極小点ではない．よって，\\textbf{極小点となるのは} $\\boldsymbol{|k|\\le2\\sqrt2}$，\\textbf{狭義の極小点となるのは} $\\boldsymbol{|k|<2\\sqrt2}$ のときである．\n\n(4) $A$ を，$g$ の原点での第2次偏導関数を並べた対称行列とすると，$g(t\\mathbf v)$ の $t=0$ での第2次微分係数は ${}^t\\mathbf vA\\mathbf v$ である．これは単位円周の上の連続関数なので，最小値 $\\mu$ をもち，仮定から $\\mu>0$ である．よって，すべての $\\mathbf x$ で ${}^t\\mathbf xA\\mathbf x\\ge\\mu|\\mathbf x|^2$ である．$g$ は $C^2$ 級で，原点は臨界点なので，テイラーの定理から\n\\[g(\\mathbf x)-g(\\mathbf0)=\\frac12{}^t\\mathbf xA\\mathbf x+R(\\mathbf x),\\qquad\\frac{R(\\mathbf x)}{|\\mathbf x|^2}\\to0\\quad(\\mathbf x\\to\\mathbf0)\\]\nである．原点の近くで $|R(\\mathbf x)|\\le\\frac\\mu4|\\mathbf x|^2$ となるので，$\\mathbf x\\ne\\mathbf0$ なら $g(\\mathbf x)-g(\\mathbf0)\\ge\\frac\\mu4|\\mathbf x|^2>0$ で，原点は狭義の極小点である．\n\n$g=f_k$ のとき，$\\mathbf v=(a,b)$ とすると，$f_k(t\\mathbf v)=b^2t^2-ka^2bt^3+2a^4t^4$ で，第2次微分係数は $2b^2$ である．これが正でないのは $b=0$ のとき，すなわち $\\boldsymbol{\\mathbf v=(\\pm1,0)}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f_y=2y-kx^2=0$，$f_x=-2kxy+8x^3=0$．$y=\\frac k2x^2$ を代入：$x^3(8-k^2)=0$．$k^2\\neq8$ なら $x=0$．$k^2=8$ なら $f=(y-\\frac k2x^2)^2$ で $y=\\frac k2x^2$ 上すべて臨界点．ヘッセ行列は $\\mathrm{diag}(0,2)$．\n(2) $y=mx$：$m^2x^2-kmx^3+2x^4$（$m\\neq0$ で $x^2$ の係数正，$m=0$ で $2x^4$）．$x=0$：$y^2$．\n(3) $y$ の 2 次式として判別式 $(k^2-8)x^4$．$k^2<8$ で正定値．$k^2=8$ で $\\ge0$ だが曲線上で $0$．$k^2>8$ なら $y=\\mu x^2$（$\\mu$ を 2 根の間に）で負の値をとる．"
+   "tex": "(3) では，$f_k$ を $y$ の2次式とみて平方完成する．(4) では，第2次微分係数の，単位円周の上での最小値を考える．"
   },
   "methods": [],
   "tags": [
@@ -5439,23 +5439,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 35,
-  "theme": "$z$ の存在条件の射影 $\\Omega=\\{xy>0,\\ x^2-xy+y^2<1\\}$ と，楕円の一部の面積 $\\frac{4\\pi}{3\\sqrt3}$",
-  "topic": "$z$ の存在条件の射影 $\\Omega=\\{xy>0,\\ x^2-xy+y^2<1\\}$ と，楕円の一部の面積 $\\frac{4\\pi}{3\\sqrt3}$",
+  "theme": "$z$ が存在する範囲と，その面積",
+  "topic": "$z$ が存在する範囲と，その面積",
   "statement": {
-   "tex": "次の条件をみたす実数 $z$ が存在するような点 $(x,y)$ の集合を $\\Omega$ とする．\n\\[0<z+xy<1,\\qquad 0<z-(x-y)^2<xy.\\]\n\\begin{enumerate}\n  \\item $\\Omega$ を $x,y$ の不等式で表し，図示せよ．\n  \\item 単位円を楕円 $x^2-xy+y^2=1$ に写す線形変換の行列 $X$ を一つ求め，$|\\det X|$ を求めよ．\n  \\item $\\Omega$ の面積を求めよ．\n\\end{enumerate}"
+   "tex": "次の条件をみたす実数 $z$ が存在するような点 $(x,y)$ の集合を $\\Omega$ とする．\\[0<z+xy<1,\\qquad0<z-(x-y)^2<xy.\\]\n\\begin{enumerate}\n\\item $\\Omega$ を $x,y$ の不等式で表し，図示せよ．\n\\item 単位円を楕円 $x^2-xy+y^2=1$ に写す線形変換の行列 $X$ を1つ求め，$|\\det X|$ を求めよ．\n\\item $\\Omega$ の面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\Omega=\\{xy>0,\\ x^2-xy+y^2<1\\}$（第 1・第 3 象限にある楕円内部）　(2) 例：$X=\\begin{pmatrix}1&\\frac1{\\sqrt3}\\\\1&-\\frac1{\\sqrt3}\\end{pmatrix}$，$|\\det X|=\\frac2{\\sqrt3}$　(3) $\\dfrac{4\\pi}{3\\sqrt3}$"
+   "tex": "(1) $xy>0$ かつ $x^2-xy+y^2<1$（図の説明は解説） (2) 例：$X=\\begin{pmatrix}1&\\frac1{\\sqrt3}\\\\1&-\\frac1{\\sqrt3}\\end{pmatrix}$，$|\\det X|=\\frac2{\\sqrt3}$ (3) $\\dfrac{4\\pi}{3\\sqrt3}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 区間 $(\\max(-xy,(x-y)^2),\\ \\min(1-xy,(x-y)^2+xy))$ が空でない条件．$xy>0$ と $(x-y)^2<1-xy$．\n(2) 楕円は $(1,1)$ 方向の半径 $\\sqrt2$，$(1,-1)$ 方向の半径 $\\sqrt{2/3}$．\n(3) 極座標で $r^2(1-\\sin\\theta\\cos\\theta)<1$．$\\int_0^{\\pi}\\frac{d\\varphi}{1-\\frac12\\sin\\varphi}=\\frac{8\\pi}{3\\sqrt3}$ から 1 象限分は $\\frac{2\\pi}{3\\sqrt3}$．楕円全体 $\\frac{2\\pi}{\\sqrt3}$ のうち $\\frac23$．"
+    "tex": "(1) 条件は，$z$ が2つの開区間\n\\[(-xy,\\ 1-xy),\\qquad((x-y)^2,\\ (x-y)^2+xy)\\]\nの両方に入ることである．そのような $z$ があるための必要十分条件は，2つの下端のそれぞれが，2つの上端のどちらよりも小さいことである．\n\n・$-xy<1-xy$：つねに成り立つ．\n\n・$(x-y)^2<(x-y)^2+xy$：$xy>0$．\n\n・$(x-y)^2<1-xy$：$x^2-xy+y^2<1$．\n\n・$-xy<(x-y)^2+xy$：$x^2+y^2>0$ となり，$xy>0$ なら成り立つ．\n\nよって，$\\Omega$ は $\\boldsymbol{xy>0,\\ x^2-xy+y^2<1}$ で表される．図は，楕円 $x^2-xy+y^2=1$ の内部のうち，第1象限と第3象限にある部分で，境界は含まない．この楕円は，直線 $y=x$ の方向に長軸をもち，$(\\pm1,0)$，$(0,\\pm1)$，$\\pm(1,1)$ を通る．\n\n(2) $x=u+\\frac v{\\sqrt3}$，$y=u-\\frac v{\\sqrt3}$ とおくと\n\\[x^2-xy+y^2=(x-y)^2+xy=\\frac{4v^2}3+u^2-\\frac{v^2}3=u^2+v^2.\\]\nよって，$\\boldsymbol{X=\\begin{pmatrix}1&\\frac1{\\sqrt3}\\\\1&-\\frac1{\\sqrt3}\\end{pmatrix}}$ とすれば，$X$ は円 $u^2+v^2=1$ を楕円に写す．$\\det X=-\\frac2{\\sqrt3}$ なので，$|\\det X|=\\boldsymbol{\\frac2{\\sqrt3}}$．\n\n(3) (2) の変換で，$xy=u^2-\\frac{v^2}3$ だから，$xy>0$ は $|v|<\\sqrt3|u|$ となる．これは，$(u,v)$ の偏角が $-\\frac\\pi3$ と $\\frac\\pi3$ の間か，$\\frac{2\\pi}3$ と $\\frac{4\\pi}3$ の間にあることである．よって，$\\Omega$ に対応するのは，単位円の内部にある，中心角 $\\frac{2\\pi}3$ の扇形2つで，その面積は $2\\cdot\\frac12\\cdot\\frac{2\\pi}3=\\frac{2\\pi}3$．面積は $X$ で $|\\det X|$ 倍になるので，$\\Omega$ の面積は\n\\[\\frac2{\\sqrt3}\\cdot\\frac{2\\pi}3=\\boldsymbol{\\frac{4\\pi}{3\\sqrt3}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 区間 $(\\max(-xy,(x-y)^2),\\ \\min(1-xy,(x-y)^2+xy))$ が空でない条件．$xy>0$ と $(x-y)^2<1-xy$．\n(2) 楕円は $(1,1)$ 方向の半径 $\\sqrt2$，$(1,-1)$ 方向の半径 $\\sqrt{2/3}$．\n(3) 極座標で $r^2(1-\\sin\\theta\\cos\\theta)<1$．$\\int_0^{\\pi}\\frac{d\\varphi}{1-\\frac12\\sin\\varphi}=\\frac{8\\pi}{3\\sqrt3}$ から 1 象限分は $\\frac{2\\pi}{3\\sqrt3}$．楕円全体 $\\frac{2\\pi}{\\sqrt3}$ のうち $\\frac23$．"
+   "tex": "$z$ についての条件は，2つの開区間に同時に入ることなので，$z$ を消すと，下端がどれも上端より小さいという条件になる．面積は，楕円を円に戻す線形変換で，扇形の面積に帰着する．"
   },
   "methods": [],
   "tags": [
@@ -6708,23 +6708,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 35,
-  "theme": "近似解からの陰関数の構成（アルティン型の具体例）",
-  "topic": "近似解からの陰関数の構成（アルティン型の具体例）",
+  "theme": "陰関数定理が使えない点での陰関数",
+  "topic": "陰関数定理が使えない点での陰関数",
   "statement": {
-   "tex": "$f(x,y)=y^2-x^2(1+x)$，$g(x)=x$ を $|x|<1/2$ で考える．\n\\begin{enumerate}\n\\item $f(x,g(x))\\equiv0\\pmod{(f_y(x,g(x)))^2}$（滑らかな関数環で）を確かめよ．$f_y(0,0)=0$ なので通常の陰関数定理は使えないことに注意せよ．\n\\item $q=g+f_y(x,g)h$ とおいて $f(x,q)=0$ を $h$ について解き，$q(0)=0$ となる滑らかな $q$ を求めよ．\n\\item $q\\equiv g\\pmod{f_y(x,g)}$ を確かめ，$f(x,y)=0$ の原点の近くの解の枝がちょうど $2$ 本であることと照らし合わせよ．\n\\end{enumerate}"
+   "tex": "$f(x,y)$ を，$\\mathbb R^2$ の原点の近くで $C^\\infty$ 級の関数，$g(x)$ を，$x=0$ の近くで $C^\\infty$ 級で $g(0)=0$ をみたす関数とする．$\\delta(x)=\\dfrac{\\partial f}{\\partial y}(x,g(x))$ とおく．\n\\begin{enumerate}\n\\item $x=0$ の近くで $C^\\infty$ 級の関数 $k(x)$ があって，$f(x,g(x))=\\delta(x)^2k(x)$，$k(0)=0$ が成り立つとする．$x=0$ の近くで $C^\\infty$ 級の関数 $h(x)$ で，$h(0)=0$ をみたし，$q(x)=g(x)+\\delta(x)h(x)$ とすると $f(x,q(x))=0$ となるものがあることを示せ．\n\\item $f(x,y)=y^2-x^2(1+x)$ のとき，$f(0,0)=0$ だが，原点で陰関数定理は使えないことを確かめよ．$g(x)=x$ として (1) を使い，$q(x)$ を求めよ．\n\\item $f(x,y)=y^2-x^3$，$g(x)=x$ のとき，$f(x,g(x))=\\delta(x)k_1(x)$ となる $C^\\infty$ 級の $k_1$ で $k_1(0)=0$ をみたすものがあるが，$x=0$ の近くの全体で $f(x,q(x))=0$ となる関数 $q$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f(x,x)=-x^3=(-x/4)(2x)^2$．　(2) $(1+2h)^2=1+x$ より $h=(\\sqrt{1+x}-1)/2$，$q=x\\sqrt{1+x}$．　(3) $q-g=x(\\sqrt{1+x}-1)=2x\\cdot h$．枝は $y=\\pm x\\sqrt{1+x}$ で，$g=x$ に近い方が選ばれる．"
+   "tex": "(1)(3) 証明 (2) $q(x)=x\\sqrt{1+x}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f(x,g+f_yh)=f(x,g)+f_y^2h+f_y^2h^2\\cdot(\\text{定数})$ と展開し，$f_y^2$ で割って $h$ の通常の陰関数定理に帰着する．"
+    "tex": "(1) テイラーの定理から，$y$ について\n\\[f(x,g(x)+v)=f(x,g(x))+\\delta(x)v+v^2r(x,v),\\qquad r(x,v)=\\int_0^1(1-s)\\frac{\\partial^2f}{\\partial y^2}(x,g(x)+sv)\\,ds\\]\nで，$r$ は $(0,0)$ の近くで $C^\\infty$ 級である．$v=\\delta(x)h$ とすると\n\\[f(x,g(x)+\\delta(x)h)=\\delta(x)^2\\,\\{k(x)+h+h^2r(x,\\delta(x)h)\\}.\\]\n$\\{\\ \\}$ の中を $\\Psi(x,h)$ とおくと，$\\Psi$ は，$|x|,|h|$ が十分小さいところで $C^\\infty$ 級で，$\\Psi(0,0)=k(0)=0$，$\\frac{\\partial\\Psi}{\\partial h}(0,0)=1$．よって，陰関数定理から，$x=0$ の近くで $C^\\infty$ 級の $h(x)$ で，$h(0)=0$，$\\Psi(x,h(x))=0$ をみたすものがある．この $h$ について $f(x,q(x))=\\delta(x)^2\\Psi(x,h(x))=0$ である．\n\n(2) $f(0,0)=0$，$\\frac{\\partial f}{\\partial y}=2y$，$\\frac{\\partial f}{\\partial x}=-2x-3x^2$ は，原点でどちらも $0$ なので，$y$ についても $x$ についても陰関数定理は使えない．$g(x)=x$ とすると，$\\delta(x)=2x$，$f(x,x)=-x^3=(2x)^2\\cdot\\left(-\\frac x4\\right)$ なので，$k(x)=-\\frac x4$ で，(1) の仮定がみたされる．$\\frac{\\partial^2f}{\\partial y^2}=2$ から $r=1$ で，$h$ の方程式は\n\\[h^2+h-\\frac x4=0,\\qquad h(0)=0.\\]\nよって $h(x)=\\frac{-1+\\sqrt{1+x}}2$ で，$q(x)=x+2x\\cdot h(x)=\\boldsymbol{x\\sqrt{1+x}}$．\n\n(3) $\\delta(x)=2x$，$f(x,x)=x^2-x^3=2x\\cdot\\frac{x-x^2}2$ なので，$k_1(x)=\\frac{x-x^2}2$ は条件をみたす．しかし，$x<0$ なら $x^3<0$ で，$y^2=x^3$ をみたす実数 $y$ はないので，$x=0$ の近くの全体で $f(x,q(x))=0$ となる関数 $q$ はない．（$f(x,x)=\\delta(x)^2\\cdot\\frac{1-x}4$ で，$\\delta(x)^2$ で割った関数の $x=0$ での値は $\\frac14\\ne0$ だから，(1) の仮定はみたされない．）"
    }
   ],
   "idea": {
-   "tex": "$f(x,g+f_yh)=f(x,g)+f_y^2h+f_y^2h^2\\cdot(\\text{定数})$ と展開し，$f_y^2$ で割って $h$ の通常の陰関数定理に帰着する．"
+   "tex": "$f(x,g+\\delta h)$ を $\\delta h$ について展開すると，1次の項は $\\delta\\cdot\\delta h$ なので，すべての項が $\\delta^2$ で割り切れる．割った式は，$h$ について普通の陰関数定理が使える形になる．"
   },
   "methods": [],
   "tags": [

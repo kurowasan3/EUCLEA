@@ -20,6 +20,15 @@ const SIZES = [
   { name: 'iPad 横', viewport: { width: 1180, height: 820 }, wide: true },
   { name: 'PC', viewport: { width: 1280, height: 860 }, wide: true },
 ];
+// なめらかに送る動きが止まるまで待つ（決まった時間だけ待つと、送っている途中の位置を測ってしまう）
+async function settle(page) {
+  await page.waitForTimeout(200);
+  for (let last = null, same = 0, i = 0; i < 80 && same < 4; i++) {
+    const y = await page.evaluate(() => scrollY);
+    same = y === last ? same + 1 : 0; last = y;
+    await page.waitForTimeout(100);
+  }
+}
 async function openSolution(page, U, pid) {
   await selfMode(page, U);
   await page.evaluate((id) => __lemma.open([id]), pid); await page.waitForTimeout(900);
@@ -78,11 +87,11 @@ try {
     ok(await vis('[data-sec="why"]'), '詳しく に戻すと見える');
     // 目次：押すとその段が画面に入る（ページ内の # リンクではないので、アプリの画面は変わらない）
     const hash0 = await page.evaluate(() => location.hash);
-    await page.click('.rx-toc-i[data-jump$="-s-verify"]'); await page.waitForTimeout(900);
+    await page.click('.rx-toc-i[data-jump$="-s-verify"]'); await settle(page);
     const top = await page.evaluate(() => document.querySelector('[data-sec="verify"]').getBoundingClientRect().top);
     ok(top >= -2 && top < 300 && await page.evaluate(() => location.hash) === hash0, `目次で「検算」へ移動し、画面は変わらない（top ${Math.round(top)}）`);
     // 参照：式番号のボタンで式へ
-    await page.locator('.rx-ref[data-jump$="-eq-fx"]').first().click(); await page.waitForTimeout(900);
+    await page.locator('.rx-ref[data-jump$="-eq-fx"]').first().click(); await settle(page);
     const eqTop = await page.evaluate(() => document.querySelector('[id$="-eq-fx"]').getBoundingClientRect().top);
     ok(eqTop >= -2 && eqTop < 300, `参照 (1) で式へ移動（top ${Math.round(eqTop)}）`);
     // 接線の教材：スライダーを動かすと傾きが変わる（g(x) = 2x³ − 3x²、x₀ = 1 で 0、x₀ = 3/2 で 9/2）

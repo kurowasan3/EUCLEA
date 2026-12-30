@@ -1073,6 +1073,64 @@
   }
  },
  {
+  "id": "AL-01-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AL-08",
+  "level": 4,
+  "minutes": 40,
+  "theme": "交換関係 $AB-BA=A$ と冪零性：体・次元・位相の役割",
+  "topic": "交換関係 $AB-BA=A$ と冪零性：体・次元・位相の役割",
+  "statement": {
+   "tex": "$K$ を体，$V\\ne\\{0\\}$ を $K$ 上のベクトル空間とし，線形写像 $A,B:V\\to V$ が $AB-BA=A$ をみたすとする．$A$ が冪零（ある $k\\ge1$ で $A^k=0$）といえるかどうかが，$K$ や $V$ にどのように依存するかを調べる．\n\\begin{enumerate}\n\\item $\\dim V<\\infty$ とする．$K$ の標数が $0$ ならば $A$ は冪零であることを示せ．また，$K$ の標数が素数 $p$ で $\\dim V<p$ のときも $A$ は冪零であることを示せ．\n\\item $K$ の標数が $5$ のとき，$A$ が冪零でないような $A,B$ が存在する $\\dim V$ の最小値を求めよ．\n\\item $V$ を複素バナッハ空間（無限次元でもよい），$A,B$ を有界線形作用素とする．$A$ は冪零であることを示せ．\n\\item $K$ の標数が $0$ で $\\dim V=\\infty$ のとき，$A$ が単射（したがって冪零でない）となる例を作れ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) $5$ (3) 証明（$k>2\\|B\\|$ なら $A^k=0$） (4) 例：$V=K[x]$，$(Af)(x)=xf(x)$，$(Bf)(x)=-xf'(x)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　まず，すべての場合に共通の関係を出す．$k\\ge1$ について\n\\[A^kB-BA^k=kA^k.\\qquad(\\text{ア})\\]\n$k=1$ は仮定．$k$ で正しいとすると\n\\[A^{k+1}B-BA^{k+1}=A(A^kB-BA^k)+(AB-BA)A^k=kA^{k+1}+A^{k+1}=(k+1)A^{k+1}.\\]\n（ア）は，線形写像 $\\Phi(X)=XB-BX$ について $\\Phi(A^k)=kA^k$ となることを意味する．この $k$ が「$K$ の元として」「作用素の固有値として」どう振る舞うかが鍵になる．\n\n(1) $n=\\dim V$ とし，$W=A^nV$ とおく．$V\\supset AV\\supset A^2V\\supset\\cdots$ の次元は，等号が1度起こればその先ずっと等しく，等号が起こらないうちは毎回1以上減る．よって $A^nV=A^{n+1}V$，すなわち $AW=W$ で，$W$ は有限次元だから $A|_W:W\\to W$ は可逆である．（ア）より $BA^n=A^n(B-n)$ なので，$BW=A^n(B-n)V\\subset W$．よって $B$ も $W$ を $W$ に写す．\n\n$W$ への制限を同じ記号で書く．$AB-BA=A$ の右から $A^{-1}$ を掛けると $ABA^{-1}-B=1_W$．トレースをとると，$\\operatorname{tr}(ABA^{-1})=\\operatorname{tr}B$ なので\n\\[0=\\operatorname{tr}(1_W)=(\\dim W)\\cdot1_K.\\]\n標数 $0$ ならば $\\dim W=0$．標数 $p$ ならば $\\dim W$ は $p$ の倍数で，$\\dim W\\le\\dim V<p$ から $\\dim W=0$．いずれも $A^n=0$ となり，$A$ は冪零である．\n\n(2) (1) により $\\dim V<5$ なら $A$ は冪零なので，$5$ 次元の例を作ればよい．$K$ を標数 $5$ の体，$e_0,\\dots,e_4$ を $V=K^5$ の基底とし，添字を $\\bmod5$ で考えて\n\\[Ae_i=e_{i+1},\\qquad Be_i=-i\\,e_i\\]\nと定める．$i$ は $\\bmod5$ の類だが，$K$ の標数が $5$ なので $-i\\in K$ は類だけで決まり，$B$ は矛盾なく定まる．\n\\[(AB-BA)e_i=-i\\,e_{i+1}+(i+1)e_{i+1}=e_{i+1}=Ae_i.\\]\n$A^5=1$ なので $A$ は冪零でない．よって最小値は $\\boldsymbol{5}$．\n\n(3) （ア）の両辺のノルムをとると\n\\[k\\|A^k\\|=\\|A^kB-BA^k\\|\\le2\\|B\\|\\,\\|A^k\\|.\\]\n$k>2\\|B\\|$ となる自然数 $k$ をとる．もし $\\|A^k\\|\\ne0$ なら $k\\le2\\|B\\|$ となって矛盾する．よって $A^k=0$．有限次元の場合と違ってトレースは使えないが，有界作用素 $\\Phi$（$\\|\\Phi\\|\\le2\\|B\\|$）の固有値の絶対値は $2\\|B\\|$ をこえられない，という事実が代わりになっている．\n\n(4) $V=K[x]$ とし，$(Af)(x)=xf(x)$，$(Bf)(x)=-xf'(x)$ とする．\n\\[(AB-BA)f=x(-xf')+x(xf)'=-x^2f'+xf+x^2f'=xf=Af.\\]\n$xf=0$ なら $f=0$ なので $A$ は単射で，$A^k\\ne0$（$k\\ge1$）である．\n\n\\textbf{仮定の役割の比較}　この例の基底 $1,x,x^2,\\dots$ を並べると，(2) の例の「$\\bmod5$ で輪になった添字」をほどいて一直線に延ばしたものになっている．標数 $5$ では $5=0$ なので輪を閉じることができ，標数 $0$ では閉じられないので，無限に延ばすほかない．(3) からわかるように，$K=\\mathbb{C}$ のとき，(4) の $V$ にどのようなノルムを入れて完備化しても，$A,B$ がともに有界作用素に延びることはない（延びれば $A^k=0$ となるはずである）．$Bx^m=-mx^m$ の固有値 $-m$ が有界でないことが，その現れである．"
+   }
+  ],
+  "idea": {
+   "tex": "$A^kB-BA^k=kA^k$ は「$A^k$ が $X\\mapsto XB-BX$ の固有値 $k$ の固有ベクトルである」ことを表す．固有値 $k$ が $K$ の中で区別できるか，作用素ノルムで制限されるかが，冪零性を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：n=dim V とすると W=A^n V は A,B で不変で，A は W 上で可逆．W 上で ABA^{-1}-B=1 のトレースをとると dim W=0（K の元として）．標数 0 または dim V<p なら W=0．\n(2) 5\n(3) 記述：A^kB-BA^k=kA^k より k‖A^k‖≤2‖B‖‖A^k‖．k>2‖B‖ なら A^k=0．\n(4) 記述：V=K[x]，A は x 倍，B=-x d/dx．(AB-BA)f=-x²f'+x(xf)'=xf．"
+  },
+  "technique_main": "la-jordan-nilpotent-split",
+  "technique_support": [
+   "la-annihilating-polynomial",
+   "counterexample-design",
+   "holder-operator-norm"
+  ],
+  "methods": [],
+  "tags": [
+   "交換子",
+   "冪零行列",
+   "トレース",
+   "標数",
+   "不変部分空間",
+   "作用素ノルム"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AL-LIN-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -2587,23 +2645,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "既約優対角行列の正則性（タウスキーの定理）",
-  "topic": "既約優対角行列の正則性（タウスキーの定理）",
+  "theme": "既約な行列の優対角性と正則性",
+  "topic": "既約な行列の優対角性と正則性",
   "statement": {
-   "tex": "$A=(a_{ij})$ を $n$ 次複素行列とする．\n\\begin{enumerate}\n  \\item $|a_{ii}|\\geqq\\sum_{j\\ne i}|a_{ij}|$（全ての $i$）だけでは $A$ が正則とは限らない例を挙げよ．\n  \\item さらに少なくとも1つの $i$ で真の不等号が成り立ち，$A$ が既約（有向グラフ $i\\to j\\ (a_{ij}\\ne0)$ が強連結）ならば $A$ は正則であることを示せ．\n\\end{enumerate}"
+   "tex": "$A=(a_{ij})$ を $n$ 次複素正方行列とし，$R_i=\\displaystyle\\sum_{j\\ne i}|a_{ij}|$ とおく．頂点を $1,\\dots,n$ とし，$i\\ne j$，$a_{ij}\\ne0$ のとき $i$ から $j$ への辺をひいた有向グラフで，どの頂点からどの頂点へも辺をたどって行けるとき，$A$ は既約であるという．すべての $i$ で $|a_{ii}|\\ge R_i$ が成り立つという条件を (W) とする．\n\\begin{enumerate}\n\\item 条件 (W) をみたすが，正則でない2次の行列で，成分がすべて $0$ でないものを挙げよ．\n\\item $A$ は既約で，条件 (W) をみたすとする．ある $i$ で $|a_{ii}|>R_i$ なら，$A$ は正則であることを示せ．\n\\item $A$ は既約で，条件 (W) をみたすとする．$A$ の核の次元は $1$ 以下であることを示せ．\n\\item $A$ は既約とし，$A$ の固有値 $\\lambda$ が，どの $i$ についても $|\\lambda-a_{ii}|\\ge R_i$ をみたすとする．すべての $i$ で $|\\lambda-a_{ii}|=R_i$ であることを示せ．また，$n\\ge2$ とし，対角成分が $2$，$|i-j|=1$ のとき $a_{ij}=-1$，それ以外の成分が $0$ である行列の固有値は，すべて $0<\\lambda<4$ をみたすことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$　(2) 証明"
+   "tex": "(1) 例：$\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $Ax=0$，$x\\ne0$ とし $|x_k|=\\max|x_i|$ となる $k$ の集合を $S$ とする．$k\\in S$ で $|a_{kk}||x_k|\\leqq\\sum_{j\\ne k}|a_{kj}||x_j|\\leqq\\sum_{j\\ne k}|a_{kj}||x_k|$．仮定と合わせ等号で，$a_{kj}\\ne0$ なら $|x_j|=|x_k|$ すなわち $j\\in S$．強連結性から $S=\\{1,\\dots,n\\}$．しかし真の不等号の行 $i$ で $|a_{ii}||x_i|>\\sum|a_{ij}||x_i|\\geqq|\\sum_{j\\ne i}a_{ij}x_j|=|a_{ii}x_i|$ となり矛盾．"
+    "tex": "(1) $\\boldsymbol{\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}}$ は，$|a_{ii}|=1=R_i$ をみたし，行列式は $0$ である．\n\n次のことを示す．$A$ は既約で，(W) をみたし，$A\\mathbf x=\\mathbf0$，$\\mathbf x=(x_1,\\dots,x_n)\\ne\\mathbf0$ とすると，$|x_1|=\\dots=|x_n|$ で，すべての $i$ で $|a_{ii}|=R_i$ である．$\\cdots(*)$\n\n$\\mu=\\max|x_i|>0$ とし，$S=\\{i\\mid|x_i|=\\mu\\}$ とする．$k\\in S$ のとき，$a_{kk}x_k=-\\sum_{j\\ne k}a_{kj}x_j$ から\n\\[|a_{kk}|\\mu\\le\\sum_{j\\ne k}|a_{kj}||x_j|\\le R_k\\mu\\le|a_{kk}|\\mu\\]\nなので，すべて等号である．よって，$|a_{kk}|=R_k$ で，$\\sum_{j\\ne k}|a_{kj}|(\\mu-|x_j|)=0$ の各項は $0$ 以上だから，$a_{kj}\\ne0$ なら $|x_j|=\\mu$，すなわち $j\\in S$ である．$S$ は空でなく，$S$ の頂点から出る辺の行き先は $S$ に属するので，既約であることから $S=\\{1,\\dots,n\\}$ である．よって $(*)$ が成り立つ．\n\n(2) $A$ が正則でないなら，$A\\mathbf x=\\mathbf0$ となる $\\mathbf x\\ne\\mathbf0$ があり，$(*)$ から，すべての $i$ で $|a_{ii}|=R_i$ となって，仮定に反する．\n\n(3) 核の次元が $2$ 以上なら，核の1次独立な $\\mathbf x,\\mathbf y$ をとり，$y_1\\mathbf x-x_1\\mathbf y$ を考える．$(*)$ から $x_1\\ne0$ なので，これは $\\mathbf0$ でない核の元で，第1成分は $0$ である．$(*)$ からすべての成分が $0$ となって矛盾する．\n\n(4) $B=A-\\lambda E$ とする．対角成分以外は $A$ と等しいので，$B$ は既約で，$B$ の $R_i$ は $A$ と同じである．仮定から $B$ は (W) をみたし，$\\lambda$ は固有値なので $B$ は正則でない．$(*)$ から，すべての $i$ で $|a_{ii}-\\lambda|=R_i$ である．\n\n後半の行列は，$i$ と $i+1$ の間に両方向の辺があるので既約で，実対称なので固有値は実数である．$R_1=R_n=1$ で，ほかの $R_i$ は $2$ である．固有値 $\\lambda$ が $\\lambda\\le0$ または $\\lambda\\ge4$ なら，$|\\lambda-2|\\ge2\\ge R_i$ がすべての $i$ で成り立つので，前半から $|\\lambda-2|=R_1=1$ となって矛盾する．よって，$0<\\lambda<4$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $Ax=0$，$x\\ne0$ とし $|x_k|=\\max|x_i|$ となる $k$ の集合を $S$ とする．$k\\in S$ で $|a_{kk}||x_k|\\leqq\\sum_{j\\ne k}|a_{kj}||x_j|\\leqq\\sum_{j\\ne k}|a_{kj}||x_k|$．仮定と合わせ等号で，$a_{kj}\\ne0$ なら $|x_j|=|x_k|$ すなわち $j\\in S$．強連結性から $S=\\{1,\\dots,n\\}$．しかし真の不等号の行 $i$ で $|a_{ii}||x_i|>\\sum|a_{ij}||x_i|\\geqq|\\sum_{j\\ne i}a_{ij}x_j|=|a_{ii}x_i|$ となり矛盾．"
+   "tex": "$A\\mathbf x=\\mathbf0$，$\\mathbf x\\ne\\mathbf0$ のとき，成分の絶対値が最大である番号の集合を考え，それが辺をたどって広がることを示す．(4) では，$A-\\lambda E$ を考える．"
   },
   "methods": [],
   "tags": [
@@ -3479,23 +3537,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "半正定値エルミート行列の平方根の一意性と冪の可換性",
-  "topic": "半正定値エルミート行列の平方根の一意性と冪の可換性",
+  "theme": "エルミート行列の平方根",
+  "topic": "エルミート行列の平方根",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $A$ を半正定値エルミート行列，$k\\geqq1$ とする．$A=p(A^k)$ となる多項式 $p$ が存在することを示し，$A^kB=BA^k\\Rightarrow AB=BA$ を導け．\n  \\item $A,B$ が半正定値エルミートで $A^2=B^2$ ならば $A=B$ を示せ．\n  \\item エルミート（半正定値でない）では (2) が成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "行列はすべて $n$ 次の複素行列とし，$I$ を単位行列とする．\n\\begin{enumerate}\n\\item $A$ を半正定値エルミート行列，$k$ を正の整数とする．$A=p(A^k)$ となる多項式 $p$ があることを示せ．\n\\item $A,B$ が半正定値エルミート行列で，$A^k=B^k$ となる正の整数 $k$ があるなら，$A=B$ であることを示せ．\n\\item $A$ が正定値エルミート行列で，異なる $n$ 個の固有値をもつとする．$X^2=A$ をみたすエルミート行列 $X$ の個数を求めよ．\n\\item $n\\ge2$ のとき，$X^2=I$ をみたすエルミート行列 $X$ は無限にあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $A=\\mathrm{diag}(1,-1)$，$B=E$"
+   "tex": "(1)(2)(4) 証明 (3) $2^n$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A=U\\mathrm{diag}(\\lambda_j)U^*$，$\\lambda_j\\geqq0$．$\\lambda\\mapsto\\lambda^k$ は $[0,\\infty)$ で単射なので，相異なる $\\lambda_j^k$ で値 $\\lambda_j$ をとるラグランジュ補間多項式 $p$ がある．$A=p(A^k)$．$B$ が $A^k$ と可換なら $p(A^k)=A$ とも可換．\n(2) $B$ は $B^2=A^2$ と可換，(1) で $A$ と可換．可換なエルミートは同時対角化でき，対角成分は非負で平方が一致するので一致．\n(3) $A^2=B^2=E$．"
+    "tex": "(1) $A=U\\Lambda U^{-1}$（$U$ はユニタリ行列，$\\Lambda$ は対角行列）とし，$A$ の異なる固有値を $\\lambda_1,\\dots,\\lambda_r$ とする．これらは $0$ 以上なので，$\\lambda_1^k,\\dots,\\lambda_r^k$ は互いに異なる．よって，$p(\\lambda_j^k)=\\lambda_j$（$j=1,\\dots,r$）となる多項式 $p$ がある（補間多項式）．このとき，$p(\\Lambda^k)=\\Lambda$ なので，$p(A^k)=Up(\\Lambda^k)U^{-1}=A$．\n\n(2) (1) の $p$ について $A=p(A^k)=p(B^k)$ なので，$A$ は $B$ の多項式で，$A$ と $B$ は交換する．交換する2つのエルミート行列は，1つのユニタリ行列で同時に対角化できる．対角成分を $a_j,b_j$ とすると，これらは $0$ 以上で，$a_j^k=b_j^k$ だから $a_j=b_j$．よって $A=B$．\n\n(3) $v_1,\\dots,v_n$ を，$A$ の固有値 $\\mu_1,\\dots,\\mu_n$（異なる正の数）の固有ベクトルからなる正規直交基底とする．$X^2=A$ なら，$XA=X^3=AX$ なので，$A(Xv_j)=XAv_j=\\mu_jXv_j$．固有値 $\\mu_j$ の固有空間は1次元だから，$Xv_j=x_jv_j$ と書け，$x_j^2=\\mu_j$ から $x_j=\\pm\\sqrt{\\mu_j}$．\n\n逆に，符号をどのように選んでも，$Xv_j=\\pm\\sqrt{\\mu_j}v_j$ で定まる $X$ は，正規直交基底について実数の対角成分をもつ対角行列で表されるのでエルミート行列で，$X^2=A$ をみたす．$\\sqrt{\\mu_j}\\ne0$ なので，異なる符号からは異なる $X$ が得られる．よって，$\\boldsymbol{2^n}$ 個である．\n\n(4) 実数 $\\theta$ に対し，$X_\\theta=\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\\\sin\\theta&-\\cos\\theta\\end{pmatrix}$ はエルミート行列で，$X_\\theta^2$ は2次の単位行列である．$n\\ge3$ のときは，$X_\\theta$ と $n-2$ 次の単位行列を対角線の上に並べればよい．$0\\le\\theta<2\\pi$ の異なる $\\theta$ は異なる行列を与えるので，無限にある．"
    }
   ],
   "idea": {
-   "tex": "(1) $A=U\\mathrm{diag}(\\lambda_j)U^*$，$\\lambda_j\\geqq0$．$\\lambda\\mapsto\\lambda^k$ は $[0,\\infty)$ で単射なので，相異なる $\\lambda_j^k$ で値 $\\lambda_j$ をとるラグランジュ補間多項式 $p$ がある．$A=p(A^k)$．$B$ が $A^k$ と可換なら $p(A^k)=A$ とも可換．\n(2) $B$ は $B^2=A^2$ と可換，(1) で $A$ と可換．可換なエルミートは同時対角化でき，対角成分は非負で平方が一致するので一致．\n(3) $A^2=B^2=E$．"
+   "tex": "$0$ 以上の数では，$k$ 乗すると異なる数は異なる数になる．したがって，$\\lambda^k$ から $\\lambda$ を読み取る多項式が，補間によって作れる．すると，$A^k$ と交換する行列は $A$ とも交換する．"
   },
   "methods": [],
   "tags": [
@@ -4043,23 +4101,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "中心化環 $Z(A)$ の次元公式 $\\sum\\min(n_i,n_j)$",
-  "topic": "中心化環 $Z(A)$ の次元公式 $\\sum\\min(n_i,n_j)$",
+  "theme": "行列と可換な行列の空間",
+  "topic": "行列と可換な行列の空間",
   "statement": {
-   "tex": "$Z(A)=\\{X\\in M_n(\\mathbb C)\\mid AX=XA\\}$ とする．\n\\begin{enumerate}\n  \\item $A=\\mathrm{diag}(\\lambda_1E_{m_1},\\dots,\\lambda_kE_{m_k})$（$\\lambda_i$ は相異なる）のとき $\\dim Z(A)=\\sum m_i^2$ を示せ．\n  \\item $N=J_p(0)\\oplus J_q(0)$ について $\\dim Z(N)=p+q+2\\min(p,q)$ を示せ．\n  \\item $\\dim Z(J_2(0)\\oplus J_2(0)\\oplus J_1(0))$ を求めよ．\n  \\item 任意の $A$ について $\\dim Z(A)\\geqq n$ を示し，等号は $A$ の各固有値に対するジョルダン細胞が1つのときに限ることを示せ．\n\\end{enumerate}"
+   "tex": "$A$ を複素数を成分とする $n$ 次の正方行列（$n\\ge2$）とし，$Z(A)=\\{X\\in M_n(\\mathbb C)\\mid AX=XA\\}$ とする．$0$ を固有値とする $p$ 次のジョルダン細胞を $J_p$ とする．\n\\begin{enumerate}\n\\item $N=J_{n_1}\\oplus\\dots\\oplus J_{n_r}$ とする．$\\dim Z(N)=\\displaystyle\\sum_{i,j=1}^r\\min(n_i,n_j)$ を示せ．また，$n_i\\ge k$ となる $i$ の個数を $d_k$ とすると，$\\dim Z(N)=d_1^2+d_2^2+\\cdots$ であることを示せ．\n\\item $n=4$ のとき，$\\dim Z(A)$ のとりうる値をすべて求めよ．\n\\item $\\dim Z(A)\\ge n$ であることを示せ．また，$\\dim Z(A)=n$ であることは，$Z(A)$ のすべての元が $A$ の多項式で表されることと同値であることを示せ．\n\\item $n-\\dim Z(A)$ は偶数であることを示せ．また，$A$ がスカラー行列でないときの，$\\dim Z(A)$ の最大値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $13$　(4) 証明"
+   "tex": "(1)(3) 証明 (2) $4,6,8,10,16$ (4) 証明，$n^2-2n+2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $X$ をブロックに分けると $(\\lambda_i-\\lambda_j)X_{ij}=0$．\n(2) $X=\\begin{pmatrix}X_{11}&X_{12}\\\\X_{21}&X_{22}\\end{pmatrix}$ で $J_pX_{12}=X_{12}J_q$ の解空間は上三角テプリッツ型で次元 $\\min(p,q)$．対角ブロックは $p,q$．\n(3) 一般に $\\dim Z=\\sum_{i,j}\\min(n_i,n_j)$：$n=(2,2,1)$ で $2+2+1+2(2+1+1)=13$．\n(4) 一般化固有空間に分けて，各固有値で $\\sum_{i,j}\\min(n_i,n_j)\\geqq\\sum_in_i$，等号は細胞が1つ．"
+    "tex": "(1) $X$ を $n_i\\times n_j$ のブロック $X_{ij}$ に分けると，$NX=XN$ は $J_{n_i}X_{ij}=X_{ij}J_{n_j}$ と同値である．$J_pY=YJ_q$ の解の空間の次元が $\\min(p,q)$ であることを示す．$e_1,\\dots,e_q$ を $\\mathbb C^q$ の標準的な基底とすると，$J_qe_1=0$，$J_qe_{l+1}=e_l$ である．$w=Ye_q$ とすると，$Ye_{q-l}=YJ_q^le_q=J_p^lw$ なので，$Y$ は $w$ で決まり，条件は，$YJ_q^qe_q=0$ から出る $J_p^qw=0$ だけである（逆に，$J_p^qw=0$ なら，$Ye_{q-l}=J_p^lw$ で定めた $Y$ は解である）．$J_p^q$ の核の次元は $\\min(p,q)$ である．よって，前半が成り立つ．\n\n$\\min(n_i,n_j)$ は，$n_i\\ge k$ かつ $n_j\\ge k$ となる $k\\ge1$ の個数なので，$\\sum_{i,j}\\min(n_i,n_j)=\\sum_k d_k^2$ である．\n\n一般の $A$ について，異なる固有値を $\\lambda_1,\\dots,\\lambda_s$ とする．$A$ と可換な行列は，各 $\\lambda_i$ の広義固有空間を保つので，$\\dim Z(A)$ は，各広義固有空間の上のべき零変換 $A-\\lambda_i$ についての (1) の値の和である．すなわち，$\\lambda_i$ について，大きさが $k$ 以上のジョルダン細胞の個数を $d_{i,k}$ とすると\n\\[\\dim Z(A)=\\sum_{i,k}d_{i,k}^2,\\qquad\\sum_{i,k}d_{i,k}=n.\\qquad\\cdots(*)\\]\n\n(2) $(*)$ から，$\\dim Z(A)$ は，$n=4$ を正の整数の和に表したときの，2乗の和である．$4$，$3+1$，$2+2$，$2+1+1$，$1+1+1+1$ から $16,10,8,6,4$ で，1つの固有値だけの場合に，$d_1\\ge d_2\\ge\\cdots$ をこれらとする $A$ があるので，すべてとりうる．よって $\\boldsymbol{4,6,8,10,16}$ である．\n\n(3) $d_{i,k}$ は $0$ 以上の整数なので $d_{i,k}^2\\ge d_{i,k}$ で，$(*)$ から $\\dim Z(A)\\ge n$ である．等号は，$d_{i,k}$ がすべて $1$ 以下，すなわち，各固有値に対するジョルダン細胞が1つであることと同値である．\n\n$A$ の多項式で表される行列の空間 $\\mathbb C[A]$ は $Z(A)$ に含まれ，次元は $A$ の最小多項式の次数である．最小多項式の次数は，各固有値の最大の細胞の大きさの和 $\\sum_i\\sum_{k:d_{i,k}\\ge1}1$ で，$n$ 以下である．各固有値の細胞が1つなら，これは $n$ で，$\\dim Z(A)=n$ と合わせて $Z(A)=\\mathbb C[A]$．逆に，$Z(A)=\\mathbb C[A]$ なら，$n\\le\\dim Z(A)=\\dim\\mathbb C[A]\\le n$ で，$\\dim Z(A)=n$ である．\n\n(4) $d^2-d$ は偶数なので，$(*)$ から $\\dim Z(A)-n=\\sum(d_{i,k}^2-d_{i,k})$ は偶数である．\n\n$A$ がスカラー行列であることは，$0$ でない $d_{i,k}$ が1つで，$n$ に等しいことと同値である．$A$ がスカラー行列でないとし，$d_{i,k}$ の最大のものを $d$ とすると，$1\\le d\\le n-1$ で，残りの和は $n-d$ なので\n\\[\\dim Z(A)\\le d^2+(n-d)^2=n^2-2d(n-d)\\le n^2-2(n-1)\\]\n（$d(n-d)\\ge n-1$）．$A=\\operatorname{diag}(1,0,\\dots,0)$ では，$\\dim Z(A)=1+(n-1)^2=n^2-2n+2$ なので，最大値は $\\boldsymbol{n^2-2n+2}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $X$ をブロックに分けると $(\\lambda_i-\\lambda_j)X_{ij}=0$．\n(2) $X=\\begin{pmatrix}X_{11}&X_{12}\\\\X_{21}&X_{22}\\end{pmatrix}$ で $J_pX_{12}=X_{12}J_q$ の解空間は上三角テプリッツ型で次元 $\\min(p,q)$．対角ブロックは $p,q$．\n(3) 一般に $\\dim Z=\\sum_{i,j}\\min(n_i,n_j)$：$n=(2,2,1)$ で $2+2+1+2(2+1+1)=13$．\n(4) 一般化固有空間に分けて，各固有値で $\\sum_{i,j}\\min(n_i,n_j)\\geqq\\sum_in_i$，等号は細胞が1つ．"
+   "tex": "(1) では，$X$ をブロックに分けて，$J_pX=XJ_q$ の解の空間の次元を求める．一般の $A$ は，固有値ごとに分ければ (1) に帰着する．"
   },
   "methods": [],
   "tags": [
@@ -4137,23 +4195,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "2平面の共通部分と「両方に適合する正規直交基底」の存在条件",
-  "topic": "2平面の共通部分と「両方に適合する正規直交基底」の存在条件",
+  "theme": "4次元空間の2つの平面と正規直交基底",
+  "topic": "4次元空間の2つの平面と正規直交基底",
   "statement": {
-   "tex": "実数 $t$ に対し $\\mathbb R^4$ の\n$a=(1,t,0,1)^T,\\ b=(0,1,1,0)^T,\\ c=(1,0,-1,t)^T,\\ d=(t,1,0,-1)^T$，\n$V_1=\\langle a,b\\rangle$，$V_2=\\langle c,d\\rangle$ とする．\n\\begin{enumerate}\n  \\item $V_1\\cap V_2\\ne\\{0\\}$ となる $t$ を求め，そのときの共通部分の基底 $v_1$ を求めよ．\n  \\item (1) の各 $t$ について，正規直交基底 $\\{v_1,v_2,v_3,v_4\\}$ で $\\{v_1,v_2\\}$ が $V_1$ の，$\\{v_1,v_3\\}$ が $V_2$ の基底となるものが存在するかを判定せよ．\n  \\item 存在する場合にそのような基底を1組求めよ．\n\\end{enumerate}"
+   "tex": "実数 $t$ に対し，$\\mathbb R^4$ のベクトル\n\\[a=(1,t,0,1)^T,\\quad b=(0,1,1,0)^T,\\quad c=(1,0,-1,t)^T,\\quad d=(t,1,0,-1)^T\\]\nをとり，$V_1=\\langle a,b\\rangle$，$V_2=\\langle c,d\\rangle$ とする．\n\\begin{enumerate}\n\\item $V_1\\cap V_2\\ne\\{0\\}$ となる $t$ をすべて求め，それぞれの場合に共通部分の基底 $u$ を求めよ．\n\\item (1) の各 $t$ について，$\\mathbb R^4$ の正規直交基底 $\\{v_1,v_2,v_3,v_4\\}$ で，$\\{v_1,v_2\\}$ が $V_1$ の，$\\{v_1,v_3\\}$ が $V_2$ の基底となるものが存在するかを判定せよ．\n\\item 存在する場合に，そのような基底を1組求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t=-1,0,1$；$v_1\\propto(1,-1,0,1),\\ (1,-1,-1,1),\\ (1,0,-1,1)$　(2) $t=0$ のときのみ存在　(3) $\\frac12(1,-1,-1,1),\\ \\frac12(1,1,1,1),\\ \\frac12(1,1,-1,-1),\\ \\frac12(1,-1,1,-1)$"
+   "tex": "(1) $t=-1,0,1$．$u$ は順に $(1,-1,0,1)^T$，$(1,-1,-1,1)^T$，$(1,0,-1,1)^T$ (2) $t=0$ のときだけ存在 (3) $\\frac12(1,-1,-1,1)^T$，$\\frac12(1,1,1,1)^T$，$\\frac12(1,1,-1,-1)^T$，$\\frac12(1,-1,1,-1)^T$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\det(a,b,c,d)=-t(t-1)(t+1)$．\n(2) 必要十分条件は $V_1$ 内の $v_1^\\perp$ 方向 $w_2$ と $V_2$ 内の $v_1^\\perp$ 方向 $w_3$ が直交すること．$t=\\pm1$ では $w_2\\cdot w_3=\\mp9\\ne0$（例：$t=1$ で $w_2=(1,3,2,1)$，$w_3=(3,3,0,-3)$）．$t=0$：$w_2\\propto(1,1,1,1)$，$w_3\\propto(1,1,-1,-1)$ で直交．\n(3) $v_4$ は残りの直交補空間．"
+    "tex": "ベクトルは横に並べて書く．$a,b$ も $c,d$ も，$t$ によらず1次独立なので，$V_1,V_2$ は2次元である．\n\n(1) $xa+yb=zc+wd$ とおき，成分を比べると\n\\[x=z+tw,\\quad tx+y=w,\\quad y=-z,\\quad x=tz-w.\\]\n第1式と第4式から $(t-1)z=(t+1)w$．第1式と第3式を第2式に代入して $(t-1)z+(t^2-1)w=0$．この2つから\n\\[(t+1)w+(t^2-1)w=t(t+1)w=0.\\]\n\n・$t\\ne0,-1$ のとき：$w=0$ で，$(t-1)z=0$．$z\\ne0$ の解があるのは $t=1$ のときだけである．\n\n・$t=0$ のとき：$-z=w$．　・$t=-1$ のとき：$z=0$ で，$w$ は任意．\n\nよって $\\boldsymbol{t=-1,0,1}$ で，どの場合も $(z,w)$ は定数倍を除いて1つなので，共通部分は1次元である．基底 $u$ は\n\\[t=-1:\\ -d=\\boldsymbol{(1,-1,0,1)},\\quad t=0:\\ c-d=\\boldsymbol{(1,-1,-1,1)},\\quad t=1:\\ c=\\boldsymbol{(1,0,-1,1)}.\\]\n\n(2) 条件をみたす基底があれば，$v_1\\in V_1\\cap V_2$ なので $v_1=\\pm\\frac u{|u|}$ で，$v_2$ は $V_1$ の中で $v_1$ と直交する方向，$v_3$ は $V_2$ の中で $v_1$ と直交する方向である．$V_1,V_2$ は2次元なので，これらの方向は定数倍を除いて1つに決まる．それぞれの方向のベクトルを $w_2,w_3$ とすると，$w_2\\cdot w_3=0$ が必要である．逆に，$w_2\\cdot w_3=0$ なら，$u,w_2,w_3$ を長さ $1$ にし，3つと直交する単位ベクトル $v_4$ を加えればよい．\n\n・$t=-1$：$a=(1,-1,0,1)=u$，$b\\cdot u=-1$，$u\\cdot u=3$ なので，$w_2=a+3b=(1,2,3,1)$．$c=(1,0,-1,-1)$ は $c\\cdot u=0$ なので，$w_3=c$．$w_2\\cdot w_3=1-3-1=-3\\ne0$．\n\n・$t=0$：$a\\cdot u=2$，$b\\cdot u=-2$ なので，$w_2=a+b=(1,1,1,1)$．$c\\cdot u=2$，$d\\cdot u=-2$ なので，$w_3=c+d=(1,1,-1,-1)$．$w_2\\cdot w_3=0$．\n\n・$t=1$：$a=(1,1,0,1)$，$a\\cdot u=2$，$b\\cdot u=-1$ なので，$w_2=a+2b=(1,3,2,1)$．$d=(1,1,0,-1)$ は $d\\cdot u=0$ なので，$w_3=d$．$w_2\\cdot w_3=1+3-1=3\\ne0$．\n\nよって，存在するのは $\\boldsymbol{t=0}$ \\textbf{のときだけ}である．\n\n(3) $t=0$ とする．$u,w_2,w_3$ はどれも長さ $2$ である．$(1,-1,1,-1)$ は3つのすべてと直交し，長さは $2$．よって\n\\[\\boldsymbol{v_1=\\tfrac12(1,-1,-1,1),\\quad v_2=\\tfrac12(1,1,1,1),\\quad v_3=\\tfrac12(1,1,-1,-1),\\quad v_4=\\tfrac12(1,-1,1,-1)}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\det(a,b,c,d)=-t(t-1)(t+1)$．\n(2) 必要十分条件は $V_1$ 内の $v_1^\\perp$ 方向 $w_2$ と $V_2$ 内の $v_1^\\perp$ 方向 $w_3$ が直交すること．$t=\\pm1$ では $w_2\\cdot w_3=\\mp9\\ne0$（例：$t=1$ で $w_2=(1,3,2,1)$，$w_3=(3,3,0,-3)$）．$t=0$：$w_2\\propto(1,1,1,1)$，$w_3\\propto(1,1,-1,-1)$ で直交．\n(3) $v_4$ は残りの直交補空間．"
+   "tex": "共通部分が直線なら，$v_1$ は符号を除いて決まり，$V_1$ の中で $v_1$ と直交する方向も，$V_2$ の中で直交する方向も，1つに決まってしまう．選べる余地がないので，その2つの方向が直交するかどうかを調べればよい．"
   },
   "methods": [],
   "tags": [
@@ -4419,23 +4477,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "細胞の分かれ方が $(2,2)$ と $(3,1)$ で入れ替わる4次行列",
-  "topic": "細胞の分かれ方が $(2,2)$ と $(3,1)$ で入れ替わる4次行列",
+  "theme": "パラメータを含む4次行列のジョルダン標準形",
+  "topic": "パラメータを含む4次行列のジョルダン標準形",
   "statement": {
-   "tex": "$M_t=\\begin{pmatrix}1&1&0&0\\\\t-1&3-t&t&0\\\\t-1&1-t&t+1&1\\\\-t-1&t+1&-t-1&t+3\\end{pmatrix}$ とする．\n\\begin{enumerate}\n  \\item $M_t$ の固有値を求めよ．\n  \\item $M_t$ のジョルダン標準形を $t$ で分類して求めよ．\n  \\item $\\mathrm{rank}(M_t-2E)$，$\\mathrm{rank}(M_t-2E)^2$ を $t=0$ と $t=1$ で比べ，(2) の結果と照合せよ．\n\\end{enumerate}"
+   "tex": "$t$ を複素数とし，$M_t=\\begin{pmatrix}1&1&0&0\\\\t-1&3-t&t&0\\\\t-1&1-t&t+1&1\\\\-t-1&t+1&-t-1&t+3\\end{pmatrix}$ とする．$E$ を単位行列とし，$\\mathbf p_1=\\begin{pmatrix}1\\\\1\\\\0\\\\0\\end{pmatrix}$，$\\mathbf p_2=\\begin{pmatrix}0\\\\1\\\\1\\\\0\\end{pmatrix}$，$\\mathbf p_3=\\begin{pmatrix}0\\\\0\\\\1\\\\1\\end{pmatrix}$，$\\mathbf p_4=\\begin{pmatrix}0\\\\0\\\\0\\\\1\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item $(M_t-2E)\\mathbf p_j$（$j=1,2,3,4$）を，$\\mathbf p_1,\\dots,\\mathbf p_4$ の1次結合で表し，$M_t$ の固有多項式を求めよ．\n\\item $M_t$ のジョルダン標準形を求めよ．\n\\item $M_t$ と可換な4次正方行列の全体がなす空間の次元を，$t=0$ のときと $t\\ne0$ のときに分けて求めよ．\n\\item $M_t$ が $M_0$ と相似な行列になるような $t$ をすべて求めよ．また，$M_0$ にいくらでも近い行列で，最小多項式の次数が $4$ であるものがあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2$（3重以上），$t+2$　(2) $t=0$：$J_2(2)\\oplus J_2(2)$；$t\\ne0$：$J_3(2)\\oplus(t+2)$（$t=-2$ では $(0)\\oplus J_3(2)$）　(3) $t=0$：$2,0$；$t=1$：$3,2$"
+   "tex": "(1) $(M_t-2E)\\mathbf p_1=\\mathbf0$，$(M_t-2E)\\mathbf p_2=\\mathbf p_1$，$(M_t-2E)\\mathbf p_3=t\\mathbf p_2$，$(M_t-2E)\\mathbf p_4=\\mathbf p_3+t\\mathbf p_4$，固有多項式は $(x-2)^3(x-t-2)$ (2) $J_k(\\lambda)$ を固有値 $\\lambda$ の $k$ 次のジョルダン細胞として，$t=0$ なら $J_2(2)\\oplus J_2(2)$，$t\\ne0$ なら $J_3(2)\\oplus J_1(t+2)$ (3) $t=0$ のとき $8$，$t\\ne0$ のとき $4$ (4) $t=0$ だけ，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$M_t=PJ_tP^{-1}$，$P=\\begin{pmatrix}1&0&0&0\\\\1&1&0&0\\\\0&1&1&0\\\\0&0&1&1\\end{pmatrix}$，$J_t=\\begin{pmatrix}2&1&0&0\\\\0&2&t&0\\\\0&0&2&1\\\\0&0&0&t+2\\end{pmatrix}$．\n$t=0$：$J_0-2E$ は $e_2\\mapsto e_1,\\ e_4\\mapsto e_3$ で階数2，2乗は $O$．$t\\ne0$：$e_4\\mapsto e_3+te_4$（固有値 $t$），$e_3\\mapsto te_2\\mapsto te_1$ の長さ3の鎖．"
+    "tex": "$N=M_t-2E=\\begin{pmatrix}-1&1&0&0\\\\t-1&1-t&t&0\\\\t-1&1-t&t-1&1\\\\-t-1&t+1&-t-1&t+1\\end{pmatrix}$ とおく．\n\n(1) 計算すると\n\\[\\boldsymbol{N\\mathbf p_1=\\mathbf0,\\quad N\\mathbf p_2=\\mathbf p_1,\\quad N\\mathbf p_3=t\\mathbf p_2,\\quad N\\mathbf p_4=\\mathbf p_3+t\\mathbf p_4}.\\]\nたとえば，$N\\mathbf p_4$ は $N$ の第4列 $(0,0,1,t+1)$ で，$\\mathbf p_3+t\\mathbf p_4$ に等しい．$\\mathbf p_1,\\dots,\\mathbf p_4$ は基底で，この基底について $N$ は，対角成分が $0,0,0,t$ の上三角行列で表される．よって，$M_t$ の固有多項式は $\\boldsymbol{(x-2)^3(x-t-2)}$．\n\n(2) $t=0$ のとき，$N\\mathbf p_2=\\mathbf p_1$，$N\\mathbf p_1=\\mathbf0$，$N\\mathbf p_4=\\mathbf p_3$，$N\\mathbf p_3=\\mathbf0$ なので，標準形は $\\boldsymbol{J_2(2)\\oplus J_2(2)}$．\n\n$t\\ne0$ のとき，$N\\mathbf p_3=t\\mathbf p_2$，$N^2\\mathbf p_3=t\\mathbf p_1\\ne\\mathbf0$，$N^3\\mathbf p_3=\\mathbf0$ なので，$N^2\\mathbf p_3,N\\mathbf p_3,\\mathbf p_3$ は，固有値 $2$ の $3$ 次のジョルダン細胞を与える．固有値 $2$ の重複度は $3$ で，もう1つの固有値 $t+2$ は $2$ と異なり，重複度は $1$ だから，標準形は $\\boldsymbol{J_3(2)\\oplus J_1(t+2)}$．\n\n(3) 可換な行列の空間の次元は，相似な行列に替えても変わらないので，標準形 $J$ で考える．\n\n・$t=0$：$J-2E=\\begin{pmatrix}L&O\\\\O&L\\end{pmatrix}$，$L=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$．$Y=\\begin{pmatrix}Y_1&Y_2\\\\Y_3&Y_4\\end{pmatrix}$ と $J$ が可換であることは，4つの $Y_i$ がどれも $L$ と可換であることと同値である．$L$ と可換な2次行列は $\\alpha E+\\beta L$ の形で，2次元の空間をなすので，次元は $4\\cdot2=\\boldsymbol8$．\n\n・$t\\ne0$：固有値が異なるので，$J$ と可換な行列は，それぞれの広義固有空間を保ち，$J_3(2)$ と可換な3次行列と，1次行列の直和になる．$L'=J_3(2)-2E$ と可換な $Y$ は，$L'\\mathbf e_3=\\mathbf e_2$，$L'\\mathbf e_2=\\mathbf e_1$ から，$Y\\mathbf e_3$ だけで決まり（$Y\\mathbf e_2=L'Y\\mathbf e_3$，$Y\\mathbf e_1=L'^2Y\\mathbf e_3$），$Y\\mathbf e_3$ は，$E,L',L'^2$ の1次結合により任意に選べるので，3次元である．よって，$3+1=\\boldsymbol4$．\n\n(4) (2) から，$t\\ne0$ なら，$M_t$ の標準形は $M_0$ の標準形と異なる．よって，$M_t$ が $M_0$ と相似なのは $\\boldsymbol{t=0}$ \\textbf{だけ}である．\n\n$t\\ne0$ のとき，(2) から，$M_t$ の最小多項式は $(x-2)^3(x-t-2)$ で，次数は $4$ である．$t\\to0$ で $M_t$ の成分は $M_0$ の成分に近づくので，$M_0$ にいくらでも近い行列で，最小多項式の次数が $4$ のものがある．"
    }
   ],
   "idea": {
-   "tex": "$M_t=PJ_tP^{-1}$，$P=\\begin{pmatrix}1&0&0&0\\\\1&1&0&0\\\\0&1&1&0\\\\0&0&1&1\\end{pmatrix}$，$J_t=\\begin{pmatrix}2&1&0&0\\\\0&2&t&0\\\\0&0&2&1\\\\0&0&0&t+2\\end{pmatrix}$．\n$t=0$：$J_0-2E$ は $e_2\\mapsto e_1,\\ e_4\\mapsto e_3$ で階数2，2乗は $O$．$t\\ne0$：$e_4\\mapsto e_3+te_4$（固有値 $t$），$e_3\\mapsto te_2\\mapsto te_1$ の長さ3の鎖．"
+   "tex": "$\\mathbf p_1,\\dots,\\mathbf p_4$ を基底にすると，行列は上三角になる．$t$ が $0$ かどうかで，$\\mathbf p_3$ から $\\mathbf p_2$ へのつながりが切れるかどうかが変わる．"
   },
   "methods": [],
   "tags": [
@@ -4607,23 +4665,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "部分等長作用素：$A^*A$ が射影 ⟺ $AA^*A=A$",
-  "topic": "部分等長作用素：$A^*A$ が射影 ⟺ $AA^*A=A$",
+  "theme": "$AA^*A=A$ をみたす行列",
+  "topic": "$AA^*A=A$ をみたす行列",
   "statement": {
-   "tex": "$A$ を $n$ 次複素行列とする．\n\\begin{enumerate}\n  \\item $P=A^*A$ が $P^2=P$ を満たすことと $AA^*A=A$ が同値であることを示せ．\n  \\item このとき $Q=AA^*$ も射影であり $\\mathrm{rank}P=\\mathrm{rank}Q$ であることを示せ．\n  \\item このとき $A$ の特異値は $0$ か $1$ であり，固有値は $|\\lambda|\\leqq1$ を満たすことを示せ．\n  \\item $A=\\begin{pmatrix}\\frac12&\\frac{\\sqrt3}2\\\\0&0\\end{pmatrix}$ が (1) の条件を満たすことを確かめ，固有値を求めよ．\n\\end{enumerate}"
+   "tex": "$n$ 次複素正方行列 $A$ が $AA^*A=A$ をみたすとき，$A$ を部分等長行列という（$A^*$ は $A$ の共役転置）．$\\mathbb C^n$ の標準内積とノルムを考える．$P^2=P=P^*$ をみたす行列 $P$ を射影行列という．\n\\begin{enumerate}\n\\item 次の3つは同値であることを示せ．(ア) $A$ は部分等長行列である．(イ) $A^*A$ は射影行列である．(ウ) $\\ker A$ と直交するすべての $\\mathbf x$ で $\\|A\\mathbf x\\|=\\|\\mathbf x\\|$ である．\n\\item $A$ を部分等長行列とする．$A$ の固有値の絶対値は $1$ 以下であることを示せ．また，$A\\mathbf v=\\lambda\\mathbf v$，$|\\lambda|=1$ なら，$A^*\\mathbf v=\\overline\\lambda\\mathbf v$ であることを示せ．\n\\item $A,B$ を部分等長行列とする．$AB$ が部分等長行列であることと，$A^*A$ と $BB^*$ が可換であることは，同値であることを示せ．\n\\item $A$ は部分等長行列であるが，$A^2$ は部分等長行列でない2次の行列の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) 固有値 $\\frac12,0$"
+   "tex": "(1)(2)(3) 証明 (4) 例：$\\begin{pmatrix}\\frac12&\\frac{\\sqrt3}2\\\\0&0\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\Leftarrow$：$P^2=A^*(AA^*A)=A^*A$．$\\Rightarrow$：$B=AA^*A-A$ とおくと $B^*B=P^3-2P^2+P=O$ より $B=O$．\n(2) $Q^2=(AA^*A)A^*=AA^*$．$\\mathrm{rank}A^*A=\\mathrm{rank}A=\\mathrm{rank}AA^*$．\n(3) 特異値の2乗は $P$ の固有値で $0$ か $1$．$Av=\\lambda v$ なら $|\\lambda|^2|v|^2=\\langle Pv,v\\rangle\\leqq|v|^2$．\n(4) $A^*A=vv^*$（$v=(\\frac12,\\frac{\\sqrt3}2)$，単位ベクトル）は射影．"
+    "tex": "行列 $C$ について，$C^*C=O$ なら，$\\|C\\mathbf x\\|^2=(C^*C\\mathbf x,\\mathbf x)=0$ なので，$C=O$ である．$\\cdots(*)$\n\n(1) (ア)$\\Rightarrow$(イ)：$(A^*A)^2=A^*(AA^*A)=A^*A$ で，$A^*A$ はエルミート行列なので，射影行列である．\n\n(イ)$\\Rightarrow$(ウ)：$P=A^*A$ とする．$(*)$ と同じ計算から，$\\ker P=\\ker A$ である．$P$ は $\\ker P$ の直交補空間への正射影なので，$\\mathbf x\\perp\\ker A$ なら $P\\mathbf x=\\mathbf x$ で，$\\|A\\mathbf x\\|^2=(P\\mathbf x,\\mathbf x)=\\|\\mathbf x\\|^2$ である．\n\n(ウ)$\\Rightarrow$(ア)：$A^*A$ は，$\\ker A$ の上で $0$ で，エルミート行列なので，$W=(\\ker A)^\\perp$ を $W$ に移す．$\\mathbf x\\in W$ で $(A^*A\\mathbf x,\\mathbf x)=(\\mathbf x,\\mathbf x)$ で，$A^*A$ の $W$ への制限はエルミートで固有値はすべて $1$ となるので，恒等写像である．よって，$\\mathbf x=\\mathbf x_0+\\mathbf x_1$（$\\mathbf x_0\\in\\ker A$，$\\mathbf x_1\\in W$）とすると，$AA^*A\\mathbf x=A\\mathbf x_1=A\\mathbf x$ である．\n\n(2) $P=A^*A$ は射影行列なので，$\\|A\\mathbf v\\|^2=(P\\mathbf v,\\mathbf v)=\\|P\\mathbf v\\|^2\\le\\|\\mathbf v\\|^2$ で，$A\\mathbf v=\\lambda\\mathbf v$，$\\mathbf v\\ne\\mathbf0$ なら $|\\lambda|\\le1$ である．$|\\lambda|=1$ なら，$\\|P\\mathbf v\\|=\\|\\mathbf v\\|$ なので $P\\mathbf v=\\mathbf v$ で，$\\mathbf v=A^*A\\mathbf v=\\lambda A^*\\mathbf v$，すなわち $A^*\\mathbf v=\\lambda^{-1}\\mathbf v=\\overline\\lambda\\mathbf v$ である．\n\n(3) $P=A^*A$，$Q=BB^*$ とする．$B^*$ も $B^*BB^*=B^*$ をみたすので，(1) から $P,Q$ は射影行列で，$AP=A$，$QB=B$ である．\n\n$PQ=QP$ なら，$(AB)(AB)^*(AB)=AQPB=APQB=AB$ なので，$AB$ は部分等長行列である．\n\n逆に，$AB$ が部分等長行列なら，$AQPB=AB$ である．左から $A^*$，右から $B^*$ を掛けて，$PQPQ=PQ$ である．$C=PQ-QPQ$ とすると，$C=(E-Q)PQ$ で\n\\[C^*C=QP(E-Q)PQ=QPQ-QPQPQ=QPQ-Q(PQPQ)=O\\]\nなので，$(*)$ から $PQ=QPQ$ である．右辺はエルミート行列なので，$PQ=(PQ)^*=QP$ である．\n\n(4) $\\boldsymbol{A=\\begin{pmatrix}\\frac12&\\frac{\\sqrt3}2\\\\0&0\\end{pmatrix}}$ とすると，$AA^*=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ なので，$AA^*A=A$ で，部分等長行列である．$A^2=\\frac12A$ で，$A^2(A^2)^*A^2=\\frac18A\\ne\\frac12A$ なので，$A^2$ は部分等長行列でない．（$A^*A=\\frac14\\begin{pmatrix}1&\\sqrt3\\\\\\sqrt3&3\\end{pmatrix}$ と $AA^*$ は可換でなく，(3) と合っている．）"
    }
   ],
   "idea": {
-   "tex": "(1) $\\Leftarrow$：$P^2=A^*(AA^*A)=A^*A$．$\\Rightarrow$：$B=AA^*A-A$ とおくと $B^*B=P^3-2P^2+P=O$ より $B=O$．\n(2) $Q^2=(AA^*A)A^*=AA^*$．$\\mathrm{rank}A^*A=\\mathrm{rank}A=\\mathrm{rank}AA^*$．\n(3) 特異値の2乗は $P$ の固有値で $0$ か $1$．$Av=\\lambda v$ なら $|\\lambda|^2|v|^2=\\langle Pv,v\\rangle\\leqq|v|^2$．\n(4) $A^*A=vv^*$（$v=(\\frac12,\\frac{\\sqrt3}2)$，単位ベクトル）は射影．"
+   "tex": "$C^*C=O$ なら $C=O$ であることをくり返し使う．(3) では，$P=A^*A$，$Q=BB^*$ として，$PQPQ=PQ$ を導く．"
   },
   "methods": [],
   "tags": [
@@ -4842,23 +4900,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$A^3={}^tA$ を満たす実行列の固有値と正規性",
-  "topic": "$A^3={}^tA$ を満たす実行列の固有値と正規性",
+  "theme": "$A^3={}^tA$ をみたす実行列",
+  "topic": "$A^3={}^tA$ をみたす実行列",
   "statement": {
-   "tex": "実 $n$ 次行列 $A$ が $A^3={}^tA$ を満たすとする．\n\\begin{enumerate}\n  \\item $A$ は正規行列であることを示せ．\n  \\item $A$ の固有値 $\\alpha$ は $\\alpha^3=\\bar\\alpha$ を満たすことを示し，$\\alpha\\in\\{0,\\pm1,\\pm i\\}$ を導け．\n  \\item $n=3$，$A$ 正則，$A\\ne E$ のとき，$A$ の固有値の組として可能なものをすべて求め，それぞれの例を挙げよ．\n\\end{enumerate}"
+   "tex": "実 $n$ 次行列 $A$ が $A^3={}^tA$ をみたすとする．\n\\begin{enumerate}\n\\item $A{}^tA={}^tAA$ を示せ．\n\\item $A$ の固有値 $\\alpha$ は $\\alpha^3=\\bar\\alpha$ をみたすことを示し，$\\alpha$ のとりうる値をすべて挙げよ．\n\\item $n=3$ で，$A$ が正則，$A\\ne E$ のとき，$A$ の固有値の組として可能なものをすべて求め，それぞれの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\{1,1,-1\\},\\{1,-1,-1\\},\\{-1,-1,-1\\},\\{1,i,-i\\},\\{-1,i,-i\\}$；例：対角行列や $\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&\\pm1\\end{pmatrix}$"
+   "tex": "(1) 証明 (2) $0,1,-1,i,-i$ (3) $\\{1,1,-1\\}$，$\\{1,-1,-1\\}$，$\\{-1,-1,-1\\}$，$\\{1,i,-i\\}$，$\\{-1,i,-i\\}$（例は解説）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ${}^tA=A^3$ は $A$ と可換．\n(2) $A$ はユニタリ対角化でき，固有ベクトル $v$ で ${}^tAv=\\bar\\alpha v$（正規行列の性質）．一方 $A^3v=\\alpha^3v$．$|\\alpha|^3=|\\alpha|$，$|\\alpha|=1$ なら $\\alpha^4=\\alpha\\bar\\alpha=1$．\n(3) 正則なので $0$ は除く．実行列なので $\\pm i$ は対で現れる．$\\{1,1,1\\}$ は正規で $A=E$ になるので除く．$90^\\circ$ 回転は $R^3=R^{-1}={}^tR$．"
+    "tex": "(1) ${}^tA=A^3$ なので，$A{}^tA=A^4={}^tAA$．\n\n(2) $v\\ne0$ を複素ベクトルとし，$Av=\\alpha v$ とする．まず ${}^tAv=\\bar\\alpha v$ を示す．$B=A-\\alpha E$ とおくと，$A$ は実行列なので $B^*={}^tA-\\bar\\alpha E$ で，(1) から $BB^*=B^*B$．よって\n\\[\\|B^*v\\|^2=\\langle BB^*v,v\\rangle=\\langle B^*Bv,v\\rangle=\\|Bv\\|^2=0\\]\nとなり，${}^tAv=\\bar\\alpha v$．\n\n一方，${}^tAv=A^3v=\\alpha^3v$ なので，$\\alpha^3=\\bar\\alpha$．絶対値をとると $|\\alpha|^3=|\\alpha|$ で，$|\\alpha|=0$ または $1$．$|\\alpha|=1$ なら $\\alpha^4=\\alpha\\bar\\alpha=1$ である．よって，$\\alpha$ は $\\boldsymbol{0,1,-1,i,-i}$ のどれかである．どれも $\\alpha^3=\\bar\\alpha$ をみたし，(3) の例と零行列で，実際に固有値として現れる．\n\n(3) $A$ は正則なので $0$ は固有値でない．$A$ は実行列だから，$i$ と $-i$ は同じ重複度で現れる．$n=3$ なので，$i,-i$ は1つずつ現れるか，まったく現れない．\n\n・$i,-i$ が現れるとき：残りは $1$ か $-1$ で，$\\{1,i,-i\\}$，$\\{-1,i,-i\\}$．\n\n・現れないとき：$\\{1,1,1\\}$，$\\{1,1,-1\\}$，$\\{1,-1,-1\\}$，$\\{-1,-1,-1\\}$．\n\n(1) により $A$ は正規行列で，ユニタリ行列で対角化できる．固有値が $\\{1,1,1\\}$ なら $A=E$ となるので，これは除く．残りの5つは，次の例で実現される．\n\n・$\\operatorname{diag}(1,1,-1)$，$\\operatorname{diag}(1,-1,-1)$，$\\operatorname{diag}(-1,-1,-1)$．対角成分が $\\pm1$ なので $A^3=A={}^tA$．\n\n・$\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&\\varepsilon\\end{pmatrix}$（$\\varepsilon=\\pm1$）．左上の2次の部分 $J$ は $J^2=-E$ をみたすので，$J^3=-J={}^tJ$ である．\n\nよって，$\\boldsymbol{\\{1,1,-1\\},\\ \\{1,-1,-1\\},\\ \\{-1,-1,-1\\},\\ \\{1,i,-i\\},\\ \\{-1,i,-i\\}}$ の5つである．"
    }
   ],
   "idea": {
-   "tex": "(1) ${}^tA=A^3$ は $A$ と可換．\n(2) $A$ はユニタリ対角化でき，固有ベクトル $v$ で ${}^tAv=\\bar\\alpha v$（正規行列の性質）．一方 $A^3v=\\alpha^3v$．$|\\alpha|^3=|\\alpha|$，$|\\alpha|=1$ なら $\\alpha^4=\\alpha\\bar\\alpha=1$．\n(3) 正則なので $0$ は除く．実行列なので $\\pm i$ は対で現れる．$\\{1,1,1\\}$ は正規で $A=E$ になるので除く．$90^\\circ$ 回転は $R^3=R^{-1}={}^tR$．"
+   "tex": "${}^tA$ が $A$ の多項式なので，$A$ と可換である．すると $A$ の固有ベクトルは ${}^tA$ の固有ベクトルでもあり，行列の等式が固有値の等式になる．"
   },
   "methods": [],
   "tags": [
@@ -5406,23 +5464,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "チェザロ平均 $\\frac1N\\sum B^n\\boldsymbol x$ の収束条件（平均エルゴード定理の有限次元版）",
-  "topic": "チェザロ平均 $\\frac1N\\sum B^n\\boldsymbol x$ の収束条件（平均エルゴード定理の有限次元版）",
+  "theme": "行列のべきの平均の収束",
+  "topic": "行列のべきの平均の収束",
   "statement": {
-   "tex": "$k$ 次複素行列 $B$ に対し $M_N=\\frac1N\\sum_{n=0}^{N-1}B^n$ とする．\n\\begin{enumerate}\n  \\item ジョルダン細胞 $J_m(\\alpha)$ について $J_m(\\alpha)^n$ を求めよ．\n  \\item $|\\alpha|=1$ のとき，$M_N$ が収束するのは $m=1$ のときに限ることを示し，$m=1$ のときの極限を求めよ．\n  \\item 任意の $\\boldsymbol x$ で $M_N\\boldsymbol x$ が収束するための $B$ の条件を求め，そのとき極限が $\\ker(B-E)$ への射影（$\\mathrm{Im}(B-E)$ に沿う）であることを示せ．\n\\end{enumerate}"
+   "tex": "$k$ 次複素正方行列 $B$ に対し，$M_N=\\frac1N\\sum_{n=0}^{N-1}B^n$ とおく（$B^0=E$）．固有値 $\\alpha$ の $m$ 次ジョルダン細胞を $J_m(\\alpha)$ とする．\n\\begin{enumerate}\n\\item $J_m(\\alpha)^n$ を求めよ．\n\\item $|\\alpha|=1$ とする．$B=J_m(\\alpha)$ のとき，$M_N$（$N\\to\\infty$）が収束するのは $m=1$ のときに限ることを示し，$m=1$ のときの極限を求めよ．\n\\item すべての $\\boldsymbol x\\in\\mathbb C^k$ で $M_N\\boldsymbol x$ が収束するための，$B$ の条件を，$B$ の固有値とジョルダン細胞で述べよ．また，このとき $\\mathbb C^k=\\operatorname{Ker}(B-E)\\oplus\\operatorname{Im}(B-E)$ で，極限は，この分解による $\\operatorname{Ker}(B-E)$ への射影であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(i,i+j)$ 成分 $\\binom nj\\alpha^{n-j}$　(2) $m=1$：$\\alpha=1$ なら $1$，$\\alpha\\ne1$ なら $0$　(3) 固有値はすべて $|\\lambda|\\leqq1$ で，$|\\lambda|=1$ の固有値のジョルダン細胞はすべて1次"
+   "tex": "(1) $(i,i+j)$ 成分（$j\\ge0$）が $\\binom nj\\alpha^{n-j}$（$j>n$ では $0$，$\\alpha^0=1$ とする），ほかは $0$ (2) 証明，$\\alpha=1$ なら $1$，$\\alpha\\ne1$ なら $0$ (3) 固有値の絶対値がすべて $1$ 以下で，絶対値 $1$ の固有値のジョルダン細胞がすべて $1$ 次であること，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $m\\geqq2$：$(1,2)$ 成分 $\\frac1N\\sum n\\alpha^{n-1}$ は $\\alpha=1$ で $\\frac{N-1}2$，$\\alpha\\ne1$ でも $\\frac{N\\alpha^{N-1}}{\\alpha-1}+O(1)$ を $N$ で割って振動し収束しない．$m=1,\\alpha\\ne1$：$\\frac1N\\frac{\\alpha^N-1}{\\alpha-1}\\to0$．\n(3) ジョルダン分解で細胞ごとに判定．$|\\lambda|<1$ の細胞は $B^n\\to0$ で平均も $0$．$|\\lambda|>1$ は発散．極限は固有値1の部分だけを残す．"
+    "tex": "(1) $J_m(\\alpha)=\\alpha E+S$ と書く．$S$ は，$(i,i+1)$ 成分が $1$ でほかが $0$ の行列で，$S^j$ は $(i,i+j)$ 成分だけが $1$ である．$\\alpha E$ と $S$ は可換なので，二項定理から $J_m(\\alpha)^n=\\sum_{j=0}^n\\binom nj\\alpha^{n-j}S^j$．よって，$j\\ge0$ のとき，$(i,i+j)$ 成分は $\\boldsymbol{\\binom nj\\alpha^{n-j}}$（$j>n$ では $0$，$\\alpha=0$ のときも $\\alpha^0=1$ とする）で，対角線より下は $0$ である．\n\n(2) $m=1$ のとき：$\\alpha=1$ なら $M_N=1$ で，極限は $\\boldsymbol1$．$\\alpha\\ne1$ なら\n\\[|M_N|=\\left|\\frac1N\\cdot\\frac{\\alpha^N-1}{\\alpha-1}\\right|\\le\\frac2{N|\\alpha-1|}\\to0\\]\nで，極限は $\\boldsymbol0$．\n\n$m\\ge2$ のとき：$M_N$ の $(1,2)$ 成分は $c_N=\\frac1N\\sum_{n=1}^{N-1}n\\alpha^{n-1}$ である．$\\alpha=1$ なら $c_N=\\frac{N-1}2\\to\\infty$．$\\alpha\\ne1$ なら，$\\sum_{n=0}^{N-1}t^n=\\frac{t^N-1}{t-1}$ を $t$ で微分して\n\\[c_N=\\frac{\\alpha^{N-1}}{\\alpha-1}-\\frac{\\alpha^N-1}{N(\\alpha-1)^2}.\\]\n第2項は $0$ に近づく．第1項は，隣り合う項の差の絶対値が $\\left|\\frac{\\alpha^N-\\alpha^{N-1}}{\\alpha-1}\\right|=1$ なので，収束しない．よって $M_N$ は収束しない．\n\n(3) すべての $\\boldsymbol x$ で $M_N\\boldsymbol x$ が収束することは，行列 $M_N$ が収束することと同値で，これは $B$ をジョルダン標準形に変えても変わらない．そこで，細胞 $J_m(\\alpha)$ ごとに調べる．\n\n・$|\\alpha|<1$：(1) から $J_m(\\alpha)^n\\to O$ なので，平均も $O$ に収束する．\n\n・$|\\alpha|>1$：対角成分 $\\frac{\\alpha^N-1}{N(\\alpha-1)}$ の絶対値は $\\infty$ に発散し，収束しない．\n\n・$|\\alpha|=1$：(2) から，$m=1$ のときに限って収束し，極限は $\\alpha=1$ なら $1$，ほかは $0$．\n\nよって，条件は，\\textbf{固有値の絶対値がすべて1以下で，絶対値1の固有値のジョルダン細胞がすべて1次}であることである．\n\nこの条件のもとで，$\\mathbb C^k=V_1\\oplus W$ とする．$V_1$ は固有値 $1$ の広義固有空間，$W$ はほかの固有値の広義固有空間の和である．固有値 $1$ の細胞は1次なので，$V_1$ の上で $B-E=O$．$W$ は $B$ で不変で，$B-E$ は $W$ の上で正則である．よって，$\\operatorname{Ker}(B-E)=V_1$，$\\operatorname{Im}(B-E)=W$ で，$\\mathbb C^k=\\operatorname{Ker}(B-E)\\oplus\\operatorname{Im}(B-E)$．上で見たように，$M_N$ は $V_1$ の上で恒等写像，$W$ の上で $O$ に収束するので，極限は，$\\operatorname{Im}(B-E)$ に沿った $\\operatorname{Ker}(B-E)$ への射影である．"
    }
   ],
   "idea": {
-   "tex": "(2) $m\\geqq2$：$(1,2)$ 成分 $\\frac1N\\sum n\\alpha^{n-1}$ は $\\alpha=1$ で $\\frac{N-1}2$，$\\alpha\\ne1$ でも $\\frac{N\\alpha^{N-1}}{\\alpha-1}+O(1)$ を $N$ で割って振動し収束しない．$m=1,\\alpha\\ne1$：$\\frac1N\\frac{\\alpha^N-1}{\\alpha-1}\\to0$．\n(3) ジョルダン分解で細胞ごとに判定．$|\\lambda|<1$ の細胞は $B^n\\to0$ で平均も $0$．$|\\lambda|>1$ は発散．極限は固有値1の部分だけを残す．"
+   "tex": "ジョルダン標準形にすると，細胞ごとに調べればよい．絶対値が $1$ の固有値では，べきが回転するだけなら平均すると打ち消し合うが，細胞が2次以上だと $n$ に比例する成分が出て，平均しても消えない．"
   },
   "methods": [],
   "tags": [
@@ -5453,23 +5511,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "正定値行列の順序：$A\\geqq B\\Rightarrow\\det A\\geqq\\det B,\\ B^{-1}\\geqq A^{-1}$，だが $A^2\\geqq B^2$ は不成立",
-  "topic": "正定値行列の順序：$A\\geqq B\\Rightarrow\\det A\\geqq\\det B,\\ B^{-1}\\geqq A^{-1}$，だが $A^2\\geqq B^2$ は不成立",
+  "theme": "正定値対称行列の大小",
+  "topic": "正定値対称行列の大小",
   "statement": {
-   "tex": "正定値実対称行列 $A,B$ が $A-B\\geqq0$（半正定値）を満たすとする．\n\\begin{enumerate}\n  \\item $V(C)=\\{\\langle C\\boldsymbol x,\\boldsymbol x\\rangle<1\\}$ の体積が $\\frac{\\omega_n}{\\sqrt{\\det C}}$ であることを示し，$\\det A\\geqq\\det B$ を導け．\n  \\item $B^{-1}-A^{-1}\\geqq0$ を示せ．\n  \\item $A^2-B^2\\geqq0$ は一般には成り立たないことを，$B=\\mathrm{diag}(1,\\frac1{100})$，$A=B+\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ で確かめよ．\n\\end{enumerate}"
+   "tex": "$n$ 次の実対称行列 $C$ が半正定値であること（すべての $\\mathbf x\\in\\mathbb R^n$ で ${}^t\\mathbf xC\\mathbf x\\ge0$）を $C\\ge O$ と書き，$C-D\\ge O$ を $C\\ge D$ と書く．$A,B$ は正定値の実対称行列，$E$ は単位行列とする．\n\\begin{enumerate}\n\\item $A\\ge B$ なら，$B^{-1}\\ge A^{-1}$，$\\det A\\ge\\det B$ であることを示せ．また，$A\\ge B$ のとき，$\\det A=\\det B$ となるのは $A=B$ のときに限ることを示せ．\n\\item $A^2\\ge B^2$ なら，$A\\ge B$ であることを示せ．\n\\item $t>0$ とし，$B=\\begin{pmatrix}1&0\\\\0&t\\end{pmatrix}$，$A=B+\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ とする．$A^2\\ge B^2$ となる $t$ をすべて求めよ．\n\\item $B$ を固定する．$A\\ge B$ をみたすすべての $A$ について $A^2\\ge B^2$ となるような $B$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $A^2-B^2$ の固有値は $3.01\\pm3.1686\\ldots$ で負の固有値をもつ"
+   "tex": "(1)(2) 証明 (3) $t=1$ (4) $B=cE$（$c>0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $V(A)\\subset V(B)$ と $C=R\\Lambda{}^tR$ による変数変換．\n(2) $B^{-1/2}AB^{-1/2}\\geqq E$，その固有値 $\\geqq1$，逆行列の固有値 $\\leqq1$，すなわち $B^{1/2}A^{-1}B^{1/2}\\leqq E$，両側から $B^{-1/2}$ をかける．\n(3) $A^2-B^2=\\begin{pmatrix}4&3.01\\\\3.01&2.0201\\end{pmatrix}$ 程度で行列式が負．"
+    "tex": "(1) $B^{1/2}$ を，2乗が $B$ の正定値対称行列とし，$C=B^{-1/2}AB^{-1/2}$ とおく．${}^t\\mathbf x(C-E)\\mathbf x={}^t\\mathbf y(A-B)\\mathbf y\\ge0$（$\\mathbf y=B^{-1/2}\\mathbf x$）なので，$C$ の固有値はすべて $1$ 以上である．よって，$C^{-1}$ の固有値はすべて $1$ 以下で，$E-C^{-1}\\ge O$．$B^{-1}-A^{-1}=B^{-1/2}(E-C^{-1})B^{-1/2}$ なので，$B^{-1}\\ge A^{-1}$．また，$\\frac{\\det A}{\\det B}=\\det C\\ge1$．等号が成り立つのは，$C$ の固有値がすべて $1$，すなわち $C=E$ のときで，$A=B$ である．\n\n(2) $\\lambda$ を $A-B$ の固有値，$\\mathbf x$ を長さ $1$ の固有ベクトルとする．$A\\mathbf x=B\\mathbf x+\\lambda\\mathbf x$ なので\n\\[{}^t\\mathbf x(A^2-B^2)\\mathbf x=|A\\mathbf x|^2-|B\\mathbf x|^2=2\\lambda\\,{}^t\\mathbf xB\\mathbf x+\\lambda^2=\\lambda({}^t\\mathbf xA\\mathbf x+{}^t\\mathbf xB\\mathbf x).\\]\n最後に ${}^t\\mathbf xA\\mathbf x={}^t\\mathbf xB\\mathbf x+\\lambda$ を使った．左辺は $0$ 以上で，右辺の $(\\ )$ の中は正だから，$\\lambda\\ge0$．$A-B$ の固有値がすべて $0$ 以上なので，$A\\ge B$．\n\n(3) $J=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ とすると\n\\[A^2-B^2=BJ+JB+J^2=\\begin{pmatrix}4&3+t\\\\3+t&2+2t\\end{pmatrix}.\\]\n対角成分は正なので，半正定値であることは，行列式が $0$ 以上であることと同値である．行列式は $4(2+2t)-(3+t)^2=-(t-1)^2$ なので，$\\boldsymbol{t=1}$．\n\n(4) $B$ が条件をみたすとする．$\\mathbf v\\ne\\mathbf0$ と $s>0$ について，$A=B+s\\,\\mathbf v\\,{}^t\\mathbf v$ は $A\\ge B$ をみたす正定値行列なので\n\\[\\frac1s(A^2-B^2)=B\\mathbf v\\,{}^t\\mathbf v+\\mathbf v\\,{}^t(B\\mathbf v)+s|\\mathbf v|^2\\mathbf v\\,{}^t\\mathbf v\\ge O.\\]\n$s\\to0$ として，すべての $\\mathbf w$ で $2({}^t\\mathbf wB\\mathbf v)({}^t\\mathbf w\\mathbf v)\\ge0$．$B\\mathbf v$ と $\\mathbf v$ が1次独立なら，${}^t\\mathbf wB\\mathbf v=1$，${}^t\\mathbf w\\mathbf v=-1$ となる $\\mathbf w$ があり，矛盾する．よって，すべての $\\mathbf v\\ne\\mathbf0$ が $B$ の固有ベクトルである．異なる固有値の固有ベクトルの和は固有ベクトルでないので，固有値は1つで，$B$ は対称だから，$B=cE$，$c>0$．\n\n逆に，$B=cE$，$A\\ge cE$ なら，$A$ の固有値 $\\mu$ は $\\mu\\ge c$ で，$A^2-c^2E$ の固有値 $\\mu^2-c^2$ は $0$ 以上である．よって，答えは $\\boldsymbol{B=cE}$（$c>0$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $V(A)\\subset V(B)$ と $C=R\\Lambda{}^tR$ による変数変換．\n(2) $B^{-1/2}AB^{-1/2}\\geqq E$，その固有値 $\\geqq1$，逆行列の固有値 $\\leqq1$，すなわち $B^{1/2}A^{-1}B^{1/2}\\leqq E$，両側から $B^{-1/2}$ をかける．\n(3) $A^2-B^2=\\begin{pmatrix}4&3.01\\\\3.01&2.0201\\end{pmatrix}$ 程度で行列式が負．"
+   "tex": "(1) では $B^{-1/2}AB^{-1/2}$ と $E$ を比べる．(2) では $A-B$ の固有ベクトルを使う．(4) では $A=B+s\\,\\mathbf v\\,{}^t\\mathbf v$ とし，$s\\to0$ とする．"
   },
   "methods": [],
   "tags": [
@@ -6064,23 +6122,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "フロベニウスの階数不等式と冪零行列の冪の階数",
-  "topic": "フロベニウスの階数不等式と冪零行列の冪の階数",
+  "theme": "積の階数の不等式",
+  "topic": "積の階数の不等式",
   "statement": {
-   "tex": "行列はすべて体 $K$ 上で，積が定義される型とする．\n\\begin{enumerate}\n  \\item $\\mathrm{rank}(AB)+\\mathrm{rank}(BC)\\leqq\\mathrm{rank}B+\\mathrm{rank}(ABC)$ を示せ．\n  \\item $B=E$ として，シルベスターの不等式 $\\mathrm{rank}(AC)\\geqq\\mathrm{rank}A+\\mathrm{rank}C-n$ を導け．\n  \\item 正方行列 $A$ について $r_k=\\mathrm{rank}A^k$ とおくと $r_k-r_{k+1}\\geqq r_{k+1}-r_{k+2}$ を示せ．\n  \\item $5$ 次の冪零行列で $(r_1,r_2,r_3)=(3,1,0)$ となるものは存在するか．$(4,1,0)$ ではどうか．\n\\end{enumerate}"
+   "tex": "行列の成分は体 $K$ の元とする．$A,B,C$ は，積 $ABC$ が定まる型の行列とし，行列 $M$ の表す線形写像の像を $\\operatorname{Im}M$，核を $\\operatorname{Ker}M$ とする．\n\\begin{enumerate}\n\\item $\\operatorname{rank}(AB)+\\operatorname{rank}(BC)\\le\\operatorname{rank}B+\\operatorname{rank}(ABC)$ を示せ．また，等号が成り立つことは，$\\operatorname{Im}B\\cap\\operatorname{Ker}A\\subset\\operatorname{Im}(BC)$ と同値であることを示せ．\n\\item (1) の等号が成り立つことは，$B=BCX+YAB$ となる行列 $X,Y$ があることと同値であることを示せ．\n\\item $n$ 次の正方行列 $A$ について，$r_k=\\operatorname{rank}A^k$（$k\\ge0$，$r_0=n$）とおく．$r_k-r_{k+1}\\ge r_{k+1}-r_{k+2}$（$k\\ge0$）を示せ．逆に，整数の列 $n=r_0\\ge r_1\\ge\\dots\\ge r_m=0$ が，$r_k-r_{k+1}\\ge r_{k+1}-r_{k+2}$（$0\\le k\\le m-2$）をみたせば，$\\operatorname{rank}A^k=r_k$（$0\\le k\\le m$）となる $n$ 次の行列 $A$ があることを示せ．\n\\item $A$ を $7$ 次の行列で，$A^3=O$，$\\operatorname{rank}A=4$ をみたすものとする．$\\operatorname{rank}A^2$ のとり得る値をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $(3,1,0)$ は存在（$J_3(0)\\oplus J_2(0)$），$(4,1,0)$ は存在しない"
+   "tex": "(1)(2)(3) 証明 (4) $1,\\ 2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $B$ の像を $U=\\mathrm{Im}B$，$U'=\\mathrm{Im}(BC)\\subset U$．$A|_U$ の像の次元 $\\mathrm{rank}(AB)=\\dim U-\\dim(U\\cap\\ker A)$，$\\mathrm{rank}(ABC)=\\dim U'-\\dim(U'\\cap\\ker A)$．$U'\\cap\\ker A\\subset U\\cap\\ker A$ から．\n(2) $\\mathrm{rank}E=n$．\n(3) (1) で $A,A^k,A$．\n(4) 差の列 $5-3,3-1,1-0=2,2,1$ は非増加．$(4,1,0)$ では $1,3,1$ で (3) に反する．"
+    "tex": "$U=\\operatorname{Im}B$，$U'=\\operatorname{Im}(BC)\\subset U$ とおく．\n\n(1) $A$ を $U,U'$ に制限して，次元の公式から\n\\[\\operatorname{rank}(AB)=\\dim U-\\dim(U\\cap\\operatorname{Ker}A),\\qquad\\operatorname{rank}(ABC)=\\dim U'-\\dim(U'\\cap\\operatorname{Ker}A).\\]\n$U'\\cap\\operatorname{Ker}A\\subset U\\cap\\operatorname{Ker}A$ なので，$\\operatorname{rank}(ABC)-\\dim U'\\ge\\operatorname{rank}(AB)-\\dim U$ で，示す不等式になる．等号は，$U'\\cap\\operatorname{Ker}A=U\\cap\\operatorname{Ker}A$，すなわち $U\\cap\\operatorname{Ker}A\\subset U'$ と同値である．\n\n(2) $B=BCX+YAB$ とする．$\\mathbf u=B\\mathbf v\\in U\\cap\\operatorname{Ker}A$ なら，$\\mathbf u=BCX\\mathbf v+YA\\mathbf u=BCX\\mathbf v\\in U'$ なので，(1) から等号が成り立つ．\n\n逆に，$U\\cap\\operatorname{Ker}A\\subset U'$ とする．$U=U'\\oplus U''$ となる $U''$ をとる．$\\mathbf u'\\in U'$，$\\mathbf u''\\in U''$ について $A\\mathbf u''=A\\mathbf u'$ なら，$\\mathbf u''-\\mathbf u'\\in U\\cap\\operatorname{Ker}A\\subset U'$ なので $\\mathbf u''\\in U'\\cap U''=0$．よって，$A$ は $U''$ の上で1対1で，$AU'\\cap AU''=0$ である．したがって，$AU'$ の上で $0$，$AU''$ の上では $A\\mathbf u''\\mapsto\\mathbf u''$ となる線形写像 $Y$ がある（$AU'\\oplus AU''$ の外へは，任意に線形に拡張する）．$\\mathbf u=\\mathbf u'+\\mathbf u''\\in U$ について，$\\mathbf u-YA\\mathbf u=\\mathbf u'\\in U'$．よって，$B-YAB$ の各列は $\\operatorname{Im}(BC)$ に属し，$B-YAB=BCX$ となる $X$ がある．\n\n(3) (1) で，$A,B,C$ をそれぞれ $A,A^k,A$ とすると，$2r_{k+1}\\le r_k+r_{k+2}$ で，示す不等式になる．\n\n逆に，$\\delta_k=r_{k-1}-r_k$（$1\\le k\\le m$）とおくと，$\\delta_1\\ge\\delta_2\\ge\\dots\\ge\\delta_m\\ge0$ で，和は $n$ である．対角線の1つ上の成分が $1$，ほかが $0$ である $j$ 次の行列を $J_j$ とし，$J_j$ を $\\delta_j-\\delta_{j+1}$ 個（$1\\le j\\le m$，$\\delta_{m+1}=0$）ずつ対角線に並べた行列を $A$ とする．次数が $k$ 以上のものの個数は $\\delta_k$ で，$A$ の次数は $\\sum_k\\delta_k=n$ である．$J_j$ の階数について，$\\operatorname{rank}J_j^{k-1}-\\operatorname{rank}J_j^k$ は，$j\\ge k$ なら $1$，$j<k$ なら $0$ なので，$\\operatorname{rank}A^{k-1}-\\operatorname{rank}A^k=\\delta_k$．$\\operatorname{rank}A^0=n=r_0$ から，$\\operatorname{rank}A^k=r_k$ である．\n\n(4) $r=\\operatorname{rank}A^2$ とすると，$(r_0,r_1,r_2,r_3)=(7,4,r,0)$ で，(3) から，とり得ることは，$3\\ge4-r\\ge r\\ge0$ と同値である．よって $1\\le r\\le2$ で，$r=\\boldsymbol{1,\\ 2}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $B$ の像を $U=\\mathrm{Im}B$，$U'=\\mathrm{Im}(BC)\\subset U$．$A|_U$ の像の次元 $\\mathrm{rank}(AB)=\\dim U-\\dim(U\\cap\\ker A)$，$\\mathrm{rank}(ABC)=\\dim U'-\\dim(U'\\cap\\ker A)$．$U'\\cap\\ker A\\subset U\\cap\\ker A$ から．\n(2) $\\mathrm{rank}E=n$．\n(3) (1) で $A,A^k,A$．\n(4) 差の列 $5-3,3-1,1-0=2,2,1$ は非増加．$(4,1,0)$ では $1,3,1$ で (3) に反する．"
+   "tex": "$A$ を $\\operatorname{Im}B$ とその部分空間 $\\operatorname{Im}(BC)$ に制限して，核の次元を比べる．(3) の逆では，対角線の1つ上に $1$ が並ぶ冪零行列を並べる．"
   },
   "methods": [],
   "tags": [
@@ -6158,23 +6216,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "2階差分 $\\Delta^2$ と $xp''$ のジョルダン標準形",
-  "topic": "2階差分 $\\Delta^2$ と $xp''$ のジョルダン標準形",
+  "theme": "多項式の空間の線形変換とジョルダン標準形",
+  "topic": "多項式の空間の線形変換とジョルダン標準形",
   "statement": {
-   "tex": "$P_n$ を $n$ 次以下の複素係数多項式の空間とする．\n\\begin{enumerate}\n  \\item $\\Delta^2(p)=p(x+1)+p(x-1)-2p(x)$ の $P_n$ 上のジョルダン標準形を求めよ．\n  \\item $T(p)=xp''(x)$ の $P_n$ 上のジョルダン標準形を求めよ（$n\\geqq2$）．\n  \\item $U=I+\\Delta^2$ の $P_4$ 上の最小多項式を求めよ．\n\\end{enumerate}"
+   "tex": "$P_n$ を，$n$ 次以下の複素係数の多項式 $p(x)$ の全体のなす線形空間，$D$ を $D(p)=p^\\prime$ とする．固有値 $0$ の $m$ 次のジョルダン細胞を $J_m$ と書く．\n\\begin{enumerate}\n\\item $1\\le k\\le n+1$ とし，$n+1=ka+b$（$a,b$ は整数，$0\\le b<k$）とする．$c_k\\ne0$ のとき，$P_n$ の線形変換 $c_kD^k+c_{k+1}D^{k+1}+\\cdots+c_nD^n$（$k=n+1$ のときは $0$）のジョルダン標準形は，$J_{a+1}$ を $b$ 個，$J_a$ を $k-b$ 個並べたものであることを示せ．\n\\item $n\\ge2$ とする．$P_n$ の線形変換 $U(p)=p(x+1)-p(x)+p(x-1)$ の最小多項式を求めよ．\n\\item $n\\ge2$ とする．$P_n$ の線形変換 $T(p)=xp^{\\prime\\prime}(x)$ のジョルダン標準形を求めよ．\n\\item (3) の $T$ について，$S^2=T$ となる $P_n$ の線形変換 $S$ がある $n\\ge2$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $J_{\\lceil(n+1)/2\\rceil}(0)\\oplus J_{\\lfloor(n+1)/2\\rfloor}(0)$　(2) $J_n(0)\\oplus J_1(0)$　(3) $(t-1)^3$"
+   "tex": "(1) 証明 (2) $n$ が奇数のとき $(t-1)^{\\frac{n+1}2}$，偶数のとき $(t-1)^{\\frac n2+1}$ (3) $J_n$ と $J_1$ を並べたもの (4) $n=2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\Delta^2=D^2\\left(1+\\frac{D^2}{12}+\\cdots\\right)$（$D$ は微分）で後半の因子は可逆．よって $\\mathrm{rank}(\\Delta^2)^k=\\mathrm{rank}D^{2k}=\\max(n+1-2k,0)$．大きさ $\\geqq j$ の細胞の個数 $r_{j-1}-r_j$ から2個の細胞．\n(2) $T(x^k)=k(k-1)x^{k-1}$．$x^n\\to x^{n-1}\\to\\cdots\\to x\\to0$ の長さ $n$ の鎖と，$1$ が単独で核に入る．\n(3) $(U-I)^3=(\\Delta^2)^3$ は $P_4$ 上で $0$，$(\\Delta^2)^2\\ne0$．"
+    "tex": "(1) $P_n$ の上で $D^{n+1}=0$．変換は $D^kV$，$V=c_k+c_{k+1}D+\\cdots$ と書ける．$V$ は，$0$ でない定数倍とべき零な変換の和なので正則で，$D$ と可換である．よって，$(D^kV)^j$ の階数は $D^{kj}$ の階数 $\\max\\{n+1-kj,0\\}$ に等しい．大きさが $j$ 以上の細胞の個数は，$j-1$ 乗と $j$ 乗の階数の差で，$j\\le a$ のとき $k$ 個，$j=a+1$ のとき $n+1-ka=b$ 個，$j\\ge a+2$ のとき $0$ 個である．よって，$J_{a+1}$ が $b$ 個，$J_a$ が $k-b$ 個である．\n\n(2) テイラーの定理から，$P_n$ の上で $p(x\\pm1)=\\sum_{j\\ge0}\\frac{(\\pm1)^j}{j!}D^jp$ なので\n\\[U-1=\\sum_{j\\ge1}\\frac2{(2j)!}D^{2j}=D^2+\\frac1{12}D^4+\\cdots.\\]\n$n\\ge2$ なので，(1) で $k=2$ とした形で，最大の細胞の大きさは $\\frac{n+1}2$ 以上の最小の整数である．よって，最小多項式は，$n$ が奇数のとき $\\boldsymbol{(t-1)^{\\frac{n+1}2}}$，偶数のとき $\\boldsymbol{(t-1)^{\\frac n2+1}}$．\n\n(3) $T(x^j)=j(j-1)x^{j-1}$ なので，$x^n,\\ T(x^n),\\dots,T^{n-1}(x^n)$ は，$x^n,x^{n-1},\\dots,x$ の $0$ でない定数倍で，$T(x)=0$．また，$T(1)=0$．よって，$P_n$ は，$x,\\dots,x^n$ の張る部分空間と，$1$ の張る部分空間の直和で，標準形は $\\boldsymbol{J_n}$ \\textbf{と} $\\boldsymbol{J_1}$ \\textbf{を並べたもの}である．\n\n(4) $S^2=T$ なら，$T$ はべき零なので，$S$ もべき零である．$S$ のジョルダン細胞 $J_m$ の2乗の標準形は，$m=1$ なら $J_1$，$m\\ge2$ なら，2個の細胞で，大きさは，(1) を $k=2$，$n+1=m$ として，差が $1$ 以下である（$J_m$ は，$P_{m-1}$ の上の $D$ と相似である）．$n\\ge3$ のとき，$T$ の細胞 $J_n$ は，$S$ の1つの細胞から，大きさが $n-1$ 以上（$n\\ge3$ なので $2$ 以上）のもう1つの細胞とともに現れるはずだが，$T$ のほかの細胞は $J_1$ だけなので，$S$ はない．$n=2$ のとき，$S(x^2)=1$，$S(1)=2x$，$S(x)=0$ とすると，$S^2(x^2)=2x$，$S^2(1)=S^2(x)=0$ で，$S^2=T$．よって $\\boldsymbol{n=2}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\Delta^2=D^2\\left(1+\\frac{D^2}{12}+\\cdots\\right)$（$D$ は微分）で後半の因子は可逆．よって $\\mathrm{rank}(\\Delta^2)^k=\\mathrm{rank}D^{2k}=\\max(n+1-2k,0)$．大きさ $\\geqq j$ の細胞の個数 $r_{j-1}-r_j$ から2個の細胞．\n(2) $T(x^k)=k(k-1)x^{k-1}$．$x^n\\to x^{n-1}\\to\\cdots\\to x\\to0$ の長さ $n$ の鎖と，$1$ が単独で核に入る．\n(3) $(U-I)^3=(\\Delta^2)^3$ は $P_4$ 上で $0$，$(\\Delta^2)^2\\ne0$．"
+   "tex": "べき零な変換の標準形は，べき乗の階数で決まる．$c_kD^k+\\cdots$ は，$D^k$ と，$D$ と可換な正則な変換の積である．"
   },
   "methods": [],
   "tags": [
@@ -6252,23 +6310,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "2 元 3 次形式の立方和分解とヘッセ形式",
-  "topic": "2 元 3 次形式の立方和分解とヘッセ形式",
+  "theme": "2変数の3次同次式の分解",
+  "topic": "2変数の3次同次式の分解",
   "statement": {
-   "tex": "$K$ を標数 0 の代数閉体とし，$F(X,Y)$ を零でない 2 元 3 次形式とする．\n\\begin{enumerate}\n\\item アフィン版の主張「$f=\\alpha(x-\\lambda)^3+\\beta(x-\\lambda)^2$ か $f=\\alpha(x-\\lambda)^3+\\beta(x-\\mu)^3$（$\\alpha\\beta\\ne0,\\lambda\\ne\\mu$）のちょうど一方が成り立つ」は $f=x^3-1$ で破れることを示せ．\n\\item 形式では「$F=L^3$」「$F=L^2M$（$L,M$ 独立）」「$F=L_1^3+L_2^3$（$L_1,L_2$ 独立）」のちょうど一つが成り立ち，最後の場合は判別式 $\\ne0$ と同値であることを示せ．\n\\item $F=X^2Y+XY^2$ のヘッセ形式 $F_{XX}F_{YY}-F_{XY}^2$ を因数分解し，$F=\\alpha(X-\\omega Y)^3+\\beta(X-\\omega^2Y)^3$（$\\omega=e^{2\\pi i/3}$）となる $\\alpha,\\beta$ を求めよ．\n\\end{enumerate}"
+   "tex": "複素数を係数とする $X,Y$ の同次多項式を考える．$0$ でない3次同次多項式 $F$ に対し，$H_F=F_{XX}F_{YY}-F_{XY}^2$ とおく．1次同次多項式 $L=aX+bY$，$M=cX+dY$ に対し，$[L,M]=ad-bc$ とおき，これが $0$ でないとき，$L,M$ は独立であるという．$\\omega=e^{2\\pi i/3}$ とする．\n\\begin{enumerate}\n\\item 独立な $L,M$ により $F=L^3+M^3$ と表されるための条件は，$F$ が，どの2つも独立な3つの1次同次多項式の積であることを示せ．\n\\item 独立な $L,M$ により $F=L^3+M^3$ と表されるとき，$H_F$ を，$L,M,[L,M]$ で表せ．\n\\item (2) の表し方は，$L,M$ の順序と，それぞれを $1$ の3乗根倍することを除いて，ただ1通りであることを示せ．\n\\item $F=X^3-3XY^2+Y^3$ とする．$H_F$ を1次同次多項式の積に分解し，$F=\\alpha(X+\\omega Y)^3+\\beta(X+\\omega^2Y)^3$ となる複素数 $\\alpha,\\beta$ を求めよ．また，これを用いて，方程式 $x^3-3x+1=0$ の解を，$\\omega$ と，$\\eta^3=\\omega^2$ となる複素数 $\\eta$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 第 1 型は $f(\\lambda)=f'(\\lambda)=0$ で重根が必要，$x^3-1$ は重根なし．第 2 型は係数比較で $\\alpha+\\beta=1$，$\\alpha\\lambda+\\beta\\mu=0$，$\\alpha\\lambda^2+\\beta\\mu^2=0$ から $\\beta\\mu(\\mu-\\lambda)=0$，$\\mu=0$，$\\lambda=0$ となり矛盾．無限遠の 1 次式 $Y$ を許さないことが原因．　(2) 根の重複度で場合分け．相異なる 3 根のとき $PGL_2$ で $XY(X+Y)$ に移し (3) の分解を使う．　(3) ヘッセ形式 $=-4(X^2+XY+Y^2)=-4(X-\\omega Y)(X-\\omega^2Y)$．$\\alpha=\\dfrac{\\sqrt3\\,i}{9}$，$\\beta=-\\dfrac{\\sqrt3\\,i}{9}$．"
+   "tex": "(1)(3) 証明 (2) $36[L,M]^2LM$ (4) $-36(X+\\omega Y)(X+\\omega^2Y)$，$\\alpha=\\dfrac1{1-\\omega^2}$，$\\beta=\\dfrac1{1-\\omega}$，$x=\\dfrac{\\eta\\omega^2-\\omega}{1-\\eta}$（$\\eta$ は $\\eta^3=\\omega^2$ となる $3$ つの数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "立方和分解の 1 次因子はヘッセ形式の 1 次因子として現れる．"
+    "tex": "(1) $F=L^3+M^3$（$L,M$ は独立）なら，$F=(L+M)(L+\\omega M)(L+\\omega^2M)$ で，$1,\\omega,\\omega^2$ は異なるので，どの2つの因子も独立である．\n\n逆に，$F=N_1N_2N_3$ で，どの2つも独立とする．$N_3=\\lambda N_1+\\mu N_2$（$\\lambda,\\mu\\ne0$）と表され，$N_1'=\\lambda N_1$，$N_2'=\\mu N_2$ とすると，$F=\\frac1{\\lambda\\mu}N_1'N_2'(N_1'+N_2')$ である．$L_0=N_1'-\\omega N_2'$，$M_0=N_1'-\\omega^2N_2'$ とすると，$L_0,M_0$ は独立で\n\\[L_0^3-M_0^3=-3\\omega N_1'^2N_2'+3\\omega^2N_1'N_2'^2+3\\omega^2N_1'^2N_2'-3\\omega^4N_1'N_2'^2=3(\\omega^2-\\omega)N_1'N_2'(N_1'+N_2')\\]\nである（$\\omega^4=\\omega$ を使った）．よって，$F$ は $L_0^3$ と $M_0^3$ の，$0$ でない係数の1次結合で，係数の3乗根を $L_0,M_0$ に掛ければ，求める形になる．\n\n(2) $L=aX+bY$，$M=cX+dY$ とすると，$F_{XX}=6(a^2L+c^2M)$，$F_{YY}=6(b^2L+d^2M)$，$F_{XY}=6(abL+cdM)$ なので\n\\[H_F=36\\{(a^2L+c^2M)(b^2L+d^2M)-(abL+cdM)^2\\}=36(a^2d^2+b^2c^2-2abcd)LM=\\boldsymbol{36[L,M]^2LM}.\\]\n\n(3) $F=L^3+M^3=L'^3+M'^3$ とする（$L,M$ と $L',M'$ はそれぞれ独立）．(2) から，$LM$ と $L'M'$ は $0$ でない定数倍の関係にあるので，因数分解の一意性から，順序を入れ替えて，$L'=\\lambda L$，$M'=\\mu M$ としてよい．$(1-\\lambda^3)L^3+(1-\\mu^3)M^3=0$ で，$L^3,M^3$ は1次独立なので，$\\lambda^3=\\mu^3=1$ である．よって示された．\n\n(4) $F_{XX}=6X$，$F_{YY}=-6X+6Y$，$F_{XY}=-6Y$ なので\n\\[H_F=36(XY-X^2-Y^2)=-36(X^2-XY+Y^2)=\\boldsymbol{-36(X+\\omega Y)(X+\\omega^2Y)}\\]\nである．$F=\\alpha(X+\\omega Y)^3+\\beta(X+\\omega^2Y)^3$ の係数を比べると，$X^3$ と $Y^3$ から $\\alpha+\\beta=1$，$X^2Y$ から $\\alpha\\omega+\\beta\\omega^2=0$，$XY^2$ から $\\alpha\\omega^2+\\beta\\omega=-1$ である．2つ目から $\\beta=-\\omega^2\\alpha$ で，1つ目から $\\boldsymbol{\\alpha=\\frac1{1-\\omega^2}}$，$\\beta=\\frac{-\\omega^2}{1-\\omega^2}=\\boldsymbol{\\frac1{1-\\omega}}$ である．このとき，$\\alpha\\omega^2+\\beta\\omega=\\alpha(\\omega^2-1)=-1$ で，3つ目も成り立つ．\n\n$X=x$，$Y=1$ とすると，$x^3-3x+1=0$ は $\\alpha(x+\\omega)^3=-\\beta(x+\\omega^2)^3$ となり，$-\\frac\\beta\\alpha=\\omega^2$ である．$x=-\\omega^2$ は解でないので，$\\eta=\\frac{x+\\omega}{x+\\omega^2}$ とすると，$\\eta^3=\\omega^2$ と同値である．$\\eta\\ne1$ なので，$x$ について解いて，$\\boldsymbol{x=\\frac{\\eta\\omega^2-\\omega}{1-\\eta}}$（$\\eta$ は $\\eta^3=\\omega^2$ となる $3$ つの数）である．"
    }
   ],
   "idea": {
-   "tex": "立方和分解の 1 次因子はヘッセ形式の 1 次因子として現れる．"
+   "tex": "(1) の逆では，1次変換で $XY(X+Y)$ の場合に直す．(2) では，$F_{XX}$ などを $L,M$ で表す．(3) では，$H_F$ の因数分解の一意性を使う．"
   },
   "methods": [],
   "tags": [
@@ -6675,23 +6733,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "グラム行列式による部分空間への距離 $\\mathrm{dist}^2=G(a_1,\\dots,a_k,v)/G(a_1,\\dots,a_k)$",
-  "topic": "グラム行列式による部分空間への距離 $\\mathrm{dist}^2=G(a_1,\\dots,a_k,v)/G(a_1,\\dots,a_k)$",
+  "theme": "グラム行列式",
+  "topic": "グラム行列式",
   "statement": {
-   "tex": "内積空間のベクトル $a_1,\\dots,a_k$ のグラム行列を $C=((a_i,a_j))$，$G(a_1,\\dots,a_k)=\\det C$ とする．\n\\begin{enumerate}\n  \\item $a_1,\\dots,a_k$ が1次独立 $\\iff G>0$ を示せ．\n  \\item $W=\\langle a_1,\\dots,a_k\\rangle$ への $v$ の距離 $d$ について $d^2=\\dfrac{G(a_1,\\dots,a_k,v)}{G(a_1,\\dots,a_k)}$ を示せ．\n  \\item $\\mathbb R^4$ で $a_1=(1,1,0,0)$，$a_2=(0,1,1,1)$，$v=(1,2,3,4)$ のとき $d$ を求めよ．\n  \\item $W$ 内で $(a_i,b_j)=\\delta_{ij}$ を満たす $b_j$ を $C^{-1}$ を用いて表せ．\n\\end{enumerate}"
+   "tex": "$V$ を実数の上の内積空間とし，内積を $(\\ ,\\ )$ で表す．$a_1,\\dots,a_k\\in V$ に対し，$(a_i,a_j)$ を $(i,j)$ 成分とする $k$ 次の行列の行列式を $G(a_1,\\dots,a_k)$ とする．\n\\begin{enumerate}\n\\item $G(a_1,\\dots,a_k)\\ge0$ であり，$a_1,\\dots,a_k$ が1次独立であることは，$G(a_1,\\dots,a_k)>0$ と同値であることを示せ．\n\\item $a_1,\\dots,a_k$ は1次独立で，$W$ をその張る部分空間とし，$v\\in V$ とする．$v$ と $W$ の元の距離の最小値 $d$ について，$d^2=\\dfrac{G(a_1,\\dots,a_k,v)}{G(a_1,\\dots,a_k)}$ を示せ．\n\\item $a_1,\\dots,a_k$ と $b_1,\\dots,b_l$ が，それぞれ1次独立であるとする．$G(a_1,\\dots,a_k,b_1,\\dots,b_l)\\le G(a_1,\\dots,a_k)\\,G(b_1,\\dots,b_l)$ を示せ．また，等号が成り立つための条件を求めよ．\n\\item $m_1<m_2<\\dots<m_n$ を正の整数とし，$d_n^2$ を，実数 $c_1,\\dots,c_n$ を動かすときの $\\displaystyle\\int_0^1\\left(1-\\sum_{i=1}^nc_ix^{m_i}\\right)^2dx$ の最小値とする．次の公式を用いて，$d_n$ を $m_1,\\dots,m_n$ で表せ．また，$m_i=i$ のときと，$m_i=i^2$ のときについて，$n\\to\\infty$ のとき $d_n\\to0$ となるかを調べよ．\n\\[\\det\\left(\\frac1{p_i+p_j}\\right)_{1\\le i,j\\le r}=\\frac{\\prod_{i<j}(p_j-p_i)^2}{\\prod_{i,j=1}^r(p_i+p_j)}\\qquad(p_1,\\dots,p_r>0)\\]\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $d=\\sqrt3$　(4) $b_j=\\sum_i(C^{-1})_{ij}a_i$"
+   "tex": "(1)(2) 証明 (3) 証明，すべての $i,j$ について $(a_i,b_j)=0$ (4) $d_n=\\displaystyle\\prod_{i=1}^n\\frac{m_i}{m_i+1}$．$m_i=i$ なら $0$ に近づき，$m_i=i^2$ なら近づかない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 正規直交基底での座標行列 $P$ で $C={}^tPP$．\n(2) $v=w+u$（$w\\in W$，$u\\perp W$）．最後の列から $W$ 成分を引く基本変形で $\\det$ は $G(a_1,\\dots,a_k)\\cdot|u|^2$．\n(3) $C=\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}$，$\\det=5$，拡大グラム行列式 $15$．\n(4) $(a_l,\\sum_iX_{ij}a_i)=(CX)_{lj}$．"
+    "tex": "(1) $a_1,\\dots,a_k$ の張る部分空間の正規直交基底を $e_1,\\dots,e_r$（$r\\le k$）とし，$r<k$ のときは，$V$ に直交する単位ベクトルを付け加えた空間で考えて，$e_1,\\dots,e_k$ とする．$a_j=\\sum_ip_{ij}e_i$，$P=(p_{ij})$ とすると，グラム行列は $\\,^tPP$ なので，$G=(\\det P)^2\\ge0$．$G>0$ は，$P$ が正則であること，すなわち $a_1,\\dots,a_k$ が1次独立であることと同値である．\n\n(2) $v=w+u$（$w\\in W$，$u$ は $W$ に垂直）とする．$w'\\in W$ について $|v-w'|^2=|w-w'|^2+|u|^2$ なので，$d=|u|$ である．$w=\\sum x_ia_i$ とする．$G(a_1,\\dots,a_k,v)$ の行列で，最後の列から，第 $i$ 列の $x_i$ 倍を引くと，最後の列は $(a_j,v-w)=(a_j,u)=0$（$j\\le k$），$(v,u)=|u|^2$ になる．よって $G(a_1,\\dots,a_k,v)=G(a_1,\\dots,a_k)|u|^2$．\n\n(3) $a_1,\\dots,a_k$ の張る部分空間を $W$，$W$ の直交補空間への射影を $\\Pi$ とし，$b_j'=\\Pi b_j$ とおく．(2) と同じように，$b_j$ の列と行から $a_1,\\dots,a_k$ の列と行の定数倍を引くと，行列式は変わらず，$b_j$ が $b_j'$ に替わる．$(a_i,b_j')=0$ なので\n\\[G(a_1,\\dots,a_k,b_1,\\dots,b_l)=G(a_1,\\dots,a_k)\\,G(b_1',\\dots,b_l').\\]\nよって，$G(b_1',\\dots,b_l')\\le G(b_1,\\dots,b_l)$ を示せばよい．$b_1',\\dots,b_l'$ が1次従属なら，左辺は $0$，右辺は正で，成り立つ（等号は成り立たない）．1次独立のとき，$b_1,\\dots,b_{j-1}$ の張る空間に垂直な $b_j$ の成分を $u_j=b_j-\\sum_{i<j}x_{ij}b_i$ とし，$b_1',\\dots,b_{j-1}'$ の張る空間と $b_j'$ の距離を $\\delta_j$ とする．$\\Pi u_j=b_j'-\\sum_{i<j}x_{ij}b_i'$ なので，$\\delta_j\\le|\\Pi u_j|\\le|u_j|$．(2) をくり返し使って\n\\[G(b_1',\\dots,b_l')=\\prod_j\\delta_j^2\\le\\prod_j|u_j|^2=G(b_1,\\dots,b_l).\\]\n等号が成り立つなら，すべての $j$ で $|\\Pi u_j|=|u_j|$，すなわち $u_j$ は $W$ に垂直である．$b_j$ は $u_1,\\dots,u_j$ の1次結合なので，$b_1,\\dots,b_l$ は $W$ に垂直である．逆に，このとき $b_j'=b_j$ で，等号が成り立つ．よって，条件は，\\textbf{すべての} $\\boldsymbol{i,j}$ \\textbf{について} $\\boldsymbol{(a_i,b_j)=0}$ である．\n\n(4) $[0,1]$ の上の連続関数の空間に，内積 $\\int_0^1fg\\,dx$ を入れる．$x^{m_1},\\dots,x^{m_n}$ は1次独立で，$d_n$ は，$1=x^0$ とその張る部分空間の距離である．$m_0=0$，$p_i=m_i+\\frac12$ とすると，$(x^{m_i},x^{m_j})=\\frac1{m_i+m_j+1}=\\frac1{p_i+p_j}$．(2) と公式から，$G(x^{m_1},\\dots,x^{m_n},x^{m_0})$ と $G(x^{m_1},\\dots,x^{m_n})$ の比をとると，$p_0$ を含む因子だけが残り\n\\[d_n^2=\\frac{\\prod_{i=1}^n(p_i-p_0)^2}{2p_0\\prod_{i=1}^n(p_i+p_0)^2}=\\prod_{i=1}^n\\left(\\frac{m_i}{m_i+1}\\right)^2,\\qquad\\boldsymbol{d_n=\\prod_{i=1}^n\\frac{m_i}{m_i+1}}.\\]\n$m_i=i$ のとき，$d_n=\\frac1{n+1}$ で，\\textbf{$\\boldsymbol0$ に近づく}．$m_i=i^2$ のとき，$\\frac1{d_n}=\\prod_{i=1}^n\\left(1+\\frac1{i^2}\\right)\\le\\exp\\left(\\sum_{i=1}^\\infty\\frac1{i^2}\\right)$ なので，$d_n$ は正の定数より小さくならず，\\textbf{$\\boldsymbol0$ に近づかない}．"
    }
   ],
   "idea": {
-   "tex": "(1) 正規直交基底での座標行列 $P$ で $C={}^tPP$．\n(2) $v=w+u$（$w\\in W$，$u\\perp W$）．最後の列から $W$ 成分を引く基本変形で $\\det$ は $G(a_1,\\dots,a_k)\\cdot|u|^2$．\n(3) $C=\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}$，$\\det=5$，拡大グラム行列式 $15$．\n(4) $(a_l,\\sum_iX_{ij}a_i)=(CX)_{lj}$．"
+   "tex": "(2) をくり返し使うと，グラム行列式は，距離の2乗の積になる．(3) では，$b_1,\\dots,b_l$ を，$a_1,\\dots,a_k$ の張る部分空間の直交補空間へ射影する．(4) では，$x^{m_i}$ と $x^{m_j}$ の内積が $\\dfrac1{m_i+m_j+1}$ であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -7051,23 +7109,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "可算次元空間の作用素のスペクトルと体の濃度",
-  "topic": "可算次元空間の作用素のスペクトルと体の濃度",
+  "theme": "次元が可算な空間の線形変換",
+  "topic": "次元が可算な空間の線形変換",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item $k$ を非可算な代数閉体，$V$ を高々可算次元の $k$ ベクトル空間とする．任意の線形写像 $A:V\\to V$ に対し $A-\\lambda$ が可逆でない $\\lambda\\in k$ が存在することを示せ．\n\\item $\\overline{\\mathbb{Q}}$（可算な代数閉体）上の $V=\\overline{\\mathbb{Q}}(t)$ と $A=t\\cdot$ が (1) の反例になることを示せ．\n\\item (1) を用いて，非可算代数閉体上の $k[x_1,\\dots,x_n]$ の極大イデアルは $(x_1-a_1,\\dots,x_n-a_n)$ の形であることを示せ．\n\\end{enumerate}"
+   "tex": "$k$ を代数閉体とし，$V$ を，$\\{0\\}$ でない $k$ 上のベクトル空間とする．次元が可算であるとは，有限個または可算無限個の元からなる基底をもつことをいう．\n\\begin{enumerate}\n\\item $k$ は非可算集合で，$V$ の次元は可算であるとする．$V$ の任意の線形変換 $A$ について，$A-\\lambda$ が全単射でない $\\lambda\\in k$ があることを示せ．\n\\item $V=k(t)$（1変数の有理式の体）とし，$A(f)=tf$ とする．$A-\\lambda$ が全単射でない $\\lambda\\in k$ はあるか．また，$V$ の次元が可算であるための，$k$ の条件を求めよ．\n\\item $k$ が非可算集合であるとき，$k[x_1,\\dots,x_n]$ の極大イデアルは，$(x_1-a_1,\\dots,x_n-a_n)$（$a_1,\\dots,a_n\\in k$）の形であることを，(1) を用いて示せ．\n\\item $\\Gamma$ を，元の個数が有限または可算無限の群とし，$\\rho$ を，$\\Gamma$ の，$\\{0\\}$ でない複素数体の上のベクトル空間 $V$ への表現（$V$ の次元は有限とは限らない）とする．$\\Gamma$ の作用で保たれる $V$ の部分空間が，$\\{0\\}$ と $V$ だけであるとき，すべての $\\rho(g)$ と可換な $V$ の線形変換は，スカラー倍だけであることを示せ．また，$\\Gamma$ がアーベル群なら，$\\dim V=1$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) すべての $\\lambda$ で可逆と仮定し $v\\ne0$ をとる．非可算個のベクトル $(A-\\lambda)^{-1}v$ は可算次元空間で一次従属：$\\sum_{i=1}^rc_i(A-\\lambda_i)^{-1}v=0$．$\\prod_j(A-\\lambda_j)$ を掛けると $P(A)v=0$，$P(t)=\\sum_ic_i\\prod_{j\\ne i}(t-\\lambda_j)$．$\\frac1{t-\\lambda_i}$ の一次独立性から $P\\ne0$．$k$ は代数閉なので $P=c\\prod(t-\\mu_l)$ と分解でき，ある $A-\\mu_l$ が単射でなく矛盾．　(2) $t-\\lambda$ は $\\overline{\\mathbb{Q}}(t)$ で可逆．　(3) $\\mathfrak{m}$ に対し $L=k[x]/\\mathfrak{m}$ は可算次元の体．各 $x_i$ の掛け算に (1) を適用し，$x_i-a_i$ が $L$ で可逆でない，すなわち $0$．"
+   "tex": "(1)(3)(4) 証明 (2) ない，$k$ が可算集合であること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\{1/(t-\\lambda)\\}_{\\lambda\\in k}$ の一次独立性が非可算性と可算次元の矛盾を生む．"
+    "tex": "(1) すべての $\\lambda\\in k$ で $A-\\lambda$ が全単射であるとする．$v\\ne0$ をとる．$(A-\\lambda)^{-1}v$（$\\lambda\\in k$）を考える．$V$ の次元は可算なので，$V$ の1次独立な部分集合は，有限集合か可算無限集合である．$k$ は非可算なので，異なる $\\lambda_1,\\dots,\\lambda_r$ と，どれも $0$ でない $c_1,\\dots,c_r$ で，$\\sum_ic_i(A-\\lambda_i)^{-1}v=0$ となるものがある（$(A-\\lambda)^{-1}v=(A-\\mu)^{-1}v=u$，$\\lambda\\ne\\mu$ なら，$(\\lambda-\\mu)u=0$ から $u=0$，$v=0$ となるので，これらのベクトルは互いに異なる）．$\\prod_j(A-\\lambda_j)$ を施すと，$P(A)v=0$，ここで\n\\[P(t)=\\sum_ic_i\\prod_{j\\ne i}(t-\\lambda_j).\\]\n$P(\\lambda_1)=c_1\\prod_{j\\ne1}(\\lambda_1-\\lambda_j)\\ne0$ なので $P\\ne0$ である．$k$ は代数閉体なので，$P(t)=c\\prod_l(t-\\mu_l)$（$c\\ne0$）と書け，$P(A)=c\\prod_l(A-\\mu_l)$ は全単射の合成で全単射だから，$P(A)v=0$，$v\\ne0$ に矛盾する．\n\n(2) $\\lambda\\in k$ について，$t-\\lambda$ は体 $k(t)$ の $0$ でない元なので，それを掛ける $A-\\lambda$ は全単射である．よって，そのような $\\lambda$ は\\textbf{ない}．\n\n部分分数分解により，$t^m$（$m\\ge0$）と $\\frac1{(t-a)^m}$（$a\\in k$，$m\\ge1$）は $V$ の基底である（$k$ は代数閉体なので，分母は1次式の積に分解する）．この基底の元の個数は，$k$ が可算集合なら可算無限で，$k$ が非可算集合なら非可算である．よって，条件は\\textbf{$\\boldsymbol k$ が可算集合であること}である．\n\n(3) $\\mathfrak m$ を極大イデアルとし，$F=k[x_1,\\dots,x_n]/\\mathfrak m$ とする．$F$ は体で，単項式の像で張られるので，$k$ の上の次元は可算である．$x_i$ の像を掛ける変換に (1) を使うと，ある $a_i\\in k$ について，$x_i-a_i$ の像を掛ける変換は全単射でない．$F$ は体なので，$x_i-a_i$ の像は $0$，すなわち $x_i-a_i\\in\\mathfrak m$ である．よって $(x_1-a_1,\\dots,x_n-a_n)\\subset\\mathfrak m$ で，左辺は（剰余環が $k$ なので）極大イデアルだから，等しい．\n\n(4) $v\\ne0$ をとる．$\\rho(g)v$（$g\\in\\Gamma$）の張る部分空間は，$\\Gamma$ の作用で保たれ，$\\{0\\}$ でないので $V$ である．よって，$V$ の次元は可算である．$T$ をすべての $\\rho(g)$ と可換な線形変換とする．$\\mathbb C$ は非可算な代数閉体なので，(1) から，$T-\\lambda$ が全単射でない $\\lambda$ がある．$T-\\lambda$ の核と像は，$\\Gamma$ の作用で保たれるので，それぞれ $\\{0\\}$ か $V$ である．全単射でないので，核が $V$ であるか，像が $\\{0\\}$ で，どちらでも $T=\\lambda$ である．\n\n$\\Gamma$ がアーベル群なら，各 $\\rho(g)$ はすべての $\\rho(h)$ と可換なので，スカラー倍である．よって，$V$ のすべての部分空間は $\\Gamma$ の作用で保たれ，仮定から $\\dim V=1$ である．"
    }
   ],
   "idea": {
-   "tex": "$\\{1/(t-\\lambda)\\}_{\\lambda\\in k}$ の一次独立性が非可算性と可算次元の矛盾を生む．"
+   "tex": "(1) では，すべての $A-\\lambda$ が全単射として，$v\\ne0$ をとり，非可算個のベクトル $(A-\\lambda)^{-1}v$ が1次従属であることを使う．(4) では，$V$ の次元が可算であることを確かめる．"
   },
   "methods": [],
   "tags": [
@@ -7096,25 +7154,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-08",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "同伴行列は巡回的：$(x^2-1)^2$ の同伴行列のジョルダン形と可換な行列",
-  "topic": "同伴行列は巡回的：$(x^2-1)^2$ の同伴行列のジョルダン形と可換な行列",
+  "theme": "同伴行列と可換な行列",
+  "topic": "同伴行列と可換な行列",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&1\\\\-1&0&2&0\\end{pmatrix}$ とする．\n\\begin{enumerate}\n  \\item $A$ の固有多項式を求め，各固有空間が1次元であることを示せ．\n  \\item $A$ の最小多項式とジョルダン標準形を求めよ．\n  \\item $\\boldsymbol e_1$ が巡回ベクトル（$\\boldsymbol e_1,{}^tA\\boldsymbol e_1,\\dots$ が基底）であることを用いて，$A$ と可換な行列はすべて $A$ の多項式であることを示し，その全体の次元を求めよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&1\\\\-1&0&2&0\\end{pmatrix}$ を複素行列と考える．\n\\begin{enumerate}\n\\item $A$ の固有多項式を求め，各固有空間が1次元であることを示せ．\n\\item $A$ の最小多項式とジョルダン標準形を求めよ．\n\\item $B={}^tA$，$\\boldsymbol e_1={}^t(1,0,0,0)$ とする．$\\boldsymbol e_1,B\\boldsymbol e_1,B^2\\boldsymbol e_1,B^3\\boldsymbol e_1$ が $\\mathbb C^4$ の基底であることを示せ．\n\\item $A$ と可換な4次の複素正方行列は，$A$ の多項式に限ることを示せ．また，$A$ と可換な行列全体のなすベクトル空間の次元を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(x-1)^2(x+1)^2$；固有値 $1$：$(1,1,1,1)$，$-1$：$(1,-1,1,-1)$　(2) $(x-1)^2(x+1)^2$；$J_2(1)\\oplus J_2(-1)$　(3) 4次元"
+   "tex": "(1) $(x-1)^2(x+1)^2$，固有値 $1$ の固有空間は ${}^t(1,1,1,1)$，$-1$ の固有空間は ${}^t(1,-1,1,-1)$ で張られる (2) $(x-1)^2(x+1)^2$，$J_2(1)\\oplus J_2(-1)$ (3) 証明 (4) 証明，$4$ 次元"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 同伴行列の固有ベクトルは $(1,\\lambda,\\lambda^2,\\lambda^3)$ の形しかない（第1〜3行から決まる）．\n(2) 固有空間が1次元なので各固有値のジョルダン細胞は1個．\n(3) ${}^tA$ は $\\boldsymbol e_1$ を巡回ベクトルにもつ．$X$ が可換なら ${}^tX\\boldsymbol e_1=p({}^tA)\\boldsymbol e_1$ となる $p$（次数 $\\leqq3$）をとると ${}^tX=p({}^tA)$ が基底上で一致．"
+    "tex": "(1) $xI-A=\\begin{pmatrix}x&-1&0&0\\\\0&x&-1&0\\\\0&0&x&-1\\\\1&0&-2&x\\end{pmatrix}$ の第1列に，第2列の $x$ 倍，第3列の $x^2$ 倍，第4列の $x^3$ 倍を加えると，第1列は ${}^t(0,0,0,x^4-2x^2+1)$ になる．第1列で展開すると，残りの $3$ 次の小行列式は対角成分が $-1$ の下三角行列の行列式 $(-1)^3$ なので\n\\[\\det(xI-A)=(-1)^{4+1}(-1)^3(x^4-2x^2+1)=\\boldsymbol{(x-1)^2(x+1)^2}.\\]\n$A\\boldsymbol x=\\lambda\\boldsymbol x$ の第1〜3行は $x_2=\\lambda x_1$，$x_3=\\lambda x_2$，$x_4=\\lambda x_3$ なので，$\\boldsymbol x=x_1\\,{}^t(1,\\lambda,\\lambda^2,\\lambda^3)$．よって固有空間は1次元で，$\\lambda=1$ では ${}^t(1,1,1,1)$，$\\lambda=-1$ では ${}^t(1,-1,1,-1)$ で張られる．\n\n(2) 固有値 $\\lambda$ のジョルダン細胞の個数は，固有空間の次元に等しい．(1) により $\\lambda=\\pm1$ のそれぞれで1個で，その大きさは固有多項式での重複度 $2$ である．よって標準形は $\\boldsymbol{J_2(1)\\oplus J_2(-1)}$．最小多項式での $(x-\\lambda)$ の指数は $\\lambda$ の最大の細胞の大きさなので，最小多項式は $\\boldsymbol{(x-1)^2(x+1)^2}$．\n\n(3) $B={}^tA$ の第 $j$ 列は $A$ の第 $j$ 行である．$A$ の第1〜3行から $B\\boldsymbol e_1=\\boldsymbol e_2$，$B\\boldsymbol e_2=\\boldsymbol e_3$，$B\\boldsymbol e_3=\\boldsymbol e_4$．よって $\\boldsymbol e_1,B\\boldsymbol e_1,B^2\\boldsymbol e_1,B^3\\boldsymbol e_1$ は $\\boldsymbol e_1,\\boldsymbol e_2,\\boldsymbol e_3,\\boldsymbol e_4$ で，基底である．\n\n(4) $XA=AX$ とし，$Y={}^tX$ とおく．転置をとると $BY=YB$．(3) により，3次以下の多項式 $p$ で $Y\\boldsymbol e_1=p(B)\\boldsymbol e_1$ となるものがある．$k=0,1,2,3$ について\n\\[YB^k\\boldsymbol e_1=B^kY\\boldsymbol e_1=B^kp(B)\\boldsymbol e_1=p(B)B^k\\boldsymbol e_1.\\]\n$Y$ と $p(B)$ は基底の上で一致するので $Y=p(B)$．転置をとって $X=p(A)$．逆に，$A$ の多項式は $A$ と可換である．\n\nよって $A$ と可換な行列の全体は $\\{p(A)\\mid\\deg p\\le3\\}$ で，$I,A,A^2,A^3$ で張られる．最小多項式の次数が $4$ なので，$c_0I+c_1A+c_2A^2+c_3A^3=O$ となるのは $c_0=\\dots=c_3=0$ のときだけである．よって次元は $\\boldsymbol4$．\n\n\\textbf{仮定の役割}　この結論は，固有空間がどれも1次元であることに支えられている．例えば $A=I$ なら，すべての行列が可換（$16$ 次元）だが，$I$ の多項式はスカラー行列だけである．"
    }
   ],
   "idea": {
-   "tex": "(1) 同伴行列の固有ベクトルは $(1,\\lambda,\\lambda^2,\\lambda^3)$ の形しかない（第1〜3行から決まる）．\n(2) 固有空間が1次元なので各固有値のジョルダン細胞は1個．\n(3) ${}^tA$ は $\\boldsymbol e_1$ を巡回ベクトルにもつ．$X$ が可換なら ${}^tX\\boldsymbol e_1=p({}^tA)\\boldsymbol e_1$ となる $p$（次数 $\\leqq3$）をとると ${}^tX=p({}^tA)$ が基底上で一致．"
+   "tex": "巡回ベクトル $\\boldsymbol e_1$ があると，$B$ と可換な行列は $\\boldsymbol e_1$ の行き先だけで決まる．その行き先は $p(B)\\boldsymbol e_1$ の形に書けるので，行列そのものが $p(B)$ になる．"
   },
   "methods": [],
   "tags": [
@@ -7239,23 +7297,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "最小多項式 $(x-1)^2(x-2)$ のスペクトル射影と $e^{tA}$ の計算",
-  "topic": "最小多項式 $(x-1)^2(x-2)$ のスペクトル射影と $e^{tA}$ の計算",
+  "theme": "3次行列の指数関数と解の増え方",
+  "topic": "3次行列の指数関数と解の増え方",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}2&1&-1\\\\-1&1&1\\\\0&1&1\\end{pmatrix}$ とする．\n\\begin{enumerate}\n  \\item $(A-E)^2(A-2E)=O$ を確かめ，$A$ の最小多項式を求めよ．\n  \\item $P=(A-E)^2$ が射影（$P^2=P$）であり，$\\mathrm{Im}P=\\mathrm{Ker}(A-2E)$，$\\mathrm{Ker}P=\\mathrm{Ker}(A-E)^2$ であることを示せ．\n  \\item $e^{tA}=e^{2t}P+e^t\\bigl(E+t(A-E)\\bigr)(E-P)$ を示し，$e^{tA}$ を具体的に求めよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}2&1&-1\\\\-1&1&1\\\\0&1&1\\end{pmatrix}$ とし，$E$ を単位行列とする．\n\\begin{enumerate}\n\\item $A$ の最小多項式は $(x-1)^2(x-2)$ であることを示せ．\n\\item $P=(A-E)^2$ は $P^2=P$ をみたし，$\\operatorname{Im}P=\\operatorname{Ker}(A-2E)$，$\\operatorname{Ker}P=\\operatorname{Ker}(A-E)^2$ であることを示せ．\n\\item $e^{tA}=e^{2t}P+e^t\\{E+t(A-E)\\}(E-P)$ を示し，$e^{tA}$ を成分で表せ．\n\\item $\\boldsymbol v\\in\\mathbb R^3$ のうち，$e^{-t}e^{tA}\\boldsymbol v$ が $t\\ge0$ で有界となるものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(x-1)^2(x-2)$　(2) $P=\\begin{pmatrix}0&0&0\\\\-1&0&1\\\\-1&0&1\\end{pmatrix}$　(3) $e^{tA}=\\begin{pmatrix}(1+t)e^t&te^t&-te^t\\\\e^t-e^{2t}&e^t&e^{2t}-e^t\\\\(1+t)e^t-e^{2t}&te^t&e^{2t}-te^t\\end{pmatrix}$"
+   "tex": "(1)(2) 証明 (3) $e^{tA}=\\begin{pmatrix}(1+t)e^t&te^t&-te^t\\\\e^t-e^{2t}&e^t&e^{2t}-e^t\\\\(1+t)e^t-e^{2t}&te^t&e^{2t}-te^t\\end{pmatrix}$ (4) $\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ の定数倍"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(A-E)(A-2E)\\ne O$ を確認．\n(2) $\\frac{(x-1)^2}{(2-1)^2}$ は $x=2$ で1，$x=1$ で2重に $0$．$x(x-1)^2(x-2)$ を法として冪等．\n(3) $\\mathrm{Im}P$ 上 $A=2E$，$\\mathrm{Ker}P$ 上 $A=E+N$（$N^2=0$）で $e^{tA}=e^t(E+tN)$．"
+    "tex": "$N=A-E=\\begin{pmatrix}1&1&-1\\\\-1&0&1\\\\0&1&0\\end{pmatrix}$ とおく．\n\n(1) 計算すると\n\\[N^2=\\begin{pmatrix}0&0&0\\\\-1&0&1\\\\-1&0&1\\end{pmatrix},\\qquad N^3=N\\cdot N^2=\\begin{pmatrix}0&0&0\\\\-1&0&1\\\\-1&0&1\\end{pmatrix}=N^2.\\]\nよって $N^2(N-E)=(A-E)^2(A-2E)=O$ で，最小多項式は $(x-1)^2(x-2)$ の約数である．$N^2\\ne O$ なので $(x-1)^2$ とその約数ではなく，$N(N-E)=N^2-N\\ne O$（$(1,1)$ 成分は $-1$），$N\\ne E$ なので $(x-1)(x-2)$，$x-2$ でもない．よって，最小多項式は $(x-1)^2(x-2)$ である．\n\n(2) $P=N^2$ で，$N^3=N^2$ から $P^2=N^4=N^3=N^2=P$．$(A-2E)P=(N-E)N^2=O$ なので $\\operatorname{Im}P\\subset\\operatorname{Ker}(A-2E)$．逆に，$A\\boldsymbol v=2\\boldsymbol v$ なら $N\\boldsymbol v=\\boldsymbol v$ なので $P\\boldsymbol v=\\boldsymbol v\\in\\operatorname{Im}P$．よって $\\operatorname{Im}P=\\operatorname{Ker}(A-2E)$．$\\operatorname{Ker}P=\\operatorname{Ker}(A-E)^2$ は，$P=(A-E)^2$ そのものである．\n\n(3) $AP=2P$ なので $e^{tA}P=e^{2t}P$．$Q=E-P$ とすると，$N^2Q=P(E-P)=O$ なので\n\\[e^{tA}Q=e^te^{tN}Q=e^t(E+tN)Q.\\]\n$e^{tA}=e^{tA}P+e^{tA}Q$ から，示す式が得られる．$NP=N^3=N^2=P$ なので，$(E+tN)(E-P)=E-P+tN-tP$ で\n\\[\\boldsymbol{e^{tA}}=e^{2t}P+e^t(E-P)+te^t(N-P)=\\boldsymbol{\\begin{pmatrix}(1+t)e^t&te^t&-te^t\\\\e^t-e^{2t}&e^t&e^{2t}-e^t\\\\(1+t)e^t-e^{2t}&te^t&e^{2t}-te^t\\end{pmatrix}}.\\]\n\n(4) (3) から\n\\[e^{-t}e^{tA}\\boldsymbol v=e^tP\\boldsymbol v+(E-P)\\boldsymbol v+t(N-P)\\boldsymbol v.\\]\n$t\\to\\infty$ で有界であるためには，増え方の速い順に，$P\\boldsymbol v=\\boldsymbol0$，$(N-P)\\boldsymbol v=\\boldsymbol0$ が必要で，これは $P\\boldsymbol v=\\boldsymbol0$，$N\\boldsymbol v=\\boldsymbol0$ と同値である．$N\\boldsymbol v=\\boldsymbol0$ なら $P\\boldsymbol v=N^2\\boldsymbol v=\\boldsymbol0$ なので，条件は $N\\boldsymbol v=\\boldsymbol0$ である．このとき $e^{-t}e^{tA}\\boldsymbol v=\\boldsymbol v$ で，有界である．$N\\boldsymbol v=\\boldsymbol0$ を解くと，第3行から第2成分は $0$，第1行から第1成分と第3成分は等しい．よって，$\\boldsymbol{\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}}$ \\textbf{の定数倍}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $(A-E)(A-2E)\\ne O$ を確認．\n(2) $\\frac{(x-1)^2}{(2-1)^2}$ は $x=2$ で1，$x=1$ で2重に $0$．$x(x-1)^2(x-2)$ を法として冪等．\n(3) $\\mathrm{Im}P$ 上 $A=2E$，$\\mathrm{Ker}P$ 上 $A=E+N$（$N^2=0$）で $e^{tA}=e^t(E+tN)$．"
+   "tex": "$P$ は，空間を，固有値 $2$ の部分と固有値 $1$ の部分に分ける射影である．それぞれの部分では，$A$ は定数倍か，定数倍とべき零行列の和なので，指数関数がすぐ計算できる．"
   },
   "methods": [],
   "tags": [
@@ -7472,25 +7530,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-08",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "$A^n$ が有界になる条件（固有値と半単純性）と $\\lim A^n$",
-  "topic": "$A^n$ が有界になる条件（固有値と半単純性）と $\\lim A^n$",
+  "theme": "行列のべきの有界性と極限",
+  "topic": "行列のべきの有界性と極限",
   "statement": {
-   "tex": "$a,b\\in\\mathbb R$ とし $A=\\begin{pmatrix}a+b&a&-a\\\\b-\\frac12&b&\\frac12-b\\\\a+b-\\frac12&a&\\frac12-a\\end{pmatrix}$ とする．$P=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&1&1\\end{pmatrix}$ について $P^{-1}AP=\\begin{pmatrix}b&a&0\\\\0&b&0\\\\0&0&\\frac12\\end{pmatrix}$ である．\n\\begin{enumerate}\n  \\item $A$ が対角化可能となる条件を求めよ．\n  \\item $A^n$ の成分が $n$ について有界となる $(a,b)$ を求めよ．\n  \\item $\\lim_{n\\to\\infty}A^n$ が存在する $(a,b)$ を求め，$a=0,\\ b=1$ のときの極限を求めよ．\n\\end{enumerate}"
+   "tex": "$a,b\\in\\mathbb R$ とし $A=\\begin{pmatrix}a+b&a&-a\\\\b-\\frac12&b&\\frac12-b\\\\a+b-\\frac12&a&\\frac12-a\\end{pmatrix}$ とする．$P=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&1&1\\end{pmatrix}$ について $P^{-1}AP=\\begin{pmatrix}b&a&0\\\\0&b&0\\\\0&0&\\frac12\\end{pmatrix}$ である（確かめなくてよい）．\n\\begin{enumerate}\n\\item $A$ が対角化可能となる条件を求めよ．\n\\item $A^n$（$n=1,2,\\dots$）の成分がすべて有界となる $(a,b)$ を求めよ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}A^n$ が存在する $(a,b)$ を求め，$a=0$，$b=1$ のときの極限を求めよ．\n\\item 一般に，複素正方行列 $B$ について，$B^n$（$n=1,2,\\dots$）の成分がすべて有界であるための必要十分条件を，$B$ の固有値とジョルダン細胞で述べ，証明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a=0$　(2) $|b|<1$，または $|b|=1$ かつ $a=0$　(3) $|b|<1$（極限 $O$）または $(a,b)=(0,1)$；$\\begin{pmatrix}1&0&0\\\\1&1&-1\\\\1&0&0\\end{pmatrix}$"
+   "tex": "(1) $a=0$ (2) $|b|<1$，または $|b|=1$ かつ $a=0$ (3) $|b|<1$（極限は $O$）または $(a,b)=(0,1)$．極限は $\\begin{pmatrix}1&0&0\\\\1&1&-1\\\\1&0&0\\end{pmatrix}$ (4) すべての固有値の絶対値が $1$ 以下で，絶対値 $1$ の固有値のジョルダン細胞の大きさがすべて $1$ であること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $a\\ne0$ なら固有値 $b$ のジョルダン細胞が $J_2(b)$（$b=\\frac12$ のときも $J_2(\\frac12)\\oplus(\\frac12)$）．\n(2) $\\begin{pmatrix}b&a\\\\0&b\\end{pmatrix}^n=\\begin{pmatrix}b^n&nab^{n-1}\\\\0&b^n\\end{pmatrix}$．\n(3) $b=-1$ では $(-1)^n$ が振動．$(0,1)$ では $P\\,\\mathrm{diag}(1,1,0)P^{-1}$．"
+    "tex": "$M=P^{-1}AP$ とおく．$A^n=PM^nP^{-1}$，$M^n=P^{-1}A^nP$ なので，$A^n$ の成分が有界であることは $M^n$ の成分が有界であることと同値で，収束についても同じである．また\n\\[M^n=\\begin{pmatrix}b^n&nab^{n-1}&0\\\\0&b^n&0\\\\0&0&2^{-n}\\end{pmatrix}\\qquad(\\ast)\\]\n（$0^0=1$ とする）．\n\n(1) $a=0$ なら $M$ は対角行列である．$a\\ne0$ とする．$M$ が対角化可能なら，$M$ で不変な部分空間 $\\langle\\boldsymbol e_1,\\boldsymbol e_2\\rangle$ への制限 $\\begin{pmatrix}b&a\\\\0&b\\end{pmatrix}$ も対角化可能である（最小多項式が，重根をもたない多項式の約数になるから）．固有値は $b$ だけなので，この制限は $bI$ に等しいはずだが，$a\\ne0$ に反する．よって条件は $\\boldsymbol{a=0}$．\n\n(2) $(\\ast)$ の成分を見る．\n\n・$|b|>1$：$b^n$ が有界でない．\n\n・$|b|=1$：$b^n$ は有界で，$|nab^{n-1}|=n|a|$ は $a=0$ のときだけ有界である．\n\n・$|b|<1$：$b^n\\to0$，$n|b|^{n-1}\\to0$ なので有界である．\n\nよって $\\boldsymbol{|b|<1}$，\\textbf{または} $\\boldsymbol{|b|=1}$ \\textbf{かつ} $\\boldsymbol{a=0}$．\n\n(3) 収束する列は有界なので，(2) の場合だけを調べればよい．$|b|<1$ なら $M^n\\to O$ で，$A^n\\to O$．$|b|=1$，$a=0$ のとき，$b=1$ なら $M^n\\to\\operatorname{diag}(1,1,0)$，$b=-1$ なら $(-1)^n$ が収束しない．よって $\\boldsymbol{|b|<1}$ \\textbf{または} $\\boldsymbol{(a,b)=(0,1)}$．後者の極限は\n\\[P\\operatorname{diag}(1,1,0)P^{-1}=\\begin{pmatrix}1&0&0\\\\1&1&-1\\\\1&0&0\\end{pmatrix}.\\]\n\n(4) 条件：\\textbf{固有値 $\\lambda$ がすべて $|\\lambda|\\le1$ をみたし，$|\\lambda|=1$ となる $\\lambda$ のジョルダン細胞の大きさがすべて $1$ である．}\n\nはじめの注意と同じ理由で，$B$ がジョルダン標準形の場合に，細胞ごとに調べればよい．大きさ $k$ の細胞を $\\lambda I+N$（$N^k=O$）とすると，$n\\ge k$ のとき\n\\[(\\lambda I+N)^n=\\sum_{j=0}^{k-1}\\binom nj\\lambda^{n-j}N^j\\]\nで，その $0$ でない成分は $\\binom nj\\lambda^{n-j}$（$0\\le j\\le k-1$）である．\n\n・$|\\lambda|>1$：$j=0$ の $\\lambda^n$ が有界でない．\n\n・$|\\lambda|=1$：$k=1$ なら $\\lambda^n$ だけなので有界．$k\\ge2$ なら $j=1$ の成分の絶対値が $n$ で，有界でない．\n\n・$|\\lambda|<1$：$\\binom nj|\\lambda|^{n-j}$ は，$n$ の多項式と $|\\lambda|^n$ の定数倍の積で押さえられ，$0$ に近づくので有界である（$\\lambda=0$ なら $n\\ge k$ で $0$）．\n\nよって上の条件が必要十分である．(2) は，この条件で $\\lambda=b$ の細胞の大きさが $a\\ne0$ のとき $2$ になる場合に当たる．"
    }
   ],
   "idea": {
-   "tex": "(1) $a\\ne0$ なら固有値 $b$ のジョルダン細胞が $J_2(b)$（$b=\\frac12$ のときも $J_2(\\frac12)\\oplus(\\frac12)$）．\n(2) $\\begin{pmatrix}b&a\\\\0&b\\end{pmatrix}^n=\\begin{pmatrix}b^n&nab^{n-1}\\\\0&b^n\\end{pmatrix}$．\n(3) $b=-1$ では $(-1)^n$ が振動．$(0,1)$ では $P\\,\\mathrm{diag}(1,1,0)P^{-1}$．"
+   "tex": "相似な行列では，べきの有界性も収束も同じになる．ジョルダン細胞のべきには $n\\lambda^{n-1}$ が現れるので，$|\\lambda|=1$ のときだけ，細胞の大きさが結果を左右する．"
   },
   "methods": [],
   "tags": [
@@ -7850,23 +7908,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$f$ と $f^2$ が相似（$gfg^{-1}=f^2$）な行列の固有値",
-  "topic": "$f$ と $f^2$ が相似（$gfg^{-1}=f^2$）な行列の固有値",
+  "theme": "2乗と相似な線形変換",
+  "topic": "2乗と相似な線形変換",
   "statement": {
-   "tex": "$V$ を $n$ 次元複素ベクトル空間，$f,g$ を線形写像で $g$ は全単射，$gfg^{-1}=f^2$ とする．\n\\begin{enumerate}\n  \\item $\\lambda$ が $f$ の固有値なら $\\lambda^2$ も固有値であることを示せ．\n  \\item $f$ が全単射なら，$f$ の各固有値は $\\lambda^{2^k-1}=1$（ある $1\\leqq k\\leqq n$）を満たすことを示せ．\n  \\item $n=2$ で $f$ が全単射のとき，$f$ の固有値の組をすべて求めよ．$f=J_2(1)$ のとき $g$ の例を挙げよ．\n  \\item $n=3$ で $f=\\mathrm{diag}(\\omega,\\omega^2,\\omega^4)$（$\\omega=e^{2\\pi i/7}$）のとき，$gfg^{-1}=f^2$ となる $g$ を1つ求めよ．\n\\end{enumerate}"
+   "tex": "$V$ を $n$ 次元の複素ベクトル空間とし，$V$ の線形変換 $f$ と，正則な線形変換 $g$ が $gfg^{-1}=f^2$ をみたすとする．\n\\begin{enumerate}\n\\item $f$ の固有値の全体を $\\Lambda$ とすると，$\\lambda\\mapsto\\lambda^2$ は $\\Lambda$ から $\\Lambda$ への全単射であることを示せ．\n\\item $f$ が正則なら，$f$ のどの固有値 $\\lambda$ についても，$\\lambda^{2^k-1}=1$ となる整数 $k$（$1\\le k\\le n$）があることを示せ．\n\\item $n=2$ で $f$ が正則のとき，$f$ の固有値の組をすべて求めよ．それぞれについて，$f$ と $g$ の例を1組ずつ挙げよ．\n\\item $n=2$，$f=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ のとき，条件をみたす $g$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\{1,1\\}$ または $\\{\\omega,\\omega^2\\}$（$\\omega=e^{2\\pi i/3}$）；$g=\\mathrm{diag}(1,\\frac12)$　(4) $g\\boldsymbol e_1=\\boldsymbol e_3,\\ g\\boldsymbol e_2=\\boldsymbol e_1,\\ g\\boldsymbol e_3=\\boldsymbol e_2$ となる置換行列"
+   "tex": "(1)(2) 証明 (3) $1,1$ と，$\\omega,\\omega^2$（$\\omega=e^{2\\pi i/3}$）．例は解説を参照 (4) $g=\\begin{pmatrix}2a&b\\\\0&a\\end{pmatrix}$（$a\\ne0$，$b$ は任意）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f$ と $f^2$ は相似なので固有値の集合（重複込み）が一致．\n(2) $\\lambda\\mapsto\\lambda^2$ は固有値の有限集合の上の写像で，(1) より全射なので置換．$k$ 回で戻る：$\\lambda^{2^k}=\\lambda$，$\\lambda\\ne0$．\n(3) $\\lambda^2=\\lambda$ または $\\lambda^2=\\mu,\\ \\mu^2=\\lambda$ から $\\lambda^3=1$．$J_2(1)^2=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}=gJ_2(1)g^{-1}$．\n(4) $gfg^{-1}$ は $f$ の対角成分を並べ替える．"
+    "tex": "(1) $f^2$ の固有値の全体は $\\{\\lambda^2\\mid\\lambda\\in\\Lambda\\}$ である（$f$ を上三角行列で表せば分かる）．$f^2=gfg^{-1}$ は $f$ と相似なので，固有値の全体は $\\Lambda$ に等しい．よって，$\\lambda\\mapsto\\lambda^2$ は $\\Lambda$ から $\\Lambda$ への全射である．$\\Lambda$ は有限集合なので，全単射である．\n\n(2) (1) から，$\\lambda\\mapsto\\lambda^2$ は $\\Lambda$ の置換である．$\\lambda$ を含む巡回の長さを $k$ とすると，$k\\le|\\Lambda|\\le n$ で，$k$ 回くり返して $\\lambda^{2^k}=\\lambda$．$f$ は正則なので $\\lambda\\ne0$ で，$\\lambda^{2^k-1}=1$．\n\n(3) \\textbf{固有値が1つのとき}　(1) から $\\lambda^2=\\lambda$，$\\lambda\\ne0$ なので，固有値は $1,1$．例は $f=g=I$．\n\n\\textbf{固有値が2つのとき}　$\\lambda\\mapsto\\lambda^2$ がそれぞれを止めるなら，どちらも $1$ となり，異なることに反する．よって入れかわり，$\\mu=\\lambda^2$，$\\lambda=\\mu^2=\\lambda^4$．$\\lambda^3=1$，$\\lambda\\ne1$ なので，固有値は $\\omega,\\omega^2$．例は $f=\\begin{pmatrix}\\omega&0\\\\0&\\omega^2\\end{pmatrix}$，$g=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ で，$gfg^{-1}=\\begin{pmatrix}\\omega^2&0\\\\0&\\omega\\end{pmatrix}=f^2$．\n\nよって，固有値の組は $\\boldsymbol{1,1}$ と $\\boldsymbol{\\omega,\\omega^2}$ である．\n\n(4) $M=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ とすると，$f=I+M$，$f^2=I+2M$ なので，条件は $gM=2Mg$ と同値である．$g=\\begin{pmatrix}p&b\\\\q&a\\end{pmatrix}$ とすると\n\\[gM=\\begin{pmatrix}0&p\\\\0&q\\end{pmatrix},\\qquad2Mg=\\begin{pmatrix}2q&2a\\\\0&0\\end{pmatrix}.\\]\nよって $q=0$，$p=2a$．$g$ は正則なので $a\\ne0$．したがって $\\boldsymbol{g=\\begin{pmatrix}2a&b\\\\0&a\\end{pmatrix}}$（$a\\ne0$，$b$ は任意）．"
    }
   ],
   "idea": {
-   "tex": "(1) $f$ と $f^2$ は相似なので固有値の集合（重複込み）が一致．\n(2) $\\lambda\\mapsto\\lambda^2$ は固有値の有限集合の上の写像で，(1) より全射なので置換．$k$ 回で戻る：$\\lambda^{2^k}=\\lambda$，$\\lambda\\ne0$．\n(3) $\\lambda^2=\\lambda$ または $\\lambda^2=\\mu,\\ \\mu^2=\\lambda$ から $\\lambda^3=1$．$J_2(1)^2=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}=gJ_2(1)g^{-1}$．\n(4) $gfg^{-1}$ は $f$ の対角成分を並べ替える．"
+   "tex": "相似な線形変換の固有値は同じで，$f^2$ の固有値は $f$ の固有値の2乗だから，固有値の全体は2乗しても変わらない．有限集合の上の全射は置換なので，2乗をくり返すと元に戻る．"
   },
   "methods": [],
   "tags": [
@@ -8931,23 +8989,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "行列の平方根 $X^2=A$ の個数：$E$，$J_2(1)$，$J_2(0)$，$\\mathrm{diag}(1,1,4)$",
-  "topic": "行列の平方根 $X^2=A$ の個数：$E$，$J_2(1)$，$J_2(0)$，$\\mathrm{diag}(1,1,4)$",
+  "theme": "行列の平方根の個数",
+  "topic": "行列の平方根の個数",
   "statement": {
-   "tex": "複素行列の方程式 $X^2=A$ の解の個数を調べる．\n\\begin{enumerate}\n  \\item $A$ が相異なる $n$ 個の固有値をもち正則なら，解はちょうど $2^n$ 個であることを示せ．\n  \\item $A=J_2(1)$ のとき，$X$ は $A$ と可換であることから解をすべて求めよ．\n  \\item $A=J_2(0)$ のとき解がないことを示せ．\n  \\item $A=E_2$，$A=\\mathrm{diag}(1,1,4)$ のとき解が無限個あることを示せ．\n\\end{enumerate}"
+   "tex": "$A$ を $n$ 次の複素正方行列とし，$X^2=A$ をみたす $n$ 次の複素正方行列 $X$ の個数を $r(A)$ とする（無限個のときは $r(A)=\\infty$ とする）．$\\lambda$ を固有値とする $n$ 次のジョルダン細胞を $J_n(\\lambda)=\\lambda E+N$ とする．$N$ は，$(i,i+1)$ 成分が $1$ で，ほかの成分が $0$ の行列である．$N$ と可換な行列は，$N$ の多項式に限ることを用いてよい．\n\\begin{enumerate}\n\\item $A$ が $n$ 個の異なる固有値をもつとき，$r(A)$ を求めよ．\n\\item $\\lambda\\ne0$ のとき，$r(J_n(\\lambda))$ を求めよ．\n\\item $n\\ge2$ のとき，$r(J_n(0))$ を求めよ．\n\\item $A$ を正則とする．$r(A)$ が有限であるための条件を，$A$ のジョルダン標準形を用いて表し，そのときの $r(A)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\pm\\left(E+\\frac12N\\right)$（$N=J_2(0)$）の2個　(3) 証明　(4) 証明"
+   "tex": "(1) $0$ が固有値でないとき $2^n$，$0$ が固有値のとき $2^{n-1}$ (2) $2$ (3) $0$ (4) 各固有値に対するジョルダン細胞が1つであること．異なる固有値の個数を $s$ として $2^s$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $X$ は $A$ と可換で $A$ の固有空間を保つ（各1次元）．各固有値 $\\lambda_i\\ne0$ の平方根が2通り．\n(2) $X=aE+bN$，$X^2=a^2E+2abN$．$a=\\pm1,\\ b=\\pm\\frac12$（同符号）．\n(3) $X^4=O$ から $X$ は冪零，2次なので $X^2=O\\ne N$．\n(4) $E_2$：任意の鏡映 $\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\\\sin\\theta&-\\cos\\theta\\end{pmatrix}$．$\\mathrm{diag}(1,1,4)$：$X=Y\\oplus(\\pm2)$，$Y^2=E_2$．"
+    "tex": "$X^2=A$ なら $XA=X^3=AX$ なので，$X$ は $A$ と可換で，$A$ の各固有値の広義固有空間を保つ．$\\cdots(*)$\n\n(1) $A$ の固有空間はどれも1次元で，$(*)$ から，$X$ は各固有空間の上で定数倍である．その定数は，固有値 $\\lambda$ の平方根で，$\\lambda\\ne0$ なら2つ，$\\lambda=0$ なら1つある．逆に，そのように選んだ $X$ は $X^2=A$ をみたす．よって，$\\boldsymbol0$ \\textbf{が固有値でないとき} $\\boldsymbol{2^n}$，$\\boldsymbol0$ \\textbf{が固有値のとき} $\\boldsymbol{2^{n-1}}$ である．\n\n(2) $(*)$ から，$X$ は $N$ と可換で，$X=c_0E+c_1N+\\dots+c_{n-1}N^{n-1}$ と書ける．$X^2=\\lambda E+N$ は，$E,N,\\dots,N^{n-1}$ の係数を比べて，$c_0^2=\\lambda$，$2c_0c_1=1$（$n\\ge2$ のとき），$2c_0c_j+\\sum_{0<i<j}c_ic_{j-i}=0$（$2\\le j\\le n-1$）と同値である．$c_0$ は2通りで，$c_0\\ne0$ だから，$c_1,c_2,\\dots$ は順に1つに決まる．よって $\\boldsymbol2$ である．\n\n(3) $X^2=N$ なら，$X^{2n}=N^n=O$ なので，$X$ はべき零で，$n$ 次だから $X^n=O$ である．$n\\ge2$ なら $2(n-1)\\ge n$ なので，$N^{n-1}=X^{2(n-1)}=O$ となって矛盾する．よって $\\boldsymbol0$ である．\n\n(4) 各固有値の細胞が1つとする．$(*)$ から，$X$ は，各広義固有空間の上の平方根を選ぶことで決まり，(2) から，それぞれ2通りなので，$r(A)=2^s$ である．\n\nある固有値 $\\lambda$ の細胞が2つ以上あるとし，$A$ はジョルダン標準形で，はじめの2つの細胞が $J_p(\\lambda)$，$J_q(\\lambda)$ であるとしてよい．(2) により，各細胞の平方根で，はじめの2つについては固有値が $\\mu$ と $-\\mu$（$\\mu^2=\\lambda$）であるものを選び，それらを並べた行列を $X_0$ とすると，$X_0^2=A$ である．$J_p(\\lambda)Y_0=Y_0J_q(\\lambda)$ となる $Y_0\\ne O$ がある（右上の角の成分だけが $1$ の $p\\times q$ 行列とすればよい）．$Y$ を，1番目の細胞の行と2番目の細胞の列の部分が $Y_0$ で，ほかが $O$ の行列とすると，$AY=YA$，$Y^2=O$ である．複素数 $t$ に対し，$(E+tY)^{-1}=E-tY$ で\n\\[X_t=(E+tY)X_0(E-tY)=X_0+t(YX_0-X_0Y)\\]\nは $X_t^2=A$ をみたす（$YX_0Y=O$ である）．$YX_0-X_0Y$ の $p\\times q$ の部分は，$X_0$ のはじめの2つの部分を $X_1,X_2$ として $Y_0X_2-X_1Y_0$ である．これが $O$ なら，$(X_1+\\mu E)Y_0=Y_0(X_2+\\mu E)$ で，$X_2+\\mu E$ はべき零，$X_1+\\mu E$ は正則なので，両辺をくり返して $(X_1+\\mu E)^qY_0=Y_0(X_2+\\mu E)^q=O$，$Y_0=O$ となって矛盾する．よって，$X_t$ はすべて異なり，$r(A)=\\infty$ である．\n\nよって，条件は\\textbf{各固有値に対するジョルダン細胞が1つであること}で，そのとき $\\boldsymbol{r(A)=2^s}$（$s$ は異なる固有値の個数）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $X$ は $A$ と可換で $A$ の固有空間を保つ（各1次元）．各固有値 $\\lambda_i\\ne0$ の平方根が2通り．\n(2) $X=aE+bN$，$X^2=a^2E+2abN$．$a=\\pm1,\\ b=\\pm\\frac12$（同符号）．\n(3) $X^4=O$ から $X$ は冪零，2次なので $X^2=O\\ne N$．\n(4) $E_2$：任意の鏡映 $\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\\\sin\\theta&-\\cos\\theta\\end{pmatrix}$．$\\mathrm{diag}(1,1,4)$：$X=Y\\oplus(\\pm2)$，$Y^2=E_2$．"
+   "tex": "$X^2=A$ なら，$X$ は $A$ と可換である．(4) で，同じ固有値の細胞が2つ以上あるときは，2つの細胞の上で符号の異なる平方根をとり，それを，$A$ と可換な行列で変換したものを考える．"
   },
   "methods": [],
   "tags": [
@@ -10153,23 +10211,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathfrak{sl}_2$ 上の $F_A=\\mathrm{ad}_A$ の固有値 $0,\\pm2\\sqrt{-\\det A}$ とキリング形式",
-  "topic": "$\\mathfrak{sl}_2$ 上の $F_A=\\mathrm{ad}_A$ の固有値 $0,\\pm2\\sqrt{-\\det A}$ とキリング形式",
+  "theme": "トレースが0の2次行列と交換子",
+  "topic": "トレースが0の2次行列と交換子",
   "statement": {
-   "tex": "$V=\\{A\\in M_2(\\mathbb R)\\mid\\mathrm{tr}A=0\\}$，基底 $H=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，$E=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，$F=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ とし，$F_A(X)=AX-XA$ とする．\n\\begin{enumerate}\n  \\item $F_A$ の固有多項式が $\\lambda(\\lambda^2+4\\det A)$ であることを示せ．\n  \\item $A=\\begin{pmatrix}1&3\\\\1&-1\\end{pmatrix}$，$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ のときの $F_A$ の固有値を求めよ．\n  \\item $K(X,Y)=\\mathrm{tr}(F_XF_Y)$ について $K(X,Y)=4\\,\\mathrm{tr}(XY)$ を示し，基底 $H,E,F$ に関する $K$ の行列を求めよ．\n\\end{enumerate}"
+   "tex": "$V$ を，トレースが $0$ の2次の実行列の空間とし，$H=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，$E=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，$F=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ をその基底とする．$A\\in V$ に対し，$V$ の線形変換 $T_A$ を $T_A(X)=AX-XA$ で定める．\n\\begin{enumerate}\n\\item $T_A$ の固有多項式を，$\\det A$ を用いて表せ．\n\\item $T_A$ が（実数の範囲で）対角化可能であるための必要十分条件を，$A$ について求めよ．\n\\item $K(X,Y)=\\operatorname{tr}(T_XT_Y)$（$X,Y\\in V$）を，$\\operatorname{tr}(XY)$ を用いて表せ．また，2次形式 $K(X,X)$ の符号（正の固有値の個数と負の固有値の個数）を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $0,\\pm4$；$0,\\pm2i$　(3) $\\begin{pmatrix}8&0&0\\\\0&0&4\\\\0&4&0\\end{pmatrix}$"
+   "tex": "(1) $\\lambda(\\lambda^2+4\\det A)$ (2) $\\det A<0$ または $A=O$ (3) $K(X,Y)=4\\operatorname{tr}(XY)$，正が $2$ 個，負が $1$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ の固有値 $\\pm\\mu$（$\\mu^2=-\\det A=a^2+bc$）．$F_A$ の固有値は差 $0,\\pm2\\mu$．\n(2) $\\det A=-4$ と $1$．\n(3) 両辺とも双線形かつ対称で，基底上の値 $K(H,H)=8$，$K(E,F)=4$ などを比べる．"
+    "tex": "(1) $A=aH+bE+cF=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ とする．$HE-EH=2E$，$HF-FH=-2F$，$EF-FE=H$ なので\n\\[T_A(H)=-2bE+2cF,\\quad T_A(E)=-cH+2aE,\\quad T_A(F)=bH-2aF.\\]\n基底 $H,E,F$ についての表現行列の固有多項式は\n\\[\\begin{vmatrix}\\lambda&c&-b\\\\2b&\\lambda-2a&0\\\\-2c&0&\\lambda+2a\\end{vmatrix}=\\lambda(\\lambda^2-4a^2)-2bc(\\lambda+2a)-2bc(\\lambda-2a)=\\lambda\\{\\lambda^2-4(a^2+bc)\\}.\\]\n$\\det A=-(a^2+bc)$ なので，固有多項式は $\\boldsymbol{\\lambda(\\lambda^2+4\\det A)}$．\n\n(2) ・$\\det A<0$ のとき，固有値は $0,\\pm2\\sqrt{-\\det A}$ で，異なる3つの実数だから，対角化可能である．\n\n・$\\det A>0$ のとき，実数でない固有値をもつので，実数の範囲で対角化可能でない．\n\n・$\\det A=0$ のとき，固有値は $0$ だけなので，対角化可能なら $T_A=0$ である．(1) の表現行列から，$T_A=0$ は $a=b=c=0$，すなわち $A=O$ と同値である．\n\nよって，条件は $\\boldsymbol{\\det A<0}$ または $\\boldsymbol{A=O}$．\n\n(3) $T_A$ の（複素数の範囲での）固有値は $0,\\mu,-\\mu$（$\\mu^2=-4\\det A$）なので，$K(A,A)=\\operatorname{tr}(T_A^2)=2\\mu^2=-8\\det A$．一方，$\\operatorname{tr}(A^2)=2(a^2+bc)=-2\\det A$．よって，すべての $A\\in V$ で $K(A,A)=4\\operatorname{tr}(A^2)$．$K(X,Y)$ と $4\\operatorname{tr}(XY)$ はどちらも対称な双線形形式で，対称な双線形形式 $S$ は $S(X,Y)=\\frac12\\{S(X+Y,X+Y)-S(X,X)-S(Y,Y)\\}$ で決まるから，$\\boldsymbol{K(X,Y)=4\\operatorname{tr}(XY)}$．\n\n$X=aH+bE+cF$ とすると\n\\[K(X,X)=8(a^2+bc)=8a^2+2(b+c)^2-2(b-c)^2.\\]\nよって，正の固有値は $\\boldsymbol2$ 個，負の固有値は $\\boldsymbol1$ 個である．"
    }
   ],
   "idea": {
-   "tex": "(1) $A=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ の固有値 $\\pm\\mu$（$\\mu^2=-\\det A=a^2+bc$）．$F_A$ の固有値は差 $0,\\pm2\\mu$．\n(2) $\\det A=-4$ と $1$．\n(3) 両辺とも双線形かつ対称で，基底上の値 $K(H,H)=8$，$K(E,F)=4$ などを比べる．"
+   "tex": "基底の間の交換子 $HE-EH=2E$，$HF-FH=-2F$，$EF-FE=H$ から，$T_A$ の表現行列が書ける．$\\operatorname{tr}(T_A^2)$ は固有値の2乗の和なので，(1) から読み取れる．"
   },
   "methods": [],
   "tags": [
@@ -10200,23 +10258,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "和が恒等写像になる3つの射影 $p_1+p_2+p_3=I$ は互いに直交（トレース＝階数）",
-  "topic": "和が恒等写像になる3つの射影 $p_1+p_2+p_3=I$ は互いに直交（トレース＝階数）",
+  "theme": "和が恒等変換になる射影",
+  "topic": "和が恒等変換になる射影",
   "statement": {
-   "tex": "$V$ を $n$ 次元複素ベクトル空間とする．\n\\begin{enumerate}\n  \\item 射影 $p$（$p^2=p$）について $\\mathrm{tr}\\,p=\\mathrm{rank}\\,p$ を示せ．\n  \\item 射影 $p_1,p_2,p_3$ が $p_1+p_2+p_3=I$ を満たすなら，$V=\\mathrm{Im}p_1\\oplus\\mathrm{Im}p_2\\oplus\\mathrm{Im}p_3$ かつ $p_ip_j=0$（$i\\ne j$）を示せ．\n  \\item 射影 $p,q$ について，$p+q$ が射影 $\\iff pq=qp=0$ を示せ．\n  \\item 3つの相異なる固有値 $\\alpha,\\beta,\\gamma$ をもつ対角化可能な $f$ を $f=\\alpha p_1+\\beta p_2+\\gamma p_3$ と表すときの $p_i$ を $f$ の多項式で書け．\n\\end{enumerate}"
+   "tex": "$V$ を $n$ 次元の複素ベクトル空間とし，$V$ の線形変換 $p$ で $p^2=p$ をみたすものを射影という．\n\\begin{enumerate}\n\\item 射影 $p$ について，$\\operatorname{tr}p=\\operatorname{rank}p$ を示せ．\n\\item 射影 $p_1,p_2,p_3$ が $p_1+p_2+p_3=I$ をみたすなら，$i\\ne j$ のとき $p_ip_j=0$ であることを示せ．\n\\item 射影 $p,q$ について，$p+q$ が射影であることと，$pq=qp=0$ は同値であることを示せ．\n\\item 対角化可能な線形変換 $f$ の，異なる固有値の全体が $\\alpha,\\beta,\\gamma$ であるとする．$f=\\alpha p_1+\\beta p_2+\\gamma p_3$，$p_1+p_2+p_3=I$ となる射影 $p_1,p_2,p_3$ を，$f$ の多項式で1組表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $p_1=\\dfrac{(f-\\beta)(f-\\gamma)}{(\\alpha-\\beta)(\\alpha-\\gamma)}$ など"
+   "tex": "(1)(2)(3) 証明 (4) $p_1=\\dfrac{(f-\\beta I)(f-\\gamma I)}{(\\alpha-\\beta)(\\alpha-\\gamma)}$，$p_2=\\dfrac{(f-\\gamma I)(f-\\alpha I)}{(\\beta-\\gamma)(\\beta-\\alpha)}$，$p_3=\\dfrac{(f-\\alpha I)(f-\\beta I)}{(\\gamma-\\alpha)(\\gamma-\\beta)}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $p$ は固有値 $0,1$ で対角化可能．\n(2) トレースをとって $\\sum\\mathrm{rank}p_i=n$．$V=\\sum\\mathrm{Im}p_i$ なので直和．$p_j\\boldsymbol v=\\sum_ip_ip_j\\boldsymbol v$ の分解の一意性から $p_ip_j=0$．\n(3) $(p+q)^2=p+q\\iff pq+qp=0$．左右から $p$ を掛けて $pq=qp$，$2pq=0$．"
+    "tex": "(1) $v=p(v)+(v-p(v))$ で，$p(v-p(v))=0$ だから，$V=\\operatorname{Im}p+\\operatorname{Ker}p$．$v=p(u)$ が $\\operatorname{Ker}p$ にも入れば，$v=p(u)=p^2(u)=p(v)=0$ なので，和は直和である．$\\operatorname{Im}p$ の上で $p$ は恒等写像，$\\operatorname{Ker}p$ の上では $0$ なので，それぞれの基底を合わせた基底で，$p$ は，$1$ が $\\operatorname{rank}p$ 個，$0$ が残りの個数だけ並ぶ対角行列になる．よって $\\operatorname{tr}p=\\operatorname{rank}p$．\n\n(2) $V_i=\\operatorname{Im}p_i$ とする．$v=p_1(v)+p_2(v)+p_3(v)$ なので，$V=V_1+V_2+V_3$．また，(1) から\n\\[\\dim V_1+\\dim V_2+\\dim V_3=\\operatorname{tr}(p_1+p_2+p_3)=\\operatorname{tr}I=n=\\dim V.\\]\nよって，和は直和である．$v\\in V$ に対し，$w=p_j(v)\\in V_j$ を2通りに表すと\n\\[w=p_1(w)+p_2(w)+p_3(w),\\qquad w=w\\ (\\in V_j).\\]\n直和での表し方は1通りなので，$i\\ne j$ なら $p_i(w)=0$，すなわち $p_ip_j(v)=0$．よって $p_ip_j=0$．\n\n(3) $(p+q)^2=p+q+pq+qp$ なので，$p+q$ が射影であることは，$pq+qp=0$ と同値である．$pq=qp=0$ なら，これは成り立つ．\n\n逆に $pq+qp=0$ とする．左から $p$ を掛けて $pq+pqp=0$，右から $p$ を掛けて $pqp+qp=0$．よって $pq=-pqp=qp$ となり，$2pq=0$．したがって $pq=qp=0$．\n\n(4)\n\\[\\boldsymbol{p_1=\\frac{(f-\\beta I)(f-\\gamma I)}{(\\alpha-\\beta)(\\alpha-\\gamma)}},\\quad\\boldsymbol{p_2=\\frac{(f-\\gamma I)(f-\\alpha I)}{(\\beta-\\gamma)(\\beta-\\alpha)}},\\]\n\\[\\boldsymbol{p_3=\\frac{(f-\\alpha I)(f-\\beta I)}{(\\gamma-\\alpha)(\\gamma-\\beta)}}\\]\nとおく．$V$ は $\\alpha,\\beta,\\gamma$ の固有空間の直和である．$\\alpha$ の固有空間の上では，$f=\\alpha I$ なので，$p_1$ は恒等写像，$p_2,p_3$ は $0$ である．$\\beta,\\gamma$ の固有空間でも同じように，それぞれ $p_2,p_3$ だけが恒等写像で，残りは $0$ である．よって，どの固有空間の上でも $p_i^2=p_i$，$p_1+p_2+p_3=I$，$f=\\alpha p_1+\\beta p_2+\\gamma p_3$ が成り立ち，$V$ 全体でも成り立つ．"
    }
   ],
   "idea": {
-   "tex": "(1) $p$ は固有値 $0,1$ で対角化可能．\n(2) トレースをとって $\\sum\\mathrm{rank}p_i=n$．$V=\\sum\\mathrm{Im}p_i$ なので直和．$p_j\\boldsymbol v=\\sum_ip_ip_j\\boldsymbol v$ の分解の一意性から $p_ip_j=0$．\n(3) $(p+q)^2=p+q\\iff pq+qp=0$．左右から $p$ を掛けて $pq=qp$，$2pq=0$．"
+   "tex": "射影ではトレースと階数が等しいので，$p_1+p_2+p_3=I$ のトレースをとると，像の次元の和が $n$ になる．像の和が全体になることと合わせると直和で，分解の一意性から積が $0$ であることが分かる．"
   },
   "methods": [],
   "tags": [
@@ -10905,23 +10963,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "実行列の実平方根の存在：$-E_2$ にはあり，$\\mathrm{diag}(-1,1)$ と $J_2(-1)$ にはない",
-  "topic": "実行列の実平方根の存在：$-E_2$ にはあり，$\\mathrm{diag}(-1,1)$ と $J_2(-1)$ にはない",
+  "theme": "2乗すると与えられた行列になる実行列",
+  "topic": "2乗すると与えられた行列になる実行列",
   "statement": {
-   "tex": "実行列 $A$ について，$B^2=A$ を満たす実行列 $B$ の存在を調べる．\n\\begin{enumerate}\n  \\item $A=-E_2$ のとき，実平方根を1つ求めよ．\n  \\item $A=\\mathrm{diag}(-1,1)$ のとき実平方根がないことを示せ．\n  \\item $A=J_2(-1)=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}$ のとき実平方根がないことを示せ．\n  \\item 実固有値がすべて正で対角化可能な実行列は実平方根をもつこと，および，任意の対角化可能な実行列（固有値が実数）は実立方根をもつことを示せ．\n\\end{enumerate}"
+   "tex": "実正方行列 $A$ に対し，$B^2=A$ をみたす実行列 $B$ を，$A$ の実平方根という．$E$ を2次の単位行列とし，$J=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}$ とする．\n\\begin{enumerate}\n\\item $A$ が，実数の範囲で対角化できるとする．$A$ が実平方根をもつことと，$A$ の負の固有値の重複度がすべて偶数であることは，同値であることを示せ．\n\\item $J$ は実平方根をもたないことを示せ．\n\\item 4次の行列 $\\begin{pmatrix}J&O\\\\O&J\\end{pmatrix}$ の実平方根を1つ求めよ．\n\\item $n\\ge2$ とし，$N$ を，対角成分の1つ上の成分が $1$，ほかが $0$ の $n$ 次の行列とする．$B^2=N$ をみたす複素行列 $B$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$　(2)(3)(4) 証明"
+   "tex": "(1)(2)(4) 証明 (3) 例：$\\begin{pmatrix}O&J\\\\E&O\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\det(B)^2=\\det A=-1<0$．\n(3) $B$ の固有値は $\\pm i$ の組（実行列なので共役対）で，相異なるから $B$ は $\\mathbb C$ 上対角化可能．すると $B^2$ も対角化可能だが $J_2(-1)$ は対角化不可能．\n(4) $A=P\\,\\mathrm{diag}(\\lambda_i)P^{-1}$ に対し $P\\,\\mathrm{diag}(\\sqrt{\\lambda_i})P^{-1}$，$P\\,\\mathrm{diag}(\\sqrt[3]{\\lambda_i})P^{-1}$．"
+    "tex": "(1) $B$ を実平方根とする．$AB=B^3=BA$ なので，$B$ は，$A$ の負の固有値 $\\lambda$ の固有空間 $V$（実ベクトル空間，次元は重複度 $m$）を保つ．$V$ の上での $B$ の行列式を $\\Delta$（実数）とすると，$V$ の上で $B^2=\\lambda$ なので，$\\Delta^2=\\lambda^m$．左辺は $0$ 以上で，$\\lambda<0$ だから，$m$ は偶数である．\n\n逆に，負の固有値の重複度がすべて偶数とする．$A=PDP^{-1}$（$P$ は実行列，$D$ は対角行列）で，$D$ は，$0$ 以上の対角成分と，負の $\\lambda$ による $\\lambda E$ の形の2次のブロックを並べたものとしてよい．$0$ 以上の $\\mu$ は $\\sqrt\\mu$ の2乗で，$\\lambda E=\\left\\{\\sqrt{-\\lambda}\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\right\\}^2$ なので，これらを並べた実行列 $C$ で $C^2=D$ となり，$PCP^{-1}$ は $A$ の実平方根である．\n\n(2) 実行列 $B$ が $B^2=J$ をみたすとする．$B$ の固有値の2乗は $J$ の固有値 $-1$ なので，$B$ の固有値は $\\pm i$ で，$B$ は実行列だから，$i$ と $-i$ が1つずつである．異なる固有値をもつので，$B$ は複素数の範囲で対角化でき，$B^2=J$ も対角化できる．しかし，$J$ の固有値は $-1$ だけで，$J\\ne-E$ だから，$J$ は対角化できない．これは矛盾である．\n\n(3) $\\begin{pmatrix}O&J\\\\E&O\\end{pmatrix}^2=\\begin{pmatrix}J&O\\\\O&J\\end{pmatrix}$ なので，$\\boldsymbol{\\begin{pmatrix}O&J\\\\E&O\\end{pmatrix}}$ は実平方根である．\n\n(4) $B^2=N$ とする．$N^n=O$ なので，$B^{2n}=O$ で，$B$ はべき零な $n$ 次の行列だから，$B^n=O$．$n\\ge2$ から $2n-2\\ge n$ なので，$N^{n-1}=B^{2n-2}=O$．しかし，$N^{n-1}$ の $(1,n)$ 成分は $1$ なので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\det(B)^2=\\det A=-1<0$．\n(3) $B$ の固有値は $\\pm i$ の組（実行列なので共役対）で，相異なるから $B$ は $\\mathbb C$ 上対角化可能．すると $B^2$ も対角化可能だが $J_2(-1)$ は対角化不可能．\n(4) $A=P\\,\\mathrm{diag}(\\lambda_i)P^{-1}$ に対し $P\\,\\mathrm{diag}(\\sqrt{\\lambda_i})P^{-1}$，$P\\,\\mathrm{diag}(\\sqrt[3]{\\lambda_i})P^{-1}$．"
+   "tex": "$B^2=A$ なら $B$ は $A$ と可換なので，$A$ の固有空間を保つ．その上で行列式を比べる．"
   },
   "methods": [],
   "tags": [
@@ -10999,8 +11057,8 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "反可換な対合 $F^2=G^2=I$，$FG=-GF$ の標準形とクリフォード関係",
-  "topic": "反可換な対合 $F^2=G^2=I$，$FG=-GF$ の標準形とクリフォード関係",
+  "theme": "$F^2=G^2=I$，$FG=-GF$ をみたす線形変換",
+  "topic": "$F^2=G^2=I$，$FG=-GF$ をみたす線形変換",
   "statement": {
    "tex": "$V$ を有限次元実ベクトル空間，$F,G$ を $F^2=G^2=I$，$FG=-GF$ を満たす線形変換とする．\n\\begin{enumerate}\n  \\item $F$ の固有値 $\\pm1$ の固有空間を $W_\\pm$ とすると $V=W_+\\oplus W_-$ で，$G$ は $W_+$ と $W_-$ を入れ替えることを示せ．\n  \\item $\\dim V$ は偶数で $\\dim W_+=\\dim W_-$ を示せ．\n  \\item 適当な基底で $F=\\begin{pmatrix}E_m&O\\\\O&-E_m\\end{pmatrix}$，$G=\\begin{pmatrix}O&E_m\\\\E_m&O\\end{pmatrix}$ と表せることを示せ．\n  \\item $H=FG$ について $H^2=-I$ を示し，$F,G,H$ が互いに反可換であることを確かめよ．\n\\end{enumerate}"
   },
@@ -11011,11 +11069,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol v=\\frac{\\boldsymbol v+F\\boldsymbol v}2+\\frac{\\boldsymbol v-F\\boldsymbol v}2$．$F(G\\boldsymbol w)=-GF\\boldsymbol w=-G\\boldsymbol w$（$\\boldsymbol w\\in W_+$）．\n(2) $G$ は全単射で $W_+\\to W_-$ に同型を与える．\n(3) $W_+$ の基底 $\\boldsymbol w_i$ と $G\\boldsymbol w_i$．\n(4) $(FG)^2=FGFG=-F^2G^2=-I$．$FH=FFG=G$，$HF=FGF=-F^2G=-G$．"
+    "tex": "(1) $v\\in V$ に対し $v_\\pm=\\frac12(v\\pm Fv)$ とおくと，$v=v_++v_-$．$F^2=I$ から $Fv_\\pm=\\frac12(Fv\\pm v)=\\pm v_\\pm$ なので，$v_\\pm\\in W_\\pm$．また，$w\\in W_+\\cap W_-$ なら $w=Fw=-w$ で，$w=0$．よって $V=W_+\\oplus W_-$．\n\n$w\\in W_\\pm$ なら $F(Gw)=-G(Fw)=\\mp Gw$ なので，$G(W_+)\\subset W_-$，$G(W_-)\\subset W_+$．後の式に $G$ を施すと，$G^2=I$ から $W_-\\subset G(W_+)$．よって $G(W_+)=W_-$ で，同様に $G(W_-)=W_+$．\n\n(2) $G^2=I$ なので $G$ は単射である．(1) から，$G$ を $W_+$ に制限したものは，$W_+$ から $W_-$ への同型写像なので，$\\dim W_+=\\dim W_-$．この値を $m$ とすると，$\\dim V=\\dim W_++\\dim W_-=2m$ は偶数である．\n\n(3) $W_+$ の基底 $w_1,\\dots,w_m$ をとる．(2) から $Gw_1,\\dots,Gw_m$ は $W_-$ の基底で，(1) から $w_1,\\dots,w_m,Gw_1,\\dots,Gw_m$ は $V$ の基底である．この基底について\n\\[Fw_i=w_i,\\quad F(Gw_i)=-Gw_i,\\quad G(w_i)=Gw_i,\\quad G(Gw_i)=w_i\\]\nなので，表現行列は $F=\\begin{pmatrix}E_m&O\\\\O&-E_m\\end{pmatrix}$，$G=\\begin{pmatrix}O&E_m\\\\E_m&O\\end{pmatrix}$ となる．\n\n(4) $GF=-FG$ を使う．\n\\[H^2=F(GF)G=-F(FG)G=-F^2G^2=-I.\\]\n$F$ と $G$ は仮定から反可換である．また\n\n・$FH=F^2G=G$，$HF=F(GF)=-F^2G=-G$ なので，$FH=-HF$．\n\n・$HG=FG^2=F$，$GH=(GF)G=-FG^2=-F$ なので，$GH=-HG$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\boldsymbol v=\\frac{\\boldsymbol v+F\\boldsymbol v}2+\\frac{\\boldsymbol v-F\\boldsymbol v}2$．$F(G\\boldsymbol w)=-GF\\boldsymbol w=-G\\boldsymbol w$（$\\boldsymbol w\\in W_+$）．\n(2) $G$ は全単射で $W_+\\to W_-$ に同型を与える．\n(3) $W_+$ の基底 $\\boldsymbol w_i$ と $G\\boldsymbol w_i$．\n(4) $(FG)^2=FGFG=-F^2G^2=-I$．$FH=FFG=G$，$HF=FGF=-F^2G=-G$．"
+   "tex": "反可換なら，$G$ は $F$ の固有値 $1$ の固有ベクトルを，固有値 $-1$ の固有ベクトルに移す．そこで，片方の固有空間の基底を選び，もう片方の基底を $G$ で作れば，$F$ と $G$ が同時に簡単な形になる．"
   },
   "methods": [],
   "tags": [
@@ -11940,23 +11998,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathrm{Ker}f=\\mathrm{Im}f^2$ を満たす変換：$f^3=0$ とジョルダン細胞がすべてサイズ 3",
-  "topic": "$\\mathrm{Ker}f=\\mathrm{Im}f^2$ を満たす変換：$f^3=0$ とジョルダン細胞がすべてサイズ 3",
+  "theme": "$\\mathrm{Ker}f=\\mathrm{Im}f^m$ となる線形変換",
+  "topic": "$\\mathrm{Ker}f=\\mathrm{Im}f^m$ となる線形変換",
   "statement": {
-   "tex": "$V$ を $\\{0\\}$ でない有限次元複素ベクトル空間，$f$ を $\\mathrm{Ker}f=\\mathrm{Im}f^2$ を満たす線形変換とする．\n\\begin{enumerate}\n  \\item $f^3=0$ を示せ．\n  \\item $\\mathrm{Ker}f^2=\\mathrm{Im}f$ を示せ．\n  \\item $f$ のジョルダン細胞はすべてサイズ $3$ であることを示し，$\\dim V$ が $3$ の倍数であることを導け．\n  \\item $\\dim V=6$ のとき，適当な基底で $f$ の表現行列を書け．\n\\end{enumerate}"
+   "tex": "$V$ を，体 $K$ 上の $n$ 次元ベクトル空間（$n\\ge1$），$m$ を正の整数とし，$f:V\\to V$ を，$\\operatorname{Ker}f=\\operatorname{Im}f^m$ をみたす線形変換とする．$r=\\dim\\operatorname{Ker}f$ とおく．\n\\begin{enumerate}\n\\item $f^{m+1}=0$ であり，$r\\ge1$ であることを示せ．\n\\item $f^mw_1,\\dots,f^mw_r$ が $\\operatorname{Ker}f$ の基底となるように $w_1,\\dots,w_r\\in V$ をとる．$f^jw_i$（$0\\le j\\le m$，$1\\le i\\le r$）は $V$ の基底であり，$n=(m+1)r$ であることを示せ．\n\\item $0\\le j\\le m+1$ のとき，$\\operatorname{Ker}f^j=\\operatorname{Im}f^{m+1-j}$ であることを示せ．ただし，$f^0$ は恒等写像とする．また，線形変換 $h:V\\to V$ が $h^{m+1}=0$，$\\dim\\operatorname{Ker}h=\\dfrac n{m+1}$ をみたすなら，$\\operatorname{Ker}h=\\operatorname{Im}h^m$ であることを示せ．\n\\item $fg=gf$ となる線形変換 $g:V\\to V$ の全体のなすベクトル空間の次元を，$n,m$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $J_3(0)\\oplus J_3(0)$"
+   "tex": "(1)(2)(3) 証明 (4) $\\dfrac{n^2}{m+1}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f^3(V)=f(\\mathrm{Im}f^2)=f(\\mathrm{Ker}f)=0$．\n(3) $f$ はべき零．サイズ $k_i$ の細胞の個数を数えると $\\dim\\mathrm{Ker}f=$ 細胞の個数，$\\dim\\mathrm{Im}f^2=$ サイズ $3$（$\\le3$ なので $=3$ のもの）の細胞の個数．等しいのですべてサイズ $3$．\n(2) サイズ 3 の細胞ごとに $\\mathrm{Ker}f^2=\\mathrm{Im}f$（2 次元）．\n(4) 各細胞の基底 $f^2\\boldsymbol w,f\\boldsymbol w,\\boldsymbol w$．"
+    "tex": "線形変換 $h$ と $j\\ge0$ について，$h^j$ は $\\operatorname{Ker}h^{j+1}$ を $\\operatorname{Ker}h$ に移し，その制限の核は $\\operatorname{Ker}h^j$ なので，$\\dim\\operatorname{Ker}h^{j+1}-\\dim\\operatorname{Ker}h^j\\le\\dim\\operatorname{Ker}h$ である．$\\cdots(*)$\n\n(1) $f^{m+1}(V)=f(\\operatorname{Im}f^m)=f(\\operatorname{Ker}f)=\\{0\\}$ である．$r=0$ なら $f$ は単射で，$f^{m+1}$ も単射となり，$V\\ne\\{0\\}$ に反する．\n\n(2) $\\sum_{j,i}c_{ji}f^jw_i=0$ で，$0$ でない $c_{ji}$ があるとする．$c_{ji}\\ne0$ となる $i$ がある最小の $j$ を $j_0$ とし，両辺に $f^{m-j_0}$ を施すと，$f^{m+1}=0$ から $\\sum_ic_{j_0i}f^mw_i=0$ となる．$f^mw_i$ は1次独立なので，すべての $c_{j_0i}=0$ となって矛盾する．よって，$(m+1)r$ 個のベクトル $f^jw_i$ は1次独立で，$n\\ge(m+1)r$ である．一方，$V=\\operatorname{Ker}f^{m+1}$ なので，$(*)$ を $j=0,\\dots,m$ について加えると，$n\\le(m+1)r$ である．よって，$n=(m+1)r$ で，$f^jw_i$ は $V$ の基底である．\n\n(3) $V$ の元を $v=\\sum_{l,i}c_{li}f^lw_i$ と表す．$f^jv=\\sum_{l\\le m-j}\\sum_ic_{li}f^{l+j}w_i$ で，現れるベクトルは基底の一部なので，$f^jv=0$ は，$l\\le m-j$ のすべての $c_{li}$ が $0$ であること，すなわち，$v$ が $f^lw_i$（$l\\ge m+1-j$）の1次結合であることと同値である．これらの1次結合の全体は $\\operatorname{Im}f^{m+1-j}$ なので，示された．\n\n$h$ が条件をみたすとする．$V=\\operatorname{Ker}h^{m+1}$ なので，$(*)$ を加えると $n\\le(m+1)\\dim\\operatorname{Ker}h=n$ となり，$(*)$ の等号がすべての $j=0,\\dots,m$ で成り立つ．$j=m$ のとき，等号は，$h^m$ が $V=\\operatorname{Ker}h^{m+1}$ を $\\operatorname{Ker}h$ の全体に移すことを意味するので，$\\operatorname{Im}h^m=\\operatorname{Ker}h$ である．\n\n(4) $fg=gf$ なら，$g(f^jw_i)=f^j(gw_i)$ なので，$g$ は $gw_1,\\dots,gw_r$ で決まる．逆に，$v_1,\\dots,v_r\\in V$ を任意にとり，$g(f^jw_i)=f^jv_i$（$0\\le j\\le m$）で線形変換 $g$ を定めると，$j<m$ のとき $g(f\\cdot f^jw_i)=f^{j+1}v_i=f(g(f^jw_i))$ で，$j=m$ のとき，$g(f^{m+1}w_i)=0=f^{m+1}v_i=f(g(f^mw_i))$ なので，$gf=fg$ である．よって，$g$ の全体は $V^r$ と同型で，次元は $rn=\\boldsymbol{\\frac{n^2}{m+1}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f^3(V)=f(\\mathrm{Im}f^2)=f(\\mathrm{Ker}f)=0$．\n(3) $f$ はべき零．サイズ $k_i$ の細胞の個数を数えると $\\dim\\mathrm{Ker}f=$ 細胞の個数，$\\dim\\mathrm{Im}f^2=$ サイズ $3$（$\\le3$ なので $=3$ のもの）の細胞の個数．等しいのですべてサイズ $3$．\n(2) サイズ 3 の細胞ごとに $\\mathrm{Ker}f^2=\\mathrm{Im}f$（2 次元）．\n(4) 各細胞の基底 $f^2\\boldsymbol w,f\\boldsymbol w,\\boldsymbol w$．"
+   "tex": "(2) では，1次関係式に $f$ の累乗を掛けて1次独立性を示し，$\\dim\\operatorname{Ker}f^{j+1}-\\dim\\operatorname{Ker}f^j\\le r$ から個数を比べる．(4) では，$g$ が $w_1,\\dots,w_r$ の行き先で決まることを使う．"
   },
   "methods": [],
   "tags": [
@@ -12927,23 +12985,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$V=W_1+W_2$（直和でない）不変部分空間：最小多項式は最小公倍元，固有多項式は $\\chi_V\\chi_{W_1\\cap W_2}=\\chi_{W_1}\\chi_{W_2}$",
-  "topic": "$V=W_1+W_2$（直和でない）不変部分空間：最小多項式は最小公倍元，固有多項式は $\\chi_V\\chi_{W_1\\cap W_2}=\\chi_{W_1}\\chi_{W_2}$",
+  "theme": "2つの不変部分空間の和と線形変換",
+  "topic": "2つの不変部分空間の和と線形変換",
   "statement": {
-   "tex": "$f$ を有限次元複素ベクトル空間 $V$ の線形変換，$W_1,W_2$ を $f$ 不変部分空間で $V=W_1+W_2$ とする．\n\\begin{enumerate}\n  \\item $f$ の最小多項式は $f|_{W_1},f|_{W_2}$ の最小多項式の最小公倍元であることを示せ．\n  \\item $W_{12}=W_1\\cap W_2$ とするとき，固有多項式について $\\chi_f\\cdot\\chi_{f|W_{12}}=\\chi_{f|W_1}\\cdot\\chi_{f|W_2}$ を示せ．\n  \\item $V=\\mathbb C^3$，$f=\\begin{pmatrix}1&1&0\\\\0&1&0\\\\0&0&2\\end{pmatrix}$，$W_1=\\langle\\boldsymbol e_1,\\boldsymbol e_3\\rangle$，$W_2=\\langle\\boldsymbol e_1,\\boldsymbol e_2\\rangle$ で (1)(2) を確かめよ．\n\\end{enumerate}"
+   "tex": "$V$ を有限次元複素ベクトル空間，$f$ を $V$ の線形変換とし，$W_1,W_2$ を，$f(W_i)\\subset W_i$，$V=W_1+W_2$ をみたす部分空間とする．$W=W_1\\cap W_2$ とし，$f$ の $W_1,W_2,W$ への制限を $f_1,f_2,f_0$ とする．線形変換 $g$ の固有多項式を $\\chi_g$，最小多項式を $m_g$ と書く（$0$ 次元の空間では，どちらも $1$ とする）．\n\\begin{enumerate}\n\\item $m_f$ は，$m_{f_1}$ と $m_{f_2}$ の最小公倍元であることを示せ．\n\\item $\\chi_f$ を，$\\chi_{f_1},\\chi_{f_2},\\chi_{f_0}$ で表せ．\n\\item $f$ が対角化可能であることと，$f_1$ と $f_2$ がどちらも対角化可能であることは，同値であることを示せ．\n\\item $f_1,f_2,f_0$ のジョルダン標準形はそれぞれ一致するが，$f$ のジョルダン標準形は異なるような，2組の例 $(V,f,W_1,W_2)$ を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $f|_{W_1}$：$(x-1)(x-2)$，$f|_{W_2}$：$(x-1)^2$，$W_{12}=\\langle\\boldsymbol e_1\\rangle$：$x-1$；$\\chi_f=(x-1)^2(x-2)$"
+   "tex": "(1)(3) 証明 (2) $\\chi_f=\\dfrac{\\chi_{f_1}\\chi_{f_2}}{\\chi_{f_0}}$ (4) 例：$V=\\mathbb C^4$，$W_1=\\langle e_1,e_2,e_3\\rangle$ とし，1組目は $f(e_2)=f(e_4)=e_1$，$f(e_1)=f(e_3)=0$，$W_2=\\langle e_1,e_4\\rangle$，2組目は $f(e_2)=e_1$，$f(e_4)=e_3$，$f(e_1)=f(e_3)=0$，$W_2=\\langle e_3,e_4\\rangle$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $P=\\mathrm{lcm}$ は $W_1,W_2$ を消すので $V$ を消す．逆に $f$ の最小多項式は各制限を消す．\n(2) 完全列 $0\\to W_{12}\\to W_1\\oplus W_2\\to V\\to0$（$(w_1,w_2)\\mapsto w_1-w_2$）は $f$ と可換．固有多項式は短完全列で乗法的．\n(3) $(x-1)^2(x-2)\\cdot(x-1)=(x-1)(x-2)\\cdot(x-1)^2$．"
+    "tex": "(1) 多項式 $P$ について，$V=W_1+W_2$ なので，$P(f)=0$ は，$P(f)$ が $W_1$ と $W_2$ の上で $0$ であること，すなわち $P(f_1)=0$ かつ $P(f_2)=0$ と同値である．これは，$P$ が $m_{f_1}$ と $m_{f_2}$ の公倍元であることと同値なので，最高次の係数が $1$ で次数が最小のものを考えて，$m_f$ は $m_{f_1}$ と $m_{f_2}$ の最小公倍元である．\n\n(2) $W$ の基底 $\\mathcal B_0$ に $\\mathcal B_1$ を加えて $W_1$ の基底，$\\mathcal B_2$ を加えて $W_2$ の基底とする．$\\mathcal B_0\\cup\\mathcal B_1\\cup\\mathcal B_2$ は $V$ を張り，$\\dim V=\\dim W_1+\\dim W_2-\\dim W$ と同じ個数なので，$V$ の基底である．$W,W_1,W_2$ は $f$ で保たれるので，この基底についての $f$ の行列は\n\\[\\begin{pmatrix}A_0&*&*\\\\O&A_1&O\\\\O&O&A_2\\end{pmatrix}\\]\nの形で，$f_0,f_1,f_2$ の行列は，それぞれ $A_0$，$\\begin{pmatrix}A_0&*\\\\O&A_1\\end{pmatrix}$，$\\begin{pmatrix}A_0&*\\\\O&A_2\\end{pmatrix}$ である．$A_i$ の固有多項式を $\\chi_i$ とすると，$\\chi_f=\\chi_0\\chi_1\\chi_2$，$\\chi_{f_1}=\\chi_0\\chi_1$，$\\chi_{f_2}=\\chi_0\\chi_2$，$\\chi_{f_0}=\\chi_0$ なので，$\\boldsymbol{\\chi_f=\\frac{\\chi_{f_1}\\chi_{f_2}}{\\chi_{f_0}}}$ である．\n\n(3) 対角化可能であることは，最小多項式が重根をもたないことと同値である．(1) から，$m_f$ が重根をもたないことは，$m_{f_1}$ と $m_{f_2}$ がどちらも重根をもたないことと同値なので，示された．\n\n(4) $\\boldsymbol{V=\\mathbb C^4}$，$\\boldsymbol{W_1=\\langle e_1,e_2,e_3\\rangle}$ とし，$f(e_1)=f(e_3)=0$ とする．\n\n\\textbf{1組目}：$\\boldsymbol{f(e_2)=f(e_4)=e_1}$，$\\boldsymbol{W_2=\\langle e_1,e_4\\rangle}$．\\textbf{2組目}：$\\boldsymbol{f(e_2)=e_1}$，$\\boldsymbol{f(e_4)=e_3}$，$\\boldsymbol{W_2=\\langle e_3,e_4\\rangle}$．\n\nどちらも，$W_1,W_2$ は $f$ で保たれ，$V=W_1+W_2$ で，$W$ は，1組目では $\\langle e_1\\rangle$，2組目では $\\langle e_3\\rangle$ である．固有値はすべて $0$ で，$f_1$ の細胞の大きさは $2,1$，$f_2$ は $2$，$f_0$ は $1$ なので，ジョルダン標準形はそれぞれ一致する．$f$ の像は，1組目では $\\langle e_1\\rangle$，2組目では $\\langle e_1,e_3\\rangle$ で，次元が異なるので，$f$ のジョルダン標準形は異なる（細胞の大きさは，$2,1,1$ と $2,2$ である）．"
    }
   ],
   "idea": {
-   "tex": "(1) $P=\\mathrm{lcm}$ は $W_1,W_2$ を消すので $V$ を消す．逆に $f$ の最小多項式は各制限を消す．\n(2) 完全列 $0\\to W_{12}\\to W_1\\oplus W_2\\to V\\to0$（$(w_1,w_2)\\mapsto w_1-w_2$）は $f$ と可換．固有多項式は短完全列で乗法的．\n(3) $(x-1)^2(x-2)\\cdot(x-1)=(x-1)(x-2)\\cdot(x-1)^2$．"
+   "tex": "(2) では，$W$ の基底を，$W_1$ の基底と $W_2$ の基底に延長する．(4) では，べき零な線形変換で，$W$ が，$f_1$ の像に含まれるものと含まれないものを作る．"
   },
   "methods": [],
   "tags": [
@@ -13350,23 +13408,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "交絡空間 $\\{\\varphi\\mid\\varphi f=g\\varphi\\}$ の次元：対角化可能なら $\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$，$J_2$ と $J_3$ では $2$",
-  "topic": "交絡空間 $\\{\\varphi\\mid\\varphi f=g\\varphi\\}$ の次元：対角化可能なら $\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$，$J_2$ と $J_3$ では $2$",
+  "theme": "2つの線形変換と両立する線形写像の空間",
+  "topic": "2つの線形変換と両立する線形写像の空間",
   "statement": {
-   "tex": "複素有限次元空間の線形変換 $f:V\\to V$，$g:W\\to W$ に対し $\\mathcal H=\\{\\varphi:V\\to W\\mid\\varphi f=g\\varphi\\}$ とする．\n\\begin{enumerate}\n  \\item $f,g$ が共通の固有値をもたなければ $\\mathcal H=0$ を示せ．\n  \\item $f,g$ が対角化可能なら $\\dim\\mathcal H=\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$（$m$ は固有値の重複度）を示し，$f=\\mathrm{diag}(1,1,2)$，$g=\\mathrm{diag}(1,2,2)$ の場合を求めよ．\n  \\item $f=J_2(0)$，$g=J_3(0)$ のとき $\\dim\\mathcal H$ を求めよ．\n\\end{enumerate}"
+   "tex": "$V,W$ を $0$ でない有限次元の複素ベクトル空間，$f$ を $V$ の線形変換，$g$ を $W$ の線形変換とし\n\\[\\mathcal H(f,g)=\\{\\varphi:V\\to W\\mid\\varphi\\text{ は線形で }\\varphi f=g\\varphi\\}\\]\nとおく．\n\\begin{enumerate}\n\\item $f$ と $g$ が共通の固有値をもたなければ，$\\mathcal H(f,g)=0$ であることを示せ．\n\\item $f,g$ がどちらも対角化可能なとき，$\\dim\\mathcal H(f,g)$ を，$f,g$ の固有値の重複度で表せ．\n\\item $f,g$ が，それぞれ，固有値 $\\lambda$ の $p$ 次と $q$ 次の1つのジョルダン細胞で表されるとき，$\\dim\\mathcal H(f,g)$ を求めよ．\n\\item $\\dim\\mathcal H(f,f)\\ge\\dim V$ であることを示し，等号が成り立つための条件を，$f$ のジョルダン標準形で述べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $4$　(3) $2$"
+   "tex": "(1) 証明 (2) $\\displaystyle\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)$（$m_f(\\lambda),m_g(\\lambda)$ は固有値 $\\lambda$ の重複度，和は共通の固有値についてとる） (3) $\\min\\{p,q\\}$ (4) 証明，どの固有値についてもジョルダン細胞が1つだけであること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\chi_f(g)\\varphi=\\varphi\\chi_f(f)=0$ で $\\chi_f(g)$ は可逆（$g$ の固有値は $\\chi_f$ の根でない）．\n(2) 固有空間分解に沿って $\\varphi$ は $V_\\lambda\\to W_\\lambda$ のブロック．$2\\cdot1+1\\cdot2$．\n(3) $\\varphi=(\\varphi_{ij})$ を $3\\times2$ 行列として $\\varphi J_2=J_3\\varphi$ を成分で解くと $\\varphi=\\begin{pmatrix}a&b\\\\0&a\\\\0&0\\end{pmatrix}$（$J$ は上に 1 をもつジョルダン細胞）．よって 2 次元（一般に $\\min(2,3)$）．"
+    "tex": "$\\varphi f=g\\varphi$ なら，どの多項式 $h$ についても $\\varphi h(f)=h(g)\\varphi$ である．\n\n(1) $\\chi$ を $f$ の固有多項式とし，$\\varphi\\in\\mathcal H(f,g)$ とすると，ケイリー・ハミルトンの定理から $\\chi(g)\\varphi=\\varphi\\chi(f)=0$．$\\chi(g)$ の固有値は，$g$ の固有値 $\\mu$ による $\\chi(\\mu)$ で，$\\mu$ は $f$ の固有値でないから $0$ でない．よって $\\chi(g)$ は正則で，$\\varphi=0$．\n\n(2) $V=\\bigoplus_\\lambda V_\\lambda$，$W=\\bigoplus_\\mu W_\\mu$ を固有空間への分解とする．$v\\in V_\\lambda$ なら，$g\\varphi(v)=\\varphi(f(v))=\\lambda\\varphi(v)$ なので，$\\varphi(V_\\lambda)\\subset W_\\lambda$（$\\lambda$ が $g$ の固有値でなければ $W_\\lambda=0$）．逆に，線形写像 $V_\\lambda\\to W_\\lambda$ を固有値ごとに任意に選べば，$\\varphi f=g\\varphi$ をみたす．よって\n\\[\\dim\\mathcal H(f,g)=\\boldsymbol{\\sum_\\lambda m_f(\\lambda)m_g(\\lambda)}.\\]\n\n(3) $f,g$ から $\\lambda$ 倍を引いても条件は変わらないので，$\\lambda=0$ としてよい．$V$ は，$f^p=0$ で，あるベクトル $v$ により $v,f(v),\\dots,f^{p-1}(v)$ を基底にもつ．$\\varphi\\in\\mathcal H(f,g)$ は $\\varphi(f^i(v))=g^i(\\varphi(v))$ をみたすので，$w=\\varphi(v)$ で決まり，$g^pw=\\varphi(f^p(v))=0$ である．逆に，$g^pw=0$ となる $w$ に対し，$\\varphi(f^i(v))=g^iw$（$0\\le i<p$）で線形写像を定めると，$i<p-1$ では明らかに，$i=p-1$ では $g^pw=0$ から，$\\varphi f=g\\varphi$ をみたす．よって，$\\dim\\mathcal H(f,g)=\\dim\\ker g^p$ で，$g$ は $q$ 次のべき零なジョルダン細胞だから，これは $\\boldsymbol{\\min\\{p,q\\}}$ である．\n\n(4) $V$ を，ジョルダン細胞に対応する部分空間の直和に分ける．$\\varphi\\in\\mathcal H(f,f)$ は，各部分空間の間の写像の組に分かれ，条件もその組ごとの条件になる．固有値の異なる細胞の間では，(1) から $0$ である．固有値 $\\lambda$ の細胞の次数を $p_{\\lambda,1},p_{\\lambda,2},\\dots$ とすると，(3) から\n\\[\\dim\\mathcal H(f,f)=\\sum_\\lambda\\sum_{i,j}\\min\\{p_{\\lambda,i},p_{\\lambda,j}\\}\\ge\\sum_\\lambda\\sum_ip_{\\lambda,i}=\\dim V.\\]\n不等号では，$i\\ne j$ の項（どれも $1$ 以上）を除いた．よって，等号が成り立つのは，$i\\ne j$ の項がないとき，すなわち，\\textbf{どの固有値についてもジョルダン細胞が1つだけ}のときである．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\chi_f(g)\\varphi=\\varphi\\chi_f(f)=0$ で $\\chi_f(g)$ は可逆（$g$ の固有値は $\\chi_f$ の根でない）．\n(2) 固有空間分解に沿って $\\varphi$ は $V_\\lambda\\to W_\\lambda$ のブロック．$2\\cdot1+1\\cdot2$．\n(3) $\\varphi=(\\varphi_{ij})$ を $3\\times2$ 行列として $\\varphi J_2=J_3\\varphi$ を成分で解くと $\\varphi=\\begin{pmatrix}a&b\\\\0&a\\\\0&0\\end{pmatrix}$（$J$ は上に 1 をもつジョルダン細胞）．よって 2 次元（一般に $\\min(2,3)$）．"
+   "tex": "$\\varphi$ は，$f$ の多項式を $g$ の多項式に取りかえる．ジョルダン細胞の空間は，1つのベクトルとその像で張られるので，$\\varphi$ はそのベクトルの行き先だけで決まる．"
   },
   "methods": [],
   "tags": [
@@ -14666,23 +14724,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\min_{X\\text{ 対称}}\\mathrm{rank}(X+K)=\\frac{\\mathrm{rank}K}2$（$K$ 交代）：$\\mathrm{rank}(M-M^T)\\le2\\,\\mathrm{rank}M$，$K=\\begin{pmatrix}0&E\\\\-E&0\\end{pmatrix}$ で最小値 $n$",
-  "topic": "$\\min_{X\\text{ 対称}}\\mathrm{rank}(X+K)=\\frac{\\mathrm{rank}K}2$（$K$ 交代）：$\\mathrm{rank}(M-M^T)\\le2\\,\\mathrm{rank}M$，$K=\\begin{pmatrix}0&E\\\\-E&0\\end{pmatrix}$ で最小値 $n$",
+  "theme": "対称行列と交代行列の和の階数",
+  "topic": "対称行列と交代行列の和の階数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 実行列 $A,B$ について $\\mathrm{rank}A+\\mathrm{rank}B\\ge\\mathrm{rank}(A+B)$ を示せ．\n  \\item 任意の正方行列 $M$ で $\\mathrm{rank}(M-M^T)\\le2\\,\\mathrm{rank}M$ を示せ．\n  \\item $K=\\begin{pmatrix}0&E_n\\\\-E_n&0\\end{pmatrix}$ とし，$X$ が $2n$ 次実対称行列を動くとき $\\mathrm{rank}(X+K)$ の最小値を求めよ．\n\\end{enumerate}"
+   "tex": "行列はすべて $n$ 次の実行列とする．正則な $P$ を使うと，交代行列 $K$（${}^tK=-K$）は，${}^tPKP$ が，$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ をいくつかと，$0$ を対角線に並べた行列になるようにできる．対称行列 $S$ は，${}^tPSP$ が，$1$ を $p$ 個，$-1$ を $q$ 個，$0$ を $n-p-q$ 個並べた対角行列になるようにでき，$(p,q)$ は $S$ だけで決まる．これらを用いてよい．\n\\begin{enumerate}\n\\item どの行列 $M$ についても，$\\operatorname{rank}(M-{}^tM)\\le2\\operatorname{rank}M$ であることを示せ．\n\\item 交代行列 $K$ を固定し，$X$ が対称行列全体を動くとき，$\\operatorname{rank}(X+K)$ の最小値を，$\\operatorname{rank}K$ で表せ．\n\\item 対称行列 $S$ を固定し，$Y$ が交代行列全体を動くとき，$\\operatorname{rank}(S+Y)$ の最小値を，$p,q$ で表せ．\n\\item 対称行列 $S$ の固有値がすべて正なら，どの交代行列 $Y$ についても，$S+Y$ は正則で，$\\det(S+Y)>0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $n$（$X=\\mathrm{diag}(E,-E)$ で達成）"
+   "tex": "(1)(4) 証明 (2) $\\dfrac12\\operatorname{rank}K$ (3) $\\max\\{p,q\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $M=X+K$ なら $M-M^T=2K$ で $\\mathrm{rank}M\\ge n$．$X=\\mathrm{diag}(E,-E)$ で $M=\\begin{pmatrix}E&E\\\\-E&-E\\end{pmatrix}$，階数 $n$．"
+    "tex": "(1) $\\operatorname{rank}(A+B)\\le\\operatorname{rank}A+\\operatorname{rank}B$ と $\\operatorname{rank}{}^tM=\\operatorname{rank}M$ から，$\\operatorname{rank}(M-{}^tM)\\le2\\operatorname{rank}M$．（$A+B$ の列は，$A$ の列と $B$ の列の張る空間に属するので，はじめの不等式が成り立つ．）\n\n(2) $M=X+K$ とすると，$M-{}^tM=2K$ なので，(1) から $\\operatorname{rank}M\\ge\\frac12\\operatorname{rank}K$．逆に，$P$ を，${}^tPKP$ が用いてよい形になるようにとり，$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ が $r$ 個並ぶとすると，$\\operatorname{rank}K=2r$．$X_0$ を，これらのブロックの位置に $\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，ほかに $0$ を並べた対称行列とすると，$X_0+{}^tPKP$ は，階数 $1$ の $\\begin{pmatrix}1&1\\\\-1&-1\\end{pmatrix}$ を $r$ 個並べた行列で，階数は $r$ である．$X={}^tP^{-1}X_0P^{-1}$ は対称行列で，$\\operatorname{rank}(X+K)=r$．よって，最小値は $\\boldsymbol{\\frac12\\operatorname{rank}K}$．\n\n(3) $N$ を $S+Y$ の核とする．$\\mathbf x\\in N$ なら，${}^t\\mathbf xY\\mathbf x=0$（${}^tY=-Y$）から，${}^t\\mathbf xS\\mathbf x={}^t\\mathbf x(S+Y)\\mathbf x=0$．$P$ の列のうち，$1$ に対応する $p$ 個の張る部分空間 $V_+$ では，$\\mathbf x\\ne\\mathbf0$ なら ${}^t\\mathbf xS\\mathbf x>0$ なので，$N\\cap V_+=\\{\\mathbf0\\}$．よって $\\dim N\\le n-p$ で，$\\operatorname{rank}(S+Y)\\ge p$．$-1$ に対応する列を使うと，同じように $\\operatorname{rank}(S+Y)\\ge q$．\n\n逆に，$m=\\min\\{p,q\\}$ とし，${}^tPSP$ の $1$ と $-1$ を $m$ 組にして，それぞれの組の位置に $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$，ほかに $0$ を並べた交代行列 $Y_0$ を加えると，$\\begin{pmatrix}1&1\\\\-1&-1\\end{pmatrix}$ が $m$ 個と，$\\pm1$ が $|p-q|$ 個と，$0$ が並ぶので，階数は $m+|p-q|=\\max\\{p,q\\}$．$Y={}^tP^{-1}Y_0P^{-1}$ は交代行列である．よって，最小値は $\\boldsymbol{\\max\\{p,q\\}}$．\n\n(4) $S$ を直交行列で対角化し，各列を $\\frac1{\\sqrt{\\text{固有値}}}$ 倍すると，${}^tPSP$ は単位行列になるので，$p=n$ である．よって，(3) から $\\operatorname{rank}(S+Y)\\ge n$ で，$S+Y$ は正則である．$0\\le s\\le1$ について，$sY$ も交代行列なので，$\\det(S+sY)\\ne0$．これは $s$ の連続関数で，$s=0$ で $\\det S>0$ だから，$s=1$ でも正である．"
    }
   ],
   "idea": {
-   "tex": "(3) $M=X+K$ なら $M-M^T=2K$ で $\\mathrm{rank}M\\ge n$．$X=\\mathrm{diag}(E,-E)$ で $M=\\begin{pmatrix}E&E\\\\-E&-E\\end{pmatrix}$，階数 $n$．"
+   "tex": "(3) では，$(S+Y)\\mathbf x=\\mathbf0$ なら ${}^t\\mathbf xS\\mathbf x=0$ であることに注目する．$S$ が正の値をとる $p$ 次元の部分空間と，$S+Y$ の核は，$\\mathbf0$ でしか交わらない．"
   },
   "methods": [],
   "tags": [
@@ -14995,23 +15053,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 45,
-  "theme": "三重対角行列式 $F_n(x)=U_n(\\frac x2)$：$F_n(2\\cos\\theta)=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}$，$\\gcd(F_m,F_n)=F_{\\gcd(m+1,n+1)-1}$",
-  "topic": "三重対角行列式 $F_n(x)=U_n(\\frac x2)$：$F_n(2\\cos\\theta)=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}$，$\\gcd(F_m,F_n)=F_{\\gcd(m+1,n+1)-1}$",
+  "theme": "三重対角行列の行列式の列",
+  "topic": "三重対角行列の行列式の列",
   "statement": {
-   "tex": "対角成分 $x$，副対角成分 $1$ の $n$ 次三重対角行列の行列式を $F_n(x)$（$F_0=1$）とする．\n\\begin{enumerate}\n  \\item $F_n=xF_{n-1}-F_{n-2}$ を示し，$F_n(2\\cos\\theta)=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}$ を示せ．\n  \\item $F_n$ の根を求めよ．\n  \\item $\\gcd(F_m,F_n)=F_{d-1}$（$d=\\gcd(m+1,n+1)$）を根の比較で示せ．\n  \\item $(m,n)=(2,5),(4,9)$ で確かめよ．\n\\end{enumerate}"
+   "tex": "対角成分がすべて $x$，対角成分のすぐ上とすぐ下の成分がすべて $1$，ほかの成分がすべて $0$ である $n$ 次の行列の行列式を $F_n(x)$（$n\\ge1$）とし，$F_0(x)=1$ とする．\n\\begin{enumerate}\n\\item $n\\ge2$ で $F_n(x)=xF_{n-1}(x)-F_{n-2}(x)$ を示し，$\\sin\\theta\\ne0$ のとき $F_n(2\\cos\\theta)=\\dfrac{\\sin(n+1)\\theta}{\\sin\\theta}$ を示せ．\n\\item $n\\ge1$ のとき，方程式 $F_n(x)=0$ の解をすべて求めよ．\n\\item $m,n\\ge1$ とする．$F_m(x)$ と $F_n(x)$ の，最高次の係数が $1$ である最大公約数を，$F_k(x)$ の形で表せ．\n\\item $m,n\\ge1$ とする．$F_n(x)$ が $F_m(x)$ で割り切れるための $m,n$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $2\\cos\\frac{k\\pi}{n+1}$（$1\\le k\\le n$）　(3) 共通根は $\\frac k{m+1}=\\frac l{n+1}$ となるもの　(4) $x^2-1$，$x^4-3x^2+1$"
+   "tex": "(1) 証明 (2) $x=2\\cos\\dfrac{k\\pi}{n+1}$（$k=1,2,\\dots,n$） (3) $F_{d-1}(x)$（$d$ は $m+1$ と $n+1$ の最大公約数） (4) $n+1$ が $m+1$ で割り切れること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 根はすべて単根．$\\frac{k\\pi}{m+1}=\\frac{l\\pi}{n+1}$ の解は $\\frac{j\\pi}d$．"
+    "tex": "(1) 行列式を第1行で展開すると，$(1,1)$ 成分からは $xF_{n-1}(x)$ が出る．$(1,2)$ 成分からは，$-1$ と，第1行と第2列を除いた行列の行列式の積が出て，その行列の第1列は，一番上の成分が $1$，ほかが $0$ なので，行列式は $F_{n-2}(x)$ である（$n=2$ では $F_0=1$）．よって $F_n=xF_{n-1}-F_{n-2}$．\n\n$n=0$ では $1=\\frac{\\sin\\theta}{\\sin\\theta}$，$n=1$ では $2\\cos\\theta=\\frac{\\sin2\\theta}{\\sin\\theta}$ で，成り立つ．$n-1,n-2$ で成り立つとすると，$2\\cos\\theta\\sin n\\theta=\\sin(n+1)\\theta+\\sin(n-1)\\theta$ から\n\\[F_n(2\\cos\\theta)=\\frac{2\\cos\\theta\\sin n\\theta-\\sin(n-1)\\theta}{\\sin\\theta}=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}.\\]\n\n(2) $\\theta_k=\\frac{k\\pi}{n+1}$（$k=1,\\dots,n$）では $\\sin\\theta_k\\ne0$，$\\sin(n+1)\\theta_k=0$ なので，$x=2\\cos\\theta_k$ は解である．$0<\\theta_k<\\pi$ で $\\cos$ は1対1なので，これらは異なる $n$ 個の数である．$F_n$ は，漸化式から，最高次の係数が $1$ の $n$ 次式なので，解はこれですべてである．よって $\\boldsymbol{x=2\\cos\\frac{k\\pi}{n+1}}$（$k=1,2,\\dots,n$）．\n\n(3) (2) から，$F_m,F_n$ はどちらも，異なる1次式の積である．よって，最大公約数は，共通の解に対応する1次式の積である．$0<\\theta<\\pi$ として，$x=2\\cos\\theta$ が共通の解であることは，$\\frac{(m+1)\\theta}\\pi$ と $\\frac{(n+1)\\theta}\\pi$ がどちらも整数であることと同値である．$d$ を $m+1$ と $n+1$ の最大公約数とすると，$d=p(m+1)+q(n+1)$ となる整数 $p,q$ があるので，これは $\\frac{d\\theta}\\pi$ が整数であることと同値である．よって，共通の解は $2\\cos\\frac{j\\pi}d$（$j=1,\\dots,d-1$）で，これは $F_{d-1}$ の解の全体である（$d=1$ なら共通の解はなく，$F_0=1$）．したがって，最大公約数は $\\boldsymbol{F_{d-1}(x)}$ である．\n\n(4) $F_n$ が $F_m$ で割り切れることは，最大公約数が $F_m$ であること，すなわち $F_{d-1}=F_m$ と同値である．次数を比べると $d-1=m$ で，これは，$m+1$ と $n+1$ の最大公約数が $m+1$ であること，すなわち，$\\boldsymbol{n+1}$ が $\\boldsymbol{m+1}$ \\textbf{で割り切れること}と同値である．"
    }
   ],
   "idea": {
-   "tex": "(3) 根はすべて単根．$\\frac{k\\pi}{m+1}=\\frac{l\\pi}{n+1}$ の解は $\\frac{j\\pi}d$．"
+   "tex": "$x=2\\cos\\theta$ とおくと，漸化式は加法定理そのものになる．$F_n$ は異なる $n$ 個の解をもつので，最大公約数も割り切れるかどうかも，解の集合を比べるだけで分かる．"
   },
   "methods": [],
   "tags": [
@@ -15982,23 +16040,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "ランク 1 摂動の固有値の絡み合い：$\\mathrm{diag}(1,2,3)+\\mathbf 1\\mathbf 1^{\\mathsf T}$ の固有値は $1<1.32<2<2.46<3<5.21$",
-  "topic": "ランク 1 摂動の固有値の絡み合い：$\\mathrm{diag}(1,2,3)+\\mathbf 1\\mathbf 1^{\\mathsf T}$ の固有値は $1<1.32<2<2.46<3<5.21$",
+  "theme": "対角行列に階数 $1$ の行列を加える",
+  "topic": "対角行列に階数 $1$ の行列を加える",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 実対称行列 $A,B$ が $x^{\\mathsf T}Ax\\le x^{\\mathsf T}Bx$ をみたせば，固有値について $\\lambda_k(A)\\le\\lambda_k(B)$ を示せ．\n  \\item $D=\\mathrm{diag}(d_1,d_2,d_3)$（$d_1<d_2<d_3$），$v$ の成分がすべて非零のとき，$D+vv^{\\mathsf T}$ の固有値 $\\mu_k$ は $d_k<\\mu_k<d_{k+1}$（$d_4=\\infty$）をみたすことを示せ．\n  \\item $D=\\mathrm{diag}(1,2,3)$，$v=(1,1,1)$ のとき固有多項式を求めよ．\n\\end{enumerate}"
+   "tex": "$d_1<d_2<\\cdots<d_n$ を実数，$D$ をこれらを対角成分とする対角行列，$\\mathbf v={}^t(v_1,\\dots,v_n)$ を実ベクトルとし，$A=D+\\mathbf v\\,{}^t\\mathbf v$ とする．$E$ を単位行列とする．正則な行列 $M$ とベクトル $\\mathbf a,\\mathbf b$ について，$\\det(M+\\mathbf a\\,{}^t\\mathbf b)=(1+{}^t\\mathbf bM^{-1}\\mathbf a)\\det M$ であることを用いてよい．\n\\begin{enumerate}\n\\item $\\det(tE-A)=\\displaystyle\\prod_{i=1}^n(t-d_i)-\\sum_{i=1}^nv_i^2\\prod_{j\\ne i}(t-d_j)$ を示せ．\n\\item $v_1,\\dots,v_n$ がどれも $0$ でないとき，$A$ の固有値 $\\mu_1\\le\\cdots\\le\\mu_n$ は，$d_1<\\mu_1<d_2<\\mu_2<\\cdots<d_n<\\mu_n$ をみたすことを示せ．\n\\item 逆に，$d_1<\\mu_1<d_2<\\mu_2<\\cdots<d_n<\\mu_n$ をみたすどの実数 $\\mu_1,\\dots,\\mu_n$ についても，$A$ の固有値が $\\mu_1,\\dots,\\mu_n$ となる $\\mathbf v$ があることを示せ．\n\\item $n=3$，$(d_1,d_2,d_3)=(1,2,3)$ とする．$A$ の固有値が $\\dfrac32,\\ \\dfrac52,\\ 4$ となる $\\mathbf v$ で，成分がすべて正のものを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $t^3-9t^2+23t-17$（根 $\\approx1.32,\\,2.46,\\,5.21$）"
+   "tex": "(1)(2)(3) 証明 (4) $\\mathbf v={}^t\\left(\\dfrac3{2\\sqrt2},\\ \\dfrac1{\\sqrt2},\\ \\dfrac{\\sqrt6}4\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) クーラン・フィッシャーの min-max．\n(2) 永年方程式 $1+\\sum\\frac{v_i^2}{d_i-\\mu}=0$ の左辺は各区間で単調．"
+    "tex": "(1) $t\\ne d_1,\\dots,d_n$ のとき，用いてよい式で $M=tE-D$，$\\mathbf a=-\\mathbf v$，$\\mathbf b=\\mathbf v$ とすると\n\\[\\det(tE-A)=\\left(1-\\sum_{i=1}^n\\frac{v_i^2}{t-d_i}\\right)\\prod_{i=1}^n(t-d_i)\\]\nで，示す式になる．両辺は $t$ の多項式で，有限個を除くすべての $t$ で等しいから，つねに等しい．\n\n(2) $\\chi(t)=\\det(tE-A)$ とおく．(1) で $t=d_i$ とすると\n\\[\\chi(d_i)=-v_i^2\\prod_{j\\ne i}(d_i-d_j)\\qquad(*)\\]\nで，$d_i-d_j$ が負になる $j$ は $n-i$ 個なので，$\\chi(d_i)$ の符号は $(-1)^{n-i+1}$ である．よって，$i=1,\\dots,n-1$ について，$\\chi(d_i)$ と $\\chi(d_{i+1})$ の符号は異なり，$d_i<t<d_{i+1}$ に $\\chi$ の零点がある．また，$\\chi(d_n)<0$ で，$t\\to\\infty$ のとき $\\chi(t)\\to\\infty$ なので，$t>d_n$ にも零点がある．これで $n$ 個の零点が得られ，$\\chi$ は $n$ 次なので，これがすべてである．\n\n(3) $(*)$ から，求める $\\mathbf v$ は $v_i^2=c_i$，\n\\[c_i=-\\frac{\\prod_{j=1}^n(d_i-\\mu_j)}{\\prod_{j\\ne i}(d_i-d_j)}\\]\nをみたすはずである．分子で，$d_i-\\mu_j<0$ となるのは $j\\ge i$ の $n-i+1$ 個，分母で負になるのは $n-i$ 個なので，$c_i>0$ である．$v_i=\\sqrt{c_i}$ とする．$\\det(tE-A)$ と $\\prod_j(t-\\mu_j)$ は，どちらも最高次の係数が $1$ の $n$ 次式で，$(*)$ から，$n$ 個の点 $t=d_1,\\dots,d_n$ で値が等しい．差は $n-1$ 次以下で，$n$ 個の零点をもつから $0$ である．よって，$A$ の固有値は $\\mu_1,\\dots,\\mu_n$ である．\n\n(4) (3) の式から\n\\[v_1^2=-\\frac{\\left(-\\frac12\\right)\\left(-\\frac32\\right)(-3)}{(-1)(-2)}=\\frac98,\\quad v_2^2=-\\frac{\\frac12\\left(-\\frac12\\right)(-2)}{1\\cdot(-1)}=\\frac12,\\quad v_3^2=-\\frac{\\frac32\\cdot\\frac12\\cdot(-1)}{2\\cdot1}=\\frac38.\\]\nよって $\\boldsymbol{\\mathbf v={}^t\\left(\\frac3{2\\sqrt2},\\ \\frac1{\\sqrt2},\\ \\frac{\\sqrt6}4\\right)}$．（和 $\\frac98+\\frac12+\\frac38=2$ は，$A$ と $D$ のトレースの差 $8-6$ に等しい．）"
    }
   ],
   "idea": {
-   "tex": "(1) クーラン・フィッシャーの min-max．\n(2) 永年方程式 $1+\\sum\\frac{v_i^2}{d_i-\\mu}=0$ の左辺は各区間で単調．"
+   "tex": "固有多項式に $t=d_i$ を代入すると，右辺の和のうち1つの項だけが残り，$v_i^2$ が固有値で表される．"
   },
   "methods": [],
   "tags": [
@@ -17063,23 +17121,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "$(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ と，無限次元で $(V_1\\cap V_2)^\\perp\\supsetneq V_1^\\perp+V_2^\\perp$ となる例（稠密部分空間）",
-  "topic": "$(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ と，無限次元で $(V_1\\cap V_2)^\\perp\\supsetneq V_1^\\perp+V_2^\\perp$ となる例（稠密部分空間）",
+  "theme": "部分空間の和・共通部分と直交補空間",
+  "topic": "部分空間の和・共通部分と直交補空間",
   "statement": {
-   "tex": "$V$ を内積空間とする．\n\\begin{enumerate}\n  \\item $(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ を示せ．\n  \\item 有限次元なら $(V_1\\cap V_2)^\\perp=V_1^\\perp+V_2^\\perp$ を示せ．\n  \\item $V=\\ell^2$，$V_1$ を $v\\notin V_1$ となる稠密部分空間，$V_2=\\mathrm{span}(v)$ とするとき (2) の等号が成り立たないことを示せ．\n\\end{enumerate}"
+   "tex": "$V$ を内積空間とし，部分空間 $W$ に対し，$W^\\perp=\\{v\\in V\\mid\\text{すべての }w\\in W\\text{ で }\\langle v,w\\rangle=0\\}$ とおく．$V$ がヒルベルト空間のとき，$(W^\\perp)^\\perp$ は $W$ の閉包に等しいことを用いてよい．$V_1,V_2$ を $V$ の部分空間とする．\n\\begin{enumerate}\n\\item $(V_1+V_2)^\\perp=V_1^\\perp\\cap V_2^\\perp$ を示せ．\n\\item $V$ が有限次元なら，$(V_1\\cap V_2)^\\perp=V_1^\\perp+V_2^\\perp$ であることを示せ．\n\\item $V$ がヒルベルト空間で，$V_1,V_2$ が閉部分空間なら，$(V_1\\cap V_2)^\\perp$ は $V_1^\\perp+V_2^\\perp$ の閉包に等しいことを示せ．\n\\item $V=\\ell^2$ のとき，(3) の結論が成り立たないような，閉とは限らない部分空間 $V_1,V_2$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $V_1\\cap V_2=0$ で左辺は $\\ell^2$，右辺は $0+v^\\perp\\ne\\ell^2$"
+   "tex": "(1)(2)(3) 証明 (4) 例：$V_1$ は有限個の成分を除いて $0$ である数列の全体，$V_2$ は $\\left(1,\\frac12,\\frac13,\\dots\\right)$ の張る部分空間"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 次元を比べ $\\supseteq$ と組み合わせる（$W^{\\perp\\perp}=W$ を使う）．"
+    "tex": "(1) $v\\in(V_1+V_2)^\\perp$ なら，$V_1,V_2\\subset V_1+V_2$ から $v\\in V_1^\\perp\\cap V_2^\\perp$．逆に，$v\\in V_1^\\perp\\cap V_2^\\perp$ なら，$v_1\\in V_1$，$v_2\\in V_2$ で $\\langle v,v_1+v_2\\rangle=0$ なので $v\\in(V_1+V_2)^\\perp$．\n\n(3) (1) を部分空間 $V_1^\\perp,V_2^\\perp$ に使う．$V_1,V_2$ は閉なので $(V_i^\\perp)^\\perp=V_i$ で\n\\[(V_1^\\perp+V_2^\\perp)^\\perp=(V_1^\\perp)^\\perp\\cap(V_2^\\perp)^\\perp=V_1\\cap V_2.\\]\n両辺の直交補空間をとると，左辺は $V_1^\\perp+V_2^\\perp$ の閉包になるので，$(V_1\\cap V_2)^\\perp$ は $V_1^\\perp+V_2^\\perp$ の閉包に等しい．\n\n(2) 有限次元の内積空間はヒルベルト空間で，部分空間はすべて閉である．よって，(3) で閉包をとる必要がなく，$(V_1\\cap V_2)^\\perp=V_1^\\perp+V_2^\\perp$．（(3) の証明に (2) は使っていない．）\n\n(4) $V_1$ を，\\textbf{有限個の成分を除いて0である数列の全体}，$V_2$ を，$\\boldsymbol{v=\\left(1,\\frac12,\\frac13,\\dots\\right)}$ \\textbf{の張る部分空間}とする．$v$ の成分はどれも $0$ でないので，$V_1\\cap V_2=0$ で，$(V_1\\cap V_2)^\\perp=\\ell^2$．一方，$u\\in V_1^\\perp$ なら，第 $n$ 成分だけが $1$ の数列との内積が $0$ なので，$u$ のすべての成分は $0$ で，$V_1^\\perp=0$．よって，$V_1^\\perp+V_2^\\perp=V_2^\\perp=\\{u\\mid\\langle u,v\\rangle=0\\}$ で，これは閉部分空間だから，閉包も $V_2^\\perp$ である．$v\\notin V_2^\\perp$ なので，$\\ell^2$ に等しくない．"
    }
   ],
   "idea": {
-   "tex": "(2) 次元を比べ $\\supseteq$ と組み合わせる（$W^{\\perp\\perp}=W$ を使う）．"
+   "tex": "(1) を $V_1^\\perp,V_2^\\perp$ に使うと，和の直交補空間が $V_1\\cap V_2$ になる．もう一度直交補空間をとれば (2) と (3) が得られる．このとき，$(V_i^\\perp)^\\perp=V_i$ が必要である．"
   },
   "methods": [],
   "tags": [
@@ -17204,23 +17262,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "可逆な実交代行列は偶数次で $\\det=\\mathrm{Pf}^2$，ラグランジュ部分空間の次元は $n/2$，$4\\times4$ のパフィアン $a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}$",
-  "topic": "可逆な実交代行列は偶数次で $\\det=\\mathrm{Pf}^2$，ラグランジュ部分空間の次元は $n/2$，$4\\times4$ のパフィアン $a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}$",
+  "theme": "正則な実交代行列",
+  "topic": "正則な実交代行列",
   "statement": {
-   "tex": "$A$ を可逆な実 $n\\times n$ 交代行列とする．\n\\begin{enumerate}\n  \\item $n$ は偶数であることを示せ．\n  \\item $\\omega(u,v)=u^{\\mathsf T}Av$ に関して $L^\\omega=L$ となる部分空間 $L$ の次元が $n/2$ であることを示せ．\n  \\item $n=4$ のとき $\\det A=(a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23})^2$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$A=(a_{ij})$ を，正則な $n$ 次の実交代行列（$A^{\\mathsf T}=-A$）とする．\n\\begin{enumerate}\n\\item $n$ は偶数であることを示せ．\n\\item $\\omega(u,v)=u^{\\mathsf T}Av$（$u,v\\in\\mathbb R^n$）とし，部分空間 $L$ に対し $L^\\omega=\\{v\\in\\mathbb R^n\\mid\\text{すべての }u\\in L\\text{ で }\\omega(u,v)=0\\}$ とおく．$L^\\omega=L$ なら，$\\dim L=\\dfrac n2$ であることを示せ．\n\\item $n=4$ のとき，$\\det A=(a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23})^2$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\det A=\\det A^{\\mathsf T}=(-1)^n\\det A$　(2) $\\dim L+\\dim L^\\omega=n$"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\omega$ は非退化なので $\\dim L^\\omega=n-\\dim L$．\n(3) 展開による直接計算．"
+    "tex": "(1) $\\det A=\\det A^{\\mathsf T}=\\det(-A)=(-1)^n\\det A$．$\\det A\\ne0$ なので $(-1)^n=1$ で，$n$ は偶数である．\n\n(2) $L$ の基底を $u_1,\\dots,u_d$ とする．$v\\in L^\\omega$ は，$d$ 個の方程式 $(A^{\\mathsf T}u_i)^{\\mathsf T}v=0$（$i=1,\\dots,d$）と同値である．$A^{\\mathsf T}$ は正則だから，$A^{\\mathsf T}u_1,\\dots,A^{\\mathsf T}u_d$ は1次独立で，この連立方程式の解空間の次元は $n-d$．よって $\\dim L^\\omega=n-\\dim L$．$L^\\omega=L$ なら $2\\dim L=n$ で，$\\dim L=\\frac n2$．\n\n(3) $\\det A=\\sum_\\sigma\\operatorname{sgn}(\\sigma)a_{1\\sigma(1)}a_{2\\sigma(2)}a_{3\\sigma(3)}a_{4\\sigma(4)}$ で，$a_{ii}=0$ だから，$\\sigma(i)=i$ となる $i$ のない $\\sigma$ だけが残る．$X=a_{12}a_{34}$，$Y=a_{13}a_{24}$，$Z=a_{14}a_{23}$ とおく．\n\n・互いに素な2つの互換の積（3個，符号は $+$）：$(1\\ 2)(3\\ 4)$ の項は $a_{12}a_{21}a_{34}a_{43}=X^2$．同じく，$(1\\ 3)(2\\ 4)$ の項は $Y^2$，$(1\\ 4)(2\\ 3)$ の項は $Z^2$．\n\n・長さ4の巡回置換（6個，符号は $-$）：逆の置換の項は，4つの成分の符号がすべて変わるので等しい．よって，次の3つを2倍すればよい．\n\n　$1\\to2\\to3\\to4\\to1$：$-a_{12}a_{23}a_{34}a_{41}=a_{12}a_{34}\\cdot a_{14}a_{23}=XZ$\n\n　$1\\to2\\to4\\to3\\to1$：$-a_{12}a_{24}a_{43}a_{31}=-a_{12}a_{34}\\cdot a_{13}a_{24}=-XY$\n\n　$1\\to3\\to2\\to4\\to1$：$-a_{13}a_{32}a_{24}a_{41}=-a_{13}a_{24}\\cdot a_{14}a_{23}=-YZ$\n\nしたがって\n\\[\\det A=X^2+Y^2+Z^2+2XZ-2XY-2YZ=(X-Y+Z)^2.\\]"
    }
   ],
   "idea": {
-   "tex": "(2) $\\omega$ は非退化なので $\\dim L^\\omega=n-\\dim L$．\n(3) 展開による直接計算．"
+   "tex": "(2) では，$L^\\omega$ が，$L$ の基底の個数だけの独立な1次方程式で定まることを見る．(3) では，対角成分が $0$ なので，行列式の展開に残るのは，どの番号も動かす置換だけである．"
   },
   "methods": [],
   "tags": [
@@ -19507,23 +19565,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "相似は体の拡大で変わらない（有理標準形の一意性），実行列が複素数上で相似なら実数上でも相似",
-  "topic": "相似は体の拡大で変わらない（有理標準形の一意性），実行列が複素数上で相似なら実数上でも相似",
+  "theme": "体の拡大と行列の相似",
+  "topic": "体の拡大と行列の相似",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $K\\subset F$，$A,B\\in M_n(K)$ が $M_n(F)$ で相似なら $M_n(K)$ でも相似であることを有理標準形で示せ．\n  \\item $K=\\mathbb R$，$F=\\mathbb C$ のとき，$P=Q+iR$（$Q,R$ 実）を使う直接証明を与えよ．\n\\end{enumerate}"
+   "tex": "体 $K$ を含む体を $F$ とし，$A,B$ を $K$ の元を成分とする $n$ 次行列とする．$F$ の元を成分とする正則行列 $P$ で $AP=PB$ となるものがあるとき，$A$ と $B$ は $F$ の上で相似であるという．$K$ の上で相似であることは，最高次の係数が $1$ の，$K$ 係数のすべての既約多項式 $p$ とすべての正の整数 $j$ について $\\operatorname{rank}p(A)^j=\\operatorname{rank}p(B)^j$ であることと同値であることを，(2) で用いてよい．\n\\begin{enumerate}\n\\item $K$ が無限個の元からなるとき，$A$ と $B$ が $F$ の上で相似なら，$K$ の上でも相似であることを，$P$ の成分の張る $K$ 上のベクトル空間の基底を用いて示せ．\n\\item $K$ が有限体の場合も含めて，$A$ と $B$ が $F$ の上で相似なら，$K$ の上でも相似であることを示せ．\n\\item $A^2=-E$ となる $n$ 次の実行列 $A$ があるための $n$ の条件を求めよ．また，そのとき，そのような $A$ はすべて，実数体の上で互いに相似であることを示せ．\n\\item $A,B$ を実行列とする．$A=UBU^{-1}$ となるユニタリ行列 $U$ があれば，$A=OBO^{-1}$ となる実直交行列 $O$ があることを示せ．正則な実行列 $P$ は，実直交行列 $O$ と正定値実対称行列 $S$ により $P=OS$ と表され，$S$ は $P^{\\top}P$ の実数係数の多項式で表されることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 不変因子は $xI-A$ のスミス標準形から $K[x]$ 上で決まり，拡大で変わらない"
+   "tex": "(1)(2)(4) 証明 (3) $n$ が偶数であること，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $AP=PB$ から $AQ=QB$，$AR=RB$．$\\det(Q+tR)$ は恒等的に 0 でない多項式なので，$Q+tR$ が可逆となる実数 $t$ がある．"
+    "tex": "(1) $AP=PB$，$\\det P\\ne0$，$P$ は $F$ の元を成分とする行列とする．$P$ の成分の張る，$K$ 上の有限次元のベクトル空間の基底を $c_1,\\dots,c_m$ とし，$P=\\sum_ic_iP_i$（$P_i$ は $K$ の元を成分とする行列）と書く．$\\sum_ic_i(AP_i-P_iB)=O$ で，$c_i$ は $K$ 上1次独立なので，$AP_i=P_iB$ である．$D(t_1,\\dots,t_m)=\\det\\left(\\sum_it_iP_i\\right)$ は，$K$ 係数の多項式で，$D(c_1,\\dots,c_m)=\\det P\\ne0$ なので，多項式として $0$ でない．$K$ は無限個の元からなるので，$D(t_1,\\dots,t_m)\\ne0$ となる $t_i\\in K$ があり，$P'=\\sum_it_iP_i$ は，$K$ の元を成分とする正則行列で，$AP'=P'B$ である．\n\n(2) $AP=PB$ とし，$p$ を $K$ 係数の既約多項式とすると，$p(A)^jP=Pp(B)^j$ なので，$F$ の元を成分とする行列として，$p(A)^j$ と $p(B)^j$ の階数は等しい．階数は，$0$ でない小行列式の最大の次数なので，$K$ の上で考えても $F$ の上で考えても同じである．よって，用いてよい事実から，$A$ と $B$ は $K$ の上で相似である．\n\n(3) $A^2=-E$ なら，$(\\det A)^2=(-1)^n$ で，$\\det A$ は実数なので，$n$ は偶数である．$n$ が偶数なら，$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ を対角線に並べた行列が $A^2=-E$ をみたす．よって，条件は $\\boldsymbol n$ \\textbf{が偶数であること}である．\n\n$A^2=-E$ とすると，$A$ の最小多項式は $x^2+1=(x-i)(x+i)$ の約数で，重根をもたないので，$A$ は複素数体の上で対角化可能で，固有値は $\\pm i$ である．固有多項式は実数係数なので，$i$ と $-i$ の重複度は等しく，どちらも $\\frac n2$ である．よって，そのような $A$ はすべて，複素数体の上で同じ対角行列と相似で，(1) から，実数体の上で互いに相似である．\n\n(4) $AU=UB$ である．$A=UBU^*$ の共役転置をとると，$A,B$ は実行列なので $A^{\\top}=UB^{\\top}U^*$，$A^{\\top}U=UB^{\\top}$ である．$U=Q+iR$（$Q,R$ は実行列）とすると，実部と虚部を比べて，$Q$ も $R$ も，$AX=XB$，$A^{\\top}X=XB^{\\top}$ をみたす．$\\det(Q+tR)$ は $t$ の多項式で，$t=i$ で $0$ でないので，$P=Q+tR$ が正則となる実数 $t$ がある．$P$ も2つの等式をみたす．\n\n2つ目の等式を転置すると $P^{\\top}A=BP^{\\top}$ なので，$P^{\\top}PB=P^{\\top}AP=BP^{\\top}P$ である．$P=OS$ とすると，$S$ は $P^{\\top}P$ の多項式なので，$B$ と可換である．よって，$AOS=OSB=OBS$ で，$S$ は正則なので $AO=OB$，すなわち $A=OBO^{-1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $AP=PB$ から $AQ=QB$，$AR=RB$．$\\det(Q+tR)$ は恒等的に 0 でない多項式なので，$Q+tR$ が可逆となる実数 $t$ がある．"
+   "tex": "(1) では，$P=\\displaystyle\\sum_ic_iP_i$（$c_i$ は基底，$P_i$ は $K$ の元を成分とする行列）と書き，$\\det\\left(\\displaystyle\\sum_it_iP_i\\right)$ を $t_i$ の多項式とみる．(4) では，$A^{\\top}U=UB^{\\top}$ も使う．"
   },
   "methods": [],
   "tags": [
@@ -19648,23 +19706,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "有限体上の線形写像 $T$ には射影 $P=T^r$ が存在（フィッティング分解），$\\mathbb Q$ 上の $2I$ では不成立",
-  "topic": "有限体上の線形写像 $T$ には射影 $P=T^r$ が存在（フィッティング分解），$\\mathbb Q$ 上の $2I$ では不成立",
+  "theme": "べきが射影になる線形変換",
+  "topic": "べきが射影になる線形変換",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 有限体上の有限次元空間の線形写像 $T$ について，$T^r$ が射影（$P^2=P$）となる $r\\ge1$ が存在することを示せ．\n  \\item $\\mathbb F_3$ 上 $T=\\begin{pmatrix}2&1\\\\0&0\\end{pmatrix}$ で最小の $r$ を求めよ．\n  \\item $\\mathbb Q$ 上では成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$V$ を体 $k$ の上の有限次元ベクトル空間（$V\\ne0$），$T$ を $V$ の線形変換とする．$P^2=P$ をみたす線形変換 $P$ を射影という．\n\\begin{enumerate}\n\\item $k$ が有限体なら，$T^r$ が射影となる正の整数 $r$ があることを示せ．\n\\item $k=\\mathbb F_3$（3個の元からなる体），$T=\\begin{pmatrix}2&1\\\\0&0\\end{pmatrix}$ のとき，$T^r$ が射影となる正の整数 $r$ をすべて求めよ．\n\\item $k=\\mathbb C$ とする．$T^r$ が射影となる正の整数 $r$ があるための必要十分条件を，$T$ のジョルダン標準形を用いて述べよ．\n\\item $k$ が有限体で，$T$ が正則なら，$T^r$ が恒等変換となる正の整数 $r$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $r=2$（$T^2=\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}$）　(3) $T=2I$"
+   "tex": "(1)(4) 証明 (2) $r$ は正の偶数 (3) $0$ でない固有値がすべて $1$ のべき根で，そのジョルダン細胞がすべて1次であること（固有値 $0$ の細胞には条件がない）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $T$ の冪は有限個なので $T^a=T^{a+m}$．$r$ を $a$ 以上の $m$ の倍数にとると $T^{2r}=T^r$．"
+    "tex": "(1) $V$ の線形変換は有限個なので，$T,T^2,T^3,\\dots$ の中に同じものがあり，$T^a=T^{a+m}$（$a,m\\ge1$）と書ける．このとき，$i\\ge a$ なら $T^i=T^{i+m}$，したがって $T^i=T^{i+jm}$（$j\\ge0$）．$r$ を，$a$ 以上の $m$ の倍数とすると，$T^{2r}=T^{r+r}=T^r$ で，$T^r$ は射影である．\n\n(2) $\\mathbb F_3$ では $2^2=1$ なので，$T^2=\\begin{pmatrix}4&2\\\\0&0\\end{pmatrix}=\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}$，$T^3=T^2T=\\begin{pmatrix}2&1\\\\0&0\\end{pmatrix}=T$．よって，$r$ が奇数なら $T^r=T$，偶数なら $T^r=T^2$ である．$T^2\\ne T$ なので $T$ は射影でなく，$(T^2)^2=T^4=T^2$ なので $T^2$ は射影である．したがって，$r$ は\\textbf{正の偶数}である．\n\n(3) $T^r$ が射影であることは，どのジョルダン細胞 $J$ についても $J^{2r}=J^r$ であることと同値である．\n\n・固有値 $0$ の細胞：$r$ が細胞の次数以上なら，$J^r=O$ で成り立つ．\n\n・固有値 $\\lambda\\ne0$ の細胞：$J$ は正則なので，条件は $J^r=I$ である．$J=\\lambda I+N$（$N$ はべき零）の次数が $2$ 以上なら，$J^r$ の対角成分のすぐ上の成分は $r\\lambda^{r-1}\\ne0$ なので，$J^r\\ne I$．次数が $1$ なら，条件は $\\lambda^r=1$ である．\n\nよって，$T^r$ が射影となる $r$ があれば，\\textbf{0でない固有値はすべて1のべき根で，その細胞はすべて1次}である．逆に，この条件がみたされれば，$\\lambda^r=1$ がすべての $0$ でない固有値で成り立ち，$\\dim V$ 以上である $r$ をとると，$T^r$ は射影である．\n\n(4) (1) の $r$ について，$T^{2r}=T^r$．$T^r$ は正則なので，その逆を掛けて，$T^r$ は恒等変換である．"
    }
   ],
   "idea": {
-   "tex": "(1) $T$ の冪は有限個なので $T^a=T^{a+m}$．$r$ を $a$ 以上の $m$ の倍数にとると $T^{2r}=T^r$．"
+   "tex": "有限体の上では線形変換が有限個しかないので，べきの列はやがてくり返す．くり返しの周期の倍数を選べば，2乗しても変わらないべきが見つかる．"
   },
   "methods": [],
   "tags": [
@@ -20306,23 +20364,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "$T^p=I$ の固有値重複度：$\\mathrm{tr}T=0$ なら $p\\mid\\dim V$，$\\mathrm{tr}T=-1$ なら $\\dim V\\equiv-1\\pmod p$，$p=4$ では $\\mathrm{diag}(1,-1)$ が反例",
-  "topic": "$T^p=I$ の固有値重複度：$\\mathrm{tr}T=0$ なら $p\\mid\\dim V$，$\\mathrm{tr}T=-1$ なら $\\dim V\\equiv-1\\pmod p$，$p=4$ では $\\mathrm{diag}(1,-1)$ が反例",
+  "theme": "$T^p=I$ をみたす変換のトレースと次元",
+  "topic": "$T^p=I$ をみたす変換のトレースと次元",
   "statement": {
-   "tex": "$T^p=I$（$p$ 素数），$V$ は複素ベクトル空間とする．\n\\begin{enumerate}\n  \\item $\\mathrm{tr}T=0$ なら $p\\mid\\dim V$ を示せ．\n  \\item $\\mathrm{tr}T=-1$ なら $\\dim V\\equiv-1\\pmod p$ を示せ．\n  \\item $T^4=I$，$\\mathrm{tr}T=0$ でも $4\\nmid\\dim V$ の例を挙げよ．\n\\end{enumerate}"
+   "tex": "$V$ を有限次元の複素ベクトル空間，$T$ を $V$ の線形変換とする．(1)(2) では，$p$ を素数とし，$T^p=I$ とする．多項式 $1+x+\\cdots+x^{p-1}$ が $\\mathbb Q$ 上既約であることは用いてよい．\n\\begin{enumerate}\n\\item $\\operatorname{tr}T=0$ なら，$\\dim V$ は $p$ の倍数であることを示せ．\n\\item $\\operatorname{tr}T=-1$ なら，$\\dim V\\equiv-1\\pmod p$ であることを示せ．\n\\item $T^4=I$，$\\operatorname{tr}T=0$ でも，$\\dim V$ が $4$ の倍数とは限らない．例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $\\mathrm{diag}(1,-1)$"
+   "tex": "(1)(2) 証明 (3) $V=\\mathbb C^2$，$T=\\operatorname{diag}(1,-1)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1)(2) 固有値 $\\zeta^k$ の重複度 $m_k$ で $\\sum m_k\\zeta^k=c$．$\\zeta$ の最小多項式が $1+x+\\dots+x^{p-1}$ なので $m_0-c=m_1=\\dots=m_{p-1}$．"
+    "tex": "(1)(2) $x^p-1$ は重根をもたず，$T$ を代入すると $0$ なので，$T$ は対角化できる．$\\zeta=e^{2\\pi i/p}$ とし，固有値 $\\zeta^k$（$0\\le k\\le p-1$）の重複度を $m_k\\ge0$ とすると\n\\[\\dim V=\\sum_{k=0}^{p-1}m_k,\\qquad\\operatorname{tr}T=\\sum_{k=0}^{p-1}m_k\\zeta^k.\\]\n\n$\\operatorname{tr}T=c$（$c$ は整数）とし，$g(x)=(m_0-c)+m_1x+\\cdots+m_{p-1}x^{p-1}$ とおくと，$g(\\zeta)=0$．$\\Phi(x)=1+x+\\cdots+x^{p-1}$ は $\\mathbb Q$ 上既約で，$\\Phi(\\zeta)=0$ だから，$\\zeta$ の $\\mathbb Q$ 上の最小多項式である．よって $\\Phi$ は $g$ を割る．$g$ の次数は $p-1$ 以下なので，$g$ は $\\Phi$ の定数倍で，係数がすべて等しい．\n\\[m_0-c=m_1=\\cdots=m_{p-1}.\\]\nこの値を $m$ とすると，$m=m_1$ は整数で，$\\dim V=(m+c)+(p-1)m=pm+c$．\n\n$c=0$ なら $\\dim V=pm$ は $p$ の倍数，$c=-1$ なら $\\dim V=pm-1\\equiv-1\\pmod p$ である．\n\n(3) $\\boldsymbol{V=\\mathbb C^2,\\ T=\\operatorname{diag}(1,-1)}$ とすると，$T^2=I$ から $T^4=I$ で，$\\operatorname{tr}T=0$，$\\dim V=2$ は $4$ の倍数でない．$4$ は素数でなく，1の4乗根の間には，全部の和が $0$ という関係のほかに，$1+(-1)=0$ という関係があるからである．"
    }
   ],
   "idea": {
-   "tex": "(1)(2) 固有値 $\\zeta^k$ の重複度 $m_k$ で $\\sum m_k\\zeta^k=c$．$\\zeta$ の最小多項式が $1+x+\\dots+x^{p-1}$ なので $m_0-c=m_1=\\dots=m_{p-1}$．"
+   "tex": "トレースは，1の $p$ 乗根を重複度の回数だけ足したものである．素数 $p$ では，1の $p$ 乗根の間の有理数係数の1次関係は「全部の和が $0$」の定数倍しかないので，トレースの値から重複度がほとんど決まる．"
   },
   "methods": [],
   "tags": [
@@ -20635,23 +20693,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "非負行列で逆も非負なら単項行列（置換×正対角），確率行列ならさらに置換行列，直交な確率行列は置換行列",
-  "topic": "非負行列で逆も非負なら単項行列（置換×正対角），確率行列ならさらに置換行列，直交な確率行列は置換行列",
+  "theme": "逆行列も非負である非負行列",
+  "topic": "逆行列も非負である非負行列",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 直交な行確率行列は置換行列であることを示せ．\n  \\item 可逆な非負行列 $A$ で $A^{-1}$ も非負なら，各行・各列に正の成分がちょうど 1 つずつであることを示せ．\n  \\item 行確率行列で逆行列も行確率行列なら置換行列であることを示せ．\n\\end{enumerate}"
+   "tex": "成分がすべて $0$ 以上の実正方行列を非負行列，非負行列で各行の成分の和が $1$ のものを行確率行列という．\n\\begin{enumerate}\n\\item 直交行列である行確率行列は，置換行列であることを示せ．\n\\item 正則な非負行列 $A$ で，$A^{-1}$ も非負行列なら，$A$ の各行・各列には，正の成分がちょうど1つずつあることを示せ．\n\\item 正則な行確率行列 $A$ で，$A^{-1}$ も行確率行列なら，$A$ は置換行列であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 異なる行の内積 0 と非負性で各列に正成分が 1 つ，行和 1 と行のノルム 1 から成分は 0 か 1"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $(AA^{-1})_{ij}=0$（$i\\ne j$）の各項が非負なので，$A$ の第 $i$ 行の台と $A^{-1}$ の第 $j$ 列の台は交わらない．"
+    "tex": "行列の次数を $n$ とする．\n\n(1) $A=(a_{ij})$ とする．各行で $\\sum_ja_{ij}=1$，$\\sum_ja_{ij}^2=1$ なので $\\sum_ja_{ij}(1-a_{ij})=0$．$0\\le a_{ij}\\le1$ だから，各項は $0$ 以上で，$a_{ij}$ は $0$ か $1$ である．行の和が $1$ なので，各行に $1$ はちょうど1つある．異なる2つの行の $1$ が同じ列にあれば，内積が $1$ となって直交性に反する．よって，$1$ の列はすべて異なり，$A$ は置換行列である．\n\n(2) $B=A^{-1}=(b_{ij})$ とする．$i\\ne j$ のとき $\\sum_ka_{ik}b_{kj}=0$ で，各項は $0$ 以上なので\n\\[a_{ik}b_{kj}=0\\qquad(\\text{すべての }k\\text{ と，}i\\ne j).\\]\n$A$ のある列（第 $k$ 列）に，正の成分が2つあるとし，$a_{ik}>0$，$a_{i'k}>0$，$i\\ne i'$ とする．上の式から，$j\\ne i$ なら $b_{kj}=0$，$j\\ne i'$ なら $b_{kj}=0$．どの $j$ も，$i$ か $i'$ の少なくとも一方とは異なるので，$B$ の第 $k$ 行はすべて $0$ となり，$B$ が正則であることに反する．\n\nよって，$A$ の各列の正の成分は1つ以下で，$A$ は正則だから，ちょうど1つである．正の成分は全部で $n$ 個あり，正則性から各行にも1つ以上あるので，各行にもちょうど1つずつある．\n\n(3) $A,A^{-1}$ は非負行列なので，(2) から，$A$ の各行・各列に正の成分がちょうど1つずつある．各行の和は $1$ だから，その正の成分は $1$ である．よって，$A$ は置換行列である．"
    }
   ],
   "idea": {
-   "tex": "(2) $(AA^{-1})_{ij}=0$（$i\\ne j$）の各項が非負なので，$A$ の第 $i$ 行の台と $A^{-1}$ の第 $j$ 列の台は交わらない．"
+   "tex": "$0$ 以上の数の和が $0$ なら，各項が $0$ である．$AA^{-1}$ の対角線以外の成分が $0$ であることに，これを使うと，$A$ と $A^{-1}$ の正の成分の位置が強く制限される．"
   },
   "methods": [],
   "tags": [
@@ -20729,23 +20787,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "正規性の判定：$A$ が $A^*A$ と可換 $\\iff$ 正規 $\\iff\\mathrm{tr}[(A^*A)^2]=\\mathrm{tr}[(A^*)^2A^2]$，$J_2$ では $\\mathrm{tr}[(A^*A)^2]=1\\ne0$",
-  "topic": "正規性の判定：$A$ が $A^*A$ と可換 $\\iff$ 正規 $\\iff\\mathrm{tr}[(A^*A)^2]=\\mathrm{tr}[(A^*)^2A^2]$，$J_2$ では $\\mathrm{tr}[(A^*A)^2]=1\\ne0$",
+  "theme": "正規行列とトレース",
+  "topic": "正規行列とトレース",
   "statement": {
-   "tex": "$A\\in M_n(\\mathbb C)$ とする．\n\\begin{enumerate}\n  \\item $A$ が正規 $\\iff A$ が $A^*A$ と可換，を示せ．\n  \\item $A$ が正規 $\\iff\\mathrm{tr}[(A^*A)^2]=\\mathrm{tr}[(A^*)^2A^2]$ を示せ．\n  \\item $A=J_2(0)$ で (2) の両辺を計算せよ．\n\\end{enumerate}"
+   "tex": "$n$ 次の複素行列 $A$ に対し，$A^*={}^t\\overline A$ とし，$A^*A=AA^*$ のとき $A$ は正規であるという．$\\operatorname{tr}(X^*X)$ は，$X$ の成分の絶対値の2乗の和である．どの $A$ についても，ユニタリ行列 $U$ で，$U^*AU$ が上三角行列となるものがあることを用いてよい．\n\\begin{enumerate}\n\\item $\\operatorname{tr}\\{(A^*A)^2\\}\\ge\\operatorname{tr}\\{(A^*)^2A^2\\}$ を示せ．また，等号が成り立つことと，$A$ が正規であることは，同値であることを示せ．\n\\item $A$ が $A^*A$ と可換なら，$A$ は正規であることを示せ．\n\\item $A$ の固有値を重複を込めて $\\lambda_1,\\dots,\\lambda_n$ とする．$|\\lambda_1|^2+\\cdots+|\\lambda_n|^2\\le\\operatorname{tr}(A^*A)$ を示せ．また，等号が成り立つことと，$A$ が正規であることは，同値であることを示せ．\n\\item $A,B,AB$ がすべて正規なら，$BA$ も正規であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $1$ と $0$"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $C=AA^*-A^*A$ とおくと $\\mathrm{tr}(C^*C)=2\\left(\\mathrm{tr}[(A^*A)^2]-\\mathrm{tr}[(A^*)^2A^2]\\right)$．\n(1) $\\Leftarrow$：$A$ と $A^*A$ が可換なら $\\mathrm{tr}[(A^*)^2A^2]=\\mathrm{tr}[A^*(A^*A)A]=\\mathrm{tr}[(A^*A)^2]$ で (2) に帰着．"
+    "tex": "(1) $C=AA^*-A^*A$ とすると，$C^*=C$ で\n\\[\\operatorname{tr}(C^*C)=\\operatorname{tr}\\{(AA^*)^2\\}+\\operatorname{tr}\\{(A^*A)^2\\}-2\\operatorname{tr}(AA^*A^*A).\\]\n$\\operatorname{tr}(XY)=\\operatorname{tr}(YX)$ から，$\\operatorname{tr}(AA^*AA^*)=\\operatorname{tr}\\{(A^*A)^2\\}$，$\\operatorname{tr}(AA^*A^*A)=\\operatorname{tr}(A^*A^*AA)$ なので\n\\[\\operatorname{tr}(C^*C)=2\\left[\\operatorname{tr}\\{(A^*A)^2\\}-\\operatorname{tr}\\{(A^*)^2A^2\\}\\right].\\]\n左辺は $C$ の成分の絶対値の2乗の和なので，$0$ 以上で，$0$ になることと $C=O$ は同値である．\n\n(2) $A(A^*A)=(A^*A)A$ なので，$(A^*)^2A^2=A^*\\cdot(A^*A)A=A^*\\cdot A(A^*A)=(A^*A)^2$．よって，(1) の等号が成り立ち，$A$ は正規である．\n\n(3) $T=U^*AU$ を上三角行列とすると，対角成分は $\\lambda_1,\\dots,\\lambda_n$（を並べ替えたもの）で，$\\operatorname{tr}(T^*T)=\\operatorname{tr}(U^*A^*AU)=\\operatorname{tr}(A^*A)$．左辺は $T$ の成分の絶対値の2乗の和なので，$\\sum|\\lambda_i|^2$ 以上である．等号が成り立てば，$T$ の対角成分以外は $0$ で，$T$ は対角行列だから $T^*T=TT^*$，したがって $A=UTU^*$ も正規である．\n\n逆に，$A$ が正規なら，$T$ も正規である．$T^*T$ と $TT^*$ の $(1,1)$ 成分は，$|t_{11}|^2$ と $\\sum_j|t_{1j}|^2$ なので，$t_{1j}=0$（$j\\ge2$）．続いて $(2,2)$ 成分を比べると，$t_{12}=0$ から，$|t_{22}|^2=\\sum_{j\\ge2}|t_{2j}|^2$ で，$t_{2j}=0$（$j\\ge3$）．これをくり返すと，$T$ は対角行列で，等号が成り立つ．\n\n(4) $A,B$ は正規なので\n\\[\\operatorname{tr}\\{(BA)^*BA\\}=\\operatorname{tr}(A^*B^*BA)=\\operatorname{tr}(AA^*\\cdot B^*B)=\\operatorname{tr}(A^*A\\cdot BB^*)=\\operatorname{tr}(B^*A^*AB)=\\operatorname{tr}\\{(AB)^*AB\\}.\\]\n$AB$ と $BA$ の固有多項式は等しいので，固有値も重複を込めて等しい．$AB$ は正規なので，(3) から，固有値の絶対値の2乗の和は $\\operatorname{tr}\\{(AB)^*AB\\}$ に等しい．よって，$BA$ についても，固有値の絶対値の2乗の和は $\\operatorname{tr}\\{(BA)^*BA\\}$ に等しく，(3) から $BA$ は正規である．"
    }
   ],
   "idea": {
-   "tex": "(2) $C=AA^*-A^*A$ とおくと $\\mathrm{tr}(C^*C)=2\\left(\\mathrm{tr}[(A^*A)^2]-\\mathrm{tr}[(A^*)^2A^2]\\right)$．\n(1) $\\Leftarrow$：$A$ と $A^*A$ が可換なら $\\mathrm{tr}[(A^*)^2A^2]=\\mathrm{tr}[A^*(A^*A)A]=\\mathrm{tr}[(A^*A)^2]$ で (2) に帰着．"
+   "tex": "(1) では，$C=AA^*-A^*A$ について $\\operatorname{tr}(C^*C)$ を計算する．(4) では，$AB$ と $BA$ の固有値が重複を込めて等しいことを使う．"
   },
   "methods": [],
   "tags": [
@@ -20823,23 +20881,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "$A^2\\sim A$ の分類：固有値の多重集合が 2 乗で閉じ，冪零部分は $J_1$ のみ．$3\\times3$ 実で 9 通り，$2\\times2$ 実で 5 通り，可逆な $3\\times3$ で 4 通り",
-  "topic": "$A^2\\sim A$ の分類：固有値の多重集合が 2 乗で閉じ，冪零部分は $J_1$ のみ．$3\\times3$ 実で 9 通り，$2\\times2$ 実で 5 通り，可逆な $3\\times3$ で 4 通り",
+  "theme": "2乗が自分自身と相似な実行列",
+  "topic": "2乗が自分自身と相似な実行列",
   "statement": {
-   "tex": "実行列 $A$ で $A^2$ が $A$ と相似なものを考える．\n\\begin{enumerate}\n  \\item $J_2(0)^2$，$J_3(0)^2$ のジョルダン型を求め，$A$ の固有値 0 のブロックはすべてサイズ 1 であることを示せ．\n  \\item $2\\times2$ の場合のジョルダン標準形をすべて挙げよ．\n  \\item $3\\times3$ で可逆な場合のジョルダン標準形をすべて挙げよ．\n\\end{enumerate}"
+   "tex": "実正方行列 $A$ で，$A^2$ が $A$ と相似なものを考える．ジョルダン標準形は複素数の範囲で考え，ブロックの順序は区別しない．$J_k(\\lambda)$ は固有値 $\\lambda$ の $k$ 次のジョルダンブロックとする．\n\\begin{enumerate}\n\\item $J_2(0)^2$，$J_3(0)^2$ のジョルダン標準形を求めよ．また，$A$ の固有値 $0$ のジョルダンブロックは，すべて1次であることを示せ．\n\\item $A$ が $2$ 次のとき，$A$ のジョルダン標準形をすべて求めよ．\n\\item $A$ が $3$ 次で可逆のとき，$A$ のジョルダン標準形をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $J_2(0)^2=0$，$J_3(0)^2\\sim J_2(0)\\oplus J_1(0)$　(2) $0$，$I$，$J_2(1)$，$\\mathrm{diag}(0,1)$，$\\mathrm{diag}(\\omega,\\omega^2)$ の 5 通り　(3) $I$，$J_2(1)\\oplus J_1(1)$，$J_3(1)$，$\\mathrm{diag}(1,\\omega,\\omega^2)$ の 4 通り"
+   "tex": "(1) $J_2(0)^2=0$，$J_3(0)^2$ は $J_2(0)\\oplus J_1(0)$ と相似 (2) $\\omega=e^{2\\pi i/3}$ として，$O$，$E$，$J_2(1)$，$\\operatorname{diag}(0,1)$，$\\operatorname{diag}(\\omega,\\omega^2)$ の5通り (3) $E$，$J_2(1)\\oplus J_1(1)$，$J_3(1)$，$\\operatorname{diag}(1,\\omega,\\omega^2)$ の4通り"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "固有値の多重集合 $S$ は $\\{\\lambda^2\\}=S$ をみたし，実行列なので非実固有値は共役対．$\\lambda\\ne0$ では $J_k(\\lambda)^2\\sim J_k(\\lambda^2)$．"
+    "tex": "(1) $J_2(0)^2=\\boldsymbol O$．$J_3(0)^2$ は $(1,3)$ 成分だけが $1$ で，ほかは $0$ である．階数は $1$ で，2乗すると $O$ なので，$\\boldsymbol{J_2(0)\\oplus J_1(0)}$ と相似である．\n\n一般に，$J_k(0)$ の階数は $k-1$，$J_k(0)^2$ の階数は，$k\\ge2$ で $k-2$，$k=1$ で $0$ である．$0$ でない固有値のブロックは，2乗しても可逆で，階数が変わらない．よって，$A$ から $A^2$ で，階数は，固有値 $0$ の2次以上のブロックの個数だけ減る．$A^2$ と $A$ は相似で階数が等しいので，そのようなブロックはない．\n\n\\textbf{固有値}　$A$ の固有値を重複をこめて並べたものを $S$ とする．$A^2$ の固有値は $S$ の各元の2乗なので，2乗する写像は，$S$ を重複をこめて $S$ 自身に移す．\n\n$\\lambda\\in S$，$\\lambda\\ne0$ とする．$S$ の相異なる値は有限個で，2乗する写像はその全体の上への写像だから，並べかえになる．よって，ある $m\\ge1$ で $\\lambda^{2^m}=\\lambda$，すなわち $\\lambda^{2^m-1}=1$ となる．とくに $|\\lambda|=1$ で，実数なら，$2^m-1$ が奇数だから $\\lambda=1$．\n\n$A$ は実行列なので，実数でない固有値は共役の組で現れる．3次以下では，そのような組は高々1つ $\\{\\lambda,\\bar\\lambda\\}$ である．実数の固有値の2乗は実数だから，$\\lambda,\\bar\\lambda$ は $\\lambda^2,\\bar\\lambda^2$ と一致しなければならない．$\\lambda^2=\\lambda$ は $\\lambda=0,1$ となって不適なので，$\\lambda^2=\\bar\\lambda=\\lambda^{-1}$．よって $\\lambda^3=1$ で，組は $\\{\\omega,\\omega^2\\}$ である．\n\nまとめると，3次以下では，固有値は $0$ と $1$ がいくつかと，高々1組の $\\omega,\\omega^2$ である．\n\n\\textbf{逆の確認}　$N=J_k(0)$ とすると，$J_k(1)^2=E+2N+N^2$ で，$2N+N^2=N(2E+N)$ は，$2E+N$ が $N$ と可換な可逆行列なので，$N$ と同じくべき零で階数 $k-1$．よって $J_k(1)^2$ は $J_k(1)$ と相似である．$\\operatorname{diag}(\\omega,\\omega^2)$ の2乗は $\\operatorname{diag}(\\omega^2,\\omega)$ で，もとと相似．したがって，固有値 $0$ のブロックが1次で，固有値が上の形なら，条件をみたす．実行列としては，$\\operatorname{diag}(\\omega,\\omega^2)$ は $\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix}$ で実現される．\n\n(2) 固有値が $\\{0,0\\}$，$\\{0,1\\}$，$\\{1,1\\}$，$\\{\\omega,\\omega^2\\}$ の場合を合わせて\n\\[\\boldsymbol{O,\\quad\\operatorname{diag}(0,1),\\quad E,\\quad J_2(1),\\quad\\operatorname{diag}(\\omega,\\omega^2)}\\]\nの5通り．\n\n(3) 可逆なので $0$ は固有値でない．$\\{1,1,1\\}$ と $\\{1,\\omega,\\omega^2\\}$ の場合を合わせて\n\\[\\boldsymbol{E,\\quad J_2(1)\\oplus J_1(1),\\quad J_3(1),\\quad\\operatorname{diag}(1,\\omega,\\omega^2)}\\]\nの4通り．"
    }
   ],
   "idea": {
-   "tex": "固有値の多重集合 $S$ は $\\{\\lambda^2\\}=S$ をみたし，実行列なので非実固有値は共役対．$\\lambda\\ne0$ では $J_k(\\lambda)^2\\sim J_k(\\lambda^2)$．"
+   "tex": "相似なら，固有値の全体（重複をこめて）が2乗しても変わらない．有限個の数が2乗で入れかわるだけなので，$0$ でない固有値は1のべき根に限られ，実行列であることからさらに絞れる．固有値 $0$ のブロックが1次に限られることは，階数の比較で分かる．"
   },
   "methods": [],
   "tags": [
@@ -21434,23 +21492,23 @@
   "field": "AL-08",
   "level": 2,
   "minutes": 25,
-  "theme": "フレドホルムの択一：$\\mathrm{Ker}T^*=(\\mathrm{Im}T)^\\perp$ で $Ax=b$ 可解 $\\iff b\\perp\\mathrm{Ker}A^*$，$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ で $2b_1=b_2$",
-  "topic": "フレドホルムの択一：$\\mathrm{Ker}T^*=(\\mathrm{Im}T)^\\perp$ で $Ax=b$ 可解 $\\iff b\\perp\\mathrm{Ker}A^*$，$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ で $2b_1=b_2$",
+  "theme": "随伴写像の核・像と連立1次方程式",
+  "topic": "随伴写像の核・像と連立1次方程式",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathrm{Im}(T^*)=\\mathrm{Ker}(T)^\\perp$ と $\\mathrm{Ker}(T^*)=\\mathrm{Im}(T)^\\perp$ を示せ．\n  \\item $Ax=b$ が解をもつ $\\iff b\\perp\\mathrm{Ker}A^*$ を示せ．\n  \\item $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ で可解条件を求めよ．\n\\end{enumerate}"
+   "tex": "$V,W$ を有限次元の複素内積空間，$T:V\\to W$ を線形写像，$T^*:W\\to V$ をその随伴写像（$\\langle Tv,w\\rangle=\\langle v,T^*w\\rangle$）とする．\n\\begin{enumerate}\n\\item $\\operatorname{Ker}(T^*)=\\operatorname{Im}(T)^\\perp$ と $\\operatorname{Im}(T^*)=\\operatorname{Ker}(T)^\\perp$ を示せ．\n\\item $A$ を $m\\times n$ 複素行列，$b\\in\\mathbb C^m$ とし，$A^*$ を $A$ の共役転置とする．$\\mathbb C^n,\\mathbb C^m$ には標準内積を入れる．$Ax=b$ が解をもつための必要十分条件は，$b$ が $\\operatorname{Ker}A^*$ のすべての元と直交することであることを示せ．\n\\item $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ のとき，$Ax=b$ が解をもつための $b=\\begin{pmatrix}b_1\\\\b_2\\end{pmatrix}$ の条件を (2) を用いて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $\\mathrm{Ker}A^{\\mathsf T}=\\mathrm{span}(2,-1)$ で $2b_1-b_2=0$"
+   "tex": "(1)(2) 証明 (3) $2b_1=b_2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\langle Tv,w\\rangle=\\langle v,T^*w\\rangle$．"
+    "tex": "(1) $w\\in W$ について\n\\[w\\in\\operatorname{Im}(T)^\\perp\\iff\\langle Tv,w\\rangle=0\\ (\\forall v\\in V)\\iff\\langle v,T^*w\\rangle=0\\ (\\forall v\\in V)\\iff T^*w=0.\\]\n最後は，$v=T^*w$ とすれば分かる．よって $\\operatorname{Ker}(T^*)=\\operatorname{Im}(T)^\\perp$．\n\nこれを $T^*$ に使うと，$(T^*)^*=T$ なので $\\operatorname{Ker}(T)=\\operatorname{Im}(T^*)^\\perp$．両辺の直交補空間をとる．有限次元の内積空間の部分空間 $U$ では $(U^\\perp)^\\perp=U$ だから，$\\operatorname{Ker}(T)^\\perp=\\operatorname{Im}(T^*)$．\n\n(2) $T(x)=Ax$ とすると，$T^*$ の行列は $A^*$ である．$Ax=b$ が解をもつのは $b\\in\\operatorname{Im}(T)$ のときで，(1) から $\\operatorname{Im}(T)=(\\operatorname{Im}(T)^\\perp)^\\perp=(\\operatorname{Ker}A^*)^\\perp$．よって，$b$ が $\\operatorname{Ker}A^*$ と直交することと同値である．\n\n(3) $A^*=A$ で，$\\operatorname{Ker}A^*$ は $x_1+2x_2=0$ の解の全体，すなわち $\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ の張る空間である．$b$ がこれと直交する条件は $\\boldsymbol{2b_1-b_2=0}$．実際このとき，方程式は $x_1+2x_2=b_1$ だけになり，解をもつ．\n\n\\textbf{仮定の役割}　無限次元のヒルベルト空間では，$(U^\\perp)^\\perp$ は $U$ の閉包になる．よって，有界線形写像について (2) と同じ判定が成り立つのは，像が閉であるときに限る．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\langle Tv,w\\rangle=\\langle v,T^*w\\rangle$．"
+   "tex": "像に入るかどうかは直接には調べにくいが，像の直交補空間は $T^*$ の核なので，方程式を解いて求められる．有限次元では，直交補空間を2回とると元に戻る．"
   },
   "methods": [],
   "tags": [
@@ -21904,23 +21962,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "$AB=\\gamma BA$（$A,B$ 可逆）$\\Rightarrow\\gamma^n=1$，逆に 1 の $n$ 乗根ならクロック行列とシフト行列で実現",
-  "topic": "$AB=\\gamma BA$（$A,B$ 可逆）$\\Rightarrow\\gamma^n=1$，逆に 1 の $n$ 乗根ならクロック行列とシフト行列で実現",
+  "theme": "$AB=\\gamma BA$ をみたす行列",
+  "topic": "$AB=\\gamma BA$ をみたす行列",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 可逆な $A,B\\in M_n(\\mathbb C)$ で $AB=\\gamma BA$ なら $\\gamma^n=1$ を示せ．\n  \\item $n=3$，$\\omega=e^{2\\pi i/3}$ で $AB=\\omega BA$ となる例を挙げよ．\n  \\item $\\gamma^n=1$ ならば実現できることを示せ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$，$\\gamma$ を複素数とする．$n$ 次の正則な複素行列 $A,B$ が $AB=\\gamma BA$ をみたすとする．\n\\begin{enumerate}\n\\item $\\gamma^n=1$ であることを示せ．また，$\\gamma^n=1$ となるどの $\\gamma$ についても，このような $A,B$ があることを示せ．\n\\item $\\gamma$ が $1$ の原始 $n$ 乗根のとき，$A$ は異なる $n$ 個の固有値をもち，$A^n$ と $B^n$ はどちらも単位行列の定数倍であることを示せ．\n\\item $\\gamma$ が $1$ の原始 $n$ 乗根で，$A^n=B^n=I$ とする．$P^{-1}AP$ が対角成分 $1,\\gamma,\\dots,\\gamma^{n-1}$ の対角行列，$P^{-1}BP$ が，成分が $0$ と $1$ だけの行列となるような正則行列 $P$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $A=\\mathrm{diag}(1,\\omega,\\omega^2)$，$B$ を巡回シフト行列"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 行列式をとる．(3) $A=\\mathrm{diag}(1,\\gamma,\\dots,\\gamma^{n-1})$，$B$ を $Be_k=e_{k+1}$（添字は $\\bmod n$）とすると $AB=\\gamma BA$（$\\gamma^n=1$ を使う）．"
+    "tex": "(1) 両辺の行列式をとると，$\\det A\\det B=\\gamma^n\\det B\\det A$ で，$\\det A\\det B\\ne0$ なので $\\gamma^n=1$．\n\n逆に $\\gamma^n=1$ とする．$\\mathbb C^n$ の標準的な基底を $e_0,\\dots,e_{n-1}$ とし，番号は $n$ を法として考える．$Ae_k=\\gamma^ke_k$，$Be_k=e_{k+1}$ とする（$\\gamma^n=1$ なので，$A$ の定め方は番号の表し方によらない）．$A,B$ は正則で\n\\[ABe_k=\\gamma^{k+1}e_{k+1},\\qquad\\gamma BAe_k=\\gamma\\cdot\\gamma^ke_{k+1}\\]\nだから，$AB=\\gamma BA$．\n\n(2) $A$ の固有値の1つを $\\alpha$，固有ベクトルを $v$ とする．$A$ は正則なので $\\alpha\\ne0$．$AB=\\gamma BA$ をくり返し使うと $AB^k=\\gamma^kB^kA$ なので\n\\[A(B^kv)=\\gamma^kB^kAv=\\alpha\\gamma^k(B^kv).\\]\n$B$ は正則なので $B^kv\\ne0$ で，$B^kv$ は固有値 $\\alpha\\gamma^k$ の固有ベクトルである．$\\gamma$ は原始 $n$ 乗根なので，$\\alpha,\\alpha\\gamma,\\dots,\\alpha\\gamma^{n-1}$ は異なる $n$ 個の固有値である．\n\nよって，$v,Bv,\\dots,B^{n-1}v$ は $\\mathbb C^n$ の基底で，$A^n$ はどの元も $(\\alpha\\gamma^k)^n=\\alpha^n$ 倍するので，$A^n=\\alpha^nI$．また，$BA=\\gamma^{-1}AB$ で，$\\gamma^{-1}$ も原始 $n$ 乗根なので，$A$ と $B$ を入れかえて，$B^n$ も単位行列の定数倍である．\n\n(3) (2) の $\\alpha$ は，$A^n=I$ から $\\alpha^n=1$ をみたすので，$\\alpha=\\gamma^j$ となる $j$ がある．$A$ の固有値の全体は $\\{\\alpha\\gamma^k\\}=\\{1,\\gamma,\\dots,\\gamma^{n-1}\\}$ なので，$1$ も固有値である．その固有ベクトルを $v_0$ とし，$v_k=B^kv_0$（$k=0,1,\\dots,n-1$）とおく．(2) から，$v_0,\\dots,v_{n-1}$ は基底で，$Av_k=\\gamma^kv_k$．また，$k\\le n-2$ で $Bv_k=v_{k+1}$，$Bv_{n-1}=B^nv_0=v_0$．\n\n$v_0,\\dots,v_{n-1}$ を列とする行列を $P$ とすると，$P^{-1}AP$ は対角成分 $1,\\gamma,\\dots,\\gamma^{n-1}$ の対角行列で，$P^{-1}BP$ は，$e_k$ を $e_{k+1}$ に，$e_{n-1}$ を $e_0$ に写す行列だから，成分は $0$ と $1$ だけである．"
    }
   ],
   "idea": {
-   "tex": "(1) 行列式をとる．(3) $A=\\mathrm{diag}(1,\\gamma,\\dots,\\gamma^{n-1})$，$B$ を $Be_k=e_{k+1}$（添字は $\\bmod n$）とすると $AB=\\gamma BA$（$\\gamma^n=1$ を使う）．"
+   "tex": "$A$ の固有ベクトルに $B$ を掛けると，固有値が $\\gamma$ 倍の固有ベクトルになる．$\\gamma$ が原始 $n$ 乗根なら，これを $n$ 回くり返すまで元の固有値に戻らず，固有ベクトルからなる基底が得られる．"
   },
   "methods": [],
   "tags": [
@@ -24301,23 +24359,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathrm{ad}_A$ の非零固有値の固有ベクトルは冪零（$\\mathrm{tr}C^k=0$ を示す），$A=\\mathrm{diag}(1,0)$，$C=E_{12}$ で $\\lambda=1$",
-  "topic": "$\\mathrm{ad}_A$ の非零固有値の固有ベクトルは冪零（$\\mathrm{tr}C^k=0$ を示す），$A=\\mathrm{diag}(1,0)$，$C=E_{12}$ で $\\lambda=1$",
+  "theme": "交換子で定まる線形変換",
+  "topic": "交換子で定まる線形変換",
   "statement": {
-   "tex": "$T_A(B)=AB-BA$ とする．\n\\begin{enumerate}\n  \\item $T_A(C)=\\lambda C$，$\\lambda\\ne0$ なら $C$ は冪零であることを示せ．\n  \\item $A=\\mathrm{diag}(1,0)$ で $T_A$ の固有値と固有ベクトルを全て求めよ．\n\\end{enumerate}"
+   "tex": "$A$ を複素数を成分とする $n$ 次の正方行列とし，$M_n(\\mathbb C)$ の線形変換 $T_A$ を $T_A(B)=AB-BA$ で定める．$A=S+N$，$SN=NS$ となる，対角化可能な $S$ とべき零な $N$ があることを用いてよい．\n\\begin{enumerate}\n\\item $T_A(C)=\\lambda C$，$\\lambda\\ne0$ なら，$C$ はべき零であることを示せ．\n\\item $A$ の固有値を，重複をこめて $a_1,\\dots,a_n$ とする．$T_A$ の固有値を，重複をこめてすべて求めよ．また，$T_A$ が対角化可能であることは，$A$ が対角化可能であることと同値であることを示せ．\n\\item $C$ を任意のべき零行列とする．$AC-CA=C$ となる $A$ があることを示せ．\n\\item $AC-CA=C$ とする．正則行列 $P$ で，$P^{-1}AP$ と $P^{-1}CP$ がどちらも上三角行列になるものがあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $AC^k-C^kA=k\\lambda C^k$ で $\\mathrm{tr}(C^k)=0$（$k\\ge1$）　(2) $0$：対角行列，$1$：$E_{12}$，$-1$：$E_{21}$"
+   "tex": "(1)(3)(4) 証明 (2) $a_i-a_j$（$1\\le i,j\\le n$）の $n^2$ 個，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 帰納法．全ての冪の跡が 0 なら固有値は全て 0．"
+    "tex": "(1) $T_A(BB')=T_A(B)B'+B\\,T_A(B')$ なので，帰納法から $T_A(C^k)=k\\lambda C^k$ である．$C$ がべき零でなければ，すべての $k\\ge1$ で $C^k\\ne O$ だから，$k\\lambda$（$k=1,2,\\dots$）はすべて $T_A$ の固有値である．$\\lambda\\ne0$ から，これらは無限個の異なる数で，$T_A$ の固有値が有限個であることに反する．\n\n(2) $T_A=T_S+T_N$ である．$P^{-1}SP=\\operatorname{diag}(s_1,\\dots,s_n)$ とし，$(i,j)$ 成分だけが $1$ の行列を $E_{ij}$ とすると，$T_S(PE_{ij}P^{-1})=(s_i-s_j)PE_{ij}P^{-1}$ なので，$T_S$ は対角化可能で，固有値は $s_i-s_j$ である．$N^m=O$ とすると，$T_N^{2m}(B)$ は $N^kBN^{2m-k}$ の1次結合なので $O$ で，$T_N$ はべき零である．$T_ST_N(B)-T_NT_S(B)=T_{SN-NS}(B)=O$ なので，$T_S$ と $T_N$ は可換である．\n\n互いに可換な対角化可能な変換とべき零な変換の和の固有値は，対角化可能なほうの固有値と，重複をこめて一致する（$T_S$ の各固有空間は $T_N$ で保たれ，その上で $T_S+T_N$ の固有値は $T_S$ の固有値だけである）．同じ理由で，$A$ の固有値は $S$ の固有値と一致し，$\\{a_i\\}=\\{s_i\\}$ としてよい．よって，$T_A$ の固有値は $\\boldsymbol{a_i-a_j}$（$\\boldsymbol{1\\le i,j\\le n}$）\\textbf{の} $\\boldsymbol{n^2}$ \\textbf{個}である．\n\n$A$ が対角化可能なら，$N=O$ ととれて，$T_A=T_S$ は対角化可能である．逆に，$T_A$ が対角化可能なら，$T_S$ と可換なので，$T_N=T_A-T_S$ は対角化可能で，かつべき零だから，$T_N=0$．よって，$N$ はすべての行列と可換で，スカラー行列であり，べき零だから $N=O$ で，$A=S$ は対角化可能である．\n\n(3) $AC-CA=C$ は，$P^{-1}AP$，$P^{-1}CP$ に替えても同じ形なので，$C$ はジョルダン標準形であるとしてよく，細胞ごとに考えればよい．$C$ が，$(i,i+1)$ 成分が $1$ で，ほかの成分が $0$ の $m$ 次の行列のとき，$A=\\operatorname{diag}(m,m-1,\\dots,1)$ とすると，$AC-CA$ の $(i,i+1)$ 成分は $(m+1-i)-(m-i)=1$，ほかの成分は $0$ なので，$AC-CA=C$ である．\n\n(4) $n$ についての帰納法で示す．$n=1$ では明らかである．(1) から $C$ はべき零なので，$\\ker C\\ne\\{0\\}$ である．$v\\in\\ker C$ なら $CAv=ACv-Cv=0$ なので，$A$ は $\\ker C$ を $\\ker C$ に写す．よって，$\\ker C$ の中に $A$ の固有ベクトル $v_1$ がある．$v_1$ を第1列とする正則行列 $P_1$ をとると\n\\[P_1^{-1}AP_1=\\begin{pmatrix}a&*\\\\0&A'\\end{pmatrix},\\qquad P_1^{-1}CP_1=\\begin{pmatrix}0&*\\\\0&C'\\end{pmatrix}\\]\nで，$A'C'-C'A'=C'$ である．帰納法の仮定から，$Q^{-1}A'Q$，$Q^{-1}C'Q$ が上三角行列になる $Q$ があり，$P=P_1\\begin{pmatrix}1&0\\\\0&Q\\end{pmatrix}$ とすればよい．"
    }
   ],
   "idea": {
-   "tex": "(1) 帰納法．全ての冪の跡が 0 なら固有値は全て 0．"
+   "tex": "(1) では，$T_A(C^k)=k\\lambda C^k$ を示す．(2) では，$T_A=T_S+T_N$ と分ける．(4) では，$\\ker C$ が $A$ で保たれることを使い，共通の固有ベクトルを見つける．"
   },
   "methods": [],
   "tags": [
@@ -26698,23 +26756,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "核と像の条件から冪零形を決定：$\\ker T=\\mathrm{im}\\,T^2$ でも $\\ker T^2=\\mathrm{im}\\,T$ でも $n\\equiv0\\pmod3$ でジョルダン形は $J_3(0)^{\\oplus n/3}$",
-  "topic": "核と像の条件から冪零形を決定：$\\ker T=\\mathrm{im}\\,T^2$ でも $\\ker T^2=\\mathrm{im}\\,T$ でも $n\\equiv0\\pmod3$ でジョルダン形は $J_3(0)^{\\oplus n/3}$",
+  "theme": "核と像が一致する線形変換",
+  "topic": "核と像が一致する線形変換",
   "statement": {
-   "tex": "$\\dim V=n\\ge1$，$T:V\\to V$ 線形とする．\n\\begin{enumerate}\n  \\item $\\ker T=\\mathrm{im}\\,T^2$ なら $T^3=0$ で，$n$ が 3 の倍数，ジョルダン形が $J_3(0)^{\\oplus n/3}$ であることを示せ．\n  \\item $\\ker T^2=\\mathrm{im}\\,T$ でも同じ結論になることを示せ．\n\\end{enumerate}"
+   "tex": "$V\\ne\\{0\\}$ を体 $K$ の上のベクトル空間，$T:V\\to V$ を線形変換とする．固有値 $0$ の，$s$ 次のジョルダン細胞を $J_s$ とする．\n\\begin{enumerate}\n\\item $\\ker T=\\operatorname{im}T^2$ とする．$V$ の元の族 $\\{u_i\\}_{i\\in I}$ で，$u_i,Tu_i,T^2u_i$（$i\\in I$）の全体が $V$ の基底になるものがあることを示せ．$V$ の次元は無限でもよい．\n\\item $V$ は $n$ 次元とし，$a,b$ を正の整数とする．$\\ker T^a=\\operatorname{im}T^b$ であるための条件を，$T$ のジョルダン標準形で表せ．\n\\item (2) の条件が成り立つとき，$ST=TS$ をみたす線形変換 $S:V\\to V$ の全体の次元を，$n,a,b$ で表せ．\n\\item $K$ は $q$ 個の元からなる有限体で，$V$ は3次元とする．$\\ker T=\\operatorname{im}T^2$ をみたす $T$ の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) $J_3(0)^{\\oplus n/3}$"
+   "tex": "(1) 証明 (2) $n$ が $a+b$ の倍数で，$T$ のジョルダン標準形が $J_{a+b}$ を $\\dfrac n{a+b}$ 個並べたものであること (3) $\\dfrac{n^2}{a+b}$ (4) $q(q^2-1)(q^3-1)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $T(T^2v)=0$ で $T^3=0$．ブロックの大きさを $s_i\\le3$ とすると $\\dim\\ker T=\\#\\{i\\}$，$\\dim\\mathrm{im}\\,T^2=\\#\\{s_i=3\\}$．\n(2) $\\dim\\ker T^2=\\sum\\min(s_i,2)$，$\\dim\\mathrm{im}\\,T=\\sum(s_i-1)$．差 $\\sum(\\min(s_i,2)-s_i+1)$ が 0 になるのは全部 $s_i=3$．"
+    "tex": "(1) $\\ker T=\\operatorname{im}T^2$ の基底は，$\\{T^2u_i\\}_{i\\in I}$ の形にとれる．\n\n1次独立であること：有限和 $\\sum(\\alpha_iu_i+\\beta_iTu_i+\\gamma_iT^2u_i)=0$ とする．$T^2v\\in\\operatorname{im}T^2=\\ker T$ なので $T^3=0$ である．$T^2$ を施すと $\\sum\\alpha_iT^2u_i=0$ から $\\alpha_i=0$，次に $T$ を施すと $\\beta_i=0$，残りから $\\gamma_i=0$．\n\n$V$ を張ること：$v\\in V$ とする．$T^2v\\in\\ker T$ なので，$T^2v=\\sum\\alpha_iT^2u_i$ と書け，$v'=v-\\sum\\alpha_iu_i$ は $T^2v'=0$ をみたす．$Tv'\\in\\ker T$ なので，$Tv'=\\sum\\beta_iT^2u_i$ と書け，$v''=v'-\\sum\\beta_iTu_i$ は $Tv''=0$ をみたす．よって $v''=\\sum\\gamma_iT^2u_i$ と書け，$v$ は $u_i,Tu_i,T^2u_i$ の1次結合である．\n\n(2) $\\ker T^a=\\operatorname{im}T^b$ とする．$T^{a+b}=0$ なので，固有値は $0$ だけで，$T$ はジョルダン標準形をもつ．ジョルダン細胞の大きさを $s_1,\\dots,s_r$ とすると，$s_i\\le a+b$ で\n\\[\\dim\\ker T^a=\\sum_i\\min\\{s_i,a\\},\\qquad\\dim\\operatorname{im}T^b=\\sum_i\\max\\{s_i-b,0\\}.\\]\n$1\\le s\\le a+b$ のとき，$s\\le b$ なら $\\min\\{s,a\\}>0=\\max\\{s-b,0\\}$，$s>b$ なら，$s-b\\le a$，$s-b<s$ から $\\min\\{s,a\\}\\ge s-b$ で，等号は $s-b=a$ のときだけである．よって，次元が等しければ，$s_i=a+b$（すべての $i$）である．\n\n逆に，$s_i=a+b$ なら，$T^{a+b}=0$ から $\\operatorname{im}T^b\\subset\\ker T^a$ で，次元が等しいので，一致する．したがって，条件は，\\textbf{$\\boldsymbol n$ が $\\boldsymbol{a+b}$ の倍数で，ジョルダン標準形が $\\boldsymbol{J_{a+b}}$ を $\\boldsymbol{\\frac n{a+b}}$ 個並べたものであること}である．\n\n(3) $m=a+b$，$k=\\frac nm$ とする．(2) から，$u_1,\\dots,u_k\\in V$ で，$T^ju_i$（$0\\le j<m$，$1\\le i\\le k$）が $V$ の基底になるものがある．$S$ が $T$ と可換なら，$S(T^ju_i)=T^jSu_i$ なので，$S$ は $Su_1,\\dots,Su_k$ で決まる．逆に，$w_1,\\dots,w_k\\in V$ を任意にとり，$S(T^ju_i)=T^jw_i$ とすると，$j<m-1$ では $ST(T^ju_i)=T^{j+1}w_i=TS(T^ju_i)$，$j=m-1$ では $ST(T^{m-1}u_i)=0=T^mw_i=TS(T^{m-1}u_i)$ なので，$S$ は $T$ と可換である．よって，次元は $k\\dim V=\\frac nm\\cdot n=\\boldsymbol{\\frac{n^2}{a+b}}$．\n\n(4) (1) から，$\\ker T=\\operatorname{im}T^2$ は，$u,Tu,T^2u$ が $V$ の基底で $T^3=0$ となる $u$ があることと同値である（逆は，(2) の $a=1$，$b=2$ の場合）．$V$ の基底の順序のついた組 $(v_1,v_2,v_3)$ は $(q^3-1)(q^3-q)(q^3-q^2)$ 個あり，それぞれに，$Tv_1=v_2$，$Tv_2=v_3$，$Tv_3=0$ となる $T$ を対応させる．$T$ を1つ固定したとき，対応する組は，$u,Tu,T^2u$ が基底になる $u$ と1対1に対応する．$u,Tu,T^2u$ が基底であることは，$T^2u\\ne0$ と同値で（(1) の1次独立の証明），$\\ker T^2$ は2次元だから，そのような $u$ は $q^3-q^2$ 個である．よって，$T$ の個数は $(q^3-1)(q^3-q)=\\boldsymbol{q(q^2-1)(q^3-1)}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $T(T^2v)=0$ で $T^3=0$．ブロックの大きさを $s_i\\le3$ とすると $\\dim\\ker T=\\#\\{i\\}$，$\\dim\\mathrm{im}\\,T^2=\\#\\{s_i=3\\}$．\n(2) $\\dim\\ker T^2=\\sum\\min(s_i,2)$，$\\dim\\mathrm{im}\\,T=\\sum(s_i-1)$．差 $\\sum(\\min(s_i,2)-s_i+1)$ が 0 になるのは全部 $s_i=3$．"
+   "tex": "(1) では，$T^2u_i$ が $\\ker T$ の基底になるように $u_i$ をとる．(2) では，$\\ker T^a$ と $\\operatorname{im}T^b$ の次元を，ジョルダン細胞ごとに比べる．(4) では，$u,Tu,T^2u$ が基底になる $u$ の個数を使う．"
   },
   "methods": [],
   "tags": [
@@ -29849,23 +29907,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "曲率型テンソルの代数的対称性とその空間の次元",
-  "topic": "曲率型テンソルの代数的対称性とその空間の次元",
+  "theme": "曲率テンソルと同じ対称性をもつ4重線形形式",
+  "topic": "曲率テンソルと同じ対称性をもつ4重線形形式",
   "statement": {
-   "tex": "$T_{\\lambda\\mu\\nu\\omega}$ が (A) $T_{\\lambda\\mu\\nu\\omega}=-T_{\\mu\\lambda\\nu\\omega}=-T_{\\lambda\\mu\\omega\\nu}$，(B) $T_{\\lambda\\mu\\nu\\omega}+T_{\\mu\\nu\\lambda\\omega}+T_{\\nu\\lambda\\mu\\omega}=0$ をみたすとする．\n\\begin{enumerate}\n\\item (A)(B) から $T_{\\lambda\\mu\\nu\\omega}=T_{\\nu\\omega\\lambda\\mu}$ を導け．\n\\item (A)(B) をみたすテンソル全体の次元が $n^2(n^2-1)/12$ であることを，$n=2,3,4$ で確かめよ（$1,6,20$）．\n\\item (A) と $T_{\\lambda\\mu\\nu\\omega}=T_{\\nu\\omega\\lambda\\mu}$ だけでは (B) が従わないことを示せ．$n=4$ での次元の差と，その差を生む元を答えよ．\n\\end{enumerate}"
+   "tex": "$V=\\mathbb R^n$（$n\\ge2$）とし，$T:V\\times V\\times V\\times V\\to\\mathbb R$ を，各変数について線形な写像とする．$T$ についての条件\n\\[\\text{(A)}\\ T(x,y,z,w)=-T(y,x,z,w)=-T(x,y,w,z),\\quad\\text{(B)}\\ T(x,y,z,w)+T(y,z,x,w)+T(z,x,y,w)=0,\\quad\\text{(C)}\\ T(x,y,z,w)=T(z,w,x,y)\\]\nを考える．どの2つの変数を入れ替えても符号だけが変わる $T$ を，交代的であるという．交代的な $T$ の全体の次元は $\\dbinom n4$（$n<4$ なら $0$）である．\n\\begin{enumerate}\n\\item (A) と (B) をみたす $T$ は，(C) をみたすことを示せ．\n\\item (A) と (B) をみたす $T$ の全体の次元を求めよ．\n\\item $T$ が (A) と (C) をみたすとする．すべての $x,y$ について $T(x,y,x,y)=0$ であることは，$T$ が交代的であることと同値であることを示せ．\n\\item $c$ を実数とする．(A) と (B) をみたし，すべての $x,y\\in V$ について $T(x,y,x,y)=c\\{|x|^2|y|^2-(x\\cdot y)^2\\}$ となる $T$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) (B) の 4 通りの式（各添字を最後に置いたもの）を (A) で整理して足し合わせると $2T_{\\lambda\\mu\\nu\\omega}-2T_{\\nu\\omega\\lambda\\mu}=0$．　(2) 連立一次方程式の解空間の次元を計算して $1,6,20$．　(3) (A) とペア対称のみの空間は $m=\\binom n2$ として $m(m+1)/2$ 次元，$n=4$ で $21$．差は $1$ で，完全交代テンソル $\\varepsilon_{\\lambda\\mu\\nu\\omega}$ が (A) とペア対称をみたし (B) の左辺が $3\\varepsilon_{\\lambda\\mu\\nu\\omega}\\ne0$．"
+   "tex": "(1)(3) 証明 (2) $\\dfrac{n^2(n^2-1)}{12}$ (4) $T(x,y,z,w)=c\\{(x\\cdot z)(y\\cdot w)-(x\\cdot w)(y\\cdot z)\\}$ だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ペア対称な交代 2 形式の対称積から，完全交代部分（$\\binom n4$ 次元）を (B) が取り除く：$m(m+1)/2-\\binom n4=n^2(n^2-1)/12$．"
+    "tex": "(1) (B) から $T(x,y,z,w)=-T(y,z,x,w)-T(z,x,y,w)$．また，(A) と，最後の変数を $z$ とした (B) から $T(x,y,z,w)=-T(x,y,w,z)=T(y,w,x,z)+T(w,x,y,z)$．加えて\n\\[2T(x,y,z,w)=-T(y,z,x,w)-T(z,x,y,w)+T(y,w,x,z)+T(w,x,y,z).\\]\n$x$ と $z$，$y$ と $w$ を入れ替えると\n\\[2T(z,w,x,y)=-T(w,x,z,y)-T(x,z,w,y)+T(w,y,z,x)+T(y,z,w,x).\\]\n(A) により，右辺の各項は，順に $T(w,x,y,z)$，$-T(z,x,y,w)$，$T(y,w,x,z)$，$-T(y,z,x,w)$ に等しいので，2つの右辺は等しい．よって (C) が成り立つ．\n\n(2) (A) と (C) をみたす $T$ の全体を $W$ とする．(A) をみたす $T$ は，$V$ の基底 $e_1,\\dots,e_n$ について，組 $\\{(i,j)\\mid i<j\\}$ を行と列の番号とする $m=\\binom n2$ 次の行列 $(T(e_i,e_j,e_k,e_l))$ と1対1に対応し，(C) はこれが対称行列であることを表すので，$\\dim W=\\frac{m(m+1)}2$．\n\n$T\\in W$ に対し，(B) の左辺を $(bT)(x,y,z,w)$ とおく．$bT$ が交代的であることを示す．$x,y$ を入れ替えると\n\\[T(y,x,z,w)+T(x,z,y,w)+T(z,y,x,w)=-T(x,y,z,w)-T(z,x,y,w)-T(y,z,x,w)\\]\nで，符号が変わる．$bT$ は，$x,y,z$ を順に回しても変わらないので，$x,y,z$ のどの2つを入れ替えても符号が変わる．$z,w$ を入れ替えると，(A) と (C) から\n\\[T(x,y,w,z)+T(y,w,x,z)+T(w,x,y,z)=-T(x,y,z,w)+T(x,z,y,w)+T(y,z,w,x)=-(bT)(x,y,z,w).\\]\nこれらの入れ替えから，すべての2変数の入れ替えが得られるので，$bT$ は交代的である．また，交代的な $T$ は $W$ に属し，3つの変数を順に回しても変わらないので，$bT=3T$．よって，$b$ は，$W$ から，交代的なもの全体への全射である．(1) から，(A) と (B) をみたす $T$ の全体は $b$ の核に等しく，次元は\n\\[\\frac{m(m+1)}2-\\binom n4=\\frac{n(n-1)(n^2-n+2)}8-\\frac{n(n-1)(n-2)(n-3)}{24}=\\boldsymbol{\\frac{n^2(n^2-1)}{12}}.\\]\n\n(3) $T$ が交代的なら，1番目と3番目の変数が等しいとき値は $0$ なので，$T(x,y,x,y)=0$．逆に，$T(x,y,x,y)=0$ がつねに成り立つとする．$y$ を $y+z$ に替えて展開すると，$T(x,y,x,z)+T(x,z,x,y)=0$ で，(C) から2つの項は等しいので，$T(x,y,x,z)=0$．$x$ を $x+w$ に替えて展開すると，$T(x,y,w,z)+T(w,y,x,z)=0$．よって，1番目と3番目の変数の入れ替えで，符号が変わる．(A) から，1番目と2番目，3番目と4番目の入れ替えでも符号が変わり，これらから，すべての入れ替えが得られるので，$T$ は交代的である．\n\n(4) $T_0(x,y,z,w)=c\\{(x\\cdot z)(y\\cdot w)-(x\\cdot w)(y\\cdot z)\\}$ は，(A) をみたす．(B) の左辺は\n\\[c\\{(x\\cdot z)(y\\cdot w)-(x\\cdot w)(y\\cdot z)+(y\\cdot x)(z\\cdot w)-(y\\cdot w)(z\\cdot x)+(z\\cdot y)(x\\cdot w)-(z\\cdot w)(x\\cdot y)\\}=0\\]\nで，$T_0(x,y,x,y)$ は条件の右辺に等しい．\n\n$T$ も条件をみたすとし，$U=T-T_0$ とする．$U$ は (A) と (B) をみたし，$U(x,y,x,y)=0$．(1) から (C) もみたすので，(3) から $U$ は交代的で，(B) の左辺は $3U$ に等しい．よって $U=0$．したがって，$\\boldsymbol{T(x,y,z,w)=c\\{(x\\cdot z)(y\\cdot w)-(x\\cdot w)(y\\cdot z)\\}}$ だけである．"
    }
   ],
   "idea": {
-   "tex": "ペア対称な交代 2 形式の対称積から，完全交代部分（$\\binom n4$ 次元）を (B) が取り除く：$m(m+1)/2-\\binom n4=n^2(n^2-1)/12$．"
+   "tex": "(2) では，(A) と (C) をみたす $T$ に，(B) の左辺を対応させる写像の，像と核を調べる．(3) では，$T(x,y,x,y)=0$ の $y$ を $y+z$ に，$x$ を $x+w$ に替えて展開する．"
   },
   "methods": [],
   "tags": [
@@ -30648,23 +30706,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "体積テンソルの向き依存性（擬テンソル）と縮約",
-  "topic": "体積テンソルの向き依存性（擬テンソル）と縮約",
+  "theme": "内積と基底で定まる交代形式",
+  "topic": "内積と基底で定まる交代形式",
   "statement": {
-   "tex": "$n=2$，$g=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ とし，各基底で $\\varepsilon_{\\lambda\\mu}=\\delta^{12}_{\\lambda\\mu}\\sqrt{\\mathfrak g}$ と定める．\n\\begin{enumerate}\n\\item 基底変換 $\\bar e_\\lambda=a_\\lambda{}^\\mu e_\\mu$ に対し $a_\\lambda{}^\\alpha a_\\mu{}^\\beta\\varepsilon_{\\alpha\\beta}=(\\det A)\\sqrt{\\mathfrak g}\\,\\delta^{12}_{\\lambda\\mu}$ を示し，$\\bar\\varepsilon_{\\lambda\\mu}$ と比べよ．\n\\item $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ と $A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ のそれぞれで，$\\varepsilon$ が共変テンソルの変換則をみたすか判定せよ．\n\\item 添字を上げた $\\varepsilon^{\\lambda\\mu}=g^{\\lambda\\alpha}g^{\\mu\\beta}\\varepsilon_{\\alpha\\beta}$ を求め，$\\varepsilon_{\\lambda\\mu}\\varepsilon^{\\lambda\\mu}=2$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$V$ を $n$ 次元（$n\\ge2$）の実ベクトル空間，$g$ をその内積とし，$|v|=\\sqrt{g(v,v)}$ とする．$V$ の基底 $e=(e_1,\\dots,e_n)$ に対し，$G_e$ を $(i,j)$ 成分が $g(e_i,e_j)$ の行列とし，$v_i=\\sum_ja_{ij}e_j$（$i=1,\\dots,n$）のとき，$\\omega_e(v_1,\\dots,v_n)=\\sqrt{\\det G_e}\\,\\det(a_{ij})$ とおく．\n\\begin{enumerate}\n\\item 2つの基底 $e,f$ に対し，$\\omega_f$ は $\\omega_e$ か $-\\omega_e$ であることを示せ．また，$\\omega_f=\\omega_e$ となるための条件を，$f_i=\\sum_jp_{ij}e_j$ で定まる行列 $(p_{ij})$ を用いて表せ．\n\\item $\\omega_e(v_1,\\dots,v_n)^2=\\det\\bigl(g(v_i,v_j)\\bigr)$ を示せ．\n\\item $n=2$，$G_e=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ とする．すべての $v,w\\in V$ について $\\omega_e(v,w)=g(Jv,w)$ となる線形写像 $J:V\\to V$ について，$Je_1,Je_2$ を $e_1,e_2$ で表し，$J^2$ を求めよ．\n\\item $|\\omega_e(v_1,\\dots,v_n)|\\le|v_1||v_2|\\cdots|v_n|$ を示し，等号が成り立つための条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\delta^{12}_{\\alpha\\beta}a_\\lambda{}^\\alpha a_\\mu{}^\\beta=(\\det A)\\delta^{12}_{\\lambda\\mu}$．一方 $\\bar\\varepsilon_{\\lambda\\mu}=\\sqrt{\\bar{\\mathfrak g}}\\,\\delta^{12}_{\\lambda\\mu}=|\\det A|\\sqrt{\\mathfrak g}\\,\\delta^{12}_{\\lambda\\mu}$．両者は $\\det A>0$ のときのみ一致．　(2) $\\det A=1$ ではみたす．$\\det A=-1$ では変換則から $\\bar\\varepsilon_{12}=-1$ だが定義では $+1$ でみたさない．　(3) $\\mathfrak g=1$ で $\\varepsilon^{12}=1/\\sqrt{\\mathfrak g}=1$，$\\varepsilon^{21}=-1$，縮約は $1+1=2$．"
+   "tex": "(1) 証明，$\\det(p_{ij})>0$ (2) 証明 (3) $Je_1=-e_1+2e_2$，$Je_2=-e_1+e_2$，$J^2=-1$（$-1$ 倍の写像） (4) 証明，$v_1,\\dots,v_n$ のどれかが $0$ であるか，どの2つも直交すること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sqrt{\\bar{\\mathfrak g}}=|\\det A|\\sqrt{\\mathfrak g}$ の絶対値が向きの情報を落とすため，$\\varepsilon$ は向きを保つ変換に対してのみテンソルとなる．"
+    "tex": "(1) $P=(p_{ij})$ とすると，$G_f=PG_eP^{\\top}$ なので，$\\sqrt{\\det G_f}=|\\det P|\\sqrt{\\det G_e}$ である．$v_i=\\sum_jb_{ij}f_j$ とすると，$(a_{ij})=(b_{ij})P$ なので\n\\[\\omega_f(v_1,\\dots,v_n)=|\\det P|\\sqrt{\\det G_e}\\cdot\\frac{\\det(a_{ij})}{\\det P}=\\frac{|\\det P|}{\\det P}\\,\\omega_e(v_1,\\dots,v_n).\\]\nよって，$\\omega_f=\\pm\\omega_e$ で，$\\omega_e\\ne0$ だから，$\\omega_f=\\omega_e$ となるための条件は $\\boldsymbol{\\det(p_{ij})>0}$ である．\n\n(2) $M=(a_{ij})$ とすると，$g(v_i,v_j)$ を成分とする行列は $MG_eM^{\\top}$ で，その行列式は $(\\det M)^2\\det G_e=\\omega_e(v_1,\\dots,v_n)^2$ である．\n\n(3) $\\det G_e=1$ なので，$\\omega_e(e_1,e_2)=1$，$\\omega_e(e_i,e_i)=0$ である．$Je_1=\\alpha e_1+\\beta e_2$ とすると，$g(Je_1,e_1)=2\\alpha+\\beta=0$，$g(Je_1,e_2)=\\alpha+\\beta=1$ から，$\\alpha=-1$，$\\beta=2$．$Je_2=\\gamma e_1+\\delta e_2$ とすると，$2\\gamma+\\delta=-1$，$\\gamma+\\delta=0$ から，$\\gamma=-1$，$\\delta=1$．よって\n\\[\\boldsymbol{Je_1=-e_1+2e_2,\\qquad Je_2=-e_1+e_2}.\\]\n$J^2e_1=-Je_1+2Je_2=e_1-2e_2-2e_1+2e_2=-e_1$，$J^2e_2=-Je_1+Je_2=e_1-2e_2-e_1+e_2=-e_2$ なので，$\\boldsymbol{J^2=-1}$ である．\n\n(4) $v_1,\\dots,v_n$ が1次従属なら，左辺は $0$ で，不等式は成り立ち，等号は，どれかの $v_i$ が $0$ であることと同値である．\n\n1次独立とする．$v_i^\\circ$ を，$v_i$ から，$v_1,\\dots,v_{i-1}$ の張る空間への正射影を引いたものとする．$v_i^\\circ-v_i$ は $v_1,\\dots,v_{i-1}$ の1次結合で，$\\omega_e$ は，行列式の性質から，この変形で変わらない．$v_1^\\circ,\\dots,v_n^\\circ$ は互いに直交するので，(2) から\n\\[|\\omega_e(v_1,\\dots,v_n)|=|\\omega_e(v_1^\\circ,\\dots,v_n^\\circ)|=|v_1^\\circ|\\cdots|v_n^\\circ|\\le|v_1|\\cdots|v_n|.\\]\n$|v_i^\\circ|\\le|v_i|$ の等号は，$v_i$ が $v_1,\\dots,v_{i-1}$ と直交することと同値で，$|v_i^\\circ|>0$ だから，全体の等号は，どの2つも直交することと同値である．よって，条件は，\\textbf{$\\boldsymbol{v_1,\\dots,v_n}$ のどれかが $\\boldsymbol0$ であるか，どの2つも直交すること}である．"
    }
   ],
   "idea": {
-   "tex": "$\\sqrt{\\bar{\\mathfrak g}}=|\\det A|\\sqrt{\\mathfrak g}$ の絶対値が向きの情報を落とすため，$\\varepsilon$ は向きを保つ変換に対してのみテンソルとなる．"
+   "tex": "(1) では，$G_f=PG_eP^{\\top}$ を使う．(4) では，$v_1,\\dots,v_n$ を，正規化しないで順に直交化する．"
   },
   "methods": [],
   "tags": [
@@ -30836,23 +30894,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "曲率作用素の固有値から断面曲率を評価し，複素射影平面で評価が最良でないことを見る",
-  "topic": "曲率作用素の固有値から断面曲率を評価し，複素射影平面で評価が最良でないことを見る",
+  "theme": "曲率から作る2次形式と断面曲率の評価",
+  "topic": "曲率から作る2次形式と断面曲率の評価",
   "statement": {
-   "tex": "交代テンソル $t^{\\lambda\\mu}\\ne0$ について $Q(t)=-\\dfrac{R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}}{t_{\\alpha\\beta}t^{\\alpha\\beta}}$ とおく．\n\\begin{enumerate}\n\\item 正規直交な $X,Y$ に対し $t=X\\wedge Y$（$t^{\\lambda\\mu}=\\xi^\\lambda\\eta^\\mu-\\eta^\\lambda\\xi^\\mu$）とすれば $Q(t)=2\\rho(X,Y)$ を示し，$a\\le Q\\le b$ なら $\\tfrac a2\\le\\rho\\le\\tfrac b2$ を導け．\n\\item 正則断面曲率 4 の $\\mathbb{C}P^2$ の曲率（$Je_1=e_2,Je_3=e_4$，$\\rho(X,Y)=1+3\\langle X,JY\\rangle^2$）について，$e_i\\wedge e_j$ を基底とする 6 次行列を作り，$Q$ のとりうる値の範囲を求めよ．\n\\item (2) の評価から得られる $\\rho$ の範囲を真の範囲 $[1,4]$ と比べ，分解可能でない $t$ が最良値を与えることを説明せよ．\n\\end{enumerate}"
+   "tex": "$n$ 次元（$n\\ge2$）の実内積空間で，正規直交基底に関する成分を考え，同じ添字が2回現れるときは和をとる．曲率テンソルの成分 $R_{\\lambda\\mu\\nu\\omega}$ は，$\\lambda,\\mu$ の入れかえと $\\nu,\\omega$ の入れかえで符号が変わり，組 $(\\lambda\\mu)$ と $(\\nu\\omega)$ の入れかえで変わらない．正規直交な $X,Y$ の断面曲率を $\\rho(X,Y)=-R(X,Y,X,Y)$ とする．交代テンソル $t^{\\lambda\\mu}\\ne0$ について $Q(t)=-\\dfrac{R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}}{t^{\\lambda\\mu}t^{\\lambda\\mu}}$ とおく．\n\\begin{enumerate}\n\\item 正規直交な $X=(\\xi^\\lambda),Y=(\\eta^\\mu)$ に対し $t^{\\lambda\\mu}=\\xi^\\lambda\\eta^\\mu-\\eta^\\lambda\\xi^\\mu$（$t=X\\wedge Y$ と書く）とすると，$Q(t)=2\\rho(X,Y)$ であることを示せ．また，すべての $t$ で $a\\le Q(t)\\le b$ なら $\\frac a2\\le\\rho\\le\\frac b2$ であることを導け．\n\\item $n=4$，$Je_1=e_2$，$Je_2=-e_1$，$Je_3=e_4$，$Je_4=-e_3$ とし，曲率が \\[-R(X,Y,Z,W)=\\langle X,Z\\rangle\\langle Y,W\\rangle-\\langle X,W\\rangle\\langle Y,Z\\rangle+\\langle X,JZ\\rangle\\langle Y,JW\\rangle-\\langle X,JW\\rangle\\langle Y,JZ\\rangle+2\\langle X,JY\\rangle\\langle Z,JW\\rangle\\] で与えられるとする（複素射影平面の曲率）．$Q$ のとりうる値の範囲を求めよ．\n\\item (2) の曲率で，断面曲率 $\\rho$ のとりうる値の範囲を求め，(1)(2) から得られる評価と比べよ．また，$Q$ の最大値と最小値を与える $t$ は，どちらも $X\\wedge Y$ の形に書けないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t_{\\lambda\\mu}t^{\\lambda\\mu}=2$，$R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}=4R(X,Y,X,Y)$ より $Q=-2R(X,Y,X,Y)=2\\rho$．　(2) $Q$ の値域は行列 $-4(R_{pq})/2$ の固有値の範囲で，固有値は $12$（1 重），$4$（3 重），$0$（2 重）．$0\\le Q\\le12$．　(3) $0\\le\\rho\\le6$ しか出ず，$[1,4]$ より粗い．最大値 12 は $t=e_1\\wedge e_2+e_3\\wedge e_4$（ケーラー形式，分解不可能）で達成され，分解可能な $t$ では $Q\\le8$．"
+   "tex": "(1) 証明 (2) $0\\le Q\\le12$ (3) $1\\le\\rho\\le4$（(1)(2) から得られるのは $0\\le\\rho\\le6$），証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$Q$ は 2 ベクトル空間上の曲率作用素のレイリー商で，分解可能な 2 ベクトルに制限したものが断面曲率．"
+    "tex": "(1) 分母は $t^{\\lambda\\mu}t^{\\lambda\\mu}=2|X|^2|Y|^2-2\\langle X,Y\\rangle^2=2$．分子は，$R$ の交代性から\n\\[R_{\\lambda\\mu\\nu\\omega}t^{\\lambda\\mu}t^{\\nu\\omega}=4R_{\\lambda\\mu\\nu\\omega}\\xi^\\lambda\\eta^\\mu\\xi^\\nu\\eta^\\omega=4R(X,Y,X,Y)=-4\\rho(X,Y).\\]\nよって $Q(t)=\\frac{4\\rho(X,Y)}2=2\\rho(X,Y)$．$a\\le Q\\le b$ なら $a\\le2\\rho\\le b$ なので，$\\frac a2\\le\\rho\\le\\frac b2$．\n\n(2) $K=-R$ とおく．$i<j$ の成分 $t^{ij}$ だけで書くと，分子の和は $i<j$，$k<l$ の和の4倍，分母は $i<j$ の和の2倍だから\n\\[Q(t)=\\frac{2\\sum_{i<j,\\,k<l}K_{ijkl}t^{ij}t^{kl}}{\\sum_{i<j}(t^{ij})^2}.\\]\nよって，$Q$ の値の範囲は，6次対称行列 $(K_{ijkl})$ の固有値の最小値から最大値までの，2倍である．\n\n$\\langle e_i,Je_j\\rangle$ で $0$ でないのは，$\\langle e_1,Je_2\\rangle=\\langle e_3,Je_4\\rangle=-1$，$\\langle e_2,Je_1\\rangle=\\langle e_4,Je_3\\rangle=1$ だけである．与えられた式に代入すると\n\\[K_{1212}=K_{3434}=4,\\quad K_{1234}=2,\\quad K_{1313}=K_{2424}=1,\\quad K_{1324}=1,\\quad K_{1414}=K_{2323}=1,\\quad K_{1423}=-1\\]\nで，ほかの成分（対称性で移り合うものを除く）は $0$ である．基底を $\\{e_1\\wedge e_2,e_3\\wedge e_4\\}$，$\\{e_1\\wedge e_3,e_2\\wedge e_4\\}$，$\\{e_1\\wedge e_4,e_2\\wedge e_3\\}$ に分けると，行列は3つのブロック\n\\[\\begin{pmatrix}4&2\\\\2&4\\end{pmatrix},\\quad\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\quad\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\\]\nに分かれ，固有値は順に $6,2$，$2,0$，$2,0$ である．したがって，$Q$ の範囲は $\\boldsymbol{0\\le Q\\le12}$．\n\n(3) 正規直交な $X,Y$ について，(2) の式から\n\\[\\rho(X,Y)=1-\\langle X,JY\\rangle\\langle Y,JX\\rangle+2\\langle X,JY\\rangle^2=1+3\\langle X,JY\\rangle^2\\]\nである（$\\langle Y,JX\\rangle=-\\langle X,JY\\rangle$，$\\langle X,JX\\rangle=0$ を使った）．$X,JY$ は単位ベクトルなので $1\\le\\rho\\le4$．$(X,Y)=(e_1,e_3)$ で $1$，$(e_1,e_2)$ で $4$ となり，$X=e_1$，$Y=\\cos\\theta\\,e_2+\\sin\\theta\\,e_3$ とすると $\\rho=1+3\\cos^2\\theta$ がその間のすべての値をとる．よって，範囲は $\\boldsymbol{1\\le\\rho\\le4}$．\n\n(1)(2) から得られるのは $0\\le\\rho\\le6$ で，これより広い．\n\n$t=X\\wedge Y$（$X,Y$ は1次独立）の形なら，$X,Y$ を，張る平面の正規直交基底に取りかえても $t$ は定数倍になるだけで，$Q(t)$ は変わらない．よって，(1) から $Q(t)=2\\rho$ は $2$ 以上 $8$ 以下である．したがって，$Q(t)=12$ や $Q(t)=0$ となる $t$ は，$X\\wedge Y$ の形に書けない．たとえば，最大値を与えるのは $e_1\\wedge e_2+e_3\\wedge e_4$ の定数倍である．"
    }
   ],
   "idea": {
-   "tex": "$Q$ は 2 ベクトル空間上の曲率作用素のレイリー商で，分解可能な 2 ベクトルに制限したものが断面曲率．"
+   "tex": "$Q$ は，交代テンソルの空間の上の2次形式を長さの2乗で割ったものなので，値の範囲は対称行列の固有値で決まる．断面曲率は，$Q$ を $X\\wedge Y$ の形のものだけに制限した値なので，固有値による評価は最良とは限らない．"
   },
   "methods": [],
   "tags": [
@@ -30977,23 +31035,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "4 次元アインシュタイン空間の曲率標準形を複素射影平面と球面の積で確かめる",
-  "topic": "4 次元アインシュタイン空間の曲率標準形を複素射影平面と球面の積で確かめる",
+  "theme": "4次元の曲率と2次の外積の上の対称変換",
+  "topic": "4次元の曲率と2次の外積の上の対称変換",
   "statement": {
-   "tex": "4 次元アインシュタイン空間では，$\\rho_{12}$ が断面曲率の最大値，$\\rho_{14}$ が最小値（したがって $\\rho_{12}\\ge\\rho_{13}\\ge\\rho_{14}$）となる正規直交基底で $\\rho_{ij}$ と $R_{1234},R_{1342},R_{1423}$ 以外の成分が 0 となり，$|R_{1342}-R_{1234}|\\le\\rho_{12}-\\rho_{13}$，$|R_{1342}-R_{1423}|\\le\\rho_{13}-\\rho_{14}$，$|R_{1423}-R_{1234}|\\le\\rho_{12}-\\rho_{14}$ が成りたつものがとれる．\n\\begin{enumerate}\n\\item $\\mathbb{C}P^2$（正則断面曲率 4，$Je_1=e_2,Je_3=e_4$）が $\\mathrm{Ric}=6g$ のアインシュタイン空間であることを示し，基底 $\\{e_i\\}$ で $\\rho_{ij}$ と $R_{1234},R_{1342},R_{1423}$ を求めよ．\n\\item (1) で 3 つの不等式がすべて等号で成りたつことを確かめ，ビアンキ恒等式 $R_{1234}+R_{1342}+R_{1423}=0$ も確かめよ．\n\\item $S^2(1)\\times S^2(1)$ で $X_1=\\frac{e_1+e_3}{\\sqrt2},X_2=\\frac{e_2+e_4}{\\sqrt2},X_3=\\frac{e_1-e_3}{\\sqrt2},X_4=\\frac{e_2-e_4}{\\sqrt2}$ とすると成分の消え方は標準形どおりだが，第 2 の不等式が破れることを示せ．その原因を述べ，積に適合した基底 $e_1,e_2,e_3,e_4$ では不等式が成りたつことを確かめよ．\n\\end{enumerate}"
+   "tex": "$V$ を向きのついた4次元の実内積空間，$e_1,\\dots,e_4$ をその正の向きの正規直交基底とする．$\\Lambda$ を $V$ の2次の外積の空間とし，$e_i\\wedge e_j$（$i<j$）が正規直交基底となる内積を入れる．$*$ を，$*(e_1\\wedge e_2)=e_3\\wedge e_4$ のように，正の向きのどの正規直交基底についてもこの式をみたす $\\Lambda$ の対称変換とする（$*^2=1$）．$*$ の固有値 $1,-1$ の固有空間を $\\Lambda_+,\\Lambda_-$ とすると，どちらも3次元で，互いに直交する．$\\Lambda$ の対称な線形変換 $T$ に対し，正規直交な $u,v$ の張る平面の断面曲率を $K(u,v)=\\langle T(u\\wedge v),u\\wedge v\\rangle$，$\\operatorname{Ric}(u,w)=\\sum_{i=1}^4\\langle T(u\\wedge e_i),w\\wedge e_i\\rangle$ とおく．$\\omega\\in\\Lambda$ が，正規直交な $u,v$ による $u\\wedge v$ の形であることは，$\\omega=a+b$，$a\\in\\Lambda_+$，$b\\in\\Lambda_-$，$|a|^2=|b|^2=\\frac12$ と書けることと同値であることを用いてよい．\n\\begin{enumerate}\n\\item 次の3つが同値であることを示せ．（ア）ある定数 $c$ で $\\operatorname{Ric}(u,w)=c\\langle u,w\\rangle$．（イ）どの平面についても，断面曲率は，その直交補空間の断面曲率に等しい．（ウ）$T$ は $*$ と可換である．\n\\item $T$ が（ウ）をみたすとき，$\\Lambda_+$ の上での $T$ の固有値を $\\lambda_1\\ge\\lambda_2\\ge\\lambda_3$，$\\Lambda_-$ の上での固有値を $\\mu_1\\ge\\mu_2\\ge\\mu_3$ とする．断面曲率の最大値と最小値を求めよ．\n\\item $\\lambda_1+\\lambda_2+\\lambda_3=\\mu_1+\\mu_2+\\mu_3$ とする．断面曲率がすべての平面で等しいことと，$T$ が恒等変換の定数倍であることは，同値であることを示せ．また，この仮定を除くと成り立たないことを示せ．\n\\item $T(e_1\\wedge e_2)=e_1\\wedge e_2$，$T(e_3\\wedge e_4)=e_3\\wedge e_4$ で，ほかの $e_i\\wedge e_j$（$i<j$）を $0$ に写す $T$ と，$\\Lambda_+$ の上での固有値が $6,0,0$，$\\Lambda_-$ の上での固有値が $2,2,2$ で（ウ）をみたす $T$ について，それぞれ，断面曲率の最大値と最小値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{Ric}(e_1,e_1)=\\rho_{12}+\\rho_{13}+\\rho_{14}=4+1+1=6$ など．$\\rho_{12}=\\rho_{34}=4$，他の $\\rho_{ij}=1$．$R_{1234}=-2$，$R_{1342}=1$，$R_{1423}=1$．　(2) $|1+2|=3=4-1$，$|1-1|=0=1-1$，$|1+2|=3=4-1$．和 $-2+1+1=0$．　(3) $\\rho_{12}=\\rho_{14}=\\tfrac12$，$\\rho_{13}=0$，$R_{1234}=-\\tfrac12$，$R_{1342}=0$，$R_{1423}=\\tfrac12$ で，他の成分は 0．第 2 式は $\\tfrac12\\le-\\tfrac12$ となり不成立．断面曲率の最大値は 1，最小値は 0 なので，$\\rho_{12}=\\tfrac12$ は最大でなく $\\rho_{14}$ も最小でない（基底の選び方の条件を満たさない）．積の基底では $\\rho_{12}=\\rho_{34}=1$（最大），$\\rho_{13}=\\rho_{14}=0$（最小），$R_{1234}=R_{1342}=R_{1423}=0$ で，$0\\le1,\\ 0\\le0,\\ 0\\le1$ が成立．"
+   "tex": "(1)(3) 証明 (2) 最大値 $\\dfrac{\\lambda_1+\\mu_1}2$，最小値 $\\dfrac{\\lambda_3+\\mu_3}2$ (4) 順に，最大値 $1$，最小値 $0$ と，最大値 $4$，最小値 $1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\rho_{12}$ を最大にとる基底で問 50 を使い，アインシュタイン条件 $R_{jk}=\\tfrac R4\\delta_{jk}$ の非対角成分から残りが消える．"
+    "tex": "$K_{ij}=K(e_i,e_j)$ とおく．\n\n(1) （ア）$\\Rightarrow$（イ）　平面とその直交補空間に合わせて正規直交基底をとる．$\\operatorname{Ric}(e_1,e_1)=K_{12}+K_{13}+K_{14}$ などから\n\\[\\operatorname{Ric}(e_1,e_1)+\\operatorname{Ric}(e_2,e_2)-\\operatorname{Ric}(e_3,e_3)-\\operatorname{Ric}(e_4,e_4)=2(K_{12}-K_{34}).\\]\n左辺は $0$ なので $K_{12}=K_{34}$．\n\n（イ）$\\Rightarrow$（ア）　$r_i=\\operatorname{Ric}(e_i,e_i)$ とする．上の式と，添字を入れ替えた式から，$r_1+r_2=r_3+r_4$，$r_1+r_3=r_2+r_4$，$r_1+r_4=r_2+r_3$．2つずつ引くと $r_2=r_3$，$r_3=r_4$，また $r_1=r_2$ も分かる．どの2つの直交する単位ベクトルも，ある正規直交基底に含まれるので，$\\operatorname{Ric}(u,u)$ は，直交する単位ベクトルで等しく，4次元ではどの2つの単位ベクトルにも，両方に直交する単位ベクトルがあるから，すべての単位ベクトルで等しい．その値を $c$ とすると，$\\operatorname{Ric}$ は対称双1次形式なので，$\\operatorname{Ric}(u,w)=c\\langle u,w\\rangle$ である．\n\n（ウ）$\\Rightarrow$（イ）　$u,v$ の張る平面の直交補空間は，$\\pm*(u\\wedge v)$ に対応し，その断面曲率は $\\langle T{*}\\omega,*\\omega\\rangle=\\langle{*}T{*}\\omega,\\omega\\rangle=\\langle T\\omega,\\omega\\rangle$（$\\omega=u\\wedge v$）で，等しい．\n\n（イ）$\\Rightarrow$（ウ）　$D=T-{*}T{*}$ とおくと，$D$ は対称で，${*}D{*}=-D$ だから，$D$ は $\\Lambda_+$ を $\\Lambda_-$ に，$\\Lambda_-$ を $\\Lambda_+$ に写す．（イ）から，$u\\wedge v$ の形のすべての $\\omega$ で $\\langle D\\omega,\\omega\\rangle=0$．$\\omega=a+b$（$a\\in\\Lambda_+$，$b\\in\\Lambda_-$，$|a|^2=|b|^2=\\frac12$）とすると，$\\langle Da,a\\rangle=\\langle Db,b\\rangle=0$ なので，$0=\\langle D\\omega,\\omega\\rangle=2\\langle Da,b\\rangle$．このような $a,b$ は任意にとれるので $D=0$，すなわち ${*}T{*}=T$ で，$T$ は $*$ と可換である．\n\n(2) $T$ は $\\Lambda_+,\\Lambda_-$ をそれぞれ保つので，$\\omega=a+b$ の平面の断面曲率は $\\langle Ta,a\\rangle+\\langle Tb,b\\rangle$．$|a|^2=|b|^2=\\frac12$ のもとで，$a,b$ は独立に動き，$\\langle Ta,a\\rangle$ は $\\frac{\\lambda_3}2$ から $\\frac{\\lambda_1}2$ まで，$\\langle Tb,b\\rangle$ は $\\frac{\\mu_3}2$ から $\\frac{\\mu_1}2$ までの値をとり，端の値もとる．よって，最大値は $\\boldsymbol{\\frac{\\lambda_1+\\mu_1}2}$，最小値は $\\boldsymbol{\\frac{\\lambda_3+\\mu_3}2}$．\n\n(3) $T$ が恒等変換の定数倍なら，断面曲率は一定である．逆に，断面曲率が一定なら（イ）が成り立つので，（ウ）も成り立つ．(2) から $(\\lambda_1-\\lambda_3)+(\\mu_1-\\mu_3)=0$ で，どちらの差も $0$ 以上だから，$\\lambda_1=\\lambda_2=\\lambda_3$，$\\mu_1=\\mu_2=\\mu_3$．和が等しいという仮定から，6つの固有値はすべて等しく，$T$ は恒等変換の定数倍である．\n\n仮定を除くと，たとえば $T=*$ では，$\\lambda_i=1$，$\\mu_i=-1$ で，断面曲率はすべて $0$ であるが，$T$ は恒等変換の定数倍でない．\n\n(4) 1つ目の $T$ では，$\\frac1{\\sqrt2}(e_1\\wedge e_2+e_3\\wedge e_4)\\in\\Lambda_+$，$\\frac1{\\sqrt2}(e_1\\wedge e_2-e_3\\wedge e_4)\\in\\Lambda_-$ が固有値 $1$ の固有ベクトルで，これらに直交する元は $0$ に写る．よって，$\\Lambda_\\pm$ は $T$ で保たれ，どちらの上でも固有値は $1,0,0$ で，(2) から\\textbf{最大値は} $\\boldsymbol1$，\\textbf{最小値は} $\\boldsymbol0$．2つ目では，\\textbf{最大値は} $\\frac{6+2}2=\\boldsymbol4$，\\textbf{最小値は} $\\frac{0+2}2=\\boldsymbol1$．"
    }
   ],
   "idea": {
-   "tex": "$\\rho_{12}$ を最大にとる基底で問 50 を使い，アインシュタイン条件 $R_{jk}=\\tfrac R4\\delta_{jk}$ の非対角成分から残りが消える．"
+   "tex": "正規直交基底についてリッチ曲率を書くと，$\\operatorname{Ric}(e_1,e_1)+\\operatorname{Ric}(e_2,e_2)-\\operatorname{Ric}(e_3,e_3)-\\operatorname{Ric}(e_4,e_4)$ に残るのは，2つの互いに直交する平面の断面曲率だけである．"
   },
   "methods": [],
   "tags": [
@@ -32152,23 +32210,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "Loewner 順序：逆行列は順序を逆転するが 2 乗は順序を保たない",
-  "topic": "Loewner 順序：逆行列は順序を逆転するが 2 乗は順序を保たない",
+  "theme": "対称行列の大小と逆行列・2乗・平方根",
+  "topic": "対称行列の大小と逆行列・2乗・平方根",
   "statement": {
-   "tex": "実対称行列に対し $A>B$ は $A-B$ が正定値，$A\\ge B$ は半正定値を表す．\n\\begin{enumerate}\n\\item $A>B>0$ ならば $B^{-1}>A^{-1}$ を示せ．\n\\item $A=\\begin{pmatrix}\\frac{21}{10}&1\\\\1&\\frac{11}{10}\\end{pmatrix},\\ B=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ について $A>B\\ge0$ だが $A^2>B^2$ でないことを示せ．\n\\item $\\begin{pmatrix}5&4\\\\4&5\\end{pmatrix}$ の正定値平方根を求めよ．\n\\end{enumerate}"
+   "tex": "$n$ 次の実対称行列 $A,B$ に対し，$A-B$ のすべての固有値が $0$ 以上であることを $A\\ge B$ と書き，$A\\ge O$ のとき，$S\\ge O$，$S^2=A$ をみたすただ1つの対称行列 $S$ を $A^{1/2}$ と書く．$A\\ge B$ は，すべての $\\mathbf x\\in\\mathbb R^n$ で ${}^t\\mathbf xA\\mathbf x\\ge{}^t\\mathbf xB\\mathbf x$ であることと同値である．$E$ を単位行列とする．\n\\begin{enumerate}\n\\item $A\\ge B\\ge O$ で，$B$ が正則なら，$A$ も正則で，$B^{-1}\\ge A^{-1}$ であることを示せ．\n\\item $A\\ge B\\ge O$ だが，$A^2\\ge B^2$ でない2次の対称行列 $A,B$ の例を挙げよ．\n\\item $A\\ge B\\ge O$ なら，$A^{1/2}\\ge B^{1/2}$ であることを示せ．\n\\item $A\\ge B\\ge O$ なら，$\\operatorname{tr}(A^2)\\ge\\operatorname{tr}(B^2)$ であることを示せ．また，等号が成り立つのは $A=B$ のときに限ることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $C=B^{-1/2}AB^{-1/2}>I$ なので $C^{-1}<I$，すなわち $B^{1/2}A^{-1}B^{1/2}<I$，両側から $B^{-1/2}$ をかけて $A^{-1}<B^{-1}$．　(2) $A-B$ の固有値は $\\frac{21}{10},\\frac{1}{10}>0$．$A^2-B^2$ の固有値は $\\frac{331}{100}\\pm\\frac{\\sqrt{1145}}{10}$ で一方が負．　(3) $\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$．"
+   "tex": "(1)(3)(4) 証明 (2) 例：$A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$，$B=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "合同変換 $X\\mapsto S^TXS$ は順序を保つ．$t\\mapsto t^{-1}$ は作用素単調減少だが $t\\mapsto t^2$ は作用素単調でない．"
+    "tex": "$A\\ge B$ なら，$n$ 次の実行列 $C$ について，${}^t\\mathbf x\\,{}^tC(A-B)C\\mathbf x={}^t(C\\mathbf x)(A-B)(C\\mathbf x)\\ge0$ なので，${}^tCAC\\ge{}^tCBC$ である．\n\n(1) $B\\ge O$ で正則なので，$B$ の固有値はすべて正で，$\\mathbf x\\ne\\mathbf0$ なら ${}^t\\mathbf xA\\mathbf x\\ge{}^t\\mathbf xB\\mathbf x>0$．よって，$A$ の固有値もすべて正で，$A$ は正則である．$C=B^{-1/2}$（$B^{1/2}$ の逆行列で，対称）として，$D=CAC\\ge CBC=E$．$D$ の固有値はすべて $1$ 以上なので，$D^{-1}$ の固有値はすべて $1$ 以下で，$E\\ge D^{-1}=B^{1/2}A^{-1}B^{1/2}$．両側から $B^{-1/2}$ を掛けて，$B^{-1}\\ge A^{-1}$．\n\n(2) $\\boldsymbol{A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}}$，$\\boldsymbol{B=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}}$ とする．$B$ の固有値は $1,0$ で，$A-B=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ の固有値は $2,0$ だから，$A\\ge B\\ge O$．しかし\n\\[A^2-B^2=\\begin{pmatrix}5&3\\\\3&2\\end{pmatrix}-\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}=\\begin{pmatrix}4&3\\\\3&2\\end{pmatrix}\\]\nの行列式は $-1$ で，負の固有値をもつ．\n\n(3) $S=A^{1/2}$，$T=B^{1/2}$ とし，$S-T$ が負の固有値 $\\lambda$ をもつとする．固有ベクトルを $\\mathbf v\\ne\\mathbf0$ とする．$S^2-T^2=S(S-T)+(S-T)T$ で，$S-T$ は対称なので\n\\[0\\le{}^t\\mathbf v(A-B)\\mathbf v={}^t\\mathbf vS(S-T)\\mathbf v+{}^t\\mathbf v(S-T)T\\mathbf v=\\lambda({}^t\\mathbf vS\\mathbf v+{}^t\\mathbf vT\\mathbf v).\\]\n$\\lambda<0$ で，$S,T\\ge O$ だから，${}^t\\mathbf vS\\mathbf v={}^t\\mathbf vT\\mathbf v=0$．$|S^{1/2}\\mathbf v|^2={}^t\\mathbf vS\\mathbf v=0$ から $S\\mathbf v=\\mathbf0$，同じように $T\\mathbf v=\\mathbf0$．よって $\\lambda\\mathbf v=(S-T)\\mathbf v=\\mathbf0$ となり，矛盾する．したがって $S\\ge T$．\n\n(4) $D=A-B\\ge O$ とすると，$A^2-B^2=BD+DB+D^2$ で，$\\operatorname{tr}(BD)=\\operatorname{tr}(DB)$ なので\n\\[\\operatorname{tr}(A^2)-\\operatorname{tr}(B^2)=2\\operatorname{tr}(BD)+\\operatorname{tr}(D^2).\\]\n$\\operatorname{tr}(BD)=\\operatorname{tr}(D^{1/2}BD^{1/2})$ で，$D^{1/2}BD^{1/2}\\ge O$ だから，これは $0$ 以上である．$\\operatorname{tr}(D^2)$ は，$D$ の固有値の2乗の和なので $0$ 以上で，$0$ になるのは $D=O$ のときに限る．よって，不等式が成り立ち，等号は $A=B$ のときに限る．"
    }
   ],
   "idea": {
-   "tex": "合同変換 $X\\mapsto S^TXS$ は順序を保つ．$t\\mapsto t^{-1}$ は作用素単調減少だが $t\\mapsto t^2$ は作用素単調でない．"
+   "tex": "正則な $C$ について，$A\\ge B$ なら ${}^tCAC\\ge{}^tCBC$ である．(3) では，$A^{1/2}-B^{1/2}$ の固有ベクトルを $A-B$ の2次形式に代入する．"
   },
   "methods": [],
   "tags": [

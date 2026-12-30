@@ -1070,6 +1070,63 @@
   }
  },
  {
+  "id": "GE-01-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-14",
+  "level": 3,
+  "minutes": 35,
+  "theme": "グラフが閉である写像の連続性とコンパクト性",
+  "topic": "グラフが閉である写像の連続性とコンパクト性",
+  "statement": {
+   "tex": "$X,Y$ を距離空間とする．写像 $f:X\\to Y$ の\\textbf{グラフが閉}であるとは，$G_f=\\{(x,f(x))\\mid x\\in X\\}$ が $X\\times Y$ の閉集合であることをいう．\n\\begin{enumerate}\n\\item $Y$ がコンパクトで $f$ のグラフが閉ならば，$f$ は連続であることを示せ．\n\\item 空でない距離空間 $Y$ が次の性質をもてば，$Y$ はコンパクトであることを示せ．\n（P）どのような距離空間 $X$ と写像 $f:X\\to Y$ についても，$f$ のグラフが閉ならば $f$ は連続である．\n\\item $f:X\\to\\mathbb{R}^n$ のグラフが閉で，$X$ の各点に，その上で $f$ が有界となる近傍があるとする．$f$ は連続であることを示せ．\n\\item $f:X\\to\\mathbb{R}$ のグラフが閉であるとし，$D$ を $f$ が不連続である点の集合とする．$D$ は $X$ の閉集合であることを示せ．また，$X=\\mathbb{R}$ で $D$ が1点となる例を挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) 証明（$X=\\{0\\}\\cup\\{\\frac1n\\}$ と，収束部分列をもたない $Y$ の点列から $f$ を作る） (3) 証明 (4) 証明．例：$f(x)=\\frac1x$（$x\\ne0$），$f(0)=0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　距離空間なので，グラフが閉であることは点列で次のように言いかえられる．\n\\[x_n\\to x\\ \\text{かつ}\\ f(x_n)\\to y\\ \\Rightarrow\\ y=f(x).\\qquad(\\text{ア})\\]\n連続性は「$x_n\\to x\\Rightarrow f(x_n)\\to f(x)$」である．（ア）では $f(x_n)$ の収束を\\textbf{仮定}し，連続性ではそれを\\textbf{結論}する．この差を埋めるものが何かを問う問題である．\n\n(1) $x_n\\to x$ とする．$f(x_n)\\not\\to f(x)$ と仮定すると，ある $\\varepsilon>0$ と部分列で $d(f(x_{n_k}),f(x))\\ge\\varepsilon$ となるものがある．$Y$ はコンパクト距離空間なので点列コンパクトであり，さらに部分列をとって $f(x_{n_k})\\to y$ とできる．$x_{n_k}\\to x$ だから（ア）により $y=f(x)$．一方 $d(y,f(x))\\ge\\varepsilon$ なので矛盾する．\n\n(2) 対偶を示す．$Y$ がコンパクトでないとすると，距離空間なので点列コンパクトでなく，収束する部分列をもたない列 $(y_n)_{n\\ge1}$ がある．$y_0\\in Y$ を1つとる．$X=\\{0\\}\\cup\\{\\frac1n\\mid n\\ge1\\}\\subset\\mathbb{R}$ とし，\n\\[f(\\tfrac1n)=y_n,\\qquad f(0)=y_0\\]\nと定める．\n\n\\textbf{グラフは閉}　$x_k\\to x$（$X$ の中），$f(x_k)\\to y$ とする．$x=\\frac1n$ のとき，$\\frac1n$ は $X$ の孤立点なので，十分大きい $k$ で $x_k=\\frac1n$ となり，$y=y_n=f(x)$．$x=0$ のとき，$x_k=0$ となる $k$ が無限個あれば，その部分列で $f(x_k)=y_0$ なので $y=y_0=f(0)$．有限個しかなければ，十分大きい $k$ で $x_k=\\frac1{n_k}$ と書けて $n_k\\to\\infty$ である．部分列をとって $(n_k)$ を狭義単調増加にすると，$(y_n)$ の部分列 $(y_{n_k})$ が $y$ に収束することになり，$(y_n)$ のとり方に反する．よってこの場合は起こらない．\n\n\\textbf{不連続}　$f$ が $0$ で連続なら $y_n=f(\\frac1n)\\to y_0$ となり，$(y_n)$ 自身が収束するので矛盾する．\n\nよって $Y$ は（P）をもたない．(1) と合わせて，距離空間 $Y$（$\\ne\\emptyset$）について「（P）$\\iff$ $Y$ はコンパクト」である．\n\n(3) $x\\in X$ とし，$x$ の開近傍 $U$ と $M$ を，$U$ 上で $|f|\\le M$ となるようにとる．$B=\\{y\\in\\mathbb{R}^n\\mid|y|\\le M\\}$ は有界閉集合なのでコンパクトである．$f|_U:U\\to B$ のグラフは $G_f\\cap(U\\times B)$ で，$U\\times B$ の閉集合である．(1) を $f|_U$ に使うと，$f|_U$ は連続．$U$ は開集合なので $f$ は $x$ で連続である．\n\n(4) $f$ が $x$ で連続ならば，$x$ のある開近傍 $U$ で $|f|<|f(x)|+1$ となる．$U$ の各点は近傍 $U$ をもち，その上で $f$ は有界なので，(3) の証明により $f$ は $U$ の各点で連続である．よって $f$ が連続な点の集合は開集合で，$D$ はその補集合だから閉集合である．\n\n\\textbf{例}　$f(x)=\\frac1x$（$x\\ne0$），$f(0)=0$ のグラフは，$\\{(x,y)\\mid xy=1\\}\\cup\\{(0,0)\\}$ で，$\\mathbb{R}^2$ の2つの閉集合の和なので閉である．$f$ は $x\\ne0$ で連続，$x=0$ で不連続だから $D=\\{0\\}$．\n\n\\textbf{関連}　バナッハ空間の間の\\textbf{線形}写像では，グラフが閉なら連続になる（閉グラフ定理）．行き先のバナッハ空間は $\\{0\\}$ でない限りコンパクトでないので，この定理は (1) からは出ない．(2) の反例が作れたのは，$X$ の点ごとに値を自由に決められたからで，線形性と完備性がその自由を奪っている．"
+   }
+  ],
+  "idea": {
+   "tex": "グラフが閉であることは「$f(x_n)$ が収束\\textbf{すれば}極限は $f(x)$ に限る」ことしか述べていない．$f(x_n)$ がどこかに集積することを保証するのがコンパクト性で，この保証は連続性のためにちょうど必要な分である．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：x_n→x とすると，f(x_n) のどの部分列も収束部分列をもち，グラフが閉なので極限は f(x)．よって f(x_n)→f(x)．\n(2) 記述：Y がコンパクトでないとき，収束部分列をもたない列 (y_n) と点 y_0 をとり，X={0}∪{1/n}，f(1/n)=y_n，f(0)=y_0 とすると，グラフは閉だが f は 0 で不連続．\n(3) 記述：近傍 U では f の値がある有界閉集合 B に入る．B はコンパクトで，f|_U:U→B のグラフも閉なので (1) から連続．\n(4) 記述：f が連続な点の近くで f は有界なので，(3) からその近傍全体で連続．よって D の補集合は開集合．例は 1/x と f(0)=0．"
+  },
+  "technique_main": "compactness-sequence",
+  "technique_support": [
+   "counterexample-design",
+   "open-set-interior-closure"
+  ],
+  "methods": [],
+  "tags": [
+   "閉グラフ",
+   "コンパクト性",
+   "点列コンパクト",
+   "連続写像",
+   "必要十分条件",
+   "反例"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GE-TOP-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1406,23 +1463,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\varphi^*:C(Y,\\mathbb R)\\to C(X,\\mathbb R)$ が単射 ⟺ 像が稠密",
-  "topic": "$\\varphi^*:C(Y,\\mathbb R)\\to C(X,\\mathbb R)$ が単射 ⟺ 像が稠密",
+  "theme": "連続写像との合成が定める写像",
+  "topic": "連続写像との合成が定める写像",
   "statement": {
-   "tex": "$X$ を位相空間，$Y$ を距離空間，$\\varphi:X\\to Y$ を連続写像とし，$\\varphi^*:C(Y,Z)\\to C(X,Z)$，$g\\mapsto g\\circ\\varphi$ とする．\n\\begin{enumerate}\n  \\item $Z$ がハウスドルフで $\\varphi(X)$ が稠密なら $\\varphi^*$ は単射であることを示せ．\n  \\item $Z=\\mathbb R$ のとき，$\\varphi^*$ が単射なら $\\varphi(X)$ は稠密であることを示せ．\n  \\item $Z$ がハウスドルフでないと (1) が成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$X$ を位相空間，$Y$ を距離空間，$\\varphi:X\\to Y$ を連続写像とする．位相空間 $Z$ に対し，$C(Y,Z)$ を $Y$ から $Z$ への連続写像の全体とし，$\\varphi^*:C(Y,Z)\\to C(X,Z)$ を $\\varphi^*(g)=g\\circ\\varphi$ で定める．距離空間の閉集合の上の実数値連続関数は，全体の上の実数値連続関数に拡張できること，コンパクトなハウスドルフ空間の異なる2点は，ある実数値連続関数で異なる値をとることを用いてよい．\n\\begin{enumerate}\n\\item $Z=\\mathbb R$ のとき，$\\varphi^*$ が単射であることと，$\\varphi(X)$ が $Y$ で稠密であることは，同値であることを示せ．\n\\item $\\varphi(X)$ が $Y$ で稠密であるが，$\\varphi^*$ が単射でないような，$X,Y,\\varphi$ と位相空間 $Z$ の例を挙げよ．\n\\item $X$ がコンパクトなハウスドルフ空間で，$Z=\\mathbb R$ とする．$\\varphi^*$ が全射であることと，$\\varphi$ が単射であることは，同値であることを示せ．\n\\item $Z=\\mathbb R$ とする．$X$ がコンパクトでないとき，$\\varphi$ が単射であるが $\\varphi^*$ が全射でない例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $Z=\\{0,1\\}$（密着位相），$X=\\mathbb Q\\subset Y=\\mathbb R$，$g=\\mathbf 1_{\\{\\sqrt2\\}}$ と $h=0$"
+   "tex": "(1)(3) 証明 (2) 例：$X=\\mathbb Q$，$Y=\\mathbb R$，$\\varphi$ は包含写像，$Z$ は密着位相を入れた2点の集合 (4) 例：$X=(0,1)$，$Y=[0,1]$，$\\varphi$ は包含写像"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $g\\circ\\varphi=h\\circ\\varphi$ なら $\\{g=h\\}$ は閉集合（$Z$ ハウスドルフ）で $\\varphi(X)$ を含むので $Y$ 全体．\n(2) 稠密でなければ $\\overline{\\varphi(X)}\\ne Y$，$y_0\\notin\\overline{\\varphi(X)}$．$g(y)=d(y,\\overline{\\varphi(X)})$ は連続で $g\\circ\\varphi=0=0\\circ\\varphi$ だが $g\\ne0$．\n(3) $Z=\\{0,1\\}$ に密着位相を入れると任意の写像が連続．$Y=\\mathbb R$，$X=\\mathbb Q$，$\\varphi$ 包含．$g=\\mathbf 1_{\\{\\sqrt2\\}}$ と $h=0$ は $\\mathbb Q$ 上一致するが異なる．"
+    "tex": "(1) $\\varphi(X)$ が稠密で，$g\\circ\\varphi=h\\circ\\varphi$ とする．$\\{y\\in Y\\mid g(y)=h(y)\\}$ は，連続関数 $g-h$ の零点の全体なので閉集合で，$\\varphi(X)$ を含むから，$Y$ に等しい．よって $g=h$ で，$\\varphi^*$ は単射である．\n\n$\\varphi(X)$ が稠密でないとし，その閉包を $F\\ne Y$ とする．$F=\\emptyset$ なら，$X=\\emptyset$，$Y\\ne\\emptyset$ で，$C(X,\\mathbb R)$ は1つの元からなり，$C(Y,\\mathbb R)$ は定数関数を無限に多く含むので，単射でない．$F\\ne\\emptyset$ なら，$g(y)=\\inf_{z\\in F}d(y,z)$ は連続で，$F$ の上で $0$，$F$ の外で正である．$g\\circ\\varphi=0=0\\circ\\varphi$ で $g\\ne0$ なので，$\\varphi^*$ は単射でない．\n\n(2) $\\boldsymbol{X=\\mathbb Q}$，$\\boldsymbol{Y=\\mathbb R}$，$\\boldsymbol\\varphi$ \\textbf{を包含写像，}$\\boldsymbol Z$ \\textbf{を，密着位相を入れた2点の集合} $\\{0,1\\}$ とする．$Z$ への写像はすべて連続である．$g$ を，$\\sqrt2$ で $1$，ほかで $0$ の写像，$h$ を，つねに $0$ の写像とすると，$g\\ne h$ であるが，$\\mathbb Q$ の上では等しいので，$\\varphi^*(g)=\\varphi^*(h)$．\n\n(3) $\\varphi^*$ が全射とする．$x\\ne x'$ なら，$u(x)\\ne u(x')$ となる $u\\in C(X,\\mathbb R)$ がある．$u=g\\circ\\varphi$ と書けるので，$g(\\varphi(x))\\ne g(\\varphi(x'))$ で，$\\varphi(x)\\ne\\varphi(x')$．よって，$\\varphi$ は単射である．\n\n$\\varphi$ が単射とする．$X$ はコンパクトで，$Y$ はハウスドルフなので，$\\varphi$ は，$X$ から $\\varphi(X)$ への同相写像で，$\\varphi(X)$ はコンパクトだから $Y$ の閉集合である．$u\\in C(X,\\mathbb R)$ に対し，$u\\circ\\varphi^{-1}$ は $\\varphi(X)$ の上の連続関数なので，$Y$ の上の連続関数 $g$ に拡張でき，$g\\circ\\varphi=u$．よって，$\\varphi^*$ は全射である．\n\n(4) $\\boldsymbol{X=(0,1)}$，$\\boldsymbol{Y=[0,1]}$，$\\boldsymbol\\varphi$ \\textbf{を包含写像}とする．$u(x)=\\frac1x$ は $C(X,\\mathbb R)$ に属するが，$Y$ はコンパクトなので，$C(Y,\\mathbb R)$ の元は有界で，$g\\circ\\varphi=u$ となる $g$ はない．"
    }
   ],
   "idea": {
-   "tex": "(1) $g\\circ\\varphi=h\\circ\\varphi$ なら $\\{g=h\\}$ は閉集合（$Z$ ハウスドルフ）で $\\varphi(X)$ を含むので $Y$ 全体．\n(2) 稠密でなければ $\\overline{\\varphi(X)}\\ne Y$，$y_0\\notin\\overline{\\varphi(X)}$．$g(y)=d(y,\\overline{\\varphi(X)})$ は連続で $g\\circ\\varphi=0=0\\circ\\varphi$ だが $g\\ne0$．\n(3) $Z=\\{0,1\\}$ に密着位相を入れると任意の写像が連続．$Y=\\mathbb R$，$X=\\mathbb Q$，$\\varphi$ 包含．$g=\\mathbf 1_{\\{\\sqrt2\\}}$ と $h=0$ は $\\mathbb Q$ 上一致するが異なる．"
+   "tex": "(1) は，閉集合からの距離が連続関数であることを使う．(3) では，コンパクト空間からハウスドルフ空間への単射な連続写像が，像への同相写像であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -2064,23 +2121,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "$x\\to+0$ での集積値の集合：$\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ で $[-2,2]$",
-  "topic": "$x\\to+0$ での集積値の集合：$\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ で $[-2,2]$",
+  "theme": "$x\\to+0$ での集積値の集合",
+  "topic": "$x\\to+0$ での集積値の集合",
   "statement": {
-   "tex": "$(0,1]$ 上の連続関数 $f$ に対し，$I=\\{a\\mid x_n\\to0,\\ f(x_n)\\to a\\text{ となる }(x_n)\\text{ が存在}\\}$ とする．\n\\begin{enumerate}\n  \\item $I$ は閉集合で，空でなければ連結であることを示せ．\n  \\item $f$ が有界なら $I\\ne\\emptyset$ であることを示し，$f(x)=\\frac1x$ では $I=\\emptyset$ であることを確かめよ．\n  \\item $f(x)=\\frac1x\\sin\\frac1x$ のとき $I$ を求めよ．\n  \\item $f(x)=\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ のとき $I=[-2,2]$ を示せ．\n\\end{enumerate}"
+   "tex": "$(0,1]$ の上の実数値連続関数 $f$ に対し，$x_n\\to0$，$f(x_n)\\to a$ となる $(0,1]$ の点列 $(x_n)$ が存在するような実数 $a$ の全体を $I$ とする．\n\\begin{enumerate}\n\\item $I$ は $\\mathbb R$ の閉集合で，$a,b\\in I$，$a<b$ なら $[a,b]\\subset I$ であることを示せ．\n\\item $f$ が有界なら $I\\ne\\emptyset$ であることを示せ．また，$I=\\emptyset$ となる $f$ の例を挙げよ．\n\\item $f(x)=\\frac1x\\sin\\frac1x$ のとき，$I$ を求めよ．\n\\item $f(x)=\\sin\\frac1x+\\cos\\frac{\\sqrt2}x$ のとき，$I$ を求めよ．$\\alpha$ が無理数なら，$k\\alpha$（$k=1,2,\\dots$）の小数部分が $[0,1]$ で稠密であることは用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $I=\\mathbb R$　(4) 証明"
+   "tex": "(1) 証明 (2) 証明，例：$f(x)=\\frac1x$ (3) $\\mathbb R$ (4) $[-2,2]$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $I=\\bigcap_{\\delta>0}\\overline{f((0,\\delta))}$．各 $\\overline{f((0,\\delta))}$ は区間の閉包で連結閉，減少列の共通部分．非有界の場合も含め，閉区間（または半直線・$\\mathbb R$）の減少共通部分は空か連結．\n(2) 有界な閉区間の減少列の共通部分は空でない．\n(3) $\\frac1x=2k\\pi+\\frac\\pi2$ と $2k\\pi-\\frac\\pi2$ で $\\pm\\infty$ に振れる．中間値の定理で任意の値を無限回とる．\n(4) $u=\\frac1x\\to\\infty$．$1,\\sqrt2$ は有理数上1次独立なので $(u,\\sqrt2u)\\bmod2\\pi$ はトーラスで稠密（クロネッカー）．$\\sin s+\\cos t$ のトーラス上の値域は $[-2,2]$．"
+    "tex": "(1) $a\\in I$ は，「任意の $\\delta>0$，$\\varepsilon>0$ に対し，$0<x<\\delta$，$|f(x)-a|<\\varepsilon$ となる $x$ がある」ことと同値である．（この条件があれば，$\\delta=\\varepsilon=\\frac1n$ に対する $x$ を $x_n$ とすればよい．逆は明らかである．）すなわち，$J_\\delta=\\overline{f((0,\\delta))}$（$0<\\delta\\le1$）として\n\\[I=\\bigcap_{0<\\delta\\le1}J_\\delta.\\]\n閉集合の共通部分なので，$I$ は閉集合である．\n\n$f$ は連続で，$(0,\\delta)$ は区間だから，$f((0,\\delta))$ は区間で，その閉包 $J_\\delta$ も区間である．$a,b\\in I$，$a<b$ なら，どの $\\delta$ でも $a,b\\in J_\\delta$ なので $[a,b]\\subset J_\\delta$．よって $[a,b]\\subset I$．\n\n(2) $f$ が有界なら，点列 $f\\left(\\frac1n\\right)$ は有界なので，ボルツァノ・ワイエルシュトラスの定理により，収束する部分列をもつ．その極限は $I$ に入る．\n\n$f(x)=\\frac1x$ では，$x_n\\to0$ なら $f(x_n)\\to\\infty$ なので，$I=\\emptyset$．\n\n(3) $u=\\frac1x$ とおくと，$x\\to+0$ は $u\\to\\infty$ にあたり，$f=u\\sin u$．$a$ を実数とする．$k$ が大きい自然数のとき，$u=2k\\pi-\\frac\\pi2$ で $f=-u<a$，$u=2k\\pi+\\frac\\pi2$ で $f=u>a$ なので，中間値の定理により，その間に $f=a$ となる $u_k$ がある．$x_k=\\frac1{u_k}\\to0$，$f(x_k)=a$ だから，$a\\in I$．よって $I=\\boldsymbol{\\mathbb R}$．\n\n(4) $u=\\frac1x$ とおくと，$f=\\sin u+\\cos\\sqrt2u$ で，$|f|\\le2$ だから，$I\\subset[-2,2]$．$2\\in I$ と $-2\\in I$ を示せば，(1) から $I=[-2,2]$ である．\n\n\\textbf{上端}　$u_k=2k\\pi+\\frac\\pi2$ とすると，$\\sin u_k=1$，$\\frac{\\sqrt2u_k}{2\\pi}=\\sqrt2k+\\frac{\\sqrt2}4$．$\\sqrt2$ は無理数なので，$\\sqrt2k$ の小数部分は $[0,1]$ で稠密である（有限個の点を除いても稠密なので，$k$ を十分大きいものに限ってもよい）．よって，$\\sqrt2k+\\frac{\\sqrt2}4$ と整数との距離がいくらでも小さくなる自然数 $k$ を，いくらでも大きくとれる．そのような $k$ の列に沿って $\\cos\\sqrt2u_k\\to1$ となり，$f\\to2$．\n\n\\textbf{下端}　$u_k=2k\\pi-\\frac\\pi2$ とすると，$\\sin u_k=-1$，$\\frac{\\sqrt2u_k}{2\\pi}=\\sqrt2k-\\frac{\\sqrt2}4$．同じ理由で，$\\sqrt2k-\\frac{\\sqrt2}4-\\frac12$ が整数に近づくような $k\\to\\infty$ の列があり，それに沿って $\\cos\\sqrt2u_k\\to-1$，$f\\to-2$．\n\nよって $I=\\boldsymbol{[-2,2]}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $I=\\bigcap_{\\delta>0}\\overline{f((0,\\delta))}$．各 $\\overline{f((0,\\delta))}$ は区間の閉包で連結閉，減少列の共通部分．非有界の場合も含め，閉区間（または半直線・$\\mathbb R$）の減少共通部分は空か連結．\n(2) 有界な閉区間の減少列の共通部分は空でない．\n(3) $\\frac1x=2k\\pi+\\frac\\pi2$ と $2k\\pi-\\frac\\pi2$ で $\\pm\\infty$ に振れる．中間値の定理で任意の値を無限回とる．\n(4) $u=\\frac1x\\to\\infty$．$1,\\sqrt2$ は有理数上1次独立なので $(u,\\sqrt2u)\\bmod2\\pi$ はトーラスで稠密（クロネッカー）．$\\sin s+\\cos t$ のトーラス上の値域は $[-2,2]$．"
+   "tex": "$I$ は，$0$ の近くでの $f$ の値域の閉包すべてに共通に含まれる点の集合である．連続関数による区間の像は区間なので，$I$ も，空でなければ区間（1点の場合も含む）になる．したがって，(4) のように $f$ の値が $[m,M]$ に収まるときは，$m,M\\in I$ を示せばよい．"
   },
   "methods": [],
   "tags": [
@@ -2440,23 +2497,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 45,
-  "theme": "コーシー列の同値類による完備化 $\\overline Y$ の完成と具体例",
-  "topic": "コーシー列の同値類による完備化 $\\overline Y$ の完成と具体例",
+  "theme": "コーシー列の同値類による完備化",
+  "topic": "コーシー列の同値類による完備化",
   "statement": {
-   "tex": "距離空間 $(X,d)$ のコーシー列全体を $Y$，$\\lim d(a_n,b_n)=0$ による同値関係での商を $\\overline Y$，$\\bar d([a],[b])=\\lim d(a_n,b_n)$ とする（well-defined は既知とする）．\n\\begin{enumerate}\n  \\item $\\bar d$ が $\\overline Y$ 上の距離であることを示せ．\n  \\item $\\iota(x)=[(x,x,\\dots)]$ は等長写像で，$\\iota(X)$ は $\\overline Y$ で稠密であることを示せ．\n  \\item $(\\overline Y,\\bar d)$ が完備であることを示せ．\n  \\item $X=\\mathbb N$，$d(m,n)=\\left|\\frac1m-\\frac1n\\right|$ のとき，$\\overline Y$ は $X$ に1点を加えたものと等長であることを示せ．\n\\end{enumerate}"
+   "tex": "距離空間 $(X,d)$ のコーシー列の全体を $Y$ とし，$a=(a_n)$，$b=(b_n)\\in Y$ について，$\\lim_{n\\to\\infty}d(a_n,b_n)=0$ のとき $a\\sim b$ とする．$\\overline Y=Y/\\!\\sim$ とし，$a$ の類を $[a]$ と書く．$\\bar d([a],[b])=\\lim_{n\\to\\infty}d(a_n,b_n)$ が，極限の存在も含めて矛盾なく定まることは用いてよい．\n\\begin{enumerate}\n\\item $\\bar d$ は $\\overline Y$ の距離であることを示せ．\n\\item $\\iota(x)=[(x,x,x,\\dots)]$ で定まる $\\iota:X\\to\\overline Y$ は，距離を保ち，$\\iota(X)$ は $\\overline Y$ で稠密であることを示せ．\n\\item $(\\overline Y,\\bar d)$ は完備であることを示せ．\n\\item $X=\\{1,2,3,\\dots\\}$，$d(m,n)=\\left|\\dfrac1m-\\dfrac1n\\right|$ のとき，$\\overline Y$ は，$\\mathbb R$ の部分集合 $\\{0\\}\\cup\\left\\{\\frac1n\\mid n=1,2,3,\\dots\\right\\}$ と等長であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3)(4) 証明；(4) の追加点は $(1,2,3,\\dots)$ の類で，$\\{0\\}\\cup\\{\\frac1n\\}\\subset\\mathbb R$ と等長"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 三角不等式は極限をとる．$\\bar d=0$ は同値．\n(2) $[a]$ に対し $\\bar d(\\iota(a_N),[a])=\\lim_nd(a_N,a_n)\\leqq\\varepsilon$（$N$ 大）．\n(3) コーシー列 $\\xi_k\\in\\overline Y$ に対し $\\bar d(\\iota(x_k),\\xi_k)<\\frac1k$ となる $x_k$ をとると $(x_k)$ は $X$ のコーシー列で，その類に $\\xi_k$ が収束．\n(4) $n\\mapsto\\frac1n$ で $X$ は $\\{\\frac1n\\}\\subset\\mathbb R$ と等長．"
+    "tex": "(1) $\\bar d\\ge0$ と対称性は明らかである．$\\bar d([a],[b])=0$ は $a\\sim b$，すなわち $[a]=[b]$ と同値である．$d(a_n,c_n)\\le d(a_n,b_n)+d(b_n,c_n)$ で $n\\to\\infty$ とすると，三角不等式が得られる．\n\n(2) $\\bar d(\\iota(x),\\iota(y))=\\lim d(x,y)=d(x,y)$ なので，$\\iota$ は距離を保つ．$[a]\\in\\overline Y$，$\\varepsilon>0$ とする．$a$ はコーシー列なので，$n,m\\ge N$ なら $d(a_n,a_m)\\le\\varepsilon$ となる $N$ がある．よって $\\bar d(\\iota(a_N),[a])=\\lim_{n\\to\\infty}d(a_N,a_n)\\le\\varepsilon$ で，$\\iota(X)$ は稠密である．\n\n(3) $(\\xi_k)$ を $\\overline Y$ のコーシー列とする．(2) から，$\\bar d(\\iota(x_k),\\xi_k)<\\frac1k$ となる $x_k\\in X$ がある．\n\\[d(x_k,x_l)=\\bar d(\\iota(x_k),\\iota(x_l))\\le\\frac1k+\\bar d(\\xi_k,\\xi_l)+\\frac1l\\]\nなので，$(x_k)$ は $X$ のコーシー列である．$\\xi=[(x_l)_l]\\in\\overline Y$ とおくと\n\\[\\bar d(\\xi_k,\\xi)\\le\\bar d(\\xi_k,\\iota(x_k))+\\bar d(\\iota(x_k),\\xi)\\le\\frac1k+\\lim_{l\\to\\infty}d(x_k,x_l).\\]\n$(x_l)$ はコーシー列なので，右辺は $k\\to\\infty$ で $0$ に近づく．よって $\\xi_k\\to\\xi$ で，$\\overline Y$ は完備である．\n\n(4) $K=\\{0\\}\\cup\\left\\{\\frac1n\\mid n\\ge1\\right\\}$ とおく．$a=(a_n)$ が $X$ のコーシー列であることは，$\\left(\\frac1{a_n}\\right)$ が $\\mathbb R$ のコーシー列であることと同じなので，$\\Phi([a])=\\lim_{n\\to\\infty}\\frac1{a_n}$ とおく．\n\\[\\bar d([a],[b])=\\lim_{n\\to\\infty}\\left|\\frac1{a_n}-\\frac1{b_n}\\right|=|\\Phi([a])-\\Phi([b])|\\]\nなので，$\\Phi$ は矛盾なく定まり，距離を保つ．$K$ は $\\mathbb R$ の閉集合だから，$\\Phi$ の値は $K$ に入る．$\\Phi(\\iota(m))=\\frac1m$ で，$a=(1,2,3,\\dots)$ はコーシー列で $\\Phi([a])=0$ だから，$\\Phi$ は $K$ への全射である．よって，$\\overline Y$ は $K$ と等長である．"
    }
   ],
   "idea": {
-   "tex": "(1) 三角不等式は極限をとる．$\\bar d=0$ は同値．\n(2) $[a]$ に対し $\\bar d(\\iota(a_N),[a])=\\lim_nd(a_N,a_n)\\leqq\\varepsilon$（$N$ 大）．\n(3) コーシー列 $\\xi_k\\in\\overline Y$ に対し $\\bar d(\\iota(x_k),\\xi_k)<\\frac1k$ となる $x_k$ をとると $(x_k)$ は $X$ のコーシー列で，その類に $\\xi_k$ が収束．\n(4) $n\\mapsto\\frac1n$ で $X$ は $\\{\\frac1n\\}\\subset\\mathbb R$ と等長．"
+   "tex": "(3) では，$\\overline Y$ の点の列を，$X$ の点の列でおきかえる．稠密性から，$k$ 番目の点を誤差 $\\frac1k$ 以内で $X$ の点に取りかえると，その点の列自身がコーシー列になり，その類が極限になる．"
   },
   "methods": [],
   "tags": [
@@ -2910,23 +2967,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "点列連続と連続：距離空間では同値，補可算位相では異なる",
-  "topic": "点列連続と連続：距離空間では同値，補可算位相では異なる",
+  "theme": "点列による連続と位相による連続",
+  "topic": "点列による連続と位相による連続",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 距離空間の間の写像 $f$ について，$\\varepsilon$-$\\delta$ 連続 $\\iff$ 点列連続，を示せ．\n  \\item $\\mathbb R$ に補可算位相（空集合と補集合が高々可算な集合を開集合とする）を入れた空間 $X$ で，収束する点列は有限項を除き定数であることを示せ．\n  \\item 恒等写像 $X\\to\\mathbb R$（通常位相）は点列連続だが連続でないことを示せ．\n\\end{enumerate}"
+   "tex": "位相空間の間の写像 $f:X\\to Y$ が，$X$ の点列 $x_n$ が $x$ に収束すればつねに $f(x_n)$ が $f(x)$ に収束するという条件をみたすとき，$f$ は点列連続であるという．各点が可算個の近傍からなる基本近傍系をもつとき，空間は第1可算公理をみたすという．$\\mathbb R$ に，空集合と，補集合が高々可算な集合を開集合とする位相を入れた空間を $\\mathbb R_c$ とし，通常の位相を入れた空間を $\\mathbb R$ と書く．\n\\begin{enumerate}\n\\item $X$ が第1可算公理をみたすとき，$f:X\\to Y$ が連続であることと点列連続であることは同値であることを示せ．\n\\item $\\mathbb R_c$ で，点列 $x_n$ が $x$ に収束するための条件を求めよ．また，$\\mathbb R_c$ は第1可算公理をみたさないことを示せ．\n\\item $\\mathbb R_c$ から $\\mathbb R$ への点列連続な写像と，連続な写像を，それぞれすべて求めよ．\n\\item $\\mathbb R_c$ のコンパクトな部分集合をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明"
+   "tex": "(1) 証明 (2) 有限個の $n$ を除いて $x_n=x$ となること，証明 (3) 点列連続：すべての写像，連続：定数写像だけ (4) 有限集合"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 点列連続で連続でないなら，$\\delta=\\frac1n$ ごとに反例点 $x_n$ をとって矛盾．\n(2) $x_n\\to x$ で $x_n\\ne x$ が無限個なら，$U=X\\setminus\\{x_n\\mid x_n\\ne x\\}$ は $x$ の開近傍で矛盾．\n(3) 点列連続は (2) から．$(0,1)$ の逆像は $X$ で開でない（補集合が非可算）．"
+    "tex": "(1) $f$ が連続で $x_n\\to x$ とする．$f(x)$ の開近傍 $V$ に対し，$f^{-1}(V)$ は $x$ の開近傍なので，十分大きい $n$ で $x_n\\in f^{-1}(V)$，$f(x_n)\\in V$ である．よって $f$ は点列連続である（$X$ についての仮定は不要である）．\n\n$f$ が連続でないとする．ある $x$ と $f(x)$ の開近傍 $V$ で，$f^{-1}(V)$ が $x$ の近傍でないものがある．$x$ の可算個の基本近傍系を $U_1,U_2,\\dots$ とし，$U_n$ を $U_1\\cap\\dots\\cap U_n$ でおきかえて $U_1\\supset U_2\\supset\\cdots$ としてよい．$U_n\\not\\subset f^{-1}(V)$ なので，$x_n\\in U_n$，$f(x_n)\\notin V$ となる $x_n$ がある．$x_n\\to x$ であるが，$f(x_n)$ は $f(x)$ に収束しないので，$f$ は点列連続でない．\n\n(2) $x_n\\to x$ とし，$T=\\{x_n\\mid x_n\\ne x\\}$ とする．$T$ は高々可算で $x\\notin T$ なので，$\\mathbb R\\setminus T$ は $x$ の開近傍である．十分大きい $n$ で $x_n\\in\\mathbb R\\setminus T$，すなわち $x_n=x$ である．逆は明らかなので，条件は，\\textbf{有限個の} $\\boldsymbol n$ \\textbf{を除いて} $\\boldsymbol{x_n=x}$ \\textbf{となること}である．\n\n$x$ が可算個の基本近傍系 $U_1,U_2,\\dots$ をもつとする．各 $U_n$ の補集合は高々可算なので，$\\bigcap_nU_n$ の補集合も高々可算で，$y\\ne x$，$y\\in\\bigcap_nU_n$ がある．$\\mathbb R\\setminus\\{y\\}$ は $x$ の開近傍であるが，どの $U_n$ も含まないので，矛盾する．\n\n(3) (2) から，$x_n\\to x$ なら，有限個を除いて $f(x_n)=f(x)$ なので，\\textbf{すべての写像}が点列連続である．\n\n$f:\\mathbb R_c\\to\\mathbb R$ が連続で，$f(x)\\ne f(y)$ とする．$f(x),f(y)$ の交わらない開近傍 $V,V'$ をとると，$f^{-1}(V)$ と $f^{-1}(V')$ は，空でない，交わらない開集合である．補集合はどちらも高々可算なので，その和集合も高々可算であるが，それは $f^{-1}(V)\\cap f^{-1}(V')=\\emptyset$ の補集合 $\\mathbb R$ なので，矛盾する．よって，連続な写像は\\textbf{定数写像だけ}である（定数写像は連続である）．\n\n(4) 有限集合はコンパクトである．$S$ を無限集合とし，$S$ の異なる点 $d_1,d_2,\\dots$ をとり，$D=\\{d_1,d_2,\\dots\\}$，$U_n=(\\mathbb R\\setminus D)\\cup\\{d_n\\}$ とする．$U_n$ の補集合は可算なので，$U_n$ は開集合で，$U_1,U_2,\\dots$ は $\\mathbb R$ を覆う．$d_n$ を含むのは $U_n$ だけなので，有限個で $S$ を覆うことはできず，$S$ はコンパクトでない．よって，コンパクトな部分集合は\\textbf{有限集合}である．"
    }
   ],
   "idea": {
-   "tex": "(1) 点列連続で連続でないなら，$\\delta=\\frac1n$ ごとに反例点 $x_n$ をとって矛盾．\n(2) $x_n\\to x$ で $x_n\\ne x$ が無限個なら，$U=X\\setminus\\{x_n\\mid x_n\\ne x\\}$ は $x$ の開近傍で矛盾．\n(3) 点列連続は (2) から．$(0,1)$ の逆像は $X$ で開でない（補集合が非可算）．"
+   "tex": "(3) では，$\\mathbb R_c$ の空でない2つの開集合は必ず交わることを使う．(4) では，無限集合から可算無限個の点を選び，それぞれを1つだけ含む開集合を作る．"
   },
   "methods": [],
   "tags": [
@@ -3004,23 +3061,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "整数行列がトーラス $\\mathbb R^2/\\mathbb Z^2$ に誘導する写像：全単射 $\\iff\\det=\\pm1$，一般に $|\\det|$ 対1",
-  "topic": "整数行列がトーラス $\\mathbb R^2/\\mathbb Z^2$ に誘導する写像：全単射 $\\iff\\det=\\pm1$，一般に $|\\det|$ 対1",
+  "theme": "整数行列が定めるトーラスの写像",
+  "topic": "整数行列が定めるトーラスの写像",
   "statement": {
-   "tex": "$\\mathbb T=\\mathbb R^2/\\mathbb Z^2$ とし，整数行列 $M$ に対し $f_M(\\overline{\\boldsymbol x})=\\overline{M\\boldsymbol x}$ とする．\n\\begin{enumerate}\n  \\item $f_M$ が well-defined な連続写像であることを示せ（$\\mathbb T$ には商位相を入れる）．\n  \\item $f_M$ が全単射 $\\iff\\det M=\\pm1$ を示し，そのとき同相写像であることを示せ．\n  \\item $\\det M\\ne0$ のとき，$f_M$ は全射で，各点の逆像がちょうど $|\\det M|$ 点であることを示せ．\n  \\item $M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ と $M=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$ について (2)(3) を確かめよ．\n\\end{enumerate}"
+   "tex": "$n\\ge1$ とし，$\\mathbb T^n=\\mathbb R^n/\\mathbb Z^n$ に商位相を入れ，$x\\in\\mathbb R^n$ の類を $\\bar x$ と書く．整数を成分とする $n$ 次の正方行列 $M$ に対し，$f_M(\\bar x)=\\overline{Mx}$ とおく．$E$ を単位行列とする．\n\\begin{enumerate}\n\\item $f_M$ は，代表元のとり方によらずに定まる連続写像であることを示せ．また，$f_M$ が全単射であるための，$M$ の条件を求め，このとき $f_M$ は同相写像であることを示せ．\n\\item $\\det M\\ne0$ とする．$\\mathbb T^n$ の各点の，$f_M$ による逆像の点の個数を求めよ．\n\\item $f_M$ で動かない点が有限個であるための，$M$ の条件と，そのときの動かない点の個数を求めよ．また，$n=2$，$M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ のとき，$f_M$ を $3$ 回合成した写像で動かない点の個数を求めよ．\n\\item $M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ とする．$f_M$ を何回か（$1$ 回以上）合成した写像で動かない $\\mathbb T^2$ の点は，$x$ の成分がすべて有理数である $\\bar x$ の全体であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) 前者は同相（猫写像），後者は2対1"
+   "tex": "(1) 証明，$\\det M=\\pm1$ (2) $|\\det M|$ 個 (3) $\\det(M-E)\\ne0$，$|\\det(M-E)|$ 個，$16$ 個 (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol x-\\boldsymbol x'\\in\\mathbb Z^2\\Rightarrow M\\boldsymbol x-M\\boldsymbol x'\\in\\mathbb Z^2$．連続性は商写像の普遍性．\n(2) $\\det=\\pm1$ なら $M^{-1}$ も整数行列で逆写像を誘導．コンパクトからハウスドルフへの連続全単射でもある．\n(3) 逆像は $M^{-1}\\mathbb Z^2/\\mathbb Z^2$ の元の数 $=[\\mathbb Z^2:M\\mathbb Z^2]=|\\det M|$．\n(4) $\\det=1$ と $2$．"
+    "tex": "(1) $x-x'\\in\\mathbb Z^n$ なら $Mx-Mx'\\in\\mathbb Z^n$ なので，$f_M$ は定まる．$\\pi:\\mathbb R^n\\to\\mathbb T^n$ を射影とすると，$f_M\\circ\\pi=\\pi\\circ M$ は連続なので，商位相の定義から $f_M$ は連続である．整数を成分とする $n$ 次の正方行列 $M,M^\\prime$ について，$f_{MM^\\prime}=f_M\\circ f_{M^\\prime}$ である．\n\n$\\det M=\\pm1$ なら，$M^{-1}$ も整数行列で，$f_{M^{-1}}$ は $f_M$ の連続な逆写像だから，$f_M$ は同相写像である．逆に，$f_M$ が全単射とする．$\\det M=0$ なら，$Mv=0$，$v\\ne0$ となる $v\\in\\mathbb R^n$ があり，$\\overline{sv}$（$s\\in\\mathbb R$）は $\\bar0$ に写る．$s$ が小さい正の数のとき $sv\\notin\\mathbb Z^n$ なので，単射であることに反する．$\\det M\\ne0$ のとき，各 $l\\in\\mathbb Z^n$ について $\\overline{M^{-1}l}$ は $\\bar0$ に写るので，単射であることから $M^{-1}l\\in\\mathbb Z^n$．よって $M^{-1}$ は整数行列で，$\\det M\\cdot\\det M^{-1}=1$ から $\\det M=\\pm1$ である．条件は $\\boldsymbol{\\det M=\\pm1}$ である．\n\n(2) $f_M$ は群の準同型で，$M$ は $\\mathbb R^n$ の上で全射だから，$f_M$ は全射である．よって，各点の逆像の個数は，核 $M^{-1}\\mathbb Z^n/\\mathbb Z^n$ の元の個数に等しい．$M$ を掛けると，これは $\\mathbb Z^n/M\\mathbb Z^n$ と同型である．整数行列 $P,Q$（$\\det P,\\det Q=\\pm1$）により $PMQ$ を対角行列 $\\operatorname{diag}(d_1,\\dots,d_n)$ にすると，$\\mathbb Z^n/M\\mathbb Z^n\\cong\\bigoplus\\mathbb Z/d_i\\mathbb Z$ で，個数は $|d_1\\cdots d_n|=\\boldsymbol{|\\det M|}$ である．\n\n(3) $f_M(\\bar x)=\\bar x$ は $(M-E)x\\in\\mathbb Z^n$，すなわち $f_{M-E}(\\bar x)=\\bar0$ と同値である．$\\det(M-E)\\ne0$ なら，(2) から $|\\det(M-E)|$ 個である．$\\det(M-E)=0$ なら，(1) のように，$(M-E)v=0$，$v\\ne0$ となる $v$ について，$\\overline{sv}$ はすべて動かず，$s$ が十分小さい正の数の範囲で互いに異なるので，無限個ある．よって，条件は $\\boldsymbol{\\det(M-E)\\ne0}$ で，個数は $\\boldsymbol{|\\det(M-E)|}$ である．\n\n$M=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ のとき，$f_M$ を $3$ 回合成した写像は $f_{M^3}$ で，$M^3=\\begin{pmatrix}13&8\\\\8&5\\end{pmatrix}$．$\\det(M^3-E)=12\\cdot4-64=-16$ なので，個数は $\\boldsymbol{16}$ である．\n\n(4) $x$ の成分が有理数とし，$N$ を分母の公倍数とする．$\\left(\\frac1N\\mathbb Z\\right)^2/\\mathbb Z^2$ は有限集合で，$f_M$ はこれをそれ自身に写す．$\\det M=1$ なので $f_M$ は単射で，この有限集合の置換だから，何回か合成すると恒等写像になる．よって，$\\bar x$ は条件をみたす．\n\n逆に，$k\\ge1$，$f_{M^k}(\\bar x)=\\bar x$ とする．$M$ の固有値は $\\frac{3\\pm\\sqrt5}2$ で，正で $1$ でないので，$M^k$ の固有値も $1$ でなく，$\\det(M^k-E)\\ne0$ である．$(M^k-E)x=l\\in\\mathbb Z^2$ なので，$x=(M^k-E)^{-1}l$ の成分は有理数である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\boldsymbol x-\\boldsymbol x'\\in\\mathbb Z^2\\Rightarrow M\\boldsymbol x-M\\boldsymbol x'\\in\\mathbb Z^2$．連続性は商写像の普遍性．\n(2) $\\det=\\pm1$ なら $M^{-1}$ も整数行列で逆写像を誘導．コンパクトからハウスドルフへの連続全単射でもある．\n(3) 逆像は $M^{-1}\\mathbb Z^2/\\mathbb Z^2$ の元の数 $=[\\mathbb Z^2:M\\mathbb Z^2]=|\\det M|$．\n(4) $\\det=1$ と $2$．"
+   "tex": "(2) では，$f_M$ の核が $M^{-1}\\mathbb Z^n/\\mathbb Z^n$ であることと，整数行列の単因子を使う．(3) では，$f_M(\\bar x)=\\bar x$ を $f_{M-E}(\\bar x)=\\bar0$ と書きかえる．"
   },
   "methods": [],
   "tags": [
@@ -3898,23 +3955,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 45,
-  "theme": "2 進ソレノイド $\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$：$\\mathbb Z$ は離散，$\\Sigma$ はコンパクト連結，$\\mathbb R$ の像は稠密だが $\\Sigma$ は弧状連結でない",
-  "topic": "2 進ソレノイド $\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$：$\\mathbb Z$ は離散，$\\Sigma$ はコンパクト連結，$\\mathbb R$ の像は稠密だが $\\Sigma$ は弧状連結でない",
+  "theme": "実数直線と2進整数から作る商空間",
+  "topic": "実数直線と2進整数から作る商空間",
   "statement": {
-   "tex": "$\\mathbb Z_2$ を 2 進整数環とし，$\\mathbb Z$ を $\\mathbb R\\times\\mathbb Z_2$ に対角に埋め込み $\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$ とする．\n\\begin{enumerate}\n  \\item $\\mathbb Z$ は離散部分群であることを示せ．\n  \\item $[0,1]\\times\\mathbb Z_2$ の像が $\\Sigma$ 全体であることを示し，$\\Sigma$ がコンパクトであることを示せ．\n  \\item $\\mathbb R\\times\\{0\\}$ の像が稠密であることを示し，$\\Sigma$ が連結であることを導け．\n  \\item $\\mathbb R\\times\\{0\\}$ の像の弧状連結成分が $\\Sigma$ 全体でないことを説明せよ．\n\\end{enumerate}"
+   "tex": "2進整数環を $\\mathbb Z_2$ とする．整数 $n$ を $(n,n)$ とみなして $\\mathbb Z$ を位相群 $\\mathbb R\\times\\mathbb Z_2$ の部分群と考え，$\\Sigma=(\\mathbb R\\times\\mathbb Z_2)/\\mathbb Z$，$\\pi:\\mathbb R\\times\\mathbb Z_2\\to\\Sigma$ を商写像とする．$\\mathbb Z_2$ がコンパクトで完全不連結なこと，$\\mathbb Z$ が $\\mathbb Z_2$ で稠密なことを用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb Z$ は $\\mathbb R\\times\\mathbb Z_2$ の離散部分群で，$\\pi$ は被覆写像であることを示せ．\n\\item $\\pi([0,1]\\times\\mathbb Z_2)=\\Sigma$ を示し，$\\Sigma$ がコンパクトであることを示せ．\n\\item $\\pi(\\mathbb R\\times\\{0\\})$ が $\\Sigma$ で稠密であることを示し，$\\Sigma$ が連結であることを示せ．\n\\item $\\Sigma$ が弧状連結でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathbb R$ 成分で離散　(2) 証明　(3) $\\mathbb Z$ は $\\mathbb Z_2$ で稠密　(4) 弧状連結成分は $\\mathbb R$ の像（非可算個の成分）"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $(t,a)$ の近くに $(t+n,0)\\sim(t,-n)$ で $-n\\to a$．\n(4) 道は $\\mathbb R$ 成分に持ち上がり $\\mathbb Z_2$ 成分は連続で $\\mathbb Z_2$ が完全不連結なので一定．"
+    "tex": "(1) $W=\\left(-\\frac14,\\frac14\\right)\\times\\mathbb Z_2$ は $0$ の開近傍で，$W$ に入る $(n,n)$ は $n=0$ だけなので，$\\mathbb Z$ は離散部分群である．\n\n$z=(t,a)\\in\\mathbb R\\times\\mathbb Z_2$ とし，$W_z=z+W$ とおく．$n\\ne n'$ なら，$W_z+(n,n)$ と $W_z+(n',n')$ は，$\\mathbb R$ 成分が離れているので交わらない．$\\pi$ は連続な開写像で，$\\pi^{-1}(\\pi(W_z))$ は，互いに交わらない開集合 $W_z+(n,n)$（$n\\in\\mathbb Z$）の和であり，$\\pi$ はそのそれぞれを $\\pi(W_z)$ に同相に写す．よって，$\\pi$ は被覆写像である．\n\n(2) $(t,a)$ に対し，$n$ を $t$ 以下の最大の整数とすると，$(t,a)-(n,n)\\in[0,1]\\times\\mathbb Z_2$．よって，$\\pi([0,1]\\times\\mathbb Z_2)=\\Sigma$．$[0,1]\\times\\mathbb Z_2$ はコンパクトなので，連続写像による像 $\\Sigma$ もコンパクトである．\n\n(3) $(t,a)\\in\\mathbb R\\times\\mathbb Z_2$ とする．$\\mathbb Z$ は $\\mathbb Z_2$ で稠密なので，$\\mathbb Z_2$ の中で $n_k\\to a$ となる整数の列 $(n_k)$ がある．\n\\[\\pi(t-n_k,0)=\\pi(t-n_k+n_k,\\,n_k)=\\pi(t,n_k)\\to\\pi(t,a)\\]\nなので，$\\pi(\\mathbb R\\times\\{0\\})$ は稠密である．これは連結集合 $\\mathbb R$ の連続像だから連結で，連結集合の閉包は連結なので，$\\Sigma$ は連結である．\n\n(4) $\\gamma:[0,1]\\to\\Sigma$ を，$\\gamma(0)=\\pi(0,0)$ である道とする．$\\pi$ は被覆写像なので，$\\gamma$ は $\\tilde\\gamma(0)=(0,0)$ となる道 $\\tilde\\gamma:[0,1]\\to\\mathbb R\\times\\mathbb Z_2$ に持ち上がる．$\\tilde\\gamma$ の $\\mathbb Z_2$ 成分は，連結な $[0,1]$ から完全不連結な $\\mathbb Z_2$ への連続写像なので，定数 $0$ である．よって $\\gamma(1)\\in\\pi(\\mathbb R\\times\\{0\\})$ で，$\\pi(0,0)$ から道で行ける点は，$\\pi(\\mathbb R\\times\\{0\\})$ に入る．\n\n$a\\in\\mathbb Z_2$ について，$\\pi(0,a)\\in\\pi(\\mathbb R\\times\\{0\\})$ とすると，$(0,a)=(t,0)+(n,n)$ となる $t\\in\\mathbb R$，$n\\in\\mathbb Z$ があり，$a=n\\in\\mathbb Z$．$\\mathbb Z_2$ では $4^k\\to0$ なので，$a=\\sum_{k=0}^\\infty4^k$ は収束し，$(1-4)a=1$，すなわち $3a=-1$ をみたす．$3a=-1$ となる整数はないので，この $a$ は $\\mathbb Z$ に入らない．このとき，$\\pi(0,0)$ と $\\pi(0,a)$ を結ぶ道はない．よって，$\\Sigma$ は弧状連結でない．"
    }
   ],
   "idea": {
-   "tex": "(3) $(t,a)$ の近くに $(t+n,0)\\sim(t,-n)$ で $-n\\to a$．\n(4) 道は $\\mathbb R$ 成分に持ち上がり $\\mathbb Z_2$ 成分は連続で $\\mathbb Z_2$ が完全不連結なので一定．"
+   "tex": "$\\Sigma$ は，局所的には区間と $\\mathbb Z_2$ の積に見える．$\\mathbb Z_2$ の方向には道で動けないので，1点から道で行けるのは $\\mathbb R$ の像だけである．それでも，$\\mathbb Z$ が $\\mathbb Z_2$ で稠密なので，この像は $\\Sigma$ の中で稠密に巻きつく．"
   },
   "methods": [],
   "tags": [
@@ -4650,23 +4707,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "原点が 2 つある直線（$x\\ne0$ で同一視）：$T_1$ だが $T_2,T_3,T_4$ でない，基本群は $\\mathbb Z$；負の半直線だけで同一視すると可縮",
-  "topic": "原点が 2 つある直線（$x\\ne0$ で同一視）：$T_1$ だが $T_2,T_3,T_4$ でない，基本群は $\\mathbb Z$；負の半直線だけで同一視すると可縮",
+  "theme": "2本の直線を貼り合わせた空間",
+  "topic": "2本の直線を貼り合わせた空間",
   "statement": {
-   "tex": "$X=\\mathbb R\\times\\{0,1\\}/\\big((x,0)\\sim(x,1),\\ x\\ne0\\big)$ とする．\n\\begin{enumerate}\n  \\item $X$ が $T_0,T_1,T_2,T_3,T_4$ のどれを満たすか答えよ．\n  \\item $\\pi_1(X)$ を求めよ．\n  \\item $x<0$ だけで同一視した空間と比べ，違いを説明せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R\\times\\{0,1\\}$ で，$x\\ne0$ のとき $(x,0)$ と $(x,1)$ を同一視した商空間を $X$ とし，$x<0$ のときだけ $(x,0)$ と $(x,1)$ を同一視した商空間を $Y$ とする．$(x,i)$ の類を $[x,i]$ と書く．どの点についても，その点だけからなる集合が閉集合であるとき，空間は $T_1$ であるという．\n\\begin{enumerate}\n\\item $X$ は $T_1$ であるが，ハウスドルフでないことを示せ．\n\\item $\\mathbb R\\times\\mathbb Z$ で，$k$ が偶数なら $x>0$ のとき，$k$ が奇数なら $x<0$ のとき，$(x,k)$ と $(x,k+1)$ を同一視した商空間を $\\widetilde X$ とする．$(x,k)$ の類に $[x,i]$（$i$ は $k$ を $2$ で割った余り）を対応させる写像 $p:\\widetilde X\\to X$ は被覆写像であり，$\\widetilde X$ は単連結であることを示して，$X$ の基本群を求めよ．\n\\item $Y$ は可縮であることを示せ．\n\\item $X$ は，どの CW 複体ともホモトピー同値でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $T_0,T_1$ のみ　(2) $\\mathbb Z$　(3) 半直線の同一視では可縮で $\\pi_1=0$"
+   "tex": "(1)(3)(4) 証明 (2) 証明，$\\mathbb Z$ と同型"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 2 つの原点はどの近傍も交わる．閉集合 $\\{0_0\\}$ と点 $0_1$ も分離できない．\n(2) 開被覆 $U_0,U_1$（各 $\\cong\\mathbb R$）の共通部分は 2 成分なので，亜群版のファン・カンペンで $\\mathbb Z$．あるいは直線の可算個のコピーを，正の部分と負の部分で交互に貼り合わせた空間が普遍被覆で，被覆変換群 $\\mathbb Z$．\n(3) 共通部分が連結で，直線上の線形ホモトピーが同一視と両立．"
+    "tex": "$X,Y,\\widetilde X$ の中で，1本の直線の像は開集合で，直線からその像への写像は同相写像である（同一視は，開集合 $x\\ne0$，$x<0$，$x>0$ での恒等写像によるので，直線の開集合の像の，もとの空間での逆像は開集合である）．$\\cdots(*)$\n\n(1) 1点からなる集合の，$\\mathbb R\\times\\{0,1\\}$ での逆像は，1点か2点からなる閉集合なので，$X$ は $T_1$ である．$[0,0],[0,1]$ のそれぞれの近傍は，ある $\\varepsilon>0$ について，$[x,0]$，$[x,1]$（$0<x<\\varepsilon$）をすべて含むので，$\\left[\\frac\\varepsilon2,0\\right]=\\left[\\frac\\varepsilon2,1\\right]$ を共通に含む．よって，$X$ はハウスドルフでない．\n\n(2) $k$ 番目の直線の像を $L_k\\subset\\widetilde X$，$X$ の中の $i$ 番目の直線の像を $U_i$ とする．$p$ は，$x\\ne0$ のとき $[x,0]=[x,1]$ なので，正しく定まり，連続である．$\\widetilde X$ で，$x>0$ の点は $(x,2l)\\sim(x,2l+1)$ の2つずつ，$x<0$ の点は $(x,2l-1)\\sim(x,2l)$ の2つずつだけが同一視される．よって，$p^{-1}(U_0)$ は $L_{2l}$（$l\\in\\mathbb Z$）の和集合で，$U_0$ の点のそれぞれについて，その逆像の点は，各 $L_{2l}$ にちょうど1つずつあり，$L_{2l}$ は互いに交わらない．$(*)$ から，$p$ は $L_{2l}$ を $U_0$ に同相に写す．$U_1$ についても，$L_{2l+1}$ により同じである．よって，$p$ は被覆写像である．\n\n$l\\ge0$ について，$A_l=L_{-l}\\cup\\dots\\cup L_l$ とする．$L_k$ と交わるのは $L_{k-1},L_{k+1}$ だけで，$L_k\\cap L_{k+1}$ は開半直線である．よって，$L_0$ から始めて，直線を1本ずつ隣に付け加えていくと，それまでの和集合と新しい直線は，開半直線で交わる．直線も開半直線も単連結で，どれも弧状連結な開集合だから，ファン・カンペンの定理により，$A_l$ は単連結である．$\\widetilde X$ は，増加する開集合 $A_l$ の和集合で，道の像はコンパクトなので，どの閉じた道も，ある $A_l$ に含まれ，そこで1点に縮められる．よって $\\widetilde X$ は単連結である．\n\n$\\widetilde X$ の，$p$ と両立する同相写像は，$(x,k)\\mapsto(x,k+2l)$（$l\\in\\mathbb Z$）を含む．$[0,0]$ の逆像は $(0,2l)$ の類の全体で，これらの同相写像は，その中の点を，ただ1通りに互いに移す．よって，被覆変換群は $\\mathbb Z$ と同型で，$\\widetilde X$ は単連結だから，$\\pi_1(X)\\cong\\boldsymbol{\\mathbb Z}$．\n\n(3) $h_t([x,i])=[(1-t)x-t,\\ i]$（$0\\le t\\le1$）とおく．$x<0$ なら $(1-t)x-t<0$ なので，$h_t$ は同一視と両立する．商写像 $\\mathbb R\\times\\{0,1\\}\\to Y$ は，$(*)$ から開写像なので，$[0,1]$ との積も商写像で，$h_t([x,i])$ は $([x,i],t)$ について連続である．$h_0$ は恒等写像，$h_1([x,i])=[-1,i]$ は $i$ によらない1点なので，$Y$ は可縮である．\n\n(4) CW 複体はハウスドルフである．$Z$ をハウスドルフ空間，$f:X\\to Z$ を連続写像とする．$f([0,0])\\ne f([0,1])$ なら，$Z$ の中のこれらの交わらない近傍の逆像が，$[0,0],[0,1]$ の交わらない近傍となり，(1) に反する．よって $f([0,0])=f([0,1])$ で，$q:X\\to\\mathbb R$，$q([x,i])=x$ とすると，$f=\\bar f\\circ q$ となる写像 $\\bar f:\\mathbb R\\to Z$ がある．$\\bar f(x)=f([x,0])$ なので，$\\bar f$ は連続である．$\\mathbb R$ は可縮だから，$f$ は基本群の自明な準同型を引き起こす．$f$ がホモトピー同値なら，$f$ は基本群の同型を引き起こすので，$\\pi_1(X)$ は自明となり，(2) に反する．"
    }
   ],
   "idea": {
-   "tex": "(1) 2 つの原点はどの近傍も交わる．閉集合 $\\{0_0\\}$ と点 $0_1$ も分離できない．\n(2) 開被覆 $U_0,U_1$（各 $\\cong\\mathbb R$）の共通部分は 2 成分なので，亜群版のファン・カンペンで $\\mathbb Z$．あるいは直線の可算個のコピーを，正の部分と負の部分で交互に貼り合わせた空間が普遍被覆で，被覆変換群 $\\mathbb Z$．\n(3) 共通部分が連結で，直線上の線形ホモトピーが同一視と両立．"
+   "tex": "(2) では，$\\widetilde X$ を，直線を1本ずつ付け加えてできる開集合の和集合とみる．(4) では，$X$ からハウスドルフ空間への連続写像が，2つの点 $[0,0],[0,1]$ で同じ値をとることを使う．"
   },
   "methods": [],
   "tags": [
@@ -4791,23 +4848,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "有界関数とコンパクト性：距離空間では全連続関数が有界ならコンパクト，一様連続関数がすべて有界なら全有界，一般の位相空間では $[0,\\omega_1)$ が反例",
-  "topic": "有界関数とコンパクト性：距離空間では全連続関数が有界ならコンパクト，一様連続関数がすべて有界なら全有界，一般の位相空間では $[0,\\omega_1)$ が反例",
+  "theme": "連続関数の有界性とコンパクト性",
+  "topic": "連続関数の有界性とコンパクト性",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 距離空間 $X$ で，すべての一様連続関数 $X\\to\\mathbb R$ が有界であることと $X$ が全有界であることは同値であることを示せ．\n  \\item 順序数の空間 $[0,\\omega_1)$ では全連続関数が有界だが，コンパクトでないことを説明せよ．\n\\end{enumerate}"
+   "tex": "距離空間 $X$ が全有界であるとは，任意の $\\varepsilon>0$ に対し，$X$ が半径 $\\varepsilon$ の有限個の球で覆えることをいう．関数はすべて実数値とする．$\\omega_1$ を最小の非可算順序数とし，$[0,\\omega_1)$ を，$\\omega_1$ より小さい順序数の全体に，順序で定まる位相を入れた空間とする．$[0,\\omega_1)$ の可算集合は $\\omega_1$ より小さい上界をもつことと，$\\beta<\\omega_1$ のとき $[0,\\beta]$ はコンパクトであることを用いてよい．\n\\begin{enumerate}\n\\item 距離空間 $X$ の上の連続関数がすべて有界であることは，$X$ がコンパクトであることと同値であることを示せ．\n\\item 全有界な距離空間の上の一様連続な関数は，有界であることを示せ．\n\\item $\\ell^2$ の閉単位球 $B=\\{x\\in\\ell^2\\mid\\|x\\|\\le1\\}$ について，$B$ の上の一様連続な関数はすべて有界か．また，$B$ は全有界か．\n\\item $[0,\\omega_1)$ の上の連続関数はすべて有界であるが，$[0,\\omega_1)$ はコンパクトでないことを示せ．また，$[0,\\omega_1)$ の位相を定める距離はあるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 下の解説"
+   "tex": "(1)(2) 証明 (3) すべて有界である．全有界でない (4) 証明，ない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 全有界でなければ距離 $\\ge\\varepsilon$ の点列 $x_n$ があり，$\\sum n\\max(0,1-\\frac{2d(x,x_n)}\\varepsilon)$ は一様連続で非有界．逆は有限個の小球で覆う．\n(2) 連続関数は最終的に定数．被覆 $\\{[0,\\alpha):\\alpha<\\omega_1\\}$ に有限部分被覆がない．"
+    "tex": "(1) $X$ がコンパクトなら，連続関数は有界である．$X$ がコンパクトでないとすると，収束する部分列をもたない点列 $x_1,x_2,\\dots$ があり，同じ点は有限回しか現れないので，部分列をとって，どの2つも異なるとしてよい．$x_n$ は，ほかの $x_m$ の集積点でないので，$\\delta_n=\\inf_{m\\ne n}d(x_n,x_m)>0$ である．$r_n=\\min\\left(\\frac1n,\\frac{\\delta_n}2\\right)$ とし\n\\[f(x)=\\sum_{n=1}^\\infty n\\max\\left(0,1-\\frac{d(x,x_n)}{r_n}\\right)\\]\nとおく．どの $x\\in X$ にも，有限個の $n$ を除いて第 $n$ 項が $0$ であるような近傍がある．実際，そうでなければ，$x$ の半径 $\\frac1k$ の球の点で，距離が $r_{n_k}$ 以下の $x_{n_k}$ をもつものがあるように，$n_1<n_2<\\cdots$ をとれて，$d(x,x_{n_k})\\le\\frac1k+\\frac1{n_k}\\to0$ となり，矛盾する．よって，$f$ は連続である．各項は $0$ 以上なので $f(x_n)\\ge n$ で，$f$ は有界でない．\n\n(2) $f$ を一様連続とし，$d(x,y)<\\delta$ なら $|f(x)-f(y)|<1$ となる $\\delta>0$ をとる．$X$ は，$y_1,\\dots,y_m$ を中心とする半径 $\\delta$ の球で覆えるので，$|f|<1+\\max_i|f(y_i)|$ である．\n\n(3) \\textbf{すべて有界である}．$f$ を一様連続とし，$\\delta$ を (2) と同じようにとり，$\\frac1N<\\delta$ となる正の整数 $N$ をとる．$x\\in B$ に対し，$\\frac iNx$（$i=0,1,\\dots,N$）は $B$ の点で，隣り合う2点の距離は $\\frac{\\|x\\|}N\\le\\frac1N<\\delta$ なので，$|f(x)-f(0)|<N$ である．よって，$f$ は有界である．\n\n$B$ は\\textbf{全有界でない}．第 $n$ 項だけが $1$ の数列 $e_n\\in B$ は，互いの距離が $\\sqrt2$ なので，半径 $\\frac12$ の1つの球には，$e_n$ は高々1つしか含まれず，有限個の球では覆えない．\n\n(4) $f$ を連続で有界でない関数とする．$|f(\\alpha_n)|\\ge n$ となる $\\alpha_n$（$n=1,2,\\dots$）をとると，$\\{\\alpha_n\\}$ は可算なので，すべての $n$ で $\\alpha_n\\le\\beta$ となる $\\beta<\\omega_1$ がある．$[0,\\beta]$ はコンパクトなので，その上で $f$ は有界で，矛盾する．よって，連続関数はすべて有界である．\n\n$[0,\\alpha)$（$\\alpha<\\omega_1$）は開集合で，$\\alpha<\\omega_1$ なら $\\alpha+1<\\omega_1$ だから，これらは $[0,\\omega_1)$ を覆う．有限個で覆えれば，その中で最大の $[0,\\alpha)$ だけで覆えるが，$\\alpha$ はこれに属さないので，矛盾する．よって，コンパクトでない．位相を定める距離があれば，(1) からコンパクトになるので，そのような距離は\\textbf{ない}．"
    }
   ],
   "idea": {
-   "tex": "(1) 全有界でなければ距離 $\\ge\\varepsilon$ の点列 $x_n$ があり，$\\sum n\\max(0,1-\\frac{2d(x,x_n)}\\varepsilon)$ は一様連続で非有界．逆は有限個の小球で覆う．\n(2) 連続関数は最終的に定数．被覆 $\\{[0,\\alpha):\\alpha<\\omega_1\\}$ に有限部分被覆がない．"
+   "tex": "(1) では，コンパクトでないとき，収束する部分列をもたない点列をとり，その各点の近くだけで $0$ でない関数を加え合わせる．(3) では，$B$ の点と原点を線分で結ぶ．(4) では，$|f(\\alpha_n)|\\ge n$ となる $\\alpha_n$ の上界を考える．"
   },
   "methods": [],
   "tags": [
@@ -5214,23 +5271,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "最初の非可算順序数：$[0,\\omega_1)$ は可算コンパクトで第一可算だがリンデレーフでない，$[0,\\omega_1]$ はコンパクトだが $\\omega_1$ で第一可算でない",
-  "topic": "最初の非可算順序数：$[0,\\omega_1)$ は可算コンパクトで第一可算だがリンデレーフでない，$[0,\\omega_1]$ はコンパクトだが $\\omega_1$ で第一可算でない",
+  "theme": "最初の非可算順序数の順序位相",
+  "topic": "最初の非可算順序数の順序位相",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $[0,\\omega_1)$ の可算部分集合は上に有界であることを示せ．\n  \\item $[0,\\omega_1)$ はリンデレーフでないことを示せ．\n  \\item $[0,\\omega_1]$ はコンパクトだが，点 $\\omega_1$ で第一可算でなく，$\\omega_1$ に収束する $[0,\\omega_1)$ の点列がないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\omega_1$ を最初の非可算順序数とし，$[0,\\omega_1)$ を，$\\omega_1$ より小さい順序数，すなわち高々可算な順序数の全体，$[0,\\omega_1]=[0,\\omega_1)\\cup\\{\\omega_1\\}$ とする．どちらも順序位相で考える．$[0,\\omega_1)$ は非可算で，その元 $\\alpha$ について，$\\{\\beta\\mid\\beta<\\alpha\\}$ は高々可算である．順序数の空でない集合は最小の元をもつ．\n\\begin{enumerate}\n\\item $[0,\\omega_1)$ の高々可算な部分集合は，$[0,\\omega_1)$ の中に上限をもつことを示せ．また，$[0,\\omega_1)$ のどの点列も，$[0,\\omega_1)$ の点に収束する部分列をもつことを示せ．\n\\item $[0,\\omega_1)$ の開被覆で，高々可算個の開集合を選んで $[0,\\omega_1)$ を覆うことができないものを挙げよ．\n\\item $[0,\\omega_1]$ はコンパクトであることを示せ．また，$\\omega_1$ は $[0,\\omega_1)$ の閉包に属するが，$\\omega_1$ に収束する $[0,\\omega_1)$ の点列はないことを示せ．\n\\item $f:[0,\\omega_1)\\to\\mathbb R$ を連続関数とする．ある $\\alpha<\\omega_1$ があって，$f$ は $\\{\\beta\\mid\\alpha\\le\\beta<\\omega_1\\}$ の上で一定であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 下の解説"
+   "tex": "(1)(3)(4) 証明 (2) 例：$[0,\\alpha)$（$\\alpha<\\omega_1$）の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 可算個の可算順序数の上限は可算．\n(2) 被覆 $\\{[0,\\alpha)\\}$ の可算部分被覆は (1) により全体を覆わない．\n(3) 点列は (1) で上に有界．"
+    "tex": "(1) $A\\subset[0,\\omega_1)$ を高々可算とする．$B=\\bigcup_{\\alpha\\in A}\\{\\beta\\mid\\beta\\le\\alpha\\}$ は，高々可算個の高々可算集合の和なので，高々可算である．$[0,\\omega_1)$ は非可算なので，$B$ に属さない $\\gamma<\\omega_1$ があり，$\\gamma$ は $A$ のすべての元より大きい．よって，$A$ の上界は $[0,\\omega_1)$ の中にあり，そのうち最小のものが上限である．\n\n点列 $(\\alpha_k)$ について，$\\alpha_{k_1}$ を値が最小の項のうち番号が最小のもの，$\\alpha_{k_2}$ を $k>k_1$ で値が最小の項のうち番号が最小のもの，と順に選ぶと，$\\alpha_{k_1}\\le\\alpha_{k_2}\\le\\cdots$ である．上限を $\\beta<\\omega_1$ とする．$\\beta$ がある $\\alpha_{k_i}$ に等しいなら，その先の項はすべて $\\beta$ なので，$\\beta$ に収束する．そうでないなら，どの $\\gamma<\\beta$ についても，$\\gamma$ は上界でないので，$\\alpha_{k_i}>\\gamma$ となる $i$ があり，その先の項は $\\gamma$ と $\\beta$ の間にある．よって，$\\beta$ に収束する．\n\n(2) $\\boldsymbol{[0,\\alpha)}$（$\\alpha<\\omega_1$）\\textbf{の全体}は，$\\beta\\in[0,\\beta+1)$ なので開被覆である．高々可算個の $[0,\\alpha_k)$ を選ぶと，(1) から $\\alpha_k$ の全体は上限 $\\gamma<\\omega_1$ をもち，$\\gamma$ はどの $[0,\\alpha_k)$ にも属さない．\n\n(3) $\\mathcal U$ を $[0,\\omega_1]$ の開被覆とする．$[0,\\alpha]$ が $\\mathcal U$ の有限個の元で覆えない $\\alpha\\le\\omega_1$ があるとし，最小のものを $\\alpha$ とする．$\\alpha\\in U$ となる $U\\in\\mathcal U$ をとる．$\\alpha=0$ なら $U$ だけで覆えるので矛盾する．$\\alpha>0$ なら，$U$ は，ある $\\gamma<\\alpha$ について $\\{\\beta\\mid\\gamma<\\beta\\le\\alpha\\}$ を含む．$\\alpha$ の最小性から，$[0,\\gamma]$ は有限個で覆えるので，$U$ を加えて $[0,\\alpha]$ も有限個で覆え，矛盾する．よって，$[0,\\omega_1]$ はコンパクトである．\n\n$\\omega_1$ の近傍は，ある $\\gamma<\\omega_1$ について $\\{\\beta\\mid\\gamma<\\beta\\le\\omega_1\\}$ を含み，$\\gamma+1<\\omega_1$ なので，$[0,\\omega_1)$ と交わる．よって，$\\omega_1$ は $[0,\\omega_1)$ の閉包に属する．$[0,\\omega_1)$ の点列 $(\\alpha_k)$ は，(1) から上限 $\\gamma<\\omega_1$ をもち，$\\omega_1$ の近傍 $\\{\\beta\\mid\\gamma<\\beta\\le\\omega_1\\}$ は点列のどの項も含まないので，$\\omega_1$ に収束しない．\n\n(4) 正の整数 $n$ について，ある $\\alpha_n<\\omega_1$ があって，$\\beta,\\beta'\\ge\\alpha_n$ なら $|f(\\beta)-f(\\beta')|\\le\\frac1n$ となることを示す．そうでないとすると，どの $\\alpha<\\omega_1$ についても，$|f(\\beta)-f(\\beta')|>\\frac1n$ となる $\\beta,\\beta'\\ge\\alpha$ がある．よって，$\\beta_1,\\beta'_1,\\beta_2,\\beta'_2,\\dots$ を，$|f(\\beta_k)-f(\\beta'_k)|>\\frac1n$ で，$\\beta_{k+1},\\beta'_{k+1}$ が $\\beta_k,\\beta'_k$ のどちらよりも大きいように選べる．これらの上限を $\\gamma<\\omega_1$ とすると，どの $\\delta<\\gamma$ についても，$k$ が大きければ $\\beta_k,\\beta'_k$ は $\\delta$ と $\\gamma$ の間にあるので，$\\beta_k\\to\\gamma$，$\\beta'_k\\to\\gamma$ である．$f$ は $\\gamma$ で連続なので，$|f(\\beta_k)-f(\\beta'_k)|\\to0$ となって矛盾する．\n\n$\\alpha$ を $\\alpha_1,\\alpha_2,\\dots$ の上限とすると，(1) から $\\alpha<\\omega_1$ で，$\\beta,\\beta'\\ge\\alpha$ なら，すべての $n$ で $|f(\\beta)-f(\\beta')|\\le\\frac1n$ なので，$f(\\beta)=f(\\beta')$ である．よって示された．"
    }
   ],
   "idea": {
-   "tex": "(1) 可算個の可算順序数の上限は可算．\n(2) 被覆 $\\{[0,\\alpha)\\}$ の可算部分被覆は (1) により全体を覆わない．\n(3) 点列は (1) で上に有界．"
+   "tex": "(1) の後半では，単調な部分列をとる．(4) では，どこから先でも値が $\\dfrac1n$ より大きく変わるとして，$2$ つずつの点を交互に選び，その上限での連続性と比べる．"
   },
   "methods": [],
   "tags": [
@@ -6013,23 +6070,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "$[0,\\Omega)$（可算順序数全体）：点列コンパクトだがコンパクトでない（被覆 $[0,\\alpha)$），可算集合の上限は $\\Omega$ 未満，距離化不可能",
-  "topic": "$[0,\\Omega)$（可算順序数全体）：点列コンパクトだがコンパクトでない（被覆 $[0,\\alpha)$），可算集合の上限は $\\Omega$ 未満，距離化不可能",
+  "theme": "可算順序数の全体のなす空間",
+  "topic": "可算順序数の全体のなす空間",
   "statement": {
-   "tex": "$\\Omega$ を最初の非可算順序数とし，$X=[0,\\Omega)$ に順序位相を入れる．\n\\begin{enumerate}\n  \\item 可算部分集合が $X$ 内に上限をもつことを示せ．\n  \\item $X$ が点列コンパクトであることを示せ．\n  \\item $X$ がコンパクトでなく，距離化可能でないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\Omega$ を最小の非可算順序数とし，$X$ を，$\\Omega$ より小さい順序数の全体とする．$X$ の元は可算順序数で，$X$ は非可算集合である．$X$ には，$\\{x\\in X\\mid x<\\beta\\}$，$\\{x\\in X\\mid x>\\alpha\\}$（$\\alpha,\\beta\\in X$）の全体で生成される位相を入れる．距離空間では，どの点列も収束する部分列をもつことと，コンパクトであることは同値であることを用いてよい．\n\\begin{enumerate}\n\\item $X$ の可算部分集合は，$X$ の中に上限をもつことを示せ．また，$X$ の点列は，収束する部分列をもつことを示せ．\n\\item $X$ の位相は，どの距離からも定まらないことを示せ．\n\\item $A,B$ を $X$ の閉集合とし，どちらも非可算集合とする．$A\\cap B$ は空でないことを示せ．\n\\item $f:X\\to\\mathbb R$ を連続関数とする．ある $\\alpha\\in X$ で，$x\\ge\\alpha$ をみたすすべての $x\\in X$ について $f(x)=f(\\alpha)$ となることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 可算個の可算集合の和は可算　(2) 単調部分列は上限に収束　(3) 被覆 $\\{[0,\\alpha)\\}_{\\alpha<\\Omega}$；距離空間では点列コンパクト $\\iff$ コンパクト"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 全順序集合の点列は単調部分列をもつ．単調減少列は終局的に定数．"
+    "tex": "(1) $C\\subset X$ を可算集合とする．$\\alpha\\in C$ のそれぞれについて，$\\alpha$ 以下の順序数は可算個なので，$C$ のある元以下である順序数の全体 $C'$ は可算集合である．$X$ は非可算なので，$C'$ に属さない $\\beta\\in X$ があり，$\\beta$ は $C$ のどの元よりも大きい．$X$ は整列集合なので，$C$ の上界のうち最小のものがあり，これが上限である．\n\n$X$ の点列 $\\{x_n\\}$ をとる．すべての $k>n$ で $x_k\\ge x_n$ となる番号 $n$ が無限個あれば，それらを並べた部分列は，減少しない．有限個しかなければ，ある番号から先のどの $n$ についても，$x_k<x_n$ となる $k>n$ があり，狭義の単調減少列が得られるが，整列集合にはそのような列はない．よって，減少しない部分列 $\\{y_j\\}$ がある．$\\gamma=\\sup y_j\\in X$ とする．$\\gamma$ がある $y_j$ に等しければ，それから先は $\\gamma$ に等しい．そうでなければ，どの $\\alpha<\\gamma$ についても，ある番号から先で $\\alpha<y_j<\\gamma$．どちらの場合も，$y_j$ は $\\gamma$ に収束する．\n\n(2) 距離から定まるとすると，(1) と用いてよい事実から，$X$ はコンパクトである．しかし，開集合 $\\{x\\in X\\mid x<\\beta\\}$（$\\beta\\in X$）の全体は $X$ を覆い（$x<x+1\\in X$），有限個で覆えば，それらの $\\beta$ の最大のものが覆われないので，矛盾する．\n\n(3) $A$ は非可算なので，どの $\\alpha\\in X$ についても，$\\alpha$ より大きい $A$ の元がある（なければ，$A$ は $\\alpha$ 以下の順序数だけからなり，可算である）．$B$ も同じである．よって，$a_1<b_1<a_2<b_2<\\cdots$ となる $a_j\\in A$，$b_j\\in B$ を順に選べる．(1) から，この列の上限 $\\gamma\\in X$ があり，$\\{a_j\\}$ も $\\{b_j\\}$ も $\\gamma$ に収束する．$A,B$ は閉集合なので，$\\gamma\\in A\\cap B$．\n\n(4) まず，どの正の整数 $n$ についても，ある $\\alpha_n\\in X$ で，$x\\ge\\alpha_n$ なら $|f(x)-f(\\alpha_n)|\\le\\frac1n$ となることを示す．そうでないとすると，どの $\\alpha\\in X$ についても，$|f(\\beta)-f(\\alpha)|>\\frac1n$ となる $\\beta>\\alpha$ があるので，$\\beta_1<\\beta_2<\\cdots$，$|f(\\beta_{j+1})-f(\\beta_j)|>\\frac1n$ となる列が作れる．(1) から $\\{\\beta_j\\}$ は上限 $\\gamma$ に収束し，$f$ は連続なので，$f(\\beta_j)\\to f(\\gamma)$ となって，矛盾する．\n\n$\\alpha=\\sup_n\\alpha_n\\in X$ とする．$x\\ge\\alpha$ なら，すべての $n$ で $|f(x)-f(\\alpha)|\\le|f(x)-f(\\alpha_n)|+|f(\\alpha_n)-f(\\alpha)|\\le\\frac2n$ なので，$f(x)=f(\\alpha)$．"
    }
   ],
   "idea": {
-   "tex": "(2) 全順序集合の点列は単調部分列をもつ．単調減少列は終局的に定数．"
+   "tex": "$X$ の点の増加列は，その上限に収束する．(3) と (4) では，条件をみたす増加列を順に作り，その上限を調べる．"
   },
   "methods": [],
   "tags": [
@@ -6060,23 +6117,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "コンパクトと点列コンパクトは一般には無関係：第一可算なら コンパクト $\\Rightarrow$ 点列コンパクト，$\\{0,1\\}^{[0,1]}$ は 2 進桁の列が収束部分列をもたない，$[0,\\Omega)$ は逆の反例",
-  "topic": "コンパクトと点列コンパクトは一般には無関係：第一可算なら コンパクト $\\Rightarrow$ 点列コンパクト，$\\{0,1\\}^{[0,1]}$ は 2 進桁の列が収束部分列をもたない，$[0,\\Omega)$ は逆の反例",
+  "theme": "コンパクトと点列コンパクトの関係",
+  "topic": "コンパクトと点列コンパクトの関係",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 第一可算なコンパクト空間が点列コンパクトであることを示せ．\n  \\item $X=\\{0,1\\}^{[0,1]}$（積位相，チコノフでコンパクト）で $f_n(x)=$（$x$ の 2 進展開の第 $n$ 桁）が収束部分列をもたないことを示せ．\n  \\item 原題の主張「コンパクトなら点列コンパクト」の真偽を答えよ．\n\\end{enumerate}"
+   "tex": "位相空間が点列コンパクトであるとは，どの点列も収束する部分列をもつことをいう．\n\\begin{enumerate}\n\\item 第一可算なコンパクト空間は点列コンパクトであることを示せ．\n\\item $X=\\{0,1\\}^{[0,1]}$ に積位相を入れると，チコノフの定理によりコンパクトである．$x\\in[0,1]$ の2進小数展開（$x<1$ で2通りあるときは，途中から $0$ が続く方をとり，$x=1$ では $0.111\\cdots$ とする）の第 $n$ 位を $f_n(x)$ とする．$X$ の点列 $(f_n)$ が収束する部分列をもたないことを示せ．また，$X$ が第一可算でないことを導け．\n\\item 最小の非可算順序数 $\\omega_1$ をとり，$[0,\\omega_1)$ に順序位相を入れる．これが点列コンパクトだが，コンパクトでないことを示せ．可算個の可算順序数の上限が可算順序数であることは用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 集積点に可算基本近傍系で部分列を作る　(2) 下の解説　(3) 一般には偽"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 部分列 $n_k$ に対し，第 $n_k$ 桁が $k$ の偶奇で交互になる $x$ を選ぶと $f_{n_k}(x)$ は収束しない．"
+    "tex": "(1) $K$ を第一可算なコンパクト空間，$(x_n)$ をその点列とする．\n\nまず，どの近傍 $U$ についても $x_n\\in U$ となる $n$ が無限個ある，という点 $x$ があることを示す．ないとすると，各点 $x\\in K$ に，$x_n\\in U_x$ となる $n$ が有限個しかない開近傍 $U_x$ がある．$K$ は有限個の $U_x$ で覆われるので，番号 $n$ が有限個しかないことになり，矛盾する．\n\n$x$ の可算な基本近傍系を $V_1,V_2,\\dots$ とし，$U_k=V_1\\cap\\dots\\cap V_k$ とおく．$n_1<n_2<\\cdots$ を，$x_{n_k}\\in U_k$ となるように順に選べる．$x$ のどの近傍もある $V_m$ を含み，$k\\ge m$ で $x_{n_k}\\in U_k\\subset V_m$ だから，$x_{n_k}\\to x$．\n\n(2) $n_1<n_2<\\cdots$ を任意の部分列の番号とする．2進小数の第 $n_k$ 位が，$k$ が奇数なら $1$，偶数なら $0$，ほかの位がすべて $0$ である数を $x$ とする．この展開には $0$ も $1$ も無限個あるので，$x$ の展開は1通りで，$f_{n_k}(x)$ は $1,0,1,0,\\dots$ となる．\n\n積位相で $f_{n_k}\\to f$ なら，座標 $x$ への射影は連続だから，$f_{n_k}(x)\\to f(x)$ が離散空間 $\\{0,1\\}$ で成り立つ．これは $1,0,1,0,\\dots$ が収束しないことに反する．よって，収束する部分列はない．\n\n$X$ はコンパクトだが点列コンパクトでない．(1) により，$X$ は第一可算でない．\n\n(3) \\textbf{点列コンパクト}　$(\\alpha_n)$ を $[0,\\omega_1)$ の点列とする．順序数の空でない集合には最小元があるので，$n_1$ を $\\alpha_{n_1}=\\min\\{\\alpha_n\\mid n\\ge1\\}$，$n_{k+1}>n_k$ を $\\alpha_{n_{k+1}}=\\min\\{\\alpha_n\\mid n>n_k\\}$ となるように順に選べる．最小値をとる範囲が狭くなるので，$\\alpha_{n_1}\\le\\alpha_{n_2}\\le\\cdots$．\n\n$\\beta=\\sup_k\\alpha_{n_k}$ とおくと，$\\beta<\\omega_1$．$\\gamma<\\beta$ なら，$\\gamma$ は上界でないので $\\alpha_{n_m}>\\gamma$ となる $m$ があり，$k\\ge m$ で $\\gamma<\\alpha_{n_k}\\le\\beta$．$\\beta$ の近傍は，$\\beta=0$ でなければ $(\\gamma,\\beta]$ の形の集合を含むので，$\\alpha_{n_k}\\to\\beta$（$\\beta=0$ なら，すべての $\\alpha_{n_k}$ が $0$ である）．\n\n\\textbf{コンパクトでない}　$\\omega_1$ は最大元をもたないので，開集合 $[0,\\alpha)$（$\\alpha<\\omega_1$）の全体は $[0,\\omega_1)$ を覆う．有限個を選ぶと，和は，最大の $\\alpha$ による $[0,\\alpha)$ で，点 $\\alpha$ を含まない．よって有限部分被覆はない．"
    }
   ],
   "idea": {
-   "tex": "(2) 部分列 $n_k$ に対し，第 $n_k$ 桁が $k$ の偶奇で交互になる $x$ を選ぶと $f_{n_k}(x)$ は収束しない．"
+   "tex": "コンパクト性からは，点列が何度も近づく点が得られる．そこへ収束する部分列を取り出すには，近傍を可算個で足りるようにする必要がある．(2) では，どの部分列に対しても，その上で $0$ と $1$ を交互にとる点 $x$ を後から選べる．"
   },
   "methods": [],
   "tags": [
@@ -6389,23 +6446,23 @@
   "field": "GE-14",
   "level": 3,
   "minutes": 30,
-  "theme": "商空間でハウスドルフ性が崩れる：$\\mathbb R\\sqcup\\mathbb R$ の 0 以外を同一視した 2 つの原点をもつ直線は $T_1$ だが非ハウスドルフ，開商写像で関係が閉ならハウスドルフ",
-  "topic": "商空間でハウスドルフ性が崩れる：$\\mathbb R\\sqcup\\mathbb R$ の 0 以外を同一視した 2 つの原点をもつ直線は $T_1$ だが非ハウスドルフ，開商写像で関係が閉ならハウスドルフ",
+  "theme": "商空間のコンパクト性とハウスドルフ性",
+  "topic": "商空間のコンパクト性とハウスドルフ性",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $X$ がコンパクトなら $X/\\!\\sim$ がコンパクトであることを示せ．\n  \\item 2 つの原点をもつ直線を商空間として構成し，$T_1$ だがハウスドルフでないことを示せ．\n  \\item 商写像 $q$ が開で $\\{(x,y):x\\sim y\\}$ が $X\\times X$ で閉なら，$X/\\!\\sim$ がハウスドルフであることを示せ．\n\\end{enumerate}"
+   "tex": "$X$ を位相空間，$\\sim$ を $X$ の同値関係，$q:X\\to X/\\!\\sim$ を自然な射影とし，$X/\\!\\sim$ には商位相（$q^{-1}(U)$ が $X$ の開集合であるとき $U$ を開集合とする）を入れる．\n\\begin{enumerate}\n\\item $X$ がコンパクトなら $X/\\!\\sim$ もコンパクトであることを示せ．\n\\item $X=\\mathbb R\\times\\{0,1\\}$（2本の直線の交わりのない和）で，$x\\ne0$ のとき $(x,0)$ と $(x,1)$ を同一視した商空間を $Y$ とする．$Y$ は $T_1$（1点からなる集合がすべて閉集合）だが，ハウスドルフでないことを示せ．\n\\item $q$ が開写像で，$R=\\{(x,y)\\in X\\times X\\mid x\\sim y\\}$ が $X\\times X$ の閉集合ならば，$X/\\!\\sim$ はハウスドルフであることを示せ．\n\\item (2) の $Y$ では，(3) の2つの仮定のうちどちらが成り立たないか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 連続像　(2) 2 つの原点の近傍は必ず交わる　(3) $(q\\times q)$ が開写像"
+   "tex": "(1)(2)(3) 証明 (4) $q$ は開写像だが，$R$ が閉でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 対角線の補集合の像が開．"
+    "tex": "(1) $q$ は連続な全射で，コンパクト空間の連続写像による像はコンパクトだから，$X/\\!\\sim\\ =q(X)$ はコンパクトである．\n\n(2) \\textbf{$T_1$ であること}　$Y$ の1点集合 $\\{y\\}$ が閉であることは，$q^{-1}(y)$ が $X$ の閉集合であることと同値である．$q^{-1}(y)$ は1点 $\\{(0,i)\\}$ または2点 $\\{(x,0),(x,1)\\}$ で，いずれも $X$ の閉集合である．\n\n\\textbf{ハウスドルフでないこと}　$o_0=q(0,0)$，$o_1=q(0,1)$ とおくと $o_0\\ne o_1$．$U_0\\ni o_0$，$U_1\\ni o_1$ を任意の開集合とする．$q^{-1}(U_i)$ は $(0,i)$ を含む開集合なので，ある $\\varepsilon>0$ について $(-\\varepsilon,\\varepsilon)\\times\\{i\\}\\subset q^{-1}(U_i)$（$i=0,1$ に共通の $\\varepsilon$ をとる）．$0<x<\\varepsilon$ とすると $q(x,0)=q(x,1)$ は $U_0$ にも $U_1$ にも属する．よって $U_0\\cap U_1\\ne\\emptyset$ で，$o_0,o_1$ は開集合で分離できない．\n\n(3) $q(x)\\ne q(y)$ とする．$(x,y)\\notin R$ で $R$ は閉だから，$x\\in U$，$y\\in V$ となる開集合で $(U\\times V)\\cap R=\\emptyset$ となるものがある．$q$ は開写像なので $q(U),q(V)$ は開集合で，それぞれ $q(x),q(y)$ を含む．もし $q(U)\\cap q(V)$ に点があれば，$q(u)=q(v)$ となる $u\\in U$，$v\\in V$ があり，$(u,v)\\in(U\\times V)\\cap R$ となって矛盾する．よって $q(U)\\cap q(V)=\\emptyset$．\n\n(4) \\textbf{$q$ は開写像である．} $W\\subset X$ を開集合とし，$W'=\\{(x,1-i)\\mid(x,i)\\in W,\\ x\\ne0\\}$ とおくと，$q^{-1}(q(W))=W\\cup W'$ で，$W'$ も開集合だから $q(W)$ は開である．\\textbf{$R$ は閉でない．} $x_n=\\frac1n$ とすると $\\bigl((x_n,0),(x_n,1)\\bigr)\\in R$ だが，極限 $\\bigl((0,0),(0,1)\\bigr)$ は $R$ に属さない．なお，$X/\\!\\sim$ がハウスドルフなら対角線が閉で，$R$ はその $q\\times q$ による逆像だから閉になる．(3) と合わせると，$q$ が開写像のとき「$X/\\!\\sim$ がハウスドルフ $\\iff$ $R$ が閉」である．"
    }
   ],
   "idea": {
-   "tex": "(3) 対角線の補集合の像が開．"
+   "tex": "商空間の2点を開集合で分けることは，もとの空間で「同値な点を含まない開集合の組」をとることに言いかえられる．"
   },
   "methods": [],
   "tags": [
@@ -8128,23 +8185,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "単位元の連結成分の像：有限正規部分群の場合と，ソレノイドでの反例",
-  "topic": "単位元の連結成分の像：有限正規部分群の場合と，ソレノイドでの反例",
+  "theme": "単位元の連結成分と商群",
+  "topic": "単位元の連結成分と商群",
   "statement": {
-   "tex": "位相群 $G$ の正規部分群 $N$ と自然な準同型 $\\pi:G\\to G/N$ を考え，$K$ を $G$ における $1$ の連結成分とする．\n\\begin{enumerate}\n\\item $N$ が有限ならば $\\pi(K)$ は $G/N$ における $1$ の連結成分であることを示せ．\n\\item 素数 $p$ について $G=\\mathbb{R}\\times\\mathbb{Q}_p$，$N=\\{(r,r)\\mid r\\in\\mathbb{Z}[1/p]\\}$ とする．$N$ は離散な閉正規部分群で $G/N$ はコンパクト連結（$p$ 進ソレノイド）である．$G$ における $1$ の連結成分と，その $G/N$ における像を求め，(1) の結論が成り立たないことを示せ．\n\\end{enumerate}"
+   "tex": "$G$ を位相群，$N$ をその正規部分群，$\\pi:G\\to G/N$ を自然な準同型とし，$G/N$ には商位相を入れる．$K$ を，$G$ の単位元の連結成分とする．\n\\begin{enumerate}\n\\item $N$ が有限群で，$G/N$ が連結であるとする．$G$ の空でない開かつ閉な部分集合 $C$ は，$\\pi(C)=G/N$ をみたすことを示せ．\n\\item (1) のとき，単位元を含む $G$ の開かつ閉な部分集合すべての共通部分を $Q$ とする．$Q$ は $G$ の部分群で，$\\pi(Q)=G/N$ であることを示せ．\n\\item (1) のとき，$\\pi(K)=G/N$ であることを示せ．\n\\item $p$ を素数，$\\mathbb Q_p$ を $p$ 進数の加法群とし，$G=\\mathbb R\\times\\mathbb Q_p$，$N=\\{(r,r)\\mid r\\in\\mathbb Z[\\frac1p]\\}$ とする．$\\mathbb Q_p$ の連結な部分集合は1点だけで，$\\mathbb Z[\\frac1p]$ は $\\mathbb Q_p$ で稠密であることを用いて，$G/N$ は連結だが，$\\pi(K)\\ne G/N$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\pi(K)\\subset K_1$（$K_1$ は $G/N$ の $1$ の連結成分）は明らか．$G$ を $\\pi^{-1}(K_1)$ に取り替えて $G/N$ 連結としてよい．$N$ は有限（コンパクト）なので，$LN=G$ をみたす閉部分群のうち極小な $L_0$ がツォルンの補題でとれ，$L_0$ の $1$ を含む開閉部分群の共通部分 $K'$ について $K'N=G$ から $K'=L_0$，$L_0$ は連結となり $\\pi(K)\\supset\\pi(L_0)=G/N$．　(2) $\\mathbb{Q}_p$ は完全不連結なので連結成分は $K=\\mathbb{R}\\times\\{0\\}$．$\\pi(K)$ は $G/N$ の稠密な $1$ 径数部分群であるが，$K+N=\\{(x+r,r)\\mid x\\in\\mathbb{R},\\ r\\in\\mathbb{Z}[1/p]\\}$ の第 2 成分は $\\mathbb{Z}[1/p]\\subsetneq\\mathbb{Q}_p$ に留まるので $K+N\\neq G$，すなわち $\\pi(K)\\neq G/N$．$G/N$ は連結だから $1$ の連結成分は全体であり，$\\pi(K)$ と一致しない．"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "コンパクト性がないと連結成分の像が稠密な真部分群に留まりうる．"
+    "tex": "(1) $\\pi^{-1}(\\pi(C))=CN=\\bigcup_{n\\in N}Cn$ である．右からの移動は同相写像なので，$C$ が開なら $CN$ は開集合である．$C$ が閉なら，$N$ は有限だから，$CN$ は有限個の閉集合の和で，閉集合である．商位相の定義から，$\\pi(C)$ は $G/N$ の開かつ閉な集合で，空でない．$G/N$ は連結なので $\\pi(C)=G/N$．\n\n(2) $g\\in G$ を含む開かつ閉な集合すべての共通部分を $Q(g)$ とする．$Q=Q(e)$ である．$h\\in Q(g)$ なら $Q(h)=Q(g)$ である．実際，開かつ閉な集合 $C$ が $g$ を含めば，$h$ も含む．$C$ が $g$ を含まなければ，補集合が $g$ を含む開かつ閉な集合だから，$h$ は補集合に属する．よって，$g$ を含む開かつ閉な集合と，$h$ を含むものは一致する．\n\n左からの移動は同相写像なので，$gQ=Q(g)$ である．$g\\in Q$ とすると，$gQ=Q(g)=Q$．よって，$g,h\\in Q$ なら $gh\\in Q$ で，$e\\in Q=gQ$ から $g^{-1}\\in Q$．したがって，$Q$ は部分群である．\n\n$g\\in G$ とする．単位元を含む開かつ閉な集合 $C$ について，(1) から $C\\cap gN$ は空でない有限集合である．そのうち元の個数が最も少なくなる $C$ を $C_0$ とする．ほかの $C$ についても，$C\\cap C_0$ は単位元を含む開かつ閉な集合で，$C\\cap C_0\\cap gN\\subset C_0\\cap gN$ だから，個数の最小性により等しい．よって，$C_0\\cap gN$ はすべての $C$ に含まれ，$Q$ に含まれる．したがって $Q\\cap gN\\ne\\emptyset$ で，$\\pi(g)\\in\\pi(Q)$．$g$ は任意なので $\\pi(Q)=G/N$．\n\n(3) $Q$ は閉集合の共通部分なので，閉集合である．(2) から $G=QN$ で，$N$ は有限だから，$G$ は $Q$ の有限個の右剰余類 $Qn$ の和である．$Q$ の補集合は，$Q$ と異なる有限個の右剰余類の和で，閉集合だから，$Q$ は開集合でもある．\n\n$Q$ が連結であることを示す．$D$ を，単位元を含む，$Q$ の開かつ閉な部分集合とする．$Q$ は $G$ で開かつ閉なので，$D$ も $G$ で開かつ閉である．$Q$ の定義から $Q\\subset D$，すなわち $D=Q$．よって，$Q$ は連結である．単位元を含む連結な集合だから $Q\\subset K$ で，$\\pi(K)\\supset\\pi(Q)=G/N$．\n\n(4) $K$ を $\\mathbb Q_p$ に射影した像は連結なので，$\\{0\\}$ である．$\\mathbb R\\times\\{0\\}$ は連結なので，$K=\\mathbb R\\times\\{0\\}$．\n\\[\\pi^{-1}(\\pi(K))=K+N=\\{(x+r,r)\\mid x\\in\\mathbb R,\\ r\\in\\mathbb Z[\\tfrac1p]\\}=\\mathbb R\\times\\mathbb Z[\\tfrac1p].\\]\n$\\mathbb Z[\\frac1p]$ は可算集合で，$\\mathbb Q_p$ は非可算集合なので，これは $G$ と異なり，$\\pi(K)\\ne G/N$．\n\n一方，$\\mathbb Z[\\frac1p]$ は $\\mathbb Q_p$ で稠密なので，$K+N$ は $G$ で稠密で，$\\pi(K)$ は $G/N$ で稠密である．$\\pi(K)$ は連結で，連結な集合の閉包は連結だから，$G/N$ は連結である．"
    }
   ],
   "idea": {
-   "tex": "コンパクト性がないと連結成分の像が稠密な真部分群に留まりうる．"
+   "tex": "$N$ が有限なら，$\\pi$ は開集合を開集合に，閉集合を閉集合に写す．また，$\\pi$ による1点 $\\pi(g)$ の逆像 $gN$ は有限集合なので，開かつ閉な集合を小さくしていっても，$gN$ との共通部分は，どこかで減らなくなる．"
   },
   "methods": [],
   "tags": [
@@ -8880,23 +8937,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 40,
-  "theme": "順序集合の孤立元：内在的定義での稠密部分の和が稠密でない反例",
-  "topic": "順序集合の孤立元：内在的定義での稠密部分の和が稠密でない反例",
+  "theme": "順序で決まる孤立と位相で決まる孤立",
+  "topic": "順序で決まる孤立と位相で決まる孤立",
   "statement": {
-   "tex": "全順序集合 $d$ の元 $x$ が「右極限元」とは $d$ の最大元でなく $d$ 内に直後元をもたないこと，「左極限元」とは最小元でなく $d$ 内に直前元をもたないことをいう．どちらでもない元を $d$ の孤立元，孤立元をもたない空でない $d$ を（自己）稠密という（$d$ 自身の順序だけで判定する）．\n\\begin{enumerate}\n\\item $\\mathbb{Q}$ の部分集合 $S=(\\mathbb{Q}\\cap[0,1])\\cup\\{2,3\\}$ の孤立元をすべて求めよ．\n\\item $d_1=(\\mathbb{Q}\\cap(-2,-1))\\cup\\{0\\}\\cup(\\mathbb{Q}\\cap(1,2))$，$d_2=(\\mathbb{Q}\\cap(-3,-2))\\cup\\{-\\tfrac12,\\tfrac12\\}\\cup(\\mathbb{Q}\\cap(2,3))$ はそれぞれ稠密であるが，$d_1\\cup d_2$ では $0$ が孤立元であることを示せ．これより，$d_1\\cup d_2$ には「すべての稠密部分集合を含む稠密部分集合」が存在しないことを導け．\n\\item 孤立元を $\\mathbb{R}$ の位相で定める（$x\\in d$ が $d$ の孤立点とは，ある開区間 $I\\ni x$ で $I\\cap d=\\{x\\}$）と，稠密部分集合（孤立点のない集合）の和は再び孤立点をもたないことを示せ．\n\\end{enumerate}"
+   "tex": "$X$ を $\\mathbb R$ の空でない部分集合，$x\\in X$ とする．$X$ の元 $y>x$ で，$x$ と $y$ の間に $X$ の元がないものを，$X$ での $x$ の直後の元，$y<x$ で同じ性質をもつものを直前の元という．\n\n・$x$ が，$X$ の最大の元であるか，$X$ での直後の元をもち，かつ，$X$ の最小の元であるか，$X$ での直前の元をもつとき，$x$ は $X$ で順序的に孤立しているという．\n\n・$x$ を含む開区間 $I$ で，$I\\cap X=\\{x\\}$ となるものがあるとき，$x$ は $X$ で位相的に孤立しているという．\n\n順序的（位相的）に孤立した元をもたないとき，$X$ は順序的（位相的）に孤立点のない集合であるという．\n\\begin{enumerate}\n\\item $X$ で順序的に孤立している元は，位相的に孤立していることを示せ．また，逆が成り立たない $X$ と $x$ の例を挙げよ．\n\\item $\\mathbb R$ の，位相的に孤立点のない部分集合がいくつかあるとき（無限個でもよい），その和集合も，位相的に孤立点のない集合であることを示せ．\n\\item 順序的に孤立点のない2つの集合で，その和集合が順序的に孤立した元をもつものの例を挙げよ．\n\\item $X$ がコンパクトなら，$X$ で位相的に孤立している元は，順序的に孤立していることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2$（直前元 $1$，直後元 $3$）と $3$（最大元で直前元 $2$）．$1$ は直後元 $2$ をもつが直前元がなく左極限元なので孤立元でない　(2) $d_1$ で $0$ の上の元は $(1,2)\\cap\\mathbb{Q}$ で最小元がなく右極限元，他の元も有理区間内で極限元．$d_2$ で $-\\tfrac12$ は左極限元，$\\tfrac12$ は右極限元．和では $-\\tfrac12$ が $0$ の直前元，$\\tfrac12$ が直後元となり $0$ は孤立元．$d_1,d_2$ を含む稠密部分集合は $d_1\\cup d_2$ 全体になるがこれは稠密でない　(3) $x\\in d_\\lambda\\subseteq\\bigcup d_\\mu$ で，$x$ の任意の開区間は $d_\\lambda$ の他の点を含むので和集合の他の点も含む"
+   "tex": "(1) 証明，例：$X=[0,1)\\cup\\{2\\}$，$x=2$ (2)(4) 証明 (3) 例：$(-2,-1)\\cup\\{0\\}\\cup(1,2)$ と $(-3,-2)\\cup\\left\\{-\\dfrac12,\\dfrac12\\right\\}\\cup(2,3)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "順序内在的な孤立性は部分集合を大きくすると壊れうる（隙間に新しい元が入る）．位相的な孤立性は部分集合を大きくしても回復しない．"
+    "tex": "(1) $x$ が順序的に孤立しているとする．直後の元 $y$ があれば $\\beta=y$，$x$ が最大の元なら $\\beta=x+1$ とし，直前の元 $w$ があれば $\\alpha=w$，$x$ が最小の元なら $\\alpha=x-1$ とすると，$(\\alpha,\\beta)\\cap X=\\{x\\}$ なので，位相的に孤立している．\n\n$\\boldsymbol{X=[0,1)\\cup\\{2\\}}$，$\\boldsymbol{x=2}$ では，$(1,3)\\cap X=\\{2\\}$ なので，$2$ は位相的に孤立している．しかし，$2$ は最小の元でなく，$y\\in[0,1)$ と $2$ の間には $\\frac{y+1}2\\in X$ があるので，直前の元もない．よって，順序的に孤立していない．\n\n(2) 位相的に孤立点のない集合 $X_\\lambda$ の和集合を $X$ とし，$x\\in X$ とする．$x\\in X_\\lambda$ となる $\\lambda$ がある．$x$ を含むどの開区間 $I$ についても，$I\\cap X_\\lambda$ は $x$ と異なる元を含むので，$I\\cap X$ も含む．よって，$x$ は $X$ で位相的に孤立していない．\n\n(3) $\\boldsymbol{X_1=(-2,-1)\\cup\\{0\\}\\cup(1,2)}$，$\\boldsymbol{X_2=(-3,-2)\\cup\\left\\{-\\frac12,\\frac12\\right\\}\\cup(2,3)}$ とする．\n\n$X_1$ で，開区間 $(-2,-1),(1,2)$ の元は，そのすぐ近くに $X_1$ の元があるので，直後の元も直前の元もなく，最大・最小の元でもない．$0$ は，最大の元でなく，$0$ より大きい $X_1$ の元の全体 $(1,2)$ には最小の元がないので，直後の元もない．よって，$X_1$ は順序的に孤立点のない集合である．\n\n$X_2$ で，開区間の元は同じように孤立していない．$\\frac12$ は，最大の元でなく，$\\frac12$ より大きい元の全体 $(2,3)$ には最小の元がないので，直後の元がない．$-\\frac12$ は，最小の元でなく，$-\\frac12$ より小さい元の全体 $(-3,-2)$ には最大の元がないので，直前の元がない．よって，$X_2$ も順序的に孤立点のない集合である．\n\n$X_1\\cup X_2$ では，$0$ の直前の元は $-\\frac12$，直後の元は $\\frac12$ なので，$0$ は順序的に孤立している．\n\n(4) $x$ が位相的に孤立しているとし，$(x-\\delta,x+\\delta)\\cap X=\\{x\\}$ となる $\\delta>0$ をとる．$x$ が $X$ の最大の元でないとする．$x$ より大きい $X$ の元の全体は $X\\cap[x+\\delta,\\infty)$ に等しい．これは，空でない，有界な閉集合なので，最小の元 $y$ をもち，$y$ は $x$ の直後の元である．同じように，$x$ が最小の元でなければ，$x$ より小さい $X$ の元の全体 $X\\cap(-\\infty,x-\\delta]$ は最大の元をもち，それは直前の元である．よって，$x$ は順序的に孤立している．"
    }
   ],
   "idea": {
-   "tex": "順序内在的な孤立性は部分集合を大きくすると壊れうる（隙間に新しい元が入る）．位相的な孤立性は部分集合を大きくしても回復しない．"
+   "tex": "順序的な孤立は，$X$ に元を加えると，直後の元や直前の元が新しくできることがある．(4) では，$x$ より右にある $X$ の元の全体が，最小の元をもつことを示す．"
   },
   "methods": [],
   "tags": [
@@ -9115,23 +9172,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "閉集合の狭義減少超限列の長さは可算：可分性による単射 $x\\mapsto m(x)$，任意の可算順序数の長さは実現可能，開集合の増加列も同様",
-  "topic": "閉集合の狭義減少超限列の長さは可算：可分性による単射 $x\\mapsto m(x)$，任意の可算順序数の長さは実現可能，開集合の増加列も同様",
+  "theme": "閉集合の狭義単調な超限列の長さ",
+  "topic": "閉集合の狭義単調な超限列の長さ",
   "statement": {
-   "tex": "順序数 $\\xi$ で添字づけられた $\\mathbb R^n$ の閉集合の列 $\\{F_x\\}_{x<\\xi}$ が $x<y\\Rightarrow F_x\\supsetneq F_y$ を満たすとする．\n\\begin{enumerate}\n\\item 有理開区間（有理開箱）の列挙 $I_0,I_1,\\dots$ を用い，$x+1<\\xi$ に対し $I_m\\cap F_x\\neq\\emptyset$，$I_m\\cap F_{x+1}=\\emptyset$ となる最小の $m$ を対応させて，$\\xi$ が可算であることを示せ．\n\\item 任意の可算順序数 $\\alpha$ に対し，長さ $\\alpha$ の閉集合の狭義減少列が $\\mathbb R$ に存在することを示せ．\n\\item 開集合の狭義増加列，および閉集合の狭義増加列についても長さが可算であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\xi$ を順序数とし，$\\mathbb R^n$ の部分集合の列 $\\{F_x\\}_{x<\\xi}$ を考える．$x<y$ ならつねに $F_x\\supsetneq F_y$ となるとき狭義減少，つねに $F_x\\subsetneq F_y$ となるとき狭義増加という．$\\xi$ をこの列の長さという．\n\\begin{enumerate}\n\\item 閉集合の狭義減少列の長さは，高々可算であることを示せ．\n\\item 任意の可算順序数 $\\alpha$ に対し，長さ $\\alpha$ の，$\\mathbb R$ の閉集合の狭義減少列が存在することを示せ．\n\\item 開集合の狭義増加列と，閉集合の狭義増加列についても，長さは高々可算であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x<y$ なら $I_{m(x)}\\cap F_y\\subseteq I_{m(x)}\\cap F_{x+1}=\\emptyset$，$I_{m(y)}\\cap F_y\\neq\\emptyset$ で $m(x)\\neq m(y)$．よって単射 $\\xi\\to\\mathbb N$（後続型でも有限個の差）．　(2) 順序型 $\\alpha$ の $\\mathbb R$ の部分集合 $\\{s_\\beta\\}$ を取り $F_\\beta=[s_\\beta,\\infty)$．　(3) 補集合をとれば開集合の増加は閉集合の減少．閉集合の狭義増加は補集合の開集合 $G_x$ の狭義減少で，$I_m\\subseteq G_x$，$I_m\\not\\subseteq G_{x+1}$ となる最小の $m$ を対応させれば (1) と同様に単射．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "可分性（可算基）による単射が核心．可算順序数は $\\mathbb Q$ に順序埋め込みできるので (2) が従う．"
+    "tex": "端点が有理数の開区間 $n$ 個の積の全体は可算なので，$I_0,I_1,\\dots$ と番号をつける．開集合 $G$ と点 $p\\in G$ に対し，$p\\in I_m\\subset G$ となる $m$ がある．\n\n(1) $D=\\{x\\mid x+1<\\xi\\}$ とおく．$x<\\xi$ なら $x+1\\le\\xi$ なので，$D$ に入らない $x<\\xi$ は，$x+1=\\xi$ となる高々1個である．よって，$D$ が高々可算であることを示せばよい．\n\n$x\\in D$ に対し，$p\\in F_x\\setminus F_{x+1}$ をとる．$F_{x+1}$ は閉なので，その補集合は $p$ を含む開集合であり，$p\\in I_m$，$I_m\\cap F_{x+1}=\\emptyset$ となる $m$ がある．よって，$I_m\\cap F_x\\ne\\emptyset$ かつ $I_m\\cap F_{x+1}=\\emptyset$ となる最小の $m$ が定まる．これを $m(x)$ とする．\n\n$x,y\\in D$，$x<y$ とする．$x+1\\le y$ なので $F_y\\subset F_{x+1}$ で，$I_{m(x)}\\cap F_y=\\emptyset$．一方，$I_{m(y)}\\cap F_y\\ne\\emptyset$．よって $m(x)\\ne m(y)$．$m:D\\to\\mathbb N$ は単射なので，$D$ は高々可算である．\n\n(2) \\textbf{有理数への埋め込み}　$\\alpha$ が有限または可算無限のとき，$\\beta<\\gamma$ なら $s_\\beta<s_\\gamma$ となる有理数の族 $\\{s_\\beta\\}_{\\beta<\\alpha}$ を作る．$\\alpha$ の元を $\\beta_0,\\beta_1,\\dots$ と（順序と関係なく）並べ，$s_{\\beta_0},\\dots,s_{\\beta_{k-1}}$ が順序を保つように決まったとする．$\\beta_k$ より小さいものに対応する値は，大きいものに対応する値より小さい．どちらも有限個なので，その間（片方がなければ，十分大きい所か小さい所）に有理数があり，それを $s_{\\beta_k}$ とする．こうしてすべての $s_\\beta$ が決まる．\n\n$F_\\beta=[s_\\beta,\\infty)$ とおくと，$\\beta<\\gamma$ なら $s_\\beta<s_\\gamma$ なので $F_\\beta\\supsetneq F_\\gamma$．これが長さ $\\alpha$ の閉集合の狭義減少列である．\n\n(3) \\textbf{開集合の狭義増加列}　補集合をとると閉集合の狭義減少列になるので，(1) から従う．\n\n\\textbf{閉集合の狭義増加列}　補集合 $G_x$ は開集合の狭義減少列である．$x\\in D$ に対し，$p\\in G_x\\setminus G_{x+1}$ をとると，$G_x$ は開なので，$p\\in I_m\\subset G_x$ となる $m$ があり，$p\\notin G_{x+1}$ だから $I_m\\not\\subset G_{x+1}$．そこで，$I_m\\subset G_x$ かつ $I_m\\not\\subset G_{x+1}$ となる最小の $m$ を $m(x)$ とする．$x,y\\in D$，$x<y$ なら $I_{m(y)}\\subset G_y\\subset G_{x+1}$ だが，$I_{m(x)}\\not\\subset G_{x+1}$ なので，$m(x)\\ne m(y)$．よって $D$ は高々可算で，長さも高々可算である．\n\n\\textbf{仮定の役割}　閉集合（または開集合）であることは必要である．すべての部分集合を許すと，$\\mathbb R$ と濃度の等しい順序数 $\\kappa$ をとり，$\\mathbb R$ の点を $\\{p_x\\}_{x<\\kappa}$ と番号づければ，$F_x=\\{p_z\\mid z\\ge x\\}$ は長さが非可算の狭義減少列になる．"
    }
   ],
   "idea": {
-   "tex": "可分性（可算基）による単射が核心．可算順序数は $\\mathbb Q$ に順序埋め込みできるので (2) が従う．"
+   "tex": "$\\mathbb R^n$ の開集合は，可算個の「有理開箱」（端点が有理数の開区間の積）の和で書ける．列が1段進むたびに変化を1つの箱が見つけ，同じ箱が2度使われないことを示せば，段の個数は可算になる．"
   },
   "methods": [],
   "tags": [
@@ -9350,23 +9407,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "原始帰納汎関数の連続性：$F(\\alpha)=\\sum_{k\\le\\alpha(0)}\\alpha(k)$ の等位集合は開かつ閉；$E(\\alpha)=[\\forall k\\ \\alpha(k)=0]$ は不連続",
-  "topic": "原始帰納汎関数の連続性：$F(\\alpha)=\\sum_{k\\le\\alpha(0)}\\alpha(k)$ の等位集合は開かつ閉；$E(\\alpha)=[\\forall k\\ \\alpha(k)=0]$ は不連続",
+  "theme": "数列に自然数を対応させる関数の連続性",
+  "topic": "数列に自然数を対応させる関数の連続性",
   "statement": {
-   "tex": "ベール空間 $\\mathcal N=\\mathbb N^{\\mathbb N}$ に積位相を入れる．$\\alpha$ を関数変数とする原始帰納汎関数 $F(\\alpha,\\vec l)$ を考える．\n\\begin{enumerate}\n\\item 合成と原始帰納で $\\{\\alpha:F(\\alpha,\\vec b)=c\\}$ が開かつ閉であることが保たれることを示し，原始帰納汎関数の等位集合が開かつ閉であることを導け．\n\\item $F(\\alpha)=\\sum_{k\\le\\alpha(0)}\\alpha(k)$ について，$F(\\alpha)$ を決めるのに必要な $\\alpha$ の値の範囲を求め，$\\{\\alpha:F(\\alpha)=3\\}$ を基本開集合の和で書け．\n\\item $E(\\alpha)=0$（$\\forall k\\ \\alpha(k)=0$），$=1$（それ以外）は連続でないことを示し，$E$ が原始帰納汎関数でないことを結論せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb N=\\{0,1,2,\\dots\\}$ に離散位相を入れ，$\\mathcal N$ を，数列 $\\alpha:\\mathbb N\\to\\mathbb N$ の全体に積位相を入れた空間とする．$\\alpha\\in\\mathcal N$ と $n\\ge0$ に対し，$[\\alpha;n]=\\{\\beta\\in\\mathcal N\\mid\\beta(k)=\\alpha(k)\\ (k<n)\\}$ とおくと，これらは $\\mathcal N$ の開集合の基をなす．また，自然数の値をとる，$\\alpha$ と有限個の自然数 $l_1,\\dots,l_r$（$r\\ge0$）の関数のうち，次の（ア）（イ）（ウ）だけを有限回使って得られるものの全体を $\\mathcal P$ とする．\n\n（ア）定数，$l_i$，$l_i+1$，$\\alpha(l_i)$ は $\\mathcal P$ に属する．\n\n（イ）$G,H_1,\\dots,H_q\\in\\mathcal P$ なら，$G(\\alpha,H_1(\\alpha,\\vec l),\\dots,H_q(\\alpha,\\vec l))\\in\\mathcal P$．\n\n（ウ）$G,H\\in\\mathcal P$ なら，$F(\\alpha,0,\\vec l)=G(\\alpha,\\vec l)$，$F(\\alpha,j+1,\\vec l)=H(\\alpha,F(\\alpha,j,\\vec l),j,\\vec l)$ で定まる $F$ は $\\mathcal P$ に属する．\n\\begin{enumerate}\n\\item $F:\\mathcal N\\to\\mathbb N$ が連続であることと，どの $\\alpha$ についても，ある $n$ で，$F$ が $[\\alpha;n]$ の上で一定であることは，同値であることを示せ．\n\\item $\\beta\\in\\mathcal N$ とし，$K=\\{\\alpha\\in\\mathcal N\\mid\\alpha(k)\\le\\beta(k)\\ (k\\ge0)\\}$ とする．$F$ が連続なら，$\\alpha$ によらない $n$ で，「$\\alpha,\\alpha^\\prime\\in K$，$\\alpha(k)=\\alpha^\\prime(k)$（$k<n$）なら $F(\\alpha)=F(\\alpha^\\prime)$」となるものがあることを示せ．\n\\item $F(\\alpha)=\\alpha(0)+\\alpha(1)+\\cdots+\\alpha(\\alpha(0))$ は連続であるが，$K$ を $\\mathcal N$ に替えると，(2) の結論は成り立たないことを示せ．\n\\item $\\alpha$ のすべての項が $0$ のとき $E(\\alpha)=0$，そうでないとき $E(\\alpha)=1$ とする．$E$ は $\\mathcal P$ に属さないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 合成 $F(\\alpha,G_1,\\dots,G_q)$ の等位集合は $\\bigcup_{\\vec m}\\{F(\\alpha,\\vec m)=c\\}\\cap\\bigcap_k\\{G_k=m_k\\}$ で開，補集合も他の値の等位集合の和で開．原始帰納では $l$ に関する帰納法．　(2) $\\alpha(0),\\dots,\\alpha(\\alpha(0))$．$\\{F=3\\}=\\bigcup\\{[s]:s=(s_0,\\dots,s_{s_0}),\\ \\sum s_k=3\\}$（$s_0\\le3$）．　(3) $\\alpha^{(n)}=(0,\\dots,0,1,0,\\dots)$（$n$ 番目が 1）は $0$ に収束するが $E(\\alpha^{(n)})=1\\neq0=E(0)$．"
+   "tex": "証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "原始帰納汎関数の値は $\\alpha$ の有限個の値だけで決まる．無限個の値を見る汎関数は連続でない．"
+    "tex": "(1) $F$ が連続なら，$\\{F(\\alpha)\\}$ は開集合なので，$F^{-1}(\\{F(\\alpha)\\})$ は $\\alpha$ を含む開集合で，ある $[\\gamma;n]\\ni\\alpha$ を含む．$[\\gamma;n]=[\\alpha;n]$ なので，$F$ は $[\\alpha;n]$ の上で一定である．逆に，この条件が成り立てば，$A\\subset\\mathbb N$，$\\alpha\\in F^{-1}(A)$ のとき，$[\\alpha;n]\\subset F^{-1}(A)$ となる $n$ があるので，$F^{-1}(A)$ は開集合である．\n\n(2) $K$ は，有限集合 $\\{0,1,\\dots,\\beta(k)\\}$ の直積で，$\\mathcal N$ から入る位相は積位相だから，チコノフの定理からコンパクトである．各 $\\alpha\\in K$ に対し，(1) の $n=n(\\alpha)$ をとると，$[\\alpha;n(\\alpha)]$ は $K$ を覆うので，有限個の $\\alpha_1,\\dots,\\alpha_s$ について $[\\alpha_i;n(\\alpha_i)]$ が $K$ を覆う．$n=\\max_in(\\alpha_i)$ とする．$\\alpha,\\alpha'\\in K$ のはじめの $n$ 項が等しいとき，$\\alpha\\in[\\alpha_i;n(\\alpha_i)]$ となる $i$ をとると，$\\alpha'$ もこれに属し，$F$ はその上で一定なので，$F(\\alpha)=F(\\alpha')$．\n\n(3) $n=\\alpha(0)+1$ とすると，$\\beta\\in[\\alpha;n]$ なら，$\\beta(0)=\\alpha(0)$ で，$k\\le\\alpha(0)$ で $\\beta(k)=\\alpha(k)$ だから，$F(\\beta)=F(\\alpha)$．(1) から $F$ は連続である．$\\mathcal N$ 全体で (2) のような $n$ があるとする．$n=0$ なら $F$ は定数となり，正しくない．$n\\ge1$ のとき，$\\alpha$ を，$\\alpha(0)=n$ でほかの項が $0$ の数列，$\\alpha'$ を，$\\alpha'(0)=n$，$\\alpha'(n)=1$ でほかの項が $0$ の数列とすると，はじめの $n$ 項は等しいが，$F(\\alpha)=n$，$F(\\alpha')=n+1$ で，矛盾する．\n\n(4) $F\\in\\mathcal P$ なら，どの $\\vec l$ を固定しても，$F(\\alpha,\\vec l)$ は $\\alpha$ について連続であることを，操作の回数についての帰納法で示す．\n\n（ア）定数，$l_i$，$l_i+1$ は $\\alpha$ によらず，$\\alpha(l_i)$ は $[\\alpha;l_i+1]$ の上で一定である．\n\n（イ）$\\vec l$ と $\\alpha$ を固定し，$m_i=H_i(\\alpha,\\vec l)$ とする．$H_i(\\,\\cdot\\,,\\vec l)$ と $G(\\,\\cdot\\,,m_1,\\dots,m_q)$ は連続なので，(1) から，これら $q+1$ 個の関数がすべて $[\\alpha;n]$ の上で一定になる $n$ がある．このとき，$\\beta\\in[\\alpha;n]$ なら，$G(\\beta,H_1(\\beta,\\vec l),\\dots)=G(\\beta,m_1,\\dots,m_q)=G(\\alpha,m_1,\\dots,m_q)$．\n\n（ウ）$j$ についての帰納法による．$j=0$ のとき $F(\\alpha,0,\\vec l)=G(\\alpha,\\vec l)$ は連続である．$F(\\,\\cdot\\,,j,\\vec l)$ が連続なら，$F(\\alpha,j+1,\\vec l)=H(\\alpha,F(\\alpha,j,\\vec l),j,\\vec l)$ は，（イ）と同じ理由で連続である．\n\n$E$ が $\\mathcal P$ に属するなら，$E$ は連続で，すべての項が $0$ の数列 $\\mathbf0$ について，$E$ が $[\\mathbf0;n]$ の上で一定となる $n$ がある．しかし，第 $n$ 項だけが $1$ でほかの項が $0$ の数列は $[\\mathbf0;n]$ に属し，$E$ の値は $1\\ne0=E(\\mathbf0)$ なので，矛盾する．よって，$E$ は $\\mathcal P$ に属さない．"
    }
   ],
   "idea": {
-   "tex": "原始帰納汎関数の値は $\\alpha$ の有限個の値だけで決まる．無限個の値を見る汎関数は連続でない．"
+   "tex": "連続であることは，値が $\\alpha$ のはじめの有限個の項だけで決まることである．$\\mathcal P$ の関数がこの性質をもつことは，(ア)(イ)(ウ) の操作で性質が保たれることから分かる．"
   },
   "methods": [],
   "tags": [
@@ -9679,23 +9736,23 @@
   "field": "GE-14",
   "level": 4,
   "minutes": 35,
-  "theme": "連続体仮説の下でルージン集合を点の相異性に注意して構成し，それが零集合かつ第2類であることを示す",
-  "topic": "連続体仮説の下でルージン集合を点の相異性に注意して構成し，それが零集合かつ第2類であることを示す",
+  "theme": "連続体仮説とルージン集合",
+  "topic": "連続体仮説とルージン集合",
   "statement": {
-   "tex": "連続体仮説 CH を仮定する．$E\\subseteq\\mathbb{R}$ が非可算で，すべての第1類集合 $N$ に対し $E\\cap N$ が高々可算であるとき，$E$ をルージン集合という．\n\\begin{enumerate}\n\\item 第1類 $F_\\sigma$ 集合の全体を $\\{M_\\xi\\}_{\\xi<\\omega_1}$ と並べ，$p_\\xi\\notin\\bigcup_{\\zeta\\le\\xi}M_\\zeta\\cup\\{p_\\zeta:\\zeta<\\xi\\}$ となる点を超限帰納法で選ぶことにより，ルージン集合 $E=\\{p_\\xi\\}$ を構成せよ．点の選択が常に可能であること，相異性の条件が必要な理由も述べよ．\n\\item ルージン集合はルベーグ零集合であることを示せ（$\\mathbb{R}$ が第1類集合と零集合の和に分かれることを用いよ）．\n\\item ルージン集合は第2類であり，しかもベールの性質をもたないことを示せ（稠密 $G_\\delta$ 集合は粗な完全集合を含むことを用いてよい）．\n\\end{enumerate}"
+   "tex": "連続体仮説を仮定し，最初の非可算順序数を $\\omega_1$ とする．$\\mathbb R$ の部分集合について，疎な集合（閉包が内点をもたない集合）の可算個の和を第1類，そうでないものを第2類という．$E\\subset\\mathbb R$ が非可算で，どの第1類の集合 $A$ についても $E\\cap A$ が可算（有限を含む）であるとき，$E$ をルージン集合という．\n\\begin{enumerate}\n\\item ルージン集合が存在することを示せ．\n\\item ルージン集合はルベーグ測度が $0$ であることを示せ．$\\mathbb R$ は，第1類の集合と測度 $0$ の集合の和であることを用いてよい．\n\\item $E\\subset\\mathbb R$ が，開集合 $U$ と第1類の集合 $A$ により，$E$ と $U$ の一方だけに入る点の全体が $A$ となるとき，$E$ はベールの性質をもつという．ルージン集合は第2類で，ベールの性質をもたないことを示せ．空でない開区間から第1類の集合を除いた残りは，非可算な疎集合を含むことを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 第1類集合は第1類 $F_\\sigma$ 集合に含まれ，$F_\\sigma$ 集合は $2^{\\aleph_0}=\\aleph_1$ 個なので整列できる．可算個の第1類集合と可算集合の和は第1類で，ベールの定理より $\\mathbb{R}$ を覆わないから $p_\\xi$ はとれる．相異性を課さないと同じ点が繰り返され $E$ が可算になりうる．任意の第1類 $N\\subseteq M_\\xi$ に対し $\\zeta\\ge\\xi$ の $p_\\zeta\\notin M_\\xi$ なので $E\\cap N\\subseteq\\{p_\\zeta:\\zeta<\\xi\\}$ は可算．　(2) $\\mathbb{R}=A\\cup G$（$A$ 第1類，$G$ 零集合）と分けると $E\\cap A$ は可算，$E\\subseteq(E\\cap A)\\cup G$ で零集合．　(3) $E$ が第1類なら $E\\cap E=E$ が可算になり非可算性に反する．ベールの性質をもてば，第2類なのである区間 $I$ で $E$ は余第1類となり，$I$ で稠密な $G_\\delta$ 集合 $H\\subseteq E$ を含む．$H$ は粗な完全集合 $K$ を含み，$K$ は第1類なのに $E\\cap K=K$ は非可算で矛盾．"
+   "tex": "(1)(2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "CH で第1類 $F_\\sigma$ 集合を $\\omega_1$ 長で列挙し，各段の第1類集合を避けて新しい点を選ぶ．"
+    "tex": "(1) 疎な集合の閉包は疎なので，第1類の集合は，疎な閉集合の可算個の和（第1類の $F_\\sigma$ 集合）に含まれる．$\\mathbb R$ の開集合は，端点が有理数の開区間の和なので，閉集合の全体の濃度は $2^{\\aleph_0}$ で，閉集合の列の全体の濃度も $(2^{\\aleph_0})^{\\aleph_0}=2^{\\aleph_0}$ である．1点集合は疎なので，第1類の $F_\\sigma$ 集合の全体の濃度は，ちょうど $2^{\\aleph_0}$ である．連続体仮説から $2^{\\aleph_0}=\\aleph_1$ なので，これらを $\\{M_\\xi\\mid\\xi<\\omega_1\\}$ と並べることができる．\n\n$\\xi<\\omega_1$ とし，$p_\\zeta$（$\\zeta<\\xi$）が選ばれたとする．$\\xi$ より前の順序数は可算個なので\n\\[\\bigcup_{\\zeta\\le\\xi}M_\\zeta\\cup\\{p_\\zeta\\mid\\zeta<\\xi\\}\\]\nは第1類である．ベールの範疇定理から，$\\mathbb R$ は第1類でないので，この集合に入らない点 $p_\\xi$ が選べる．超限帰納法により，$E=\\{p_\\xi\\mid\\xi<\\omega_1\\}$ が定まる．$p_\\xi$ は互いに異なるので，$E$ は非可算である．\n\n$A$ を第1類の集合とし，$A\\subset M_\\xi$ とする．$\\eta\\ge\\xi$ なら $p_\\eta\\notin M_\\xi$ なので，$E\\cap A\\subset\\{p_\\zeta\\mid\\zeta<\\xi\\}$ で，これは可算である．よって，$E$ はルージン集合である．\n\n(2) $\\mathbb R=A\\cup Z$（$A$ は第1類，$Z$ は測度 $0$）とする．$E\\cap A$ は可算だから測度 $0$ で，$E\\subset(E\\cap A)\\cup Z$．よって，$E$ の測度は $0$ である．\n\n(3) \\textbf{第2類}　$E$ が第1類なら，定義で $A=E$ として，$E\\cap E=E$ が可算となり，$E$ が非可算であることに反する．\n\n\\textbf{ベールの性質}　$E$ がベールの性質をもつとし，開集合 $U$ と第1類の集合 $A$ を定義のようにとる．$U$ が空なら，$E=A$ は第1類となり，矛盾する．$U$ が空でなければ，空でない開区間 $I\\subset U$ をとる．$I\\setminus A$ の点は，$U$ に入り $A$ に入らないので，$E$ に入る．よって $I\\setminus A\\subset E$．$I\\setminus A$ は非可算な疎集合 $B$ を含むので，$E\\cap B=B$ は非可算である．しかし，$B$ は第1類なので，$E$ がルージン集合であることに反する．したがって，$E$ はベールの性質をもたない．"
    }
   ],
   "idea": {
-   "tex": "CH で第1類 $F_\\sigma$ 集合を $\\omega_1$ 長で列挙し，各段の第1類集合を避けて新しい点を選ぶ．"
+   "tex": "第1類の集合は，連続濃度の個数しかない第1類の $F_\\sigma$ 集合のどれかに含まれる．連続体仮説により，これを各段階で前に並ぶものが可算個になるように並べ，それまでのすべてを避ける点を1つずつ選ぶ．"
   },
   "methods": [],
   "tags": [

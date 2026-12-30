@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
 import review_state as RS  # noqa: E402
+import quality_audit as QA  # noqa: E402
 HUMAN_RESULTS = {}
 import re  # noqa: E402
 
@@ -150,6 +151,8 @@ def entry_and_body(p, unknown):
         e['t'] = p['minutes']
     if p.get('theme'):
         e['th'] = render(p['theme'], ctx)
+    if QA.title_leaks(p):
+        e['tl'] = 1   # 題名の数式が答えを明かしている疑い：解く前の一覧では題名の代わりにタグを出す（js/app.js の titleHTML）
     if p.get('tags'):
         e['tg'] = p['tags']   # build() で正規名に置き換える
     # 人による確認の状態（content/quality/human.json の記録だけから。管理表の「検証済み」の印では確認済みにしない）
@@ -163,6 +166,8 @@ def entry_and_body(p, unknown):
     sol = p['solutions'][0]['tex'] if p.get('solutions') else ''
     b = {'q': render(p['statement']['tex'], ctx), 'a': render(p['answer']['tex'], ctx),
          's': render(sol, ctx), 'k': render(p['idea']['tex'] if p.get('idea') else '', ctx)}
+    if sol and p.get('idea') and sol.strip() == p['idea']['tex'].strip():
+        b['ol'] = 1   # 解説が「核となるアイデア」と同じ文だけ：画面で「解答の要点」と示し、完結した解説と区別する
     if p.get('grading', {}).get('format') == 'lemma-input/1':
         b['in'] = p['grading']['spec']
         e['in'] = 1

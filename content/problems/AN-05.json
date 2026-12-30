@@ -1047,6 +1047,63 @@
   }
  },
  {
+  "id": "AN-05-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-05",
+  "level": 4,
+  "minutes": 40,
+  "theme": "リプシッツ条件のない方程式：時間の向きと周期解",
+  "topic": "リプシッツ条件のない方程式：時間の向きと周期解",
+  "statement": {
+   "tex": "実数 $x$ に対し $x^{1/3}$ は実数の3乗根を表す．$f:\\mathbb{R}\\times\\mathbb{R}\\to\\mathbb{R}$ が連続ならば，初期値問題 $x'=f(t,x)$，$x(t_0)=x_0$ は $t_0$ の近くで解を少なくとも1つもつ（ペアノの定理）．また，解がある有界区間 $[t_0,t_1)$ 上で有界ならば，解は $t_1$ をこえて延長できる．これらは用いてよい．\n\\begin{enumerate}\n\\item $f(t,x)$ は連続で，各 $t$ について $x$ の関数として単調非増加とする．$x(t),y(t)$ がともに $x'=f(t,x)$ の $[t_0,t_1)$ における解で $x(t_0)=y(t_0)$ ならば，$[t_0,t_1)$ で $x(t)=y(t)$ であることを示せ．\n\\item $x'=-x^{1/3}$，$x(0)=0$ の，$\\mathbb{R}$ 全体で定義された解をすべて求めよ．\n\\item 方程式 $x'=-x^{1/3}+\\sin t$ は，周期 $2\\pi$ の解をただ1つもつことを示せ．\n\\item (3) の周期解を $p(t)$ とする．どの初期値 $x(0)=x_0$ から出た解も $t\\to\\infty$ で $x(t)-p(t)\\to0$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) $x\\equiv0$ と，各 $s\\ge0$ に対する $x(t)=\\pm\\left(\\frac23(-s-t)\\right)^{3/2}$（$t\\le-s$），$x(t)=0$（$t\\ge-s$） (3) 証明 (4) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{方針}　$x^{1/3}$ は原点で微分係数が無限大になり，リプシッツ条件による一意性定理は使えない．代わりに右辺が $x$ の\\textbf{減少関数}であることを使い，2つの解の差の2乗を微分する．(3)(4) では，$t=0$ の値を $t=2\\pi$ の値に写す写像の不動点が周期解に対応することを使う．\n\n(1) $w(t)=(x(t)-y(t))^2$ とおくと\n\\[w'=2(x-y)\\bigl(f(t,x)-f(t,y)\\bigr)\\le0.\\]\n$x>y$ なら $f(t,x)\\le f(t,y)$，$x<y$ なら $f(t,x)\\ge f(t,y)$ だからである．よって $w$ は単調非増加で，$w\\ge0$，$w(t_0)=0$ から $w\\equiv0$．\n\n同じ計算から，初期値が違う場合も $|x(t)-y(t)|$ は $t$ について単調非増加である（これを (ア) とする）．\n\n(2) 右辺 $-x^{1/3}$ は $x$ について減少するので，(1) と定数解 $0$ との比較により，$t\\ge0$ で $x(t)=0$．\n\n$t<0$ のどこかで $x(t_1)\\ne0$ とする．$x$ が解なら $-x$ も解なので $x(t_1)>0$ としてよい．$t_1$ を含み $x>0$ である最大の開区間を $(\\alpha,\\beta)$ とする．$x(0)=0$ なので $\\beta\\le0$ である．この区間では\n\\[\\bigl(x^{2/3}\\bigr)'=\\tfrac23x^{-1/3}x'=-\\tfrac23\\]\nなので，ある定数 $C$ により $x(t)^{2/3}=\\frac23(C-t)$．$t\\to\\beta$ で $x\\to0$ だから $C=\\beta$．もし $\\alpha>-\\infty$ なら $x(\\alpha)=0$ のはずだが，右辺は $t\\to\\alpha$ で $\\frac23(\\beta-\\alpha)>0$ に近づくので矛盾．よって $\\alpha=-\\infty$．$x(\\beta)=0$ なので (1) より $t\\ge\\beta$ で $x=0$．$s=-\\beta\\ge0$ とおくと\n\\[\\boldsymbol{x(t)=\\pm\\Bigl(\\tfrac23(-s-t)\\Bigr)^{3/2}\\ (t\\le-s),\\qquad x(t)=0\\ (t\\ge-s)}\\qquad(s\\ge0),\\]\nまたは $\\boldsymbol{x\\equiv0}$ である．\n\n逆に，これらは解である．$t<-s$ で $x'=\\mp\\left(\\frac23(-s-t)\\right)^{1/2}=-x^{1/3}$，$t>-s$ で両辺 $0$，$t=-s$ では左右の微分係数がともに $0$ で，方程式の右辺も $0$．過去の向きには解が無数にあり，(1) の一意性は時間の向きを逆にすると成り立たない．\n\n(3) \\textbf{解の大域存在と有界性}　$x(t)$ を $t=0$ から始まる解とする．$|x|>1$ のとき\n\\[xx'=-|x|^{4/3}+x\\sin t\\le-|x|\\bigl(|x|^{1/3}-1\\bigr)<0\\]\nだから，$|x|$ は $1$ より大きい間は減少する．よって $M=\\max(|x(0)|,1)$ とすると $|x(t)|\\le M$ である（$|x(\\tau)|>M$ となる $\\tau$ があれば，それより前で最後に $|x|=M$ となる時刻から $\\tau$ まで $|x|>M\\ge1$ で $|x|$ は減少しているはずで，矛盾）．解は有界なので $t\\ge0$ 全体に延長でき，(1) により未来に向かって一意である．\n\n\\textbf{存在}　$x(0)=a$ である解の $t=2\\pi$ での値を $P(a)$ とする．未来への一意性により $P$ は定まる．(ア) から $|P(a)-P(b)|\\le|a-b|$ なので $P$ は連続で，上の評価（$M=1$）から $P([-1,1])\\subset[-1,1]$．$P(a)-a$ は $a=-1$ で $0$ 以上，$a=1$ で $0$ 以下なので，中間値の定理により $P(a)=a$ となる $a\\in[-1,1]$ がある．この解 $p$ について，$p(t+2\\pi)$ も（$\\sin$ の周期性により）同じ方程式の解で，$t=0$ での値が $p(0)$ に等しい．(1) より $t\\ge0$ で $p(t+2\\pi)=p(t)$．$t<0$ へは周期的に延長すれば，$\\mathbb{R}$ 全体で周期 $2\\pi$ の解になる．\n\n\\textbf{一意性}　$p,q$ がともに周期 $2\\pi$ の解で，ある時刻 $t_0$ で $p(t_0)\\ne q(t_0)$ とする．$d=|p-q|$ は周期 $2\\pi$ で，(ア) から単調非増加だから，定数 $d(t_0)>0$ である．ところが $d>0$ の間 $p-q$ の符号は一定で，$x^{1/3}$ は狭義単調増加だから\n\\[d'=-\\bigl|p^{1/3}-q^{1/3}\\bigr|<0\\]\nとなり，$d$ が定数であることに反する．よって $p=q$．\n\n(4) $x$ を $x(0)=x_0$ の解，$M=\\max(|x_0|,1)$ とすると，(3) より $|x(t)|\\le M$，$|p(t)|\\le1\\le M$（$t\\ge0$）．$0<|u|\\le M$ で $\\frac{d}{du}u^{1/3}=\\frac13|u|^{-2/3}\\ge\\frac13M^{-2/3}=:c>0$ である．よって $-M\\le v<u\\le M$ なら $u^{1/3}-v^{1/3}\\ge c(u-v)$（$u^{1/3}-cu$ は連続で，$u\\ne0$ で微分係数が $0$ 以上なので単調非減少である）．\n\n$d(t)=|x(t)-p(t)|$ とする．$d(t_1)=0$ となる $t_1$ があれば，(1) より $t\\ge t_1$ で $d=0$ なので結論は成り立つ．$d>0$ がつづく場合は\n\\[d'=-\\bigl|x^{1/3}-p^{1/3}\\bigr|\\le-c\\,d\\]\nだから $(e^{ct}d)'\\le0$ となり，$d(t)\\le d(0)e^{-ct}\\to0$．\n\n\\textbf{どの仮定が効いたか}　リプシッツ条件は，過去と未来の両方で一意性を与える十分条件である．右辺が $x$ について減少することは未来の一意性だけを与えるが，狭義に減少すれば解どうしが近づくので，周期解の一意性と安定性も導く．周期解の\\textbf{存在}には，これに加えて「$|x|>1$ では $|x|$ が減る」という有界性（$|x|^{1/3}$ が $|\\sin t|\\le1$ に勝つこと）を使った．減少性だけでは足りない．例えば $x'=2-\\arctan x$ の右辺は $x$ について狭義に減少するが，$x'\\ge2-\\frac\\pi2>0$ なので周期解はない．$x^{1/3}$ の $0$ での微分係数が無限大であることは，(4) の評価 $u^{1/3}-v^{1/3}\\ge c(u-v)$ ではむしろ有利に働いている．"
+   }
+  ],
+  "idea": {
+   "tex": "$-x^{1/3}$ は $x=0$ でリプシッツ条件をみたさないが，$x$ について減少する．2つの解の差が時間とともに縮むので，未来に向かっては一意性も安定性も成り立ち，過去に向かっては崩れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：w=(x-y)² とおくと w'=2(x-y)(f(t,x)-f(t,y))≤0，w(t_0)=0，w≥0 より w=0．\n(2) 記述：x=0 と，s≥0 に対し t≤-s で ±((2/3)(-s-t))^{3/2}，t≥-s で 0．t≥0 では (1) から 0，負の側では x^{2/3} を微分して傾き -2/3 の1次関数になる．\n(3) 記述：|x|>1 なら x x'<0 なので時刻 2π への写像 P は [-1,1] を自分自身に写す連続写像で，中間値の定理から不動点をもつ．2つの周期解の差の絶対値は正なら真に減少するので一意．\n(4) 記述：解は有界なので |x^{1/3}-p^{1/3}|≥c|x-p| となる c>0 がとれ，差の絶対値は e^{-ct} 倍以下で減る．"
+  },
+  "technique_main": "energy-estimate-uniqueness",
+  "technique_support": [
+   "counterexample-design",
+   "continuity-existence-theorems"
+  ],
+  "methods": [],
+  "tags": [
+   "一意性",
+   "リプシッツ条件",
+   "単調性",
+   "周期解",
+   "ポアンカレ写像",
+   "ペアノの定理"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-ODE-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1572,25 +1629,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-05",
-  "level": 2,
+  "level": 3,
   "minutes": 25,
-  "theme": "発散が一定のベクトル場の流れによる体積変化（リウヴィルの定理）",
-  "topic": "発散が一定のベクトル場の流れによる体積変化（リウヴィルの定理）",
+  "theme": "発散が一定のベクトル場の流れと体積",
+  "topic": "発散が一定のベクトル場の流れと体積",
   "statement": {
-   "tex": "$\\dot x_1=2x_1+x_2^2,\\ \\dot x_2=-x_2+x_3x_1,\\ \\dot x_3=-3x_3+x_1x_2$ の流れを $\\varphi_t$，$X_0=[-1,1]^3$ とする．\n\\begin{enumerate}\n  \\item $\\frac d{dt}\\mathrm{Vol}(\\varphi_t(X_0))=\\int_{\\varphi_t(X_0)}\\mathrm{div}f$ を用いて $\\mathrm{Vol}(\\varphi_t(X_0))$ を求めよ．\n  \\item $t\\to\\infty$ で体積が $0$ に近づくが，$\\varphi_t(X_0)$ の直径は有界とは限らないことを説明せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R^3$ の方程式\n\\[\\dot x_1=2x_1+x_2^2,\\qquad\\dot x_2=-x_2+x_3x_1,\\qquad\\dot x_3=-3x_3+x_1x_2\\qquad(\\ast)\\]\nの流れを $\\varphi_t$ とし，$X_0=[-1,1]^3$ とする．流れによる体積変化の公式 $\\dfrac d{dt}\\operatorname{Vol}(\\varphi_t(X_0))=\\displaystyle\\int_{\\varphi_t(X_0)}\\operatorname{div}f\\,dx$（$f$ は右辺のベクトル場．$\\varphi_t$ が $X_0$ を含む開集合で定義される範囲の $t$ で成り立つ）は用いてよい．\n\\begin{enumerate}\n\\item $0\\le t\\le T$ で $\\varphi_t$ が $X_0$ を含む開集合の上で定義されているとする．この範囲の $t$ について $\\operatorname{Vol}(\\varphi_t(X_0))$ を求めよ．\n\\item 原点で線形化した方程式 $\\dot x_1=2x_1$，$\\dot x_2=-x_2$，$\\dot x_3=-3x_3$ の流れを $\\psi_t$ とする．$t\\to\\infty$ のとき，$\\psi_t(X_0)$ の体積と直径はそれぞれどうなるか．\n\\item $(\\ast)$ の $x(0)=(4,4,4)$ をみたす解は，時刻 $1$ までに発散する（$[0,1]$ 全体では存在しない）ことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $8e^{-2t}$　(2) 説明（$x_1$ 方向は $e^{2t}$ で伸びる）"
+   "tex": "(1) $8e^{-2t}$ (2) 体積は $8e^{-2t}\\to0$，直径は $\\to\\infty$ (3) 証明（$m=\\min(x_1,x_2,x_3)$ が $m'\\ge\\frac14m^2$ をみたす）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathrm{div}f=2-1-3=-2$．$V'=-2V$，$V(0)=8$．\n(2) 線形化で $x_1$ 方向は不安定（固有値 $2$）なので一方向に伸び，他方向に縮む．体積の減少は形の縮小を意味しない．"
+    "tex": "(1) $\\operatorname{div}f=2-1-3=-2$ で，点によらない．$V(t)=\\operatorname{Vol}(\\varphi_t(X_0))$ は $V'=-2V$，$V(0)=2^3=8$ をみたすので $V(t)=\\boldsymbol{8e^{-2t}}$．\n\n(2) $\\psi_t(x)=(e^{2t}x_1,e^{-t}x_2,e^{-3t}x_3)$ だから，$\\psi_t(X_0)$ は辺の長さが $2e^{2t},2e^{-t},2e^{-3t}$ の直方体である．体積は $8e^{2t-t-3t}=8e^{-2t}\\to\\boldsymbol0$．直径（対角線の長さ）は $2e^{2t}$ 以上なので $\\boldsymbol\\infty$ に発散する．体積が $0$ に近づくことは，図形が小さくなることを意味しない．\n\n(3) 解が $[0,1]$ 全体で存在すると仮定する．$m(t)=\\min(x_1(t),x_2(t),x_3(t))$ とおく．$m(0)=4$ である．\n\n\\textbf{微分不等式}　$m\\ge4$ となっている時刻で，最小値をとる成分の微分係数を下から評価する．他の成分は $m$ 以上で正だから\n\n・$x_1=m$ のとき $\\dot x_1=2x_1+x_2^2\\ge m^2$\n\n・$x_2=m$ のとき $\\dot x_2=-x_2+x_3x_1\\ge m^2-m$\n\n・$x_3=m$ のとき $\\dot x_3=-3x_3+x_1x_2\\ge m^2-3m$\n\nいずれも $m^2-3m$ 以上で，$m\\ge4$ なら $m^2-3m\\ge\\frac14m^2$（$\\frac34m^2\\ge3m$ と同じ）．\n\n$m$ は $C^1$ 級関数の最小値なので局所リプシッツ連続であり，ほとんどすべての $t$ で微分可能で，そこでの $m'$ は，最小値をとる成分の微分係数に等しい（$m$ が内点 $t_0$ で微分可能で $x_i(t_0)=m(t_0)$ なら，$x_i-m\\ge0$ は $t_0$ で最小値 $0$ をとるので，$t_0$ での微分係数は $0$ である）．よって，$m\\ge4$ である区間では $m'\\ge\\frac14m^2>0$ がほとんどすべての $t$ で成り立つ．\n\n\\textbf{$m\\ge4$ が保たれること}　$t=0$ では $\\dot x_1=24$，$\\dot x_2=12$，$\\dot x_3=4$ がすべて正なので，小さい $t>0$ で $m(t)>4$．その後はじめて $m(\\tau)=4$ となる時刻 $\\tau\\in(0,1]$ があるとすると，$[0,\\tau]$ で $m\\ge4$ だから $m(\\tau)\\ge4+\\int_0^\\tau\\frac14m^2\\,dt>4$ となって矛盾する．よって $[0,1]$ で $m\\ge4$ である．\n\n\\textbf{発散}　$\\left(-\\dfrac1m\\right)'=\\dfrac{m'}{m^2}\\ge\\dfrac14$ を $0$ から $t$ まで積分すると $\\dfrac1{m(t)}\\le\\dfrac14-\\dfrac t4$．$t\\to1$ で右辺は $0$ に近づくから $m(t)\\to\\infty$ となり，$[0,1]$ で連続な解が存在することに反する．\n\n\\textbf{注意}　(3) の初期点は $X_0$ の外にあるが，$(\\ast)$ の解がすべての $t\\ge0$ で存在するとは限らないことを示している．$X_0$ の中の点についても，数値計算では $(1,1,1)$ から出る解が時刻およそ $1$ で発散する（証明ではない）．したがって，(1) の式で断りなく $t\\to\\infty$ とすることはできない．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathrm{div}f=2-1-3=-2$．$V'=-2V$，$V(0)=8$．\n(2) 線形化で $x_1$ 方向は不安定（固有値 $2$）なので一方向に伸び，他方向に縮む．体積の減少は形の縮小を意味しない．"
+   "tex": "発散は体積の変化率だけを決め，形や大きさは決めない．体積が縮んでも，ある方向には伸びうるし，解が有限時間で発散することもある．"
   },
   "methods": [],
   "tags": [
@@ -1997,23 +2054,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "二重井戸 $V=\\frac{q^4}4-\\frac{q^2}2$ のハミルトン系：分離線上のホモクリニック解 $\\sqrt2\\,\\mathrm{sech}\\,t$ と周期解の範囲",
-  "topic": "二重井戸 $V=\\frac{q^4}4-\\frac{q^2}2$ のハミルトン系：分離線上のホモクリニック解 $\\sqrt2\\,\\mathrm{sech}\\,t$ と周期解の範囲",
+  "theme": "微分方程式 $\\ddot q=q-q^3$ の解",
+  "topic": "微分方程式 $\\ddot q=q-q^3$ の解",
   "statement": {
-   "tex": "$\\ddot q=q-q^3$，すなわち $H(q,p)=\\frac12p^2+\\frac{q^4}4-\\frac{q^2}2$ のハミルトン系を考える．\n\\begin{enumerate}\n  \\item $H$ の臨界点を求め，各点近傍の等高線の様子（中心・鞍点）を述べよ．\n  \\item すべての解が $t\\in\\mathbb R$ で定義され有界であることを示せ．\n  \\item 初期値 $(q(0),\\dot q(0))=(a,b)$ の解が非定数の周期解となる $(a,b)$ の範囲を求めよ．\n  \\item $q(t)=\\sqrt2\\,\\mathrm{sech}\\,t$ が解であることを確かめ，それがどの等高線上にあるか述べよ．また $(1,0)$ 近傍の微小振動の周期を求めよ．\n\\end{enumerate}"
+   "tex": "$q$ を実数値関数とし，微分方程式 $\\ddot q=q-q^3$ を考える（$\\dot q$ は $t$ についての導関数）．$H(q,p)=\\dfrac{p^2}2-\\dfrac{q^2}2+\\dfrac{q^4}4$ とする．初期値 $(q(0),\\dot q(0))=(a,b)$ をみたす解はただ1つであることと，コンパクトな連結な1次元多様体は円周と同相であることを用いてよい．\n\\begin{enumerate}\n\\item すべての解は，$t$ が実数の全体を動く範囲で定義され，有界であることを示せ．\n\\item 初期値 $(a,b)$ の解が，定数でない周期解となるための，$(a,b)$ の条件を求めよ．\n\\item 初期値 $(a,b)=(\\sqrt2,0)$ の解を求めよ．\n\\item つねに $q>0$ である，定数でない周期解の，周期（最小の正の周期）のとりうる値の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(0,0)$ 鞍点（$H=0$），$(\\pm1,0)$ 中心（$H=-\\frac14$）　(2) 証明　(3) $H(a,b)\\neq0$ かつ $(a,b)\\neq(\\pm1,0)$　(4) $H=0$（分離線，ホモクリニック軌道）；周期 $\\sqrt2\\pi$"
+   "tex": "(1) 証明 (2) $H(a,b)\\ne0$ かつ $(a,b)\\ne(\\pm1,0)$ (3) $q(t)=\\dfrac{\\sqrt2}{\\cosh t}$ (4) $\\sqrt2\\,\\pi$ より大きい実数の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $H_q=q^3-q$，$H_p=p$．$V''(0)=-1<0$，$V''(\\pm1)=2>0$．\n(2) $H$ 保存，$V\\to\\infty$ なので $\\{H=c\\}$ はコンパクト．\n(3) 等高線 $H=c$ は $c>0$ で 1 つの閉曲線（両井戸を囲む），$-\\frac14<c<0$ で 2 つの閉曲線，いずれも臨界点を含まないので周期軌道．$c=0$ は原点を含む 8 の字で，原点以外の点は $t\\to\\pm\\infty$ で原点に近づく（有限時間で一周しない）．\n(4) $\\ddot q=\\sqrt2(\\mathrm{sech}\\,t-2\\mathrm{sech}^3t)=q-q^3$．$H=0$．線形化 $\\ddot\\xi=-2\\xi$．"
+    "tex": "解に沿って $\\frac d{dt}H(q,\\dot q)=\\dot q(\\ddot q-q+q^3)=0$ なので，$H(q,\\dot q)$ は一定である．$\\cdots(*)$\n\n(1) $H(q,p)=\\frac{p^2}2+\\frac{(q^2-1)^2}4-\\frac14$ なので，$H=h$ となる点では，$|p|$ も $|q|$ も，$h$ で決まる定数以下である．よって，解 $(q,\\dot q)$ は，定義されている範囲で，あるコンパクト集合にとどまる．有限の時刻までしか延長できない解は，どのコンパクト集合からも出るので，解は実数の全体で定義され，有界である．\n\n(2) $h=H(a,b)$ とする．$(q,p)$ の動く速さは $(p,q-q^3)$ で，$0$ になるのは $(0,0),(\\pm1,0)$ だけで，そこでの $H$ の値は $0,-\\frac14$ である．$H=-\\frac14$ となる点は $(\\pm1,0)$ だけである．\n\n$h\\ne0$，$(a,b)\\ne(\\pm1,0)$ とする．集合 $\\{H=h\\}$ は，(1) からコンパクトで，その上で $H$ の勾配 $(q^3-q,p)$ は $0$ でないので，1次元の多様体である．$(a,b)$ を含む連結成分 $\\Gamma$ は円周と同相である．解は $\\Gamma$ の上を動き，速さは $\\Gamma$ の上で $0$ でない連続関数なので，正の最小値をもち，向きは変わらない．よって，解は有限の時間で $\\Gamma$ を1周し，定数でない周期解である．\n\n$h=0$ とし，解が定数でない周期解とする．$q$ が最大，最小となる時刻では $\\dot q=0$ で，$H=0$ から $q=0,\\pm\\sqrt2$ である．$(0,0)$ を通る解は定数 $0$ だけなので，最大値も最小値も $\\pm\\sqrt2$ のどちらかである．最大値と最小値が異なれば，$q=0$ となる時刻があり，$H=0$ から $\\dot q=0$ となって矛盾する．等しければ $q$ は定数で，矛盾する．$(\\pm1,0)$ の解は定数である．\n\nよって，条件は $\\boldsymbol{H(a,b)\\ne0}$ \\textbf{かつ} $\\boldsymbol{(a,b)\\ne(\\pm1,0)}$ である．\n\n(3) $H=0$ なので $\\dot q^2=q^2-\\frac{q^4}2$ である．$t>0$，$0<q<\\sqrt2$ で $\\dot q<0$ として $\\dot q=-q\\sqrt{1-\\frac{q^2}2}$ を解く．$q=\\frac{\\sqrt2}{\\cosh v}$ とおくと，$\\dot q=-\\frac{\\sqrt2\\sinh v}{\\cosh^2v}\\dot v$，$q\\sqrt{1-\\frac{q^2}2}=\\frac{\\sqrt2\\sinh v}{\\cosh^2v}$ なので $\\dot v=1$ で，$v=t$ が候補である．$q(t)=\\frac{\\sqrt2}{\\cosh t}$ とすると，$\\ddot q=\\sqrt2\\left(\\frac1{\\cosh t}-\\frac2{\\cosh^3t}\\right)=q-q^3$，$q(0)=\\sqrt2$，$\\dot q(0)=0$ なので，解の一意性から，$\\boldsymbol{q(t)=\\frac{\\sqrt2}{\\cosh t}}$ である．\n\n(4) $h>0$ なら，$\\{H=h\\}$ の上で $q=0$ となる点は $p=\\pm\\sqrt{2h}$ の2点で，$q\\ge0$ の部分は，$p^2=2h+q^2-\\frac{q^4}2$（右辺は，ある $q_0>0$ まで正で，$q_0$ で $0$）から，この2点を結ぶ1つの弧である．$q\\le0$ の部分も同じなので，$\\{H=h\\}$ は連結で，(2) から解は $q=0$ を通る．よって，$q>0$ の周期解では $-\\frac14<h<0$ である．$m=\\sqrt{1+4h}$ とすると $0<m<1$ で\n\\[\\dot q^2=2h+q^2-\\frac{q^4}2=\\frac12\\left\\{m^2-(q^2-1)^2\\right\\}\\]\nなので，$q^2$ は $1-m$ と $1+m$ の間を往復する．逆に，$0<m<1$ となるどの $m$ に対しても，初期値 $(\\sqrt{1+m},0)$ の解は，$h=\\frac{m^2-1}4$，$-\\frac14<h<0$ なので，(2) から定数でない周期解で，$q^2\\ge1-m>0$ から，つねに $q>0$ である．半周期のあいだに $q^2=1+m\\cos\\theta$ の $\\theta$ は $0$ から $\\pi$ まで動く．$2q\\dot q=-m\\sin\\theta\\,\\dot\\theta$ と $|\\dot q|=\\frac{m\\sin\\theta}{\\sqrt2}$ から $\\dot\\theta=\\sqrt2\\,q=\\sqrt{2(1+m\\cos\\theta)}$ で，周期は\n\\[T(m)=2\\int_0^\\pi\\frac{d\\theta}{\\sqrt{2(1+m\\cos\\theta)}}=\\sqrt2\\int_0^{\\pi/2}\\left(\\frac1{\\sqrt{1+m\\cos\\theta}}+\\frac1{\\sqrt{1-m\\cos\\theta}}\\right)d\\theta.\\]\n$0\\le y<1$ で $\\frac1{\\sqrt{1+y}}+\\frac1{\\sqrt{1-y}}$ は，導関数 $\\frac12\\left\\{(1-y)^{-3/2}-(1+y)^{-3/2}\\right\\}$ が $y>0$ で正なので増加する．よって，$T(m)$ は，$0<m<1$ で連続で増加する．$m\\to0$ のとき $T(m)\\to\\sqrt2\\,\\pi$ である．$m\\to1$ のとき，単調収束定理から，$T(m)$ は，$\\frac1{\\sqrt{1-\\cos\\theta}}=\\frac1{\\sqrt2\\sin(\\theta/2)}$ の積分を含む極限に近づき，これは発散するので，$T(m)\\to\\infty$ である．したがって，範囲は，$\\boldsymbol{\\sqrt2\\,\\pi}$ \\textbf{より大きい実数の全体}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $H_q=q^3-q$，$H_p=p$．$V''(0)=-1<0$，$V''(\\pm1)=2>0$．\n(2) $H$ 保存，$V\\to\\infty$ なので $\\{H=c\\}$ はコンパクト．\n(3) 等高線 $H=c$ は $c>0$ で 1 つの閉曲線（両井戸を囲む），$-\\frac14<c<0$ で 2 つの閉曲線，いずれも臨界点を含まないので周期軌道．$c=0$ は原点を含む 8 の字で，原点以外の点は $t\\to\\pm\\infty$ で原点に近づく（有限時間で一周しない）．\n(4) $\\ddot q=\\sqrt2(\\mathrm{sech}\\,t-2\\mathrm{sech}^3t)=q-q^3$．$H=0$．線形化 $\\ddot\\xi=-2\\xi$．"
+   "tex": "$H(q,\\dot q)$ は $t$ によらない．(3) では，$\\dot q$ を $q$ で表して積分する．(4) では，周期を $q$ についての積分で表し，$q^2=1+m\\cos\\theta$ とおく．"
   },
   "methods": [],
   "tags": [
@@ -2326,23 +2383,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "オスグッド型条件 $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(1+|x|^2)$ による大域存在と $(\\log)^2$ での爆発",
-  "topic": "オスグッド型条件 $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(1+|x|^2)$ による大域存在と $(\\log)^2$ での爆発",
+  "theme": "解がすべての時刻で定義されるための条件",
+  "topic": "解がすべての時刻で定義されるための条件",
   "statement": {
-   "tex": "$F:\\mathbb R^n\\to\\mathbb R^n$ を $C^1$ 級とし，$\\dot x=F(x)$ を考える．\n\\begin{enumerate}\n  \\item $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(e+|x|^2)$ ならば，すべての解が $t\\ge0$ で定義されることを示せ．\n  \\item 1 次元で $F(x)=(1+x^2)\\bigl(\\log(e+x^2)\\bigr)^2/x$（$x\\ge1$ 付近で）型の増大をもつと，有限時間で爆発する解があることを示せ．\n  \\item 一般に $\\dot r=\\phi(r)$（$\\phi>0$ 増加）が有限時間で爆発しないための条件 $\\int^\\infty\\frac{dr}{\\phi(r)}=\\infty$ を導き，(1)(2) と照合せよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $F:\\mathbb R^n\\to\\mathbb R^n$ を $C^1$ 級とし，ある定数 $C>0$ があって，すべての $x\\in\\mathbb R^n$ で $\\langle x,F(x)\\rangle\\le C(1+|x|^2)\\log(e+|x|^2)$ が成り立つとする．$\\dot x=F(x)$ のすべての解は，$t\\ge0$ の全体で定義されることを示せ．\n\\item $\\phi$ を $[r_0,\\infty)$ の上の正の $C^1$ 級関数とする．$\\dot r=\\phi(r)$，$r(0)=r_0$ の解が $t\\ge0$ の全体で定義されるための必要十分条件は，$\\displaystyle\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}=\\infty$ であることを示せ．\n\\item (1) の条件の $\\log(e+|x|^2)$ を $\\{\\log(e+|x|^2)\\}^2$ に変えると，結論は成り立たないことを，$n=1$ の例を挙げて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $u=|x|^2$ について $\\phi(u)\\sim u\\log u$ なら $\\int\\frac{du}{u\\log u}=\\infty$（大域），$u(\\log u)^2$ なら有限（爆発）"
+   "tex": "(1)(2) 証明 (3) 例：$F(x)=x\\{\\log(e+x^2)\\}^2$，$x(0)=1$ の解は有限の時刻で発散する"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $u=1+|x|^2$ とすると $\\dot u\\le2Cu\\log(e+u)$．$\\int^\\infty\\frac{du}{u\\log u}=\\infty$ なので比較により $u$ は有限時間で発散しない．\n(2) $u=1+x^2$ に対し $\\dot u=2(1+x^2)(\\log(e+x^2))^2\\sim2u(\\log u)^2$．$\\int^\\infty\\frac{du}{u(\\log u)^2}<\\infty$．\n(3) 爆発時刻 $=\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}$．"
+    "tex": "$C^1$ 級の方程式では，解が有限の時刻 $T$ までしか延長できないなら，$t\\to T-0$ で $|x(t)|$ は有界でない．\n\n(1) $u=1+|x|^2\\ge1$ とおく．$e+|x|^2=e-1+u\\le(e-1)u+u=eu$ なので\n\\[\\dot u=2\\langle x,F(x)\\rangle\\le2Cu\\log(eu)=2Cu(1+\\log u).\\]\n$w=1+\\log u\\ge1$ とおくと，$\\dot w=\\frac{\\dot u}u\\le2Cw$．よって $\\frac d{dt}(e^{-2Ct}w)\\le0$ で，$w(t)\\le w(0)e^{2Ct}$．有限の時刻では $w$，したがって $|x|$ は有界なので，解は $t\\ge0$ の全体で定義される．\n\n(2) $\\Phi(r)=\\int_{r_0}^r\\frac{d\\rho}{\\phi(\\rho)}$ とおく．$\\Phi$ は増加関数で，解は，$\\frac d{dt}\\Phi(r(t))=\\frac{\\dot r}{\\phi(r)}=1$ から，$\\Phi(r(t))=t$ をみたす．$M=\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}$ とおくと，$\\Phi$ は $[r_0,\\infty)$ から $[0,M)$ への全単射なので，$r(t)=\\Phi^{-1}(t)$ は $0\\le t<M$ で定義される．$M=\\infty$ なら，$t\\ge0$ の全体で定義される．$M<\\infty$ なら，$t\\to M-0$ で $r(t)\\to\\infty$ となり，$M$ をこえて延長できない．\n\n(3) $\\boldsymbol{F(x)=x\\{\\log(e+x^2)\\}^2}$ とすると，$F$ は $C^1$ 級で，$xF(x)=x^2\\{\\log(e+x^2)\\}^2\\le(1+x^2)\\{\\log(e+x^2)\\}^2$ なので，変えた条件をみたす．\n\n$r\\ge e$ では $\\log(e+r^2)\\ge2\\log r$ なので\n\\[\\int_1^\\infty\\frac{dr}{F(r)}\\le\\int_1^e\\frac{dr}{F(r)}+\\int_e^\\infty\\frac{dr}{4r(\\log r)^2}=\\int_1^e\\frac{dr}{F(r)}+\\frac14<\\infty.\\]\n$F$ は $[1,\\infty)$ で正なので，(2) から，$x(0)=1$ の解は，有限の時刻で発散し，$t\\ge0$ の全体では定義されない．"
    }
   ],
   "idea": {
-   "tex": "(1) $u=1+|x|^2$ とすると $\\dot u\\le2Cu\\log(e+u)$．$\\int^\\infty\\frac{du}{u\\log u}=\\infty$ なので比較により $u$ は有限時間で発散しない．\n(2) $u=1+x^2$ に対し $\\dot u=2(1+x^2)(\\log(e+x^2))^2\\sim2u(\\log u)^2$．$\\int^\\infty\\frac{du}{u(\\log u)^2}<\\infty$．\n(3) 爆発時刻 $=\\int_{r_0}^\\infty\\frac{dr}{\\phi(r)}$．"
+   "tex": "解が途中で定義されなくなるのは，$|x|$ が発散するときだけである．$|x|^2$ の増える速さを見て，$1+\\log(1+|x|^2)$ を新しい変数にとると，(1) の条件は，指数関数以下でしか増えないことを表す．"
   },
   "methods": [],
   "tags": [
@@ -2514,23 +2571,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "周期係数の方程式の周期解：$\\dot x=-x+\\cos2\\pi t$ の吸引周期解と，ベルヌーイ型 $\\dot x=a(t)x-x^2$ の正周期解（ポアンカレ写像が 1 次分数変換）",
-  "topic": "周期係数の方程式の周期解：$\\dot x=-x+\\cos2\\pi t$ の吸引周期解と，ベルヌーイ型 $\\dot x=a(t)x-x^2$ の正周期解（ポアンカレ写像が 1 次分数変換）",
+  "theme": "係数が周期1の1階の微分方程式",
+  "topic": "係数が周期1の1階の微分方程式",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\dot x=-x+\\cos2\\pi t$ のポアンカレ写像 $P(x(0))=x(1)$ を求め，周期 1 の解がただ 1 つ存在することを示して，それを求めよ．\n  \\item $a(t)$ を周期 1 の連続関数で $\\bar a=\\int_0^1a>0$ とし，$\\dot x=a(t)x-x^2$ を考える．$y=\\frac1x$ とおいて線形化し，正の周期解がただ 1 つ存在すること，それが $x(0)>0$ のすべての解を引き付けることを示せ．\n  \\item $a(t)=1+\\frac12\\sin2\\pi t$ のとき (2) の周期解の $t=0$ での値を積分で表せ．\n\\end{enumerate}"
+   "tex": "$a(t)$ を，周期 $1$ をもつ実数値の連続関数とし，$\\bar a=\\displaystyle\\int_0^1a(t)dt$ とする．(2)(3)(4) では，方程式 $x^\\prime=a(t)x-x^2$ $\\cdots(*)$ を考える．\n\\begin{enumerate}\n\\item 方程式 $x^\\prime=-x+\\cos2\\pi t$ の，周期 $1$ をもつ解をすべて求めよ．また，解 $x(t)$ の $t=0$ での値を $t=1$ での値に移す写像を求めよ．\n\\item $\\bar a>0$ とする．$(*)$ の，値がつねに正で周期 $1$ をもつ解 $p(t)$ がただ1つあること，$\\displaystyle\\int_0^1p(t)dt=\\bar a$ であること，$x(0)>0$ であるすべての解 $x(t)$ について，$t\\to\\infty$ のとき $x(t)-p(t)\\to0$ であることを示せ．\n\\item $\\bar a\\le0$ とする．$(*)$ の，$x(0)>0$ である解 $x(t)$ は，$t\\ge0$ の全体で存在し，$t\\to\\infty$ のとき $x(t)\\to0$ であることを示せ．\n\\item (2) の $p(t)$ と，$x(0)=x_0>0$ である $(*)$ の解 $x(t)$ について，$\\displaystyle\\lim_{n\\to\\infty}e^{\\bar an}\\{x(n)-p(n)\\}$（$n$ は整数）を，$x_0$ と $p(0)$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $P(a)=e^{-1}a+c$；$x_p(t)=\\frac{\\cos2\\pi t+2\\pi\\sin2\\pi t}{1+4\\pi^2}$　(2) 証明　(3) $x(0)=\\dfrac{1-e^{-\\bar a}}{\\int_0^1e^{-\\int_s^1a}ds}$，$\\bar a=1$"
+   "tex": "(1) $x=\\dfrac{\\cos2\\pi t+2\\pi\\sin2\\pi t}{1+4\\pi^2}$，$x\\mapsto e^{-1}x+\\dfrac{1-e^{-1}}{1+4\\pi^2}$ (2)(3) 証明 (4) $\\dfrac{p(0)\\{x_0-p(0)\\}}{x_0}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 線形でポアンカレ写像は縮小写像．特解を $A\\cos+B\\sin$ で求める．\n(2) $\\dot y=-a(t)y+1$．$y(1)=e^{-\\bar a}y(0)+c$，$c=\\int_0^1e^{-\\int_s^1a}ds>0$．不動点 $y^*=\\frac c{1-e^{-\\bar a}}>0$，縮小で全解が引き付けられる．\n(3) $x(0)=\\frac1{y^*}$．"
+    "tex": "(1) $A\\cos2\\pi t+B\\sin2\\pi t$ を代入すると，$-2\\pi A=-B$，$2\\pi B=-A+1$ で，$A=\\frac1{1+4\\pi^2}$，$B=\\frac{2\\pi}{1+4\\pi^2}$ である．この解を $x_*(t)$ とすると，すべての解は $x(t)=x_*(t)+Ce^{-t}$ で，周期 $1$ をもつのは $C=0$ のときだけなので，$\\boldsymbol{x=\\frac{\\cos2\\pi t+2\\pi\\sin2\\pi t}{1+4\\pi^2}}$ がただ1つの周期解である．\n\n$x(1)-x_*(0)=e^{-1}\\{x(0)-x_*(0)\\}$ なので，写像は $\\boldsymbol{x\\mapsto e^{-1}x+\\frac{1-e^{-1}}{1+4\\pi^2}}$ である．\n\n以下，$A(t)=\\int_0^ta(u)du$ とする．$A(t+1)=A(t)+\\bar a$ である．$x(0)>0$ とすると，$x=0$ も解なので，解の一意性から，$x$ は存在する範囲で正である．$y=\\frac1x$ とおくと，$(*)$ は $y'=-a(t)y+1$ となり\n\\[y(t)=e^{-A(t)}\\left(y(0)+\\int_0^te^{A(u)}du\\right).\\qquad\\cdots(**)\\]\n右辺は $t\\ge0$ で正なので，$x=\\frac1y$ は $t\\ge0$ の全体で存在する．また，$q=e^{-\\bar a}$，$c=e^{-\\bar a}\\int_0^1e^{A(u)}du>0$ とすると，$y(n+1)=q\\,y(n)+c$（$n=0,1,2,\\dots$）である．$(**)$ で，$n$ から始めても，$a$ の周期性から同じ形になるからである．\n\n(2) $0<q<1$ である．$y$ が周期 $1$ をもつことは，$y(1)=y(0)$（方程式の周期性と解の一意性から），すなわち $y(0)=y_*=\\frac c{1-q}>0$ と同値である．$(**)$ で $y(0)=y_*$ とした解 $y_p$ は，$t\\ge0$ で正で，周期 $1$ をもつので，$\\mathbb R$ の全体に周期的に延長され，つねに正である．よって，$p=\\frac1{y_p}$ がただ1つの正の周期解である．\n\n$\\frac{p'}p=a-p$ を $0$ から $1$ まで積分すると，左辺の積分は $\\log p(1)-\\log p(0)=0$ なので，$\\int_0^1p\\,dt=\\bar a$ である．\n\n$x(0)>0$ とし，$y=\\frac1x$ とすると，$(**)$ から $y(t)-y_p(t)=e^{-A(t)}\\{y(0)-y_*\\}$ である．$A(t)-\\bar at$ は周期 $1$ をもつので有界で，$\\bar a>0$ だから，$y(t)-y_p(t)\\to0$ である．$y_p$ は正の最小値をもつので，十分大きい $t$ で，$y$ も，ある正の定数以上で，$x(t)-p(t)=\\frac{y_p(t)-y(t)}{y(t)y_p(t)}\\to0$ である．\n\n(3) $t\\ge0$ の全体で存在することは，すでに示した．$q\\ge1$ なので，$y(n+1)\\ge y(n)+c$ で，$y(n)\\to\\infty$ である．$0\\le u\\le1$ での $e^{-A(u)}$ の最小値を $\\eta>0$ とすると，$(**)$ を $n$ から始めて，$y(n+u)\\ge\\eta\\,y(n)$ である．よって，$t\\to\\infty$ のとき $y(t)\\to\\infty$，$x(t)\\to0$ である．\n\n(4) $y(n)-y_*=q^n\\{y(0)-y_*\\}=e^{-\\bar an}\\left(\\frac1{x_0}-\\frac1{p(0)}\\right)$ で，$p(n)=p(0)=\\frac1{y_*}$ なので\n\\[e^{\\bar an}\\{x(n)-p(n)\\}=e^{\\bar an}\\cdot\\frac{y_*-y(n)}{y(n)y_*}=\\frac1{y(n)y_*}\\left(\\frac1{p(0)}-\\frac1{x_0}\\right)\\to p(0)^2\\cdot\\frac{x_0-p(0)}{p(0)x_0}=\\boldsymbol{\\frac{p(0)\\{x_0-p(0)\\}}{x_0}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) 線形でポアンカレ写像は縮小写像．特解を $A\\cos+B\\sin$ で求める．\n(2) $\\dot y=-a(t)y+1$．$y(1)=e^{-\\bar a}y(0)+c$，$c=\\int_0^1e^{-\\int_s^1a}ds>0$．不動点 $y^*=\\frac c{1-e^{-\\bar a}}>0$，縮小で全解が引き付けられる．\n(3) $x(0)=\\frac1{y^*}$．"
+   "tex": "$(*)$ では $y=\\dfrac1x$ とおくと，$y$ についての線形の方程式になる．$t$ が $1$ だけ進んだときの $y$ の値の変化を調べる．"
   },
   "methods": [],
   "tags": [
@@ -2561,23 +2618,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "減衰のあるダフィング方程式 $\\ddot x+k\\dot x+x^3-x=0$：リャプノフ関数 $\\frac{y^2}2+\\frac{x^4}4-\\frac{x^2}2$，ラサールの不変原理で平衡点 $0,\\pm1$ へ収束，$\\pm1$ 安定・$0$ 鞍点",
-  "topic": "減衰のあるダフィング方程式 $\\ddot x+k\\dot x+x^3-x=0$：リャプノフ関数 $\\frac{y^2}2+\\frac{x^4}4-\\frac{x^2}2$，ラサールの不変原理で平衡点 $0,\\pm1$ へ収束，$\\pm1$ 安定・$0$ 鞍点",
+  "theme": "摩擦のあるダフィング方程式",
+  "topic": "摩擦のあるダフィング方程式",
   "statement": {
-   "tex": "$k>0$ とし，$\\dot x=y$，$\\dot y=-ky-x^3+x$ を考える．\n\\begin{enumerate}\n  \\item $L(x,y)=\\frac{y^2}2+\\frac{x^4}4-\\frac{x^2}2$ について $\\frac d{dt}L=-ky^2$ を示し，すべての解が有界であることを示せ．\n  \\item ラサールの不変原理を用いて，すべての解が平衡点のいずれかに収束することを示せ．\n  \\item 各平衡点での線形化を求め，安定性を判定せよ．\n  \\item $k=0$ のとき $L$ は保存量であることを示し，$L=c$（$-\\frac14<c<0$）の等高線が周期軌道を与えることを説明せよ．\n\\end{enumerate}"
+   "tex": "$k\\ge0$ を定数とし，$\\dfrac{dx}{dt}=y$，$\\dfrac{dy}{dt}=-ky-x^3+x$ を考える．$L(x,y)=\\dfrac{y^2}2+\\dfrac{x^4}4-\\dfrac{x^2}2$ とおく．有界な解の $\\omega$ 極限集合（$t_n\\to\\infty$ となる列に沿った極限点の全体）は，空でない連結なコンパクト集合で，その中の点を通る解は，すべての時刻でその中にとどまる．このことを用いてよい．\n\\begin{enumerate}\n\\item 解に沿って $\\dfrac{dL}{dt}=-ky^2$ であることを示し，どの解も，$t\\ge0$ の全体で存在して有界であることを示せ．\n\\item $k>0$ のとき，どの解も，$t\\to\\infty$ で，$(0,0)$，$(1,0)$，$(-1,0)$ のどれかに収束することを示せ．\n\\item $k>0$ のとき，$x(0)>0$，$L(x(0),y(0))<0$ をみたす解の，$t\\to\\infty$ での極限を求めよ．\n\\item $k=0$ のとき，$-\\dfrac14<c<0$ とすると，$L(x,y)=c$，$x>0$ をみたす点の全体は，1つの周期解の軌道であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $(\\pm1,0)$：漸近安定（固有値の実部 $<0$），$(0,0)$：鞍点（不安定）　(4) 証明"
+   "tex": "(1)(2)(4) 証明 (3) $(1,0)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $L$ は下に有界で $L(x,y)\\to\\infty$（$|(x,y)|\\to\\infty$）．\n(2) $\\omega$ 極限集合は $\\{\\dot L=0\\}=\\{y=0\\}$ の不変部分集合．$y\\equiv0$ なら $x^3-x=0$．$\\omega$ 極限集合は連結で平衡点は孤立しているので 1 点．\n(3) ヤコビ行列 $\\begin{pmatrix}0&1\\\\1-3x^2&-k\\end{pmatrix}$．$x=0$：$\\det=-1<0$．$x=\\pm1$：$\\det=2$，$\\mathrm{tr}=-k$．\n(4) $c<0$ の等高線は $x>0$ と $x<0$ に 1 つずつの閉曲線．"
+    "tex": "(1) 解に沿って\n\\[\\frac{dL}{dt}=y\\frac{dy}{dt}+(x^3-x)\\frac{dx}{dt}=y(-ky-x^3+x)+(x^3-x)y=-ky^2\\le0.\\]\nよって $L(x(t),y(t))\\le L(x(0),y(0))$．$L=\\frac{y^2}2+\\frac{(x^2-1)^2-1}4$ なので，$L$ の値が一定以下の点の全体は有界である．したがって，解は有界な範囲にとどまり，$t\\ge0$ の全体に延長できる．\n\n(2) 解の $\\omega$ 極限集合を $\\Omega$ とする．$L$ は解に沿って減少し，下に有界なので，ある値 $l$ に収束し，$\\Omega$ の上で $L=l$ である．$\\Omega$ の点を通る解 $(X(t),Y(t))$ は $\\Omega$ の中にとどまるので，$L$ はその上で一定で，$-kY(t)^2=0$，すなわち $Y(t)=0$ がすべての $t$ で成り立つ．すると $0=\\frac{dY}{dt}=-X^3+X$ なので，$X$ は $0,1,-1$ のどれかである．よって，$\\Omega$ は $\\{(0,0),(1,0),(-1,0)\\}$ に含まれ，連結だから1点である．有界な解の $\\omega$ 極限集合が1点なら，解はその点に収束する．\n\n(3) $t\\ge0$ で $L(x(t),y(t))\\le L(x(0),y(0))<0$．$x=0$ となる点では $L=\\frac{y^2}2\\ge0$ なので，$x(t)$ は $0$ にならず，$x(t)>0$ である．極限の点では，$x\\ge0$，$L\\le L(x(0),y(0))<0$ となる．(2) の3点のうち，$(0,0)$ では $L=0$，$(-1,0)$ では $x<0$ だから，極限は $\\boldsymbol{(1,0)}$ である．\n\n(4) $L=c$ は $y^2=2c+x^2-\\frac{x^4}2=\\frac12\\{1+4c-(x^2-1)^2\\}$ と書ける．$0<1+4c<1$ なので，$a=\\sqrt{1-\\sqrt{1+4c}}$，$b=\\sqrt{1+\\sqrt{1+4c}}$ とおくと，$0<a<b$ で，$x>0$ では，右辺は $a<x<b$ で正，$x=a,b$ で $0$，ほかで負である．よって，$L=c$，$x>0$ の点の全体 $\\Gamma$ は，$y=\\pm\\sqrt{\\cdots}$ の2つの弧を $(a,0)$ と $(b,0)$ でつないだ，1つの閉曲線である．\n\n$k=0$ なので，$L$ は解に沿って一定で，$\\Gamma$ の点から出た解は，($x=0$ では $L\\ge0$ だから) $x>0$ のまま $\\Gamma$ の上にとどまる．$\\Gamma$ の上に平衡点はない（$x>0$ の平衡点は $(1,0)$ だけで，そこでは $L=-\\frac14$）．したがって，$\\Gamma$ の上で速度ベクトルは $0$ にならず，$\\Gamma$ はコンパクトなので，その長さは正の最小値をもつ．速度は連続で $0$ にならず，$\\Gamma$ に接するので，解は $\\Gamma$ を一定の向きに回り続け，有限の時間で1周して出発点に戻る．解の一意性から，これは周期解で，軌道は $\\Gamma$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $L$ は下に有界で $L(x,y)\\to\\infty$（$|(x,y)|\\to\\infty$）．\n(2) $\\omega$ 極限集合は $\\{\\dot L=0\\}=\\{y=0\\}$ の不変部分集合．$y\\equiv0$ なら $x^3-x=0$．$\\omega$ 極限集合は連結で平衡点は孤立しているので 1 点．\n(3) ヤコビ行列 $\\begin{pmatrix}0&1\\\\1-3x^2&-k\\end{pmatrix}$．$x=0$：$\\det=-1<0$．$x=\\pm1$：$\\det=2$，$\\mathrm{tr}=-k$．\n(4) $c<0$ の等高線は $x>0$ と $x<0$ に 1 つずつの閉曲線．"
+   "tex": "$L$ は力学的エネルギーで，摩擦によって減っていく．極限の状態ではもう減らないので，速度は $0$ のままで，平衡点しか残らない．$L<0$ なら，山の頂上 $x=0$ を越えられない．"
   },
   "methods": [],
   "tags": [
@@ -2796,23 +2853,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "ダルブー変換の最小例：$w=(k+a(x))e^{kx}$，$w(p,x)=-w(-p,x)$ から $a=-p\\tanh px$，$(\\partial_x^2+u)w=k^2w$ で $u=2p^2\\mathrm{sech}^2px$（1 ソリトン）",
-  "topic": "ダルブー変換の最小例：$w=(k+a(x))e^{kx}$，$w(p,x)=-w(-p,x)$ から $a=-p\\tanh px$，$(\\partial_x^2+u)w=k^2w$ で $u=2p^2\\mathrm{sech}^2px$（1 ソリトン）",
+  "theme": "方程式 $\\psi^{\\prime\\prime}+u\\psi=k^2\\psi$ とリッカチ方程式",
+  "topic": "方程式 $\\psi^{\\prime\\prime}+u\\psi=k^2\\psi$ とリッカチ方程式",
   "statement": {
-   "tex": "$w(k,x)=(k+a(x))e^{kx}$ とする．\n\\begin{enumerate}\n  \\item $(\\partial_x^2+u)w-k^2w=(a''+2ka'+u(k+a))e^{kx}$ を示し，これが $k$ によらず $0$ となる条件が $u=-2a'$ かつ $a'=a^2+C$ であることを示せ．\n  \\item $p>0$ について条件 $w(p,x)=-w(-p,x)$ から $a(x)=-p\\tanh px$ を導け．\n  \\item このとき $a'=a^2-p^2$ を確かめ，$u=2p^2\\mathrm{sech}^2px$ を求めよ．\n  \\item $k=p$ のとき $w$ を求め，$-\\psi''-u\\psi=-p^2\\psi$ の減衰解（束縛状態）を与えることを示せ．\n\\end{enumerate}"
+   "tex": "$x$ を実数とし，$a(x)$ を実数値の $C^\\infty$ 級関数，$u(x)$ を実数値の連続関数とする．複素数 $k$ に対し，$w_k(x)=(k+a(x))e^{kx}$ とおく．(3)(4) では，$p>0$ とし，(2) で $a(0)=0$ として得られる $a,u$ を考える．\n\\begin{enumerate}\n\\item すべての $k$ で $w_k^{\\prime\\prime}+uw_k=k^2w_k$ となるための条件は，$u=-2a^\\prime$ であり，かつ $a^\\prime-a^2$ が定数であることを示せ．\n\\item $p>0$ とする．$\\mathbb R$ の全体で $a^\\prime-a^2=-p^2$ をみたす $a$ をすべて求め，それぞれについて $u=-2a^\\prime$ を求めよ．\n\\item $\\lambda$ を実数とする．$-\\psi^{\\prime\\prime}-u\\psi=\\lambda\\psi$ の，恒等的に $0$ でない解 $\\psi$ で，$\\displaystyle\\int_{-\\infty}^\\infty|\\psi(x)|^2dx<\\infty$ となるものがあるような $\\lambda$ をすべて求め，そのときの $\\psi$ を求めよ．\n\\item $\\kappa>0$ とする．$-\\psi^{\\prime\\prime}-u\\psi=\\kappa^2\\psi$ の解で，$x\\to-\\infty$ のとき $\\psi(x)-e^{i\\kappa x}\\to0$ となるものを求めよ．また，この解について，$x\\to\\infty$ のとき $\\psi(x)-Te^{i\\kappa x}\\to0$ となる定数 $T$ と，$|T|$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $a=-p\\tanh px$　(3) $u=2p^2\\mathrm{sech}^2px$　(4) $w(p,x)=p(1-\\tanh px)e^{px}=\\frac{2p}{e^{px}+e^{-px}}=p\\,\\mathrm{sech}\\,px$"
+   "tex": "(1) 証明 (2) $a=\\pm p$（$u=0$），$a=-p\\tanh p(x-x_0)$（$u=\\dfrac{2p^2}{\\cosh^2p(x-x_0)}$，$x_0$ は実数の定数） (3) $\\lambda=-p^2$，$\\psi=\\dfrac{c}{\\cosh px}$（$c\\ne0$ は定数） (4) $\\psi=\\dfrac{i\\kappa-p\\tanh px}{i\\kappa+p}e^{i\\kappa x}$，$T=\\dfrac{i\\kappa-p}{i\\kappa+p}$，$|T|=1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $k$ の 1 次と 0 次の係数を比べる：$2a'+u=0$，$a''+ua=0\\Rightarrow a''=2aa'$．\n(2) $(p+a)e^{px}=-(-p+a)e^{-px}$ から $a(e^{px}+e^{-px})=-p(e^{px}-e^{-px})$．"
+    "tex": "(1) $w_k'=(a'+ka+k^2)e^{kx}$，$w_k''=(a''+2ka'+k^2a+k^3)e^{kx}$ なので\n\\[w_k''+uw_k-k^2w_k=\\{a''+ua+k(2a'+u)\\}e^{kx}\\]\nである．すべての $k$ で $0$ となる条件は，$u=-2a'$，$a''+ua=0$ である．1つ目を2つ目に代入すると，$a''-2aa'=0$，すなわち $(a'-a^2)'=0$ なので，$a'-a^2$ が定数であることと同値である．\n\n(2) 定数 $a=\\pm p$ は解である．それ以外の解は，初期値問題の解の一意性から，$\\pm p$ の値をとらない．$\\frac{a'}{a^2-p^2}=1$ を積分して，$\\frac{a-p}{a+p}=Ce^{2px}$（$C\\ne0$）である．$C>0$ なら，$Ce^{2px}=1$ となる $x$ があるが，$\\frac{a-p}{a+p}\\ne1$ なので，$\\mathbb R$ の全体では定義されない．$C<0$ なら，$C=-e^{-2px_0}$ と書けて\n\\[a=p\\,\\frac{1-e^{2p(x-x_0)}}{1+e^{2p(x-x_0)}}=-p\\tanh p(x-x_0)\\]\nとなり，$\\mathbb R$ の全体で解である．よって，$\\boldsymbol{a=\\pm p}$（$\\boldsymbol{u=0}$）と $\\boldsymbol{a=-p\\tanh p(x-x_0)}$ $\\left(\\boldsymbol{u=\\frac{2p^2}{\\cosh^2p(x-x_0)}}\\right)$ である．\n\n(3) $a(0)=0$ から $a=-p\\tanh px$ で，$x\\to\\infty$ のとき $a\\to-p$，$x\\to-\\infty$ のとき $a\\to p$ である．$\\lambda=-k^2$ とすると，(1) から $w_k,w_{-k}$ は解である．\n\n$\\lambda<0$，$k>0$，$k\\ne p$ のとき，$x\\to\\infty$ で $w_k$ は $(k-p)e^{kx}$ 程度に大きくなり，$w_{-k}\\to0$，$x\\to-\\infty$ で $w_k\\to0$，$|w_{-k}|\\to\\infty$ である．よって，2つは1次独立で，すべての解は $c_1w_k+c_2w_{-k}$ と表される．2乗の積分が有限なら，$x\\to\\infty$ の様子から $c_1=0$，$x\\to-\\infty$ の様子から $c_2=0$ である．\n\n$k=p$ のとき，$w_p=p(1-\\tanh px)e^{px}=\\frac{p}{\\cosh px}$ は，2乗の積分が有限である．これと1次独立な解 $\\psi$ があって，2乗の積分が有限とする．$\\psi''=(p^2-u)\\psi$ も2乗の積分が有限なので，$\\psi'$ もそうである（部分積分から $\\int_0^R|\\psi'|^2dx=[\\operatorname{Re}\\psi'\\overline\\psi]_0^R-\\operatorname{Re}\\int_0^R\\psi''\\overline\\psi\\,dx$ で，左辺が $R\\to\\infty$ で発散するなら $\\operatorname{Re}\\psi'\\overline\\psi=\\frac12(|\\psi|^2)'\\to\\infty$ となって矛盾する）．よって，ロンスキアン $W=\\psi w_p'-\\psi'w_p$ は $\\mathbb R$ で積分可能であるが，$W$ は $0$ でない定数なので矛盾する．よって，解は $w_p$ の定数倍だけである．\n\n$\\lambda=0$ のとき，$w_0=a$ のほかに，$w_k$ を $k$ で微分して $k=0$ とした $1+xa$ も解である（$w_k''+uw_k=k^2w_k$ を $k$ で微分して $k=0$ とすればよい）．$x\\to\\infty$ のとき $a\\to-p$，$1+xa\\to-\\infty$ なので，$c_1a+c_2(1+xa)$ の2乗の積分が有限なら，$c_2=0$，$c_1=0$ である．\n\n$\\lambda=\\kappa^2>0$ のとき，$w_{i\\kappa},w_{-i\\kappa}$ は，$x\\to\\infty$ で $(i\\kappa-p)e^{i\\kappa x}$，$(-i\\kappa-p)e^{-i\\kappa x}$ に近づくので1次独立で，解は，$0$ に近づく項を除いて $\\gamma_1e^{i\\kappa x}+\\gamma_2e^{-i\\kappa x}$ となる．絶対値の2乗の，$1$ 周期 $\\frac{2\\pi}\\kappa$ での積分は $\\frac{2\\pi}\\kappa(|\\gamma_1|^2+|\\gamma_2|^2)$ に近づくので，2乗の積分が有限なら $\\gamma_1=\\gamma_2=0$ で，$\\psi=0$ である．\n\n以上から，$\\boldsymbol{\\lambda=-p^2}$，$\\boldsymbol{\\psi=\\frac c{\\cosh px}}$（$c\\ne0$ は定数）である．\n\n(4) $w_{i\\kappa}=(i\\kappa-p\\tanh px)e^{i\\kappa x}$ は解で，$x\\to-\\infty$ のとき $w_{i\\kappa}-(i\\kappa+p)e^{i\\kappa x}\\to0$ である．よって\n\\[\\boldsymbol{\\psi=\\frac{i\\kappa-p\\tanh px}{i\\kappa+p}e^{i\\kappa x}}\\]\nは条件をみたす．条件をみたす解の差は，$x\\to-\\infty$ で $0$ に近づき，(3) と同じ考察から $0$ なので，これだけである．$x\\to\\infty$ のとき $\\tanh px\\to1$ なので，$\\boldsymbol{T=\\frac{i\\kappa-p}{i\\kappa+p}}$，$\\boldsymbol{|T|=1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $k$ の 1 次と 0 次の係数を比べる：$2a'+u=0$，$a''+ua=0\\Rightarrow a''=2aa'$．\n(2) $(p+a)e^{px}=-(-p+a)e^{-px}$ から $a(e^{px}+e^{-px})=-p(e^{px}-e^{-px})$．"
+   "tex": "(1) では，$k$ について1次の係数と定数項を比べる．(3)(4) では，$w_k$ と $w_{-k}$ が解になることを使い，$x\\to\\pm\\infty$ での様子を調べる．"
   },
   "methods": [],
   "tags": [
@@ -2843,23 +2900,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "鞍点での境界値問題：$\\dot x=-x,\\dot y=y$ で $x(0)=x_0,y(\\tau)=y_1$ の解 $x_0e^{-t},y_1e^{t-\\tau}$ は $\\max\\le\\max(|x_0|,|y_1|)$，非線形摂動の積分方程式と縮小写像",
-  "topic": "鞍点での境界値問題：$\\dot x=-x,\\dot y=y$ で $x(0)=x_0,y(\\tau)=y_1$ の解 $x_0e^{-t},y_1e^{t-\\tau}$ は $\\max\\le\\max(|x_0|,|y_1|)$，非線形摂動の積分方程式と縮小写像",
+  "theme": "入口と出口の値を決めた微分方程式",
+  "topic": "入口と出口の値を決めた微分方程式",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\dot x=-x$，$\\dot y=y$，$x(0)=x_0$，$y(\\tau)=y_1$ の解を求め，$0\\le t\\le\\tau$ で $\\max(|x|,|y|)\\le\\max(|x_0|,|y_1|)$ を示せ．\n  \\item 初期値問題として $y(0)$ を指定すると $y(\\tau)$ が $e^\\tau$ 倍に拡大されることと比べ，境界値問題の利点を説明せよ．\n  \\item $\\dot x=-x+f(x,y)$，$\\dot y=y+g(x,y)$（$f,g$ は原点で 1 次まで零）について，境界条件をみたす解が積分方程式 $x(t)=x_0e^{-t}+\\int_0^te^{-(t-s)}f\\,ds$，$y(t)=y_1e^{t-\\tau}-\\int_t^\\tau e^{t-s}g\\,ds$ の解であることを示し，小さい $\\delta$ で縮小写像となる理由を述べよ．\n\\end{enumerate}"
+   "tex": "$r>0$ とし，$f,g$ を，$Q=\\{(x,y)\\mid|x|\\le r,\\ |y|\\le r\\}$ で定義された実数値の関数で，$f(0,0)=g(0,0)=0$ とし，$Q$ の任意の2点 $(x,y),(\\xi,\\eta)$ について\n\\[|f(x,y)-f(\\xi,\\eta)|,\\ |g(x,y)-g(\\xi,\\eta)|\\le\\frac14\\max\\{|x-\\xi|,|y-\\eta|\\}\\]\nをみたすとする．$\\tau>0$ とし，$|x_0|,|y_1|\\le\\dfrac r2$ とする．次の問題 (S) を考える．\n\n(S) $\\dfrac{dx}{dt}=-x+f(x,y)$，$\\dfrac{dy}{dt}=y+g(x,y)$（$0\\le t\\le\\tau$），$x(0)=x_0$，$y(\\tau)=y_1$，$(x(t),y(t))\\in Q$\n\\begin{enumerate}\n\\item $f=g=0$ のとき，(S) の解を求め，$|x(t)|\\le|x_0|$，$|y(t)|\\le|y_1|$ を示せ．\n\\item $[0,\\tau]$ から $Q$ への連続写像 $(x,y)$ が (S) の解であることは，$x(t)=x_0e^{-t}+\\displaystyle\\int_0^te^{-(t-s)}f(x(s),y(s))ds$，$y(t)=y_1e^{-(\\tau-t)}-\\displaystyle\\int_t^\\tau e^{-(s-t)}g(x(s),y(s))ds$ と同値であることを示せ．\n\\item (S) の解がただ1つあることを示せ．\n\\item $m=\\max\\{|x_0|,|y_1|\\}$ とする．(S) の解は $\\max\\{|x(t)|,|y(t)|\\}\\le2m\\left(e^{-t/2}+e^{-(\\tau-t)/2}\\right)$ をみたすことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x=x_0e^{-t}$，$y=y_1e^{t-\\tau}$　(2) 説明　(3) 積分核の $L^1$ ノルムが $\\tau$ によらず $\\le1$，$f,g$ のリプシッツ定数が原点近くで小さい"
+   "tex": "(1) $x(t)=x_0e^{-t}$，$y(t)=y_1e^{-(\\tau-t)}$ (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $\\int_0^te^{-(t-s)}ds\\le1$，$\\int_t^\\tau e^{t-s}ds\\le1$．"
+    "tex": "(1) $\\boldsymbol{x(t)=x_0e^{-t}}$，$\\boldsymbol{y(t)=y_1e^{-(\\tau-t)}}$ で，$0\\le t\\le\\tau$ では指数関数は $1$ 以下なので，評価が成り立つ．\n\n(2) (S) の解について，$\\frac d{dt}(e^tx)=e^tf(x,y)$ を $0$ から $t$ まで，$\\frac d{dt}(e^{-t}y)=e^{-t}g(x,y)$ を $t$ から $\\tau$ まで積分すると，2つの式が得られる．逆に，2つの式をみたす連続写像について，右辺は $t$ について $C^1$ 級で，微分すると (S) の方程式になり，$t=0,\\tau$ を代入すると条件が得られる．\n\n(3) $[0,\\tau]$ から $Q$ への連続写像の全体 $Z$ に，$\\|(x,y)\\|=\\max_t\\max\\{|x(t)|,|y(t)|\\}$ による距離を入れると，完備距離空間である．(2) の2つの式の右辺を成分とする写像を $\\Phi(x,y)$ とする．$f(0,0)=0$ と仮定から，$Q$ の上で $|f|,|g|\\le\\frac r4$．$\\int_0^te^{-(t-s)}ds\\le1$，$\\int_t^\\tau e^{-(s-t)}ds\\le1$ なので，$\\Phi(x,y)$ の成分の絶対値は $\\frac r2+\\frac r4<r$ 以下で，$\\Phi$ は $Z$ を $Z$ に写す．同じように，$\\|\\Phi(z)-\\Phi(z')\\|\\le\\frac14\\|z-z'\\|$．よって，縮小写像の原理から，$\\Phi(z)=z$ となる $z\\in Z$ がただ1つあり，(2) から，これが (S) のただ1つの解である．\n\n(4) $w(t)=e^{-t/2}+e^{-(\\tau-t)/2}$ とし，解について，$M=\\max_t\\frac{\\max\\{|x(t)|,|y(t)|\\}}{w(t)}$ とおく．仮定から $|f(x(s),y(s))|\\le\\frac14Mw(s)$ で，$g$ も同じである．\n\\[\\int_0^te^{-(t-s)}e^{-s/2}ds\\le2e^{-t/2},\\qquad\\int_0^te^{-(t-s)}e^{-(\\tau-s)/2}ds=e^{-(\\tau-t)/2}\\int_0^te^{-\\frac32(t-s)}ds\\le\\frac23e^{-(\\tau-t)/2}\\]\nなので，$\\int_0^te^{-(t-s)}w(s)ds\\le2w(t)$．$t$ と $s$ を $\\tau-t$ と $\\tau-s$ に替えると，$\\int_t^\\tau e^{-(s-t)}w(s)ds\\le2w(t)$．また，$e^{-t}\\le w(t)$，$e^{-(\\tau-t)}\\le w(t)$．よって，(2) から\n\\[\\max\\{|x(t)|,|y(t)|\\}\\le mw(t)+\\frac14M\\cdot2w(t).\\]\n$w(t)$ で割って $t$ について最大値をとると，$M\\le m+\\frac M2$，すなわち $M\\le2m$ で，示す評価が得られる．（とくに，$t=\\frac\\tau2$ では $4me^{-\\tau/4}$ 以下で，$\\tau$ が大きいとき，解は原点のすぐ近くを通る．）"
    }
   ],
   "idea": {
-   "tex": "(3) $\\int_0^te^{-(t-s)}ds\\le1$，$\\int_t^\\tau e^{t-s}ds\\le1$．"
+   "tex": "$x$ は前から，$y$ は後ろから積分すると，現れる指数関数はどれも $1$ 以下になる．(4) では，$w(t)=e^{-t/2}+e^{-(\\tau-t)/2}$ との比の最大値を評価する．"
   },
   "methods": [],
   "tags": [
@@ -2984,23 +3041,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "井戸型ポテンシャル $f''+(V+\\lambda)f=0$，$V=\\mathbf 1_{|x|<1}$：偶の束縛状態の条件 $k\\tan k=\\sqrt{1-k^2}$，$k\\approx0.7391$，$\\lambda\\approx-0.4538$",
-  "topic": "井戸型ポテンシャル $f''+(V+\\lambda)f=0$，$V=\\mathbf 1_{|x|<1}$：偶の束縛状態の条件 $k\\tan k=\\sqrt{1-k^2}$，$k\\approx0.7391$，$\\lambda\\approx-0.4538$",
+  "theme": "井戸型ポテンシャルの固有値",
+  "topic": "井戸型ポテンシャルの固有値",
   "statement": {
-   "tex": "$V(x)=V_0\\mathbf 1_{\\{|x|<1\\}}$（$V_0>0$）とし，$f''+(V+\\lambda)f=0$ の $L^2$ 解（$\\lambda$ は固有値）を考える．\n\\begin{enumerate}\n  \\item $\\lambda\\ge0$ では $L^2$ 解がないことを示せ．\n  \\item $-V_0<\\lambda<0$ で偶関数解 $f=\\cos kx$（$|x|<1$），$Ce^{-\\kappa|x|}$（$|x|>1$）を考え，$k^2=V_0+\\lambda$，$\\kappa^2=-\\lambda$，$k\\tan k=\\kappa$ を導け．\n  \\item $V_0=1$ のとき偶の固有値はただ 1 つであることを示し，数値を求めよ．\n\\end{enumerate}"
+   "tex": "$V_0>0$ とし，$|x|<1$ で $V(x)=V_0$，$|x|\\ge1$ で $V(x)=0$ とする．実数 $\\lambda$ について，$\\mathbb R$ 上の $C^1$ 級の実数値関数 $f$ で，$x\\ne\\pm1$ で $f^{\\prime\\prime}+(V+\\lambda)f=0$ をみたし，$\\displaystyle\\int_{-\\infty}^\\infty f(x)^2\\,dx<\\infty$ となるものを考える．恒等的に $0$ でないこのような $f$ があるとき，$\\lambda$ を固有値といい，$f$ を固有関数という．\n\\begin{enumerate}\n\\item $\\lambda$ が固有値なら，$-V_0<\\lambda<0$ であることを示せ．\n\\item 固有関数は，偶関数か奇関数であることを示せ．また，$-V_0<\\lambda<0$ のとき，$k=\\sqrt{V_0+\\lambda}$，$\\kappa=\\sqrt{-\\lambda}$ とおく．$\\lambda$ が，偶関数の固有関数をもつ固有値であるための条件と，奇関数の固有関数をもつ固有値であるための条件を，それぞれ $k,\\kappa$ の式で表せ．\n\\item 固有値の個数を，$V_0$ で表せ．\n\\item $V_0$ が十分小さいとき，固有値はただ1つである．それを $\\lambda(V_0)$ とするとき，$\\displaystyle\\lim_{V_0\\to+0}\\frac{\\lambda(V_0)}{V_0^2}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 外側で $e^{\\pm i\\sqrt\\lambda x}$ または 1 次式　(2) $f,f'$ の連続性　(3) $k\\approx0.7391$，$\\lambda=k^2-1\\approx-0.4538$"
+   "tex": "(1) 証明 (2) 証明；偶：$k\\tan k=\\kappa$，奇：$k\\cos k=-\\kappa\\sin k$ (3) $\\dfrac{2\\sqrt{V_0}}\\pi$ 以上の最小の整数 (4) $-1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $k\\in(0,1)$ で $k\\tan k$ は単調増加，$\\sqrt{1-k^2}$ は単調減少．"
+    "tex": "(1) $\\lambda>0$ のとき，$x>1$ で $f=A\\sin(\\sqrt\\lambda x+\\beta)$，$\\lambda=0$ のとき，$x>1$ で $f$ は1次以下の式なので，$\\int_1^\\infty f^2<\\infty$ となるのは，$x>1$ で $f=0$ のときだけである．$f$ は $C^1$ 級なので $f(1)=f'(1)=0$ で，$|x|<1$，$x<-1$ での初期値問題の解の一意性から，$f$ は恒等的に $0$ である．\n\n$\\lambda\\le-V_0$ とする．$x\\ne\\pm1$ で $(f^2)''=2f'^2+2ff''=2f'^2-2(V+\\lambda)f^2\\ge0$ である．$f^2$ は $C^1$ 級なので，$(f^2)'$ は $\\mathbb R$ 全体で減少せず，$f^2$ は下に凸である．下に凸な $0$ 以上の関数で，$\\mathbb R$ 上の積分が有限なのは，$0$ だけである（ある点で傾きが $0$ でなければ，一方の側で無限大に発散し，傾きがつねに $0$ なら定数である）．よって，固有値なら $-V_0<\\lambda<0$ である．\n\n(2) $x>1$ で $\\int f^2<\\infty$ となる解は $f=Ce^{-\\kappa x}$ である．$C$ を決めると，$f(1),f'(1)$ が決まり，解の一意性から $f$ が決まる．よって，固有関数は定数倍を除いて1つである．$f(-x)$ も同じ $\\lambda$ の固有関数なので，$f(-x)=cf(x)$ で，2回使うと $c^2=1$ である．よって，$f$ は偶関数か奇関数である．\n\n偶関数のとき，$|x|<1$ で $f$ は $\\cos kx$ の定数倍で，$x>1$ で $Ce^{-\\kappa x}$ である．$f(-x)=f(x)$ なので，$x=1$ で $f,f'$ がつながることだけを考えればよく，それは $f'(1)=-\\kappa f(1)$，すなわち $-k\\sin k=-\\kappa\\cos k$ と同値である．$\\cos k=0$ とすると $\\sin k=0$ となって矛盾するので，条件は $\\boldsymbol{k\\tan k=\\kappa}$ である．奇関数のとき，$|x|<1$ で $\\sin kx$ の定数倍なので，条件は $\\boldsymbol{k\\cos k=-\\kappa\\sin k}$ である．\n\n(3) $a=\\sqrt{V_0}$ とすると，$0<k<a$，$\\kappa=\\sqrt{a^2-k^2}>0$ である．奇の条件では，$\\sin k=0$ なら $\\cos k=0$ となって矛盾するので，$-k\\cot k=\\kappa$ と書ける．$m$ を $0$ 以上の整数とし，$J_m=\\left(\\frac{m\\pi}2,\\frac{(m+1)\\pi}2\\right)$ とする．$\\kappa>0$ なので，偶の条件をみたす $k$ は $\\tan k>0$，すなわち $m$ が偶数の $J_m$ に，奇の条件をみたす $k$ は $\\cot k<0$，すなわち $m$ が奇数の $J_m$ に属する．\n\n$J_m$ の上で，$m$ が偶数のとき $\\Phi(k)=k\\tan k$，奇数のとき $\\Phi(k)=-k\\cot k$ とすると，$\\Phi$ は正の増加関数どうしの積なので増加し，左端で $0$ に，右端で $\\infty$ に近づく．一方，$\\kappa=\\sqrt{a^2-k^2}$ は減少する．$a\\le\\frac{m\\pi}2$ なら，$J_m$ に $k<a$ となる $k$ はない．$a>\\frac{m\\pi}2$ なら，$J_m$ の左端の近くで $\\Phi<\\kappa$ で，$k$ が $a$ と右端の小さいほうに近づくとき $\\Phi>\\kappa$ となるので，$\\Phi(k)=\\kappa$ となる $k$ がただ1つある．\n\nよって，固有値の個数は，$\\frac{m\\pi}2<\\sqrt{V_0}$ となる $0$ 以上の整数 $m$ の個数で，$\\boldsymbol{\\frac{2\\sqrt{V_0}}\\pi}$ \\textbf{以上の最小の整数}である．\n\n(4) $\\sqrt{V_0}\\le\\frac\\pi2$ のとき，固有値は1つで，$0<k<\\sqrt{V_0}$，$\\kappa=k\\tan k$ である．$V_0\\to+0$ のとき $k\\to0$ で，$\\frac\\kappa{k^2}=\\frac{\\tan k}k\\to1$ である．また，$k^2+\\kappa^2=V_0$ なので，$\\frac{k^2}{V_0}=\\frac{k^2}{k^2+\\kappa^2}=\\frac1{1+\\tan^2k}\\to1$ である．よって，$\\frac\\kappa{V_0}\\to1$ で，$\\frac{\\lambda(V_0)}{V_0^2}=-\\left(\\frac\\kappa{V_0}\\right)^2\\to\\boldsymbol{-1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(3) $k\\in(0,1)$ で $k\\tan k$ は単調増加，$\\sqrt{1-k^2}$ は単調減少．"
+   "tex": "(1) では，$\\lambda\\le-V_0$ のとき，$f^2$ が下に凸であることを使う．(3) では，$k$ の範囲を長さ $\\dfrac\\pi2$ の区間に分け，それぞれの区間で，条件の両辺の増減を比べる．"
   },
   "methods": [],
   "tags": [
@@ -3125,23 +3182,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "キルヒホッフ型の梁の方程式 $w''''-(-\\mu+\\int w'^2)w''=\\lambda\\sqrt{\\frac2\\pi}\\sin x$（$\\mu=2$）：解は $c\\sin x$ に限り $\\frac\\pi2c^3-c=\\lambda\\sqrt{\\frac2\\pi}$，$|\\lambda|<\\frac2{3\\sqrt3}$ で 3 個",
-  "topic": "キルヒホッフ型の梁の方程式 $w''''-(-\\mu+\\int w'^2)w''=\\lambda\\sqrt{\\frac2\\pi}\\sin x$（$\\mu=2$）：解は $c\\sin x$ に限り $\\frac\\pi2c^3-c=\\lambda\\sqrt{\\frac2\\pi}$，$|\\lambda|<\\frac2{3\\sqrt3}$ で 3 個",
+  "theme": "積分を係数に含む梁の方程式",
+  "topic": "積分を係数に含む梁の方程式",
   "statement": {
-   "tex": "$0<x<\\pi$ で $w''''-\\left(-\\mu+\\int_0^\\pi w'^2\\right)w''=\\lambda\\sqrt{\\frac2\\pi}\\sin x$，$w=w''=0$（$x=0,\\pi$）を $\\mu=2$ で考える．\n\\begin{enumerate}\n  \\item $w=\\sum c_k\\sin kx$ と展開し，$T=-\\mu+\\int w'^2$ とおくと $c_k(k^4+k^2T)=0$（$k\\ge2$）を示せ．\n  \\item $k\\ge2$ の成分は $0$ であることを示せ（$T=-k^2$ は $\\int w'^2\\ge0$ と矛盾）．\n  \\item $c=c_1$ が $\\frac\\pi2c^3-c=\\lambda\\sqrt{\\frac2\\pi}$ をみたすことを示し，解の個数を $\\lambda$ で分類せよ．\n\\end{enumerate}"
+   "tex": "$\\mu>0$，$\\lambda$ を実数とする．$[0,\\pi]$ で $C^4$ 級の関数 $w$ についての問題\n\\[w^{\\prime\\prime\\prime\\prime}-T\\,w^{\\prime\\prime}=\\lambda\\sin x,\\qquad T=-\\mu+\\int_0^\\pi w^\\prime(s)^2\\,ds,\\qquad w(0)=w(\\pi)=w^{\\prime\\prime}(0)=w^{\\prime\\prime}(\\pi)=0\\]\nを考える．$w$ の正弦級数を $w(x)=\\displaystyle\\sum_{k=1}^\\infty c_k\\sin kx$ とする．\n\\begin{enumerate}\n\\item $w$ が解なら，$k\\ge2$ で $(k^2+T)c_k=0$，また $(1+T)c_1=\\lambda$ であることを示せ．\n\\item $\\lambda=0$ のとき，解をすべて求めよ．解の個数を $\\mu$ で表せ．\n\\item $\\mu=2$ のとき，解は $c\\sin x$（$c$ は定数）の形に限ることを示し，解の個数を $\\lambda$ の値で分けて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\int w'^2=\\mu-k^2=2-k^2<0$ で不可能　(3) $|\\lambda|<\\frac2{3\\sqrt3}$ で 3 個，$=$ で 2 個，$>$ で 1 個"
+   "tex": "(1) 証明 (2) $w=0$ と，$k^2<\\mu$ となる正の整数 $k$ についての $w=\\pm\\dfrac1k\\sqrt{\\dfrac{2(\\mu-k^2)}\\pi}\\sin kx$．$k^2<\\mu$ となる正の整数 $k$ の個数を $N$ として $2N+1$ 個 (3) 証明，$|\\lambda|<\\dfrac23\\sqrt{\\dfrac2{3\\pi}}$ で3個，$|\\lambda|=\\dfrac23\\sqrt{\\dfrac2{3\\pi}}$ で2個，$|\\lambda|>\\dfrac23\\sqrt{\\dfrac2{3\\pi}}$ で1個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $g(c)=\\frac\\pi2c^3-c$ の極値 $\\mp\\frac23\\sqrt{\\frac2{3\\pi}}$ を $c=\\pm\\sqrt{\\frac2{3\\pi}}$ でとる．$\\lambda\\sqrt{\\frac2\\pi}$ と比較．"
+    "tex": "(1) 方程式に $\\sin kx$ を掛けて $0$ から $\\pi$ まで積分する．$w$ と $w''$ は両端で $0$ なので，部分積分から\n\\[\\int_0^\\pi w''\\sin kx\\,dx=-k^2\\int_0^\\pi w\\sin kx\\,dx=-\\frac{\\pi k^2}2c_k,\\qquad\\int_0^\\pi w''''\\sin kx\\,dx=\\frac{\\pi k^4}2c_k.\\]\nよって，$k^4c_k+Tk^2c_k$ は，$k=1$ のとき $\\lambda$，$k\\ge2$ のとき $0$ に等しい．$k^2$ で割って，示す式が得られる．\n\nまた，$w'$ の余弦級数 $\\sum_kkc_k\\cos kx$ についてのパーセバルの等式から\n\\[T=-\\mu+\\frac\\pi2\\sum_{k=1}^\\infty k^2c_k^2.\\tag{＊}\\]\n\n(2) $\\lambda=0$ なので，すべての $k\\ge1$ で $(k^2+T)c_k=0$．$w=0$ は解である．$w\\ne0$ なら，ある $c_k\\ne0$ で $T=-k^2$．このとき，$j\\ne k$ なら $j^2+T\\ne0$ なので $c_j=0$ で，$w=c_k\\sin kx$．（＊）から $-k^2=-\\mu+\\frac\\pi2k^2c_k^2$，すなわち $c_k^2=\\frac{2(\\mu-k^2)}{\\pi k^2}$．これが $0$ でない実数 $c_k$ をもつのは $k^2<\\mu$ のときである．逆に，これらは境界条件と方程式をみたす．よって，解は $\\boldsymbol{w=0}$ と\n\\[\\boldsymbol{w=\\pm\\frac1k\\sqrt{\\frac{2(\\mu-k^2)}\\pi}\\sin kx}\\qquad(k\\text{ は }k^2<\\mu\\text{ となる正の整数})\\]\nで，$k^2<\\mu$ となる正の整数の個数を $N$ とすると，$\\boldsymbol{2N+1}$ \\textbf{個}である．\n\n(3) $k\\ge2$ で $c_k\\ne0$ なら，(1) から $T=-k^2\\le-4$．しかし，（＊）から $T\\ge-\\mu=-2$ なので矛盾する．よって $w=c\\sin x$ で，（＊）から $T=-2+\\frac\\pi2c^2$．(1) の $(1+T)c=\\lambda$ は\n\\[h(c)=\\frac\\pi2c^3-c=\\lambda\\]\nとなる．逆に，これをみたす $c$ について $w=c\\sin x$ は解である．\n\n$h'(c)=\\frac{3\\pi}2c^2-1$ なので，$h$ は $c=-\\sqrt{\\frac2{3\\pi}}$ で極大値，$c=\\sqrt{\\frac2{3\\pi}}$ で極小値をとり，その値は $\\pm\\frac23\\sqrt{\\frac2{3\\pi}}$ である（$h(c)=c\\left(\\frac\\pi2c^2-1\\right)$，$\\frac\\pi2\\cdot\\frac2{3\\pi}=\\frac13$）．$c\\to\\pm\\infty$ で $h(c)\\to\\pm\\infty$ なので，解の個数は\n\\[\\boldsymbol{|\\lambda|<\\frac23\\sqrt{\\frac2{3\\pi}}}\\text{ で\\textbf{3個}},\\quad\\boldsymbol{|\\lambda|=\\frac23\\sqrt{\\frac2{3\\pi}}}\\text{ で\\textbf{2個}},\\quad\\boldsymbol{|\\lambda|>\\frac23\\sqrt{\\frac2{3\\pi}}}\\text{ で\\textbf{1個}}.\\]"
    }
   ],
   "idea": {
-   "tex": "(3) $g(c)=\\frac\\pi2c^3-c$ の極値 $\\mp\\frac23\\sqrt{\\frac2{3\\pi}}$ を $c=\\pm\\sqrt{\\frac2{3\\pi}}$ でとる．$\\lambda\\sqrt{\\frac2\\pi}$ と比較．"
+   "tex": "$T$ は $w$ によるが，1つの解については定数なので，方程式は定数係数の線形の方程式として扱える．$0$ でない $c_k$ があれば $T$ の値が決まるので，異なる $k$ の成分は共存しにくい．"
   },
   "methods": [],
   "tags": [
@@ -3454,23 +3511,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "周期境界条件での自己共役性：$(pu')'+u$ は $p(0)=p(1)$ が必要，原題の $p=x^2$ では $u=1$，$v=\\sin2\\pi x$ で $\\langle Lu,v\\rangle-\\langle u,Lv\\rangle=-2\\pi$；$p=1+x-x^2$ なら自己共役",
-  "topic": "周期境界条件での自己共役性：$(pu')'+u$ は $p(0)=p(1)$ が必要，原題の $p=x^2$ では $u=1$，$v=\\sin2\\pi x$ で $\\langle Lu,v\\rangle-\\langle u,Lv\\rangle=-2\\pi$；$p=1+x-x^2$ なら自己共役",
+  "theme": "周期境界条件と2階の微分作用素",
+  "topic": "周期境界条件と2階の微分作用素",
   "statement": {
-   "tex": "$L u=(p u')'+u$ を $[0,1]$ 上，周期境界条件 $u(0)=u(1)$，$u'(0)=u'(1)$ で考える．\n\\begin{enumerate}\n  \\item $\\langle Lu,v\\rangle-\\langle u,Lv\\rangle=\\big[p(u'v-uv')\\big]_0^1$ を示せ．\n  \\item $p=x^2$（$Lu=x^2u''+2xu'+u$）で $u=1$，$v=\\sin2\\pi x$ のとき (1) を計算し，自己共役でないことを示せ．\n  \\item $p=1+x-x^2$ なら自己共役であることを示せ．\n\\end{enumerate}"
+   "tex": "$p$ を $[0,1]$ の上の正の値をとる $C^1$ 級関数，$q$ を $[0,1]$ の上の連続関数（どちらも実数値）とし，$[0,1]$ の上の実数値 $C^2$ 級関数 $u$ に対し $Lu=(pu^\\prime)^\\prime+qu$ とおく．$\\langle u,v\\rangle=\\displaystyle\\int_0^1u(x)v(x)\\,dx$ とし，$u(0)=u(1)$，$u^\\prime(0)=u^\\prime(1)$ をみたす $C^2$ 級関数の全体を $\\mathcal D$ とする．\n\\begin{enumerate}\n\\item $\\langle Lu,v\\rangle-\\langle u,Lv\\rangle$ を，$p,u,v$ とその導関数の，$x=0,1$ での値で表せ．\n\\item すべての $u,v\\in\\mathcal D$ で $\\langle Lu,v\\rangle=\\langle u,Lv\\rangle$ が成り立つための，$p$ についての必要十分条件を求めよ．\n\\item $v$ を $C^2$ 級関数とする．すべての $u\\in\\mathcal D$ で $\\langle Lu,v\\rangle=\\langle u,Lv\\rangle$ が成り立つための，$v$ についての必要十分条件を求めよ．\n\\item $\\mathcal D^\\prime$ を，$u(0)=u(1)$，$p(0)u^\\prime(0)=p(1)u^\\prime(1)$ をみたす $C^2$ 級関数の全体とする．すべての $u,v\\in\\mathcal D^\\prime$ で $\\langle Lu,v\\rangle=\\langle u,Lv\\rangle$ であることを示せ．また，$u\\in\\mathcal D^\\prime$，$Lu=\\lambda u$，$v\\in\\mathcal D^\\prime$，$Lv=\\mu v$，$\\lambda\\ne\\mu$ なら，$\\langle u,v\\rangle=0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 部分積分 2 回　(2) $-2\\pi$　(3) $p(0)=p(1)=1$"
+   "tex": "(1) $p(1)\\{u'(1)v(1)-u(1)v'(1)\\}-p(0)\\{u'(0)v(0)-u(0)v'(0)\\}$ (2) $p(0)=p(1)$ (3) $p(0)v(0)=p(1)v(1)$，$p(0)v'(0)=p(1)v'(1)$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $-[x^2v']_0^1=-v'(1)=-2\\pi$．\n(3) 境界項は $p(1)(u'v-uv')(1)-p(0)(u'v-uv')(0)=0$．"
+    "tex": "(1) $qu$ の項は打ち消し合う．$(pu')'v-u(pv')'=\\{p(u'v-uv')\\}'$（右辺を微分すると，$pu'v'$ の項が打ち消し合う）なので\n\\[\\langle Lu,v\\rangle-\\langle u,Lv\\rangle=\\boldsymbol{p(1)\\{u'(1)v(1)-u(1)v'(1)\\}-p(0)\\{u'(0)v(0)-u(0)v'(0)\\}}.\\]\n\n(2) $u,v\\in\\mathcal D$ なら，(1) の値は $\\{p(1)-p(0)\\}\\{u'(0)v(0)-u(0)v'(0)\\}$ である．$p(0)=p(1)$ なら，つねに $0$ である．$u=1$，$v=\\sin2\\pi x$ はどちらも $\\mathcal D$ に属し，値は $-2\\pi\\{p(1)-p(0)\\}$ なので，つねに $0$ なら $p(0)=p(1)$．よって，条件は $\\boldsymbol{p(0)=p(1)}$．\n\n(3) $u\\in\\mathcal D$ なら，(1) の値は\n\\[u'(0)\\{p(1)v(1)-p(0)v(0)\\}-u(0)\\{p(1)v'(1)-p(0)v'(0)\\}\\]\nである．$u=1$ は $u(0)=1$，$u'(0)=0$，$u=\\sin2\\pi x$ は $u(0)=0$，$u'(0)=2\\pi$ をみたし，どちらも $\\mathcal D$ に属するので，すべての $u\\in\\mathcal D$ で値が $0$ になるのは，2つの $\\{\\ \\}$ がどちらも $0$ のとき，すなわち\n\\[\\boldsymbol{p(0)v(0)=p(1)v(1),\\qquad p(0)v'(0)=p(1)v'(1)}\\]\nのときである．\n\n(4) $u,v\\in\\mathcal D'$ なら，$p(1)u'(1)=p(0)u'(0)$，$v(1)=v(0)$ などから，(1) の値は\n\\[p(0)u'(0)v(0)-u(0)p(0)v'(0)-p(0)u'(0)v(0)+p(0)u(0)v'(0)=0\\]\nである．よって $\\langle Lu,v\\rangle=\\langle u,Lv\\rangle$．\n\n$Lu=\\lambda u$，$Lv=\\mu v$ なら，$\\lambda\\langle u,v\\rangle=\\langle Lu,v\\rangle=\\langle u,Lv\\rangle=\\mu\\langle u,v\\rangle$ で，$\\lambda\\ne\\mu$ だから $\\langle u,v\\rangle=0$．"
    }
   ],
   "idea": {
-   "tex": "(2) $-[x^2v']_0^1=-v'(1)=-2\\pi$．\n(3) 境界項は $p(1)(u'v-uv')(1)-p(0)(u'v-uv')(0)=0$．"
+   "tex": "部分積分をすると，差は両端の値だけで表される．$\\mathcal D$ の関数では，$u(0)$ と $u'(0)$ を自由に選べるので，それぞれの係数が $0$ になる条件を調べればよい．"
   },
   "methods": [],
   "tags": [
@@ -4206,23 +4263,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "狭義でないリャプノフ関数：原題の $\\dot x_3$ から $-x_3^3$ を除くと $\\dot V=-2x_1^4-4x_2^4$ で $x_3$ 軸上 0，ラサールで $x_3$ 軸は固定点の集合，漸近安定でない",
-  "topic": "狭義でないリャプノフ関数：原題の $\\dot x_3$ から $-x_3^3$ を除くと $\\dot V=-2x_1^4-4x_2^4$ で $x_3$ 軸上 0，ラサールで $x_3$ 軸は固定点の集合，漸近安定でない",
+  "theme": "平衡点が直線をなす3次元の微分方程式",
+  "topic": "平衡点が直線をなす3次元の微分方程式",
   "statement": {
-   "tex": "$\\dot x_1=-2x_2+x_2x_3-x_1^3$，$\\dot x_2=x_1-x_1x_3-x_2^3$，$\\dot x_3=x_1x_2$ とする．\n\\begin{enumerate}\n  \\item $V=x_1^2+2x_2^2+x_3^2$ で $\\dot V$ を求めよ．\n  \\item 原点がリャプノフ安定であることを示せ．\n  \\item 原点が漸近安定でないことを示せ．\n\\end{enumerate}"
+   "tex": "微分方程式\n\\[\\frac{dx_1}{dt}=-2x_2+x_2x_3-x_1^3,\\qquad\\frac{dx_2}{dt}=x_1-x_1x_3-x_2^3,\\qquad\\frac{dx_3}{dt}=x_1x_2\\]\nを考え，$V=x_1^2+2x_2^2+x_3^2$ とおく．平衡点での右辺のヤコビ行列が，実部が正の固有値をもつなら，その平衡点は安定でないことを用いてよい．\n\\begin{enumerate}\n\\item 平衡点をすべて求めよ．また，解に沿う $\\dfrac{dV}{dt}$ を求め，どの初期値についても，解はすべての $t\\ge0$ で存在することを示せ．\n\\item 原点は安定であるが，漸近安定でないことを示せ．\n\\item どの解についても，$t\\to\\infty$ で，$x_1(t)\\to0$，$x_2(t)\\to0$ で，$x_3(t)$ はある値に収束することを示せ．\n\\item $1<c<2$ のとき，平衡点 $(0,0,c)$ は安定でないことを示せ．また，$x_1^2+2x_2^2+x_3^2<1$ をみたす点から出発する解は，$1\\le c\\le2$ となる平衡点 $(0,0,c)$ には収束しないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-2x_1^4-4x_2^4$　(2) $\\dot V\\le0$　(3) $x_3$ 軸の各点が固定点"
+   "tex": "(1) 平衡点は $(0,0,c)$（$c$ は任意の実数），$\\dfrac{dV}{dt}=-2x_1^4-4x_2^4$，証明 (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $x_1=x_2=0$ で右辺がすべて 0．"
+    "tex": "(1) $x_1x_2=0$ とする．$x_1=0$ なら，2番目の式から $x_2^3=0$．$x_2=0$ なら，1番目の式から $x_1^3=0$．どちらでも $x_1=x_2=0$ で，逆に，このとき右辺はすべて $0$ である．よって，平衡点は $\\boldsymbol{(0,0,c)}$（$c$ は任意の実数）である．また\n\\[\\frac{dV}{dt}=2x_1(-2x_2+x_2x_3-x_1^3)+4x_2(x_1-x_1x_3-x_2^3)+2x_3x_1x_2=\\boldsymbol{-2x_1^4-4x_2^4}\\le0.\\]\nよって，解は，存在する限り，有界閉集合 $V\\le V(0)$ にとどまるので，すべての $t\\ge0$ で存在する．\n\n(2) $|x|^2\\le V\\le2|x|^2$ なので，$\\varepsilon>0$ に対し，$|x(0)|<\\frac\\varepsilon{\\sqrt2}$ なら，$t\\ge0$ で $|x(t)|^2\\le V(0)\\le2|x(0)|^2<\\varepsilon^2$．よって，原点は安定である．原点のどれほど近くにも，平衡点 $(0,0,c)$（$c\\ne0$）があり，そこから出発する解は原点に収束しないので，漸近安定でない．\n\n(3) (1) から，$T>0$ で $\\int_0^T(2x_1^4+4x_2^4)dt=V(0)-V(T)\\le V(0)$ なので，$\\varphi=2x_1^4+4x_2^4$ の $[0,\\infty)$ での積分は収束する．解は有界なので，方程式から $x_1,x_2$ の導関数も有界で，ある定数 $M>0$ により $|\\varphi'|\\le M$．\n\n$\\varphi(t)\\to0$ でないとすると，ある $\\varepsilon>0$ と，$t_k\\to\\infty$ で $\\varphi(t_k)\\ge\\varepsilon$ となる列がある．$t_{k+1}\\ge t_k+\\frac\\varepsilon{2M}$ となるように選べる．$t_k\\le t\\le t_k+\\frac\\varepsilon{2M}$ では $\\varphi(t)\\ge\\frac\\varepsilon2$ なので，積分は $\\sum_k\\frac{\\varepsilon^2}{4M}=\\infty$ となり，矛盾する．よって $x_1(t)\\to0$，$x_2(t)\\to0$．\n\n$V$ は減少し，$0$ 以上なので，ある $V_\\infty\\ge0$ に収束し，$x_3(t)^2=V-x_1^2-2x_2^2\\to V_\\infty$．$V_\\infty=0$ なら $x_3(t)\\to0$．$V_\\infty>0$ なら，$t$ が大きいとき $x_3(t)\\ne0$ で，連続だから符号は一定なので，$x_3(t)$ は $\\sqrt{V_\\infty}$ か $-\\sqrt{V_\\infty}$ に収束する．\n\n(4) $(0,0,c)$ でのヤコビ行列は\n\\[\\begin{pmatrix}0&c-2&0\\\\1-c&0&0\\\\0&0&0\\end{pmatrix}\\]\nで，固有値は，$0$ と，$\\lambda^2=(c-2)(1-c)$ の2つの解である．$1<c<2$ なら，$(c-2)(1-c)>0$ なので，正の固有値をもち，安定でない．\n\n$V(0)<1$ とする．解が $(0,0,c)$ に収束すれば，$V$ は減少するので，$c^2=\\lim V(t)\\le V(0)<1$．よって $|c|<1$ で，$1\\le c\\le2$ となることはない．"
    }
   ],
   "idea": {
-   "tex": "(3) $x_1=x_2=0$ で右辺がすべて 0．"
+   "tex": "$V$ は減少し，その減少量は $x_1^4$ と $x_2^4$ の積分で表される．積分が有限で，関数の変化の速さが有界なら，関数は $0$ に収束する．"
   },
   "methods": [],
   "tags": [
@@ -4535,23 +4592,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "中心多様体による縮約：$\\dot x=\\mu x+xy$，$\\dot y=-y+x^2$ で $y=x^2+\\dots$，縮約系 $\\dot x=\\mu x+x^3$ で亜臨界ピッチフォーク",
-  "topic": "中心多様体による縮約：$\\dot x=\\mu x+xy$，$\\dot y=-y+x^2$ で $y=x^2+\\dots$，縮約系 $\\dot x=\\mu x+x^3$ で亜臨界ピッチフォーク",
+  "theme": "$\\dot x=\\mu x+xy,\\ \\dot y=-y+x^2$ の平衡点",
+  "topic": "$\\dot x=\\mu x+xy,\\ \\dot y=-y+x^2$ の平衡点",
   "statement": {
-   "tex": "$\\dot x=\\mu x+xy$，$\\dot y=-y+x^2$ とする．\n\\begin{enumerate}\n  \\item $\\mu=0$ の中心多様体を 2 次まで求めよ．\n  \\item 縮約系を求めよ．\n  \\item 分岐の種類を判定せよ．\n\\end{enumerate}"
+   "tex": "実数 $\\mu$ に対し，微分方程式 $\\dfrac{dx}{dt}=\\mu x+xy$，$\\dfrac{dy}{dt}=-y+x^2$ を考える．平衡点でのヤコビ行列の固有値の実部がすべて負なら漸近安定で，実部が正の固有値があれば安定でないことを用いてよい．(3) では，$\\mu=0$ のとき，原点の近くで，$h(0)=h^\\prime(0)=0$ をみたす $C^6$ 級の関数 $h$ により $y=h(x)$ と表され，解に沿って不変な曲線（中心多様体）があることを用いてよい．\n\\begin{enumerate}\n\\item 平衡点をすべて求めよ．\n\\item $\\mu\\ne0$ のとき，それぞれの平衡点について，漸近安定か，安定でないかを調べよ．\n\\item $\\mu=0$ のとき，$h(x)$ を $4$ 次の項まで求め，中心多様体の上での $x$ のみたす微分方程式を $5$ 次の項まで求めよ．\n\\item $\\mu=0$ のとき，原点は安定でないことを，(3) を使わずに，領域 $\\left\\{0<x<1,\\ y\\ge\\dfrac{x^2}2\\right\\}$ の中の解を調べて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y=x^2+O(x^4)$　(2) $\\dot x=\\mu x+x^3$　(3) 亜臨界ピッチフォーク"
+   "tex": "(1) $\\mu\\ge0$ のとき $(0,0)$ だけ，$\\mu<0$ のとき $(0,0)$ と $(\\pm\\sqrt{-\\mu},-\\mu)$ (2) $(0,0)$ は，$\\mu<0$ で漸近安定，$\\mu>0$ で安定でない．$(\\pm\\sqrt{-\\mu},-\\mu)$ は安定でない (3) $h(x)=x^2-2x^4+\\cdots$，$\\dfrac{dx}{dt}=x^3-2x^5+\\cdots$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $h'(x)\\dot x=-h+x^2$ で $h=x^2$．"
+    "tex": "(1) $x(\\mu+y)=0$，$y=x^2$ である．$x=0$ なら $y=0$．$x\\ne0$ なら $y=-\\mu=x^2$ で，$\\mu<0$ のときだけ解がある．よって，$\\boldsymbol{\\mu\\ge0}$ \\textbf{のとき} $\\boldsymbol{(0,0)}$ \\textbf{だけ}，$\\boldsymbol{\\mu<0}$ \\textbf{のとき} $\\boldsymbol{(0,0)}$ \\textbf{と} $\\boldsymbol{(\\pm\\sqrt{-\\mu},-\\mu)}$ である．\n\n(2) ヤコビ行列は $\\begin{pmatrix}\\mu+y&x\\\\2x&-1\\end{pmatrix}$．$(0,0)$ では固有値は $\\mu,-1$ なので，$\\boldsymbol{\\mu<0}$ \\textbf{で漸近安定}，$\\boldsymbol{\\mu>0}$ \\textbf{で安定でない}．$\\mu<0$ のとき，$(\\pm\\sqrt{-\\mu},-\\mu)$ では，行列は $\\begin{pmatrix}0&x\\\\2x&-1\\end{pmatrix}$ で，行列式は $-2x^2=2\\mu<0$ なので，正の固有値と負の固有値をもち，\\textbf{安定でない}．\n\n(3) $y=h(x)$ が不変であることから，$h'(x)\\cdot xh(x)=-h(x)+x^2$．$h(x)=ax^2+bx^3+cx^4+\\cdots$ とすると，左辺は $2a^2x^4+\\cdots$ なので，係数を比べて $a=1$，$b=0$，$c=-2a^2=-2$．よって $\\boldsymbol{h(x)=x^2-2x^4+\\cdots}$ で，$\\frac{dx}{dt}=xh(x)$ から $\\boldsymbol{\\frac{dx}{dt}=x^3-2x^5+\\cdots}$．\n\n（$\\mu$ が $0$ に近いとき，$\\mu<0$ では，漸近安定な原点の近くに，安定でない2つの平衡点があり，$\\mu\\to-0$ で原点に集まって，原点の安定性が失われる．）\n\n(4) $D=\\left\\{0<x<1,\\ y\\ge\\frac{x^2}2\\right\\}$ とし，$w=y-\\frac{x^2}2$ とおく．$\\mu=0$ では\n\\[\\frac{dw}{dt}=-y+x^2-x\\cdot xy=x^2-(1+x^2)y.\\]\n$w=0$，$0<x<1$ では，$\\frac{dw}{dt}=x^2-(1+x^2)\\frac{x^2}2=\\frac{x^2(1-x^2)}2>0$．よって，$D$ の点から出発する解は，$0<x<1$ である限り，$w\\ge0$ をみたし続ける（$w$ が $0$ になる瞬間には増加しているので，負になれない）．このとき\n\\[\\frac{dx}{dt}=xy\\ge\\frac{x^3}2>0\\]\nなので，$x$ は増加し，$x(t)\\ge x(0)$，$\\frac{dx}{dt}\\ge\\frac{x(0)^3}2$ となる．また，$x<1$ の間は $\\frac{dy}{dt}\\le1-y$ なので，$y$ は有界で，解は存在し続ける．したがって，解は有限の時刻に $x=1$ に達する．$D$ の点は原点のどれほど近くにもあるので，原点は安定でない．"
    }
   ],
   "idea": {
-   "tex": "(1) $h'(x)\\dot x=-h+x^2$ で $h=x^2$．"
+   "tex": "(4) では，領域の境界 $y=\\frac{x^2}2$ の上で，解が領域の内側に向かうことを示す．領域の中では $x$ が増加し，$1$ に達するまで領域から出ない．"
   },
   "methods": [],
   "tags": [
@@ -5191,25 +5248,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-05",
-  "level": 3,
+  "level": 2,
   "minutes": 35,
-  "theme": "変数係数方程式の定数変化法による特解",
-  "topic": "変数係数方程式の定数変化法による特解",
+  "theme": "変数係数の2階方程式と定数変化法",
+  "topic": "変数係数の2階方程式と定数変化法",
   "statement": {
-   "tex": "$t>0$ で $Ly=y''-\\left(1+\\frac1t\\right)y'+\\frac1ty$ とする．\n\\begin{enumerate}\n\\item $y_1=e^t$，$y_2=t+1$ が $Ly=0$ の基本解であることを確かめ，ロンスキアンを求めてアーベルの公式と照合せよ．\n\\item 定数変化法で $Ly=te^t$ の特解を求めよ．\n\\item $\\frac12(t-1)e^t$ は特解でないことを確かめよ．\n\\end{enumerate}"
+   "tex": "$t>0$ で $Ly=y''-\\left(1+\\dfrac1t\\right)y'+\\dfrac1ty$ とする．\n\\begin{enumerate}\n\\item $y_1=e^t$，$y_2=t+1$ が $Ly=0$ の基本解であることを確かめ，ロンスキアン $W=y_1y_2'-y_1'y_2$ を求めてアーベルの公式と照合せよ．\n\\item 定数変化法で $Ly=te^t$ の特解を1つ求めよ．\n\\item ある人が (2) の答えとして $y=\\frac12(t-1)e^t$ を得た．$Ly$ を計算して，これが正しいかどうかを判定せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 直接代入で確認．$W=e^t\\cdot1-e^t(t+1)=-te^t$．アーベル：$W'=(1+\\frac1t)W$ の解 $Cte^t$ と一致．　(2) $y_p=-y_1\\int\\frac{y_2f}{W}+y_2\\int\\frac{y_1f}{W}=e^t(\\frac{t^2}2+t)-(t+1)e^t$ から斉次解を除き $y_p=\\frac12t^2e^t$．　(3) $L[\\frac12(t-1)e^t]=\\frac{-2t^2+t-1}{2t}e^t\\ne te^t$．"
+   "tex": "(1) $W=-te^t$ (2) $y_p=\\frac12t^2e^t$ (3) $Ly=\\dfrac{(t-1)e^t}{2t}\\ne te^t$ なので正しくない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$y_p=\\int\\frac{y_1(s)y_2(t)-y_1(t)y_2(s)}{W(s)}f(s)\\,ds$ を計算し，最後に必ず代入で確かめる．"
+    "tex": "(1) $y_1=e^t$：$Ly_1=e^t\\left(1-1-\\frac1t+\\frac1t\\right)=0$．$y_2=t+1$：$Ly_2=0-\\left(1+\\frac1t\\right)+\\frac{t+1}t=0$．ロンスキアンは\n\\[W=e^t\\cdot1-e^t(t+1)=\\boldsymbol{-te^t}.\\]\n$t>0$ で $W\\ne0$ なので，$y_1,y_2$ は一次独立で基本解である．アーベルの公式では，$y''+py'+qy=0$ のとき $W'=-pW$．ここでは $p=-\\left(1+\\frac1t\\right)$ なので $W'=\\left(1+\\frac1t\\right)W$，$W=Ce^{t+\\log t}=Cte^t$ となり，$C=-1$ として一致する．\n\n(2) $y''$ の係数が $1$ なので，右辺 $f=te^t$ に対して\n\\[y_p=-y_1\\int\\frac{y_2f}W\\,dt+y_2\\int\\frac{y_1f}W\\,dt.\\]\n$\\dfrac{y_2f}W=\\dfrac{(t+1)te^t}{-te^t}=-(t+1)$，$\\dfrac{y_1f}W=\\dfrac{e^t\\cdot te^t}{-te^t}=-e^t$ だから\n\\[y_p=e^t\\left(\\frac{t^2}2+t\\right)-(t+1)e^t=\\left(\\frac{t^2}2-1\\right)e^t.\\]\n$-e^t$ は斉次方程式の解なので除いてよく，$\\boldsymbol{y_p=\\frac12t^2e^t}$ も特解である．\n\n\\textbf{検算}　$y_p'=\\left(t+\\frac{t^2}2\\right)e^t$，$y_p''=\\left(1+2t+\\frac{t^2}2\\right)e^t$ より\n\\[Ly_p=e^t\\left[1+2t+\\frac{t^2}2-\\left(t+\\frac{t^2}2\\right)-\\left(1+\\frac t2\\right)+\\frac t2\\right]=te^t.\\]\n\n(3) $y=\\frac12(t-1)e^t$ のとき $y'=\\frac12te^t$，$y''=\\frac12(t+1)e^t$．よって\n\\[Ly=\\frac{e^t}2\\left[(t+1)-\\left(1+\\frac1t\\right)t+\\frac{t-1}t\\right]=\\frac{e^t}2\\left[(t+1)-(t+1)+\\frac{t-1}t\\right]=\\boldsymbol{\\frac{(t-1)e^t}{2t}}.\\]\nこれが $te^t$ に等しいとすると $t-1=2t^2$ だが，$2t^2-t+1$ の判別式は $1-8<0$ なので，どの $t>0$ でも等しくない．よって $y$ は解でない．"
    }
   ],
   "idea": {
-   "tex": "$y_p=\\int\\frac{y_1(s)y_2(t)-y_1(t)y_2(s)}{W(s)}f(s)\\,ds$ を計算し，最後に必ず代入で確かめる．"
+   "tex": "非斉次方程式の解は，斉次方程式の基本解の係数を関数に変えて求められる．最後の代入による検算まで含めて解答である．"
   },
   "methods": [],
   "tags": [
@@ -5227,7 +5284,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false
@@ -5475,23 +5532,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "有理関数係数の二階方程式：基本解・特解・有界解",
-  "topic": "有理関数係数の二階方程式：基本解・特解・有界解",
+  "theme": "変数変換で定数係数になる微分方程式",
+  "topic": "変数変換で定数係数になる微分方程式",
   "statement": {
-   "tex": "$t>1$ で $y''+\\dfrac{2t}{t^2-1}y'-\\dfrac{4}{(t^2-1)^2}y=g(t)$ を考える．\n\\begin{enumerate}\n\\item $g=0$ のとき $y_1=\\frac{t+1}{t-1}$，$y_2=\\frac{t-1}{t+1}$ が基本解であることを確かめ，ロンスキアンを求めよ．\n\\item $g\\equiv1$ の特解を求めよ．\n\\item $g\\equiv1$ で，$t\\to1^+$ で有界かつ $y(3)=0$ を満たす解を求めよ．\n\\end{enumerate}"
+   "tex": "$t>1$ で，微分方程式 $y''+\\dfrac{2t}{t^2-1}y'-\\dfrac4{(t^2-1)^2}y=g(t)$ を考える．\n\\begin{enumerate}\n\\item $s=\\dfrac12\\log\\dfrac{t-1}{t+1}$ とおいて，$y$ を $s$ の関数とみた微分方程式を求めよ．また，$g=0$ のときの一般解を求めよ．\n\\item $g(t)=1$ のときの一般解を求めよ．\n\\item $g(t)=1$ のとき，$t\\to1+0$ で有界で，$y(3)=0$ をみたす解を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 代入で確認．$W=y_1y_2'-y_1'y_2=\\frac{4}{t^2-1}$．　(2) $y_p=\\frac{t^2-1}{6}$．　(3) $y_1$ は $t\\to1^+$ で発散するので $y=\\frac{t^2-1}6+C\\frac{t-1}{t+1}$，$y(3)=0$ より $C=-\\frac83$．"
+   "tex": "(1) $\\dfrac{d^2y}{ds^2}-4y=(t^2-1)^2g(t)$，$y=C_1\\dfrac{t+1}{t-1}+C_2\\dfrac{t-1}{t+1}$ (2) $y=\\dfrac{t^2-1}6+C_1\\dfrac{t+1}{t-1}+C_2\\dfrac{t-1}{t+1}$ (3) $y=\\dfrac{t^2-1}6-\\dfrac{8(t-1)}{3(t+1)}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sigma=\\int\\frac{dt}{t^2-1}$ とおくと方程式は $y_{\\sigma\\sigma}-4y=(t^2-1)^2g$ となり，基本解は $e^{\\pm2\\sigma}$．"
+    "tex": "(1) $\\frac{ds}{dt}=\\frac12\\left(\\frac1{t-1}-\\frac1{t+1}\\right)=\\frac1{t^2-1}$ なので，$\\frac{dy}{ds}=(t^2-1)y'$．もう一度 $s$ で微分して\n\\[\\frac{d^2y}{ds^2}=(t^2-1)\\{(t^2-1)y'\\}'=(t^2-1)^2\\left(y''+\\frac{2t}{t^2-1}y'\\right).\\]\nよって，方程式の両辺に $(t^2-1)^2$ を掛けて\n\\[\\boldsymbol{\\frac{d^2y}{ds^2}-4y=(t^2-1)^2g(t)}.\\]\n（$e^{2s}=\\frac{t-1}{t+1}$ から $t=\\frac{1+e^{2s}}{1-e^{2s}}$，$(t^2-1)^2=\\frac{16e^{4s}}{(1-e^{2s})^4}$ なので，右辺は $s$ だけでも書ける．）\n\n$g=0$ のとき，一般解は $y=C_1e^{-2s}+C_2e^{2s}$．$e^{2s}=\\frac{t-1}{t+1}$ なので\n\\[\\boldsymbol{y=C_1\\frac{t+1}{t-1}+C_2\\frac{t-1}{t+1}}.\\]\n\n(2) $y=A(t^2-1)$ とすると，$\\{(t^2-1)y'\\}'=A(2t^3-2t)'=A(6t^2-2)$ なので\n\\[\\frac{d^2y}{ds^2}-4y=A(t^2-1)(6t^2-2-4)=6A(t^2-1)^2.\\]\n$A=\\frac16$ とすれば，$g=1$ の解になる．よって，一般解は\n\\[\\boldsymbol{y=\\frac{t^2-1}6+C_1\\frac{t+1}{t-1}+C_2\\frac{t-1}{t+1}}.\\]\n\n(3) $t\\to1+0$ のとき，$\\frac{t+1}{t-1}\\to\\infty$ で，ほかの2項は $0$ に収束するので，有界である条件は $C_1=0$ である．$y(3)=\\frac86+\\frac{C_2}2=0$ から $C_2=-\\frac83$．したがって\n\\[\\boldsymbol{y=\\frac{t^2-1}6-\\frac{8(t-1)}{3(t+1)}}.\\]"
    }
   ],
   "idea": {
-   "tex": "$\\sigma=\\int\\frac{dt}{t^2-1}$ とおくと方程式は $y_{\\sigma\\sigma}-4y=(t^2-1)^2g$ となり，基本解は $e^{\\pm2\\sigma}$．"
+   "tex": "左辺のはじめの2項は $\\frac1{t^2-1}\\{(t^2-1)y'\\}'$ とまとまる．$(t^2-1)\\frac d{dt}$ を新しい変数での微分とみなせるように $s$ をとると，定数係数の方程式に変わる．"
   },
   "methods": [],
   "tags": [
@@ -6133,23 +6190,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "不連続な右辺 $f=k\\cdot\\mathbf 1_{|x|\\le|t|}$：$k$ による一意存在と非存在の分岐",
-  "topic": "不連続な右辺 $f=k\\cdot\\mathbf 1_{|x|\\le|t|}$：$k$ による一意存在と非存在の分岐",
+  "theme": "右辺が不連続な微分方程式",
+  "topic": "右辺が不連続な微分方程式",
   "statement": {
-   "tex": "$k>0$ を定数とし，\n\\[ f_k(t,x)=\\begin{cases}k & (|x|\\le|t|)\\\\ 0 & (|x|>|t|)\\end{cases} \\]\nとおく．$\\dfrac{dx}{dt}=f_k(t,x)$，$x(0)=0$ の（$t=0$ を内部に含む区間上の）微分可能な解を考える．\n\\begin{enumerate}\n\\item $f_k$ は原点のどの近傍でも連続でないことを確かめ，$0<k<1$ ならば解は $x=kt$ ただ一つであることを示せ．\n\\item $k=1$ のときも解は $x=t$ ただ一つであることを示せ．\n\\item $k>1$ のときは解が存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "$k>0$ を定数とし，$|x|\\le|t|$ のとき $f(t,x)=k$，$|x|>|t|$ のとき $f(t,x)=0$ とおく．区間 $I$ の上の関数 $x(t)$ が $x^\\prime=f(t,x)$ の解であるとは，$I$ のすべての点で微分可能（$I$ の端点では片側の微分）で，方程式をみたすことをいう．\n\\begin{enumerate}\n\\item $0<k\\le1$ とする．$x(0)=0$ をみたす，$\\mathbb R$ の上の解をすべて求めよ．\n\\item $k>1$ とする．$x(0)=0$ をみたす解は，$0$ を内部に含むどの区間の上にもないことを示せ．\n\\item $x(0)=1$ をみたす解について，$0$ を含む開区間で，その上に解があるものの中で最大のものを，$k>0$ のそれぞれについて求めよ．\n\\item $t\\ge0$ の有界な区間の上で絶対連続な関数 $x(t)$ で，$x(0)=1$ と，ほとんどすべての $t\\ge0$ で $x^\\prime(t)=f(t,x(t))$ をみたすものがあるための，$k$ の条件を求めよ．また，そのときの $x(t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x'(0)=f_k(0,0)=k$ より $x(t)/t\\to k<1$．よって $0<|t|<\\delta$ で $|x|<|t|$，そこで $x'=k$ だから $x=kt$．$x=kt$ は $t\\ne0$ で錐の内部にあり $f_k$ はその近傍で定数 $k$ なので，局所一意性が続き全区間で $x=kt$　(2) $x(t_1)\\ne t_1$ となる $t_1>0$ があれば $s=\\sup\\{t<t_1: x(t)=t\\}$ とおく．$(s,t_1]$ で $x>t$ なら $x'=0$ で $x\\equiv s<t$ となり矛盾．$x<t$ なら $s$ の右近くで $|x|<t$ だから $x'=1$，よって $x=t$ となり矛盾．$t<0$ も同様で，解は $x=t$ のみ　(3) $x'(0)=k$ より小さい $t>0$ で $x(t)>t$，そこで $x'=0$ だから $x$ は $(0,\\delta)$ で定数，連続性から $0$ となり $x(t)>t>0$ と矛盾"
+   "tex": "(1) $x(t)=kt$ (2) 証明 (3) $k$ によらず $(-1,1)$ (4) $0<k\\le1$．$x(t)=1$（$0\\le t\\le1$），$x(t)=1+k(t-1)$（$t\\ge1$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x'(0)=f(0,0)=k$ で解の傾きが決まり，それが錐 $|x|\\le|t|$ の内側を向くか外側を向くかで結果が分かれる．"
+    "tex": "(1) $x$ を解とすると，$x'$ の値は $0$ か $k$ なので，平均値の定理から，$|x(t)|=|x(t)-x(0)|\\le k|t|\\le|t|$ である．よって，すべての $t$ で $x'(t)=k$ となり，$\\boldsymbol{x(t)=kt}$ である．逆に，$|kt|\\le|t|$ なので，これは解である．\n\n(2) 解があるとすると，$x'(0)=f(0,0)=k>1$ なので，ある $\\eta>0$ について，$0<t<\\eta$ で $x(t)>t>0$ である．そこでは $x'=0$ なので，$x$ は $(0,\\eta)$ で一定で，$0$ での連続性から $x(t)=0$ となり，矛盾する．\n\n(3) $x(0)=1$ をみたす解を考える．$0<t_1<1$ とし，$[0,t_1]$ の上で，$x'\\ge0$ から $x(t)\\ge1>t$ なので，$x'=0$，$x(t)=1$ である．$-1<t_1<0$ のとき，$[t_1,0]$ で $x(t)=1$ であることを示す．$x(t)=1$ でない $t\\in[t_1,0]$ があるとし，$\\tau$ を，$[\\tau,0]$ で $x=1$ となる最小の数とすると，$t_1<\\tau\\le0$ で，$x(\\tau)=1>|\\tau|$ だから，$\\tau$ の近くで $x(t)>|t|$，$x'=0$，$x=1$ となって，$\\tau$ のとり方に反する．よって，$(-1,1)$ では $x(t)=1$ で，これは解である．\n\n$1$ を内部に含む区間に解があれば，連続性から $x(1)=1$ で，$x'(1)=f(1,1)=k$ だが，$t<1$ では $x(t)=1$ なので，左からの微分係数は $0$ となって矛盾する．$-1$ を内部に含む区間でも，$x(-1)=1$，$f(-1,1)=k$ で，右からの微分係数は $0$ だから，同じである．よって，最大の開区間は，$k$ によらず $\\boldsymbol{(-1,1)}$ である．\n\n(4) $x'\\ge0$（ほとんどすべての $t$）なので $x(t)\\ge1$ で，$0\\le t<1$ では $x(t)>t$，$x'=0$ から，$0\\le t\\le1$ で $x(t)=1$ である．\n\n$0<k\\le1$ とする．$t\\ge1$ で $x(t)=1+\\int_1^tx'd\\tau\\le1+k(t-1)\\le t$ なので，$|x|\\le|t|$，$x'=k$（ほとんどすべての $t$）で，$x(t)=1+k(t-1)$ である．逆に，これは条件をみたす．\n\n$k>1$ とし，$x$ があるとする．$w(t)=x(t)-t$（$t\\ge1$）とすると $w(1)=0$ である．$x\\ge1>0$ なので，ほとんどすべての $t$ で，$w>0$ なら $w'=-1$，$w\\le0$ なら $w'=k-1>0$ である．よって，ほとんどすべての $t$ で $(w^2)'=2ww'\\le0$ で，$w^2$ は絶対連続だから，$w^2\\le w(1)^2=0$，すなわち $w=0$ である．ところが，$w=0$ では $w'=k-1\\ne0$ のはずで，矛盾する．したがって，条件は $\\boldsymbol{0<k\\le1}$ で，$\\boldsymbol{x(t)=1}$（$\\boldsymbol{0\\le t\\le1}$），$\\boldsymbol{x(t)=1+k(t-1)}$（$\\boldsymbol{t\\ge1}$）である．"
    }
   ],
   "idea": {
-   "tex": "$x'(0)=f(0,0)=k$ で解の傾きが決まり，それが錐 $|x|\\le|t|$ の内側を向くか外側を向くかで結果が分かれる．"
+   "tex": "(1) では，$0\\le x^\\prime\\le k$ から，$|x(t)|\\le|t|$ を導く．(4) では，$t>1$ で $x(t)-t$ の符号と，その導関数の符号を比べる．"
   },
   "methods": [],
   "tags": [
@@ -7496,23 +7553,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "フロケ変換による定係数化とマルクス・山辺の例（瞬間固有値が安定でも解が増大する）",
-  "topic": "フロケ変換による定係数化とマルクス・山辺の例（瞬間固有値が安定でも解が増大する）",
+  "theme": "周期的な係数をもつ線形方程式の安定性",
+  "topic": "周期的な係数をもつ線形方程式の安定性",
   "statement": {
-   "tex": "$A(t)=\\begin{pmatrix}-1+\\frac32\\cos^2t & 1-\\frac32\\cos t\\sin t\\\\ -1-\\frac32\\sin t\\cos t & -1+\\frac32\\sin^2t\\end{pmatrix}$ とし，$x'=A(t)x$ を考える（$A$ は周期 $\\pi$，したがって周期 $2\\pi$ でもある）．\n\\begin{enumerate}\n\\item 各 $t$ で $A(t)$ の固有値は $t$ によらず実部が負であることを示せ．\n\\item $R(t)=\\begin{pmatrix}\\cos t&\\sin t\\\\-\\sin t&\\cos t\\end{pmatrix}$ とし $x=R(t)y$ とおくとき，$y$ のみたす方程式が定係数系 $y'=By$ になることを示し $B$ を求めよ．\n\\item 周期 $2\\pi$ に関するモノドロミー行列の固有値（特性乗数）を求め，$t\\to\\infty$ で非有界な解が存在することを示せ．\n\\end{enumerate}"
+   "tex": "$a$ を実数とし\n\\[A(t)=\\begin{pmatrix}-1+a\\cos^2t&1-a\\cos t\\sin t\\\\-1-a\\cos t\\sin t&-1+a\\sin^2t\\end{pmatrix}\\]\nとおき，微分方程式 $x^\\prime=A(t)x$（$x(t)\\in\\mathbb R^2$）を考える．$|x|$ はユークリッドの長さとする．\n\\begin{enumerate}\n\\item すべての $t$ で，$A(t)$ の固有値の実部がすべて負となるための，$a$ の条件を求めよ．\n\\item $R(t)=\\begin{pmatrix}\\cos t&\\sin t\\\\-\\sin t&\\cos t\\end{pmatrix}$ とし，$x=R(t)y$ とおく．$y$ のみたす微分方程式を求めよ．\n\\item すべての解が $t\\to\\infty$ で $0$ に近づくための，$a$ の条件を求めよ．また，(1) の条件をみたすが，$t\\ge0$ で有界でない解があるための，$a$ の条件を求めよ．\n\\item $B(t)$ を，$t\\ge0$ で連続な，実数を成分とする $n$ 次の正方行列とし，対称行列 $\\dfrac12\\{B(t)+\\,^tB(t)\\}$ の最大の固有値を $\\mu(t)$ とする．$x^\\prime=B(t)x$ の解は $|x(t)|\\le|x(0)|\\exp\\displaystyle\\int_0^t\\mu(\\tau)d\\tau$（$t\\ge0$）をみたすことを示せ．また，$B(t)=A(t)$ のときの $\\mu(t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{tr}A=-\\frac12$，$\\det A=\\frac12$ より固有方程式 $2\\lambda^2+\\lambda+1=0$，$\\lambda=\\frac{-1\\pm i\\sqrt7}{4}$ で実部 $-\\frac14<0$．　(2) $y'=R^{-1}(AR-R')y$ を計算して $B=\\begin{pmatrix}\\frac12&0\\\\0&-1\\end{pmatrix}$．　(3) 基本行列 $X(t)=R(t)e^{tB}$，$R(t+2\\pi)=R(t)$ より $M=e^{2\\pi B}$，乗数は $e^{\\pi},e^{-2\\pi}$．$e^{\\pi}>1$ に対応する解 $x=e^{t/2}(\\cos t,-\\sin t)^{T}$（符号を変えた $e^{t/2}(-\\cos t,\\sin t)^T$ も解）は $|x|=e^{t/2}\\to\\infty$．"
+   "tex": "(1) $a<2$ (2) $y^\\prime=\\begin{pmatrix}a-1&0\\\\0&-1\\end{pmatrix}y$ (3) $a<1$，$1<a<2$ (4) 証明，$\\mu(t)=\\max\\{a-1,-1\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x=\\Phi(t)y$ により $y'=\\Phi^{-1}(A\\Phi-\\Phi')y$ となる．周期行列 $\\Phi=R$ で定係数化でき，乗数は $e^{2\\pi B}$ の固有値で決まり，瞬間固有値では安定性は判定できない．"
+    "tex": "$c=\\cos t$，$s=\\sin t$ と書く．\n\n(1) $\\operatorname{tr}A(t)=a-2$，\n\\[\\det A(t)=(1-ac^2)(1-as^2)+(1-acs)(1+acs)=1-a+a^2c^2s^2+1-a^2c^2s^2=2-a.\\]\n固有値は $\\lambda^2+(2-a)\\lambda+(2-a)=0$ の解である．実数係数の2次方程式 $\\lambda^2+\\beta\\lambda+\\gamma=0$ の解の実部がすべて負であることは，$\\beta>0$，$\\gamma>0$ と同値なので，条件は $\\boldsymbol{a<2}$ である．\n\n(2) $R'y+Ry'=ARy$ から $y'=R^{-1}(AR-R')y$ である．$r_1=\\begin{pmatrix}c\\\\-s\\end{pmatrix}$，$r_2=\\begin{pmatrix}s\\\\c\\end{pmatrix}$ を $R$ の列とし，$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ とすると，$A(t)=-E+J+a\\,r_1\\,^tr_1$ である（$r_1\\,^tr_1=\\begin{pmatrix}c^2&-cs\\\\-cs&s^2\\end{pmatrix}$）．また，$r_1'=\\begin{pmatrix}-s\\\\-c\\end{pmatrix}=Jr_1$，$r_2'=\\begin{pmatrix}c\\\\-s\\end{pmatrix}=Jr_2$ なので，$R'=JR$．$r_1,r_2$ は正規直交基底だから，$AR-R'$ の列は $(a-1)r_1$，$-r_2$ で\n\\[\\boldsymbol{y'=\\begin{pmatrix}a-1&0\\\\0&-1\\end{pmatrix}y}.\\]\n\n(3) $y(t)=\\begin{pmatrix}p\\,e^{(a-1)t}\\\\q\\,e^{-t}\\end{pmatrix}$（$p,q$ は定数）で，$R(t)$ は直交行列なので $|x(t)|=|y(t)|$ である．よって，すべての解が $0$ に近づくための条件は $a-1<0$，すなわち $\\boldsymbol{a<1}$ である．また，$t\\ge0$ で有界でない解があることは $a>1$ と同値なので，(1) と合わせて，条件は $\\boldsymbol{1<a<2}$ である．\n\n(4) $S(t)=\\frac12\\{B(t)+\\,^tB(t)\\}$ とすると\n\\[\\frac d{dt}|x|^2=2\\,^txB(t)x=2\\,^txS(t)x\\le2\\mu(t)|x|^2.\\]\n$\\mu(t)$ は連続（対称行列の最大の固有値は，$|v|=1$ での $\\,^tvS(t)v$ の最大値なので，$S(t)$ について連続）だから，$|x(t)|^2\\exp\\left(-2\\int_0^t\\mu(\\tau)d\\tau\\right)$ の導関数は $0$ 以下で，この関数は増加しない．よって，不等式が成り立つ．\n\n$B(t)=A(t)$ のとき，$J$ は交代行列なので $S(t)=-E+a\\,r_1\\,^tr_1$ で，$S(t)r_1=(a-1)r_1$，$S(t)r_2=-r_2$ である．よって $\\boldsymbol{\\mu(t)=\\max\\{a-1,-1\\}}$ である．"
    }
   ],
   "idea": {
-   "tex": "$x=\\Phi(t)y$ により $y'=\\Phi^{-1}(A\\Phi-\\Phi')y$ となる．周期行列 $\\Phi=R$ で定係数化でき，乗数は $e^{2\\pi B}$ の固有値で決まり，瞬間固有値では安定性は判定できない．"
+   "tex": "(1) では，$A(t)$ のトレースと行列式が $t$ によらないことを使う．(4) では，$|x|^2$ を微分する．$A(t)$ の対称部分は，$-E$ と，階数が $1$ 以下の対称行列の和である．"
   },
   "methods": [],
   "tags": [
@@ -7684,23 +7741,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "二重固有値が欠損した連成振動系での共鳴条件と t^2 で増大する特殊解",
-  "topic": "二重固有値が欠損した連成振動系での共鳴条件と t^2 で増大する特殊解",
+  "theme": "連立の振動方程式と外力の振動数",
+  "topic": "連立の振動方程式と外力の振動数",
   "statement": {
-   "tex": "連成方程式\n\\[x''+3x+y=\\cos\\omega t,\\qquad y''-x+y=0\\qquad(\\omega>0)\\]\nを考える．\n\\begin{enumerate}\n\\item 同次方程式の特性方程式を求め，同次方程式の一般解を求めよ．\n\\item $x=a\\cos\\omega t$，$y=b\\cos\\omega t$ の形の解が存在するための $\\omega$ の条件を求め，$\\omega=1$ のときの一般解を求めよ．\n\\item $\\omega=\\sqrt2$ のとき，$t^2$ に比例して振幅が増大する特殊解を $1$ つ求めよ．\n\\end{enumerate}"
+   "tex": "$\\omega>0$ を定数とし，$t$ の関数 $x,y$ についての連立微分方程式\n\\[x''+3x+y=\\cos\\omega t,\\qquad y''-x+y=0\\]\nを考える．\n\\begin{enumerate}\n\\item $u=x+y$ とおく．$u$ のみたす微分方程式と，$y''+2y$ を $u$ で表す式を求めよ．\n\\item 外力がない場合，すなわち，第1の式の右辺を $0$ に変えた場合の一般解を求めよ．\n\\item $x=a\\cos\\omega t$，$y=b\\cos\\omega t$（$a,b$ は定数）の形の解があるための $\\omega$ の条件を求め，そのときの $a,b$ を求めよ．\n\\item $\\omega=\\sqrt2$ のとき，解を1つ求め，どの解も，$t\\to\\infty$ で有界でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(\\lambda^2+3)(\\lambda^2+1)+1=(\\lambda^2+2)^2=0$，$\\lambda=\\pm i\\sqrt2$（各重複度 $2$）．$y=(c_1+c_3t)\\cos\\sqrt2t+(c_2+c_4t)\\sin\\sqrt2t$，$x=y''+y$，すなわち $x=(2\\sqrt2c_4-c_1-c_3t)\\cos\\sqrt2t-(c_2+2\\sqrt2c_3+c_4t)\\sin\\sqrt2t$．　(2) 代入すると $(3-\\omega^2)a+b=1$，$-a+(1-\\omega^2)b=0$ で，その係数行列式が $(\\omega^2-2)^2$ なので条件は $\\omega\\ne\\sqrt2$．$\\omega=1$ では $a=0,b=1$ で，一般解は (1) の同次解に $x_p=0$，$y_p=\\cos t$ を加えたもの．　(3) $x_p=\\frac{t^2-2}{16}\\cos\\sqrt2t+\\frac{\\sqrt2}{4}t\\sin\\sqrt2t$，$y_p=-\\frac{t^2}{16}\\cos\\sqrt2t$．"
+   "tex": "(1) $u^{\\prime\\prime}+2u=\\cos\\omega t$，$y^{\\prime\\prime}+2y=u$ (2) $x=(2\\sqrt2c_4-c_1-c_3t)\\cos\\sqrt2t-(2\\sqrt2c_3+c_2+c_4t)\\sin\\sqrt2t$，$y=(c_1+c_3t)\\cos\\sqrt2t+(c_2+c_4t)\\sin\\sqrt2t$ (3) $\\omega\\ne\\sqrt2$，$a=\\dfrac{1-\\omega^2}{(2-\\omega^2)^2}$，$b=\\dfrac1{(2-\\omega^2)^2}$ (4) 例：$x=\\dfrac{t^2-2}{16}\\cos\\sqrt2t+\\dfrac{\\sqrt2}4t\\sin\\sqrt2t$，$y=-\\dfrac{t^2}{16}\\cos\\sqrt2t$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=x+y$ とおくと $u''+2u=\\cos\\omega t$，さらに $y''+2y=u$ と階段状に分解でき，$\\omega=\\sqrt2$ では共鳴が二重に起こり $t^2$ が現れる．"
+    "tex": "(1) 2つの式を加えると $x''+y''+2x+2y=\\cos\\omega t$，すなわち $\\boldsymbol{u''+2u=\\cos\\omega t}$．第2の式に $x=u-y$ を代入して $\\boldsymbol{y''+2y=u}$．逆に，この2つの式から，$x=u-y$ として，もとの連立方程式が得られる．\n\n(2) $u''+2u=0$ と $y''+2y=u$ を解く．第2の式から，$y$ は $\\left(\\frac{d^2}{dt^2}+2\\right)^2y=0$ をみたすので\n\\[\\boldsymbol{y=(c_1+c_3t)\\cos\\sqrt2t+(c_2+c_4t)\\sin\\sqrt2t}\\]\n（$c_1,\\dots,c_4$ は任意の定数）．$(t\\cos\\sqrt2t)''+2t\\cos\\sqrt2t=-2\\sqrt2\\sin\\sqrt2t$，$(t\\sin\\sqrt2t)''+2t\\sin\\sqrt2t=2\\sqrt2\\cos\\sqrt2t$ なので，$u=y''+2y=2\\sqrt2(c_4\\cos\\sqrt2t-c_3\\sin\\sqrt2t)$ で，これは $u''+2u=0$ をみたす．$x=u-y$ から\n\\[\\boldsymbol{x=(2\\sqrt2c_4-c_1-c_3t)\\cos\\sqrt2t-(2\\sqrt2c_3+c_2+c_4t)\\sin\\sqrt2t}.\\]\n\n(3) $u=(a+b)\\cos\\omega t$，$y=b\\cos\\omega t$ を (1) の式に入れると，条件は $(2-\\omega^2)(a+b)=1$，$(2-\\omega^2)b=a+b$ である．$\\omega=\\sqrt2$ なら第1の式が成り立たない．$\\boldsymbol{\\omega\\ne\\sqrt2}$ なら，$a+b=\\frac1{2-\\omega^2}$ で\n\\[\\boldsymbol{b=\\frac1{(2-\\omega^2)^2},\\qquad a=\\frac1{2-\\omega^2}-b=\\frac{1-\\omega^2}{(2-\\omega^2)^2}}.\\]\n\n(4) (2) の計算から，$u=\\frac{\\sqrt2}4t\\sin\\sqrt2t+C\\cos\\sqrt2t$ は $u''+2u=\\cos\\sqrt2t$ をみたす（$C$ は任意の定数）．また，$(t^2\\cos\\sqrt2t)''+2t^2\\cos\\sqrt2t=2\\cos\\sqrt2t-4\\sqrt2t\\sin\\sqrt2t$ なので，$y=-\\frac{t^2}{16}\\cos\\sqrt2t$ とすると $y''+2y=\\frac{\\sqrt2}4t\\sin\\sqrt2t-\\frac18\\cos\\sqrt2t$．よって，$C=-\\frac18$ とすれば $y''+2y=u$ となり，$x=u-y$ から，解\n\\[\\boldsymbol{x=\\frac{t^2-2}{16}\\cos\\sqrt2t+\\frac{\\sqrt2}4t\\sin\\sqrt2t,\\qquad y=-\\frac{t^2}{16}\\cos\\sqrt2t}\\]\nが得られる．\n\n方程式は線形なので，どの解も，この解に (2) の一般解を加えたものである．$t_k=\\sqrt2k\\pi$（$k=1,2,\\dots$）では，$\\cos\\sqrt2t_k=1$，$\\sin\\sqrt2t_k=0$ なので，$y(t_k)=-\\frac{t_k^2}{16}+c_1+c_3t_k$．これは $k\\to\\infty$ で $-\\infty$ に発散するので，どの解も有界でない．"
    }
   ],
   "idea": {
-   "tex": "$u=x+y$ とおくと $u''+2u=\\cos\\omega t$，さらに $y''+2y=u$ と階段状に分解でき，$\\omega=\\sqrt2$ では共鳴が二重に起こり $t^2$ が現れる．"
+   "tex": "2つの式を加えると，$u=x+y$ だけの方程式になる．これを解いた $u$ が，$y$ の方程式の外力になる．固有の振動数がどちらも $\\sqrt2$ なので，共鳴が2段階で起こる．"
   },
   "methods": [],
   "tags": [
@@ -8060,23 +8117,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "行列微分方程式 Z'=AZ-ZA の解の表示，固有値の保存，周期解の空間の次元",
-  "topic": "行列微分方程式 Z'=AZ-ZA の解の表示，固有値の保存，周期解の空間の次元",
+  "theme": "行列の方程式 $Z^{\\prime}=AZ-ZA$",
+  "topic": "行列の方程式 $Z^{\\prime}=AZ-ZA$",
   "statement": {
-   "tex": "$n$ 次正方行列の方程式 $(*)\\ Z'=A(t)Z-ZA(t)$ を考え，$X(t)$ を $x'=A(t)x$ の基本行列とする．\n\\begin{enumerate}\n\\item $(*)$ の解はすべて $Z=X(t)PX(t)^{-1}$（$P$ は定数行列）と表され，逆も成り立つことを示せ．さらに $Z(t)$ の固有値は $t$ によらないことを示せ．$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$，$Z(0)=\\mathrm{diag}(1,-1)$ のとき $Z(t)$ を求めよ．\n\\item $A(t+T)=A(t)$ のとき，$Z\\equiv E$ は自明な周期解である．$X(t+T)=X(t)M$ とするとき，$Z=XPX^{-1}$ が周期 $T$ をもつための必要十分条件は $PM=MP$ であることを示せ．\n\\item $A(t)=\\begin{pmatrix}\\cos t&0\\\\1&\\cos t\\end{pmatrix}$ のとき，$(*)$ の周期 $2\\pi$ の解をすべて求めよ．また周期的でない解の例を $1$ つ挙げよ．\n\\end{enumerate}"
+   "tex": "$A(t)$ を，$t\\in\\mathbb R$ について連続な，複素数を成分とする $n$ 次の行列とし，$n$ 次の行列 $Z(t)$ についての方程式\n\\[(*)\\qquad Z^\\prime=A(t)Z-ZA(t)\\]\nを考える．$X(t)$ を，$X^\\prime=A(t)X$，$X(0)=E$（単位行列）の解とする．$X(t)$ がつねに正則であることを用いてよい．\n\\begin{enumerate}\n\\item $(*)$ の解は，定数の行列 $P$ により $Z(t)=X(t)PX(t)^{-1}$ と表されるもので尽くされることを示せ．また，$Z(t)$ の固有値は，重複度も含めて $t$ によらないことを示せ．\n\\item $T>0$ とし，$A(t+T)=A(t)$ とする．$Z(t)=X(t)PX(t)^{-1}$ が $Z(t+T)=Z(t)$ をみたすための条件を，$P$ と $X(T)$ で表せ．また，$A(t)=\\begin{pmatrix}\\cos t&0\\\\1&\\cos t\\end{pmatrix}$ のとき，$(*)$ の周期 $2\\pi$ の解をすべて求めよ．\n\\item $Z(t)$（$t\\in\\mathbb R$）を $C^1$ 級の $n$ 次の行列とし，その固有値は，$t$ によらない，異なる $n$ 個の数 $\\lambda_1,\\dots,\\lambda_n$ であるとする．$Z(t)$ が $(*)$ の解となるような，連続な $A(t)$ があることを示せ．\n\\item (3) で，固有値が異なるという仮定を除くと，固有値が重複度も含めて $t$ によらない場合でも，結論が成り立つとは限らないことを例で示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $P=X^{-1}ZX$ とおくと $P'=-X^{-1}AZX+X^{-1}(AZ-ZA)X+X^{-1}ZAX=O$．逆は代入で確認．$Z(t)$ は $P$ と相似なので固有値は一定．例では $Z(t)=e^{tA}Z(0)e^{-tA}=\\begin{pmatrix}\\cos2t&-\\sin2t\\\\-\\sin2t&-\\cos2t\\end{pmatrix}$（固有値 $\\pm1$）．　(2) $Z(t+T)=X(t)MPM^{-1}X(t)^{-1}$ なので $Z(t+T)=Z(t)\\iff MPM^{-1}=P$．　(3) $X(t)=e^{\\sin t}\\begin{pmatrix}1&0\\\\t&1\\end{pmatrix}$，$M=\\begin{pmatrix}1&0\\\\2\\pi&1\\end{pmatrix}$．$PM=MP$ となる $P$ は $\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$ で，このとき $Z=XPX^{-1}=\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$（定数）．よって周期解は $\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$ 全体（$2$ 次元）．非周期解の例：$P=\\mathrm{diag}(1,0)$ で $Z=\\begin{pmatrix}1&0\\\\t&0\\end{pmatrix}$．"
+   "tex": "(1)(3) 証明 (2) $PX(T)=X(T)P$，周期解は $\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$（$a,c$ は定数） (4) 例：$Z(t)=\\begin{pmatrix}0&t\\\\0&0\\end{pmatrix}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$X^{-1}ZX$ が定数になることが鍵．周期性はモノドロミー行列との可換性に帰着し，周期解の空間は $M$ の中心化群と同じ次元をもつ．"
+    "tex": "(1) $Z$ を $C^1$ 級の行列とし，$P=X^{-1}ZX$ とおく．$(X^{-1})'=-X^{-1}X'X^{-1}=-X^{-1}A$ なので\n\\[P'=-X^{-1}AZX+X^{-1}Z'X+X^{-1}ZAX=X^{-1}(Z'-AZ+ZA)X.\\]\nよって，$Z$ が $(*)$ の解であることは，$P$ が定数であることと同値である．このとき，$Z(t)$ はつねに $P$ と相似なので，固有値は，重複度も含めて $t$ によらない．\n\n(2) $X(t+T)$ も $X(t)X(T)$ も，$Y'=A(t)Y$，$Y(0)=X(T)$ の解なので，等しい．よって，$M=X(T)$ とすると，$Z(t+T)=X(t)MPM^{-1}X(t)^{-1}$ で，これが $Z(t)$ に等しい条件は $MPM^{-1}=P$，すなわち $\\boldsymbol{PX(T)=X(T)P}$ である．\n\n例では，$X(t)=e^{\\sin t}\\begin{pmatrix}1&0\\\\t&1\\end{pmatrix}$（微分すると $X'=\\cos t\\,X+\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}X$ となる）で，$X(2\\pi)=\\begin{pmatrix}1&0\\\\2\\pi&1\\end{pmatrix}$．$P$ がこれと可換であることは，$\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ と可換であること，すなわち $P=\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}$ と同値である．この $P$ は $X(t)$ と可換なので，$Z(t)=P$．よって，周期 $2\\pi$ の解は，定数の行列 $\\boldsymbol{\\begin{pmatrix}a&0\\\\c&a\\end{pmatrix}}$ だけである．\n\n(3) $P_i(t)=\\prod_{j\\ne i}\\frac{Z(t)-\\lambda_jE}{\\lambda_i-\\lambda_j}$ とおく．$Z(t)$ は対角化でき，$P_i(t)$ は，$\\lambda_i$ の固有ベクトルを動かさず，ほかの固有ベクトルを $\\mathbf0$ に写す．よって\n\\[P_iP_k=O\\ (i\\ne k),\\qquad P_i^2=P_i,\\qquad\\sum_iP_i=E,\\qquad\\sum_i\\lambda_iP_i=Z\\]\nで，$P_i(t)$ は $C^1$ 級である．$A=\\sum_iP_i'P_i$ とおくと，$A$ は連続である．$AP_k=P_k'P_k$ である．また，$i\\ne k$ のとき，$P_kP_i=O$ を微分して $P_kP_i'=-P_k'P_i$，$P_k^2=P_k$ を微分して $P_kP_k'=P_k'-P_k'P_k$ なので\n\\[P_kA=\\sum_iP_kP_i'P_i=-\\sum_{i\\ne k}P_k'P_i+(P_k'-P_k'P_k)P_k=-\\sum_{i\\ne k}P_k'P_i=-P_k'(E-P_k).\\]\nよって $AP_k-P_kA=P_k'P_k+P_k'(E-P_k)=P_k'$．$\\lambda_k$ を掛けて加えると，$AZ-ZA=Z'$ となる．\n\n(4) $\\boldsymbol{Z(t)=\\begin{pmatrix}0&t\\\\0&0\\end{pmatrix}}$ の固有値は，つねに $0$（重複度 $2$）である．これが，ある連続な $A(t)$ について $(*)$ の解なら，(1) から $Z(t)=X(t)PX(t)^{-1}$ で，$Z(0)=O$ から $P=O$，したがってすべての $t$ で $Z(t)=O$ となり，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "$X^{-1}ZX$ が定数になることが鍵．周期性はモノドロミー行列との可換性に帰着し，周期解の空間は $M$ の中心化群と同じ次元をもつ．"
+   "tex": "$X^{-1}ZX$ を微分する．(3) では，$\\lambda_i$ の固有空間への射影 $P_i(t)$ を使い，$A=\\sum_iP_i^\\prime P_i$ とおく．"
   },
   "methods": [],
   "tags": [
@@ -8295,23 +8352,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "混合境界条件の x'' のグリーン関数，非同次問題の解と固有値近傍での極の留数",
-  "topic": "混合境界条件の x'' のグリーン関数，非同次問題の解と固有値近傍での極の留数",
+  "theme": "固有値の近くでの境界値問題の解",
+  "topic": "固有値の近くでの境界値問題の解",
   "statement": {
-   "tex": "$[0,1]$ 上で 2 回連続微分可能で $x(0)=0$，$x'(1)=0$ を満たす関数全体を $\\Gamma$ とし，$\\Gamma$ 上で $Lx=x''$ を考える．\n\\begin{enumerate}\n\\item $L$ の固有値 $l_n$ と，$\\int_0^1\\varphi_n^2dt=1$ と正規化した固有関数 $\\varphi_n$ を求めよ．\n\\item $l=-k^2$（$k>0$，$\\cos k\\neq0$）のとき $L-l$ のグリーン関数 $G(t,\\tau)$ を求め，それを用いて $x''+k^2x=1$ を満たす $x\\in\\Gamma$ を求めよ．\n\\item (2) の解を $x_k(t)$ とする．$\\lim_{k\\to+0}x_k(t)$ を求め，それが $x''=1$ の $\\Gamma$ における解であることを確かめよ．また $\\lim_{k\\to\\pi/2}\\bigl(k^2-\\frac{\\pi^2}{4}\\bigr)x_k(t)$ を求め，固有関数展開から説明せよ．\n\\end{enumerate}"
+   "tex": "$k>0$，$\\cos k\\ne0$ とし，$[0,1]$ の上の境界値問題 $x''+k^2x=u(t)$，$x(0)=0$，$x'(1)=0$（$u$ は連続関数）を考える．\n\\begin{enumerate}\n\\item $x''=lx$，$x(0)=0$，$x'(1)=0$ が恒等的に $0$ でない解をもつような実数 $l$ をすべて求めよ．\n\\item 解を $x(t)=\\displaystyle\\int_0^1G(t,\\tau)u(\\tau)\\,d\\tau$ と表す連続関数 $G(t,\\tau)$ を求めよ．また，$u=1$ のときの解 $x_k(t)$ を求めよ．\n\\item $\\displaystyle\\lim_{k\\to+0}x_k(t)$ と $\\displaystyle\\lim_{k\\to\\pi/2}\\left(k^2-\\frac{\\pi^2}4\\right)x_k(t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $l_n=-\\dfrac{(2n-1)^2\\pi^2}{4}$，$\\varphi_n=\\sqrt2\\sin\\dfrac{(2n-1)\\pi t}{2}$（$n=1,2,\\dots$）．$l\\ge0$ では非自明解はない．　(2) $x_1=\\sin kt$，$x_2=\\cos k(1-t)$，$W=x_1x_2'-x_1'x_2=-k\\cos k$．$G(t,\\tau)=-\\dfrac{\\sin(k\\min(t,\\tau))\\cos(k(1-\\max(t,\\tau)))}{k\\cos k}$．$x=\\int_0^1G(t,\\tau)\\,d\\tau=\\dfrac1{k^2}\\Bigl(1-\\dfrac{\\cos k(1-t)}{\\cos k}\\Bigr)$．　(3) $\\lim_{k\\to+0}x_k=\\dfrac{t^2}2-t$ で，$x''=1$，$x(0)=0$，$x'(1)=0$ を満たす．$\\lim_{k\\to\\pi/2}(k^2-\\frac{\\pi^2}4)x_k=\\dfrac4\\pi\\sin\\dfrac{\\pi t}2$．実際 $x=\\sum_n\\frac{\\langle1,\\varphi_n\\rangle}{l_n+k^2}\\varphi_n$，$\\langle1,\\varphi_1\\rangle=\\frac{2\\sqrt2}{\\pi}$ で，$n=1$ の項だけが極をもち，その係数は $\\frac{2\\sqrt2}{\\pi}\\cdot\\sqrt2\\sin\\frac{\\pi t}2$．"
+   "tex": "(1) $l=-\\dfrac{(2n-1)^2\\pi^2}4$（$n=1,2,\\dots$） (2) $\\tau\\le t$ で $G=-\\dfrac{\\sin k\\tau\\cos k(1-t)}{k\\cos k}$，$\\tau\\ge t$ で $G=-\\dfrac{\\sin kt\\cos k(1-\\tau)}{k\\cos k}$，$x_k(t)=\\dfrac1{k^2}\\left(1-\\dfrac{\\cos k(1-t)}{\\cos k}\\right)$ (3) $\\dfrac{t^2}2-t$，$\\dfrac4\\pi\\sin\\dfrac{\\pi t}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "左端・右端の条件をそれぞれ満たす解からグリーン関数を作る．$l$ が固有値 $l_1$ に近づくと解は $\\varphi_1$ 方向に $1/(l-l_1)$ 型で発散する．"
+    "tex": "(1) ・$l>0$ のとき，$x(0)=0$ から $x=C\\sinh\\sqrt l\\,t$ で，$x'(1)=C\\sqrt l\\cosh\\sqrt l=0$ から $C=0$．\n\n・$l=0$ のとき，$x=Ct$ で，$x'(1)=C=0$．\n\n・$l=-m^2$（$m>0$）のとき，$x=C\\sin mt$ で，$x'(1)=Cm\\cos m=0$．$C\\ne0$ となるのは $\\cos m=0$，すなわち $m=\\frac{(2n-1)\\pi}2$ のとき．\n\nよって $\\boldsymbol{l=-\\frac{(2n-1)^2\\pi^2}4\\ (n=1,2,\\dots)}$．\n\n(2) $\\tau$ を固定すると，$G$ は，$t\\ne\\tau$ で $x''+k^2x=0$ をみたし，$t=0$ で $G=0$，$t=1$ で $\\frac{\\partial G}{\\partial t}=0$，$t=\\tau$ で連続で，$\\frac{\\partial G}{\\partial t}$ は $t=\\tau$ で $1$ だけ増える．よって，定数 $A$ により，$t\\le\\tau$ で $G=A\\sin kt\\cos k(1-\\tau)$，$t\\ge\\tau$ で $G=A\\sin k\\tau\\cos k(1-t)$ と書け\n\\[Ak\\{\\sin k\\tau\\sin k(1-\\tau)-\\cos k\\tau\\cos k(1-\\tau)\\}=-Ak\\cos k=1.\\]\n$A=-\\frac1{k\\cos k}$ なので\n\\[\\boldsymbol{G(t,\\tau)=\\begin{cases}-\\dfrac{\\sin k\\tau\\cos k(1-t)}{k\\cos k}&(\\tau\\le t)\\\\-\\dfrac{\\sin kt\\cos k(1-\\tau)}{k\\cos k}&(\\tau\\ge t)\\end{cases}}\\]\n$u=1$ のとき\n\\[x_k(t)=-\\frac1{k\\cos k}\\left\\{\\cos k(1-t)\\cdot\\frac{1-\\cos kt}k+\\sin kt\\cdot\\frac{\\sin k(1-t)}k\\right\\}.\\]\n$\\cos kt\\cos k(1-t)-\\sin kt\\sin k(1-t)=\\cos k$ なので\n\\[\\boldsymbol{x_k(t)=\\frac1{k^2}\\left(1-\\frac{\\cos k(1-t)}{\\cos k}\\right)}.\\]\n\n(3) $k\\to+0$ のとき\n\\[x_k(t)=\\frac{\\cos k-\\cos k(1-t)}{k^2\\cos k}\\to-\\frac12+\\frac{(1-t)^2}2=\\boldsymbol{\\frac{t^2}2-t}.\\]\n（これは $x''=1$，$x(0)=0$，$x'(1)=0$ の解である．）\n\n$k\\to\\frac\\pi2$ のとき，$\\cos k=-\\sin\\left(k-\\frac\\pi2\\right)$ から $\\frac{k-\\frac\\pi2}{\\cos k}\\to-1$ なので，$\\frac{k^2-\\frac{\\pi^2}4}{\\cos k}\\to-\\pi$．よって\n\\[\\left(k^2-\\frac{\\pi^2}4\\right)x_k(t)\\to\\frac4{\\pi^2}\\cdot\\pi\\cos\\frac{\\pi(1-t)}2=\\boldsymbol{\\frac4\\pi\\sin\\frac{\\pi t}2}.\\]\n（これは，固有値 $-\\frac{\\pi^2}4$ の固有関数の定数倍である．）"
    }
   ],
   "idea": {
-   "tex": "左端・右端の条件をそれぞれ満たす解からグリーン関数を作る．$l$ が固有値 $l_1$ に近づくと解は $\\varphi_1$ 方向に $1/(l-l_1)$ 型で発散する．"
+   "tex": "グリーン関数は，左端の条件をみたす解と右端の条件をみたす解を，$t=\\tau$ でつないで作る．$-k^2$ が固有値に近づくと，解は，その固有関数の方向に発散する．(3) の後半は，その発散の係数を求めている．"
   },
   "methods": [],
   "tags": [
@@ -8389,23 +8446,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "ノイマン条件下の $x''+\\pi^2x=u$ の可解条件と直交解を求め，$x''=u$ の一般化グリーン関数の級数を閉じた形にする",
-  "topic": "ノイマン条件下の $x''+\\pi^2x=u$ の可解条件と直交解を求め，$x''=u$ の一般化グリーン関数の級数を閉じた形にする",
+  "theme": "両端で微分が $0$ の境界値問題",
+  "topic": "両端で微分が $0$ の境界値問題",
   "statement": {
-   "tex": "$[0,1]$ 上でノイマン条件 $x'(0)=x'(1)=0$ を課す．\n\\begin{enumerate}\n\\item $x''+\\pi^2x=u$ が解をもつための $u$ に関する必要十分条件を述べよ．また $u=t+\\beta\\cos\\pi t$ が解をもつ $\\beta$ を求めよ．\n\\item (1) の $\\beta$ について，解のうち $\\cos\\pi t$ と直交するものを求めよ．\n\\item $x''=u$（$\\int_0^1u=0$）の解の級数表示に現れる核について，$0\\le t,\\tau\\le1$ で\n\\[\\sum_{n=1}^\\infty\\frac{2\\cos n\\pi t\\cos n\\pi\\tau}{n^2\\pi^2}=\\frac13+\\frac{t^2+\\tau^2}{2}-\\max(t,\\tau)\\]\nを示せ．\n\\end{enumerate}"
+   "tex": "$u$ を $[0,1]$ の連続関数とし，境界条件 $x'(0)=x'(1)=0$ を考える．\n\\begin{enumerate}\n\\item $x''+\\pi^2x=u$ が境界条件をみたす解をもつための，$u$ の必要十分条件を求めよ．また，$u=t+\\beta\\cos\\pi t$ のとき解をもつような定数 $\\beta$ を求めよ．\n\\item (1) の $\\beta$ について，境界条件をみたす解のうち，$\\int_0^1x(t)\\cos\\pi t\\,dt=0$ となるものを求めよ．\n\\item $0\\le t,\\tau\\le1$ のとき，$\\displaystyle\\sum_{n=1}^\\infty\\frac{2\\cos n\\pi t\\cos n\\pi\\tau}{n^2\\pi^2}=\\frac13+\\frac{t^2+\\tau^2}2-\\max(t,\\tau)$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\cos\\pi t$ が同次問題の解なので，条件は $\\int_0^1u(t)\\cos\\pi t\\,dt=0$．$\\int_0^1t\\cos\\pi t\\,dt=-\\dfrac{2}{\\pi^2}$，$\\int_0^1\\cos^2\\pi t\\,dt=\\dfrac12$ より $\\beta=\\dfrac{4}{\\pi^2}$．　(2) 一般解は $x=\\dfrac{t}{\\pi^2}+\\dfrac{(2t-1)\\sin\\pi t}{\\pi^3}+C\\cos\\pi t$．直交条件から $C=\\dfrac{5}{\\pi^4}$．　(3) $[-1,1]$ で $s^2$，$|s|$ に等しい周期 2 の関数のフーリエ余弦級数 $s^2=\\frac13+\\sum\\frac{4(-1)^n}{n^2\\pi^2}\\cos n\\pi s$，$|s|=\\frac12-\\sum_{n\\,\\text{奇}}\\frac{4}{n^2\\pi^2}\\cos n\\pi s$ から $\\sum_{n\\ge1}\\frac{\\cos n\\pi s}{n^2\\pi^2}=\\frac16+\\frac{s^2}{4}-\\frac{|s|}{2}$（$|s|\\le2$ で成立）．$2\\cos a\\cos b=\\cos(a+b)+\\cos(a-b)$ を用い $s=t\\pm\\tau$ を代入して整理すると右辺を得る．"
+   "tex": "(1) $\\displaystyle\\int_0^1u(t)\\cos\\pi t\\,dt=0$，$\\beta=\\dfrac4{\\pi^2}$ (2) $x=\\dfrac t{\\pi^2}+\\dfrac{(2t-1)\\sin\\pi t}{\\pi^3}+\\dfrac5{\\pi^4}\\cos\\pi t$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "固有値 0 があるときは固有関数との直交が可解条件．級数は $s^2$ と $|s|$ のフーリエ級数の組合せで和がとれる．"
+    "tex": "(1) \\textbf{必要}　$x$ が解なら，部分積分を2回行い，境界条件と $(\\cos\\pi t)'$ が $t=0,1$ で $0$ になることを使うと\n\\[\\int_0^1u\\cos\\pi t\\,dt=\\int_0^1(x''+\\pi^2x)\\cos\\pi t\\,dt=\\int_0^1x\\{(\\cos\\pi t)''+\\pi^2\\cos\\pi t\\}dt=0.\\]\n\n\\textbf{十分}　方程式の一般解は\n\\[x(t)=\\frac1\\pi\\int_0^t\\sin\\pi(t-s)\\,u(s)\\,ds+C\\cos\\pi t+D\\sin\\pi t\\]\nである．$x'(0)=\\pi D$ なので $D=0$ とする．このとき $x'(1)=\\int_0^1\\cos\\pi(1-s)\\,u(s)\\,ds=-\\int_0^1u(s)\\cos\\pi s\\,ds$ で，条件があれば $0$ である．\n\nよって，条件は $\\boldsymbol{\\int_0^1u(t)\\cos\\pi t\\,dt=0}$．$u=t+\\beta\\cos\\pi t$ では\n\\[\\int_0^1t\\cos\\pi t\\,dt=-\\frac1\\pi\\int_0^1\\sin\\pi t\\,dt=-\\frac2{\\pi^2},\\qquad\\int_0^1\\cos^2\\pi t\\,dt=\\frac12\\]\nなので，$-\\frac2{\\pi^2}+\\frac\\beta2=0$ から $\\boldsymbol{\\beta=\\frac4{\\pi^2}}$．\n\n(2) $x''+\\pi^2x=t$ の特殊解は $\\frac t{\\pi^2}$．$(t\\sin\\pi t)''+\\pi^2t\\sin\\pi t=2\\pi\\cos\\pi t$ なので，$x''+\\pi^2x=\\frac4{\\pi^2}\\cos\\pi t$ の特殊解は $\\frac{2t\\sin\\pi t}{\\pi^3}$．よって，一般解は\n\\[x=\\frac t{\\pi^2}+\\frac{2t\\sin\\pi t}{\\pi^3}+C\\cos\\pi t+D\\sin\\pi t.\\]\n$x'(0)=\\frac1{\\pi^2}+\\pi D=0$ から $D=-\\frac1{\\pi^3}$．このとき $x'(1)=\\frac1{\\pi^2}-\\frac2{\\pi^2}+\\frac1{\\pi^2}=0$ もみたす．\n\n$\\cos\\pi t$ との積の積分は，$\\int_0^1(2t-1)\\sin\\pi t\\cos\\pi t\\,dt=\\int_0^1t\\sin2\\pi t\\,dt=-\\frac1{2\\pi}$ を使うと\n\\[-\\frac2{\\pi^4}-\\frac1{2\\pi^4}+\\frac C2=0,\\qquad C=\\frac5{\\pi^4}.\\]\nよって $\\boldsymbol{x=\\frac t{\\pi^2}+\\frac{(2t-1)\\sin\\pi t}{\\pi^3}+\\frac5{\\pi^4}\\cos\\pi t}$．\n\n(3) $0\\le s\\le2$ で $\\varphi(s)=\\frac{s^2}4-\\frac s2+\\frac16$ とし，周期2の関数に延ばす．$\\varphi(0)=\\varphi(2)$ なので，$\\varphi$ は連続で，区分的に $C^1$ 級である．$\\varphi(2-s)=\\varphi(s)$ から偶関数なので，フーリエ級数は余弦だけになる．$\\int_0^2\\varphi\\,ds=\\frac23-1+\\frac13=0$ で，$n\\ge1$ では，部分積分を2回行って\n\\[\\int_0^2\\varphi(s)\\cos n\\pi s\\,ds=-\\frac1{n\\pi}\\int_0^2\\frac{s-1}2\\sin n\\pi s\\,ds=\\frac1{n^2\\pi^2}\\left[\\frac{s-1}2\\cos n\\pi s\\right]_0^2=\\frac1{n^2\\pi^2}.\\]\nよって，$\\sum_{n=1}^\\infty\\frac{\\cos n\\pi s}{n^2\\pi^2}=\\varphi(s)$（$0\\le s\\le2$）．\n\n$2\\cos n\\pi t\\cos n\\pi\\tau=\\cos n\\pi(t+\\tau)+\\cos n\\pi|t-\\tau|$ で，$t+\\tau$ も $|t-\\tau|$ も $0$ 以上 $2$ 以下だから，求める和は\n\\[\\varphi(t+\\tau)+\\varphi(|t-\\tau|)=\\frac{(t+\\tau)^2+(t-\\tau)^2}4-\\frac{(t+\\tau)+|t-\\tau|}2+\\frac13=\\frac{t^2+\\tau^2}2-\\max(t,\\tau)+\\frac13.\\]\n最後は $\\max(t,\\tau)=\\frac{t+\\tau+|t-\\tau|}2$ による．"
    }
   ],
   "idea": {
-   "tex": "固有値 0 があるときは固有関数との直交が可解条件．級数は $s^2$ と $|s|$ のフーリエ級数の組合せで和がとれる．"
+   "tex": "$u=0$ のときに $0$ でない解 $\\cos\\pi t$ があるので，解があるためには $u$ に条件が必要になる．$\\cos\\pi t$ を掛けて部分積分すると条件が出る．(3) は，積を和に直すと，1変数の級数 $\\sum\\frac{\\cos n\\pi s}{n^2\\pi^2}$ の計算になる．"
   },
   "methods": [],
   "tags": [
@@ -9094,23 +9151,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "2次変換 $\\zeta=z^2$ による P 関数の公式とチェビシェフ方程式の解 $\\cos(n\\arcsin z)$",
-  "topic": "2次変換 $\\zeta=z^2$ による P 関数の公式とチェビシェフ方程式の解 $\\cos(n\\arcsin z)$",
+  "theme": "変数変換 $\\zeta=z^2$ とチェビシェフの微分方程式",
+  "topic": "変数変換 $\\zeta=z^2$ とチェビシェフの微分方程式",
   "statement": {
-   "tex": "$\\lambda+\\lambda'+\\tfrac12(\\nu+\\nu')=\\tfrac12$ をみたす複素数 $\\lambda,\\lambda',\\nu,\\nu'$ について考える．\n\\begin{enumerate}\n\\item $z=\\pm1,\\infty$ に確定特異点をもち，指数がそれぞれ $\\{\\lambda,\\lambda'\\},\\{\\lambda,\\lambda'\\},\\{\\nu,\\nu'\\}$ のフックス型方程式を書き下し，$\\zeta=z^2$ とおくことで\n\\[P\\left\\{\\begin{matrix}1&-1&\\infty\\\\\\lambda&\\lambda&\\nu\\\\\\lambda'&\\lambda'&\\nu'\\end{matrix}\\ z\\right\\}=P\\left\\{\\begin{matrix}0&1&\\infty\\\\0&\\lambda&\\nu/2\\\\\\tfrac12&\\lambda'&\\nu'/2\\end{matrix}\\ z^2\\right\\}\\]\nを示せ．$z=1$ と $z=-1$ の指数が異なるとき，同様の書き換えができない理由を述べよ．\n\\item チェビシェフの方程式 $(1-z^2)w''-zw'+n^2w=0$ に (1) を適用し，$z=0$ の近傍の 2 つの独立解を超幾何関数で表せ．\n\\item $n=3$ のとき (2) の 2 解を初等関数で表し，それぞれ $\\cos(3\\arcsin z)$，$\\tfrac13\\sin(3\\arcsin z)$ に一致することを示せ．\n\\end{enumerate}"
+   "tex": "確定特異点が $a,b,\\infty$ の3点だけで，$a,b,\\infty$ での指数が $\\{\\alpha_1,\\alpha_2\\}$，$\\{\\beta_1,\\beta_2\\}$，$\\{\\gamma_1,\\gamma_2\\}$（指数の和は $1$）である2階線形微分方程式は\n\\[w''+\\left(\\frac{1-\\alpha_1-\\alpha_2}{z-a}+\\frac{1-\\beta_1-\\beta_2}{z-b}\\right)w'+\\frac1{(z-a)(z-b)}\\left(\\frac{\\alpha_1\\alpha_2(a-b)}{z-a}+\\frac{\\beta_1\\beta_2(b-a)}{z-b}+\\gamma_1\\gamma_2\\right)w=0\\]\nだけであることを用いてよい．$\\infty$ での指数が $\\gamma$ であるとは，$z^{-\\gamma}$ から始まる解に対応することをいう．\n\\begin{enumerate}\n\\item 複素数 $\\lambda,\\lambda',\\nu,\\nu'$ が $\\lambda+\\lambda'+\\frac12(\\nu+\\nu')=\\frac12$ をみたすとする．$z=1,-1,\\infty$ での指数が $\\{\\lambda,\\lambda'\\}$，$\\{\\lambda,\\lambda'\\}$，$\\{\\nu,\\nu'\\}$ である方程式を書き，$\\zeta=z^2$ とおくと，$\\zeta=0,1,\\infty$ での指数が $\\{0,\\frac12\\}$，$\\{\\lambda,\\lambda'\\}$，$\\{\\frac\\nu2,\\frac{\\nu'}2\\}$ の方程式になることを示せ．また，$z=1$ と $z=-1$ での指数の組が異なる方程式は，$\\zeta=z^2$ とおいても $\\zeta$ だけの方程式にならないことを示せ．\n\\item チェビシェフの方程式 $(1-z^2)w''-zw'+n^2w=0$（$n$ は定数）に (1) を使い，$z=0$ の近くの1次独立な2つの解を，超幾何関数で表せ．\n\\item $n=3$ のとき，(2) の2つの解が $\\cos(3\\arcsin z)$，$\\frac13\\sin(3\\arcsin z)$ に一致することを示し，それぞれを $z$ の式で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 方程式は $w''+\\dfrac{2(1-\\lambda-\\lambda')z}{z^2-1}w'+\\dfrac{1}{z^2-1}\\Big(\\dfrac{4\\lambda\\lambda'}{z^2-1}+\\nu\\nu'\\Big)w=0$．$\\zeta=z^2$ で $w''+\\Big(\\dfrac{1/2}{\\zeta}+\\dfrac{1-\\lambda-\\lambda'}{\\zeta-1}\\Big)w'+\\dfrac{1}{\\zeta(\\zeta-1)}\\Big(\\dfrac{\\lambda\\lambda'}{\\zeta-1}+\\dfrac{\\nu\\nu'}{4}\\Big)w=0$ となり，$\\zeta=0,1,\\infty$ の指数は $\\{0,\\tfrac12\\},\\{\\lambda,\\lambda'\\},\\{\\nu/2,\\nu'/2\\}$（和は $\\tfrac12+\\lambda+\\lambda'+\\tfrac12(\\nu+\\nu')=1$）．指数が $z=\\pm1$ で異なると方程式は $z\\to-z$ で不変でなく，係数が $z^2$ の関数にならない．　(2) 指数は $z=\\pm1$ で $\\{0,\\tfrac12\\}$，$\\infty$ で $\\{-n,n\\}$．$w_1=F(-\\tfrac n2,\\tfrac n2;\\tfrac12;z^2)$，$w_2=z\\,F(\\tfrac{1-n}2,\\tfrac{1+n}2;\\tfrac32;z^2)$．　(3) $w_1=\\sqrt{1-z^2}\\,(1-4z^2)$，$w_2=z-\\tfrac43z^3$．$z=\\sin\\theta$ とおけば $\\cos3\\theta=\\cos\\theta(1-4\\sin^2\\theta)$，$\\sin3\\theta=3\\sin\\theta-4\\sin^3\\theta$．"
+   "tex": "(1) $w''+\\dfrac{2(1-\\lambda-\\lambda')z}{z^2-1}w'+\\dfrac1{z^2-1}\\left(\\dfrac{4\\lambda\\lambda'}{z^2-1}+\\nu\\nu'\\right)w=0$，証明 (2) $F\\left(\\frac n2,-\\frac n2;\\frac12;z^2\\right)$，$zF\\left(\\frac{1+n}2,\\frac{1-n}2;\\frac32;z^2\\right)$ (3) 順に $\\sqrt{1-z^2}\\,(1-4z^2)$，$z-\\frac43z^3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$dw/dz=2z\\,dw/d\\zeta$，$d^2w/dz^2=4\\zeta\\,d^2w/d\\zeta^2+2\\,dw/d\\zeta$ を代入して係数を比較する．$\\zeta=0$ の指数 $\\tfrac12$ の解は $\\zeta^{1/2}F(\\alpha-\\gamma+1,\\beta-\\gamma+1;2-\\gamma;\\zeta)$．"
+    "tex": "(1) $a=1,b=-1$ とすると，与えられた形から\n\\[w''+\\frac{2(1-\\lambda-\\lambda')z}{z^2-1}w'+\\frac1{z^2-1}\\left(\\frac{4\\lambda\\lambda'}{z^2-1}+\\nu\\nu'\\right)w=0.\\]\n（$\\frac{2\\lambda\\lambda'}{z-1}-\\frac{2\\lambda\\lambda'}{z+1}=\\frac{4\\lambda\\lambda'}{z^2-1}$ を使った．指数の和は $2(\\lambda+\\lambda')+\\nu+\\nu'=1$ である．）\n\n$\\zeta=z^2$ とおくと，$w'=2z\\frac{dw}{d\\zeta}$，$w''=4\\zeta\\frac{d^2w}{d\\zeta^2}+2\\frac{dw}{d\\zeta}$．代入して $4\\zeta$ で割ると\n\\[\\frac{d^2w}{d\\zeta^2}+\\left(\\frac{1/2}\\zeta+\\frac{1-\\lambda-\\lambda'}{\\zeta-1}\\right)\\frac{dw}{d\\zeta}+\\frac1{\\zeta(\\zeta-1)}\\left(\\frac{\\lambda\\lambda'}{\\zeta-1}+\\frac{\\nu\\nu'}4\\right)w=0.\\]\nこれは，与えられた形で $a=0$，$b=1$ とし，指数を $\\{0,\\frac12\\}$，$\\{\\lambda,\\lambda'\\}$，$\\{\\frac\\nu2,\\frac{\\nu'}2\\}$ としたものである．指数の和は $\\frac12+\\lambda+\\lambda'+\\frac{\\nu+\\nu'}2=1$ で，条件をみたす．\n\n次に，$\\zeta=z^2$ とおいて $\\zeta$ だけの方程式になるとする．その方程式は，$z$ を $-z$ に変えても変わらないから，$w(z)$ が解なら $w(-z)$ も解である．よって，$z=1$ の近くの解は $z=-1$ の近くの解に移り，$1$ と $-1$ での指数の組は等しい．したがって，指数の組が異なる方程式では，$\\zeta$ だけの方程式にならない．\n\n(2) 方程式を $1-z^2$ で割ると\n\\[w''+\\frac z{z^2-1}w'-\\frac{n^2}{z^2-1}w=0.\\]\n(1) の形と比べて，$2(1-\\lambda-\\lambda')=1$，$\\lambda\\lambda'=0$，$\\nu\\nu'=-n^2$．よって $\\{\\lambda,\\lambda'\\}=\\{0,\\frac12\\}$ で，$\\nu+\\nu'=1-2(\\lambda+\\lambda')=0$ から $\\{\\nu,\\nu'\\}=\\{n,-n\\}$．\n\n(1) により，$\\zeta=z^2$ の方程式の指数は，$\\zeta=0$ で $\\{0,\\frac12\\}$，$1$ で $\\{0,\\frac12\\}$，$\\infty$ で $\\{\\frac n2,-\\frac n2\\}$ である．以下，$\\alpha,\\beta,\\gamma$ は超幾何方程式のパラメータ（問題文の指数 $\\alpha_i,\\beta_i,\\gamma_i$ とは別のもの），$F$ はガウスの超幾何級数とする．超幾何方程式の指数は，$0$ で $\\{0,1-\\gamma\\}$，$1$ で $\\{0,\\gamma-\\alpha-\\beta\\}$，$\\infty$ で $\\{\\alpha,\\beta\\}$ なので，これは $\\alpha=\\frac n2$，$\\beta=-\\frac n2$，$\\gamma=\\frac12$ の超幾何方程式である．その $\\zeta=0$ での解 $F(\\alpha,\\beta;\\gamma;\\zeta)$，$\\zeta^{1-\\gamma}F(\\alpha-\\gamma+1,\\beta-\\gamma+1;2-\\gamma;\\zeta)$ から\n\\[\\boldsymbol{w_1=F\\left(\\frac n2,-\\frac n2;\\frac12;z^2\\right),\\qquad w_2=zF\\left(\\frac{1+n}2,\\frac{1-n}2;\\frac32;z^2\\right)}.\\]\n$w_1$ は $1$ から，$w_2$ は $z$ から始まるので，1次独立である．\n\n(3) $z=\\sin\\theta$（$|\\theta|<\\frac\\pi2$）とおくと，$\\frac d{d\\theta}=\\sqrt{1-z^2}\\frac d{dz}$ なので\n\\[\\frac{d^2w}{d\\theta^2}=(1-z^2)w''-zw'.\\]\nよって，チェビシェフの方程式は $\\frac{d^2w}{d\\theta^2}+n^2w=0$ となり，$\\cos n\\theta$ と $\\sin n\\theta$ が解である．$n=3$ とする．\n\n・$\\cos(3\\arcsin z)$ は，$z=0$ で値 $1$，微分係数 $0$．$w_1$ も同じである．\n\n・$\\frac13\\sin(3\\arcsin z)$ は，$z=0$ で値 $0$，微分係数 $1$．$w_2$ も同じである．\n\n$z=0$ は方程式の特異点でないから，初期値問題の解の一意性により，$w_1=\\cos(3\\arcsin z)$，$w_2=\\frac13\\sin(3\\arcsin z)$．3倍角の公式から\n\\[w_1=\\cos\\theta(1-4\\sin^2\\theta)=\\boldsymbol{\\sqrt{1-z^2}\\,(1-4z^2)},\\qquad w_2=\\frac13(3\\sin\\theta-4\\sin^3\\theta)=\\boldsymbol{z-\\frac43z^3}.\\]"
    }
   ],
   "idea": {
-   "tex": "$dw/dz=2z\\,dw/d\\zeta$，$d^2w/dz^2=4\\zeta\\,d^2w/d\\zeta^2+2\\,dw/d\\zeta$ を代入して係数を比較する．$\\zeta=0$ の指数 $\\tfrac12$ の解は $\\zeta^{1/2}F(\\alpha-\\gamma+1,\\beta-\\gamma+1;2-\\gamma;\\zeta)$．"
+   "tex": "方程式が $z\\mapsto-z$ で変わらなければ，$z^2$ を変数にとれる．すると特異点 $1$ と $-1$ が1つに重なり，確定特異点が $0,1,\\infty$ の3点の方程式になる．とくに $\\zeta=1$ での指数の一方が $0$ なら，超幾何方程式そのものである．(3) は，同じ微分方程式と同じ初期条件をみたすことから，級数を計算せずに一致が分かる．"
   },
   "methods": [],
   "tags": [
@@ -9141,23 +9198,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\gamma=2$ のガウス方程式の対数解：$z^{-1}$ の係数，閉じた形の例，$\\alpha=1$ で対数項が消える例外",
-  "topic": "$\\gamma=2$ のガウス方程式の対数解：$z^{-1}$ の係数，閉じた形の例，$\\alpha=1$ で対数項が消える例外",
+  "theme": "$z=0$ の近くの解に対数が現れる条件",
+  "topic": "$z=0$ の近くの解に対数が現れる条件",
   "statement": {
-   "tex": "$\\gamma=2$ のガウスの方程式\n\\[z(1-z)w''+[2-(\\alpha+\\beta+1)z]w'-\\alpha\\beta w=0\\]\nを $z=0$ の近傍で考える．$F=F(\\alpha,\\beta;2;z)$ とする．\n\\begin{enumerate}\n\\item $\\alpha,\\beta\\ne1$ のとき，$F$ と独立な解が $w=\\dfrac{A}{z}+\\sum_{k\\ge1}d_kz^k+F\\log z$（定数項は $0$ と正規化）の形にとれることを示し，$A$ と $d_1$ を $\\alpha,\\beta$ で表せ．\n\\item $\\alpha=\\beta=-1$ のとき，(1) の解を閉じた形で求めよ．\n\\item $\\alpha=1$ のとき (1) の $A$ は意味を失う．このとき $1/z$ が解であることを示し，$F(1,\\beta;2;z)$（$\\beta\\ne1$）を初等関数で表して，$z=0$ の近傍に対数項を含まない基本解系があることを示せ．\n\\end{enumerate}"
+   "tex": "$\\alpha,\\beta$ を複素数とし，微分方程式\n\\[z(1-z)w^{\\prime\\prime}+\\{2-(\\alpha+\\beta+1)z\\}w^\\prime-\\alpha\\beta w=0\\]\nを考える．$(\\alpha)_0=1$，$(\\alpha)_k=\\alpha(\\alpha+1)\\cdots(\\alpha+k-1)$ とし，$F(z)=\\displaystyle\\sum_{k=0}^\\infty\\frac{(\\alpha)_k(\\beta)_k}{(k+1)!\\,k!}z^k$ とおくと，$F$ は $|z|<1$ で収束する解である．この方程式の，$\\displaystyle\\sum_{k\\ge-1}c_kz^k+cF(z)\\log z$ の形の式が，形式的に方程式をみたすなら，級数は $0<|z|<1$ で収束して，実際に解となることを用いてよい．\n\\begin{enumerate}\n\\item $(\\alpha-1)(\\beta-1)\\ne0$ とする．$w=\\dfrac Az+\\displaystyle\\sum_{k=1}^\\infty d_kz^k+F(z)\\log z$ の形の解がただ1つあることを示し，$A$ と $d_1$ を求めよ．\n\\item $\\alpha=\\beta=-1$ のとき，(1) の解を求めよ．\n\\item 方程式のすべての解が，$0<|z|<1$ で1価な正則関数となるための，$\\alpha,\\beta$ の必要十分条件を求めよ．\n\\item $\\alpha=1$，$\\beta\\ne1$ のとき，$F(z)$ を，べき関数を使って表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 代入すると $\\log z$ の項は $F$ が解であることから消え，$z^{-2}$ の係数は自動的に $0$，$z^{-1}$ の係数から $(\\alpha-1)(\\beta-1)A=1$，すなわち $A=\\dfrac{1}{(\\alpha-1)(\\beta-1)}$．以下 $d_k$ が順に定まり，$d_1=\\dfrac{2\\alpha+2\\beta-3\\alpha\\beta}{4}$．　(2) $F=1+\\tfrac z2$，$A=\\tfrac14$，$d_1=-\\tfrac74$，$d_k=0$ $(k\\ge2)$ で $w=\\dfrac1{4z}-\\dfrac{7z}4+\\Big(1+\\dfrac z2\\Big)\\log z$．　(3) $w=1/z$ を代入すると $\\tfrac2{z^2}-\\tfrac2z-\\tfrac2{z^2}+\\tfrac{\\beta+2}{z}-\\tfrac{\\beta}{z}=0$．$F(1,\\beta;2;z)=\\dfrac{(1-z)^{1-\\beta}-1}{(\\beta-1)z}$ なので，$1/z$ と $(1-z)^{1-\\beta}/z$ が基本解系をなし，対数項は現れない．"
+   "tex": "(1) 証明，$A=\\dfrac1{(\\alpha-1)(\\beta-1)}$，$d_1=\\dfrac{2\\alpha+2\\beta-3\\alpha\\beta}4$ (2) $w=\\dfrac1{4z}-\\dfrac74z+\\left(1+\\dfrac z2\\right)\\log z$ (3) $\\alpha=1$ または $\\beta=1$ (4) $F(z)=\\dfrac{(1-z)^{1-\\beta}-1}{(\\beta-1)z}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "決定方程式の根は $0$ と $1-\\gamma=-1$．$z^{-1}$ の係数の方程式で $(\\alpha-1)(\\beta-1)$ が $0$ になると対数の係数を $1$ にできず，代わりに対数なしの解が存在する．"
+    "tex": "方程式の左辺を $M[w]$ と書く．整数 $k$ について\n\\[M[z^k]=k(k+1)z^{k-1}-(k+\\alpha)(k+\\beta)z^k\\]\nで，とくに $M[z^{-1}]=-(\\alpha-1)(\\beta-1)z^{-1}$．また，$M[F]=0$ から\n\\[M[F\\log z]=z(1-z)\\left(\\frac{2F'}z-\\frac F{z^2}\\right)+\\{2-(\\alpha+\\beta+1)z\\}\\frac Fz=2(1-z)F'+\\frac Fz-(\\alpha+\\beta)F.\\]\n\n(1) $M[F\\log z]=\\frac1z+\\sum_{k\\ge0}r_kz^k$ とおく．$F=1+\\frac{\\alpha\\beta}2z+\\cdots$ から，$r_0=\\alpha\\beta+\\frac{\\alpha\\beta}2-(\\alpha+\\beta)$．$M[w]$ の係数がすべて $0$ となる条件は\n\\[z^{-1}:\\ 1-(\\alpha-1)(\\beta-1)A=0,\\qquad z^0:\\ 2d_1+r_0=0,\\]\n\\[z^k\\ (k\\ge1):\\ (k+1)(k+2)d_{k+1}-(k+\\alpha)(k+\\beta)d_k+r_k=0\\]\nである．はじめの2つから\n\\[\\boldsymbol{A=\\frac1{(\\alpha-1)(\\beta-1)},\\qquad d_1=\\frac{2\\alpha+2\\beta-3\\alpha\\beta}4},\\]\n3つ目から $d_2,d_3,\\dots$ が順にただ1通りに決まる．よって，この形の解がただ1つある．\n\n(2) $\\alpha=\\beta=-1$ では，$(-1)_k=0$（$k\\ge2$）なので $F=1+\\frac z2$，$A=\\frac14$，$d_1=\\frac{-4-3}4=-\\frac74$．また\n\\[M[F\\log z]=(1-z)+\\frac1z+\\frac12+2+z=\\frac1z+\\frac72\\]\nなので，$r_k=0$（$k\\ge1$）．$k=1$ の式では $(k+\\alpha)(k+\\beta)=0$ だから $d_2=0$ で，以後 $d_k=0$．よって\n\\[\\boldsymbol{w=\\frac1{4z}-\\frac74z+\\left(1+\\frac z2\\right)\\log z}.\\]\n\n(3) $(\\alpha-1)(\\beta-1)\\ne0$ なら，(1) の解は，$z=0$ のまわりを正の向きに1周すると $2\\pi iF$ だけ増え，$F\\ne0$ だから1価でない．$(\\alpha-1)(\\beta-1)=0$ なら，$M[z^{-1}]=0$ で，$\\frac1z$ は解である．$F(0)=1$ なので，$\\frac1z$ と $F$ は1次独立で，すべての解はこれらの1次結合だから，$0<|z|<1$ で1価な正則関数である．よって，条件は $\\boldsymbol{\\alpha=1}$ \\textbf{または} $\\boldsymbol{\\beta=1}$．\n\n(4) $(1)_k=k!$ なので，$F(z)=\\sum_{k\\ge0}\\frac{(\\beta)_k}{(k+1)!}z^k$．$|z|<1$ で\n\\[(1-z)^{1-\\beta}=\\sum_{j=0}^\\infty\\frac{(\\beta-1)_j}{j!}z^j=1+(\\beta-1)\\sum_{j=1}^\\infty\\frac{(\\beta)_{j-1}}{j!}z^j=1+(\\beta-1)zF(z)\\]\n（$z=0$ で $1$ となる分枝）なので，$\\boldsymbol{F(z)=\\frac{(1-z)^{1-\\beta}-1}{(\\beta-1)z}}$．"
    }
   ],
   "idea": {
-   "tex": "決定方程式の根は $0$ と $1-\\gamma=-1$．$z^{-1}$ の係数の方程式で $(\\alpha-1)(\\beta-1)$ が $0$ になると対数の係数を $1$ にできず，代わりに対数なしの解が存在する．"
+   "tex": "方程式の左辺を $M[w]$ と書き，$M[z^k]$ と $M[F\\log z]$ を別々に計算する．$M[z^{-1}]$ の係数に $(\\alpha-1)(\\beta-1)$ が現れ，これが $0$ かどうかで話が分かれる．"
   },
   "methods": [],
   "tags": [
@@ -9188,23 +9245,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "ルジャンドル方程式の $z=1$ における対数解：一般 $n$ の係数，$n=1$ の閉じた形，$n=0$ での極限",
-  "topic": "ルジャンドル方程式の $z=1$ における対数解：一般 $n$ の係数，$n=1$ の閉じた形，$n=0$ での極限",
+  "theme": "ルジャンドルの方程式の有界な解",
+  "topic": "ルジャンドルの方程式の有界な解",
   "statement": {
-   "tex": "ルジャンドルの方程式 $(1-z^2)w''-2zw'+n(n+1)w=0$ を $\\zeta=z-1$ の近傍で考える．$z=1$ で正則かつ $w(1)=1$ の解を $w_1=\\sum_{k\\ge0}a_k\\zeta^k$ とする．\n\\begin{enumerate}\n\\item $a_k$ の漸化式を求めよ．さらに $w_1$ と独立な解を $w_2=\\sum_{k\\ge1}c_k\\zeta^k+w_1\\log\\zeta$ とおくとき，$c_1,c_2$ を $n$ の多項式で表せ．\n\\item $n=1$ のとき，$w_2=z\\log\\dfrac{z-1}{z+1}+2+(\\log2-2)z$ であることを示し，(1) の $c_1,c_2$ と一致することを確かめよ．\n\\item 一般の $n$ に対し $c_k=\\dfrac{(n+k)(n+k-1)\\cdots(n-k+1)}{2^k(k!)^2}\\Big(-\\sum_{j=1}^k\\dfrac{2j-1}{(n+j)(n-j+1)}-\\sum_{j=1}^k\\dfrac2j\\Big)$ が成り立つ．この式は $n=0$ で $0\\cdot\\infty$ の形になる．$n\\to0$ の極限をとり，$n=0$ の場合の直接計算 $w_2=\\log\\dfrac{z-1}{z+1}+\\log2$ の係数と一致することを示せ．\n\\end{enumerate}"
+   "tex": "$\\nu$ を実数とし，微分方程式\n\\[(1-z^2)w^{\\prime\\prime}-2zw^\\prime+\\nu(\\nu+1)w=0\\qquad\\cdots(\\mathrm L)\\]\nを考える．\n\\begin{enumerate}\n\\item $\\zeta=z-1$ とおく．(L) の解で，$z=1$ の近くで $w=\\displaystyle\\sum_{k=0}^\\infty a_k\\zeta^k$，$a_0=1$ と表されるものが，ただ1つあることを示し，$a_k$ を求めよ．また，この級数の収束半径を求めよ．\n\\item (1) の解を $w_1$ とする．区間 $(1-\\delta,1)$（$0<\\delta<1$）の上の (L) の解で，$z\\to1-0$ のとき有界であるものは，$w_1$ の定数倍に限ることを示せ．\n\\item 区間 $(-1,1)$ の上で有界な，(L) の $0$ でない解があるための，$\\nu$ の条件を求めよ．\n\\item $\\nu=1$ のとき，区間 $(-1,1)$ の上の (L) の解 $w$ で，$\\displaystyle\\lim_{z\\to1-0}\\{w(z)+\\log(1-z)\\}=0$ をみたすものを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a_{k+1}=\\dfrac{(n+k+1)(n-k)}{2(k+1)^2}a_k$，$a_0=1$．$c_1=-\\dfrac{2n^2+2n+1}{2}$，$c_2=-\\dfrac{3n^4+6n^3+n^2-2n-2}{16}$．　(2) $w_2-z\\log\\zeta=-z\\log(1+\\tfrac\\zeta2)+2+(\\log2-2)z-z\\log2$ を展開すると $-\\tfrac52\\zeta-\\tfrac38\\zeta^2+\\tfrac1{12}\\zeta^3+\\dots$（定数項 $0$）．(1) で $n=1$ とおくと $c_1=-\\tfrac52$，$c_2=-\\tfrac38$ で一致．　(3) 積は因子 $n$ を含み，$j=1$ の項 $-\\dfrac{1}{(n+1)n}$ と打ち消し合って極限は $-\\dfrac{k!\\,(-1)^{k-1}(k-1)!}{2^k(k!)^2}=\\dfrac{(-1)^k}{k\\,2^k}$．一方 $\\log\\dfrac{z-1}{z+1}+\\log2=\\log\\zeta-\\log(1+\\tfrac\\zeta2)$ で $c_k=\\dfrac{(-1)^k}{k\\,2^k}$ となり一致する．"
+   "tex": "(1) 証明，$a_k=\\displaystyle\\frac1{2^k(k!)^2}\\prod_{j=1}^k(\\nu+j)(\\nu-j+1)$．収束半径は，$\\nu$ が整数なら $\\infty$，整数でなければ $2$ (2) 証明 (3) $\\nu$ が整数であること (4) $w=z\\log\\dfrac{1+z}{1-z}+(2-\\log2)z-2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\zeta$ について $(\\zeta^2+2\\zeta)w''+2(\\zeta+1)w'-n(n+1)w=0$．$w_2$ を代入すると $\\sum[(k+n+1)(k-n)c_k+2(k+1)^2c_{k+1}]\\zeta^k+(2\\zeta+4)w_1'+w_1=0$ となり，係数比較で $c_k$ が順に定まる．"
+    "tex": "(1) $1-z^2=-\\zeta(\\zeta+2)$ なので，(L) は $\\zeta(\\zeta+2)w''+2(\\zeta+1)w'-\\nu(\\nu+1)w=0$．$w=\\sum a_k\\zeta^k$ を代入して，$\\zeta^k$ の係数を比べると\n\\[2(k+1)^2a_{k+1}+\\{k(k+1)-\\nu(\\nu+1)\\}a_k=0,\\qquad a_{k+1}=\\frac{(\\nu+k+1)(\\nu-k)}{2(k+1)^2}a_k.\\]\nよって，$a_0=1$ から，$a_k$ はただ1通りに決まり\n\\[\\boldsymbol{a_k=\\frac1{2^k(k!)^2}\\prod_{j=1}^k(\\nu+j)(\\nu-j+1)}.\\]\n$\\nu$ が整数なら，$\\nu\\ge0$ のとき $a_{\\nu+1}=0$，$\\nu<0$ のとき $a_{-\\nu}=0$ で，その先の係数はすべて $0$ だから，$w_1$ は多項式で，\\textbf{収束半径は} $\\boldsymbol\\infty$ である．$\\nu$ が整数でなければ，$a_k\\ne0$ で，$\\left|\\frac{a_{k+1}}{a_k}\\right|\\to\\frac12$ だから，\\textbf{収束半径は} $\\boldsymbol2$ である．どちらの場合も級数は $|\\zeta|<2$ で収束し，(L) の解を表す．\n\n(2) $w$ を，$(1-\\delta,1)$ の上の有界な解とする．(L) は $\\{(1-z^2)w'\\}'+\\nu(\\nu+1)w=0$ と書けるので，$\\{(1-z^2)(w_1w'-w_1'w)\\}'=0$ で，$(1-z^2)(w_1w'-w_1'w)=c$（定数）である．$w_1(1)=1$ だから，$1$ に近い $z_0<1$ をとると，$z_0\\le z<1$ で $\\frac12\\le w_1\\le2$ で\n\\[\\left(\\frac w{w_1}\\right)'=\\frac c{(1-z^2)w_1^2}.\\]\n$c\\ne0$ なら，$\\int_{z_0}^z\\frac{dt}{(1-t^2)w_1(t)^2}\\ge\\frac14\\int_{z_0}^z\\frac{dt}{1-t^2}\\to\\infty$（$z\\to1-0$）なので，$\\frac w{w_1}$ は有界でなく，矛盾する．よって $c=0$ で，$\\frac w{w_1}$ は $z_0<z<1$ で定数である．解の一意性から，$(1-\\delta,1)$ 全体で $w$ は $w_1$ の定数倍である．\n\n(3) $\\nu$ が整数なら，(1) の $w_1$ は多項式で，$(-1,1)$ の上で有界な $0$ でない解である．\n\n逆に，$w\\ne0$ を $(-1,1)$ の上で有界な解とする．(2) から，$w$ は $w_1$ の定数倍で，$w=w_1$ としてよい．(L) は $z$ を $-z$ に替えても変わらないので，$w_1(-z)$ も有界な解で，(2) から，$w_1(-z)=c\\,w_1(z)$ となる定数 $c$ がある．$w_1(z)$ は $|z-1|<2$ で正則，$w_1(-z)$ は $|z+1|<2$ で正則で，$c\\ne0$ だから，$w_1(z)=\\frac1cw_1(-z)$ により，$w_1$ は，2つの円板の和集合の上の正則関数 $W$ に延長される（共通部分は連結で，$(-1,1)$ を含むので，一致の定理から矛盾なく定まる）．\n\n$W$ を，$z=1$ を中心とする $|\\zeta|=2$ の円の近くまで延長する．(L) は，$z\\ne\\pm1$ で，最高次の係数が $0$ にならない線形方程式なので，解は，$\\pm1$ を除いた領域の中の道に沿って正則に延長できる．円周 $|\\zeta|=2$ の上の点で，$\\pm1$ に等しいのは $z=-1$ だけで，$z=-1$ の近くでは，$W$ が正則である．よって，$W$ は，円周 $|\\zeta|=2$ のどの点の近くにも正則に延長できるので，$\\zeta=0$ のまわりの級数の収束半径は $2$ より大きい．(1) から，$\\nu$ は整数である．したがって，条件は，$\\boldsymbol\\nu$ \\textbf{が整数であること}である．\n\n(4) $\\nu=1$ のとき，(1) から $w_1=1+\\zeta=z$ である．$w=zv$ とすると，$(1-z^2)zv''+\\{2(1-z^2)-2z^2\\}v'=0$ で，$v'=\\frac C{z^2(1-z^2)}=C\\left(\\frac1{z^2}+\\frac1{1-z^2}\\right)$．よって，$w=C\\left(\\frac z2\\log\\frac{1+z}{1-z}-1\\right)$ は解である（$z=0$ でも滑らかで，連続性により (L) をみたす）．$z$ と1次独立なので，一般の解は\n\\[w=Az+C\\left(\\frac z2\\log\\frac{1+z}{1-z}-1\\right).\\]\n$z\\to1-0$ のとき，$(1-z)\\log(1-z)\\to0$ から，$w=A+\\frac C2\\log2-C-\\frac C2\\log(1-z)+o(1)$．$w+\\log(1-z)\\to0$ となるのは，$C=2$，$A=2-\\log2$ のときである．よって\n\\[\\boldsymbol{w=z\\log\\frac{1+z}{1-z}+(2-\\log2)z-2}.\\]"
    }
   ],
   "idea": {
-   "tex": "$\\zeta$ について $(\\zeta^2+2\\zeta)w''+2(\\zeta+1)w'-n(n+1)w=0$．$w_2$ を代入すると $\\sum[(k+n+1)(k-n)c_k+2(k+1)^2c_{k+1}]\\zeta^k+(2\\zeta+4)w_1'+w_1=0$ となり，係数比較で $c_k$ が順に定まる．"
+   "tex": "(2) では，2つの解について，$(1-z^2)(w_1w^\\prime-w_1^\\prime w)$ が定数であることを使う．(3) では，$\\zeta=0$ のまわりの級数が，$z=-1$ を越えて収束するかどうかを調べる．"
   },
   "methods": [],
   "tags": [
@@ -9423,23 +9480,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "$w'=wf(z,w)$ の解の円板全体への接続：初期値の評価とその限界",
-  "topic": "$w'=wf(z,w)$ の解の円板全体への接続：初期値の評価とその限界",
+  "theme": "方程式 $w^\\prime=wf(z,w)$ の解が存在する範囲",
+  "topic": "方程式 $w^\\prime=wf(z,w)$ の解が存在する範囲",
   "statement": {
-   "tex": "$D=\\{|z|<r\\}$ とし，$f(z,w)$ は $z\\in D$，$|w|<R$ で正則かつ $|f|\\le M$ をみたすとする．\n\\begin{enumerate}\n\\item $0<|w_0|<Re^{-Mr}$ ならば，$w'=wf(z,w)$，$w(0)=w_0$ の解は $D$ 全体に正則に解析接続され，$|w(z)|\\le|w_0|e^{M|z|}$ をみたすことを示せ（$w\\equiv0$ が解であることに注意せよ）．\n\\item $w'=w^2$ に (1) を適用すると，$|w_0|<1/(er)$ ならば解が $D$ で正則であることが従うことを示せ．一方，厳密解から正確な条件を求め，(1) の評価との比を答えよ．\n\\item 因子 $w$ のない方程式 $w'=1+w^2$ では，$r>\\pi/2$ のとき $|w_0|$ をどれほど小さくしても解は $D$ で正則にならないことを示せ．\n\\end{enumerate}"
+   "tex": "$r,R,M>0$，$D=\\{z\\in\\mathbb C\\mid|z|<r\\}$ とし，$f(z,w)$ は，$|z|<r$，$|w|<R$ で正則で，$|f(z,w)|\\le M$ をみたすとする．次のことを用いてよい．\n\n・$F(z,w)$ が，$|z-z_1|<a$，$|w-w_1|<b$ で正則で，$|F|\\le L$（$L>0$）をみたすなら，$w'=F(z,w)$，$w(z_1)=w_1$ の正則な解が，$|z-z_1|<\\min\\left\\{a,\\dfrac bL\\right\\}$ でただ1つ存在する．\n\n・連結な開集合の上の2つの正則な解は，1点で値が等しければ，全体で等しい．\n\n「$D$ での解」とは，$D$ で正則で，$|w(z)|<R$ をみたす解をいう．\n\\begin{enumerate}\n\\item $0<|w_0|<Re^{-Mr}$ とする．$w^\\prime=wf(z,w)$，$w(0)=w_0$ の正則な解 $w$ が，$|z|<\\rho$（$\\rho\\le r$）で存在するとき，$w$ は $0$ にならず，$|w(z)|\\le|w_0|e^{M|z|}$ をみたすことを示せ．\n\\item $0<|w_0|<Re^{-Mr}$ のとき，$w^\\prime=wf(z,w)$，$w(0)=w_0$ の，$D$ での解が存在することを示せ．\n\\item (2) の「$|w_0|<Re^{-Mr}$」を，$C>e^{-Mr}$ をみたす定数 $C$ による「$|w_0|<CR$」に替えると，(2) の主張は成り立たないことを示せ．\n\\item 方程式 $w^\\prime=w^2$，$w(0)=w_0\\ne0$ の解が $D$ で正則であるための，$|w_0|$ の条件を求めよ．また，(2) を，$f(z,w)=w$ として $R$ をいろいろに変えて使うとき，解が $D$ で正則であることが分かる $|w_0|$ の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 一意性より解は 0 をとらない．半直線 $z=te^{i\\theta}$ 上で $g(t)=w(te^{i\\theta})$ とおけば $|g'|\\le M|g|$ から $|g(t)|\\le|w_0|e^{Mt}<R$．$w$ が $\\{|w|\\le|w_0|e^{Mr}\\}$ に留まるので存在定理の半径が一様にとれ，各半直線に沿って $|z|<r$ まで接続できる．$D$ は単連結なので一価正則な接続になる．　(2) $f=w$，$M=R$ とすると条件は $|w_0|<Re^{-Rr}$．右辺は $R=1/r$ で最大値 $1/(er)$．厳密解 $w=\\dfrac{w_0}{1-w_0z}$ の極は $z=1/w_0$ なので正確な条件は $|w_0|\\le1/r$．比は $e$．　(3) 解は $w=\\tan(z+c)$，$w_0=\\tan c$．$|w_0|$ が小さければ $c\\approx w_0$ も小さく，極 $z=\\pi/2-c$ は $|z|<r$ に入る．"
+   "tex": "(1)(2)(3) 証明 (4) $|w_0|\\le\\dfrac1r$，(2) から分かるのは $|w_0|<\\dfrac1{er}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "因子 $w$ により $\\log w$ の導関数が有界になり，グロンウォール型の評価で $w$ が定義域から出ないことが保証される．"
+    "tex": "(1) 恒等的に $0$ の関数は解なので，$w$ が1点で $0$ になれば，恒等的に $0$ となり，$w(0)=w_0\\ne0$ に反する．よって，$w$ は $0$ にならない．円板 $|z|<\\rho$ では $\\log w$ の正則な分枝があり，$(\\log w)'=\\frac{w'}w=f(z,w(z))$．$0$ から $z$ まで線分に沿って積分して\n\\[\\log\\frac{|w(z)|}{|w_0|}=\\operatorname{Re}\\int_0^zf(\\zeta,w(\\zeta))d\\zeta\\le M|z|.\\]\n\n(2) $|w_0|<R$ なので，$0$ の近くで解は存在する．$|z|<\\rho$ で解が存在するような $\\rho\\le r$ の上限を $\\rho_0$ とする．異なる $\\rho$ についての解は，共通の範囲で一致するので，$|z|<\\rho_0$ で解 $w$ が存在する．$\\rho_0<r$ とする．\n\n$R_1=|w_0|e^{Mr}<R$ とすると，(1) から $|w(z)|\\le R_1$．$|z_1|<\\rho_0$ とすると，$|z-z_1|<r-\\rho_0$，$|w-w(z_1)|<R-R_1$ なら，$|z|<r$，$|w|<R$ で，$|wf(z,w)|\\le RM$．よって，$z_1$ で値 $w(z_1)$ をとる解が，$z_1$ によらない半径 $\\sigma=\\min\\left\\{r-\\rho_0,\\frac{R-R_1}{RM}\\right\\}$ の円板 $\\Delta(z_1)$ で存在する．\n\n$\\sigma_1=\\min\\{\\sigma,\\rho_0\\}$ とし，$|z_1|=\\rho_0-\\frac{\\sigma_1}2$ となるすべての $z_1$ について $\\Delta(z_1)$ の上の解を考える．円板 $\\{|z|<\\rho_0\\}$ とこれらの $\\Delta(z_1)$ は，合わせて $|z|<\\rho_0+\\frac{\\sigma_1}2$ を覆う．$\\Delta(z_1)$ の上の解は，$\\Delta(z_1)\\cap\\{|z|<\\rho_0\\}$（凸集合で連結）で $w$ と一致する．$\\Delta(z_1)\\cap\\Delta(z_2)$ が空でなければ，それは，$\\frac{z_1+z_2}2$ を含む凸集合で，$\\left|\\frac{z_1+z_2}2\\right|<\\rho_0$ だから，その点で，2つの解はどちらも $w$ と一致し，$\\Delta(z_1)\\cap\\Delta(z_2)$ 全体で一致する．よって，これらの解は，$|z|<\\rho_0+\\frac{\\sigma_1}2$ の上の1つの解を定め，$\\rho_0+\\frac{\\sigma_1}2\\le r$ だから，$\\rho_0$ の定め方に反する．したがって $\\rho_0=r$ である．\n\n(3) $C\\le1$ としてよい（$C$ が大きいほど，条件は弱くなる）．$f(z,w)=M$（定数）とし，$e^{-Mr}<\\frac{w_0}R<C$ となる正の数 $w_0$ をとる．$w'=Mw$，$w(0)=w_0$ の解は，$0$ の近くで $w=w_0e^{Mz}$ なので，$D$ での解があれば，$D$ 全体でこれに等しい．しかし，実数 $z$ が $r$ に近づくとき，$w_0e^{Mz}\\to w_0e^{Mr}>R$ なので，$D$ で $|w|<R$ とならない．よって，$D$ での解は存在しない．\n\n(4) $\\left(\\frac1w\\right)'=-1$ なので，解は $w=\\frac{w_0}{1-w_0z}$ で，極は $z=\\frac1{w_0}$ だけである．$D$ で正則であることは，$\\frac1{|w_0|}\\ge r$，すなわち $\\boldsymbol{|w_0|\\le\\frac1r}$ と同値である．\n\n$f(z,w)=w$ は $|w|<R$ で $|f|\\le R$ をみたすので，$M=R$ として，(2) の条件は $|w_0|<Re^{-Rr}$ である（$|w|<R$ での $|f|$ の上限は $R$ なので，$M$ はこれより小さくできない）．$\\frac d{dR}(Re^{-Rr})=(1-Rr)e^{-Rr}$ だから，右辺は $R=\\frac1r$ で最大値 $\\frac1{er}$ をとる．よって，(2) から分かる範囲は $\\boldsymbol{|w_0|<\\frac1{er}}$ である．"
    }
   ],
   "idea": {
-   "tex": "因子 $w$ により $\\log w$ の導関数が有界になり，グロンウォール型の評価で $w$ が定義域から出ないことが保証される．"
+   "tex": "(1) では，$\\dfrac{w^\\prime}w=f(z,w)$ を $0$ から $z$ まで積分する．(2) では，解が存在する円板の半径の上限が $r$ より小さいとすると，(1) の評価により，円板の縁の近くのどの点からも，一定の半径だけ解を延長できる．"
   },
   "methods": [],
   "tags": [
@@ -9470,23 +9527,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "ガウスの方程式の $z=1$ 近傍：$\\gamma-\\alpha-\\beta$ が整数のときの対数解と退化例",
-  "topic": "ガウスの方程式の $z=1$ 近傍：$\\gamma-\\alpha-\\beta$ が整数のときの対数解と退化例",
+  "theme": "ガウスの微分方程式の $z=1$ の近くの解",
+  "topic": "ガウスの微分方程式の $z=1$ の近くの解",
   "statement": {
-   "tex": "ガウスの方程式 $z(z-1)w''+[(\\alpha+\\beta+1)z-\\gamma]w'+\\alpha\\beta w=0$ を考える．\n\\begin{enumerate}\n\\item $\\zeta=1-z$ とおくと，同じ形の方程式でパラメータが $(\\alpha,\\beta,\\alpha+\\beta-\\gamma+1)$ に変わることを示し，$z=1$ での指数を求めよ．\n\\item $\\alpha=\\beta=\\tfrac12$，$\\gamma=1$ のとき，$z=1$ での指数は重複する．解 $w_2=F_1(\\zeta)+F(\\tfrac12,\\tfrac12,1;\\zeta)\\log\\zeta$，$F_1(\\zeta)=\\sum_{k\\ge1}c_k\\zeta^k$ の $c_1,c_2$ を求めよ．\n\\item $\\alpha=\\beta=\\gamma=1$ のとき $z=1$ での指数は $0,-1$ で差が整数だが，基本解を閉じた形で求めると $z=1$ の近傍に対数項が現れないことを示せ．\n\\end{enumerate}"
+   "tex": "定数 $\\alpha,\\beta,\\gamma$ に対し，ガウスの微分方程式 $z(z-1)w''+\\{(\\alpha+\\beta+1)z-\\gamma\\}w'+\\alpha\\beta w=0$ を考える．\n\\begin{enumerate}\n\\item $\\zeta=1-z$ とおくと，$\\zeta$ についての方程式も，定数を変えたガウスの微分方程式になることを示し，その定数を求めよ．また，$z=1$ での決定方程式の解（$w=(1-z)^\\rho(1+\\cdots)$ の形の解の $\\rho$ の候補）を求めよ．\n\\item $\\alpha=\\beta=\\dfrac12$，$\\gamma=1$ とする．$F(\\zeta)=1+a_1\\zeta+a_2\\zeta^2+\\cdots$ を，$\\zeta=0$ で正則な解とする．$w=F(\\zeta)\\log\\zeta+c_1\\zeta+c_2\\zeta^2+\\cdots$ の形の解の $a_1,a_2,c_1,c_2$ を求めよ．\n\\item $\\alpha=\\beta=\\gamma=1$ とする．$0<z<1$ での一般解を求めよ．また，$z=1$ での決定方程式の解の差は整数だが，$z=1$ の近くの解に $\\log(1-z)$ の項は現れないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $d/dz=-d/d\\zeta$ より $\\zeta(\\zeta-1)w''+[(\\alpha+\\beta+1)\\zeta-(\\alpha+\\beta-\\gamma+1)]w'+\\alpha\\beta w=0$．指数は $0$ と $\\gamma-\\alpha-\\beta$．　(2) $c_k=\\dfrac{(\\alpha)_k(\\beta)_k}{(k!)^2}\\sum_{j=0}^{k-1}\\Bigl(\\dfrac1{\\alpha+j}+\\dfrac1{\\beta+j}-\\dfrac2{j+1}\\Bigr)$ により $c_1=\\tfrac12$，$c_2=\\tfrac{21}{64}$．　(3) 方程式は $z(z-1)w''+(3z-1)w'+w=0$ で，$w=\\dfrac1{1-z}$ と $w=\\dfrac{\\log z}{z-1}$ が解．後者は $z=1$ で正則 $\\bigl(=1-\\tfrac{z-1}2+\\tfrac{(z-1)^2}3-\\dotsb\\bigr)$ なので，指数 $-1$ の解と指数 $0$ の正則解の組で対数項はない．"
+   "tex": "(1) $(\\alpha,\\beta,\\gamma)$ を $(\\alpha,\\beta,\\alpha+\\beta-\\gamma+1)$ に変えたもの，$\\rho=0,\\ \\gamma-\\alpha-\\beta$ (2) $a_1=\\dfrac14$，$a_2=\\dfrac9{64}$，$c_1=\\dfrac12$，$c_2=\\dfrac{21}{64}$ (3) $w=\\dfrac{C_1+C_2\\log z}{1-z}$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\zeta=1-z$ で $z=0$ の問題に帰着し，§20 の対数解の公式を使う．(3) は一般公式の分母 $(\\alpha-1)(\\beta-1)$ が 0 になる退化例．"
+    "tex": "(1) $\\frac{dw}{dz}=-\\frac{dw}{d\\zeta}$，$\\frac{d^2w}{dz^2}=\\frac{d^2w}{d\\zeta^2}$，$z(z-1)=\\zeta(\\zeta-1)$ なので，$\\zeta$ での微分を $'$ で表して\n\\[\\zeta(\\zeta-1)w''+\\{(\\alpha+\\beta+1)\\zeta-(\\alpha+\\beta-\\gamma+1)\\}w'+\\alpha\\beta w=0.\\]\nよって，定数は $\\boldsymbol{(\\alpha,\\beta,\\alpha+\\beta-\\gamma+1)}$ に変わる．$w=\\zeta^\\rho(1+\\cdots)$ を入れて，最も低い次数 $\\zeta^{\\rho-1}$ の係数をとると，$-\\rho(\\rho-1)-(\\alpha+\\beta-\\gamma+1)\\rho=0$．したがって $\\boldsymbol{\\rho=0,\\ \\gamma-\\alpha-\\beta}$．\n\n(2) (1) から，方程式は（符号を変えて）$\\mathcal L[w]=\\zeta(1-\\zeta)w''+(1-2\\zeta)w'-\\frac14w=0$．$w=\\sum b_k\\zeta^k$ とすると，$\\mathcal L[w]$ の $\\zeta^k$ の係数は\n\\[(k+1)^2b_{k+1}-\\left(k+\\frac12\\right)^2b_k.\\]\nこれを（＊）とする．$F$ では $a_0=1$，$a_{k+1}=\\frac{(k+\\frac12)^2}{(k+1)^2}a_k$ なので，$\\boldsymbol{a_1=\\frac14}$，$a_2=\\frac{9/4}4\\cdot\\frac14=\\boldsymbol{\\frac9{64}}$．\n\n$\\mathcal L[F]=0$ を使うと\n\\[\\mathcal L[F\\log\\zeta]=\\zeta(1-\\zeta)\\left(\\frac{2F'}\\zeta-\\frac F{\\zeta^2}\\right)+(1-2\\zeta)\\frac F\\zeta=2(1-\\zeta)F'-F.\\]\n$F'=a_1+2a_2\\zeta+\\cdots$ なので，右辺は\n\\[(2a_1-1)+(4a_2-3a_1)\\zeta+\\cdots=-\\frac12-\\frac3{16}\\zeta+\\cdots.\\]\n$c_0=0$ として，（＊）と合わせた係数を $0$ とおくと，$\\zeta^0$ から $c_1-\\frac12=0$，$\\zeta^1$ から $4c_2-\\frac94c_1-\\frac3{16}=0$．よって $\\boldsymbol{c_1=\\frac12}$，$c_2=\\frac14\\left(\\frac98+\\frac3{16}\\right)=\\boldsymbol{\\frac{21}{64}}$．\n\n(3) 方程式は $z(z-1)w''+(3z-1)w'+w=0$ で，左辺は $\\{z(z-1)w'+zw\\}'$ に等しい．よって $z(z-1)w'+zw=-C_2$（定数）．$z$ で割ると，$\\{(z-1)w\\}'=-\\frac{C_2}z$ なので，$(z-1)w=-C_2\\log z-C_1$．したがって\n\\[\\boldsymbol{w=\\frac{C_1+C_2\\log z}{1-z}}.\\]\n(1) から，決定方程式の解は $0$ と $-1$ で，差は整数である．$\\log z$ は $z=1$ の近くで正則で，$z=1$ で $0$ になるので，$\\frac{\\log z}{1-z}$ は $z=1$ でも正則である．よって，$z=1$ の近くの解は，$\\frac1{1-z}$ と正則関数の1次結合で，$\\log(1-z)$ の項は現れない．"
    }
   ],
   "idea": {
-   "tex": "$\\zeta=1-z$ で $z=0$ の問題に帰着し，§20 の対数解の公式を使う．(3) は一般公式の分母 $(\\alpha-1)(\\beta-1)$ が 0 になる退化例．"
+   "tex": "(2) では，$F\\log\\zeta$ を方程式に入れると，$\\log\\zeta$ の付く項は消え，正則な項だけが残る．それを打ち消すように $c_1,c_2$ を順に決める．(3) は，左辺が1つの関数の微分にまとまることに気づけば，すぐに積分できる．"
   },
   "methods": [],
   "tags": [
@@ -9564,23 +9621,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\gamma=3$ のガウスの方程式：指数 $-2$ の解が有限和になる場合と対数項の係数",
-  "topic": "$\\gamma=3$ のガウスの方程式：指数 $-2$ の解が有限和になる場合と対数項の係数",
+  "theme": "$\\gamma=3$ のガウスの微分方程式の原点での解",
+  "topic": "$\\gamma=3$ のガウスの微分方程式の原点での解",
   "statement": {
-   "tex": "ガウスの方程式 $z(z-1)w''+[(\\alpha+\\beta+1)z-3]w'+\\alpha\\beta w=0$（$\\gamma=3$，$z=0$ での指数は $0,-2$）を考える．\n\\begin{enumerate}\n\\item $\\alpha=1$ のとき，任意の $\\beta$ に対し $w=z^{-2}\\bigl(1+(\\beta-2)z\\bigr)$ が解であることを示せ．\n\\item $\\alpha=2$ のとき，指数 $-2$ に対応する解を求めよ．\n\\item $\\alpha=\\tfrac32$，$\\beta=\\tfrac12$ のとき，指数 $-2$ に対応する解は $w=z^{-2}(1+c_1z+c_2z^2+\\dotsb)+A\\,F(\\alpha,\\beta,3;z)\\log z$ の形になる．$c_1$ と $A$ を求めよ．\n\\end{enumerate}"
+   "tex": "ガウスの方程式 $z(z-1)w^{\\prime\\prime}+[(\\alpha+\\beta+1)z-3]w^{\\prime}+\\alpha\\beta w=0$（$\\gamma=3$，$z=0$ での指数は $0,-2$）を考える．$F(\\alpha,\\beta,3;z)$ は，$z=0$ で正則で値が $1$ の解とする．\n\\begin{enumerate}\n\\item $\\alpha=1$ のとき，任意の $\\beta$ に対し $w=z^{-2}\\bigl(1+(\\beta-2)z\\bigr)$ が解であることを示せ．\n\\item $\\alpha=2$ のとき，$z^{-2}$ から始まる解を1つ求めよ．\n\\item $\\alpha=\\frac32$，$\\beta=\\frac12$ のとき，$z^{-2}$ から始まる解は $w=z^{-2}(1+c_1z+c_2z^2+\\cdots)+A\\,F(\\alpha,\\beta,3;z)\\log z$ の形になる．$c_1$ と $A$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 代入すると恒等的に 0（$z^{-3}$，$z^{-2}$ の係数がともに消える）．　(2) $w=z^{-2}$（任意の $\\beta$ で代入して 0）．　(3) $c_1=\\dfrac{(\\alpha-2)(\\beta-2)}{-1}=-\\tfrac34$．対数項の係数の条件 $(\\alpha-1)(\\beta-1)c_1-2A=0$ より $A=\\tfrac12\\cdot\\bigl(\\tfrac12\\bigr)\\bigl(-\\tfrac12\\bigr)\\bigl(-\\tfrac34\\bigr)=\\tfrac{3}{32}$．"
+   "tex": "(1) 証明 (2) $w=z^{-2}$ (3) $c_1=-\\frac34$，$A=\\frac3{32}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$w=\\sum c_kz^{k-2}+AF\\log z$ を代入して得る漸化式で，$(\\alpha+k)(\\beta+k)$ が $k=-1$ 以前に 0 になれば $A=0$ となり級数が打ち切られる．"
+    "tex": "左辺を $D[w]$ と書く．$w=z^r$ を代入すると\n\\[D[z^r]=\\{r(r-1)+(\\alpha+\\beta+1)r+\\alpha\\beta\\}z^r-\\{r(r-1)+3r\\}z^{r-1}\\]\n\\[=(r+\\alpha)(r+\\beta)z^r-r(r+2)z^{r-1}.\\qquad(\\ast)\\]\n\n(1) $\\alpha=1$ のとき，$(\\ast)$ で $r=-2,-1$ とすると\n\\[D[z^{-2}]=(-1)(\\beta-2)z^{-2},\\qquad D[z^{-1}]=0\\cdot(\\beta-1)z^{-1}+z^{-2}=z^{-2}.\\]\nよって $D[z^{-2}+(\\beta-2)z^{-1}]=-(\\beta-2)z^{-2}+(\\beta-2)z^{-2}=0$．\n\n(2) $\\alpha=2$ のとき，$(\\ast)$ で $r=-2$ とすると $D[z^{-2}]=0\\cdot(\\beta-2)z^{-2}-0=0$．よって $\\boldsymbol{w=z^{-2}}$ が解である．（これに $F(2,\\beta,3;z)$ の定数倍を加えたものも，$z^{-2}$ から始まる解である．）\n\n(3) $c_0=1$ とし，$F=F(\\alpha,\\beta,3;z)$ と書く．$(F\\log z)'=F'\\log z+\\frac Fz$，$(F\\log z)''=F''\\log z+\\frac{2F'}z-\\frac F{z^2}$ で，$D[F]=0$ だから\n\\[D[F\\log z]=2(z-1)F'-\\frac{z-1}zF+(\\alpha+\\beta+1)F-\\frac{3F}z.\\]\n$F(0)=1$ なので，これは $z^{-1}$ から始まり，$z^{-1}$ の係数は $1-3=-2$ である．\n\n$D[w]$ の係数を，$(\\ast)$ を使って低い次数から比べる．\n\n・$z^{-2}$：$(\\alpha-2)(\\beta-2)c_0+c_1=0$．よって $c_1=-\\left(-\\frac12\\right)\\left(-\\frac32\\right)=\\boldsymbol{-\\frac34}$．\n\n・$z^{-1}$：$z^{-1}$ の項から $(\\alpha-1)(\\beta-1)c_1$，$z^0$ の項から $-0\\cdot2\\cdot c_2=0$，対数の項から $-2A$．よって\n\\[A=\\frac12(\\alpha-1)(\\beta-1)c_1=\\frac12\\cdot\\frac12\\cdot\\left(-\\frac12\\right)\\cdot\\left(-\\frac34\\right)=\\boldsymbol{\\frac3{32}}.\\]\n\n$z^{-1}$ の式には $c_2$ が現れない．$A=0$ とすると，この式は成り立たないので，対数の項が必要である．$c_2$ は自由に選べ（$F$ の定数倍を加える自由度），$c_3$ 以降は，$(\\ast)$ の $r(r+2)$ が $r\\ge1$ で $0$ でないので，順に決まる．(1)(2) では $(\\alpha-1)(\\beta-1)c_1=0$ となるので，対数の項が現れない．"
    }
   ],
   "idea": {
-   "tex": "$w=\\sum c_kz^{k-2}+AF\\log z$ を代入して得る漸化式で，$(\\alpha+k)(\\beta+k)$ が $k=-1$ 以前に 0 になれば $A=0$ となり級数が打ち切られる．"
+   "tex": "方程式の左辺に $z^r$ を代入すると，$z^r$ と $z^{r-1}$ の2項だけになる．係数の漸化式は指数の差が $2$ の所で止まることがあり，そこで生じる食い違いを $\\log z$ の項が埋める．"
   },
   "methods": [],
   "tags": [
@@ -9611,23 +9668,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "リッカチ方程式 $u'+\\frac{2}{\\sin^2\\theta}u^2-1=0$ の $u'(0+)>0$ となる解の決定",
-  "topic": "リッカチ方程式 $u'+\\frac{2}{\\sin^2\\theta}u^2-1=0$ の $u'(0+)>0$ となる解の決定",
+  "theme": "三角関数を係数にもつリッカチの微分方程式",
+  "topic": "三角関数を係数にもつリッカチの微分方程式",
   "statement": {
-   "tex": "$0<\\theta<\\pi$ でリッカチ方程式 $\\dfrac{du}{d\\theta}+\\dfrac{2}{\\sin^2\\theta}u^2-1=0$ を考える．\n\\begin{enumerate}\n\\item $u=w/w'$ とおくと $w''=\\dfrac{2}{\\sin^2\\theta}w$ になることを示し，$\\theta=0$ での指数を求めよ．\n\\item $w_1=\\cot\\theta$，$w_2=1-\\theta\\cot\\theta$ が基本解であることを確かめ，$\\theta\\to0$ で $u\\to0$ かつ $du/d\\theta>0$ となる解がただ 1 つであることを示して，それを $\\theta$ の初等関数で表せ．$\\lim_{\\theta\\to0}du/d\\theta$ も求めよ．\n\\item $z=\\sin^2(\\theta/2)$ とおいて $w$ の方程式を $z$ についての方程式に直し，$z=0,1,\\infty$ での指数を求めてフックスの関係式を確かめよ．\n\\end{enumerate}"
+   "tex": "$0<\\theta<\\pi$ で，微分方程式\n\\[\\frac{du}{d\\theta}+\\frac{2}{\\sin^2\\theta}u^2-1=0\\]\nを考える．$'$ は $\\theta$ についての微分を表す．\n\\begin{enumerate}\n\\item $w$ が $w''=\\dfrac2{\\sin^2\\theta}w$ をみたし，$w'\\ne0$ なら，$u=\\dfrac w{w'}$ はもとの方程式の解であることを示せ．また，$w_1=\\cot\\theta$ と $w_2=1-\\theta\\cot\\theta$ は，この $w$ の方程式の1次独立な解であることを示せ．\n\\item $0<\\theta<\\varepsilon$（$\\varepsilon>0$）で定義されたもとの方程式の解は，どれも $\\theta\\to+0$ で $u\\to0$ となることを示し，$\\displaystyle\\lim_{\\theta\\to+0}\\frac u\\theta$ がとりうる値をすべて求めよ．\n\\item $\\displaystyle\\lim_{\\theta\\to+0}\\frac u\\theta>0$ となる解を求め，その解は $0<\\theta<\\pi$ の全体で定義され，正であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u'=1-ww''/w'^2$ を代入すると $w''=\\dfrac{2}{\\sin^2\\theta}w$．決定方程式 $\\rho(\\rho-1)-2=0$ より指数 $2,-1$．　(2) 両者とも代入して 0．$w=c_1w_1+c_2w_2$ で $c_1\\neq0$ なら $w\\sim c_1/\\theta$，$u\\sim-\\theta$ で $u'\\to-1<0$．よって $c_1=0$ で $u=\\dfrac{w_2}{w_2'}=\\dfrac{\\sin\\theta(\\sin\\theta-\\theta\\cos\\theta)}{\\theta-\\sin\\theta\\cos\\theta}$．$u=\\tfrac{\\theta}{2}-\\tfrac{\\theta^3}{30}+\\dotsb$ より $u'(0+)=\\tfrac12$．　(3) $z(1-z)\\dfrac{d^2w}{dz^2}+\\tfrac12(1-2z)\\dfrac{dw}{dz}-\\dfrac{w}{2z(1-z)}=0$．指数は $z=0$：$1,-\\tfrac12$，$z=1$：$1,-\\tfrac12$，$z=\\infty$：$0,0$．和は $1$ で，3 確定特異点のフックスの関係式をみたす．"
+   "tex": "(1) 証明 (2) 証明，$-1$ と $\\dfrac12$ (3) $u=\\dfrac{\\sin\\theta(\\sin\\theta-\\theta\\cos\\theta)}{\\theta-\\sin\\theta\\cos\\theta}$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=w/w'$ で線形化し，$\\theta=0$ での指数の符号で $u'$ の符号が決まる．$w_2=w_1\\int w_1^{-2}d\\theta$ で第 2 解を得る．"
+    "tex": "(1) $u'=\\frac{w'^2-ww''}{w'^2}=1-\\frac{2}{\\sin^2\\theta}\\cdot\\frac{w^2}{w'^2}=1-\\frac2{\\sin^2\\theta}u^2$ なので，$u$ はもとの方程式の解である．\n\n$w_1'=-\\frac1{\\sin^2\\theta}$，$w_1''=\\frac{2\\cos\\theta}{\\sin^3\\theta}=\\frac2{\\sin^2\\theta}w_1$．$w_2'=-\\cot\\theta+\\frac\\theta{\\sin^2\\theta}$ で\n\\[w_2''=\\frac1{\\sin^2\\theta}+\\frac1{\\sin^2\\theta}-\\frac{2\\theta\\cos\\theta}{\\sin^3\\theta}=\\frac2{\\sin^2\\theta}(1-\\theta\\cot\\theta)=\\frac2{\\sin^2\\theta}w_2.\\]\n$\\theta\\to+0$ で，$w_1\\to\\infty$，$w_2\\to0$ で，どちらも恒等的に $0$ でないので，1次独立である．\n\n(2) $u$ を，$0<\\theta<\\varepsilon$ での解とする．$\\theta_0$ を1つとり，$w$ を，$w(\\theta_0)=u(\\theta_0)$，$w'(\\theta_0)=1$ をみたす $w$ の方程式の解とする．$\\theta_0$ の近くで，$\\frac w{w'}$ は，$\\theta_0$ で $u$ と同じ値をとる解なので，$u$ に一致する．$\\frac w{w'}$ と $u$ は，$w'\\ne0$ である限り一致し，$w'(\\theta_1)=0$ となる点があれば，そこでは $w(\\theta_1)\\ne0$ なので $u$ が発散することになり，$u$ が $0<\\theta<\\varepsilon$ で定義されていることに反する．よって，$0<\\theta<\\varepsilon$ で $u=\\frac w{w'}$ である．\n\n$w=c_1w_1+c_2w_2$ とおく．$\\theta\\to+0$ で，$w_1=\\frac1\\theta+O(\\theta)$，$w_1'=-\\frac1{\\theta^2}+O(1)$．また，$\\theta\\cot\\theta=1-\\frac{\\theta^2}3+O(\\theta^4)$ から，$w_2=\\frac{\\theta^2}3+O(\\theta^4)$，$w_2'=\\frac{2\\theta}3+O(\\theta^3)$．\n\n・$c_1\\ne0$ のとき，$\\frac u\\theta=\\frac w{\\theta w'}\\to\\frac{c_1}{-c_1}=-1$．\n\n・$c_1=0$ のとき，$c_2\\ne0$ で，$\\frac u\\theta=\\frac{w_2}{\\theta w_2'}\\to\\frac{1/3}{2/3}=\\frac12$．\n\nどちらの場合も $u\\to0$ である．$c_1=1,c_2=0$ と $c_1=0,c_2=1$ の解があるので，とりうる値は $\\boldsymbol{-1}$ と $\\boldsymbol{\\frac12}$ である．\n\n(3) (2) から，$c_1=0$ のときで，$u=\\frac{w_2}{w_2'}$．分母と分子に $\\sin^2\\theta$ を掛けて\n\\[\\boldsymbol{u=\\frac{\\sin\\theta(\\sin\\theta-\\theta\\cos\\theta)}{\\theta-\\sin\\theta\\cos\\theta}}.\\]\n$0<\\theta<\\pi$ で，$(\\theta-\\sin\\theta\\cos\\theta)'=2\\sin^2\\theta>0$，$(\\sin\\theta-\\theta\\cos\\theta)'=\\theta\\sin\\theta>0$ で，どちらの関数も $\\theta=0$ で $0$ なので，$0<\\theta<\\pi$ で正である．よって，分母は $0$ にならず，$u$ は $0<\\theta<\\pi$ の全体で定義され，正である．"
    }
   ],
   "idea": {
-   "tex": "$u=w/w'$ で線形化し，$\\theta=0$ での指数の符号で $u'$ の符号が決まる．$w_2=w_1\\int w_1^{-2}d\\theta$ で第 2 解を得る．"
+   "tex": "$u=\\frac w{w'}$ とおくと，2次の項が消えて線形の方程式になる．線形の方程式の解は $\\theta\\to0$ で，$\\frac1\\theta$ のように発散するものと，$\\theta^2$ のように小さくなるものに分かれ，$u$ のふるまいもそれで決まる．"
   },
   "methods": [],
   "tags": [
@@ -9658,23 +9715,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "決定方程式が等根をもつ不確定特異点：$\\sqrt z$ 展開が要る条件と要らない条件",
-  "topic": "決定方程式が等根をもつ不確定特異点：$\\sqrt z$ 展開が要る条件と要らない条件",
+  "theme": "無限遠点の不確定特異点と指数関数の因子",
+  "topic": "無限遠点の不確定特異点と指数関数の因子",
   "statement": {
-   "tex": "$w''+p(z)w'+q(z)w=0$ で $p=\\sum_{k\\ge0}p_kz^{-k}$，$q=\\sum_{k\\ge0}q_kz^{-k}$ は $z=\\infty$ で正則とし，$\\lambda^2+p_0\\lambda+q_0=0$ が等根 $\\lambda$ をもつとする．\n\\begin{enumerate}\n\\item $w=e^{\\lambda z}v$ とおくと，$\\lambda p_1+q_1=0$ のとき $z=\\infty$ は $v$ の方程式の確定特異点になることを示せ．\n\\item $w''+2w'+\\bigl(1-\\tfrac{2}{z^2}\\bigr)w=0$ に (1) を適用し，基本解を閉じた形で求めよ．\n\\item $w''+2w'+\\bigl(1-\\tfrac1z\\bigr)w=0$ では $\\lambda p_1+q_1\\neq0$ である．$z=\\zeta^2$ と変換して，$w\\sim e^{-z+2\\sqrt z}z^{1/4}\\bigl(1+c_1z^{-1/2}+c_2z^{-1}+\\dotsb\\bigr)$ の $c_1,c_2$ を求めよ．\n\\end{enumerate}"
+   "tex": "$z=\\infty$ の近くで $p(z)=\\sum_{k\\ge0}p_kz^{-k}$，$q(z)=\\sum_{k\\ge0}q_kz^{-k}$ とし，微分方程式 $w''+p(z)w'+q(z)w=0$ を考える．$\\lambda^2+p_0\\lambda+q_0=0$ は重解 $\\lambda$ をもつとする．方程式 $v''+P(z)v'+Q(z)v=0$ について，$P,Q$ が $z^{-1}$ のべき級数で，$P$ に定数項がなく，$Q$ に定数項と $z^{-1}$ の項がないとき，$z=\\infty$ は（高々）確定特異点であるという．\n\\begin{enumerate}\n\\item $w=e^{\\lambda z}v$ とおく．$\\lambda p_1+q_1=0$ なら，$z=\\infty$ は $v$ の方程式の確定特異点であることを示せ．\n\\item $w''+2w'+\\left(1-\\dfrac2{z^2}\\right)w=0$ の一般解を求めよ．\n\\item $w''+2w'+\\left(1-\\dfrac1z\\right)w=0$ が，$w=e^{-z+2\\sqrt z}z^{1/4}\\left(1+c_1z^{-1/2}+c_2z^{-1}+\\cdots\\right)$ の形の形式解をもつとき，$c_1,c_2$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $v''+(p+2\\lambda)v'+(\\lambda^2+p\\lambda+q)v=0$．等根より $p_0+2\\lambda=0$ なので $v'$ の係数は $p_1/z+O(z^{-2})$，$v$ の係数は $(\\lambda p_1+q_1)/z+O(z^{-2})$．$\\lambda p_1+q_1=0$ なら $O(z^{-2})$ となり $\\infty$ は確定特異点．　(2) $\\lambda=-1$，$p_1=q_1=0$．$v''-2v/z^2=0$ の解 $z^2,z^{-1}$ より $w=e^{-z}z^2$，$e^{-z}z^{-1}$．　(3) $w=e^{-z}v$ で $v''=v/z$，$z=\\zeta^2$ で $v_{\\zeta\\zeta}-\\zeta^{-1}v_\\zeta-4v=0$．$v\\sim e^{2\\zeta}\\zeta^{1/2}\\sum c_k\\zeta^{-k}$ の漸化式 $c_k=\\dfrac{1}{4k}\\Bigl[\\bigl(\\tfrac{2k-1}{2}\\bigr)^2-1\\Bigr]c_{k-1}$ から $c_1=-\\tfrac{3}{16}$，$c_2=-\\tfrac{15}{512}$．"
+   "tex": "(1) 証明 (2) $w=e^{-z}\\left(C_1z^2+\\dfrac{C_2}z\\right)$ (3) $c_1=-\\dfrac3{16}$，$c_2=-\\dfrac{15}{512}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$e^{\\lambda z}$ を括り出すと $v$ の方程式の $1/z$ の項が問題になる．それが残ると $z=\\zeta^2$ で $\\sqrt z$ の展開が必要になる．"
+    "tex": "(1) $w'=e^{\\lambda z}(v'+\\lambda v)$，$w''=e^{\\lambda z}(v''+2\\lambda v'+\\lambda^2v)$ なので\n\\[v''+(p+2\\lambda)v'+(\\lambda^2+\\lambda p+q)v=0.\\]\n$v'$ の係数の定数項は $p_0+2\\lambda$ で，$\\lambda$ は重解だから $0$ である．$v$ の係数の定数項は $\\lambda^2+\\lambda p_0+q_0=0$，$z^{-1}$ の係数は $\\lambda p_1+q_1=0$．よって，$z=\\infty$ は確定特異点である．\n\n(2) $\\lambda^2+2\\lambda+1=0$ の重解は $\\lambda=-1$ である．$w=e^{-z}v$ とおくと，(1) の式から\n\\[v''-\\frac2{z^2}v=0.\\]\n$v=z^\\rho$ とおくと $\\rho(\\rho-1)=2$，$\\rho=2,-1$．よって，一般解は $\\boldsymbol{w=e^{-z}\\left(C_1z^2+\\frac{C_2}z\\right)}$（$C_1,C_2$ は定数）である．\n\n(3) $w=e^{-z}v$ とおくと，$v''=\\frac vz$．$z=\\zeta^2$ とおくと，$\\frac d{dz}=\\frac1{2\\zeta}\\frac d{d\\zeta}$ なので\n\\[\\frac1{4\\zeta^2}\\left(v_{\\zeta\\zeta}-\\frac1\\zeta v_\\zeta\\right)=\\frac v{\\zeta^2},\\qquad v_{\\zeta\\zeta}-\\frac1\\zeta v_\\zeta-4v=0.\\]\n$v=\\zeta^{1/2}u$ とおくと，$u_\\zeta$ の項が消えて\n\\[u_{\\zeta\\zeta}-\\left(4+\\frac3{4\\zeta^2}\\right)u=0.\\]\n$e^{2\\sqrt z}z^{1/4}=e^{2\\zeta}\\zeta^{1/2}$ なので，$u=e^{2\\zeta}y$，$y=\\sum_{k\\ge0}c_k\\zeta^{-k}$（$c_0=1$）とおけばよく\n\\[y_{\\zeta\\zeta}+4y_\\zeta-\\frac3{4\\zeta^2}y=0.\\]\n$\\zeta^{-k-1}$（$k\\ge1$）の係数を比べると，$k(k-1)c_{k-1}-4kc_k-\\frac34c_{k-1}=0$，すなわち\n\\[c_k=\\frac{k(k-1)-\\frac34}{4k}c_{k-1}.\\]\nよって $\\boldsymbol{c_1=-\\frac3{16}}$，$c_2=\\frac{5/4}8c_1=\\boldsymbol{-\\frac{15}{512}}$．"
    }
   ],
   "idea": {
-   "tex": "$e^{\\lambda z}$ を括り出すと $v$ の方程式の $1/z$ の項が問題になる．それが残ると $z=\\zeta^2$ で $\\sqrt z$ の展開が必要になる．"
+   "tex": "$e^{\\lambda z}$ をくくり出すと，$v$ の方程式の定数項が消える．$\\frac1z$ の項も消えれば確定特異点で，消えずに残ると，$v^{\\prime\\prime}\\approx\\frac{v}{z}$ のような形になり，$\\sqrt z$ を変数にとると定数係数に近い方程式になる．"
   },
   "methods": [],
   "tags": [
@@ -10316,23 +10373,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 35,
-  "theme": "線形化で判定できない退化平衡点をもつ振り子型系 p'=-sin^3 phi cos phi",
-  "topic": "線形化で判定できない退化平衡点をもつ振り子型系 p'=-sin^3 phi cos phi",
+  "theme": "線形化で決まらない平衡点",
+  "topic": "線形化で決まらない平衡点",
   "statement": {
-   "tex": "$\\varphi'=p,\\ p'=-\\sin^3\\varphi\\cos\\varphi$ を考える．\n\\begin{enumerate}\n\\item 保存量 $H(\\varphi,p)$ を求めよ．\n\\item 一周期 $0\\le\\varphi<\\pi$ 内の平衡点を求め，線形化の固有値を求めよ．線形化で分類できない点を $H$ を用いて分類せよ．\n\\item 鞍点を結ぶセパラトリクスを $p$ を $\\varphi$ の式で表せ．\n\\end{enumerate}"
+   "tex": "微分方程式 $\\varphi^\\prime=p$，$p^\\prime=-\\sin^3\\varphi\\cos\\varphi$ を考える．\n\\begin{enumerate}\n\\item 平衡点をすべて求め，それぞれで，右辺を線形化した行列の固有値を求めよ．\n\\item $H(\\varphi,p)=\\dfrac{p^2}2+\\dfrac{\\sin^4\\varphi}4$ は，解に沿って一定であることを示せ．また，$0<a<\\dfrac\\pi2$ とするとき，$t=0$ で $\\varphi=a$，$p=0$ である解は，周期的であることを示せ．\n\\item $t=0$ で $\\varphi=0$，$p=\\dfrac1{\\sqrt2}$ である解について，$p$ を $\\varphi$ で表し，$t\\to\\infty$ と $t\\to-\\infty$ のときの $(\\varphi,p)$ の極限を求めよ．\n\\item (2) の解の周期を $T(a)$ とする．$a\\to+0$ のときの $aT(a)$ の極限を，$I=\\displaystyle\\int_0^1\\frac{du}{\\sqrt{1-u^4}}$ で表せ．また，$a\\to\\dfrac\\pi2-0$ のとき，$T(a)\\to\\infty$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $H=\\frac{p^2}{2}+\\frac{\\sin^4\\varphi}{4}$．　(2) $\\varphi=0$：固有値 $0,0$（線形化は冪零で判定不能）．$H$ が狭義極小なので非線形中心．$\\varphi=\\frac\\pi2$：固有値 $\\pm1$ の鞍点．　(3) $H=\\frac14$ より $p=\\pm\\cos\\varphi\\sqrt{\\frac{1+\\sin^2\\varphi}{2}}$．"
+   "tex": "(1) $k$ を整数として，$(k\\pi,0)$ では $0$（重複度 $2$），$\\left(k\\pi+\\dfrac\\pi2,0\\right)$ では $\\pm1$ (2) 証明 (3) $p=\\cos\\varphi\\sqrt{\\dfrac{1+\\sin^2\\varphi}2}$，$t\\to\\infty$ で $\\left(\\dfrac\\pi2,0\\right)$，$t\\to-\\infty$ で $\\left(-\\dfrac\\pi2,0\\right)$ (4) $4\\sqrt2\\,I$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$V=\\frac{\\sin^4\\varphi}{4}$ は $\\varphi=0$ で 4 次の極小なので線形化では情報が得られない．"
+    "tex": "(1) 平衡点は，$p=0$，$\\sin^3\\varphi\\cos\\varphi=0$ から，$(k\\pi,0)$ と $\\left(k\\pi+\\frac\\pi2,0\\right)$（$k$ は整数）である．$q(\\varphi)=-\\sin^3\\varphi\\cos\\varphi$ とすると，$q'(\\varphi)=-3\\sin^2\\varphi\\cos^2\\varphi+\\sin^4\\varphi$ で，線形化の行列は $\\begin{pmatrix}0&1\\\\q'(\\varphi)&0\\end{pmatrix}$，固有値は $\\pm\\sqrt{q'(\\varphi)}$ である．よって，$\\boldsymbol{(k\\pi,0)}$ \\textbf{では} $\\boldsymbol0$（重複度 $2$），$\\boldsymbol{\\left(k\\pi+\\frac\\pi2,0\\right)}$ \\textbf{では} $\\boldsymbol{\\pm1}$ である．\n\n(2) $\\frac{dH}{dt}=pp'+\\sin^3\\varphi\\cos\\varphi\\cdot\\varphi'=0$ なので，$H$ は一定である．\n\n$|\\varphi'|=|p|\\le\\sqrt{2H}$，$|p'|\\le1$ なので，解は有限の時刻で発散せず，すべての時刻で存在する．(2) の解では $H=\\frac{\\sin^4a}4$ で，$\\sin^4\\varphi\\le\\sin^4a$ だから，$|\\varphi|\\le a$ の範囲を動く．$t=0$ で $p'=-\\sin^3a\\cos a<0$ なので，$t>0$ が小さいとき $p<0$ で，$\\varphi$ は減少する．$p<0$ である間は，$p=-\\sqrt{\\frac{\\sin^4a-\\sin^4\\varphi}2}$ で，$\\varphi$ が $a$ から $-a$ まで動くのにかかる時間は\n\\[\\int_{-a}^a\\frac{\\sqrt2\\,d\\varphi}{\\sqrt{\\sin^4a-\\sin^4\\varphi}}\\]\nである．$\\sin^4a-\\sin^4\\varphi$ は，$\\varphi=\\pm a$ で1位の零点をもつ（微分係数 $\\mp4\\sin^3a\\cos a\\ne0$）ので，この広義積分は有限の値 $\\tau$ である．よって，$t=\\tau$ で $\\varphi=-a$，$p=0$ となる．方程式は $(\\varphi,p)\\mapsto(-\\varphi,-p)$ で変わらないので，解の一意性から，$(\\varphi(t+\\tau),p(t+\\tau))=(-\\varphi(t),-p(t))$ で，$(\\varphi,p)$ は周期 $2\\tau$ をもつ．\n\n(3) $H=\\frac14$ なので，$p^2=\\frac{1-\\sin^4\\varphi}2=\\cos^2\\varphi\\cdot\\frac{1+\\sin^2\\varphi}2$．$\\left(\\pm\\frac\\pi2,0\\right)$ は平衡点で，解の一意性から，この解は有限の時刻でこれらに達しない．$|\\varphi|<\\frac\\pi2$ では $p\\ne0$ で，$t=0$ で $p>0$ だから，すべての時刻で $|\\varphi|<\\frac\\pi2$，$p>0$ で\n\\[\\boldsymbol{p=\\cos\\varphi\\sqrt{\\frac{1+\\sin^2\\varphi}2}}.\\]\n$\\varphi$ は単調に増加し，有界なので，$t\\to\\infty$ で極限 $\\varphi_\\infty\\in\\left(0,\\frac\\pi2\\right]$ をもつ．$\\varphi_\\infty<\\frac\\pi2$ なら，$\\varphi'=p$ は正の値に近づくので，$\\varphi$ は有界でなくなり，矛盾する．よって $\\varphi_\\infty=\\frac\\pi2$ で，$p\\to0$．$t\\to-\\infty$ も同じである．したがって，極限は，$\\boldsymbol{t\\to\\infty}$ \\textbf{で} $\\boldsymbol{\\left(\\frac\\pi2,0\\right)}$，$\\boldsymbol{t\\to-\\infty}$ \\textbf{で} $\\boldsymbol{\\left(-\\frac\\pi2,0\\right)}$ である．\n\n(4) (2) の解は，$0<t<\\tau$ で $p<0$，$\\tau<t<2\\tau$ で $p>0$ なので，$t=0$ と同じ状態に初めて戻るのは $t=2\\tau$ で，$T(a)=2\\tau$ である．被積分関数は偶関数なので，$\\sin\\varphi=u\\sin a$ とおくと，$d\\varphi=\\frac{\\sin a\\,du}{\\sqrt{1-u^2\\sin^2a}}$ から\n\\[T(a)=4\\sqrt2\\int_0^a\\frac{d\\varphi}{\\sqrt{\\sin^4a-\\sin^4\\varphi}}=\\frac{4\\sqrt2}{\\sin a}\\int_0^1\\frac{du}{\\sqrt{1-u^4}\\sqrt{1-u^2\\sin^2a}}.\\]\n$1\\le\\frac1{\\sqrt{1-u^2\\sin^2a}}\\le\\frac1{\\cos a}$ なので，積分は $I$ 以上 $\\frac I{\\cos a}$ 以下で，$a\\to+0$ で $I$ に近づく．$\\frac a{\\sin a}\\to1$ だから，$aT(a)\\to\\boldsymbol{4\\sqrt2\\,I}$．\n\n$0<\\delta<1$ とする．$1-u^4=(1-u^2)(1+u^2)\\le2(1-u^2)$ なので\n\\[T(a)\\ge4\\sqrt2\\int_0^{1-\\delta}\\frac{du}{\\sqrt{2(1-u^2)}\\sqrt{1-u^2\\sin^2a}}\\ \\longrightarrow\\ 4\\int_0^{1-\\delta}\\frac{du}{1-u^2}\\qquad\\left(a\\to\\frac\\pi2-0\\right).\\]\n右辺は，$\\delta$ を小さくすると，いくらでも大きくなるので，$T(a)\\to\\infty$ である．"
    }
   ],
   "idea": {
-   "tex": "$V=\\frac{\\sin^4\\varphi}{4}$ は $\\varphi=0$ で 4 次の極小なので線形化では情報が得られない．"
+   "tex": "解は，$H$ の値が一定の曲線の上を動く．(4) では，$H$ が一定であることから $dt$ を $d\\varphi$ で表し，$\\sin\\varphi=u\\sin a$ とおく．"
   },
   "methods": [],
   "tags": [
@@ -10551,23 +10608,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 40,
-  "theme": "ポアンカレ・ベンディクソンと一意な周期軌道：$\\dot r=r(1-r^2(1+\\sin^2\\theta))$，$\\dot\\theta=1$；$w=1/r^2$ は線形方程式で周期解 $r^2=1/(\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}{4})$",
-  "topic": "ポアンカレ・ベンディクソンと一意な周期軌道：$\\dot r=r(1-r^2(1+\\sin^2\\theta))$，$\\dot\\theta=1$；$w=1/r^2$ は線形方程式で周期解 $r^2=1/(\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}{4})$",
+  "theme": "平面の微分方程式系の周期軌道",
+  "topic": "平面の微分方程式系の周期軌道",
   "statement": {
-   "tex": "$\\dot x=x-y-x(x^2+2y^2)$，$\\dot y=x+y-y(x^2+2y^2)$ を考える．\n\\begin{enumerate}\n  \\item 極座標で $\\dot r$，$\\dot\\theta$ を求め，原点が唯一の平衡点であることを示せ．\n  \\item 円環 $\\frac1{\\sqrt2}\\le r\\le1$ が正不変であることを示し，周期軌道の存在を示せ．\n  \\item $w=1/r^2$ とおいて $\\theta$ についての線形方程式に帰着させ，周期軌道が一意であることを示しその式を求めよ．\n\\end{enumerate}"
+   "tex": "微分方程式系 $\\dfrac{dx}{dt}=x-y-x(x^2+2y^2)$，$\\dfrac{dy}{dt}=x+y-y(x^2+2y^2)$ を考える．$x=r\\cos\\theta$，$y=r\\sin\\theta$ とする．\n\\begin{enumerate}\n\\item $\\dfrac{dr}{dt},\\dfrac{d\\theta}{dt}$ を $r,\\theta$ で表せ．また，平衡点をすべて求めよ．\n\\item 原点以外の点を通る解について，$w=\\dfrac1{r^2}$ を $\\theta$ の関数とみて，$w$ がみたす微分方程式を求め，その一般解を求めよ．\n\\item 原点以外の周期軌道は，ただ1つであることを示し，その軌道を $x,y$ の方程式で表せ．また，その軌道が囲む部分の面積を求めよ．\n\\item (3) の周期軌道を $\\gamma$ とする．$t=0$ で，原点でも $\\gamma$ の点でもない点を通る解は，$t\\to\\infty$ のとき $\\gamma$ に近づくことを示せ．また，$t$ を $0$ から減らしていくときの振る舞いを，$\\gamma$ の内側から出る場合と外側から出る場合に分けて答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dot r=r(1-r^2(1+\\sin^2\\theta))$，$\\dot\\theta=1$　(2) $r=\\frac1{\\sqrt2}$ で $\\dot r\\ge0$，$r=1$ で $\\dot r\\le0$；境界で等号は孤立点のみで内向き，ポアンカレ・ベンディクソン　(3) $\\frac{dw}{d\\theta}=-2w+3-\\cos2\\theta$；周期解は $w=\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}{4}$ のみ（同次解 $Ce^{-2\\theta}$ は周期的でない）"
+   "tex": "(1) $\\dfrac{dr}{dt}=r\\{1-r^2(1+\\sin^2\\theta)\\}$，$\\dfrac{d\\theta}{dt}=1$，原点だけ (2) $\\dfrac{dw}{d\\theta}=-2w+3-\\cos2\\theta$，$w=\\dfrac32-\\dfrac{\\cos2\\theta+\\sin2\\theta}4+Ce^{-2\\theta}$ (3) 証明，$5x^2-2xy+7y^2=4$，$\\dfrac{4\\pi}{\\sqrt{34}}$ (4) 証明；内側：$t\\to-\\infty$ のとき原点に近づく，外側：ある有限の負の時刻に近づくとき，原点からの距離が無限大になる"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=r^2$ のベルヌーイ型方程式を $w=1/u$ で線形化．"
+    "tex": "(1) $r\\frac{dr}{dt}=x\\frac{dx}{dt}+y\\frac{dy}{dt}=r^2-r^2(x^2+2y^2)$，$r^2\\frac{d\\theta}{dt}=x\\frac{dy}{dt}-y\\frac{dx}{dt}=r^2$ なので，$x^2+2y^2=r^2(1+\\sin^2\\theta)$ から\n\\[\\boldsymbol{\\frac{dr}{dt}=r\\{1-r^2(1+\\sin^2\\theta)\\}},\\qquad\\boldsymbol{\\frac{d\\theta}{dt}=1}\\]\nである．$r>0$ では $\\frac{d\\theta}{dt}=1\\ne0$ なので，平衡点は\\textbf{原点だけ}である．\n\n(2) $\\frac{d\\theta}{dt}=1$ なので\n\\[\\frac{dw}{d\\theta}=-\\frac2{r^3}\\frac{dr}{dt}=-2w+2(1+\\sin^2\\theta)=\\boldsymbol{-2w+3-\\cos2\\theta}\\]\nである．$w=\\frac32+A\\cos2\\theta+B\\sin2\\theta$ を代入すると，$2B=-2A-1$，$-2A=-2B$ なので，$A=B=-\\frac14$ である．同次方程式の解は $Ce^{-2\\theta}$ なので，一般解は $\\boldsymbol{w=\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}4+Ce^{-2\\theta}}$ である．\n\n(3) $\\frac{d\\theta}{dt}=1$ なので，原点以外の周期軌道は原点のまわりを回る．解が周期 $T>0$ をもつとすると，$T=2\\pi m$（$m$ は正の整数）で，$w(\\theta+2\\pi m)=w(\\theta)$ から $C=0$ である．逆に，$C=0$ のとき，$w\\ge\\frac32-\\frac{\\sqrt2}4>0$ なので，$r=w^{-1/2}$ は周期 $2\\pi$ の解を与える．よって，周期軌道はただ1つである．$r^2w=1$ から\n\\[\\frac32(x^2+y^2)-\\frac14(x^2-y^2)-\\frac12xy=1,\\qquad\\text{すなわち}\\quad\\boldsymbol{5x^2-2xy+7y^2=4}\\]\nである．これは楕円で，行列 $\\frac14\\begin{pmatrix}5&-1\\\\-1&7\\end{pmatrix}$ の行列式は $\\frac{34}{16}$ なので，面積は $\\frac\\pi{\\sqrt{34/16}}=\\boldsymbol{\\frac{4\\pi}{\\sqrt{34}}}$ である．\n\n(4) $w_0(\\theta)=\\frac32-\\frac{\\cos2\\theta+\\sin2\\theta}4$ とする．$t=0$ での角を $\\theta_0$ とすると，$\\theta=\\theta_0+t$，$w=w_0(\\theta)+Ce^{-2\\theta}$ で，内側から出るとき $w>w_0$ なので $C>0$，外側から出るとき $C<0$ である．\n\n$t$ が増えるとき，$C<0$ でも，$w(\\theta_0)>0$ と $w=w_0+Ce^{-2\\theta}$ について，$w=0$ となる点では $\\frac{dw}{d\\theta}=3-\\cos2\\theta>0$ なので，$w$ が正から $0$ になることはない．よって，解はすべての $t\\ge0$ で存在し，$w-w_0=Ce^{-2\\theta}\\to0$ なので，$r$ と，同じ角の $\\gamma$ の点の原点からの距離 $w_0^{-1/2}$ の差は $0$ に収束する．すなわち，解は $\\gamma$ に近づく．\n\n$t$ を減らすとき，\\textbf{内側から出る場合}は，$C>0$ なので，$w>0$ のまま $t\\to-\\infty$ で $w\\to\\infty$，すなわち $r\\to0$ となり，\\textbf{原点に近づく}．\\textbf{外側から出る場合}は，$C<0$ で，$w_0$ は有界なので，$t$ を減らすと，ある有限の時刻 $t_1<0$ で，初めて $w=0$ となる．$t\\to t_1+0$ のとき $r=w^{-1/2}\\to\\infty$ なので，\\textbf{有限の時刻に近づくとき，原点からの距離が無限大になる}．"
    }
   ],
   "idea": {
-   "tex": "$u=r^2$ のベルヌーイ型方程式を $w=1/u$ で線形化．"
+   "tex": "(3) では，$w$ が $\\theta$ について周期 $2\\pi$ をもつ条件を考える．(4) では，一般解の $Ce^{-2\\theta}$ の項の符号と大きさを調べる．"
   },
   "methods": [],
   "tags": [

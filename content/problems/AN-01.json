@@ -1058,6 +1058,61 @@
   }
  },
  {
+  "id": "AN-01-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-01",
+  "level": 4,
+  "minutes": 40,
+  "theme": "整数倍に沿う極限と平行移動に沿う極限",
+  "topic": "整数倍に沿う極限と平行移動に沿う極限",
+  "statement": {
+   "tex": "「$x\\to\\infty$ の極限が $0$ である」ことを，点列に沿った極限だけから判定したい．\n\\begin{enumerate}\n\\item $f:(0,\\infty)\\to\\mathbb{R}$ は連続で，すべての $x>0$ に対し $\\displaystyle\\lim_{n\\to\\infty}f(nx)=0$（$n$ は自然数）とする．$\\displaystyle\\lim_{x\\to\\infty}f(x)=0$ を示せ．\n\\item (1) の仮定から連続性を除くと結論は成り立たない．反例を作れ．\n\\item (1) の「$f(nx)$」を「$f(x+n)$」に変える．連続関数 $f:[0,\\infty)\\to\\mathbb{R}$ が，すべての $x\\ge0$ に対し $\\displaystyle\\lim_{n\\to\\infty}f(x+n)=0$ をみたすとき，$\\displaystyle\\lim_{x\\to\\infty}f(x)=0$ といえるか．証明するか，反例を作れ．\n\\item (3) の仮定に「$f$ は $[0,\\infty)$ で一様連続」を加えると，$\\displaystyle\\lim_{x\\to\\infty}f(x)=0$ となることを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明（区間縮小法） (2) 例：$E=\\{\\sqrt p\\mid p\\text{ は素数}\\}$ の定義関数 (3) いえない．例：各 $k\\ge2$ に対し $[k,k+\\frac2k]$ を底辺とする高さ $1$ の三角形の山を並べた関数 (4) 証明（$[0,1]$ を有限個の点で代表させる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　仮定は「$x$ を1つ決めるごとに」成り立つ収束で，どれだけ大きい $n$ が必要かは $x$ による．結論は $x$ によらない1つの主張である．したがって，$N$ が $x$ によることをどう乗りこえるかが問題になる．結論を否定して悪い点の列 $x_k\\to\\infty$ をとり，それらを\\textbf{1つの $c$ の整数倍の近くに集める}ことを目指す．\n\n(1) 結論を否定すると，ある $\\varepsilon>0$ があって，集合 $U=\\{x>0\\mid |f(x)|>\\varepsilon\\}$ は上に有界でない．$f$ は連続なので $U$ は開集合である．\n\n\\textbf{補題}　$0<a<b$，$N$ を自然数とすると，ある $n\\ge N$ と，長さが正の閉区間 $I\\subset(a,b)$ があって $nI\\subset U$ となる．\n\n（証明）$N$ を大きくとり直して $N>\\dfrac{a}{b-a}$ としてよい．$n\\ge N$ なら $n(b-a)>a$，すなわち $(n+1)a<nb$ なので，隣り合う開区間 $(na,nb)$ と $((n+1)a,(n+1)b)$ は交わる．よって $\\bigcup_{n\\ge N}(na,nb)=(Na,\\infty)$ である．$U$ は上に有界でないから $u>Na$ となる $u\\in U$ があり，$u\\in(na,nb)$ となる $n\\ge N$ がある．$U\\cap(na,nb)$ は $u$ を含む開集合なので，長さが正の閉区間 $J\\subset U\\cap(na,nb)$ がとれる．$I=\\frac1nJ$ とおけばよい．（補題の証明終）\n\n$I_0=[1,2]$ とし，補題を $I_{j-1}$ の内部に，$N=n_{j-1}+1$（$n_0=0$）として次々に使うと，閉区間の減少列 $I_0\\supset I_1\\supset I_2\\supset\\cdots$ と自然数 $n_1<n_2<\\cdots$ で $n_jI_j\\subset U$ となるものが得られる．区間縮小法（閉区間の減少列の共通部分は空でない）により $c\\in\\bigcap_jI_j$ がとれる．$c\\ge1>0$ で，すべての $j$ について $n_jc\\in U$，すなわち $|f(n_jc)|>\\varepsilon$．これは $\\lim_{n\\to\\infty}f(nc)=0$ に反する．よって $\\lim_{x\\to\\infty}f(x)=0$．\n\n(2) $E=\\{\\sqrt p\\mid p\\text{ は素数}\\}$ とし，$f$ を $E$ の上で $1$，それ以外で $0$ とする．$x>0$ を1つとる．$nx=\\sqrt p$，$mx=\\sqrt q$（$n\\ne m$）となったとすると，$p\\ne q$ で $\\dfrac{\\sqrt p}{\\sqrt q}=\\dfrac nm$ は有理数になる．両辺を2乗すると $pm^2=qn^2$ となるが，素因数 $p$ の指数は左辺で奇数，右辺で偶数なので矛盾する．よって $nx\\in E$ となる $n$ は高々1個で，$f(nx)\\to0$ である．一方，素数は無限個あるので $E$ は上に有界でなく，$f$ は $x\\to\\infty$ で $0$ に収束しない．\n\n(1) の証明で連続性を使ったのは「$U$ が開集合である」という1か所だけである．この例の $U=E$ は孤立した点の集まりで，区間 $J$ をとれない．\n\n(3) \\textbf{いえない．} $k=2,3,\\dots$ に対し，$f$ を $[k,k+\\frac2k]$ の上で，両端で $0$，中点 $k+\\frac1k$ で $1$ となる折れ線（三角形の山）とし，それ以外では $0$ とする．$\\frac2k\\le1$ なので山どうしは端点以外で重ならず，$f$ は $[0,\\infty)$ で連続である．\n\n$x\\ge0$ をとり，その小数部分を $t\\in[0,1)$ とする．$x+n$ は，ある整数 $k$（$n\\to\\infty$ のとき $k\\to\\infty$）を用いて $k+t$ と書ける．$t=0$ なら $f(k)=0$．$t>0$ なら $k>\\frac2t$ のとき $t>\\frac2k$ なので $f(k+t)=0$．いずれの場合も $f(x+n)\\to0$．しかし $f(k+\\frac1k)=1$（$k\\ge2$）なので，$f$ は $0$ に収束しない．\n\n(1) の証明がここで通用しないのは，$b-a<1$ のとき $\\bigcup_n(a+n,b+n)$ が半直線を覆わないからである．実際，上の例の山は小数部分 $\\frac1k\\to0$ の位置に逃げていき，1つの $c$ の平行移動ではつかまえられない．\n\n(4) $\\varepsilon>0$ をとる．一様連続性から，$|x-y|<\\delta$ ならば $|f(x)-f(y)|<\\varepsilon$ となる $\\delta>0$ がある（$\\delta$ は $x,y$ によらない）．$[0,1]$ の有限個の点 $t_1,\\dots,t_m$ を，どの $t\\in[0,1]$ にも $|t-t_j|<\\delta$ となる $t_j$ があるようにとる．各 $j$ について $f(t_j+n)\\to0$ であり，$j$ は有限個なので，ある $N$ があって，すべての $j$ とすべての $n\\ge N$ で $|f(t_j+n)|<\\varepsilon$ となる．\n\n$x\\ge N$ とし，$n$ を $x$ の整数部分，$t=x-n\\in[0,1)$ とする．$n\\ge N$ であり，$|t-t_j|<\\delta$ となる $j$ をとると\n\\[|f(x)|\\le|f(n+t)-f(n+t_j)|+|f(n+t_j)|<2\\varepsilon.\\]\n$\\varepsilon$ は任意なので $\\lim_{x\\to\\infty}f(x)=0$．\n\n\\textbf{どの仮定が効いたか}　(1) では「区間の整数倍が伸びること」と連続性，(4) では「$[0,1]$ を有限個の点で代表できること（コンパクト性）」と一様連続性が，$x$ ごとの収束を一様な主張に変えた．(1) の論法は，完備距離空間を可算個の閉集合で覆うとどれかが内点をもつ，というベールの定理の証明と同じ形である．"
+   }
+  ],
+  "idea": {
+   "tex": "区間の整数倍 $n(a,b)$ は $n$ とともに伸びて互いに重なるが，平行移動 $(a,b)+n$ は伸びない．この違いが，各点の情報を $x\\to\\infty$ の情報に変えられるかどうかを決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：結論を否定すると U={|f|>ε} は非有界な開集合．区間 (na,nb) は n が大きいと重なり合って半直線を覆うので，n_j I_j ⊂ U となる縮小閉区間列が作れ，共通点 c で f(n_j c) が 0 に収束せず矛盾．\n(2) 記述：E={√p : p は素数} の定義関数．1つの x について nx∈E となる n は高々1個（比 √p/√q は無理数）なので f(nx)→0 だが，E は非有界なので f は 0 に収束しない．\n(3) 記述：いえない．[k,k+2/k] の上に高さ1の山を置いた連続関数．小数部分が一定の点はやがて山から外れるが，f(k+1/k)=1．\n(4) 記述：一様連続性の δ より細かく [0,1] を分ける有限個の点 t_j を取り，f(t_j+n)→0 を有限個について同時に使う．"
+  },
+  "technique_main": "eps-delta-limit",
+  "technique_support": [
+   "counterexample-design"
+  ],
+  "methods": [],
+  "tags": [
+   "関数の極限",
+   "区間縮小法",
+   "一様連続",
+   "反例",
+   "仮定の変更"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-CAL-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1504,11 +1559,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "被積分関数は正．零点 $x=\\frac k2$ の近くの寄与を評価する．$L=\\log x$ とおくと $x^{-1-g}=x^{-1}e^{-gL}$．\n\n【上界（$\\beta<1$）】$|s|\\leqq\\frac14$ で $|\\sin2\\pi s|\\geqq4|s|$．区間 $[\\frac k2-\\frac14,\\frac k2+\\frac14]$（$x\\approx\\frac k2$）上で\n\\[\\int\\frac{dx}{x^{1+|\\sin2\\pi x|^\\beta}}\\leqq\\frac{C}k\\int_{-1/4}^{1/4}e^{-(4|s|)^\\beta\\log(k/3)}ds\\leqq\\frac Ck\\cdot\\frac{\\Gamma(1+1/\\beta)}{2(\\log(k/3))^{1/\\beta}}.\\]\nこれらの区間で $[1,\\infty)$ が覆われ，$\\sum\\frac1{k(\\log k)^{1/\\beta}}<\\infty\\iff\\frac1\\beta>1$．よって $\\beta<1$ で収束．\n\n【下界（$\\beta\\geqq1$）】$|\\sin2\\pi s|\\leqq2\\pi|s|$ より，$\\frac k2$ の近傍で\n\\[\\int\\geqq\\frac c k\\int_{-1/4}^{1/4}e^{-(2\\pi|s|)^\\beta\\log k}ds\\geqq\\frac{c'}{k(\\log k)^{1/\\beta}}\\]\n（$s=u(\\log k)^{-1/\\beta}$ と置換）．$\\frac1\\beta\\leqq1$ で $\\sum$ は発散．"
+    "tex": "被積分関数は正．零点 $x=\\frac k2$ の近くの寄与を評価する．$L=\\log x$ とおくと $x^{-1-g}=x^{-1}e^{-gL}$．\n\n【上界（$\\beta<1$）】$|s|\\leqq\\frac14$ で $|\\sin2\\pi s|\\geqq4|s|$．$k\\geqq4$ とすると，次の区間の上で $x\\geqq\\frac k2-\\frac14\\geqq\\frac k3>1$ である．（$k\\leqq3$ の部分は，有界な区間の上の連続関数の積分なので，収束に影響しない．）区間 $[\\frac k2-\\frac14,\\frac k2+\\frac14]$（$x\\approx\\frac k2$）上で\n\\[\\int\\frac{dx}{x^{1+|\\sin2\\pi x|^\\beta}}\\leqq\\frac{C}k\\int_{-1/4}^{1/4}e^{-(4|s|)^\\beta\\log(k/3)}ds\\leqq\\frac Ck\\cdot\\frac{\\Gamma(1+1/\\beta)}{2(\\log(k/3))^{1/\\beta}}.\\]\nこれらの区間で $[1,\\infty)$ が覆われ，$\\sum\\frac1{k(\\log k)^{1/\\beta}}<\\infty\\iff\\frac1\\beta>1$．よって $\\beta<1$ で収束．\n\n【下界（$\\beta\\geqq1$）】$|\\sin2\\pi s|\\leqq2\\pi|s|$ より，$k\\geqq3$ のとき，区間 $[\\frac k2-\\frac14,\\frac k2+\\frac14]$（$x\\leqq k$ で，異なる $k$ の区間は端点でしか重ならない）の上で\n\\[\\int\\geqq\\frac c k\\int_{-1/4}^{1/4}e^{-(2\\pi|s|)^\\beta\\log k}ds\\geqq\\frac{c'}{k(\\log k)^{1/\\beta}}\\]\n（$s=u(\\log k)^{-1/\\beta}$ と置換）．$\\frac1\\beta\\leqq1$ で $\\sum$ は発散．"
    }
   ],
   "idea": {
-   "tex": "被積分関数は正．零点 $x=\\frac k2$ の近くの寄与を評価する．$L=\\log x$ とおくと $x^{-1-g}=x^{-1}e^{-gL}$．\n\n【上界（$\\beta<1$）】$|s|\\leqq\\frac14$ で $|\\sin2\\pi s|\\geqq4|s|$．区間 $[\\frac k2-\\frac14,\\frac k2+\\frac14]$（$x\\approx\\frac k2$）上で\n\\[\\int\\frac{dx}{x^{1+|\\sin2\\pi x|^\\beta}}\\leqq\\frac{C}k\\int_{-1/4}^{1/4}e^{-(4|s|)^\\beta\\log(k/3)}ds\\leqq\\frac Ck\\cdot\\frac{\\Gamma(1+1/\\beta)}{2(\\log(k/3))^{1/\\beta}}.\\]\nこれらの区間で $[1,\\infty)$ が覆われ，$\\sum\\frac1{k(\\log k)^{1/\\beta}}<\\infty\\iff\\frac1\\beta>1$．よって $\\beta<1$ で収束．\n\n【下界（$\\beta\\geqq1$）】$|\\sin2\\pi s|\\leqq2\\pi|s|$ より，$\\frac k2$ の近傍で\n\\[\\int\\geqq\\frac c k\\int_{-1/4}^{1/4}e^{-(2\\pi|s|)^\\beta\\log k}ds\\geqq\\frac{c'}{k(\\log k)^{1/\\beta}}\\]\n（$s=u(\\log k)^{-1/\\beta}$ と置換）．$\\frac1\\beta\\leqq1$ で $\\sum$ は発散．"
+   "tex": "被積分関数が大きくなるのは，$|\\sin2\\pi x|^\\beta$ が小さい所，すなわち $x=\\frac k2$ の近くだけである．$x^{-|\\sin2\\pi x|^\\beta}=e^{-|\\sin2\\pi x|^\\beta\\log x}$ とみると，効くのは幅 $(\\log k)^{-1/\\beta}$ ほどの範囲なので，収束は $\\sum\\frac1{k(\\log k)^{1/\\beta}}$ の収束と同じになる．"
   },
   "methods": [],
   "tags": [
@@ -2386,23 +2441,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\int_0^\\infty e^{-x}f(nx)dx$ とチェザロ平均（アーベル型定理）",
-  "topic": "$\\int_0^\\infty e^{-x}f(nx)dx$ とチェザロ平均（アーベル型定理）",
+  "theme": "重みをつけた積分と長い区間の平均",
+  "topic": "重みをつけた積分と長い区間の平均",
   "statement": {
-   "tex": "$f$ を $[0,\\infty)$ 上の有界連続関数とする．\n\\begin{enumerate}\n  \\item $f(x)=\\sin x$ のとき，$f(nx)$ は各点収束しないが $\\int_0^\\infty e^{-x}f(nx)dx\\to0$ となることを確かめよ．\n  \\item $\\frac1T\\int_0^Tf(t)dt\\to\\alpha$（$T\\to\\infty$）ならば $\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty e^{-x}f(nx)dx=\\alpha$ を示せ．\n  \\item $\\lim_{x\\to\\infty}f(x)=\\alpha$ ならば (2) の仮定が成り立つことを示し，さらに $\\lim\\int_0^\\infty e^{-x^2}f(nx)dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f$ を，$[0,\\infty)$ の上の有界な連続関数とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty e^{-x}\\sin(nx)\\,dx$ を求めよ．\n\\item $\\varphi$ を $[0,\\infty)$ の上の $C^1$ 級関数とし，$\\displaystyle\\int_0^\\infty|\\varphi(x)|\\,dx<\\infty$，$\\displaystyle\\int_0^\\infty x|\\varphi^\\prime(x)|\\,dx<\\infty$ とする．$\\displaystyle\\lim_{T\\to\\infty}\\frac1T\\int_0^Tf(t)\\,dt=\\alpha$ なら，$\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty\\varphi(x)f(nx)\\,dx=\\alpha\\int_0^\\infty\\varphi(x)\\,dx$ であることを示せ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty e^{-x^2}|\\sin nx|\\,dx$ を求めよ．\n\\item $f(x)=\\cos(\\log(1+x))$ のとき，$\\displaystyle\\int_0^\\infty e^{-x}f(nx)\\,dx$ は，$n\\to\\infty$ で収束しないことを示せ．ただし，$\\displaystyle\\int_0^\\infty e^{-x}x^i\\,dx\\ne0$（$x^i=e^{i\\log x}$）であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\int_0^\\infty e^{-x}\\sin nx\\,dx=\\frac n{1+n^2}\\to0$　(2) 証明　(3) $\\dfrac{\\sqrt\\pi}2\\alpha$"
+   "tex": "(1) $0$ (2)(4) 証明 (3) $\\dfrac1{\\sqrt\\pi}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 部分積分．\n(2) $s=\\frac1n$，$\\int_0^\\infty e^{-x}f(nx)dx=s\\int_0^\\infty e^{-st}f(t)dt$．$F(T)=\\int_0^Tf$ とおき部分積分：$=s^2\\int_0^\\infty e^{-st}F(t)dt$（$F$ は高々1次増大）．$F(t)=\\alpha t+\\varepsilon(t)t$，$\\varepsilon(t)\\to0$．$s^2\\int e^{-st}\\alpha t\\,dt=\\alpha$，誤差は $t\\leqq T_0$ と $t>T_0$ に分けて評価．\n(3) 前半はチェザロ平均の基本性質．後半は $f(nx)\\to\\alpha$（$x>0$），$|e^{-x^2}f(nx)|\\leqq Me^{-x^2}$ で優収束定理．"
+    "tex": "(1) 部分積分を2回して，$\\int_0^\\infty e^{-x}\\sin nx\\,dx=\\frac n{1+n^2}$ なので，極限は $\\boldsymbol0$．\n\n(2) $|f|\\le M$ とする．$x\\varphi(x)=\\int_0^x\\{\\varphi(s)+s\\varphi'(s)\\}\\,ds$ で，$\\varphi(s)$ と $s\\varphi'(s)$ は可積分なので，$x\\varphi(x)$ は $x\\to\\infty$ で収束する．極限が $0$ でなければ，$|\\varphi(x)|$ は大きい $x$ で $\\frac cx$（$c>0$）以上となり，可積分であることに反する．よって $x\\varphi(x)\\to0$ で，とくに\n\\[\\int_0^\\infty\\varphi(x)\\,dx=-\\int_0^\\infty x\\varphi'(x)\\,dx.\\]\n$G_n(x)=\\int_0^xf(ns)\\,ds$ とおく．$x>0$ のとき，$G_n(x)=x\\cdot\\frac1{nx}\\int_0^{nx}f(t)\\,dt\\to\\alpha x$（$n\\to\\infty$）で，$|G_n(x)|\\le Mx$．$|\\varphi(x)G_n(x)|\\le M|x\\varphi(x)|\\to0$（$x\\to\\infty$）なので，部分積分により\n\\[\\int_0^\\infty\\varphi(x)f(nx)\\,dx=-\\int_0^\\infty\\varphi'(x)G_n(x)\\,dx.\\]\n$|\\varphi'(x)G_n(x)|\\le Mx|\\varphi'(x)|$ は $n$ によらない可積分関数で抑えられるので，ルベーグの収束定理から，右辺は $-\\alpha\\int_0^\\infty x\\varphi'(x)\\,dx=\\alpha\\int_0^\\infty\\varphi(x)\\,dx$ に収束する．\n\n(3) $\\varphi(x)=e^{-x^2}$ は (2) の条件をみたす．$|\\sin t|$ は周期 $\\pi$ なので，$\\frac1T\\int_0^T|\\sin t|\\,dt\\to\\frac1\\pi\\int_0^\\pi\\sin t\\,dt=\\frac2\\pi$．よって，極限は $\\frac2\\pi\\cdot\\frac{\\sqrt\\pi}2=\\boldsymbol{\\frac1{\\sqrt\\pi}}$．\n\n(4) $x>0$ のとき，$\\log(1+nx)-\\log(nx)=\\log\\left(1+\\frac1{nx}\\right)\\to0$ なので，$f(nx)-\\cos(\\log(nx))\\to0$．差の絶対値は $2$ 以下だから，ルベーグの収束定理により\n\\[\\int_0^\\infty e^{-x}f(nx)\\,dx-\\int_0^\\infty e^{-x}\\cos(\\log n+\\log x)\\,dx\\to0.\\]\n$\\int_0^\\infty e^{-x}x^i\\,dx=\\rho e^{i\\eta}$（$\\rho>0$）とすると，第2項の積分は，$e^{i\\log n}\\rho e^{i\\eta}$ の実部 $\\rho\\cos(\\log n+\\eta)$ である．$\\log n\\to\\infty$ で，$\\log(n+1)-\\log n\\to0$ だから，$\\log n+\\eta$ が $2\\pi$ の整数倍にいくらでも近い $n$ も，$\\pi$ の奇数倍にいくらでも近い $n$ も，いくらでも大きいところにある．よって，$\\rho\\cos(\\log n+\\eta)$ は，$\\rho$ に近い値と $-\\rho$ に近い値を無限回とり，収束しない．"
    }
   ],
   "idea": {
-   "tex": "(1) 部分積分．\n(2) $s=\\frac1n$，$\\int_0^\\infty e^{-x}f(nx)dx=s\\int_0^\\infty e^{-st}f(t)dt$．$F(T)=\\int_0^Tf$ とおき部分積分：$=s^2\\int_0^\\infty e^{-st}F(t)dt$（$F$ は高々1次増大）．$F(t)=\\alpha t+\\varepsilon(t)t$，$\\varepsilon(t)\\to0$．$s^2\\int e^{-st}\\alpha t\\,dt=\\alpha$，誤差は $t\\leqq T_0$ と $t>T_0$ に分けて評価．\n(3) 前半はチェザロ平均の基本性質．後半は $f(nx)\\to\\alpha$（$x>0$），$|e^{-x^2}f(nx)|\\leqq Me^{-x^2}$ で優収束定理．"
+   "tex": "$f(nx)$ そのものは収束しなくても，$0$ から $x$ までの積分は，平均の仮定から $\\alpha x$ に収束する．部分積分をして，$f(nx)$ の積分だけが現れる形にする．"
   },
   "methods": [],
   "tags": [
@@ -2574,23 +2629,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$L^2$ 関数の相関 $u(x)=\\int_0^\\infty f(x+y)g(y)dy$ の減衰と一様連続性",
-  "topic": "$L^2$ 関数の相関 $u(x)=\\int_0^\\infty f(x+y)g(y)dy$ の減衰と一様連続性",
+  "theme": "ずらした関数との積の積分",
+  "topic": "ずらした関数との積の積分",
   "statement": {
-   "tex": "$f,g$ を $[0,\\infty)$ 上の連続関数で $\\int_0^\\infty f^2,\\ \\int_0^\\infty g^2<\\infty$ とし，$u(x)=\\int_0^\\infty f(x+y)g(y)dy$ とする．\n\\begin{enumerate}\n  \\item $|u(x)|\\leqq\\left(\\int_x^\\infty f^2\\right)^{1/2}\\left(\\int_0^\\infty g^2\\right)^{1/2}$ を示し，$u(x)\\to0$（$x\\to\\infty$）を示せ．\n  \\item $u$ が $[0,\\infty)$ 上一様連続であることを示せ．\n  \\item $f=g=\\frac1{1+x}$ のとき $u(x)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$[0,\\infty)$ の上の実数値連続関数 $f$ で，$\\displaystyle\\int_0^\\infty f(x)^2dx<\\infty$ となるものの全体を $\\mathcal L$ とし，$f\\in\\mathcal L$ に対し $\\|f\\|=\\left(\\displaystyle\\int_0^\\infty f(x)^2dx\\right)^{1/2}$ とおく．$f,g\\in\\mathcal L$ に対し，$u(x)=\\displaystyle\\int_0^\\infty f(x+y)g(y)\\,dy$（$x\\ge0$）とする．\n\\begin{enumerate}\n\\item $u(x)$ を定める積分は絶対収束し，$x\\to\\infty$ のとき $u(x)\\to0$ であることを示せ．\n\\item $u$ は $[0,\\infty)$ で一様連続であることを示せ．\n\\item $f(x)=g(x)=\\dfrac1{1+x}$ のとき，$u(x)$ と $\\displaystyle\\int_0^\\infty u(x)^2dx$ を求めよ．$\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6$ を用いてよい．\n\\item $f,g\\in\\mathcal L$ なら，つねに $\\displaystyle\\int_0^\\infty u(x)^2dx<\\infty$ であるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $u(x)=\\dfrac{\\log(1+x)}x$（$x>0$），$u(0)=1$"
+   "tex": "(1)(2) 証明 (3) $u(x)=\\dfrac{\\log(1+x)}x$（$x>0$），$u(0)=1$，$\\dfrac{\\pi^2}3$ (4) 正しくない（例：$f(x)=g(x)=(1+x)^{-2/3}$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) コーシー–シュワルツ．\n(2) $\\varepsilon>0$ に対し，コンパクト台の連続関数 $\\varphi$ で $\\int_0^\\infty(f-\\varphi)^2<\\varepsilon^2$ をとる（$f$ を十分遠くで切り落とし線形につなぐ）．$|u(x)-u(x')|\\leqq\\|g\\|\\left(\\|f(\\cdot+x)-\\varphi(\\cdot+x)\\|+\\|\\varphi(\\cdot+x)-\\varphi(\\cdot+x')\\|+\\|\\varphi(\\cdot+x')-f(\\cdot+x')\\|\\right)$，中央は $\\varphi$ の一様連続性と台の有界性で小さい．\n(3) $\\frac1{(1+x+y)(1+y)}=\\frac1x\\left(\\frac1{1+y}-\\frac1{1+x+y}\\right)$．"
+    "tex": "(1) コーシー・シュワルツの不等式から\n\\[\\int_0^\\infty|f(x+y)g(y)|dy\\le\\left(\\int_x^\\infty f(t)^2dt\\right)^{1/2}\\|g\\|\\]\nなので，積分は絶対収束し，$|u(x)|$ も右辺以下である．$x\\to\\infty$ のとき，$\\int_x^\\infty f^2dt\\to0$ だから，$u(x)\\to0$．\n\n(2) $\\varepsilon>0$ とする．$\\int_c^\\infty f^2dt<\\varepsilon^2$ となる $c$ をとり，$\\varphi$ を，$[0,c]$ で $f$ に等しく，$[c,c+\\eta]$ で $f(c)$ から $0$ までの1次関数，$[c+\\eta,\\infty)$ で $0$ となる連続関数とする．$\\eta\\le1$ を小さくとると，$\\int_c^\\infty\\varphi^2dt\\le f(c)^2\\eta<\\varepsilon^2$ とできるので，$\\|f-\\varphi\\|\\le2\\varepsilon$．\n\n$x,x'\\ge0$ とする．$u(x)-u(x')=\\int_0^\\infty\\{f(x+y)-f(x'+y)\\}g(y)dy$ なので，$f_x(y)=f(x+y)$，$\\varphi_x(y)=\\varphi(x+y)$ と書くと\n\\[|u(x)-u(x')|\\le\\|g\\|\\left(\\|f_x-\\varphi_x\\|+\\|\\varphi_x-\\varphi_{x'}\\|+\\|\\varphi_{x'}-f_{x'}\\|\\right)\\le\\|g\\|\\left(4\\varepsilon+\\|\\varphi_x-\\varphi_{x'}\\|\\right).\\]\n$\\varphi$ は，有界区間の外で $0$ なので，一様連続である．$\\varphi_x-\\varphi_{x'}$ は $y>c+1$ で $0$ だから，$|x-x'|$ が十分小さければ，$x,x'$ によらず $\\|\\varphi_x-\\varphi_{x'}\\|<\\varepsilon$．よって $|u(x)-u(x')|\\le5\\varepsilon\\|g\\|$ で，$u$ は一様連続である．\n\n(3) $x>0$ のとき\n\\[u(x)=\\int_0^\\infty\\frac{dy}{(1+x+y)(1+y)}=\\frac1x\\int_0^\\infty\\left(\\frac1{1+y}-\\frac1{1+x+y}\\right)dy=\\frac1x\\left[\\log\\frac{1+y}{1+x+y}\\right]_0^\\infty=\\boldsymbol{\\frac{\\log(1+x)}x}\\]\nで，$u(0)=\\int_0^\\infty\\frac{dy}{(1+y)^2}=\\boldsymbol1$．部分積分により\n\\[\\int_0^\\infty\\frac{\\{\\log(1+x)\\}^2}{x^2}dx=\\left[-\\frac{\\{\\log(1+x)\\}^2}x\\right]_0^\\infty+2\\int_0^\\infty\\frac{\\log(1+x)}{x(1+x)}dx.\\]\n第1項は $0$ である．第2項で $x=e^t-1$ とすると，$dx=e^tdt$ から\n\\[2\\int_0^\\infty\\frac t{e^t-1}dt=2\\sum_{n=1}^\\infty\\int_0^\\infty te^{-nt}dt=2\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}3\\]\n（被積分関数の各項は正なので，項別に積分できる）．よって，$\\int_0^\\infty u(x)^2dx=\\boldsymbol{\\frac{\\pi^2}3}$．\n\n(4) \\textbf{正しくない}．$\\boldsymbol{f(x)=g(x)=(1+x)^{-2/3}}$ とすると，$\\int_0^\\infty(1+x)^{-4/3}dx=3$ なので，$f,g\\in\\mathcal L$．$x\\ge1$ とする．$0\\le y\\le x$ のとき，$1+x+y\\le3x$，$1+y\\le2x$ なので\n\\[u(x)\\ge\\int_0^x(3x)^{-2/3}(2x)^{-2/3}dy=6^{-2/3}x^{-1/3}.\\]\nよって $u(x)^2\\ge6^{-4/3}x^{-2/3}$ で，$\\int_1^\\infty x^{-2/3}dx=\\infty$ だから，$\\int_0^\\infty u(x)^2dx=\\infty$．"
    }
   ],
   "idea": {
-   "tex": "(1) コーシー–シュワルツ．\n(2) $\\varepsilon>0$ に対し，コンパクト台の連続関数 $\\varphi$ で $\\int_0^\\infty(f-\\varphi)^2<\\varepsilon^2$ をとる（$f$ を十分遠くで切り落とし線形につなぐ）．$|u(x)-u(x')|\\leqq\\|g\\|\\left(\\|f(\\cdot+x)-\\varphi(\\cdot+x)\\|+\\|\\varphi(\\cdot+x)-\\varphi(\\cdot+x')\\|+\\|\\varphi(\\cdot+x')-f(\\cdot+x')\\|\\right)$，中央は $\\varphi$ の一様連続性と台の有界性で小さい．\n(3) $\\frac1{(1+x+y)(1+y)}=\\frac1x\\left(\\frac1{1+y}-\\frac1{1+x+y}\\right)$．"
+   "tex": "(1) では，コーシー・シュワルツの不等式を使う．(2) では，$f$ を，ある有界区間の外で $0$ となる連続関数で近似する．(4) では，$f=g=(1+x)^{-a}$ の形の関数で，$u(x)$ を下から評価する．"
   },
   "methods": [],
   "tags": [
@@ -2856,23 +2911,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$(1+\\frac xn)^n$ と指数関数の比較：$\\int_0^\\infty(1+\\frac xn)^ne^{-x}dx\\sim\\sqrt{\\pi n/2}$",
-  "topic": "$(1+\\frac xn)^n$ と指数関数の比較：$\\int_0^\\infty(1+\\frac xn)^ne^{-x}dx\\sim\\sqrt{\\pi n/2}$",
+  "theme": "$\\left(1+\\dfrac xn\\right)^n$ と指数関数の積の積分",
+  "topic": "$\\left(1+\\dfrac xn\\right)^n$ と指数関数の積の積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x\\geqq0$ で $(1+\\frac xn)^n\\leqq e^x$ を示し，$\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty\\left(1+\\frac xn\\right)^ne^{-2x}dx$ を求めよ．\n  \\item $I_n=\\displaystyle\\int_0^\\infty\\left(1+\\frac xn\\right)^ne^{-x}dx$ が有限であることを示し，$I_n=ne^n\\int_1^\\infty u^ne^{-nu}du$ と表せ．\n  \\item $I_n\\sim\\sqrt{\\dfrac{\\pi n}2}$（$n\\to\\infty$）を示せ．\n\\end{enumerate}"
+   "tex": "$n$ を正の整数，$a>0$ とし，$J_n(a)=\\displaystyle\\int_0^\\infty\\left(1+\\frac xn\\right)^ne^{-ax}\\,dx$ とおく．$n!\\sim\\sqrt{2\\pi n}\\,n^ne^{-n}$（$n\\to\\infty$）を用いてよい．ここで，$A_n\\sim B_n$ は，$\\dfrac{A_n}{B_n}\\to1$ を表す．\n\\begin{enumerate}\n\\item $a>1$ のとき，$\\displaystyle\\lim_{n\\to\\infty}J_n(a)$ を求めよ．\n\\item $J_n(1)\\sim\\sqrt{\\dfrac{\\pi n}2}$ を示せ．\n\\item $0<a<1$ のとき，$J_n(a)\\sim c\\sqrt n\\,\\rho^n$ となる正の数 $c,\\rho$ を，$a$ で表せ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}e^{-n}\\sum_{k=0}^n\\frac{n^k}{k!}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1$　(2) 証明　(3) 証明"
+   "tex": "(1) $\\dfrac1{a-1}$ (2) 証明 (3) $c=\\dfrac{\\sqrt{2\\pi}}a$，$\\rho=\\dfrac{e^{a-1}}a$ (4) $\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log(1+t)\\leqq t$．$\\left(1+\\frac xn\\right)^ne^{-2x}\\leqq e^{-x}$ で優収束，極限 $\\int e^{-x}=1$．\n(2) $u=1+\\frac xn$．\n(3) $u^ne^{-nu}=e^{-n}e^{n(\\log u-u+1)}$，$\\log u-u+1\\approx-\\frac{(u-1)^2}2$．ラプラス法で $\\int_1^\\infty\\approx e^{-n}\\sqrt{\\frac{\\pi}{2n}}$（片側）．$I_n\\approx n\\sqrt{\\frac\\pi{2n}}$．"
+    "tex": "(1) $t\\ge0$ で $\\log(1+t)\\le t$ なので，$0\\le\\left(1+\\frac xn\\right)^n\\le e^x$ で，$n\\to\\infty$ のとき $\\left(1+\\frac xn\\right)^n\\to e^x$ である．被積分関数は可積分な $e^{-(a-1)x}$ 以下なので，ルベーグの収束定理から，極限は $\\int_0^\\infty e^{-(a-1)x}dx=\\boldsymbol{\\frac1{a-1}}$ である．\n\n(2) $x=\\sqrt n\\,y$ とおくと，$J_n(1)=\\sqrt n\\int_0^\\infty e^{\\varphi_n(y)}dy$，$\\varphi_n(y)=n\\log\\left(1+\\frac y{\\sqrt n}\\right)-\\sqrt n\\,y$ である．$t\\ge0$ のとき\n\\[t-\\log(1+t)=\\int_0^t\\frac\\tau{1+\\tau}\\,d\\tau=t^2\\int_0^1\\frac\\sigma{1+t\\sigma}\\,d\\sigma\\]\nなので，$\\varphi_n(y)=-y^2\\int_0^1\\frac{\\sigma}{1+y\\sigma/\\sqrt n}\\,d\\sigma$ である．これは $n$ について減少し，$n\\to\\infty$ のとき $-\\frac{y^2}2$ に収束する．よって，$e^{\\varphi_n(y)}\\le e^{\\varphi_1(y)}=(1+y)e^{-y}$ で，右辺は $(0,\\infty)$ で可積分なので，ルベーグの収束定理から，$\\frac{J_n(1)}{\\sqrt n}\\to\\int_0^\\infty e^{-y^2/2}dy=\\sqrt{\\frac\\pi2}$ である．\n\n(3) $u=1+\\frac xn$ とおくと\n\\[J_n(a)=ne^{an}\\int_1^\\infty u^ne^{-anu}\\,du=ne^{an}\\int_0^\\infty u^ne^{-anu}\\,du-ne^{an}\\int_0^1(ue^{-au})^n\\,du\\]\nである．第1項は $ne^{an}\\frac{n!}{(an)^{n+1}}=\\frac{e^{an}n!}{a^{n+1}n^n}\\sim\\frac{\\sqrt{2\\pi n}}a\\left(\\frac{e^{a-1}}a\\right)^n$ である．$ue^{-au}$ は $0\\le u\\le\\frac1a$ で増加し，$\\frac1a>1$ なので，$0\\le u\\le1$ で $e^{-a}$ 以下である．よって，第2項の絶対値は $n$ 以下である．$a\\ne1$ なので $\\log a<a-1$，すなわち $\\frac{e^{a-1}}a>1$ で，第2項は第1項に比べて無視できる．よって，$\\boldsymbol{c=\\frac{\\sqrt{2\\pi}}a}$，$\\boldsymbol{\\rho=\\frac{e^{a-1}}a}$ である．\n\n(4) 二項定理と $\\int_0^\\infty x^je^{-x}dx=j!$ から\n\\[J_n(1)=\\sum_{j=0}^n\\binom nj\\frac{j!}{n^j}=\\sum_{j=0}^n\\frac{n!}{(n-j)!\\,n^j}=\\frac{n!}{n^n}\\sum_{k=0}^n\\frac{n^k}{k!}\\]\nである（$k=n-j$ とした）．よって，(2) から\n\\[e^{-n}\\sum_{k=0}^n\\frac{n^k}{k!}=\\frac{n^ne^{-n}}{n!}J_n(1)\\to\\lim_{n\\to\\infty}\\frac1{\\sqrt{2\\pi n}}\\sqrt{\\frac{\\pi n}2}=\\boldsymbol{\\frac12}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\log(1+t)\\leqq t$．$\\left(1+\\frac xn\\right)^ne^{-2x}\\leqq e^{-x}$ で優収束，極限 $\\int e^{-x}=1$．\n(2) $u=1+\\frac xn$．\n(3) $u^ne^{-nu}=e^{-n}e^{n(\\log u-u+1)}$，$\\log u-u+1\\approx-\\frac{(u-1)^2}2$．ラプラス法で $\\int_1^\\infty\\approx e^{-n}\\sqrt{\\frac{\\pi}{2n}}$（片側）．$I_n\\approx n\\sqrt{\\frac\\pi{2n}}$．"
+   "tex": "(2) では，$x=\\sqrt n\\,y$ とおき，$n$ によらない可積分な関数で上からおさえる．(3) では，$u=1+\\dfrac xn$ とおいて，$0$ から $\\infty$ までの積分と比べる．(4) では，$J_n(1)$ を二項定理で計算する．"
   },
   "methods": [],
   "tags": [
@@ -3138,23 +3193,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sum_j\\frac{x}{1+j^2x^2}=\\frac\\pi2\\coth\\frac\\pi x-\\frac x2$ と一様収束の破れ",
-  "topic": "$\\sum_j\\frac{x}{1+j^2x^2}=\\frac\\pi2\\coth\\frac\\pi x-\\frac x2$ と一様収束の破れ",
+  "theme": "関数項級数の和と一様収束",
+  "topic": "関数項級数の和と一様収束",
   "statement": {
-   "tex": "$x>0$ に対し $f(x)=\\displaystyle\\sum_{j\\geqq1}\\frac{x}{1+j^2x^2}$ とする．\n\\begin{enumerate}\n  \\item $\\sum_{j\\in\\mathbb Z}\\frac1{j^2+a^2}=\\frac\\pi a\\coth\\pi a$ を既知として，$f(x)=\\dfrac\\pi2\\coth\\dfrac\\pi x-\\dfrac x2$ を示せ．\n  \\item $\\lim_{x\\to+0}f(x)$ と $\\lim_{x\\to\\infty}xf(x)$ を求めよ．\n  \\item 部分和 $f_n\\to f$ は $(0,\\infty)$ 上一様でないが，各 $\\delta>0$ に対し $[\\delta,\\infty)$ 上一様であることを示せ．\n\\end{enumerate}"
+   "tex": "$x>0$ に対し $f(x)=\\displaystyle\\sum_{j=1}^\\infty\\frac x{1+j^2x^2}$ とし，$f_n(x)$ をはじめの $n$ 項の和とする．$a>0$ で $\\displaystyle\\sum_{j=-\\infty}^\\infty\\frac1{j^2+a^2}=\\frac\\pi a\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $f(x)$ を，和の記号を使わずに表せ．\n\\item $\\displaystyle\\lim_{x\\to+0}f(x)$ と $\\displaystyle\\lim_{x\\to\\infty}xf(x)$ を求めよ．\n\\item $f_n$ は，$(0,\\infty)$ では $f$ に一様収束しないが，どの $\\delta>0$ についても，$[\\delta,\\infty)$ では一様収束することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\dfrac\\pi2$，$\\dfrac{\\pi^2}6$　(3) 証明"
+   "tex": "(1) $f(x)=\\dfrac\\pi2\\cdot\\dfrac{e^{\\pi/x}+e^{-\\pi/x}}{e^{\\pi/x}-e^{-\\pi/x}}-\\dfrac x2$ (2) $\\dfrac\\pi2$，$\\dfrac{\\pi^2}6$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $a=\\frac1x$ とすると $f=\\frac1x\\sum_{j\\geqq1}\\frac1{j^2+a^2}=\\frac1x\\cdot\\frac{\\pi a\\coth\\pi a-1}{2a^2}$．\n(2) $\\coth u\\to1$（$u\\to\\infty$），$\\coth u=\\frac1u+\\frac u3+\\cdots$（$u\\to0$）．\n(3) $f_n(x)\\to0$（$x\\to0$）なので $\\sup|f-f_n|\\geqq\\frac\\pi2$．$[\\delta,\\infty)$ では $\\sum_{j>n}\\frac{x}{1+j^2x^2}\\leqq\\sum_{j>n}\\frac1{j^2\\delta}$．"
+    "tex": "(1) $a=\\frac1x$ とおくと，$\\frac x{1+j^2x^2}=\\frac1x\\cdot\\frac1{j^2+a^2}$．与えられた和から $j=0$ の項 $\\frac1{a^2}$ を引いて $2$ で割ると\n\\[f(x)=\\frac1{2x}\\left(\\frac\\pi a\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\frac1{a^2}\\right)=\\boldsymbol{\\frac\\pi2\\cdot\\frac{e^{\\pi/x}+e^{-\\pi/x}}{e^{\\pi/x}-e^{-\\pi/x}}-\\frac x2}.\\]\n\n(2) $x\\to+0$ のとき $e^{-\\pi/x}\\to0$ で，$\\frac{e^{\\pi/x}+e^{-\\pi/x}}{e^{\\pi/x}-e^{-\\pi/x}}=\\frac{1+e^{-2\\pi/x}}{1-e^{-2\\pi/x}}\\to1$ だから，$f(x)\\to\\boldsymbol{\\frac\\pi2}$．\n\n$xf(x)=\\sum_{j=1}^\\infty\\frac{x^2}{1+j^2x^2}$ で，各項は $x\\to\\infty$ で $\\frac1{j^2}$ に収束し，$0<\\frac{x^2}{1+j^2x^2}\\le\\frac1{j^2}$，$\\sum\\frac1{j^2}<\\infty$．よって，この級数は $x$ について一様収束し，項別に極限をとれて，$xf(x)\\to\\sum_{j=1}^\\infty\\frac1{j^2}=\\boldsymbol{\\frac{\\pi^2}6}$．\n\n(3) $(0,\\infty)$ で一様収束するとすると，ある $n$ で，すべての $x>0$ について $|f(x)-f_n(x)|<1$ となる．$f_n$ は有限個の和なので，$x\\to+0$ で $f_n(x)\\to0$．$x\\to+0$ として，(2) から $\\frac\\pi2\\le1$ となり，矛盾する．よって，一様収束しない．\n\n$x\\ge\\delta$ では\n\\[0\\le f(x)-f_n(x)=\\sum_{j=n+1}^\\infty\\frac x{1+j^2x^2}\\le\\sum_{j=n+1}^\\infty\\frac1{j^2x}\\le\\frac1\\delta\\sum_{j=n+1}^\\infty\\frac1{j^2}.\\]\n右辺は $x$ によらず，$n\\to\\infty$ で $0$ に収束する．よって，$[\\delta,\\infty)$ では一様収束する．"
    }
   ],
   "idea": {
-   "tex": "(1) $a=\\frac1x$ とすると $f=\\frac1x\\sum_{j\\geqq1}\\frac1{j^2+a^2}=\\frac1x\\cdot\\frac{\\pi a\\coth\\pi a-1}{2a^2}$．\n(2) $\\coth u\\to1$（$u\\to\\infty$），$\\coth u=\\frac1u+\\frac u3+\\cdots$（$u\\to0$）．\n(3) $f_n(x)\\to0$（$x\\to0$）なので $\\sup|f-f_n|\\geqq\\frac\\pi2$．$[\\delta,\\infty)$ では $\\sum_{j>n}\\frac{x}{1+j^2x^2}\\leqq\\sum_{j>n}\\frac1{j^2\\delta}$．"
+   "tex": "各項は $x\\to+0$ で $0$ に近づくのに，和は $0$ に近づかない．$x$ が小さいと，多くの項が少しずつ寄与するからである．有限個の和 $f_n$ は $0$ に近づくので，差が残り，一様収束しない．"
   },
   "methods": [],
   "tags": [
@@ -3514,23 +3569,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\sum\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ は常に発散，$\\sum\\frac1{(\\log\\log n)^{\\log n}}$ は収束",
-  "topic": "$\\sum\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ は常に発散，$\\sum\\frac1{(\\log\\log n)^{\\log n}}$ は収束",
+  "theme": "対数を含む級数の収束判定",
+  "topic": "対数を含む級数の収束判定",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 正項級数で $a_n=n^{-A_n}$ と書けるとき，$\\liminf A_n>1$ なら収束，$A_n\\leqq1$（十分大きな $n$）なら発散することを示せ．\n  \\item $\\beta\\in\\mathbb R$ に対し $\\displaystyle\\sum_{n\\geqq3}\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ は発散することを示せ．\n  \\item $\\displaystyle\\sum_{n\\geqq16}\\frac1{(\\log\\log n)^{\\log n}}$ は収束することを示せ．\n  \\item カウシーの凝集判定法を用いて $\\displaystyle\\sum_{n\\geqq2}\\frac1{n(\\log n)^p}$ の収束条件を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $a_n=n^{-A_n}$（$n\\ge2$）とする．$\\displaystyle\\liminf_{n\\to\\infty}A_n>1$ なら $\\sum a_n$ は収束し，十分大きいすべての $n$ で $A_n\\le1$ なら $\\sum a_n$ は発散することを示せ．\n\\item $\\beta$ を実数とする．$\\displaystyle\\sum_{n\\ge3}\\frac1{(\\log n)^{(\\log\\log n)^\\beta}}$ の収束・発散を調べよ．\n\\item $\\displaystyle\\sum_{n\\ge16}\\frac1{(\\log\\log n)^{\\log n}}$ の収束・発散を調べよ．\n\\item $p$ を実数とする．コーシーの凝集判定法（正の単調減少な数列 $(a_n)$ について，$\\sum a_n$ と $\\sum2^ka_{2^k}$ の収束・発散は一致する）を用いて，$\\displaystyle\\sum_{n\\ge2}\\frac1{n(\\log n)^p}$ が収束する $p$ の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $p>1$"
+   "tex": "(1) 証明 (2) すべての $\\beta$ で発散 (3) 収束 (4) $p>1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $(\\log n)^{(\\log\\log n)^\\beta}=n^{A_n}$，$A_n=\\frac{(\\log\\log n)^{\\beta+1}}{\\log n}\\to0$．\n(3) $(\\log\\log n)^{\\log n}=n^{\\log\\log\\log n}$ で $\\log\\log\\log n\\to\\infty$．\n(4) $2^k\\cdot\\frac1{2^k(k\\log2)^p}$ の和．"
+    "tex": "(1) $\\liminf A_n>1$ なら，$1<c<\\liminf A_n$ となる $c$ をとると，十分大きい $n$ で $A_n\\ge c$，$a_n\\le n^{-c}$．$\\sum n^{-c}$ は収束するので，$\\sum a_n$ も収束する．十分大きい $n$ で $A_n\\le1$ なら，$a_n\\ge\\frac1n$ なので，$\\sum a_n$ は発散する．\n\n(2) $n\\ge3$ では $\\log\\log n>0$ である．分母を $n^{A_n}$ と書くと，対数をとって\n\\[A_n=\\frac{(\\log\\log n)^\\beta\\cdot\\log\\log n}{\\log n}=\\frac{(\\log\\log n)^{\\beta+1}}{\\log n}.\\]\n$u=\\log\\log n$ とおくと $A_n=u^{\\beta+1}e^{-u}$ で，$n\\to\\infty$ のとき $u\\to\\infty$ だから，$A_n\\to0$．よって，十分大きい $n$ で $A_n\\le1$ となり，(1) から，どの $\\beta$ でも\\textbf{発散}する．\n\n(3) $n\\ge16$ では $\\log\\log n>1$ である．分母を $n^{A_n}$ と書くと\n\\[A_n=\\frac{\\log n\\cdot\\log(\\log\\log n)}{\\log n}=\\log\\log\\log n\\to\\infty.\\]\nよって，(1) から\\textbf{収束}する．\n\n(4) $p\\le0$ のとき：$n\\ge3$ で $\\log n>1$ なので，$\\frac1{n(\\log n)^p}\\ge\\frac1n$ となり，発散する．\n\n$p>0$ のとき：$a_n=\\frac1{n(\\log n)^p}$（$n\\ge2$）は正で単調減少なので，凝集判定法が使える．\n\\[2^ka_{2^k}=\\frac{2^k}{2^k(k\\log2)^p}=\\frac1{(\\log2)^p}\\cdot\\frac1{k^p}\\qquad(k\\ge1)\\]\nで，$\\sum\\frac1{k^p}$ が収束するのは $p>1$ のときに限る．\n\nしたがって，収束するのは $\\boldsymbol{p>1}$ のときである．"
    }
   ],
   "idea": {
-   "tex": "(2) $(\\log n)^{(\\log\\log n)^\\beta}=n^{A_n}$，$A_n=\\frac{(\\log\\log n)^{\\beta+1}}{\\log n}\\to0$．\n(3) $(\\log\\log n)^{\\log n}=n^{\\log\\log\\log n}$ で $\\log\\log\\log n\\to\\infty$．\n(4) $2^k\\cdot\\frac1{2^k(k\\log2)^p}$ の和．"
+   "tex": "どの項も $n^{-A_n}$ の形に書き直せば，$A_n$ を $1$ と比べるだけでよい．$A_n$ は，対数をとって $\\log n$ で割れば求まる．$A_n$ が $1$ より大きい側から $1$ に近づく場合は，この方法では決まらないので，凝集判定法を使う．"
   },
   "methods": [],
   "tags": [
@@ -3561,23 +3616,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\int_0^\\infty\\frac{\\sin x}{x^p}$ の収束範囲とパラメータ積分による $\\frac\\pi2$",
-  "topic": "$\\int_0^\\infty\\frac{\\sin x}{x^p}$ の収束範囲とパラメータ積分による $\\frac\\pi2$",
+  "theme": "$\\sin x$ をべき関数で割った関数の広義積分",
+  "topic": "$\\sin x$ をべき関数で割った関数の広義積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x}{x^p}dx$ が収束する $p$，絶対収束する $p$ を求めよ．\n  \\item $I(t)=\\displaystyle\\int_0^\\infty e^{-tx}\\frac{\\sin x}xdx$（$t>0$）について $I'(t)=-\\dfrac1{1+t^2}$ を示し，$I(t)=\\frac\\pi2-\\arctan t$ を導け．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x}xdx=\\frac\\pi2$ を示せ（$t\\to+0$ で $I(t)$ が連続であることは，(4) の手法または一様収束を用いて示せ）．\n  \\item 部分積分で $\\displaystyle\\int_0^\\infty\\frac{\\sin^2x}{x^2}dx=\\int_0^\\infty\\frac{\\sin2x}xdx$ を示し，値を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $\\displaystyle\\int_0^\\infty\\frac{\\sin x}{x^p}dx$ が収束する実数 $p$ の範囲と，絶対収束する $p$ の範囲を求めよ．\n\\item $t>0$ に対し，$I(t)=\\displaystyle\\int_0^\\infty e^{-tx}\\frac{\\sin x}xdx$ とする．$I^\\prime(t)$ を求め，$I(t)$ を求めよ．\n\\item $\\displaystyle\\lim_{t\\to+0}I(t)=\\int_0^\\infty\\frac{\\sin x}xdx$ を示し，$\\displaystyle\\int_0^\\infty\\frac{\\sin x}xdx$ を求めよ．\n\\item $\\displaystyle\\int_0^\\infty\\frac{\\sin^2x}{x^2}dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 収束 $\\iff0<p<2$，絶対収束 $\\iff1<p<2$　(2)(3) 証明　(4) $\\frac\\pi2$"
+   "tex": "(1) 収束するのは $0<p<2$，絶対収束するのは $1<p<2$ (2) $I^\\prime(t)=-\\dfrac1{1+t^2}$，$I(t)=\\dfrac\\pi2-\\arctan t$ (3) 証明，$\\dfrac\\pi2$ (4) $\\dfrac\\pi2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $0$ 付近 $\\sim x^{1-p}$ で $p<2$．$\\infty$ ではディリクレの判定法で $p>0$；絶対収束は $|\\sin x|\\geqq\\sin^2x=\\frac{1-\\cos2x}2$ と比較して $p>1$．\n(2) 微分と積分の交換（$t\\geqq t_0>0$ で一様に可積分）．$\\int_0^\\infty e^{-tx}\\sin x\\,dx=\\frac1{1+t^2}$．$I(\\infty)=0$．\n(3) $\\int_R^\\infty e^{-tx}\\frac{\\sin x}xdx$ を部分積分して $t$ によらず $\\leqq\\frac2R$．\n(4) $\\left[-\\frac{\\sin^2x}x\\right]+\\int\\frac{2\\sin x\\cos x}x$．"
+    "tex": "(1) $x\\to+0$ では $\\frac{\\sin x}{x^p}$ は正で，$x^{1-p}$ との比が $1$ に近づくので，$0$ の近くで積分が収束するのは $1-p>-1$，すなわち $p<2$ のときである（絶対収束も同じ）．\n\n$x\\to\\infty$ の側を調べる．$p>0$ なら，部分積分により\n\\[\\int_1^R\\frac{\\sin x}{x^p}dx=\\cos1-\\frac{\\cos R}{R^p}-p\\int_1^R\\frac{\\cos x}{x^{p+1}}dx\\]\nで，右辺は $R\\to\\infty$ で収束する．$p\\le0$ なら，正の整数 $k$ に対し $\\int_{2k\\pi}^{(2k+1)\\pi}x^{-p}\\sin x\\,dx\\ge\\int_{2k\\pi}^{(2k+1)\\pi}\\sin x\\,dx=2$ なので，収束しない．よって，収束するのは $\\boldsymbol{0<p<2}$ のときである．\n\n絶対収束は，$p>1$ なら $\\left|\\frac{\\sin x}{x^p}\\right|\\le\\frac1{x^p}$ から分かる．$0<p\\le1$ なら，$|\\sin x|\\ge\\sin^2x=\\frac{1-\\cos2x}2$ で，$\\int_1^\\infty\\frac{\\cos2x}{x^p}dx$ は上と同じ部分積分で収束し，$\\int_1^\\infty\\frac{dx}{x^p}=\\infty$ なので，$\\int_1^\\infty\\frac{|\\sin x|}{x^p}dx=\\infty$．よって，絶対収束するのは $\\boldsymbol{1<p<2}$ のときである．\n\n(2) $t_0>0$ とする．$t\\ge t_0$ で，被積分関数の $t$ についての導関数 $-e^{-tx}\\sin x$ の絶対値は $e^{-t_0x}$ 以下で，これは可積分なので，積分記号の中で微分できる．$t_0$ は任意だから，$t>0$ で\n\\[I'(t)=-\\int_0^\\infty e^{-tx}\\sin x\\,dx=\\boldsymbol{-\\frac1{1+t^2}}.\\]\n（部分積分を2回行うと，$J=\\int_0^\\infty e^{-tx}\\sin x\\,dx$ は $J=1-t^2J$ をみたす．）よって $I(t)=C-\\arctan t$．$|I(t)|\\le\\int_0^\\infty e^{-tx}dx=\\frac1t$ なので，$t\\to\\infty$ で $I(t)\\to0$．したがって $C=\\frac\\pi2$ で，$\\boldsymbol{I(t)=\\frac\\pi2-\\arctan t}$．\n\n(3) $R>0$，$t\\ge0$ とする．$\\frac{e^{-tx}}x$ は $x>0$ で正で単調に減少し，$0$ に収束するので，部分積分により\n\\[\\left|\\int_R^\\infty\\frac{e^{-tx}}x\\sin x\\,dx\\right|=\\left|\\frac{e^{-tR}}R\\cos R+\\int_R^\\infty\\left(\\frac{e^{-tx}}x\\right)'\\cos x\\,dx\\right|\\le\\frac{e^{-tR}}R+\\frac{e^{-tR}}R\\le\\frac2R.\\]\nよって\n\\[\\left|I(t)-\\int_0^\\infty\\frac{\\sin x}xdx\\right|\\le\\int_0^R(1-e^{-tx})\\left|\\frac{\\sin x}x\\right|dx+\\frac4R\\le R(1-e^{-tR})+\\frac4R.\\]\n$t\\to+0$ とすると，右辺は $\\frac4R$ に収束し，$R$ は任意に大きくとれるので，$\\lim_{t\\to+0}I(t)=\\int_0^\\infty\\frac{\\sin x}xdx$．(2) から，この値は $\\boldsymbol{\\frac\\pi2}$ である．\n\n(4) $\\frac{\\sin^2x}x$ は，$x\\to+0$ と $x\\to\\infty$ で $0$ に収束するので，部分積分により\n\\[\\int_0^\\infty\\frac{\\sin^2x}{x^2}dx=\\left[-\\frac{\\sin^2x}x\\right]_0^\\infty+\\int_0^\\infty\\frac{2\\sin x\\cos x}xdx=\\int_0^\\infty\\frac{\\sin2x}xdx.\\]\n$2x$ を新しい変数にとると，これは $\\int_0^\\infty\\frac{\\sin x}xdx$ に等しい．よって $\\boldsymbol{\\frac\\pi2}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $0$ 付近 $\\sim x^{1-p}$ で $p<2$．$\\infty$ ではディリクレの判定法で $p>0$；絶対収束は $|\\sin x|\\geqq\\sin^2x=\\frac{1-\\cos2x}2$ と比較して $p>1$．\n(2) 微分と積分の交換（$t\\geqq t_0>0$ で一様に可積分）．$\\int_0^\\infty e^{-tx}\\sin x\\,dx=\\frac1{1+t^2}$．$I(\\infty)=0$．\n(3) $\\int_R^\\infty e^{-tx}\\frac{\\sin x}xdx$ を部分積分して $t$ によらず $\\leqq\\frac2R$．\n(4) $\\left[-\\frac{\\sin^2x}x\\right]+\\int\\frac{2\\sin x\\cos x}x$．"
+   "tex": "$e^{-tx}$ を掛けると積分は絶対収束し，$t$ で微分すると分母の $x$ が消える．$t\\to+0$ とするには，$x$ が大きい部分の積分が，$t$ によらず小さいことを，部分積分で確かめる．"
   },
   "methods": [],
   "tags": [
@@ -3608,23 +3663,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "核 $n^2xe^{-nx}$ による近似の速さ：$n(\\int f\\varphi_n-f(0))\\to2f'(0)$",
-  "topic": "核 $n^2xe^{-nx}$ による近似の速さ：$n(\\int f\\varphi_n-f(0))\\to2f'(0)$",
+  "theme": "$0$ に集中する核による近似の速さ",
+  "topic": "$0$ に集中する核による近似の速さ",
   "statement": {
-   "tex": "$\\varphi_n(x)=n^2xe^{-nx}$（$x\\geqq0$）とする．\n\\begin{enumerate}\n  \\item $\\int_0^\\infty x^k\\varphi_n(x)dx=\\dfrac{(k+1)!}{n^k}$ を示せ．\n  \\item $f$ が $[0,\\infty)$ で $C^2$ 級，$f,f',f''$ が有界のとき $\\int_0^\\infty f\\varphi_n=f(0)+\\dfrac{2f'(0)}n+O\\left(\\dfrac1{n^2}\\right)$ を示せ．\n  \\item $f(x)=e^{-x}$ のとき $\\int f\\varphi_n$ を正確に計算し，(2) を確かめよ．\n  \\item $f(x)=\\cos x$ のとき $\\int f\\varphi_n$ を求め，$n^2\\left(\\int f\\varphi_n-1\\right)$ の極限を求めよ．\n\\end{enumerate}"
+   "tex": "$n=1,2,\\dots$ に対し，$\\varphi_n(x)=n^2xe^{-nx}$（$x\\ge0$）とし，$I_n(f)=\\displaystyle\\int_0^\\infty f(x)\\varphi_n(x)\\,dx$ とおく．\n\\begin{enumerate}\n\\item $k=0,1,2,\\dots$ に対し，$\\displaystyle\\int_0^\\infty x^k\\varphi_n(x)\\,dx=\\frac{(k+1)!}{n^k}$ を示せ．\n\\item $f$ が $[0,\\infty)$ で $C^2$ 級で，$f''$ が有界のとき，$I_n(f)=f(0)+\\dfrac{2f'(0)}n+O\\left(\\dfrac1{n^2}\\right)$（$n\\to\\infty$）を示せ．\n\\item $f(x)=e^{-x}$ のとき，$I_n(f)$ を求め，(2) の式が成り立つことを確かめよ．\n\\item $f(x)=\\cos x$ のとき，$I_n(f)$ と $\\displaystyle\\lim_{n\\to\\infty}n^2(I_n(f)-1)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $\\dfrac{n^2}{(n+1)^2}=1-\\dfrac2n+O(n^{-2})$　(4) $\\dfrac{n^2(n^2-1)}{(n^2+1)^2}$；$-3$"
+   "tex": "(1)(2) 証明 (3) $\\dfrac{n^2}{(n+1)^2}$ (4) $\\dfrac{n^2(n^2-1)}{(n^2+1)^2}$，$-3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $nx=s$ でガンマ関数．\n(2) テイラーの定理 $f(x)=f(0)+f'(0)x+R$，$|R|\\leqq\\frac{\\sup|f''|}2x^2$．\n(4) $\\int\\cos x\\,\\varphi_n=\\mathrm{Re}\\frac{n^2}{(n-i)^2}$．$f''(0)=-1$ で $\\frac{f''(0)}2\\cdot\\frac6{n^2}=-\\frac3{n^2}$ と一致．"
+    "tex": "(1) $u=nx$ とおくと\n\\[\\int_0^\\infty x^k\\varphi_n(x)\\,dx=\\int_0^\\infty\\frac{u^k}{n^k}\\,ue^{-u}du=\\frac{\\Gamma(k+2)}{n^k}=\\frac{(k+1)!}{n^k}.\\]\n\n(2) $|f''|\\le M$ とする．テイラーの定理から\n\\[f(x)=f(0)+f'(0)x+R(x),\\qquad|R(x)|\\le\\frac M2x^2\\qquad(x\\ge0)\\]\nなので，$f\\varphi_n$ は可積分である．(1) の $k=0,1,2$ の場合から\n\\[I_n(f)=f(0)+\\frac{2f'(0)}n+\\int_0^\\infty R\\varphi_n\\,dx,\\qquad\\left|\\int_0^\\infty R\\varphi_n\\,dx\\right|\\le\\frac M2\\cdot\\frac{3!}{n^2}=\\frac{3M}{n^2}.\\]\nよって，示す式が成り立つ．\n\n(3) $a$ の実部が正のとき，$\\int_0^\\infty xe^{-ax}dx=\\frac1{a^2}$ である（部分積分）．$a=n+1$ として，$I_n(f)=n^2\\int_0^\\infty xe^{-(n+1)x}dx=\\boldsymbol{\\frac{n^2}{(n+1)^2}}$．$f(0)=1$，$f'(0)=-1$ で\n\\[\\frac{n^2}{(n+1)^2}-\\left(1-\\frac2n\\right)=\\frac{n^3-(n-2)(n+1)^2}{n(n+1)^2}=\\frac{3n+2}{n(n+1)^2}=O\\left(\\frac1{n^2}\\right)\\]\nなので，(2) の式が成り立つ．\n\n(4) $\\cos x=\\operatorname{Re}e^{ix}$ なので，(3) の公式で $a=n-i$ として\n\\[I_n(f)=\\operatorname{Re}\\frac{n^2}{(n-i)^2}=\\operatorname{Re}\\frac{n^2(n+i)^2}{(n^2+1)^2}=\\boldsymbol{\\frac{n^2(n^2-1)}{(n^2+1)^2}}.\\]\nよって\n\\[n^2(I_n(f)-1)=n^2\\cdot\\frac{(n^4-n^2)-(n^4+2n^2+1)}{(n^2+1)^2}=-\\frac{n^2(3n^2+1)}{(n^2+1)^2}\\to\\boldsymbol{-3}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $nx=s$ でガンマ関数．\n(2) テイラーの定理 $f(x)=f(0)+f'(0)x+R$，$|R|\\leqq\\frac{\\sup|f''|}2x^2$．\n(4) $\\int\\cos x\\,\\varphi_n=\\mathrm{Re}\\frac{n^2}{(n-i)^2}$．$f''(0)=-1$ で $\\frac{f''(0)}2\\cdot\\frac6{n^2}=-\\frac3{n^2}$ と一致．"
+   "tex": "$\\varphi_n$ の積分は $1$ で，$n$ が大きいと $0$ の近くに集中する．そこで，$f$ を $0$ のまわりでテイラー展開し，$x^k$ の積分が $\\frac1{n^k}$ の大きさであることを使う．"
   },
   "methods": [],
   "tags": [
@@ -3984,23 +4039,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "べき乗の塔 $a_{n+1}=c^{a_n}$ の収束：$1<c\\leqq e^{1/e}$ と $\\sqrt2^{\\sqrt2^{\\cdots}}=2$",
-  "topic": "べき乗の塔 $a_{n+1}=c^{a_n}$ の収束：$1<c\\leqq e^{1/e}$ と $\\sqrt2^{\\sqrt2^{\\cdots}}=2$",
+  "theme": "べき乗のくり返しで定まる数列",
+  "topic": "べき乗のくり返しで定まる数列",
   "statement": {
-   "tex": "$c>1$ とし $a_1=1$，$a_{n+1}=c^{a_n}$ とする．\n\\begin{enumerate}\n  \\item $x^{1/x}$（$x>0$）の最大値が $e^{1/e}$ であることを示せ．\n  \\item $c^x=x$ が正の解をもつ $\\iff c\\leqq e^{1/e}$ を示せ．\n  \\item $1<c\\leqq e^{1/e}$ なら $\\{a_n\\}$ は単調増加で，$c^x=x$ の最小の解に収束することを示せ．\n  \\item $c=\\sqrt2$ のとき極限が $4$ でなく $2$ であることを示せ．$c=e^{1/e}$ のときの極限と，$c>e^{1/e}$ のときの挙動を答えよ．\n\\end{enumerate}"
+   "tex": "$c>1$ とし，数列 $\\{a_n\\}$ を，$a_1=1$，$a_{n+1}=c^{a_n}$ で定める．\n\\begin{enumerate}\n\\item 方程式 $c^x=x$ の実数解の個数を，$c$ の値で分けて求めよ．\n\\item $\\{a_n\\}$ が収束するための $c$ の条件を求めよ．また，収束するとき，極限は，$c^x=x$ の最小の解であることを示せ．\n\\item $c=\\sqrt2$ のとき，$\\displaystyle L=\\lim_{n\\to\\infty}a_n$ と，$\\displaystyle\\lim_{n\\to\\infty}\\frac{L-a_{n+1}}{L-a_n}$ を求めよ．\n\\item (1) で，解がちょうど $1$ 個となる $c$ について，$\\{a_n\\}$ は収束することを確かめ，$\\displaystyle L=\\lim_{n\\to\\infty}a_n$ と，$\\displaystyle\\lim_{n\\to\\infty}n(L-a_n)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $c=e^{1/e}$ で $e$；$c>e^{1/e}$ で $+\\infty$ に発散"
+   "tex": "(1) $1<c<e^{1/e}$ のとき $2$ 個，$c=e^{1/e}$ のとき $1$ 個，$c>e^{1/e}$ のとき $0$ 個 (2) $1<c\\le e^{1/e}$，証明 (3) $L=2$，極限は $\\log2$ (4) $c=e^{1/e}$ で，$L=e$，極限は $2e$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac{\\log x}x$ の最大は $x=e$ で $\\frac1e$．\n(2) $c^x=x\\iff\\log c=\\frac{\\log x}x$．\n(3) 最小の解 $x^*$ について，$a_n<x^*\\Rightarrow a_{n+1}=c^{a_n}<c^{x^*}=x^*$．増加は帰納法．単調有界で収束し極限は解，かつ $\\leqq x^*$．\n(4) $\\sqrt2^x=x$ の解は $2,4$．$a_n<2$ を保つ．$c>e^{1/e}$ では固定点がなく，収束すれば極限が固定点になり矛盾．"
+    "tex": "(1) $c^x>0$ なので，解は正で，$c^x=x$ は $\\log c=\\frac{\\log x}x$ と同値である．$g(x)=\\frac{\\log x}x$ とすると，$g'(x)=\\frac{1-\\log x}{x^2}$ なので，$g$ は $0<x\\le e$ で増加，$x\\ge e$ で減少し，$g(e)=\\frac1e$，$x\\to+0$ で $g\\to-\\infty$，$x\\to\\infty$ で $g\\to0$，$x>e$ で $g>0$ である．$\\log c>0$ だから，解の個数は，$\\boldsymbol{1<c<e^{1/e}}$ \\textbf{のとき} $\\boldsymbol2$ \\textbf{個}，$\\boldsymbol{c=e^{1/e}}$ \\textbf{のとき} $\\boldsymbol1$ \\textbf{個}（$x=e$），$\\boldsymbol{c>e^{1/e}}$ \\textbf{のとき} $\\boldsymbol0$ \\textbf{個}である．\n\n(2) $a_n\\to L$ なら，$c^x$ の連続性から $c^L=L$ なので，(1) から $c\\le e^{1/e}$ である．\n\n逆に，$1<c\\le e^{1/e}$ とし，最小の解を $x_0$ とする．$x_0=c^{x_0}>1$ である．$a_1=1<x_0$ で，$a_n<x_0$ なら $a_{n+1}=c^{a_n}<c^{x_0}=x_0$ だから，すべての $n$ で $a_n<x_0$．$a_2=c>1=a_1$ で，$a_{n+1}>a_n$ なら $c^{a_{n+1}}>c^{a_n}$ だから，$\\{a_n\\}$ は増加する．よって，$\\{a_n\\}$ は収束し，極限 $L\\le x_0$ は $c^x=x$ の解だから，$L=x_0$ である．したがって，条件は $\\boldsymbol{1<c\\le e^{1/e}}$ で，極限は最小の解である．\n\n(3) $\\log\\sqrt2=\\frac{\\log2}2=\\frac{\\log4}4$ なので，(1) から，解は $2,4$ の2つで，(2) から $\\boldsymbol{L=2}$．$h(x)=(\\sqrt2)^x$ とすると，$h(2)=2$，$a_n<2$，$a_n\\to2$ なので\n\\[\\frac{2-a_{n+1}}{2-a_n}=\\frac{h(2)-h(a_n)}{2-a_n}\\to h'(2)=2\\log\\sqrt2=\\boldsymbol{\\log2}.\\]\n\n(4) (1) から $c=e^{1/e}$ で，解は $e$ だけなので，(2) から $\\{a_n\\}$ は収束して，$\\boldsymbol{L=e}$ である．$\\delta_n=e-a_n>0$ とすると，$\\delta_n\\to0$ で，$a_{n+1}=e^{a_n/e}=e\\cdot e^{-\\delta_n/e}$ なので\n\\[\\delta_{n+1}=e(1-e^{-\\delta_n/e})=\\delta_n-\\frac{\\delta_n^2}{2e}+O(\\delta_n^3).\\]\nよって，$\\frac{\\delta_{n+1}}{\\delta_n}\\to1$ で\n\\[\\frac1{\\delta_{n+1}}-\\frac1{\\delta_n}=\\frac{\\delta_n-\\delta_{n+1}}{\\delta_n\\delta_{n+1}}=\\frac{\\frac1{2e}+O(\\delta_n)}{\\delta_{n+1}/\\delta_n}\\to\\frac1{2e}.\\]\n差が $\\frac1{2e}$ に収束するので，その平均も $\\frac1{2e}$ に収束し，$\\frac1{n\\delta_n}=\\frac1n\\left\\{\\frac1{\\delta_1}+\\sum_{k=1}^{n-1}\\left(\\frac1{\\delta_{k+1}}-\\frac1{\\delta_k}\\right)\\right\\}\\to\\frac1{2e}$．したがって，$n(L-a_n)\\to\\boldsymbol{2e}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac{\\log x}x$ の最大は $x=e$ で $\\frac1e$．\n(2) $c^x=x\\iff\\log c=\\frac{\\log x}x$．\n(3) 最小の解 $x^*$ について，$a_n<x^*\\Rightarrow a_{n+1}=c^{a_n}<c^{x^*}=x^*$．増加は帰納法．単調有界で収束し極限は解，かつ $\\leqq x^*$．\n(4) $\\sqrt2^x=x$ の解は $2,4$．$a_n<2$ を保つ．$c>e^{1/e}$ では固定点がなく，収束すれば極限が固定点になり矛盾．"
+   "tex": "(1) では，$c^x=x$ を $\\log c=\\dfrac{\\log x}x$ と書きかえる．(4) では，$\\delta_n=e-a_n$ とおいて，$\\dfrac1{\\delta_{n+1}}-\\dfrac1{\\delta_n}$ の極限を調べる．"
   },
   "methods": [],
   "tags": [
@@ -4031,23 +4086,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "部分和 $S_n\\to\\infty$ に対する $\\sum a_n/S_n^\\alpha$ の収束（アーベル＝ディニ）",
-  "topic": "部分和 $S_n\\to\\infty$ に対する $\\sum a_n/S_n^\\alpha$ の収束（アーベル＝ディニ）",
+  "theme": "部分和や残りで割った級数",
+  "topic": "部分和や残りで割った級数",
   "statement": {
-   "tex": "$a_n>0$，$S_n=a_1+\\cdots+a_n$，$S_n\\to\\infty$ とする．\n\\begin{enumerate}\n  \\item $\\alpha>1$ のとき $\\displaystyle\\sum_{n\\ge2}\\frac{a_n}{S_n^\\alpha}$ が収束することを示せ．\n  \\item $\\alpha=1$ のとき $\\displaystyle\\sum\\frac{a_n}{S_n}$ が発散することを示せ．\n  \\item $\\displaystyle\\sum\\frac{a_n}{S_n^\\alpha}$ が収束する $\\alpha$ の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "$a_n>0$（$n=1,2,\\dots$），$S_n=a_1+\\dots+a_n$ とし，$\\alpha$ を実数とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が発散するとき，$\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{S_n^\\alpha}$ が収束するような $\\alpha$ の範囲を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が収束するとき，$r_n=\\displaystyle\\sum_{k=n}^\\infty a_k$ とする．$\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{r_n^\\alpha}$ が収束するような $\\alpha$ の範囲を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が発散するとき，$0$ に収束する正の数の列 $b_n$ で，$\\displaystyle\\sum_{n=1}^\\infty a_nb_n$ が発散するものがあることを示せ．また，$\\displaystyle\\sum_{n=1}^\\infty a_n$ が収束するとき，限りなく大きくなる正の数の列 $c_n$ で，$\\displaystyle\\sum_{n=1}^\\infty a_nc_n$ が収束するものがあることを示せ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty a_n$ が発散し，$a_1>1$ であるとする．$\\beta>1$ なら $\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{S_n(\\log S_n)^\\beta}$ は収束することを示せ．また，$\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{S_n\\log S_n}$ が収束する例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\alpha>1$"
+   "tex": "(1) $\\alpha>1$ (2) $\\alpha<1$ (3) 証明 (4) 証明，例：$S_n=2^{2^n}$ となる $a_n$（$a_1=4$，$a_n=2^{2^n}-2^{2^{n-1}}$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $S_{n-1}\\le x\\le S_n$ で $x^{-\\alpha}\\ge S_n^{-\\alpha}$ なので $\\frac{a_n}{S_n^\\alpha}\\le\\int_{S_{n-1}}^{S_n}x^{-\\alpha}dx$．和は $\\int_{S_1}^\\infty x^{-\\alpha}dx<\\infty$ で抑えられる．\n(2) $m>n$ で $\\sum_{k=n+1}^m\\frac{a_k}{S_k}\\ge\\frac{S_m-S_n}{S_m}=1-\\frac{S_n}{S_m}$．$m\\to\\infty$ で $1$ に近づくのでコーシー条件が破れる．\n(3) $\\alpha<1$ では $S_n\\ge1$ となる $n$ 以降 $\\frac{a_n}{S_n^\\alpha}\\ge\\frac{a_n}{S_n}$．(2) より発散．"
+    "tex": "(1) $\\alpha>1$ のとき，$n\\ge2$ で，$S_{n-1}\\le x\\le S_n$ なら $x^{-\\alpha}\\ge S_n^{-\\alpha}$ なので\n\\[\\sum_{n=2}^N\\frac{a_n}{S_n^\\alpha}\\le\\sum_{n=2}^N\\int_{S_{n-1}}^{S_n}x^{-\\alpha}dx\\le\\int_{S_1}^\\infty x^{-\\alpha}dx<\\infty\\]\nで，収束する．$\\alpha=1$ のとき，$N<M$ に対し\n\\[\\sum_{n=N+1}^M\\frac{a_n}{S_n}\\ge\\frac{S_M-S_N}{S_M}=1-\\frac{S_N}{S_M}\\]\nで，$M\\to\\infty$ のとき右辺は $1$ に近づくので，どの $N$ についても，$N+1$ 番目から先の和は $1$ 以上（または無限大）で，発散する．$\\alpha<1$ のとき，$S_n\\ge1$ となる $n$ では $\\frac{a_n}{S_n^\\alpha}\\ge\\frac{a_n}{S_n}$ なので，発散する．よって，$\\boldsymbol{\\alpha>1}$ である．\n\n(2) $r_n>0$ は減少して $0$ に収束し，$a_n=r_n-r_{n+1}$ である．$0\\le\\alpha<1$ のとき，$r_{n+1}\\le x\\le r_n$，$x>0$ なら $x^{-\\alpha}\\ge r_n^{-\\alpha}$ なので\n\\[\\sum_{n=1}^N\\frac{a_n}{r_n^\\alpha}\\le\\int_0^{r_1}x^{-\\alpha}dx<\\infty\\]\nで，収束する．$\\alpha<0$ のとき，$r_n^{-\\alpha}\\le r_1^{-\\alpha}$ なので，$\\sum a_n$ と比べて収束する．$\\alpha=1$ のとき，$N<M$ に対し\n\\[\\sum_{n=N}^{M-1}\\frac{a_n}{r_n}\\ge\\frac{r_N-r_M}{r_N}=1-\\frac{r_M}{r_N}\\to1\\qquad(M\\to\\infty)\\]\nなので，(1) と同じように発散する．$\\alpha>1$ のとき，$r_n\\le1$ となる $n$ では $\\frac{a_n}{r_n^\\alpha}\\ge\\frac{a_n}{r_n}$ なので，発散する．よって，$\\boldsymbol{\\alpha<1}$ である．\n\n(3) $\\sum a_n$ が発散するとき，$b_n=\\frac1{S_n}$ とすると，$b_n\\to0$ で，(1) から $\\sum a_nb_n$ は発散する．$\\sum a_n$ が収束するとき，$c_n=\\frac1{\\sqrt{r_n}}$ とすると，$c_n\\to\\infty$ で，(2) から $\\sum a_nc_n$ は収束する．\n\n(4) $S_n\\ge a_1>1$ なので，各項は定義される．$x>1$ で $\\frac1{x(\\log x)^\\beta}$ は減少するので，(1) と同じように\n\\[\\sum_{n=2}^N\\frac{a_n}{S_n(\\log S_n)^\\beta}\\le\\int_{S_1}^\\infty\\frac{dx}{x(\\log x)^\\beta}=\\frac{(\\log S_1)^{1-\\beta}}{\\beta-1}<\\infty\\]\nで，収束する．\n\n$\\boldsymbol{a_1=4}$，$\\boldsymbol{a_n=2^{2^n}-2^{2^{n-1}}}$（$n\\ge2$）とすると，$S_n=2^{2^n}\\to\\infty$，$a_1>1$ で，$a_n\\le S_n$ から\n\\[\\frac{a_n}{S_n\\log S_n}\\le\\frac1{\\log S_n}=\\frac1{2^n\\log2}\\]\nなので，収束する．"
    }
   ],
   "idea": {
-   "tex": "(1) $S_{n-1}\\le x\\le S_n$ で $x^{-\\alpha}\\ge S_n^{-\\alpha}$ なので $\\frac{a_n}{S_n^\\alpha}\\le\\int_{S_{n-1}}^{S_n}x^{-\\alpha}dx$．和は $\\int_{S_1}^\\infty x^{-\\alpha}dx<\\infty$ で抑えられる．\n(2) $m>n$ で $\\sum_{k=n+1}^m\\frac{a_k}{S_k}\\ge\\frac{S_m-S_n}{S_m}=1-\\frac{S_n}{S_m}$．$m\\to\\infty$ で $1$ に近づくのでコーシー条件が破れる．\n(3) $\\alpha<1$ では $S_n\\ge1$ となる $n$ 以降 $\\frac{a_n}{S_n^\\alpha}\\ge\\frac{a_n}{S_n}$．(2) より発散．"
+   "tex": "$S_{n-1}\\le x\\le S_n$ や $r_{n+1}\\le x\\le r_n$ で，$x^{-\\alpha}$ の積分と比べる．$\\alpha=1$ のときは，$N$ 番目から先の和が小さくならないことを示す．"
   },
   "methods": [],
   "tags": [
@@ -4220,23 +4275,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 45,
-  "theme": "オイラーの同次関数定理 $xf_x+yf_y=kf$ と $\\int_0^\\infty x^{s-1}/(1+x^m)dx=\\frac{\\pi}{m\\sin(\\pi s/m)}$",
-  "topic": "オイラーの同次関数定理 $xf_x+yf_y=kf$ と $\\int_0^\\infty x^{s-1}/(1+x^m)dx=\\frac{\\pi}{m\\sin(\\pi s/m)}$",
+  "theme": "同次関数と広義積分",
+  "topic": "同次関数と広義積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\mathbb R^2\\setminus\\{0\\}$ 上の $C^1$ 級関数 $f$ が $xf_x+yf_y=kf$ を満たすことと，任意の $\\lambda>0$ で $f(\\lambda x,\\lambda y)=\\lambda^kf(x,y)$ となることが同値であることを示せ．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{x^{s-1}}{1+x^m}dx$（$m>0$）が収束する $s$ の範囲を求め，$t=\\frac{x^m}{1+x^m}$ の置換でベータ関数に帰着させて値を求めよ（$\\Gamma(z)\\Gamma(1-z)=\\frac\\pi{\\sin\\pi z}$ は既知としてよい）．\n  \\item $\\displaystyle\\int_0^\\infty\\frac{dx}{1+x^4}$ と $\\displaystyle\\int_0^\\infty\\frac{\\sqrt x}{1+x^3}dx$ を求めよ．\n\\end{enumerate}"
+   "tex": "$k$ を実数とする．$\\mathbb R^2\\setminus\\{(0,0)\\}$ で定義された関数 $f$ が，すべての $r>0$ で $f(rx,ry)=r^kf(x,y)$ をみたすとき，$f$ は $k$ 次同次であるという．$a,b>0$ について $\\displaystyle\\int_0^1t^{a-1}(1-t)^{b-1}dt=\\dfrac{\\Gamma(a)\\Gamma(b)}{\\Gamma(a+b)}$ であること，$0<s<1$ について $\\Gamma(s)\\Gamma(1-s)=\\dfrac\\pi{\\sin\\pi s}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $C^1$ 級の関数 $f$ が $k$ 次同次であることは，$x\\dfrac{\\partial f}{\\partial x}+y\\dfrac{\\partial f}{\\partial y}=kf$ と同値であることを示せ．\n\\item $m>0$ とする．$\\displaystyle\\int_0^\\infty\\frac{x^{s-1}}{1+x^m}\\,dx$ が収束する実数 $s$ の範囲と，そのときの値を求めよ．\n\\item $k>0$ とし，$P$ を連続な $k$ 次同次の関数で，$x\\ge0,\\ y\\ge0,\\ (x,y)\\ne(0,0)$ で $P>0$ となるものとする．$I=\\displaystyle\\iint_{x\\ge0,\\,y\\ge0}\\frac{dx\\,dy}{1+P(x,y)}$ が収束する $k$ の範囲を求め，そのとき，$I$ を $J=\\displaystyle\\int_0^{\\pi/2}P(\\cos\\theta,\\sin\\theta)^{-2/k}\\,d\\theta$ を使って表せ．\n\\item $P(x,y)=(x^2+xy+y^2)^2$ のとき，(3) の $I$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $0<s<m$；$\\frac\\pi{m\\sin(\\pi s/m)}$　(3) $\\frac\\pi{2\\sqrt2}$，$\\frac\\pi3$"
+   "tex": "(1) 証明 (2) $0<s<m$，$\\dfrac\\pi{m\\sin\\frac{\\pi s}m}$ (3) $k>2$，$I=\\dfrac\\pi{k\\sin\\frac{2\\pi}k}J$ (4) $\\dfrac{\\pi^2}{6\\sqrt3}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $g(\\lambda)=\\lambda^{-k}f(\\lambda x,\\lambda y)$ とおくと $g'(\\lambda)=\\lambda^{-k-1}(xf_x+yf_y-kf)(\\lambda x,\\lambda y)$．\n(2) $0$ で $x^{s-1}$，$\\infty$ で $x^{s-1-m}$．$x=\\left(\\frac t{1-t}\\right)^{1/m}$，$dx=\\frac1mt^{1/m-1}(1-t)^{-1/m-1}dt$．値 $\\frac1mB\\left(\\frac sm,1-\\frac sm\\right)$．\n(3) $m=4,s=1$：$\\frac\\pi{4\\sin(\\pi/4)}$．$m=3,s=\\frac32$：$\\frac\\pi{3\\sin(\\pi/2)}$．"
+    "tex": "(1) $(x,y)\\ne(0,0)$ を固定し，$r>0$ について $g(r)=r^{-k}f(rx,ry)$ とおくと\n\\[g'(r)=r^{-k-1}\\left\\{rx\\,\\frac{\\partial f}{\\partial x}(rx,ry)+ry\\,\\frac{\\partial f}{\\partial y}(rx,ry)-kf(rx,ry)\\right\\}.\\]\n$f$ が $k$ 次同次なら，$g$ は定数 $f(x,y)$ なので，$r=1$ で $g'(1)=0$ から，示す式が得られる．逆に，示す式がすべての点で成り立てば，点 $(rx,ry)$ で使って $g'(r)=0$．よって $g(r)=g(1)=f(x,y)$ で，$f$ は $k$ 次同次である．\n\n(2) 被積分関数は正で，$x\\to+0$ では $x^{s-1}$，$x\\to\\infty$ では $x^{s-1-m}$ と同じ速さなので，収束するのは $s>0$，$s-m<0$，すなわち $\\boldsymbol{0<s<m}$ のときである．$t=\\frac{x^m}{1+x^m}$ とおくと，$x=\\left(\\frac t{1-t}\\right)^{1/m}$，$\\frac1{1+x^m}=1-t$，$\\frac{dx}x=\\frac1m\\cdot\\frac{dt}{t(1-t)}$ なので\n\\[\\int_0^\\infty\\frac{x^{s-1}}{1+x^m}dx=\\frac1m\\int_0^1t^{\\frac sm-1}(1-t)^{-\\frac sm}dt=\\frac1m\\Gamma\\left(\\frac sm\\right)\\Gamma\\left(1-\\frac sm\\right)=\\boldsymbol{\\frac\\pi{m\\sin\\frac{\\pi s}m}}.\\]\n\n(3) $p(\\theta)=P(\\cos\\theta,\\sin\\theta)$ とおく．$p$ は $0\\le\\theta\\le\\frac\\pi2$ で連続で正だから，正の最小値と最大値をもつ．被積分関数は正なので，極座標にして\n\\[I=\\int_0^{\\pi/2}\\left(\\int_0^\\infty\\frac{r\\,dr}{1+r^kp(\\theta)}\\right)d\\theta.\\]\n$\\rho=p(\\theta)^{1/k}r$ とおくと，内側の積分は $p(\\theta)^{-2/k}\\int_0^\\infty\\frac{\\rho\\,d\\rho}{1+\\rho^k}$．(2) で $s=2$，$m=k$ とすると，これが収束するのは $\\boldsymbol{k>2}$ のときで，$J$ は有限な正の数だから，$I$ の収束も同じである．このとき\n\\[\\boldsymbol{I=\\frac\\pi{k\\sin\\frac{2\\pi}k}J}.\\]\n\n(4) $P$ は連続な $4$ 次同次の関数で，$x,y\\ge0$，$(x,y)\\ne(0,0)$ で正である．$k=4$ なので，$\\frac\\pi{4\\sin\\frac\\pi2}=\\frac\\pi4$．また，$u=\\tan\\theta$ とおいて\n\\[J=\\int_0^{\\pi/2}\\frac{d\\theta}{\\cos^2\\theta+\\cos\\theta\\sin\\theta+\\sin^2\\theta}=\\int_0^\\infty\\frac{du}{1+u+u^2}=\\frac2{\\sqrt3}\\left[\\arctan\\frac{2u+1}{\\sqrt3}\\right]_0^\\infty=\\frac2{\\sqrt3}\\left(\\frac\\pi2-\\frac\\pi6\\right)=\\frac{2\\pi}{3\\sqrt3}.\\]\nよって $I=\\frac\\pi4\\cdot\\frac{2\\pi}{3\\sqrt3}=\\boldsymbol{\\frac{\\pi^2}{6\\sqrt3}}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $g(\\lambda)=\\lambda^{-k}f(\\lambda x,\\lambda y)$ とおくと $g'(\\lambda)=\\lambda^{-k-1}(xf_x+yf_y-kf)(\\lambda x,\\lambda y)$．\n(2) $0$ で $x^{s-1}$，$\\infty$ で $x^{s-1-m}$．$x=\\left(\\frac t{1-t}\\right)^{1/m}$，$dx=\\frac1mt^{1/m-1}(1-t)^{-1/m-1}dt$．値 $\\frac1mB\\left(\\frac sm,1-\\frac sm\\right)$．\n(3) $m=4,s=1$：$\\frac\\pi{4\\sin(\\pi/4)}$．$m=3,s=\\frac32$：$\\frac\\pi{3\\sin(\\pi/2)}$．"
+   "tex": "(3) では極座標にすると，$P=r^kP(\\cos\\theta,\\sin\\theta)$ となる．$\\theta$ を固定して $r$ を定数倍すると，$r$ についての積分は (2) の形になる．"
   },
   "methods": [],
   "tags": [
@@ -4407,23 +4462,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\frac{\\arcsin x}{\\sqrt{1-x^2}}$ の微分方程式とテイラー係数，$\\sum\\frac{(n!)^2}{(2n+1)!}=\\frac{2\\pi}{3\\sqrt3}$",
-  "topic": "$\\frac{\\arcsin x}{\\sqrt{1-x^2}}$ の微分方程式とテイラー係数，$\\sum\\frac{(n!)^2}{(2n+1)!}=\\frac{2\\pi}{3\\sqrt3}$",
+  "theme": "$\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$ のテイラー展開",
+  "topic": "$\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$ のテイラー展開",
   "statement": {
-   "tex": "$f(x)=\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$（$|x|<1$）とする．\n\\begin{enumerate}\n  \\item $(1-x^2)f'(x)-xf(x)=1$ を示せ．\n  \\item $f(x)=\\sum_{n\\ge0}b_nx^{2n+1}$ とするとき，$b_n$ の漸化式を導き $b_n=\\dfrac{2^{2n}(n!)^2}{(2n+1)!}$ を示せ．\n  \\item $\\displaystyle\\sum_{n=0}^\\infty\\frac{(n!)^2}{(2n+1)!}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$（$|x|<1$）とおく．$\\arcsin x$ と $\\dfrac1{\\sqrt{1-x^2}}$ は，$|x|<1$ で原点のまわりのべき級数に展開され，その積 $f$ も同じである．\n\\begin{enumerate}\n\\item $(1-x^2)f^\\prime(x)-xf(x)$ を簡単にせよ．また，$f(x)=\\displaystyle\\sum_{n=0}^\\infty b_nx^{2n+1}$ と書けることを示し，$b_n$ を求めよ．\n\\item $\\displaystyle\\sum_{n=0}^\\infty\\frac{(n!)^2}{(2n+1)!}$ を求めよ．\n\\item $(\\arcsin x)^2=\\dfrac12\\displaystyle\\sum_{m=1}^\\infty\\frac{(2x)^{2m}}{m^2\\binom{2m}m}$（$|x|<1$）を示せ．\n\\item $\\displaystyle\\sum_{m=1}^\\infty\\frac1{m^2\\binom{2m}m}$ と $\\displaystyle\\sum_{m=1}^\\infty\\frac{4^m}{m^2\\binom{2m}m}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\frac{2\\pi}{3\\sqrt3}$"
+   "tex": "(1) $1$，証明，$b_n=\\dfrac{4^n(n!)^2}{(2n+1)!}$ (2) $\\dfrac{2\\pi}{3\\sqrt3}$ (3) 証明 (4) $\\dfrac{\\pi^2}{18}$，$\\dfrac{\\pi^2}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f'=\\frac1{1-x^2}+\\frac{x\\arcsin x}{(1-x^2)^{3/2}}$．\n(2) $f$ は奇関数．代入して $x^{2n}$ の係数：$(2n+1)b_n-(2n-1)b_{n-1}-b_{n-1}=0$，$b_n=\\frac{2n}{2n+1}b_{n-1}$，$b_0=1$．\n(3) $x=\\frac12$：$f(\\frac12)=\\frac{\\pi/6}{\\sqrt3/2}=\\frac\\pi{3\\sqrt3}$．一方 $\\sum b_n2^{-2n-1}=\\frac12\\sum\\frac{(n!)^2}{(2n+1)!}$．収束半径 $1$ 内なので代入可．"
+    "tex": "(1) $f'(x)=\\frac1{1-x^2}+\\frac{x\\arcsin x}{(1-x^2)^{3/2}}$ なので，$(1-x^2)f'(x)-xf(x)=\\boldsymbol1$ である．\n\n$\\arcsin x$ は奇関数，$\\frac1{\\sqrt{1-x^2}}$ は偶関数なので，$f$ は奇関数で，$f(x)=\\sum b_nx^{2n+1}$ と書ける．これを代入して，$x^{2n}$ の係数を比べると，$b_0=1$，$n\\ge1$ で\n\\[(2n+1)b_n-(2n-1)b_{n-1}-b_{n-1}=0,\\qquad b_n=\\frac{2n}{2n+1}b_{n-1}.\\]\nよって\n\\[b_n=\\frac{2\\cdot4\\cdots2n}{3\\cdot5\\cdots(2n+1)}=\\frac{(2\\cdot4\\cdots2n)^2}{(2n+1)!}=\\boldsymbol{\\frac{4^n(n!)^2}{(2n+1)!}}.\\]\n\n(2) $x=\\frac12$ とすると，$f\\left(\\frac12\\right)=\\sum\\frac{4^n(n!)^2}{(2n+1)!}\\cdot\\frac1{2^{2n+1}}=\\frac12\\sum\\frac{(n!)^2}{(2n+1)!}$ である．$f\\left(\\frac12\\right)=\\frac{\\pi/6}{\\sqrt3/2}=\\frac\\pi{3\\sqrt3}$ なので，和は $\\boldsymbol{\\frac{2\\pi}{3\\sqrt3}}$ である．\n\n(3) $(\\arcsin x)^2$ の導関数は $\\frac{2\\arcsin x}{\\sqrt{1-x^2}}=2f(x)$ なので，$|x|<1$ で項別に積分すると\n\\[(\\arcsin x)^2=\\sum_{n=0}^\\infty\\frac{b_n}{n+1}x^{2n+2}=\\sum_{m=1}^\\infty\\frac{b_{m-1}}mx^{2m}.\\]\n$(m-1)!=\\frac{m!}m$，$(2m-1)!=\\frac{(2m)!}{2m}$ から\n\\[\\frac{b_{m-1}}m=\\frac{4^{m-1}}m\\cdot\\frac{(m!)^2}{m^2}\\cdot\\frac{2m}{(2m)!}=\\frac{4^m}{2m^2\\binom{2m}m}\\]\nなので，示す式を得る．\n\n(4) (3) で $x=\\frac12$ とすると，$\\frac{\\pi^2}{36}=\\frac12\\sum\\frac1{m^2\\binom{2m}m}$ なので，1つ目の和は $\\boldsymbol{\\frac{\\pi^2}{18}}$ である．\n\n$a_m=\\frac{4^m}{m^2\\binom{2m}m}>0$ とすると，(3) から，$0<x<1$ で $\\sum a_mx^{2m}=2(\\arcsin x)^2$ である．任意の $M$ について，$\\sum_{m\\le M}a_mx^{2m}\\le2(\\arcsin x)^2\\le\\frac{\\pi^2}2$ で，$x\\to1-0$ とすると $\\sum_{m\\le M}a_m\\le\\frac{\\pi^2}2$ となるので，$\\sum a_m$ は収束し，和は $\\frac{\\pi^2}2$ 以下である．また，$\\sum a_m\\ge\\sum a_mx^{2m}=2(\\arcsin x)^2$ で，$x\\to1-0$ とすると，和は $\\frac{\\pi^2}2$ 以上である．よって，2つ目の和は $\\boldsymbol{\\frac{\\pi^2}2}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f'=\\frac1{1-x^2}+\\frac{x\\arcsin x}{(1-x^2)^{3/2}}$．\n(2) $f$ は奇関数．代入して $x^{2n}$ の係数：$(2n+1)b_n-(2n-1)b_{n-1}-b_{n-1}=0$，$b_n=\\frac{2n}{2n+1}b_{n-1}$，$b_0=1$．\n(3) $x=\\frac12$：$f(\\frac12)=\\frac{\\pi/6}{\\sqrt3/2}=\\frac\\pi{3\\sqrt3}$．一方 $\\sum b_n2^{-2n-1}=\\frac12\\sum\\frac{(n!)^2}{(2n+1)!}$．収束半径 $1$ 内なので代入可．"
+   "tex": "(2) では，$x=\\dfrac12$ とする．(3) では，$(\\arcsin x)^2$ の導関数が $2f(x)$ であることを使う．(4) の2つ目では，$x\\to1-0$ の極限を考える．"
   },
   "methods": [],
   "tags": [
@@ -4736,23 +4791,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 45,
-  "theme": "$e^{ax}$ のフーリエ級数から $\\pi\\coth\\pi a$ の部分分数展開と $\\sum\\frac1{n^2+a^2}$",
-  "topic": "$e^{ax}$ のフーリエ級数から $\\pi\\coth\\pi a$ の部分分数展開と $\\sum\\frac1{n^2+a^2}$",
+  "theme": "双曲線関数のフーリエ級数と無限級数",
+  "topic": "双曲線関数のフーリエ級数と無限級数",
   "statement": {
-   "tex": "$a>0$ とし，$f(x)=\\cosh ax$ を $[-\\pi,\\pi]$ 上の関数（$2\\pi$ 周期に拡張）とみる．\n\\begin{enumerate}\n  \\item $f$ のフーリエ級数を求めよ．\n  \\item $x=\\pi$ での収束を用いて $\\pi\\coth\\pi a=\\dfrac1a+\\displaystyle\\sum_{n=1}^\\infty\\frac{2a}{a^2+n^2}$ を示せ．\n  \\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2+1}$ を求め，$a\\to0$ の極限から $\\sum\\frac1{n^2}=\\frac{\\pi^2}6$ を導け．\n\\end{enumerate}"
+   "tex": "$a>0$ とし，$[-\\pi,\\pi]$ で $f(x)=e^{ax}+e^{-ax}$ となる周期 $2\\pi$ の関数 $f$ を考える．\n\\begin{enumerate}\n\\item $f$ のフーリエ級数を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2+a^2}$ と $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2+a^2}$ を求めよ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6$ を，(2) から導け．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac1{(n^2+1)^2}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\cosh ax=\\frac{2a\\sinh\\pi a}\\pi\\left(\\frac1{2a^2}+\\sum_{n\\ge1}\\frac{(-1)^n\\cos nx}{a^2+n^2}\\right)$　(2) 証明　(3) $\\frac{\\pi\\coth\\pi-1}2$"
+   "tex": "(1) $\\dfrac{2(e^{\\pi a}-e^{-\\pi a})}\\pi\\biggl(\\dfrac1{2a}+a\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n\\cos nx}{n^2+a^2}\\biggr)$ (2) $\\dfrac\\pi{2a}\\cdot\\dfrac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\dfrac1{2a^2}$，$\\dfrac\\pi{a(e^{\\pi a}-e^{-\\pi a})}-\\dfrac1{2a^2}$ (3) 証明 (4) $\\dfrac\\pi4\\cdot\\dfrac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}+\\dfrac{\\pi^2}{(e^\\pi-e^{-\\pi})^2}-\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac1\\pi\\int_{-\\pi}^\\pi\\cosh ax\\cos nx\\,dx=\\frac{2a(-1)^n\\sinh\\pi a}{\\pi(a^2+n^2)}$．\n(2) 周期拡張は連続で区分的に滑らかなので $x=\\pi$ で各点収束．$(-1)^n\\cos n\\pi=1$．\n(3) $a=1$．$\\sum\\frac1{n^2+a^2}=\\frac{\\pi a\\coth\\pi a-1}{2a^2}$，$\\pi a\\coth\\pi a=1+\\frac{\\pi^2a^2}3+O(a^4)$．"
+    "tex": "(1) $f$ は偶関数なので，余弦の項だけが現れる．$\\int_{-\\pi}^\\pi f(x)\\,dx=\\frac2a(e^{\\pi a}-e^{-\\pi a})$．また，$n\\ge1$ で\n\\[\\int_{-\\pi}^\\pi e^{ax}\\cos nx\\,dx=\\left[\\frac{e^{ax}(a\\cos nx+n\\sin nx)}{a^2+n^2}\\right]_{-\\pi}^\\pi=\\frac{(-1)^na(e^{\\pi a}-e^{-\\pi a})}{a^2+n^2}\\]\nで，$e^{-ax}$ でも同じ値になる．よって，フーリエ級数は\n\\[\\boldsymbol{\\frac{2(e^{\\pi a}-e^{-\\pi a})}\\pi\\left(\\frac1{2a}+a\\sum_{n=1}^\\infty\\frac{(-1)^n\\cos nx}{n^2+a^2}\\right)}.\\]\n\n(2) $f$ は，$f(-\\pi)=f(\\pi)$ なので連続で，区分的に滑らかだから，フーリエ級数はすべての $x$ で $f(x)$ に収束する．$E=e^{\\pi a}-e^{-\\pi a}$ とおく．\n\n$x=\\pi$ とすると，$\\cos n\\pi=(-1)^n$ なので，$e^{\\pi a}+e^{-\\pi a}=\\frac{2E}\\pi\\left(\\frac1{2a}+a\\sum\\frac1{n^2+a^2}\\right)$．よって\n\\[\\boldsymbol{\\sum_{n=1}^\\infty\\frac1{n^2+a^2}=\\frac\\pi{2a}\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\frac1{2a^2}}.\\]\n$x=0$ とすると，$2=\\frac{2E}\\pi\\left(\\frac1{2a}+a\\sum\\frac{(-1)^n}{n^2+a^2}\\right)$．よって\n\\[\\boldsymbol{\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2+a^2}=\\frac\\pi{a(e^{\\pi a}-e^{-\\pi a})}-\\frac1{2a^2}}.\\]\n\n(3) $0<\\frac1{n^2+a^2}\\le\\frac1{n^2}$，$\\sum\\frac1{n^2}<\\infty$ なので，(2) の1つ目の級数は $a$ について一様収束し，$a\\to+0$ で $\\sum\\frac1{n^2}$ に収束する．右辺は，$t=\\pi a$ とおくと\n\\[\\frac{\\pi^2}{2t^2}\\left(t\\cdot\\frac{e^t+e^{-t}}{e^t-e^{-t}}-1\\right),\\qquad t\\cdot\\frac{e^t+e^{-t}}{e^t-e^{-t}}=\\frac{1+\\frac{t^2}2+O(t^4)}{1+\\frac{t^2}6+O(t^4)}=1+\\frac{t^2}3+O(t^4)\\]\nなので，$\\frac{\\pi^2}6$ に収束する．よって $\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6$．\n\n(4) (2) の1つ目の式を $a$ で微分する．項ごとの微分 $-\\frac{2a}{(n^2+a^2)^2}$ は，$0<a\\le2$ で絶対値が $\\frac4{n^4}$ 以下なので，級数は一様収束し，項別に微分できる．$\\frac d{da}\\left(\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}\\right)=-\\frac{4\\pi}{(e^{\\pi a}-e^{-\\pi a})^2}$ なので\n\\[-2a\\sum_{n=1}^\\infty\\frac1{(n^2+a^2)^2}=-\\frac\\pi{2a^2}\\cdot\\frac{e^{\\pi a}+e^{-\\pi a}}{e^{\\pi a}-e^{-\\pi a}}-\\frac{2\\pi^2}{a(e^{\\pi a}-e^{-\\pi a})^2}+\\frac1{a^3}.\\]\n$a=1$ とし，$-2$ で割って\n\\[\\sum_{n=1}^\\infty\\frac1{(n^2+1)^2}=\\boldsymbol{\\frac\\pi4\\cdot\\frac{e^\\pi+e^{-\\pi}}{e^\\pi-e^{-\\pi}}+\\frac{\\pi^2}{(e^\\pi-e^{-\\pi})^2}-\\frac12}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac1\\pi\\int_{-\\pi}^\\pi\\cosh ax\\cos nx\\,dx=\\frac{2a(-1)^n\\sinh\\pi a}{\\pi(a^2+n^2)}$．\n(2) 周期拡張は連続で区分的に滑らかなので $x=\\pi$ で各点収束．$(-1)^n\\cos n\\pi=1$．\n(3) $a=1$．$\\sum\\frac1{n^2+a^2}=\\frac{\\pi a\\coth\\pi a-1}{2a^2}$，$\\pi a\\coth\\pi a=1+\\frac{\\pi^2a^2}3+O(a^4)$．"
+   "tex": "フーリエ級数に $x=\\pi$ と $x=0$ を代入すると，係数の和が閉じた式で求められる．その式は $a$ の関数としての等式なので，$a\\to0$ としたり，$a$ で微分したりして，別の級数の和が得られる．"
   },
   "methods": [],
   "tags": [
@@ -5253,23 +5308,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$S(x)=\\sum\\frac x{n^2x^2+1}=\\frac{\\pi\\coth(\\pi/x)-x}2$ の閉じた式と $x\\to+0$ での跳び $\\frac\\pi2$",
-  "topic": "$S(x)=\\sum\\frac x{n^2x^2+1}=\\frac{\\pi\\coth(\\pi/x)-x}2$ の閉じた式と $x\\to+0$ での跳び $\\frac\\pi2$",
+  "theme": "$\\displaystyle\\sum_{n=1}^\\infty\\frac x{n^2x^2+1}$ のふるまい",
+  "topic": "$\\displaystyle\\sum_{n=1}^\\infty\\frac x{n^2x^2+1}$ のふるまい",
   "statement": {
-   "tex": "$S(x)=\\displaystyle\\sum_{n=1}^\\infty\\frac{x}{n^2x^2+1}$ とする．\n\\begin{enumerate}\n  \\item 部分分数展開 $\\pi\\coth\\pi a=\\frac1a+\\sum_{n\\ge1}\\frac{2a}{a^2+n^2}$（既知としてよい）を用いて，$x>0$ で $S(x)=\\frac12\\left(\\pi\\coth\\frac\\pi x-x\\right)$ を示せ．\n  \\item $\\lim_{x\\to+0}S(x)$ を求め，$S$ が $x=0$ で不連続であることを示せ．\n  \\item $S$ は $\\mathbb R$ 上で一様収束しないが，$|x|\\ge\\delta>0$ 上では一様収束することを示せ．\n\\end{enumerate}"
+   "tex": "$S(x)=\\displaystyle\\sum_{n=1}^\\infty\\frac x{n^2x^2+1}$（$x$ は実数）とおく．$a>0$ のとき $\\pi\\coth\\pi a=\\dfrac1a+\\displaystyle\\sum_{n=1}^\\infty\\frac{2a}{a^2+n^2}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $x>0$ のとき，$S(x)$ を $\\coth$ を用いて表せ．また，$\\displaystyle\\lim_{x\\to+0}S(x)$ を求めよ．\n\\item $S$ を定める級数は，$\\delta>0$ のとき $x\\ge\\delta$ で一様収束するが，$0<x<1$ では一様収束しないことを示せ．\n\\item (1) で求めた極限の値を $c$ とする．$\\displaystyle\\lim_{x\\to\\infty}xS(x)$ と，$\\displaystyle\\lim_{x\\to+0}e^{2\\pi/x}\\left\\{S(x)-c+\\frac x2\\right\\}$ を求めよ．\n\\item $\\varphi$ を，$t\\ge0$ で連続で，単調に減少し，$0$ 以上の値をとる関数とし，$\\displaystyle\\int_0^\\infty\\varphi(t)dt$ は収束するとする．$\\displaystyle\\lim_{x\\to+0}x\\sum_{n=1}^\\infty\\varphi(nx)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\frac\\pi2$（$S(0)=0$）　(3) 証明"
+   "tex": "(1) $S(x)=\\dfrac12\\left(\\pi\\coth\\dfrac\\pi x-x\\right)$，$\\dfrac\\pi2$ (2) 証明 (3) $\\dfrac{\\pi^2}6$，$\\pi$ (4) $\\displaystyle\\int_0^\\infty\\varphi(t)dt$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $S(x)=\\frac1x\\sum\\frac1{n^2+x^{-2}}$ で $a=\\frac1x$．\n(2) $\\coth\\frac\\pi x\\to1$．$S(x)=\\frac\\pi2-\\frac x2+O(e^{-2\\pi/x})$．\n(3) 各項は連続で極限が不連続なので一様収束しない．$|x|\\ge\\delta$ では $\\frac{|x|}{n^2x^2+1}\\le\\frac1{n^2\\delta}$．"
+    "tex": "(1) $a=\\frac1x$ とすると，$\\frac x{n^2x^2+1}=\\frac a{a^2+n^2}$ なので\n\\[S(x)=\\frac12\\left(\\pi\\coth\\pi a-\\frac1a\\right)=\\boldsymbol{\\frac12\\left(\\pi\\coth\\frac\\pi x-x\\right)}.\\]\n$x\\to+0$ のとき $\\coth\\frac\\pi x\\to1$ なので，極限は $\\boldsymbol{\\frac\\pi2}$ である．\n\n(2) $x\\ge\\delta$ のとき，$0<\\frac x{n^2x^2+1}\\le\\frac1{n^2x}\\le\\frac1{n^2\\delta}$ なので，一様収束する．$0<x<1$ で一様収束すれば，任意の $\\varepsilon>0$ に対し，$N$ を十分大きくとると，$0<x<1$ のすべての $x$ と $m>N$ で $\\sum_{n=N+1}^m\\frac x{n^2x^2+1}<\\varepsilon$ となる．ところが，$m=2N$，$x=\\frac1{2N}$ とすると，$N<n\\le2N$ で $n^2x^2\\le1$ なので，和は $N\\cdot\\frac x2=\\frac14$ 以上である．よって，$\\varepsilon=\\frac14$ で矛盾する．\n\n(3) $x\\ge1$ のとき，$xS(x)=\\sum\\frac{x^2}{n^2x^2+1}$ の第 $n$ 項は $\\frac1{n^2}$ 以下で，$x\\to\\infty$ のとき $\\frac1{n^2}$ に近づく．$\\sum\\frac1{n^2}$ は収束するので，和と極限を交換できて，極限は $\\sum\\frac1{n^2}=\\boldsymbol{\\frac{\\pi^2}6}$ である．\n\n(1) から，$c=\\frac\\pi2$ で，$S(x)-c+\\frac x2=\\frac\\pi2\\left(\\coth\\frac\\pi x-1\\right)=\\frac\\pi{e^{2\\pi/x}-1}$ なので，2つ目の極限は $\\lim\\frac{\\pi e^{2\\pi/x}}{e^{2\\pi/x}-1}=\\boldsymbol\\pi$ である．\n\n(4) $\\varphi$ は減少するので，$n\\ge1$ で\n\\[\\int_{nx}^{(n+1)x}\\varphi(t)dt\\le x\\varphi(nx)\\le\\int_{(n-1)x}^{nx}\\varphi(t)dt.\\]\n加えると，$\\int_x^\\infty\\varphi(t)dt\\le x\\sum_{n=1}^\\infty\\varphi(nx)\\le\\int_0^\\infty\\varphi(t)dt$ である．$x\\to+0$ のとき，左辺は $\\int_0^\\infty\\varphi(t)dt$ に近づくので，極限は $\\boldsymbol{\\int_0^\\infty\\varphi(t)dt}$ である．（$\\varphi(t)=\\frac1{1+t^2}$ とすると，(1) の極限 $\\frac\\pi2$ になる．）"
    }
   ],
   "idea": {
-   "tex": "(1) $S(x)=\\frac1x\\sum\\frac1{n^2+x^{-2}}$ で $a=\\frac1x$．\n(2) $\\coth\\frac\\pi x\\to1$．$S(x)=\\frac\\pi2-\\frac x2+O(e^{-2\\pi/x})$．\n(3) 各項は連続で極限が不連続なので一様収束しない．$|x|\\ge\\delta$ では $\\frac{|x|}{n^2x^2+1}\\le\\frac1{n^2\\delta}$．"
+   "tex": "(1) では $a=\\dfrac1x$ とする．(2) では，一様収束すれば，$N$ を大きくすると，第 $N+1$ 項から第 $2N$ 項までの和が，すべての $x$ で一斉に小さくなることを使い，$x=\\dfrac1{2N}$ とする．(4) では，$x\\varphi(nx)$ を，$\\varphi$ の，長さ $x$ の区間での積分と比べる．"
   },
   "methods": [],
   "tags": [
@@ -5674,25 +5729,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-01",
-  "level": 4,
+  "level": 3,
   "minutes": 40,
-  "theme": "$\\int_1^Xt^{a-1}\\cos t\\,dt$ の $X,a$ に関する一様有界性（$|\\cdot|\\le3$）と $\\lim_n\\int_1^{e^n}t^{-1+1/n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}tdt$",
-  "topic": "$\\int_1^Xt^{a-1}\\cos t\\,dt$ の $X,a$ に関する一様有界性（$|\\cdot|\\le3$）と $\\lim_n\\int_1^{e^n}t^{-1+1/n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}tdt$",
+  "theme": "振動する積分の一様な評価と極限の交換",
+  "topic": "振動する積分の一様な評価と極限の交換",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $0<a\\le1$，$X\\ge1$ に対し $\\left|\\int_1^Xt^{a-1}\\cos t\\,dt\\right|\\le3$ を部分積分で示せ．\n  \\item $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^\\varepsilon}\\int_1^{2^n}t^{-1+\\frac1n}\\cos t\\,dt=0$（任意の $\\varepsilon>0$）を示せ．\n  \\item $\\displaystyle\\lim_{n\\to\\infty}\\int_1^{e^n}t^{-1+\\frac1n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}tdt$ を示せ．\n  \\item 対照的に $\\int_1^{e^n}t^{-1+\\frac1n}dt$ を求め，$n\\to\\infty$ で発散することを確かめよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item $0\\le a\\le1$，$1\\le M\\le X$ に対し $\\displaystyle\\left|\\int_M^Xt^{a-1}\\cos t\\,dt\\right|\\le2M^{a-1}$ を示せ．\n\\item 任意の $\\varepsilon>0$ に対し $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^\\varepsilon}\\int_1^{2^n}t^{-1+\\frac1n}\\cos t\\,dt=0$ を示せ．\n\\item 広義積分 $\\displaystyle\\int_1^\\infty\\frac{\\cos t}t\\,dt$ が収束することと，$\\displaystyle\\lim_{n\\to\\infty}\\int_1^{e^n}t^{-1+\\frac1n}\\cos t\\,dt=\\int_1^\\infty\\frac{\\cos t}t\\,dt$ を示せ．\n\\item $\\displaystyle\\int_1^{e^n}t^{-1+\\frac1n}\\,dt$ を求めよ．(3) の極限の交換を，$|t^{-1+\\frac1n}\\cos t|$ を可積分な関数で上から押さえる方法（優収束定理）で示せない理由を説明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $n(e-1)$"
+   "tex": "(1)(2)(3) 証明 (4) $n(e-1)$．$\\sup_n$ をとった優関数は $\\frac{|\\cos t|}t$ 以上で，$[1,\\infty)$ で可積分でないから"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int t^{a-1}\\cos t=[t^{a-1}\\sin t]_1^X+(1-a)\\int_1^Xt^{a-2}\\sin t$，第 1 項 $\\le2$，第 2 項 $\\le(1-a)\\int_1^\\infty t^{a-2}=1$．\n(3) $\\int_1^\\infty\\frac{\\cos t}t$ との差を $[1,M]$ と $[M,\\cdot]$ に分ける．$[1,M]$ では被積分関数が一様収束．裾は (1) と同じ部分積分で $\\frac2M+\\cdots$ と一様に小さい．\n(4) $n[t^{1/n}]_1^{e^n}=n(e-1)$．"
+    "tex": "(1) 部分積分により\n\\[\\int_M^Xt^{a-1}\\cos t\\,dt=X^{a-1}\\sin X-M^{a-1}\\sin M+(1-a)\\int_M^Xt^{a-2}\\sin t\\,dt.\\]\n$1-a\\ge0$ なので，最後の項の絶対値は $(1-a)\\int_M^Xt^{a-2}\\,dt=M^{a-1}-X^{a-1}$ 以下である（$a=1$ なら両方 $0$）．よって\n\\[\\left|\\int_M^Xt^{a-1}\\cos t\\,dt\\right|\\le X^{a-1}+M^{a-1}+(M^{a-1}-X^{a-1})=2M^{a-1}.\\]\n\n(2) $a=\\frac1n$，$M=1$，$X=2^n$ とすると，(1) により積分の絶対値は $n$ によらず $2$ 以下である．$n^{-\\varepsilon}\\cdot2\\to0$ だから，極限は $0$．\n\n(3) \\textbf{収束}　(1) で $a=0$ とすると，$1\\le M\\le X$ のとき $\\left|\\int_M^X\\frac{\\cos t}t\\,dt\\right|\\le\\frac2M$．$M\\to\\infty$ で右辺は $0$ に近づくので，コーシーの判定法により広義積分は収束する．また，$X\\to\\infty$ として $\\left|\\int_M^\\infty\\frac{\\cos t}t\\,dt\\right|\\le\\frac2M$．\n\n\\textbf{極限}　$M\\ge1$ を固定し，$e^n\\ge M$ となる $n$ を考える．\n\\begin{align*}\n&\\left|\\int_1^{e^n}t^{-1+\\frac1n}\\cos t\\,dt-\\int_1^\\infty\\frac{\\cos t}t\\,dt\\right|\\\\\n&\\le\\int_1^M\\frac{t^{1/n}-1}t\\,dt+\\left|\\int_M^{e^n}t^{-1+\\frac1n}\\cos t\\,dt\\right|+\\left|\\int_M^\\infty\\frac{\\cos t}t\\,dt\\right|\\\\\n&\\le(M^{1/n}-1)\\log M+2M^{-1+\\frac1n}+\\frac2M.\n\\end{align*}\n第1項では，$1\\le t\\le M$ で $0\\le t^{1/n}-1\\le M^{1/n}-1$ となることを，第2項では (1) を $a=\\frac1n$ で使った．$M$ を固定したまま $n\\to\\infty$ とすると $M^{1/n}\\to1$ なので，左辺の上極限は $\\frac4M$ 以下である．$M\\ge1$ は任意だから，上極限は $0$ であり，主張が示された．\n\n(4) $\\displaystyle\\int_1^{e^n}t^{-1+\\frac1n}\\,dt=\\Bigl[n\\,t^{1/n}\\Bigr]_1^{e^n}=\\boldsymbol{n(e-1)}$ で，$n\\to\\infty$ で発散する．\n\n優収束定理を使うには，すべての $n$ について $|t^{-1+\\frac1n}\\cos t|\\le g(t)$（$1\\le t\\le e^n$）となる可積分な $g$ が要る．各 $t$ で $n\\to\\infty$ とすると $g(t)\\ge\\frac{|\\cos t|}t$．しかし $|\\cos t|\\ge\\cos^2t=\\frac{1+\\cos2t}2$ で，$\\int_1^X\\frac{dt}{2t}\\to\\infty$，$\\int_1^X\\frac{\\cos2t}{2t}\\,dt$ は有界（(1) と同じ部分積分）だから，$\\int_1^\\infty\\frac{|\\cos t|}t\\,dt=\\infty$．よってそのような $g$ はない．\n\n(3) の収束は，関数の小ささではなく，符号の打ち消しによるものである．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int t^{a-1}\\cos t=[t^{a-1}\\sin t]_1^X+(1-a)\\int_1^Xt^{a-2}\\sin t$，第 1 項 $\\le2$，第 2 項 $\\le(1-a)\\int_1^\\infty t^{a-2}=1$．\n(3) $\\int_1^\\infty\\frac{\\cos t}t$ との差を $[1,M]$ と $[M,\\cdot]$ に分ける．$[1,M]$ では被積分関数が一様収束．裾は (1) と同じ部分積分で $\\frac2M+\\cdots$ と一様に小さい．\n(4) $n[t^{1/n}]_1^{e^n}=n(e-1)$．"
+   "tex": "絶対値をとると $\\int\\frac{dt}t$ の発散が残るが，部分積分をすると振動による打ち消しが $t^{a-2}$ という可積分な形に変わる．評価の定数が $a$ によらないことが，極限の交換を可能にする．"
   },
   "methods": [],
   "tags": [
@@ -6568,23 +6623,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "関数方程式「任意の $a>0$ に $b,c$ があって $f(ax)=bf(x)+c$」の滑らかな解：$Ax^p+B$ と $A\\log x+B$（$a=1$ での微分でオイラー型方程式）",
-  "topic": "関数方程式「任意の $a>0$ に $b,c$ があって $f(ax)=bf(x)+c$」の滑らかな解：$Ax^p+B$ と $A\\log x+B$（$a=1$ での微分でオイラー型方程式）",
+  "theme": "関数方程式 $f(ax)=bf(x)+c$ の滑らかな解",
+  "topic": "関数方程式 $f(ax)=bf(x)+c$ の滑らかな解",
   "statement": {
-   "tex": "$(0,\\infty)$ 上の $C^\\infty$ 関数 $f$ が「任意の $a>0$ に対し実数 $b,c$ があって $f(ax)=bf(x)+c$」をみたすとする．\n\\begin{enumerate}\n  \\item $f$ が定数でなければ $b(a),c(a)$ は一意で滑らかであることを示せ（2 点で値の異なる $x$ をとる）．\n  \\item $a$ で微分して $a=1$ とおき，$xf'(x)=pf(x)+q$（$p=b'(1),q=c'(1)$）を導け．\n  \\item 解をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$(0,\\infty)$ 上の実数値の $C^\\infty$ 級関数 $f$ が，「任意の $a>0$ に対し実数 $b,c$ があって，すべての $x>0$ で $f(ax)=bf(x)+c$」をみたすとする．\n\\begin{enumerate}\n\\item $f$ が定数でなければ，$b,c$ は $a$ に対してただ1通りに決まり，$a$ の関数 $b(a),c(a)$ が $C^\\infty$ 級であることを示せ．\n\\item $f$ が定数でないとき，$p=b'(1)$，$q=c'(1)$ とおくと，$xf'(x)=pf(x)+q$ が成り立つことを示せ．\n\\item 条件をみたす $f$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $p\\ne0$：$f=Ax^p+B$；$p=0$：$f=A\\log x+B$；および定数"
+   "tex": "(1)(2) 証明 (3) $f=Ax^r+B$ と $f=A\\log x+B$（$A,B,r$ は実数の定数）．定数関数は $A=0$ の場合"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $xf'(ax)|_{a=1}=b'(1)f(x)+c'(1)$．\n(3) 1 階線形方程式．逆に代入して条件をみたす．"
+    "tex": "(1) $f$ は定数でないので，$f(x_1)\\ne f(x_2)$ となる $x_1,x_2$ がある．$f(ax_i)=bf(x_i)+c$（$i=1,2$）から\n\\[b=\\frac{f(ax_1)-f(ax_2)}{f(x_1)-f(x_2)},\\qquad c=f(ax_1)-bf(x_1)\\]\nと，ただ1通りに決まる．$x_1,x_2$ は $a$ によらずにとれ，$f$ は $C^\\infty$ 級だから，$b,c$ は $a$ の $C^\\infty$ 級関数である．\n\n(2) $f(ax)=b(a)f(x)+c(a)$ の両辺を，$x$ を止めて $a$ で微分すると，$xf'(ax)=b'(a)f(x)+c'(a)$．$a=1$ として $xf'(x)=pf(x)+q$．\n\n(3) $f$ が定数でないとする．\n\n・$p\\ne0$ のとき：$u=f+\\frac qp$ とおくと，$xu'=pu$．よって $(x^{-p}u)'=x^{-p-1}(xu'-pu)=0$ で，$u=Ax^p$．したがって $f=Ax^p-\\frac qp$．\n\n・$p=0$ のとき：$f'(x)=\\frac qx$ なので，$f=q\\log x+B$．\n\nよって，$f$ は $Ax^r+B$ か $A\\log x+B$ の形である．定数関数も，$A=0$ としてこの形に含まれる．\n\n逆に，これらは条件をみたす．\n\n・$f=Ax^r+B$：$f(ax)=Aa^rx^r+B=a^rf(x)+B(1-a^r)$ なので，$b=a^r$，$c=B(1-a^r)$．\n\n・$f=A\\log x+B$：$f(ax)=f(x)+A\\log a$ なので，$b=1$，$c=A\\log a$．\n\nしたがって，求める関数は\n\\[\\boldsymbol{f(x)=Ax^r+B,\\qquad f(x)=A\\log x+B}\\]\n（$A,B,r$ は実数の定数）である．"
    }
   ],
   "idea": {
-   "tex": "(2) $xf'(ax)|_{a=1}=b'(1)f(x)+c'(1)$．\n(3) 1 階線形方程式．逆に代入して条件をみたす．"
+   "tex": "$f(x)$ の値が異なる2点をとると，$b,c$ は連立1次方程式で決まり，$f$ の滑らかさが移る．$a=1$ は「何も変えない」場合なので，そこで $a$ について微分すると，拡大縮小の条件が1階の微分方程式になる．"
   },
   "methods": [],
   "tags": [
@@ -6803,23 +6858,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 30,
-  "theme": "$\\psi'(2)=\\frac{\\pi^2}6-1$ と，$p(r)=\\frac{r^3}{2\\alpha^2}e^{-r^2/(2\\alpha)}$ に対する $\\log r$ の分散",
-  "topic": "$\\psi'(2)=\\frac{\\pi^2}6-1$ と，$p(r)=\\frac{r^3}{2\\alpha^2}e^{-r^2/(2\\alpha)}$ に対する $\\log r$ の分散",
+  "theme": "ガンマ関数と対数の平均・分散",
+  "topic": "ガンマ関数と対数の平均・分散",
   "statement": {
-   "tex": "ガンマ関数 $\\Gamma(s)=\\int_0^\\infty t^{s-1}e^{-t}dt$ について $\\left.\\frac{d^2}{ds^2}\\log\\Gamma(s)\\right|_{s=1}=\\frac{\\pi^2}6$ を用いてよい．\n\\begin{enumerate}\n  \\item $D_2=\\int_0^\\infty(\\log t)^2te^{-t}dt-\\left(\\int_0^\\infty(\\log t)\\,te^{-t}dt\\right)^2$ を求めよ．\n  \\item $\\alpha>0$ に対し $p(r)=\\dfrac{r^3}{2\\alpha^2}e^{-r^2/(2\\alpha)}$（$r>0$）が確率密度であることを示せ．\n  \\item $p$ に関する $\\log r$ の平均と分散を求めよ．ただしオイラー定数 $\\gamma=-\\Gamma'(1)$ を用いてよい．\n\\end{enumerate}"
+   "tex": "$s>0$ に対し $\\Gamma(s)=\\displaystyle\\int_0^\\infty t^{s-1}e^{-t}dt$，$L(s)=\\log\\Gamma(s)$ とおく．$\\Gamma$ は $s>0$ で $C^\\infty$ 級で，積分の中で $s$ について微分できる．$\\gamma=-\\Gamma^\\prime(1)$，$L^{\\prime\\prime}(1)=\\dfrac{\\pi^2}6=\\displaystyle\\sum_{k=1}^\\infty\\frac1{k^2}$ を用いてよい．$m$ を正の整数，$\\alpha>0$ とする．\n\\begin{enumerate}\n\\item 確率変数 $T$ の密度が $\\dfrac{t^{s-1}e^{-t}}{\\Gamma(s)}$（$t>0$）であるとき，$\\log T$ の平均は $L^\\prime(s)$，分散は $L^{\\prime\\prime}(s)$ であることを示せ．\n\\item $L^\\prime(m)$ と $L^{\\prime\\prime}(m)$ を求めよ．\n\\item $p(r)=c\\,r^{2m-1}e^{-r^2/(2\\alpha)}$（$r>0$）が確率密度となるように定数 $c$ を定めよ．また，確率変数 $R$ の密度が $p(r)$ のとき，$\\log R$ の平均と分散を求めよ．\n\\item (3) の $\\log R$ の分散を $v_m$ とするとき，$\\displaystyle\\lim_{m\\to\\infty}m\\,v_m$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\frac{\\pi^2}6-1$　(3) 平均 $\\frac12(1-\\gamma+\\log2\\alpha)$，分散 $\\frac14\\left(\\frac{\\pi^2}6-1\\right)$"
+   "tex": "(1) 証明 (2) $L'(m)=-\\gamma+\\displaystyle\\sum_{k=1}^{m-1}\\frac1k$，$L''(m)=\\dfrac{\\pi^2}6-\\displaystyle\\sum_{k=1}^{m-1}\\frac1{k^2}$ (3) $c=\\dfrac2{(2\\alpha)^m(m-1)!}$，平均 $\\dfrac12\\biggl(\\log2\\alpha-\\gamma+\\displaystyle\\sum_{k=1}^{m-1}\\frac1k\\biggr)$，分散 $\\dfrac14\\biggl(\\dfrac{\\pi^2}6-\\displaystyle\\sum_{k=1}^{m-1}\\frac1{k^2}\\biggr)$ (4) $\\dfrac14$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $D_2=(\\log\\Gamma)''(2)$．$\\log\\Gamma(s+1)=\\log s+\\log\\Gamma(s)$ より $(\\log\\Gamma)''(2)=(\\log\\Gamma)''(1)-1$．\n(2)(3) $u=r^2/(2\\alpha)$ とおくと $u$ はガンマ分布 $ue^{-u}du$ に従い，$\\log r=\\frac12(\\log u+\\log2\\alpha)$．$(\\log\\Gamma)'(2)=1-\\gamma$．"
+    "tex": "(1) 積分の中で微分すると\n\\[\\Gamma'(s)=\\int_0^\\infty(\\log t)t^{s-1}e^{-t}dt,\\qquad\\Gamma''(s)=\\int_0^\\infty(\\log t)^2t^{s-1}e^{-t}dt\\]\nなので，$E[\\log T]=\\frac{\\Gamma'(s)}{\\Gamma(s)}=L'(s)$，$E[(\\log T)^2]=\\frac{\\Gamma''(s)}{\\Gamma(s)}$．分散は $\\frac{\\Gamma''(s)}{\\Gamma(s)}-\\left(\\frac{\\Gamma'(s)}{\\Gamma(s)}\\right)^2=L''(s)$．\n\n(2) 部分積分から $\\Gamma(s+1)=s\\Gamma(s)$ なので，$L(s+1)=\\log s+L(s)$ で，$L'(s+1)=\\frac1s+L'(s)$，$L''(s+1)=-\\frac1{s^2}+L''(s)$．$\\Gamma(1)=1$ から $L'(1)=\\Gamma'(1)=-\\gamma$ なので\n\\[\\boldsymbol{L'(m)=-\\gamma+\\sum_{k=1}^{m-1}\\frac1k,\\qquad L''(m)=\\frac{\\pi^2}6-\\sum_{k=1}^{m-1}\\frac1{k^2}}.\\]\n\n(3) $t=\\frac{r^2}{2\\alpha}$ とおくと，$r=\\sqrt{2\\alpha t}$，$r\\,dr=\\alpha\\,dt$ なので\n\\[\\int_0^\\infty r^{2m-1}e^{-r^2/(2\\alpha)}dr=\\int_0^\\infty(2\\alpha t)^{m-1}e^{-t}\\alpha\\,dt=\\frac{(2\\alpha)^m}2(m-1)!.\\]\nよって $\\boldsymbol{c=\\frac2{(2\\alpha)^m(m-1)!}}$ で，このとき $T=\\frac{R^2}{2\\alpha}$ の密度は $\\frac{t^{m-1}e^{-t}}{\\Gamma(m)}$ である．$\\log R=\\frac12(\\log T+\\log2\\alpha)$ なので，(1)，(2) から\n\\[\\text{平均}\\ \\boldsymbol{\\frac12\\left(\\log2\\alpha-\\gamma+\\sum_{k=1}^{m-1}\\frac1k\\right)},\\qquad\\text{分散}\\ \\boldsymbol{\\frac14\\left(\\frac{\\pi^2}6-\\sum_{k=1}^{m-1}\\frac1{k^2}\\right)}.\\]\n\n(4) $4v_m=\\sum_{k=m}^\\infty\\frac1{k^2}$ である．$k\\ge m\\ge2$ で $\\frac1k-\\frac1{k+1}<\\frac1{k^2}<\\frac1{k-1}-\\frac1k$ なので，加えて $\\frac1m<4v_m<\\frac1{m-1}$．よって，$1<4mv_m<\\frac m{m-1}$ で，$\\lim_{m\\to\\infty}mv_m=\\boldsymbol{\\frac14}$．"
    }
   ],
   "idea": {
-   "tex": "(1) $D_2=(\\log\\Gamma)''(2)$．$\\log\\Gamma(s+1)=\\log s+\\log\\Gamma(s)$ より $(\\log\\Gamma)''(2)=(\\log\\Gamma)''(1)-1$．\n(2)(3) $u=r^2/(2\\alpha)$ とおくと $u$ はガンマ分布 $ue^{-u}du$ に従い，$\\log r=\\frac12(\\log u+\\log2\\alpha)$．$(\\log\\Gamma)'(2)=1-\\gamma$．"
+   "tex": "$\\Gamma(s)$ を $s$ で微分すると，積分の中に $\\log t$ が現れる．(3) では，$t=\\frac{r^2}{2\\alpha}$ とおくと，$\\log r$ は $\\log t$ の1次式になる．"
   },
   "methods": [],
   "tags": [
@@ -9012,23 +9067,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 35,
-  "theme": "各値をちょうど 2 回とる連続関数 $\\mathbb R\\to\\mathbb R$ は存在しないが，ちょうど 3 回なら存在（頂点 $(2k,k)$，$(2k+1,k+2)$ の折れ線）",
-  "topic": "各値をちょうど 2 回とる連続関数 $\\mathbb R\\to\\mathbb R$ は存在しないが，ちょうど 3 回なら存在（頂点 $(2k,k)$，$(2k+1,k+2)$ の折れ線）",
+  "theme": "どの値もちょうど $n$ 回とる連続関数",
+  "topic": "どの値もちょうど $n$ 回とる連続関数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 各実数をちょうど 2 回とる連続関数 $f:\\mathbb R\\to\\mathbb R$ が存在しないことを示せ．\n  \\item 頂点 $(2k,k)$，$(2k+1,k+2)$（$k\\in\\mathbb Z$）を結ぶ折れ線が各実数をちょうど 3 回とることを示せ．\n\\end{enumerate}"
+   "tex": "$n$ を正の整数とする．連続関数 $f:\\mathbb R\\to\\mathbb R$ が，どの実数 $y$ についても，$f(x)=y$ となる $x$ をちょうど $n$ 個もつとき，$f$ は条件 $(C_n)$ をみたすという．\n\\begin{enumerate}\n\\item $m$ を正の整数とする．整数 $k$ のすべてについて，点 $(2k,k)$ と $(2k+1,k+m+1)$，点 $(2k+1,k+m+1)$ と $(2k+2,k+1)$ を線分で結んだ折れ線をグラフとする関数は，$(C_n)$ をみたすことを示し，$n$ を $m$ で表せ．\n\\item $f$ が $(C_n)$ をみたすとし，$f(x)=0$ の解を $x_1<x_2<\\dots<x_n$ とする．$x<x_1$ での $f(x)$ の符号と，$x>x_n$ での $f(x)$ の符号は，それぞれ一定で，互いに異なることを示せ．\n\\item $n$ が偶数のとき，$(C_n)$ をみたす連続関数はないことを示せ．\n\\item 連続関数 $g:[0,1]\\to\\mathbb R$ で，とる値のどれについても，その値をちょうど2回とるものはあるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 下の解説　(2) 非整数値は上り 2 回・下り 1 回，整数値は頂点 2 個と上り 1 回"
+   "tex": "(1) 証明，$n=2m+1$ (2)(3) 証明 (4) ない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(a)=f(b)$，$a<b$ とし $(a,b)$ で $f>f(a)$ と仮定．最大値 $M$ は $(a,b)$ 内でちょうど 1 回（2 回なら間の値が 4 回以上）．$M$ はもう 1 回 $[a,b]$ の外でとられ，$M$ の少し下の値が 3 回以上とられる．"
+    "tex": "(1) $x\\to\\pm\\infty$ で $f\\to\\pm\\infty$（同じ符号）である．$y$ を実数とする．線分のうち，上りのもの（$2k\\le x\\le2k+1$）は $k\\le y\\le k+m+1$ のとき，下りのもの（$2k+1\\le x\\le2k+2$）は $k+1\\le y\\le k+m+1$ のとき，$y$ を1回とる．\n\n$y$ が整数でないとき，上りでは $k$ は $m+1$ 個，下りでは $m$ 個あり，折れ線の頂点では $y$ をとらないので，合わせて $2m+1$ 回である．$y$ が整数のとき，上りでは $k=y-m-1,\\dots,y$ の $m+2$ 個，下りでは $k=y-m-1,\\dots,y-1$ の $m+1$ 個である．頂点のうち，$y$ をとるものは，$(2y,y)$ と $(2(y-m-1)+1,y)$ の2個で，それぞれ2回ずつ数えているので，$y$ をとる回数は $(m+2)+(m+1)-2=2m+1$．よって $\\boldsymbol{n=2m+1}$．\n\n(2) $x<x_1$ と $x>x_n$ では，$f$ は $0$ にならないので，中間値の定理から符号は一定である．両方で $f>0$ とすると，$f$ は，$[x_1,x_n]$ で最小値をもつので，$\\mathbb R$ 全体で下に有界になり，すべての実数値をとることに反する．両方で $f<0$ のときも同じである．\n\n(3) $f$ が $(C_n)$ をみたすとする．$f$ を $-f$ に替えて，$x<x_1$ で $f<0$，$x>x_n$ で $f>0$ としてよい．区間 $(x_1,x_2),\\dots,(x_{n-1},x_n)$ のうち，$f>0$ であるものを $a$ 個，$f<0$ であるものを $b$ 個とすると，$a+b=n-1$．$f>0$ である区間 $(x_i,x_{i+1})$ では，$f$ は，両端で $0$ に近づき，中で正の値をとるので，十分小さい正の値を2回以上とる．$x>x_n$ でも，十分小さい正の値を1回以上とる．よって，十分小さい $\\varepsilon>0$ について，$f(x)=\\varepsilon$ の解は $2a+1$ 個以上あり，$2a+1\\le n$．同じように，$f(x)=-\\varepsilon$ の解を数えて，$2b+1\\le n$．$n$ が偶数なら，$2a+1,2b+1$ は奇数なので $2a+1\\le n-1$，$2b+1\\le n-1$ で，加えると $2(a+b)+2\\le2n-2$，すなわち $a+b\\le n-2$．これは $a+b=n-1$ に反する．\n\n(4) \\textbf{ない}．このような $g$ があるとし，最大値を $M$，$g(p)=g(q)=M$（$p<q$）とする．$g$ が $M$ をとるのは $p,q$ だけである．$M$ より少し小さい値 $M-\\varepsilon$ を，$g$ は，$p$ と $q$ の間で，$p$ の近くと $q$ の近くで1回ずつ，合わせて2回以上とる．$p>0$ なら，$p$ の左側でも1回以上とるので，$3$ 回以上となって仮定に反する．よって $p=0$ で，同じように $q=1$．すなわち $g(0)=g(1)=M$．$-g$ に同じことを使うと，$g(0)=g(1)$ は最小値でもある．よって $g$ は定数となり，その値を無限回とるので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(1) $f(a)=f(b)$，$a<b$ とし $(a,b)$ で $f>f(a)$ と仮定．最大値 $M$ は $(a,b)$ 内でちょうど 1 回（2 回なら間の値が 4 回以上）．$M$ はもう 1 回 $[a,b]$ の外でとられ，$M$ の少し下の値が 3 回以上とられる．"
+   "tex": "(3) では，$f(x)=0$ の解で区切られた区間のうち，$f>0$ の区間と $f<0$ の区間の個数を数え，$0$ に近い正の値と負の値をとる回数を下から評価する．"
   },
   "methods": [],
   "tags": [
@@ -10422,23 +10477,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "ワイエルシュトラス関数 Σa^n cos(p^n πx)：ap<1 なら C^1，ap>1+3π/2 での定数と有界変動でないこと",
-  "topic": "ワイエルシュトラス関数 Σa^n cos(p^n πx)：ap<1 なら C^1，ap>1+3π/2 での定数と有界変動でないこと",
+  "theme": "$\\sum a^n\\cos(p^n\\pi x)$ のなめらかさ",
+  "topic": "$\\sum a^n\\cos(p^n\\pi x)$ のなめらかさ",
   "statement": {
-   "tex": "$0<a<1$，$p$ を正の奇数とし $F(x)=\\sum_{n=0}^{\\infty}a^n\\cos(p^n\\pi x)$ とおく．\n\\begin{enumerate}\n\\item $ap<1$ なら $F$ は $\\mathbf{R}$ 上 $C^1$ 級であることを示せ．\n\\item $ap>1+\\frac{3\\pi}{2}$ のとき，各 $x$ と各 $m$ に対し $0<|h_m|\\le\\frac{3}{2p^m}$ なる $h_m$ を選んで $\\left|\\frac{F(x+h_m)-F(x)}{h_m}\\right|>\\left(\\frac23-\\frac{\\pi}{ap-1}\\right)(ap)^m$ とできる（これは認めてよい）．$a=\\frac12$ のとき条件をみたす最小の奇数 $p$ と，そのときの定数 $\\frac23-\\frac{\\pi}{ap-1}$ の値（小数第 3 位まで）を求めよ．\n\\item (2) の条件の下で $F$ はどの区間でも有界変動でないことを示せ．\n\\end{enumerate}"
+   "tex": "$0<a<1$，$p$ を $3$ 以上の奇数とし，$F(x)=\\displaystyle\\sum_{n=0}^\\infty a^n\\cos(p^n\\pi x)$（$x\\in\\mathbb R$）とおく．\n\\begin{enumerate}\n\\item $ap<1$ なら，$F$ は $C^1$ 級であることを示せ．\n\\item $ap>1+\\dfrac{3\\pi}2$ とする．各 $x\\in\\mathbb R$ と各整数 $m\\ge0$ に対し，$\\dfrac1{2p^m}\\le h_m\\le\\dfrac3{2p^m}$ をみたす $h_m$ で，$\\left|\\dfrac{F(x+h_m)-F(x)}{h_m}\\right|\\ge\\left(\\dfrac23-\\dfrac\\pi{ap-1}\\right)(ap)^m$ となるものがあることを示せ．また，$F$ はどの点でも微分可能でないことを示せ．\n\\item $ap>1$ とし，$s=\\dfrac{\\log(1/a)}{\\log p}$ とおく．ある定数 $K$ について，すべての $x,y$ で $|F(x)-F(y)|\\le K|x-y|^s$ であることを示せ．\n\\item $ap>1+\\dfrac{3\\pi}2$ とする．実数 $r>0$ について，「ある定数 $K$ について，$|x-y|\\le1$ をみたすすべての $x,y$ で $|F(x)-F(y)|\\le K|x-y|^r$ である」が成り立つための，$r$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 項別微分の級数 $-\\sum \\pi (ap)^n\\sin(p^n\\pi x)$ は $\\sum (ap)^n<\\infty$ により一様収束するので $F\\in C^1$．　(2) $p/2>1+3\\pi/2\\approx5.712$ より $p>11.42$，最小の奇数は $p=13$．定数は $\\frac23-\\frac{\\pi}{5.5}\\approx0.095$．　(3) (2) より各点で $|$差分商$|\\to\\infty$ となる列があり，$F$ はどの点でも微分可能でない．有界変動関数はほとんどいたるところ微分可能なので，どの区間でも有界変動でない．"
+   "tex": "(1)(2)(3) 証明 (4) $r\\le\\dfrac{\\log(1/a)}{\\log p}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "第 $m$ 項までの和は $\\pi(ap)^m/(ap-1)$ で抑え，残りの項は $p^m h$ を整数にそろえて同符号にする．"
+    "tex": "(1) 項別に微分した級数 $-\\pi\\sum(ap)^n\\sin(p^n\\pi x)$ は，$\\sum(ap)^n<\\infty$ なので一様収束する．もとの級数も一様収束するので，$F$ は $C^1$ 級である．\n\n(2) $p^mx=l+\\xi$，$l$ は整数，$-\\frac12\\le\\xi\\le\\frac12$ とし，$h=h_m=\\frac{1-\\xi}{p^m}$ とすると，$\\frac1{2p^m}\\le h\\le\\frac3{2p^m}$ で，$p^m(x+h)=l+1$ である．\n\n$n<m$ の項では，$|\\cos u-\\cos v|\\le|u-v|$ から\n\\[\\left|\\sum_{n<m}a^n\\frac{\\cos(p^n\\pi(x+h))-\\cos(p^n\\pi x)}h\\right|\\le\\pi\\sum_{n<m}(ap)^n\\le\\frac{\\pi(ap)^m}{ap-1}.\\]\n$n\\ge m$ の項では，$p^{n-m}$ は奇数なので，$\\cos(p^n\\pi(x+h))=\\cos(p^{n-m}(l+1)\\pi)=(-1)^{l+1}$，$\\cos(p^n\\pi x)=\\cos(p^{n-m}l\\pi+p^{n-m}\\xi\\pi)=(-1)^l\\cos(p^{n-m}\\xi\\pi)$．よって，その和は\n\\[(-1)^{l+1}\\sum_{n\\ge m}a^n\\frac{1+\\cos(p^{n-m}\\xi\\pi)}h\\]\nで，各項の分子は $0$ 以上，$n=m$ では $|\\xi|\\le\\frac12$ から $1$ 以上である．よって，絶対値は $\\frac{a^m}h\\ge\\frac23(ap)^m$ 以上である．2つを合わせて，不等式が成り立つ．\n\n$ap>1+\\frac{3\\pi}2$ なので，$\\frac23-\\frac\\pi{ap-1}>0$ である．$m\\to\\infty$ のとき $h_m\\to0$ で，差分商の絶対値は限りなく大きくなるから，$F$ は $x$ で微分可能でない．\n\n(3) $h=|x-y|$ とする．$h>1$ なら $|F(x)-F(y)|\\le\\frac2{1-a}\\le\\frac2{1-a}h^s$ である．$0<h\\le1$ とし，$p^{-N-1}<h\\le p^{-N}$ となる整数 $N\\ge0$ をとる．$n\\le N$ の項は $a^np^n\\pi h$ 以下，$n>N$ の項は $2a^n$ 以下なので\n\\[|F(x)-F(y)|\\le\\pi h\\frac{(ap)^{N+1}}{ap-1}+\\frac{2a^{N+1}}{1-a}\\le\\left(\\frac{\\pi ap}{ap-1}+\\frac{2a}{1-a}\\right)a^N\\]\n（$hp^N\\le1$ を使った）．$a=p^{-s}$ なので，$a^N=p^{-sN}=p^s(p^{-N-1})^s<p^sh^s$．よって，$K$ がある（$h=0$ では明らかである）．\n\n(4) $r\\le s$ なら，$|x-y|\\le1$ のとき $|x-y|^s\\le|x-y|^r$ なので，(3) から成り立つ．成り立つとする．(2) の $x$ を1つ決め，$\\kappa=\\frac23-\\frac\\pi{ap-1}>0$ とすると，$h_m\\le1$ となるすべての $m\\ge1$ で\n\\[\\kappa(ap)^mh_m\\le|F(x+h_m)-F(x)|\\le Kh_m^r.\\]\n$h_m\\ge\\frac1{2p^m}$ から左辺は $\\frac\\kappa2a^m=\\frac\\kappa2p^{-sm}$ 以上，$h_m\\le\\frac3{2p^m}$ から右辺は $K\\left(\\frac32\\right)^rp^{-rm}$ 以下である．よって，$p^{(r-s)m}$ は $m$ について有界で，$r\\le s$ である．条件は $\\boldsymbol{r\\le\\frac{\\log(1/a)}{\\log p}}$ である．"
    }
   ],
   "idea": {
-   "tex": "第 $m$ 項までの和は $\\pi(ap)^m/(ap-1)$ で抑え，残りの項は $p^m h$ を整数にそろえて同符号にする．"
+   "tex": "(2) では，$p^mx$ に最も近い整数 $l$ をとり，$p^m(x+h_m)=l+1$ となるように $h_m$ を選ぶ．(3) では，和を $n\\le N$ と $n>N$ に分け，$p^{-N}$ が $|x-y|$ と同じくらいになるように $N$ を選ぶ．"
   },
   "methods": [],
   "tags": [
@@ -10610,23 +10665,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "級数で定義した C(x),S(x) から π を定義し，C(3/2)>0, C(8/5)<0 から 3<π<3.2 を示す",
-  "topic": "級数で定義した C(x),S(x) から π を定義し，C(3/2)>0, C(8/5)<0 から 3<π<3.2 を示す",
+  "theme": "級数で定義した三角関数と円周率",
+  "topic": "級数で定義した三角関数と円周率",
   "statement": {
-   "tex": "$C(x)=\\sum_{k\\ge0}\\frac{(-1)^kx^{2k}}{(2k)!}$，$S(x)=\\sum_{k\\ge0}\\frac{(-1)^kx^{2k+1}}{(2k+1)!}$ とする．\n\\begin{enumerate}\n\\item $C'=-S$，$S'=C$，$C^2+S^2=1$ と加法定理を認め，$C(2)<0$ を示して $C$ の最小の正の零点 $d\\in(0,2)$ の存在を示せ．さらに $C(x+d)=-S(x)$，$S(x+d)=C(x)$ を示し，$C,S$ が周期 $4d$ をもつことを導け．\n\\item $\\pi=2d$ と定めると，$S(x+\\pi)=-S(x)$，$C(x+\\pi)=-C(x)$ かつ $0<\\pi<4$ であることを確かめよ．\n\\item 交代級数の評価を用いて $C(3/2)>0$，$C(8/5)<0$ を示し，$3<\\pi<3.2$ を導け．\n\\end{enumerate}"
+   "tex": "実数 $x$ に対し，$C(x)=\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^kx^{2k}}{(2k)!}$，$S(x)=\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^kx^{2k+1}}{(2k+1)!}$ とする．三角関数についての知識は用いず，この定義と，べき級数が収束する範囲で項別に微分できることから導くこと．\n\\begin{enumerate}\n\\item $C(x+y)=C(x)C(y)-S(x)S(y)$，$S(x+y)=S(x)C(y)+C(x)S(y)$，$C(x)^2+S(x)^2=1$ を示せ．\n\\item $C(x)=0$ となる正の数 $x$ のうち最小のもの $d$ があり，$\\sqrt2\\le d<2$ であることを示せ．また，$C(x+d)=-S(x)$，$S(x+d)=C(x)$ を示せ．\n\\item $C$ と $S$ の両方の周期となる正の数のうち，最小のものを $d$ で表せ．\n\\item $C\\left(\\dfrac32\\right)>0$，$C\\left(\\dfrac85\\right)<0$ を示し，$3<2d<3.2$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x=2$ では $k\\ge1$ で項の絶対値 $2^{2k}/(2k)!$ が単調減少なので，交代級数の評価により $C(2)<1-2+\\frac{16}{24}=-\\frac13<0$．$C(0)=1$ と中間値の定理から $d$ が存在．$C(d)=0$，$S'=C>0$ が $[0,d)$ で成り立ち $S(d)>0$，$S(d)^2=1$ より $S(d)=1$．加法定理で $C(x+d)=-S(x)$，$S(x+d)=C(x)$．4 回繰り返して周期 $4d$．　(2) 2 回適用して $C(x+2d)=-C(x)$，$S(x+2d)=-S(x)$，$0<2d<4$．　(3) $x=3/2$ で $x^6$ の項までの部分和は $0.0701\\dots>0$，次の項は正で以後単調減少なので $C(3/2)>0.0701>0$．$x=8/5$ で $x^8$ の項までの部分和は $-0.0291\\dots$，次の項は負なので $C(8/5)<0$．よって $3/2<d<8/5$，$3<\\pi<3.2$．"
+   "tex": "(1)(2)(4) 証明 (3) $4d$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "最小の正の零点 $d$ で $S(d)=1$ となり，加法定理から $1/4$ 周期のずれが得られる．"
+    "tex": "項別に微分して，$C'=-S$，$S'=C$ で，$C(0)=1$，$S(0)=0$ である．また，$C$ は偶関数，$S$ は奇関数である．\n\n(1) $y$ を固定し，$g(x)=C(x+y)-C(x)C(y)+S(x)S(y)$，$h(x)=S(x+y)-S(x)C(y)-C(x)S(y)$ とすると，$g'=-h$，$h'=g$ なので，$(g^2+h^2)'=0$ である．$g(0)=h(0)=0$ から $g^2+h^2=0$ で，はじめの2式が成り立つ．$y=-x$ とすると，$1=C(0)=C(x)^2+S(x)^2$ である．\n\n(2) $0<x\\le2$ のとき，$\\frac{x^{2k+2}}{(2k+2)!}\\div\\frac{x^{2k}}{(2k)!}=\\frac{x^2}{(2k+1)(2k+2)}$ は，$k\\ge1$ で $\\frac4{12}$ 以下なので，$C(x)$ の級数の項の絶対値は，$k\\ge1$ で減少する．よって，交代級数の評価から\n\\[1-\\frac{x^2}2<C(x)<1-\\frac{x^2}2+\\frac{x^4}{24}\\qquad(0<x\\le2)\\]\nである．$C(2)<1-2+\\frac23<0$，$C(0)=1$ なので，中間値の定理から $(0,2)$ に $C$ の零点がある．零点の集合は閉集合で，$C(0)\\ne0$ なので，最小の正の零点 $d<2$ がある．$0<x<\\sqrt2$ なら $C(x)>0$ なので，$d\\ge\\sqrt2$ である．\n\n$[0,d)$ で $S'=C>0$ なので，$S(d)>0$ で，$S(d)^2=1-C(d)^2=1$ から $S(d)=1$ である．(1) で $y=d$ とすると，$C(x+d)=-S(x)$，$S(x+d)=C(x)$ である．\n\n(3) (2) をくり返し使うと，$C(x+2d)=-C(x)$，$S(x+2d)=-S(x)$，$C(x+4d)=C(x)$，$S(x+4d)=S(x)$ なので，$4d$ は周期である．\n\n$[0,d)$ で $S'=C>0$，$S(0)=0$ なので，$0<x\\le d$ で $S(x)>0$ である．$0<x<d$ で $S(x+d)=C(x)>0$ なので，$S$ は $(0,2d)$ で正，$S(x+2d)=-S(x)$ から $(2d,4d)$ で負である．$0<T<4d$ が周期なら，$S(T)=S(0)=0$ から $T=2d$ であるが，$C(2d)=-C(0)=-1\\ne C(0)$ なので矛盾する．よって，最小の正の周期は $\\boldsymbol{4d}$ である．\n\n(4) 交代級数の評価から，$x^6$ の項までの和は $C(x)$ より小さく，$x^8$ の項までの和は $C(x)$ より大きい（$0<x\\le2$）．よって\n\\[C\\left(\\tfrac32\\right)>1-\\tfrac{2.25}2+\\tfrac{2.25^2}{24}-\\tfrac{2.25^3}{720}>1-1.125+0.2109-0.0159=0.07>0,\\]\n\\[C\\left(\\tfrac85\\right)<1-\\tfrac{2.56}2+\\tfrac{2.56^2}{24}-\\tfrac{2.56^3}{720}+\\tfrac{2.56^4}{40320}<1-1.28+0.2731-0.0233+0.0011=-0.0291<0.\\]\n$C(0)>0>C\\left(\\frac85\\right)$ から，$\\left(0,\\frac85\\right)$ に零点があるので，$d<\\frac85$ である．(3) から $(0,2d)$ で $C'=-S<0$ なので，$C$ は $[0,2d]$ で減少する．$\\frac32<2\\sqrt2\\le2d$ で，$C\\left(\\frac32\\right)>0=C(d)$ なので，$\\frac32<d$ である．よって，$3<2d<3.2$ である．"
    }
   ],
   "idea": {
-   "tex": "最小の正の零点 $d$ で $S(d)=1$ となり，加法定理から $1/4$ 周期のずれが得られる．"
+   "tex": "(1) では，両辺の差を $x$ の関数とみて，2つの差の2乗の和を微分する．(2)(4) では，交代級数の部分和による評価を使う．(4) では，$C$ が減少する区間も確かめる．"
   },
   "methods": [],
   "tags": [
@@ -10986,23 +11041,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 35,
-  "theme": "(a+b)^m-a^m<=C(b^m+ba^{m-1}) の存在証明と m=3 での最良定数 2+sqrt13/2",
-  "topic": "(a+b)^m-a^m<=C(b^m+ba^{m-1}) の存在証明と m=3 での最良定数 2+sqrt13/2",
+  "theme": "和のべきの差の不等式",
+  "topic": "和のべきの差の不等式",
   "statement": {
-   "tex": "$m>0$ とし，$(a+b)^m-a^m\\le C(b^m+ba^{m-1})$ $(a,b>0)$ を考える．\n\\begin{enumerate}\n\\item 平均値の定理を用いて，このような $C=C(m)$ が存在することを示せ．\n\\item $m=3$ のとき最良の定数 $C$ を求めよ．\n\\item $m=\\frac12$ のとき $C=1$ でよいことを示せ．\n\\end{enumerate}"
+   "tex": "$m>0$ とする．すべての $a,b>0$ で\n\\[(a+b)^m-a^m\\le C\\,(b^m+ba^{m-1})\\]\nが成り立つような定数 $C$ のうち最小のものがあれば，それを $C(m)$ とする．\n\\begin{enumerate}\n\\item どの $m>0$ についても，$C(m)$ があることを示せ．\n\\item $0<m\\le1$ なら $C(m)<1$，$m>1$ なら $C(m)\\ge m$ であることを示せ．\n\\item $C(2)$ を求めよ．$C=C(2)$ のとき，等号が成り立つ $a,b>0$ はあるか．\n\\item $C(3)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(a+b)^m-a^m=mb\\,\\xi^{m-1}$，$a<\\xi<a+b$．$m\\ge1$ なら $\\xi^{m-1}\\le2^{m-1}\\max(a,b)^{m-1}$，$m<1$ なら $\\xi^{m-1}\\le a^{m-1}$ で評価．　(2) $t=\\frac ba$ として $\\sup_{t>0}\\frac{t^2+3t+3}{t^2+1}$．最大点 $t=\\frac{-2+\\sqrt{13}}{3}$ で値 $2+\\frac{\\sqrt{13}}{2}$．　(3) $\\sqrt{a+b}-\\sqrt a\\le\\sqrt b$．"
+   "tex": "(1)(2) 証明 (3) $C(2)=2$，ない (4) $C(3)=2+\\dfrac{\\sqrt{13}}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "同次性から $t=b/a$ の一変数関数の最大化に帰着する．"
+    "tex": "$t=\\frac ba>0$ とおいて両辺を $a^m$ で割ると，不等式は $(1+t)^m-1\\le C(t^m+t)$ となる．\n\\[k_m(t)=\\frac{(1+t)^m-1}{t^m+t}\\qquad(t>0)\\]\nとおく．\n\n(1) $C$ が条件をみたすことは，すべての $t>0$ で $k_m(t)\\le C$ であることと同値なので，$k_m$ が上に有界であることを示せばよく，そのとき $C(m)=\\sup_{t>0}k_m(t)$ である．$k_m$ は $t>0$ で連続である．\n\n$t\\to+0$ のとき，$(1+t)^m-1=mt+o(t)$ なので，$k_m(t)=\\frac{m+o(1)}{t^{m-1}+1}$ は，$m>1$ なら $m$，$m=1$ なら $\\frac12$，$0<m<1$ なら $0$ に収束する．\n\n$t\\to\\infty$ のとき，$(1+t)^m-1$ は $t^m$ と同じ大きさ（比の極限が $1$）なので，$k_m(t)$ は，$m>1$ なら $1$，$m=1$ なら $\\frac12$，$0<m<1$ なら $0$ に収束する．\n\nどの場合も両端で有限の極限をもつので，$k_m$ は有界である．\n\n(2) $m=1$ のとき，$k_1(t)=\\frac12$ なので $C(1)=\\frac12<1$．\n\n$0<m<1$ のとき，$k_m$ は正の値をとる連続関数で，両端で $0$ に収束するので，ある $t_0$ で最大値をとり，$C(m)=k_m(t_0)$．$t>0$ で $(1+t)^m<1+t^m$（$\\frac{1}{1+t}$ と $\\frac t{1+t}$ は $0$ と $1$ の間にあり，$m<1$ だから，$\\left(\\frac1{1+t}\\right)^m+\\left(\\frac t{1+t}\\right)^m>\\frac1{1+t}+\\frac t{1+t}=1$）なので，$(1+t)^m-1<t^m<t^m+t$．よって $C(m)=k_m(t_0)<1$．\n\n$m>1$ のとき，(1) から $k_m(t)\\to m$（$t\\to+0$）なので，$C(m)\\ge m$．\n\n(3) $k_2(t)=\\frac{t^2+2t}{t^2+t}=\\frac{t+2}{t+1}=1+\\frac1{t+1}$ は，$t>0$ で $2$ より小さく，$t\\to+0$ で $2$ に収束する．よって $\\boldsymbol{C(2)=2}$ で，等号が成り立つ $a,b>0$ は\\textbf{ない}．\n\n(4) $k_3(t)=\\frac{t^3+3t^2+3t}{t^3+t}=\\frac{t^2+3t+3}{t^2+1}$ で\n\\[k_3'(t)=\\frac{(2t+3)(t^2+1)-2t(t^2+3t+3)}{(t^2+1)^2}=\\frac{-(3t^2+4t-3)}{(t^2+1)^2}.\\]\n$t>0$ で $3t^2+4t-3=0$ となるのは $t_1=\\frac{-2+\\sqrt{13}}3$ で，$k_3'$ はここで正から負に変わるので，$k_3$ は $t_1$ で最大である．$k_3'(t_1)=0$ から $k_3(t_1)=\\frac{2t_1+3}{2t_1}=1+\\frac3{2t_1}$ で\n\\[\\boldsymbol{C(3)}=1+\\frac9{2(\\sqrt{13}-2)}=1+\\frac{\\sqrt{13}+2}2=\\boldsymbol{2+\\frac{\\sqrt{13}}2}.\\]"
    }
   ],
   "idea": {
-   "tex": "同次性から $t=b/a$ の一変数関数の最大化に帰着する．"
+   "tex": "両辺を $a^m$ で割ると，$t=\\frac ba$ だけの不等式になる．$C(m)$ は1変数関数の上限で，$t\\to0$ と $t\\to\\infty$ での極限を調べれば，有限かどうかが分かる．"
   },
   "methods": [],
   "tags": [

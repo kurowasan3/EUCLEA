@@ -1023,7 +1023,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "方針：母関数の $t^0$ の係数を取り出す・$|t|=1$ 上で考える，の2つが基本である．\n\n(1) $e^{xt/2}e^{-x/(2t)}=\\sum_{j,k}\\frac{(x/2)^{j+k}(-1)^k}{j!k!}t^{j-k}$．$t^0$ の係数は $j=k$ で $J_0(x)=\\sum_k\\frac{(-1)^k}{(k!)^2}\\left(\\frac x2\\right)^{2k}$．$x^4$ の係数は $\\frac{1}{4\\cdot16}=\\boldsymbol{\\frac1{64}}$．\n\n(2) $t=e^{i\\theta}$ で左辺は $e^{ix\\sin\\theta}=\\sum J_n(x)e^{in\\theta}$．これはフーリエ級数なので $J_n(x)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{i(x\\sin\\theta-n\\theta)}d\\theta$．$n=0$ で虚部は奇関数として消え $J_0(x)=\\frac1\\pi\\int_0^\\pi\\cos(x\\sin\\theta)d\\theta$．さらに $|e^{ix\\sin\\theta}|=1$ なのでパーセバルの等式から $\\sum_nJ_n(x)^2=\\frac1{2\\pi}\\int|e^{ix\\sin\\theta}|^2d\\theta=1$，$J_{-n}^2=J_n^2$ より $J_0^2+2\\sum_{n\\ge1}J_n^2=1$．特に $|J_0|\\le1$，$|J_n|\\le1/\\sqrt2$（$n\\ge1$）．\n\n(3) 積分表示を代入し，順序を交換する：\n\\[ \\int_0^\\infty e^{-sx}\\cos(x\\sin\\theta)dx=\\frac{s}{s^2+\\sin^2\\theta}. \\]\n$\\frac1\\pi\\int_0^\\pi\\frac{s\\,d\\theta}{s^2+\\sin^2\\theta}=\\frac{s}{s\\sqrt{s^2+1}}=\\frac{1}{\\sqrt{1+s^2}}$（$\\int_0^\\pi\\frac{d\\theta}{a^2+\\sin^2\\theta}=\\frac{\\pi}{a\\sqrt{a^2+1}}$）．$s=3/4$ で $1/\\sqrt{25/16}=\\boldsymbol{4/5}$．\n\n(4) $s\\to+0$ として $\\boldsymbol{1}$．$J_0$ は振動しつつ $x^{-1/2}$ で減衰するので，積分は条件収束する．"
+    "tex": "方針：母関数の $t^0$ の係数を取り出す・$|t|=1$ 上で考える，の2つが基本である．\n\n(1) $e^{xt/2}e^{-x/(2t)}=\\sum_{j,k}\\frac{(x/2)^{j+k}(-1)^k}{j!k!}t^{j-k}$．$t^0$ の係数は $j=k$ で $J_0(x)=\\sum_k\\frac{(-1)^k}{(k!)^2}\\left(\\frac x2\\right)^{2k}$．$x^4$ の係数は $\\frac{1}{4\\cdot16}=\\boldsymbol{\\frac1{64}}$．\n\n(2) $t=e^{i\\theta}$ で左辺は $e^{ix\\sin\\theta}=\\sum J_n(x)e^{in\\theta}$．これはフーリエ級数なので $J_n(x)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{i(x\\sin\\theta-n\\theta)}d\\theta$．$n=0$ で虚部は奇関数として消え $J_0(x)=\\frac1\\pi\\int_0^\\pi\\cos(x\\sin\\theta)d\\theta$．さらに $|e^{ix\\sin\\theta}|=1$ なのでパーセバルの等式から $\\sum_nJ_n(x)^2=\\frac1{2\\pi}\\int|e^{ix\\sin\\theta}|^2d\\theta=1$，$J_{-n}^2=J_n^2$ より $J_0^2+2\\sum_{n\\ge1}J_n^2=1$．特に $|J_0|\\le1$，$|J_n|\\le1/\\sqrt2$（$n\\ge1$）．\n\n(3) 積分表示を代入する．$|e^{-sx}\\cos(x\\sin\\theta)|\\le e^{-sx}$ で，$s>0$ なら右辺は $(0,\\infty)\\times(0,\\pi)$ で可積分だから，フビニの定理により積分の順序を交換できる．\n\\[ \\int_0^\\infty e^{-sx}\\cos(x\\sin\\theta)dx=\\frac{s}{s^2+\\sin^2\\theta}. \\]\n$\\frac1\\pi\\int_0^\\pi\\frac{s\\,d\\theta}{s^2+\\sin^2\\theta}=\\frac{s}{s\\sqrt{s^2+1}}=\\frac{1}{\\sqrt{1+s^2}}$（$\\int_0^\\pi\\frac{d\\theta}{a^2+\\sin^2\\theta}=\\frac{\\pi}{a\\sqrt{a^2+1}}$）．$s=3/4$ で $1/\\sqrt{25/16}=\\boldsymbol{4/5}$．\n\n(4) $s\\to+0$ として $\\boldsymbol{1}$．$J_0$ は振動しつつ $x^{-1/2}$ で減衰するので，積分は条件収束する．"
    }
   ],
   "idea": {
@@ -1061,6 +1061,64 @@
   }
  },
  {
+  "id": "OT-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OT-23",
+  "level": 4,
+  "minutes": 40,
+  "theme": "切りかえのある線形反復の収束",
+  "topic": "切りかえのある線形反復の収束",
+  "statement": {
+   "tex": "$A_1,A_2$ を実 $d$ 次正方行列とする．各 $k=0,1,2,\\dots$ で $\\sigma(k)\\in\\{1,2\\}$ を任意に選び，\n\\[x_{k+1}=A_{\\sigma(k)}x_k\\]\nで $\\mathbb{R}^d$ の点列を定める．$\\rho(A)$ は $A$ のスペクトル半径（複素数の固有値の絶対値の最大値）を表す．$\\sigma(k)$ がつねに一定なら，$x_k$ がすべての初期値について $0$ に収束するための必要十分条件が $\\rho(A_{\\sigma})<1$ であることは，よく知られている．\n\\begin{enumerate}\n\\item $A_1=\\begin{pmatrix}0&2\\\\0&0\\end{pmatrix}$，$A_2=\\begin{pmatrix}0&0\\\\2&0\\end{pmatrix}$ について，$\\rho(A_1)$，$\\rho(A_2)$，$\\rho(A_1A_2)$ をこの順に求めよ．また，$x_k$ が $0$ に収束しないような $\\sigma$ と $x_0$ を1組挙げよ．\n\\item $A_1,A_2$ がともに対称行列で $\\rho(A_1)<1$，$\\rho(A_2)<1$ ならば，どのような $\\sigma$ と $x_0$ についても $x_k\\to0$ であることを示せ．\n\\item 次の2つが同値であることを示せ．\n（ア）どのような $\\sigma$ と $x_0$ についても $x_k\\to0$．\n（イ）$\\mathbb{R}^d$ のノルム $\\mathcal N$ と定数 $\\theta<1$ で，$\\mathcal N(A_ix)\\le\\theta\\,\\mathcal N(x)$（$i=1,2$，$x\\in\\mathbb{R}^d$）となるものがある．\n\\item $A_1,A_2$ が（ア）をみたすとする．ある $\\delta>0$ があって，各成分の差がすべて $\\delta$ 未満であるような行列 $A_1',A_2'$ に取りかえても（ア）が成り立つことを示せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$，$0$，$4$．$\\sigma=2,1,2,1,\\dots$，$x_0=(1,0)^{\\mathsf T}$ で $x_{2j}=4^jx_0$ (2)(3)(4) 証明"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{問題の構造}　(1) は「$\\rho(A_i)<1$ なら，縮小を繰り返すのだから収束する」という直感が誤りであることを示す．$\\rho(A)<1$ でも，1回の反復でベクトルは伸びうる．伸びる方向が2つの行列で違っていれば，切りかえで伸びだけをつなげられる．(3) では，$\\sigma$ ごとにばらばらな収束の速さを，すべての $\\sigma$ に共通の評価に直すことが中心になる．\n\n(1) $A_1^2=A_2^2=O$ なので固有値は $0$ だけで，$\\rho(A_1)=\\boldsymbol{0}$，$\\rho(A_2)=\\boldsymbol{0}$．$A_1A_2=\\begin{pmatrix}4&0\\\\0&0\\end{pmatrix}$ なので $\\rho(A_1A_2)=\\boldsymbol{4}$．$\\sigma=2,1,2,1,\\dots$，$x_0=\\begin{pmatrix}1\\\\0\\end{pmatrix}$ とすると，$x_{2j}=(A_1A_2)^jx_0=4^jx_0$ となり，$0$ に収束しない．\n\n(2) $|\\cdot|$ をユークリッドノルム，$\\|A\\|=\\max_{|x|=1}|Ax|$ とする．対称行列 $A$ は直交行列で対角化できるから，正規直交な固有ベクトル $u_i$（固有値 $\\lambda_i$）により $x=\\sum c_iu_i$ と書いて $|Ax|^2=\\sum\\lambda_i^2c_i^2\\le\\rho(A)^2|x|^2$．よって $\\|A\\|\\le\\rho(A)$．$\\theta=\\max(\\rho(A_1),\\rho(A_2))<1$ とすると $|x_{k+1}|\\le\\theta|x_k|$ なので，$|x_k|\\le\\theta^k|x_0|\\to0$．\n\n(3) （イ）$\\Rightarrow$（ア）　$\\mathcal N(x_k)\\le\\theta^k\\mathcal N(x_0)\\to0$．有限次元ではノルムはすべて同値なので $x_k\\to0$．\n\n（ア）$\\Rightarrow$（イ）　$1,2$ の有限列 $w=(w_0,\\dots,w_{k-1})$ を長さ $k$ の語とよび，$A_w=A_{w_{k-1}}\\cdots A_{w_0}$ とおく（長さ $0$ の語では単位行列）．$\\sigma$ の最初の $k$ 個からなる語を $\\sigma|_k$ とすると $x_k=A_{\\sigma|_k}x_0$ である．\n\n\\textbf{第1段（長さの一様な上限）}　次を示す．ある $L$ があって，長さ $L$ のどの語 $w$ についても，$w$ の最初の $j$ 個からなる語 $w'$ で $1\\le j\\le L$，$\\|A_{w'}\\|\\le\\frac12$ となるものがある．\n\n最初の $j$ 個（$1\\le j\\le k$）からなる語 $w'$ がすべて $\\|A_{w'}\\|>\\frac12$ をみたす長さ $k$ の語 $w$ を「悪い語」とよぶ．悪い語の最初の部分（長さ $1$ 以上）も悪い語である．$L$ が存在しないとすると，どの長さにも悪い語がある．悪い語は無限個あるので，$\\sigma(0)\\in\\{1,2\\}$ を，$\\sigma(0)$ で始まる悪い語が無限個あるように選べる．同じように，$\\sigma(0),\\dots,\\sigma(j)$ で始まる悪い語が無限個あるように $\\sigma(j)$ を順に選べる（続きの選び方が2通りしかないから）．こうして得た $\\sigma$ の最初の部分はすべて悪い語なので，すべての $k\\ge1$ で $\\|A_{\\sigma|_k}\\|>\\frac12$．ところが（ア）を $x_0=e_1,\\dots,e_d$（標準基底）に使うと，$A_{\\sigma|_k}$ の各列が $0$ に収束し，$\\|A_{\\sigma|_k}\\|\\to0$ となる．これは矛盾である．\n\n\\textbf{第2段（指数的な減衰）}　長さ $L$ 未満の語 $w$ についての $\\|A_w\\|$ の最大値を $C$ とする（語は有限個．長さ $0$ の語があるので $C\\ge1$）．長さ $k$ の語 $w$ を，先頭から，第1段の部分語（長さ $1$ 以上 $L$ 以下で，積のノルムが $\\frac12$ 以下）で次々に切り取り，残りの長さが $L$ 未満になったら止める．切り取った回数を $q$ とすると $qL+L>k$，すなわち $q>\\frac kL-1$ なので\n\\[\\|A_w\\|\\le C\\cdot2^{-q}\\le2C\\,\\eta^k,\\qquad\\eta=2^{-1/L}<1.\\]\n\n\\textbf{第3段（ノルムの構成）}　$\\theta=\\eta$ とし，\n\\[\\mathcal N(x)=\\sup_{k\\ge0}\\ \\max_{w\\text{ は長さ }k}\\ \\theta^{-k}|A_wx|\\]\nとおく．第2段により $\\mathcal N(x)\\le2C|x|<\\infty$，$k=0$ の項から $\\mathcal N(x)\\ge|x|$．ノルム $x\\mapsto\\theta^{-k}|A_wx|$ や半ノルムの上限なので，$\\mathcal N(\\lambda x)=|\\lambda|\\mathcal N(x)$ と三角不等式が成り立ち，$\\mathcal N(x)\\ge|x|$ から $\\mathcal N(x)=0$ なら $x=0$．よって $\\mathcal N$ はノルムである．$A_wA_i$ は，$i$ のあとに $w$ を並べた長さ $k+1$ の語の積だから\n\\[\\mathcal N(A_ix)=\\sup_{k,w}\\theta^{-k}|A_wA_ix|=\\theta\\sup_{k,w}\\theta^{-(k+1)}|A_wA_ix|\\le\\theta\\,\\mathcal N(x).\\]\nこれで（イ）が示された．\n\n(4) (3) により（イ）のノルム $\\mathcal N$ と $\\theta<1$ をとる．行列 $E$ に対し $\\|E\\|_{\\mathcal N}=\\max_{\\mathcal N(x)=1}\\mathcal N(Ex)$ とおくと，これは行列の空間（有限次元）のノルムなので，ある $M>0$ で $\\|E\\|_{\\mathcal N}\\le M\\max_{i,j}|E_{ij}|$ となる．$\\delta>0$ を $\\theta':=\\theta+M\\delta<1$ となるようにとる．$A_i'$ と $A_i$ の成分の差がすべて $\\delta$ 未満なら\n\\[\\mathcal N(A_i'x)\\le\\mathcal N(A_ix)+\\mathcal N((A_i'-A_i)x)\\le(\\theta+M\\delta)\\mathcal N(x)=\\theta'\\mathcal N(x).\\]\nよって $A_1',A_2'$ は（イ）をみたし，(3) により（ア）をみたす．\n\n\\textbf{得られたこと}　（ア）は「すべての無限列 $\\sigma$ について」の条件で，直接には確かめにくく，行列を少し動かしたときに保たれるかどうかも見えない．（イ）は1つのノルムについての不等式なので，(4) がすぐに出る．(2) は，対称行列ではユークリッドノルムが共通の $\\mathcal N$ になることを述べている．行列が3個以上の有限個でも，証明はそのまま通用する（語の続きの選び方が有限個であればよい）．"
+   }
+  ],
+  "idea": {
+   "tex": "1つの行列なら固有値だけで収束が決まるが，切りかえがあると，2つの行列を\\textbf{同時に}縮小にするノルムがあるかどうかで決まる．$\\sigma$ ごとの収束から $\\sigma$ によらない評価を引き出すところに，選択の列の空間のコンパクト性を使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0 ; 0 ; 4\n(2) 記述：対称行列ではユークリッドノルムの作用素ノルムが ρ に等しいので，θ=max(ρ(A_1),ρ(A_2))<1 として |x_k|≤θ^k|x_0|．\n(3) 記述：(イ⇒ア) N(x_k)≤θ^k N(x_0)．(ア⇒イ) どの σ でも積のノルムがいつか 1/2 以下になる．ケーニヒの補題から，その長さは σ によらず L 以下にとれ，長さ k の積のノルムは C'η^k 以下（η<1）．η≤θ<1 として N(x)=sup θ^{-k}|長さ k の積・x| とおく．\n(4) 記述：(イ) のノルムで A_i' の作用素ノルムは θ+（差の作用素ノルム）以下で，差が小さければ 1 未満．"
+  },
+  "technique_main": "iteration-convergence-rate",
+  "technique_support": [
+   "finite-to-infinite-compactness",
+   "counterexample-design",
+   "la-spectral-decomposition"
+  ],
+  "methods": [],
+  "tags": [
+   "スペクトル半径",
+   "反復法",
+   "作用素ノルム",
+   "縮小写像",
+   "コンパクト性",
+   "行列の積"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OT-APM-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1079,11 +1137,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $Ew''=Eu''+iEv''=(-v-1)+iu=i(u+iv)-1=iw-1$．$\\lambda^2=\\frac{(1+i)^2}{2E}=\\frac iE$ より $w''-\\lambda^2w=-\\frac1E$．特解 $w_p=\\frac1{\\lambda^2E}=-i$．境界条件が $z\\mapsto-z$ で対称なので（解の一意性より）$w$ は偶関数で $w=-i+C\\cosh\\lambda z$．$w(\\pm\\frac12)=0$ より $C=\\frac i{\\cosh(\\lambda/2)}$（$\\lambda/2$ は純虚数でないので $\\cosh(\\lambda/2)\\neq0$）：\n\\[w(z)=-i\\left(1-\\frac{\\cosh\\lambda z}{\\cosh(\\lambda/2)}\\right).\\]\n\n(2) $\\int_{-1/2}^{1/2}\\cosh\\lambda z\\,dz=\\frac2\\lambda\\sinh\\frac\\lambda2$ より $Q(E)=\\boldsymbol{-i\\left(1-\\frac2\\lambda\\tanh\\frac\\lambda2\\right)}$．\n\n(3) $E\\to\\infty$ で $\\lambda\\to0$．$\\frac2\\lambda\\tanh\\frac\\lambda2=1-\\frac{\\lambda^2}{12}+\\frac{\\lambda^4}{120}-\\cdots$ より\n\\[Q=-i\\left(\\frac{\\lambda^2}{12}-\\frac{\\lambda^4}{120}+\\cdots\\right)=-i\\cdot\\frac{i}{12E}+O(E^{-2})=\\frac1{12E}+O(E^{-2}),\\]\n$\\lim EQ=\\boldsymbol{\\frac1{12}}$．（$E$ が大きいと回転の効果が弱く，$u\\approx\\frac1{2E}(\\frac14-z^2)$ の Poiseuille 流になる．）\n\n(4) $E\\to+0$ で $\\mathrm{Re}\\,\\lambda=\\frac1{\\sqrt{2E}}\\to\\infty$，$\\tanh\\frac\\lambda2=1+O(e^{-\\mathrm{Re}\\lambda})$．よって\n\\[Q=-i+\\frac{2i}\\lambda+o(\\sqrt E),\\qquad\\frac{2i}\\lambda=\\frac{2i\\sqrt{2E}}{1+i}=\\sqrt{2E}(1+i),\\]\n$\\lim\\frac{Q+i}{\\sqrt E}=\\boldsymbol{\\sqrt2(1+i)}$．（主流は $v$ 方向の地衡流 $-i$ で，厚さ $\\sqrt E$ の Ekman 層が $\\sqrt E$ のオーダーの補正を与える．）"
+    "tex": "(1) $Ew''=Eu''+iEv''=(-v-1)+iu=i(u+iv)-1=iw-1$．$\\lambda^2=\\frac{(1+i)^2}{2E}=\\frac iE$ より $w''-\\lambda^2w=-\\frac1E$．特解 $w_p=\\frac1{\\lambda^2E}=-i$．一般解は $w=-i+C\\cosh\\lambda z+D\\sinh\\lambda z$．$w(\\frac12)-w(-\\frac12)=2D\\sinh\\frac\\lambda2=0$ で，$\\mathrm{Re}\\,\\lambda\\neq0$ より $\\sinh\\frac\\lambda2\\neq0$ だから $D=0$．$w(\\pm\\frac12)=0$ より $C=\\frac i{\\cosh(\\lambda/2)}$（$\\lambda/2$ は純虚数でないので $\\cosh(\\lambda/2)\\neq0$）：\n\\[w(z)=-i\\left(1-\\frac{\\cosh\\lambda z}{\\cosh(\\lambda/2)}\\right).\\]\n\n(2) $\\int_{-1/2}^{1/2}\\cosh\\lambda z\\,dz=\\frac2\\lambda\\sinh\\frac\\lambda2$ より $Q(E)=\\boldsymbol{-i\\left(1-\\frac2\\lambda\\tanh\\frac\\lambda2\\right)}$．\n\n(3) $E\\to\\infty$ で $\\lambda\\to0$．$\\frac2\\lambda\\tanh\\frac\\lambda2=1-\\frac{\\lambda^2}{12}+\\frac{\\lambda^4}{120}-\\cdots$ より\n\\[Q=-i\\left(\\frac{\\lambda^2}{12}-\\frac{\\lambda^4}{120}+\\cdots\\right)=-i\\cdot\\frac{i}{12E}+O(E^{-2})=\\frac1{12E}+O(E^{-2}),\\]\n$\\lim EQ=\\boldsymbol{\\frac1{12}}$．（$E$ が大きいと回転の効果が弱く，$u\\approx\\frac1{2E}(\\frac14-z^2)$ の Poiseuille 流になる．）\n\n(4) $E\\to+0$ で $\\mathrm{Re}\\,\\lambda=\\frac1{\\sqrt{2E}}\\to\\infty$，$\\tanh\\frac\\lambda2=1+O(e^{-\\mathrm{Re}\\lambda})$．よって\n\\[Q=-i+\\frac{2i}\\lambda+o(\\sqrt E),\\qquad\\frac{2i}\\lambda=\\frac{2i\\sqrt{2E}}{1+i}=\\sqrt{2E}(1+i),\\]\n$\\lim\\frac{Q+i}{\\sqrt E}=\\boldsymbol{\\sqrt2(1+i)}$．（主流は $v$ 方向の地衡流 $-i$ で，厚さ $\\sqrt E$ の Ekman 層が $\\sqrt E$ のオーダーの補正を与える．）"
    }
   ],
   "idea": {
-   "tex": "(1) $Ew''=Eu''+iEv''=(-v-1)+iu=i(u+iv)-1=iw-1$．$\\lambda^2=\\frac{(1+i)^2}{2E}=\\frac iE$ より $w''-\\lambda^2w=-\\frac1E$．特解 $w_p=\\frac1{\\lambda^2E}=-i$．境界条件が $z\\mapsto-z$ で対称なので（解の一意性より）$w$ は偶関数で $w=-i+C\\cosh\\lambda z$．$w(\\pm\\frac12)=0$ より $C=\\frac i{\\cosh(\\lambda/2)}$（$\\lambda/2$ は純虚数でないので $\\cosh(\\lambda/2)\\neq0$）：\n\\[w(z)=-i\\left(1-\\frac{\\cosh\\lambda z}{\\cosh(\\lambda/2)}\\right).\\]\n\n(2) $\\int_{-1/2}^{1/2}\\cosh\\lambda z\\,dz=\\frac2\\lambda\\sinh\\frac\\lambda2$ より $Q(E)=\\boldsymbol{-i\\left(1-\\frac2\\lambda\\tanh\\frac\\lambda2\\right)}$．\n\n(3) $E\\to\\infty$ で $\\lambda\\to0$．$\\frac2\\lambda\\tanh\\frac\\lambda2=1-\\frac{\\lambda^2}{12}+\\frac{\\lambda^4}{120}-\\cdots$ より\n\\[Q=-i\\left(\\frac{\\lambda^2}{12}-\\frac{\\lambda^4}{120}+\\cdots\\right)=-i\\cdot\\frac{i}{12E}+O(E^{-2})=\\frac1{12E}+O(E^{-2}),\\]\n$\\lim EQ=\\boldsymbol{\\frac1{12}}$．（$E$ が大きいと回転の効果が弱く，$u\\approx\\frac1{2E}(\\frac14-z^2)$ の Poiseuille 流になる．）\n\n(4) $E\\to+0$ で $\\mathrm{Re}\\,\\lambda=\\frac1{\\sqrt{2E}}\\to\\infty$，$\\tanh\\frac\\lambda2=1+O(e^{-\\mathrm{Re}\\lambda})$．よって\n\\[Q=-i+\\frac{2i}\\lambda+o(\\sqrt E),\\qquad\\frac{2i}\\lambda=\\frac{2i\\sqrt{2E}}{1+i}=\\sqrt{2E}(1+i),\\]\n$\\lim\\frac{Q+i}{\\sqrt E}=\\boldsymbol{\\sqrt2(1+i)}$．（主流は $v$ 方向の地衡流 $-i$ で，厚さ $\\sqrt E$ の Ekman 層が $\\sqrt E$ のオーダーの補正を与える．）"
+   "tex": "2つの方程式を $w=u+iv$ でまとめると，定数係数の線形微分方程式1つになる．$E$ が大きいときは $\\lambda\\to0$，小さいときは $\\operatorname{Re}\\lambda\\to\\infty$ なので，流量の漸近形は $\\tanh$ の，原点での展開と無限遠での極限から読み取れる．"
   },
   "methods": [],
   "tags": [
@@ -1739,23 +1797,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 40,
-  "theme": "ガウスパルスで駆動される調和振動子の遷移確率（ポアソン分布）",
-  "topic": "ガウスパルスで駆動される調和振動子の遷移確率（ポアソン分布）",
+  "theme": "外力を受ける調和振動子",
+  "topic": "外力を受ける調和振動子",
   "statement": {
-   "tex": "$\\hbar=1$ とし，$H(t)=\\omega a^\\dagger a+f(t)(a+a^\\dagger)$，$f(t)=F_0e^{-t^2/\\tau^2}$ とする．$t=-\\infty$ で基底状態 $|0\\rangle$ にあった系が $t=+\\infty$ で $|n\\rangle$ にある確率 $P_n$ を求めよ．（相互作用描像の時間発展演算子が変位演算子と位相の積になることを用いてよい．）"
+   "tex": "$\\hbar=1$ とする．$a,a^\\dagger$ を，$[a,a^\\dagger]=1$ をみたす消滅演算子と生成演算子，$|0\\rangle$ を，$a|0\\rangle=0$ となる長さ $1$ の状態，$|n\\rangle=\\dfrac{(a^\\dagger)^n}{\\sqrt{n!}}|0\\rangle$ とする．$\\omega>0$ とし，$f(t)$ を実数値の連続関数，$H(t)=\\omega a^\\dagger a+f(t)(a+a^\\dagger)$ とする．$[a,(a^\\dagger)^n]=n(a^\\dagger)^{n-1}$ を用いてよく，級数は項別に計算してよい．(2)(3)(4) では，$F,\\sigma>0$，$f(t)=Fe^{-t^2/\\sigma^2}$ とし，(1) で求めた状態で $t_0\\to-\\infty$，$t\\to\\infty$ とした極限を考える．$\\displaystyle\\int_{-\\infty}^\\infty e^{-t^2/\\sigma^2+i\\omega t}dt=\\sqrt\\pi\\,\\sigma e^{-\\omega^2\\sigma^2/4}$ を用いてよい．\n\\begin{enumerate}\n\\item $\\zeta(t),\\gamma(t)$ を複素数値の $C^1$ 級関数とする．$|\\Psi(t)\\rangle=\\gamma(t)e^{\\zeta(t)a^\\dagger}|0\\rangle$ が $i\\dfrac d{dt}|\\Psi(t)\\rangle=H(t)|\\Psi(t)\\rangle$ をみたすための，$\\zeta,\\gamma$ の微分方程式を求めよ．また，時刻 $t_0$ で $|\\Psi(t_0)\\rangle=|0\\rangle$ のとき，$\\zeta(t)$ を積分で表せ．\n\\item 時刻 $t$ に状態 $|n\\rangle$ が観測される確率 $|\\langle n|\\Psi(t)\\rangle|^2$ の極限 $P_n$ を求めよ．\n\\item $\\displaystyle\\sum_{n=0}^\\infty\\omega nP_n$ を求めよ．また，$F$ と $\\omega$ を固定して $\\sigma$ を動かすとき，これが最大となる $\\sigma$ を求めよ．\n\\item $G>0$ を固定し，$F=\\dfrac G{\\sqrt\\pi\\,\\sigma}$ とする．$\\sigma\\to+0$ のときと，$\\sigma\\to\\infty$ のときの $P_0$ の極限を，それぞれ求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "$P_n=e^{-|\\alpha|^2}\\dfrac{|\\alpha|^{2n}}{n!}$，$|\\alpha|=\\sqrt\\pi\\,F_0\\tau\\,e^{-\\omega^2\\tau^2/4}$"
+   "tex": "(1) $i\\zeta^\\prime=\\omega\\zeta+f$，$i\\gamma^\\prime=f\\zeta\\gamma$，$\\zeta(t)=-i\\displaystyle\\int_{t_0}^te^{-i\\omega(t-s)}f(s)ds$ (2) $P_n=e^{-\\nu}\\dfrac{\\nu^n}{n!}$，$\\nu=\\pi F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}$ (3) $\\omega\\nu=\\pi\\omega F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}$，$\\sigma=\\dfrac{\\sqrt2}\\omega$ (4) $\\sigma\\to+0$ のとき $e^{-G^2}$，$\\sigma\\to\\infty$ のとき $1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "相互作用描像で $V_I(t)=f(t)(ae^{-i\\omega t}+a^\\dagger e^{i\\omega t})$．$[V_I(t),V_I(s)]$ は c 数なのでマグヌス展開は2次で止まり，$U_I=e^{i\\phi}D(\\alpha)$，$\\alpha=-i\\int f(t)e^{i\\omega t}dt$．\n$\\int e^{-t^2/\\tau^2+i\\omega t}dt=\\sqrt\\pi\\tau e^{-\\omega^2\\tau^2/4}$．\n$D(\\alpha)|0\\rangle$ はコヒーレント状態で $|\\langle n|\\alpha\\rangle|^2=e^{-|\\alpha|^2}|\\alpha|^{2n}/n!$．"
+    "tex": "(1) $|\\zeta)=e^{\\zeta a^\\dagger}|0\\rangle=\\sum_n\\frac{\\zeta^n}{n!}(a^\\dagger)^n|0\\rangle$ と書く．$a(a^\\dagger)^n|0\\rangle=n(a^\\dagger)^{n-1}|0\\rangle$ なので，$a|\\zeta)=\\zeta|\\zeta)$ である．よって\n\\[H|\\Psi\\rangle=\\gamma\\{(\\omega\\zeta+f)a^\\dagger+f\\zeta\\}|\\zeta),\\qquad i\\frac d{dt}|\\Psi\\rangle=\\{i\\gamma'+i\\gamma\\zeta'a^\\dagger\\}|\\zeta)\\]\nである．$|\\zeta)$ と $a^\\dagger|\\zeta)$ は1次独立（$|0\\rangle$ の係数は $1$ と $0$ で，$a^\\dagger|\\zeta)\\ne0$）なので，$\\gamma\\ne0$ のもとで，方程式は\n\\[\\boldsymbol{i\\zeta'=\\omega\\zeta+f,\\qquad i\\gamma'=f\\zeta\\gamma}\\]\nである．（$\\gamma$ は，1点で $0$ なら恒等的に $0$ で，$|\\Psi\\rangle=0$ となるので除く．）$|\\Psi(t_0)\\rangle=|0\\rangle$ から $\\zeta(t_0)=0$，$\\gamma(t_0)=1$ である．$(e^{i\\omega t}\\zeta)'=-ie^{i\\omega t}f$ を積分して\n\\[\\boldsymbol{\\zeta(t)=-i\\int_{t_0}^te^{-i\\omega(t-s)}f(s)ds}.\\]\n\n(2) $|\\Psi(t)\\rangle=\\gamma\\sum_n\\frac{\\zeta^n}{\\sqrt{n!}}|n\\rangle$ で，$|n\\rangle$ は正規直交系なので，$|\\langle n|\\Psi(t)\\rangle|^2=|\\gamma|^2\\frac{|\\zeta|^{2n}}{n!}$ である．$H(t)$ はエルミートなので，長さは一定で $1$ である．実際，$\\frac d{dt}\\log|\\gamma|^2=2\\operatorname{Re}(-if\\zeta)=2f\\operatorname{Im}\\zeta$ と $\\frac d{dt}|\\zeta|^2=2\\operatorname{Re}(\\overline\\zeta\\zeta')=2\\operatorname{Re}(-if\\overline\\zeta)=-2f\\operatorname{Im}\\zeta$ から，$|\\gamma|^2e^{|\\zeta|^2}$ は一定で $1$ である．よって，$|\\langle n|\\Psi(t)\\rangle|^2=e^{-|\\zeta|^2}\\frac{|\\zeta|^{2n}}{n!}$ である．\n\n$|\\zeta(t)|=\\left|\\int_{t_0}^te^{i\\omega s}f(s)ds\\right|$ は，$t_0\\to-\\infty$，$t\\to\\infty$ で $\\sqrt\\pi F\\sigma e^{-\\omega^2\\sigma^2/4}$ に収束するので\n\\[\\boldsymbol{P_n=e^{-\\nu}\\frac{\\nu^n}{n!},\\qquad\\nu=\\pi F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}}.\\]\n\n(3) $P_n$ は平均 $\\nu$ のポアソン分布なので，和は $\\boldsymbol{\\omega\\nu=\\pi\\omega F^2\\sigma^2e^{-\\omega^2\\sigma^2/2}}$ である．$w=\\sigma^2$ とすると，$we^{-\\omega^2w/2}$ の導関数は $\\left(1-\\frac{\\omega^2w}2\\right)e^{-\\omega^2w/2}$ で，$w=\\frac2{\\omega^2}$ で最大となる．よって，$\\boldsymbol{\\sigma=\\frac{\\sqrt2}\\omega}$ である．\n\n(4) $\\nu=G^2e^{-\\omega^2\\sigma^2/2}$，$P_0=e^{-\\nu}$ である．$\\sigma\\to+0$ のとき $\\nu\\to G^2$ なので，$P_0\\to\\boldsymbol{e^{-G^2}}$ である．$\\sigma\\to\\infty$ のとき $\\nu\\to0$ なので，$P_0\\to\\boldsymbol1$ である．（外力の時間についての積分は $G$ で一定であるが，ゆっくり変わる外力のもとでは，はじめの状態 $|0\\rangle$ に戻る確率が $1$ に近づく．）"
    }
   ],
   "idea": {
-   "tex": "相互作用描像で $V_I(t)=f(t)(ae^{-i\\omega t}+a^\\dagger e^{i\\omega t})$．$[V_I(t),V_I(s)]$ は c 数なのでマグヌス展開は2次で止まり，$U_I=e^{i\\phi}D(\\alpha)$，$\\alpha=-i\\int f(t)e^{i\\omega t}dt$．\n$\\int e^{-t^2/\\tau^2+i\\omega t}dt=\\sqrt\\pi\\tau e^{-\\omega^2\\tau^2/4}$．\n$D(\\alpha)|0\\rangle$ はコヒーレント状態で $|\\langle n|\\alpha\\rangle|^2=e^{-|\\alpha|^2}|\\alpha|^{2n}/n!$．"
+   "tex": "(1) では，$ae^{\\zeta a^\\dagger}|0\\rangle=\\zeta e^{\\zeta a^\\dagger}|0\\rangle$ を示し，$e^{\\zeta a^\\dagger}|0\\rangle$ と $a^\\dagger e^{\\zeta a^\\dagger}|0\\rangle$ の係数を比べる．(2) では，$|\\Psi(t)\\rangle$ の長さが一定であることを使う．"
   },
   "methods": [],
   "tags": [
@@ -2209,23 +2267,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 45,
-  "theme": "ロバートソンの不確定性関係 $\\Delta A\\Delta B\\ge\\frac12|\\langle C\\rangle|$：パウリ行列で等号，有限次元では $[A,B]=i\\lambda I$ 不可能（トレース），位置と運動量でガウス関数が等号",
-  "topic": "ロバートソンの不確定性関係 $\\Delta A\\Delta B\\ge\\frac12|\\langle C\\rangle|$：パウリ行列で等号，有限次元では $[A,B]=i\\lambda I$ 不可能（トレース），位置と運動量でガウス関数が等号",
+  "theme": "不確定性関係",
+  "topic": "不確定性関係",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item エルミート行列 $A,B$ と $[A,B]=iC$ について，単位ベクトル $v$ で $\\Delta_vA\\cdot\\Delta_vB\\ge\\frac12|\\langle Cv,v\\rangle|$ を示せ．\n  \\item $A=\\sigma_x$，$B=\\sigma_y$（$C=2\\sigma_z$），$v=e_1$ で両辺を計算し等号を確かめよ．\n  \\item 有限次元では $C=\\lambda I$（$\\lambda\\neq0$）となりえないことを示せ．\n  \\item $L^2(\\mathbb R)$ の $x$ と $-i\\frac d{dx}$ でガウス関数 $\\pi^{-1/4}e^{-x^2/2}$ が $\\Delta x\\Delta p=\\frac12$ を達成することを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\langle u,v\\rangle$ を，$u$ について線形な，エルミート内積とする．エルミート行列 $A$ と単位ベクトル $v$ に対し，$\\langle A\\rangle_v=\\langle Av,v\\rangle$，$\\Delta_vA=\\|Av-\\langle A\\rangle_vv\\|$ とおく．\n\\begin{enumerate}\n\\item エルミート行列 $A,B$ について，$AB-BA=iC$ とおく．どの単位ベクトル $v$ についても，$\\Delta_vA\\,\\Delta_vB\\ge\\dfrac12|\\langle Cv,v\\rangle|$ であることを示せ．\n\\item $\\sigma_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，$\\sigma_2=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix}$ とする．$A=\\sigma_1$，$B=\\sigma_2$ のとき，(1) の等号が成り立つような単位ベクトル $v=\\begin{pmatrix}\\alpha\\\\\\beta\\end{pmatrix}\\in\\mathbb C^2$ の条件を，$\\alpha,\\beta$ で表せ．\n\\item $A,B$ を，$\\{0\\}$ でないヒルベルト空間 $\\mathcal H$ の上の有界線形作用素，$\\lambda$ を $0$ でない複素数，$I$ を恒等作用素とする．$AB-BA=\\lambda I$ となることはないことを示せ．\n\\item $\\mathcal S$ を，$\\mathbb R$ の上の複素数値の急減少関数の全体とし，$\\|f\\|^2=\\displaystyle\\int_{-\\infty}^\\infty|f|^2dx$ とする．$f\\in\\mathcal S$ について，$\\|xf\\|\\,\\|f^\\prime\\|\\ge\\dfrac12\\|f\\|^2$ であることを示し，等号が成り立つ $f$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) コーシー＝シュワルツ　(2) $\\Delta\\sigma_x=\\Delta\\sigma_y=1$，右辺 $1$　(3) $\\mathrm{tr}[A,B]=0$　(4) $\\Delta x=\\Delta p=\\frac1{\\sqrt2}$"
+   "tex": "(1)(3) 証明 (2) $\\bar\\alpha\\beta$ が実数か純虚数（$0$ を含む） (4) 証明，$f(x)=Ce^{-cx^2}$（$C\\in\\mathbb C$，$c>0$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A_0=A-a$，$B_0=B-b$ で $\\langle[A_0,B_0]v,v\\rangle=2i\\,\\mathrm{Im}\\langle B_0v,A_0v\\rangle$．\n(2) $\\langle\\sigma_xe_1,e_1\\rangle=0$，$\\sigma_x^2=I$．"
+    "tex": "(1) $A_0=A-\\langle A\\rangle_vI$，$B_0=B-\\langle B\\rangle_vI$ とおく．$\\langle A\\rangle_v,\\langle B\\rangle_v$ は実数なので，$A_0,B_0$ はエルミート行列で，$A_0B_0-B_0A_0=iC$．よって\n\\[i\\langle Cv,v\\rangle=\\langle A_0B_0v,v\\rangle-\\langle B_0A_0v,v\\rangle=\\langle B_0v,A_0v\\rangle-\\langle A_0v,B_0v\\rangle=2i\\operatorname{Im}\\langle B_0v,A_0v\\rangle.\\]\nしたがって，$\\frac12|\\langle Cv,v\\rangle|=|\\operatorname{Im}\\langle B_0v,A_0v\\rangle|\\le\\|A_0v\\|\\|B_0v\\|=\\Delta_vA\\,\\Delta_vB$．\n\n(2) $\\sigma_1\\sigma_2-\\sigma_2\\sigma_1=2i\\sigma_3$，$\\sigma_3=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ なので，$C=2\\sigma_3$．$n_j=\\langle\\sigma_jv,v\\rangle$（$j=1,2,3$）とおくと\n\\[n_1=2\\operatorname{Re}(\\bar\\alpha\\beta),\\quad n_2=2\\operatorname{Im}(\\bar\\alpha\\beta),\\quad n_3=|\\alpha|^2-|\\beta|^2\\]\nで，$n_1^2+n_2^2+n_3^2=4|\\alpha|^2|\\beta|^2+(|\\alpha|^2-|\\beta|^2)^2=(|\\alpha|^2+|\\beta|^2)^2=1$．$\\sigma_j^2=I$ から，$(\\Delta_v\\sigma_j)^2=\\|\\sigma_jv\\|^2-n_j^2=1-n_j^2$．等号の条件は $(1-n_1^2)(1-n_2^2)=n_3^2=1-n_1^2-n_2^2$，すなわち $n_1n_2=0$ である．よって，$\\boldsymbol{\\bar\\alpha\\beta}$ \\textbf{が実数か純虚数}（$0$ を含む）であることが条件である．\n\n(3) $AB-BA=\\lambda I$ とする．正の整数 $n$ について $AB^n-B^nA=n\\lambda B^{n-1}$ であることを，帰納法で示す．$n=1$ では仮定で，$n$ で成り立てば\n\\[AB^{n+1}-B^{n+1}A=(AB^n-B^nA)B+B^n(AB-BA)=n\\lambda B^n+\\lambda B^n=(n+1)\\lambda B^n.\\]\nノルムをとると\n\\[n|\\lambda|\\|B^{n-1}\\|\\le2\\|A\\|\\|B^n\\|\\le2\\|A\\|\\|B\\|\\|B^{n-1}\\|.\\]\n$n|\\lambda|>2\\|A\\|\\|B\\|$ となる $n$ では，$\\|B^{n-1}\\|=0$，すなわち $B^{n-1}=0$ である．$B^m=0$ となる最小の整数 $m\\ge0$ をとると，$\\mathcal H\\ne\\{0\\}$ から $B^0=I\\ne0$ なので $m\\ge1$ で，$0=AB^m-B^mA=m\\lambda B^{m-1}$ から $B^{m-1}=0$．これは $m$ の最小性に反する．\n\n(4) $f\\in\\mathcal S$ なので，$x|f|^2$ は $x\\to\\pm\\infty$ で $0$ に近づき，部分積分により\n\\[\\|f\\|^2=-\\int_{-\\infty}^\\infty x(f\\bar f)'dx=-2\\operatorname{Re}\\int_{-\\infty}^\\infty f'\\cdot x\\bar f\\,dx\\le2\\|f'\\|\\|xf\\|.\\]\n\n$f\\ne0$ で等号が成り立つとする．$xf\\ne0$ なので，コーシー・シュワルツの不等式の等号の条件から，$f'=\\kappa xf$ となる $\\kappa\\in\\mathbb C$ がある．このとき，$-\\operatorname{Re}\\int f'\\cdot x\\bar f\\,dx=-\\operatorname{Re}\\kappa\\,\\|xf\\|^2$ が $\\|f'\\|\\|xf\\|=|\\kappa|\\|xf\\|^2$ に等しいので，$-\\operatorname{Re}\\kappa=|\\kappa|$，すなわち $\\kappa$ は $0$ 以下の実数である．$f'=\\kappa xf$ を解いて $f=Ce^{\\kappa x^2/2}$ で，$f\\in\\mathcal S$ だから $\\kappa<0$．$c=-\\frac\\kappa2>0$ とすると，$f=Ce^{-cx^2}$．逆に，この $f$ は $\\mathcal S$ に属し，$f'=-2cxf$ だから，上の不等式で等号が成り立つ．$f=0$ も，$C=0$ として含まれる．よって，$\\boldsymbol{f(x)=Ce^{-cx^2}}$（$C\\in\\mathbb C$，$c>0$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $A_0=A-a$，$B_0=B-b$ で $\\langle[A_0,B_0]v,v\\rangle=2i\\,\\mathrm{Im}\\langle B_0v,A_0v\\rangle$．\n(2) $\\langle\\sigma_xe_1,e_1\\rangle=0$，$\\sigma_x^2=I$．"
+   "tex": "(1)(4) では，コーシー・シュワルツの不等式を使う．(3) では，$AB^n-B^nA$ を計算し，ノルムを比べる．"
   },
   "methods": [],
   "tags": [
@@ -2350,23 +2408,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 45,
-  "theme": "1+1 次元実クライン＝ゴルドン場の正準量子化：周期境界の箱で $\\varphi=\\sum\\frac1{\\sqrt{2\\omega_kL}}(a_ke^{ikx}+a_k^\\dagger e^{-ikx})$，$[a_k,a_l^\\dagger]=\\delta_{kl}$ から $[\\varphi(x),\\pi(y)]=i\\delta(x-y)$",
-  "topic": "1+1 次元実クライン＝ゴルドン場の正準量子化：周期境界の箱で $\\varphi=\\sum\\frac1{\\sqrt{2\\omega_kL}}(a_ke^{ikx}+a_k^\\dagger e^{-ikx})$，$[a_k,a_l^\\dagger]=\\delta_{kl}$ から $[\\varphi(x),\\pi(y)]=i\\delta(x-y)$",
+  "theme": "箱の中の実スカラー場の量子化",
+  "topic": "箱の中の実スカラー場の量子化",
   "statement": {
-   "tex": "周期 $L$ の 1 次元空間で実スカラー場のラグランジアン密度 $\\mathcal L=\\frac12(\\dot\\varphi^2-\\varphi'^2-m^2\\varphi^2)$ を考える．\n\\begin{enumerate}\n  \\item 運動方程式と共役運動量 $\\pi=\\dot\\varphi$ を求めよ．\n  \\item $\\varphi(t,x)=\\sum_k\\frac1{\\sqrt{2\\omega_kL}}(a_ke^{-i\\omega_kt+ikx}+a_k^\\dagger e^{i\\omega_kt-ikx})$（$k\\in\\frac{2\\pi}L\\mathbb Z$，$\\omega_k=\\sqrt{k^2+m^2}$）とおき，$[a_k,a_l^\\dagger]=\\delta_{kl}$ から同時刻交換関係 $[\\varphi(x),\\pi(y)]=i\\delta_L(x-y)$ を導け．\n  \\item ハミルトニアンが $\\sum\\omega_k(a_k^\\dagger a_k+\\frac12)$ となることを示せ．\n\\end{enumerate}"
+   "tex": "$L>0$，$\\mu>0$ とし，周期 $L$ の1次元の空間の上の実スカラー場 $\\varphi(t,x)$ で，ラグランジアン密度が $\\dfrac12(\\varphi_t^2-\\varphi_x^2-\\mu^2\\varphi^2)$ であるものを考える（$\\hbar=c=1$，添字は偏微分）．$k\\in\\dfrac{2\\pi}L\\mathbb Z$ に対し $\\omega_k=\\sqrt{k^2+\\mu^2}$ とし，$a_k$ とその共役 $a_k^\\dagger$ は $[a_k,a_l^\\dagger]=\\delta_{kl}$，$[a_k,a_l]=0$ をみたすとする．$\\Lambda>0$ に対し\n\\[\\varphi_\\Lambda(t,x)=\\sum_{|k|\\le\\Lambda}\\frac1{\\sqrt{2\\omega_kL}}\\left(a_ke^{-i\\omega_kt+ikx}+a_k^\\dagger e^{i\\omega_kt-ikx}\\right),\\qquad\\pi_\\Lambda=\\frac{\\partial\\varphi_\\Lambda}{\\partial t}\\]\nとおく．周期 $L$ の $C^\\infty$ 級の関数 $g$ のフーリエ級数は，項別に何回微分しても，一様に絶対収束することを用いてよい．\n\\begin{enumerate}\n\\item もとの場の運動方程式と，$\\varphi$ に共役な運動量を求めよ．また，$\\varphi_\\Lambda$ がその運動方程式をみたすことを示せ．\n\\item $[\\varphi_\\Lambda(t,x),\\pi_\\Lambda(t,y)]$ を，$|k|\\le\\Lambda$ をみたす $k$ についての和で表せ．また，周期 $L$ の $C^\\infty$ 級の関数 $g$ に対し，$\\displaystyle\\lim_{\\Lambda\\to\\infty}\\int_0^L[\\varphi_\\Lambda(t,x),\\pi_\\Lambda(t,y)]g(y)dy$ を求めよ．\n\\item $H_\\Lambda=\\dfrac12\\displaystyle\\int_0^L\\left(\\pi_\\Lambda^2+(\\partial_x\\varphi_\\Lambda)^2+\\mu^2\\varphi_\\Lambda^2\\right)dx$ を，$a_k^\\dagger a_k$ と $\\omega_k$ で表せ．\n\\item $t>0$ とし，$g$ を周期 $L$ の $C^\\infty$ 級の実数値関数で，$|y-x|\\le t$ をみたすすべての実数 $y$ で $g(y)=0$ となるものとする．$\\displaystyle\\lim_{\\Lambda\\to\\infty}\\int_0^L[\\varphi_\\Lambda(t,x),\\varphi_\\Lambda(0,y)]g(y)dy=0$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\ddot\\varphi-\\varphi''+m^2\\varphi=0$　(2) $\\frac1L\\sum_ke^{ik(x-y)}=\\delta_L(x-y)$　(3) 証明"
+   "tex": "(1) $\\varphi_{tt}-\\varphi_{xx}+\\mu^2\\varphi=0$，$\\varphi_t$，証明 (2) $\\dfrac iL\\displaystyle\\sum_{|k|\\le\\Lambda}e^{ik(x-y)}$，$i\\,g(x)$ (3) $\\displaystyle\\sum_{|k|\\le\\Lambda}\\omega_k\\left(a_k^\\dagger a_k+\\dfrac12\\right)$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\pi=\\sum\\frac{-i\\omega_k}{\\sqrt{2\\omega_kL}}(a_ke^{\\cdots}-a_k^\\dagger e^{\\cdots})$，交換子で $\\frac{i}{2L}\\sum(e^{ik(x-y)}+e^{-ik(x-y)})$．"
+    "tex": "(1) オイラー・ラグランジュ方程式から，運動方程式は $\\boldsymbol{\\varphi_{tt}-\\varphi_{xx}+\\mu^2\\varphi=0}$，共役な運動量は，ラグランジアン密度を $\\varphi_t$ で微分して $\\boldsymbol{\\varphi_t}$ である．$e^{\\mp i(\\omega_kt-kx)}$ に $\\partial_t^2-\\partial_x^2+\\mu^2$ を施すと，$-\\omega_k^2+k^2+\\mu^2=0$ 倍になるので，$\\varphi_\\Lambda$ は運動方程式をみたす．\n\n(2) $\\pi_\\Lambda=\\sum\\frac{-i\\omega_k}{\\sqrt{2\\omega_kL}}(a_ke^{-i\\omega_kt+ikx}-a_k^\\dagger e^{i\\omega_kt-ikx})$ で，$0$ でない交換子は $[a_k,a_k^\\dagger]=1$，$[a_k^\\dagger,a_k]=-1$ だけなので\n\\[[\\varphi_\\Lambda(t,x),\\pi_\\Lambda(t,y)]=\\sum_{|k|\\le\\Lambda}\\frac{-i\\omega_k}{2\\omega_kL}\\left(-e^{ik(x-y)}-e^{-ik(x-y)}\\right)=\\boldsymbol{\\frac iL\\sum_{|k|\\le\\Lambda}e^{ik(x-y)}}\\]\n（$k$ と $-k$ の項を合わせた）．$g_k=\\frac1L\\int_0^Le^{-iky}g(y)dy$ とすると，積分は $i\\sum_{|k|\\le\\Lambda}g_ke^{ikx}$ で，フーリエ級数の収束から，極限は $\\boldsymbol{i\\,g(x)}$ である．\n\n(3) $A_k=a_ke^{-i\\omega_kt}$ とする．$k$ と $-k$ の項を組み合わせると\n\\[\\varphi_\\Lambda=\\frac1{\\sqrt L}\\sum_{|k|\\le\\Lambda}q_ke^{ikx},\\ q_k=\\frac{A_k+A_{-k}^\\dagger}{\\sqrt{2\\omega_k}},\\qquad\\pi_\\Lambda=\\frac1{\\sqrt L}\\sum_{|k|\\le\\Lambda}p_ke^{ikx},\\ p_k=-i\\sqrt{\\frac{\\omega_k}2}(A_k-A_{-k}^\\dagger).\\]\n$\\int_0^Le^{i(k+l)x}dx$ は，$l=-k$ のとき $L$，そうでなければ $0$ なので，$H_\\Lambda=\\frac12\\sum_{|k|\\le\\Lambda}(p_kp_{-k}+\\omega_k^2q_kq_{-k})$ で\n\\[p_kp_{-k}+\\omega_k^2q_kq_{-k}=\\frac{\\omega_k}2\\left\\{(A_k+A_{-k}^\\dagger)(A_{-k}+A_k^\\dagger)-(A_k-A_{-k}^\\dagger)(A_{-k}-A_k^\\dagger)\\right\\}=\\omega_k(A_kA_k^\\dagger+A_{-k}^\\dagger A_{-k}).\\]\n$A_kA_k^\\dagger=a_ka_k^\\dagger=a_k^\\dagger a_k+1$，$A_{-k}^\\dagger A_{-k}=a_{-k}^\\dagger a_{-k}$ なので，$k$ と $-k$ の項を合わせて\n\\[\\boldsymbol{H_\\Lambda=\\sum_{|k|\\le\\Lambda}\\omega_k\\left(a_k^\\dagger a_k+\\frac12\\right)}.\\]\n\n(4) (2) と同じように計算すると\n\\[[\\varphi_\\Lambda(t,x),\\varphi_\\Lambda(0,y)]=\\sum_{|k|\\le\\Lambda}\\frac{e^{-i\\omega_kt+ik(x-y)}-e^{i\\omega_kt-ik(x-y)}}{2\\omega_kL}=-\\frac iL\\sum_{|k|\\le\\Lambda}\\frac{\\sin\\omega_kt}{\\omega_k}e^{ik(x-y)}.\\]\nよって，問題の積分の極限は $-iw(t,x)$，$w(t,x)=\\sum_k\\frac{\\sin\\omega_kt}{\\omega_k}g_ke^{ikx}$ である．$g$ のフーリエ級数は，何回微分しても一様に絶対収束し，$t$ で微分すると $\\omega_k\\le|k|+\\mu$ が掛かるだけなので，$w$ は $C^\\infty$ 級で，項別に微分できる．したがって，$w$ は実数値で，$w_{tt}-w_{xx}+\\mu^2w=0$，$w(0,x)=0$，$w_t(0,x)=g(x)$ をみたす．\n\n$t=t_0>0$，$x=x_0$ とし，$|y-x_0|\\le t_0$ で $g(y)=0$ とする．$0\\le s\\le t_0$ に対し\n\\[e(s)=\\frac12\\int_{x_0-(t_0-s)}^{x_0+(t_0-s)}(w_t^2+w_x^2+\\mu^2w^2)(s,y)dy\\]\nとおく．運動方程式から $\\frac12\\frac\\partial{\\partial s}(w_t^2+w_x^2+\\mu^2w^2)=\\frac\\partial{\\partial y}(w_tw_x)$ なので\n\\[e'(s)=\\Bigl[w_tw_x\\Bigr]_{y=x_0-(t_0-s)}^{y=x_0+(t_0-s)}-\\frac12\\sum_{y=x_0\\pm(t_0-s)}(w_t^2+w_x^2+\\mu^2w^2)\\le0\\]\n（$|w_tw_x|\\le\\frac12(w_t^2+w_x^2)$）．$w(0,y)=0$，$w_t(0,y)=g(y)=0$（$|y-x_0|\\le t_0$）から $e(0)=0$ で，$e(s)\\ge0$ なので，$e(s)=0$．よって，$0\\le s<t_0$ で $w(s,x_0)=0$ で，連続性から $w(t_0,x_0)=0$ である．したがって，極限は $0$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\pi=\\sum\\frac{-i\\omega_k}{\\sqrt{2\\omega_kL}}(a_ke^{\\cdots}-a_k^\\dagger e^{\\cdots})$，交換子で $\\frac{i}{2L}\\sum(e^{ik(x-y)}+e^{-ik(x-y)})$．"
+   "tex": "(3) では，$\\varphi_\\Lambda,\\pi_\\Lambda$ を $e^{ikx}$ の係数に分ける．(4) では，極限を $-iw(t,x)$ とおくと，$w$ は運動方程式の解で，$t=0$ で $w=0$，$w_t=g$ である．"
   },
   "methods": [],
   "tags": [
@@ -3760,23 +3818,23 @@
   "field": "OT-23",
   "level": 3,
   "minutes": 30,
-  "theme": "正定値行列の条件数 $\\kappa_2=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}}$：$\\mathrm{tridiag}(-1,2,-1)$（$3\\times3$）で $3+2\\sqrt2$，一般の $n$ で $\\approx\\frac{4(n+1)^2}{\\pi^2}$",
-  "topic": "正定値行列の条件数 $\\kappa_2=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}}$：$\\mathrm{tridiag}(-1,2,-1)$（$3\\times3$）で $3+2\\sqrt2$，一般の $n$ で $\\approx\\frac{4(n+1)^2}{\\pi^2}$",
+  "theme": "2階差分の行列の条件数",
+  "topic": "2階差分の行列の条件数",
   "statement": {
-   "tex": "$T_n=\\mathrm{tridiag}(-1,2,-1)\\in M_n(\\mathbb R)$ とする．\n\\begin{enumerate}\n  \\item 固有値が $2-2\\cos\\frac{k\\pi}{n+1}$（$k=1,\\dots,n$）であることを示せ．\n  \\item $\\kappa_2(T_3)$ を求めよ．\n  \\item $n\\to\\infty$ での $\\kappa_2(T_n)$ の漸近形を求めよ．\n\\end{enumerate}"
+   "tex": "$T_n$ を，対角成分が $2$，その両隣の成分が $-1$，残りが $0$ の $n$ 次実対称行列とする．正則行列 $A$ の条件数を $\\kappa_2(A)=\\|A\\|_2\\|A^{-1}\\|_2$（$\\|\\cdot\\|_2$ はユークリッドノルムから定まる作用素ノルム）とする．\n\\begin{enumerate}\n\\item $T_n$ の固有値が $2-2\\cos\\frac{k\\pi}{n+1}$（$k=1,\\dots,n$）であることを示せ．\n\\item $\\kappa_2(T_n)=\\cot^2\\frac\\pi{2(n+1)}$ を示し，$\\kappa_2(T_3)$ を求めよ．\n\\item $n\\to\\infty$ のとき $\\frac{\\kappa_2(T_n)}{(n+1)^2}$ の極限を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 固有ベクトル $(\\sin\\frac{jk\\pi}{n+1})_j$　(2) $3+2\\sqrt2$　(3) $\\frac{4(n+1)^2}{\\pi^2}$"
+   "tex": "(1) 証明 (2) $\\kappa_2(T_3)=3+2\\sqrt2$ (3) $\\frac4{\\pi^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $\\lambda_{\\min}\\approx\\frac{\\pi^2}{(n+1)^2}$，$\\lambda_{\\max}\\to4$．"
+    "tex": "(1) $\\theta=\\frac{k\\pi}{n+1}$ とし，$v_j=\\sin j\\theta$（$0\\le j\\le n+1$）とおく．$v_0=0$，$v_{n+1}=\\sin k\\pi=0$ なので，$1\\le j\\le n$ のすべてで，$T_nv$ の第 $j$ 成分は\n\\[-v_{j-1}+2v_j-v_{j+1}=2\\sin j\\theta-2\\sin j\\theta\\cos\\theta=(2-2\\cos\\theta)v_j\\]\nとなる（$\\sin(j-1)\\theta+\\sin(j+1)\\theta=2\\sin j\\theta\\cos\\theta$）．$0<\\theta<\\pi$ から $v_1=\\sin\\theta\\ne0$ で，$v\\ne0$．よって $2-2\\cos\\frac{k\\pi}{n+1}$ は固有値である．$\\cos$ は $(0,\\pi)$ で単調減少だから，$k=1,\\dots,n$ の $n$ 個の値は異なり，これが固有値のすべてである．\n\n(2) (1) から固有値はすべて正である．実対称行列のノルムは固有値の絶対値の最大値なので，$\\|T_n\\|_2=\\lambda_{\\max}$，$\\|T_n^{-1}\\|_2=\\frac1{\\lambda_{\\min}}$．$h=\\frac\\pi{n+1}$ とすると，$\\lambda_{\\max}=2-2\\cos(\\pi-h)=2+2\\cos h$，$\\lambda_{\\min}=2-2\\cos h$．よって\n\\[\\kappa_2(T_n)=\\frac{1+\\cos h}{1-\\cos h}=\\frac{2\\cos^2(h/2)}{2\\sin^2(h/2)}=\\cot^2\\frac h2.\\]\n$n=3$ では $\\cos h=\\frac{\\sqrt2}2$ なので\n\\[\\kappa_2(T_3)=\\frac{2+\\sqrt2}{2-\\sqrt2}=\\frac{(2+\\sqrt2)^2}2=\\boldsymbol{3+2\\sqrt2}.\\]\n\n(3) $n+1=\\frac\\pi h$ なので\n\\[\\frac{\\kappa_2(T_n)}{(n+1)^2}=\\frac{h^2}{\\pi^2}\\cot^2\\frac h2=\\frac4{\\pi^2}\\left(\\frac{h/2}{\\tan(h/2)}\\right)^2\\to\\boldsymbol{\\frac4{\\pi^2}}.\\]\n分点を増やすと，条件数はほぼ $n^2$ に比例して大きくなる．"
    }
   ],
   "idea": {
-   "tex": "(3) $\\lambda_{\\min}\\approx\\frac{\\pi^2}{(n+1)^2}$，$\\lambda_{\\max}\\to4$．"
+   "tex": "$T_nv=\\lambda v$ は，両端の外で $0$ になる数列の2階の差分方程式である．$\\sin$ の和の公式から，$\\sin j\\theta$ の形の解が見つかる．"
   },
   "methods": [],
   "tags": [
@@ -5311,23 +5369,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 35,
-  "theme": "べき乗法が失敗する例：$\\begin{pmatrix}4&1&0\\\\0.5&0&0.5\\\\0&1&-4\\end{pmatrix}$ のゲルシュゴリン円板は互いに素で固有値 $0,\\pm\\sqrt{17}$，絶対値最大が 2 つで振動，シフトで回避",
-  "topic": "べき乗法が失敗する例：$\\begin{pmatrix}4&1&0\\\\0.5&0&0.5\\\\0&1&-4\\end{pmatrix}$ のゲルシュゴリン円板は互いに素で固有値 $0,\\pm\\sqrt{17}$，絶対値最大が 2 つで振動，シフトで回避",
+  "theme": "べき乗法が収束する条件",
+  "topic": "べき乗法が収束する条件",
   "statement": {
-   "tex": "$A=\\begin{pmatrix}4&1&0\\\\0.5&0&0.5\\\\0&1&-4\\end{pmatrix}$ とする．\n\\begin{enumerate}\n  \\item ゲルシュゴリン円板を求め，各円板に固有値がちょうど 1 つあり実数であることを示せ．\n  \\item 固有値を求めよ．\n  \\item べき乗法の挙動を述べ，収束させる工夫を挙げよ．\n\\end{enumerate}"
+   "tex": "$A=\\begin{pmatrix}4&1&0\\\\\\frac12&0&\\frac12\\\\0&1&-4\\end{pmatrix}$ とする．$\\mathbf{x}_0\\in\\mathbb R^3$ から始めて $\\mathbf{x}_{k+1}=\\dfrac{A\\mathbf{x}_k}{\\|A\\mathbf{x}_k\\|}$ とくり返す方法をべき乗法という（$\\|\\cdot\\|$ はユークリッドのノルム）．\n\\begin{enumerate}\n\\item $A$ のゲルシュゴリン円板（行についてのもの）を求め，各円板に固有値がちょうど1つずつあり，それが実数であることを示せ．互いに交わらない円板には，固有値がちょうど1つずつあることを用いてよい．\n\\item $A$ の固有値を求めよ．\n\\item $A$ の固有値を $\\lambda_1>\\lambda_2>\\lambda_3$，対応する固有ベクトルを $\\mathbf{v}_1,\\mathbf{v}_2,\\mathbf{v}_3$ とし，$\\mathbf{x}_0=a\\mathbf{v}_1+b\\mathbf{v}_2+c\\mathbf{v}_3$，$a\\ne0$，$c\\ne0$ とする．$A$ についてのべき乗法では $\\mathbf{x}_k$ が収束しないこと，$A$ の代わりに $A+E$（$E$ は単位行列）を使うと $\\mathbf{x}_k$ が収束することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 中心 $4,0,-4$，半径 1；共役な組は同じ円板に入る　(2) $0,\\pm\\sqrt{17}$　(3) 絶対値最大が $\\pm\\sqrt{17}$ で収束しない；$A+I$ に適用"
+   "tex": "(1) 中心 $4,0,-4$，半径 $1$，証明 (2) $0,\\pm\\sqrt{17}$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 特性多項式 $-\\lambda^3+17\\lambda$．"
+    "tex": "(1) 対角成分を中心，その行のほかの成分の絶対値の和を半径とするので，円板は $\\boldsymbol{|z-4|\\le1}$，$\\boldsymbol{|z|\\le1}$，$\\boldsymbol{|z+4|\\le1}$ である．これらは互いに交わらないので，固有値がちょうど1つずつある．$A$ は実行列だから，$\\lambda$ が固有値なら $\\bar\\lambda$ も固有値である．円板の中心は実数なので，$\\bar\\lambda$ は $\\lambda$ と同じ円板に入る．固有値は1つだけなので $\\bar\\lambda=\\lambda$，すなわち実数である．\n\n(2)\n\\[\\det(A-\\lambda E)=(4-\\lambda)\\left(\\lambda^2+4\\lambda-\\frac12\\right)+\\frac12(4+\\lambda)=-\\lambda^3+17\\lambda\\]\nなので，固有値は $\\boldsymbol{0,\\ \\pm\\sqrt{17}}$ である．\n\n(3) $\\lambda_1=\\sqrt{17}$，$\\lambda_2=0$，$\\lambda_3=-\\sqrt{17}$ である．$\\mathbf{x}_k$ は，$A^k\\mathbf{x}_0$ を長さ $1$ にしたものである．\n\n\\textbf{もとの行列の場合}　$k\\ge1$ では\n\\[A^k\\mathbf{x}_0=(\\sqrt{17})^k\\left(a\\mathbf{v}_1+(-1)^kc\\mathbf{v}_3\\right).\\]\n$\\mathbf{p}=a\\mathbf{v}_1+c\\mathbf{v}_3$，$\\mathbf{q}=a\\mathbf{v}_1-c\\mathbf{v}_3$ とおくと，$k$ が偶数なら $\\mathbf{x}_k=\\frac{\\mathbf{p}}{\\|\\mathbf{p}\\|}$，奇数なら $\\mathbf{x}_k=\\frac{\\mathbf{q}}{\\|\\mathbf{q}\\|}$．$\\mathbf{v}_1,\\mathbf{v}_3$ は1次独立で $a,c\\ne0$ だから，$\\mathbf{p}$ と $\\mathbf{q}$ は平行でない．よって，$\\mathbf{x}_k$ は2つの異なる値を交互にとり，収束しない．\n\n\\textbf{単位行列を加えた場合}　$A+E$ は同じ固有ベクトルをもち，固有値は $\\mu_1=1+\\sqrt{17}$，$\\mu_2=1$，$\\mu_3=1-\\sqrt{17}$．$|\\mu_2|,|\\mu_3|<\\mu_1$ なので\n\\[\\frac1{\\mu_1^k}(A+E)^k\\mathbf{x}_0=a\\mathbf{v}_1+b\\left(\\frac{\\mu_2}{\\mu_1}\\right)^k\\mathbf{v}_2+c\\left(\\frac{\\mu_3}{\\mu_1}\\right)^k\\mathbf{v}_3\\to a\\mathbf{v}_1\\ne\\mathbf0.\\]\n$\\mu_1>0$ だから，長さを $1$ にすると，$\\mathbf{x}_k\\to\\frac{a\\mathbf{v}_1}{\\|a\\mathbf{v}_1\\|}$ で収束する．"
    }
   ],
   "idea": {
-   "tex": "(2) 特性多項式 $-\\lambda^3+17\\lambda$．"
+   "tex": "べき乗法では，絶対値が最大の固有値の成分だけが残る．$A$ では $\\sqrt{17}$ と $-\\sqrt{17}$ の絶対値が等しいので，2つの成分が残り，片方の符号が毎回変わる．$A+E$ にすると，固有値がすべて $1$ ずれて，絶対値の等しい状態が崩れる．"
   },
   "methods": [],
   "tags": [
@@ -5593,23 +5651,23 @@
   "field": "OT-23",
   "level": 4,
   "minutes": 35,
-  "theme": "小さな $n$ のルベーグ定数：$P^2=P$ から $\\|P\\|\\ge1$，チェビシェフ 3 点 $0,\\pm\\frac{\\sqrt3}2$ では $\\Lambda=\\frac53$（$x=\\pm1$）で等間隔 $\\frac54$ より大きい",
-  "topic": "小さな $n$ のルベーグ定数：$P^2=P$ から $\\|P\\|\\ge1$，チェビシェフ 3 点 $0,\\pm\\frac{\\sqrt3}2$ では $\\Lambda=\\frac53$（$x=\\pm1$）で等間隔 $\\frac54$ より大きい",
+  "theme": "3点での2次補間のルベーグ定数",
+  "topic": "3点での2次補間のルベーグ定数",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $P^2=P$ を示し，$P\\ne0$ なら $\\|P\\|\\ge1$ を導け．\n  \\item 節点 $0,\\pm\\frac{\\sqrt3}2$ の 2 次補間のルベーグ定数を求めよ．\n  \\item 節点 $-1,0,1$ のルベーグ定数 $\\frac54$ と比較し，$n$ が大きいときの結論と矛盾しない理由を述べよ．\n\\end{enumerate}"
+   "tex": "$C[-1,1]$ に最大値ノルム $\\|f\\|=\\max|f(x)|$ を入れる．相異なる3点 $x_0,x_1,x_2\\in[-1,1]$ に対し，$f$ と3点で一致する2次以下の多項式を $Pf$ とする．$\\ell_i$ を，$x_i$ で $1$，ほかの2点で $0$ となる2次式とすると，$Pf=\\sum_if(x_i)\\ell_i$ である．作用素ノルム $\\|P\\|$ をルベーグ定数といい，$\\|P\\|=\\displaystyle\\max_{-1\\le x\\le1}\\sum_i|\\ell_i(x)|$ であることを用いてよい．\n\\begin{enumerate}\n\\item $P^2=P$ を示し，$\\|P\\|\\ge1$ を導け．\n\\item $0<s\\le1$ とし，3点が $-s,0,s$ のときのルベーグ定数を $\\Lambda(s)$ とする．$\\Lambda(s)$ を求めよ．\n\\item 3点を，$[-1,1]$ を等分する $-1,0,1$ にとった場合と，チェビシェフ多項式 $T_3(x)=4x^3-3x$ の零点にとった場合の，ルベーグ定数を比べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\|P\\|=\\|P^2\\|\\le\\|P\\|^2$　(2) $\\frac53$　(3) 漸近的な比較であり小さい $n$ では逆転しうる"
+   "tex": "(1) 証明 (2) $\\Lambda(s)=\\max\\left(\\dfrac54,\\ \\dfrac2{s^2}-1\\right)$ (3) 等分点では $\\frac54$，チェビシェフの零点では $\\frac53$ で，等分点の方が小さい"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $[\\frac{\\sqrt3}2,1]$ で $\\sum|\\ell_i|=\\frac83x^2-1$，$[0,\\frac{\\sqrt3}2]$ では最大 $\\frac54$．"
+    "tex": "(1) $Pf$ は2次以下の多項式で，$P(Pf)$ は $Pf$ と3点で一致する2次以下の多項式だから，$P(Pf)=Pf$．よって $P^2=P$．$P1=1$ なので $P\\ne0$ で，$\\|P\\|=\\|P^2\\|\\le\\|P\\|^2$ から $\\|P\\|\\ge1$．\n\n(2) 節点 $0,\\pm s$ に対応する2次式は\n\\[\\ell_0(x)=1-\\frac{x^2}{s^2}\\ (\\text{節点 }0),\\qquad\\ell_\\pm(x)=\\frac{x(x\\pm s)}{2s^2}\\ (\\text{節点 }\\pm s).\\]\n$\\ell_0(-x)=\\ell_0(x)$，$\\ell_+(-x)=\\ell_-(x)$ なので，$L(x)=|\\ell_0|+|\\ell_+|+|\\ell_-|$ は偶関数で，$0\\le x\\le1$ で調べればよい．\n\n・$0\\le x\\le s$ のとき：$\\ell_0\\ge0$，$\\ell_+\\ge0$，$\\ell_-\\le0$ なので\n\\[L(x)=1-\\frac{x^2}{s^2}+\\frac{x(x+s)}{2s^2}-\\frac{x(x-s)}{2s^2}=1+\\frac xs-\\frac{x^2}{s^2}=\\frac54-\\left(\\frac xs-\\frac12\\right)^2.\\]\n最大値は，$x=\\frac s2$ での $\\frac54$．\n\n・$s\\le x\\le1$ のとき：$\\ell_0\\le0$，$\\ell_\\pm\\ge0$ なので\n\\[L(x)=\\frac{x^2}{s^2}-1+\\frac{x(x+s)}{2s^2}+\\frac{x(x-s)}{2s^2}=\\frac{2x^2}{s^2}-1.\\]\n最大値は，$x=1$ での $\\frac2{s^2}-1$．\n\nよって $\\boldsymbol{\\Lambda(s)=\\max\\left(\\frac54,\\ \\frac2{s^2}-1\\right)}$．\n\n(3) 等分点では $s=1$ で，$\\frac2{s^2}-1=1$ だから，$\\Lambda(1)=\\boldsymbol{\\frac54}$．$T_3(x)=x(4x^2-3)$ の零点は $0,\\pm\\frac{\\sqrt3}2$ なので，$s^2=\\frac34$ で，$\\frac2{s^2}-1=\\frac53$．よって $\\Lambda\\left(\\frac{\\sqrt3}2\\right)=\\boldsymbol{\\frac53}$．したがって，3点の場合は，\\textbf{等分点の方がルベーグ定数が小さい}．\n\n節点の個数を増やすと，等分点のルベーグ定数は指数関数的に，チェビシェフの零点では対数の程度で増えることが知られている．この問題は，個数が少ないときには大小が逆になりうることを示している．"
    }
   ],
   "idea": {
-   "tex": "(2) $[\\frac{\\sqrt3}2,1]$ で $\\sum|\\ell_i|=\\frac83x^2-1$，$[0,\\frac{\\sqrt3}2]$ では最大 $\\frac54$．"
+   "tex": "$\\ell_i$ の符号は，節点を境に変わるので，区間を節点で分けて，絶対値を外す．節点の内側では，$x$ を $s$ で割れば $s$ によらない形になり，外側では端の $x=1$ で最大になる．"
   },
   "methods": [],
   "tags": [
@@ -7238,23 +7296,23 @@
   "field": "OT-23",
   "level": 3,
   "minutes": 30,
-  "theme": "0 安定でない方法の誤差増幅：$x_{n+1}+4x_n-5x_{n-1}=h(4f_n+2f_{n-1})$ を $\\dot x=0$ に適用し $x_1=1+\\varepsilon$ とすると $x_n=1+\\frac\\varepsilon6(1-(-5)^n)$",
-  "topic": "0 安定でない方法の誤差増幅：$x_{n+1}+4x_n-5x_{n-1}=h(4f_n+2f_{n-1})$ を $\\dot x=0$ に適用し $x_1=1+\\varepsilon$ とすると $x_n=1+\\frac\\varepsilon6(1-(-5)^n)$",
+  "theme": "0 安定でない2段法の誤差の増幅",
+  "topic": "0 安定でない2段法の誤差の増幅",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 上の方法を $\\dot x=0$，$x_0=1$，$x_1=1+\\varepsilon$ に適用し $x_n$ を求めよ．\n  \\item $\\varepsilon=10^{-16}$ で $n=25$ の誤差を見積もれ．\n  \\item 3 次でも収束しない理由を述べよ．\n\\end{enumerate}"
+   "tex": "常微分方程式 $\\dot x=f(t,x)$ に対する刻み幅 $h$ の2段法\n\\[x_{n+1}+4x_n-5x_{n-1}=h\\,(4f_n+2f_{n-1}),\\qquad f_n=f(t_n,x_n),\\ t_n=nh\\]\nを考える．\n\\begin{enumerate}\n\\item この方法を $\\dot x=0$ に $x_0=1$，$x_1=1+\\varepsilon$ として適用したときの $x_n$ を求めよ．\n\\item $\\varepsilon=10^{-16}$ のとき，$n=25$ での誤差 $|x_{25}-1|$ を有効数字2桁で求めよ．\n\\item 滑らかな解 $x(t)$ を代入したときの両辺の差が $O(h^4)$ である（局所的には3次の精度をもつ）ことを示せ．それにもかかわらず，$h\\to0$ で数値解が真の解に収束しない例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1+\\frac\\varepsilon6(1-(-5)^n)$　(2) $\\frac{5^{25}}6\\times10^{-16}\\approx0.5$　(3) 根 $-5$ で 0 安定でない"
+   "tex": "(1) $1+\\frac\\varepsilon6(1-(-5)^n)$ (2) $\\frac{1+5^{25}}6\\times10^{-16}\\approx5.0$ (3) 証明．例：$\\dot x=0$，$x_0=1$，$x_1=1+h^4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 一般解 $A+B(-5)^n$．"
+    "tex": "\\textbf{方針}　局所的な精度（1歩の誤差）と，誤差が歩みを重ねてどう伝わるか（安定性）は別の問題である．(1)(2) で伝わり方を，(3) で局所的な精度を調べる．\n\n(1) $f=0$ なので $x_{n+1}+4x_n-5x_{n-1}=0$．特性方程式 $\\lambda^2+4\\lambda-5=(\\lambda-1)(\\lambda+5)=0$ の根は $1,-5$ なので，一般解は $x_n=A+B(-5)^n$．$A+B=1$，$A-5B=1+\\varepsilon$ から $B=-\\frac\\varepsilon6$，$A=1+\\frac\\varepsilon6$．よって\n\\[\\boldsymbol{x_n=1+\\frac\\varepsilon6\\bigl(1-(-5)^n\\bigr)}.\\]\n\n(2) $(-5)^{25}=-5^{25}$，$5^{25}=298023223876953125\\approx2.98\\times10^{17}$ なので\n\\[|x_{25}-1|=\\frac{1+5^{25}}6\\times10^{-16}\\approx4.97\\approx\\boldsymbol{5.0}.\\]\n倍精度の丸め誤差程度のずれが，$25$ 歩で真の値 $1$ より大きい誤差になる．\n\n(3) $x(t)$ を滑らかな解とし，$f(t_n,x(t_n))=x'(t_n)$ を使って\n\\[T=x(t_n+h)+4x(t_n)-5x(t_n-h)-h\\bigl(4x'(t_n)+2x'(t_n-h)\\bigr)\\]\nを $t_n$ のまわりでテイラー展開する．$x^{(j)}=x^{(j)}(t_n)$ と書くと，係数は\n\n・$x$：$1+4-5=0$\n\n・$hx'$：$1+5-4-2=0$\n\n・$h^2x''$：$\\frac12-\\frac52+2=0$\n\n・$h^3x^{(3)}$：$\\frac16+\\frac56-2\\cdot\\frac12=0$\n\nなので $T=O(h^4)$ である．（$h^4x^{(4)}$ の係数は $\\frac1{24}-\\frac5{24}+\\frac26=\\frac16\\ne0$．）\n\n\\textbf{収束しない例}　$\\dot x=0$，$x_0=1$，$x_1=1+h^4$ とする．真の解は $x=1$ で，出発値の誤差 $h^4$ は $h\\to0$ で $0$ に近づく．時刻 $t=1$，すなわち $n=\\frac1h$（$h=\\frac1n$）での誤差は，(1) により\n\\[|x_n-1|=\\frac{h^4}6\\bigl|1-(-5)^n\\bigr|\\ge\\frac{5^n-1}{6n^4}\\to\\infty\\qquad(n\\to\\infty).\\]\nよって収束しない．（$x_1=1$ と正確にとり，丸め誤差もなければ $x_n=1$ となって誤差は出ない．しかし方法の収束は，$h\\to0$ で真の値に近づく\\textbf{すべての}出発値について要求される．実際の計算では出発値の誤差や丸め誤差を避けられない．）\n\n\\textbf{意味}　線形多段法が収束するためには，局所的な精度に加えて，特性多項式の根の絶対値がすべて $1$ 以下で，絶対値 $1$ の根が単根であること（$0$ 安定性）が必要である．この方法は根 $-5$ のために $0$ 安定でなく，次数が高くても使えない．"
    }
   ],
   "idea": {
-   "tex": "(1) 一般解 $A+B(-5)^n$．"
+   "tex": "差分方程式の特性根 $1,-5$ のうち，$-5$ は微分方程式と関係のない余分な根である．わずかな誤差がこの根の成分として入ると，毎回 $5$ 倍になる．"
   },
   "methods": [],
   "tags": [
@@ -7272,7 +7330,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false
@@ -7943,23 +8001,23 @@
   "field": "OT-23",
   "level": 2,
   "minutes": 25,
-  "theme": "ヘロンの方法：$x_{k+1}=\\frac12(x_k+\\frac a{x_k})$，誤差 $e_{k+1}=\\frac{e_k^2}{2x_k}$，$\\sqrt{10}$ を 3 から 3.1666667，3.1622807",
-  "topic": "ヘロンの方法：$x_{k+1}=\\frac12(x_k+\\frac a{x_k})$，誤差 $e_{k+1}=\\frac{e_k^2}{2x_k}$，$\\sqrt{10}$ を 3 から 3.1666667，3.1622807",
+  "theme": "平方根を求めるニュートン法",
+  "topic": "平方根を求めるニュートン法",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x^2-a$ のニュートン法がヘロンの方法になることを示せ．\n  \\item $e_{k+1}=\\frac{e_k^2}{2x_k}$ を示せ．\n  \\item $\\sqrt{10}$ を $x_0=3$ から 2 回求めよ．\n\\end{enumerate}"
+   "tex": "$a>0$，$x_0>0$ とし，$x^2-a=0$ にニュートン法を使って得られる列を $x_0,x_1,x_2,\\dots$，誤差を $e_k=x_k-\\sqrt a$ とする．\n\\begin{enumerate}\n\\item $x_{k+1}=\\frac12\\left(x_k+\\frac a{x_k}\\right)$ であることを示せ．\n\\item $e_{k+1}=\\frac{e_k^2}{2x_k}$ を示し，$k\\ge1$ では $x_k\\ge\\sqrt a$ であることを導け．\n\\item $a=10$，$x_0=3$ のとき，$x_1,x_2$ を分数と，小数第7位までの近似値で求めよ．また，$0\\le e_2<4\\times10^{-6}$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x-\\frac{x^2-a}{2x}$　(2) 代入　(3) $3.1666667$，$3.1622807$"
+   "tex": "(1)(2) 証明 (3) $x_1=\\frac{19}6\\approx3.1666667$，$x_2=\\frac{721}{228}\\approx3.1622807$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 真値 3.1622777．"
+    "tex": "(1) $f(x)=x^2-a$ とすると $f'(x)=2x$．ニュートン法は\n\\[x_{k+1}=x_k-\\frac{x_k^2-a}{2x_k}=\\frac{x_k^2+a}{2x_k}=\\frac12\\left(x_k+\\frac a{x_k}\\right).\\]\n$x_0>0$ から，帰納的にすべての $x_k>0$ で，割り算ができる．\n\n(2)\n\\[e_{k+1}=\\frac{x_k^2+a}{2x_k}-\\sqrt a=\\frac{x_k^2-2\\sqrt a\\,x_k+a}{2x_k}=\\frac{(x_k-\\sqrt a)^2}{2x_k}=\\frac{e_k^2}{2x_k}.\\]\n$x_k>0$ なので右辺は $0$ 以上で，$x_{k+1}\\ge\\sqrt a$．よって $k\\ge1$ で $x_k\\ge\\sqrt a$．\n\n(3) $x_1=\\frac12\\left(3+\\frac{10}3\\right)=\\boldsymbol{\\frac{19}6}\\approx3.1666667$．\n\\[x_2=\\frac12\\left(\\frac{19}6+\\frac{60}{19}\\right)=\\frac{361+360}{228}=\\boldsymbol{\\frac{721}{228}}\\approx3.1622807.\\]\n$3.162^2=9.998244<10$ なので $\\sqrt{10}>3.162$ で，$0\\le e_1<3.16667-3.162=0.00467$．(2) により\n\\[0\\le e_2=\\frac{e_1^2}{2x_1}<\\frac{0.00467^2}{6.33}<\\frac{2.19\\times10^{-5}}{6.33}<4\\times10^{-6}.\\]"
    }
   ],
   "idea": {
-   "tex": "(3) 真値 3.1622777．"
+   "tex": "誤差の式を作ると，相加平均と相乗平均の差が平方の形になる．新しい誤差が前の誤差の2乗に比例するので，正しい桁数は1回ごとにほぼ2倍になる．"
   },
   "methods": [],
   "tags": [

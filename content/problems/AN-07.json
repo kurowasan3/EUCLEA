@@ -965,7 +965,7 @@
   "theme": "上半平面のディリクレ問題とポアソン核",
   "topic": "上半平面のディリクレ問題とポアソン核",
   "statement": {
-   "tex": "上半平面 $y>0$ で有界な調和関数 $u(x,y)$ で，境界値 $u(x,0)=h(x)$ をとるものを求める．フーリエ変換は $\\hat f(\\xi)=\\displaystyle\\int_{-\\infty}^{\\infty}f(x)e^{-ix\\xi}dx$ とする．\n\\begin{enumerate}\n\\item $x$ についてフーリエ変換し，有界性を用いて $\\hat u(\\xi,y)=e^{-y|\\xi|}\\hat h(\\xi)$ を導け．さらに $e^{-y|\\xi|}$ の逆変換であるポアソン核 $P_y(x)$ を求めよ．\n\\item $h(x)=\\dfrac{1}{1+x^2}$ のとき $u(x,y)$ を求めよ．\n\\item (2) の解について $u(0,1)$ と $\\displaystyle\\lim_{y\\to\\infty}y\\,u(0,y)$ を求めよ．\n\\item 有界性の仮定を外すと解が一意でないことを例で示し，有界な解の一意性がどのように示されるかを述べよ．\n\\end{enumerate}"
+   "tex": "$y\\ge0$ で連続，$y>0$ で有界な調和関数 $u(x,y)$ で，境界値 $u(x,0)=h(x)$（$h$ は有界な連続関数）をとるものを求める．フーリエ変換は $\\hat f(\\xi)=\\displaystyle\\int_{-\\infty}^{\\infty}f(x)e^{-ix\\xi}dx$ とする．\n\\begin{enumerate}\n\\item フーリエ変換についての計算が許されるとして，$x$ についてフーリエ変換し，有界性を用いて $\\hat u(\\xi,y)=e^{-y|\\xi|}\\hat h(\\xi)$ を導け．さらに $e^{-y|\\xi|}$ の逆変換であるポアソン核 $P_y(x)$ を求めよ．また，$h$ が有界な連続関数のとき，$u=P_y*h$ が実際に有界な調和関数で，$(x,y)\\to(x_0,0)$ のとき $u(x,y)\\to h(x_0)$ となることを示せ．\n\\item $h(x)=\\dfrac{1}{1+x^2}$ のとき $u(x,y)$ を求めよ．\n\\item (2) の解について $u(0,1)$ と $\\displaystyle\\lim_{y\\to\\infty}y\\,u(0,y)$ を求めよ．\n\\item 有界性の仮定を外すと解が一意でないことを例で示し，有界な解の一意性がどのように示されるかを述べよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $P_y(x)=\\frac{y}{\\pi(x^2+y^2)}$ \\quad (2) $u=\\frac{1+y}{x^2+(1+y)^2}$ \\quad (3) $u(0,1)=\\frac{1}{2}$，$\\lim_{y\\to\\infty}yu(0,y)=1$ \\quad (4) $u=y$ は境界値 $0$ の非自明解．"
@@ -974,7 +974,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "方針：$x$ についてフーリエ変換すると，ラプラス方程式は $\\xi$ ごとの常微分方程式 $\\hat u_{yy}=\\xi^2\\hat u$ になる．有界性で増大する解を捨てる．\n\n(1) $\\hat u_{yy}-\\xi^2\\hat u=0$ の解は $A(\\xi)e^{-y|\\xi|}+B(\\xi)e^{y|\\xi|}$．有界性より $B=0$，$y=0$ で $A=\\hat h$．よって $\\hat u=e^{-y|\\xi|}\\hat h$．逆変換は\n\\[P_y(x)=\\frac{1}{2\\pi}\\int_{-\\infty}^\\infty e^{-y|\\xi|}e^{ix\\xi}d\\xi=\\frac1\\pi\\int_0^\\infty e^{-y\\xi}\\cos x\\xi\\,d\\xi=\\boldsymbol{\\frac{y}{\\pi(x^2+y^2)}},\\]\n$u=P_y*h$ である．\n\n(2) $h=\\pi P_1$ なので $\\hat h=\\pi e^{-|\\xi|}$，$\\hat u=\\pi e^{-(1+y)|\\xi|}$．したがって $u=\\pi P_{1+y}$，すなわち\n\\[\\boldsymbol{u(x,y)=\\frac{1+y}{x^2+(1+y)^2}}.\\]\nこれは $\\operatorname{Re}\\dfrac{i}{z+i}$（$z=x+iy$）であり，確かに調和で有界である．\n\n(3) $u(0,1)=\\frac{2}{4}=\\boldsymbol{\\frac12}$．$yu(0,y)=\\frac{y}{1+y}\\to\\boldsymbol{1}$．一般に $yu(0,y)\\to\\frac1\\pi\\int h\\,dx=\\frac1\\pi\\cdot\\pi=1$ である．\n\n(4) $u=y$ は上半平面で調和で境界値 $0$ をとるが恒等的に $0$ ではない．よって有界性なしには一意性は成り立たない．有界な解の一意性は，差 $w$（有界調和，境界値 $0$）を奇関数として下半平面へ鏡像拡張（シュワルツの鏡像原理）すると全平面で有界な調和関数となり，リウヴィルの定理から定数，境界値より $w\\equiv0$ となることで示される．"
+    "tex": "方針：$x$ についてフーリエ変換すると，ラプラス方程式は $\\xi$ ごとの常微分方程式 $\\hat u_{yy}=\\xi^2\\hat u$ になる．有界性で増大する解を捨てる．\n\n(1) $\\hat u_{yy}-\\xi^2\\hat u=0$ の解は $A(\\xi)e^{-y|\\xi|}+B(\\xi)e^{y|\\xi|}$．有界性より $B=0$，$y=0$ で $A=\\hat h$．よって $\\hat u=e^{-y|\\xi|}\\hat h$．逆変換は\n\\[P_y(x)=\\frac{1}{2\\pi}\\int_{-\\infty}^\\infty e^{-y|\\xi|}e^{ix\\xi}d\\xi=\\frac1\\pi\\int_0^\\infty e^{-y\\xi}\\cos x\\xi\\,d\\xi=\\boldsymbol{\\frac{y}{\\pi(x^2+y^2)}},\\]\n$u=P_y*h$ である．\n\n\\textbf{解であることの確認}　$h$ は連続で $|h|\\le M$ とする．$P_y>0$，$\\int_{-\\infty}^\\infty P_y(x)\\,dx=1$ なので $|u|\\le M$．$P_y(x)=\\frac1\\pi\\operatorname{Im}\\bigl(-\\frac1{x+iy}\\bigr)$ は $y>0$ で調和である．$y>0$ のコンパクト集合の上では，$P_y(x-t)$ の2階までの偏導関数は $\\frac C{1+t^2}$ で押さえられるので，積分記号の下で微分できて，$u$ も調和である．\n\n境界値を調べる．$\\varepsilon>0$ に対し，$|t-x_0|<2\\delta$ で $|h(t)-h(x_0)|<\\varepsilon$ となる $\\delta>0$ をとる．$|x-x_0|<\\delta$ なら，$|t-x|<\\delta$ で $|h(t)-h(x_0)|<\\varepsilon$ だから\n\\[|u(x,y)-h(x_0)|\\le\\int P_y(x-t)|h(t)-h(x_0)|\\,dt\\le\\varepsilon+2M\\int_{|s|\\ge\\delta}P_y(s)\\,ds.\\]\n最後の積分は $\\frac2\\pi\\arctan\\frac y\\delta$ で，$y\\to+0$ で $0$ に近づく．よって $u(x,y)\\to h(x_0)$．\n\n(2) $h=\\pi P_1$ なので $\\hat h=\\pi e^{-|\\xi|}$，$\\hat u=\\pi e^{-(1+y)|\\xi|}$．したがって $u=\\pi P_{1+y}$，すなわち\n\\[\\boldsymbol{u(x,y)=\\frac{1+y}{x^2+(1+y)^2}}.\\]\nこれは $\\operatorname{Re}\\dfrac{i}{z+i}$（$z=x+iy$）であり，確かに調和で有界である．\n\n(3) $u(0,1)=\\frac{2}{4}=\\boldsymbol{\\frac12}$．$yu(0,y)=\\frac{y}{1+y}\\to\\boldsymbol{1}$．一般に $h$ が可積分なら，優収束定理により $yu(0,y)\\to\\frac1\\pi\\int h\\,dx=\\frac1\\pi\\cdot\\pi=1$ である．\n\n(4) $u=y$ は上半平面で調和で境界値 $0$ をとるが恒等的に $0$ ではない．よって有界性なしには一意性は成り立たない．有界な解の一意性は，差 $w$（$y\\ge0$ で連続，有界調和，境界値 $0$）を奇関数として下半平面へ鏡像拡張（シュワルツの鏡像原理）すると全平面で有界な調和関数となり，リウヴィルの定理から定数，境界値より $w\\equiv0$ となることで示される．"
    }
   ],
   "idea": {
@@ -1066,6 +1066,63 @@
   }
  },
  {
+  "id": "AN-07-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-07",
+  "level": 4,
+  "minutes": 40,
+  "theme": "薄い領域でのディリクレ問題の一意性と次元",
+  "topic": "薄い領域でのディリクレ問題の一意性と次元",
+  "statement": {
+   "tex": "$d>0$ とし，$\\Omega\\subset\\mathbb{R}^n$ を帯 $\\{x\\mid0<x_1<d\\}$ に含まれる有界領域とする．$n\\ge2$ のときは境界 $\\partial\\Omega$ は $C^1$ 級とし，$n=1$ のときは $\\Omega=(0,d)$ とする．$u\\in C^2(\\overline\\Omega)$ は実数値で $\\partial\\Omega$ 上 $u=0$ とし，$c$ は $\\overline\\Omega$ 上の実数値連続関数とする．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_\\Omega\\Bigl(\\frac{\\partial u}{\\partial x_1}\\Bigr)^2dx\\ge\\frac{\\pi^2}{d^2}\\int_\\Omega u^2\\,dx$ を示せ．\n\\item $\\overline\\Omega$ 上で $c(x)<\\dfrac{\\pi^2}{d^2}$ とする．$\\Delta u+c(x)u=0$（$\\Omega$ 内）ならば $u\\equiv0$ であることを示せ．\n\\item $n=1$ のとき，(2) の仮定を $c(x)\\le\\dfrac{\\pi^2}{d^2}$ に弱めると結論は成り立つか．\n\\item $n\\ge2$ のとき，(2) の仮定を $c(x)\\le\\dfrac{\\pi^2}{d^2}$ に弱めると結論は成り立つか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 証明 (2) 証明 (3) 成り立たない．$c=\\frac{\\pi^2}{d^2}$，$u=\\sin\\frac{\\pi x_1}d$ (4) 成り立つ（証明）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{方針}　$c>0$ のとき，$\\Delta u+cu=0$ には最大値原理がそのままでは使えない．そこで $u$ を掛けて積分し，$\\int|\\nabla u|^2$ と $\\int u^2$ の比較に直す．領域の情報のうち使うのは「$x_1$ 方向に幅 $d$ 以下」ということだけである．(3)(4) は等号が成り立つ場合の分析になる．\n\n(1) \\textbf{1変数の不等式}　$0<\\ell\\le d$，$g\\in C^1[0,\\ell]$，$g(0)=g(\\ell)=0$ とする．$\\varphi(s)=\\sin\\frac{\\pi s}\\ell$ は $(0,\\ell)$ で正なので，$g=\\varphi h$ と書ける（$h\\in C^1(0,\\ell)$）．$\\varphi''=-\\frac{\\pi^2}{\\ell^2}\\varphi$ を用いると\n\\[g'^2-\\frac{\\pi^2}{\\ell^2}g^2=(\\varphi'h+\\varphi h')^2+\\varphi\\varphi''h^2=\\varphi^2h'^2+(\\varphi\\varphi'h^2)'.\\]\n$\\varphi\\varphi'h^2=\\varphi'\\dfrac{g^2}\\varphi$ である．$s\\to0$ のとき，$g(0)=0$ と $g\\in C^1$ から $|g(s)|\\le Cs$，また $\\varphi(s)/s\\to\\frac\\pi\\ell$ なので，この値は $0$ に近づく．$s\\to\\ell$ でも同様に，$|g(s)|\\le C(\\ell-s)$ と $\\varphi(s)/(\\ell-s)\\to\\frac\\pi\\ell$ から $0$ に近づく．$[\\eta,\\ell-\\eta]$ で積分して $\\eta\\to0$ とすると\n\\[\\int_0^\\ell g'^2\\,ds-\\frac{\\pi^2}{\\ell^2}\\int_0^\\ell g^2\\,ds=\\int_0^\\ell\\varphi^2h'^2\\,ds\\ge0,\\]\nよって $\\displaystyle\\int_0^\\ell g'^2\\,ds\\ge\\frac{\\pi^2}{\\ell^2}\\int_0^\\ell g^2\\,ds\\ge\\frac{\\pi^2}{d^2}\\int_0^\\ell g^2\\,ds$．\n\n\\textbf{領域への適用}　$n=1$ なら $\\ell=d$ とした上の不等式そのものである．$n\\ge2$ とし，$x'=(x_2,\\dots,x_n)$ を固定する．切り口 $\\Omega_{x'}=\\{x_1\\mid(x_1,x')\\in\\Omega\\}$ は $(0,d)$ の開集合なので，互いに交わらない高々可算個の開区間 $(\\alpha,\\beta)$ の和である．端点 $(\\alpha,x'),(\\beta,x')$ は $\\Omega$ に属さず $\\overline\\Omega$ に属するので $\\partial\\Omega$ の点で，そこで $u=0$．$\\beta-\\alpha\\le d$ だから，各区間で1変数の不等式が使える．区間について和をとり，$x'$ について積分すれば（被積分関数は有界なのでフビニの定理が使える）結論を得る．\n\n(2) $\\partial\\Omega$ 上 $u=0$ なので，グリーンの公式（$n=1$ なら部分積分）により\n\\[\\int_\\Omega|\\nabla u|^2dx=\\int_{\\partial\\Omega}u\\frac{\\partial u}{\\partial\\nu}dS-\\int_\\Omega u\\Delta u\\,dx=\\int_\\Omega c\\,u^2\\,dx.\\qquad(\\text{ア})\\]\n$|\\nabla u|^2\\ge(\\partial u/\\partial x_1)^2$ と (1) から $\\displaystyle\\int_\\Omega\\Bigl(\\frac{\\pi^2}{d^2}-c(x)\\Bigr)u^2\\,dx\\le0$．被積分関数は連続で $0$ 以上だから恒等的に $0$ であり，$\\frac{\\pi^2}{d^2}-c>0$ なので $u\\equiv0$．\n\n(3) \\textbf{成り立たない．} $c\\equiv\\frac{\\pi^2}{d^2}$，$u(x_1)=\\sin\\frac{\\pi x_1}d$ は $u''+cu=0$，$u(0)=u(d)=0$ をみたし，$u\\not\\equiv0$ である．したがって (2) の定数 $\\frac{\\pi^2}{d^2}$ は，$n=1$ ではこれ以上大きくできず，等号も許されない．\n\n(4) \\textbf{成り立つ．} （ア）は $c$ の大きさによらず正しい．$c\\le\\frac{\\pi^2}{d^2}$ と (1) から\n\\[\\int_\\Omega|\\nabla u|^2dx=\\int_\\Omega c\\,u^2\\,dx\\le\\frac{\\pi^2}{d^2}\\int_\\Omega u^2\\,dx\\le\\int_\\Omega\\Bigl(\\frac{\\partial u}{\\partial x_1}\\Bigr)^2dx.\\]\nよって $\\displaystyle\\int_\\Omega\\sum_{j=2}^n\\Bigl(\\frac{\\partial u}{\\partial x_j}\\Bigr)^2dx\\le0$ となり，連続性から $\\Omega$ 内で $\\dfrac{\\partial u}{\\partial x_j}=0$（$j=2,\\dots,n$）．\n\n任意の $q\\in\\Omega$ をとり，$q$ から $x_2$ 軸の正の向きに進む半直線を考える．$\\Omega$ は有界なので，半直線はいつか $\\Omega$ を出る．最初に $\\Omega$ を離れる点を $q^*$ とすると $q^*\\in\\partial\\Omega$ で，$q$ から $q^*$ の手前までの線分は $\\Omega$ に含まれる．この線分上で $\\partial u/\\partial x_2=0$ なので $u$ は一定で，連続性から $u(q)=u(q^*)=0$．よって $u\\equiv0$．\n\n\\textbf{次元の役割}　$n=1$ で等号を実現する $\\sin\\frac{\\pi x_1}d$ は，$n\\ge2$ では $x_2$ 方向の境界で $0$ になれない．領域が $x_2$ 方向にも有界であることが，境界の場合を救っている．実際，有界性を外して帯全体 $\\{0<x_1<d\\}$ を考えると，$u=\\sin\\frac{\\pi x_1}d$ が $c=\\frac{\\pi^2}{d^2}$ の解になって (4) は崩れる．なお定数 $\\frac{\\pi^2}{d^2}$ は，$n\\ge2$ でも領域によらない定数としては改良できない．境界に角のある領域も許せば，直方体 $(0,d)\\times(0,L)^{n-1}$ で $u=\\sin\\frac{\\pi x_1}d\\prod_{j=2}^n\\sin\\frac{\\pi x_j}L$ が $c=\\frac{\\pi^2}{d^2}+\\frac{(n-1)\\pi^2}{L^2}$ の解となり，$L\\to\\infty$ とすると $c\\to\\frac{\\pi^2}{d^2}$ となるからである（$C^1$ 級の境界をもつ領域に限っても同じ結論が，第1固有値の性質から得られるが，ここでは証明しない）．"
+   }
+  ],
+  "idea": {
+   "tex": "帯の幅だけで決まる不等式は $x_1$ 方向の微分だけを使っている．$n\\ge2$ では，等号の場合に残りの方向の微分がすべて $0$ にならなければならず，有界な領域ではそれが不可能になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：x_1 方向の切り口の各区間（長さ ℓ≤d，両端で u=0）で u=φh，φ=sin(πs/ℓ) とおくと u'^2-(π/ℓ)²u²=φ²h'²+(φφ'h²)'．積分して非負．\n(2) 記述：u を掛けて部分積分し ∫|∇u|²=∫cu²．(1) と合わせて ∫(π²/d²-c)u²≤0 から u=0．\n(3) 記述：成り立たない．c=π²/d²，u=sin(πx_1/d) が反例．\n(4) 記述：成り立つ．∫|∇u|²=∫cu²≤(π²/d²)∫u²≤∫(∂u/∂x_1)² より x_2,…,x_n 方向の微分がすべて 0．x_2 方向に境界まで進むと u=0．"
+  },
+  "technique_main": "energy-estimate-uniqueness",
+  "technique_support": [
+   "vector-integral-theorems",
+   "counterexample-design"
+  ],
+  "methods": [],
+  "tags": [
+   "エネルギー法",
+   "ポアンカレの不等式",
+   "最良定数",
+   "グリーンの公式",
+   "ディリクレ問題",
+   "一意性"
+  ],
+  "provenance": {
+   "created": "2026-12-26",
+   "method": "AI作成"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-PDE-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -1136,7 +1193,7 @@
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac{d}{dt}\\int_0^\\pi w=\\int_0^\\pi w_{xx}=w_x(t,\\pi)-w_x(t,0)=\\boldsymbol{\\beta-\\alpha}$．\n\n(2) $\\varphi''=k$，$\\varphi'(0)=\\alpha$，$\\varphi'(\\pi)=k\\pi+\\alpha=\\beta$ なので，$v=w-kt-\\varphi$ は $v_t=w_t-k=w_{xx}-\\varphi''=v_{xx}$，$v_x=0$（両端）をみたす．(1) より $\\int_0^\\pi(w-kt)\\,dx$ は $t$ によらず $\\int_0^\\pi w_0$ に等しい．よって $\\int v=0\\iff\\int_0^\\pi\\varphi=\\int_0^\\pi w_0$．$\\int_0^\\pi\\varphi=\\frac{k\\pi^3}6+\\frac{\\alpha\\pi^2}2+c\\pi$ より\n\\[c=\\frac1\\pi\\int_0^\\pi w_0\\,dx-\\frac{(\\beta-\\alpha)\\pi}6-\\frac{\\alpha\\pi}2.\\]\n\n(3) $v_0=w_0-\\varphi\\in C^1$ を余弦展開 $v_0=\\sum_{m\\geqq0}c_m\\cos mx$ すると，$\\int v_0=0$ より $c_0=0$．$v_0'\\in L^2$ で $v_0'$ の正弦係数は $-mc_m$ だから $\\sum m^2|c_m|^2<\\infty$，Cauchy–Schwarz より $\\sum_{m\\geqq1}|c_m|\\leqq\\left(\\sum m^{-2}\\right)^{1/2}\\left(\\sum m^2|c_m|^2\\right)^{1/2}<\\infty$．斉次 Neumann 問題の解の一意性（エネルギー法）より\n\\[v(t,x)=\\sum_{m\\geqq1}c_me^{-m^2t}\\cos mx,\\]\n\\[|v(t,x)|\\leqq\\sum_{m\\geqq1}|c_m|e^{-m^2t}\\leqq e^{-t}\\sum_{m\\geqq1}|c_m|=:Ce^{-t}.\\]\n\\hfill$\\square$\n\n(4) 仮定は $c_1=0$ を意味するので，$|v|\\leqq\\sum_{m\\geqq2}|c_m|e^{-m^2t}\\leqq e^{-4t}\\sum|c_m|$．\\hfill$\\square$"
+   "tex": "両端から出入りする熱の分だけ，熱の総量 $\\int_0^\\pi w\\,dx$ は一定の速さ $\\beta-\\alpha$ で変化する．その部分 $kt+\\varphi(x)$ を引くと，境界条件が $0$ の熱方程式になり，余弦級数で書ける．減衰の速さは，消えずに残る最も低いモードで決まる．"
   },
   "methods": [],
   "tags": [
@@ -1408,23 +1465,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 35,
-  "theme": "周期熱方程式の解析性と後退問題の非可解性",
-  "topic": "周期熱方程式の解析性と後退問題の非可解性",
+  "theme": "周期的な熱方程式の解の滑らかさと，時間を戻す問題",
+  "topic": "周期的な熱方程式の解の滑らかさと，時間を戻す問題",
   "statement": {
-   "tex": "$u\\in C^2(\\mathbb R\\times[0,\\infty))$ は $u_t=u_{xx}$，$u(x+2\\pi,t)=u(x,t)$ をみたすとする．\n\\begin{enumerate}\n  \\item $u(x,0)=\\cos3x+\\sin x$ のとき $u(x,t)$ を求めよ．\n  \\item 一般に $t>0$ で $x\\mapsto u(x,t)$ は整関数に拡張でき，$|u(x+iy,t)|\\leqq C\\sum_ke^{-k^2t+|k||y|}$ と評価されることを示せ．\n  \\item $\\delta>0$ とし，$[−\\delta,0]$ 上で熱方程式をみたし $v(x,0)=|\\sin x|$ となる周期的な解 $v$ は存在しないことを示せ．\n\\end{enumerate}"
+   "tex": "以下，関数は $x$ について周期 $2\\pi$ をもつ実数値関数とする．\n\\begin{enumerate}\n\\item $u_t=u_{xx}$（$t\\ge0$），$u(x,0)=\\cos3x+\\sin x$ をみたす $C^2$ 級の解 $u$ を1つ求めよ．\n\\item $u$ を，$\\mathbb R\\times[0,\\infty)$ で $C^2$ 級で $u_t=u_{xx}$ をみたす関数とする．$t>0$ のとき，$x\\mapsto u(x,t)$ は $\\mathbb C$ 全体で正則な関数に拡張でき，$C=\\max_x|u(x,0)|$ として，$|u(x+iy,t)|\\le C\\displaystyle\\sum_{k=-\\infty}^\\infty e^{-k^2t+|k||y|}$ であることを示せ．\n\\item $\\delta>0$ とする．$\\mathbb R\\times[-\\delta,0]$ で連続，$\\mathbb R\\times[-\\delta,0)$ で $C^2$ 級で $v_t=v_{xx}$ をみたし，$v(x,0)=|\\sin x|$ となる関数 $v$ は存在しないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u=e^{-9t}\\cos3x+e^{-t}\\sin x$　(2) 証明　(3) 証明"
+   "tex": "(1) $u=e^{-9t}\\cos3x+e^{-t}\\sin x$ (2)(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 各 Fourier モードは $e^{-k^2t}$ で減衰する．\n\n(2) $u(x,t)=\\sum_kc_k(t)e^{ikx}$，$c_k(t)=c_k(0)e^{-k^2t}$，$|c_k(0)|\\leqq C=\\max|u(\\cdot,0)|$（一様性は解の Fourier 係数の微分方程式 $c_k'=-k^2c_k$ から）．$x$ を $z=x+iy$ に置き換えた級数は $\\sum Ce^{-k^2t+|k||y|}$ で優越され，$t>0$ なら任意の有界集合上で一様収束するので整関数．\n\n(3) $v$ が存在すれば，$t=-\\delta$ から時刻 $\\delta$ 進んだ時刻0での $v(\\cdot,0)$ は (2) より実解析的．しかし $|\\sin x|$ は $x=0$ で微分可能でない．矛盾．"
+    "tex": "(1) $\\cos kx$，$\\sin kx$ に $e^{-k^2t}$ を掛けたものは $u_t=u_{xx}$ をみたすので，$\\boldsymbol{u=e^{-9t}\\cos3x+e^{-t}\\sin x}$．\n\n(2) $c_k(t)=\\frac1{2\\pi}\\int_0^{2\\pi}u(x,t)e^{-ikx}dx$ とおく．積分記号の中で $t$ について微分し，$u_t=u_{xx}$ と周期性を使って2回部分積分すると\n\\[c_k'(t)=\\frac1{2\\pi}\\int_0^{2\\pi}u_{xx}(x,t)e^{-ikx}dx=-k^2c_k(t).\\]\nよって $c_k(t)=c_k(0)e^{-k^2t}$ で，$|c_k(0)|\\le C$．$u(\\cdot,t)$ は $C^2$ 級なので，フーリエ級数の和に等しく\n\\[u(x,t)=\\sum_{k=-\\infty}^\\infty c_k(0)e^{-k^2t}e^{ikx}.\\]\n$t>0$ とし，$x$ を $z=x+iy$ に置きかえる．$|e^{ikz}|=e^{-ky}\\le e^{|k||y|}$ なので，各項の絶対値は $Ce^{-k^2t+|k||y|}$ 以下である．$|y|\\le M$ なら，これは $Ce^{-k^2t+|k|M}$ 以下で，その和は有限だから，級数は $|y|\\le M$ で一様収束する．各項は正則なので，和は $\\mathbb C$ 全体で正則で，示す評価が成り立つ．\n\n(3) そのような $v$ があるとする．$-\\delta\\le t<0$ で，(2) と同じ計算により，$v$ のフーリエ係数は $c_k(t)=c_k(-\\delta)e^{-k^2(t+\\delta)}$．$v$ は $\\mathbb R\\times[-\\delta,0]$ で連続なので，$t\\to-0$ として\n\\[c_k(0)=c_k(-\\delta)e^{-k^2\\delta}.\\]\n$|c_k(-\\delta)|$ は $k$ によらない定数以下なので，$\\sum|k||c_k(0)|<\\infty$．よって，$v(x,0)=\\sum c_k(0)e^{ikx}$ は，項別に微分した級数も一様収束し，$x$ について $C^1$ 級である．しかし，$v(x,0)=|\\sin x|$ は $x=0$ で微分できないので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "(1) 各 Fourier モードは $e^{-k^2t}$ で減衰する．\n\n(2) $u(x,t)=\\sum_kc_k(t)e^{ikx}$，$c_k(t)=c_k(0)e^{-k^2t}$，$|c_k(0)|\\leqq C=\\max|u(\\cdot,0)|$（一様性は解の Fourier 係数の微分方程式 $c_k'=-k^2c_k$ から）．$x$ を $z=x+iy$ に置き換えた級数は $\\sum Ce^{-k^2t+|k||y|}$ で優越され，$t>0$ なら任意の有界集合上で一様収束するので整関数．\n\n(3) $v$ が存在すれば，$t=-\\delta$ から時刻 $\\delta$ 進んだ時刻0での $v(\\cdot,0)$ は (2) より実解析的．しかし $|\\sin x|$ は $x=0$ で微分可能でない．矛盾．"
+   "tex": "フーリエ係数は $e^{-k^2t}$ 倍になるので，少しでも時間がたつと，係数は急速に小さくなり，解はきわめて滑らかになる．逆に，滑らかでない関数を「時刻 $0$ の状態」にもつような過去は存在しない．"
   },
   "methods": [],
   "tags": [
@@ -1503,23 +1560,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "移流拡散方程式の混合境界でのエネルギー減衰と移流の閾値",
-  "topic": "移流拡散方程式の混合境界でのエネルギー減衰と移流の閾値",
+  "theme": "流れのある拡散方程式のエネルギー",
+  "topic": "流れのある拡散方程式のエネルギー",
   "statement": {
-   "tex": "$c\\geqq0$ とし，$u(x,t)$ は\n\\[u_t=u_{xx}+cu_x\\ (0<x<1,\\ t>0),\\qquad u(0,t)=0,\\quad u_x(1,t)=0\\]\nの滑らかな解とする．$E(t)=\\frac12\\int_0^1u^2dx$．\n\\begin{enumerate}\n  \\item $E'(t)=-\\int_0^1u_x^2dx+\\dfrac c2u(1,t)^2$ を示せ．\n  \\item $0\\leqq c<2$ のとき $E(t)\\leqq E(0)e^{-\\kappa t}$ となる $\\kappa>0$ を1つ求めよ．（$u(0)=0$ のとき $\\int_0^1u^2\\leqq\\frac4{\\pi^2}\\int_0^1u_x^2$ を用いてよい．）\n\\end{enumerate}"
+   "tex": "$c\\ge0$ を定数とし，$u(x,t)$ は，$0\\le x\\le1$，$t\\ge0$ で $C^2$ 級で\n\\[\\frac{\\partial u}{\\partial t}=\\frac{\\partial^2u}{\\partial x^2}+c\\frac{\\partial u}{\\partial x},\\qquad u(0,t)=0,\\quad\\frac{\\partial u}{\\partial x}(1,t)=0\\]\nをみたすとする．$E(t)=\\dfrac12\\displaystyle\\int_0^1u(x,t)^2dx$ とおく．$[0,1]$ で $C^1$ 級の関数 $\\varphi$ が $\\varphi(0)=0$ をみたすとき，$\\displaystyle\\int_0^1\\varphi^2dx\\le\\frac4{\\pi^2}\\int_0^1(\\varphi^\\prime)^2dx$ であることを用いてよい．\n\\begin{enumerate}\n\\item $E^\\prime(t)=-\\displaystyle\\int_0^1\\left(\\frac{\\partial u}{\\partial x}\\right)^2dx+\\frac c2u(1,t)^2$ を示せ．\n\\item $0\\le c<2$ のとき，$E(t)\\le E(0)e^{-\\kappa t}$（$t\\ge0$）となる，$u$ によらない定数 $\\kappa>0$ を1つ求めよ．\n\\item $c>2$ のとき，$[0,1]$ で $C^\\infty$ 級の関数 $\\varphi$ で，$\\varphi(0)=\\varphi^\\prime(1)=0$，$-\\displaystyle\\int_0^1(\\varphi^\\prime)^2dx+\\frac c2\\varphi(1)^2>0$ をみたすものがあることを示せ．\n\\item どの $c\\ge0$ についても，$c$ だけで決まる正の定数 $A,\\kappa$ で，$E(t)\\le Ae^{-\\kappa t}E(0)$（$t\\ge0$）となるものがあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\kappa=\\left(1-\\dfrac c2\\right)\\dfrac{\\pi^2}2$"
+   "tex": "(1)(3)(4) 証明 (2) 例：$\\kappa=\\dfrac{\\pi^2}2\\left(1-\\dfrac c2\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $E'=\\int u(u_{xx}+cu_x)=[uu_x]_0^1-\\int u_x^2+\\frac c2[u^2]_0^1=-\\int u_x^2+\\frac c2u(1)^2$．\n\n(2) $u(1)=\\int_0^1u_x$ よりシュワルツで $u(1)^2\\leqq\\int u_x^2$．よって $E'\\leqq-(1-\\frac c2)\\int u_x^2\\leqq-(1-\\frac c2)\\frac{\\pi^2}4\\int u^2=-(1-\\frac c2)\\frac{\\pi^2}2E$．グロンウォール．"
+    "tex": "$x$ についての偏導関数を $u_x$ のように書く．\n\n(1) $E'(t)=\\int_0^1uu_t\\,dx=\\int_0^1u(u_{xx}+cu_x)dx=[uu_x]_0^1-\\int_0^1u_x^2dx+\\frac c2[u^2]_0^1$．$u(0,t)=0$，$u_x(1,t)=0$ なので，示す式になる．\n\n(2) $u(1,t)=\\int_0^1u_xdx$ とシュワルツの不等式から $u(1,t)^2\\le\\int_0^1u_x^2dx$．よって，$0\\le c<2$ では，用いてよい不等式から\n\\[E'(t)\\le-\\left(1-\\frac c2\\right)\\int_0^1u_x^2dx\\le-\\left(1-\\frac c2\\right)\\frac{\\pi^2}4\\int_0^1u^2dx=-\\kappa E(t),\\qquad\\boldsymbol{\\kappa=\\frac{\\pi^2}2\\left(1-\\frac c2\\right)}.\\]\n$\\frac d{dt}\\{e^{\\kappa t}E(t)\\}\\le0$ なので，$E(t)\\le E(0)e^{-\\kappa t}$．\n\n(3) $0<\\delta<1$ とし，$\\chi$ を，$[0,1]$ で $C^\\infty$ 級，$0\\le\\chi\\le1$，$0\\le x\\le1-\\delta$ で $\\chi=1$，$\\chi(1)=0$ となる関数とする．$\\varphi(x)=\\int_0^x\\chi(s)ds$ とおくと，$\\varphi(0)=0$，$\\varphi'(1)=0$，$\\int_0^1(\\varphi')^2dx\\le1$，$\\varphi(1)\\ge1-\\delta$．よって，問題の式は $\\frac c2(1-\\delta)^2-1$ 以上で，$c>2$ なら，$\\delta$ を十分小さくとると正になる．（$u(x,0)=\\varphi(x)$ となる解があれば，(1) から $E'(0)>0$ で，$E$ は減少しない．）\n\n(4) $W(t)=\\frac12\\int_0^1e^{cx}u^2dx$ とおく．$e^{cx}(u_{xx}+cu_x)=(e^{cx}u_x)_x$ なので\n\\[W'(t)=\\int_0^1u\\,(e^{cx}u_x)_x\\,dx=[e^{cx}uu_x]_0^1-\\int_0^1e^{cx}u_x^2dx=-\\int_0^1e^{cx}u_x^2dx.\\]\n$1\\le e^{cx}\\le e^c$ と，用いてよい不等式から\n\\[\\int_0^1e^{cx}u_x^2dx\\ge\\int_0^1u_x^2dx\\ge\\frac{\\pi^2}4\\int_0^1u^2dx\\ge\\frac{\\pi^2}{4e^c}\\int_0^1e^{cx}u^2dx=\\frac{\\pi^2}{2e^c}W(t).\\]\n$\\kappa=\\frac{\\pi^2}{2e^c}$ とおくと，$W'(t)\\le-\\kappa W(t)$ なので $W(t)\\le W(0)e^{-\\kappa t}$．$E(t)\\le W(t)$，$W(0)\\le e^cE(0)$ から，$E(t)\\le e^ce^{-\\kappa t}E(0)$．$A=e^c$ とすればよい．"
    }
   ],
   "idea": {
-   "tex": "(1) $E'=\\int u(u_{xx}+cu_x)=[uu_x]_0^1-\\int u_x^2+\\frac c2[u^2]_0^1=-\\int u_x^2+\\frac c2u(1)^2$．\n\n(2) $u(1)=\\int_0^1u_x$ よりシュワルツで $u(1)^2\\leqq\\int u_x^2$．よって $E'\\leqq-(1-\\frac c2)\\int u_x^2\\leqq-(1-\\frac c2)\\frac{\\pi^2}4\\int u^2=-(1-\\frac c2)\\frac{\\pi^2}2E$．グロンウォール．"
+   "tex": "$\\frac{\\partial^2u}{\\partial x^2}+c\\frac{\\partial u}{\\partial x}=e^{-cx}\\frac\\partial{\\partial x}\\left(e^{cx}\\frac{\\partial u}{\\partial x}\\right)$ なので，$e^{cx}$ を掛けたエネルギーを考えると，流れの項が消える．"
   },
   "methods": [],
   "tags": [
@@ -1550,23 +1607,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "調和振動子ポテンシャル付き熱方程式の $L^2$ 減衰の閾値",
-  "topic": "調和振動子ポテンシャル付き熱方程式の $L^2$ 減衰の閾値",
+  "theme": "$x^2$ の項のある熱方程式",
+  "topic": "$x^2$ の項のある熱方程式",
   "statement": {
-   "tex": "$\\lambda\\in\\mathbb R$ とし，$u(x,t)$ は $u_t=u_{xx}-x^2u+\\lambda u$ の解で，各 $t$ で $u,\\ u_x,\\ xu\\in L^2(\\mathbb R)$ かつ $x\\to\\pm\\infty$ で境界項が消えるとする．\n\\begin{enumerate}\n  \\item $\\displaystyle\\int(u_x^2+x^2u^2)dx\\geqq\\int u^2dx$ を示せ（$\\int u^2=-2\\int xuu_x$ を使う）．\n  \\item $\\lambda<1$ なら $\\|u(t)\\|_2\\leqq e^{-(1-\\lambda)t}\\|u(0)\\|_2$ を示せ．\n  \\item $\\lambda=1$ で $\\|u(t)\\|_2$ が減衰しない解を挙げよ．\n\\end{enumerate}"
+   "tex": "$\\lambda$ を実数とし，$u(x,t)$（$x\\in\\mathbb R$，$t\\ge0$）は，実数値の滑らかな関数で，$\\dfrac{\\partial u}{\\partial t}=\\dfrac{\\partial^2u}{\\partial x^2}-x^2u+\\lambda u$ をみたすとする．$u$ とその偏導関数は，$|x|\\to\\infty$ で，$t$ の有界な範囲で一様に，$|x|$ のどのべき乗の逆数よりも速く $0$ に近づくとする．このような関数の間の積分について，部分積分や，$t$ についての微分と積分の順序の交換をしてよい．$\\|v\\|=\\left(\\displaystyle\\int_{-\\infty}^\\infty v(x)^2dx\\right)^{1/2}$，$\\varphi(x)=e^{-x^2/2}$ とおく．\n\\begin{enumerate}\n\\item $v(x)$ が，$u(\\ \\cdot\\ ,t)$ と同じ条件をみたす関数のとき，$\\displaystyle\\int_{-\\infty}^\\infty\\{v^\\prime(x)^2+x^2v(x)^2\\}dx\\ge\\|v\\|^2$ を示し，等号が成り立つ $v$ をすべて求めよ．\n\\item $\\|u(\\ \\cdot\\ ,t)\\|\\le e^{(\\lambda-1)t}\\|u(\\ \\cdot\\ ,0)\\|$（$t\\ge0$）を示せ．\n\\item $h(t)=\\displaystyle\\int_{-\\infty}^\\infty u(x,t)\\varphi(x)dx$ を，$h(0)$ と $\\lambda$ で表せ．\n\\item $\\lambda=1$ とする．$t\\to\\infty$ のとき $\\|u(\\ \\cdot\\ ,t)-C\\varphi\\|\\to0$ となる定数 $C$ を，$h(0)$ で表せ．ただし，(1) の $v$ が $\\displaystyle\\int_{-\\infty}^\\infty v\\varphi\\,dx=0$ をみたすなら，$\\displaystyle\\int_{-\\infty}^\\infty\\{(v^\\prime)^2+x^2v^2\\}dx\\ge3\\|v\\|^2$ であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $u=e^{-x^2/2}$（定常解）"
+   "tex": "(1) 証明，$v=ce^{-x^2/2}$（$c$ は定数） (2) 証明 (3) $h(t)=e^{(\\lambda-1)t}h(0)$ (4) $C=\\dfrac{h(0)}{\\sqrt\\pi}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 部分積分 $\\int u^2=-\\int x(u^2)_x=-2\\int xuu_x\\leqq2\\|xu\\|\\|u_x\\|\\leqq\\|xu\\|^2+\\|u_x\\|^2$．\n(2) $\\frac12\\frac d{dt}\\|u\\|^2=\\int u(u_{xx}-x^2u+\\lambda u)=-\\int(u_x^2+x^2u^2)+\\lambda\\int u^2\\leqq-(1-\\lambda)\\|u\\|^2$．グロンウォール．\n(3) $(e^{-x^2/2})''=(x^2-1)e^{-x^2/2}$ なので $u_{xx}-x^2u+u=0$．"
+    "tex": "積分の範囲はすべて $(-\\infty,\\infty)$ とする．\n\n(1) $\\int2xvv'dx=\\int x(v^2)'dx=-\\int v^2dx$ なので\n\\[0\\le\\int(v'+xv)^2dx=\\int\\{(v')^2+x^2v^2\\}dx-\\|v\\|^2.\\]\n等号が成り立つのは，$v'+xv=0$，すなわち $(e^{x^2/2}v)'=0$ のときで，$\\boldsymbol{v=ce^{-x^2/2}}$（$c$ は定数）である．\n\n(2) 部分積分と (1) から\n\\[\\frac12\\frac d{dt}\\|u\\|^2=\\int u\\left(\\frac{\\partial^2u}{\\partial x^2}-x^2u+\\lambda u\\right)dx=-\\int\\left\\{\\left(\\frac{\\partial u}{\\partial x}\\right)^2+x^2u^2\\right\\}dx+\\lambda\\|u\\|^2\\le(\\lambda-1)\\|u\\|^2.\\]\nよって，$e^{-2(\\lambda-1)t}\\|u\\|^2$ は増加しないので，示す不等式が成り立つ．\n\n(3) $\\varphi'=-x\\varphi$，$\\varphi''=(x^2-1)\\varphi$ である．部分積分を2回使って\n\\[h'(t)=\\int\\left(\\frac{\\partial^2u}{\\partial x^2}-x^2u+\\lambda u\\right)\\varphi\\,dx=\\int u(\\varphi''-x^2\\varphi+\\lambda\\varphi)dx=(\\lambda-1)h(t).\\]\nよって $\\boldsymbol{h(t)=e^{(\\lambda-1)t}h(0)}$．（$\\lambda>1$ で $h(0)\\ne0$ なら，シュワルツの不等式 $|h(t)|\\le\\|u\\|\\|\\varphi\\|$ から，$\\|u\\|\\to\\infty$ となる．）\n\n(4) $\\lambda=1$ なので，(3) から $h(t)=h(0)$．$\\|\\varphi\\|^2=\\int e^{-x^2}dx=\\sqrt\\pi$ である．$C=\\frac{h(0)}{\\sqrt\\pi}$ とし，$v=u-C\\varphi$ とおく．$\\varphi$ は $\\lambda=1$ の方程式の，$t$ によらない解なので，$v$ も同じ方程式の解である．$\\int v\\varphi\\,dx=h(0)-C\\sqrt\\pi=0$ がすべての $t$ で成り立つので，用いてよい不等式から\n\\[\\frac12\\frac d{dt}\\|v\\|^2=-\\int\\left\\{\\left(\\frac{\\partial v}{\\partial x}\\right)^2+x^2v^2\\right\\}dx+\\|v\\|^2\\le-2\\|v\\|^2.\\]\nよって $\\|v(\\ \\cdot\\ ,t)\\|\\le e^{-2t}\\|v(\\ \\cdot\\ ,0)\\|\\to0$．$\\varphi\\ne0$ だから，このような定数はただ1つで，$\\boldsymbol{C=\\frac{h(0)}{\\sqrt\\pi}}$．"
    }
   ],
   "idea": {
-   "tex": "(1) 部分積分 $\\int u^2=-\\int x(u^2)_x=-2\\int xuu_x\\leqq2\\|xu\\|\\|u_x\\|\\leqq\\|xu\\|^2+\\|u_x\\|^2$．\n(2) $\\frac12\\frac d{dt}\\|u\\|^2=\\int u(u_{xx}-x^2u+\\lambda u)=-\\int(u_x^2+x^2u^2)+\\lambda\\int u^2\\leqq-(1-\\lambda)\\|u\\|^2$．グロンウォール．\n(3) $(e^{-x^2/2})''=(x^2-1)e^{-x^2/2}$ なので $u_{xx}-x^2u+u=0$．"
+   "tex": "$\\int(v^\\prime+xv)^2dx\\ge0$ を展開する．$\\varphi$ は $\\varphi^{\\prime\\prime}-x^2\\varphi+\\varphi=0$ をみたすので，$\\varphi$ の方向の成分は，時間について簡単な式になる．"
   },
   "methods": [],
   "tags": [
@@ -2114,23 +2171,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "正弦級数による熱方程式の解：$t\\to\\infty$ の漸近とギブス現象",
-  "topic": "正弦級数による熱方程式の解：$t\\to\\infty$ の漸近とギブス現象",
+  "theme": "正弦級数で表された熱方程式の解の極限",
+  "topic": "正弦級数で表された熱方程式の解の極限",
   "statement": {
-   "tex": "実数列 $\\{a_k\\}$ が有界であるとし，$u(x,t)=\\displaystyle\\sum_{k\\geqq1}a_k\\sin kx\\,e^{-k^2t}$（$t>0$）とする．\n\\begin{enumerate}\n  \\item $u$ は $\\mathbb R\\times(0,\\infty)$ 上 $C^\\infty$ 級で $u_t=u_{xx}$ を満たすことを示せ．\n  \\item $e^tu(x,t)\\to a_1\\sin x$（$t\\to\\infty$）が $x$ について一様であることを示せ．\n  \\item $a_k=\\frac{2(-1)^{k+1}}k$ のとき，$t\\to+0$ で $u(x,t)\\to x$（$|x|<\\pi$）が成り立つが，$(-\\pi,\\pi)$ 上一様ではないことを示せ．\n\\end{enumerate}"
+   "tex": "実数列 $(a_k)$ は有界で，$|a_k|\\le M$ とし，$u(x,t)=\\displaystyle\\sum_{k=1}^\\infty a_ke^{-k^2t}\\sin kx$（$t>0$）とおく．\n\\begin{enumerate}\n\\item $u$ は $\\mathbb R\\times(0,\\infty)$ で $C^\\infty$ 級で，$u_t=u_{xx}$ をみたすことを示せ．\n\\item $t\\to\\infty$ のとき，$e^tu(x,t)$ は $a_1\\sin x$ に，$x$ について一様に収束することを示せ．\n\\item $a_k=\\dfrac{2(-1)^{k+1}}k$ とする．$|x|<\\pi$ で $\\displaystyle\\lim_{t\\to+0}u(x,t)=x$ であることを示し，この収束が $|x|<\\pi$ で一様かどうかを調べよ．$|x|<\\pi$ で $x=\\displaystyle\\sum_{k=1}^\\infty\\frac{2(-1)^{k+1}}k\\sin kx$ であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明"
+   "tex": "(1)(2) 証明 (3) 証明，一様でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t\\geqq t_0>0$ で項別微分した級数は $\\sum|a_k|k^me^{-k^2t_0}<\\infty$ で優級数をもつ．\n(2) $|e^tu-a_1\\sin x|\\leqq\\sum_{k\\geqq2}|a_k|e^{-(k^2-1)t}\\leqq M\\sum_{k\\geqq2}e^{-(k^2-1)t}\\to0$．\n(3) $x=\\sum\\frac{2(-1)^{k+1}}k\\sin kx$（$|x|<\\pi$ のフーリエ級数）とアーベル型の総和法．一様収束なら極限は $[-\\pi,\\pi]$ で連続に延び，$x=\\pm\\pi$ では $u=0$ なので $\\lim_{x\\to\\pi}x=0$ となり矛盾．"
+    "tex": "(1) $t_0>0$ とする．$t\\ge t_0$ で，各項を $x$ で $i$ 回，$t$ で $j$ 回微分したものの絶対値は $Mk^{i+2j}e^{-k^2t_0}$ 以下で，その和は有限である．よって，項別に微分した級数はすべて一様収束し，$u$ は $t>t_0$ で $C^\\infty$ 級で，項別に微分できる．$t_0$ は任意なので，$t>0$ で $C^\\infty$ 級である．各項は $u_t=u_{xx}$ をみたすので，$u$ もみたす．\n\n(2) $k\\ge2$ なら $k^2-1=(k-1)(k+1)\\ge3(k-1)$ なので\n\\[|e^tu(x,t)-a_1\\sin x|\\le M\\sum_{k=2}^\\infty e^{-(k^2-1)t}\\le M\\sum_{k=2}^\\infty e^{-3(k-1)t}=\\frac{Me^{-3t}}{1-e^{-3t}}.\\]\n右辺は $x$ によらず，$t\\to\\infty$ で $0$ に近づくので，収束は一様である．\n\n(3) \\textbf{各点での収束}　$|x|<\\pi$ とし，$b_k=\\frac{2(-1)^{k+1}}k\\sin kx$，$r_n=\\sum_{k=n}^\\infty b_k$ とおく．$\\sum b_k$ は $x$ に収束するので，$r_n\\to0$．$\\varepsilon>0$ とし，$n\\ge N$ で $|r_n|\\le\\varepsilon$ とする．$t\\ge0$ のとき，$b_k=r_k-r_{k+1}$ を使って\n\\[\\sum_{k=N}^mb_ke^{-k^2t}=r_Ne^{-N^2t}-r_{m+1}e^{-m^2t}-\\sum_{k=N+1}^mr_k\\left(e^{-(k-1)^2t}-e^{-k^2t}\\right).\\]\n$e^{-k^2t}$ は $k$ について減少するので，右辺の絶対値は $\\varepsilon\\left(e^{-N^2t}+e^{-m^2t}+e^{-N^2t}-e^{-m^2t}\\right)\\le2\\varepsilon$．よって，級数 $\\sum b_ke^{-k^2t}$ は $t\\ge0$ で一様収束し，和は $t$ の連続関数である．したがって，$\\lim_{t\\to+0}u(x,t)=\\sum b_k=x$．\n\n\\textbf{一様かどうか}　$t>0$ を決めると，$u(x,t)$ は $x$ の連続関数で，$u(\\pi,t)=0$．よって\n\\[\\sup_{|x|<\\pi}|u(x,t)-x|\\ge\\lim_{x\\to\\pi-0}|u(x,t)-x|=|0-\\pi|=\\pi.\\]\nこれがすべての $t>0$ で成り立つので，収束は\\textbf{一様でない}．"
    }
   ],
   "idea": {
-   "tex": "(1) $t\\geqq t_0>0$ で項別微分した級数は $\\sum|a_k|k^me^{-k^2t_0}<\\infty$ で優級数をもつ．\n(2) $|e^tu-a_1\\sin x|\\leqq\\sum_{k\\geqq2}|a_k|e^{-(k^2-1)t}\\leqq M\\sum_{k\\geqq2}e^{-(k^2-1)t}\\to0$．\n(3) $x=\\sum\\frac{2(-1)^{k+1}}k\\sin kx$（$|x|<\\pi$ のフーリエ級数）とアーベル型の総和法．一様収束なら極限は $[-\\pi,\\pi]$ で連続に延び，$x=\\pm\\pi$ では $u=0$ なので $\\lim_{x\\to\\pi}x=0$ となり矛盾．"
+   "tex": "$t>0$ では，因子 $e^{-k^2t}$ のおかげで，何回微分しても級数は一様収束する．$t\\to\\infty$ では一番遅く減る $k=1$ の項だけが残る．$t\\to0$ では一様な評価がなくなり，端の $x=\\pm\\pi$ で値が $0$ に固定されていることが，一様収束を妨げる．"
   },
   "methods": [],
   "tags": [
@@ -2725,23 +2782,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 45,
-  "theme": "反応拡散方程式 $u_t=u_{xx}+Ru-u^3$（$(0,L)$，ディリクレ）：$R<(\\frac\\pi L)^2$ で $\\|u\\|_2$ は指数減衰，リャプノフ汎関数 $E(u)=\\int\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4$",
-  "topic": "反応拡散方程式 $u_t=u_{xx}+Ru-u^3$（$(0,L)$，ディリクレ）：$R<(\\frac\\pi L)^2$ で $\\|u\\|_2$ は指数減衰，リャプノフ汎関数 $E(u)=\\int\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4$",
+  "theme": "3次の項をもつ拡散方程式の解の大きさ",
+  "topic": "3次の項をもつ拡散方程式の解の大きさ",
   "statement": {
-   "tex": "$u_t=u_{xx}+Ru-u^3$（$0<x<L$），$u(t,0)=u(t,L)=0$ の滑らかな解を考える．\n\\begin{enumerate}\n  \\item $\\frac d{dt}\\frac12\\|u\\|_2^2\\le(R-\\frac{\\pi^2}{L^2})\\|u\\|_2^2$ を示し，$R<\\frac{\\pi^2}{L^2}$ なら $\\|u(t)\\|_2\\le e^{-(\\pi^2/L^2-R)t}\\|u(0)\\|_2$ を示せ．\n  \\item $E(u)=\\int_0^L\\left(\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4\\right)dx$ について $\\frac d{dt}E=-\\int u_t^2$ を示せ．\n  \\item $R>\\frac{\\pi^2}{L^2}$ のとき，$u=\\varepsilon\\sin\\frac{\\pi x}L$（$\\varepsilon$ 小）で $E<0=E(0)$ となることを示し，$0$ に収束しない解があることを説明せよ．\n\\end{enumerate}"
+   "tex": "$L>0$，$R\\in\\mathbb R$ とし，$u(t,x)$ を，$t\\ge0$，$0\\le x\\le L$ で $C^\\infty$ 級の実数値関数で\n\\[u_t=u_{xx}+Ru-u^3\\quad(0<x<L),\\qquad u(t,0)=u(t,L)=0\\]\nをみたすものとする．$y(t)=\\displaystyle\\int_0^Lu(t,x)^2dx$，$\\mu=R-\\dfrac{\\pi^2}{L^2}$ とおく．$v(0)=v(L)=0$ をみたす $C^1$ 級の関数 $v$ について $\\displaystyle\\int_0^Lv^{\\prime2}dx\\ge\\frac{\\pi^2}{L^2}\\int_0^Lv^2dx$ であることと，任意の $C^\\infty$ 級の初期値（$x=0,L$ で，解が $C^\\infty$ 級であるための条件をみたすもの．$\\sin\\dfrac{\\pi x}L$ の定数倍はこれをみたす）に対し，解がただ1つあることを用いてよい．\n\\begin{enumerate}\n\\item $y^\\prime\\le2\\mu y-\\dfrac2Ly^2$ を示せ．\n\\item $\\mu<0$ のとき $y(t)\\le e^{2\\mu t}y(0)$，$\\mu=0$ のとき $y(t)\\le\\dfrac L{2t}$（$t>0$）であることを示せ．また，$\\mu>0$ のとき，$\\displaystyle\\limsup_{t\\to\\infty}y(t)\\le\\mu L$ であることを示せ．\n\\item $e(t)=\\displaystyle\\int_0^L\\left(\\frac{u_x^2}2-\\frac R2u^2+\\frac{u^4}4\\right)dx$ は，$t$ について増加しないことを示せ．また，$e(0)<0$ なら $R>0$ で，すべての $t\\ge0$ で $y(t)\\ge\\dfrac{2|e(0)|}R$ であることを示せ．\n\\item 「どの解についても，$t\\to\\infty$ のとき $y(t)\\to0$ となる」ための，$R$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $E(\\varepsilon\\phi)=\\frac{\\varepsilon^2}2(\\frac{\\pi^2}{L^2}-R)\\|\\phi\\|^2+O(\\varepsilon^4)<0$；$E$ は減少するので $0$ に近づけない"
+   "tex": "(1)(2)(3) 証明 (4) $R\\le\\dfrac{\\pi^2}{L^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int u\\,u_{xx}=-\\int u_x^2\\le-\\frac{\\pi^2}{L^2}\\int u^2$（ポアンカレ），$-\\int u^4\\le0$．\n(2) $\\int u_xu_{xt}=-\\int u_{xx}u_t$．"
+    "tex": "(1) $u$ を掛けて積分し，境界で $u=0$ であることを使って部分積分すると\n\\[\\frac12y'=\\int_0^Lu\\,u_tdx=-\\int_0^Lu_x^2dx+Ry-\\int_0^Lu^4dx\\le\\mu y-\\int_0^Lu^4dx.\\]\nコーシー・シュワルツの不等式から $y^2=\\left(\\int_0^L1\\cdot u^2dx\\right)^2\\le L\\int_0^Lu^4dx$ なので，$y'\\le2\\mu y-\\frac2Ly^2$．\n\n(2) ある時刻 $t_0$ で $y(t_0)=0$ なら，$u(t_0,x)=0$ で，解の一意性から，その後もずっと $0$ なので，$y>0$ の範囲で考えればよい．\n\n$\\mu<0$ のとき，$y'\\le2\\mu y$ から $(e^{-2\\mu t}y)'\\le0$ で，$y(t)\\le e^{2\\mu t}y(0)$．\n\n$\\mu=0$ のとき，$\\left(\\frac1y\\right)'=-\\frac{y'}{y^2}\\ge\\frac2L$ なので，$\\frac1{y(t)}\\ge\\frac1{y(0)}+\\frac{2t}L\\ge\\frac{2t}L$．\n\n$\\mu>0$ のとき，$w=\\frac1y$ とすると $w'\\ge-2\\mu w+\\frac2L$ で，$(e^{2\\mu t}w)'\\ge\\frac2Le^{2\\mu t}$ から，$w(t)\\ge\\frac1{\\mu L}(1-e^{-2\\mu t})$．よって，$y(t)\\le\\frac{\\mu L}{1-e^{-2\\mu t}}$ で，$\\limsup_{t\\to\\infty}y(t)\\le\\mu L$．\n\n(3) $u_t$ も $x=0,L$ で $0$ なので，部分積分により\n\\[e'(t)=\\int_0^L(u_xu_{xt}-Ruu_t+u^3u_t)dx=-\\int_0^L(u_{xx}+Ru-u^3)u_tdx=-\\int_0^Lu_t^2dx\\le0.\\]\nよって，$e(t)$ は増加しない．$e(0)<0$ とすると，$t\\ge0$ で\n\\[-\\frac R2y(t)\\le e(t)\\le e(0)<0\\]\nなので，$R\\,y(t)\\ge2|e(0)|>0$．よって，$R>0$ で，$y(t)\\ge\\frac{2|e(0)|}R$．\n\n(4) $R\\le\\frac{\\pi^2}{L^2}$ なら $\\mu\\le0$ で，(2) から $y(t)\\to0$ である．$R>\\frac{\\pi^2}{L^2}$ とし，$u(0,x)=\\eta\\sin\\frac{\\pi x}L$（$\\eta>0$）とすると\n\\[e(0)=\\frac{\\eta^2}2\\left(\\frac{\\pi^2}{L^2}-R\\right)\\frac L2+\\frac{\\eta^4}4\\int_0^L\\sin^4\\frac{\\pi x}Ldx\\]\nで，$\\eta$ が十分小さければ $e(0)<0$ である．(3) から，この解では $y(t)$ は $0$ に近づかない．よって，条件は $\\boldsymbol{R\\le\\frac{\\pi^2}{L^2}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int u\\,u_{xx}=-\\int u_x^2\\le-\\frac{\\pi^2}{L^2}\\int u^2$（ポアンカレ），$-\\int u^4\\le0$．\n(2) $\\int u_xu_{xt}=-\\int u_{xx}u_t$．"
+   "tex": "(1) では，方程式に $u$ を掛けて積分し，$\\displaystyle\\int u^4dx$ をコーシー・シュワルツの不等式で下から評価する．(3) では，$e^\\prime(t)=-\\displaystyle\\int_0^Lu_t^2dx$ を示す．"
   },
   "methods": [],
   "tags": [
@@ -2770,25 +2827,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AN-07",
-  "level": 4,
+  "level": 3,
   "minutes": 45,
-  "theme": "弦の熱平衡（エネルギー等分配）：$\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$（ブラウン橋），中点で $\\frac{kTl}{4\\tau}$，$x=\\frac l4$ で $\\frac{3kTl}{16\\tau}$",
-  "topic": "弦の熱平衡（エネルギー等分配）：$\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$（ブラウン橋），中点で $\\frac{kTl}{4\\tau}$，$x=\\frac l4$ で $\\frac{3kTl}{16\\tau}$",
+  "theme": "熱平衡にある弦の変位の2乗平均",
+  "topic": "熱平衡にある弦の変位の2乗平均",
   "statement": {
-   "tex": "長さ $l$，張力 $\\tau$ の弦 $y_{tt}=\\frac\\tau\\mu y_{xx}$（両端固定）が温度 $T$ で熱平衡にある．\n\\begin{enumerate}\n  \\item $y=\\sum a_m(t)\\sin\\frac{m\\pi x}l$ と展開し，第 $m$ モードの位置エネルギーが $\\frac{\\tau m^2\\pi^2}{4l}a_m^2$ であることを示せ．\n  \\item 等分配則 $\\langle\\text{位置エネルギー}\\rangle=\\frac{kT}2$ から $\\langle a_m^2\\rangle=\\frac{2kTl}{\\tau m^2\\pi^2}$ を導け．\n  \\item $\\sum_{m\\ge1}\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\theta(\\pi-\\theta)}2$（$0\\le\\theta\\le\\pi$）を用いて $\\langle y(x)^2\\rangle=\\frac{kT}\\tau\\frac{x(l-x)}l$ を示せ．\n  \\item $x=\\frac l2,\\frac l4$ での値を求めよ．\n\\end{enumerate}"
+   "tex": "長さ $l$，線密度 $\\mu$，張力 $\\tau$ の，両端を固定した弦 $y_{tt}=\\frac\\tau\\mu y_{xx}$（$0\\le x\\le l$）を考える．位置エネルギーを $V=\\frac\\tau2\\int_0^ly_x^2\\,dx$ とし，$y=\\sum_{m\\ge1}a_m\\sin\\frac{m\\pi x}l$ と展開する（項別の微分と積分，および平均と無限和の順序の交換は認めてよい）．弦は温度 $T$ で熱平衡にあり，平均 $\\langle\\ \\rangle$ について次を仮定する．\n\n・等分配則：第 $m$ モードの位置エネルギーの平均は $\\frac{kT}2$（$k$ はボルツマン定数）．\n\n・異なるモードに相関はない：$m\\ne n$ なら $\\langle a_ma_n\\rangle=0$．\n\\begin{enumerate}\n\\item $V=\\sum_{m\\ge1}\\frac{\\tau m^2\\pi^2}{4l}a_m^2$ を示せ．\n\\item $\\langle a_m^2\\rangle$ を求めよ．\n\\item $0\\le\\varphi\\le2\\pi$ で $\\sum_{m\\ge1}\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$ であることを用いて，$\\langle y(x)^2\\rangle$ を $x$ の式で求めよ．\n\\item $x=\\frac l2,\\frac l4$ での値を求めよ．また，(3) の平均は有限なのに，位置エネルギーの平均 $\\langle V\\rangle$ は有限でないことを説明せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明　(4) $\\frac{kTl}{4\\tau}$，$\\frac{3kTl}{16\\tau}$"
+   "tex": "(1) 証明 (2) $\\frac{2kTl}{\\tau m^2\\pi^2}$ (3) $\\frac{kT}\\tau\\cdot\\frac{x(l-x)}l$ (4) $\\frac{kTl}{4\\tau}$，$\\frac{3kTl}{16\\tau}$．各モードが $\\frac{kT}2$ ずつもつので和は発散する"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac\\tau2\\int y_x^2=\\frac\\tau2(\\frac{m\\pi}l)^2a_m^2\\frac l2$．\n(3) モード間の相関なし．$\\sum\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\pi^2}{12}-\\frac12\\sum\\frac{\\cos2m\\theta}{m^2}$ とフーリエ級数 $\\sum\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$．"
+    "tex": "(1) $y_x=\\sum_ma_m\\frac{m\\pi}l\\cos\\frac{m\\pi x}l$．$\\int_0^l\\cos\\frac{m\\pi x}l\\cos\\frac{n\\pi x}l\\,dx$ は，$m\\ne n$ なら $0$，$m=n\\ge1$ なら $\\frac l2$ なので\n\\[V=\\frac\\tau2\\sum_{m\\ge1}a_m^2\\frac{m^2\\pi^2}{l^2}\\cdot\\frac l2=\\sum_{m\\ge1}\\frac{\\tau m^2\\pi^2}{4l}a_m^2.\\]\n\n(2) 等分配則から $\\frac{\\tau m^2\\pi^2}{4l}\\langle a_m^2\\rangle=\\frac{kT}2$．よって $\\langle a_m^2\\rangle=\\boldsymbol{\\dfrac{2kTl}{\\tau m^2\\pi^2}}$．\n\n(3) $\\theta=\\frac{\\pi x}l$ とおく．$\\langle a_ma_n\\rangle=0$（$m\\ne n$）なので\n\\[\\langle y(x)^2\\rangle=\\sum_{m\\ge1}\\langle a_m^2\\rangle\\sin^2m\\theta=\\frac{2kTl}{\\tau\\pi^2}\\sum_{m\\ge1}\\frac{\\sin^2m\\theta}{m^2}.\\]\n$\\sin^2m\\theta=\\frac{1-\\cos2m\\theta}2$ と，与えられた式で $\\varphi=2\\theta$（$0\\le2\\theta\\le2\\pi$）としたもの，$\\varphi=0$ としたものから\n\\[\\sum_{m\\ge1}\\frac{\\sin^2m\\theta}{m^2}=\\frac12\\Bigl(\\frac{\\pi^2}6-\\frac{\\pi^2}6+\\pi\\theta-\\theta^2\\Bigr)=\\frac{\\theta(\\pi-\\theta)}2.\\]\nよって\n\\[\\langle y(x)^2\\rangle=\\frac{kTl}{\\tau\\pi^2}\\cdot\\frac{\\pi x}l\\Bigl(\\pi-\\frac{\\pi x}l\\Bigr)=\\boldsymbol{\\frac{kT}\\tau\\cdot\\frac{x(l-x)}l}.\\]\n\n(4) $x=\\frac l2$ で $\\boldsymbol{\\dfrac{kTl}{4\\tau}}$，$x=\\frac l4$ で $\\boldsymbol{\\dfrac{3kTl}{16\\tau}}$．\n\n$\\langle V\\rangle$ は，無限個のモードが $\\frac{kT}2$ ずつもつので $\\sum_m\\frac{kT}2=\\infty$ となる．変位では $\\langle a_m^2\\rangle$ が $\\frac1{m^2}$ で小さくなるので和が収束するが，エネルギーでは微分によって $m^2$ が掛かり，この減り方が打ち消される．連続体の弦と古典的な等分配則を，どこまでも細かいモードに使うことの限界を示している．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\frac\\tau2\\int y_x^2=\\frac\\tau2(\\frac{m\\pi}l)^2a_m^2\\frac l2$．\n(3) モード間の相関なし．$\\sum\\frac{\\sin^2m\\theta}{m^2}=\\frac{\\pi^2}{12}-\\frac12\\sum\\frac{\\cos2m\\theta}{m^2}$ とフーリエ級数 $\\sum\\frac{\\cos m\\varphi}{m^2}=\\frac{\\pi^2}6-\\frac{\\pi\\varphi}2+\\frac{\\varphi^2}4$．"
+   "tex": "正弦関数の直交性で，エネルギーがモードごとの和に分かれる．変位の2乗平均では，相関がないことから積の項が消え，$\\sum\\frac{\\sin^2m\\theta}{m^2}$ の計算になる．"
   },
   "methods": [],
   "tags": [
@@ -3148,23 +3205,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 40,
-  "theme": "下からの劣線形評価をもつ調和関数のリウヴィル型定理",
-  "topic": "下からの劣線形評価をもつ調和関数のリウヴィル型定理",
+  "theme": "下からの評価をもつ調和関数",
+  "topic": "下からの評価をもつ調和関数",
   "statement": {
-   "tex": "$u$ を $\\mathbb{R}^n$ 上の調和関数とし，ある $A>0$，$0\\le\\alpha<1$ で $u(x)\\ge -A(1+|x|)^\\alpha$ が成り立つとする．\n\\begin{enumerate}\n\\item 非負調和関数 $v$ に対する球 $B_R(0)$ 上のハルナック不等式 $\\frac{R^{n-2}(R-|x|)}{(R+|x|)^{n-1}}v(0)\\le v(x)\\le\\frac{R^{n-2}(R+|x|)}{(R-|x|)^{n-1}}v(0)$ を $v=u+A(1+R)^\\alpha$ に適用せよ．\n\\item $R\\to\\infty$ として $u$ が定数であることを示せ．\n\\item $\\alpha=1$ では結論が成り立たない例を挙げよ．\n\\end{enumerate}"
+   "tex": "$n\\ge2$ とし，$x\\in\\mathbb R^n$ を中心とする半径 $R$ の開球を $B_R(x)$ とする．調和関数は $C^\\infty$ 級で，その偏導関数も調和であること，調和関数の中心での値は，球の上の平均にも，球面の上の平均にも等しいことを用いてよい．\n\\begin{enumerate}\n\\item $v$ が $B_R(x)$ の閉包を含む開集合で調和で，$v\\ge0$ なら，$|\\nabla v(x)|\\le\\dfrac nRv(x)$ であることを示せ．\n\\item $u$ は $\\mathbb R^n$ で調和で，どの $\\varepsilon>0$ についても，ある定数 $C_\\varepsilon$ で，すべての $y$ について $u(y)\\ge-\\varepsilon|y|-C_\\varepsilon$ となるとする．$u$ は定数であることを示せ．\n\\item $u$ は $\\mathbb R^n$ で調和で，ある $A>0$ で，すべての $y$ について $u(y)\\ge-A(1+|y|)$ とする．$u$ は1次以下の多項式であることを示せ．\n\\item (2) で，$\\mathbb R^n$ を半空間 $\\{y\\in\\mathbb R^n\\mid y_n>0\\}$ に替えると，成り立たないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $B_R$ 上 $v\\ge0$，$v(0)=u(0)+A(1+R)^\\alpha$．　(2) $x$ を固定すると両側の係数は $1+O(|x|/R)$ なので $|v(x)-v(0)|\\le C|x|R^{-1}\\,(|u(0)|+A(1+R)^\\alpha)\\to0$．よって $u(x)=u(0)$．　(3) $u(x)=x_1$ は $u\\ge-|x|$ を満たすが定数でない．"
+   "tex": "(1)(2)(3) 証明 (4) 例：$u(y)=y_n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "下からの評価で非負化してハルナックを使い，誤差が $R^{\\alpha-1}$ で消えることを確かめる．"
+    "tex": "(1) $e$ を単位ベクトルとし，$V$ を単位球の体積，$\\nu$ を球面の外向き単位法線とする．$e\\cdot\\nabla v$ も調和なので，平均値の性質と発散定理から\n\\[e\\cdot\\nabla v(x)=\\frac1{VR^n}\\int_{B_R(x)}e\\cdot\\nabla v\\,dy=\\frac1{VR^n}\\int_{\\partial B_R(x)}v\\,(e\\cdot\\nu)\\,dS\\le\\frac1{VR^n}\\int_{\\partial B_R(x)}v\\,dS.\\]\n球面の面積は $nVR^{n-1}$ で，球面の上の平均は $v(x)$ なので，右辺は $\\frac nRv(x)$．$\\nabla v(x)\\ne0$ なら，$e=\\frac{\\nabla v(x)}{|\\nabla v(x)|}$ とすればよい．$\\nabla v(x)=0$ なら，$v(x)\\ge0$ から明らかである．\n\n(2) $x\\in\\mathbb R^n$，$\\varepsilon>0$ とする．$B_R(x)$ の閉包の上で $|y|\\le|x|+R$ なので，$v(y)=u(y)+\\varepsilon(|x|+R)+C_\\varepsilon$ は，そこで $0$ 以上である．同じ評価は，少し大きい球でも，定数を少し大きくすれば成り立つが，(1) の証明で使うのは，閉球の上で $v\\ge0$ であることだけである．よって\n\\[|\\nabla u(x)|=|\\nabla v(x)|\\le\\frac nR\\{u(x)+\\varepsilon(|x|+R)+C_\\varepsilon\\}.\\]\n$R\\to\\infty$ として $|\\nabla u(x)|\\le n\\varepsilon$．$\\varepsilon$ は任意なので，$\\nabla u(x)=0$．$x$ も任意なので，$u$ は定数である．\n\n(3) (2) と同じように，$v(y)=u(y)+A(1+|x|+R)$ に (1) を使うと，$|\\nabla u(x)|\\le\\frac nR\\{u(x)+A(1+|x|+R)\\}$ で，$R\\to\\infty$ として $|\\nabla u(x)|\\le nA$．よって，$\\frac{\\partial u}{\\partial x_i}$ は $\\mathbb R^n$ で有界な調和関数である．有界な調和関数は，(2) の条件（$\\varepsilon|y|$ の項がなくても成り立つ）をみたすので，定数である．$\\frac{\\partial u}{\\partial x_1},\\dots,\\frac{\\partial u}{\\partial x_n}$ がすべて定数なので，$u$ は1次以下の多項式である．\n\n(4) $\\boldsymbol{u(y)=y_n}$ は，半空間で調和で，$u>0$ なので，(2) の下からの評価を，どの $\\varepsilon>0$ についても $C_\\varepsilon=0$ としてみたすが，定数でない．（半空間では，$x$ を中心とする球の半径 $R$ をいくらでも大きくとることができない．）"
    }
   ],
   "idea": {
-   "tex": "下からの評価で非負化してハルナックを使い，誤差が $R^{\\alpha-1}$ で消えることを確かめる．"
+   "tex": "偏導関数の球の上の平均を，発散定理で球面の上の積分に直すと，$v\\ge0$ なら，絶対値が $v$ の球面の上の平均で抑えられる．$u$ には定数を加えて使い，$R\\to\\infty$ とする．"
   },
   "methods": [],
   "tags": [
@@ -3477,23 +3534,23 @@
   "field": "AN-07",
   "level": 3,
   "minutes": 30,
-  "theme": "断熱境界（ノイマン条件）の熱方程式 $u(x,0)=x$：余弦級数 $\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac{4}{k^2\\pi^2}\\cos k\\pi x\\,e^{-k^2\\pi^2t}$",
-  "topic": "断熱境界（ノイマン条件）の熱方程式 $u(x,0)=x$：余弦級数 $\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac{4}{k^2\\pi^2}\\cos k\\pi x\\,e^{-k^2\\pi^2t}$",
+  "theme": "両端が断熱された棒の熱方程式",
+  "topic": "両端が断熱された棒の熱方程式",
   "statement": {
-   "tex": "$u_t=u_{xx}$（$0\\le x\\le1$，$t\\ge0$），$u_x(0,t)=u_x(1,t)=0$，$u(x,0)=x$ を考える．\n\\begin{enumerate}\n  \\item 変数分離 $u=\\xi(x)\\tau(t)$ で境界条件をみたす解をすべて求めよ．\n  \\item $\\int_0^1\\cos(n\\pi x)\\cos(m\\pi x)dx$ を求め，初期条件をみたす解を余弦級数で表せ．\n  \\item $\\int_0^1u(x,t)dx$ が時間によらないことを示し，$t\\to\\infty$ での極限と収束の速さを答えよ．\n\\end{enumerate}"
+   "tex": "$u_t=u_{xx}$（$0<x<1$，$t>0$），$u_x(0,t)=u_x(1,t)=0$（$t>0$），$u(x,0)=x$（$0\\le x\\le1$）を考える．\n\\begin{enumerate}\n\\item 方程式と境界条件をみたす $u=\\xi(x)\\tau(t)$ の形の，恒等的に $0$ でない解をすべて求めよ．\n\\item $m,n\\ge0$ に対し $\\int_0^1\\cos(n\\pi x)\\cos(m\\pi x)\\,dx$ を求め，問題の解を余弦級数で表せ．得た級数が，$t>0$ で方程式と境界条件をみたし，$t\\to+0$ で $x$ に一様収束することを確かめよ．\n\\item (2) で得た $u$ について，$\\int_0^1u(x,t)\\,dx$ が $t$ によらないことを示し，すべての $t\\ge0$，$0\\le x\\le1$ で $\\left|u(x,t)-\\frac12\\right|\\le\\frac12e^{-\\pi^2t}$ となることを示せ．$\\sum_{k\\,\\text{奇数}}\\frac1{k^2}=\\frac{\\pi^2}8$ は用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\xi''=-\\mu\\xi$，$\\tau'=-\\mu\\tau$ で，境界条件から $\\mu=k^2\\pi^2$，$\\xi=\\cos k\\pi x$（$k=0,1,2,\\dots$），$u_k=e^{-k^2\\pi^2t}\\cos k\\pi x$．　(2) $n=m=0$ で $1$，$n=m\\ge1$ で $\\frac12$，$n\\ne m$ で $0$．$x=\\frac12+\\sum_{k\\ge1}\\frac{2((-1)^k-1)}{k^2\\pi^2}\\cos k\\pi x$ より $u=\\frac12-\\sum_{k\\,\\mathrm{odd}}\\frac4{k^2\\pi^2}\\cos(k\\pi x)e^{-k^2\\pi^2t}$．　(3) $\\frac{d}{dt}\\int u=\\int u_{xx}=[u_x]_0^1=0$．$u\\to\\frac12$ で，誤差は $O(e^{-\\pi^2t})$．"
+   "tex": "(1) $e^{-k^2\\pi^2t}\\cos k\\pi x$（$k=0,1,2,\\dots$）の定数倍 (2) $n=m=0$ で $1$，$n=m\\ge1$ で $\\frac12$，$n\\ne m$ で $0$．$u=\\frac12-\\sum_{k\\,\\text{奇数}}\\frac4{k^2\\pi^2}e^{-k^2\\pi^2t}\\cos k\\pi x$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "ノイマン条件では定数モード（$k=0$）が残り，それが保存される平均値になる．"
+    "tex": "(1) $\\xi\\tau'=\\xi''\\tau$ である．$\\tau(t_0)\\ne0$ となる $t_0$ をとると，$\\xi''=-\\mu\\xi$（$\\mu$ は定数）．これを戻すと，$\\xi$ は恒等的に $0$ ではないから $\\tau'=-\\mu\\tau$．境界条件は $\\xi'(0)=\\xi'(1)=0$．$-\\xi''=\\mu\\xi$ に $\\bar\\xi$ を掛けて積分し，部分積分すると $\\mu\\int_0^1|\\xi|^2=\\int_0^1|\\xi'|^2$ なので，$\\mu\\ge0$．\n\n$\\mu=0$ なら $\\xi$ は1次式で，$\\xi'(0)=0$ から定数．$\\mu>0$ なら $\\xi=a\\cos\\sqrt\\mu x+b\\sin\\sqrt\\mu x$ で，$\\xi'(0)=0$ から $b=0$，$\\xi'(1)=0$ から $\\sin\\sqrt\\mu=0$，すなわち $\\mu=k^2\\pi^2$（$k\\ge1$）．よって，解は $\\boldsymbol{e^{-k^2\\pi^2t}\\cos k\\pi x}$（$k=0,1,2,\\dots$）の定数倍である．\n\n(2) $\\cos n\\pi x\\cos m\\pi x=\\frac12\\bigl(\\cos(n+m)\\pi x+\\cos(n-m)\\pi x\\bigr)$ を積分して，$n=m=0$ で $1$，$n=m\\ge1$ で $\\frac12$，$n\\ne m$ で $0$．\n\n$x$ の余弦係数は，定数項が $\\int_0^1x\\,dx=\\frac12$，$k\\ge1$ では，部分積分により\n\\[2\\int_0^1x\\cos k\\pi x\\,dx=\\frac{2\\bigl((-1)^k-1\\bigr)}{k^2\\pi^2}\\]\nで，$k$ が偶数なら $0$，奇数なら $-\\frac4{k^2\\pi^2}$．よって\n\\[u(x,t)=\\boldsymbol{\\frac12-\\sum_{k\\,\\text{奇数}}\\frac4{k^2\\pi^2}e^{-k^2\\pi^2t}\\cos k\\pi x}.\\]\n\n\\textbf{確認}　$\\sum\\frac1{k^2}<\\infty$ なので，級数は $0\\le x\\le1$，$t\\ge0$ で一様収束し，$u$ は連続である．$x$ を偶関数として周期 $2$ で延長した関数は連続で，そのフーリエ級数が一様収束するから，$t=0$ での和は $x$ に等しい．有界閉集合の上の連続関数は一様連続なので，$t\\to+0$ で $u(x,t)$ は $x$ に一様収束する．$t\\ge t_0>0$ では，項別に何回微分した級数も，各項の絶対値が（定数）$\\times k^me^{-k^2\\pi^2t_0}$（$m$ は微分の回数で決まる）以下で，$\\sum_kk^me^{-k^2\\pi^2t_0}<\\infty$ だから一様収束する．よって項別に何回でも微分できる．よって $t>0$ で方程式と境界条件をみたす．\n\n(3) 一様収束するので項別に積分でき，$\\int_0^1\\cos k\\pi x\\,dx=0$（$k\\ge1$）だから，$\\int_0^1u\\,dx=\\frac12$ で，$t$ によらない．（方程式からも，$t>0$ で $\\frac d{dt}\\int_0^1u\\,dx=\\int_0^1u_{xx}\\,dx=[u_x]_0^1=0$ と分かる．）\n\n$k\\ge1$ なら $e^{-k^2\\pi^2t}\\le e^{-\\pi^2t}$ なので\n\\[\\Bigl|u-\\frac12\\Bigr|\\le e^{-\\pi^2t}\\sum_{k\\,\\text{奇数}}\\frac4{k^2\\pi^2}=e^{-\\pi^2t}\\cdot\\frac4{\\pi^2}\\cdot\\frac{\\pi^2}8=\\frac12e^{-\\pi^2t}.\\]\n$t\\to\\infty$ で，温度は全体の平均 $\\frac12$ に一様に近づく．"
    }
   ],
   "idea": {
-   "tex": "ノイマン条件では定数モード（$k=0$）が残り，それが保存される平均値になる．"
+   "tex": "断熱の条件では，定数のモード（$k=0$）が減衰しない．それが保存される平均の温度で，ほかのモードは $e^{-\\pi^2t}$ と同じか，それより速く減衰する．"
   },
   "methods": [],
   "tags": [
@@ -3665,23 +3722,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 35,
-  "theme": "x d/dx と軟化子の交換子の明示公式",
-  "topic": "x d/dx と軟化子の交換子の明示公式",
+  "theme": "なめらかにする操作と1階の微分作用素",
+  "topic": "なめらかにする操作と1階の微分作用素",
   "statement": {
-   "tex": "$\\chi\\in C_c^\\infty(-1,1)$，$\\chi\\ge0$，$\\int\\chi=1$，$\\chi_\\varepsilon(x)=\\varepsilon^{-1}\\chi(x/\\varepsilon)$，$L=x\\frac{d}{dx}$ とする．\n\\begin{enumerate}\n\\item コンパクト台の $u\\in L^2$ に対し $\\chi_\\varepsilon*(Lu)-L(\\chi_\\varepsilon*u)=-\\psi_\\varepsilon*u$ を示せ．ただし $\\psi(z)=\\chi(z)+z\\chi'(z)$，$\\psi_\\varepsilon(z)=\\varepsilon^{-1}\\psi(z/\\varepsilon)$．\n\\item $\\int\\psi=0$ を示し，$\\|\\psi_\\varepsilon*u\\|_2\\le\\|\\psi\\|_1\\|u\\|_2$ かつ $\\psi_\\varepsilon*u\\to0$（$L^2$）を示せ．\n\\item $Lu\\in L^2$ ならば $L(\\chi_\\varepsilon*u)\\to Lu$ in $L^2$ を結論せよ．\n\\end{enumerate}"
+   "tex": "$\\chi$ を，$|x|\\ge1$ で $0$ となる，$\\mathbb R$ の上の $C^\\infty$ 級の実数値関数で，$\\chi\\ge0$，$\\displaystyle\\int\\chi\\,dx=1$ をみたすものとし，$\\varepsilon>0$ に対し $\\chi_\\varepsilon(x)=\\dfrac1\\varepsilon\\chi\\left(\\dfrac x\\varepsilon\\right)$ とおく．$a$ を，$\\mathbb R$ の上の $C^1$ 級の実数値関数で，$|a^\\prime(x)|\\le A$（$A$ は定数）をみたすものとする．$L^2_c$ を，ある有界区間の外で $0$ となる $L^2(\\mathbb R)$ の関数の全体とし，$u\\in L^2_c$ に対し $u_\\varepsilon(x)=\\displaystyle\\int\\chi_\\varepsilon(x-y)u(y)dy$，\n\\[(C_\\varepsilon u)(x)=\\int\\left\\{(a(y)-a(x))\\chi_\\varepsilon^\\prime(x-y)-a^\\prime(y)\\chi_\\varepsilon(x-y)\\right\\}u(y)dy\\]\nとする．$\\|\\ \\|$ は $L^2$ のノルムとする．$u\\in L^2$ なら $\\|u_\\varepsilon-u\\|\\to0$（$\\varepsilon\\to0$）であること，可積分関数 $k$ について $\\left\\|\\displaystyle\\int k(\\cdot-y)u(y)dy\\right\\|\\le\\int|k|dx\\cdot\\|u\\|$ であることを用いてよい．\n\\begin{enumerate}\n\\item $a(x)=x$ のとき，$\\psi(z)=\\chi(z)+z\\chi^\\prime(z)$，$\\psi_\\varepsilon(z)=\\dfrac1\\varepsilon\\psi\\left(\\dfrac z\\varepsilon\\right)$ とすると，$(C_\\varepsilon u)(x)=-\\displaystyle\\int\\psi_\\varepsilon(x-y)u(y)dy$ であることを示せ．また，$\\displaystyle\\int\\psi\\,dz$ を求めよ．\n\\item $\\varepsilon$ と $u\\in L_c^2$ によらない定数 $M$ で，$\\|C_\\varepsilon u\\|\\le M\\|u\\|$ となるものがあることを示せ．\n\\item $u\\in L^2_c$ のとき，$\\|C_\\varepsilon u\\|\\to0$（$\\varepsilon\\to0$）であることを示せ．\n\\item $u,g\\in L^2_c$ とし，ある有界区間の外で $0$ となるすべての $C^\\infty$ 級の関数 $\\varphi$ について，$\\displaystyle\\int g\\varphi\\,dx=-\\int u\\,(a\\varphi)^\\prime dx$ が成り立つとする．$\\varepsilon\\to0$ のとき，$\\|u_\\varepsilon-u\\|\\to0$，$\\|au_\\varepsilon^\\prime-g\\|\\to0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 部分積分で $\\chi_\\varepsilon*(yu')(x)=\\int[\\chi_\\varepsilon'(x-y)y-\\chi_\\varepsilon(x-y)]u\\,dy$，$x(\\chi_\\varepsilon*u)'$ を引くと $-\\int[(x-y)\\chi_\\varepsilon'(x-y)+\\chi_\\varepsilon(x-y)]u\\,dy$．$z\\chi_\\varepsilon'(z)=(z\\chi')_\\varepsilon$．　(2) $\\int z\\chi'=-\\int\\chi=-1$．Young の不等式，および $\\psi_\\varepsilon*u\\to(\\int\\psi)u=0$（近似単位元の議論）．　(3) $L(\\chi_\\varepsilon*u)=\\chi_\\varepsilon*Lu+\\psi_\\varepsilon*u\\to Lu$．"
+   "tex": "(1) 証明，$0$ (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "交換子が平均 0 の核の畳み込みになる．"
+    "tex": "積分の範囲は，すべて $(-\\infty,\\infty)$ とする．\n\n(1) $a(y)-a(x)=-(x-y)$，$a'=1$ なので，$z=x-y$ とすると，$\\{\\ \\}$ の中は $-z\\chi_\\varepsilon'(z)-\\chi_\\varepsilon(z)$．$z\\chi_\\varepsilon'(z)=\\frac1\\varepsilon\\cdot\\frac z\\varepsilon\\chi'\\left(\\frac z\\varepsilon\\right)$ なので，これは $-\\psi_\\varepsilon(z)$ に等しい．また，$\\psi(z)=(z\\chi(z))'$ なので，$\\int\\psi\\,dz=\\boldsymbol0$．\n\n(2) 平均値の定理から $|a(y)-a(x)|\\le A|x-y|$ なので，$k_\\varepsilon(z)=A\\{|z\\chi_\\varepsilon'(z)|+\\chi_\\varepsilon(z)\\}$ とおくと，$|C_\\varepsilon u(x)|\\le\\int k_\\varepsilon(x-y)|u(y)|dy$．$\\int k_\\varepsilon dz=A\\left(\\int|z\\chi'(z)|dz+1\\right)$ は $\\varepsilon$ によらないので，これを $M$ とすればよい．\n\n(3) まず，$u$ が，有界区間の外で $0$ となる $C^\\infty$ 級の関数のときを考える．部分積分して\n\\[\\int\\chi_\\varepsilon(x-y)a(y)u'(y)dy=\\int\\{\\chi_\\varepsilon'(x-y)a(y)-\\chi_\\varepsilon(x-y)a'(y)\\}u(y)dy,\\qquad u_\\varepsilon'(x)=\\int\\chi_\\varepsilon'(x-y)u(y)dy=\\int\\chi_\\varepsilon(x-y)u'(y)dy\\]\nなので，$C_\\varepsilon u=(au')_\\varepsilon-a\\,u_\\varepsilon'=(au')_\\varepsilon-a\\,(u')_\\varepsilon$．$\\varepsilon\\to0$ のとき，$(au')_\\varepsilon\\to au'$，$(u')_\\varepsilon\\to u'$（$L^2$ で）．$\\varepsilon\\le1$ では，$(u')_\\varepsilon$ は，$\\varepsilon$ によらない有界区間の外で $0$ で，その上で $a$ は有界だから，$a(u')_\\varepsilon\\to au'$．よって $\\|C_\\varepsilon u\\|\\to0$．\n\n一般の $u\\in L_c^2$ と $\\eta>0$ に対し，$v=u_{\\varepsilon_0}$ は，$\\varepsilon_0$ を小さくとると $\\|u-v\\|<\\eta$ をみたす，有界区間の外で $0$ となる $C^\\infty$ 級の関数である．(2) から $\\|C_\\varepsilon u\\|\\le\\|C_\\varepsilon v\\|+M\\eta$ なので，$\\limsup_{\\varepsilon\\to0}\\|C_\\varepsilon u\\|\\le M\\eta$．$\\eta$ は任意なので，$\\|C_\\varepsilon u\\|\\to0$．\n\n(4) $\\|u_\\varepsilon-u\\|\\to0$ は，用いてよい事実である．$x$ を固定し，$\\varphi(y)=\\chi_\\varepsilon(x-y)$ とすると，$\\varphi'(y)=-\\chi_\\varepsilon'(x-y)$ なので，仮定から\n\\[g_\\varepsilon(x)=-\\int u(y)\\{a'(y)\\chi_\\varepsilon(x-y)-a(y)\\chi_\\varepsilon'(x-y)\\}dy.\\]\n$a(x)u_\\varepsilon'(x)=\\int a(x)\\chi_\\varepsilon'(x-y)u(y)dy$ を引くと，$g_\\varepsilon-au_\\varepsilon'=C_\\varepsilon u$．よって\n\\[\\|au_\\varepsilon'-g\\|\\le\\|C_\\varepsilon u\\|+\\|g_\\varepsilon-g\\|\\]\nで，(3) から右辺は $0$ に近づく．"
    }
   ],
   "idea": {
-   "tex": "交換子が平均 0 の核の畳み込みになる．"
+   "tex": "(2) では，$|a(y)-a(x)|\\le A|x-y|$ を使う．(3) では，$u$ がなめらかな場合に示し，(2) を使って一般の場合に広げる．(4) では，$\\varphi(y)=\\chi_\\varepsilon(x-y)$ とおく．"
   },
   "methods": [],
   "tags": [
@@ -3853,23 +3910,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 35,
-  "theme": "片側吸収・片側反射の区間のグリーン関数と脱出時間",
-  "topic": "片側吸収・片側反射の区間のグリーン関数と脱出時間",
+  "theme": "境界条件が両端で異なるグリーン関数",
+  "topic": "境界条件が両端で異なるグリーン関数",
   "statement": {
-   "tex": "作用素 $L=\\theta-\\tfrac12\\dfrac{d^2}{dx^2}$（$\\theta>0$，$0<x<1$）を考える．\n\\begin{enumerate}\n\\item 境界条件 $u(0)=0$（吸収壁），$u'(1)=0$（反射壁）のグリーン関数 $G_\\theta(x,y)$ を求めよ（$s=\\sqrt{2\\theta}$ とおく）．\n\\item $\\theta\\to0$ の極限 $G_0(x,y)$ を求めよ．\n\\item この境界条件の下で標準ウィーナー過程が $0$ に吸収される時刻 $T$ について，$E\\{e^{-\\theta T}\\}=\\dfrac{\\cosh(s(1-x))}{\\cosh s}$ を確かめ，$\\int_0^1G_\\theta(x,y)dy=\\dfrac{1-E e^{-\\theta T}}{\\theta}$ が成り立つこと，および $E T$ を求めよ．\n\\end{enumerate}"
+   "tex": "$\\theta$ を実数，$f$ を $[0,1]$ の上の実数値連続関数とし，境界値問題\n\\[\\theta u-\\frac12u^{\\prime\\prime}=f\\ (0\\le x\\le1),\\qquad u(0)=0,\\quad u^\\prime(1)=0\\qquad\\cdots(*)\\]\nを考える（$u$ は $[0,1]$ で $C^2$ 級の実数値関数）．$[0,1]\\times[0,1]$ の上の連続関数 $G_\\theta(x,y)$ で，すべての $f$ に対し，$u(x)=\\displaystyle\\int_0^1G_\\theta(x,y)f(y)dy$ が $(*)$ のただ1つの解となるものを，グリーン関数という．(3) で求める $\\theta$ を大きい順に $\\theta_0>\\theta_1>\\cdots$ とし，$\\theta=\\theta_n$，$f=0$ のときの $(*)$ の解で，$\\displaystyle\\int_0^1\\varphi_n^2dx=1$，$\\varphi_n^\\prime(0)>0$ をみたすものを $\\varphi_n$ とする．(4) では，$\\varphi_n$（$n=0,1,2,\\dots$）が $L^2(0,1)$ の完全正規直交系であることを用いてよい．\n\\begin{enumerate}\n\\item $\\theta>0$ のとき，$s=\\sqrt{2\\theta}$ として，$G_\\theta(x,y)$ を求めよ．\n\\item $G_0(x,y)=\\displaystyle\\lim_{\\theta\\to+0}G_\\theta(x,y)$ を求めよ．また，$\\theta=0$，$f=1$ のときの $(*)$ の解を求めよ．\n\\item $(*)$ が，ある $f$ について，解をもたないか，2つ以上の解をもつような $\\theta$ をすべて求めよ．また，そのような $\\theta$ について，$(*)$ が解をもつための $f$ の条件を求めよ．\n\\item $\\theta>0$ のとき，$G_\\theta(x,y)$ を $\\varphi_n$ を用いた級数で表せ．また，これを用いて，$\\displaystyle\\sum_{n=0}^\\infty\\frac1{(2n+1)^2\\pi^2+4s^2}$ を求めよ（$s>0$）．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x\\le y$ で $G_\\theta=\\dfrac{2\\sinh(sx)\\cosh(s(1-y))}{s\\cosh s}$，$x\\ge y$ で $x,y$ を入れ替えたもの．　(2) $G_0(x,y)=2\\min(x,y)$．　(3) $\\cosh(s(1-x))/\\cosh s$ は $\\tfrac12u''=\\theta u$，$u(0)=1$，$u'(1)=0$ を満たす．等式は直接積分で確かめられ，$E T=\\int_0^1G_0\\,dy=x(2-x)$．"
+   "tex": "(1) $x\\le y$ のとき $\\dfrac{2\\sinh sx\\cosh s(1-y)}{s\\cosh s}$，$x\\ge y$ のとき $\\dfrac{2\\sinh sy\\cosh s(1-x)}{s\\cosh s}$ (2) $2\\min(x,y)$，$u(x)=x(2-x)$ (3) $\\theta=-\\dfrac{(2n+1)^2\\pi^2}8$（$n=0,1,2,\\dots$），$\\displaystyle\\int_0^1f(x)\\sin\\frac{(2n+1)\\pi x}2dx=0$ (4) $\\displaystyle\\sum_{n=0}^\\infty\\frac{\\varphi_n(x)\\varphi_n(y)}{\\theta+\\frac{(2n+1)^2\\pi^2}8}$（$\\varphi_n(x)=\\sqrt2\\sin\\left(n+\\frac12\\right)\\pi x$），$\\dfrac{\\tanh s}{8s}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sinh(sx)$ と $\\cosh(s(1-x))$ のロンスキアンは $-s\\cosh s$ で，飛び条件 $u'(y-)-u'(y+)=2$ から係数が決まる．"
+    "tex": "(1) $\\theta u-\\frac12u''=0$ の解のうち，$\\sinh sx$ は $u(0)=0$ を，$\\cosh s(1-x)$ は $u'(1)=0$ をみたす．答えの形の $G_\\theta$ が条件をみたすことを確かめる．\n\\[u(x)=\\frac2{s\\cosh s}\\left\\{\\cosh s(1-x)\\int_0^x\\sinh sy\\,f(y)dy+\\sinh sx\\int_x^1\\cosh s(1-y)\\,f(y)dy\\right\\}\\]\nとおく．微分すると，積分の端の微分から出る項は打ち消し合い\n\\[u'(x)=\\frac2{\\cosh s}\\left\\{-\\sinh s(1-x)\\int_0^x\\sinh sy\\,f(y)dy+\\cosh sx\\int_x^1\\cosh s(1-y)\\,f(y)dy\\right\\},\\]\n\\[u''(x)=s^2u(x)-\\frac2{\\cosh s}\\{\\sinh s(1-x)\\sinh sx+\\cosh sx\\cosh s(1-x)\\}f(x)=2\\theta u(x)-2f(x)\\]\nとなる（加法定理から，中括弧は $\\cosh s$ である）．$u(0)=0$，$u'(1)=0$ なので，$u$ は $(*)$ の解である．2つの解の差 $v$ は $v''=s^2v$，$v(0)=0$ から $v=C\\sinh sx$ で，$v'(1)=Cs\\cosh s=0$ から $C=0$ なので，解はただ1つである．よって\n\\[\\boldsymbol{G_\\theta(x,y)=\\frac{2\\sinh sx\\cosh s(1-y)}{s\\cosh s}\\ (x\\le y),\\qquad\\frac{2\\sinh sy\\cosh s(1-x)}{s\\cosh s}\\ (x\\ge y)}.\\]\n\n(2) $s\\to0$ のとき，$x\\le y$ なら $\\frac{\\sinh sx}s\\to x$ で，極限は $2x$ である．$x\\ge y$ も同じで，$G_0(x,y)=\\boldsymbol{2\\min(x,y)}$ である．$-\\frac12u''=1$ から $u=-x^2+C_1x+C_2$ で，$u(0)=0$，$u'(1)=0$ から $\\boldsymbol{u(x)=x(2-x)}$ である．\n\n(3) $u_0$ を，$\\theta u-\\frac12u''=f$，$u(0)=0$，$u'(0)=0$ の解，$w$ を，$\\theta w-\\frac12w''=0$，$w(0)=0$，$w'(0)=1$ の解とすると，左端の条件をみたす解は $u_0+Cw$ で，$u'(1)=u_0'(1)+Cw'(1)=0$ となる $C$ を求めればよい．$w'(1)\\ne0$ なら，どの $f$ でも解はただ1つなので，求める $\\theta$ は $w'(1)=0$ となるものである．$w'(1)$ は，$\\theta>0$ では $\\cosh s\\ne0$，$\\theta=0$ では $1$，$\\theta<0$ では $\\cos\\sqrt{-2\\theta}$ なので，$\\sqrt{-2\\theta}=\\left(n+\\frac12\\right)\\pi$，すなわち $\\boldsymbol{\\theta=-\\frac{(2n+1)^2\\pi^2}8}$（$\\boldsymbol{n=0,1,2,\\dots}$）である．\n\nこのとき，解をもつことは $u_0'(1)=0$ と同値である．$\\varphi=\\sin\\frac{(2n+1)\\pi x}2$ とすると，$\\theta\\varphi-\\frac12\\varphi''=0$，$\\varphi(0)=\\varphi'(1)=0$ なので，部分積分から\n\\[\\int_0^1f\\varphi\\,dx=\\int_0^1\\left(\\theta u_0-\\frac12u_0''\\right)\\varphi\\,dx=-\\frac12\\left[u_0'\\varphi-u_0\\varphi'\\right]_0^1=-\\frac12u_0'(1)\\varphi(1)\\]\nで，$\\varphi(1)=\\pm1$ である．よって，条件は $\\boldsymbol{\\int_0^1f(x)\\sin\\frac{(2n+1)\\pi x}2dx=0}$ である．\n\n(4) (3) から，$\\theta_n=-\\frac{(2n+1)^2\\pi^2}8$，$\\varphi_n(x)=\\sqrt2\\sin\\left(n+\\frac12\\right)\\pi x$ である．$\\lambda_n=-\\theta_n$ とすると，$\\theta\\varphi_n-\\frac12\\varphi_n''=(\\theta+\\lambda_n)\\varphi_n$，$\\varphi_n(0)=\\varphi_n'(1)=0$ なので，$\\int_0^1G_\\theta(x,y)\\varphi_n(y)dy=\\frac{\\varphi_n(x)}{\\theta+\\lambda_n}$ である．$x$ を決めて，$y$ の連続関数 $G_\\theta(x,y)$ を $\\varphi_n(y)$ で展開すると，$L^2$ の意味で\n\\[\\boldsymbol{G_\\theta(x,y)=\\sum_{n=0}^\\infty\\frac{\\varphi_n(x)\\varphi_n(y)}{\\theta+\\frac{(2n+1)^2\\pi^2}8}}\\]\nとなる．右辺は，$|\\varphi_n|\\le\\sqrt2$ と $\\sum\\frac1{\\lambda_n}<\\infty$ から，$x,y$ について一様収束し，連続なので，等号はすべての点で成り立つ．\n\n$y=x$ として積分すると，$\\int_0^1\\varphi_n^2dx=1$，$\\theta+\\lambda_n=\\frac{(2n+1)^2\\pi^2+4s^2}8$ から\n\\[\\sum_{n=0}^\\infty\\frac8{(2n+1)^2\\pi^2+4s^2}=\\int_0^1\\frac{2\\sinh sx\\cosh s(1-x)}{s\\cosh s}dx=\\int_0^1\\frac{\\sinh s+\\sinh s(2x-1)}{s\\cosh s}dx=\\frac{\\tanh s}s.\\]\nよって，和は $\\boldsymbol{\\frac{\\tanh s}{8s}}$ である．"
    }
   ],
   "idea": {
-   "tex": "$\\sinh(sx)$ と $\\cosh(s(1-x))$ のロンスキアンは $-s\\cosh s$ で，飛び条件 $u'(y-)-u'(y+)=2$ から係数が決まる．"
+   "tex": "(1) では，左端の条件をみたす $\\sinh sx$ と，右端の条件をみたす $\\cosh s(1-x)$ を使う．(3) の後半では，$f=0$ のときの $0$ でない解を，$(*)$ の両辺に掛けて積分する．(4) の後半では，$y=x$ として積分する．"
   },
   "methods": [],
   "tags": [
@@ -4088,23 +4145,23 @@
   "field": "AN-07",
   "level": 4,
   "minutes": 35,
-  "theme": "ベクトル値楕円型系の記号行列の逆",
-  "topic": "ベクトル値楕円型系の記号行列の逆",
+  "theme": "ベクトル値の楕円型方程式とフーリエ変換",
+  "topic": "ベクトル値の楕円型方程式とフーリエ変換",
   "statement": {
-   "tex": "$\\mathbb{R}^3$ 上で $-\\Delta u-\\nabla(\\nabla\\cdot u)+u=f$（$f$ は各成分シュワルツ）を考える．\n\\begin{enumerate}\n\\item 記号行列 $M(\\xi)$ を求め，その逆が $M^{-1}=\\frac{I}{1+4\\pi^2|\\xi|^2}-\\frac{4\\pi^2\\xi\\xi^T}{(1+4\\pi^2|\\xi|^2)(1+8\\pi^2|\\xi|^2)}$ であることを示せ．\n\\item 解 $u$ の各成分がシュワルツであることを示せ．\n\\item 符号を変えた $-\\Delta u+\\nabla(\\nabla\\cdot u)+u=f$ の記号行列の逆を求め，$\\xi=0$ で滑らかであることを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\mathcal S$ を，$\\mathbb R^3$ の上の急減少関数の空間とし，$\\widehat f(\\xi)=\\displaystyle\\int_{\\mathbb R^3}f(x)e^{-2\\pi ix\\cdot\\xi}dx$ とする．$\\lambda$ を実数の定数とし，成分がすべて $\\mathcal S$ に属するベクトル値関数 $f$ に対し，$u=(u_1,u_2,u_3)$ についての方程式\n\\[-\\Delta u+\\lambda\\nabla(\\operatorname{div}u)+u=f\\]\nを考える．$\\xi$ は縦ベクトルとし，$I$ を3次の単位行列とする．\n\\begin{enumerate}\n\\item 成分が $\\mathcal S$ に属する $u$ が解であることは，$M(\\xi)\\widehat u(\\xi)=\\widehat f(\\xi)$ と同値であるような行列 $M(\\xi)$ を求め，その固有値を求めよ．\n\\item $M(\\xi)$ がすべての $\\xi$ で正則であるような $\\lambda$ の範囲を求め，そのときの $M(\\xi)^{-1}$ を求めよ．\n\\item (2) の範囲の $\\lambda$ では，どの $f$ に対しても，成分が $\\mathcal S$ に属する解 $u$ がただ1つあることを示せ．\n\\item $\\lambda$ が (2) の範囲にないとき，成分が $\\mathcal S$ に属する解をもたない $f$ があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $M=(1+4\\pi^2|\\xi|^2)I+4\\pi^2\\xi\\xi^T$，$\\xi$ 方向の固有値 $1+8\\pi^2|\\xi|^2$，直交方向 $1+4\\pi^2|\\xi|^2$．　(2) $M^{-1}$ の成分は滑らかで全導関数が多項式増大なので $\\hat u=M^{-1}\\hat f\\in\\mathcal{S}$．　(3) $M^{-1}=\\frac{I+4\\pi^2\\xi\\xi^T}{1+4\\pi^2|\\xi|^2}$，多項式の有理式で分母は正．"
+   "tex": "(1) $M(\\xi)=(1+4\\pi^2|\\xi|^2)I-4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}$，固有値は $1+4\\pi^2|\\xi|^2$（重複度 $2$）と $1+4\\pi^2(1-\\lambda)|\\xi|^2$ (2) $\\lambda\\le1$，$M(\\xi)^{-1}=\\dfrac1{1+4\\pi^2|\\xi|^2}\\biggl(I+\\dfrac{4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}}{1+4\\pi^2(1-\\lambda)|\\xi|^2}\\biggr)$ (3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\xi\\xi^T/|\\xi|^2$ は原点で特異だが，係数を合わせると打ち消し合う．"
+    "tex": "(1) $\\frac{\\partial}{\\partial x_j}$ は，フーリエ変換で $2\\pi i\\xi_j$ を掛けることに変わる．よって，$-\\Delta u$ は $4\\pi^2|\\xi|^2\\widehat u$ に，$\\nabla(\\operatorname{div}u)$ は $(2\\pi i)^2\\xi(\\xi^{\\mathsf T}\\widehat u)=-4\\pi^2\\xi\\xi^{\\mathsf T}\\widehat u$ に変わる．フーリエ変換は $\\mathcal S$ で1対1なので，方程式は $M(\\xi)\\widehat u=\\widehat f$ と同値で\n\\[\\boldsymbol{M(\\xi)=(1+4\\pi^2|\\xi|^2)I-4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}}.\\]\n$\\xi\\ne0$ とする．$\\xi\\xi^{\\mathsf T}$ は，$\\xi$ を $|\\xi|^2$ 倍し，$\\xi$ に直交するベクトルを $0$ に写すので，固有値は，直交する方向で $\\boldsymbol{1+4\\pi^2|\\xi|^2}$（重複度 $2$），$\\xi$ の方向で $\\boldsymbol{1+4\\pi^2(1-\\lambda)|\\xi|^2}$．$\\xi=0$ では $M=I$ で，同じ式が成り立つ．\n\n(2) 1つ目の固有値は正である．2つ目は，$\\lambda\\le1$ なら $1$ 以上で，$\\lambda>1$ なら $4\\pi^2|\\xi|^2=\\frac1{\\lambda-1}$ となる $\\xi$ で $0$ になる．よって $\\boldsymbol{\\lambda\\le1}$．このとき\n\\[\\boldsymbol{M(\\xi)^{-1}=\\frac1{1+4\\pi^2|\\xi|^2}\\left(I+\\frac{4\\pi^2\\lambda\\,\\xi\\xi^{\\mathsf T}}{1+4\\pi^2(1-\\lambda)|\\xi|^2}\\right)}\\]\nである．実際，右辺は $\\xi$ に直交するベクトルを $\\frac1{1+4\\pi^2|\\xi|^2}$ 倍し，$\\xi$ を\n\\[\\frac1{1+4\\pi^2|\\xi|^2}\\cdot\\frac{1+4\\pi^2(1-\\lambda)|\\xi|^2+4\\pi^2\\lambda|\\xi|^2}{1+4\\pi^2(1-\\lambda)|\\xi|^2}=\\frac1{1+4\\pi^2(1-\\lambda)|\\xi|^2}\\]\n倍するので，$M(\\xi)$ の逆行列である．\n\n(3) $M(\\xi)^{-1}$ の成分は，分母が $1$ 以上の多項式である有理式なので，何回でも微分でき，どの偏導関数も，多項式で抑えられる．よって，$M(\\xi)^{-1}\\widehat f(\\xi)$ の成分は $\\mathcal S$ に属し，その逆フーリエ変換 $u$ の成分も $\\mathcal S$ に属する．(1) から $u$ は解である．また，解 $u$ では $\\widehat u=M^{-1}\\widehat f$ となるので，解はただ1つである．\n\n(4) $\\lambda>1$ とし，$4\\pi^2r^2=\\frac1{\\lambda-1}$ となる $r>0$ をとり，$\\xi_0=(r,0,0)^{\\mathsf T}$ とする．$M(\\xi_0)$ は対称行列で $M(\\xi_0)\\xi_0=0$ なので，$\\xi_0^{\\mathsf T}M(\\xi_0)=0$．解 $u$ があれば\n\\[\\xi_0^{\\mathsf T}\\widehat f(\\xi_0)=\\xi_0^{\\mathsf T}M(\\xi_0)\\widehat u(\\xi_0)=0.\\]\n$f(x)=(e^{-\\pi|x|^2},0,0)^{\\mathsf T}$ とすると，$\\widehat f(\\xi)=(e^{-\\pi|\\xi|^2},0,0)^{\\mathsf T}$ で，$\\xi_0^{\\mathsf T}\\widehat f(\\xi_0)=re^{-\\pi r^2}\\ne0$．よって，この $f$ に対して，成分が $\\mathcal S$ に属する解はない．"
    }
   ],
   "idea": {
-   "tex": "$\\xi\\xi^T/|\\xi|^2$ は原点で特異だが，係数を合わせると打ち消し合う．"
+   "tex": "フーリエ変換すると，方程式は $\\xi$ ごとの連立1次方程式になる．$\\xi\\xi^{\\mathsf T}$ は $\\xi$ の方向だけに働くので，$\\xi$ の方向と，それに直交する方向に分ければ，固有値も逆行列もすぐに分かる．"
   },
   "methods": [],
   "tags": [

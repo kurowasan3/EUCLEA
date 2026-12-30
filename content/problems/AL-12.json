@@ -1684,23 +1684,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\zeta_{13}$ の長さ4のガウス周期と3次の巡回体",
-  "topic": "$\\zeta_{13}$ の長さ4のガウス周期と3次の巡回体",
+  "theme": "1の13乗根の和とガロア群",
+  "topic": "1の13乗根の和とガロア群",
   "statement": {
-   "tex": "$\\zeta=e^{2\\pi i/13}$，$\\eta=\\zeta+\\zeta^5+\\zeta^8+\\zeta^{12}$ とする．\n\\begin{enumerate}\n  \\item $\\{1,5,8,12\\}$ が $(\\mathbb Z/13)^\\times$ の部分群であることを示し，$[\\mathbb Q(\\eta):\\mathbb Q]$ と $\\mathrm{Gal}(\\mathbb Q(\\eta)/\\mathbb Q)$ を求めよ．\n  \\item $\\eta$ の最小多項式を求めよ．\n\\end{enumerate}"
+   "tex": "$\\zeta=e^{2\\pi i/13}$，$\\eta=\\zeta+\\zeta^5+\\zeta^8+\\zeta^{12}$ とする．$\\zeta,\\zeta^2,\\dots,\\zeta^{12}$ が $\\mathbb Q$ 上1次独立であることを用いてよい．\n\\begin{enumerate}\n\\item $\\mathbb Q(\\eta)$ は $\\mathbb Q$ のガロア拡大であることを示し，そのガロア群を求めよ．\n\\item $\\eta$ の $\\mathbb Q$ 上の最小多項式 $f(x)$ を求めよ．\n\\item $13$ と異なる素数 $p$ について，$f(x)$ を $p$ を法としてみた多項式が，$p$ 個の元からなる体 $\\mathbb F_p$ に解をもつための必要十分条件を，$p$ を $13$ で割った余りで表せ．$f(x)$ の判別式が $169$ であることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 位数4の巡回部分群 $\\langle5\\rangle$，次数3，$\\mathbb Z/3$　(2) $x^3+x^2-4x+1$"
+   "tex": "(1) 証明，位数 $3$ の巡回群 (2) $f(x)=x^3+x^2-4x+1$ (3) $p$ を $13$ で割った余りが $1,5,8,12$ のどれかであること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $5^2=25\\equiv12$，$5^3\\equiv60\\equiv8$，$5^4\\equiv1$．$\\eta$ はこの部分群 $H$ の固定体の元で，$\\mathbb Q(\\eta)=\\mathbb Q(\\zeta)^H$（ガウス周期は固定体を生成）．$[\\,]=12/4=3$，商群 $\\cong\\mathbb Z/3$．\n(2) 3つの周期 $\\eta_0=\\eta$，$\\eta_1=\\sigma_2\\eta$，$\\eta_2=\\sigma_4\\eta$ について和 $=\\sum_{k=1}^{12}\\zeta^k=-1$．積の和と積を計算（$\\eta_i\\eta_j$ を $\\zeta$ の冪に展開して周期で表す）すると $\\sum\\eta_i\\eta_j=-4$，$\\eta_0\\eta_1\\eta_2=-1$．よって $x^3+x^2-4x+1$．"
+    "tex": "$13$ を法として $5^2\\equiv12$，$5^3\\equiv8$，$5^4\\equiv1$ なので，$H=\\{1,5,8,12\\}$ は，$(\\mathbb Z/13\\mathbb Z)^\\times$（位数 $12$ の巡回群）の位数 $4$ の部分群である．$2H=\\{2,10,3,11\\}$，$4H=\\{4,7,6,9\\}$ で\n\\[\\eta_0=\\eta,\\quad\\eta_1=\\zeta^2+\\zeta^3+\\zeta^{10}+\\zeta^{11},\\quad\\eta_2=\\zeta^4+\\zeta^6+\\zeta^7+\\zeta^9\\]\nとおく．$\\mathbb Q(\\zeta)$ のガロア群は，$\\sigma_a:\\zeta\\mapsto\\zeta^a$ により $(\\mathbb Z/13\\mathbb Z)^\\times$ と同型である．$8\\in H$ なので，$\\sigma_2$ は $\\eta_0\\to\\eta_1\\to\\eta_2\\to\\eta_0$ と移す．\n\n(1) $\\mathbb Q(\\zeta)$ のガロア群は可換なので，部分体 $\\mathbb Q(\\eta)$ は $\\mathbb Q$ のガロア拡大である．$\\sigma_a(\\eta)$ は，$\\zeta^{ah}$（$h\\in H$）の和で，$\\zeta,\\dots,\\zeta^{12}$ は1次独立だから，$\\sigma_a(\\eta)=\\eta$ となるのは $aH=H$，すなわち $a\\in H$ のときだけである．よって，$\\mathbb Q(\\eta)$ に対応する部分群は $H$ で，ガロア群は $(\\mathbb Z/13\\mathbb Z)^\\times/H$，すなわち\\textbf{位数3の巡回群}である．\n\n(2) (1) から，$\\eta$ の共役は $\\eta_0,\\eta_1,\\eta_2$ である．$\\eta_0+\\eta_1+\\eta_2=\\sum_{k=1}^{12}\\zeta^k=-1$．\n\n$\\eta_0\\eta_1=\\sum_{h,u\\in H}\\zeta^{h}\\zeta^{2hu}=\\sum_{u\\in H}\\sum_{h\\in H}\\zeta^{h(1+2u)}$ で，$u=1,5,8,12$ のとき $1+2u\\equiv3,11,4,12$ だから\n\\[\\eta_0\\eta_1=\\eta_0+2\\eta_1+\\eta_2.\\]\n$\\sigma_2$ をくり返し使うと $\\eta_1\\eta_2=\\eta_1+2\\eta_2+\\eta_0$，$\\eta_2\\eta_0=\\eta_2+2\\eta_0+\\eta_1$．よって，2つずつの積の和は $4(\\eta_0+\\eta_1+\\eta_2)=-4$．\n\n同じように，$\\eta_0^2=\\sum_{u\\in H}\\sum_{h\\in H}\\zeta^{h(1+u)}$ で，$1+u\\equiv2,6,9,0$ だから，$\\eta_0^2=\\eta_1+2\\eta_2+4$．$\\sigma_4$ を使って $\\eta_2^2=\\eta_0+2\\eta_1+4$．したがって\n\\[\\eta_0\\eta_1\\eta_2=(\\eta_0+2\\eta_1+\\eta_2)\\eta_2=(\\eta_2+2\\eta_0+\\eta_1)+2(\\eta_1+2\\eta_2+\\eta_0)+(\\eta_0+2\\eta_1+4)=5(\\eta_0+\\eta_1+\\eta_2)+4=-1.\\]\nよって，$f(x)=(x-\\eta_0)(x-\\eta_1)(x-\\eta_2)=\\boldsymbol{x^3+x^2-4x+1}$．\n\n(3) $\\overline{\\mathbb F}$ を $\\mathbb F_p$ の代数閉包とし，$z\\in\\overline{\\mathbb F}$ を $1$ の原始 $13$ 乗根とする（$p\\ne13$ だから，このような $z$ が存在する）．$1+z+\\cdots+z^{12}=0$ なので，$\\zeta\\mapsto z$ により環準同型 $\\mathbb Z[\\zeta]\\to\\overline{\\mathbb F}$ が定まる．$\\eta_0,\\eta_1,\\eta_2$ の像を $e_0,e_1,e_2$ とすると，$p$ を法として $f(x)=(x-e_0)(x-e_1)(x-e_2)$ である．判別式 $169=13^2$ は $p$ の倍数でないので，$e_0,e_1,e_2$ は互いに異なる．\n\n$\\overline{\\mathbb F}$ の元 $w$ が $\\mathbb F_p$ に属することは，$w^p=w$ と同値である．$p$ 乗する写像は和と積を保ち，$z$ を $z^p$ に写すので，$e_0,e_1,e_2$ を，$\\sigma_p$ が $\\eta_0,\\eta_1,\\eta_2$ を移すのと同じように移す．$p\\in H$（$13$ を法として）なら，3つとも動かないので，$f(x)$ の解はすべて $\\mathbb F_p$ に属する．$p\\notin H$ なら，3つは巡回して移り，互いに異なるので，どれも $\\mathbb F_p$ に属さない．\n\nよって，条件は，$p$ を $13$ で割った余りが $\\boldsymbol{1,5,8,12}$ のどれかであることである．"
    }
   ],
   "idea": {
-   "tex": "(1) $5^2=25\\equiv12$，$5^3\\equiv60\\equiv8$，$5^4\\equiv1$．$\\eta$ はこの部分群 $H$ の固定体の元で，$\\mathbb Q(\\eta)=\\mathbb Q(\\zeta)^H$（ガウス周期は固定体を生成）．$[\\,]=12/4=3$，商群 $\\cong\\mathbb Z/3$．\n(2) 3つの周期 $\\eta_0=\\eta$，$\\eta_1=\\sigma_2\\eta$，$\\eta_2=\\sigma_4\\eta$ について和 $=\\sum_{k=1}^{12}\\zeta^k=-1$．積の和と積を計算（$\\eta_i\\eta_j$ を $\\zeta$ の冪に展開して周期で表す）すると $\\sum\\eta_i\\eta_j=-4$，$\\eta_0\\eta_1\\eta_2=-1$．よって $x^3+x^2-4x+1$．"
+   "tex": "$\\{1,5,8,12\\}$ は，$13$ を法とする掛け算で閉じている．$\\eta$ と，$\\zeta$ を $\\zeta^2,\\zeta^4$ に変えたものの3つは，掛け合わせても，この3つと整数の和で表される．"
   },
   "methods": [],
   "tags": [
@@ -1872,23 +1872,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "可解な5次式と非可解な5次式：$x^5-4x+2$ と $x^5-5x+12$",
-  "topic": "可解な5次式と非可解な5次式：$x^5-4x+2$ と $x^5-5x+12$",
+  "theme": "素数次の既約多項式の実数の根とガロア群",
+  "topic": "素数次の既約多項式の実数の根とガロア群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x^5-4x+2$ のガロア群が $S_5$ であることを示せ．\n  \\item $x^5-5x+12$ は既約で，実根をちょうど1つもつ．そのガロア群が $S_5$ でないことを（与えられた事実：ガロア群の位数は10）から確かめ，可解であることを結論せよ．\n  \\item (1) の議論が (2) に適用できない理由を述べよ．\n\\end{enumerate}"
+   "tex": "$p$ を $5$ 以上の素数，$f$ を $p$ 次の $\\mathbb Q$ 上既約な多項式とし，$f$ のガロア群 $G$ を，$f$ の $p$ 個の根の置換のなす群とみなす．$G$ が可解群なら，根に適当に番号 $0,1,\\dots,p-1$ をつけると，$G$ の元はすべて，$x\\mapsto ax+b$（$p$ を法とする．$a\\not\\equiv0$）の形になることを用いてよい．また，長さ $p$ の巡回置換と互換を1つずつ含む，$p$ 個の文字の置換群は，対称群 $S_p$ であることを用いてよい．\n\\begin{enumerate}\n\\item $f$ の実数の根がちょうど $p-2$ 個なら，$G=S_p$ であることを示せ．\n\\item $G$ が可解群なら，$f$ の実数の根の個数は $1$ か $p$ であることを示せ．\n\\item $m$ を整数とし，$f(x)=x^5-5mx+5$ とする．$f$ は $\\mathbb Q$ 上既約であることを示し，$f$ の実数の根がちょうど $3$ 個となる $m$ をすべて求めよ．また，そのときの $G$ を求めよ．\n\\item $f(x)=x^5-5x+12$ は $\\mathbb Q$ 上既約で，$G$ の位数は $10$ であることを用いてよい．$G$ はどのような群と同型か．また，複素共役から定まる $G$ の元は，根をどのように置換するか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $D_5$（位数10），可解　(3) 実根が1つなので複素共役が互換でなく2つの互換の積"
+   "tex": "(1)(2) 証明 (3) 証明，$m\\ge2$，$S_5$ (4) 正五角形の合同変換のなす群，1つの根を動かさず，残りの4つの根を2つずつ入れ替える"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) アイゼンシュタイン（$p=2$）で既約，$5\\mid|G|$ で5-サイクルを含む．$f'=5x^4-4$ の零点 $\\pm(4/5)^{1/4}$ で $f$ の符号が変わり，実根は3個．複素共役は互換．$S_5$ は5-サイクルと互換で生成される．\n(2) $D_5\\subset F_{20}$ は可解．\n(3) 実根1個・虚根2組なので複素共役は2つの互換の積（偶置換）で，互換が得られない．"
+    "tex": "$f$ は実数係数なので，複素共役は $f$ の根を置換し，$G$ の元 $c$ を定める．$c$ が動かさない根は，実数の根である．$\\cdots(*)$\n\n(1) $f$ は既約なので，$f$ の分解体の $\\mathbb Q$ 上の次数，すなわち $G$ の位数は $p$ の倍数で，コーシーの定理から $G$ は位数 $p$ の元を含む．$p$ 個の文字の置換で位数が $p$ のものは，長さ $p$ の巡回置換である．実数の根がちょうど $p-2$ 個なら，$(*)$ から，$c$ は，残りの2つの根を入れ替える互換である．よって $G=S_p$ である．\n\n(2) $G$ が可解群なら，$c$ は，$x\\mapsto ax+b$ の形である．$a\\not\\equiv1$ なら，$(a-1)x\\equiv-b$ の解はただ1つなので，動かさない根は $1$ 個である．$a\\equiv1$ なら，$b\\equiv0$ のとき $p$ 個，$b\\not\\equiv0$ のとき $0$ 個である．$f$ は奇数次の実数係数の多項式なので，実数の根を少なくとも1つもち，$0$ 個にはならない．よって，$(*)$ から，実数の根の個数は $1$ か $p$ である．\n\n(3) 最高次の係数は $1$，ほかの係数は $5$ の倍数で，定数項 $5$ は $25$ の倍数でないので，アイゼンシュタインの判定法から既約である．$f'(x)=5(x^4-m)$ である．$m\\le0$ なら，$f$ は増加するので，実数の根は $1$ 個である．$m\\ge1$ なら，$f$ は $x=-m^{1/4}$ で極大，$x=m^{1/4}$ で極小になる．$f(-m^{1/4})=4m\\cdot m^{1/4}+5>0$ なので，根が $3$ 個であることは，$f(m^{1/4})=5-4m^{5/4}<0$ と同値である（重根はない）．$m=1$ では $1>0$，$m\\ge2$ では $4m^{5/4}\\ge8$ なので負である．よって，$\\boldsymbol{m\\ge2}$ で，そのとき，(1) から $G=\\boldsymbol{S_5}$ である．\n\n(4) $G$ は5次の置換群で，(1) と同じ理由で，長さ $5$ の巡回置換を含む．位数 $10$ の群は，巡回群か，正五角形の合同変換のなす群 $D_5$ と同型である．$S_5$ の元の位数は，互いに交わらない巡回置換の長さの最小公倍数で，$1,2,3,4,5,6$ のどれかなので，位数 $10$ の元はない．よって，$G$ は\\textbf{正五角形の合同変換のなす群}と同型である．\n\n$f'(x)=5(x^4-1)$ で，極小値は $f(1)=8>0$ なので，実数の根は $1$ 個である．よって，複素共役は，\\textbf{1つの根を動かさず，残りの4つの根を2つずつ入れ替える}．（$D_5$ は可解群で，(2) と合っている．）"
    }
   ],
   "idea": {
-   "tex": "(1) アイゼンシュタイン（$p=2$）で既約，$5\\mid|G|$ で5-サイクルを含む．$f'=5x^4-4$ の零点 $\\pm(4/5)^{1/4}$ で $f$ の符号が変わり，実根は3個．複素共役は互換．$S_5$ は5-サイクルと互換で生成される．\n(2) $D_5\\subset F_{20}$ は可解．\n(3) 実根1個・虚根2組なので複素共役は2つの互換の積（偶置換）で，互換が得られない．"
+   "tex": "(1)(2) では，複素共役が $G$ の元を定めることを使う．(2) では，$x\\mapsto ax+b$ の動かさない点の個数を調べる．"
   },
   "methods": [],
   "tags": [
@@ -1919,23 +1919,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "アルティン–シュライアー多項式 $x^3-x-1$ の根の平方の最小多項式",
-  "topic": "アルティン–シュライアー多項式 $x^3-x-1$ の根の平方の最小多項式",
+  "theme": "有限体の上の多項式 $x^p-x-c$",
+  "topic": "有限体の上の多項式 $x^p-x-c$",
   "statement": {
-   "tex": "$f=x^3-x-1\\in\\mathbb F_3[x]$，$\\theta$ をその根とする．\n\\begin{enumerate}\n  \\item $f$ は既約で，根は $\\theta,\\theta+1,\\theta+2$ であることを示せ．\n  \\item $\\mathrm{Gal}(\\mathbb F_3(\\theta)/\\mathbb F_3)$ の生成元（フロベニウス）が $\\theta\\mapsto\\theta+1$ と作用することを示せ．\n  \\item $\\theta^2$ の $\\mathbb F_3$ 上の最小多項式を求めよ．\n\\end{enumerate}"
+   "tex": "$p$ を素数，$q=p^n$（$n\\ge1$）とし，$\\mathbb F_q$ を $q$ 個の元からなる体とする．$c\\in\\mathbb F_q$ に対し，$T(c)=c+c^p+c^{p^2}+\\dots+c^{p^{n-1}}$ とおく．\n\\begin{enumerate}\n\\item $a\\in\\mathbb F_p$，$a\\ne0$ とする．$x^p-x-a$ は $\\mathbb F_p$ の上で既約であることを示せ．また，その根の1つを $\\theta$ とするとき，$\\mathbb F_p(\\theta)$ の自己同型 $s\\mapsto s^p$ による $\\theta$ の像を，$\\theta$ と $a$ の1次式で表せ．\n\\item $p=3$ とし，$\\theta$ を $x^3-x-1$ の根とする．$\\theta^2$ の $\\mathbb F_3$ の上の最小多項式を求めよ．\n\\item $c\\in\\mathbb F_q$ とする．$x^p-x-c$ は，$T(c)=0$ なら $\\mathbb F_q$ の元を係数とする1次式の積に分解し，$T(c)\\ne0$ なら $\\mathbb F_q$ の上で既約であることを示せ．\n\\item $p=3$ とし，$\\theta$ を $x^3-x-1$ の根とする．$\\theta$ の，乗法群 $\\mathbb F_3(\\theta)^\\times$ での位数を求めよ．また，$x^3-x-1$ が $\\mathbb F_{3^n}$ の上で既約となる $n$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $y^3+y^2+y+2$"
+   "tex": "(1) 証明，$\\theta+a$ (2) $y^3+y^2+y+2$ (3) 証明 (4) 位数は $13$，$n$ は $3$ の倍数でない正の整数"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(a)=a^3-a-1=-1\\ne0$（$a\\in\\mathbb F_3$，フェルマー）．3次で根がないので既約．$(\\theta+1)^3-(\\theta+1)-1=\\theta^3+1-\\theta-1-1=f(\\theta)=0$．\n(2) $\\theta^3=\\theta+1$．\n(3) 共役は $\\theta^2,(\\theta+1)^2,(\\theta+2)^2$．$\\theta^3=\\theta+1$ を使って基本対称式を計算：和 $=3\\theta^2+6\\theta+5\\equiv2$，2つずつの積の和 $\\equiv1$，積 $\\equiv1$．よって $y^3-2y^2+y-1=y^3+y^2+y+2$．"
+    "tex": "$f(x)=x^p-x-c$ とする．標数 $p$ では $f(x+j)=f(x)+j^p-j=f(x)$（$j\\in\\mathbb F_p$）なので，$\\theta$ が根なら，$f$ の根は $\\theta+j$（$j\\in\\mathbb F_p$）の $p$ 個である．次のことを示しておく．\n\n($*$) $c\\in\\mathbb F_q$ で，$f$ が $\\mathbb F_q$ に根をもたなければ，$f$ は $\\mathbb F_q$ の上で既約である．\n\n$f$ の，$\\mathbb F_q$ の上の既約な因子を $g$，次数を $d$ とすると，$g$ の根の和は，$d\\theta+l$（$l\\in\\mathbb F_p$）の形で，$\\mathbb F_q$ に属する．$1\\le d<p$ なら，$d$ は $\\mathbb F_q$ で可逆なので $\\theta\\in\\mathbb F_q$ となり，仮定に反する．よって $d=p$ で，$f$ は既約である．\n\n(1) $s\\in\\mathbb F_p$ なら $s^p-s-a=-a\\ne0$ なので，$x^p-x-a$ は $\\mathbb F_p$ に根をもたない．($*$)（$q=p$）から既約である．$\\theta^p=\\theta+a$ なので，像は $\\boldsymbol{\\theta+a}$ である．\n\n(2) (1) から，$\\theta$ の共役は $\\theta,\\theta+1,\\theta+2$ なので，$\\theta^2$ の共役は $\\theta^2,(\\theta+1)^2,(\\theta+2)^2$ である．$x^3-x-1$ の根を $t_1,t_2,t_3$ とすると，$t_1+t_2+t_3=0$，$t_1t_2+t_2t_3+t_3t_1=-1$，$t_1t_2t_3=1$ なので，$t_1^2+t_2^2+t_3^2=0+2=2$，$t_1^2t_2^2+t_2^2t_3^2+t_3^2t_1^2=(-1)^2-2\\cdot1\\cdot0=1$，$t_1^2t_2^2t_3^2=1$．よって，$\\theta^2$ は $y^3-2y^2+y-1=y^3+y^2+y+2$ の根である．$\\theta^2\\in\\mathbb F_3$ なら，$\\theta$ の次数は $2$ 以下となって矛盾するので，$\\theta^2$ の次数は $[\\mathbb F_3(\\theta):\\mathbb F_3]=3$ の約数で $1$ でなく，$3$ である．よって，最小多項式は $\\boldsymbol{y^3+y^2+y+2}$．\n\n(3) $\\wp(s)=s^p-s$ は，$\\mathbb F_q$ から $\\mathbb F_q$ への加法群の準同型で，核は $\\mathbb F_p$ なので，像の元の個数は $\\frac qp=p^{n-1}$ である．$T$ も加法群の準同型で，$T(s^p)=T(s)$（$s^{p^n}=s$）から $T(\\wp(s))=0$，すなわち，$\\wp$ の像は $T$ の核に含まれる．$T(c)=0$ は $c$ についての $p^{n-1}$ 次の方程式なので，$T$ の核の元は $p^{n-1}$ 個以下である．よって，$\\wp$ の像は $T$ の核と一致する．\n\n$T(c)=0$ なら，$\\wp(\\theta)=c$ となる $\\theta\\in\\mathbb F_q$ があり，$f(x)=\\prod_{j\\in\\mathbb F_p}(x-\\theta-j)$ と分解する．$T(c)\\ne0$ なら，$f$ は $\\mathbb F_q$ に根をもたないので，($*$) から既約である．\n\n(4) $\\theta$ の共役は $\\theta,\\theta^3,\\theta^9$ で，その積は，$x^3-x-1$ の根の積 $1$ である．よって $\\theta^{13}=1$ で，$13$ は素数，$\\theta\\ne1$ だから，位数は $\\boldsymbol{13}$ である．$c=1$ のとき，$\\mathbb F_{3^n}$ で $T(1)=n$ なので，(3) から，既約となるのは，$n$ が $\\mathbb F_3$ で $0$ でないとき，すなわち，\\textbf{$\\boldsymbol n$ が $\\boldsymbol3$ の倍数でない正の整数}のときである．"
    }
   ],
   "idea": {
-   "tex": "(1) $f(a)=a^3-a-1=-1\\ne0$（$a\\in\\mathbb F_3$，フェルマー）．3次で根がないので既約．$(\\theta+1)^3-(\\theta+1)-1=\\theta^3+1-\\theta-1-1=f(\\theta)=0$．\n(2) $\\theta^3=\\theta+1$．\n(3) 共役は $\\theta^2,(\\theta+1)^2,(\\theta+2)^2$．$\\theta^3=\\theta+1$ を使って基本対称式を計算：和 $=3\\theta^2+6\\theta+5\\equiv2$，2つずつの積の和 $\\equiv1$，積 $\\equiv1$．よって $y^3-2y^2+y-1=y^3+y^2+y+2$．"
+   "tex": "$\\theta$ が根なら，$\\theta+1,\\dots,\\theta+p-1$ も根である．(3) では，$s\\mapsto s^p-s$ の像と，$T$ の核を，元の個数で比べる．(4) では，$\\theta$ の共役の積を考える．"
   },
   "methods": [],
   "tags": [
@@ -2201,23 +2201,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "虚 4 次巡回体 $\\mathbb Q(\\sqrt{-2-\\sqrt2})$ と $\\mathbb Q(\\sqrt{2+\\sqrt2})$ の合成体は $\\mathbb Q(\\zeta_{16})$",
-  "topic": "虚 4 次巡回体 $\\mathbb Q(\\sqrt{-2-\\sqrt2})$ と $\\mathbb Q(\\sqrt{2+\\sqrt2})$ の合成体は $\\mathbb Q(\\zeta_{16})$",
+  "theme": "$\\sqrt{2+\\sqrt2}$ と $\\sqrt{-2-\\sqrt2}$ で生成される体",
+  "topic": "$\\sqrt{2+\\sqrt2}$ と $\\sqrt{-2-\\sqrt2}$ で生成される体",
   "statement": {
-   "tex": "$\\alpha=\\sqrt{-2-\\sqrt2}$，$\\alpha'=\\sqrt{2+\\sqrt2}$，$K=\\mathbb Q(\\alpha)$，$K'=\\mathbb Q(\\alpha')$ とする．\n\\begin{enumerate}\n  \\item $K/\\mathbb Q$ がガロア拡大でガロア群が $\\mathbb Z/4$ であることを示せ．\n  \\item $K\\neq K'$ を示し，$K\\cap K'$ を求めよ．\n  \\item $\\zeta=e^{2\\pi i/16}$ に対し $KK'=\\mathbb Q(\\zeta)$ を示し，$\\mathrm{Gal}(\\mathbb Q(\\zeta)/\\mathbb Q)\\cong(\\mathbb Z/16)^\\times\\cong\\mathbb Z/2\\times\\mathbb Z/4$ と整合することを確かめよ．\n\\end{enumerate}"
+   "tex": "$\\alpha=\\sqrt{2+\\sqrt2}$，$\\beta=i\\alpha$ とし，$K=\\mathbb Q(\\alpha)$，$L=\\mathbb Q(\\beta)$ とする．$\\beta^2=-2-\\sqrt2$ である．$1$ の原始 $n$ 乗根 $e^{2\\pi i/n}$ を $\\zeta_n$ とする．$\\mathbb Q(\\zeta_n)/\\mathbb Q$ はガロア拡大で，そのガロア群は，$\\zeta_n\\mapsto\\zeta_n^a$（$a$ は $n$ と互いに素）で定まる元からなることを用いてよい．\n\\begin{enumerate}\n\\item $L/\\mathbb Q$ はガロア拡大であることを示し，ガロア群を求めよ．\n\\item $K\\cap L$ を求めよ．\n\\item $K$ と $L$ の合成体 $KL$ は，ある $n$ について $\\mathbb Q(\\zeta_n)$ に等しい．そのような $n$ を1つ求めよ．\n\\item $KL$ の部分体で，$\\mathbb Q$ の上で4次のものを，$K,L$ も含めてすべて求め，それぞれのガロア群を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $K\\cap K'=\\mathbb Q(\\sqrt2)$　(3) 証明（$\\alpha'=\\zeta+\\zeta^{-1}$，$\\alpha=i\\alpha'$）"
+   "tex": "(1) 証明，$\\mathbb Z/4\\mathbb Z$ (2) $\\mathbb Q(\\sqrt2)$ (3) $n=16$ (4) $K$（$\\mathbb Z/4\\mathbb Z$），$L$（$\\mathbb Z/4\\mathbb Z$），$\\mathbb Q(\\sqrt2,i)$（$(\\mathbb Z/2\\mathbb Z)^2$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\beta=\\sqrt{-2+\\sqrt2}$ とすると $\\alpha\\beta=\\sqrt{4-2}$ を $\\sqrt2$ と選べ $\\beta=\\sqrt2/\\alpha\\in K$．$\\sigma(\\alpha)=\\beta$ は $\\sigma(\\sqrt2)=-\\sqrt2$，$\\sigma(\\beta)=-\\sqrt2/\\beta=-\\alpha$ で位数 4．\n(2) $K'\\subset\\mathbb R$，$K\\not\\subset\\mathbb R$．両者とも唯一の 2 次部分体 $\\mathbb Q(\\sqrt2)$ をもつ．\n(3) $2\\cos\\frac\\pi8=\\sqrt{2+\\sqrt2}$．$\\alpha/\\alpha'=\\pm i$ で $KK'=K'(i)$，次数 8．"
+    "tex": "(1) $(\\beta^2+2)^2=2$ から，$\\beta$ は $x^4+4x^2+2$ の根で，これは素数 $2$ についてのアイゼンシュタインの判定法から既約である．よって $[L:\\mathbb Q]=4$ で，根は $\\pm\\beta$ と $\\pm\\gamma$（$\\gamma^2=-2+\\sqrt2$）である．$\\sqrt2=-2-\\beta^2\\in L$ で，$\\left(\\frac{\\sqrt2}\\beta\\right)^2=\\frac2{-2-\\sqrt2}=-2+\\sqrt2$ なので，$\\gamma=\\frac{\\sqrt2}\\beta\\in L$ としてよい．よって，$L$ は最小多項式の根をすべて含み，ガロア拡大である．\n\n$\\sigma(\\beta)=\\gamma$ となるガロア群の元 $\\sigma$ をとる．$\\sigma(\\sqrt2)=-2-\\gamma^2=-\\sqrt2$ なので，$\\sigma(\\gamma)=\\frac{-\\sqrt2}\\gamma=-\\beta$ である．よって $\\sigma^2(\\beta)=-\\beta\\ne\\beta$ で，$\\sigma$ の位数は $4$ であり，ガロア群は $\\boldsymbol{\\mathbb Z/4\\mathbb Z}$ である．\n\n(2) $\\alpha$ は $x^4-4x^2+2$ の根で，これもアイゼンシュタインの判定法から既約なので，$[K:\\mathbb Q]=4$ である．$K\\subset\\mathbb R$ で，$\\beta$ は実数でないので，$K\\ne L$ である．$K\\cap L$ は $\\sqrt2=\\alpha^2-2=-2-\\beta^2$ を含み，$\\mathbb Q$ の上の次数は $4$ の約数で $4$ より小さいので，$K\\cap L=\\boldsymbol{\\mathbb Q(\\sqrt2)}$ である．\n\n(3) $\\zeta=\\zeta_{16}$ とする．$4\\cos^2\\frac\\pi8=2+2\\cos\\frac\\pi4=2+\\sqrt2$ なので，$\\alpha=2\\cos\\frac\\pi8=\\zeta+\\zeta^{-1}$ である．$i=\\zeta^4$ だから，$\\alpha,\\beta\\in\\mathbb Q(\\zeta)$ で，$KL\\subset\\mathbb Q(\\zeta)$．逆に，$KL$ は $i=\\frac\\beta\\alpha$ を含み，$2\\sin\\frac\\pi8=\\sqrt{2-\\sqrt2}=\\frac{\\sqrt2}\\alpha\\in K$ なので，$\\zeta=\\cos\\frac\\pi8+i\\sin\\frac\\pi8\\in KL$ である．よって $KL=\\mathbb Q(\\zeta_{16})$ で，$\\boldsymbol{n=16}$ とすればよい．\n\n(4) ガロア群は，$\\sigma_a:\\zeta\\mapsto\\zeta^a$（$a$ は $16$ を法とする奇数）の全体で，位数は $8$ である．$4$ 次の部分体は，位数 $2$ の部分群，すなわち，$a^2\\equiv1\\pmod{16}$，$a\\not\\equiv1$ となる $a$ に対応し，$a=7,9,15$ の3つである．\n\n$\\sigma_{15}$ は $\\alpha=\\zeta+\\zeta^{-1}$ を動かさないので，対応する体は $K$ である．$\\beta=\\zeta^4(\\zeta+\\zeta^{-1})=\\zeta^5+\\zeta^3$ で，$\\sigma_7(\\beta)=\\zeta^{35}+\\zeta^{21}=\\zeta^3+\\zeta^5=\\beta$ なので，$\\sigma_7$ に対応する体は $L$ である．$\\sigma_9(\\zeta^2)=\\zeta^{18}=\\zeta^2$ なので，$\\sigma_9$ に対応する体は $\\mathbb Q(\\zeta^2)=\\mathbb Q(\\zeta_8)=\\mathbb Q(\\sqrt2,i)$ である（$\\zeta_8=\\frac{1+i}{\\sqrt2}$）．\n\n$K$ について，$\\mathbb Q(\\zeta)/\\mathbb Q$ のガロア群はアーベル群で，部分群はすべて正規だから，$K/\\mathbb Q$ はガロア拡大で，そのガロア群の位数は $4$ である．$\\sigma_3(\\alpha)=\\zeta^3+\\zeta^{-3}=2\\cos\\frac{3\\pi}8$，$\\sigma_3^2(\\alpha)=\\zeta^9+\\zeta^{-9}=-\\alpha$ なので，$\\sigma_3$ の $K$ への制限の位数は $4$ で，ガロア群は $\\mathbb Z/4\\mathbb Z$ である．$\\mathbb Q(\\sqrt2,i)$ は，2つの異なる2次体の合成体なので，ガロア群は $(\\mathbb Z/2\\mathbb Z)^2$ である．よって，$\\boldsymbol K$（$\\boldsymbol{\\mathbb Z/4\\mathbb Z}$），$\\boldsymbol L$（$\\boldsymbol{\\mathbb Z/4\\mathbb Z}$），$\\boldsymbol{\\mathbb Q(\\sqrt2,i)}$（$\\boldsymbol{(\\mathbb Z/2\\mathbb Z)^2}$）である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\beta=\\sqrt{-2+\\sqrt2}$ とすると $\\alpha\\beta=\\sqrt{4-2}$ を $\\sqrt2$ と選べ $\\beta=\\sqrt2/\\alpha\\in K$．$\\sigma(\\alpha)=\\beta$ は $\\sigma(\\sqrt2)=-\\sqrt2$，$\\sigma(\\beta)=-\\sqrt2/\\beta=-\\alpha$ で位数 4．\n(2) $K'\\subset\\mathbb R$，$K\\not\\subset\\mathbb R$．両者とも唯一の 2 次部分体 $\\mathbb Q(\\sqrt2)$ をもつ．\n(3) $2\\cos\\frac\\pi8=\\sqrt{2+\\sqrt2}$．$\\alpha/\\alpha'=\\pm i$ で $KK'=K'(i)$，次数 8．"
+   "tex": "(1) では，$\\beta$ の最小多項式のほかの根を，$\\beta$ と $\\sqrt2$ で表す．(3) では，$\\cos\\dfrac\\pi8$ を求める．(4) では，$\\mathbb Q(\\zeta_n)/\\mathbb Q$ のガロア群の，位数 $2$ の部分群を求める．"
   },
   "methods": [],
   "tags": [
@@ -2248,23 +2248,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "実 2 次体 $\\mathbb Q(\\sqrt d)$ が巡回 4 次体に含まれる $\\iff d$ が 2 つの平方の和",
-  "topic": "実 2 次体 $\\mathbb Q(\\sqrt d)$ が巡回 4 次体に含まれる $\\iff d$ が 2 つの平方の和",
+  "theme": "巡回4次拡大に含まれる2次体",
+  "topic": "巡回4次拡大に含まれる2次体",
   "statement": {
-   "tex": "$d>1$ を平方因子をもたない整数とする．\n\\begin{enumerate}\n  \\item $L/\\mathbb Q$ が巡回 4 次拡大で $L\\supset\\mathbb Q(\\sqrt d)$ ならば $L=\\mathbb Q(\\sqrt{a+b\\sqrt d})$ と書け，$a^2-b^2d\\in d(\\mathbb Q^\\times)^2$ であることを示せ．\n  \\item (1) から $d$ が 2 つの有理数の平方の和であることを導け．\n  \\item $\\mathbb Q(\\sqrt5)$，$\\mathbb Q(\\sqrt2)$ はそれぞれ巡回 4 次体に含まれることを例で示し，$\\mathbb Q(\\sqrt3)$ は含まれないことを示せ．\n\\end{enumerate}"
+   "tex": "$d>1$ を，平方因子をもたない整数とし，$K=\\mathbb Q(\\sqrt d)$ とする．ガロア群が位数 $4$ の巡回群である $\\mathbb Q$ のガロア拡大を，巡回 $4$ 次拡大という．\n\\begin{enumerate}\n\\item $K$ が巡回 $4$ 次拡大 $L$ に含まれるなら，有理数 $a,b,c$（$c\\ne0$）で，$L=\\mathbb Q(\\sqrt{a+b\\sqrt d})$，$a^2-b^2d=c^2d$ となるものがあることを示せ．\n\\item $K$ がある巡回 $4$ 次拡大に含まれることと，$d$ が2つの有理数の平方の和で表されることは同値であることを示せ．\n\\item $\\mathbb Q(\\sqrt2),\\ \\mathbb Q(\\sqrt3),\\ \\mathbb Q(\\sqrt5)$ のうち，ある巡回 $4$ 次拡大に含まれるものをすべて挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\mathbb Q(\\zeta_5)\\supset\\mathbb Q(\\sqrt5)$，$\\mathbb Q(\\sqrt{2+\\sqrt2})\\supset\\mathbb Q(\\sqrt2)$；$3$ は 2 つの有理数の平方の和でない"
+   "tex": "(1)(2) 証明 (3) $\\mathbb Q(\\sqrt2)$ と $\\mathbb Q(\\sqrt5)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $L/\\mathbb Q(\\sqrt d)$ は 2 次拡大なので $\\sqrt{a+b\\sqrt d}$ で生成．巡回性の条件（前問の双 2 次根号体の分類）．\n(2) $a^2-b^2d=dc^2$ より $a^2=d(b^2+c^2)$．よって $d=\\left(\\frac{ab}{b^2+c^2}\\right)^2+\\left(\\frac{ac}{b^2+c^2}\\right)^2$．\n(3) $3\\equiv3\\pmod4$ の素数は有理数の 2 平方和でない（$x^2+y^2=3z^2$ を $\\bmod3$，あるいは $\\bmod4$ で見る）．"
+    "tex": "(1) $\\sigma$ を $L/\\mathbb Q$ のガロア群の生成元とする．位数 $4$ の巡回群の指数 $2$ の部分群は $\\{1,\\sigma^2\\}$ だけなので，$K$ は $\\sigma^2$ の固定体で，$\\sigma(\\sqrt d)=-\\sqrt d$ である．\n\n$L/K$ は2次拡大なので，$L=K(\\beta)$，$\\beta^2=a+b\\sqrt d\\in K$（$a,b\\in\\mathbb Q$），$\\sigma^2(\\beta)=-\\beta$ となる $\\beta$ がある．$\\beta'=\\sigma(\\beta)$ とおくと，$\\beta'^2=\\sigma(a+b\\sqrt d)=a-b\\sqrt d$ で，$\\sigma(\\beta')=\\sigma^2(\\beta)=-\\beta$．よって\n\\[\\sigma(\\beta\\beta')=\\beta'\\cdot(-\\beta)=-\\beta\\beta'.\\]\n$\\sigma^2$ では $\\beta\\beta'$ は変わらないので，$\\beta\\beta'\\in K$ で，$\\sigma$ で符号が変わるから，$\\beta\\beta'=c\\sqrt d$（$c\\in\\mathbb Q$）．$\\beta\\beta'\\ne0$ なので $c\\ne0$．2乗して $a^2-b^2d=c^2d$．\n\n$b=0$ なら $a^2=c^2d$ となり，$\\sqrt d$ が無理数であることに反するので，$b\\ne0$．よって，$\\mathbb Q(\\beta)$ は $\\beta^2$ を含むので $\\sqrt d$ を含み，$L=K(\\beta)=\\mathbb Q(\\beta)$．\n\n(2) \\textbf{必要}　(1) の $a,b,c$ について $a^2=d(b^2+c^2)$ で，$c\\ne0$ だから $b^2+c^2\\ne0$．よって\n\\[d=\\frac{a^2}{b^2+c^2}=\\left(\\frac{ab}{b^2+c^2}\\right)^2+\\left(\\frac{ac}{b^2+c^2}\\right)^2.\\]\n\n\\textbf{十分}　$d=r^2+s^2$（$r,s\\in\\mathbb Q$）とする．$d$ は有理数の平方でないので，$r,s\\ne0$．$\\alpha=d+s\\sqrt d$，$\\alpha'=d-s\\sqrt d$ とおくと，$\\alpha\\alpha'=d^2-s^2d=dr^2$．$\\beta$ を $\\beta^2=\\alpha$ となる数，$L=K(\\beta)$ とする．\n\n$\\alpha$ は $K$ の元の2乗でない．$\\alpha=(u+v\\sqrt d)^2$（$u,v\\in\\mathbb Q$）なら，$\\alpha'=(u-v\\sqrt d)^2$ で，$dr^2=\\alpha\\alpha'=(u^2-v^2d)^2$ となり，$\\sqrt d$ が有理数になるからである．よって $[L:\\mathbb Q]=4$．\n\n$\\beta'=\\frac{r\\sqrt d}\\beta\\in L$ とおくと，$\\beta'^2=\\frac{dr^2}\\alpha=\\alpha'$．$\\pm\\beta,\\pm\\beta'$ は，$(x^2-\\alpha)(x^2-\\alpha')$（有理数係数の4次式）の解の全体で，$L=\\mathbb Q(\\beta)$（$s\\ne0$ なので $\\sqrt d\\in\\mathbb Q(\\beta)$）だから，$L/\\mathbb Q$ はガロア拡大で，この4次式は $\\beta$ の最小多項式である．よって，$\\sigma(\\beta)=\\beta'$ となる $\\sigma$ がガロア群にある．$\\sigma(\\alpha)=\\alpha'$ から $\\sigma(\\sqrt d)=-\\sqrt d$ で\n\\[\\sigma^2(\\beta)=\\sigma\\left(\\frac{r\\sqrt d}\\beta\\right)=\\frac{-r\\sqrt d}{\\beta'}=-\\beta.\\]\n$\\sigma^2$ は恒等写像でないので，$\\sigma$ の位数は $4$ で，$L/\\mathbb Q$ は $K$ を含む巡回 $4$ 次拡大である．\n\n(3) $2=1^2+1^2$，$5=1^2+2^2$ なので，(2) から，$\\mathbb Q(\\sqrt2)$，$\\mathbb Q(\\sqrt5)$ は含まれる．\n\n$3$ が2つの有理数の平方の和なら，分母を払って，$x^2+y^2=3z^2$，$z\\ne0$ となる整数 $x,y,z$ がある．最大公約数で割って，公約数は $1$ だけとしてよい．平方数を $4$ で割った余りは $0$ か $1$ である．$z$ が奇数なら，右辺を $4$ で割った余りは $3$ で，左辺の余り $0,1,2$ と合わない．$z$ が偶数なら，$x^2+y^2$ は $4$ の倍数で，$x,y$ はどちらも偶数となり，公約数の仮定に反する．よって，$\\mathbb Q(\\sqrt3)$ は含まれない．\n\nしたがって，$\\boldsymbol{\\mathbb Q(\\sqrt2)}$ と $\\boldsymbol{\\mathbb Q(\\sqrt5)}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $L/\\mathbb Q(\\sqrt d)$ は 2 次拡大なので $\\sqrt{a+b\\sqrt d}$ で生成．巡回性の条件（前問の双 2 次根号体の分類）．\n(2) $a^2-b^2d=dc^2$ より $a^2=d(b^2+c^2)$．よって $d=\\left(\\frac{ab}{b^2+c^2}\\right)^2+\\left(\\frac{ac}{b^2+c^2}\\right)^2$．\n(3) $3\\equiv3\\pmod4$ の素数は有理数の 2 平方和でない（$x^2+y^2=3z^2$ を $\\bmod3$，あるいは $\\bmod4$ で見る）．"
+   "tex": "$\\beta=\\sqrt{a+b\\sqrt d}$ とし，ガロア群の生成元 $\\sigma$ で移した $\\sigma(\\beta)$ との積を調べる．位数が $4$ であることから，この積は $\\sigma$ で符号が変わり，$\\sqrt d$ の有理数倍になる．"
   },
   "methods": [],
   "tags": [
@@ -2295,23 +2295,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "関数体 $\\mathbb C(t)/\\mathbb C(t^4+at^2)$：$a=0$ で巡回 4 次，$a\\neq0$ でガロア閉包の次数 8・$D_4$",
-  "topic": "関数体 $\\mathbb C(t)/\\mathbb C(t^4+at^2)$：$a=0$ で巡回 4 次，$a\\neq0$ でガロア閉包の次数 8・$D_4$",
+  "theme": "4次の多項式の定める有理関数体の拡大",
+  "topic": "4次の多項式の定める有理関数体の拡大",
   "statement": {
-   "tex": "$K=\\mathbb C(t)$，$a\\in\\mathbb C$，$s=t^4+at^2$，$L=\\mathbb C(s)$ とする．\n\\begin{enumerate}\n  \\item $[K:L]=4$ を示せ．\n  \\item $a=0$ のとき $K/L$ はガロア拡大でガロア群が $\\mathbb Z/4$ であることを示せ．\n  \\item $a\\neq0$ のとき $K/L$ はガロア拡大でないことを示し，ガロア閉包 $\\tilde K=\\mathbb C(t,u)$（$u^2=-a-t^2$）の $L$ 上の次数とガロア群を求めよ．中間体 $\\mathbb C(t^2)$ の役割を述べよ．\n\\end{enumerate}"
+   "tex": "$K=\\mathbb C(t)$ を1変数の有理関数体とする．(1)(2)(3) では，$a$ を複素数とし，$s=t^4+at^2$，$L=\\mathbb C(s)$ とする．$\\mathbb C$ の元を動かさない $K$ の自己同型は，$t\\mapsto\\dfrac{\\alpha t+\\beta}{\\gamma t+\\delta}$（$\\alpha\\delta-\\beta\\gamma\\ne0$）に限ることを用いてよい．\n\\begin{enumerate}\n\\item $[K:L]=4$ を示し，$t$ の $L$ 上の最小多項式を求めよ．\n\\item $K$ が $L$ のガロア拡大となる $a$ をすべて求め，そのときのガロア群を求めよ．\n\\item $K$ が $L$ のガロア拡大でないとき，$K$ を含む最小の $L$ のガロア拡大の，$L$ 上の次数とガロア群を求めよ．また，$L$ と $K$ の間にある体で，$L$ でも $K$ でもないものをすべて求めよ．\n\\item $f(t)$ を4次の多項式とする．$K$ が $\\mathbb C(f(t))$ のガロア拡大となるための，$f$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明（$t\\mapsto it$）　(3) 次数 8，$D_4$；$L\\subset\\mathbb C(t^2)\\subset K$ で各段は 2 次"
+   "tex": "(1) 証明，$X^4+aX^2-s$ (2) $a=0$，位数 $4$ の巡回群 (3) 次数 $8$，位数 $8$ の二面体群，$\\mathbb C(t^2)$ だけ (4) $f(t)=c(t-b)^4+d$（$b,c,d$ は複素数，$c\\ne0$）と表されること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $X^4+aX^2-s$ は $L[X]$ で既約（$s$ に関するアイゼンシュタイン，$\\mathbb C[s]$ の素元 $s$）．\n(2) 根 $i^kt$ がすべて $K$ に属する．\n(3) 根 $\\pm t$，$\\pm u$．$u^2=-a-t^2$ は $\\mathbb C(t)$ で平方でない（$-a-t^2$ は重根をもたない 2 次式）．$\\tilde K/L$ は次数 8 で，$\\mathbb C(t^2)$ 上の 2 つの 2 次拡大 $\\mathbb C(t)$，$\\mathbb C(u)$ の合成．$D_4$．"
+    "tex": "(1) $t$ は $X^4+aX^2-s$ の根である．$s$ は $\\mathbb C$ 上超越的である（そうでなければ，$t$ が $\\mathbb C$ 上代数的になる）．$X^4+aX^2-s$ は，$s$ の多項式とみて1次で，係数 $-1$ は可逆なので，$\\mathbb C[X,s]$ で既約で，ガウスの補題から $L[X]$ で既約である．よって，最小多項式は $\\boldsymbol{X^4+aX^2-s}$ で，$K=L(t)$ から $[K:L]=4$ である．\n\n(2) $X^4+aX^2-(t^4+at^2)=(X^2-t^2)(X^2+t^2+a)$ なので，$u^2=-a-t^2$ とすると，根は $\\pm t,\\pm u$ である．$K$ がガロア拡大であることは，$u\\in K$ と同値である．$a\\ne0$ なら，$-a-t^2$ は異なる2つの1次式の積なので，$K$ の元の平方でなく，$u\\notin K$ である．$a=0$ なら，$u=\\pm it\\in K$ である．よって，$\\boldsymbol{a=0}$ である．このとき，$t\\mapsto it$ は $L$ の元を動かさない自己同型で，位数は $4$ なので，ガロア群は\\textbf{位数 4 の巡回群}である．\n\n(3) $a\\ne0$ である．最小のガロア拡大は $\\widetilde K=K(u)$ で，$[\\widetilde K:K]=2$ なので，$L$ 上の次数は $\\boldsymbol8$ である．ガロア群は，4個の根の置換で決まるので，4次対称群の位数 $8$ の部分群と同型である．これはシロー $2$ 部分群なので，\\textbf{位数 8 の二面体群}と同型である．\n\n$K$ に対応する部分群を $H$ とすると，$|H|=2$ で，$K$ は $L$ のガロア拡大でないので，$H$ は正規部分群でない．位数 $8$ の二面体群を，$\\rho^4=\\tau^2=1$，$\\tau\\rho\\tau=\\rho^{-1}$ となる $\\rho,\\tau$ で表すと，正規でない位数 $2$ の部分群は $\\langle\\rho^k\\tau\\rangle$ の形で，$\\tau$ をとり直して $H=\\langle\\tau\\rangle$ としてよい．$H$ を含む位数 $4$ の部分群は，位数 $4$ の群が可換であることから，$\\tau$ と可換な元 $1,\\tau,\\rho^2,\\rho^2\\tau$ だけからなるので，ただ1つである．よって，$L$ と $K$ の真の中間体はただ1つで，$s=(t^2)^2+at^2$ から $L\\subset\\mathbb C(t^2)\\subset K$，$[K:\\mathbb C(t^2)]=2$ なので，$\\boldsymbol{\\mathbb C(t^2)}$ である．\n\n(4) $f(t)=c(t-b)^4+d$ なら，$t'=t-b$ とすると $\\mathbb C(f)=\\mathbb C(t'^4)$ で，(2) からガロア拡大である．\n\n逆に，ガロア拡大とする．(1) と同じように $[K:\\mathbb C(f)]=4$ なので，$f$ を変えない自己同型が $4$ 個ある．その1つを $t\\mapsto\\mu(t)=\\frac{\\alpha t+\\beta}{\\gamma t+\\delta}$ とする．$\\gamma\\ne0$ なら，$t\\to-\\frac\\delta\\gamma$ のとき，$|\\mu(t)|\\to\\infty$，$|f(\\mu(t))|\\to\\infty$ であるが，$f(t)$ は有限の値に近づくので矛盾する．よって，$\\mu(t)$ は $t$ の1次式である．$1$ 次式 $\\mu\\ne\\nu$ が同じ $t$ の係数をもつなら，$\\mu\\nu^{-1}$ は平行移動 $t\\mapsto t+e$（$e\\ne0$）で，位数が有限でないので矛盾する．よって，$4$ 個の $t$ の係数は異なり，係数の対応は積を保つので，$4$ 個の係数は，$\\mathbb C\\setminus\\{0\\}$ の位数 $4$ の部分群 $\\{1,i,-1,-i\\}$ である．係数が $i$ の $\\mu$ は $\\mu(t)=i(t-b)+b$（$b$ は $\\mu(b)=b$ となる数）と書ける．$f(t)=\\sum_{k=0}^4c_k(t-b)^k$ とすると，$f(\\mu(t))=f(t)$ から $c_ki^k=c_k$ で，$c_1=c_2=c_3=0$ である．よって，条件は，$\\boldsymbol{f(t)=c(t-b)^4+d}$（$\\boldsymbol{c\\ne0}$）\\textbf{と表されること}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $X^4+aX^2-s$ は $L[X]$ で既約（$s$ に関するアイゼンシュタイン，$\\mathbb C[s]$ の素元 $s$）．\n(2) 根 $i^kt$ がすべて $K$ に属する．\n(3) 根 $\\pm t$，$\\pm u$．$u^2=-a-t^2$ は $\\mathbb C(t)$ で平方でない（$-a-t^2$ は重根をもたない 2 次式）．$\\tilde K/L$ は次数 8 で，$\\mathbb C(t^2)$ 上の 2 つの 2 次拡大 $\\mathbb C(t)$，$\\mathbb C(u)$ の合成．$D_4$．"
+   "tex": "(2)(3) では，$X^4+aX^2-s$ の根を，$t$ と $u^2=-a-t^2$ となる $u$ で表す．(4) では，$f$ を変えない自己同型が $t$ の1次式で表されることを示す．"
   },
   "methods": [],
   "tags": [
@@ -2434,25 +2434,25 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "AL-12",
-  "level": 4,
+  "level": 3,
   "minutes": 45,
-  "theme": "作図可能性：次数が 2 べきでも不十分；$x^4-4x+2$（ガロア群 $S_4$）の根は作図不可能，$\\cos\\frac{2\\pi}9$ も不可能，$2^{1/4}$ は可能",
-  "topic": "作図可能性：次数が 2 べきでも不十分；$x^4-4x+2$（ガロア群 $S_4$）の根は作図不可能，$\\cos\\frac{2\\pi}9$ も不可能，$2^{1/4}$ は可能",
+  "theme": "2次拡大の塔とガロア閉包の次数",
+  "topic": "2次拡大の塔とガロア閉包の次数",
   "statement": {
-   "tex": "複素数 $\\alpha$ が $\\mathbb Q$ から 2 次拡大を有限回繰り返して得られる体に含まれるとき「作図可能」という．\n\\begin{enumerate}\n  \\item $\\alpha$ が作図可能 $\\iff$ $\\alpha$ の $\\mathbb Q$ 上のガロア閉包の次数が $2$ のべき，を示せ．\n  \\item $2^{1/4}$ は作図可能，$\\cos\\frac{2\\pi}9$ は作図不可能であることを示せ．\n  \\item $f=x^4-4x+2$ のガロア群は $S_4$ である（既知としてよい）．$f$ の根は次数 4 だが作図不可能であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb C$ の部分体の列 $\\mathbb Q=K_0\\subset K_1\\subset\\dots\\subset K_r$ で，すべての $i$ について $[K_{i+1}:K_i]=2$ となるものを，2次拡大の塔とよぶ．$\\alpha\\in\\mathbb C$ が，ある2次拡大の塔の $K_r$ に含まれるとき，$\\alpha$ は「作図可能」であるという．\n\\begin{enumerate}\n\\item $\\alpha$ が作図可能であるための必要十分条件は，$\\mathbb Q(\\alpha)/\\mathbb Q$ のガロア閉包の次数が $2$ のべき（$1$ を含む）であることを示せ．\n\\item $2^{1/4}$ は作図可能，$\\cos\\frac{2\\pi}9$ は作図不可能であることを示せ．\n\\item $f=x^4-4x+2$ のガロア群は $S_4$ である（既知としてよい）．$f$ の根は $\\mathbb Q$ 上の次数が $4$ だが，作図不可能であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2)(3) 証明；(3) はガロア閉包の次数 24 が 2 べきでないため"
+   "tex": "(1)(2) 証明 (3) 証明（ガロア閉包の次数 $24$ が $2$ のべきでない）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ⇒：2 次拡大の塔の各段の共役をすべて添加してもガロア閉包は 2 次拡大の塔，次数 2 べき．⇐：2 群は可解で指数 2 の部分群の列をもち，対応する体の塔が 2 次拡大の列．\n(2) $\\sqrt{\\sqrt2}$．$\\cos\\frac{2\\pi}9$ は $4x^3-3x+\\frac12=0$（$8x^3-6x+1$），既約で次数 3．\n(3) $|S_4|=24$．"
+    "tex": "(1) $\\mathbb Q(\\alpha)/\\mathbb Q$ のガロア閉包（$\\alpha$ の最小多項式の分解体）を $N$ とする．\n\n\\textbf{（⇒）}　$\\alpha\\in K_r$ とする．標数が $2$ でないので，2次拡大は $K_{i+1}=K_i(\\sqrt{d_i})$（$d_i\\in K_i$）と書ける．$K_r$ の $\\mathbb C$ への埋め込みを $\\sigma_1,\\dots,\\sigma_m$ とし，$L$ を $\\sigma_1(K_r),\\dots,\\sigma_m(K_r)$ で生成される体とする．$L$ は $K_r/\\mathbb Q$ のガロア閉包である．\n\n$\\mathbb Q$ に，$j=1,\\dots,m$ の順に，各 $j$ について $i=0,1,\\dots,r-1$ の順で $\\sigma_j(\\sqrt{d_i})$ を加えていく．$\\sigma_j(\\sqrt{d_i})$ を加えるとき，その平方 $\\sigma_j(d_i)\\in\\sigma_j(K_i)$ はすでに体に入っている（$\\sigma_j(K_i)$ は $\\sigma_j(\\sqrt{d_0}),\\dots,\\sigma_j(\\sqrt{d_{i-1}})$ で生成される）．よって各段の次数は $1$ か $2$ で，最後に $L$ になるから，$[L:\\mathbb Q]$ は $2$ のべきである．\n\n$L/\\mathbb Q$ はガロア拡大で $\\alpha$ を含むので，$N\\subset L$．$[N:\\mathbb Q]$ は $[L:\\mathbb Q]$ の約数だから，$2$ のべきである．\n\n\\textbf{（⇐）}　$G=\\mathrm{Gal}(N/\\mathbb Q)$ の位数を $2^m$ とする．\n\n\\textbf{補題}　位数 $2^m$（$m\\ge1$）の群 $G$ は，指数 $2$ の部分群をもつ．\n\n証明　$m$ についての帰納法．$m=1$ なら $\\{1\\}$ でよい．$m\\ge2$ とする．位数が素数べきの群の中心は自明でないので，中心に位数 $2$ の元 $z$ がある．$\\langle z\\rangle$ は正規部分群で，$G/\\langle z\\rangle$ は位数 $2^{m-1}$ だから，帰納法の仮定により指数 $2$ の部分群をもつ．その $G$ での逆像が指数 $2$ の部分群である．（補題終）\n\n補題をくり返し使うと，$G=G_0\\supset G_1\\supset\\dots\\supset G_m=\\{1\\}$，$[G_i:G_{i+1}]=2$ となる部分群の列ができる．$G_i$ の固定体を $K_i$ とすると，ガロアの基本定理から $K_0=\\mathbb Q$，$K_m=N$，$[K_{i+1}:K_i]=2$．$\\alpha\\in N$ なので $\\alpha$ は作図可能である．\n\n(2) $x^4-2$ は $p=2$ のアイゼンシュタインの判定法で既約なので $[\\mathbb Q(2^{1/4}):\\mathbb Q]=4$．$\\mathbb Q\\subset\\mathbb Q(\\sqrt2)\\subset\\mathbb Q(2^{1/4})$ の各段の次数は $2$ となり，$2^{1/4}$ は作図可能である．\n\n$c=\\cos\\frac{2\\pi}9$ とおく．3倍角の公式から $4c^3-3c=\\cos\\frac{2\\pi}3=-\\frac12$．$u=2c$ とおくと $u^3-3u+1=0$．この3次式の有理数の根は $\\pm1$ しかありえないが，$u=1$ で $-1$，$u=-1$ で $3$ となり，根でない．3次式で有理数の根をもたないから既約で，$[\\mathbb Q(c):\\mathbb Q]=3$．$c$ が塔の $K_r$ に入るなら，$3$ は $[K_r:\\mathbb Q]=2^r$ の約数となって矛盾する．よって $c$ は作図不可能である．\n\n(3) $f$ は $p=2$ のアイゼンシュタインの判定法で既約なので，根 $\\alpha$ の次数は $4$ で，$f$ の分解体が $\\mathbb Q(\\alpha)$ のガロア閉包である．その次数は $|S_4|=24$ で，$2$ のべきでない．(1) により $\\alpha$ は作図不可能である．\n\n\\textbf{意味}　次数が $2$ のべきであることは必要だが，十分ではない．この例では，$\\mathbb Q(\\alpha)$ と $\\mathbb Q$ の間に2次の中間体がない．あるとすれば，$S_4$ の指数 $2$ の部分群で，$\\alpha$ を固定する部分群 $S_3$ を含むものに当たる．しかし，指数 $2$ の部分群は $A_4$ だけで，$S_3\\not\\subset A_4$ である．したがって，$\\mathbb Q$ から $\\mathbb Q(\\alpha)$ まで2次拡大を重ねることはできない（$\\mathbb Q(\\alpha)$ より大きい体を通る塔もないことは，(1) から分かる）．"
    }
   ],
   "idea": {
-   "tex": "(1) ⇒：2 次拡大の塔の各段の共役をすべて添加してもガロア閉包は 2 次拡大の塔，次数 2 べき．⇐：2 群は可解で指数 2 の部分群の列をもち，対応する体の塔が 2 次拡大の列．\n(2) $\\sqrt{\\sqrt2}$．$\\cos\\frac{2\\pi}9$ は $4x^3-3x+\\frac12=0$（$8x^3-6x+1$），既約で次数 3．\n(3) $|S_4|=24$．"
+   "tex": "$\\alpha$ の次数だけでは，$\\alpha$ の共役がどれだけ離れているかが分からない．塔の共役もすべて重ねると，2次拡大だけでガロア拡大に届く．逆向きは，位数が2のべきの群が指数2の部分群の列をもつことに言いかえる．"
   },
   "methods": [],
   "tags": [
@@ -2624,23 +2624,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb C(x_1,x_2,x_3)$ のラグランジュ分解式 $\\theta=x_1+\\omega x_2+\\omega^2x_3$：$\\theta\\theta'=e_1^2-3e_2$，$\\theta^3+\\theta'^3=2e_1^3-9e_1e_2+27e_3$",
-  "topic": "$\\mathbb C(x_1,x_2,x_3)$ のラグランジュ分解式 $\\theta=x_1+\\omega x_2+\\omega^2x_3$：$\\theta\\theta'=e_1^2-3e_2$，$\\theta^3+\\theta'^3=2e_1^3-9e_1e_2+27e_3$",
+  "theme": "3次方程式の分解式",
+  "topic": "3次方程式の分解式",
   "statement": {
-   "tex": "$K=\\mathbb C(x_1,x_2,x_3)$，$e_1,e_2,e_3$ を基本対称式，$\\omega=e^{2\\pi i/3}$，$\\theta=x_1+\\omega x_2+\\omega^2x_3$，$\\theta'=x_1+\\omega^2x_2+\\omega x_3$ とする．\n\\begin{enumerate}\n  \\item 巡回置換 $\\sigma$ について $\\sigma(\\theta)=\\omega^2\\theta$ を示し，$\\theta^3$ が $\\sigma$ の不変体 $F$ に属することを示せ．$K=F(\\theta)$ であることを示せ．\n  \\item $\\theta\\theta'=e_1^2-3e_2$，$\\theta^3+\\theta'^3=2e_1^3-9e_1e_2+27e_3$ を示せ．\n  \\item $\\theta^3$ は対称式でないことを示し，$\\theta^3$ が $\\mathbb C(e_1,e_2,e_3)$ 上 2 次方程式の根であることを (2) から導け．\n\\end{enumerate}"
+   "tex": "$K=\\mathbb C(x_1,x_2,x_3)$（$x_1,x_2,x_3$ は変数）とし，$e_1,e_2,e_3$ を $x_1,x_2,x_3$ の1次，2次，3次の基本対称式，$k=\\mathbb C(e_1,e_2,e_3)$ とする．$K/k$ は，ガロア群が $x_1,x_2,x_3$ の置換の全体である6次のガロア拡大である．$\\omega=e^{2\\pi i/3}$ とし，$\\theta=x_1+\\omega x_2+\\omega^2x_3$，$\\theta^\\prime=x_1+\\omega^2x_2+\\omega x_3$，$\\Delta=(x_1-x_2)(x_2-x_3)(x_3-x_1)$ とおく．$\\sigma$ を，$x_1\\mapsto x_2$，$x_2\\mapsto x_3$，$x_3\\mapsto x_1$ で定まる $K$ の自己同型とし，$\\sigma$ で動かない元の全体を $F$ とする．\n\\begin{enumerate}\n\\item $\\theta^3\\in F$，$K=F(\\theta)$，$F=k(\\Delta)$ であることを示せ．\n\\item $\\theta\\theta^\\prime$ と $\\theta^3+\\theta^{\\prime3}$ を，$e_1,e_2,e_3$ で表せ．\n\\item $\\theta^3-\\theta^{\\prime3}$ を $\\Delta$ で表せ．また，$\\Delta^2$ を，$e_1,e_2,e_3$ で表せ（展開しなくてよい）．\n\\item 方程式 $x^3-3x+1=0$ の3つの解を，(2) を用いて求め，$\\cos$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\theta^3,\\theta'^3$ は $T^2-(2e_1^3-9e_1e_2+27e_3)T+(e_1^2-3e_2)^3=0$ の 2 根"
+   "tex": "(1) 証明 (2) $e_1^2-3e_2$，$2e_1^3-9e_1e_2+27e_3$ (3) $-3\\sqrt3\\,i\\,\\Delta$，$\\Delta^2=\\dfrac{4(e_1^2-3e_2)^3-(2e_1^3-9e_1e_2+27e_3)^2}{27}$ (4) $2\\cos\\dfrac{2\\pi}9$，$2\\cos\\dfrac{8\\pi}9$，$2\\cos\\dfrac{14\\pi}9$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sigma(\\theta)=x_2+\\omega x_3+\\omega^2x_1=\\omega^2\\theta$．$[K:F]=3$ で $\\theta\\notin F$，$\\theta^3\\in F$．\n(2) 展開（$1+\\omega+\\omega^2=0$）．\n(3) 互換 $(2\\,3)$ は $\\theta\\leftrightarrow\\theta'$ を入れ替え，$\\theta^3\\ne\\theta'^3$．"
+    "tex": "(1) $\\sigma(\\theta)=x_2+\\omega x_3+\\omega^2x_1=\\omega^2\\theta$ なので，$\\sigma(\\theta^3)=\\theta^3$，すなわち $\\theta^3\\in F$ である．$\\sigma$ の位数は $3$ なので $[K:F]=3$ で，$\\theta\\notin F$ だから，$[F(\\theta):F]$ は $3$ の $1$ でない約数で，$K=F(\\theta)$ である．\n\n$\\sigma(\\Delta)=\\Delta$ なので $k(\\Delta)\\subset F$，$[F:k]=\\frac63=2$ である．$x_1$ と $x_2$ の入れ替えで $\\Delta$ は $-\\Delta$ になるので $\\Delta\\notin k$．よって $F=k(\\Delta)$ である．\n\n(2) $\\omega+\\omega^2=-1$ から\n\\[\\theta\\theta'=x_1^2+x_2^2+x_3^2-(x_1x_2+x_2x_3+x_3x_1)=\\boldsymbol{e_1^2-3e_2}.\\]\n$\\theta+\\theta'=2x_1-x_2-x_3=3x_1-e_1$，$\\theta+\\omega\\theta'=(1+\\omega)(x_1+x_2)+2\\omega^2x_3=\\omega^2(2x_3-x_1-x_2)=\\omega^2(3x_3-e_1)$ で，同じように $\\theta+\\omega^2\\theta'=\\omega(3x_2-e_1)$ なので，積は\n\\[\\theta^3+\\theta'^3=(3x_1-e_1)(3x_2-e_1)(3x_3-e_1)=27e_3-9e_1e_2+3e_1^3-e_1^3=\\boldsymbol{2e_1^3-9e_1e_2+27e_3}.\\]\n\n(3) $\\omega-\\omega^2=\\sqrt3\\,i$ である．$\\theta-\\theta'=\\sqrt3\\,i(x_2-x_3)$，$\\theta-\\omega\\theta'=(1-\\omega)x_1+(\\omega-1)x_2=(1-\\omega)(x_1-x_2)$，$\\theta-\\omega^2\\theta'=(1-\\omega^2)x_1+(\\omega^2-1)x_3=(1-\\omega^2)(x_1-x_3)$．$(1-\\omega)(1-\\omega^2)=3$ なので\n\\[\\theta^3-\\theta'^3=3\\sqrt3\\,i\\,(x_2-x_3)(x_1-x_2)(x_1-x_3)=\\boldsymbol{-3\\sqrt3\\,i\\,\\Delta}.\\]\n両辺を2乗すると，$-27\\Delta^2=(\\theta^3+\\theta'^3)^2-4(\\theta\\theta')^3$ で，(2) から\n\\[\\boldsymbol{\\Delta^2=\\frac{4(e_1^2-3e_2)^3-(2e_1^3-9e_1e_2+27e_3)^2}{27}}.\\]\n\n(4) (2) は恒等式なので，$x_1,x_2,x_3$ に方程式の3つの解を代入してよい．$e_1=0$，$e_2=-3$，$e_3=-1$ から，$\\theta\\theta'=9$，$\\theta^3+\\theta'^3=-27$ である．$\\theta^3,\\theta'^3$ は $T^2+27T+729=0$ の解で，$T=27\\omega,27\\omega^2$．$\\theta$ と $\\theta'$ は，$x_2$ と $x_3$ を入れ替えると入れ替わるので，$\\theta^3=27\\omega$ としてよく，解の番号を巡回させると $\\theta$ は $\\omega$ のべき乗倍されるので，$\\theta=3e^{2\\pi i/9}$ としてよい．$\\theta'=\\frac9\\theta=3e^{-2\\pi i/9}$ である．$\\theta+\\theta'=3x_1$，$\\theta+\\omega\\theta'=3\\omega^2x_3$，$\\theta+\\omega^2\\theta'=3\\omega x_2$ から\n\\[x_1=2\\cos\\frac{2\\pi}9,\\quad x_2=\\omega^2e^{2\\pi i/9}+\\omega e^{-2\\pi i/9}=2\\cos\\frac{14\\pi}9,\\quad x_3=\\omega e^{2\\pi i/9}+\\omega^2e^{-2\\pi i/9}=2\\cos\\frac{8\\pi}9.\\]\nよって，解は $\\boldsymbol{2\\cos\\frac{2\\pi}9,\\ 2\\cos\\frac{8\\pi}9,\\ 2\\cos\\frac{14\\pi}9}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\sigma(\\theta)=x_2+\\omega x_3+\\omega^2x_1=\\omega^2\\theta$．$[K:F]=3$ で $\\theta\\notin F$，$\\theta^3\\in F$．\n(2) 展開（$1+\\omega+\\omega^2=0$）．\n(3) 互換 $(2\\,3)$ は $\\theta\\leftrightarrow\\theta'$ を入れ替え，$\\theta^3\\ne\\theta'^3$．"
+   "tex": "$\\sigma(\\theta)=\\omega^2\\theta$ である．(3) では，$\\theta^3-\\theta^{\\prime3}=(\\theta-\\theta^\\prime)(\\theta-\\omega\\theta^\\prime)(\\theta-\\omega^2\\theta^\\prime)$ と分解する．(4) では，$\\theta^3$ と $\\theta^{\\prime3}$ を2つの解とする2次方程式を解く．"
   },
   "methods": [],
   "tags": [
@@ -2671,23 +2671,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb Q(\\zeta_{63})\\cap\\mathbb R$ のガロア群 $(\\mathbb Z/63)^\\times/\\{\\pm1\\}\\cong\\mathbb Z/6\\times\\mathbb Z/3$ と唯一の 2 次部分体 $\\mathbb Q(\\sqrt{21})$",
-  "topic": "$\\mathbb Q(\\zeta_{63})\\cap\\mathbb R$ のガロア群 $(\\mathbb Z/63)^\\times/\\{\\pm1\\}\\cong\\mathbb Z/6\\times\\mathbb Z/3$ と唯一の 2 次部分体 $\\mathbb Q(\\sqrt{21})$",
+  "theme": "1の63乗根の体の実部分体",
+  "topic": "1の63乗根の体の実部分体",
   "statement": {
-   "tex": "$\\zeta=e^{2\\pi i/63}$，$K=\\mathbb Q(\\zeta)\\cap\\mathbb R$ とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Gal}(K/\\mathbb Q)\\cong(\\mathbb Z/63)^\\times/\\{\\pm1\\}$ を示し，その位数を求めよ．\n  \\item $(\\mathbb Z/63)^\\times\\cong\\mathbb Z/6\\times\\mathbb Z/6$ を示し，$\\mathrm{Gal}(K/\\mathbb Q)\\cong\\mathbb Z/6\\times\\mathbb Z/3$ を示せ．\n  \\item $K$ の 2 次部分体は 1 つだけであることを示し，それを求めよ．\n\\end{enumerate}"
+   "tex": "$\\zeta=e^{2\\pi i/63}$，$K=\\mathbb Q(\\zeta)\\cap\\mathbb R$ とする．$\\operatorname{Gal}(\\mathbb Q(\\zeta)/\\mathbb Q)\\cong(\\mathbb Z/63\\mathbb Z)^\\times$ は用いてよい．\n\\begin{enumerate}\n\\item $K/\\mathbb Q$ がガロア拡大で，$\\operatorname{Gal}(K/\\mathbb Q)\\cong(\\mathbb Z/63\\mathbb Z)^\\times/\\{\\pm1\\}$ であることを示し，その位数を求めよ．\n\\item $(\\mathbb Z/63\\mathbb Z)^\\times\\cong\\mathbb Z/6\\mathbb Z\\times\\mathbb Z/6\\mathbb Z$ と，$\\operatorname{Gal}(K/\\mathbb Q)\\cong\\mathbb Z/6\\mathbb Z\\times\\mathbb Z/3\\mathbb Z$ を示せ．\n\\item $K$ に含まれる2次体はただ1つであることを示し，それを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 位数 18　(2) 証明　(3) $\\mathbb Q(\\sqrt{21})$"
+   "tex": "(1) 証明，位数 $18$ (2) 証明 (3) $\\mathbb Q(\\sqrt{21})$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $K$ は複素共役（$-1$）の固定体．\n(2) $(\\mathbb Z/9)^\\times\\cong\\mathbb Z/6$，$(\\mathbb Z/7)^\\times\\cong\\mathbb Z/6$．$-1\\mapsto(3,3)$，商 $\\mathbb Z/6\\times\\mathbb Z/6/\\langle(3,3)\\rangle$．$(1,0)$ の像は位数 6，$(1,-1)$ の像は位数 3 で生成．\n(3) 指数 2 の部分群は $\\mathbb Z/2$ 成分が 1 つなので 1 個．$\\mathbb Q(\\zeta)$ の 2 次部分体は $\\mathbb Q(\\sqrt{-3}),\\mathbb Q(\\sqrt{-7}),\\mathbb Q(\\sqrt{21})$ で実なのは $\\sqrt{21}$．"
+    "tex": "(1) $a\\in(\\mathbb Z/63\\mathbb Z)^\\times$ に対応する自己同型は $\\zeta\\mapsto\\zeta^a$ である．複素共役は $\\zeta\\mapsto\\zeta^{-1}$ なので，$-1$ に対応する．$K$ は，$\\mathbb Q(\\zeta)$ の元のうち複素共役で動かないものの全体だから，部分群 $\\{\\pm1\\}$ の固定体である．$(\\mathbb Z/63\\mathbb Z)^\\times$ はアーベル群で，$\\{\\pm1\\}$ は正規部分群だから，ガロア理論の基本定理により，$K/\\mathbb Q$ はガロア拡大で，$\\operatorname{Gal}(K/\\mathbb Q)\\cong(\\mathbb Z/63\\mathbb Z)^\\times/\\{\\pm1\\}$．\n\n$\\varphi(63)=\\varphi(9)\\varphi(7)=6\\cdot6=36$ なので，位数は $\\frac{36}2=\\boldsymbol{18}$ である．\n\n(2) 中国剰余定理により $(\\mathbb Z/63\\mathbb Z)^\\times\\cong(\\mathbb Z/9\\mathbb Z)^\\times\\times(\\mathbb Z/7\\mathbb Z)^\\times$．$2$ は $9$ を法として $2,4,8,7,5,1$ と，$3$ は $7$ を法として $3,2,6,4,5,1$ とまわるので，どちらの群も位数 $6$ の巡回群である．よって $(\\mathbb Z/63\\mathbb Z)^\\times\\cong\\mathbb Z/6\\mathbb Z\\times\\mathbb Z/6\\mathbb Z$．\n\n$-1$ は，$(\\mathbb Z/9\\mathbb Z)^\\times$，$(\\mathbb Z/7\\mathbb Z)^\\times$ のそれぞれで位数 $2$ の元だから，$(3,3)$ に対応する．$G=(\\mathbb Z/6\\mathbb Z\\times\\mathbb Z/6\\mathbb Z)/\\langle(3,3)\\rangle$ とし，$(1,0)$，$(1,-1)$ の類を $\\alpha,\\beta$ とする．\n\n・$2\\alpha,3\\alpha$ は $(2,0),(3,0)$ の類で，$0$ でない．$6\\alpha=0$ だから，$\\alpha$ の位数は $6$ である．\n\n・$\\beta\\ne0$ で，$3\\beta$ は $(3,-3)=(3,3)$ の類だから $0$．よって，$\\beta$ の位数は $3$ である．\n\n$(1,0)$ と $(1,-1)$ は $\\mathbb Z/6\\mathbb Z\\times\\mathbb Z/6\\mathbb Z$ を生成するので，$\\alpha,\\beta$ は $G$ を生成する．$\\mathbb Z/6\\mathbb Z\\times\\mathbb Z/3\\mathbb Z\\to G$，$(m,n)\\mapsto m\\alpha+n\\beta$ は全射準同型で，両辺の位数はどちらも $18$ だから，同型である．\n\n(3) $K$ に含まれる2次体は，$G$ の指数 $2$ の部分群と1対1に対応する．指数 $2$ の部分群 $H$ は，$G/H$ の位数が $2$ なので $2G$ を含む．$G\\cong\\mathbb Z/6\\mathbb Z\\times\\mathbb Z/3\\mathbb Z$ では $G/2G\\cong\\mathbb Z/2\\mathbb Z$ だから，$H=2G$ に限る．よって，2次体はただ1つである．\n\n$\\zeta^{21}=e^{2\\pi i/3}$ なので，$\\sqrt{-3}=2\\zeta^{21}+1\\in\\mathbb Q(\\zeta)$．また，$\\zeta^9=e^{2\\pi i/7}$ で，2次のガウス和\n\\[g=\\sum_{a=1}^6\\left(\\frac a7\\right)\\zeta^{9a}\\in\\mathbb Q(\\zeta)\\]\nは $g^2=\\left(\\frac{-1}7\\right)7=-7$ をみたすので，$\\sqrt{-7}\\in\\mathbb Q(\\zeta)$．よって $\\sqrt{-3}\\sqrt{-7}=-\\sqrt{21}\\in\\mathbb Q(\\zeta)$ で，$\\sqrt{21}$ は実数だから $\\sqrt{21}\\in K$．したがって，求める2次体は $\\boldsymbol{\\mathbb Q(\\sqrt{21})}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $K$ は複素共役（$-1$）の固定体．\n(2) $(\\mathbb Z/9)^\\times\\cong\\mathbb Z/6$，$(\\mathbb Z/7)^\\times\\cong\\mathbb Z/6$．$-1\\mapsto(3,3)$，商 $\\mathbb Z/6\\times\\mathbb Z/6/\\langle(3,3)\\rangle$．$(1,0)$ の像は位数 6，$(1,-1)$ の像は位数 3 で生成．\n(3) 指数 2 の部分群は $\\mathbb Z/2$ 成分が 1 つなので 1 個．$\\mathbb Q(\\zeta)$ の 2 次部分体は $\\mathbb Q(\\sqrt{-3}),\\mathbb Q(\\sqrt{-7}),\\mathbb Q(\\sqrt{21})$ で実なのは $\\sqrt{21}$．"
+   "tex": "実部分体は，複素共役で動かない元の体で，複素共役は $-1$ の類に対応する．2次体の個数は，商群の指数 $2$ の部分群の個数で分かる．具体的な2次体は，$\\sqrt{-3}$ と $\\sqrt{-7}$ の積から見つかる．"
   },
   "methods": [],
   "tags": [
@@ -2765,23 +2765,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "$f=x^2-2$ の反復 $f_n$ の根 $2\\cos\\frac{(2k+1)\\pi}{2^{n+1}}$，分解体 $\\mathbb Q(\\zeta_{2^{n+2}})^+$ でガロア群 $\\mathbb Z/2^n$（巡回）",
-  "topic": "$f=x^2-2$ の反復 $f_n$ の根 $2\\cos\\frac{(2k+1)\\pi}{2^{n+1}}$，分解体 $\\mathbb Q(\\zeta_{2^{n+2}})^+$ でガロア群 $\\mathbb Z/2^n$（巡回）",
+  "theme": "$x^2-2$ をくり返した多項式のガロア群",
+  "topic": "$x^2-2$ をくり返した多項式のガロア群",
   "statement": {
-   "tex": "$f(x)=x^2-2$，$f_1=f$，$f_n=f(f_{n-1})$ とする．\n\\begin{enumerate}\n  \\item $f(2\\cos\\theta)=2\\cos2\\theta$ を用いて $f_n$ の根が $2\\cos\\frac{(2k+1)\\pi}{2^{n+1}}$（$0\\le k<2^n$）であることを示せ．\n  \\item $f_n$ の分解体は $\\mathbb Q(\\zeta_{2^{n+2}})\\cap\\mathbb R$ であることを示せ．\n  \\item そのガロア群が $(\\mathbb Z/2^{n+2})^\\times/\\{\\pm1\\}\\cong\\mathbb Z/2^n$ であることを示し，$f_2=x^4-4x^2+2$ の分解体のガロア群を答えよ．\n\\end{enumerate}"
+   "tex": "$f(x)=x^2-2$，$f_1=f$，$f_n=f(f_{n-1})$（$n\\ge2$）とし，$m=n+2$，$\\zeta=e^{2\\pi i/2^m}$ とする．\n\\begin{enumerate}\n\\item $f(2\\cos\\theta)=2\\cos2\\theta$ を用いて，$f_n$ の根が $2\\cos\\frac{(2k+1)\\pi}{2^{n+1}}$（$0\\le k<2^n$）であることを示せ．\n\\item $f_n$ の $\\mathbb Q$ 上の分解体は $\\mathbb Q(\\zeta)\\cap\\mathbb R$ であることを示せ．\n\\item (2) の体の $\\mathbb Q$ 上のガロア群が，位数 $2^n$ の巡回群であることを示せ．$(\\mathbb Z/2^m\\mathbb Z)^\\times$ が $-1$ の類と $5$ の類で生成される部分群の直積であること（$5$ の位数は $2^{m-2}$）は用いてよい．また，$x^4-4x^2+2$ の分解体のガロア群を答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $f_2$：$\\mathbb Z/4$（$\\mathbb Q(\\sqrt{2+\\sqrt2})$）"
+   "tex": "(1)(2)(3) 証明，$x^4-4x^2+2$ では位数 $4$ の巡回群"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f_n(2\\cos\\theta)=2\\cos2^n\\theta=0$．\n(2) $2\\cos\\frac{\\pi}{2^{n+1}}=\\zeta+\\zeta^{-1}$（$\\zeta=\\zeta_{2^{n+2}}$）が他の根の多項式を生成．\n(3) $(\\mathbb Z/2^m)^\\times\\cong\\{\\pm1\\}\\times\\mathbb Z/2^{m-2}$．"
+    "tex": "(1) $f(2\\cos\\theta)=4\\cos^2\\theta-2=2\\cos2\\theta$ なので，$f_n(2\\cos\\theta)=2\\cos2^n\\theta$．$\\theta_k=\\frac{(2k+1)\\pi}{2^{n+1}}$ とすると，$2^n\\theta_k=k\\pi+\\frac\\pi2$ で，$f_n(2\\cos\\theta_k)=0$．$0\\le k<2^n$ では $0<\\theta_k<\\pi$ で，$\\cos$ はこの範囲で単調だから，$2\\cos\\theta_k$ は $2^n$ 個の異なる数である．$f_n$ は $2^n$ 次なので，これが根のすべてである．\n\n(2) $\\zeta=e^{i\\pi/2^{n+1}}$ なので\n\\[2\\cos\\theta_k=\\zeta^{2k+1}+\\zeta^{-(2k+1)}\\in\\mathbb Q(\\zeta)\\cap\\mathbb R.\\]\nよって，分解体を $M$ とすると，$M\\subset\\mathbb Q(\\zeta)\\cap\\mathbb R$．\n\n一方，$M$ は $k=0$ の根 $\\zeta+\\zeta^{-1}$ を含む．$\\zeta$ は $X^2-(\\zeta+\\zeta^{-1})X+1\\in M[X]$ の根なので，$[\\mathbb Q(\\zeta):M]\\le2$．$\\mathbb Q(\\zeta)\\cap\\mathbb R$ は，実数でない $\\zeta$ を含まないから $\\mathbb Q(\\zeta)$ と異なり，$[\\mathbb Q(\\zeta):\\mathbb Q(\\zeta)\\cap\\mathbb R]\\ge2$．よって $M=\\mathbb Q(\\zeta)\\cap\\mathbb R$．\n\n(3) $\\operatorname{Gal}(\\mathbb Q(\\zeta)/\\mathbb Q)\\cong(\\mathbb Z/2^m\\mathbb Z)^\\times$ で，$a$ には $\\zeta\\mapsto\\zeta^a$ が対応する．複素共役は $-1$ に対応し，$M$ はその固定体だから\n\\[\\operatorname{Gal}(M/\\mathbb Q)\\cong(\\mathbb Z/2^m\\mathbb Z)^\\times/\\{\\pm1\\}.\\]\n$(\\mathbb Z/2^m\\mathbb Z)^\\times=\\{\\pm1\\}\\times\\langle5\\rangle$ なので，この商は $\\langle5\\rangle$ と同型で，位数 $2^{m-2}=2^n$ の巡回群である．\n\n$f_2(x)=(x^2-2)^2-2=x^4-4x^2+2$ なので，$n=2$ の場合にあたり，ガロア群は\\textbf{位数4の巡回群}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f_n(2\\cos\\theta)=2\\cos2^n\\theta=0$．\n(2) $2\\cos\\frac{\\pi}{2^{n+1}}=\\zeta+\\zeta^{-1}$（$\\zeta=\\zeta_{2^{n+2}}$）が他の根の多項式を生成．\n(3) $(\\mathbb Z/2^m)^\\times\\cong\\{\\pm1\\}\\times\\mathbb Z/2^{m-2}$．"
+   "tex": "$x=2\\cos\\theta$ とおくと，$f$ は角を2倍する操作になるので，$n$ 回くり返した式の根がすべて書ける．根は1の $2^m$ 乗根とその逆数の和だから，ガロア群は，円分体のガロア群を複素共役で割ったものになる．"
   },
   "methods": [],
   "tags": [
@@ -2812,23 +2812,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "$F(\\theta)/F$ がガロア $\\iff$ 任意の中間体上で最小多項式が等次数の既約因子に分解：$x^3-2$ は $\\mathbb Q(\\sqrt[3]2)$ 上 1 次×2 次，$x^4-2$ は $\\mathbb Q(\\sqrt2)$ 上 2 次×2 次",
-  "topic": "$F(\\theta)/F$ がガロア $\\iff$ 任意の中間体上で最小多項式が等次数の既約因子に分解：$x^3-2$ は $\\mathbb Q(\\sqrt[3]2)$ 上 1 次×2 次，$x^4-2$ は $\\mathbb Q(\\sqrt2)$ 上 2 次×2 次",
+  "theme": "中間体の上での最小多項式の因数分解",
+  "topic": "中間体の上での最小多項式の因数分解",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $L=F(\\theta)$ が $F$ 上ガロアなら，任意の中間体 $K$ 上で $\\theta$ の最小多項式 $f$ が等しい次数の既約因子に分解することを示せ．\n  \\item $f=x^3-2$ の $K=\\mathbb Q(\\sqrt[3]2)$ 上の分解を求め，$\\mathbb Q(\\sqrt[3]2)/\\mathbb Q$ がガロアでないことを確かめよ．\n  \\item $f=x^4-2$ の $\\mathbb Q(\\sqrt2)$，$\\mathbb Q(i)$，$\\mathbb Q(\\sqrt[4]2)$ 上の分解を求めよ．\n\\end{enumerate}"
+   "tex": "$F$ を標数 $0$ の体，$L=F(\\theta)$ を $F$ の有限次拡大とし，$f(x)$ を $\\theta$ の $F$ 上の最小多項式とする．\n\\begin{enumerate}\n\\item $L/F$ がガロア拡大なら，$F\\subset K\\subset L$ となるどの体 $K$ の上でも，$f(x)$ の既約因子の次数はすべて等しいことを示し，その次数を $[L:K]$ で表せ．\n\\item 逆に，$F\\subset K\\subset L$ となるどの体 $K$ の上でも $f(x)$ の既約因子の次数がすべて等しいなら，$L/F$ はガロア拡大であることを示せ．\n\\item $x^4-2$ を，$\\mathbb Q(\\sqrt2)$，$\\mathbb Q(i)$，$\\mathbb Q(\\sqrt[4]2)$ のそれぞれの上で，既約多項式の積に分解せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $(x-\\sqrt[3]2)(x^2+\\sqrt[3]2x+\\sqrt[3]4)$　(3) $(x^2-\\sqrt2)(x^2+\\sqrt2)$；既約；$(x-\\alpha)(x+\\alpha)(x^2+\\alpha^2)$"
+   "tex": "(1) 証明，次数は $[L:K]$ (2) 証明 (3) $\\mathbb Q(\\sqrt2)$：$(x^2-\\sqrt2)(x^2+\\sqrt2)$，$\\mathbb Q(i)$：既約，$\\mathbb Q(\\sqrt[4]2)$：$(x-\\sqrt[4]2)(x+\\sqrt[4]2)(x^2+\\sqrt2)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathrm{Gal}(L/K)$ の軌道が $K$ 上の既約因子の根，ガロアなら軌道の長さは $|\\mathrm{Gal}(L/K)|$．\n(3) $\\mathbb Q(i)$ 上：$[\\mathbb Q(i,\\sqrt[4]2):\\mathbb Q(i)]=4$．"
+    "tex": "(1) $h(x)$ を，$f(x)$ の $K$ の上の既約因子とする．$L/F$ は正規なので，$f$ の根はすべて $L$ に属する．$\\theta'$ を $h$ の根とすると，$\\theta'$ は $f$ の根だから，$[F(\\theta'):F]=\\deg f=[L:F]$ で，$F(\\theta')\\subset L$ から $F(\\theta')=L$．$F\\subset K\\subset L$ なので $K(\\theta')=L$ で\n\\[\\deg h=[K(\\theta'):K]=\\boldsymbol{[L:K]}.\\]\nこれは $h$ によらない．\n\n(2) $K=L$ とすると，$L$ の上で，$f(x)$ は1次の因子 $x-\\theta$ をもつ．仮定から，$f(x)$ の既約因子はすべて1次で，$f$ の根はすべて $L$ に属する．よって，$L$ は $f$ の $F$ 上の最小分解体で，標数は $0$ だから，$L/F$ はガロア拡大である．\n\n(3) $\\alpha=\\sqrt[4]2$ とおく．$x^4-2$ は，素数 $2$ についてのアイゼンシュタインの判定法から $\\mathbb Q$ 上既約なので，$[\\mathbb Q(\\alpha):\\mathbb Q]=4$ である．\n\n・$\\mathbb Q(\\sqrt2)$ の上では，$x^4-2=\\boldsymbol{(x^2-\\sqrt2)(x^2+\\sqrt2)}$．$[\\mathbb Q(\\alpha):\\mathbb Q(\\sqrt2)]=2$ なので，$x^2-\\sqrt2$ は既約である．$x^2+\\sqrt2$ は実数の根をもたず，$\\mathbb Q(\\sqrt2)\\subset\\mathbb R$ なので既約である．\n\n・$\\mathbb Q(i)$ の上では，$x^4-2$ は\\textbf{既約}である．$\\mathbb Q(\\alpha)\\subset\\mathbb R$ なので $i\\notin\\mathbb Q(\\alpha)$ で，$[\\mathbb Q(\\alpha,i):\\mathbb Q]=8$．よって，$[\\mathbb Q(i)(\\alpha):\\mathbb Q(i)]=\\frac82=4$ で，$\\alpha$ の $\\mathbb Q(i)$ 上の最小多項式は4次の $x^4-2$ である．\n\n・$\\mathbb Q(\\alpha)$ の上では，$x^4-2=\\boldsymbol{(x-\\alpha)(x+\\alpha)(x^2+\\sqrt2)}$（$\\sqrt2=\\alpha^2$）．$x^2+\\sqrt2$ は実数の根をもたないので既約である．\n\n（$\\mathbb Q(\\alpha)$ の上で次数がそろわないので，(1) から，$\\mathbb Q(\\alpha)/\\mathbb Q$ はガロア拡大でない．）"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathrm{Gal}(L/K)$ の軌道が $K$ 上の既約因子の根，ガロアなら軌道の長さは $|\\mathrm{Gal}(L/K)|$．\n(3) $\\mathbb Q(i)$ 上：$[\\mathbb Q(i,\\sqrt[4]2):\\mathbb Q(i)]=4$．"
+   "tex": "ガロア拡大では，$f$ のどの根も，$F$ の上で $L$ 全体を生成する．そこで，$K$ の上の既約因子の次数は，どの根を使って計算しても同じになる．逆は，$K$ として $L$ 自身をとればよい．"
   },
   "methods": [],
   "tags": [
@@ -2953,23 +2953,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "指数 $n$ の部分群の核は指数が $n!$ の約数の正規部分群，最小素数指数なら正規，$\\mathbb Q(\\alpha)$（$\\alpha^4=\\alpha+1$，ガロア群 $S_4$）は 2 次部分体をもたない",
-  "topic": "指数 $n$ の部分群の核は指数が $n!$ の約数の正規部分群，最小素数指数なら正規，$\\mathbb Q(\\alpha)$（$\\alpha^4=\\alpha+1$，ガロア群 $S_4$）は 2 次部分体をもたない",
+  "theme": "部分群の指数と4次拡大の中間体",
+  "topic": "部分群の指数と4次拡大の中間体",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 指数 $n$ の部分群 $H$ に対し，$G$ の $G/H$ への作用の核 $N$ は $N\\subset H$ で $[G:N]\\mid n!$ であることを示せ．\n  \\item 指数が $|G|$ の最小素因数 $p$ である部分群は正規であることを示せ．\n  \\item $f=x^4-x-1$ のガロア群が $S_4$ であることを認めて，$\\mathbb Q(\\alpha)$（$f(\\alpha)=0$）は $\\mathbb Q$ 上 4 次だが 2 次の中間体をもたないことを示せ．\n\\end{enumerate}"
+   "tex": "群 $G$ とその部分群 $H$ に対し，剰余類の集合 $G/H=\\{gH\\}$ への左からの作用を考える．\n\\begin{enumerate}\n\\item $H$ の指数が有限で $n$ のとき，$H$ に含まれる $G$ の正規部分群 $N$ で，指数が $n!$ の約数であるものがあることを示せ．\n\\item $G$ を有限群，$p$ を $|G|$ の最小の素因数とする．指数が $p$ の部分群は，$G$ の正規部分群であることを示せ．\n\\item $f(x)=x^4-x-1$ とし，$\\alpha$ を $f(x)=0$ の解の1つとする．$f$ の分解体の $\\mathbb Q$ 上のガロア群が，4個の解の置換の全体 $S_4$ であることを用いて，$\\mathbb Q\\subsetneq M\\subsetneq\\mathbb Q(\\alpha)$ となる体 $M$ はないことを示せ．\n\\item (3) の $\\alpha$ は，$\\mathbb Q$ から始めて，その時点の体の元の平方根を加えることを有限回くり返して得られる体に属さないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $[G:N]$ は $p!$ の約数かつ $|G|$ の約数で $p$　(3) $S_3=\\mathrm{Stab}$ を含む指数 2 の部分群は $S_4$ に存在しない（$A_4\\not\\supset S_3$）"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 中間体 $\\leftrightarrow$ $S_3\\subset M\\subset S_4$．指数 2 の $M$ は $A_4$ のみで $S_3\\not\\subset A_4$．"
+    "tex": "(1) $g\\in G$ に，$G/H$ の置換 $xH\\mapsto gxH$ を対応させると，準同型 $G\\to S_n$ が得られる．その核を $N$ とすると，$N$ は正規部分群で，$G/N$ は $S_n$ の部分群と同型だから，指数は $n!$ の約数である．$g\\in N$ なら $gH=H$ なので，$g\\in H$．よって $N\\subset H$．\n\n(2) $H$ を指数 $p$ の部分群とし，(1) の $N$ をとる．$[G:N]$ は $p!$ の約数で，$|G|$ の約数でもある．$|G|$ の素因数はすべて $p$ 以上で，$p!$ の素因数はすべて $p$ 以下で，$p$ は $p!$ をちょうど1回だけ割り切るので，$[G:N]$ は $1$ か $p$ である．$N\\subset H$ から $[G:N]\\ge[G:H]=p$ なので，$[G:N]=p$，すなわち $N=H$．よって，$H$ は正規である．\n\n(3) $L$ を $f$ の分解体とする．$\\mathbb Q(\\alpha)$ に対応する $S_4$ の部分群は，$\\alpha$ を動かさない置換の全体で，$S_3$ と同型である．これを $S$ とすると，中間体 $M$ は，$S\\subsetneq T\\subsetneq S_4$ となる部分群 $T$ に対応する．$[S_4:S]=4$ なので，$[S_4:T]=2$ である．\n\n指数 $2$ の部分群 $T$ は正規で，$S_4/T$ は位数 $2$ の群だから，位数 $3$ の元の像は単位元で，$T$ は長さ $3$ の巡回置換をすべて含む．また，$S\\subset T$ なので，$T$ は互換を含み，正規だから，互換の共役である互換をすべて含む．$S_4$ は互換で生成されるので $T=S_4$ となり，矛盾する．よって，$M$ はない．\n\n(4) $\\alpha$ が，体の列 $\\mathbb Q=K_0\\subset K_1\\subset\\cdots\\subset K_r$，$K_{i+1}=K_i(\\sqrt{d_i})$（$d_i\\in K_i$）の $K_r$ に属するとする．$K_r$ と共役な体は有限個で，それらをすべて合成した体を $\\widetilde K$ とすると，$\\widetilde K$ は $\\mathbb Q$ のガロア拡大である．$K_r$ と共役な体は，どれも，平方根を加えることを $r$ 回くり返して得られるので，$\\widetilde K$ も，$\\mathbb Q$ から平方根を加えることをくり返して得られ，$[\\widetilde K:\\mathbb Q]$ は $2$ のべきである．\n\n$f$ のガロア群は $4$ 個の解を推移的に置換するので，$f$ は $\\mathbb Q$ 上既約である．$\\widetilde K$ は $\\mathbb Q$ のガロア拡大で，$f$ の解 $\\alpha$ を含むので，$f$ のすべての解を含み，$L\\subset\\widetilde K$．よって，$[L:\\mathbb Q]=|S_4|=24$ は $2$ のべきの約数となるが，$24$ は $3$ の倍数なので矛盾する．（$\\mathbb Q(\\alpha)$ の次数 $4$ は $2$ のべきだが，それだけでは，平方根だけで表せるとは限らない．）"
    }
   ],
   "idea": {
-   "tex": "(3) 中間体 $\\leftrightarrow$ $S_3\\subset M\\subset S_4$．指数 2 の $M$ は $A_4$ のみで $S_3\\not\\subset A_4$．"
+   "tex": "剰余類の置換として $G$ を表すと，その核が $H$ に含まれる正規部分群になる．(3) は，中間体を，$S_3$ と $S_4$ の間にある部分群に言いかえる．"
   },
   "methods": [],
   "tags": [
@@ -3000,23 +3000,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "$K=\\mathbb Q(\\sqrt[3]2+i)$：$[K:\\mathbb Q]=6$，ガロア閉包 $\\mathbb Q(\\sqrt[3]2,\\omega,i)$ は 12 次でガロア群 $S_3\\times\\mathbb Z/2$，6 次部分体は 7 個",
-  "topic": "$K=\\mathbb Q(\\sqrt[3]2+i)$：$[K:\\mathbb Q]=6$，ガロア閉包 $\\mathbb Q(\\sqrt[3]2,\\omega,i)$ は 12 次でガロア群 $S_3\\times\\mathbb Z/2$，6 次部分体は 7 個",
+  "theme": "$\\sqrt[3]2+i$ の生成する体",
+  "topic": "$\\sqrt[3]2+i$ の生成する体",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $K=\\mathbb Q(\\sqrt[3]2+i)=\\mathbb Q(\\sqrt[3]2,i)$ を示し，$[K:\\mathbb Q]=6$ を示せ．\n  \\item $K$ を含む最小のガロア拡大 $K^*$ を求め，$[K^*:\\mathbb Q]=12$，$\\mathrm{Gal}(K^*/\\mathbb Q)\\cong S_3\\times\\mathbb Z/2$ を示せ．\n  \\item $K/\\mathbb Q$ はガロア拡大か．\n  \\item $K^*$ の部分体で $\\mathbb Q$ 上 6 次のものの個数を求めよ．\n\\end{enumerate}"
+   "tex": "$\\alpha=\\sqrt[3]2$（実数），$\\omega=\\dfrac{-1+\\sqrt{-3}}2$，$\\theta=\\alpha+i$，$K=\\mathbb Q(\\theta)$ とする．$K$ を含む，$\\mathbb Q$ の最小のガロア拡大を $L$ とする．\n\\begin{enumerate}\n\\item $K=\\mathbb Q(\\alpha,i)$ を示し，$\\theta$ の $\\mathbb Q$ の上の最小多項式を求めよ．\n\\item $L=\\mathbb Q(\\alpha,\\omega,i)$ を示し，$L/\\mathbb Q$ のガロア群は，3次対称群 $S_3$ と位数 $2$ の群の直積と同型であることを示せ．\n\\item $L$ の部分体で，$\\mathbb Q$ の上の次数が $6$ であるものをすべて求めよ．そのうち，$\\mathbb Q$ のガロア拡大であるものはどれか．\n\\item $K$ の部分体をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最小多項式の次数 6　(2) $K^*=\\mathbb Q(\\sqrt[3]2,\\omega,i)=\\mathbb Q(\\sqrt[3]2,i,\\sqrt3)$　(3) ガロアでない　(4) 7（位数 2 の部分群の個数）"
+   "tex": "(1) 証明，$x^6+3x^4-4x^3+3x^2+12x+5$ (2) 証明 (3) $j=0,1,2$ として $\\mathbb Q(\\omega^j\\alpha,i)$，$\\mathbb Q(\\omega^j\\alpha,\\sqrt3)$，および $\\mathbb Q(\\alpha,\\omega)$ の $7$ 個．ガロア拡大は $\\mathbb Q(\\alpha,\\omega)$ だけ (4) $\\mathbb Q$，$\\mathbb Q(i)$，$\\mathbb Q(\\alpha)$，$K$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $\\mathrm{Gal}(\\mathbb Q(\\sqrt[3]2,\\omega)/\\mathbb Q)\\cong S_3$ と $\\mathbb Q(i)$ は線形無関連（$i\\notin\\mathbb Q(\\sqrt[3]2,\\omega)$）．\n(4) $S_3\\times\\mathbb Z/2$ の位数 2 の元は $3+1+3=7$ 個．"
+    "tex": "(1) $(\\theta-i)^3=2$ を展開すると，$\\theta^3-3\\theta-2=i(3\\theta^2-1)$．$\\theta$ は実数でないので，$3\\theta^2-1\\ne0$．よって $i=\\frac{\\theta^3-3\\theta-2}{3\\theta^2-1}\\in K$ で，$\\alpha=\\theta-i\\in K$．逆の包含は明らかなので，$K=\\mathbb Q(\\alpha,i)$．$x^3-2$ は $\\mathbb Q$ で既約（アイゼンシュタインの判定法）で，$i\\notin\\mathbb Q(\\alpha)\\subset\\mathbb R$ だから，$[K:\\mathbb Q]=3\\cdot2=6$．\n\n上の等式を2乗して，$(\\theta^3-3\\theta-2)^2+(3\\theta^2-1)^2=0$．展開すると\n\\[\\boldsymbol{x^6+3x^4-4x^3+3x^2+12x+5}\\]\nが $\\theta$ を根にもち，次数が $6=[K:\\mathbb Q]$ なので，これが最小多項式である．\n\n(2) $L$ は $\\alpha$ を含むので，$x^3-2$ の根 $\\alpha,\\omega\\alpha,\\omega^2\\alpha$ をすべて含み，$\\omega$ も含む．$\\mathbb Q(\\alpha,\\omega,i)$ は $(x^3-2)(x^2+1)$ の分解体で，ガロア拡大だから，$L$ に等しい．\n\n$M=\\mathbb Q(\\alpha,\\omega)$ は $x^3-2$ の分解体で，$\\omega\\notin\\mathbb Q(\\alpha)$ から次数は $6$，ガロア群は3つの根の置換の全体 $S_3$ である．$i\\in M$ とすると，$\\mathbb Q(i,\\omega)$ は $M$ に含まれる．$\\mathbb Q(i)$ と $\\mathbb Q(\\omega)=\\mathbb Q(\\sqrt{-3})$ は異なる2次体なので，$\\mathbb Q(i,\\omega)$ の次数は $4$ だが，$4$ は $6$ を割り切らないので矛盾する．よって $M\\cap\\mathbb Q(i)=\\mathbb Q$，$[L:\\mathbb Q]=12$ で，$M$ と $\\mathbb Q(i)$ への制限により，$\\mathrm{Gal}(L/\\mathbb Q)\\cong S_3\\times\\{1,c\\}$（$c$ は $\\mathbb Q(i)$ の複素共役）．\n\n(3) 次数 $6$ の部分体は，位数 $2$ の部分群，すなわち位数 $2$ の元と対応する．$S_3$ の位数 $2$ の元は，$\\omega^j\\alpha$ を動かさず，ほかの2根を入れ替える $\\tau_j$（$j=0,1,2$）で，$\\tau_j(\\omega)=\\omega^{-1}$，すなわち $\\tau_j(\\sqrt{-3})=-\\sqrt{-3}$ である．位数 $2$ の元は，次の $3+3+1=7$ 個である．\n\n・$(\\tau_j,1)$：$\\omega^j\\alpha$ と $i$ を動かさない．\n\n・$(\\tau_j,c)$：$\\omega^j\\alpha$ と $\\sqrt3=-i\\sqrt{-3}$ を動かさない．\n\n・$(1,c)$：$\\alpha$ と $\\omega$ を動かさない．\n\n$\\mathbb Q(\\omega^j\\alpha)$ の次数は $3$，$i,\\sqrt3$ の次数は $2$ なので，これらの生成する体の次数は $6$ で，それぞれの元の固定体に等しい．よって，$\\boldsymbol{\\mathbb Q(\\omega^j\\alpha,i)}$，$\\boldsymbol{\\mathbb Q(\\omega^j\\alpha,\\sqrt3)}$（$j=0,1,2$），$\\boldsymbol{\\mathbb Q(\\alpha,\\omega)}$ の $7$ 個である．ガロア拡大であることは，対応する部分群が正規であること，すなわち，位数 $2$ の元がすべての元と可換であることと同値で，$\\tau_j$ は $S_3$ の中心に属さないので，\\textbf{ガロア拡大は} $\\boldsymbol{\\mathbb Q(\\alpha,\\omega)}$ \\textbf{だけ}である．\n\n(4) $K$ は，$h=(\\tau_0,1)$ の生成する部分群 $H$ の固定体なので，$H$ を含む部分群を求める．位数は $2,4,6,12$ のどれかである．\n\n・位数 $4$ のもの：位数 $4$ の群は可換なので，$h$ と可換な元の全体 $\\{1,\\tau_0\\}\\times\\{1,c\\}$ に含まれ，これに等しい．固定体は $\\mathbb Q(\\alpha)$．\n\n・位数 $6$ のもの：指数 $2$ なので，$\\{\\pm1\\}$ への準同型 $\\chi$ の核である．$S_3$ から $\\{\\pm1\\}$ への準同型は，自明なものと符号だけで，$\\chi(h)=1$ だから，$\\chi$ は $S_3$ の上で自明である．よって，部分群は $S_3\\times\\{1\\}$ で，固定体は $\\mathbb Q(i)$．\n\n・位数 $2,12$ のものは $H$ と全体で，固定体は $K,\\mathbb Q$．\n\nよって，$\\boldsymbol{\\mathbb Q,\\ \\mathbb Q(i),\\ \\mathbb Q(\\alpha),\\ K}$．"
    }
   ],
   "idea": {
-   "tex": "(2) $\\mathrm{Gal}(\\mathbb Q(\\sqrt[3]2,\\omega)/\\mathbb Q)\\cong S_3$ と $\\mathbb Q(i)$ は線形無関連（$i\\notin\\mathbb Q(\\sqrt[3]2,\\omega)$）．\n(4) $S_3\\times\\mathbb Z/2$ の位数 2 の元は $3+1+3=7$ 個．"
+   "tex": "$(\\theta-i)^3=2$ を展開して，$i$ を $\\theta$ で表す．(3)(4) では，部分体を，ガロア群の部分群と対応させる．$K$ の部分体は，$K$ に対応する部分群を含む部分群と対応する．"
   },
   "methods": [],
   "tags": [
@@ -3094,23 +3094,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 45,
-  "theme": "$\\mathbb Q(\\sqrt{a+\\sqrt b})$ のガロア性：$(a,b)=(2,2)$ は巡回（$\\mathbb Z/4$），$(1,2)$ は非ガロア（閉包は $D_4$），$(3,5)$ は $V_4$（$\\sqrt{3+\\sqrt5}=\\frac{\\sqrt{10}+\\sqrt2}2$）",
-  "topic": "$\\mathbb Q(\\sqrt{a+\\sqrt b})$ のガロア性：$(a,b)=(2,2)$ は巡回（$\\mathbb Z/4$），$(1,2)$ は非ガロア（閉包は $D_4$），$(3,5)$ は $V_4$（$\\sqrt{3+\\sqrt5}=\\frac{\\sqrt{10}+\\sqrt2}2$）",
+  "theme": "$\\sqrt{a+\\sqrt b}$ で生成される体",
+  "topic": "$\\sqrt{a+\\sqrt b}$ で生成される体",
   "statement": {
-   "tex": "$a,b$ を正の整数，$b$ は平方数でないとし，$\\alpha=\\sqrt{a+\\sqrt b}$，$\\beta=\\sqrt{a-\\sqrt b}$ とする．\n\\begin{enumerate}\n  \\item $\\alpha\\beta=\\sqrt{a^2-b}$ を用いて，$\\mathbb Q(\\alpha)/\\mathbb Q$ がガロアであるための条件を $a^2-b$ と $b(a^2-b)$ で述べよ．\n  \\item $(a,b)=(2,2)$，$(1,2)$，$(3,5)$ のそれぞれについてガロアかどうか，ガロアならガロア群を答えよ．\n  \\item $(1,2)$ のとき $\\beta\\notin\\mathbb Q(\\alpha)$ を示し，ガロア閉包の次数を求めよ．\n\\end{enumerate}"
+   "tex": "$a,b$ を有理数とし，$b$ は有理数の2乗でないとする．$K=\\mathbb Q(\\sqrt b)$，$c=a^2-b$ とし，$\\alpha$ を $\\alpha^2=a+\\sqrt b$，$\\beta$ を $\\beta^2=a-\\sqrt b$ をみたす複素数とする．$\\alpha\\notin K$ とする．\n\\begin{enumerate}\n\\item $[\\mathbb Q(\\alpha):\\mathbb Q]=4$ であり，$\\mathbb Q$ 上の $\\alpha$ の共役は $\\pm\\alpha,\\pm\\beta$ であることを示せ．\n\\item $\\mathbb Q(\\alpha)/\\mathbb Q$ がガロア拡大であるための必要十分条件は，$c$ または $bc$ が有理数の2乗であることを示せ．\n\\item (2) の条件がみたされるとき，ガロア群を，$c$ が有理数の2乗である場合と，$bc$ が有理数の2乗である場合に分けて求めよ．\n\\item $(a,b)=(2,2),(1,2),(3,5)$ のそれぞれについて，$\\mathbb Q(\\alpha)$ を含む最小の，$\\mathbb Q$ のガロア拡大の次数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a^2-b$ が平方なら $V_4$，$b(a^2-b)$ が平方なら $\\mathbb Z/4$　(2) $(2,2)$：$\\mathbb Z/4$；$(1,2)$：ガロアでない；$(3,5)$：$V_4$　(3) $\\mathbb Q(\\alpha)\\subset\\mathbb R$ だが $\\beta\\in i\\mathbb R$；8 次（$D_4$）"
+   "tex": "(1)(2) 証明 (3) $c$ が2乗なら $(\\mathbb Z/2\\mathbb Z)^2$，$bc$ が2乗なら $\\mathbb Z/4\\mathbb Z$ (4) 順に $4,8,4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ガロア $\\iff\\beta\\in\\mathbb Q(\\alpha)\\iff\\sqrt{a^2-b}\\in\\mathbb Q(\\alpha)$．\n(2) $(3,5)$：$\\frac{(\\sqrt{10}+\\sqrt2)^2}4=3+\\sqrt5$．"
+    "tex": "$\\alpha^2=a+\\sqrt b$ から $\\sqrt b\\in\\mathbb Q(\\alpha)$ で，$\\mathbb Q(\\alpha)=K(\\alpha)$ である．\n\n(1) $\\alpha\\notin K$，$\\alpha^2\\in K$ なので $[K(\\alpha):K]=2$，$[K:\\mathbb Q]=2$ から $[\\mathbb Q(\\alpha):\\mathbb Q]=4$．$\\alpha$ は4次の多項式 $(x^2-a)^2-b=(x^2-\\alpha^2)(x^2-\\beta^2)$ の根なので，これが最小多項式で，共役は $\\pm\\alpha,\\pm\\beta$ である．\n\n(2) 共役がすべて $\\mathbb Q(\\alpha)$ に属することが条件なので，$\\beta\\in K(\\alpha)$ と同値である．$\\sqrt b\\mapsto-\\sqrt b$ で定まる $K$ の自己同型を考えると，$\\beta\\in K$ なら $\\beta^2=a-\\sqrt b$ が $K$ の2乗で，その共役 $a+\\sqrt b$ も $K$ の2乗となり，$\\alpha\\in K$ となって矛盾する．よって $\\beta\\notin K$ である．\n\n$\\beta=u+v\\alpha$（$u,v\\in K$）とすると，$\\beta^2=u^2+v^2\\alpha^2+2uv\\alpha\\in K$ から $uv=0$ で，$\\beta\\notin K$ から $v\\ne0$，$u=0$．よって $\\alpha\\beta=v\\alpha^2\\in K$．逆に，$\\alpha\\beta\\in K$ なら $\\beta\\in K(\\alpha)$．$(\\alpha\\beta)^2=(a+\\sqrt b)(a-\\sqrt b)=c$ なので，条件は，$c$ が $K$ の元の2乗であることと同値である．$c=(p+q\\sqrt b)^2$（$p,q\\in\\mathbb Q$）なら $pq=0$ で，$c=p^2$ または $c=q^2b$，すなわち $bc=(qb)^2$ となる．逆に，$c$ か $bc$ が有理数の2乗なら，$c$ は $K$ の元の2乗である．\n\n(3) ガロア群 $G$ の位数は $4$ で，$\\tau$ を $\\tau(\\alpha)=\\beta$ となる $G$ の元とする．$\\tau(\\alpha^2)=\\beta^2$ から $\\tau(\\sqrt b)=-\\sqrt b$．\n\n・$c$ が有理数の2乗のとき，$\\alpha\\beta\\in\\mathbb Q$ なので，$\\beta\\,\\tau(\\beta)=\\tau(\\alpha\\beta)=\\alpha\\beta$ から $\\tau(\\beta)=\\alpha$．よって $\\tau^2=1$．$\\tau'(\\alpha)=-\\beta$ となる $\\tau'$ についても，$-\\beta\\,\\tau'(\\beta)=\\alpha\\beta$ から $\\tau'(\\beta)=-\\alpha$ で，$\\tau'^2=1$．$\\alpha\\mapsto-\\alpha$ となる元の位数も $2$ なので，$G\\cong\\boldsymbol{(\\mathbb Z/2\\mathbb Z)^2}$．\n\n・$bc$ が有理数の2乗のとき，$c\\ne0$ なので $\\alpha\\beta=q\\sqrt b$（$q\\in\\mathbb Q$，$q\\ne0$）で，$\\beta\\,\\tau(\\beta)=\\tau(\\alpha\\beta)=-\\alpha\\beta$ から $\\tau(\\beta)=-\\alpha$．$\\tau^2(\\alpha)=-\\alpha$ なので $\\tau$ の位数は $4$ で，$G\\cong\\boldsymbol{\\mathbb Z/4\\mathbb Z}$．\n\n（$b$ は2乗でないので，2つの場合が同時に起こることはない．）\n\n(4) まず，$\\alpha\\notin K$ を確かめる．$\\alpha=p+q\\sqrt b\\in K$ なら，$a+\\sqrt b=(p+q\\sqrt b)^2$ とその共役の積から，$c=(p^2-bq^2)^2$ は有理数の2乗である．$(2,2)$ では $c=2$，$(1,2)$ では $c=-1$ なので，$\\alpha\\notin K$．$(3,5)$ では，$p^2+5q^2=3$，$2pq=1$ から $4p^4-12p^2+5=0$，$p^2=\\frac12,\\frac52$ となり，有理数 $p$ はないので，$\\alpha\\notin K$．\n\n・$(2,2)$：$bc=4$ は2乗なので，$\\mathbb Q(\\alpha)$ 自身がガロア拡大で，次数は $\\boldsymbol4$．\n\n・$(1,2)$：$c=-1$，$bc=-2$ はどちらも2乗でないので，ガロア拡大でない．最小のガロア拡大は $\\mathbb Q(\\alpha,\\beta)$ で，$\\beta\\notin\\mathbb Q(\\alpha)$，$\\beta^2\\in\\mathbb Q(\\alpha)$ から，次数は $4\\cdot2=\\boldsymbol8$．\n\n・$(3,5)$：$c=4$ は2乗なので，次数は $\\boldsymbol4$．"
    }
   ],
   "idea": {
-   "tex": "(1) ガロア $\\iff\\beta\\in\\mathbb Q(\\alpha)\\iff\\sqrt{a^2-b}\\in\\mathbb Q(\\alpha)$．\n(2) $(3,5)$：$\\frac{(\\sqrt{10}+\\sqrt2)^2}4=3+\\sqrt5$．"
+   "tex": "ガロア拡大かどうかは，$\\beta$ が $\\mathbb Q(\\alpha)=K(\\alpha)$ に属するかどうかで決まる．$(\\alpha\\beta)^2=c$ なので，問題は $c$ が $K$ で2乗になるかどうかに帰着する．"
   },
   "methods": [],
   "tags": [
@@ -3141,23 +3141,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\mathbb Q(\\sqrt{-3})$ 上 $(x^2+3)(x^3-2)(x^3-4)(x^2-3)$ のガロア群は $\\mathbb Z/6$（$\\mathbb Q$ 上は $S_3\\times\\mathbb Z/2$）",
-  "topic": "$\\mathbb Q(\\sqrt{-3})$ 上 $(x^2+3)(x^3-2)(x^3-4)(x^2-3)$ のガロア群は $\\mathbb Z/6$（$\\mathbb Q$ 上は $S_3\\times\\mathbb Z/2$）",
+  "theme": "$x^3-2$ などの積の最小分解体",
+  "topic": "$x^3-2$ などの積の最小分解体",
   "statement": {
-   "tex": "$f=(x^2+3)(x^3-2)(x^3-4)(x^2-3)$ とする．\n\\begin{enumerate}\n  \\item $f$ の $\\mathbb Q$ 上の最小分解体 $L$ を簡単な形で表し，$[L:\\mathbb Q]$ を求めよ．\n  \\item $\\mathrm{Gal}(L/\\mathbb Q(\\sqrt{-3}))$ を求めよ．\n  \\item $\\mathrm{Gal}(L/\\mathbb Q)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=(x^2+3)(x^2-3)(x^3-2)(x^3-4)$ とし，$L$ を，$f(x)$ の $\\mathbb Q$ 上の最小分解体（$\\mathbb C$ の部分体）とする．$\\omega=\\dfrac{-1+\\sqrt{-3}}2$ とする．\n\\begin{enumerate}\n\\item $L=\\mathbb Q(\\sqrt[3]2,\\omega,i)$ であることと，$[L:\\mathbb Q]=12$ であることを示せ．\n\\item $L/\\mathbb Q$ のガロア群 $G$ は，$S_3\\times\\mathbb Z/2\\mathbb Z$ と同型であることを示せ．また，$L/\\mathbb Q(\\omega)$ のガロア群を求めよ．\n\\item $L$ に含まれる，$\\mathbb Q$ 上の次数が $2$ の体と，次数が $3$ の体を，すべて求めよ．\n\\item $L$ に含まれる，$\\mathbb Q$ 上の次数が $6$ の体の個数を求めよ．また，そのうち $\\mathbb Q$ のガロア拡大であるものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $L=\\mathbb Q(\\omega,i,\\sqrt[3]2)$，次数 12　(2) $\\mathbb Z/2\\times\\mathbb Z/3\\cong\\mathbb Z/6$　(3) $S_3\\times\\mathbb Z/2$"
+   "tex": "(1) 証明 (2) 証明，$\\mathbb Z/6\\mathbb Z$ (3) 次数 $2$ は $\\mathbb Q(\\sqrt{-3}),\\mathbb Q(\\sqrt3),\\mathbb Q(i)$．次数 $3$ は $\\mathbb Q(\\sqrt[3]2),\\mathbb Q(\\omega\\sqrt[3]2),\\mathbb Q(\\omega^2\\sqrt[3]2)$ (4) $7$ 個，$\\mathbb Q(\\sqrt[3]2,\\omega)$ だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sqrt[3]4=\\sqrt[3]2^2$，$\\sqrt3=\\sqrt{-3}/i$．$\\mathbb Q(\\omega)$ 上 $\\sqrt[3]2$ は次数 3（クンマー），$i$ は次数 2 で互いに独立．"
+    "tex": "(1) $f$ の根は，$\\pm\\sqrt{-3}$，$\\pm\\sqrt3$，$\\omega^k\\sqrt[3]2$，$\\omega^k\\sqrt[3]4$（$k=0,1,2$）である．$\\sqrt{-3}=2\\omega+1$，$\\sqrt3=-i\\sqrt{-3}$，$\\sqrt[3]4=(\\sqrt[3]2)^2$ なので，これらは $\\mathbb Q(\\sqrt[3]2,\\omega,i)$ に属する．逆に，$\\omega=\\frac{-1+\\sqrt{-3}}2$，$i=\\frac{\\sqrt{-3}}{\\sqrt3}$ なので，$L=\\mathbb Q(\\sqrt[3]2,\\omega,i)$．\n\n$K=\\mathbb Q(\\omega,i)$ とする．$\\mathbb Q(\\omega)=\\mathbb Q(\\sqrt{-3})$ の元 $p+q\\sqrt{-3}$（$p,q\\in\\mathbb Q$）の2乗が $-1$ なら，$pq=0$ で，$p^2=-1$ または $3q^2=1$ となり，どちらも起こらない．よって $i\\notin\\mathbb Q(\\omega)$ で，$[K:\\mathbb Q]=4$．$x^3-2$ は $\\mathbb Q$ 上既約なので，$[L:\\mathbb Q]$ は $3$ と $4$ の倍数で，$[L:K]\\le3$ だから，$[L:\\mathbb Q]=12$．\n\n(2) $L_1=\\mathbb Q(\\sqrt[3]2,\\omega)$，$L_2=\\mathbb Q(i)$ とする．どちらも $\\mathbb Q$ のガロア拡大で，$L$ は $L_1$ と $L_2$ で生成され，$[L:\\mathbb Q]=12=6\\cdot2=[L_1:\\mathbb Q][L_2:\\mathbb Q]$．よって，制限による単射準同型 $G\\to\\operatorname{Gal}(L_1/\\mathbb Q)\\times\\operatorname{Gal}(L_2/\\mathbb Q)$ は，位数が等しいので同型である．$L_1$ は $x^3-2$ の最小分解体で，次数は $6$ だから，そのガロア群は，3つの根の置換の全体 $S_3$ である．よって $G\\cong S_3\\times\\mathbb Z/2\\mathbb Z$．\n\n$\\mathbb Q(\\omega)$ を動かさない元は，$S_3$ の成分が，$\\omega$ を動かさない $A_3$ に属するものなので，求める群は $A_3\\times\\mathbb Z/2\\mathbb Z\\cong\\boldsymbol{\\mathbb Z/6\\mathbb Z}$．\n\n(3) 次数 $2$ の体は，$G$ の指数 $2$ の部分群，すなわち $\\mathbb Z/2\\mathbb Z$ への全射の核に対応する．$S_3$ から $\\mathbb Z/2\\mathbb Z$ への準同型は2個，$\\mathbb Z/2\\mathbb Z$ からも2個なので，$G$ からの準同型は $4$ 個，全射は $3$ 個である．よって3個で，それは $\\boldsymbol{\\mathbb Q(\\sqrt{-3}),\\ \\mathbb Q(\\sqrt3),\\ \\mathbb Q(i)}$ である．\n\n次数 $3$ の体は，位数 $4$ の部分群，すなわちシロー $2$ 部分群に対応する．その個数は $3$ の約数で，位数 $2$ の元 $s\\in S_3$ を含む $\\langle s\\rangle\\times\\mathbb Z/2\\mathbb Z$ が3個あるので，$3$ 個である．$x^3-2$ の3つの根が生成する $\\boldsymbol{\\mathbb Q(\\sqrt[3]2),\\ \\mathbb Q(\\omega\\sqrt[3]2),\\ \\mathbb Q(\\omega^2\\sqrt[3]2)}$ は，次数が $3$ で互いに異なる（2つが等しければ，それは $\\omega$ を含み，次数が偶数になる）ので，これがすべてである．\n\n(4) 次数 $6$ の体は，位数 $2$ の部分群，すなわち $G$ の位数 $2$ の元と対応する．$S_3$ の，2乗が $1$ となる元は $4$ 個なので，$G$ で2乗が $1$ となる元は $4\\cdot2=8$ 個，位数 $2$ の元は $\\boldsymbol7$ 個である．\n\n$\\mathbb Q$ のガロア拡大であることは，部分群が正規であること，すなわち，位数 $2$ の元が $G$ の中心に属することと同値である．$S_3$ の中心は自明なので，$G$ の中心の位数 $2$ の元は，$S_3$ の成分が $1$ のもの，すなわち，$L_1$ を動かさず，$i$ を $-i$ に写す元だけである．対応する体は $L_1$ なので，ガロア拡大であるものは $\\boldsymbol{\\mathbb Q(\\sqrt[3]2,\\omega)}$ \\textbf{だけ}である．"
    }
   ],
   "idea": {
-   "tex": "$\\sqrt[3]4=\\sqrt[3]2^2$，$\\sqrt3=\\sqrt{-3}/i$．$\\mathbb Q(\\omega)$ 上 $\\sqrt[3]2$ は次数 3（クンマー），$i$ は次数 2 で互いに独立．"
+   "tex": "$L$ は，$x^3-2$ の最小分解体に $i$ を加えた体である．中間体はガロア群の部分群と対応するので，$S_3\\times\\mathbb Z/2\\mathbb Z$ の部分群を位数ごとに数える．"
   },
   "methods": [],
   "tags": [
@@ -3188,23 +3188,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "$x^5-6x+3$ のガロア群は $S_5$（実根 3 個），$x^5-5x+12$ は可解（$D_5$）",
-  "topic": "$x^5-6x+3$ のガロア群は $S_5$（実根 3 個），$x^5-5x+12$ は可解（$D_5$）",
+  "theme": "実数解の個数と5次方程式のガロア群",
+  "topic": "実数解の個数と5次方程式のガロア群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 既約な 5 次多項式がちょうど 3 個の実根をもつならガロア群は $S_5$ であることを示せ．\n  \\item $x^5-6x+3$ のガロア群を求めよ．\n  \\item $x^5-5x+12$ は既約だが実根を 1 個しかもたない．この場合 (1) は使えない．ガロア群が可解である（位数 10）ことを既知として，(1) の論法がどこで破綻するか説明せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb Q$ 係数の5次多項式のガロア群を，5つの解の置換とみて，$S_5$ の部分群と考える．\n\\begin{enumerate}\n\\item $\\mathbb Q$ 上既約な5次多項式が，ちょうど3個の実数解をもつなら，そのガロア群は $S_5$ であることを示せ．\n\\item $x^5-6x+3$ のガロア群を求めよ．\n\\item $g(x)=x^5-5x+12$ は $\\mathbb Q$ 上既約で，ガロア群の位数は $10$ である（用いてよい）．$g$ の実数解の個数を求め，複素共役が5つの解にどのような置換を引き起こすかを述べよ．また，$g$ のガロア群は互換を含まないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $S_5$　(3) 複素共役は 2 つの互換の積となり互換が得られない"
+   "tex": "(1) 証明 (2) $S_5$ (3) 実数解は $1$ 個，複素共役は互いに素な2つの互換の積，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 位数 5 の元（5 サイクル）と複素共役（互換）で $S_5$ が生成される．\n(2) アイゼンシュタイン（$p=3$）で既約，$f'=5x^4-6$ から実根 3 個．"
+    "tex": "(1) $f$ を条件をみたす多項式，$G$ をガロア群とする．$f$ は既約なので，解 $\\alpha$ について $[\\mathbb Q(\\alpha):\\mathbb Q]=5$ は $|G|$ を割り切る．コーシーの定理から，$G$ は位数5の元 $\\sigma$ を含み，$S_5$ の位数5の元は長さ5の巡回置換である．複素共役は，3つの実数解を動かさず，残りの2つを入れかえるので，$G$ は互換 $\\tau$ を含む．\n\n$\\tau=(a\\ b)$ とする．$\\sigma$ のあるべき $\\sigma^j$（$1\\le j\\le4$）は $a$ を $b$ に写し，これも長さ5の巡回置換である．解の番号を付けかえて，$\\sigma^j=(1\\ 2\\ 3\\ 4\\ 5)$，$\\tau=(1\\ 2)$ としてよい．$\\tau$ を $\\sigma^j$ でくり返し共役すると，$(1\\ 2),(2\\ 3),(3\\ 4),(4\\ 5)$ が $G$ に入る．隣り合う互換は $S_5$ を生成するので，$G=S_5$．\n\n(2) $f(x)=x^5-6x+3$ は，素数 $3$ についてのアイゼンシュタインの判定法（$-6,3$ は $3$ で割り切れ，$3$ は $9$ で割り切れない）により，$\\mathbb Q$ 上既約である．\n\\[f(-2)=-17,\\quad f(0)=3,\\quad f(1)=-2,\\quad f(2)=23\\]\nなので，中間値の定理から，実数解は3個以上ある．$f'(x)=5x^4-6$ の実数解は2個なので，ロルの定理から，$f$ の実数解は3個以下である．よって，ちょうど3個で，(1) からガロア群は $\\boldsymbol{S_5}$ である．\n\n(3) $g'(x)=5(x^4-1)$ の実数解は $x=\\pm1$ で，$g$ は $x\\le-1$ で増加，$-1\\le x\\le1$ で減少，$x\\ge1$ で増加する．極大値は $g(-1)=16$，極小値は $g(1)=8>0$ なので，$x>-1$ では $g>0$ で，実数解は $x<-1$ に \\textbf{1個}だけある．残りの4つは，2組の共役な複素数なので，複素共役は\\textbf{互いに素な2つの互換の積}を引き起こす．\n\n$g$ のガロア群 $G$ が互換を含むとする．$g$ は既約なので，(1) と同じく $G$ は長さ5の巡回置換を含み，$G=S_5$ となる．しかし $|G|=10\\ne120$ なので，矛盾する．よって，$G$ は互換を含まない．"
    }
   ],
   "idea": {
-   "tex": "(1) 位数 5 の元（5 サイクル）と複素共役（互換）で $S_5$ が生成される．\n(2) アイゼンシュタイン（$p=3$）で既約，$f'=5x^4-6$ から実根 3 個．"
+   "tex": "既約であることから，5つの解を巡回させる元が得られる．実数でない解がちょうど2つなら，複素共役はその2つだけを入れかえる互換になる．この2種類の元から，すべての置換が作れる．"
   },
   "methods": [],
   "tags": [
@@ -3282,23 +3282,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "$x^4+4x^2+2$ のガロア群は巡回群 $\\mathbb Z/4$（根の積 $\\beta\\gamma=\\pm\\sqrt2$），$x^4-2$ の $D_4$ と対比",
-  "topic": "$x^4+4x^2+2$ のガロア群は巡回群 $\\mathbb Z/4$（根の積 $\\beta\\gamma=\\pm\\sqrt2$），$x^4-2$ の $D_4$ と対比",
+  "theme": "$\\sqrt2$ を含む次数4の体",
+  "topic": "$\\sqrt2$ を含む次数4の体",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x^4-2$ の $\\mathbb Q$ 上のガロア群を求めよ．\n  \\item $f=x^4+4x^2+2$ の根を求め，$\\beta=i\\sqrt{2-\\sqrt2}$，$\\gamma=i\\sqrt{2+\\sqrt2}$ について $\\beta\\gamma\\in\\mathbb Q(\\sqrt2)$ を示せ．\n  \\item $f$ のガロア群を求めよ．\n\\end{enumerate}"
+   "tex": "$K=\\mathbb Q(\\sqrt2)$ とする．$0$ でない有理数 $d$ に対し，$\\alpha_d$ を $\\alpha_d^2=d(2+\\sqrt2)$ をみたす複素数，$L_d=\\mathbb Q(\\alpha_d)$ とする．\n\\begin{enumerate}\n\\item $L_d$ は $\\mathbb Q$ の次数 $4$ のガロア拡大で，ガロア群は巡回群であることを示せ．\n\\item $x^4+4x^2+2$ の $\\mathbb Q$ 上のガロア群を求めよ．\n\\item $0$ でない有理数 $d,d^\\prime$ について，$L_d=L_{d^\\prime}$ となるための必要十分条件を求めよ．\n\\item $L$ を，$\\mathbb C$ に含まれる，$\\mathbb Q$ の次数 $4$ のガロア拡大で，ガロア群が巡回群であるものとする．$L$ に含まれる，$\\mathbb Q$ 上の次数が $2$ の体は $\\mathbb R$ に含まれることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $D_4$（位数 8）　(2) $\\pm\\beta,\\pm\\gamma$，$\\beta\\gamma=-\\sqrt2$　(3) $\\mathbb Z/4$"
+   "tex": "(1)(4) 証明 (2) 位数 $4$ の巡回群 (3) $\\dfrac d{d^\\prime}$ か $\\dfrac{2d}{d^\\prime}$ が有理数の2乗"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) 既約（アイゼンシュタイン），$\\sqrt2=-\\beta^2-2\\in\\mathbb Q(\\beta)$ より $\\gamma=-\\sqrt2/\\beta\\in\\mathbb Q(\\beta)$．分解体は次数 4．$\\beta\\mapsto\\gamma$ の自己同型は $\\gamma\\mapsto-\\beta$ で位数 4．"
+    "tex": "(1) $\\alpha=\\alpha_d$ とする．$\\sqrt2=\\frac{\\alpha^2}d-2\\in L_d$ なので $K\\subset L_d$．$\\alpha\\in K$ とすると，$\\alpha=u+v\\sqrt2$（$u,v\\in\\mathbb Q$）で，$\\alpha^2=d(2+\\sqrt2)$ と，$\\sqrt2$ を $-\\sqrt2$ に替えた式を掛けて $(u^2-2v^2)^2=2d^2$ となり，$\\sqrt2$ が無理数であることに反する．よって $[L_d:K]=2$，$[L_d:\\mathbb Q]=4$ である．\n\n$\\beta=\\frac{\\sqrt2d}\\alpha$ とおくと，$\\beta^2=\\frac{2d^2}{d(2+\\sqrt2)}=d(2-\\sqrt2)$．$\\pm\\alpha,\\pm\\beta$ は，$(x^2-2d)^2-2d^2=x^4-4dx^2+2d^2$ の異なる4個の根で，すべて $L_d$ に属するので，$L_d$ はこの多項式の最小分解体で，$\\mathbb Q$ のガロア拡大である．$\\alpha$ の次数は $4$ なので，$\\sigma(\\alpha)=\\beta$ となるガロア群の元 $\\sigma$ がある．$\\sigma(\\alpha^2)=\\beta^2$ から $\\sigma(\\sqrt2)=-\\sqrt2$ で，$\\sigma^2(\\alpha)=\\sigma(\\beta)=\\frac{-\\sqrt2d}\\beta=-\\alpha$．よって $\\sigma^2\\ne1$ で，位数 $4$ のガロア群は $\\sigma$ で生成される巡回群である．\n\n(2) (1) の証明の多項式で $d=-1$ としたものなので，最小分解体は $L_{-1}$ で，ガロア群は\\textbf{位数} $\\boldsymbol4$ \\textbf{の巡回群}である．\n\n(3) $L_d=L_{d'}$ とする．$L_d=K(\\alpha_d)$ の元 $\\alpha_{d'}=u+v\\alpha_d$（$u,v\\in K$）の2乗は $K$ に属するので，$2uv\\alpha_d\\in K$ から $uv=0$．$\\alpha_{d'}\\notin K$ なので $u=0$ で，$\\frac{d'}d=\\frac{\\alpha_{d'}^2}{\\alpha_d^2}=v^2$．逆に，$\\frac{d'}d$ が $K$ の元の2乗なら，$L_d=L_{d'}$ である．有理数 $c$ が $(a+b\\sqrt2)^2$（$a,b\\in\\mathbb Q$）に等しいのは，$ab=0$ で，$c=a^2$ か $c=2b^2$ のときである．よって，条件は，$\\boldsymbol{\\frac d{d'}}$ \\textbf{か} $\\boldsymbol{\\frac{2d}{d'}}$ \\textbf{が有理数の2乗}であること．\n\n(4) $L$ は $\\mathbb Q$ のガロア拡大なので，複素共役は $L$ を $L$ に写し，その制限 $\\tau$ はガロア群 $G$ の元で，$\\tau^2=1$．$G$ は位数 $4$ の巡回群なので，$\\tau$ は，位数 $2$ のただ1つの部分群 $H$ に属する．$L$ に含まれる次数 $2$ の体は，指数 $2$ の部分群，すなわち $H$ に対応するものだけで，その元は $\\tau$ で動かない．よって，実数だけからなる．"
    }
   ],
   "idea": {
-   "tex": "(3) 既約（アイゼンシュタイン），$\\sqrt2=-\\beta^2-2\\in\\mathbb Q(\\beta)$ より $\\gamma=-\\sqrt2/\\beta\\in\\mathbb Q(\\beta)$．分解体は次数 4．$\\beta\\mapsto\\gamma$ の自己同型は $\\gamma\\mapsto-\\beta$ で位数 4．"
+   "tex": "$d(2+\\sqrt2)\\cdot d(2-\\sqrt2)=2d^2$ は，$K$ の元 $\\sqrt2d$ の2乗である．(4) では，複素共役を $L$ に制限した自己同型の位数を考える．"
   },
   "methods": [],
   "tags": [
@@ -3329,23 +3329,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "ガロア群 $S_5$ の 5 次式の分解体の中間体：2 次 1 個，5 次 5 個，6 次 6 個（$A_5$ なら 0, 5, 6）",
-  "topic": "ガロア群 $S_5$ の 5 次式の分解体の中間体：2 次 1 個，5 次 5 個，6 次 6 個（$A_5$ なら 0, 5, 6）",
+  "theme": "5次式の分解体の中間体",
+  "topic": "5次式の分解体の中間体",
   "statement": {
-   "tex": "$f\\in\\mathbb Q[x]$ を既約 5 次式，$L$ をその分解体とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Gal}(L/\\mathbb Q)\\cong S_5$ のとき，$[K:\\mathbb Q]=2,5,6$ となる中間体 $K$ の個数をそれぞれ求めよ．\n  \\item $\\mathrm{Gal}(L/\\mathbb Q)\\cong A_5$ のとき同じ問に答えよ．\n  \\item $f$ が根号で解けないとき，$\\alpha^2,\\beta^2\\in\\mathbb Q$ をみたす無理数 $\\alpha,\\beta\\in L$ について $\\alpha\\beta\\in\\mathbb Q$ を示せ．\n\\end{enumerate}"
+   "tex": "$f\\in\\mathbb Q[x]$ を既約な5次式，$L$ をその分解体とし，$G=\\operatorname{Gal}(L/\\mathbb Q)$ を，5つの解の置換として $S_5$ の部分群とみなす．$A_5$ が単純群であること，位数が $60$ より小さい群は可解であることを用いてよい．\n\\begin{enumerate}\n\\item $G=S_5$ のとき，$[K:\\mathbb Q]=2,5,6$ となる中間体 $K$ の個数を，それぞれ求めよ．\n\\item $G=A_5$ のとき，$[K:\\mathbb Q]=2,5,6$ となる中間体 $K$ の個数を，それぞれ求めよ．\n\\item $f(x)=0$ がべき根で解けないとする．無理数 $\\alpha,\\beta\\in L$ が $\\alpha^2,\\beta^2\\in\\mathbb Q$ をみたすなら，$\\alpha\\beta\\in\\mathbb Q$ であることを示せ．ここで，無理数とは $\\mathbb Q$ に入らない数をいう．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 1，5，6　(2) 0，5，6　(3) 2 次部分体はたかだか 1 個なので $\\mathbb Q(\\alpha)=\\mathbb Q(\\beta)$"
+   "tex": "(1) $1$ 個，$5$ 個，$6$ 個 (2) $0$ 個，$5$ 個，$6$ 個 (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 指数 2：$A_5$．指数 5：点の固定部分群 $S_4$（5 個）．指数 6：シロー 5 部分群の正規化群（位数 20，6 個）．\n(2) $A_5$ では指数 2 の部分群なし，$A_4$ が 5 個，$D_5$ が 6 個．\n(3) 可解でない推移的部分群は $S_5,A_5$．"
+    "tex": "ガロアの基本定理から，$[K:\\mathbb Q]=d$ となる中間体の個数は，$G$ の指数 $d$ の部分群の個数に等しい．\n\n長さ5の巡回置換は $4!=24$ 個あり，位数5の部分群は $\\frac{24}4=6$ 個で，すべて $A_5$ に含まれる．$P$ をその1つとすると，$S_5$ でも $A_5$ でも，$P$ の共役は（シローの定理により）この6個なので，正規化群の位数は，$S_5$ では $\\frac{120}6=20$，$A_5$ では $\\frac{60}6=10$ である．\n\n(1) \\textbf{指数2}　指数2の部分群 $H$ は正規で，$H\\cap A_5$ は $A_5$ の正規部分群，その指数は2以下である．$A_5$ は単純なので $H\\cap A_5=A_5$ で，$H=A_5$．よって $\\boldsymbol1$ 個．\n\n\\textbf{指数5}　$H$ の位数は $24$ で，$5$ の倍数でないから，$H$ は5つの解に推移的に作用しない．$1$ 点の軌道がなければ，軌道は $2$ 個と $3$ 個に分かれ，位数は $2!\\cdot3!=12$ 以下になって合わないので，$1$ 点の軌道がある．よって，$H$ は1点を動かさない置換の全体（位数 $24$）に含まれ，これに等しい．$\\boldsymbol5$ 個．\n\n\\textbf{指数6}　$H$ の位数は $20$ で，位数5の部分群の個数は $4$ の約数で $5$ を法として $1$ だから，$1$ 個である．それを $P$ とすると，$P$ は $H$ で正規なので，$H$ は $P$ の正規化群に含まれ，位数が等しいから一致する．逆に，6個の $P$ の正規化群は，含む位数5の部分群がただ1つなので，互いに異なる．$\\boldsymbol6$ 個．\n\n(2) \\textbf{指数2}　指数2の部分群は正規なので，単純群 $A_5$ にはない．$\\boldsymbol0$ 個．\n\n\\textbf{指数5}　位数は $12$ で，(1) と同じく推移的でない．軌道が $2$ 個と $3$ 個なら，$2!\\cdot3!=12$ 個の置換のうち偶置換は $6$ 個なので，位数は $6$ 以下になり，合わない．よって1点を動かさず，1点を動かさない偶置換の全体（位数 $12$）に等しい．$\\boldsymbol5$ 個．\n\n\\textbf{指数6}　位数は $10$ で，位数5の部分群は指数2だから正規である．(1) と同じく，$P$ の正規化群（位数 $10$）と一致する．$\\boldsymbol6$ 個．\n\n(3) $f(x)=0$ はべき根で解けないので，$G$ は可解でない．よって $|G|\\ge60$ で，$|G|$ は $120$ の約数だから，$G=S_5$ か，指数2の部分群 $A_5$ である．(1)(2) から，2次の中間体は1つ以下である．\n\n$\\alpha,\\beta$ は無理数で $\\alpha^2,\\beta^2\\in\\mathbb Q$ なので，$\\mathbb Q(\\alpha),\\mathbb Q(\\beta)$ はどちらも2次の中間体で，一致する．よって $\\beta=r+s\\alpha$（$r,s\\in\\mathbb Q$）と書け，$\\beta\\notin\\mathbb Q$ から $s\\ne0$．$\\beta^2=r^2+s^2\\alpha^2+2rs\\alpha\\in\\mathbb Q$ で，$\\alpha\\notin\\mathbb Q$ だから $rs=0$，すなわち $r=0$．したがって，$\\alpha\\beta=s\\alpha^2\\in\\mathbb Q$．"
    }
   ],
   "idea": {
-   "tex": "(1) 指数 2：$A_5$．指数 5：点の固定部分群 $S_4$（5 個）．指数 6：シロー 5 部分群の正規化群（位数 20，6 個）．\n(2) $A_5$ では指数 2 の部分群なし，$A_4$ が 5 個，$D_5$ が 6 個．\n(3) 可解でない推移的部分群は $S_5,A_5$．"
+   "tex": "ガロアの基本定理により，次数 $d$ の中間体は，指数 $d$ の部分群と対応する．部分群の位数から，5つの解への作用の軌道や，シロー部分群が正規かどうかが決まり，部分群が特定できる．"
   },
   "methods": [],
   "tags": [
@@ -3376,23 +3376,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "$x^6+3$（$S_3$），$x^6-3$（$D_6$），$x^6+27$（$\\mathbb Z/2$）のガロア群の比較",
-  "topic": "$x^6+3$（$S_3$），$x^6-3$（$D_6$），$x^6+27$（$\\mathbb Z/2$）のガロア群の比較",
+  "theme": "定数項だけが異なる3つの6次式のガロア群",
+  "topic": "定数項だけが異なる3つの6次式のガロア群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\alpha^6=-3$ のとき $\\alpha^3=\\pm\\sqrt{-3}$ を用いて，$x^6+3$ の分解体が $\\mathbb Q(\\alpha)$ であることを示し，ガロア群を求めよ．\n  \\item $x^6-3$ のガロア群の位数と構造を求めよ．\n  \\item $x^6+27$ を $\\mathbb Q$ 上因数分解し，ガロア群を求めよ．\n\\end{enumerate}"
+   "tex": "次の多項式の $\\mathbb Q$ 上の分解体の次数と，ガロア群を求めよ．\n\\begin{enumerate}\n\\item $x^6+3$\n\\item $x^6-3$\n\\item $x^6+27$\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S_3$（位数 6）　(2) 位数 12，$D_6$　(3) $(x^2+3)(x^2-3x+3)(x^2+3x+3)$，$\\mathbb Z/2$"
+   "tex": "(1) 次数 $6$，$S_3$ と同型 (2) 次数 $12$，正六角形の対称性の群（位数 $12$ の二面体群）と同型 (3) 次数 $2$，$\\mathbb Z/2\\mathbb Z$ と同型"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathbb Q(\\alpha)\\ni\\sqrt{-3}$ なので $\\omega$ を含み，全ての根 $\\alpha\\zeta$（$\\zeta^6=1$）を含む．非可換性は $\\alpha\\mapsto\\alpha\\omega$ と複素共役で確認．\n(2) $\\mathbb Q(\\sqrt[6]3,\\omega)$，$\\sqrt[6]3$ は実で $\\omega\\notin\\mathbb Q(\\sqrt[6]3)$．\n(3) $x^2\\mp3x+3$ の根は $\\frac{\\pm3\\pm\\sqrt{-3}}2$．"
+    "tex": "$\\zeta=e^{\\pi i/3}=\\frac{1+\\sqrt{-3}}2$ とする．$\\zeta$ は $1$ の原始 $6$ 乗根で，$\\mathbb Q(\\zeta)=\\mathbb Q(\\sqrt{-3})$ は2次拡大である．\n\n(1) 解の1つを $\\alpha$ とすると，解は $\\alpha\\zeta^j$（$0\\le j\\le5$）である．$(\\alpha^3)^2=-3$ なので $\\sqrt{-3}=\\pm\\alpha^3\\in\\mathbb Q(\\alpha)$ で，$\\zeta\\in\\mathbb Q(\\alpha)$．よって，分解体は $\\mathbb Q(\\alpha)$ である．$x^6+3$ は，アイゼンシュタインの判定法（素数 $3$）から既約なので，次数は $\\boldsymbol6$ である．\n\n$\\beta=\\alpha^2$ は $x^3+3$ の解で，分解体は，その3つの解をすべて含む．$x^3+3$ の実数解 $\\beta_0$ をとると，$x^3+3$ は既約なので $\\mathbb Q(\\beta_0)$ は3次拡大だが，$\\mathbb R$ に含まれ，残りの虚数解を含まないので，$\\mathbb Q$ のガロア拡大でない．ガロア群が可換なら，中間体はすべて $\\mathbb Q$ のガロア拡大になるので，ガロア群は可換でない．位数 $6$ の可換でない群は $S_3$ だけなので，ガロア群は $\\boldsymbol{S_3}$ と同型である．\n\n(2) $\\theta=\\sqrt[6]3>0$ とすると，解は $\\theta\\zeta^j$ で，分解体は $L=\\mathbb Q(\\theta,\\zeta)$ である．$x^6-3$ は，アイゼンシュタインの判定法から既約なので，$[\\mathbb Q(\\theta):\\mathbb Q]=6$．$\\mathbb Q(\\theta)\\subset\\mathbb R$ で，$\\zeta$ は実数でない2次の数だから，$[L:\\mathbb Q]=6\\cdot2=\\boldsymbol{12}$．\n\n$[L:\\mathbb Q(\\zeta)]=\\frac{12}2=6$ なので，$x^6-3$ は $\\mathbb Q(\\zeta)$ 上でも既約である．よって，$\\sigma(\\theta)=\\theta\\zeta$，$\\sigma(\\zeta)=\\zeta$ となる $L$ の自己同型 $\\sigma$ があり，$\\sigma^j(\\theta)=\\theta\\zeta^j$ だから，位数は $6$ である．複素共役 $\\tau$ は $\\tau(\\theta)=\\theta$，$\\tau(\\zeta)=\\zeta^{-1}$ をみたし，位数は $2$ で，$\\tau\\ne\\sigma^j$．また\n\\[\\tau\\sigma\\tau(\\theta)=\\tau(\\theta\\zeta)=\\theta\\zeta^{-1}=\\sigma^{-1}(\\theta),\\qquad\\tau\\sigma\\tau(\\zeta)=\\zeta=\\sigma^{-1}(\\zeta)\\]\nなので，$\\tau\\sigma\\tau=\\sigma^{-1}$．位数が $12$ だから，$\\sigma,\\tau$ はガロア群を生成し，ガロア群は\\textbf{位数12の二面体群}（正六角形の対称性の群）と同型である．\n\n(3)\n\\[x^6+27=(x^2+3)(x^4-3x^2+9)=(x^2+3)\\{(x^2+3)^2-9x^2\\}=(x^2+3)(x^2+3x+3)(x^2-3x+3).\\]\n解は $\\pm\\sqrt{-3}$，$\\frac{\\pm3\\pm\\sqrt{-3}}2$ で，分解体は $\\mathbb Q(\\sqrt{-3})$．よって，次数は $\\boldsymbol2$，ガロア群は $\\boldsymbol{\\mathbb Z/2\\mathbb Z}$ と同型である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\mathbb Q(\\alpha)\\ni\\sqrt{-3}$ なので $\\omega$ を含み，全ての根 $\\alpha\\zeta$（$\\zeta^6=1$）を含む．非可換性は $\\alpha\\mapsto\\alpha\\omega$ と複素共役で確認．\n(2) $\\mathbb Q(\\sqrt[6]3,\\omega)$，$\\sqrt[6]3$ は実で $\\omega\\notin\\mathbb Q(\\sqrt[6]3)$．\n(3) $x^2\\mp3x+3$ の根は $\\frac{\\pm3\\pm\\sqrt{-3}}2$．"
+   "tex": "どの多項式でも，解の比は $1$ の $6$ 乗根なので，$\\sqrt{-3}$ が分解体に入る．(1) では $\\sqrt{-3}$ がはじめから1つの解の3乗として手に入り，(2) では付け加えなければならない．この違いが次数の違いになる．"
   },
   "methods": [],
   "tags": [
@@ -3470,23 +3470,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "$k(x)$ の自己同型群の固定体：$\\{x,-x,\\frac1x,-\\frac1x\\}$ で $k(x^2+x^{-2})$，$\\sigma(x)=\\frac1{1-x}$ で $k\\bigl(\\frac{x^3-3x+1}{x(x-1)}\\bigr)$",
-  "topic": "$k(x)$ の自己同型群の固定体：$\\{x,-x,\\frac1x,-\\frac1x\\}$ で $k(x^2+x^{-2})$，$\\sigma(x)=\\frac1{1-x}$ で $k\\bigl(\\frac{x^3-3x+1}{x(x-1)}\\bigr)$",
+  "theme": "$k(x)$ の自己同型の有限群と固定体",
+  "topic": "$k(x)$ の自己同型の有限群と固定体",
   "statement": {
-   "tex": "$k$ を標数 2 でない体とする．\n\\begin{enumerate}\n  \\item $\\alpha(x)=-x$，$\\beta(x)=1/x$ が生成する $\\mathrm{Aut}(k(x)/k)$ の部分群 $V$ はクラインの四元群であることを示し，固定体が $k(x^2+x^{-2})$ であることを示せ．\n  \\item $\\sigma(x)=\\frac1{1-x}$ の生成する位数 3 の群の固定体を $k(u)$，$u=x+\\sigma(x)+\\sigma^2(x)$ の形で求め，$u$ を簡単な有理式で表せ．\n\\end{enumerate}"
+   "tex": "$k$ を体とし，$k(x)$ を1変数の有理関数体とする．$ad-bc\\ne0$ となる $a,b,c,d\\in k$ に対し，$k$ の元を動かさず，$x$ を $\\dfrac{ax+b}{cx+d}$ に移す $k(x)$ の自己同型がある．$u=\\dfrac{P(x)}{Q(x)}$（$P,Q$ は共通因子をもたない多項式で，$u\\notin k$）のとき，$[k(x):k(u)]$ は，$P$ と $Q$ の次数の大きい方に等しいことを用いてよい．固定体は $k(v)$ の形で答えよ．\n\\begin{enumerate}\n\\item $k$ の標数は $2$ でないとする．$\\alpha(x)=-x$，$\\beta(x)=\\dfrac1x$ で定まる自己同型 $\\alpha,\\beta$ の生成する群の位数と，その固定体を求めよ．\n\\item $\\sigma(x)=\\dfrac1{1-x}$ とする．$\\sigma$ の位数を求め，$\\sigma$ の固定体は，$u=x+\\sigma(x)+\\sigma^2(x)$ として $k(u)$ であることを示せ．また，$u$ を1つの分数式で表せ．\n\\item (2) の $\\sigma$ と，$\\tau(x)=\\dfrac1x$ の生成する群の位数を求めよ．また，固定体を，(2) の $u$ を用いて表せ．\n\\item $k$ を $q$ 個の元からなる有限体とする．$x\\mapsto ax+b$（$a,b\\in k$，$a\\ne0$）の形の自己同型の全体のなす群の固定体を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $t=x^2+x^{-2}$，$[k(x):k(t)]=4$　(2) $u=\\dfrac{x^3-3x+1}{x(x-1)}$"
+   "tex": "(1) $4$，$k(x^2+x^{-2})$ (2) $3$，証明，$u=\\dfrac{x^3-3x+1}{x(x-1)}$ (3) $6$，$k(u(3-u))$ (4) $k\\left((x^q-x)^{q-1}\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x$ は $X^4-tX^2+1$ の根なので $[k(x):k(t)]\\le4=|V|$．$t$ は $V$ で不変．\n(2) リュロートの定理の系：有理式 $u=f/g$ に対し $[k(x):k(u)]=\\max(\\deg f,\\deg g)=3$．"
+    "tex": "有限群 $G$ の固定体を $F$ とすると，アルティンの定理から $[k(x):F]=|G|$ である．$G$ で動かない $v\\notin k$ について，$k(v)\\subset F$ なので，$[k(x):k(v)]=|G|$ なら $F=k(v)$ である．$\\cdots(*)$\n\n(1) $\\alpha^2=\\beta^2=1$ で，$\\alpha\\beta$ と $\\beta\\alpha$ はどちらも $x$ を $-\\frac1x$ に移すので，群は $\\{1,\\alpha,\\beta,\\alpha\\beta\\}$ である．$x$ の像 $x,-x,\\frac1x,-\\frac1x$ は，標数が $2$ でないので異なり，位数は $\\boldsymbol4$ である．$v=x^2+x^{-2}=\\frac{x^4+1}{x^2}$ は $\\alpha,\\beta$ で動かず，分母と分子は共通因子をもたないので，$[k(x):k(v)]=4$ である．$(*)$ から，固定体は $\\boldsymbol{k(x^2+x^{-2})}$ である．\n\n(2) $\\sigma^2(x)=\\frac1{1-\\sigma(x)}=\\frac{x-1}x$，$\\sigma^3(x)=\\frac{\\sigma(x)-1}{\\sigma(x)}=1-(1-x)=x$ なので，位数は $\\boldsymbol3$ である．$u$ は $\\sigma$ で動かず\n\\[u=x-\\frac1{x-1}+\\frac{x-1}x=\\boldsymbol{\\frac{x^3-3x+1}{x(x-1)}}.\\]\n分子は $x=0$ で $1$，$x=1$ で $-1$ なので，分母と共通因子をもたない．よって $[k(x):k(u)]=3$ で，$(*)$ から，固定体は $k(u)$ である．\n\n(3) $\\tau\\sigma\\tau$ は，$x$ を，$\\tau$ で $\\frac1x$，$\\sigma$ で $1-x$，と移して計算すると，$\\tau\\sigma\\tau(x)=\\tau(\\sigma(\\tau(x)))=\\tau(1-x)=\\frac{x-1}x=\\sigma^2(x)$ なので，$\\tau\\sigma\\tau=\\sigma^{-1}$ である．よって，群は $\\{\\sigma^i\\tau^j\\mid0\\le i\\le2,\\ 0\\le j\\le1\\}$ で，$\\tau$ は，$x$ を $\\frac1x$ に移すので $1,\\sigma,\\sigma^2$ と異なる．したがって，位数は $\\boldsymbol6$ である．\n\\[\\tau(u)=\\frac{x^{-3}-3x^{-1}+1}{x^{-1}(x^{-1}-1)}=\\frac{1-3x^2+x^3}{x(1-x)},\\qquad u+\\tau(u)=\\frac{(x^3-3x+1)-(x^3-3x^2+1)}{x(x-1)}=3.\\]\n$v=u(3-u)=u\\,\\tau(u)$ は，$\\sigma$ でも $\\tau$ でも動かない．$v$ は $u$ の2次式なので，$k(u)$ を有理関数体とみて，用いてよい事実から $[k(u):k(v)]=2$ で，$[k(x):k(v)]=6$ である．よって，固定体は $\\boldsymbol{k(u(3-u))}$ である．\n\n(4) 群の位数は $q(q-1)$ である．$w=x^q-x$ とすると，$k$ の元は $c^q=c$ をみたすので，$x\\mapsto ax+b$ で，$w$ は $(ax+b)^q-(ax+b)=a(x^q-x)=aw$ に移る．$a^{q-1}=1$ なので，$v=w^{q-1}$ は動かない．$v$ は $x$ の $q(q-1)$ 次の多項式なので，$[k(x):k(v)]=q(q-1)$ である．よって，固定体は $\\boldsymbol{k\\left((x^q-x)^{q-1}\\right)}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $x$ は $X^4-tX^2+1$ の根なので $[k(x):k(t)]\\le4=|V|$．$t$ は $V$ で不変．\n(2) リュロートの定理の系：有理式 $u=f/g$ に対し $[k(x):k(u)]=\\max(\\deg f,\\deg g)=3$．"
+   "tex": "有限群 $G$ の固定体を $F$ とすると，$[k(x):F]$ は $G$ の位数に等しい．$G$ で動かない $v$ で，$[k(x):k(v)]$ が $G$ の位数に等しいものを見つける．(3) では，$\\tau(u)$ を $u$ で表す．"
   },
   "methods": [],
   "tags": [
@@ -3564,23 +3564,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "60 次ガロア拡大：15 次の中間体は必ず存在，4 次の中間体は $A_5$ の場合存在しない（可解ならホール部分群で存在）",
-  "topic": "60 次ガロア拡大：15 次の中間体は必ず存在，4 次の中間体は $A_5$ の場合存在しない（可解ならホール部分群で存在）",
+  "theme": "60次のガロア拡大の中間体",
+  "topic": "60次のガロア拡大の中間体",
   "statement": {
-   "tex": "$M/K$ を次数 60 のガロア拡大とする．\n\\begin{enumerate}\n  \\item $[L:K]=15$ となる中間体 $L$ が必ず存在することを示せ．\n  \\item $[L:K]=4$ となる中間体は存在するとは限らないことを示せ．\n  \\item $\\mathrm{Gal}(M/K)$ が可解ならば (2) の中間体が存在することを示せ．\n\\end{enumerate}"
+   "tex": "$M/K$ を $60$ 次のガロア拡大とし，$G$ をそのガロア群とする．位数 $15$ と位数 $30$ の群では，シロー $5$ 部分群が正規であることを用いてよい．\n\\begin{enumerate}\n\\item $[L:K]=15$ となる中間体 $L$ があることを示せ．\n\\item $G$ のシロー $5$ 部分群が正規なら，$[L:K]=4$ となる中間体 $L$ があることを示せ．\n\\item $[L:K]=4$ となる中間体がないような $M/K$ の例を挙げよ．\n\\item $G$ のシロー $5$ 部分群が正規でないなら，$G$ は単純群であることを示せ．また，$G$ が可解群なら，$[L:K]=4$ となる中間体があることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) シロー 2 部分群の固定体　(2) $A_5$ は位数 15 の部分群をもたない　(3) ホールの定理で位数 15 の部分群が存在"
+   "tex": "(1)(2)(4) 証明 (3) 例：$M=\\mathbb Q(x_1,\\dots,x_5)$（変数が5つの有理関数体），$K$ は，変数の偶置換で変わらない有理関数の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) 位数 15 の群は巡回群で，$A_5$ に位数 15 の元はない．"
+    "tex": "ガロアの基本定理から，$[L:K]=d$ となる中間体は，$G$ の位数 $\\frac{60}d$ の部分群と対応する．$60=2^2\\cdot3\\cdot5$．\n\n(1) シロー $2$ 部分群の位数は $4$ なので，対応する中間体の次数は $15$ である．\n\n(2) $P$ をシロー $5$ 部分群，$Q$ をシロー $3$ 部分群とする．$P$ が正規なら $PQ$ は部分群で，$P\\cap Q=1$ から位数は $15$ である．対応する中間体の次数は $4$ である．\n\n(3) $\\boldsymbol{M=\\mathbb Q(x_1,\\dots,x_5)}$ に，5次交代群 $A_5$ を変数の置換で作用させ，$K$ を，$A_5$ のすべての元で変わらない有理関数の全体とする．アルティンの定理から，$M/K$ はガロア拡大で，ガロア群は $A_5$，次数は $60$ である．$A_5$ に位数 $15$ の部分群があるとすると，そのシロー $5$ 部分群 $\\langle c\\rangle$ は正規で，位数 $3$ の元 $\\tau$ の共役は $\\langle c\\rangle$ の自己同型を引き起こす．位数 $5$ の巡回群の自己同型群の位数は $4$ で，$3$ と互いに素なので，$\\tau$ は $c$ と交換し，$c\\tau$ の位数は $15$ になる．しかし，5文字の置換を互いに共通の文字を含まない巡回置換の積に分けると，その長さの和は $5$ なので，位数 $15$ の元はない．よって，位数 $15$ の部分群はなく，$4$ 次の中間体はない．\n\n(4) シロー $5$ 部分群の個数は，$12$ の約数で，$5$ を法として $1$ と合同だから，$1$ か $6$ である．正規でないとすると $6$ 個で，位数 $5$ の元は $6\\cdot4=24$ 個ある．$N$ を $G$ の正規部分群で，$1$ でも $G$ でもないものとする．\n\n・$|N|$ が $5$ の倍数のとき．$N$ は $G$ のシロー $5$ 部分群を1つ含み，正規なので，その共役である6個すべてを含む．よって $|N|\\ge25$ で，$|N|=30$．しかし，位数 $30$ の群ではシロー $5$ 部分群が正規，すなわちただ1つなので，矛盾する．\n\n・$|N|$ が $5$ の倍数でないとき．$|N|$ は $2,3,4,6,12$ のどれかである．まず，位数が $2,3,4$ のどれかである $G$ の正規部分群 $N_1$ があることを示す．$|N|=2,3,4$ なら $N_1=N$ とする．$|N|=6$ なら，$N$ のシロー $3$ 部分群は指数 $2$ なのでただ1つである．$|N|=12$ なら，シロー $3$ 部分群がただ1つであるか，4つあって位数 $3$ の元が8個あり，残りの4つの元がただ1つのシロー $2$ 部分群になるかである．$N$ のただ1つのシロー部分群は，$G$ の元による共役で変わらないので $G$ で正規で，これを $N_1$ とする．\n\n$G/N_1$ の位数は $30,20,15$ のどれかで，どの場合もシロー $5$ 部分群は正規である（$20$ のときは，個数が $4$ の約数で $5$ を法として $1$ と合同だから $1$ 個）．その $G$ での逆像は，位数が $5|N_1|\\le20$ の正規部分群で，$1$ でも $G$ でもなく，位数が $5$ の倍数なので，はじめの場合により矛盾する．\n\nよって，$G$ は単純群である．\n\n$G$ が可解群なら，位数 $60$ は素数でないので，$G$ は単純群でない（可解な単純群は素数位数の巡回群である）．よって，シロー $5$ 部分群は正規で，(2) から $4$ 次の中間体がある．"
    }
   ],
   "idea": {
-   "tex": "(2) 位数 15 の群は巡回群で，$A_5$ に位数 15 の元はない．"
+   "tex": "$[L:K]=d$ となる中間体は，位数 $\\frac{60}d$ の部分群に対応する．シロー $5$ 部分群が1つでなければ6つあり，位数 $5$ の元が24個もあるので，正規部分群が入る余地がほとんどない．"
   },
   "methods": [],
   "tags": [
@@ -3705,23 +3705,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "有理関数体の D4 拡大と中間体",
-  "topic": "有理関数体の D4 拡大と中間体",
+  "theme": "有理関数体の自己同型と中間体",
+  "topic": "有理関数体の自己同型と中間体",
   "statement": {
    "tex": "$L=\\mathbb{C}(y)$，$K=\\mathbb{C}(x)\\subset L$，$x=\\dfrac{(y^4+1)^2}{y^4}$ とする．\n\\begin{enumerate}\n\\item $[L:K]=8$ を示し，$y\\mapsto iy$，$y\\mapsto1/y$ が $K$ 上の自己同型であることから $L/K$ がガロアで群が $D_4$ であることを示せ．\n\\item $\\langle y\\mapsto iy\\rangle$ と $\\langle y\\mapsto1/y\\rangle$ の固定体を求めよ．\n\\item $K\\subset M\\subset L$ を満たす中間体 $M$ の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 分子分母が互いに素で次数 $\\max(8,4)=8$．位数 $8$ の自己同型群が得られガロア，$\\sigma^4=\\tau^2=1$，$\\tau\\sigma\\tau=\\sigma^{-1}$ で $D_4$　(2) $\\mathbb{C}(y^4)$，$\\mathbb{C}(y+1/y)$　(3) $10$ 個（$K,L$ を含む）"
+   "tex": "(1) 証明 (2) 順に $\\mathbb C(y^4)$，$\\mathbb C\\left(y+\\frac1y\\right)$ (3) $10$ 個（$K,L$ を含む）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x=y^4+2+y^{-4}$ は両変換で不変．(3) $D_4$ の部分群は自明 $1$，位数 $2$ が $5$，位数 $4$ が $3$，全体 $1$ の計 $10$．"
+    "tex": "$\\sigma(y)=iy$，$\\tau(y)=\\frac1y$ で定まる $L$ の $\\mathbb C$ 上の自己同型を考える．$x=y^4+2+y^{-4}$ なので，$\\sigma(x)=x$，$\\tau(x)=x$ で，$\\sigma,\\tau$ は $K$ の元を動かさない．\n\n(1) $\\sigma^4=1$，$\\tau^2=1$ で，$\\sigma$ の位数は $4$．$\\tau\\sigma\\tau(y)=\\tau\\sigma(y^{-1})=\\tau\\left(\\frac1{iy}\\right)=\\frac yi=-iy=\\sigma^{-1}(y)$ なので $\\tau\\sigma\\tau=\\sigma^{-1}$．$\\sigma^k(y)=i^ky$ は $\\frac1y$ と異なるから，$\\tau$ は $\\langle\\sigma\\rangle$ に入らない．よって $H=\\langle\\sigma,\\tau\\rangle$ は位数 $8$ の二面体群 $D_4$ である．\n\nアルティンの定理により，$L/L^H$ はガロア拡大で $[L:L^H]=8$，ガロア群は $H$．$K\\subset L^H$ なので $[L:K]\\ge8$．一方，$y$ は $K$ の元を係数とする8次式 $(T^4+1)^2-xT^4$ の根で，$L=K(y)$ だから $[L:K]\\le8$．よって $[L:K]=8$，$K=L^H$ で，$L/K$ はガロア拡大，群は $D_4$ である．\n\n(2) 部分群 $H'$ について $[L:L^{H'}]=|H'|$ である．\n\n・$\\langle\\sigma\\rangle$（位数 $4$）：$y^4$ は $\\sigma$ で動かない．$y$ は $T^4-y^4$ の根なので $[L:\\mathbb C(y^4)]\\le4$．$\\mathbb C(y^4)\\subset L^{\\langle\\sigma\\rangle}$ と合わせて，固定体は $\\boldsymbol{\\mathbb C(y^4)}$．\n\n・$\\langle\\tau\\rangle$（位数 $2$）：$y+\\frac1y$ は $\\tau$ で動かない．$y$ は $T^2-\\left(y+\\frac1y\\right)T+1$ の根なので，次数は $2$ 以下で，同じ議論から，固定体は $\\boldsymbol{\\mathbb C\\left(y+\\frac1y\\right)}$．\n\n(3) ガロア理論の基本定理により，中間体の個数は $D_4$ の部分群の個数に等しい．位数は $1,2,4,8$ である．\n\n・位数 $1$ と $8$：1個ずつ．\n\n・位数 $2$：位数 $2$ の元は $\\sigma^2,\\tau,\\sigma\\tau,\\sigma^2\\tau,\\sigma^3\\tau$ なので，5個．\n\n・位数 $4$：巡回群は $\\langle\\sigma\\rangle$ だけ．巡回群でないものは，$\\langle\\sigma\\rangle$ に入る位数2以下の元が $1,\\sigma^2$ だけなので，$\\sigma^k\\tau$ の形の元を少なくとも2つ含む．その相異なる2つの積は，$\\langle\\sigma\\rangle$ に入り，$1$ でなく（どちらも位数 $2$ なので），位数は $2$ 以下だから，$\\sigma^2$ である．よって $\\{1,\\sigma^2,\\tau,\\sigma^2\\tau\\}$ と $\\{1,\\sigma^2,\\sigma\\tau,\\sigma^3\\tau\\}$ で，合わせて3個．\n\n合計は $1+5+3+1=\\boldsymbol{10}$ 個である．"
    }
   ],
   "idea": {
-   "tex": "$x=y^4+2+y^{-4}$ は両変換で不変．(3) $D_4$ の部分群は自明 $1$，位数 $2$ が $5$，位数 $4$ が $3$，全体 $1$ の計 $10$．"
+   "tex": "自己同型の群 $H$ を先に作ると，固定体の上の次数は $|H|$ になる．方程式から得られる次数の上からの評価と合わせると，$K$ が固定体に一致する．固定体の計算も，同じ「上と下からはさむ」方法でできる．"
   },
   "methods": [],
   "tags": [
@@ -3752,23 +3752,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "有理関数体 F_q(t) のアフィン群によるガロア拡大と中間体",
-  "topic": "有理関数体 F_q(t) のアフィン群によるガロア拡大と中間体",
+  "theme": "1次式の変数変換による有理関数体の拡大",
+  "topic": "1次式の変数変換による有理関数体の拡大",
   "statement": {
-   "tex": "$k=\\mathbb F_q$，$L=k(t)$，$x=t^q-t$，$y=x^{q-1}$，$F=k(y)$ とする．\n\\begin{enumerate}\n  \\item $L/F$ はガロア拡大で，$\\mathrm{Gal}(L/F)$ がアフィン群 $\\{t\\mapsto at+b\\mid a\\in k^\\times,b\\in k\\}$ に同型であることを示せ．$q=3,4$ のときこの群はどの既知の群か．\n  \\item $q=3$ のとき $L/F$ の中間体をすべて求めよ．\n  \\item $t$ の $F$ 上の最小多項式を書け．\n\\end{enumerate}"
+   "tex": "$k=\\mathbb F_q$，$L=k(t)$（1変数有理関数体），$x=t^q-t$，$y=x^{q-1}$，$F=k(y)$ とする．定数でない多項式 $r(t)$ について $[k(t):k(r)]=\\deg r$ であることを用いてよい．\n\\begin{enumerate}\n\\item $L/F$ はガロア拡大で，ガロア群は，1次式の変換 $t\\mapsto at+b$（$a\\in k^\\times$，$b\\in k$）のなす群 $G$ と同型であることを示せ．また，$q=3$，$q=4$ のとき，$G$ はそれぞれ $S_3$，$A_4$ と同型であることを示せ．\n\\item $q=3$ のとき，$L/F$ の中間体をすべて求めよ．\n\\item $t$ の $F$ 上の最小多項式を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $at+b$ に対し $x\\mapsto ax$，$y\\mapsto a^{q-1}y=y$．$[L:F]=\\deg_t y=q(q-1)$ で位数と一致．$q=3$ で $S_3$，$q=4$ で $A_4$　(2) $L$，$k((t-c)^2)$（$c\\in\\mathbb F_3$ の 3 つ），$k(t^3-t)$，$F=k((t^3-t)^2)$　(3) $(T^q-T)^{q-1}-y$"
+   "tex": "(1) 証明 (2) $L$，$k((t-c)^2)$（$c=0,1,2$），$k(t^3-t)$，$F$ の6個 (3) $(T^q-T)^{q-1}-y$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$k(t)\\supset k(r(t))$ の次数は有理関数 $r$ の次数．$a^q=a$，$b^q=b$ から $x$ は $ax$ に写る．$S_3$ の位数 2 の部分群 $\\{t,-t+2c\\}$ の固定体は $k((t-c)^2)$．"
+    "tex": "(1) $a\\in k^\\times$，$b\\in k$ に対し，$t\\mapsto at+b$ は $L$ の $k$ 自己同型 $\\sigma_{a,b}$ を定め，その全体 $G$ は，位数 $q(q-1)$ の群である．$a^q=a$，$b^q=b$ なので\n\\[\\sigma_{a,b}(x)=(at+b)^q-(at+b)=a(t^q-t)=ax,\\qquad\\sigma_{a,b}(y)=a^{q-1}x^{q-1}=y.\\]\nよって，$F\\subset L^G$．アルティンの定理から，$L/L^G$ はガロア群 $G$ のガロア拡大で，$[L:L^G]=q(q-1)$．一方，$y$ は $t$ の $q(q-1)$ 次の多項式なので，$[L:F]=q(q-1)$．よって $F=L^G$ で，$L/F$ はガロア群 $G$ のガロア拡大である．\n\n$\\sigma_{a,b}$ に，$k$ の $q$ 個の元の置換 $\\pi_{a,b}:c\\mapsto ac+b$ を対応させると，積の順序が逆になる（$\\sigma_{a,b}\\sigma_{c,d}$ には $\\pi_{c,d}\\pi_{a,b}$ が対応する）．そこで，$\\sigma_{a,b}$ に $\\pi_{a,b}^{-1}$ を対応させると，これは準同型で，$\\pi_{a,b}$ が恒等置換になるのは $a=1$，$b=0$ のときだけなので単射である．よって，$G$ は，1次式の変換のなす群と同型で，$S_q$ の部分群とみなせる．$q=3$ のとき，$|G|=6=|S_3|$ なので $G\\cong S_3$．$q=4$ のとき，$|G|=12$ で，$S_4$ の位数12の部分群は $A_4$ だけなので $G\\cong A_4$．\n\n(2) $q=3$，$G\\cong S_3$ とする．$S_3$ の部分群は，単位群，位数2の部分群3つ，位数3の部分群1つ，全体の6個で，ガロアの基本定理により，中間体はその固定体の6個である．\n\n・単位群：固定体は $\\boldsymbol L$．\n\n・位数2：$t\\mapsto-t+2c$（$c=0,1,2$）は $t-c$ を $-(t-c)$ に写すので，$(t-c)^2$ を動かさない．$[L:k((t-c)^2)]=2$ なので，固定体は $\\boldsymbol{k((t-c)^2)}$．\n\n・位数3：$t\\mapsto t+b$ は $t^3-t$ を動かさない．$[L:k(t^3-t)]=3$ なので，固定体は $\\boldsymbol{k(t^3-t)}$．\n\n・全体：固定体は $\\boldsymbol{F=k((t^3-t)^2)}$．\n\n(3) $P(T)=(T^q-T)^{q-1}-y$ は，$F$ 係数の，最高次の係数が $1$ の $q(q-1)$ 次の多項式で，$P(t)=0$ である．$L=F(t)$ で $[L:F]=q(q-1)$ なので，最小多項式の次数も $q(q-1)$．よって，最小多項式は $\\boldsymbol{(T^q-T)^{q-1}-y}$ である．"
    }
   ],
   "idea": {
-   "tex": "$k(t)\\supset k(r(t))$ の次数は有理関数 $r$ の次数．$a^q=a$，$b^q=b$ から $x$ は $ax$ に写る．$S_3$ の位数 2 の部分群 $\\{t,-t+2c\\}$ の固定体は $k((t-c)^2)$．"
+   "tex": "$at+b$ への変換で，$t^q-t$ は $a$ 倍になるだけで，$q-1$ 乗すれば変わらない．群の位数と，次数の公式から求めた拡大次数が一致するので，$F$ はちょうど固定体になる．中間体は，部分群ごとに，動かない多項式を見つければよい．"
   },
   "methods": [],
   "tags": [
@@ -3799,23 +3799,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "相反 6 次多項式のガロア群は位数 48 の可解群",
-  "topic": "相反 6 次多項式のガロア群は位数 48 の可解群",
+  "theme": "$x$ と $\\frac1x$ を入れ替えても変わらない6次方程式",
+  "topic": "$x$ と $\\frac1x$ を入れ替えても変わらない6次方程式",
   "statement": {
-   "tex": "$f(x)=x^6+8x^4+5x^3+8x^2+1\\in\\mathbb Q[x]$ とする．\n\\begin{enumerate}\n\\item $t=x+x^{-1}$ とおき，$x^{-3}f(x)=t^3+5t+5$ を示せ．\n\\item $f$ が $\\mathbb Q$ 上既約であることを示せ．\n\\item $f$ のガロア群 $G$ が $(\\mathbb Z/2)^3\\rtimes S_3$（位数 48）の部分群であり，実際に位数 48 であることを示せ．特に可解である．\n\\end{enumerate}"
+   "tex": "$f(x)=x^6+8x^4+5x^3+8x^2+1$，$g(t)=t^3+5t+5$ とする．$g$ の複素数の根を $t_1,t_2,t_3$，$L=\\mathbb Q(t_1,t_2,t_3)$ とし，$\\delta_i=t_i^2-4$ とおく．$f$ の $\\mathbb Q$ 上の最小分解体を $K$，$K/\\mathbb Q$ のガロア群を $G$ とする．素数 $p$ が $g$ の判別式を割り切らないとき，$L$ の整数の全体のなす環で，$p$ の生成するイデアルは，異なる素イデアルの積であることを用いてよい．\n\\begin{enumerate}\n\\item $f(x)=x^3g\\left(x+\\dfrac1x\\right)$ を示せ．また，$L/\\mathbb Q$ のガロア群は3次対称群 $S_3$ と同型であることを示せ．\n\\item $\\delta_1,\\delta_2,\\delta_3$ の中から1個以上を選んで掛けた積は，$L$ の元の2乗でないことを示せ．\n\\item $G$ の位数を求めよ．また，$f$ は $\\mathbb Q$ 上既約で，$G$ は可解群であることを示せ．\n\\item $K$ に含まれる，$\\mathbb Q$ 上の次数が $2$ の体をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x^3+x^{-3}=t^3-3t$ を代入．　(2) $g(t)=t^3+5t+5$ は 5 でアイゼンシュタイン．$f$ の根 $\\alpha$ について $[\\mathbb Q(\\alpha):\\mathbb Q]\\in\\{3,6\\}$．3 なら $f$ は相反な 3 次式の積 $h\\cdot x^3h(1/x)$ に分解するが，整数係数で定数項 $\\pm1$ の候補を調べると存在しない．よって 6 次で既約．　(3) 分解体は $g$ の分解体 $L$（判別式 $-1175$ は非平方で $\\mathrm{Gal}=S_3$）に $\\sqrt{t_i^2-4}$ $(i=1,2,3)$ を添加したもの．したがって $G\\subset(\\mathbb Z/2)^3\\rtimes S_3$．計算で $|G|=48$．"
+   "tex": "(1)(2) 証明 (3) $48$，証明 (4) $\\mathbb Q(\\sqrt{-47}),\\ \\mathbb Q(\\sqrt{-299}),\\ \\mathbb Q(\\sqrt{14053})$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "相反多項式は $t=x+1/x$ で次数が半分になる．上の拡大は 2 次拡大の合成．"
+    "tex": "(1) $t=x+\\frac1x$ とすると，$t^3=x^3+\\frac1{x^3}+3t$ なので\n\\[g(t)=x^3+\\frac1{x^3}+8\\left(x+\\frac1x\\right)+5,\\qquad x^3g\\left(x+\\frac1x\\right)=x^6+8x^4+5x^3+8x^2+1=f(x).\\]\n$g$ は，素数 $5$ についてのアイゼンシュタインの判定法から既約である．判別式は $-4\\cdot5^3-27\\cdot5^2=-1175=-5^2\\cdot47$ で，有理数の2乗でないので，ガロア群は $S_3$ と同型である．\n\n(2) $\\prod_i(t_i-2)=-g(2)=-23$，$\\prod_i(t_i+2)=-g(-2)=13$．$t_i$ は代数的整数である．$L$ の整数の環で，$23$ を割り切る素イデアル $\\mathfrak p$ を1つとる．$1175$ は $23$ の倍数でないので，$\\mathfrak p$ は $23$ をちょうど1回割り切る．よって，$t_1-2,t_2-2,t_3-2$ のうち，ちょうど1つが $\\mathfrak p$ でちょうど1回割り切れ，ほかは割り切れない．$t_i+2$ の積 $13$ は $\\mathfrak p$ で割り切れない．したがって，$\\delta_i=(t_i-2)(t_i+2)$ のうち，ちょうど1つ $\\delta_a$ が $\\mathfrak p$ でちょうど1回割り切れ，ほかは割り切れない．\n\n空でない $J\\subset\\{1,2,3\\}$ について，$\\prod_{i\\in J}\\delta_i$ が $L$ の元の2乗とする．(1) から，$L$ の自己同型で，$J$ のある元を $a$ に移すものがあるので，それで写して，$a\\in J$ としてよい．このとき，積は $\\mathfrak p$ でちょうど1回割り切れるので，$L$ の元の2乗でない（2乗なら，割り切れる回数は偶数である）．これは矛盾である．\n\n(3) (1) から，$f$ の根は $\\frac{t_i\\pm\\sqrt{\\delta_i}}2$ で，$K=L(\\sqrt{\\delta_1},\\sqrt{\\delta_2},\\sqrt{\\delta_3})$．(2) と，2乗根を加える拡大の理論から $[K:L]=2^3=8$ なので，$|G|=8\\cdot6=\\boldsymbol{48}$．また，$K/L$ のガロア群は $(\\mathbb Z/2\\mathbb Z)^3$ と同型で，$\\sqrt{\\delta_i}$ の符号をそれぞれ独立に変えられる．\n\n$G$ の元で，$t_i$ を $t_j$ に写すものがあり，それは $\\delta_i$ を $\\delta_j$ に写すので，$\\sqrt{\\delta_i}$ を $\\pm\\sqrt{\\delta_j}$ に写す．符号を変える元と合わせると，$G$ は $f$ の6個の根のどれをどれにも写せる．$\\delta_i\\ne0$ で，$t_1,t_2,t_3$ は異なるから，6個の根は異なり，$f$ は既約である．$K/L$ のガロア群は可換な正規部分群で，剰余群 $S_3$ は可解なので，$G$ は可解である．\n\n(4) 次数 $2$ の体は，$G$ から $\\{\\pm1\\}$ への全射準同型 $\\chi$ と対応する．$K/L$ のガロア群の元で，$\\sqrt{\\delta_i}$ の符号だけを変えるものを $\\varepsilon_i$ とすると，$\\varepsilon_1,\\varepsilon_2,\\varepsilon_3$ は $G$ で互いに共役なので，$\\chi(\\varepsilon_i)$ は $i$ によらない．よって，$\\chi$ は，$\\chi(\\varepsilon_i)=1$ なら $S_3$ から $\\{\\pm1\\}$ への準同型（2個）を与え，$\\chi(\\varepsilon_i)=-1$ の $\\chi$ どうしの比もそうなので，$\\chi$ は全部で $4$ 個以下，全射は $3$ 個以下である．\n\n一方，$K$ は $\\sqrt{-1175}=5\\sqrt{-47}$ と，$(\\sqrt{\\delta_1}\\sqrt{\\delta_2}\\sqrt{\\delta_3})^2=\\delta_1\\delta_2\\delta_3=-23\\cdot13=-299$ から $\\sqrt{-299}$ を含む．$-47,\\ -299,\\ 47\\cdot299=14053$ はどれも有理数の2乗でない（$47$ や $23$ でちょうど1回割り切れる）ので，$\\boldsymbol{\\mathbb Q(\\sqrt{-47}),\\ \\mathbb Q(\\sqrt{-299}),\\ \\mathbb Q(\\sqrt{14053})}$ は異なる3個の体で，これがすべてである．"
    }
   ],
   "idea": {
-   "tex": "相反多項式は $t=x+1/x$ で次数が半分になる．上の拡大は 2 次拡大の合成．"
+   "tex": "$f$ の根は，$x+\\frac1x=t_i$ の解なので，$K$ は $L$ に $\\sqrt{\\delta_1},\\sqrt{\\delta_2},\\sqrt{\\delta_3}$ を加えた体である．$g(2)=23$ なので，$23$ を割り切る素イデアルで，$t_i-2$ が何回割り切れるかを調べる．"
   },
   "methods": [],
   "tags": [
@@ -4128,23 +4128,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "共役な中間体：Q上同型だが基礎体上では同型でない例",
-  "topic": "共役な中間体：Q上同型だが基礎体上では同型でない例",
+  "theme": "中間体の同型と，基礎体のとり方",
+  "topic": "中間体の同型と，基礎体のとり方",
   "statement": {
-   "tex": "$M$ を $x^4-2$ の $\\mathbb{Q}$ 上の最小分解体，$K=\\mathbb{Q}(\\sqrt2)$，$L_1=\\mathbb{Q}(\\sqrt[4]{2})$，$L_2=\\mathbb{Q}(i\\sqrt[4]{2})$ とする．\n\\begin{enumerate}\n\\item $\\sqrt3+\\sqrt5$ の $\\mathbb{Q}$ 上の最小多項式を求め，$\\mathbb{Q}(\\sqrt3+\\sqrt5)=\\mathbb{Q}(\\sqrt3,\\sqrt5)$ を示せ．\n\\item $L_1,L_2$ はともに $K$ を含み，$\\mathbb{Q}$ 代数として同型であることを示せ．\n\\item $L_1$ と $L_2$ は $K$ 代数としては同型でないことを示し，$\\operatorname{Gal}(M/L_1),\\operatorname{Gal}(M/L_2)$ が $\\operatorname{Gal}(M/\\mathbb{Q})$ では共役だが $\\operatorname{Gal}(M/K)$ では共役でないことと対応させよ．\n\\end{enumerate}"
+   "tex": "体の拡大 $L_1/K,\\ L_2/K$ について，体の同型 $L_1\\to L_2$ で，$K$ の元を動かさないものがあるとき，$L_1$ と $L_2$ は $K$ 上同型であるという．有限次ガロア拡大 $M/K$ について，中間体の間の $K$ 上の同型は，$M$ の $K$ 上の自己同型に延長できることを用いてよい．\n\\begin{enumerate}\n\\item $M/K$ を有限次ガロア拡大，$L_1,L_2$ を中間体とする．$L_1$ と $L_2$ が $K$ 上同型であることは，$\\operatorname{Gal}(M/L_1)$ と $\\operatorname{Gal}(M/L_2)$ が $\\operatorname{Gal}(M/K)$ の中で共役であることと同値であることを示せ．\n\\item $M$ を $x^4-2$ の $\\mathbb Q$ 上の最小分解体とする．$\\mathbb Q$ 上の次数が $4$ の，$M$ の部分体をすべて求めよ．\n\\item (2) の体を，$\\mathbb Q$ 上同型なものどうしに分けよ．\n\\item (2) の体のうち，$\\sqrt2$ を含むものをすべて求め，それらを，$\\mathbb Q(\\sqrt2)$ 上同型なものどうしに分けよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x^4-16x^2+4$．$\\alpha=\\sqrt3+\\sqrt5$ に対し $\\alpha^3=18\\sqrt3+14\\sqrt5$ より $\\sqrt3=(\\alpha^3-14\\alpha)/4,\\ \\sqrt5=(18\\alpha-\\alpha^3)/4$．　(2) $(\\sqrt[4]2)^2=\\sqrt2$，$(i\\sqrt[4]2)^2=-\\sqrt2$ なのでともに $K$ を含む．両方とも既約多項式 $x^4-2$ の根で生成されるので $\\mathbb{Q}$ 同型．　(3) $K$ 同型 $\\varphi$ があれば $\\varphi(\\sqrt[4]2)^2=\\sqrt2$ だが，$L_2$ に $\\pm\\sqrt[4]2$ が入ると $i\\in L_2$ となり $[L_2:\\mathbb{Q}]=4$ と $\\mathbb{Q}(\\sqrt[4]2,i)$ の次数 8 に矛盾．$\\operatorname{Gal}(M/\\mathbb{Q})\\cong D_4$ で $\\operatorname{Gal}(M/L_1),\\operatorname{Gal}(M/L_2)$ は $D_4$ の共役な鏡映部分群だが，$\\operatorname{Gal}(M/K)\\cong C_2\\times C_2$ は可換なので共役類は 1 元ずつで，両者は共役でない．"
+   "tex": "(1) 証明 (2) $\\mathbb Q(\\sqrt2,i),\\ \\mathbb Q(\\sqrt[4]2),\\ \\mathbb Q(i\\sqrt[4]2),\\ \\mathbb Q((1+i)\\sqrt[4]2),\\ \\mathbb Q((1-i)\\sqrt[4]2)$ (3) $\\{\\mathbb Q(\\sqrt2,i)\\}$，$\\{\\mathbb Q(\\sqrt[4]2),\\mathbb Q(i\\sqrt[4]2)\\}$，$\\{\\mathbb Q((1+i)\\sqrt[4]2),\\mathbb Q((1-i)\\sqrt[4]2)\\}$ (4) $\\mathbb Q(\\sqrt2,i),\\ \\mathbb Q(\\sqrt[4]2),\\ \\mathbb Q(i\\sqrt[4]2)$ で，どの2つも同型でない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "中間体の $K$ 同型類と $\\operatorname{Gal}(M/K)$ での共役類が対応することを，基礎体を変えて比べる．"
+    "tex": "(1) $\\sigma\\in\\operatorname{Gal}(M/K)$ について，$\\tau$ が $\\sigma(L_1)$ の元をすべて動かさないことは，$\\sigma^{-1}\\tau\\sigma$ が $L_1$ の元をすべて動かさないことと同値なので，$\\operatorname{Gal}(M/\\sigma(L_1))=\\sigma\\operatorname{Gal}(M/L_1)\\sigma^{-1}$．\n\n$L_1,L_2$ が $K$ 上同型なら，同型を延長した $\\sigma\\in\\operatorname{Gal}(M/K)$ で $\\sigma(L_1)=L_2$ となり，2つの群は共役である．逆に，$\\operatorname{Gal}(M/L_2)=\\sigma\\operatorname{Gal}(M/L_1)\\sigma^{-1}=\\operatorname{Gal}(M/\\sigma(L_1))$ なら，ガロア対応から $L_2=\\sigma(L_1)$ で，$\\sigma$ が $K$ 上の同型を与える．\n\n(2) $a=\\sqrt[4]2$ とすると $M=\\mathbb Q(a,i)$．$x^4-2$ は，素数 $2$ についてのアイゼンシュタインの判定法から既約なので $[\\mathbb Q(a):\\mathbb Q]=4$ で，$i\\notin\\mathbb Q(a)\\subset\\mathbb R$ だから $[M:\\mathbb Q]=8$．よって，$\\operatorname{Gal}(M/\\mathbb Q)$ の $8$ 個の元は，$a\\mapsto i^ka$（$k=0,1,2,3$），$i\\mapsto\\pm i$ で決まる．$\\rho:a\\mapsto ia,\\ i\\mapsto i$ と，$\\sigma:a\\mapsto a,\\ i\\mapsto-i$ をとると，$\\rho^4=\\sigma^2=1$，$\\sigma\\rho\\sigma^{-1}=\\rho^{-1}$ である．\n\n次数 $4$ の部分体は，位数 $2$ の部分群と対応する．位数 $2$ の元は $\\rho^2,\\sigma,\\rho\\sigma,\\rho^2\\sigma,\\rho^3\\sigma$ の $5$ 個（$\\rho^k\\sigma$ の2乗は $\\rho^k\\rho^{-k}=1$）．それぞれについて，動かない次数 $4$ の体を求める．\n\n・$\\rho^2$：$a\\mapsto-a$，$i\\mapsto i$．$\\sqrt2=a^2$ と $i$ を動かさないので $\\boldsymbol{\\mathbb Q(\\sqrt2,i)}$．\n\n・$\\sigma$：$\\boldsymbol{\\mathbb Q(\\sqrt[4]2)}$．$\\rho^2\\sigma$：$a\\mapsto-a$，$i\\mapsto-i$ なので $\\boldsymbol{\\mathbb Q(i\\sqrt[4]2)}$．\n\n・$\\rho\\sigma$：$a\\mapsto ia$，$i\\mapsto-i$ なので，$(1+i)a\\mapsto(1-i)ia=(1+i)a$．$((1+i)a)^4=-8$ である．$(1+i)a$ の $\\operatorname{Gal}(M/\\mathbb Q)$ による像は，$i^k(1\\pm i)a$ で，$1-i=-i(1+i)$ だから，$4$ 個の数 $i^k(1+i)a$ である．よって次数は $4$ で，$\\boldsymbol{\\mathbb Q((1+i)\\sqrt[4]2)}$．\n\n・$\\rho^3\\sigma$：$a\\mapsto-ia$，$i\\mapsto-i$ なので，$(1-i)a\\mapsto(1+i)(-i)a=(1-i)a$．同じように $\\boldsymbol{\\mathbb Q((1-i)\\sqrt[4]2)}$．\n\n(3) $\\rho(\\rho^k\\sigma)\\rho^{-1}=\\rho^{k+2}\\sigma$，$\\sigma(\\rho^k\\sigma)\\sigma^{-1}=\\rho^{-k}\\sigma$ なので，共役で $k$ の偶奇は変わらず，$\\sigma$ と $\\rho^2\\sigma$，$\\rho\\sigma$ と $\\rho^3\\sigma$ が共役で，$\\rho^2$ はどの元とも可換である．(1) から，次の3つに分かれる．\n\n・$\\boldsymbol{\\mathbb Q(\\sqrt2,i)}$\n\n・$\\boldsymbol{\\mathbb Q(\\sqrt[4]2)}$ と $\\boldsymbol{\\mathbb Q(i\\sqrt[4]2)}$\n\n・$\\boldsymbol{\\mathbb Q((1+i)\\sqrt[4]2)}$ と $\\boldsymbol{\\mathbb Q((1-i)\\sqrt[4]2)}$\n\n(4) $\\sqrt2=a^2$ は，$\\rho$ で $-\\sqrt2$ に写り，$\\sigma$ で動かない．よって $\\operatorname{Gal}(M/\\mathbb Q(\\sqrt2))=\\{1,\\rho^2,\\sigma,\\rho^2\\sigma\\}$ で，$\\sqrt2$ を含むのは，位数 $2$ の部分群がこれに含まれる $\\boldsymbol{\\mathbb Q(\\sqrt2,i),\\ \\mathbb Q(\\sqrt[4]2),\\ \\mathbb Q(i\\sqrt[4]2)}$ の3つである．この群は可換なので，異なる部分群は共役でない．$K=\\mathbb Q(\\sqrt2)$ として (1) を使うと，\\textbf{どの2つも} $\\boldsymbol{\\mathbb Q(\\sqrt2)}$ \\textbf{上同型でない}．（$\\mathbb Q(\\sqrt[4]2)$ と $\\mathbb Q(i\\sqrt[4]2)$ は，$\\mathbb Q$ 上は同型である．）"
    }
   ],
   "idea": {
-   "tex": "中間体の $K$ 同型類と $\\operatorname{Gal}(M/K)$ での共役類が対応することを，基礎体を変えて比べる．"
+   "tex": "$\\sigma(L_1)=L_2$ なら，$\\operatorname{Gal}(M/L_2)=\\sigma\\operatorname{Gal}(M/L_1)\\sigma^{-1}$ である．基礎体を大きくすると，共役に使える $\\sigma$ が減る．"
   },
   "methods": [],
   "tags": [
@@ -4222,23 +4222,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "x^7-3 の分解体：位数42のフロベニウス群と中間体の個数",
-  "topic": "x^7-3 の分解体：位数42のフロベニウス群と中間体の個数",
+  "theme": "$x^p-a$ の最小分解体の中間体",
+  "topic": "$x^p-a$ の最小分解体の中間体",
   "statement": {
-   "tex": "$M$ を $x^7-3$ の $\\mathbb{Q}$ 上の最小分解体とする．\n\\begin{enumerate}\n\\item $G=\\operatorname{Gal}(M/\\mathbb{Q})\\cong\\mathbb{Z}/7\\rtimes(\\mathbb{Z}/7)^\\times$（位数 42）を示せ．\n\\item 次数 7 の中間体の個数と，$\\mathbb{Q}(\\zeta_7)$ に含まれる中間体を求めよ．\n\\item 中間体（$\\mathbb{Q}$ と $M$ を含む）の総数を求めよ．\n\\end{enumerate}"
+   "tex": "$p$ を奇素数，$a$ を，どの整数の $p$ 乗でもない正の整数とする．$\\theta=\\sqrt[p]a>0$，$\\zeta=e^{2\\pi i/p}$ とし，$M=\\mathbb Q(\\theta,\\zeta)$ を $x^p-a$ の $\\mathbb Q$ 上の最小分解体，$G$ をそのガロア群とする．$[\\mathbb Q(\\zeta):\\mathbb Q]=p-1$ であること，$\\mathbb F_p$（$p$ を法とする整数の体）の $0$ でない元の全体が巡回群であることを用いてよい．\n\\begin{enumerate}\n\\item $x^p-a$ は $\\mathbb Q$ 上既約であることを示せ．\n\\item $G$ は，$\\mathbb F_p$ から $\\mathbb F_p$ への写像 $i\\mapsto ui+v$（$u,v\\in\\mathbb F_p$，$u\\ne0$）の全体のなす群と同型であることを示せ．\n\\item $M$ と $\\mathbb Q$ の中間体（$M$ と $\\mathbb Q$ を含む）の個数を，$p-1$ の正の約数の個数 $\\nu$ で表せ．\n\\item $p=7$，$a=3$ とする．$\\mathbb Q$ 上の次数が $14$ の中間体をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $[\\mathbb{Q}(\\sqrt[7]3):\\mathbb{Q}]=7$，$[\\mathbb{Q}(\\zeta_7):\\mathbb{Q}]=6$ で互いに素より $[M:\\mathbb{Q}]=42$．$\\sigma(\\sqrt[7]3)=\\zeta^b\\sqrt[7]3$，$\\sigma(\\zeta)=\\zeta^a$ で $x\\mapsto ax+b$ に対応．　(2) 位数 6 の部分群（点の固定群）が 7 個で，$\\mathbb{Q}(\\zeta^k\\sqrt[7]3)$ の 7 個．$\\mathbb{Q}(\\zeta_7)$ の中間体は $\\mathbb{Q},\\ \\mathbb{Q}(\\sqrt{-7}),\\ \\mathbb{Q}(\\zeta+\\zeta^{-1}),\\ \\mathbb{Q}(\\zeta_7)$．　(3) 部分群は $\\mathbb{Z}/7$ を含むもの 4 個，自明群 1 個，各点固定群の位数 2,3,6 の部分群 $3\\cdot7=21$ 個で計 26．"
+   "tex": "(1)(2) 証明 (3) $\\nu+1+p(\\nu-1)$ (4) $\\mathbb Q(\\zeta^k\\sqrt[7]3,\\ \\sqrt{-7})$（$k=0,1,\\dots,6$）の $7$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "アフィン群 $\\mathrm{AGL}(1,7)$ の部分群を，$\\mathbb{Z}/7$ を含むかで分類．"
+    "tex": "(1) $x^p-a$ の根は $\\zeta^i\\theta$ である．有理数係数の，次数 $k$（$1\\le k<p$），最高次の係数 $1$ の因数があれば，その定数項は，$k$ 個の根の積の $\\pm1$ 倍で，絶対値は $\\theta^k$ だから，$\\theta^k$ は有理数である．$k$ と $p$ は互いに素なので，$sk+tp=1$ となる整数 $s,t$ があり，$\\theta=(\\theta^k)^s(\\theta^p)^t=(\\theta^k)^sa^t$ も有理数である．$\\theta^p=a$ は整数なので，$\\theta$ は整数となり，$a$ の仮定に反する．\n\n(2) (1) から $[\\mathbb Q(\\theta):\\mathbb Q]=p$ で，$[M:\\mathbb Q]$ は，互いに素な $p$ と $p-1$ で割り切れ，$p(p-1)$ 以下だから，$p(p-1)$ に等しい．$\\sigma\\in G$ について，$\\sigma(\\zeta)=\\zeta^u$，$\\sigma(\\theta)=\\zeta^v\\theta$ となる $u,v\\in\\mathbb F_p$（$u\\ne0$）があり，$\\sigma(\\zeta^i\\theta)=\\zeta^{ui+v}\\theta$．よって，$\\sigma$ に $i\\mapsto ui+v$ を対応させると，根の番号の置換なので準同型で，根の動き方で $\\sigma$ は決まるから単射である．両方の位数は $p(p-1)$ なので，同型である．\n\n(3) 中間体の個数は，$G$ の部分群の個数に等しい．平行移動の全体を $N$（位数 $p$）とする．$N$ は，$i\\mapsto ui+v$ に $u$ を対応させる準同型の核である．\n\n・$N$ を含む部分群は，$G/N$（位数 $p-1$ の巡回群）の部分群に対応するので，$\\nu$ 個ある．\n\n・$N$ を含まない部分群 $H$ については，$N$ の位数が素数なので $H\\cap N=\\{1\\}$ で，$u$ を対応させる写像は $H$ の上で単射だから，$H$ は巡回群である．$H\\ne\\{1\\}$ なら，生成元 $i\\mapsto ui+v$ は $u\\ne1$ なので，$i=\\frac v{1-u}$ だけを動かさない．よって，$H$ は，1点 $i$ を動かさない $G$ の元の全体 $G_i$ に含まれる．$H$ の単位元でない元も，動かさない点は1つだけなので，このような $i$ はただ1つである．$G_i$ は位数 $p-1$ の巡回群（$u$ で決まる）なので，その $\\{1\\}$ でない部分群は $\\nu-1$ 個で，$N$ を含まない．よって，$\\{1\\}$ と合わせて $1+p(\\nu-1)$ 個ある．\n\n合計は $\\boldsymbol{\\nu+1+p(\\nu-1)}$ 個である．\n\n(4) $|G|=42$ なので，位数 $3$ の部分群を求めればよい．位数 $7$ の $N$ を含まないので，(3) から，$G_k$（$k=0,\\dots,6$）の位数 $3$ のただ1つの部分群 $H_k$ の $7$ 個である．$H_k\\subset G_k$ なので，$H_k$ の元は $\\zeta^k\\theta$ を動かさない．また，$\\xi=\\zeta+\\zeta^2+\\zeta^4$ とすると，$\\xi^2=\\zeta^2+\\zeta^4+\\zeta+2(\\zeta^3+\\zeta^5+\\zeta^6)=\\xi+2(-1-\\xi)$，すなわち $\\xi^2+\\xi+2=0$ で，$\\xi=\\frac{-1\\pm\\sqrt{-7}}2$．$H_k$ の元では $u=1,2,4$ なので，$\\xi$，したがって $\\sqrt{-7}$ も動かない．よって，$H_k$ に対応する次数 $14$ の中間体は $\\mathbb Q(\\zeta^k\\theta,\\sqrt{-7})$ を含む．この体の次数は，$7$ と $2$ で割り切れるので $14$ 以上で，両者は等しい．答えは $\\boldsymbol{\\mathbb Q(\\zeta^k\\sqrt[7]3,\\ \\sqrt{-7})}$（$k=0,1,\\dots,6$）である．"
    }
   ],
   "idea": {
-   "tex": "アフィン群 $\\mathrm{AGL}(1,7)$ の部分群を，$\\mathbb{Z}/7$ を含むかで分類．"
+   "tex": "(3) では，部分群を，平行移動 $i\\mapsto i+v$ の全体 $N$ を含むものと，含まないものに分ける．$u\\ne1$ である写像は，動かさない点をちょうど1つもつ．"
   },
   "methods": [],
   "tags": [
@@ -4269,23 +4269,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "クンマー理論：$\\mathbb{Q}(\\omega)$ 上の巡回 3 次拡大の冪根表示",
-  "topic": "クンマー理論：$\\mathbb{Q}(\\omega)$ 上の巡回 3 次拡大の冪根表示",
+  "theme": "$2\\cos\\dfrac{2\\pi}7$ と3乗根",
+  "topic": "$2\\cos\\dfrac{2\\pi}7$ と3乗根",
   "statement": {
-   "tex": "$\\omega=e^{2\\pi i/3}$，$K=\\mathbb{Q}(\\omega)$ とし，$\\theta_k=2\\cos(2\\pi k/7)$ とおく．\n\\begin{enumerate}\n\\item $L=K(\\theta_1)$ は $K$ 上巡回 $3$ 次拡大で，生成元 $\\sigma$ は $\\theta_1\\mapsto\\theta_2\\mapsto\\theta_4\\mapsto\\theta_1$ と作用することを示せ．\n\\item ラグランジュの分解式 $\\alpha=\\theta_1+\\omega\\theta_2+\\omega^2\\theta_4$ について $\\sigma(\\alpha)=\\omega^{-1}\\alpha$ を示し，$\\alpha^3\\in K$ を $a+b\\omega$（$a,b\\in\\mathbb{Z}$）の形で求めよ．\n\\item $\\mathbb{Q}(\\theta_1)$ は $\\mathbb{Q}$ 上の巡回 $3$ 次拡大だが，ある $c\\in\\mathbb{Q}$ の $3$ 乗根で生成されることはないことを示せ．\n\\end{enumerate}"
+   "tex": "$\\omega=\\dfrac{-1+\\sqrt3\\,i}2$，$\\zeta=e^{2\\pi i/7}$，$K=\\mathbb Q(\\omega)$ とし，$\\theta_k=\\zeta^k+\\zeta^{-k}=2\\cos\\dfrac{2\\pi k}7$ とおく．$\\mathbb Q(\\zeta)/\\mathbb Q$ はガロア拡大で，そのガロア群は，$\\zeta\\mapsto\\zeta^c$（$c=1,\\dots,6$）で定まる自己同型の全体であることを用いてよい．$L=K(\\theta_1)$ とする．\n\\begin{enumerate}\n\\item $\\theta_1$ の $\\mathbb Q$ の上の最小多項式を求めよ．また，$L/K$ は3次のガロア拡大で，$\\sigma(\\theta_1)=\\theta_2$，$\\sigma(\\theta_2)=\\theta_4$，$\\sigma(\\theta_4)=\\theta_1$ となる $\\sigma$ がそのガロア群を生成することを示せ．\n\\item $\\alpha=\\theta_1+\\omega\\theta_2+\\omega^2\\theta_4$，$\\beta=\\theta_1+\\omega^2\\theta_2+\\omega\\theta_4$ とする．$\\alpha\\beta$ と $\\alpha^3$ を，$a+b\\omega$（$a,b$ は有理数）の形で表せ．\n\\item $\\gamma\\in L$ が $\\gamma^3\\in K$ をみたすことは，$\\gamma$ が，$K$ の元と，$1,\\alpha,\\beta$ のどれか1つとの積であることと同値であることを示せ．\n\\item $\\cos\\dfrac{2\\pi}7$ を，$\\alpha$ と $\\beta$ を用いずに，$\\alpha^3$ の値の3乗根を1つ用いて表せ（3乗根のとり方も述べよ）．また，$\\mathbb Q(\\theta_1)=\\mathbb Q(\\gamma)$，$\\gamma^3\\in\\mathbb Q$ となる $\\gamma$ はないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\theta_1$ の最小多項式は $x^3+x^2-2x-1$ で $K$ 上も既約（次数 $2$ と $3$ が互いに素）．$\\mathbb{Q}(\\zeta_7)$ のガロア群 $(\\mathbb{Z}/7)^\\times$ の生成元 $2$ が誘導．　(2) $\\sigma\\alpha=\\theta_2+\\omega\\theta_4+\\omega^2\\theta_1=\\omega^2\\alpha$．$\\alpha^3=14+21\\omega=7(2+3\\omega)$．　(3) $\\mathbb{Q}(\\sqrt[3]{c})$ は（$c$ が立方数でなければ）実の $3$ 乗根のみ含み他の共役を含まないので正規でない．"
+   "tex": "(1) $x^3+x^2-2x-1$，証明 (2) $\\alpha\\beta=7$，$\\alpha^3=14+21\\omega$ (3) 証明 (4) $\\delta$ を，$\\delta^3=14+21\\omega$ をみたし，実部が最も大きい複素数とすると，$\\cos\\dfrac{2\\pi}7=\\dfrac16\\left(-1+\\delta+\\dfrac7\\delta\\right)$，証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "1 の原始 $p$ 乗根を含む体では，ラグランジュの分解式が $\\sigma$ の固有ベクトルになりその $p$ 乗が基礎体に入る．"
+    "tex": "(1) $\\theta_1+\\theta_2+\\theta_4=\\sum_{k=1}^6\\zeta^k=-1$（$\\theta_4=\\theta_3$）．$\\theta_j\\theta_k=\\theta_{j+k}+\\theta_{j-k}$ なので，$\\theta_1\\theta_2=\\theta_3+\\theta_1=\\theta_4+\\theta_1$，$\\theta_2\\theta_4=\\theta_6+\\theta_2=\\theta_1+\\theta_2$，$\\theta_4\\theta_1=\\theta_5+\\theta_3=\\theta_2+\\theta_4$ で，その和は $-2$．$\\theta_1\\theta_2\\theta_4=(\\theta_4+\\theta_1)\\theta_4=\\theta_4^2+\\theta_1\\theta_4=(\\theta_1+2)+(\\theta_2+\\theta_4)=1$（$\\theta_4^2=\\theta_8+2=\\theta_1+2$）．よって，$\\theta_1,\\theta_2,\\theta_4$ は $x^3+x^2-2x-1$ の根である．$\\pm1$ は根でないので，これは $\\mathbb Q$ の上で既約で，最小多項式は $\\boldsymbol{x^3+x^2-2x-1}$．\n\n$[\\mathbb Q(\\theta_1):\\mathbb Q]=3$，$[K:\\mathbb Q]=2$ は互いに素なので，$[L:K]=3$．$\\theta_2=\\theta_1^2-2$，$\\theta_4=\\theta_2^2-2$ は $L$ の元なので，$L$ は，$K$ の上で既約な $x^3+x^2-2x-1$ の分解体で，ガロア拡大である．位数 $3$ のガロア群は，$\\theta_1$ を $\\theta_2$ に写す元 $\\sigma$ を含み，$\\sigma(\\theta_2)=\\sigma(\\theta_1)^2-2=\\theta_4$，$\\sigma(\\theta_4)=\\theta_4^2-2=\\theta_1$．$\\sigma$ は恒等写像でないので，ガロア群を生成する．\n\n(2) $S=\\theta_1^2+\\theta_2^2+\\theta_4^2=1+4=5$，$T=\\theta_1\\theta_2+\\theta_2\\theta_4+\\theta_4\\theta_1=-2$ で，$\\alpha\\beta=S+(\\omega+\\omega^2)T=5+2=\\boldsymbol7$．\n\n$U=\\theta_1^2\\theta_2+\\theta_2^2\\theta_4+\\theta_4^2\\theta_1$，$W=\\theta_1\\theta_2^2+\\theta_2\\theta_4^2+\\theta_4\\theta_1^2$ とすると\n\\[\\alpha^3=(\\theta_1^3+\\theta_2^3+\\theta_4^3)+6\\theta_1\\theta_2\\theta_4+3\\omega U+3\\omega^2W.\\]\n$\\theta_1^2=\\theta_2+2$，$\\theta_2^2=\\theta_4+2$，$\\theta_4^2=\\theta_1+2$ から，$U=(\\theta_2+2)\\theta_2+(\\theta_4+2)\\theta_4+(\\theta_1+2)\\theta_1=S-2=3$，$W=(\\theta_4+2)\\theta_1+(\\theta_1+2)\\theta_2+(\\theta_2+2)\\theta_4=T-2=-4$．また，$\\theta_1^3+\\theta_2^3+\\theta_4^3=\\sum\\theta_1(\\theta_2+2)=T-2=-4$．よって，$\\alpha^3=-4+6+9\\omega-12\\omega^2=2+9\\omega+12(1+\\omega)=\\boldsymbol{14+21\\omega}$．\n\n(3) $\\sigma(\\alpha)=\\theta_2+\\omega\\theta_4+\\omega^2\\theta_1=\\omega^2\\alpha$，$\\sigma(\\beta)=\\theta_2+\\omega^2\\theta_4+\\omega\\theta_1=\\omega\\beta$ である．$c\\in K$ なら，$(c\\cdot1)^3,(c\\alpha)^3\\in K$ で，$\\beta^3=\\frac{7^3}{\\alpha^3}\\in K$ から $(c\\beta)^3\\in K$．\n\n逆に，$\\gamma\\ne0$，$\\gamma^3\\in K$ とする．$\\sigma(\\gamma)^3=\\gamma^3$ なので，$\\sigma(\\gamma)=\\omega^j\\gamma$（$j=0,1,2$）である．$j=0,1,2$ に応じて $\\frac\\gamma1,\\frac\\gamma\\beta,\\frac\\gamma\\alpha$ は $\\sigma$ で動かないので，$K$ の元である．$\\gamma=0$ は $0\\cdot1$ である．\n\n(4) $\\alpha+\\beta+(\\theta_1+\\theta_2+\\theta_4)=3\\theta_1$ なので，$\\theta_1=\\frac13(-1+\\alpha+\\beta)$，$\\beta=\\frac7\\alpha$．$14+21\\omega$ の3乗根は $\\alpha,\\omega\\alpha,\\omega^2\\alpha$ である．$\\delta$ がこのどれかのとき，$|\\alpha|^2=\\alpha\\bar\\alpha=\\alpha\\beta=7$（$\\theta_k$ は実数なので $\\bar\\alpha=\\beta$）から，$\\frac7\\delta=\\bar\\delta$ で，$\\frac13\\left(-1+\\delta+\\frac7\\delta\\right)$ は，$\\delta=\\alpha,\\omega\\alpha,\\omega^2\\alpha$ に応じて，$\\theta_1,\\theta_4,\\theta_2$ となる（$\\omega\\alpha=\\theta_4+\\omega\\theta_1+\\omega^2\\theta_2$，$\\omega^2\\alpha=\\theta_2+\\omega\\theta_4+\\omega^2\\theta_1$）．$\\theta_1$ は3つの中で最大なので，$\\delta=\\alpha$ は，実部が最も大きい3乗根である．よって，\\textbf{$\\boldsymbol\\delta$ を，$\\boldsymbol{\\delta^3=14+21\\omega}$ をみたし，実部が最も大きい複素数とすると}\n\\[\\boldsymbol{\\cos\\frac{2\\pi}7=\\frac16\\left(-1+\\delta+\\frac7\\delta\\right)}.\\]\n\n$\\mathbb Q(\\theta_1)=\\mathbb Q(\\gamma)$，$\\gamma^3=c\\in\\mathbb Q$ とする．$\\mathbb Q(\\theta_1)$ は，実数の体で，$\\theta_2,\\theta_4$ を含むので，$\\mathbb Q$ の上のガロア拡大である．$\\gamma$ の次数は $3$ なので，$x^3-c$ は最小多項式で，その根 $\\omega\\gamma$ も $\\mathbb Q(\\theta_1)$ に属するはずだが，$\\omega\\gamma$ は実数でないので，矛盾する．"
    }
   ],
   "idea": {
-   "tex": "1 の原始 $p$ 乗根を含む体では，ラグランジュの分解式が $\\sigma$ の固有ベクトルになりその $p$ 乗が基礎体に入る．"
+   "tex": "$\\sigma(\\alpha)=\\omega^{-1}\\alpha$，$\\sigma(\\beta)=\\omega\\beta$ である．(3) では，$\\gamma^3\\in K$ なら $\\sigma(\\gamma)$ が $\\gamma$ の $1,\\omega,\\omega^2$ 倍のどれかになることを使う．(4) では，$\\theta_1+\\theta_2+\\theta_4=-1$ と合わせる．"
   },
   "methods": [],
   "tags": [
@@ -4316,23 +4316,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "複二次式 $x^4+ax^2+b$ のガロア群の判定と $D_4$ の部分体",
-  "topic": "複二次式 $x^4+ax^2+b$ のガロア群の判定と $D_4$ の部分体",
+  "theme": "$x^4+ax^2+b$ のガロア群",
+  "topic": "$x^4+ax^2+b$ のガロア群",
   "statement": {
-   "tex": "既約な $f=x^4+ax^2+b\\in\\mathbb{Q}[x]$ について，ガロア群は $b$ が平方数なら $V_4$，$b(a^2-4b)$ が平方数なら $C_4$，どちらでもなければ $D_4$ となることが知られている．\n\\begin{enumerate}\n\\item $x^4-4x^2-1$，$x^4-4x^2+1$，$x^4-5x^2+5$ のガロア群をそれぞれ判定せよ．\n\\item $x^4-4x^2-1$ の根を $\\pm\\alpha,\\pm\\beta$（$\\alpha=\\sqrt{2+\\sqrt5}$，$\\beta=i\\sqrt{\\sqrt5-2}$）とする．$\\alpha\\beta$ を求め，分解体 $K=\\mathbb{Q}(\\alpha,i)$ の次数を求めよ．\n\\item $K$ の $2$ 次部分体 $3$ 個と $4$ 次部分体 $5$ 個をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$a,b$ を有理数とし，$f(x)=x^4+ax^2+b$ は $\\mathbb Q$ 上既約とする．$d=a^2-4b$ とし，$f$ の複素数の根を $\\pm\\alpha,\\pm\\beta$，$K=\\mathbb Q(\\alpha,\\beta)$，$K/\\mathbb Q$ のガロア群を $G$ とする．\n\\begin{enumerate}\n\\item $G$ は，次のようになることを示せ．$b$ が有理数の2乗なら $(\\mathbb Z/2\\mathbb Z)^2$ と同型である．$bd$ が有理数の2乗なら $\\mathbb Z/4\\mathbb Z$ と同型である．どちらでもないなら，位数 $8$ の二面体群と同型である．\n\\item $x^4-4x^2-1$，$x^4-4x^2+1$，$x^4-5x^2+5$ が既約であることを示し，それぞれの $G$ を求めよ．\n\\item $G$ が $\\mathbb Z/4\\mathbb Z$ と同型なら，$d$ は2つの有理数の2乗の和であることを示せ．\n\\item $f(x)=x^4-4x^2-1$ のとき，$K$ に含まれる，$\\mathbb Q$ 上の次数が $2$ の体と，次数が $4$ の体を，すべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $D_4$（$b=-1$，$b(a^2-4b)=-20$），$V_4$（$b=1$），$C_4$（$b(a^2-4b)=25$）．　(2) $\\alpha\\beta=i$，$[K:\\mathbb{Q}]=8$．　(3) $2$ 次：$\\mathbb{Q}(\\sqrt5),\\mathbb{Q}(i),\\mathbb{Q}(\\sqrt{-5})$．$4$ 次：$\\mathbb{Q}(\\alpha)$，$\\mathbb{Q}(\\beta)$，$\\mathbb{Q}(i,\\sqrt5)$，$\\mathbb{Q}(\\alpha+\\beta)$，$\\mathbb{Q}(\\alpha-\\beta)$（後の $2$ つは最小多項式 $x^4-8x^2+20$，$i$ を含む）．"
+   "tex": "(1)(3) 証明 (2) 順に，位数 $8$ の二面体群，$(\\mathbb Z/2\\mathbb Z)^2$，$\\mathbb Z/4\\mathbb Z$ (4) 次数 $2$ は $\\mathbb Q(\\sqrt5),\\mathbb Q(i),\\mathbb Q(\\sqrt5\\,i)$．次数 $4$ は $\\mathbb Q(\\alpha),\\mathbb Q(\\beta),\\mathbb Q(\\sqrt5,i),\\mathbb Q(\\alpha+\\beta),\\mathbb Q(\\alpha-\\beta)$（$\\alpha^2=2+\\sqrt5$，$\\beta^2=2-\\sqrt5$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\alpha^2\\beta^2=b$ と $(\\alpha^2-\\beta^2)^2=a^2-4b$ がガロア群の判定に効く．$D_4$ の位数 $2$ の部分群 $5$ 個が $4$ 次部分体に対応．"
+    "tex": "$\\alpha^2+\\beta^2=-a$，$\\alpha^2\\beta^2=b$ なので，$\\delta=\\alpha^2-\\beta^2$ とすると $\\delta^2=d$．$f$ は既約なので $\\delta\\notin\\mathbb Q$ で，$[\\mathbb Q(\\alpha):\\mathbb Q]=4$，$\\delta=2\\alpha^2+a\\in\\mathbb Q(\\alpha)$ である．\n\n(1) $\\beta^2=-a-\\alpha^2\\in\\mathbb Q(\\alpha)$ なので，$|G|=[K:\\mathbb Q]$ は $4$ か $8$ である．$G$ の元は，$\\alpha,\\beta$ の像で決まり，$\\{\\pm\\alpha\\},\\{\\pm\\beta\\}$ を，保つか入れ替える．4つの根のこのような置換は全部で $8$ 個で，$\\pm\\alpha,\\pm\\beta$ を正方形の頂点（$\\alpha$ と $-\\alpha$ を向かい合わせにする）とみたときの合同変換の全体，すなわち位数 $8$ の二面体群である．$f$ は既約なので，$G$ には $\\alpha$ を $\\beta$ に写す元 $\\sigma$ があり，$\\sigma(\\beta)=\\pm\\alpha$，$\\sigma(\\delta)=-\\delta$ である．\n\n・$b=r^2$（$r\\in\\mathbb Q$）のとき，$\\beta=\\pm\\frac r\\alpha\\in\\mathbb Q(\\alpha)$ なので $|G|=4$．$\\alpha\\beta\\in\\mathbb Q$ だから，$\\sigma(\\alpha\\beta)=\\alpha\\beta$ で，$\\sigma(\\beta)=\\alpha$，$\\sigma^2=1$．$\\alpha$ を $-\\alpha$ に写す元の2乗も $1$ である（$\\alpha$ を動かさない）．位数 $2$ の元が2つ以上あるので，$G\\cong(\\mathbb Z/2\\mathbb Z)^2$．\n\n・$bd=c^2$（$c\\in\\mathbb Q$）のとき，$(\\alpha\\beta\\delta)^2=c^2$ なので $\\alpha\\beta\\delta=\\pm c\\in\\mathbb Q$ で，$\\beta\\in\\mathbb Q(\\alpha)$，$|G|=4$．$\\sigma(\\delta)=-\\delta$ から $\\sigma(\\alpha\\beta)=-\\alpha\\beta$ で，$\\sigma(\\beta)=-\\alpha$．$\\sigma^2(\\alpha)=-\\alpha$ なので，$\\sigma$ の位数は $4$ で，$G\\cong\\mathbb Z/4\\mathbb Z$．\n\n・$|G|=4$ とすると，$G$ の元は $\\alpha$ の像で決まり，$G$ は $1,\\sigma$，$\\tau$（$\\alpha\\mapsto-\\alpha$），$\\sigma\\tau$ からなる．$\\tau(\\beta)=\\pm\\beta$ であるが，$\\tau(\\beta)=\\beta$ なら，$\\tau$ と共役な $\\sigma\\tau\\sigma^{-1}$ は，$\\beta$ を $-\\beta$ に，$\\sigma(\\beta)=\\pm\\alpha$ を動かさないので，$1$ でないのに $\\alpha$ を動かさず，矛盾する．よって $\\tau(\\beta)=-\\beta$ で，$\\tau(\\alpha\\beta)=\\alpha\\beta$，$\\tau(\\delta)=\\delta$．$\\sigma(\\beta)=\\alpha$ なら，$\\alpha\\beta$ は $G$ で動かず，有理数で，$b$ は有理数の2乗．$\\sigma(\\beta)=-\\alpha$ なら，$\\alpha\\beta\\delta$ が有理数で，$bd$ は有理数の2乗である．よって，$b$ も $bd$ も有理数の2乗でなければ，$|G|=8$ で，$G$ は位数 $8$ の二面体群である．\n\n(2) $d$ は順に $20,12,5$ で，有理数の2乗でないので，$y^2+ay+b$ は有理数の根をもたない．$f$ が有理数の根 $r$ をもてば，$r^2$ が $y^2+ay+b$ の根になるので，$f$ は1次の因数をもたない．よって，可約なら $f(x)=(x^2+px+q)(x^2-px+q')$ と因数分解でき，$p(q'-q)=0$ で，$p=0$ なら $d$ が2乗になるので，$q=q'$，$q^2=b$，$2q-p^2=a$．$b=-1,5$ では $q$ が有理数でない．$b=1$，$a=-4$ では $p^2=2q+4=6,2$ で，$p$ が有理数でない．よって，どれも既約である．\n\n$(b,bd)$ は順に $(-1,-20),(1,12),(5,25)$ なので，(1) から，順に，\\textbf{位数8の二面体群}，$\\boldsymbol{(\\mathbb Z/2\\mathbb Z)^2}$，$\\boldsymbol{\\mathbb Z/4\\mathbb Z}$ である．\n\n(3) (1) から $bd=c^2$（$c\\in\\mathbb Q$）である．$d=a^2-4b$ に $d$ を掛けて，$d^2=a^2d-4c^2$，すなわち $a^2d=d^2+(2c)^2$．$a=0$ なら $d=0$ となり，$d$ が2乗でないことに反するので，$a\\ne0$ で，$d=\\left(\\frac da\\right)^2+\\left(\\frac{2c}a\\right)^2$．\n\n(4) $\\alpha^2=2+\\sqrt5$，$\\beta^2=2-\\sqrt5$ とする．$(\\alpha\\beta)^2=-1$ なので，$\\alpha\\beta=i$ としてよい．$G$ は位数 $8$ の二面体群で，指数 $2$ の部分群は $3$ 個，位数 $2$ の部分群は $5$ 個である．よって，次数 $2$ の体は $3$ 個，次数 $4$ の体は $5$ 個ある．\n\n$\\delta=2\\sqrt5$，$\\alpha\\beta=i$ から，次数 $2$ の体は $\\boldsymbol{\\mathbb Q(\\sqrt5),\\ \\mathbb Q(i),\\ \\mathbb Q(\\sqrt5\\,i)}$．次数 $4$ の体として，$\\mathbb Q(\\alpha),\\ \\mathbb Q(\\beta),\\ \\mathbb Q(\\sqrt5,i)$ がある．また，$(\\alpha\\pm\\beta)^2=4\\pm2i$ なので，$\\mathbb Q(\\alpha\\pm\\beta)$ は $i$ を含み，次数は $4$ 以下である．$G$ の元による $\\alpha+\\beta$ の像は $\\pm\\alpha\\pm\\beta$ の4個で，$\\alpha,\\beta$ は $\\mathbb Q$ 上1次独立だから（$\\beta=t\\alpha$，$t\\in\\mathbb Q$ なら $\\beta^2=t^2\\alpha^2$ となるが，$\\alpha^2>0>\\beta^2$）これらは異なり，次数は $4$ である．$\\alpha-\\beta$ も同じである．\n\nこの5個は異なる．$\\mathbb Q(\\alpha)$ と $\\mathbb Q(\\beta)$ は $\\sqrt5$ を含むが，$i$ を含めば $\\mathbb Q(\\sqrt5,i)$ に等しくなり，$\\mathbb Q$ のガロア拡大になるので，$\\alpha$ のすべての共役を含んで $K$ に等しくなり，次数に反する．$\\mathbb Q(\\alpha)=\\mathbb Q(\\beta)$ なら，$\\alpha\\beta=i$ を含むので，同じ矛盾が起こる．$\\mathbb Q(\\alpha\\pm\\beta)$ は $i$ を含み，$\\sqrt5$ を含めば，同じように $\\mathbb Q(\\sqrt5,i)$ に等しくガロア拡大で，$\\alpha+\\beta$ と $\\alpha-\\beta$ をどちらも含んで $K$ に等しくなり，矛盾する．$\\mathbb Q(\\alpha+\\beta)=\\mathbb Q(\\alpha-\\beta)$ なら，$\\alpha,\\beta$ を含んで $K$ に等しくなり，矛盾する．よって，次数 $4$ の体は $\\boldsymbol{\\mathbb Q(\\alpha),\\ \\mathbb Q(\\beta),\\ \\mathbb Q(\\sqrt5,i),\\ \\mathbb Q(\\alpha+\\beta),\\ \\mathbb Q(\\alpha-\\beta)}$ である．"
    }
   ],
   "idea": {
-   "tex": "$\\alpha^2\\beta^2=b$ と $(\\alpha^2-\\beta^2)^2=a^2-4b$ がガロア群の判定に効く．$D_4$ の位数 $2$ の部分群 $5$ 個が $4$ 次部分体に対応．"
+   "tex": "$\\alpha\\beta$ の2乗は $b$，$\\alpha^2-\\beta^2$ の2乗は $d$ である．$\\alpha$ を $\\beta$ に写す自己同型が，$\\beta$ を $\\alpha$ と $-\\alpha$ のどちらに写すかで分かれる．"
   },
   "methods": [],
   "tags": [
@@ -5162,23 +5162,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "シロー部分群による代数学の基本定理の証明とその一般化（実閉体）",
-  "topic": "シロー部分群による代数学の基本定理の証明とその一般化（実閉体）",
+  "theme": "代数閉体になるための条件",
+  "topic": "代数閉体になるための条件",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 標数 0 の体 $K$ が次をみたすとする：(a) $K$ には 1 より大きい奇数次の有限次拡大がない，(b) $-1$ は $K$ で平方でなく，$C=K(\\sqrt{-1})$ の任意の元は $C$ で平方根をもつ．このとき $C$ は代数閉体であることを，ガロア群のシロー 2-部分群を用いて証明せよ．\n\\item $K=\\mathbf{R}$ が (a)(b) をみたすことを確かめ，複素数体の代数閉性を導け．\n\\item $K=\\mathbf{Q}$ では (a) が成り立たないことを $X^3-2$ で示し，また $\\mathbf{Q}(\\sqrt{-1})$ が代数閉でない例を挙げよ．\n\\end{enumerate}"
+   "tex": "標数 $0$ の体 $K$ について，次の2つの条件を考える．\n\n(a) $K$ の有限次拡大で，次数が $1$ より大きい奇数であるものはない．\n\n(b) $-1$ は $K$ の元の2乗でなく，$C=K(i)$（$i^2=-1$）のどの元も，$C$ の元の2乗である．\n\nシローの定理と，位数が $2$ のべき $2^e$（$e\\ge1$）である群は指数 $2$ の部分群をもつことを用いてよい．\n\\begin{enumerate}\n\\item $K$ が (b) をみたすとき，$C$ の2次の拡大はないことを示せ．\n\\item $K$ が (a) と (b) をみたすとき，$C$ は代数閉体であることを示せ．\n\\item $K=\\mathbb R$ が (a) と (b) をみたすことを，中間値の定理を用いて示せ．\n\\item (b) をみたすが，$K(i)$ が代数閉体でない体 $K$ の例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 有限次ガロア拡大 $L\\supset C$ をとり $G=\\mathrm{Gal}(L/K)$ のシロー 2-部分群 $H$ の不変体は奇数次なので $K$，よって $|G|$ は 2 冪．$\\mathrm{Gal}(L/C)$ が非自明なら指数 2 の部分群があり $C$ の 2 次拡大を与えるが，(b) と標数 $\\ne2$ から 2 次拡大はない．よって $L=C$．　(2) 実係数奇数次多項式は中間値の定理で実根をもち (a)，正数の平方根と $a+bi$ の平方根の公式で (b)．　(3) $\\mathbf{Q}(\\sqrt[3]{2})$ は 3 次拡大．$X^3-2$ は $\\mathbf{Q}(\\sqrt{-1})$ 上も既約（3 次拡大と 2 次拡大）．"
+   "tex": "(1)(2)(3) 証明 (4) 例：$0,1$ から，加減乗除と，正の数の正の平方根をとることを有限回くり返して得られる実数の全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "奇数次拡大の非存在でガロア群を 2 群に落とし，2 群が指数 2 の部分群をもつことと平方根の存在をあわせる．"
+    "tex": "(1) $C$ の標数は $0$ なので，2次の拡大は，2次方程式の解の公式から，$C$ の元 $c$ の平方根を加えたものである．(b) から $c$ の平方根は $C$ に属するので，2次の拡大はない．\n\n(2) $C$ の有限次拡大は，$C$ に等しいことを示せばよい．有限次拡大は，標数が $0$ なので，$K$ の有限次ガロア拡大 $L$ で $C$ を含むものに含まれる．$L=C$ を示す．\n\n$G$ を $L/K$ のガロア群，$H$ をそのシロー $2$ 部分群とする．$H$ の固定体の $K$ 上の次数は，$H$ の指数で，奇数だから，(a) により $1$ である．よって $G=H$ で，$|G|$ は $2$ のべきである．$L/C$ のガロア群 $G'$ は $G$ の部分群なので，位数は $2$ のべきである．$G'$ が単位元だけでなければ，指数 $2$ の部分群をもち，その固定体は $C$ の2次の拡大となって，(1) に反する．よって $G'$ は単位元だけで，$L=C$．\n\n(3) (a)：$\\mathbb R$ の，次数が奇数 $n$ の拡大 $L$ をとる．標数が $0$ なので $L=\\mathbb R(\\alpha)$ と書け，$\\alpha$ の最小多項式 $f$ は，奇数 $n$ 次の既約多項式である．$f(x)$ は，$x\\to\\infty$ と $x\\to-\\infty$ で異なる符号の無限大に発散するので，中間値の定理から実数の根をもつ．$f$ は既約なので $n=1$ である．\n\n(b)：実数の2乗は $0$ 以上なので，$-1$ は実数の2乗でない．$c>0$ とすると，$x^2$ は $x=0$ で $c$ より小さく，$x$ が大きいとき $c$ より大きいので，中間値の定理から $x^2=c$ となる正の実数がある．$a,b$ を実数とし，$r=\\sqrt{a^2+b^2}$ とすると，$r\\pm a\\ge0$ で，$u=\\sqrt{\\frac{r+a}2}$，$v=\\pm\\sqrt{\\frac{r-a}2}$ とおくと，$u^2-v^2=a$，$2uv=\\pm\\sqrt{r^2-a^2}=\\pm|b|$．$v$ の符号を $b$ の符号に合わせて選べば，$(u+vi)^2=a+bi$．\n\n(4) $0,1$ \\textbf{から}，\\textbf{加減乗除と}，\\textbf{正の数の正の平方根をとることを有限回くり返して得られる実数の全体}を $K$ とする．$K$ は $\\mathbb R$ の部分体なので，$-1$ は $K$ の元の2乗でない．$K$ の正の元の平方根は $K$ に属し，(3) の $u,v$ の式は，$a,b$ から，加減乗除と，$0$ 以上の数の平方根だけで作られているので，$a,b\\in K$ なら $u,v\\in K$．よって，$K$ は (b) をみたす．\n\n$K(i)$ の元は，$\\mathbb Q$ から，2次以下の拡大を有限回くり返して得られる体に属するので，$\\mathbb Q$ 上の次数は $2$ のべきである．$X^3-2$ は，有理数の根をもたない3次式だから $\\mathbb Q$ 上既約で，その根の次数は $3$ なので，$K(i)$ に属さない．よって，$K(i)$ は代数閉体でない．"
    }
   ],
   "idea": {
-   "tex": "奇数次拡大の非存在でガロア群を 2 群に落とし，2 群が指数 2 の部分群をもつことと平方根の存在をあわせる．"
+   "tex": "(2) では，$C$ を含む $K$ のガロア拡大について，ガロア群のシロー $2$ 部分群の固定体を考える．(4) では，$\\sqrt[3]2$ が属さない体を作る．"
   },
   "methods": [],
   "tags": [
@@ -5632,23 +5632,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "Q(ζ_{3^∞}) のガロア群 Z3^* と円分 Z3 拡大の第1層",
-  "topic": "Q(ζ_{3^∞}) のガロア群 Z3^* と円分 Z3 拡大の第1層",
+  "theme": "$1$ の $3$ べき乗根をすべて加えた体",
+  "topic": "$1$ の $3$ べき乗根をすべて加えた体",
   "statement": {
-   "tex": "$L=\\bigcup_n\\mathbf{Q}(\\zeta_{3^n})$ とする．\n\\begin{enumerate}\n\\item $\\mathrm{Gal}(L/\\mathbf{Q})\\cong\\mathbf{Z}_3^{*}\\cong\\{\\pm1\\}\\times(1+3\\mathbf{Z}_3)$ を示し，$1+3\\mathbf{Z}_3\\cong\\mathbf{Z}_3$（加法群）を説明せよ．\n\\item 部分群 $\\{\\pm1\\}$ の不変体 $L^+$ のガロア群が $\\mathbf{Z}_3$ であることを示し，$L^+$ の中で $\\mathbf{Q}$ 上 3 次の部分体と，その生成元の最小多項式を求めよ．\n\\item $\\mathbf{Z}_2^*$ は位相的に巡回的（1 元で生成される閉部分群）でないことを示せ．\n\\end{enumerate}"
+   "tex": "$m\\ge1$ に対し $\\zeta_m=\\cos\\dfrac{2\\pi}m+i\\sin\\dfrac{2\\pi}m$ とする．$\\mathbb Q(\\zeta_m)/\\mathbb Q$ はガロア拡大で，$c$ を $m$ と互いに素な整数とするとき，$\\sigma_c(\\zeta_m)=\\zeta_m^c$ となる自己同型 $\\sigma_c$ があり，$c\\mapsto\\sigma_c$ により，ガロア群は $(\\mathbb Z/m\\mathbb Z)^\\times$ と同型であることを用いてよい．$L=\\displaystyle\\bigcup_{n\\ge1}\\mathbb Q(\\zeta_{3^n})$，$L'=\\displaystyle\\bigcup_{n\\ge1}\\mathbb Q(\\zeta_{2^n})$ とする．\n\\begin{enumerate}\n\\item $(\\mathbb Z/3^n\\mathbb Z)^\\times$ は，$2$ の類で生成される巡回群であることを示せ．\n\\item $L$ の部分体で，$\\mathbb Q$ の上の次数が有限であるものをすべて求めよ．\n\\item $2\\cos\\dfrac{2\\pi}9$ と $2\\cos\\dfrac{2\\pi}{27}$ の，$\\mathbb Q$ の上の最小多項式を求めよ．\n\\item $L$ と $L'$ のそれぞれについて，$\\mathbb Q$ の上の次数が $2$ である部分体をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{Gal}=\\varprojlim U(\\mathbf{Z}/3^n)=U(\\varprojlim\\mathbf{Z}/3^n)$．$p$ 奇素数なので対数・指数写像で $1+3\\mathbf{Z}_3\\cong3\\mathbf{Z}_3\\cong\\mathbf{Z}_3$．　(2) $\\mathbf{Z}_3^*/\\{\\pm1\\}\\cong\\mathbf{Z}_3$．3 次部分体は $\\mathbf{Q}(2\\cos(2\\pi/9))$ で最小多項式 $X^3-3X+1$．　(3) $\\mathbf{Z}_2^*\\cong\\{\\pm1\\}\\times(1+4\\mathbf{Z}_2)$ の商 $\\mathbf{Z}_2^*/(\\mathbf{Z}_2^*)^2\\cong(\\mathbf{Z}/2)^2$ は巡回でない（$\\mathbf{Z}/8$ の単数群が $(2,2)$ 型）．"
+   "tex": "(1) 証明 (2) $n\\ge1$ として，$\\mathbb Q(\\zeta_{3^n})$ と $\\mathbb Q\\left(\\cos\\dfrac{2\\pi}{3^n}\\right)$ (3) $x^3-3x+1$，$x^9-9x^7+27x^5-30x^3+9x+1$ (4) $L$ では $\\mathbb Q(\\sqrt{-3})$ だけ，$L'$ では $\\mathbb Q(i),\\ \\mathbb Q(\\sqrt2),\\ \\mathbb Q(\\sqrt{-2})$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "単数群と射影極限の可換性．閉部分群の対応で $\\mathbf{Z}_3$ の唯一の指数 3 の開部分群に 3 次部分体が対応する．"
+    "tex": "(1) $k\\ge0$ について，$4^{3^k}\\equiv1+3^{k+1}\\pmod{3^{k+2}}$ を帰納法で示す．$k=0$ では $4=1+3$ である．$4^{3^k}=1+3^{k+1}+3^{k+2}l=1+3^{k+1}u$（$u=1+3l$）とすると\n\\[4^{3^{k+1}}=(1+3^{k+1}u)^3=1+3^{k+2}u+3^{2k+3}u^2+3^{3k+3}u^3\\equiv1+3^{k+2}\\pmod{3^{k+3}}\\]\n（$2k+3\\ge k+3$，$3k+3\\ge k+3$，$u\\equiv1\\pmod3$）．よって，$n\\ge2$ のとき，$3^n$ を法として，$4^{3^{n-1}}\\equiv1$，$4^{3^{n-2}}\\not\\equiv1$ なので，$4$ の位数は $3^{n-1}$ である．$n=1$ でも $4\\equiv1$ で正しい．$2$ の奇数乗は $3$ を法として $-1$ なので，$1$ にならず，$2$ の位数は偶数である．よって，$2$ の位数は，$4=2^2$ の位数の $2$ 倍の $2\\cdot3^{n-1}$ で，これは $(\\mathbb Z/3^n\\mathbb Z)^\\times$ の位数に等しい．\n\n(2) $F\\subset L$ を，$\\mathbb Q$ の上の次数が有限な体とする．$F$ は有限個の元で生成され，$\\mathbb Q(\\zeta_{3^n})$ は $n$ について増加するので，ある $n$ について $F\\subset\\mathbb Q(\\zeta_{3^n})$．(1) から，$\\mathbb Q(\\zeta_{3^n})/\\mathbb Q$ は次数 $2\\cdot3^{n-1}$ の巡回拡大なので，部分体は，$2\\cdot3^{n-1}$ の約数のそれぞれについて，それを次数とするものが1つずつある．$1\\le m\\le n$ について，$\\mathbb Q(\\zeta_{3^m})$ の次数は $2\\cdot3^{m-1}$ である．$\\mathbb Q\\left(\\cos\\frac{2\\pi}{3^m}\\right)$ は実数の体で，$\\zeta_{3^m}$ はその上の2次方程式 $x^2-2\\cos\\frac{2\\pi}{3^m}x+1=0$ の根だから，次数は $3^{m-1}$ である．これらで，すべての約数が得られるので，求めるものは，$n\\ge1$ として，$\\boldsymbol{\\mathbb Q(\\zeta_{3^n})}$ と $\\boldsymbol{\\mathbb Q\\left(\\cos\\frac{2\\pi}{3^n}\\right)}$ である．\n\n(3) $\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta$ から，$t=2\\cos\\theta$ とすると $t^3-3t=2\\cos3\\theta$．$\\theta=\\frac{2\\pi}9$ では $2\\cos\\frac{2\\pi}3=-1$ なので，$2\\cos\\frac{2\\pi}9$ は $x^3-3x+1$ の根である．$\\theta=\\frac{2\\pi}{27}$ では，$t^3-3t=2\\cos\\frac{2\\pi}9$ なので，$2\\cos\\frac{2\\pi}{27}$ は\n\\[(x^3-3x)^3-3(x^3-3x)+1=x^9-9x^7+27x^5-30x^3+9x+1\\]\nの根である．(2) から，次数は，それぞれ $3^{2-1}=3$，$3^{3-1}=9$ なので，これらが最小多項式である．よって，$\\boldsymbol{x^3-3x+1}$，$\\boldsymbol{x^9-9x^7+27x^5-30x^3+9x+1}$．\n\n(4) (2) から，$L$ の部分体で次数が $2$ のものは，$\\mathbb Q(\\zeta_3)=\\boldsymbol{\\mathbb Q(\\sqrt{-3})}$ \\textbf{だけ}である．\n\n$L'$ の2次部分体は，ある $\\mathbb Q(\\zeta_{2^n})$（$n\\ge3$）に含まれ，$G=(\\mathbb Z/2^n\\mathbb Z)^\\times$ の指数 $2$ の部分群 $H$ と対応する．$H$ は，$G$ の元の2乗をすべて含む．$8$ を法として $1$ である元の全体を $G_1$ とすると，$|G_1|=2^{n-3}$ である．$G$ の元の2乗は $G_1$ に属する．また，$x^2=y^2$ となるのは $(xy^{-1})^2=1$ のときで，$c^2\\equiv1\\pmod{2^n}$ の解は，$c-1$ と $c+1$ の一方が $4$ で割り切れないことから，$c\\equiv\\pm1\\pmod{2^{n-1}}$，すなわち $4$ 個なので，2乗の全体は $\\frac{2^{n-1}}4=2^{n-3}$ 個の元からなり，$G_1$ に等しい．よって，$H$ は，$G/G_1\\cong(\\mathbb Z/8\\mathbb Z)^\\times$ の指数 $2$ の部分群と対応する．$(\\mathbb Z/8\\mathbb Z)^\\times=\\{1,3,5,7\\}$ は，どの元も2乗すると $1$ になるので，指数 $2$ の部分群は $3$ つである．$\\zeta_8=\\frac{1+i}{\\sqrt2}$ から，$i=\\zeta_8^2$，$\\sqrt2=\\zeta_8+\\zeta_8^{-1}$ は $L'$ に属し，$\\mathbb Q(i),\\mathbb Q(\\sqrt2),\\mathbb Q(\\sqrt{-2})$ は異なる2次体なので，求めるものは $\\boldsymbol{\\mathbb Q(i),\\ \\mathbb Q(\\sqrt2),\\ \\mathbb Q(\\sqrt{-2})}$ の3つである．"
    }
   ],
   "idea": {
-   "tex": "単数群と射影極限の可換性．閉部分群の対応で $\\mathbf{Z}_3$ の唯一の指数 3 の開部分群に 3 次部分体が対応する．"
+   "tex": "(1) では，$4^{3^k}=(1+3)^{3^k}$ を，$3^{k+2}$ を法として計算する．有限次の部分体は，ある $\\mathbb Q(\\zeta_{3^n})$ に含まれ，巡回群の部分群と対応する．(3) では，$\\cos3\\theta$ の公式をくり返し使う．"
   },
   "methods": [],
   "tags": [
@@ -5726,23 +5726,23 @@
   "field": "AL-12",
   "level": 3,
   "minutes": 25,
-  "theme": "5次ガロア拡大で α と 3α（または 2α）が共役になるときの標数",
-  "topic": "5次ガロア拡大で α と 3α（または 2α）が共役になるときの標数",
+  "theme": "素数次ガロア拡大で $\\alpha$ とその整数倍が共役になる条件",
+  "topic": "素数次ガロア拡大で $\\alpha$ とその整数倍が共役になる条件",
   "statement": {
-   "tex": "$L/K$ を 5 次ガロア拡大，$\\alpha\\in L\\setminus K$ とする．\n\\begin{enumerate}\n\\item $\\alpha$ と $3\\alpha$ が $K$ 上共役であるとき，体の標数と $\\alpha$ の定義多項式を求めよ．\n\\item $3\\alpha$ を $2\\alpha$ に替えると標数はどうなるか．\n\\item 一般に $L/K$ が素数 $n$ 次のガロア拡大で，$\\alpha\\notin K$ と $c\\alpha$（$c\\in\\mathbf{Z}$）が共役なら，標数 $p$ は $p\\mid c^n-1$ かつ $c$ の法 $p$ での位数が $n$ となることを示せ．\n\\end{enumerate}"
+   "tex": "$L/K$ をガロア拡大とし，$L$ の2元が $K$ 上\\textbf{共役}であるとは，$\\operatorname{Gal}(L/K)$ のある元で互いに移ることをいう．\n\\begin{enumerate}\n\\item $[L:K]=5$，$\\alpha\\in L\\setminus K$ とし，$\\alpha$ と $3\\alpha$ は $K$ 上共役で $3\\alpha\\ne\\alpha$ とする．$K$ の標数を求め，$\\alpha$ の $K$ 上の最小多項式が $X^5-\\alpha^5$ であることを示せ．\n\\item (1) の $3\\alpha$ を $2\\alpha$ に替えると，標数はいくつになるか．\n\\item $n$ を\\textbf{奇}素数，$[L:K]=n$，$\\alpha\\in L\\setminus K$，$c$ を整数とし，$\\alpha$ と $c\\alpha$ は $K$ 上共役で $c\\alpha\\ne\\alpha$ とする．$K$ の標数 $p$ は正で，$c$ の法 $p$ での位数はちょうど $n$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\sigma(\\alpha)=3\\alpha$ として $\\alpha=3^5\\alpha$，$242\\alpha=0$．$242=2\\cdot11^2$ で，標数 2 では $3\\alpha=\\alpha$ となり $\\alpha\\in K$ に反するから標数 11（$3$ の法 11 の位数は 5）．定義多項式 $X^5-\\alpha^5$．　(2) $31\\alpha=0$ より標数 31（$2^5=32\\equiv1$）．定義多項式 $X^5-\\alpha^5$．　(3) $\\sigma^n=1$ から $(c^n-1)\\alpha=0$，また $\\sigma$ が非自明なら共役 $c^k\\alpha$ が $n$ 個相異なるので位数は $n$．"
+   "tex": "(1) 標数 $11$ (2) 標数 $31$ (3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "共役 $\\alpha,c\\alpha,c^2\\alpha,\\dots$ が巡回すること．積 $\\prod(X-c^k\\alpha)=X^n-\\alpha^n$．"
+    "tex": "\\textbf{方針}　まず (3) を一般に示し，(1)(2) はその特別な場合として数値を決める．\n\n\\textbf{共通の準備}　$n$ を素数，$[L:K]=n$，$\\sigma(\\alpha)=c\\alpha\\ne\\alpha$（$\\sigma\\in\\operatorname{Gal}(L/K)$）とする．$c$ は素体の元として $\\sigma$ で固定されるから $\\sigma^k(\\alpha)=c^k\\alpha$．$\\operatorname{Gal}(L/K)$ は素数位数 $n$ で $\\sigma\\ne1$ だから，$\\sigma$ はこれを生成する．$\\alpha\\notin K$ と $[L:K]$ が素数であることから $L=K(\\alpha)$．したがって $\\sigma^k(\\alpha)=\\alpha$ となるのは $\\sigma^k=1$，すなわち $n\\mid k$ のときに限る．$\\alpha\\ne0$ なので\n\\[c^k=1\\ (K\\text{ の中で})\\iff n\\mid k.\\qquad(\\text{ア})\\]\n\n(3) $K$ の標数が $0$ なら，（ア）から整数として $c^n=1$．$n$ は奇数なので $c=1$ となり，$c\\alpha\\ne\\alpha$ に反する．よって標数は素数 $p$ で，（ア）は「$c^k\\equiv1\\pmod p\\iff n\\mid k$」，すなわち $c$ の法 $p$ での位数がちょうど $n$ であることを意味する．とくに $p\\mid c^n-1$ である．\n\n(1) (3) により $p\\mid3^5-1=242=2\\cdot11^2$．$p=2$ なら $3\\alpha=\\alpha$ となり仮定に反するので $p=\\boldsymbol{11}$（$3^5=243=22\\cdot11+1$ で，$3$ の法 $11$ の位数は確かに $5$）．\n\n$\\alpha$ の共役は $\\sigma^k(\\alpha)=3^k\\alpha$（$k=0,\\dots,4$）の $5$ 個で，互いに異なる．$1,3,3^2,3^3,3^4$ は $\\mathbb F_{11}$ における $X^5-1$ の相異なる $5$ 根なので，$\\prod_{k=0}^4(X-3^k)=X^5-1$．$X$ を $X/\\alpha$ に替えて $\\alpha^5$ を掛けると，最小多項式は\n\\[\\prod_{k=0}^4(X-3^k\\alpha)=\\boldsymbol{X^5-\\alpha^5}\\]\nとなる．係数は $K$ に属するので $\\alpha^5\\in K$ である．\n\nこのような拡大は実際にある．$K=\\mathbb F_{11}(t)$（有理関数体），$\\alpha=\\sqrt[5]t$，$L=K(\\alpha)$ とすると，$X^5-t$ は既約で，$\\mathbb F_{11}$ は $1$ の原始5乗根 $3$ を含むので $L/K$ は5次ガロア拡大であり，$\\alpha\\mapsto3\\alpha$ がその自己同型を定める．\n\n(2) $\\alpha\\ne0$ なので $2\\alpha\\ne\\alpha$ はつねに成り立つ．(3) により $p\\mid2^5-1=31$ なので，標数は $\\boldsymbol{31}$（$K=\\mathbb F_{31}(t)$，$\\alpha=\\sqrt[5]t$ が例になる）．\n\n\\textbf{仮定について}　$c\\alpha\\ne\\alpha$ を仮定しないと，$c\\equiv1\\pmod p$ のとき $\\alpha$ と $c\\alpha=\\alpha$ は自明に共役で，何も結論できない．また $n=2$ では，標数 $0$ でも $\\alpha=\\sqrt2$，$c=-1$ が例になるので，(3) の「$n$ は奇数」は外せない．得られた拡大は，$1$ の $n$ 乗根を含む体の上で $n$ 乗根を添加するクンマー拡大である．"
    }
   ],
   "idea": {
-   "tex": "共役 $\\alpha,c\\alpha,c^2\\alpha,\\dots$ が巡回すること．積 $\\prod(X-c^k\\alpha)=X^n-\\alpha^n$．"
+   "tex": "$\\sigma(\\alpha)=c\\alpha$ なら $\\sigma^k(\\alpha)=c^k\\alpha$ である．$\\sigma^n=1$ から $(c^n-1)\\alpha=0$ となり，整数 $c^n-1$ が $K$ で $0$ にならなければならない．"
   },
   "methods": [],
   "tags": [
@@ -5760,7 +5760,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": true,
+    "sympy": false,
     "human": false
    },
    "verified": false
@@ -5773,23 +5773,23 @@
   "field": "AL-12",
   "level": 2,
   "minutes": 25,
-  "theme": "X^4-4X^2+16 の分解体は Q(√3,i)=Q(ζ12) でガロア群は (2,2) 型",
-  "topic": "X^4-4X^2+16 の分解体は Q(√3,i)=Q(ζ12) でガロア群は (2,2) 型",
+  "theme": "4次式の分解体と円分体",
+  "topic": "4次式の分解体と円分体",
   "statement": {
-   "tex": "$f(X)=X^4-4X^2+16\\in\\mathbf{Q}[X]$ とする．\n\\begin{enumerate}\n\\item $f$ の根が $\\pm\\sqrt3\\pm i$ であることを示し，$f$ が $\\mathbf{Q}$ 上既約で分解体が $\\mathbf{Q}(\\sqrt3,i)$ であることを示せ．\n\\item ガロア群とその元の $\\sqrt3,i$ への作用を求めよ．\n\\item 分解体の部分体をすべて求め，分解体が $\\mathbf{Q}(\\zeta_{12})$ と一致することを $\\sqrt3+i$ を用いて示せ．\n\\end{enumerate}"
+   "tex": "$f(X)=X^4-4X^2+16\\in\\mathbb Q[X]$ とする．\n\\begin{enumerate}\n\\item $f$ の根が $\\pm\\sqrt3\\pm i$（複号はすべての組合せ）であることを示し，$f$ が $\\mathbb Q$ 上既約で，分解体が $\\mathbb Q(\\sqrt3,i)$ であることを示せ．\n\\item ガロア群と，その元の $\\sqrt3,i$ への作用を求めよ．\n\\item 分解体の部分体をすべて求めよ．また，分解体が $\\mathbb Q(\\zeta_{12})$（$\\zeta_{12}=e^{2\\pi i/12}$）と一致することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $X^2=2\\pm2\\sqrt{-3}=(\\sqrt3\\pm i)^2$．有理根も有理係数 2 次因子もなく既約．$\\tfrac12((\\sqrt3+i)+(\\sqrt3-i))=\\sqrt3$ などで分解体は $\\mathbf{Q}(\\sqrt3,i)$．　(2) $\\{1,\\sigma,\\tau,\\sigma\\tau\\}$，$\\sigma:\\sqrt3\\mapsto-\\sqrt3,\\ i\\mapsto i$，$\\tau:\\sqrt3\\mapsto\\sqrt3,\\ i\\mapsto -i$．　(3) $\\mathbf{Q}(i)\\leftrightarrow\\{1,\\sigma\\}$，$\\mathbf{Q}(\\sqrt3)\\leftrightarrow\\{1,\\tau\\}$，$\\mathbf{Q}(\\sqrt{-3})\\leftrightarrow\\{1,\\sigma\\tau\\}$．$\\sqrt3+i=2\\zeta_{12}$ より一致．"
+   "tex": "(1) 証明 (2) $\\{1,\\sigma,\\tau,\\sigma\\tau\\}\\cong\\mathbb Z/2\\times\\mathbb Z/2$，$\\sigma:\\sqrt3\\mapsto-\\sqrt3,\\ i\\mapsto i$，$\\tau:\\sqrt3\\mapsto\\sqrt3,\\ i\\mapsto-i$ (3) $\\mathbb Q,\\ \\mathbb Q(\\sqrt3),\\ \\mathbb Q(i),\\ \\mathbb Q(\\sqrt{-3}),\\ \\mathbb Q(\\sqrt3,i)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "根を平方完成で求め，和と差から生成元を取り出す．"
+    "tex": "(1) $f(X)=(X^2-2)^2+12$ なので，根は $X^2=2\\pm2\\sqrt3\\,i$ をみたす．$(\\sqrt3\\pm i)^2=2\\pm2\\sqrt3\\,i$ だから，根は $\\pm\\sqrt3\\pm i$ の4個である．\n\n$\\alpha=\\sqrt3+i$ とおく．$\\alpha(\\sqrt3-i)=4$ から $\\sqrt3-i=\\frac4\\alpha\\in\\mathbb Q(\\alpha)$．和と差をとって $\\sqrt3,i\\in\\mathbb Q(\\alpha)$ となり，$\\mathbb Q(\\alpha)=\\mathbb Q(\\sqrt3,i)$．$\\mathbb Q(\\sqrt3)$ は2次拡大で，実数だけからなるので $i$ を含まない．よって $[\\mathbb Q(\\alpha):\\mathbb Q]=2\\cdot2=4$．$\\alpha$ の最小多項式は4次で $f$ を割り，$f$ は最高次の係数が $1$ の4次式だから，$f$ に等しい．したがって $f$ は既約である．根はすべて $\\mathbb Q(\\sqrt3,i)$ に入り，$\\alpha$ だけでこの体を生成するので，分解体は $\\mathbb Q(\\sqrt3,i)$．\n\n(2) 自己同型は $\\sqrt3\\mapsto\\pm\\sqrt3$，$i\\mapsto\\pm i$ の符号で決まるので，高々4個である．ガロア群の位数は $4$ なので，4通りすべてが現れる．よって $\\{1,\\sigma,\\tau,\\sigma\\tau\\}$ で，どの元も2乗すると $1$ だから，$\\boldsymbol{\\mathbb Z/2\\times\\mathbb Z/2}$ と同型である．\n\n(3) 部分群は $\\{1\\}$，位数 $2$ の $\\langle\\sigma\\rangle,\\langle\\tau\\rangle,\\langle\\sigma\\tau\\rangle$，全体の5個である．位数 $2$ の部分群の固定体は2次拡大で，$\\sigma$ は $i$ を，$\\tau$ は $\\sqrt3$ を，$\\sigma\\tau$ は $\\sqrt3\\,i=\\sqrt{-3}$ を固定するから，順に $\\mathbb Q(i),\\mathbb Q(\\sqrt3),\\mathbb Q(\\sqrt{-3})$．これに $\\mathbb Q$ と $\\mathbb Q(\\sqrt3,i)$ を加えた $\\boldsymbol5$ 個がすべてである．\n\n$\\zeta_{12}=\\cos30^\\circ+i\\sin30^\\circ=\\frac{\\sqrt3+i}2=\\frac\\alpha2$ なので，$\\mathbb Q(\\zeta_{12})=\\mathbb Q(\\alpha)=\\mathbb Q(\\sqrt3,i)$．"
    }
   ],
   "idea": {
-   "tex": "根を平方完成で求め，和と差から生成元を取り出す．"
+   "tex": "因数分解の可能性を1つずつ消す代わりに，根 $\\alpha=\\sqrt3+i$ の生成する体の次数を求める．次数が $4$ なら，$f$ は $\\alpha$ の最小多項式で，既約である．"
   },
   "methods": [],
   "tags": [
@@ -5961,23 +5961,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "環の自己同型群で独立性が崩れると不変環の対応が単射でなくなる例 F3[x]/(x^3)",
-  "topic": "環の自己同型群で独立性が崩れると不変環の対応が単射でなくなる例 F3[x]/(x^3)",
+  "theme": "可換環の自己同型群と不変元",
+  "topic": "可換環の自己同型群と不変元",
   "statement": {
-   "tex": "環 $B$ の有限自己同型群 $G$ の部分群 $H$ に対し $\\mathcal{F}(H)=\\{b\\in B\\mid\\sigma(b)=b\\ (\\forall\\sigma\\in H)\\}$ とおく．\n\\begin{enumerate}\n\\item 自己同型の 1 次独立性（$\\sum_\\sigma b_\\sigma\\sigma(x)=0\\ (\\forall x)$，$b_\\sigma\\in\\mathcal{F}(G)$ ならすべて $b_\\sigma=0$）が成り立てば $H_1\\ne H_2\\Rightarrow\\mathcal{F}(H_1)\\ne\\mathcal{F}(H_2)$ を示せ．\n\\item $B=\\mathbf{F}_3[x]/(x^3)$ で $\\sigma:x\\mapsto x+x^2$，$\\tau:x\\mapsto -x$ は自己同型で，$\\langle\\sigma\\rangle\\ne\\langle\\tau\\rangle$ だが $\\mathcal{F}(\\langle\\sigma\\rangle)=\\mathcal{F}(\\langle\\tau\\rangle)$ であることを示せ．\n\\item (2) の $G=\\langle\\sigma,\\tau\\rangle$ について 1 次独立性が成り立たないことを，具体的な関係式で示せ．\n\\end{enumerate}"
+   "tex": "$B$ を $1\\ne0$ の可換環，$\\Gamma$ を $B$ の有限個の自己同型からなる群とし，部分群 $H$ に対し $B^H=\\{b\\in B\\mid\\sigma(b)=b\\ (\\sigma\\in H)\\}$ とおく．「$b_\\sigma\\in B^\\Gamma$（$\\sigma\\in\\Gamma$）が，すべての $z\\in B$ で $\\displaystyle\\sum_{\\sigma\\in\\Gamma}b_\\sigma\\sigma(z)=0$ をみたすなら，すべての $b_\\sigma$ は $0$ である」という条件を (I) とする．\n\\begin{enumerate}\n\\item (I) が成り立つとき，$\\Gamma$ の部分群 $H_1\\ne H_2$ について，$B^{H_1}\\ne B^{H_2}$ であることを示せ．\n\\item $B$ が体なら，(I) が成り立つことを示せ．\n\\item $B=\\mathbb F_3[x]/(x^3)$ とし，$\\sigma,\\tau$ を，$\\sigma(x)=x+x^2$，$\\tau(x)=-x$ をみたす $B$ の自己同型とする．$\\sigma,\\tau$ の生成する群 $\\Gamma$ の位数を求め，$\\Gamma$ のすべての部分群 $H$ について，$B^H$ を求めよ．\n\\item (3) の $\\Gamma$ について，(I) が成り立たないことを示す関係式 $\\displaystyle\\sum_\\sigma b_\\sigma\\sigma(z)=0$ の例を1つ挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\tau\\in H_1\\setminus H_2$ をとり，$\\mathcal{F}(H_1)=\\mathcal{F}(H_2)$ なら $\\tau(\\mathrm{Tr}_{H_2}x)=\\mathrm{Tr}_{H_2}x$ から $\\sum_{\\eta\\in H_2}(\\tau\\eta-\\eta)=0$ が非自明な関係となり矛盾．　(2) $z=a+bx+cx^2$ に対し $\\sigma(z)-z=bx^2$，$\\tau(z)-z=-2bx=bx$ で，ともに不変環は $\\mathbf{F}_3+\\mathbf{F}_3x^2$．$\\sigma$ は位数 3，$\\tau$ は位数 2．　(3) $x^2\\sigma(z)-x^2z=bx^4=0$．係数 $\\pm x^2\\in\\mathcal{F}(G)$ で非自明．"
+   "tex": "(1)(2) 証明 (3) 位数 $6$．$H$ が単位元だけなら $B^H=B$，ほかの部分群ではすべて $B^H=\\{a+cx^2\\mid a,c\\in\\mathbb F_3\\}$ (4) 例：$x^2\\sigma(z)-x^2z=0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$(x+x^2)^3=0$ なので $\\sigma$ は well-defined．$G\\cong S_3$（$\\tau\\sigma\\tau^{-1}=\\sigma^{-1}$）．冪零元が係数に入るため独立性が崩れる．"
+    "tex": "(1) $B^{H_1}=B^{H_2}$ とする．$H_1\\ne H_2$ なので，必要なら番号を入れ替えて，$\\rho\\in H_1$，$\\rho\\notin H_2$ となる $\\rho$ がある．$z\\in B$ に対し，$s(z)=\\sum_{\\eta\\in H_2}\\eta(z)$ は $B^{H_2}=B^{H_1}$ に属するので，$\\rho(s(z))=s(z)$，すなわち\n\\[\\sum_{\\eta\\in H_2}(\\rho\\eta)(z)-\\sum_{\\eta\\in H_2}\\eta(z)=0.\\]\n$\\rho\\eta$（$\\eta\\in H_2$）は $H_2$ に属さず，互いに異なる．よって，これは係数が $\\pm1$ と $0$ の関係式で，$\\pm1\\in B^\\Gamma$ は $0$ でないので，(I) に反する．\n\n(2) $B$ を体とし，(I) が成り立たないとする．すべてが $0$ ではない係数 $b_\\sigma$ をもつ関係式のうち，$0$ でない係数の個数が最小のものを，$\\sum_{i=1}^mb_i\\sigma_i(z)=0$（$b_i\\ne0$，$\\sigma_i$ は互いに異なる，係数は $B$ の元でよいとする）とする．$m=1$ なら，$z=1$ として $b_1=0$ となり矛盾するので，$m\\ge2$．$\\sigma_1(w)\\ne\\sigma_2(w)$ となる $w\\in B$ をとる．$z$ を $wz$ に替えた式から，もとの式の $\\sigma_1(w)$ 倍を引くと\n\\[\\sum_{i=2}^mb_i\\{\\sigma_i(w)-\\sigma_1(w)\\}\\sigma_i(z)=0.\\]\n$i=2$ の係数は，$B$ が体なので $0$ でなく，$0$ でない係数の個数は $m-1$ 以下である．これは最小性に反する．\n\n(3) $z=a+bx+cx^2$（$a,b,c\\in\\mathbb F_3$）とする．$x^3=0$ から，$(x+x^2)^2=x^2$ なので\n\\[\\sigma(z)=a+bx+(b+c)x^2,\\qquad\\tau(z)=a-bx+cx^2.\\]\nよって，$\\sigma^k(x)=x+kx^2$ で，$\\sigma$ の位数は $3$，$\\tau$ の位数は $2$．$\\tau\\sigma\\tau(x)=\\tau(\\sigma(-x))=\\tau(-x-x^2)=x-x^2=\\sigma^{-1}(x)$ なので，$\\tau\\sigma\\tau=\\sigma^{-1}$．したがって，$\\Gamma$ の元は $\\sigma^k,\\sigma^k\\tau$（$k=0,1,2$）で，$\\sigma^k(x)=x+kx^2$，$\\sigma^k\\tau(x)=-x-kx^2$ は互いに異なるから，位数は $\\boldsymbol6$ である．\n\n$x^2$ は $\\sigma,\\tau$ で動かないので，$\\{a+cx^2\\}$ の元は $\\Gamma$ のどの元でも動かない．$\\Gamma$ の単位元でない元は，$\\sigma^k$（$k=1,2$）か $\\sigma^k\\tau$ で\n\\[\\sigma^k(z)-z=kbx^2,\\qquad\\sigma^k\\tau(z)-z=-2bx-kbx^2=bx-kbx^2\\]\nだから，どの元についても，$z$ が動かないのは $b=0$ のときに限る．よって，$\\boldsymbol{B^{\\{1\\}}=B}$ で，単位元以外の元を含む部分群ではすべて，$\\boldsymbol{B^H=\\{a+cx^2\\mid a,c\\in\\mathbb F_3\\}}$ である．\n\n(4) $x^2\\in B^\\Gamma$ で，(3) から $x^2\\{\\sigma(z)-z\\}=bx^4=0$．よって，すべての $z\\in B$ で\n\\[\\boldsymbol{x^2\\sigma(z)-x^2z=0}\\]\nが成り立つ．$x^2\\ne0$ なので，(I) は成り立たない．"
    }
   ],
   "idea": {
-   "tex": "$(x+x^2)^3=0$ なので $\\sigma$ は well-defined．$G\\cong S_3$（$\\tau\\sigma\\tau^{-1}=\\sigma^{-1}$）．冪零元が係数に入るため独立性が崩れる．"
+   "tex": "(1) では，$H_2$ の元で移したものの和 $\\sum_{\\eta\\in H_2}\\eta(z)$ が $B^{H_2}$ に属することを使う．$B^{H_1}=B^{H_2}$ なら，これは $H_1$ の元でも動かない．"
   },
   "methods": [],
   "tags": [
@@ -6478,23 +6478,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "19 次円分体の 3 次部分体の最小多項式と素数の分解",
-  "topic": "19 次円分体の 3 次部分体の最小多項式と素数の分解",
+  "theme": "1の19乗根の和と素数",
+  "topic": "1の19乗根の和と素数",
   "statement": {
-   "tex": "$\\zeta=e^{2\\pi i/19}$，$H=\\{1,7,8,11,12,18\\}\\subset(\\mathbb Z/19)^\\times$ とし，$\\eta=\\sum_{h\\in H}\\zeta^h=2\\left(\\cos\\frac{2\\pi}{19}+\\cos\\frac{14\\pi}{19}+\\cos\\frac{16\\pi}{19}\\right)$，$F=\\mathbb Q(\\eta)$ とおく．\n\\begin{enumerate}\n  \\item $H$ は $(\\mathbb Z/19)^\\times$ の 3 乗元全体であることを示し，$\\eta$ の最小多項式を求めよ．$F/\\mathbb Q$ は 3 次巡回拡大であることを示せ．\n  \\item 素数 $p\\neq19$ が $F$ で完全分解することと $p$ が $19$ を法として 3 乗剰余であることが同値であることを示せ．\n  \\item $100$ 未満で $F$ において完全分解する素数をすべて求めよ．\n\\end{enumerate}"
+   "tex": "$\\zeta=e^{2\\pi i/19}$ とし，$H$ を，$(\\mathbb Z/19\\mathbb Z)^\\times$ の元の3乗の全体とする．$\\eta=\\displaystyle\\sum_{h\\in H}\\zeta^h$ とし，$f(x)$ を $\\eta$ の $\\mathbb Q$ 上の最小多項式とする．$\\zeta,\\zeta^2,\\dots,\\zeta^{18}$ が $\\mathbb Q$ 上1次独立であることを用いてよい．\n\\begin{enumerate}\n\\item $H$ を求め，$f(x)=x^3+x^2-6x-7$ であることを示せ．\n\\item $p$ を $19$ と異なる素数とする．合同式 $f(x)\\equiv0\\pmod p$ が整数解をもつための必要十分条件は，$p$ が $19$ を法としてある整数の3乗と合同であることを示せ．$f(x)$ の判別式が $19^2$ であることを用いてよい．\n\\item $100$ 未満の素数 $p$ で，$f(x)\\equiv0\\pmod p$ が整数解をもつものをすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $X^3+X^2-6X-7$（判別式 $19^2$）　(2) $p$ の Frobenius は $p\\bmod19$ の像で，$\\mathrm{Gal}(F/\\mathbb Q)\\cong(\\mathbb Z/19)^\\times/H$ において自明 $\\iff p\\in H$　(3) $7,11,31,37,83$"
+   "tex": "(1) $H=\\{1,7,8,11,12,18\\}$，証明 (2) 証明 (3) $7,11,19,31,37,83$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$F$ は $\\mathbb Q(\\zeta)$ の $H$ による固定体．$p\\nmid19$ は不分岐で，分解の様子は $(\\mathbb Z/19)^\\times/H$ における $p$ の位数で決まる．$p\\bmod19\\in H$ を調べると $7,11,31\\equiv12,37\\equiv18,83\\equiv7$．"
+    "tex": "(1) $(\\mathbb Z/19\\mathbb Z)^\\times$ は位数 $18$ の巡回群なので，3乗の全体 $H$ は位数 $6$ の部分群である．$1^3=1$，$2^3=8$，$3^3\\equiv8$，$4^3\\equiv7$，$5^3\\equiv11$，$8^3=512\\equiv18$，$10^3=1000\\equiv12$ から，$\\boldsymbol{H=\\{1,7,8,11,12,18\\}}$．ほかの剰余類は $2H=\\{2,3,5,14,16,17\\}$，$4H=\\{4,6,9,10,13,15\\}$ で，対応する $\\zeta$ のべきの和を $\\eta_0=\\eta,\\eta_1,\\eta_2$ とする．$\\sigma_a:\\zeta\\mapsto\\zeta^a$ とすると，$\\sigma_2$ は $\\eta_0\\to\\eta_1\\to\\eta_2\\to\\eta_0$ と移す（$8\\in H$）．$\\zeta$ のべきの1次独立性から3つは異なり，$\\eta$ の共役はこの3つなので，$f(x)=(x-\\eta_0)(x-\\eta_1)(x-\\eta_2)$ である．\n\n$\\eta_0+\\eta_1+\\eta_2=\\sum_{k=1}^{18}\\zeta^k=-1$．\n\n$\\eta_0\\eta_1=\\sum_{u\\in H}\\sum_{h\\in H}\\zeta^{h(1+2u)}$ で，$u=1,7,8,11,12,18$ のとき $1+2u\\equiv3,15,17,4,6,18$ だから，$\\eta_0\\eta_1=\\eta_0+2\\eta_1+3\\eta_2$．$\\sigma_2$ を使って，$\\eta_1\\eta_2=\\eta_1+2\\eta_2+3\\eta_0$，$\\eta_2\\eta_0=\\eta_2+2\\eta_0+3\\eta_1$．和は $6(\\eta_0+\\eta_1+\\eta_2)=-6$．\n\n$\\eta_0^2=\\sum_{u\\in H}\\sum_{h\\in H}\\zeta^{h(1+u)}$ で，$1+u\\equiv2,8,9,12,13,0$ だから，$\\eta_0^2=\\eta_1+2\\eta_0+2\\eta_2+6$．$\\sigma_4$ を使って $\\eta_2^2=\\eta_0+2\\eta_2+2\\eta_1+6$．よって\n\\[\\eta_0\\eta_1\\eta_2=\\eta_2\\eta_0+2\\eta_1\\eta_2+3\\eta_2^2=11(\\eta_0+\\eta_1+\\eta_2)+18=7.\\]\nしたがって $f(x)=x^3+x^2-6x-7$．\n\n(2) $p$ 個の元からなる体を $\\mathbb F_p$，その代数閉包を $\\overline{\\mathbb F}$ とし，$z\\in\\overline{\\mathbb F}$ を $1$ の原始 $19$ 乗根とする（$p\\ne19$ だから，このような $z$ が存在する）．$\\zeta\\mapsto z$ により環準同型 $\\mathbb Z[\\zeta]\\to\\overline{\\mathbb F}$ が定まる．$\\eta_0,\\eta_1,\\eta_2$ の像を $e_0,e_1,e_2$ とすると，$\\overline{\\mathbb F}$ で $f(x)=(x-e_0)(x-e_1)(x-e_2)$．判別式 $19^2$ は $p$ の倍数でないので，$e_0,e_1,e_2$ は互いに異なる．\n\n$w\\in\\overline{\\mathbb F}$ が $\\mathbb F_p$ に属することは，$w^p=w$ と同値である．$p$ 乗する写像は和と積を保ち，$z$ を $z^p$ に写すので，$e_0,e_1,e_2$ を，$\\sigma_p$ が $\\eta_0,\\eta_1,\\eta_2$ を移すのと同じように移す．$19$ を法として $p\\in H$ なら，3つとも動かず，すべて $\\mathbb F_p$ に属する．$p\\notin H$ なら，3つは巡回して移るので，どれも $\\mathbb F_p$ に属さない．よって，解をもつことは，$p$ が $19$ を法として $H$ の元，すなわち3乗と合同であることと同値である．\n\n(3) $p=19$ のとき，$f(6)=216+36-36-7=209=11\\cdot19$ なので，解をもつ．$p\\ne19$ のとき，(2) から，$19$ で割った余りが $1,7,8,11,12,18$ のどれかである素数を選べばよい．$100$ 未満で，余り $1$ は $1,20,39,58,77,96$，余り $7$ は $7,26,45,64,83$，余り $8$ は $8,27,46,65,84$，余り $11$ は $11,30,49,68,87$，余り $12$ は $12,31,50,69,88$，余り $18$ は $18,37,56,75,94$ で，このうち素数は $7,83,11,31,37$ である．よって，$\\boldsymbol{7,11,19,31,37,83}$．"
    }
   ],
   "idea": {
-   "tex": "$F$ は $\\mathbb Q(\\zeta)$ の $H$ による固定体．$p\\nmid19$ は不分岐で，分解の様子は $(\\mathbb Z/19)^\\times/H$ における $p$ の位数で決まる．$p\\bmod19\\in H$ を調べると $7,11,31\\equiv12,37\\equiv18,83\\equiv7$．"
+   "tex": "$\\eta$ の共役は，$H$ の剰余類ごとの $\\zeta$ のべきの和である．$p$ を法として考えると，$p$ 乗する写像が3つの共役を入れかえ，$p\\in H$ のときだけ，どれも動かさない．"
   },
   "methods": [],
   "tags": [
@@ -6619,23 +6619,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "Artin-Schreier 多項式の還元を用いたガロア群 S_p の判定",
-  "topic": "Artin-Schreier 多項式の還元を用いたガロア群 S_p の判定",
+  "theme": "標数 $p$ への還元とガロア群",
+  "topic": "標数 $p$ への還元とガロア群",
   "statement": {
-   "tex": "素数 $p$ を固定する．\n\\begin{enumerate}\n  \\item 標数 $p$ の体 $F$ と $c\\in F\\setminus\\{a^p-a\\mid a\\in F\\}$ に対し，$X^p-X-c$ は既約で，根 $x$ について $F(x)/F$ は位数 $p$ の巡回拡大であることを示せ．\n  \\item $Q(X)=X^5-6X-1$ のガロア群が $S_5$ であることを示せ．\n  \\item $X^5-X-1$ は $\\bmod 5$ で (1) の形だが，(2) と同じ論法がそのままでは使えない理由を述べよ．\n\\end{enumerate}"
+   "tex": "整数係数でモニックな5次式 $h$ を素数 $p$ を法として既約因子に分解したとき，重複する因子がなく，因子の次数が $n_1,\\dots,n_r$ なら，$h$ の $\\mathbb Q$ 上のガロア群は，5つの解の置換として，長さ $n_1,\\dots,n_r$ の互いに素な巡回置換の積となる元を含む．このことを用いてよい．\n\\begin{enumerate}\n\\item $p$ を素数，$F$ を標数 $p$ の体とし，$c\\in F$ は，どの $a\\in F$ についても $a^p-a$ と等しくないとする．$X^p-X-c$ は $F$ 上既約であることを示せ．また，解の1つを $x$ とするとき，$F(x)/F$ は位数 $p$ の巡回群をガロア群とするガロア拡大であることを示せ．\n\\item $X^5-6X-1$ の $\\mathbb Q$ 上のガロア群を求めよ．\n\\item $X^5-X-1$ の実数解の個数と，$\\mathbb Q$ 上のガロア群を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 根は $x+i$（$i\\in\\mathbb F_p$）で $\\sigma:x\\mapsto x+1$ が生成；因子の根の和を見て既約性　(2) $Q\\equiv X^5-X-1\\pmod5$ は既約で $5$ 巡回置換を含み，実根が 3 個で互換（複素共役）を含むので $S_5$　(3) $X^5-X-1$ の実根は 1 個で，複素共役は 2 つの互換の積となり互換が得られない"
+   "tex": "(1) 証明 (2) $S_5$ (3) 実数解は $1$ 個，ガロア群は $S_5$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$Q'(x)=5x^4-6$ の零点 $\\pm(6/5)^{1/4}$ で $Q$ の値が正・負となり実根は 3 個．$S_p$ は $p$ 巡回置換と互換で生成される．"
+    "tex": "(1) $x$ を（代数閉包の中の）解とすると，$i\\in\\mathbb F_p$ に対し $(x+i)^p-(x+i)=x^p-x+i^p-i=c$ なので，解は $x,x+1,\\dots,x+p-1$ の $p$ 個で，互いに異なる．$c$ についての仮定から $x\\notin F$．\n\n$X^p-X-c$ が $F$ 上で，次数 $m$（$0<m<p$）の因子 $g$ をもつとする．$g$ の解は $x+i$ の形の $m$ 個で，その和は $mx+j$（$j\\in\\mathbb F_p$）である．これは $g$ の係数の符号を変えたものだから $F$ に入り，$F$ の中で $m\\ne0$ なので，$x\\in F$ となって矛盾する．よって，$X^p-X-c$ は既約である．\n\n$F(x)$ はすべての解を含み，解は互いに異なるので，$F(x)/F$ はガロア拡大で，次数は $p$ である．位数が素数 $p$ の群は巡回群なので，ガロア群は位数 $p$ の巡回群である（$x\\mapsto x+1$ が生成する）．\n\n(2) $h(X)=X^5-6X-1$ とする．5を法とすると $X^5-X-1$ で，$a\\in\\mathbb F_5$ では $a^5-a=0\\ne1$ だから，(1) により既約である．よって，ガロア群 $G$ は5次の巡回置換を含む．また，$h$ は $\\mathbb Q$ 上でも既約なので，重解をもたない．\n\n$h(-2)=-21<0$，$h(-1)=4>0$，$h(0)=-1<0$，$h(2)=19>0$ なので，実数解は $3$ 個以上ある．$h'(X)=5X^4-6$ の実数の零点は $2$ 個なので，ロルの定理から $3$ 個以下である．よって，実数解は $3$ 個，虚数解は互いに共役な $2$ 個で，複素共役は，虚数解だけを入れかえる互換として $G$ に入る．\n\n5次の巡回置換 $\\sigma$ と互換 $(a\\ b)$ があるとする．$\\sigma^k(a)=b$ となる $k$ があり，$\\sigma^k$ も5次の巡回置換なので，番号を付けかえて，$\\sigma^k=(1\\ 2\\ 3\\ 4\\ 5)$，互換を $(1\\ 2)$ としてよい．共役をとると $(2\\ 3),(3\\ 4),(4\\ 5)$ も得られ，これらは $S_5$ を生成する．これを（＊）とする．よって $G=\\boldsymbol{S_5}$．\n\n(3) $h(X)=X^5-X-1$ とする．$h'(X)=5X^4-1$ の実数の零点は $\\pm s$（$s=5^{-1/4}$）で，極大値は $h(-s)=-s^5+s-1=\\frac45s-1<0$．よって，実数解は $X>s$ にある $\\boldsymbol1$ 個だけである（このため，複素共役は互換2つの積で，(2) のように互換を得ることはできない）．\n\n5を法とすると，(1) から $h$ は既約なので，ガロア群 $G$ は5次の巡回置換を含む．2を法とすると\n\\[X^5-X-1=X^5+X+1=(X^2+X+1)(X^3+X^2+1).\\]\n右辺の因子は，どちらも $\\mathbb F_2$ に解をもたない2次式と3次式なので既約で，互いに異なる．よって，$G$ は，長さ $2$ と $3$ の互いに素な巡回置換の積 $\\tau$ を含む．$\\tau^3$ は互換なので，（＊）から $G=\\boldsymbol{S_5}$．"
    }
   ],
   "idea": {
-   "tex": "$Q'(x)=5x^4-6$ の零点 $\\pm(6/5)^{1/4}$ で $Q$ の値が正・負となり実根は 3 個．$S_p$ は $p$ 巡回置換と互換で生成される．"
+   "tex": "5次の巡回置換と互換があれば，$S_5$ 全体が生成される．5次の巡回置換は，5を法とした既約性から得られる．互換は，(2) では複素共役から得られるが，(3) では複素共役が互換になるとは限らないので，ほかの素数を法とする分解を使う．"
   },
   "methods": [],
   "tags": [
@@ -6995,23 +6995,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "符号付き置換群 B2 による有理関数体の不変体",
-  "topic": "符号付き置換群 B2 による有理関数体の不変体",
+  "theme": "$\\mathbb C(x,y)$ の部分体 $\\mathbb C(x^2+y^2,x^2y^2)$",
+  "topic": "$\\mathbb C(x,y)$ の部分体 $\\mathbb C(x^2+y^2,x^2y^2)$",
   "statement": {
-   "tex": "$E=\\mathbb{C}(x,y)$，$F=\\mathbb{C}(x^2+y^2,\\ x^2y^2)$ とする．\n\\begin{enumerate}\n\\item $E/F$ がガロア拡大でガロア群が位数 8 の二面体群であることを示せ．\n\\item 符号変化のみからなる部分群の固定体を求め，それが $F$ 上ガロアで次数 2 であることを示せ．\n\\item $[E:K]=2$ となる中間体 $K$ の個数を求めよ．\n\\end{enumerate}"
+   "tex": "$E=\\mathbb C(x,y)$ を2変数の有理関数体とし，$F=\\mathbb C(x^2+y^2,\\ x^2y^2)$ とする．\n\\begin{enumerate}\n\\item $E/F$ はガロア拡大で，そのガロア群 $G$ は位数 $8$ であることを示せ．また，$G$ は可換でないことを示せ．\n\\item $F\\subset K\\subset E$，$[K:F]=2$ となる体 $K$ をすべて求め，それぞれを $F(\\delta)$ の形で表せ．\n\\item $F\\subset K\\subset E$，$[E:K]=2$ となる体 $K$ をすべて求め，それぞれを $\\mathbb C(u,v)$ の形で表せ．また，そのうち $F$ のガロア拡大であるものを求めよ．\n\\item 複素数 $c$ について，$E=F(x+cy)$ となるための $c$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $G=\\langle(x,y)\\mapsto(y,x),\\ (x,y)\\mapsto(-x,y)\\rangle$ は位数 8 の二面体群で $F\\subset E^G$．$x$ は $F$ 上 $t^4-st^2+p$ の根，$y^2=s-x^2$ より $[E:F]\\le8=[E:E^G]$，よって $F=E^G$．　(2) 固定体 $\\mathbb{C}(x^2,y^2)$，正規部分群（指数 2）に対応．　(3) 位数 2 の部分群は 5 個で 5．"
+   "tex": "(1) 証明 (2) $F(xy)$，$F(x^2-y^2)$，$F\\bigl(xy(x^2-y^2)\\bigr)$ (3) $\\mathbb C(x^2,y)$，$\\mathbb C(x,y^2)$，$\\mathbb C(x+y,xy)$，$\\mathbb C(x-y,xy)$，$\\mathbb C(x^2,xy)$．ガロア拡大は $\\mathbb C(x^2,xy)$ だけ (4) $c\\ne0,1,-1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "アルティンの定理と次数の上からの評価で不変体を決定．"
+    "tex": "(1) $x\\mapsto\\pm x,\\ y\\mapsto\\pm y$ と $x\\mapsto\\pm y,\\ y\\mapsto\\pm x$（符号は独立にとる）の8個は，$E$ の $\\mathbb C$ 上の自己同型で，合成で閉じた群 $G$ をなし，$x^2+y^2,\\ x^2y^2$ を動かさない．よって，$F$ は $G$ の固定体 $E^G$ に含まれ，$[E:E^G]=8$ である．一方，$x$ は $T^4-(x^2+y^2)T^2+x^2y^2$ の根で，$y$ は $T^2-(x^2+y^2)+x^2$ の根だから，$[E:F]\\le4\\cdot2=8$．よって $F=E^G$ で，$E/F$ はガロア拡大，ガロア群は $G$ である．$\\sigma:x\\mapsto-x,\\ y\\mapsto y$ と $\\tau:x\\mapsto y,\\ y\\mapsto x$ について，$\\sigma\\tau(x)=y$，$\\tau\\sigma(x)=-y$ なので，$G$ は可換でない．\n\n(2) $K$ は $G$ の位数 $4$ の部分群 $H$ に対応する．$H$ は指数 $2$ なので正規で，$G/H$ は可換だから，$G$ の元の2乗と交換子を含む．$\\rho:x\\mapsto y,\\ y\\mapsto-x$ の2乗は $\\varepsilon:x\\mapsto-x,\\ y\\mapsto-y$ なので，$\\varepsilon\\in H$．$\\varepsilon$ は $G$ の中心に属し，$G/\\langle\\varepsilon\\rangle$ は位数 $4$ で，$\\sigma,\\tau$ の類は2乗が $1$ で異なるから，$(\\mathbb Z/2\\mathbb Z)^2$ と同型である．よって，$H$ は $3$ 個ある．\n\n$xy$ は $\\sigma$ で符号が変わり，$\\tau$ で変わらない．$x^2-y^2$ は $\\sigma$ で変わらず，$\\tau$ で符号が変わる．これらの2乗 $x^2y^2$，$(x^2+y^2)^2-4x^2y^2$ は $F$ に属し，$xy(x^2-y^2)$ の2乗も $F$ に属する．3つとも $G$ のある元で符号が変わるので $F$ に属さず，$F$ 上の次数は $2$．$\\sigma,\\tau$ での符号の変わり方が異なるので，生成する体は異なる．よって，求める体は $\\boldsymbol{F(xy),\\ F(x^2-y^2),\\ F\\bigl(xy(x^2-y^2)\\bigr)}$ である．\n\n(3) $K$ は，$G$ の位数 $2$ の元に対応する．それは，$x\\mapsto-x$ だけ，$y\\mapsto-y$ だけ，$\\tau$，$x\\mapsto-y,\\ y\\mapsto-x$，$\\varepsilon$ の5個で，残りの2個 $\\rho,\\rho^{-1}$ の位数は $4$ である．それぞれの元は，順に\n\\[\\boldsymbol{\\mathbb C(x^2,y),\\quad\\mathbb C(x,y^2),\\quad\\mathbb C(x+y,xy),\\quad\\mathbb C(x-y,xy),\\quad\\mathbb C(x^2,xy)}\\]\nの元を動かさない．どの体 $K$ でも $E$ は $K$ に $x$ か $y$ を加えたもので，それは $K$ の元を係数とする2次式の根である（3番目では $T^2-(x+y)T+xy$，4番目では $x$ が $T^2-(x-y)T-xy$，5番目では $y=\\frac{xy}x$ なので $x$ だけを加えればよい）から $[E:K]\\le2$．$K$ は対応する固定体に含まれ，固定体の上の次数は $2$ なので，$K$ は固定体に等しい．\n\n$K/F$ がガロア拡大であることは，対応する位数 $2$ の部分群が正規，すなわち，その元が $G$ の中心に属することと同値である．$x\\mapsto-x$ だけ，$y\\mapsto-y$ だけは，$\\tau$ で共役であり，$\\tau$ と $x\\mapsto-y,\\ y\\mapsto-x$ は，$\\sigma$ で共役なので，中心に属さない．$\\varepsilon$ は中心に属する．よって，$\\boldsymbol{\\mathbb C(x^2,xy)}$ \\textbf{だけ}である．\n\n(4) $E=F(x+cy)$ は，$x+cy$ を動かさない $G$ の元が恒等写像だけであることと同値である．$G$ の元による $x+cy$ の像は，$\\pm x\\pm cy$，$\\pm y\\pm cx$ である．前の4つのうち，恒等写像以外で $x+cy$ に等しいものがあるのは，$c=0$ のときに限る．$\\pm y\\pm cx=x+cy$ となるのは，$\\pm c=1$ で，$c=\\pm1$（符号は同じ）のとき，すなわち $c=1$ か $c=-1$ のときに限り，そのとき実際にある．よって，条件は $\\boldsymbol{c\\ne0,1,-1}$ である．"
    }
   ],
   "idea": {
-   "tex": "アルティンの定理と次数の上からの評価で不変体を決定．"
+   "tex": "$x,y$ の符号を変える操作と，$x,y$ の入れ替えは，どれも $F$ の元を動かさない．中間体は，この8個の自己同型のなす群の部分群と対応する．"
   },
   "methods": [],
   "tags": [
@@ -7418,23 +7418,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\mathbb F_3(t)$ 上 $x^8-t$ の分解体は $\\mathbb F_9(t^{1/8})$，ガロア群は半二面体群 $SD_{16}$；$x^6-t=(x^2-t^{1/3})^3$ は非分離で自己同型群 $\\mathbb Z/2$",
-  "topic": "$\\mathbb F_3(t)$ 上 $x^8-t$ の分解体は $\\mathbb F_9(t^{1/8})$，ガロア群は半二面体群 $SD_{16}$；$x^6-t=(x^2-t^{1/3})^3$ は非分離で自己同型群 $\\mathbb Z/2$",
+  "theme": "標数 $3$ の有理関数体の上の $x^8-t$ と $x^6-t$",
+  "topic": "標数 $3$ の有理関数体の上の $x^8-t$ と $x^6-t$",
   "statement": {
-   "tex": "$F=\\mathbb F_3(t)$ とする．\n\\begin{enumerate}\n  \\item $x^8-t$ の分解体 $L$ を求め，$[L:F]$ を計算せよ．\n  \\item $\\mathrm{Gal}(L/F)$ を生成元と関係式で表し，同型類を決定せよ．\n  \\item $x^6-t$ の分解体 $M$ について $[M:F]$ と $\\mathrm{Aut}(M/F)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$F=\\mathbb F_3(t)$（$t$ は変数）とし，$F$ の代数閉包の中で考える．$\\zeta$ を $\\mathbb F_9$ の乗法群の生成元とし，$u$ を $u^8=t$ となる元とする．\n\\begin{enumerate}\n\\item $F$ 上の $x^8-t$ の分解体は $L=F(\\zeta,u)$ であることと，$[L:F]=16$ であることを示せ．\n\\item $L$ の $F$ 上のガロア群 $G$ は，$\\sigma(u)=\\zeta u$，$\\sigma(\\zeta)=\\zeta$ となる $\\sigma$ と，$\\tau(u)=u$，$\\tau(\\zeta)=\\zeta^3$ となる $\\tau$ で生成されることを示し，$\\tau\\sigma\\tau^{-1}$ を $\\sigma$ で表せ．\n\\item $L$ に含まれる $F$ の2次拡大体をすべて求めよ．また，それぞれの2次拡大体 $E$ について，$L$ の $E$ 上のガロア群が，巡回群，正方形の合同変換群，四元数群 $\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ のどれと同型かを答えよ．\n\\item $M$ を，$F$ 上の $x^6-t$ の分解体とする．$[M:F]$，$F$ の元を動かさない $M$ の自己同型の個数，$F$ 上分離的な $M$ の元の全体のなす体を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $L=\\mathbb F_9(u)$，$u^8=t$；$[L:F]=16$　(2) $\\sigma(u)=\\zeta u$（$\\zeta$ は $\\mathbb F_9$ の原始 8 乗根），$\\tau$ は $\\mathbb F_9$ のフロベニウスで $u$ を固定；$\\sigma^8=\\tau^2=1$，$\\tau\\sigma\\tau=\\sigma^3$ で $SD_{16}$　(3) $x^6-t=(x^2-s)^3$，$s^3=t$；$M=F(v)$，$v^6=t$，$[M:F]=6$，$\\mathrm{Aut}(M/F)=\\{v\\mapsto\\pm v\\}\\cong\\mathbb Z/2$"
+   "tex": "(1) 証明 (2) 証明，$\\sigma^3$ (3) $F(\\zeta^2)$：巡回群，$F(u^4)$：正方形の合同変換群，$F(\\zeta^2u^4)$：四元数群 (4) $6$，$2$ 個，$v^6=t$ となる $v$ による $F(v^3)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x^8-t$ はアイゼンシュタインで既約，根の比が $\\zeta$ なので $\\mathbb F_9\\subset L$．標数 3 では $x^{3m}-t$ は 3 乗になる．"
+    "tex": "$\\zeta$ の位数は $8$ なので，$\\zeta^4=-1$ である．$[\\mathbb F_9(t):F]=2$ である．\n\n(1) $x^8-t$ の根は $\\zeta^iu$（$0\\le i\\le7$）の8個なので，分解体は $F(u,\\zeta u)=F(\\zeta,u)=L$ である．$t$ は $\\mathbb F_9[t]$ の素元なので，アイゼンシュタインの定理から，$x^8-t$ は $\\mathbb F_9(t)$ 上既約である．$L=\\mathbb F_9(t)(u)$ なので，$[L:F]=8\\cdot2=16$ である．\n\n(2) $x^8-t$ は異なる8個の根をもつので，$L$ は $F$ のガロア拡大で，$|G|=16$ である．$\\rho\\in G$ は，$\\rho(\\zeta)\\in\\{\\zeta,\\zeta^3\\}$（$\\mathbb F_9$ の $\\mathbb F_3$ 上の自己同型は2つ）と $\\rho(u)\\in\\{\\zeta^iu\\}$ で決まり，組は $16$ 通りなので，すべての組が現れる．よって，$\\sigma,\\tau$ があり，$\\sigma^i\\tau^j$（$0\\le i\\le7$，$j=0,1$）は $16$ 個の異なる元なので，$G$ は $\\sigma,\\tau$ で生成される．$\\tau^{-1}=\\tau$ で，$\\tau\\sigma\\tau(u)=\\tau(\\zeta u)=\\zeta^3u$，$\\tau\\sigma\\tau(\\zeta)=\\zeta$ なので，$\\tau\\sigma\\tau^{-1}=\\boldsymbol{\\sigma^3}$ である．\n\n(3) $F$ の2次拡大体は，$G$ の指数 $2$ の部分群 $H$ と対応する．$H$ は，$G$ から $\\{\\pm1\\}$ への全射準同型の核で，準同型は $\\sigma,\\tau$ の行き先で決まるので，高々3つである．一方，$\\sigma(\\zeta^2)=\\zeta^2$，$\\tau(\\zeta^2)=\\zeta^6=-\\zeta^2$，$\\sigma(u^4)=\\zeta^4u^4=-u^4$，$\\tau(u^4)=u^4$ なので，$\\zeta^2,u^4,\\zeta^2u^4$ は $F$ に属さず，その2乗 $-1,t,-t$ は $F$ に属する．$F(\\zeta^2),F(u^4),F(\\zeta^2u^4)$ は，動かさない元の全体が異なる（以下）ので，2次拡大体はこの3つである．\n\n$\\boldsymbol{F(\\zeta^2)}$：$\\sigma$ で動かないので，部分群は位数 $8$ の $\\langle\\sigma\\rangle$ で，\\textbf{巡回群}である．\n\n$\\boldsymbol{F(u^4)}$：$\\sigma^2$ と $\\tau$ で動かないので，部分群は，位数 $4$ の $\\sigma^2$ と位数 $2$ の $\\tau$ で生成される．$\\tau\\sigma^2\\tau^{-1}=\\sigma^6=(\\sigma^2)^{-1}$ なので，\\textbf{正方形の合同変換群}である．\n\n$\\boldsymbol{F(\\zeta^2u^4)}$：$\\sigma^2$ と $\\sigma\\tau$ で動かない（$\\sigma\\tau(\\zeta^2u^4)=\\sigma(-\\zeta^2u^4)=\\zeta^2u^4$）．$\\alpha=\\sigma^2$，$\\beta=\\sigma\\tau$ とすると，$\\beta^2=\\sigma\\tau\\sigma\\tau=\\sigma\\sigma^3=\\sigma^4=\\alpha^2$ で，$\\alpha^2$ の位数は $2$ である．$\\beta\\alpha\\beta^{-1}=\\sigma\\sigma^6\\sigma^{-1}=\\sigma^6=\\alpha^{-1}$ なので，$\\alpha\\mapsto i$，$\\beta\\mapsto j$ により，\\textbf{四元数群}と同型である．\n\n(4) $v^6=t$ となる $v$ をとると，標数 $3$ なので，$x^6-t=x^6-v^6=(x^2-v^2)^3=(x-v)^3(x+v)^3$ である．よって，$M=F(v)$ である．アイゼンシュタインの定理から $x^6-t$ は $F$ 上既約なので，$[M:F]=\\boldsymbol6$ である．$F$ の元を動かさない自己同型は，$v$ を $x^6-t$ の根 $\\pm v$ に移すもので，$\\boldsymbol2$ \\textbf{個}である．\n\n分離的な元の全体のなす体を $M_s$ とする．$(v^3)^2=t$ で，$x^2-t$ は異なる2つの根をもつので，$F(v^3)\\subset M_s$ で，$[F(v^3):F]=2$ である．$[M:F(v^3)]=3$ なので，$M_s$ は $F(v^3)$ か $M$ である．$v$ の最小多項式 $x^6-t$ は重根をもつので，$v\\notin M_s$ である．よって，$M_s=\\boldsymbol{F(v^3)}$ である．"
    }
   ],
   "idea": {
-   "tex": "$x^8-t$ はアイゼンシュタインで既約，根の比が $\\zeta$ なので $\\mathbb F_9\\subset L$．標数 3 では $x^{3m}-t$ は 3 乗になる．"
+   "tex": "(1) では，$x^8-t$ が $\\mathbb F_9(t)$ 上でも既約であることを示す．(3) では，$2$ 次拡大体を，それを動かさない $G$ の部分群と対応させ，部分群の元の位数を調べる．(4) では，$x^6-t$ を3乗の形に直す．"
   },
   "methods": [],
   "tags": [
@@ -7700,23 +7700,23 @@
   "field": "AL-12",
   "level": 4,
   "minutes": 35,
-  "theme": "$x^4+8x+12$ のガロア群は $A_4$：判別式 $576^2$，分解 3 次式 $y^3-48y-64$ は既約",
-  "topic": "$x^4+8x+12$ のガロア群は $A_4$：判別式 $576^2$，分解 3 次式 $y^3-48y-64$ は既約",
+  "theme": "4次方程式 $x^4+px+q=0$ のガロア群",
+  "topic": "4次方程式 $x^4+px+q=0$ のガロア群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $f=x^4+8x+12$ が $\\mathbb Q$ 上既約であることを示せ．\n  \\item $f$ の判別式と分解 3 次式を求めよ．\n  \\item $f$ のガロア群を決定し，$x^4+x+1$ のガロア群と比較せよ．\n\\end{enumerate}"
+   "tex": "$p,q$ を有理数とし，$f(x)=x^4+px+q$ の複素数の範囲での根を $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ とする．$f$ の判別式を $\\displaystyle\\prod_{i<j}(\\alpha_i-\\alpha_j)^2$ とする．$\\theta_1=\\alpha_1\\alpha_2+\\alpha_3\\alpha_4$，$\\theta_2=\\alpha_1\\alpha_3+\\alpha_2\\alpha_4$，$\\theta_3=\\alpha_1\\alpha_4+\\alpha_2\\alpha_3$ とおく．$f$ の最小分解体の $\\mathbb Q$ の上のガロア群を，$\\alpha_1,\\dots,\\alpha_4$ の置換の群とみて，$f$ のガロア群という．\n\\begin{enumerate}\n\\item $\\theta_1,\\theta_2,\\theta_3$ を根とする3次方程式と，$f$ の判別式を，$p,q$ で表せ．\n\\item $x^4+8x+12$ と $x^4+x+1$ のガロア群を求めよ．\n\\item $\\alpha$ を $x^4+8x+12$ の根の1つとする．$\\mathbb Q$ と $\\mathbb Q(\\alpha)$ の間の体は，$\\mathbb Q$ と $\\mathbb Q(\\alpha)$ だけであることを示せ．また，$\\alpha$ は，有理数から四則と平方根をとる操作を有限回くり返して得られるか．\n\\item $x^4+8x+12$ の最小分解体は，$\\cos\\dfrac{2\\pi}9$ を含むことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 有理根なし，$\\mathbb Z$ 上の 2 次式の積にも分解しない（係数比較）．　(2) $\\mathrm{disc}=331776=576^2$，分解 3 次式 $y^3-48y-64$（既約）．　(3) $A_4$．$x^4+x+1$ は判別式 229（非平方），分解 3 次式 $y^3-4y-1$ 既約で $S_4$．"
+   "tex": "(1) $y^3-4qy-p^2=0$，$256q^3-27p^4$ (2) 4次交代群 $A_4$，4次対称群 $S_4$ (3) 証明，得られない (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "分解 3 次式が既約で判別式が平方なら $A_4$，非平方なら $S_4$．"
+    "tex": "(1) 解と係数の関係から，$\\sum\\alpha_i=0$，$\\sum_{i<j}\\alpha_i\\alpha_j=0$，$\\sum_{i<j<k}\\alpha_i\\alpha_j\\alpha_k=-p$，$\\alpha_1\\alpha_2\\alpha_3\\alpha_4=q$．これらを $e_1,e_2,e_3,e_4$ とする．$\\theta_1+\\theta_2+\\theta_3=e_2=0$．$\\theta_1\\theta_2+\\theta_2\\theta_3+\\theta_3\\theta_1$ は，$\\alpha_i^2\\alpha_j\\alpha_k$（$i,j,k$ は異なる）の形の $12$ 個の項の和で，$e_1e_3$ は，この $12$ 項と $4e_4$ の和なので，$e_1e_3-4e_4=-4q$ に等しい．また\n\\[\\theta_1\\theta_2\\theta_3=\\sum_{i<j<k}\\alpha_i^2\\alpha_j^2\\alpha_k^2+e_4\\sum_i\\alpha_i^2=(e_3^2-2e_2e_4)+e_4(e_1^2-2e_2)=p^2\\]\n（$\\theta_1\\theta_2\\theta_3$ を展開した $8$ 項は，$\\alpha_i^2\\alpha_j^2\\alpha_k^2$ の形の $4$ 項と，$\\alpha_i^3\\alpha_j\\alpha_k\\alpha_l$ の形の $4$ 項である）．よって，方程式は $\\boldsymbol{y^3-4qy-p^2=0}$ である．\n\n$\\theta_1-\\theta_2=(\\alpha_1-\\alpha_4)(\\alpha_2-\\alpha_3)$，$\\theta_1-\\theta_3=(\\alpha_1-\\alpha_3)(\\alpha_2-\\alpha_4)$，$\\theta_2-\\theta_3=(\\alpha_1-\\alpha_2)(\\alpha_3-\\alpha_4)$ なので，$f$ の判別式は，$\\prod_{i<j}(\\theta_i-\\theta_j)^2$ に等しい．$y^3+Py+Q$ の判別式は $-4P^3-27Q^2$ なので，$P=-4q$，$Q=-p^2$ として，$\\boldsymbol{256q^3-27p^4}$．\n\n(2) $f=x^4+8x+12$ とする．$x$ が実数のとき，$x^4+8x+12=(x^2-1)^2+2(x+2)^2+3>0$ なので，有理数の根はない．整数を係数とする2次式の積に分解すれば，$5$ を法としても2次式の積に分解する．しかし，$5$ を法として\n\\[f\\equiv x^4+3x+2\\equiv(x+1)(x^3-x^2+x+2)\\]\nで，$x^3-x^2+x+2$ は，$x=0,1,2,3,4$ で $2,3,3,3,4$ となって根をもたないので既約であり，分解の一意性に反する．よって，ガウスの補題から，$f$ は $\\mathbb Q$ の上で既約である．\n\nガロア群 $G$ は4つの根を推移的に動かすので，$|G|$ は $4$ の倍数である．判別式は $256\\cdot12^3-27\\cdot8^4=442368-110592=331776=576^2$ で，$\\prod_{i<j}(\\alpha_i-\\alpha_j)=\\pm576$ は $G$ で動かないから，$G$ は偶置換だけからなる．(1) の3次方程式は $y^3-48y-64=0$ で，$y=4z$ とすると $z^3-3z-1=0$．有理数の根は $\\pm1$ に限るが，どちらも根でないので，$z^3-3z-1$ は既約で，$|G|$ は $3$ の倍数である．よって，$|G|$ は $12$ の倍数で，$G\\subset A_4$ だから，$G=\\boldsymbol{A_4}$．\n\n$x^4+x+1$ は，$2$ を法として，根をもたず，既約な2次式 $x^2+x+1$ の2乗 $x^4+x^2+1$ とも異なるので，既約である．3次方程式 $y^3-4y-1=0$ は，$\\pm1$ が根でないので既約である．よって，ガロア群の位数は $12$ の倍数である．判別式は $256-27=229$ で，有理数の2乗でないので，奇置換を含む．位数が $12$ の倍数で，$A_4$ に含まれない部分群なので（$A_4$ は $S_4$ の位数 $12$ のただ1つの部分群である），$\\boldsymbol{S_4}$ である．\n\n(3) $\\mathbb Q(\\alpha)$ は $4$ 次の体で，$A_4$ の，1つの根を動かさない位数 $3$ の部分群 $H$ に対応する．中間体が $\\mathbb Q,\\mathbb Q(\\alpha)$ 以外にあれば，$\\mathbb Q$ の上の次数は $2$ で，$H\\subset H'\\subset A_4$ となる位数 $6$ の部分群 $H'$ がある．$H'$ は指数 $2$ なので正規部分群で，$A_4/H'$ の位数は $2$ だから，$g=(g^2)^2=(g^{-1})^2\\in H'$ が，位数 $3$ のすべての元 $g$ について成り立つ．$A_4$ には位数 $3$ の元が $8$ 個あるので，矛盾する．よって，中間体はない．\n\n$\\alpha$ が，平方根をとる操作のくり返しで得られるとすると，$\\mathbb Q=K_0\\subset K_1\\subset\\dots\\subset K_r$，$[K_i:K_{i-1}]=2$，$\\alpha\\in K_r$ となる体の列がある．$K_r$ を含む最小の，$\\mathbb Q$ の上のガロア拡大 $M$ は，$K_r$ と共役な体で生成され，平方根を順に付け加えて得られるので，$[M:\\mathbb Q]$ は $2$ のべきである．$M$ は $f$ の最小分解体を含むから，$|A_4|=12$ が $2$ のべきを割り切ることになって，矛盾する．よって，\\textbf{得られない}．\n\n(4) $\\theta_1,\\theta_2,\\theta_3$ は最小分解体に含まれるので，$z^3-3z-1=0$ の $3$ つの根も含まれる．$z=2\\cos\\varphi$ とすると，$z^3-3z=2\\cos3\\varphi$ なので，$\\cos3\\varphi=\\frac12$ となる $\\varphi$ について $2\\cos\\varphi$ は根である．$\\varphi=\\frac{7\\pi}9$ とすると，$3\\varphi=\\frac{7\\pi}3$ で，$\\cos\\frac{7\\pi}3=\\frac12$．よって，$2\\cos\\frac{7\\pi}9=-2\\cos\\frac{2\\pi}9$ は根で，$\\cos\\frac{2\\pi}9$ は最小分解体に含まれる．"
    }
   ],
   "idea": {
-   "tex": "分解 3 次式が既約で判別式が平方なら $A_4$，非平方なら $S_4$．"
+   "tex": "(1) では，$\\theta_1-\\theta_2=(\\alpha_1-\\alpha_4)(\\alpha_2-\\alpha_3)$ のように因数分解できることを使う．(4) では，(1) の3次方程式で $y=4z$ とおく．"
   },
   "methods": [],
   "tags": [
