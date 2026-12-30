@@ -30706,23 +30706,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "体積テンソルの向き依存性（擬テンソル）と縮約",
-  "topic": "体積テンソルの向き依存性（擬テンソル）と縮約",
+  "theme": "内積と基底で定まる交代形式",
+  "topic": "内積と基底で定まる交代形式",
   "statement": {
-   "tex": "$n=2$，$g=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ とし，各基底で $\\varepsilon_{\\lambda\\mu}=\\delta^{12}_{\\lambda\\mu}\\sqrt{\\mathfrak g}$ と定める．\n\\begin{enumerate}\n\\item 基底変換 $\\bar e_\\lambda=a_\\lambda{}^\\mu e_\\mu$ に対し $a_\\lambda{}^\\alpha a_\\mu{}^\\beta\\varepsilon_{\\alpha\\beta}=(\\det A)\\sqrt{\\mathfrak g}\\,\\delta^{12}_{\\lambda\\mu}$ を示し，$\\bar\\varepsilon_{\\lambda\\mu}$ と比べよ．\n\\item $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ と $A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ のそれぞれで，$\\varepsilon$ が共変テンソルの変換則をみたすか判定せよ．\n\\item 添字を上げた $\\varepsilon^{\\lambda\\mu}=g^{\\lambda\\alpha}g^{\\mu\\beta}\\varepsilon_{\\alpha\\beta}$ を求め，$\\varepsilon_{\\lambda\\mu}\\varepsilon^{\\lambda\\mu}=2$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$V$ を $n$ 次元（$n\\ge2$）の実ベクトル空間，$g$ をその内積とし，$|v|=\\sqrt{g(v,v)}$ とする．$V$ の基底 $e=(e_1,\\dots,e_n)$ に対し，$G_e$ を $(i,j)$ 成分が $g(e_i,e_j)$ の行列とし，$v_i=\\sum_ja_{ij}e_j$（$i=1,\\dots,n$）のとき，$\\omega_e(v_1,\\dots,v_n)=\\sqrt{\\det G_e}\\,\\det(a_{ij})$ とおく．\n\\begin{enumerate}\n\\item 2つの基底 $e,f$ に対し，$\\omega_f$ は $\\omega_e$ か $-\\omega_e$ であることを示せ．また，$\\omega_f=\\omega_e$ となるための条件を，$f_i=\\sum_jp_{ij}e_j$ で定まる行列 $(p_{ij})$ を用いて表せ．\n\\item $\\omega_e(v_1,\\dots,v_n)^2=\\det\\bigl(g(v_i,v_j)\\bigr)$ を示せ．\n\\item $n=2$，$G_e=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ とする．すべての $v,w\\in V$ について $\\omega_e(v,w)=g(Jv,w)$ となる線形写像 $J:V\\to V$ について，$Je_1,Je_2$ を $e_1,e_2$ で表し，$J^2$ を求めよ．\n\\item $|\\omega_e(v_1,\\dots,v_n)|\\le|v_1||v_2|\\cdots|v_n|$ を示し，等号が成り立つための条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\delta^{12}_{\\alpha\\beta}a_\\lambda{}^\\alpha a_\\mu{}^\\beta=(\\det A)\\delta^{12}_{\\lambda\\mu}$．一方 $\\bar\\varepsilon_{\\lambda\\mu}=\\sqrt{\\bar{\\mathfrak g}}\\,\\delta^{12}_{\\lambda\\mu}=|\\det A|\\sqrt{\\mathfrak g}\\,\\delta^{12}_{\\lambda\\mu}$．両者は $\\det A>0$ のときのみ一致．　(2) $\\det A=1$ ではみたす．$\\det A=-1$ では変換則から $\\bar\\varepsilon_{12}=-1$ だが定義では $+1$ でみたさない．　(3) $\\mathfrak g=1$ で $\\varepsilon^{12}=1/\\sqrt{\\mathfrak g}=1$，$\\varepsilon^{21}=-1$，縮約は $1+1=2$．"
+   "tex": "(1) 証明，$\\det(p_{ij})>0$ (2) 証明 (3) $Je_1=-e_1+2e_2$，$Je_2=-e_1+e_2$，$J^2=-1$（$-1$ 倍の写像） (4) 証明，$v_1,\\dots,v_n$ のどれかが $0$ であるか，どの2つも直交すること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sqrt{\\bar{\\mathfrak g}}=|\\det A|\\sqrt{\\mathfrak g}$ の絶対値が向きの情報を落とすため，$\\varepsilon$ は向きを保つ変換に対してのみテンソルとなる．"
+    "tex": "(1) $P=(p_{ij})$ とすると，$G_f=PG_eP^{\\top}$ なので，$\\sqrt{\\det G_f}=|\\det P|\\sqrt{\\det G_e}$ である．$v_i=\\sum_jb_{ij}f_j$ とすると，$(a_{ij})=(b_{ij})P$ なので\n\\[\\omega_f(v_1,\\dots,v_n)=|\\det P|\\sqrt{\\det G_e}\\cdot\\frac{\\det(a_{ij})}{\\det P}=\\frac{|\\det P|}{\\det P}\\,\\omega_e(v_1,\\dots,v_n).\\]\nよって，$\\omega_f=\\pm\\omega_e$ で，$\\omega_e\\ne0$ だから，$\\omega_f=\\omega_e$ となるための条件は $\\boldsymbol{\\det(p_{ij})>0}$ である．\n\n(2) $M=(a_{ij})$ とすると，$g(v_i,v_j)$ を成分とする行列は $MG_eM^{\\top}$ で，その行列式は $(\\det M)^2\\det G_e=\\omega_e(v_1,\\dots,v_n)^2$ である．\n\n(3) $\\det G_e=1$ なので，$\\omega_e(e_1,e_2)=1$，$\\omega_e(e_i,e_i)=0$ である．$Je_1=\\alpha e_1+\\beta e_2$ とすると，$g(Je_1,e_1)=2\\alpha+\\beta=0$，$g(Je_1,e_2)=\\alpha+\\beta=1$ から，$\\alpha=-1$，$\\beta=2$．$Je_2=\\gamma e_1+\\delta e_2$ とすると，$2\\gamma+\\delta=-1$，$\\gamma+\\delta=0$ から，$\\gamma=-1$，$\\delta=1$．よって\n\\[\\boldsymbol{Je_1=-e_1+2e_2,\\qquad Je_2=-e_1+e_2}.\\]\n$J^2e_1=-Je_1+2Je_2=e_1-2e_2-2e_1+2e_2=-e_1$，$J^2e_2=-Je_1+Je_2=e_1-2e_2-e_1+e_2=-e_2$ なので，$\\boldsymbol{J^2=-1}$ である．\n\n(4) $v_1,\\dots,v_n$ が1次従属なら，左辺は $0$ で，不等式は成り立ち，等号は，どれかの $v_i$ が $0$ であることと同値である．\n\n1次独立とする．$v_i^\\circ$ を，$v_i$ から，$v_1,\\dots,v_{i-1}$ の張る空間への正射影を引いたものとする．$v_i^\\circ-v_i$ は $v_1,\\dots,v_{i-1}$ の1次結合で，$\\omega_e$ は，行列式の性質から，この変形で変わらない．$v_1^\\circ,\\dots,v_n^\\circ$ は互いに直交するので，(2) から\n\\[|\\omega_e(v_1,\\dots,v_n)|=|\\omega_e(v_1^\\circ,\\dots,v_n^\\circ)|=|v_1^\\circ|\\cdots|v_n^\\circ|\\le|v_1|\\cdots|v_n|.\\]\n$|v_i^\\circ|\\le|v_i|$ の等号は，$v_i$ が $v_1,\\dots,v_{i-1}$ と直交することと同値で，$|v_i^\\circ|>0$ だから，全体の等号は，どの2つも直交することと同値である．よって，条件は，\\textbf{$\\boldsymbol{v_1,\\dots,v_n}$ のどれかが $\\boldsymbol0$ であるか，どの2つも直交すること}である．"
    }
   ],
   "idea": {
-   "tex": "$\\sqrt{\\bar{\\mathfrak g}}=|\\det A|\\sqrt{\\mathfrak g}$ の絶対値が向きの情報を落とすため，$\\varepsilon$ は向きを保つ変換に対してのみテンソルとなる．"
+   "tex": "(1) では，$G_f=PG_eP^{\\top}$ を使う．(4) では，$v_1,\\dots,v_n$ を，正規化しないで順に直交化する．"
   },
   "methods": [],
   "tags": [

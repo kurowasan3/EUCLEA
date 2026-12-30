@@ -7849,23 +7849,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\sum\\frac{\\sin nt}{n^3}$ の項別微分：$[0,2\\pi]$ で $\\frac{\\pi^2t}6-\\frac{\\pi t^2}4+\\frac{t^3}{12}$",
-  "topic": "$\\sum\\frac{\\sin nt}{n^3}$ の項別微分：$[0,2\\pi]$ で $\\frac{\\pi^2t}6-\\frac{\\pi t^2}4+\\frac{t^3}{12}$",
+  "theme": "三角級数の項別微分と滑らかさ",
+  "topic": "三角級数の項別微分と滑らかさ",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $|c_n|\\le\\frac K{n^3}$ なら $f(t)=\\sum c_n\\sin nt$ は微分可能で $f'(t)=\\sum nc_n\\cos nt$ を示せ．\n  \\item $\\sum_{n\\ge1}\\frac{\\cos nt}{n^2}=\\frac{\\pi^2}6-\\frac{\\pi t}2+\\frac{t^2}4$（$0\\le t\\le2\\pi$）を用いて，$\\sum\\frac{\\sin nt}{n^3}$ を $[0,2\\pi]$ で多項式として表せ．\n\\end{enumerate}"
+   "tex": "$S(t)=\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin nt}{n^3}$ とおく．$0\\le t\\le2\\pi$ で $\\displaystyle\\sum_{n=1}^\\infty\\frac{\\cos nt}{n^2}=\\frac{\\pi^2}6-\\frac{\\pi t}2+\\frac{t^2}4$ であることを用いてよい．\n\\begin{enumerate}\n\\item $S$ は $\\mathbb R$ の上で $C^1$ 級であることを示せ．また，$0\\le t\\le2\\pi$ で，$S(t)$ を $t$ の多項式で表せ．\n\\item $S$ が2回微分可能でない点をすべて求めよ．\n\\item $\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^k}{(2k+1)^3}$ と $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^6}$ を求めよ．\n\\item $\\displaystyle\\sum_n|c_n|<\\infty$ とし，$f(t)=\\displaystyle\\sum_{n=1}^\\infty c_n\\sin nt$ とおく．$f$ が $C^\\infty$ 級であることは，すべての正の整数 $k$ について $\\displaystyle\\lim_{n\\to\\infty}n^kc_n=0$ であることと同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $\\frac{\\pi^2t}6-\\frac{\\pi t^2}4+\\frac{t^3}{12}$"
+   "tex": "(1) 証明，$S(t)=\\dfrac{\\pi^2t}6-\\dfrac{\\pi t^2}4+\\dfrac{t^3}{12}$ (2) $t=2\\pi l$（$l$ は整数） (3) $\\dfrac{\\pi^3}{32}$，$\\dfrac{\\pi^6}{945}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 微分した級数が一様収束（$\\sum\\frac K{n^2}$）．\n(2) $t=0$ で 0 となる原始関数．"
+    "tex": "(1) 項別に微分した級数 $\\sum\\frac{\\cos nt}{n^2}$ は，$\\left|\\frac{\\cos nt}{n^2}\\right|\\le\\frac1{n^2}$ から一様収束する．$S$ を定める級数も収束するので，$S$ は微分可能で，$S'(t)=\\sum\\frac{\\cos nt}{n^2}$ である．これは連続関数の一様収束の極限なので連続で，$S$ は $C^1$ 級である．$S(0)=0$ なので，$0\\le t\\le2\\pi$ で\n\\[S(t)=\\int_0^t\\left(\\frac{\\pi^2}6-\\frac{\\pi u}2+\\frac{u^2}4\\right)du=\\boldsymbol{\\frac{\\pi^2t}6-\\frac{\\pi t^2}4+\\frac{t^3}{12}}.\\]\n\n(2) $0<t<2\\pi$ で $S'$ は多項式なので，$S$ は2回微分可能である．$S'$ の $t=0$ での右側の微分係数は $-\\frac\\pi2$ で，$S'$ は偶関数なので，左側の微分係数は $\\frac\\pi2$ である．よって，$t=0$ で2回微分可能でない．$S$ の周期は $2\\pi$ なので，求める点は $\\boldsymbol{t=2\\pi l}$（$\\boldsymbol l$ \\textbf{は整数}）である．\n\n(3) $\\sin\\frac{n\\pi}2$ は，$n$ が偶数なら $0$，$n=2k+1$ なら $(-1)^k$ なので，1つ目の和は\n\\[S\\left(\\frac\\pi2\\right)=\\frac{\\pi^3}{12}-\\frac{\\pi^3}{16}+\\frac{\\pi^3}{96}=\\boldsymbol{\\frac{\\pi^3}{32}}.\\]\n$S$ を定める級数は一様収束するので，項別に積分して，$\\int_0^{2\\pi}S(t)^2dt=\\pi\\sum\\frac1{n^6}$ である．$S(t)=\\frac{t(t-\\pi)(t-2\\pi)}{12}$ なので，$u=t-\\pi$ とすると\n\\[\\int_0^{2\\pi}S(t)^2dt=\\frac1{144}\\int_{-\\pi}^\\pi u^2(u^2-\\pi^2)^2du=\\frac{\\pi^7}{72}\\left(\\frac17-\\frac25+\\frac13\\right)=\\frac{\\pi^7}{945}\\]\nで，$\\sum\\frac1{n^6}=\\boldsymbol{\\frac{\\pi^6}{945}}$ である．\n\n(4) すべての $k$ で $n^kc_n\\to0$ とする．任意の $k\\ge0$ について，$n^{k+2}c_n$ は有界なので，$\\sum n^k|c_n|<\\infty$ である．よって，$f$ を定める級数は，何回でも項別に微分でき，微分した級数は一様収束するので，$f$ は $C^\\infty$ 級である．\n\n逆に，$f$ が $C^\\infty$ 級とする．級数は一様収束するので，$c_n=\\frac1\\pi\\int_0^{2\\pi}f(t)\\sin nt\\,dt$ である．$f$ とその導関数は周期 $2\\pi$ をもつので，部分積分を $k+1$ 回くり返すと，境界の項は消え，$|c_n|\\le\\frac1{\\pi n^{k+1}}\\int_0^{2\\pi}|f^{(k+1)}(t)|dt$ となる．よって $n^kc_n\\to0$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 微分した級数が一様収束（$\\sum\\frac K{n^2}$）．\n(2) $t=0$ で 0 となる原始関数．"
+   "tex": "(1) では，項別に微分した級数が一様収束することを使う．(3) では，$S\\left(\\dfrac\\pi2\\right)$ と，$\\displaystyle\\int_0^{2\\pi}S(t)^2dt$ を考える．(4) では，$c_n$ を積分で表して部分積分する．"
   },
   "methods": [],
   "tags": [
@@ -20257,23 +20257,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "単調増加関数 x(2+sin log|x|) の原点で右上 > 左下 となる例と，例外集合が零集合である理由",
-  "topic": "単調増加関数 x(2+sin log|x|) の原点で右上 > 左下 となる例と，例外集合が零集合である理由",
+  "theme": "$x(c+\\sin\\log|x|)$ と単調な関数の微分",
+  "topic": "$x(c+\\sin\\log|x|)$ と単調な関数の微分",
   "statement": {
-   "tex": "$F(x)=x\\,(2+\\sin(\\log|x|))$（$x\\ne0$），$F(0)=0$ とする．\n\\begin{enumerate}\n\\item $F$ が $\\mathbf{R}$ 上で狭義単調増加であることを示せ．\n\\item $x=0$ における 4 つのディニ微分係数を求め，$\\overline{D}^{+}F(0)>\\underline{D}^{-}F(0)$ を確かめよ．\n\\item 一般に $[a,b]$ 上の単調増加関数について $\\{\\overline{D}^{+}F>r>s>\\underline{D}^{-}F\\}$（$r,s$ は有理数）の外測度 $\\mu^{*}$ が $\\le (s/r)\\mu^{*}$ 自身で抑えられることの概略を述べ，$\\overline{D}^{+}F\\le\\underline{D}^{-}F$ がほとんどいたるところ成り立つことを導け．\n\\end{enumerate}"
+   "tex": "$c>0$ とし，$F_c(x)=x(c+\\sin\\log|x|)$（$x\\ne0$），$F_c(0)=0$ とおく．関数 $F$ と点 $x$ に対し，$\\overline DF(x)$，$\\underline DF(x)$ を，$\\dfrac{F(x+h)-F(x)}h$ の，$h\\to0$（$h\\ne0$）のときの上極限，下極限とする．集合 $E$ の外測度を $\\mu^*(E)$ とする．ヴィタリの被覆定理を用いてよい：$\\mu^*(E)<\\infty$ で，$E$ の各点 $x$ に，$x$ を含むいくらでも短い閉区間で，与えられた閉区間の族 $\\mathcal J$ に属するものがあるとき，任意の $\\varepsilon>0$ に対し，$\\mathcal J$ の，互いに交わらない有限個の区間 $I_1,\\dots,I_N$ で，$\\mu^*\\left(E\\setminus\\bigcup_kI_k\\right)<\\varepsilon$ となるものがある．\n\\begin{enumerate}\n\\item $F_c$ が $\\mathbb R$ で単調に増加するための，$c$ の条件を求めよ．\n\\item $\\overline DF_c(0)$ と $\\underline DF_c(0)$ を求めよ．\n\\item $F$ を $[0,1]$ の上の単調に増加する関数とし，$0<s<r$ とする．$\\underline DF(x)<s$ かつ $\\overline DF(x)>r$ となる $x\\in(0,1)$ の全体は，測度 $0$ であることを示せ．\n\\item $[0,1]$ に含まれる有理数の全体を $q_1,q_2,\\dots$ と並べ，$G(x)=\\displaystyle\\sum_{n=1}^\\infty2^{-n}F_2(x-q_n)$（$0<x<1$）とおく．$G$ は狭義に増加し，$G$ が微分可能でない点の全体は，$(0,1)$ に含まれる有理数の全体であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x\\ne0$ で $F'(x)=2+\\sin(\\log|x|)+\\cos(\\log|x|)=2+\\sqrt2\\sin(\\log|x|+\\pi/4)\\ge2-\\sqrt2>0$，$F$ は連続なので狭義単調増加．　(2) 差分商は両側とも $2+\\sin(\\log|h|)$ なので $\\overline{D}^{\\pm}F(0)=3$，$\\underline{D}^{\\pm}F(0)=1$．よって $3>1$．　(3) $E=E_{r,s}$ を，左側の条件 $\\underline{D}^{-}F<s$ から開集合 $\\bigcup(a_k,b_k)$ で覆い $F(b_k-0)-F(a_k-0)\\le s(b_k-a_k)$ とし，各成分内で右側の条件 $\\overline{D}^{+}F>r$ から部分区間族をとると $r\\sum_j(\\text{長さ})\\le s(b_k-a_k)$．これより $\\mu^{*}(E)\\le (s/r)\\,\\mu(\\text{開集合})$ で，開集合を $\\mu^{*}(E)+\\varepsilon$ 以下にとれば $\\mu^{*}(E)\\le (s/r)\\mu^{*}(E)$．$s<r$ より $\\mu^{*}(E)=0$，可算和をとって結論．"
+   "tex": "(1) $c\\ge\\sqrt2$ (2) $\\overline DF_c(0)=c+1$，$\\underline DF_c(0)=c-1$ (3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "例外点では有理数 $r>s$ が挟め，左右の日の出の補題を合成して測度を $s/r$ 倍に縮める．"
+    "tex": "(1) $x\\ne0$ で $F_c'(x)=c+\\sin\\log|x|+\\cos\\log|x|=c+\\sqrt2\\sin\\left(\\log|x|+\\frac\\pi4\\right)$ で，$\\sin$ の値は $-1$ から $1$ までのすべてをとる．$F_c$ は連続なので，単調に増加するための条件は，つねに $F_c'(x)\\ge0$ であること，すなわち $\\boldsymbol{c\\ge\\sqrt2}$ である．\n\n(2) $\\frac{F_c(h)}h=c+\\sin\\log|h|$ で，$h\\to0$ のとき $\\log|h|\\to-\\infty$ だから，$\\boldsymbol{\\overline DF_c(0)=c+1}$，$\\boldsymbol{\\underline DF_c(0)=c-1}$ である．\n\n(3) この集合を $E$，$m=\\mu^*(E)$ とし，$\\varepsilon>0$ とする．$E$ を含む開集合 $U\\subset(0,1)$ で，測度が $m+\\varepsilon$ より小さいものをとる．$x\\in E$ なら，$x$ を端点とするいくらでも短い閉区間 $I\\subset U$ で，$F$ の増分（右端での値から左端での値を引いたもの）が $s|I|$ より小さいものがある（$|I|$ は長さ）．ヴィタリの被覆定理から，互いに交わらないそのような区間 $I_1,\\dots,I_N$ で，$\\mu^*\\left(E\\setminus\\bigcup I_k\\right)<\\varepsilon$ となるものがあり，増分の和は $s\\sum|I_k|\\le s(m+\\varepsilon)$ 以下である．\n\n$E_1$ を，$E$ の点で，$I_1,\\dots,I_N$ のどれかの内部にあるものの全体とすると，$\\mu^*(E_1)>m-\\varepsilon$ である．$x\\in E_1$ なら，$x$ を端点とするいくらでも短い閉区間 $J$ で，$x$ を内部に含む $I_k$ に含まれ，増分が $r|J|$ より大きいものがある．ヴィタリの被覆定理から，互いに交わらないそのような区間 $J_1,\\dots,J_L$ で，$\\mu^*\\left(E_1\\setminus\\bigcup J_l\\right)<\\varepsilon$ となるものがあり，$\\sum|J_l|>m-2\\varepsilon$ である．$F$ は単調に増加するので，$J_l$ の増分の和は $I_k$ の増分の和以下で\n\\[r(m-2\\varepsilon)<s(m+\\varepsilon).\\]\n$\\varepsilon\\to0$ とすると $rm\\le sm$ で，$s<r$ だから $m=0$ である．\n\n(4) (1) から $F_2$ は単調に増加し，$x\\ne0$ で $2-\\sqrt2\\le F_2'(x)\\le2+\\sqrt2$ なので，平均値の定理（$0$ をはさむときは，$0$ で分ける）から，$x<y$ のとき\n\\[(2-\\sqrt2)(y-x)\\le F_2(y)-F_2(x)\\le(2+\\sqrt2)(y-x).\\qquad\\cdots(*)\\]\n$|F_2(x-q_n)|\\le3|x-q_n|\\le3$ なので，$G$ を定める級数は収束し，$(*)$ から $G$ は狭義に増加する．\n\n$x\\in(0,1)$ とする．$\\frac{G(x+h)-G(x)}h=\\sum_n2^{-n}\\frac{F_2(x+h-q_n)-F_2(x-q_n)}h$ の第 $n$ 項は，$(*)$ から $2^{-n}(2+\\sqrt2)$ 以下で，$h$ によらない収束する級数でおさえられるので，和と $h\\to0$ の極限を交換できる．$x$ が無理数なら，すべての $n$ で $x-q_n\\ne0$ なので，各項は収束し，$G$ は $x$ で微分可能である．$x=q_m$ なら，$n\\ne m$ の項の和は収束し，$n=m$ の項は $2^{-m}(2+\\sin\\log|h|)$ で，収束しない．よって，$G$ は $q_m$ で微分可能でない．"
    }
   ],
   "idea": {
-   "tex": "例外点では有理数 $r>s$ が挟め，左右の日の出の補題を合成して測度を $s/r$ 倍に縮める．"
+   "tex": "(3) では，$F$ の増分が長さの $s$ 倍より小さい区間で覆い，次に，その中で，増分が長さの $r$ 倍より大きい区間で覆う．(4) では，$F_2$ の平均変化率が有界であることを使って，和と極限を交換する．"
   },
   "methods": [],
   "tags": [

@@ -3197,23 +3197,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "2位の極をもつ $\\frac\\pi{(z^2+a^2)^2\\sin\\pi z}$ と $\\sum\\frac{(-1)^n}{(n^2+a^2)^2}$",
-  "topic": "2位の極をもつ $\\frac\\pi{(z^2+a^2)^2\\sin\\pi z}$ と $\\sum\\frac{(-1)^n}{(n^2+a^2)^2}$",
+  "theme": "交代級数と留数",
+  "topic": "交代級数と留数",
   "statement": {
-   "tex": "$a>0$ とし $F(z)=\\dfrac{\\pi}{(z^2+a^2)^2\\sin\\pi z}$ とする．\n\\begin{enumerate}\n  \\item $F$ の極と位数を求めよ．整数点 $n$ での留数を求めよ．\n  \\item $C_N$ を原点中心・半径 $N+\\frac12$ の円とする．$|\\sin\\pi z|\\geqq\\frac1{\\sqrt2}$（$z\\in C_N$）を用いて $\\int_{C_N}F\\to0$ を示せ．\n  \\item $\\pm ia$ での留数の和を求め，$\\displaystyle\\sum_{n=-\\infty}^{\\infty}\\frac{(-1)^n}{(n^2+a^2)^2}=\\frac{\\pi(\\pi a\\coth\\pi a+1)}{2a^3\\sinh\\pi a}$ を示せ．\n  \\item $a\\to+0$ として $\\displaystyle\\sum_{n\\geqq1}\\frac{(-1)^{n-1}}{n^4}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$N$ は正の整数とし，$C_N$ を，原点を中心とする半径 $N+\\dfrac12$ の円とする．\n\\begin{enumerate}\n\\item $C_N$ の上で $|\\sin\\pi z|\\ge1$ であることを示せ．$z=x+iy$（$x,y$ は実数）のとき $|\\sin\\pi z|^2=\\sin^2\\pi x+\\sinh^2\\pi y$ であることを用いてよい．\n\\item $a>0$ とする．$\\displaystyle\\sum_{n=-\\infty}^\\infty\\frac{(-1)^n}{(n^2+a^2)^2}$ を求めよ．\n\\item $m$ を正の整数とし，$\\dfrac{\\pi z}{\\sin\\pi z}$ の原点のまわりのテイラー展開の $z^{2m}$ の係数を $c_m$ とする．$\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}{n^{2m}}$ を $c_m$ で表し，この和が $\\pi^{2m}$ の有理数倍であることを示せ．\n\\item $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}{n^4}$ と $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}{n^6}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 整数点で1位（留数 $\\frac{(-1)^n}{(n^2+a^2)^2}$），$\\pm ia$ で2位　(2) 証明　(3) 証明　(4) $\\dfrac{7\\pi^4}{720}$"
+   "tex": "(1) 証明 (2) $\\dfrac{\\pi(1+\\pi a\\coth\\pi a)}{2a^3\\sinh\\pi a}$ (3) $\\dfrac{c_m}2$，証明 (4) $\\dfrac{7\\pi^4}{720}$，$\\dfrac{31\\pi^6}{30240}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $|F|\\leqq\\frac{\\sqrt2\\pi}{(R^2-a^2)^2}$，周長 $2\\pi R$．\n(3) 留数の総和 $=0$．$\\pm ia$ での留数は，$S_1(a)=\\sum\\frac{(-1)^n}{n^2+a^2}=\\frac\\pi{a\\sinh\\pi a}$（1位の極の場合）を $a$ で微分した $S_2=-\\frac1{2a}S_1'(a)$ と一致する形で計算できる．\n(4) $S_2-\\frac1{a^4}\\to2\\sum_{n\\geqq1}\\frac{(-1)^n}{n^4}=-\\frac{7\\pi^4}{360}$（ローラン展開）．"
+    "tex": "(1) 対称性から $x\\ge0$ としてよい．$N\\le x\\le N+\\frac12$ のとき，$x=N+\\frac12-\\delta$（$0\\le\\delta\\le\\frac12$）とすると，$y^2=\\left(N+\\frac12\\right)^2-x^2=\\delta(2N+1-\\delta)\\ge\\delta^2$ である．$\\sin^2\\pi x=\\cos^2\\pi\\delta$，$\\sinh^2\\pi y\\ge\\pi^2y^2\\ge\\pi^2\\delta^2\\ge\\sin^2\\pi\\delta$ なので，$|\\sin\\pi z|^2\\ge1$ である．$0\\le x<N$ のとき，$y^2>\\left(N+\\frac12\\right)^2-N^2=N+\\frac14>1$ なので，$\\sinh^2\\pi y>\\pi^2>1$ である．\n\n(2) $F(z)=\\frac\\pi{(z^2+a^2)^2\\sin\\pi z}$ とする．(1) から，$N+\\frac12>a$ のとき\n\\[\\left|\\int_{C_N}F\\,dz\\right|\\le2\\pi\\left(N+\\frac12\\right)\\cdot\\frac\\pi{\\left\\{\\left(N+\\frac12\\right)^2-a^2\\right\\}^2}\\to0\\quad(N\\to\\infty)\\]\nなので，$F$ の留数の総和は $0$ である．\n\n整数 $n$ は1位の極で，$\\sin\\pi z$ の $n$ での微分係数は $\\pi(-1)^n$ だから，留数は $\\frac{(-1)^n}{(n^2+a^2)^2}$ である．$ia$ は2位の極で，留数は，$\\frac\\pi{(z+ia)^2\\sin\\pi z}$ の $z=ia$ での微分係数\n\\[-\\frac{2\\pi}{(2ia)^3\\sin\\pi ia}-\\frac{\\pi^2\\cos\\pi ia}{(2ia)^2\\sin^2\\pi ia}=-\\frac\\pi{4a^3\\sinh\\pi a}-\\frac{\\pi^2\\cosh\\pi a}{4a^2\\sinh^2\\pi a}\\]\nである（$\\sin\\pi ia=i\\sinh\\pi a$，$\\cos\\pi ia=\\cosh\\pi a$）．$F$ は奇関数なので，$-ia$ での留数も同じである．よって\n\\[\\sum_{n=-\\infty}^\\infty\\frac{(-1)^n}{(n^2+a^2)^2}=\\frac\\pi{2a^3\\sinh\\pi a}+\\frac{\\pi^2\\cosh\\pi a}{2a^2\\sinh^2\\pi a}=\\boldsymbol{\\frac{\\pi(1+\\pi a\\coth\\pi a)}{2a^3\\sinh\\pi a}}.\\]\n\n(3) $\\frac\\pi{z^{2m}\\sin\\pi z}$ について，(1) から，$C_N$ に沿う積分の絶対値は $2\\pi^2\\left(N+\\frac12\\right)^{1-2m}$ 以下で，$0$ に近づく．$n\\ne0$ での留数は $\\frac{(-1)^n}{n^{2m}}$，$0$ での留数は，$\\frac\\pi{z^{2m}\\sin\\pi z}=\\frac1{z^{2m+1}}\\cdot\\frac{\\pi z}{\\sin\\pi z}$ から $c_m$ である．よって，$2\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^{2m}}+c_m=0$ で，和は $\\boldsymbol{\\frac{c_m}2}$ である．\n\n$w=\\pi z$ とすると，$\\frac{\\sin w}w=1-\\frac{w^2}{3!}+\\frac{w^4}{5!}-\\cdots$ の係数は有理数なので，その逆数 $\\frac w{\\sin w}$ の係数も，順に決めていくと有理数である．$w^{2m}$ の係数を $q_m$ とすると $c_m=q_m\\pi^{2m}$ なので，和は $\\pi^{2m}$ の有理数倍である．\n\n(4) $\\left(1-\\frac{w^2}6+\\frac{w^4}{120}-\\frac{w^6}{5040}+\\cdots\\right)(1+q_1w^2+q_2w^4+q_3w^6+\\cdots)=1$ から\n\\[q_1=\\frac16,\\quad q_2=\\frac{q_1}6-\\frac1{120}=\\frac7{360},\\quad q_3=\\frac{q_2}6-\\frac{q_1}{120}+\\frac1{5040}=\\frac{31}{15120}.\\]\nよって，(3) から，順に $\\boldsymbol{\\frac{7\\pi^4}{720}}$，$\\boldsymbol{\\frac{31\\pi^6}{30240}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $|F|\\leqq\\frac{\\sqrt2\\pi}{(R^2-a^2)^2}$，周長 $2\\pi R$．\n(3) 留数の総和 $=0$．$\\pm ia$ での留数は，$S_1(a)=\\sum\\frac{(-1)^n}{n^2+a^2}=\\frac\\pi{a\\sinh\\pi a}$（1位の極の場合）を $a$ で微分した $S_2=-\\frac1{2a}S_1'(a)$ と一致する形で計算できる．\n(4) $S_2-\\frac1{a^4}\\to2\\sum_{n\\geqq1}\\frac{(-1)^n}{n^4}=-\\frac{7\\pi^4}{360}$（ローラン展開）．"
+   "tex": "(2) では，$\\dfrac\\pi{(z^2+a^2)^2\\sin\\pi z}$ を，(3) では，$\\dfrac\\pi{z^{2m}\\sin\\pi z}$ を $C_N$ に沿って積分する．"
   },
   "methods": [],
   "tags": [
@@ -9354,23 +9354,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "正則関数空間 $\\mathcal{O}(U)$ のフレシェ構造と非ノルム性",
-  "topic": "正則関数空間 $\\mathcal{O}(U)$ のフレシェ構造と非ノルム性",
+  "theme": "正則関数の空間での収束",
+  "topic": "正則関数の空間での収束",
   "statement": {
-   "tex": "$U\\subset\\mathbb{C}$ を連結開集合とし，$K_1\\subset K_2^\\circ\\subset K_2\\subset\\cdots$，$\\bigcup K_j=U$ をコンパクト集合の増大列とする．\n\\begin{enumerate}\n\\item $d(f,g)=\\sum_j2^{-j}\\min(1,\\|f-g\\|_{K_j})$ が広義一様収束の位相を定め，$\\mathcal{O}(U)$ が完備であることを示せ．\n\\item モンテルの定理を用いて，$\\mathcal{O}(U)$ の $0$ の有界近傍は相対コンパクトであることを示せ．\n\\item (2) とリースの定理から $\\mathcal{O}(U)$ はノルム化可能でないことを示せ．\n\\end{enumerate}"
+   "tex": "$U\\subset\\mathbb C$ を空でない連結な開集合とし，$\\mathcal O(U)$ を $U$ の上の正則関数の全体とする．$U$ の空でないコンパクト集合 $K_1,K_2,\\dots$ を，$K_j$ が $K_{j+1}$ の内部に含まれ，$U=\\bigcup_jK_j$ となるようにとる．空でないコンパクト集合 $K$ に対し $\\|f\\|_K=\\max_{z\\in K}|f(z)|$ とし，$d(f,g)=\\displaystyle\\sum_{j=1}^\\infty2^{-j}\\min(1,\\|f-g\\|_{K_j})$ とする．モンテルの定理と，閉単位球の任意の点列が収束する部分列をもつノルム空間は有限次元であることを用いてよい．\n\\begin{enumerate}\n\\item $d(f_n,f)\\to0$ であることは，$U$ のどのコンパクト集合の上でも $f_n$ が $f$ に一様収束することと同値であることを示せ．また，$\\mathcal O(U)$ は $d$ について完備であることを示せ．\n\\item $\\mathcal O(U)$ のノルム $\\|\\cdot\\|$ で，$d(f_n,f)\\to0$ と $\\|f_n-f\\|\\to0$ がつねに同値であるものはないことを示せ．\n\\item 写像 $\\mathcal O(U)\\to\\mathcal O(U)$，$f\\mapsto f^\\prime$ は，$d$ について連続であることを示せ．\n\\item $a\\in U$ とする．$U$ の上で $|f|\\le1$ である $f\\in\\mathcal O(U)$ の中に，$|f^\\prime(a)|$ が最大となるものがあることを示せ．また，$U=\\{|z|<1\\}$ のとき，その最大値を $a$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 各半ノルムでコーシーなら各 $K_j$ で一様収束し，ワイエルシュトラスの定理で極限は正則．　(2) 有界近傍は局所一様有界で，モンテルにより正規族．　(3) ノルム空間で単位球が相対コンパクトなら有限次元だが $\\mathcal{O}(U)$ は無限次元．"
+   "tex": "(1)(2)(3) 証明 (4) 証明，$\\dfrac1{1-|a|^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "局所凸空間でノルム化可能性は有界な $0$ 近傍の存在と同値．"
+    "tex": "(1) $K$ をコンパクト集合とすると，$K_j$ の内部は増加して $U$ を覆うので，$K\\subset K_j$ となる $j$ がある．$d(f_n,f)\\to0$ なら，$2^{-j}\\min(1,\\|f_n-f\\|_{K_j})\\to0$ なので，$\\|f_n-f\\|_K\\le\\|f_n-f\\|_{K_j}\\to0$ である．逆に，すべての $j$ で $\\|f_n-f\\|_{K_j}\\to0$ とする．$\\varepsilon>0$ に対し，$2^{-J}<\\varepsilon$ となる $J$ をとると，$d(f_n,f)\\le\\sum_{j\\le J}2^{-j}\\|f_n-f\\|_{K_j}+\\varepsilon$ なので，$d(f_n,f)\\to0$ である．\n\n$f_n$ を $d$ についてのコーシー列とすると，各 $K_j$ の上で一様収束についてのコーシー列なので，ある連続関数 $f$ に一様収束する．ワイエルシュトラスの定理から $f$ は正則で，上に示したことから $d(f_n,f)\\to0$ である．\n\n(2) そのようなノルムがあるとする．各 $j$ について，$\\|f\\|\\le1$ となる $f$ の全体の上で $\\|f\\|_{K_j}$ は有界である．実際，有界でなければ，$\\|f_n\\|\\le1$，$\\|f_n\\|_{K_j}\\ge n$ となる $f_n$ があり，$\\left\\|\\frac{f_n}n\\right\\|\\to0$ だが，$\\left\\|\\frac{f_n}n\\right\\|_{K_j}\\ge1$ なので，$d\\left(\\frac{f_n}n,0\\right)\\to0$ でなく，矛盾する．\n\nよって，$\\|f_n\\|\\le1$ となる点列 $f_n$ は，各コンパクト集合の上で一様に有界で，モンテルの定理から，部分列が，ある $f\\in\\mathcal O(U)$ に，各コンパクト集合の上で一様収束する．(1) と仮定から，この部分列はノルム $\\|\\cdot\\|$ についても $f$ に収束する．したがって，$\\mathcal O(U)$ は有限次元となるが，$1,z,z^2,\\dots$ は $U$ の上で1次独立なので，矛盾する．\n\n(3) $d(f_n,f)\\to0$ とする．$K$ をコンパクト集合とし，$\\rho>0$ を，$K$ の点からの距離が $\\rho$ 以下の点の全体 $K_\\rho$ が $U$ に含まれるようにとる．$K_\\rho$ はコンパクトである．コーシーの評価から，$z\\in K$ で $|f_n'(z)-f'(z)|\\le\\frac1\\rho\\|f_n-f\\|_{K_\\rho}\\to0$ である．よって，$f_n'$ は $f'$ に $K$ の上で一様収束し，(1) から $d(f_n',f')\\to0$ である．\n\n(4) $|f|\\le1$ となる $f$ について，$|f'(a)|$ は，コーシーの評価から有界である．上限を $s$ とし，$|f_n|\\le1$，$|f_n'(a)|\\to s$ となる $f_n$ をとる．モンテルの定理から，部分列が，ある $f$ に各コンパクト集合の上で一様収束し，$|f|\\le1$，(3) から $|f'(a)|=s$ である．\n\n$U=\\{|z|<1\\}$ とする．$|f|\\le1$ で，$f$ は定数でないとすると，最大値の原理から $|f|<1$ である．$\\varphi(w)=\\frac{w+a}{1+\\bar aw}$，$\\psi(u)=\\frac{u-f(a)}{1-\\overline{f(a)}u}$ とすると，$h=\\psi\\circ f\\circ\\varphi$ は，$|w|<1$ で正則で，$|h|<1$，$h(0)=0$ なので，シュワルツの補題から $|h'(0)|\\le1$ である．$\\varphi'(0)=1-|a|^2$，$\\psi'(f(a))=\\frac1{1-|f(a)|^2}$ から\n\\[|f'(a)|\\le\\frac{1-|f(a)|^2}{1-|a|^2}\\le\\frac1{1-|a|^2}.\\]\n$f$ が定数なら $f'(a)=0$ である．$f(z)=\\frac{z-a}{1-\\bar az}$ とすると，$|f|<1$，$f'(a)=\\frac1{1-|a|^2}$ なので，最大値は $\\boldsymbol{\\frac1{1-|a|^2}}$ である．"
    }
   ],
   "idea": {
-   "tex": "局所凸空間でノルム化可能性は有界な $0$ 近傍の存在と同値．"
+   "tex": "(2) では，そのようなノルムがあれば，$\\|f\\|\\le1$ となる $f$ の全体が，各 $K_j$ の上で一様に有界であることを示す．(4) の後半では，シュワルツの補題を使う．"
   },
   "methods": [],
   "tags": [

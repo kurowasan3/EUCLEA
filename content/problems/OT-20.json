@@ -1365,23 +1365,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 40,
-  "theme": "弱法則は成り立つが強法則は成り立たない分布",
-  "topic": "弱法則は成り立つが強法則は成り立たない分布",
+  "theme": "平均が存在しない分布の標本平均",
+  "topic": "平均が存在しない分布の標本平均",
   "statement": {
-   "tex": "$X_i$ を独立同分布で対称，$P(|X|>t)=\\dfrac e{t\\log t}$（$t\\geqq e$）とする．\n\\begin{enumerate}\n  \\item $E|X|=\\infty$ を示し，強法則 $\\bar X_n\\to c$（a.s.）がどの定数 $c$ についても成り立たないことを示せ．\n  \\item $tP(|X|>t)\\to0$ を用いて弱法則 $\\bar X_n\\to0$（確率収束）を示せ（フェラーの弱法則：対称分布で $tP(|X|>t)\\to0$ なら $\\bar X_n-E[X\\mathbf 1\\{|X|\\leqq n\\}]\\to0$）．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ は独立で同じ分布に従い，$X_1$ と $-X_1$ の分布は等しいとする．$\\bar X_n=\\dfrac{X_1+\\dots+X_n}n$ とおく．(1)(2)(3) では，$t\\ge e$ のとき $P(|X_1|>t)=\\dfrac e{t\\log t}$，$t<e$ のとき $P(|X_1|>t)=1$ とする．\n\\begin{enumerate}\n\\item $E|X_1|=\\infty$ を示せ．また，任意の $C>0$ について，確率 $1$ で，$|X_n|>Cn$ となる $n$ が無限個あることを示せ．\n\\item 確率 $1$ で，$\\displaystyle\\limsup_{n\\to\\infty}|\\bar X_n|=\\infty$ であることを示せ．\n\\item 任意の $\\varepsilon>0$ について，$P(|\\bar X_n|>\\varepsilon)\\to0$（$n\\to\\infty$）であることを示せ．\n\\item (1)(2)(3) の仮定のかわりに，$t\\ge1$ のとき $P(|X_1|>t)=\\dfrac1t$，$t<1$ のとき $P(|X_1|>t)=1$ とする．$n\\to\\infty$ のとき，$\\bar X_n$ の分布が近づく分布の特性関数と密度関数を求めよ．$\\displaystyle\\int_0^\\infty\\frac{1-\\cos v}{v^2}dv=\\frac\\pi2$ を用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "証明"
+   "tex": "(1)(2)(3) 証明 (4) 特性関数は $e^{-\\pi|u|/2}$，密度関数は $\\dfrac2{\\pi^2+4x^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $E|X|=\\int_0^\\infty P(|X|>t)dt\\geqq\\int_e^\\infty\\frac e{t\\log t}dt=\\infty$．強法則（極限 $c$）が成り立てば $\\frac{X_n}n=\\bar X_n-\\frac{n-1}n\\bar X_{n-1}\\to0$ a.s．しかし $\\sum P(|X_n|>n)=\\sum\\frac e{n\\log n}=\\infty$ で，ボレル–カンテリ第2より $|X_n|>n$ が無限回．矛盾．\n(2) $tP(|X|>t)=\\frac e{\\log t}\\to0$．対称性から切断平均は $0$．フェラーの定理より $\\bar X_n\\to0$ in probability．"
+    "tex": "(1) $E|X_1|=\\int_0^\\infty P(|X_1|>t)dt\\ge\\int_e^\\infty\\frac e{t\\log t}dt=\\infty$（$\\frac1{t\\log t}$ の原始関数は $\\log\\log t$）である．$C>0$ とすると，$Cn\\ge e$ となる $n$ について $P(|X_n|>Cn)=\\frac e{Cn\\log(Cn)}$ で，同じように，和は発散する．事象 $|X_n|>Cn$ は独立なので，ボレル・カンテリの補題から，確率 $1$ で，無限個の $n$ について起こる．\n\n(2) $n\\ge2$ のとき，$|X_n|\\le n|\\bar X_n|+(n-1)|\\bar X_{n-1}|$ なので，$|X_n|>Cn$ なら，$|\\bar X_n|$ と $|\\bar X_{n-1}|$ のどちらかは $\\frac C2$ より大きい．(1) から，確率 $1$ で $\\limsup|\\bar X_n|\\ge\\frac C2$ である．$C=1,2,3,\\dots$ について考えると，確率 $1$ で $\\limsup|\\bar X_n|=\\infty$ である．\n\n(3) $n\\ge3$ とし，$|X_i|\\le n$ のとき $Z_i=X_i$，$|X_i|>n$ のとき $Z_i=0$ とする．$Z_i$ の分布も $-Z_i$ の分布に等しく，有界なので，$E[Z_i]=0$ である．$\\bar X_n$ と $\\frac1n\\sum Z_i$ が異なるのは，$|X_i|>n$ となる $i\\le n$ があるときだけなので，チェビシェフの不等式から\n\\[P(|\\bar X_n|>\\varepsilon)\\le nP(|X_1|>n)+\\frac{nE[Z_1^2]}{n^2\\varepsilon^2}=\\frac e{\\log n}+\\frac{E[Z_1^2]}{n\\varepsilon^2}.\\]\nまた\n\\[E[Z_1^2]=\\int_0^n2tP(|Z_1|>t)dt\\le\\int_0^n2tP(|X_1|>t)dt=e^2+2e\\int_e^n\\frac{dt}{\\log t}.\\]\n$\\int_e^n\\frac{dt}{\\log t}\\le\\sqrt n+\\int_{\\sqrt n}^n\\frac{dt}{\\log\\sqrt n}\\le\\sqrt n+\\frac{2n}{\\log n}$（$\\sqrt n\\ge e$ のとき）なので，$\\frac{E[Z_1^2]}n\\to0$ である．よって $P(|\\bar X_n|>\\varepsilon)\\to0$ である．\n\n(4) $|X_1|$ の密度関数は $\\frac1{t^2}$（$t\\ge1$）で，$X_1$ と $-X_1$ の分布が等しいので，$X_1$ の特性関数は $\\varphi(u)=\\int_1^\\infty\\frac{\\cos ut}{t^2}dt$ である．$u\\ne0$ のとき，$v=\\frac{|u|t}n$ とおきかえて\n\\[n\\left\\{1-\\varphi\\left(\\frac un\\right)\\right\\}=n\\int_1^\\infty\\frac{1-\\cos\\frac{ut}n}{t^2}dt=|u|\\int_{|u|/n}^\\infty\\frac{1-\\cos v}{v^2}dv\\to\\frac{\\pi|u|}2.\\]\n$\\bar X_n$ の特性関数は $\\varphi\\left(\\frac un\\right)^n$ なので，$e^{-\\pi|u|/2}$ に収束する（$n\\delta_n\\to\\lambda$ なら $(1-\\delta_n)^n\\to e^{-\\lambda}$）．これは $u=0$ で連続なので，レヴィの連続性定理から，$\\bar X_n$ の分布は，特性関数が $\\boldsymbol{e^{-\\pi|u|/2}}$ の分布に近づく．その密度関数は\n\\[\\frac1{2\\pi}\\int_{-\\infty}^\\infty e^{-iux}e^{-\\pi|u|/2}du=\\frac1\\pi\\operatorname{Re}\\frac1{\\frac\\pi2+ix}=\\frac1\\pi\\cdot\\frac{\\pi/2}{\\frac{\\pi^2}4+x^2}=\\boldsymbol{\\frac2{\\pi^2+4x^2}}\\]\nである．"
    }
   ],
   "idea": {
-   "tex": "(1) $E|X|=\\int_0^\\infty P(|X|>t)dt\\geqq\\int_e^\\infty\\frac e{t\\log t}dt=\\infty$．強法則（極限 $c$）が成り立てば $\\frac{X_n}n=\\bar X_n-\\frac{n-1}n\\bar X_{n-1}\\to0$ a.s．しかし $\\sum P(|X_n|>n)=\\sum\\frac e{n\\log n}=\\infty$ で，ボレル–カンテリ第2より $|X_n|>n$ が無限回．矛盾．\n(2) $tP(|X|>t)=\\frac e{\\log t}\\to0$．対称性から切断平均は $0$．フェラーの定理より $\\bar X_n\\to0$ in probability．"
+   "tex": "(2) では，$X_n=n\\bar X_n-(n-1)\\bar X_{n-1}$ を使う．(3) では，$|X_i|>n$ となる $i$ がない場合について，$X_i$ の2乗の平均を評価する．(4) では，$X_1$ の特性関数 $\\varphi$ について，$n\\left\\{1-\\varphi\\left(\\dfrac un\\right)\\right\\}$ の極限を求める．"
   },
   "methods": [],
   "tags": [
@@ -5078,23 +5078,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "反射壁ランダムウォークの積分表示から零再帰性と不変測度を導く",
-  "topic": "反射壁ランダムウォークの積分表示から零再帰性と不変測度を導く",
+  "theme": "反射壁をもつランダムウォーク",
+  "topic": "反射壁をもつランダムウォーク",
   "statement": {
-   "tex": "$P_{0,1}=1$，$P_{i,i\\pm1}=1/2$（$i\\geqq1$）の反射壁ランダムウォークで，$k\\neq0$ なら $P_{j,k}(n)=\\frac1\\pi\\int_0^{2\\pi}\\cos^n\\theta\\cos j\\theta\\cos k\\theta\\,d\\theta$，$k=0$ なら $P_{j,0}(n)=\\frac1{2\\pi}\\int_0^{2\\pi}\\cos^n\\theta\\cos j\\theta\\,d\\theta$ とする．\n\\begin{enumerate}\n\\item この表示が $P_{j,k}(n+1)=\\sum_lP_{j,l}(n)P_{l,k}$ を満たすことを $n$ についての帰納法で示せ（$k=0,1$ の境界に注意せよ）．\n\\item $P_{0,0}(2n)=\\binom{2n}{n}4^{-n}$ を示し，状態 $0$ が零再帰的であることを結論せよ．\n\\item $P_{1,1}(4)$，$P_{0,2}(4)$，$P_{2,0}(4)$ を求め，$v_0=1$，$v_j=2$（$j\\geqq1$）に対し $v_0P_{0,2}(4)=v_2P_{2,0}(4)$ を確かめよ．\n\\end{enumerate}"
+   "tex": "$0$ 以上の整数の上を動くマルコフ連鎖 $Y_0,Y_1,\\dots$ を考える．$0$ からは確率 $1$ で $1$ に移り，$i\\ge1$ からは，確率 $\\dfrac12$ ずつで $i-1$ と $i+1$ に移る．$j$ から始めて $n$ 回後に $k$ にいる確率を $P_{j,k}(n)$ とする．$n\\ge1$ で，$0$ から始めて，$n$ 回後に初めて $0$ に戻る確率を $f_n$ とする．$P_{0,0}(n)=\\displaystyle\\sum_{m=1}^nf_mP_{0,0}(n-m)$（$n\\ge1$）である．\n\\begin{enumerate}\n\\item $\\displaystyle P_{j,k}(n)=\\frac{\\gamma_k}\\pi\\int_0^{2\\pi}\\cos^n\\theta\\cos j\\theta\\cos k\\theta\\,d\\theta$ であることを示せ．ただし，$\\gamma_0=\\dfrac12$，$\\gamma_k=1$（$k\\ge1$）とし，$\\cos^0\\theta=1$ とする．\n\\item $P_{0,0}(2n)$ を求めよ．また，$|s|<1$ のとき $\\displaystyle\\sum_{n=0}^\\infty P_{0,0}(n)s^n$ を求めよ．$\\displaystyle\\sum_{n=0}^\\infty\\binom{2n}nu^n=\\frac1{\\sqrt{1-4u}}$（$|u|<\\dfrac14$）を用いてよい．\n\\item $f_{2n}$（$n\\ge1$）を求めよ．また，$0$ から始めて，いつか $0$ に戻る確率と，初めて $0$ に戻るまでの回数の平均を求めよ．\n\\item $0$ 以上の数の列 $v_0,v_1,\\dots$ で，すべての $k\\ge0$ について $\\displaystyle\\sum_{j=0}^\\infty v_jP_{j,k}(1)=v_k$ をみたすものをすべて求めよ．また，和が $1$ のものはあるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\cos\\theta\\cos k\\theta=\\frac12\\{\\cos(k+1)\\theta+\\cos(k-1)\\theta\\}$ により，$k\\geqq2$ では $\\frac12P_{j,k-1}(n)+\\frac12P_{j,k+1}(n)$，$k=1$ では $\\cos0\\theta$ の項が係数 $\\frac1{2\\pi}$ と合って $P_{j,0}(n)\\cdot1+\\frac12P_{j,2}(n)$，$k=0$ では $\\frac12P_{j,1}(n)$ となる．　(2) $\\frac1{2\\pi}\\int_0^{2\\pi}\\cos^{2n}\\theta\\,d\\theta=\\binom{2n}{n}4^{-n}\\sim1/\\sqrt{\\pi n}$ で，和は発散し項は $0$ に近づくので零再帰的．　(3) $5/8$，$1/2$，$1/4$．$1\\cdot\\frac12=2\\cdot\\frac14$．"
+   "tex": "(1) 証明 (2) $\\dbinom{2n}n\\dfrac1{4^n}$，$\\dfrac1{\\sqrt{1-s^2}}$ (3) $f_{2n}=\\dfrac1{2n-1}\\dbinom{2n}n\\dfrac1{4^n}$，確率は $1$，平均は $\\infty$ (4) $v_0=c$，$v_j=2c$（$j\\ge1$，$c\\ge0$ は定数），ない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "積化和の公式で次数を 1 つ上げる．境界での係数の違いがちょうど反射壁の推移確率を表す．"
+    "tex": "(1) $n=0$ のとき，$\\int_0^{2\\pi}\\cos j\\theta\\cos k\\theta\\,d\\theta$ は，$j\\ne k$ なら $0$，$j=k\\ge1$ なら $\\pi$，$j=k=0$ なら $2\\pi$ なので，右辺は，$j=k$ のとき $1$，$j\\ne k$ のとき $0$ で，正しい．$n$ で正しいとし，$g(\\theta)=\\frac1\\pi\\cos^n\\theta\\cos j\\theta$ とする．$P_{j,k}(n+1)=\\sum_lP_{j,l}(n)P_{l,k}(1)$ である．\n\n$k\\ge2$ のとき，$\\frac12P_{j,k-1}(n)+\\frac12P_{j,k+1}(n)=\\int_0^{2\\pi}g\\cdot\\frac12\\{\\cos(k-1)\\theta+\\cos(k+1)\\theta\\}d\\theta=\\int_0^{2\\pi}g\\cos\\theta\\cos k\\theta\\,d\\theta$．$k=1$ のとき，$P_{j,0}(n)+\\frac12P_{j,2}(n)=\\int_0^{2\\pi}g\\cdot\\frac12(1+\\cos2\\theta)d\\theta=\\int_0^{2\\pi}g\\cos\\theta\\cos\\theta\\,d\\theta$．$k=0$ のとき，$\\frac12P_{j,1}(n)=\\frac12\\int_0^{2\\pi}g\\cos\\theta\\,d\\theta$．どれも，$n+1$ のときの右辺に等しい．\n\n(2) $\\cos^{2n}\\theta=\\frac1{4^n}(e^{i\\theta}+e^{-i\\theta})^{2n}$ の定数項から，$P_{0,0}(2n)=\\frac1{2\\pi}\\int_0^{2\\pi}\\cos^{2n}\\theta\\,d\\theta=\\boldsymbol{\\binom{2n}n\\frac1{4^n}}$ である．$n$ が奇数なら $P_{0,0}(n)=0$ なので，和は，$u=\\frac{s^2}4$ として $\\boldsymbol{\\frac1{\\sqrt{1-s^2}}}$ である．\n\n(3) $U(s)=\\sum_{n\\ge0}P_{0,0}(n)s^n$，$F(s)=\\sum_{n\\ge1}f_ns^n$ とすると，与えられた式から $U(s)-1=F(s)U(s)$ で，$|s|<1$ で\n\\[F(s)=1-\\frac1{U(s)}=1-\\sqrt{1-s^2}\\]\nである．$F'(s)=\\frac s{\\sqrt{1-s^2}}=\\sum_{n\\ge0}\\binom{2n}n\\frac{s^{2n+1}}{4^n}$ を積分すると，$s^{2n}$ の係数は\n\\[f_{2n}=\\frac1{2n}\\binom{2n-2}{n-1}\\frac1{4^{n-1}}=\\boldsymbol{\\frac1{2n-1}\\binom{2n}n\\frac1{4^n}}\\]\nである（$\\binom{2n}n=\\frac{2(2n-1)}n\\binom{2n-2}{n-1}$）．\n\n$f_n\\ge0$ なので，$s\\to1-0$ として，いつか戻る確率は $\\sum f_n=\\lim F(s)=\\boldsymbol1$，回数の平均は $\\sum nf_n=\\lim F'(s)=\\boldsymbol\\infty$ である．\n\n(4) 条件は，$v_0=\\frac12v_1$，$v_1=v_0+\\frac12v_2$，$v_k=\\frac12v_{k-1}+\\frac12v_{k+1}$（$k\\ge2$）である．$v_0=c$ とすると，$v_1=2c$，$v_2=2(v_1-v_0)=2c$ で，$v_{k+1}=2v_k-v_{k-1}$ から，$j\\ge1$ で $v_j=2c$ である．逆に，これは条件をみたす．よって，$\\boldsymbol{v_0=c}$，$\\boldsymbol{v_j=2c}$（$\\boldsymbol{j\\ge1}$，$\\boldsymbol{c\\ge0}$ \\textbf{は定数}）である．和は，$c=0$ なら $0$，$c>0$ なら $\\infty$ なので，和が $1$ のものは\\textbf{ない}．"
    }
   ],
   "idea": {
-   "tex": "積化和の公式で次数を 1 つ上げる．境界での係数の違いがちょうど反射壁の推移確率を表す．"
+   "tex": "(1) では，$n$ についての帰納法を使い，$\\cos\\theta\\cos k\\theta=\\dfrac12\\{\\cos(k+1)\\theta+\\cos(k-1)\\theta\\}$ と，$k=0,1$ のときの係数に注意する．(3) では，$\\displaystyle\\sum_nf_ns^n$ を (2) の和で表す．"
   },
   "methods": [],
   "tags": [

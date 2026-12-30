@@ -4462,23 +4462,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$\\frac{\\arcsin x}{\\sqrt{1-x^2}}$ の微分方程式とテイラー係数，$\\sum\\frac{(n!)^2}{(2n+1)!}=\\frac{2\\pi}{3\\sqrt3}$",
-  "topic": "$\\frac{\\arcsin x}{\\sqrt{1-x^2}}$ の微分方程式とテイラー係数，$\\sum\\frac{(n!)^2}{(2n+1)!}=\\frac{2\\pi}{3\\sqrt3}$",
+  "theme": "$\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$ のテイラー展開",
+  "topic": "$\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$ のテイラー展開",
   "statement": {
-   "tex": "$f(x)=\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$（$|x|<1$）とする．\n\\begin{enumerate}\n  \\item $(1-x^2)f'(x)-xf(x)=1$ を示せ．\n  \\item $f(x)=\\sum_{n\\ge0}b_nx^{2n+1}$ とするとき，$b_n$ の漸化式を導き $b_n=\\dfrac{2^{2n}(n!)^2}{(2n+1)!}$ を示せ．\n  \\item $\\displaystyle\\sum_{n=0}^\\infty\\frac{(n!)^2}{(2n+1)!}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}$（$|x|<1$）とおく．$\\arcsin x$ と $\\dfrac1{\\sqrt{1-x^2}}$ は，$|x|<1$ で原点のまわりのべき級数に展開され，その積 $f$ も同じである．\n\\begin{enumerate}\n\\item $(1-x^2)f^\\prime(x)-xf(x)$ を簡単にせよ．また，$f(x)=\\displaystyle\\sum_{n=0}^\\infty b_nx^{2n+1}$ と書けることを示し，$b_n$ を求めよ．\n\\item $\\displaystyle\\sum_{n=0}^\\infty\\frac{(n!)^2}{(2n+1)!}$ を求めよ．\n\\item $(\\arcsin x)^2=\\dfrac12\\displaystyle\\sum_{m=1}^\\infty\\frac{(2x)^{2m}}{m^2\\binom{2m}m}$（$|x|<1$）を示せ．\n\\item $\\displaystyle\\sum_{m=1}^\\infty\\frac1{m^2\\binom{2m}m}$ と $\\displaystyle\\sum_{m=1}^\\infty\\frac{4^m}{m^2\\binom{2m}m}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $\\frac{2\\pi}{3\\sqrt3}$"
+   "tex": "(1) $1$，証明，$b_n=\\dfrac{4^n(n!)^2}{(2n+1)!}$ (2) $\\dfrac{2\\pi}{3\\sqrt3}$ (3) 証明 (4) $\\dfrac{\\pi^2}{18}$，$\\dfrac{\\pi^2}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f'=\\frac1{1-x^2}+\\frac{x\\arcsin x}{(1-x^2)^{3/2}}$．\n(2) $f$ は奇関数．代入して $x^{2n}$ の係数：$(2n+1)b_n-(2n-1)b_{n-1}-b_{n-1}=0$，$b_n=\\frac{2n}{2n+1}b_{n-1}$，$b_0=1$．\n(3) $x=\\frac12$：$f(\\frac12)=\\frac{\\pi/6}{\\sqrt3/2}=\\frac\\pi{3\\sqrt3}$．一方 $\\sum b_n2^{-2n-1}=\\frac12\\sum\\frac{(n!)^2}{(2n+1)!}$．収束半径 $1$ 内なので代入可．"
+    "tex": "(1) $f'(x)=\\frac1{1-x^2}+\\frac{x\\arcsin x}{(1-x^2)^{3/2}}$ なので，$(1-x^2)f'(x)-xf(x)=\\boldsymbol1$ である．\n\n$\\arcsin x$ は奇関数，$\\frac1{\\sqrt{1-x^2}}$ は偶関数なので，$f$ は奇関数で，$f(x)=\\sum b_nx^{2n+1}$ と書ける．これを代入して，$x^{2n}$ の係数を比べると，$b_0=1$，$n\\ge1$ で\n\\[(2n+1)b_n-(2n-1)b_{n-1}-b_{n-1}=0,\\qquad b_n=\\frac{2n}{2n+1}b_{n-1}.\\]\nよって\n\\[b_n=\\frac{2\\cdot4\\cdots2n}{3\\cdot5\\cdots(2n+1)}=\\frac{(2\\cdot4\\cdots2n)^2}{(2n+1)!}=\\boldsymbol{\\frac{4^n(n!)^2}{(2n+1)!}}.\\]\n\n(2) $x=\\frac12$ とすると，$f\\left(\\frac12\\right)=\\sum\\frac{4^n(n!)^2}{(2n+1)!}\\cdot\\frac1{2^{2n+1}}=\\frac12\\sum\\frac{(n!)^2}{(2n+1)!}$ である．$f\\left(\\frac12\\right)=\\frac{\\pi/6}{\\sqrt3/2}=\\frac\\pi{3\\sqrt3}$ なので，和は $\\boldsymbol{\\frac{2\\pi}{3\\sqrt3}}$ である．\n\n(3) $(\\arcsin x)^2$ の導関数は $\\frac{2\\arcsin x}{\\sqrt{1-x^2}}=2f(x)$ なので，$|x|<1$ で項別に積分すると\n\\[(\\arcsin x)^2=\\sum_{n=0}^\\infty\\frac{b_n}{n+1}x^{2n+2}=\\sum_{m=1}^\\infty\\frac{b_{m-1}}mx^{2m}.\\]\n$(m-1)!=\\frac{m!}m$，$(2m-1)!=\\frac{(2m)!}{2m}$ から\n\\[\\frac{b_{m-1}}m=\\frac{4^{m-1}}m\\cdot\\frac{(m!)^2}{m^2}\\cdot\\frac{2m}{(2m)!}=\\frac{4^m}{2m^2\\binom{2m}m}\\]\nなので，示す式を得る．\n\n(4) (3) で $x=\\frac12$ とすると，$\\frac{\\pi^2}{36}=\\frac12\\sum\\frac1{m^2\\binom{2m}m}$ なので，1つ目の和は $\\boldsymbol{\\frac{\\pi^2}{18}}$ である．\n\n$a_m=\\frac{4^m}{m^2\\binom{2m}m}>0$ とすると，(3) から，$0<x<1$ で $\\sum a_mx^{2m}=2(\\arcsin x)^2$ である．任意の $M$ について，$\\sum_{m\\le M}a_mx^{2m}\\le2(\\arcsin x)^2\\le\\frac{\\pi^2}2$ で，$x\\to1-0$ とすると $\\sum_{m\\le M}a_m\\le\\frac{\\pi^2}2$ となるので，$\\sum a_m$ は収束し，和は $\\frac{\\pi^2}2$ 以下である．また，$\\sum a_m\\ge\\sum a_mx^{2m}=2(\\arcsin x)^2$ で，$x\\to1-0$ とすると，和は $\\frac{\\pi^2}2$ 以上である．よって，2つ目の和は $\\boldsymbol{\\frac{\\pi^2}2}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $f'=\\frac1{1-x^2}+\\frac{x\\arcsin x}{(1-x^2)^{3/2}}$．\n(2) $f$ は奇関数．代入して $x^{2n}$ の係数：$(2n+1)b_n-(2n-1)b_{n-1}-b_{n-1}=0$，$b_n=\\frac{2n}{2n+1}b_{n-1}$，$b_0=1$．\n(3) $x=\\frac12$：$f(\\frac12)=\\frac{\\pi/6}{\\sqrt3/2}=\\frac\\pi{3\\sqrt3}$．一方 $\\sum b_n2^{-2n-1}=\\frac12\\sum\\frac{(n!)^2}{(2n+1)!}$．収束半径 $1$ 内なので代入可．"
+   "tex": "(2) では，$x=\\dfrac12$ とする．(3) では，$(\\arcsin x)^2$ の導関数が $2f(x)$ であることを使う．(4) の2つ目では，$x\\to1-0$ の極限を考える．"
   },
   "methods": [],
   "tags": [

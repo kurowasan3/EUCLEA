@@ -1182,23 +1182,23 @@
   "field": "AG-62",
   "level": 4,
   "minutes": 35,
-  "theme": "部分空間への制限が低階数となる写像の多様体の次元と次数",
-  "topic": "部分空間への制限が低階数となる写像の多様体の次元と次数",
+  "theme": "部分空間への制限の階数が小さい線形写像",
+  "topic": "部分空間への制限の階数が小さい線形写像",
   "statement": {
-   "tex": "$V,W$ を $\\dim V=m,\\dim W=n$ の複素ベクトル空間，$A\\subset V$ を $l$ 次元部分空間とし，$\\Psi_k=\\{\\varphi:\\mathrm{rank}(\\varphi|_A)\\le k\\}\\subset\\mathbb P\\mathrm{Hom}(V,W)$ とする．\n\\begin{enumerate}\n\\item $\\mathbb P\\mathrm{Hom}(\\mathbb C^l,\\mathbb C^n)$ の階数 $\\le k$ の行列の多様体の次元が $k(l+n-k)-1$ であることを示せ．\n\\item 制限写像 $\\mathrm{Hom}(V,W)\\to\\mathrm{Hom}(A,W)$ を用いて $\\Psi_k$ の既約性と次元 $k(l+n-k)+(m-l)n-1$ を示せ．\n\\item $(m,n,l,k)=(4,3,2,1)$ のとき $\\Psi_1\\subset\\mathbb P^{11}$ の次元と次数を求めよ．\n\\end{enumerate}"
+   "tex": "$V,W$ を，$\\dim V=m$，$\\dim W=n$ の複素ベクトル空間，$A\\subset V$ を $l$ 次元の部分空間とし，$1\\le k<\\min(l,n)$ とする．$\\operatorname{Hom}(V,W)$ の，$0$ でない元の定数倍による類の全体を $\\mathbb P^{mn-1}$ とみなし，$\\varphi|_A$ の階数が $k$ 以下である $\\varphi\\ne0$ の類の全体を $\\Psi_k\\subset\\mathbb P^{mn-1}$ とする．射影空間の $r$ 次元の既約な閉集合の次数は，その斉次座標環の $d$ 次の部分の次元が，$d\\to\\infty$ で $\\dfrac{D}{r!}d^r$ と同じ大きさになるときの $D$ である．次のことを用いてよい：既約な代数多様体の間の写像の像が稠密で，稠密な開集合の上の逆像の次元がすべて $e$ なら，次元の差は $e$ である．\n\\begin{enumerate}\n\\item $n\\times l$ の複素行列のうち，階数が $k$ 以下のものの全体 $M_k\\subset\\mathbb C^{nl}$ は既約であることを示し，その次元を求めよ．\n\\item $\\Psi_k$ は既約であることを示し，その次元を求めよ．\n\\item $(m,n,l,k)=(4,3,2,1)$ のとき，$\\Psi_1$ の次数を求めよ．階数 $1$ 以下の $3\\times2$ 行列の全体で $0$ になる多項式のイデアルによる剰余環は，$y_iz_j$（$1\\le i\\le3$，$1\\le j\\le2$）の生成する $\\mathbb C[y_1,y_2,y_3,z_1,z_2]$ の部分環と同型であることを用いてよい．\n\\item $\\operatorname{Hom}(V,W)$ の $d$ 次元の部分空間はどれも，$\\varphi|_A$ の階数が $k$ 以下である $\\varphi\\ne0$ を含むという．このような $d$ の最小値を，$k,l,n$ で表せ．$\\mathbb P^N$ の $r$ 次元の閉集合は，$r+s\\ge N$ なら $s$ 次元のどの線形部分空間とも交わり，$r+s<N$ なら，それと交わらない $s$ 次元の線形部分空間があることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\{(U,\\varphi):\\mathrm{im}\\varphi\\subset U\\}$，$U\\in G(k,n)$ のファイバー $\\mathrm{Hom}(\\mathbb C^l,U)$ から $k(n-k)+kl$（アフィン）．　(2) 制限は全射線形でファイバー次元 $(m-l)n$，既約多様体の逆像の錐．　(3) $\\dim=1\\cdot4+6-1=9$（余次元 2）．$2\\times3$ 行列の階数 $\\le1$ はセグレ $\\mathbb P^1\\times\\mathbb P^2$ の錐で次数 $3$．"
+   "tex": "(1) 証明，$k(l+n-k)$ (2) 証明，$k(l+n-k)+(m-l)n-1$ (3) $3$ (4) $(l-k)(n-k)+1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "行列式多様体は像を固定した束としてパラメータ付けでき，線形全射の逆像は錐．"
+    "tex": "(1) $\\mu(B,C)=BC$ により，$\\mu:M_{n,k}(\\mathbb C)\\times M_{k,l}(\\mathbb C)\\to M_{n,l}(\\mathbb C)$ を定めると，像は $M_k$ である（階数が $k$ 以下の行列の列は，$k$ 個のベクトルの1次結合で表される）．アフィン空間の像なので，$M_k$ は既約である（$M_k$ は $k+1$ 次の小行列式が $0$ という条件で定まるので，閉集合である）．\n\n階数がちょうど $k$ の行列の全体は，$M_k$ の空でない開集合である．$BC=B_1C_1$ の階数が $k$ なら，$B$ と $B_1$ の列は，どちらもこの行列の像の基底なので，$B_1=Bg$ となる $g\\in GL_k(\\mathbb C)$ がただ1つあり，$C_1=g^{-1}C$ である．よって，$\\mu$ の逆像の次元は $k^2$ で，$\\dim M_k=nk+kl-k^2=\\boldsymbol{k(l+n-k)}$ である．\n\n(2) $V=A\\oplus A'$ とすると，$\\operatorname{Hom}(V,W)=\\operatorname{Hom}(A,W)\\oplus\\operatorname{Hom}(A',W)$ で，$\\varphi|_A$ は第1成分である．よって，$\\varphi|_A$ の階数が $k$ 以下の $\\varphi$ の全体は $M_k\\times\\mathbb C^{(m-l)n}$ で，既約な集合とアフィン空間の積なので既約である．$\\Psi_k$ は，これから $0$ を除いたものの像なので既約で，次元は $1$ だけ小さく，$\\boldsymbol{k(l+n-k)+(m-l)n-1}$ である．\n\n(3) 座標環は，$M_1$ の座標環 $S$ と，$(m-l)n=6$ 変数の多項式環のテンソル積である．$S$ の $d$ 次の部分は，$y$ について $d$ 次，$z$ について $d$ 次の多項式の全体なので，次元は $\\binom{d+2}2(d+1)$ で，$\\frac{d^3}2$ と同じ大きさである．よって，6変数を加えた環の $d$ 次の部分の次元は\n\\[\\sum_{i=0}^d\\binom{i+2}2(i+1)\\binom{d-i+5}5\\]\nで，$d\\to\\infty$ のとき\n\\[\\int_0^d\\frac{u^3}2\\cdot\\frac{(d-u)^5}{5!}du=\\frac{d^9}{2\\cdot5!}\\cdot\\frac{3!\\,5!}{9!}=\\frac3{9!}d^9\\]\nと同じ大きさになる．(2) から $\\dim\\Psi_1=1\\cdot4+6-1=9$ なので，次数は $\\boldsymbol3$ である．\n\n(4) $d$ 次元の部分空間は，$\\mathbb P^{mn-1}$ の $d-1$ 次元の線形部分空間に対応する．よって，条件は，$\\dim\\Psi_k+(d-1)\\ge mn-1$，すなわち\n\\[d\\ge mn+1-k(l+n-k)-(m-l)n=ln-k(l+n-k)+1=(l-k)(n-k)+1\\]\nと同値である．$(l-k)(n-k)+1\\le ln\\le mn$ なので，この次元の部分空間はある．最小値は $\\boldsymbol{(l-k)(n-k)+1}$ である．"
    }
   ],
   "idea": {
-   "tex": "行列式多様体は像を固定した束としてパラメータ付けでき，線形全射の逆像は錐．"
+   "tex": "(1) では，階数が $k$ 以下の行列を，$n\\times k$ 行列と $k\\times l$ 行列の積に表す．(2) では，$A$ の補空間をとって，$\\operatorname{Hom}(V,W)$ を2つの空間の直和に分ける．"
   },
   "methods": [],
   "tags": [
