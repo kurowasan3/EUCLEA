@@ -9918,23 +9918,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "楕円関数の零点と極：周期平行四辺形内で個数が等しく，零点の和 $-$ 極の和は周期格子に属する（位数 1 の楕円関数はない）",
-  "topic": "楕円関数の零点と極：周期平行四辺形内で個数が等しく，零点の和 $-$ 極の和は周期格子に属する（位数 1 の楕円関数はない）",
+  "theme": "2つの周期をもつ有理型関数",
+  "topic": "2つの周期をもつ有理型関数",
   "statement": {
-   "tex": "$f$ を周期 $1,i$ をもつ非定数の有理型関数とし，正方形 $S=[0,1]\\times[0,1]$ の境界に零点も極もないとする．\n\\begin{enumerate}\n  \\item $S$ 内の零点の個数と極の個数（重複度込み）が等しいことを示せ．\n  \\item $S$ 内の零点 $a_j$ と極 $b_k$ について $\\sum a_j-\\sum b_k\\in\\mathbb Z+i\\mathbb Z$ を示せ．\n  \\item $f$ は $S$ 内に零点を少なくとも 2 個もつことを示せ．\n\\end{enumerate}"
+   "tex": "$\\Lambda=\\{m+ni\\mid m,n\\in\\mathbb Z\\}$ とし，$f$ を，すべての $\\lambda\\in\\Lambda$ について $f(z+\\lambda)=f(z)$ をみたす，定数でない $\\mathbb C$ 上の有理型関数とする．$\\alpha\\in\\mathbb C$ に対し，$\\alpha,\\alpha+1,\\alpha+1+i,\\alpha+i$ を頂点とする正方形を $S_\\alpha$ とする．(1)(2) では，$S_\\alpha$ の周上に $f$ の零点も極もないとする．\n\\begin{enumerate}\n\\item $S_\\alpha$ の内部にある $f$ の零点の個数と極の個数は，重複度を含めて等しく，$2$ 以上であることを示せ．\n\\item $S_\\alpha$ の内部にある $f$ の零点を $a_1,\\dots,a_N$，極を $b_1,\\dots,b_N$（重複度だけ並べる）とすると，$\\displaystyle\\sum_{j=1}^Na_j-\\sum_{j=1}^Nb_j\\in\\Lambda$ であることを示せ．\n\\item $f$ の極は $\\Lambda$ の点だけで，どれも2位であるとする．$z,w\\notin\\Lambda$ について，$f(z)=f(w)$ であることと，$z-w\\in\\Lambda$ または $z+w\\in\\Lambda$ であることは同値であることを示せ．\n\\item (3) の $f$ について，$f^\\prime(z)=0$ となる $z$ をすべて求めよ．また，$f\\left(\\dfrac{1+i}2\\right)$ を，$f\\left(\\dfrac12\\right)$ と $f\\left(\\dfrac i2\\right)$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) 極が 1 個（単純極）なら留数の和 0 に反する．よって極は 2 個以上で，(1) から零点も 2 個以上"
+   "tex": "(1)(2)(3) 証明 (4) $2z\\in\\Lambda$，$z\\notin\\Lambda$ となる $z$；$f\\left(\\dfrac{1+i}2\\right)=\\dfrac12\\left\\{f\\left(\\dfrac12\\right)+f\\left(\\dfrac i2\\right)\\right\\}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\oint_{\\partial S}\\frac{f'}f=0$（対辺の寄与が打ち消す）．\n(2) $\\frac1{2\\pi i}\\oint z\\frac{f'}f$ を対辺ごとに計算すると周期の整数倍．\n(3) $\\oint_{\\partial S}f=0$ から極の留数の和は 0．"
+    "tex": "$S_\\alpha$ の周を正の向きに回る．周期 $1,i$ をもつ関数の，向かい合う辺の上の積分は打ち消し合う．\n\n(1) $\\frac{f'}f$ も周期 $1,i$ をもつので，偏角の原理から，零点の個数と極の個数の差は $\\frac1{2\\pi i}\\oint\\frac{f'}f\\,dz=0$ である．極が内部にないとすると，周期性から $f$ は $\\mathbb C$ 全体で正則で有界となり，リウビルの定理から定数となって矛盾する．極が1つの1位の極だけなら，$\\oint f\\,dz=2\\pi i\\times(\\text{留数})\\ne0$ であるが，左辺は $0$ なので矛盾する．よって，極の個数は，重複度を含めて $2$ 以上である．\n\n(2) 留数定理から，$\\sum a_j-\\sum b_j=\\frac1{2\\pi i}\\oint z\\frac{f'}f\\,dz$ である．下の辺 $\\gamma_1$（$\\alpha$ から $\\alpha+1$）と上の辺の積分の和は\n\\[\\int_{\\gamma_1}\\{z-(z+i)\\}\\frac{f'(z)}{f(z)}\\,dz=-i\\int_{\\gamma_1}\\frac{f'}f\\,dz\\]\nで，左の辺 $\\gamma_2$（$\\alpha$ から $\\alpha+i$ へ向かう向き）と右の辺の積分の和は $\\int_{\\gamma_2}\\{(z+1)-z\\}\\frac{f'}f\\,dz=\\int_{\\gamma_2}\\frac{f'}f\\,dz$ である．$\\gamma_1,\\gamma_2$ の両端で $f$ の値は等しく，$\\int\\frac{f'}f\\,dz$ は $\\log f$ の変化量なので，$2\\pi i$ の整数倍である．よって，$\\sum a_j-\\sum b_j$ は $-im+n$（$m,n\\in\\mathbb Z$）の形で，$\\Lambda$ に属する．\n\n(3) $c=f(z)$ とする．$f-c$ は定数でなく，周期と極は $f$ と同じである．零点と極は高々可算個なので，$f-c$ の零点も極も $S_\\alpha$ の周上にないように $\\alpha$ をとれる．$S_\\alpha$ の内部にある $\\Lambda$ の点は1つで，そこで2位の極をもつので，(1) から，内部の $f-c$ の零点は $a_1,a_2$ の2つ（重複を許す）で，(2) から $a_1+a_2\\in\\Lambda$ である．$f(\\zeta)=c$ となる $\\zeta$ は，$\\Lambda$ の元だけずらすと，$S_\\alpha$ の内部に移せるので，$a_1$ または $a_2$ に移る．$z$ は $a_1$ に移るとしてよく，$a_2$ と $-z$ の差は $\\Lambda$ の元である．よって，$f(\\zeta)=c$ となる $\\zeta$ は，$\\zeta-z\\in\\Lambda$ または $\\zeta+z\\in\\Lambda$ となるもの全体である．$\\cdots(*)$ これが示すべきことである．\n\n(4) $\\Lambda$ の点は極なので，$z\\notin\\Lambda$ とする．$f'(z)=0$ は，$z$ が $f-f(z)$ の2位以上の零点であること，すなわち，(3) で $a_1=a_2$ となることと同値である．$z$ は $a_1$ に，$-z$ は $a_2$ に移り，$S_\\alpha$ の内部の異なる2点の差は $\\Lambda$ に属さないので，これは $z-(-z)=2z\\in\\Lambda$ と同値である．よって，求める $z$ は，$\\boldsymbol{2z\\in\\Lambda}$，$\\boldsymbol{z\\notin\\Lambda}$ となる $z$，すなわち，$\\frac12,\\frac i2,\\frac{1+i}2$ に $\\Lambda$ の元を加えたものである．\n\n(3) から $f(-z)=f(z)$ なので，$0$ での展開は $f(z)=\\frac c{z^2}+(\\text{正則})$（$c\\ne0$）である．$h(z)=f(iz)+f(z)$ とすると，$i\\Lambda=\\Lambda$ なので，$h$ も $\\Lambda$ の元を周期にもち，極は $\\Lambda$ の点だけにありうる．$0$ では $\\frac c{(iz)^2}+\\frac c{z^2}=0$ なので $h$ は正則で，周期性から $\\mathbb C$ 全体で正則で有界となり，定数である．$z=\\frac12$ のとき $h=f\\left(\\frac i2\\right)+f\\left(\\frac12\\right)$ で，$z=\\frac{1+i}2$ のとき，$iz=\\frac{1+i}2-1$ なので $h=2f\\left(\\frac{1+i}2\\right)$ である．よって，$\\boldsymbol{f\\left(\\frac{1+i}2\\right)=\\frac12\\left\\{f\\left(\\frac12\\right)+f\\left(\\frac i2\\right)\\right\\}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\oint_{\\partial S}\\frac{f'}f=0$（対辺の寄与が打ち消す）．\n(2) $\\frac1{2\\pi i}\\oint z\\frac{f'}f$ を対辺ごとに計算すると周期の整数倍．\n(3) $\\oint_{\\partial S}f=0$ から極の留数の和は 0．"
+   "tex": "(1)(2) では，$\\dfrac{f^\\prime}f$，$f$，$z\\dfrac{f^\\prime}f$ を $S_\\alpha$ の周に沿って積分し，向かい合う辺を組にする．(3) では，$f-f(z)$ に (1)(2) を使う．(4) の後半では，$f(iz)+f(z)$ を考える．"
   },
   "methods": [],
   "tags": [
@@ -16686,23 +16686,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "実部の片側評価で多項式：$\\mathrm{Re}f\\le C|z|^2$（$|z|>1$）の整関数は 2 次以下（ボレル・カラテオドリ型の係数評価）",
-  "topic": "実部の片側評価で多項式：$\\mathrm{Re}f\\le C|z|^2$（$|z|>1$）の整関数は 2 次以下（ボレル・カラテオドリ型の係数評価）",
+  "theme": "実部の大きさと整関数",
+  "topic": "実部の大きさと整関数",
   "statement": {
-   "tex": "$f=\\sum a_kz^k$ を整関数とし，$u=\\mathrm{Re}f$ とする．\n\\begin{enumerate}\n  \\item $|f(z)|\\le C|z|^2$（$|z|>1$）なら $f$ は 2 次以下の多項式であることを示せ．\n  \\item $k\\ge1$ で $a_kr^k=\\frac1\\pi\\int_0^{2\\pi}u(re^{i\\theta})e^{-ik\\theta}d\\theta$ を示せ．\n  \\item $u(z)\\le C|z|^2$（$|z|>1$）なら $f$ は 2 次以下であることを示せ．\n\\end{enumerate}"
+   "tex": "$f(z)=\\displaystyle\\sum_{k=0}^\\infty a_kz^k$ を整関数とし，$u=\\operatorname{Re}f$ とする．$r>0$ に対し，$A(r)=\\displaystyle\\max_{|z|=r}u(z)$ とおく．\n\\begin{enumerate}\n\\item $k\\ge1$，$r>0$ のとき，$a_kr^k=\\dfrac1\\pi\\displaystyle\\int_0^{2\\pi}u(re^{i\\theta})e^{-ik\\theta}\\,d\\theta$ を示せ．\n\\item $k\\ge1$，$r>0$ のとき，$|a_k|r^k\\le4\\max\\{A(r),0\\}-2u(0)$ を示せ．\n\\item $\\lambda\\ge0$，$C>0$ とし，$r_j\\to\\infty$ となる正の数の列 $r_1,r_2,\\dots$ について，$A(r_j)\\le Cr_j^\\lambda$ とする．$f$ は次数が $\\lambda$ 以下の多項式であることを示せ．\n\\item $\\mathbb C$ で零点をもたない整関数 $F$ で，$F(0)=F(1)=1$ であり，ある定数 $C$ について，$|z|\\ge1$ で $|F(z)|\\le e^{C|z|^{3/2}}$ となるものをすべて求めよ．零点をもたない整関数は，整関数 $g$ により $e^g$ と表されることを用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) $|a_k|r^k\\le\\frac1\\pi\\int|u|=\\frac1\\pi\\int(2\\max(u,0)-u)\\le4Cr^2-2u(0)$"
+   "tex": "(1)(2)(3) 証明 (4) $F(z)=e^{2\\pi inz}$（$n$ は整数）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $f=\\sum a_kr^ke^{ik\\theta}$ の実部のフーリエ係数．\n(3) $\\int_0^{2\\pi}u=2\\pi u(0)$ と $|u|=2u^+-u$．"
+    "tex": "(1) $|z|=r$ の上で $\\sum a_kz^k$ は一様収束する．$2u(re^{i\\theta})=\\sum_{l\\ge0}a_lr^le^{il\\theta}+\\sum_{l\\ge0}\\overline{a_l}r^le^{-il\\theta}$ に $e^{-ik\\theta}$ を掛けて項別に積分する．$\\int_0^{2\\pi}e^{im\\theta}d\\theta$ は $m=0$ のとき $2\\pi$，$m\\ne0$ のとき $0$ で，$k\\ge1$ なので，残るのは第1の和の $l=k$ の項だけである．よって，$2\\int_0^{2\\pi}u(re^{i\\theta})e^{-ik\\theta}d\\theta=2\\pi a_kr^k$ となり，示された．\n\n(2) 同様に，$\\int_0^{2\\pi}u(re^{i\\theta})d\\theta=2\\pi\\operatorname{Re}a_0=2\\pi u(0)$ である．$|u|=2\\max\\{u,0\\}-u$ と (1) から\n\\[|a_k|r^k\\le\\frac1\\pi\\int_0^{2\\pi}|u(re^{i\\theta})|\\,d\\theta=\\frac2\\pi\\int_0^{2\\pi}\\max\\{u(re^{i\\theta}),0\\}\\,d\\theta-2u(0)\\le4\\max\\{A(r),0\\}-2u(0).\\]\n\n(3) $k>\\lambda$，$k\\ge1$ となる整数 $k$ について，(2) から $|a_k|\\le\\frac{4Cr_j^\\lambda-2u(0)}{r_j^k}$ である．$j\\to\\infty$ とすると右辺は $0$ に収束するので，$a_k=0$ である．よって，$f$ は次数が $\\lambda$ 以下の多項式である．\n\n(4) $F=e^g$（$g$ は整関数）とすると，$|F|=e^{\\operatorname{Re}g}$ なので，$|z|\\ge1$ で $\\operatorname{Re}g(z)\\le C|z|^{3/2}$ である．$C$ は大きくしてよいので $C>0$ とし，(3) を $\\lambda=\\frac32$ として使うと，$g$ は1次以下の多項式で，$g(z)=az+b$ である．$F(0)=1$ から $e^b=1$，$F(1)=1$ から $e^{a+b}=1$，すなわち $e^a=1$ なので，$a=2\\pi in$（$n$ は整数）で，$F(z)=e^{az}e^b=e^{2\\pi inz}$ である．逆に，この $F$ は零点をもたず，$F(0)=F(1)=1$ で，$|z|\\ge1$ のとき $|F(z)|\\le e^{2\\pi|n||z|}\\le e^{2\\pi|n||z|^{3/2}}$ なので，条件をみたす．よって，$\\boldsymbol{F(z)=e^{2\\pi inz}}$（$n$ は整数）である．"
    }
   ],
   "idea": {
-   "tex": "(2) $f=\\sum a_kr^ke^{ik\\theta}$ の実部のフーリエ係数．\n(3) $\\int_0^{2\\pi}u=2\\pi u(0)$ と $|u|=2u^+-u$．"
+   "tex": "(1) では，$2u=f+\\overline f$ として項別に積分する．(2) では，$|u|=2\\max\\{u,0\\}-u$ と，$u$ の円周上の平均が $u(0)$ であることを使う．"
   },
   "methods": [],
   "tags": [

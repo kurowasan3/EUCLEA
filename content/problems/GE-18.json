@@ -11852,23 +11852,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "共変テンソル空間でのリー微分の随伴と補正項，共形キリングの場合",
-  "topic": "共変テンソル空間でのリー微分の随伴と補正項，共形キリングの場合",
+  "theme": "共変テンソルに対するリー微分の随伴",
+  "topic": "共変テンソルに対するリー微分の随伴",
   "statement": {
-   "tex": "$v\\in T_r{}^0(M)$ に対し $(\\bar\\theta(X)v)_{\\mu_1\\dots\\mu_r}=-(\\theta(X)v)_{\\mu_1\\dots\\mu_r}-(\\operatorname{div}X)v_{\\mu_1\\dots\\mu_r}+\\sum_{i=1}^rg^{\\varepsilon\\alpha}(\\theta(X)g)_{\\mu_i\\varepsilon}v_{\\mu_1\\dots\\alpha\\dots\\mu_r}$ とおく．\n\\begin{enumerate}\n\\item 閉向き付け $M$ で $(\\theta(X)u,v)=(u,\\bar\\theta(X)v)$ を示し，$X$ がキリングなら $\\bar\\theta(X)=-\\theta(X)$ を示せ．\n\\item 平坦トーラス $\\mathbb{R}^2/(2\\pi\\mathbb{Z})^2$ で $X=\\sin x\\,\\partial_x$，$u=dx$，$v=\\cos x\\,dx$ について $(\\theta(X)u,v)$ と $(u,\\bar\\theta(X)v)$ を計算し，補正項を除いた $-(\\theta(X)+\\operatorname{div}X)$ では一致しないことを確かめよ．\n\\item $X$ が共形キリング（$\\theta(X)g=2\\rho g$）なら，$r$ 次共変テンソルに対し $\\bar\\theta(X)=-\\theta(X)+(2r-n)\\rho$ であることを示せ．\n\\end{enumerate}"
+   "tex": "$M$ を，向きづけられた $n$ 次元の閉リーマン多様体，$g$ をその計量，$X$ を $M$ 上のベクトル場，$L_X$ をリー微分とする．$r\\ge0$ とし，$r$ 次の共変テンソル場 $u,v$ に対し，$\\langle u,v\\rangle=g^{\\mu_1\\nu_1}\\cdots g^{\\mu_r\\nu_r}u_{\\mu_1\\dots\\mu_r}v_{\\nu_1\\dots\\nu_r}$，$(u,v)=\\displaystyle\\int_M\\langle u,v\\rangle\\,dV$ とおく（$r=0$ のときは関数の積）．$h=L_Xg$ とし，$h_\\mu{}^\\alpha=g^{\\alpha\\beta}h_{\\mu\\beta}$，$1\\le i\\le r$ に対し $(h_iv)_{\\mu_1\\dots\\mu_r}=h_{\\mu_i}{}^\\alpha v_{\\mu_1\\dots\\alpha\\dots\\mu_r}$（$\\alpha$ は $i$ 番目）とおく．$h$ の成分は $\\nabla_\\mu X_\\nu+\\nabla_\\nu X_\\mu$ であることと，関数 $\\varphi$ について $\\displaystyle\\int_M(X\\varphi+\\varphi\\operatorname{div}X)\\,dV=0$ であることを用いてよい．\n\\begin{enumerate}\n\\item $(L_Xu,v)=(u,\\,-L_Xv-(\\operatorname{div}X)v+\\displaystyle\\sum_{i=1}^rh_iv)$ を示せ．\n\\item すべての $r$ 次の共変テンソル場 $u,v$ について $(L_Xu,v)=-(u,L_Xv)$ であることを，$r$ について反対称であるということにする．$r=0$ について反対称であるための，$X$ の条件を求めよ．\n\\item $r\\ge1$ とする．$r$ について反対称であるための条件は，$n\\ne2r$ のとき $h=0$，$n=2r$ のとき，ある関数 $\\lambda$ により $h=\\lambda g$ となることであることを示せ．\n\\item $M$ を $\\mathbb R^{n+1}$ の単位球面 $S^n$（$n\\ge1$）とし，$X$ を，関数 $z=x_{n+1}$ の勾配とする．$r$ について反対称となる $r\\ge0$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $v$ を反変化して前問を適用し，$\\theta(X)$ と添字の上げ下げの差 $\\theta(X)g$ を補正する．キリングなら $\\theta(X)g=0$，$\\operatorname{div}X=0$　(2) $\\theta(X)u=\\cos x\\,dx$，$(\\theta(X)u,v)=\\int\\cos^2x=2\\pi^2$．$\\theta(X)v=\\cos2x\\,dx$，$\\bar\\theta(X)v=(-\\cos2x-\\cos^2x+2\\cos^2x)dx=\\sin^2x\\,dx$ で $(u,\\bar\\theta(X)v)=2\\pi^2$．補正なしでは $-\\int(\\cos2x+\\cos^2x)=-2\\pi^2$　(3) 補正項 $=2r\\rho v$，$\\operatorname{div}X=n\\rho$"
+   "tex": "(1)(3) 証明 (2) $\\operatorname{div}X=0$ (4) $n$ が偶数のとき $r=\\dfrac n2$ だけ，奇数のときはない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "前問の反変版を計量で移すと $\\theta(X)g$ の補正が必要．"
+    "tex": "(1) $g^{\\mu\\alpha}g_{\\alpha\\nu}=\\delta^\\mu_\\nu$ のリー微分をとると，$(L_Xg^{-1})^{\\mu\\nu}=-g^{\\mu\\alpha}g^{\\nu\\beta}h_{\\alpha\\beta}$ である．リー微分は積の微分の規則をみたし，添字の縮約と交換するので\n\\[X\\langle u,v\\rangle=\\langle L_Xu,v\\rangle+\\langle u,L_Xv\\rangle-\\sum_{i=1}^r\\langle u,h_iv\\rangle\\]\nである（$i$ 番目の $g^{\\mu_i\\nu_i}$ の微分から，$-g^{\\mu_i\\alpha}h_{\\alpha\\beta}g^{\\beta\\nu_i}$ が $v$ の $i$ 番目の添字にかかる項が出る）．両辺を積分し，左辺に $\\int X\\varphi\\,dV=-\\int\\varphi\\operatorname{div}X\\,dV$ を使うと\n\\[-(u,(\\operatorname{div}X)v)=(L_Xu,v)+(u,L_Xv)-\\sum_{i=1}^r(u,h_iv)\\]\nとなり，移項して示される．\n\n(2) (1) から，$r$ について反対称であることは，すべての $u,v$ について $(u,\\sum_ih_iv-(\\operatorname{div}X)v)=0$ であること，すなわち\n\\[\\sum_{i=1}^rh_iv=(\\operatorname{div}X)v\\qquad\\cdots(*)\\]\nがすべての $v$ について成り立つことと同値である．$r=0$ のとき，左辺は $0$ なので，条件は $\\boldsymbol{\\operatorname{div}X=0}$ である．\n\n(3) $(*)$ は各点での条件である．1点で，$h_\\mu{}^\\alpha$ は $g$ について対称なので，固有値 $\\lambda_1,\\dots,\\lambda_n$ と，固有ベクトルからなる余接空間の基底 $e_1,\\dots,e_n$ をもつ．$h$ の跡は $2\\operatorname{div}X$ なので，$\\operatorname{div}X=\\frac12\\sum_b\\lambda_b$ である．$v=e_a\\otimes\\dots\\otimes e_a$ とすると，$(*)$ から $r\\lambda_a=\\frac12\\sum_b\\lambda_b$ である．右辺は $a$ によらないので，$\\lambda_1=\\dots=\\lambda_n=\\lambda$ で，$\\left(r-\\frac n2\\right)\\lambda=0$ である．よって，反対称なら，$n\\ne2r$ のとき各点で $h=0$ で，$n=2r$ のとき $h=\\lambda g$（$\\lambda=\\frac2n\\operatorname{div}X$ は関数）である．\n\n逆に，$h=0$ なら $\\operatorname{div}X=0$ で，$(*)$ の両辺は $0$ である．$n=2r$，$h=\\lambda g$ なら，左辺は $r\\lambda v$，右辺は $\\frac{n\\lambda}2v=r\\lambda v$ で等しい．よって示された．\n\n(4) $X_\\mu=\\nabla_\\mu z$ なので，$h_{\\mu\\nu}=2\\nabla_\\mu\\nabla_\\nu z$ である．単位の速さの大円 $c(t)$ に沿って，$z(c(t))=A\\cos t+B\\sin t$ なので，$\\frac{d^2}{dt^2}z(c(t))=-z$ である．大円は測地線なので，左辺は $\\nabla^2z(\\dot c,\\dot c)$ で，大円の方向は任意なので，$\\nabla_\\mu\\nabla_\\nu z=-zg_{\\mu\\nu}$ である．よって，$h=-2zg$，$\\operatorname{div}X=-nz$ で，どちらも恒等的に $0$ ではない．\n\n$r=0$ のとき，(2) から反対称でない．$r\\ge1$ のとき，(3) から，$n\\ne2r$ なら $h\\ne0$ なので反対称でなく，$n=2r$ なら $h=-2zg$ なので反対称である．よって，求める $r$ は，$\\boldsymbol n$ \\textbf{が偶数のとき} $\\boldsymbol{r=\\frac n2}$ \\textbf{だけで，奇数のときはない}．"
    }
   ],
   "idea": {
-   "tex": "前問の反変版を計量で移すと $\\theta(X)g$ の補正が必要．"
+   "tex": "(1) では，関数 $\\langle u,v\\rangle$ を $X$ の方向に微分し，$g^{\\mu\\nu}$ のリー微分も考える．(3) では，1点で $h$ を対角化し，固有ベクトルのテンソル積に条件を使う．(4) では，大円に沿って $z$ を2回微分する．"
   },
   "methods": [],
   "tags": [

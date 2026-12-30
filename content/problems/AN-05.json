@@ -3041,23 +3041,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "井戸型ポテンシャル $f''+(V+\\lambda)f=0$，$V=\\mathbf 1_{|x|<1}$：偶の束縛状態の条件 $k\\tan k=\\sqrt{1-k^2}$，$k\\approx0.7391$，$\\lambda\\approx-0.4538$",
-  "topic": "井戸型ポテンシャル $f''+(V+\\lambda)f=0$，$V=\\mathbf 1_{|x|<1}$：偶の束縛状態の条件 $k\\tan k=\\sqrt{1-k^2}$，$k\\approx0.7391$，$\\lambda\\approx-0.4538$",
+  "theme": "井戸型ポテンシャルの固有値",
+  "topic": "井戸型ポテンシャルの固有値",
   "statement": {
-   "tex": "$V(x)=V_0\\mathbf 1_{\\{|x|<1\\}}$（$V_0>0$）とし，$f''+(V+\\lambda)f=0$ の $L^2$ 解（$\\lambda$ は固有値）を考える．\n\\begin{enumerate}\n  \\item $\\lambda\\ge0$ では $L^2$ 解がないことを示せ．\n  \\item $-V_0<\\lambda<0$ で偶関数解 $f=\\cos kx$（$|x|<1$），$Ce^{-\\kappa|x|}$（$|x|>1$）を考え，$k^2=V_0+\\lambda$，$\\kappa^2=-\\lambda$，$k\\tan k=\\kappa$ を導け．\n  \\item $V_0=1$ のとき偶の固有値はただ 1 つであることを示し，数値を求めよ．\n\\end{enumerate}"
+   "tex": "$V_0>0$ とし，$|x|<1$ で $V(x)=V_0$，$|x|\\ge1$ で $V(x)=0$ とする．実数 $\\lambda$ について，$\\mathbb R$ 上の $C^1$ 級の実数値関数 $f$ で，$x\\ne\\pm1$ で $f^{\\prime\\prime}+(V+\\lambda)f=0$ をみたし，$\\displaystyle\\int_{-\\infty}^\\infty f(x)^2\\,dx<\\infty$ となるものを考える．恒等的に $0$ でないこのような $f$ があるとき，$\\lambda$ を固有値といい，$f$ を固有関数という．\n\\begin{enumerate}\n\\item $\\lambda$ が固有値なら，$-V_0<\\lambda<0$ であることを示せ．\n\\item 固有関数は，偶関数か奇関数であることを示せ．また，$-V_0<\\lambda<0$ のとき，$k=\\sqrt{V_0+\\lambda}$，$\\kappa=\\sqrt{-\\lambda}$ とおく．$\\lambda$ が，偶関数の固有関数をもつ固有値であるための条件と，奇関数の固有関数をもつ固有値であるための条件を，それぞれ $k,\\kappa$ の式で表せ．\n\\item 固有値の個数を，$V_0$ で表せ．\n\\item $V_0$ が十分小さいとき，固有値はただ1つである．それを $\\lambda(V_0)$ とするとき，$\\displaystyle\\lim_{V_0\\to+0}\\frac{\\lambda(V_0)}{V_0^2}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 外側で $e^{\\pm i\\sqrt\\lambda x}$ または 1 次式　(2) $f,f'$ の連続性　(3) $k\\approx0.7391$，$\\lambda=k^2-1\\approx-0.4538$"
+   "tex": "(1) 証明 (2) 証明；偶：$k\\tan k=\\kappa$，奇：$k\\cos k=-\\kappa\\sin k$ (3) $\\dfrac{2\\sqrt{V_0}}\\pi$ 以上の最小の整数 (4) $-1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) $k\\in(0,1)$ で $k\\tan k$ は単調増加，$\\sqrt{1-k^2}$ は単調減少．"
+    "tex": "(1) $\\lambda>0$ のとき，$x>1$ で $f=A\\sin(\\sqrt\\lambda x+\\beta)$，$\\lambda=0$ のとき，$x>1$ で $f$ は1次以下の式なので，$\\int_1^\\infty f^2<\\infty$ となるのは，$x>1$ で $f=0$ のときだけである．$f$ は $C^1$ 級なので $f(1)=f'(1)=0$ で，$|x|<1$，$x<-1$ での初期値問題の解の一意性から，$f$ は恒等的に $0$ である．\n\n$\\lambda\\le-V_0$ とする．$x\\ne\\pm1$ で $(f^2)''=2f'^2+2ff''=2f'^2-2(V+\\lambda)f^2\\ge0$ である．$f^2$ は $C^1$ 級なので，$(f^2)'$ は $\\mathbb R$ 全体で減少せず，$f^2$ は下に凸である．下に凸な $0$ 以上の関数で，$\\mathbb R$ 上の積分が有限なのは，$0$ だけである（ある点で傾きが $0$ でなければ，一方の側で無限大に発散し，傾きがつねに $0$ なら定数である）．よって，固有値なら $-V_0<\\lambda<0$ である．\n\n(2) $x>1$ で $\\int f^2<\\infty$ となる解は $f=Ce^{-\\kappa x}$ である．$C$ を決めると，$f(1),f'(1)$ が決まり，解の一意性から $f$ が決まる．よって，固有関数は定数倍を除いて1つである．$f(-x)$ も同じ $\\lambda$ の固有関数なので，$f(-x)=cf(x)$ で，2回使うと $c^2=1$ である．よって，$f$ は偶関数か奇関数である．\n\n偶関数のとき，$|x|<1$ で $f$ は $\\cos kx$ の定数倍で，$x>1$ で $Ce^{-\\kappa x}$ である．$f(-x)=f(x)$ なので，$x=1$ で $f,f'$ がつながることだけを考えればよく，それは $f'(1)=-\\kappa f(1)$，すなわち $-k\\sin k=-\\kappa\\cos k$ と同値である．$\\cos k=0$ とすると $\\sin k=0$ となって矛盾するので，条件は $\\boldsymbol{k\\tan k=\\kappa}$ である．奇関数のとき，$|x|<1$ で $\\sin kx$ の定数倍なので，条件は $\\boldsymbol{k\\cos k=-\\kappa\\sin k}$ である．\n\n(3) $a=\\sqrt{V_0}$ とすると，$0<k<a$，$\\kappa=\\sqrt{a^2-k^2}>0$ である．奇の条件では，$\\sin k=0$ なら $\\cos k=0$ となって矛盾するので，$-k\\cot k=\\kappa$ と書ける．$m$ を $0$ 以上の整数とし，$J_m=\\left(\\frac{m\\pi}2,\\frac{(m+1)\\pi}2\\right)$ とする．$\\kappa>0$ なので，偶の条件をみたす $k$ は $\\tan k>0$，すなわち $m$ が偶数の $J_m$ に，奇の条件をみたす $k$ は $\\cot k<0$，すなわち $m$ が奇数の $J_m$ に属する．\n\n$J_m$ の上で，$m$ が偶数のとき $\\Phi(k)=k\\tan k$，奇数のとき $\\Phi(k)=-k\\cot k$ とすると，$\\Phi$ は正の増加関数どうしの積なので増加し，左端で $0$ に，右端で $\\infty$ に近づく．一方，$\\kappa=\\sqrt{a^2-k^2}$ は減少する．$a\\le\\frac{m\\pi}2$ なら，$J_m$ に $k<a$ となる $k$ はない．$a>\\frac{m\\pi}2$ なら，$J_m$ の左端の近くで $\\Phi<\\kappa$ で，$k$ が $a$ と右端の小さいほうに近づくとき $\\Phi>\\kappa$ となるので，$\\Phi(k)=\\kappa$ となる $k$ がただ1つある．\n\nよって，固有値の個数は，$\\frac{m\\pi}2<\\sqrt{V_0}$ となる $0$ 以上の整数 $m$ の個数で，$\\boldsymbol{\\frac{2\\sqrt{V_0}}\\pi}$ \\textbf{以上の最小の整数}である．\n\n(4) $\\sqrt{V_0}\\le\\frac\\pi2$ のとき，固有値は1つで，$0<k<\\sqrt{V_0}$，$\\kappa=k\\tan k$ である．$V_0\\to+0$ のとき $k\\to0$ で，$\\frac\\kappa{k^2}=\\frac{\\tan k}k\\to1$ である．また，$k^2+\\kappa^2=V_0$ なので，$\\frac{k^2}{V_0}=\\frac{k^2}{k^2+\\kappa^2}=\\frac1{1+\\tan^2k}\\to1$ である．よって，$\\frac\\kappa{V_0}\\to1$ で，$\\frac{\\lambda(V_0)}{V_0^2}=-\\left(\\frac\\kappa{V_0}\\right)^2\\to\\boldsymbol{-1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(3) $k\\in(0,1)$ で $k\\tan k$ は単調増加，$\\sqrt{1-k^2}$ は単調減少．"
+   "tex": "(1) では，$\\lambda\\le-V_0$ のとき，$f^2$ が下に凸であることを使う．(3) では，$k$ の範囲を長さ $\\dfrac\\pi2$ の区間に分け，それぞれの区間で，条件の両辺の増減を比べる．"
   },
   "methods": [],
   "tags": [

@@ -2911,23 +2911,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$(1+\\frac xn)^n$ と指数関数の比較：$\\int_0^\\infty(1+\\frac xn)^ne^{-x}dx\\sim\\sqrt{\\pi n/2}$",
-  "topic": "$(1+\\frac xn)^n$ と指数関数の比較：$\\int_0^\\infty(1+\\frac xn)^ne^{-x}dx\\sim\\sqrt{\\pi n/2}$",
+  "theme": "$\\left(1+\\dfrac xn\\right)^n$ と指数関数の積の積分",
+  "topic": "$\\left(1+\\dfrac xn\\right)^n$ と指数関数の積の積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x\\geqq0$ で $(1+\\frac xn)^n\\leqq e^x$ を示し，$\\displaystyle\\lim_{n\\to\\infty}\\int_0^\\infty\\left(1+\\frac xn\\right)^ne^{-2x}dx$ を求めよ．\n  \\item $I_n=\\displaystyle\\int_0^\\infty\\left(1+\\frac xn\\right)^ne^{-x}dx$ が有限であることを示し，$I_n=ne^n\\int_1^\\infty u^ne^{-nu}du$ と表せ．\n  \\item $I_n\\sim\\sqrt{\\dfrac{\\pi n}2}$（$n\\to\\infty$）を示せ．\n\\end{enumerate}"
+   "tex": "$n$ を正の整数，$a>0$ とし，$J_n(a)=\\displaystyle\\int_0^\\infty\\left(1+\\frac xn\\right)^ne^{-ax}\\,dx$ とおく．$n!\\sim\\sqrt{2\\pi n}\\,n^ne^{-n}$（$n\\to\\infty$）を用いてよい．ここで，$A_n\\sim B_n$ は，$\\dfrac{A_n}{B_n}\\to1$ を表す．\n\\begin{enumerate}\n\\item $a>1$ のとき，$\\displaystyle\\lim_{n\\to\\infty}J_n(a)$ を求めよ．\n\\item $J_n(1)\\sim\\sqrt{\\dfrac{\\pi n}2}$ を示せ．\n\\item $0<a<1$ のとき，$J_n(a)\\sim c\\sqrt n\\,\\rho^n$ となる正の数 $c,\\rho$ を，$a$ で表せ．\n\\item $\\displaystyle\\lim_{n\\to\\infty}e^{-n}\\sum_{k=0}^n\\frac{n^k}{k!}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $1$　(2) 証明　(3) 証明"
+   "tex": "(1) $\\dfrac1{a-1}$ (2) 証明 (3) $c=\\dfrac{\\sqrt{2\\pi}}a$，$\\rho=\\dfrac{e^{a-1}}a$ (4) $\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log(1+t)\\leqq t$．$\\left(1+\\frac xn\\right)^ne^{-2x}\\leqq e^{-x}$ で優収束，極限 $\\int e^{-x}=1$．\n(2) $u=1+\\frac xn$．\n(3) $u^ne^{-nu}=e^{-n}e^{n(\\log u-u+1)}$，$\\log u-u+1\\approx-\\frac{(u-1)^2}2$．ラプラス法で $\\int_1^\\infty\\approx e^{-n}\\sqrt{\\frac{\\pi}{2n}}$（片側）．$I_n\\approx n\\sqrt{\\frac\\pi{2n}}$．"
+    "tex": "(1) $t\\ge0$ で $\\log(1+t)\\le t$ なので，$0\\le\\left(1+\\frac xn\\right)^n\\le e^x$ で，$n\\to\\infty$ のとき $\\left(1+\\frac xn\\right)^n\\to e^x$ である．被積分関数は可積分な $e^{-(a-1)x}$ 以下なので，ルベーグの収束定理から，極限は $\\int_0^\\infty e^{-(a-1)x}dx=\\boldsymbol{\\frac1{a-1}}$ である．\n\n(2) $x=\\sqrt n\\,y$ とおくと，$J_n(1)=\\sqrt n\\int_0^\\infty e^{\\varphi_n(y)}dy$，$\\varphi_n(y)=n\\log\\left(1+\\frac y{\\sqrt n}\\right)-\\sqrt n\\,y$ である．$t\\ge0$ のとき\n\\[t-\\log(1+t)=\\int_0^t\\frac\\tau{1+\\tau}\\,d\\tau=t^2\\int_0^1\\frac\\sigma{1+t\\sigma}\\,d\\sigma\\]\nなので，$\\varphi_n(y)=-y^2\\int_0^1\\frac{\\sigma}{1+y\\sigma/\\sqrt n}\\,d\\sigma$ である．これは $n$ について減少し，$n\\to\\infty$ のとき $-\\frac{y^2}2$ に収束する．よって，$e^{\\varphi_n(y)}\\le e^{\\varphi_1(y)}=(1+y)e^{-y}$ で，右辺は $(0,\\infty)$ で可積分なので，ルベーグの収束定理から，$\\frac{J_n(1)}{\\sqrt n}\\to\\int_0^\\infty e^{-y^2/2}dy=\\sqrt{\\frac\\pi2}$ である．\n\n(3) $u=1+\\frac xn$ とおくと\n\\[J_n(a)=ne^{an}\\int_1^\\infty u^ne^{-anu}\\,du=ne^{an}\\int_0^\\infty u^ne^{-anu}\\,du-ne^{an}\\int_0^1(ue^{-au})^n\\,du\\]\nである．第1項は $ne^{an}\\frac{n!}{(an)^{n+1}}=\\frac{e^{an}n!}{a^{n+1}n^n}\\sim\\frac{\\sqrt{2\\pi n}}a\\left(\\frac{e^{a-1}}a\\right)^n$ である．$ue^{-au}$ は $0\\le u\\le\\frac1a$ で増加し，$\\frac1a>1$ なので，$0\\le u\\le1$ で $e^{-a}$ 以下である．よって，第2項の絶対値は $n$ 以下である．$a\\ne1$ なので $\\log a<a-1$，すなわち $\\frac{e^{a-1}}a>1$ で，第2項は第1項に比べて無視できる．よって，$\\boldsymbol{c=\\frac{\\sqrt{2\\pi}}a}$，$\\boldsymbol{\\rho=\\frac{e^{a-1}}a}$ である．\n\n(4) 二項定理と $\\int_0^\\infty x^je^{-x}dx=j!$ から\n\\[J_n(1)=\\sum_{j=0}^n\\binom nj\\frac{j!}{n^j}=\\sum_{j=0}^n\\frac{n!}{(n-j)!\\,n^j}=\\frac{n!}{n^n}\\sum_{k=0}^n\\frac{n^k}{k!}\\]\nである（$k=n-j$ とした）．よって，(2) から\n\\[e^{-n}\\sum_{k=0}^n\\frac{n^k}{k!}=\\frac{n^ne^{-n}}{n!}J_n(1)\\to\\lim_{n\\to\\infty}\\frac1{\\sqrt{2\\pi n}}\\sqrt{\\frac{\\pi n}2}=\\boldsymbol{\\frac12}.\\]"
    }
   ],
   "idea": {
-   "tex": "(1) $\\log(1+t)\\leqq t$．$\\left(1+\\frac xn\\right)^ne^{-2x}\\leqq e^{-x}$ で優収束，極限 $\\int e^{-x}=1$．\n(2) $u=1+\\frac xn$．\n(3) $u^ne^{-nu}=e^{-n}e^{n(\\log u-u+1)}$，$\\log u-u+1\\approx-\\frac{(u-1)^2}2$．ラプラス法で $\\int_1^\\infty\\approx e^{-n}\\sqrt{\\frac{\\pi}{2n}}$（片側）．$I_n\\approx n\\sqrt{\\frac\\pi{2n}}$．"
+   "tex": "(2) では，$x=\\sqrt n\\,y$ とおき，$n$ によらない可積分な関数で上からおさえる．(3) では，$u=1+\\dfrac xn$ とおいて，$0$ から $\\infty$ までの積分と比べる．(4) では，$J_n(1)$ を二項定理で計算する．"
   },
   "methods": [],
   "tags": [

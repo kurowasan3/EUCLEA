@@ -10389,23 +10389,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "相関関数のエルゴード性の成立例・不成立例と漸近分散",
-  "topic": "相関関数のエルゴード性の成立例・不成立例と漸近分散",
+  "theme": "正規定常過程の相関の時間平均",
+  "topic": "正規定常過程の相関の時間平均",
   "statement": {
-   "tex": "平均 $0$ の実正規定常過程 $X$ について，$\\frac1T\\int_0^TX(t+s)X(t)dt\\to R(s)$ $(q,m)$ がすべての $s$ で成り立つための必要十分条件は $\\frac1T\\int_0^TR(t)^2dt\\to 0$ である．\n\\begin{enumerate}\n\\item $R(t)=e^{-|t|}\\cos t$ のときこの条件を確かめ，$\\int_0^\\infty R(t)^2dt$ を求めよ．\n\\item $X(t)=\\xi\\cos t+\\eta\\sin t$（$\\xi,\\eta$ は独立な $N(0,1)$）のとき条件が破れることを示し，時間平均 $\\frac1T\\int_0^TX(t+s)X(t)dt$ の $T\\to\\infty$ での極限を求めよ．\n\\item (1) の場合，$V_T=\\mathrm{Var}\\left\\{\\frac1T\\int_0^TX(t)^2dt\\right\\}$ について $\\lim_{T\\to\\infty}TV_T$ を求めよ．\n\\end{enumerate}"
+   "tex": "$X(t)$（$t\\in\\mathbb R$）を，平均 $0$ の実数値の正規過程とし，$E[X(t)X(t^\\prime)]=R(t-t^\\prime)$ で，$R$ は連続とする．$s\\in\\mathbb R$，$T>0$ に対し，$Y_T(s)=\\displaystyle\\frac1T\\int_0^TX(t+s)X(t)\\,dt$ とおく．期待値と時間の積分の順序は交換してよい．平均 $0$ の正規分布に従う $4$ つの確率変数 $Z_1,\\dots,Z_4$（同時分布も正規分布）について，$E[Z_1Z_2Z_3Z_4]=E[Z_1Z_2]E[Z_3Z_4]+E[Z_1Z_3]E[Z_2Z_4]+E[Z_1Z_4]E[Z_2Z_3]$ であることを用いてよい．\n\\begin{enumerate}\n\\item $Y_T(s)$ の平均は $R(s)$ であることと，分散は $\\displaystyle\\frac1{T^2}\\int_0^T\\!\\!\\int_0^T\\{R(u-v)^2+R(u-v+s)R(u-v-s)\\}\\,du\\,dv$ であることを示せ．\n\\item 「すべての $s$ について，$T\\to\\infty$ のとき $E[(Y_T(s)-R(s))^2]\\to0$」であることと，「$T\\to\\infty$ のとき $\\displaystyle\\frac1T\\int_0^TR(t)^2\\,dt\\to0$」であることは，同値であることを示せ．\n\\item $\\xi,\\eta$ を，独立で，どちらも標準正規分布に従う確率変数とし，$X(t)=\\xi\\cos t+\\eta\\sin t$ とする．$R$ を求め，(2) の条件が成り立たないことを示せ．また，$\\displaystyle\\lim_{T\\to\\infty}Y_T(s)$ を $\\xi,\\eta,s$ で表せ．\n\\item $\\displaystyle\\int_{-\\infty}^\\infty R(t)^2\\,dt<\\infty$ とする．$T\\to\\infty$ のとき，$Y_T(0)$ の分散の $T$ 倍の極限を，$R$ で表せ．また，$R(t)=e^{-|t|}\\cos t$ のとき，その値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $R^2$ は可積分なので条件成立．$\\int_0^\\infty e^{-2t}\\cos^2t\\,dt=\\dfrac38$．　(2) $R(t)=\\cos t$ で $\\frac1T\\int_0^T\\cos^2t\\,dt\\to\\frac12\\ne 0$．時間平均は $\\frac{\\xi^2+\\eta^2}{2}\\cos s$ に収束し，確率変数のまま $R(s)=\\cos s$ と一致しない．　(3) $V_T=\\frac{2}{T^2}\\int_0^T\\!\\!\\int_0^TR(u-v)^2dudv$ より $TV_T\\to 2\\int_{-\\infty}^\\infty R^2=\\dfrac32$．"
+   "tex": "(1)(2) 証明 (3) $R(t)=\\cos t$，証明，$\\dfrac{\\xi^2+\\eta^2}2\\cos s$ (4) $2\\displaystyle\\int_{-\\infty}^\\infty R(t)^2\\,dt$，$\\dfrac32$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) は $\\mathrm{Cov}\\{X(u)^2,X(v)^2\\}=2R(u-v)^2$（正規性）を使い，$\\frac1T\\int\\!\\!\\int$ を $\\int(1-|w|/T)\\cdots dw$ に直す．"
+    "tex": "$\\varphi$ を連続な偶関数とすると，$w=u-v$ とおいて，$\\int_0^T\\!\\int_0^T\\varphi(u-v)\\,du\\,dv=2\\int_0^T(T-w)\\varphi(w)\\,dw$ である．$\\cdots(*)$\n\n(1) $E[X(t+s)X(t)]=R(s)$ なので，平均は $R(s)$ である．与えられた公式から\n\\[E[X(u+s)X(u)X(v+s)X(v)]=R(s)^2+R(u-v)R(u-v)+R(u-v+s)R(u-v-s)\\]\nである（$Z_1=X(u+s)$，$Z_2=X(u)$，$Z_3=X(v+s)$，$Z_4=X(v)$）．$E[Y_T(s)^2]$ は，これを $u,v$ について積分して $T^2$ で割ったもので，$R(s)^2$ を引けば，示すべき式になる．\n\n(2) (1) から，$E[(Y_T(s)-R(s))^2]$ は $Y_T(s)$ の分散である．\n\n前者が成り立つとする．$s=0$ のとき，$R^2$ は偶関数なので，$(*)$ から，分散は\n\\[\\frac2{T^2}\\int_0^T\\!\\!\\int_0^TR(u-v)^2\\,du\\,dv=\\frac4{T^2}\\int_0^T(T-w)R(w)^2\\,dw\\ge\\frac2T\\int_0^{T/2}R(w)^2\\,dw\\]\nである（$0\\le w\\le\\frac T2$ で $T-w\\ge\\frac T2$）．左辺は $0$ に収束するので，後者が成り立つ．\n\n後者が成り立つとする．$|R(u-v+s)R(u-v-s)|\\le\\frac12\\{R(u-v+s)^2+R(u-v-s)^2\\}$ である．実数 $c$ について，$v$ を固定して $u$ で積分すると，$|u-v+c|\\le T+|c|$ なので\n\\[\\frac1{T^2}\\int_0^T\\!\\!\\int_0^TR(u-v+c)^2\\,du\\,dv\\le\\frac1T\\int_{-T-|c|}^{T+|c|}R(w)^2\\,dw=\\frac{2(T+|c|)}T\\cdot\\frac1{T+|c|}\\int_0^{T+|c|}R(w)^2\\,dw\\]\nで，右辺は $T\\to\\infty$ のとき $0$ に収束する．$c=0,s,-s$ として使うと，分散は $0$ に収束する．\n\n(3) $E[X(t)X(t')]=\\cos t\\cos t'+\\sin t\\sin t'=\\cos(t-t')$ なので，$\\boldsymbol{R(t)=\\cos t}$ である．$\\frac1T\\int_0^T\\cos^2t\\,dt\\to\\frac12\\ne0$ なので，(2) の条件は成り立たない．$X(t)=\\rho\\cos(t-\\theta)$（$\\rho^2=\\xi^2+\\eta^2$）と表すと\n\\[X(t+s)X(t)=\\frac{\\rho^2}2\\{\\cos s+\\cos(2t+s-2\\theta)\\}\\]\nで，第2項の時間平均は $0$ に収束するので，極限は $\\boldsymbol{\\frac{\\xi^2+\\eta^2}2\\cos s}$ である．\n\n(4) (2) の計算から，$Y_T(0)$ の分散の $T$ 倍は $4\\int_0^T\\left(1-\\frac wT\\right)R(w)^2\\,dw$ である．被積分関数は可積分な $R(w)^2$ 以下で，$T\\to\\infty$ のとき $R(w)^2$ に収束するので，極限は $4\\int_0^\\infty R(w)^2dw=\\boldsymbol{2\\int_{-\\infty}^\\infty R(t)^2\\,dt}$ である．$R(t)=e^{-|t|}\\cos t$ のとき\n\\[4\\int_0^\\infty e^{-2t}\\cos^2t\\,dt=2\\int_0^\\infty e^{-2t}(1+\\cos2t)\\,dt=2\\left(\\frac12+\\frac2{2^2+2^2}\\right)=\\boldsymbol{\\frac32}.\\]"
    }
   ],
   "idea": {
-   "tex": "(3) は $\\mathrm{Cov}\\{X(u)^2,X(v)^2\\}=2R(u-v)^2$（正規性）を使い，$\\frac1T\\int\\!\\!\\int$ を $\\int(1-|w|/T)\\cdots dw$ に直す．"
+   "tex": "(2) では，$s=0$ のときの分散を下から評価し，逆では $|ab|\\le\\dfrac{a^2+b^2}2$ を使う．どちらも，$u-v$ の関数の2重積分を1つの積分に直す．"
   },
   "methods": [],
   "tags": [

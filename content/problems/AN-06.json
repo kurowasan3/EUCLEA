@@ -4049,23 +4049,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\sum\\|f_n\\|_2<\\infty$ かつ $\\sum f_n=0$ a.e. なら $\\sum\\langle f_n,g\\rangle=0$，部分和が $L^2$ 有界なら弱収束で同じ結論",
-  "topic": "$\\sum\\|f_n\\|_2<\\infty$ かつ $\\sum f_n=0$ a.e. なら $\\sum\\langle f_n,g\\rangle=0$，部分和が $L^2$ 有界なら弱収束で同じ結論",
+  "theme": "関数項級数の各点での和と積分",
+  "topic": "関数項級数の各点での和と積分",
   "statement": {
-   "tex": "$f_n\\in L^2(\\mathbb R)$ とする．\n\\begin{enumerate}\n  \\item $\\sum\\|f_n\\|_2<\\infty$，$\\sum f_n=0$ a.e. なら，任意の $g\\in L^2$ で $\\sum_n\\int f_ng=0$ を示せ．\n  \\item 部分和 $S_N=\\sum_{n\\le N}f_n$ が $\\|S_N\\|_2\\le C$ で $S_N\\to0$ a.e. なら $\\int S_Ng\\to0$ を示せ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ 上の実数値の2乗可積分関数の全体を $L^2$，そのノルムを $\\|\\cdot\\|$ とする．$f_n\\in L^2$（$n=1,2,\\dots$）とし，$S_N=f_1+\\dots+f_N$ とおく．「ほとんどすべての $x$ で」を a.e. と書く．\n\\begin{enumerate}\n\\item ある定数 $C$ について，すべての $N$ で $\\|S_N\\|\\le C$ であり，$S_N\\to0$ a.e. とする．どの $g\\in L^2$ についても，$\\displaystyle\\sum_{n=1}^\\infty\\int f_ng\\,dx=0$ であることを示せ．\n\\item $S_N\\to0$ a.e. であるのに，ある $g\\in L^2$ について，$\\displaystyle\\sum_{n=1}^\\infty\\int f_ng\\,dx=1$ となる例を挙げよ．\n\\item ある定数 $C$ について，すべての $N$ で $\\|S_N\\|\\le C$ であり，$S_N\\to h$ a.e. とする．$h\\in L^2$ であり，$\\|S_N\\|^2-\\|S_N-h\\|^2\\to\\|h\\|^2$ であることを示せ．\n\\item (1) の条件に加えて，$m\\ne n$ のとき $\\displaystyle\\int f_mf_n\\,dx=0$ とする．すべての $n$ で $f_n=0$ a.e. であることを示せ．また，(1) の条件をみたし，$\\|S_N\\|\\to0$ とならない例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S_N$ は $L^2$ で収束し極限は a.e. 極限 0 と一致　(2) 有界列の弱収束部分列の極限は a.e. 極限と一致し 0"
+   "tex": "(1)(3) 証明 (2) 例：$S_N=N\\mathbf 1_{(0,1/N)}$ となる $f_n$ と $g=\\mathbf 1_{(0,1)}$ (4) 証明，例：$S_N=\\sqrt N\\mathbf 1_{(0,1/N)}$ となる $f_n$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $L^2$ 収束列の部分列は a.e. 収束．\n(2) 任意の部分列が弱収束する部分列をもち，その極限 $h$ は有限測度集合上の平均で a.e. 極限と比較して $h=0$．"
+    "tex": "$S_0=0$ とする．$S_N\\in L^2$ の列を先に決め，$f_n=S_n-S_{n-1}$ とすれば，部分和は $S_N$ になる．\n\n(1) $\\sum_{n=1}^N\\int f_ng\\,dx=\\int S_Ng\\,dx$ なので，これが $0$ に収束することを示す．$\\varepsilon>0$ とする．$g^2$ は可積分なので，測度が有限な集合 $E$ で，$\\int_{\\mathbb R\\setminus E}g^2<\\varepsilon^2$ となるものがあり，また，$\\delta>0$ で，測度が $\\delta$ より小さい集合の上の $g^2$ の積分が $\\varepsilon^2$ より小さくなるものがある．エゴロフの定理から，$F\\subset E$ で，$E\\setminus F$ の測度が $\\delta$ より小さく，$F$ の上で $S_N$ が一様に $0$ に収束するものがある．シュワルツの不等式から\n\\[\\left|\\int S_Ng\\right|\\le\\sup_F|S_N|\\int_F|g|+\\|S_N\\|\\left(\\int_{E\\setminus F}g^2\\right)^{1/2}+\\|S_N\\|\\left(\\int_{\\mathbb R\\setminus E}g^2\\right)^{1/2}\\le\\sup_F|S_N|\\int_F|g|+2C\\varepsilon\\]\nである．$F$ の測度は有限なので $\\int_F|g|<\\infty$ で，$N\\to\\infty$ とすると，上極限は $2C\\varepsilon$ 以下である．$\\varepsilon$ は任意なので，$\\int S_Ng\\to0$ である．\n\n(2) $\\boldsymbol{S_N=N\\mathbf 1_{(0,1/N)}}$，$\\boldsymbol{g=\\mathbf 1_{(0,1)}}$ とし，$f_n=S_n-S_{n-1}$ とする．どの $x$ についても，$N$ が大きければ $S_N(x)=0$ なので，$S_N\\to0$ である．一方，$\\int S_Ng\\,dx=N\\cdot\\frac1N=1$ なので，級数の和は $1$ である．\n\n(3) ファトゥの補題から，$\\int h^2\\le\\liminf\\int S_N^2\\le C^2$ なので，$h\\in L^2$ である．$T_N=S_N-h$ とすると，$\\|T_N\\|\\le C+\\|h\\|$，$T_N\\to0$ a.e. なので，(1)（$S_N$ の代わりに $T_N$，$g$ の代わりに $h$）から，$\\int T_Nh\\to0$ である．よって\n\\[\\|S_N\\|^2-\\|S_N-h\\|^2=\\|T_N+h\\|^2-\\|T_N\\|^2=2\\int T_Nh\\,dx+\\|h\\|^2\\to\\|h\\|^2.\\]\n\n(4) $n$ を固定し，(1) を $g=f_n$ として使うと\n\\[0=\\sum_{m=1}^\\infty\\int f_mf_n\\,dx=\\|f_n\\|^2\\]\nなので，$f_n=0$ a.e. である．\n\n$\\boldsymbol{S_N=\\sqrt N\\mathbf 1_{(0,1/N)}}$，$f_n=S_n-S_{n-1}$ とすると，$\\|S_N\\|=1$，$S_N\\to0$ なので，(1) の条件をみたすが，$\\|S_N\\|\\to0$ とならない．"
    }
   ],
   "idea": {
-   "tex": "(1) $L^2$ 収束列の部分列は a.e. 収束．\n(2) 任意の部分列が弱収束する部分列をもち，その極限 $h$ は有限測度集合上の平均で a.e. 極限と比較して $h=0$．"
+   "tex": "(1) では，$g$ の積分が小さい部分を除いた集合の上で，$S_N$ が一様に $0$ に収束するようにする（エゴロフの定理）．(3) では，$S_N-h$ に (1) を使う．"
   },
   "methods": [],
   "tags": [
