@@ -1776,23 +1776,23 @@
   "field": "OT-22",
   "level": 4,
   "minutes": 45,
-  "theme": "部分関数の最小不動点：$F(f)(n)=$「$n=0$ なら 1，さもなくば $n\\cdot f(n-1)$」の最小不動点は $n!$，クリーネ反復と最小性",
-  "topic": "部分関数の最小不動点：$F(f)(n)=$「$n=0$ なら 1，さもなくば $n\\cdot f(n-1)$」の最小不動点は $n!$，クリーネ反復と最小性",
+  "theme": "再帰的な定義と最小の不動点",
+  "topic": "再帰的な定義と最小の不動点",
   "statement": {
-   "tex": "$\\mathbb N_\\perp=\\mathbb N\\cup\\{\\perp\\}$，$\\mathbb N\\to\\mathbb N_\\perp$ の関数に $f\\sqsubseteq g\\iff\\forall n\\,(f(n)=\\perp\\text{ または }f(n)=g(n))$ で順序を入れる．$\\perp$ は「未定義」を表し，演算は $\\perp$ を含めば $\\perp$ とする．\n\\begin{enumerate}\n  \\item $F(f)(n)=\\begin{cases}1&(n=0)\\\\ n\\cdot f(n-1)&(n>0)\\end{cases}$ について，$F^k(\\perp)$ を求め，$\\sup_kF^k(\\perp)=n!$ が $F$ の最小不動点であることを示せ．\n  \\item $F_1(f)(n)=f(n)$ と $F_2(f)(n)=f(n+1)$ の不動点をすべて求め，最小不動点を答えよ．\n  \\item $F$ の不動点は $n!$ のみであることを示せ．\n\\end{enumerate}"
+   "tex": "$\\perp$ は「未定義」を表す記号とし，$D$ を，$\\mathbb N=\\{0,1,2,\\dots\\}$ から $\\mathbb N\\cup\\{\\perp\\}$ への関数の全体とする．$f,g\\in D$ について，$f(n)\\ne\\perp$ であるすべての $n$ で $f(n)=g(n)$ であるとき，$f\\sqsubseteq g$ と書く．$\\perp$ を含む計算の結果は $\\perp$ とし，値がつねに $\\perp$ の関数も $\\perp$ と書く．$f_0\\sqsubseteq f_1\\sqsubseteq\\cdots$ のとき，その上限 $\\sup_kf_k$ を，$f_k(n)\\ne\\perp$ となる $k$ があれば $f_k(n)$，なければ $\\perp$ を $n$ での値とする関数とする．写像 $\\Phi:D\\to D$ が単調であるとは，$f\\sqsubseteq g$ なら $\\Phi(f)\\sqsubseteq\\Phi(g)$ であること，連続であるとは，単調で，つねに $\\Phi(\\sup_kf_k)=\\sup_k\\Phi(f_k)$ であることをいう．$\\Phi(f)=f$ となる $f$ を $\\Phi$ の不動点という．$\\Phi^k$ は $\\Phi$ を $k$ 回合成した写像とする．\n\\begin{enumerate}\n\\item $\\Phi_1(f)(0)=1$，$\\Phi_1(f)(n)=n\\,f(n-1)$（$n\\ge1$）とする．$\\Phi_1^k(\\perp)$（$k\\ge0$）と，$\\Phi_1$ の不動点をすべて求めよ．\n\\item $\\Phi$ が連続のとき，$\\perp\\sqsubseteq\\Phi(\\perp)\\sqsubseteq\\Phi^2(\\perp)\\sqsubseteq\\cdots$ で，$\\sup_k\\Phi^k(\\perp)$ は $\\Phi$ の不動点であり，$\\Phi$ の任意の不動点 $g$ について $\\sup_k\\Phi^k(\\perp)\\sqsubseteq g$ であることを示せ．\n\\item $\\Phi_2(f)(0)=0$，$\\Phi_2(f)(n)=f(n-2)$（$n$ が正の偶数），$\\Phi_2(f)(n)=f(n+2)$（$n$ が奇数）とする．$\\Phi_2$ の不動点をすべて求め，その中で $\\sqsubseteq$ について最小のものを答えよ．\n\\item 単調な写像 $\\Phi_3:D\\to D$ で，$\\sup_k\\Phi_3^k(\\perp)$ が $\\Phi_3$ の不動点でないものの例を挙げよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $F^k(\\perp)(n)=n!$（$n<k$），$\\perp$（$n\\ge k$）　(2) $F_1$：すべての $f$，最小 $\\perp$．$F_2$：定数関数（$\\perp$ 含む），最小 $\\perp$　(3) 証明"
+   "tex": "(1) $\\Phi_1^k(\\perp)(n)$ は，$n<k$ のとき $n!$，$n\\ge k$ のとき $\\perp$．不動点は $f(n)=n!$ だけ (2) 証明 (3) 偶数 $n$ で $f(n)=0$，奇数 $n$ で $f(n)=c$（$c$ は，$n$ によらない自然数か $\\perp$）．最小のものは $c=\\perp$ (4) 例：$\\Phi_3(f)(1)=1$，$\\Phi_3(f)(n)=f(n-1)$（$n\\ge2$），$\\Phi_3(f)(0)$ は，すべての $n\\ge1$ で $f(n)\\ne\\perp$ なら $1$，そうでなければ $\\perp$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 帰納法．$F$ は単調かつ連続（有向上限を保つ）なのでクリーネの定理．任意の不動点 $g$ について帰納的に $F^k(\\perp)\\sqsubseteq g$．\n(2) $F_2$：$f(n)=f(n+1)$ で $f$ は定数（値 $\\perp$ も可）．\n(3) $g$ を不動点とすると $g(0)=1$，$g(n)=ng(n-1)$ で帰納法．"
+    "tex": "(1) $k$ についての帰納法で示す．$k=0$ では，値はすべて $\\perp$ である．$k$ で正しいとすると，$\\Phi_1^{k+1}(\\perp)(0)=1=0!$ で，$n\\ge1$ では $\\Phi_1^{k+1}(\\perp)(n)=n\\,\\Phi_1^k(\\perp)(n-1)$ が，$n-1<k$ なら $n\\cdot(n-1)!=n!$，$n-1\\ge k$ なら $\\perp$ である．よって，$\\boldsymbol{\\Phi_1^k(\\perp)(n)}$ \\textbf{は，} $\\boldsymbol{n<k}$ \\textbf{のとき} $\\boldsymbol{n!}$，$\\boldsymbol{n\\ge k}$ \\textbf{のとき} $\\boldsymbol\\perp$ である．\n\n$g$ を不動点とすると，$g(0)=1$，$g(n)=n\\,g(n-1)$ で，帰納法により $g(n)=n!$．逆に，これは不動点である．よって，不動点は $\\boldsymbol{f(n)=n!}$ \\textbf{だけ}である．\n\n(2) $\\perp\\sqsubseteq\\Phi(\\perp)$ は明らかで，$\\Phi$ は単調なので，$\\Phi^k(\\perp)\\sqsubseteq\\Phi^{k+1}(\\perp)$ から $\\Phi^{k+1}(\\perp)\\sqsubseteq\\Phi^{k+2}(\\perp)$ が出る．よって，列は増加する．$h=\\sup_k\\Phi^k(\\perp)$ とすると，連続性から\n\\[\\Phi(h)=\\sup_k\\Phi^{k+1}(\\perp)=\\sup_k\\Phi^k(\\perp)=h\\]\n（増加する列から最初の項を除いても，上限は変わらない）．$g$ を不動点とする．$\\perp\\sqsubseteq g$ で，$\\Phi^k(\\perp)\\sqsubseteq g$ なら $\\Phi^{k+1}(\\perp)\\sqsubseteq\\Phi(g)=g$ なので，すべての $k$ で $\\Phi^k(\\perp)\\sqsubseteq g$ である．$h(n)\\ne\\perp$ なら，ある $k$ について $h(n)=\\Phi^k(\\perp)(n)=g(n)$ なので，$h\\sqsubseteq g$ である．\n\n(3) $f$ が不動点であることは，$f(0)=0$，正の偶数 $n$ で $f(n)=f(n-2)$，奇数 $n$ で $f(n)=f(n+2)$ と同値である．よって，不動点は，\\textbf{偶数 $\\boldsymbol n$ で $\\boldsymbol{f(n)=0}$，奇数 $\\boldsymbol n$ で $\\boldsymbol{f(n)=c}$（$\\boldsymbol c$ は，$\\boldsymbol n$ によらない自然数か $\\boldsymbol\\perp$）}である．$c=\\perp$ のものは，ほかのすべての不動点 $g$ について $f\\sqsubseteq g$ をみたすので，最小のものは $\\boldsymbol{c=\\perp}$ である．\n\n(4) $\\boldsymbol{\\Phi_3(f)(1)=1}$，$\\boldsymbol{\\Phi_3(f)(n)=f(n-1)}$（$\\boldsymbol{n\\ge2}$）とし，$\\boldsymbol{\\Phi_3(f)(0)}$ \\textbf{は，すべての $\\boldsymbol{n\\ge1}$ で $\\boldsymbol{f(n)\\ne\\perp}$ なら $\\boldsymbol1$，そうでなければ $\\boldsymbol\\perp$} とする．$f\\sqsubseteq g$ で，すべての $n\\ge1$ で $f(n)\\ne\\perp$ なら，$g(n)\\ne\\perp$ なので，$\\Phi_3$ は単調である．\n\n$k\\ge1$ について，$\\Phi_3^k(\\perp)(n)$ は，$1\\le n\\le k$ で $1$，$n=0$ と $n>k$ で $\\perp$ である（帰納法による．$k+1$ 番目の $n=0$ での値は，$\\Phi_3^k(\\perp)(k+1)=\\perp$ から $\\perp$ である）．よって，$h=\\sup_k\\Phi_3^k(\\perp)$ は，$h(0)=\\perp$，$h(n)=1$（$n\\ge1$）である．ところが，$\\Phi_3(h)(0)=1\\ne h(0)$ なので，$h$ は不動点でない．"
    }
   ],
   "idea": {
-   "tex": "(1) 帰納法．$F$ は単調かつ連続（有向上限を保つ）なのでクリーネの定理．任意の不動点 $g$ について帰納的に $F^k(\\perp)\\sqsubseteq g$．\n(2) $F_2$：$f(n)=f(n+1)$ で $f$ は定数（値 $\\perp$ も可）．\n(3) $g$ を不動点とすると $g(0)=1$，$g(n)=ng(n-1)$ で帰納法．"
+   "tex": "(2) では，$k$ についての帰納法を使う．(4) では，値が，$f$ の無限個の値がすべて定まってはじめて定まるような写像を考える．"
   },
   "methods": [],
   "tags": [

@@ -2808,23 +2808,23 @@
   "field": "AN-02",
   "level": 4,
   "minutes": 40,
-  "theme": "$e^{a\\arcsin x}$ の微分方程式・異方的な分母の全微分可能性・$\\iint x^b\\log y$",
-  "topic": "$e^{a\\arcsin x}$ の微分方程式・異方的な分母の全微分可能性・$\\iint x^b\\log y$",
+  "theme": "$\\dfrac{|x|^p|y|^q}{x^4+y^2}$ の原点での様子",
+  "topic": "$\\dfrac{|x|^p|y|^q}{x^4+y^2}$ の原点での様子",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $h(x)=e^{a\\arcsin x}$ が $(1-x^2)h''-xh'-a^2h=0$ を満たすことを示し，$h=\\sum c_nx^n$ の係数の漸化式を求めよ．\n  \\item $p,q>0$ とし $f(x,y)=\\dfrac{|x|^p|y|^q}{x^4+y^2}$，$f(0,0)=0$ とする．$f$ が原点で全微分可能となる条件を求めよ．\n  \\item $a>0$，$b>-1$ とし $D_\\varepsilon=\\{\\varepsilon\\leqq x\\leqq1,\\ x^a\\leqq y\\leqq1\\}$ に対し $\\lim_{\\varepsilon\\to0}\\iint_{D_\\varepsilon}x^b\\log y\\,dxdy$ を求めよ．\n\\end{enumerate}"
+   "tex": "$p,q>0$ とし，$f(x,y)=\\dfrac{|x|^p|y|^q}{x^4+y^2}$（$(x,y)\\ne(0,0)$），$f(0,0)=0$ とおく．\n\\begin{enumerate}\n\\item $f$ が原点で連続であるための，$p,q$ の条件を求めよ．\n\\item $f$ が原点で全微分可能であるための，$p,q$ の条件を求めよ．\n\\item $f$ が，原点で連続でないが，原点でのすべての方向の微分係数 $\\displaystyle\\lim_{t\\to0}\\frac{f(tu,tv)}t$（$u^2+v^2=1$）をもつための，$p,q$ の条件を求めよ．また，そのような $p,q$ の例を1つ挙げよ．\n\\item 広義積分 $\\displaystyle\\int_0^1\\!\\!\\int_0^1f(x,y)\\,dxdy$ が収束するための，$p,q$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $c_0=1,\\ c_1=a,\\ c_{n+2}=\\dfrac{n^2+a^2}{(n+1)(n+2)}c_n$　(2) $p+2q>5$ かつ $p+q>3$　(3) $-\\dfrac1{b+1}+\\dfrac1{a+b+1}+\\dfrac a{(a+b+1)^2}$"
+   "tex": "(1) $p+2q>4$ (2) $p+2q>5$ かつ $p+q>3$ (3) $p+q>3$ かつ $p+2q\\le4$，例：$p=\\dfrac{11}4$，$q=\\dfrac12$ (4) $p+2q>1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $h'=\\frac{ah}{\\sqrt{1-x^2}}$ を微分．\n(2) $|y|=\\lambda x^2$ とおくと $f=|x|^{p+2q-4}\\frac{\\lambda^q}{1+\\lambda^2}$．$q\\leqq2$ なら $\\lambda$ について有界で $\\sup f\\sim r^{p+2q-4}$，$q>2$ なら $\\lambda\\sim1/|x|$ 付近で $r^{p+q-2}$．全微分可能（偏微分は $0$）$\\iff\\sup f=o(r)$．\n(3) 内側 $\\int_{x^a}^1\\log y\\,dy=-1+x^a-ax^a\\log x$，$\\int_0^1x^b(\\cdots)dx$．"
+    "tex": "$x\\ne0$ のとき，$|y|=\\lambda x^2$ とすると $f=|x|^{p+2q-4}\\frac{\\lambda^q}{1+\\lambda^2}$ である．$0<q\\le2$ なら $\\frac{\\lambda^q}{1+\\lambda^2}\\le1$ なので\n\\[f\\le|x|^{p+2q-4}\\quad(q\\le2),\\qquad f\\le|x|^p|y|^{q-2}\\quad(q>2).\\qquad\\cdots(*)\\]\n$r=\\sqrt{x^2+y^2}$ とする．\n\n(1) $y=x^2$ とすると $f=\\frac12|x|^{p+2q-4}$ なので，連続なら $p+2q>4$ である．逆に，$p+2q>4$ とすると，$q\\le2$ なら $(*)$ から $f\\to0$，$q>2$ なら $(*)$ から $f\\le r^{p+q-2}\\to0$ である．条件は $\\boldsymbol{p+2q>4}$ である．\n\n(2) $f$ は座標軸の上で $0$ なので，原点での偏微分係数は $0$ で，全微分可能であることは，$\\frac fr\\to0$ と同値である．$y=x^2$ とすると，$r$ と $|x|$ の比は $1$ に近づくので，$p+2q-4>1$ が必要である．$y=x$ とすると $f=\\frac{|x|^{p+q-2}}{1+x^2}$ なので，$p+q-2>1$ が必要である．逆に，$p+2q>5$，$p+q>3$ とする．$q\\le2$ なら $\\frac fr\\le\\frac{|x|^{p+2q-4}}{|x|}\\to0$，$q>2$ なら $\\frac fr\\le r^{p+q-3}\\to0$ である．条件は $\\boldsymbol{p+2q>5}$ \\textbf{かつ} $\\boldsymbol{p+q>3}$ である．\n\n(3) $uv=0$ なら $f(tu,tv)=0$ で，微分係数は $0$ である．$uv\\ne0$ なら\n\\[\\frac{f(tu,tv)}t=\\frac{|t|^{p+q-2}}t\\cdot\\frac{|u|^p|v|^q}{t^2u^4+v^2}\\]\nで，第2の因子は $|u|^p|v|^{q-2}\\ne0$ に近づく．$p+q>3$ なら極限は $0$ である．$p+q=3$ なら，右極限と左極限の符号が異なり，$p+q<3$ なら発散する．よって，すべての方向の微分係数をもつことは $p+q>3$ と同値で，(1) と合わせて，条件は $\\boldsymbol{p+q>3}$ \\textbf{かつ} $\\boldsymbol{p+2q\\le4}$ である．たとえば $\\boldsymbol{p=\\frac{11}4,\\ q=\\frac12}$ とすると，$p+q=\\frac{13}4$，$p+2q=\\frac{15}4$ で，条件をみたす．\n\n(4) $f\\ge0$ なので，順に積分してよい．$0<x<1$ のとき，$y=\\lambda x^2$ とおきかえて\n\\[\\int_0^1f\\,dy=x^{p+2q-2}\\int_0^{1/x^2}\\frac{\\lambda^q}{1+\\lambda^2}d\\lambda.\\]\n$q<1$ のとき，$\\int_0^\\infty\\frac{\\lambda^q}{1+\\lambda^2}d\\lambda$ は正の数に収束するので，$x\\to0$ で，これは $x^{p+2q-2}$ の正の定数倍と同じ大きさである．$x$ について積分が収束することは，$p+2q-2>-1$，すなわち $p+2q>1$ と同値である．\n\n$q\\ge1$ のとき，$f\\le x^py^{q-2}$ と，$\\frac{\\lambda^q}{1+\\lambda^2}\\le\\lambda^{q-2}$（$\\lambda\\ge1$），$\\le1$（$\\lambda\\le1$）を使う．$q>1$ なら，$\\int_0^1f\\,dy\\le x^p\\int_0^1y^{q-2}dy$ で，収束する．$q=1$ なら，$\\int_0^1f\\,dy\\le x^p\\left(1+\\log\\frac1{x^2}\\right)$ で，$p>0$ だから収束する．このとき $p+2q>1$ も成り立つ．よって，条件は $\\boldsymbol{p+2q>1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $h'=\\frac{ah}{\\sqrt{1-x^2}}$ を微分．\n(2) $|y|=\\lambda x^2$ とおくと $f=|x|^{p+2q-4}\\frac{\\lambda^q}{1+\\lambda^2}$．$q\\leqq2$ なら $\\lambda$ について有界で $\\sup f\\sim r^{p+2q-4}$，$q>2$ なら $\\lambda\\sim1/|x|$ 付近で $r^{p+q-2}$．全微分可能（偏微分は $0$）$\\iff\\sup f=o(r)$．\n(3) 内側 $\\int_{x^a}^1\\log y\\,dy=-1+x^a-ax^a\\log x$，$\\int_0^1x^b(\\cdots)dx$．"
+   "tex": "$|y|=\\lambda x^2$ とおくと，$f=|x|^{p+2q-4}\\dfrac{\\lambda^q}{1+\\lambda^2}$ となる．$q\\le2$ のときと $q>2$ のときに分け，後者では $f\\le|x|^p|y|^{q-2}$ を使う．"
   },
   "methods": [],
   "tags": [

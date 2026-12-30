@@ -3385,23 +3385,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 40,
-  "theme": "$I(\\alpha)=\\int\\frac{dx}{(x^2+1)(x-\\alpha)}$ の値と実軸を越えるときの跳び（プレメリ型）",
-  "topic": "$I(\\alpha)=\\int\\frac{dx}{(x^2+1)(x-\\alpha)}$ の値と実軸を越えるときの跳び（プレメリ型）",
+  "theme": "実軸に沿う積分で定まる正則関数",
+  "topic": "実軸に沿う積分で定まる正則関数",
   "statement": {
-   "tex": "$\\alpha\\in\\mathbb C\\setminus\\mathbb R$ に対し $I(\\alpha)=\\displaystyle\\int_{-\\infty}^\\infty\\frac{dx}{(x^2+1)(x-\\alpha)}$ とする．\n\\begin{enumerate}\n  \\item $\\mathrm{Im}\\,\\alpha>0$ のとき，上半円の積分路を用いて $I(\\alpha)=-\\dfrac\\pi{\\alpha+i}$ を示せ（$\\alpha\\ne i$ とし，$\\alpha=i$ は極限で）．\n  \\item $\\mathrm{Im}\\,\\alpha<0$ のときの $I(\\alpha)$ を求めよ．\n  \\item $I(\\alpha)=0$ となる $\\alpha$ は存在しないことを示せ．\n  \\item 実数 $x_0$ について $\\lim_{\\varepsilon\\to+0}\\bigl(I(x_0+i\\varepsilon)-I(x_0-i\\varepsilon)\\bigr)=\\dfrac{2\\pi i}{x_0^2+1}$ を示せ．\n\\end{enumerate}"
+   "tex": "$H_+=\\{\\operatorname{Im}\\alpha>0\\}$，$H_-=\\{\\operatorname{Im}\\alpha<0\\}$ とする．$R$ を，実軸に極をもたず，無限遠で $0$ に近づく有理関数とし\n\\[\\Phi(\\alpha)=\\frac1{2\\pi i}\\int_{-\\infty}^\\infty\\frac{R(x)}{x-\\alpha}dx\\qquad(\\alpha\\in H_+\\cup H_-)\\]\nとおく．部分分数分解により $R=R_1+R_2$ とする．ここで，$R_1$ は $H_-$ だけに，$R_2$ は $H_+$ だけに極をもち，どちらも無限遠で $0$ に近づく有理関数である．\n\\begin{enumerate}\n\\item $\\displaystyle\\int_{-\\infty}^\\infty\\frac{dx}{(x^2+1)(x-\\alpha)}$ を，$\\alpha\\in H_+$ と $\\alpha\\in H_-$ のそれぞれの場合に求めよ．\n\\item $\\Phi(\\alpha)$ を，$\\alpha\\in H_+$ と $\\alpha\\in H_-$ のそれぞれの場合に，$R_1,R_2$ で表せ．また，実数 $x_0$ について，$\\displaystyle\\lim_{\\varepsilon\\to+0}\\{\\Phi(x_0+i\\varepsilon)-\\Phi(x_0-i\\varepsilon)\\}=R(x_0)$ を示せ．\n\\item 実数 $x_0$ について，$\\displaystyle\\lim_{\\varepsilon\\to+0}\\left(\\int_{-\\infty}^{x_0-\\varepsilon}+\\int_{x_0+\\varepsilon}^\\infty\\right)\\frac{R(x)}{x-x_0}dx$ を，$R_1(x_0),R_2(x_0)$ で表せ．また，$R(x)=\\dfrac1{x^2+1}$ のときの値を求めよ．\n\\item $G_+$ は $H_+$ で正則で，$H_+$ と実軸の合併で連続，$G_-$ は $H_-$ で正則で，$H_-$ と実軸の合併で連続で，$|\\alpha|\\to\\infty$ のとき，どちらも $0$ に近づき，実軸の上で $G_+-G_-=R$ であるとする．$H_+$ で $G_+=\\Phi$，$H_-$ で $G_-=\\Phi$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $-\\dfrac\\pi{\\alpha-i}$　(3) 証明　(4) 証明"
+   "tex": "(1) $\\alpha\\in H_+$ のとき $-\\dfrac\\pi{\\alpha+i}$，$\\alpha\\in H_-$ のとき $-\\dfrac\\pi{\\alpha-i}$ (2) $\\alpha\\in H_+$ のとき $R_1(\\alpha)$，$\\alpha\\in H_-$ のとき $-R_2(\\alpha)$，証明 (3) $\\pi i\\{R_1(x_0)-R_2(x_0)\\}$，$-\\dfrac{\\pi x_0}{x_0^2+1}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 上半平面の極 $i$，$\\alpha$．留数の和 $\\frac1{2i(i-\\alpha)}+\\frac1{\\alpha^2+1}=\\frac{2i-(\\alpha+i)}{2i(\\alpha^2+1)}=-\\frac1{2i(\\alpha+i)}$．$2\\pi i$ 倍で $-\\frac\\pi{\\alpha+i}$．大半円上は $O(R^{-2})$．\n(2) 下半円で閉じる（向き反転），極は $-i$．\n(3) 分子が定数．\n(4) $-\\frac\\pi{x_0+i}+\\frac\\pi{x_0-i}=\\frac{2\\pi i}{x_0^2+1}$．"
+    "tex": "まず (2) を示す．\n\n(2) $R_j(x)=O\\left(\\frac1{|x|}\\right)$ なので，$\\frac{R_j(x)}{x-\\alpha}=O\\left(\\frac1{|x|^2}\\right)$ で，積分は収束し，半径 $\\rho$ の半円の上の積分は $\\rho\\to\\infty$ で $0$ に近づく．\n\n$\\alpha\\in H_+$ とする．$R_1$ の項を上半平面の半円で閉じると，中の極は $\\alpha$ だけで，留数は $R_1(\\alpha)$ なので，$\\frac1{2\\pi i}\\int\\frac{R_1(x)}{x-\\alpha}dx=R_1(\\alpha)$．$R_2$ の項を下半平面の半円で閉じると，中に極はないので，積分は $0$ である．よって $\\boldsymbol{\\Phi(\\alpha)=R_1(\\alpha)}$．$\\alpha\\in H_-$ のときは，$R_1$ の項は上半平面で閉じて $0$，$R_2$ の項は下半平面で閉じて（向きが逆になるので）$-R_2(\\alpha)$ である．よって $\\boldsymbol{\\Phi(\\alpha)=-R_2(\\alpha)}$．$R_1,R_2$ は $x_0$ で連続なので，極限は $R_1(x_0)+R_2(x_0)=R(x_0)$ である．\n\n(1) $\\frac1{x^2+1}=\\frac1{2i}\\left(\\frac1{x-i}-\\frac1{x+i}\\right)$ なので，$R_1(x)=-\\frac1{2i(x+i)}$，$R_2(x)=\\frac1{2i(x-i)}$．(2) の $2\\pi i$ 倍から，$\\alpha\\in H_+$ のとき $\\boldsymbol{-\\frac\\pi{\\alpha+i}}$，$\\alpha\\in H_-$ のとき $\\boldsymbol{-\\frac\\pi{\\alpha-i}}$ である．\n\n(3) $R_1$ について，実軸の $|x-x_0|<\\varepsilon$ の部分を，上半平面の半径 $\\varepsilon$ の半円でおきかえ，上半平面の大きい半円で閉じると，中に極はないので，積分は $0$ である．小さい半円（時計回り）の積分は，$\\varepsilon\\to0$ で $-\\pi iR_1(x_0)$ に近づくので，$R_1$ についての極限は $\\pi iR_1(x_0)$ である．$R_2$ についても，下半平面で同じように考えると，小さい半円は反時計回りで，極限は $-\\pi iR_2(x_0)$ である．よって，$\\boldsymbol{\\pi i\\{R_1(x_0)-R_2(x_0)\\}}$．\n\n$R(x)=\\frac1{x^2+1}$ では，$\\pi i\\cdot\\left(-\\frac1{2i}\\right)\\left(\\frac1{x_0+i}+\\frac1{x_0-i}\\right)=\\boldsymbol{-\\frac{\\pi x_0}{x_0^2+1}}$．\n\n(4) $R_1$ は $H_+$ と実軸の合併の近くで正則，$R_2$ は $H_-$ と実軸の合併の近くで正則である．実軸の上で $G_+-G_-=R_1+R_2$ なので，$G_+-R_1=G_-+R_2$．よって，$H_+$ と実軸で $G_+-R_1$，$H_-$ で $G_-+R_2$ とおくと，$\\mathbb C$ の上の連続関数 $W$ が定まる．$W$ は実軸の外で正則である．任意の三角形の周に沿う $W$ の積分は，三角形を実軸で分け，連続性により，実軸から少し離した三角形や四角形の周の積分の極限として，$0$ である．モレラの定理から，$W$ は整関数である．$|\\alpha|\\to\\infty$ で $W\\to0$ なので，リウヴィルの定理から $W=0$ で，$G_+=R_1$，$G_-=-R_2$ である．(2) から，$H_+$ で $G_+=\\Phi$，$H_-$ で $G_-=\\Phi$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) 上半平面の極 $i$，$\\alpha$．留数の和 $\\frac1{2i(i-\\alpha)}+\\frac1{\\alpha^2+1}=\\frac{2i-(\\alpha+i)}{2i(\\alpha^2+1)}=-\\frac1{2i(\\alpha+i)}$．$2\\pi i$ 倍で $-\\frac\\pi{\\alpha+i}$．大半円上は $O(R^{-2})$．\n(2) 下半円で閉じる（向き反転），極は $-i$．\n(3) 分子が定数．\n(4) $-\\frac\\pi{x_0+i}+\\frac\\pi{x_0-i}=\\frac{2\\pi i}{x_0^2+1}$．"
+   "tex": "(2) では，$R_1$ の項は上半平面の半円で，$R_2$ の項は下半平面の半円で閉じる．(4) では，$G_+-R_1$ と $G_-+R_2$ が実軸の上で一致することを使って，整関数を作る．"
   },
   "methods": [],
   "tags": [
@@ -5265,23 +5265,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "$F_s(z)=\\int_0^\\infty t^{s-1}e^{-t}e^{izt}dt=\\Gamma(s)(1-iz)^{-s}$：$\\mathrm{Im}z>-1$ での正則性，一致の定理，$z=-i$ からの分岐切断への解析接続",
-  "topic": "$F_s(z)=\\int_0^\\infty t^{s-1}e^{-t}e^{izt}dt=\\Gamma(s)(1-iz)^{-s}$：$\\mathrm{Im}z>-1$ での正則性，一致の定理，$z=-i$ からの分岐切断への解析接続",
+  "theme": "$\\displaystyle\\int_0^\\infty t^{s-1}e^{-t}e^{izt}dt$ の解析接続",
+  "topic": "$\\displaystyle\\int_0^\\infty t^{s-1}e^{-t}e^{izt}dt$ の解析接続",
   "statement": {
-   "tex": "$s>0$ とし $F_s(z)=\\int_0^\\infty t^{s-1}e^{-t}e^{izt}dt$ とする．\n\\begin{enumerate}\n  \\item $F_s$ は $\\mathrm{Im}z>-1$ で正則であることを示せ．\n  \\item $z=iy$（$y>-1$）で $F_s(iy)=\\Gamma(s)(1+y)^{-s}$ を示し，一致の定理により $F_s(z)=\\Gamma(s)(1-iz)^{-s}$（主枝）を示せ．\n  \\item $F_s$ は $\\mathbb C\\setminus\\{-i-it\\mid t\\ge0\\}$ に解析接続されることを示し，$s=\\frac12$，$z=1$ での値を求めよ．\n\\end{enumerate}"
+   "tex": "$s>0$ とし，$F_s(z)=\\displaystyle\\int_0^\\infty t^{s-1}e^{-t}e^{izt}dt$（$\\operatorname{Im}z>-1$）とおく．$\\Gamma(s)=F_s(0)$ である．$w^{-s}=e^{-s\\log w}$ の $\\log w$ は，$w$ が $0$ 以下の実数でないときの主値とする．\n\\begin{enumerate}\n\\item $F_s$ は $\\operatorname{Im}z>-1$ で正則で，$F_s(z)=\\Gamma(s)(1-iz)^{-s}$ であることを示せ．\n\\item $F_s$ が $\\mathbb C\\setminus\\{-i\\}$ の上の正則関数に解析接続されるための，$s$ の条件を求めよ．\n\\item $0<s<1$，$x>0$ とする．$\\displaystyle\\int_0^\\infty t^{s-1}\\cos xt\\,dt$ と $\\displaystyle\\int_0^\\infty t^{s-1}\\sin xt\\,dt$ を求めよ．収束する広義積分 $\\displaystyle\\int_0^\\infty h(t)dt$ について $\\displaystyle\\lim_{\\varepsilon\\to+0}\\int_0^\\infty e^{-\\varepsilon t}h(t)dt=\\int_0^\\infty h(t)dt$ であることを用いてよい．\n\\item $r,s>0$ とする．$F_r(z)F_s(z)$ を2重積分で表して，$\\displaystyle\\int_0^1u^{r-1}(1-u)^{s-1}du=\\frac{\\Gamma(r)\\Gamma(s)}{\\Gamma(r+s)}$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $\\sqrt\\pi(1-i)^{-1/2}=\\sqrt\\pi\\,2^{-1/4}e^{i\\pi/8}$"
+   "tex": "(1)(4) 証明 (2) $s$ が正の整数であること (3) $\\Gamma(s)x^{-s}\\cos\\dfrac{\\pi s}2$，$\\Gamma(s)x^{-s}\\sin\\dfrac{\\pi s}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|e^{izt}|=e^{-t\\mathrm{Im}z}$，$\\mathrm{Im}z\\ge-1+\\delta$ で一様に可積分，モレラ．\n(2) $\\int t^{s-1}e^{-(1+y)t}dt$．\n(3) $1-iz$ が負の実軸に入るのは $z=-i-it$（$t\\ge0$）．$(1-i)=\\sqrt2e^{-i\\pi/4}$．"
+    "tex": "(1) $\\operatorname{Im}z\\ge-1+\\eta$（$\\eta>0$）では $|t^{s-1}e^{-t}e^{izt}|\\le t^{s-1}e^{-\\eta t}$ で，右辺は積分可能だから，$F_s$ は連続である（優収束定理）．三角形の周に沿う積分は，フビニの定理で順序を交換すると，$e^{izt}$ が $z$ について正則なので $0$ で，モレラの定理から $F_s$ は正則である．\n\n$z=iy$（$y>-1$）のとき，$F_s(iy)=\\int_0^\\infty t^{s-1}e^{-(1+y)t}dt=\\Gamma(s)(1+y)^{-s}$ で，$1+y=1-iz$ である．$\\operatorname{Im}z>-1$ なら $\\operatorname{Re}(1-iz)=1+\\operatorname{Im}z>0$ なので，$\\Gamma(s)(1-iz)^{-s}$ は正則である．虚軸の部分で一致するので，一致の定理から，$F_s(z)=\\Gamma(s)(1-iz)^{-s}$ である．\n\n(2) $s$ が正の整数なら，$\\Gamma(s)(1-iz)^{-s}$ は $\\mathbb C\\setminus\\{-i\\}$ で正則である．逆に，$\\mathbb C\\setminus\\{-i\\}$ の上の正則関数 $\\widetilde F$ に接続されるとする．$\\widetilde F'=\\frac{is}{1-iz}\\widetilde F$ が，$\\operatorname{Im}z>-1$ で成り立つので，全体で成り立つ．$z=-i+e^{i\\tau}$（$0\\le\\tau\\le2\\pi$）に沿って $\\phi(\\tau)=\\widetilde F(z)$ とすると，$1-iz=-ie^{i\\tau}$ から，$\\phi'(\\tau)=\\frac{is}{-ie^{i\\tau}}\\cdot ie^{i\\tau}\\phi=-is\\,\\phi$ で，$\\phi(2\\pi)=e^{-2\\pi is}\\phi(0)$．$\\phi(\\frac\\pi2)=F_s(0)\\ne0$ から $\\phi(0)\\ne0$ で，$\\phi(2\\pi)=\\phi(0)$ なので，$e^{-2\\pi is}=1$，すなわち $s$ は整数である．よって，条件は\\textbf{$\\boldsymbol s$ が正の整数であること}である．\n\n(3) $0<s<1$ のとき，$t^{s-1}$ は減少して $0$ に近づくので，$t\\ge1$ の部分は（部分積分により）収束し，$0<t\\le1$ の部分も収束する．$\\varepsilon>0$ のとき，$t=\\frac\\tau\\varepsilon$ とすると，(1) から\n\\[\\int_0^\\infty t^{s-1}e^{-\\varepsilon t}e^{ixt}dt=\\varepsilon^{-s}F_s\\left(\\frac x\\varepsilon\\right)=\\Gamma(s)\\varepsilon^{-s}\\left(1-\\frac{ix}\\varepsilon\\right)^{-s}=\\Gamma(s)(\\varepsilon-ix)^{-s}.\\]\n$\\varepsilon\\to+0$ とすると，$\\log(\\varepsilon-ix)\\to\\log x-\\frac{\\pi i}2$ なので，$\\int_0^\\infty t^{s-1}e^{ixt}dt=\\Gamma(s)x^{-s}e^{\\pi is/2}$．実部と虚部をとって，順に $\\boldsymbol{\\Gamma(s)x^{-s}\\cos\\frac{\\pi s}2}$，$\\boldsymbol{\\Gamma(s)x^{-s}\\sin\\frac{\\pi s}2}$ である．\n\n(4) $\\operatorname{Im}z>-1$ のとき，絶対収束するので，フビニの定理から\n\\[F_r(z)F_s(z)=\\int_0^\\infty\\!\\!\\int_0^\\infty t_1^{r-1}t_2^{s-1}e^{-(t_1+t_2)}e^{iz(t_1+t_2)}dt_1dt_2.\\]\n$t_1=tu$，$t_2=t(1-u)$（$t>0$，$0<u<1$）とおきかえると，ヤコビアンの絶対値は $t$ なので\n\\[F_r(z)F_s(z)=\\int_0^\\infty t^{r+s-1}e^{-t}e^{izt}dt\\int_0^1u^{r-1}(1-u)^{s-1}du=F_{r+s}(z)\\int_0^1u^{r-1}(1-u)^{s-1}du.\\]\n$z=0$ とすると，示す式を得る．"
    }
   ],
   "idea": {
-   "tex": "(1) $|e^{izt}|=e^{-t\\mathrm{Im}z}$，$\\mathrm{Im}z\\ge-1+\\delta$ で一様に可積分，モレラ．\n(2) $\\int t^{s-1}e^{-(1+y)t}dt$．\n(3) $1-iz$ が負の実軸に入るのは $z=-i-it$（$t\\ge0$）．$(1-i)=\\sqrt2e^{-i\\pi/4}$．"
+   "tex": "(1) では，$z=iy$ のときの値を求めて，一致の定理を使う．(2) では，$-i$ のまわりを1周したときの値の変化を調べる．(3) では，$t=\\dfrac\\tau\\varepsilon$ とおきかえて (1) を使う．"
   },
   "methods": [],
   "tags": [

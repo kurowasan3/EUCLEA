@@ -4101,23 +4101,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 40,
-  "theme": "中心化環 $Z(A)$ の次元公式 $\\sum\\min(n_i,n_j)$",
-  "topic": "中心化環 $Z(A)$ の次元公式 $\\sum\\min(n_i,n_j)$",
+  "theme": "行列と可換な行列の空間",
+  "topic": "行列と可換な行列の空間",
   "statement": {
-   "tex": "$Z(A)=\\{X\\in M_n(\\mathbb C)\\mid AX=XA\\}$ とする．\n\\begin{enumerate}\n  \\item $A=\\mathrm{diag}(\\lambda_1E_{m_1},\\dots,\\lambda_kE_{m_k})$（$\\lambda_i$ は相異なる）のとき $\\dim Z(A)=\\sum m_i^2$ を示せ．\n  \\item $N=J_p(0)\\oplus J_q(0)$ について $\\dim Z(N)=p+q+2\\min(p,q)$ を示せ．\n  \\item $\\dim Z(J_2(0)\\oplus J_2(0)\\oplus J_1(0))$ を求めよ．\n  \\item 任意の $A$ について $\\dim Z(A)\\geqq n$ を示し，等号は $A$ の各固有値に対するジョルダン細胞が1つのときに限ることを示せ．\n\\end{enumerate}"
+   "tex": "$A$ を複素数を成分とする $n$ 次の正方行列（$n\\ge2$）とし，$Z(A)=\\{X\\in M_n(\\mathbb C)\\mid AX=XA\\}$ とする．$0$ を固有値とする $p$ 次のジョルダン細胞を $J_p$ とする．\n\\begin{enumerate}\n\\item $N=J_{n_1}\\oplus\\dots\\oplus J_{n_r}$ とする．$\\dim Z(N)=\\displaystyle\\sum_{i,j=1}^r\\min(n_i,n_j)$ を示せ．また，$n_i\\ge k$ となる $i$ の個数を $d_k$ とすると，$\\dim Z(N)=d_1^2+d_2^2+\\cdots$ であることを示せ．\n\\item $n=4$ のとき，$\\dim Z(A)$ のとりうる値をすべて求めよ．\n\\item $\\dim Z(A)\\ge n$ であることを示せ．また，$\\dim Z(A)=n$ であることは，$Z(A)$ のすべての元が $A$ の多項式で表されることと同値であることを示せ．\n\\item $n-\\dim Z(A)$ は偶数であることを示せ．また，$A$ がスカラー行列でないときの，$\\dim Z(A)$ の最大値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) $13$　(4) 証明"
+   "tex": "(1)(3) 証明 (2) $4,6,8,10,16$ (4) 証明，$n^2-2n+2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $X$ をブロックに分けると $(\\lambda_i-\\lambda_j)X_{ij}=0$．\n(2) $X=\\begin{pmatrix}X_{11}&X_{12}\\\\X_{21}&X_{22}\\end{pmatrix}$ で $J_pX_{12}=X_{12}J_q$ の解空間は上三角テプリッツ型で次元 $\\min(p,q)$．対角ブロックは $p,q$．\n(3) 一般に $\\dim Z=\\sum_{i,j}\\min(n_i,n_j)$：$n=(2,2,1)$ で $2+2+1+2(2+1+1)=13$．\n(4) 一般化固有空間に分けて，各固有値で $\\sum_{i,j}\\min(n_i,n_j)\\geqq\\sum_in_i$，等号は細胞が1つ．"
+    "tex": "(1) $X$ を $n_i\\times n_j$ のブロック $X_{ij}$ に分けると，$NX=XN$ は $J_{n_i}X_{ij}=X_{ij}J_{n_j}$ と同値である．$J_pY=YJ_q$ の解の空間の次元が $\\min(p,q)$ であることを示す．$e_1,\\dots,e_q$ を $\\mathbb C^q$ の標準的な基底とすると，$J_qe_1=0$，$J_qe_{l+1}=e_l$ である．$w=Ye_q$ とすると，$Ye_{q-l}=YJ_q^le_q=J_p^lw$ なので，$Y$ は $w$ で決まり，条件は，$YJ_q^qe_q=0$ から出る $J_p^qw=0$ だけである（逆に，$J_p^qw=0$ なら，$Ye_{q-l}=J_p^lw$ で定めた $Y$ は解である）．$J_p^q$ の核の次元は $\\min(p,q)$ である．よって，前半が成り立つ．\n\n$\\min(n_i,n_j)$ は，$n_i\\ge k$ かつ $n_j\\ge k$ となる $k\\ge1$ の個数なので，$\\sum_{i,j}\\min(n_i,n_j)=\\sum_k d_k^2$ である．\n\n一般の $A$ について，異なる固有値を $\\lambda_1,\\dots,\\lambda_s$ とする．$A$ と可換な行列は，各 $\\lambda_i$ の広義固有空間を保つので，$\\dim Z(A)$ は，各広義固有空間の上のべき零変換 $A-\\lambda_i$ についての (1) の値の和である．すなわち，$\\lambda_i$ について，大きさが $k$ 以上のジョルダン細胞の個数を $d_{i,k}$ とすると\n\\[\\dim Z(A)=\\sum_{i,k}d_{i,k}^2,\\qquad\\sum_{i,k}d_{i,k}=n.\\qquad\\cdots(*)\\]\n\n(2) $(*)$ から，$\\dim Z(A)$ は，$n=4$ を正の整数の和に表したときの，2乗の和である．$4$，$3+1$，$2+2$，$2+1+1$，$1+1+1+1$ から $16,10,8,6,4$ で，1つの固有値だけの場合に，$d_1\\ge d_2\\ge\\cdots$ をこれらとする $A$ があるので，すべてとりうる．よって $\\boldsymbol{4,6,8,10,16}$ である．\n\n(3) $d_{i,k}$ は $0$ 以上の整数なので $d_{i,k}^2\\ge d_{i,k}$ で，$(*)$ から $\\dim Z(A)\\ge n$ である．等号は，$d_{i,k}$ がすべて $1$ 以下，すなわち，各固有値に対するジョルダン細胞が1つであることと同値である．\n\n$A$ の多項式で表される行列の空間 $\\mathbb C[A]$ は $Z(A)$ に含まれ，次元は $A$ の最小多項式の次数である．最小多項式の次数は，各固有値の最大の細胞の大きさの和 $\\sum_i\\sum_{k:d_{i,k}\\ge1}1$ で，$n$ 以下である．各固有値の細胞が1つなら，これは $n$ で，$\\dim Z(A)=n$ と合わせて $Z(A)=\\mathbb C[A]$．逆に，$Z(A)=\\mathbb C[A]$ なら，$n\\le\\dim Z(A)=\\dim\\mathbb C[A]\\le n$ で，$\\dim Z(A)=n$ である．\n\n(4) $d^2-d$ は偶数なので，$(*)$ から $\\dim Z(A)-n=\\sum(d_{i,k}^2-d_{i,k})$ は偶数である．\n\n$A$ がスカラー行列であることは，$0$ でない $d_{i,k}$ が1つで，$n$ に等しいことと同値である．$A$ がスカラー行列でないとし，$d_{i,k}$ の最大のものを $d$ とすると，$1\\le d\\le n-1$ で，残りの和は $n-d$ なので\n\\[\\dim Z(A)\\le d^2+(n-d)^2=n^2-2d(n-d)\\le n^2-2(n-1)\\]\n（$d(n-d)\\ge n-1$）．$A=\\operatorname{diag}(1,0,\\dots,0)$ では，$\\dim Z(A)=1+(n-1)^2=n^2-2n+2$ なので，最大値は $\\boldsymbol{n^2-2n+2}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $X$ をブロックに分けると $(\\lambda_i-\\lambda_j)X_{ij}=0$．\n(2) $X=\\begin{pmatrix}X_{11}&X_{12}\\\\X_{21}&X_{22}\\end{pmatrix}$ で $J_pX_{12}=X_{12}J_q$ の解空間は上三角テプリッツ型で次元 $\\min(p,q)$．対角ブロックは $p,q$．\n(3) 一般に $\\dim Z=\\sum_{i,j}\\min(n_i,n_j)$：$n=(2,2,1)$ で $2+2+1+2(2+1+1)=13$．\n(4) 一般化固有空間に分けて，各固有値で $\\sum_{i,j}\\min(n_i,n_j)\\geqq\\sum_in_i$，等号は細胞が1つ．"
+   "tex": "(1) では，$X$ をブロックに分けて，$J_pX=XJ_q$ の解の空間の次元を求める．一般の $A$ は，固有値ごとに分ければ (1) に帰着する．"
   },
   "methods": [],
   "tags": [

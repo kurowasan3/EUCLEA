@@ -12800,23 +12800,23 @@
   "field": "AL-09",
   "level": 4,
   "minutes": 35,
-  "theme": "非可換な位数 75 の群は位数 25 の元をもたない（$\\mathrm{Aut}(\\mathbb Z/25)$ の位数 20 は 3 で割れない），位数 63 では $\\mathbb Z/7\\rtimes\\mathbb Z/9$ が位数 9 の元をもつ非可換群",
-  "topic": "非可換な位数 75 の群は位数 25 の元をもたない（$\\mathrm{Aut}(\\mathbb Z/25)$ の位数 20 は 3 で割れない），位数 63 では $\\mathbb Z/7\\rtimes\\mathbb Z/9$ が位数 9 の元をもつ非可換群",
+  "theme": "位数75，63の群",
+  "topic": "位数75，63の群",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 非可換な位数 75 の群は位数 25 の元をもたないことを示せ．\n  \\item 非可換な位数 75 の群が存在することを示せ．\n  \\item 位数 63 の非可換群で位数 9 の元をもつものを構成せよ．\n\\end{enumerate}"
+   "tex": "$p,q$ は異なる素数とし，$\\mathbb F_p$ を $p$ 個の元からなる体とする．$(\\mathbb Z/p\\mathbb Z)^2$ の自己同型の群は $GL_2(\\mathbb F_p)$ で，位数は $p(p-1)^2(p+1)$ であること，位数 $p^2$ の群は可換であることを用いてよい．\n\\begin{enumerate}\n\\item 位数 $75$ の，可換でない群は，同型を除いてただ1つあることを示せ．\n\\item (1) の群の，各位数の元の個数を求めよ．\n\\item 位数 $63$ の，可換でない群を，同型なものは同じとみなして，すべて求めよ．\n\\item 位数 $p^2q$ の群がすべて可換であるための，$p,q$ の条件を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(2) $(\\mathbb Z/5)^2\\rtimes\\mathbb Z/3$（$GL_2(\\mathbb F_5)$ の位数 3 の元で作用）　(3) $\\mathbb Z/7\\rtimes\\mathbb Z/9$（生成元が位数 3 の自己同型 $x\\mapsto2x$ で作用）"
+   "tex": "(1) 証明 (2) 位数 $1$ が $1$ 個，位数 $5$ が $24$ 個，位数 $3$ が $50$ 個 (3) $\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/9\\mathbb Z$ と $\\mathbb Z/3\\mathbb Z\\times(\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/3\\mathbb Z)$ の $2$ 種類（どちらも，生成元の1つが $x\\mapsto2x$ として作用する半直積） (4) $p$ が $q-1$ の約数でなく，$q$ が $p^2-1$ の約数でないこと"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $n_5=1$，シロー 5 が $\\mathbb Z/25$ なら $\\mathbb Z/3$ の作用は $\\mathrm{Aut}(\\mathbb Z/25)\\cong\\mathbb Z/20$ を通り自明で可換．(3) $\\mathrm{Aut}(\\mathbb Z/7)\\cong\\mathbb Z/6$ に位数 3 の元がある．"
+    "tex": "(1) $75=3\\cdot5^2$ で，シロー $5$ 部分群の個数は，$5$ で割って $1$ 余る $3$ の約数なので $1$ である．よって，位数 $25$ の正規部分群 $P$ があり，位数 $3$ の部分群を $\\langle h\\rangle$ とすると，$G=P\\rtimes\\langle h\\rangle$ である．$P\\cong\\mathbb Z/25\\mathbb Z$ なら，自己同型の群の位数は $20$ で $3$ で割れないので，$h$ の作用は自明で，$G$ は可換になる．よって，可換でなければ $P\\cong(\\mathbb Z/5\\mathbb Z)^2$ で，$h$ の作用は，$GL_2(\\mathbb F_5)$ の位数 $3$ の元 $A$ である．\n\n$A^3=E$ で，$x^3-1=(x-1)(x^2+x+1)$．$x^2+x+1$ は $\\mathbb F_5$ に根をもたない（根は位数 $3$ の元だが，$3$ は $4$ の約数でない）ので既約である．$A$ の固有値は $x^3-1$ の根で，$1$ を固有値にもてば，固有多項式は $(x-1)^2$ となる（$\\mathbb F_5$ の外の根は，2つとも固有値になるので）．$x^3-1$ は重根をもたず $A$ は対角化可能だから，$A=E$ となって矛盾する．よって，固有多項式は $x^2+x+1$ で，$v\\ne0$ をとると，$v,Av$ は基底で，$A$ は $\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix}$ と共役である．したがって，$P$ の基底を適当にとれば $A$ はこの行列になり，$G$ は同型を除いて1つに決まる．逆に，この行列は位数 $3$ なので，半直積は可換でない位数 $75$ の群を与える．\n\n(2) $P$ の，単位元以外の $24$ 個の元の位数は $5$ である．$vh$（$v\\in P$）について，$(vh)^3=v\\cdot Av\\cdot A^2v$ で，$E+A+A^2=O$ だから単位元である．$vh^2$ も，$A^2$ が $E+A^2+A^4=O$ をみたすので，同じである．よって，位数は $\\boldsymbol1$ \\textbf{が} $\\boldsymbol1$ \\textbf{個}，$\\boldsymbol5$ \\textbf{が} $\\boldsymbol{24}$ \\textbf{個}，$\\boldsymbol3$ \\textbf{が} $\\boldsymbol{50}$ \\textbf{個}である．\n\n(3) $63=7\\cdot3^2$ で，シロー $7$ 部分群の個数は，$7$ で割って $1$ 余る $9$ の約数なので $1$ である．よって，$G=N\\rtimes H$，$N\\cong\\mathbb Z/7\\mathbb Z$，$H$ の位数は $9$ である．$N$ の自己同型の群は $x\\mapsto kx$ の全体で，位数 $6$ の巡回群だから，可換でないとき，作用 $\\varphi:H\\to\\operatorname{Aut}(N)$ の像は，位数 $3$ の部分群 $\\{1,2,4\\}$ である．\n\n$H\\cong\\mathbb Z/9\\mathbb Z$ のとき，生成元をとりかえて，生成元は $x\\mapsto2x$ として作用するとしてよく（$4$ のときは逆元をとる），群は1つに決まる．$H\\cong(\\mathbb Z/3\\mathbb Z)^2$ のとき，$\\varphi$ の核は位数 $3$ で，核の生成元 $h_1$ と，$x\\mapsto2x$ として作用する $h_2$ が $H$ の基底になるので，$G\\cong\\langle h_1\\rangle\\times(N\\rtimes\\langle h_2\\rangle)$ と決まる．2つは $H$ が異なるので同型でない．よって，$\\boldsymbol{\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/9\\mathbb Z}$ \\textbf{と} $\\boldsymbol{\\mathbb Z/3\\mathbb Z\\times(\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/3\\mathbb Z)}$ の $2$ 種類である．\n\n(4) $p\\mid q-1$ なら，$\\mathbb Z/q\\mathbb Z$ の自己同型の群は位数 $q-1$ の巡回群で，位数 $p$ の元をもつので，可換でない $\\mathbb Z/q\\mathbb Z\\rtimes\\mathbb Z/p\\mathbb Z$ があり，$\\mathbb Z/p\\mathbb Z$ との直積は，位数 $p^2q$ の可換でない群である．$q\\mid p^2-1$ なら，$GL_2(\\mathbb F_p)$ の位数は $q$ で割り切れるので，位数 $q$ の元があり，$(\\mathbb Z/p\\mathbb Z)^2\\rtimes\\mathbb Z/q\\mathbb Z$ は可換でない．\n\nどちらでもないとする．シロー $p$ 部分群の個数は $1$ か $q$ で，$p$ で割って $1$ 余るので $1$ である．シロー $q$ 部分群の個数は $1,p,p^2$ のどれかで，$q$ で割って $1$ 余る．$p$ か $p^2$ なら $q\\mid p^2-1$ となるので，$1$ である．よって，$G$ は，位数 $p^2$ と $q$ の正規部分群の直積で，どちらも可換だから，可換である．条件は，\\textbf{$\\boldsymbol p$ が $\\boldsymbol{q-1}$ の約数でなく，$\\boldsymbol q$ が $\\boldsymbol{p^2-1}$ の約数でないこと}である．"
    }
   ],
   "idea": {
-   "tex": "(1) $n_5=1$，シロー 5 が $\\mathbb Z/25$ なら $\\mathbb Z/3$ の作用は $\\mathrm{Aut}(\\mathbb Z/25)\\cong\\mathbb Z/20$ を通り自明で可換．(3) $\\mathrm{Aut}(\\mathbb Z/7)\\cong\\mathbb Z/6$ に位数 3 の元がある．"
+   "tex": "(1)(3) では，シロー部分群の個数から半直積の形を導き，作用を与える準同型を分類する．(1) では，$GL_2(\\mathbb F_5)$ の位数 $3$ の元の固有多項式を調べる．"
   },
   "methods": [],
   "tags": [
