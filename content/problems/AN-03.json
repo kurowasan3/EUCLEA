@@ -13912,23 +13912,23 @@
   "field": "AN-03",
   "level": 4,
   "minutes": 35,
-  "theme": "$\\sigma$ 代数の原子は分割をなす，可算な $\\sigma$ 代数は有限，有限 $\\sigma$ 代数の元の個数は $2^n$",
-  "topic": "$\\sigma$ 代数の原子は分割をなす，可算な $\\sigma$ 代数は有限，有限 $\\sigma$ 代数の元の個数は $2^n$",
+  "theme": "σ 代数の原子と元の個数",
+  "topic": "σ 代数の原子と元の個数",
   "statement": {
-   "tex": "$\\mathcal M$ を $X$ 上の $\\sigma$ 代数とし，$A_x=\\bigcap\\{B\\in\\mathcal M:x\\in B\\}$ とする．\n\\begin{enumerate}\n  \\item $A_x$ と $A_y$ は一致するか交わらないことを示せ．\n  \\item $\\mathcal M$ が可算なら有限であることを示せ．\n  \\item 有限な $\\sigma$ 代数の元の個数は $2^n$ の形であることを示せ．\n\\end{enumerate}"
+   "tex": "$X$ を空でない集合，$\\mathcal M$ を $X$ の上の $\\sigma$ 代数とし，$x\\in X$ に対し，$x$ を含む $\\mathcal M$ の元すべての共通部分を $A_x$ とする．$A_x$ は $\\mathcal M$ に属するとは限らない．\n\\begin{enumerate}\n\\item $A_x$ と $A_y$ は，一致するか交わらないことを示せ．また，$\\mathcal M$ の元は，それに含まれる $A_x$ の和集合であることを示せ．\n\\item $\\mathcal M$ が有限集合なら，その元の個数は $2^n$（$n$ は正の整数）の形であることを示せ．また，$\\mathcal M$ が可算無限集合であることはないことを示せ．\n\\item $5$ 個の元からなる集合の上の $\\sigma$ 代数で，元の個数が $8$ であるものの個数を求めよ．\n\\item $X$ の $k$ 個の部分集合を含む最小の $\\sigma$ 代数の元の個数の，最大値を求めよ．ただし，$k\\ge1$ を決めて，$X$ と $k$ 個の部分集合はすべて動かすものとする．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(3) 原子が $n$ 個で元は原子の和"
+   "tex": "(1)(2) 証明 (3) $25$ (4) $2^{2^k}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x\\notin A_y$ なら $B\\in\\mathcal M$ で $y\\in B\\not\\ni x$，$A_y\\subset B$，$A_x\\subset B^c$．\n(2) 可算なら $A_x\\in\\mathcal M$．原子が無限個なら原子の和で非可算個の元ができる．"
+    "tex": "(1) $x\\notin A_y$ とすると，$y\\in B$，$x\\notin B$ となる $B\\in\\mathcal M$ がある．$A_y\\subset B$ で，$X\\setminus B\\in\\mathcal M$ は $x$ を含むので $A_x\\subset X\\setminus B$．よって $A_x\\cap A_y=\\emptyset$ である．$y\\notin A_x$ のときも同じである．$x\\in A_y$ かつ $y\\in A_x$ なら，$A_x$ と $A_y$ の定義から，$y$ を含む $\\mathcal M$ の元は $x$ を含み，$x$ を含む $\\mathcal M$ の元は $y$ を含むので，$A_x=A_y$ である．\n\n$B\\in\\mathcal M$ とすると，$x\\in B$ なら $x\\in A_x\\subset B$ なので，$B=\\bigcup_{x\\in B}A_x$ である．\n\n(2) $\\mathcal M$ が有限か可算無限とする．$A_x$ は，$\\mathcal M$ の高々可算個の元の共通部分なので，$\\mathcal M$ に属する．異なる $A_x$ が $n$ 個（有限個）なら，それらのどの和集合も $\\mathcal M$ に属し，(1) から $\\mathcal M$ の元はすべてその形で，互いに交わらない空でない集合の和集合だから，選び方が違えば異なる．よって，$\\mathcal M$ の元は $2^n$ 個で，$\\mathcal M$ は有限である．\n\n異なる $A_x$ が無限個あれば，その中から異なるもの $C_1,C_2,\\dots$ をとると，$\\mathbb N$ の部分集合 $T$ ごとに $\\bigcup_{i\\in T}C_i\\in\\mathcal M$ が定まり，これらはすべて異なる．$\\mathbb N$ の部分集合は非可算個あるので，$\\mathcal M$ は非可算で，仮定に反する．よって，$\\mathcal M$ が有限なら元の個数は $2^n$ で，$\\mathcal M$ が可算無限であることはない．\n\n(3) (1)(2) から，有限集合 $X$ の上の $\\sigma$ 代数は，$X$ を，互いに交わらない空でない部分集合 $A_x$ に分ける方法と1対1に対応し，元の個数が $8$ であることは，$3$ つの部分に分けることと同じである．$5$ 個の元を，区別のある $3$ つの空でない部分に分ける方法は $3^5-3\\cdot2^5+3=150$ 通りなので，区別しなければ $\\frac{150}{3!}=\\boldsymbol{25}$ 通りである．\n\n(4) $B_1,\\dots,B_k$ を部分集合とし，各 $i$ について $B_i$ か $X\\setminus B_i$ の一方を選んで，$k$ 個の共通部分をとる．空でないものは，互いに交わらず，合わせると $X$ で，$2^k$ 個以下である．それらの和集合の全体は $\\sigma$ 代数で，$B_1,\\dots,B_k$ を含み，逆に，$B_1,\\dots,B_k$ を含む $\\sigma$ 代数はこれらをすべて含むので，これが最小の $\\sigma$ 代数である．元の個数は $2^{2^k}$ 以下である．\n\n$X=\\{0,1\\}^k$，$B_i$ を第 $i$ 成分が $1$ の元の全体とすると，$2^k$ 個の共通部分はどれも空でなく，元の個数は $2^{2^k}$ である．よって，最大値は $\\boldsymbol{2^{2^k}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $x\\notin A_y$ なら $B\\in\\mathcal M$ で $y\\in B\\not\\ni x$，$A_y\\subset B$，$A_x\\subset B^c$．\n(2) 可算なら $A_x\\in\\mathcal M$．原子が無限個なら原子の和で非可算個の元ができる．"
+   "tex": "(2) では，$\\mathcal M$ が可算なら $A_x\\in\\mathcal M$ であることと，異なる $A_x$ が無限個あれば，それらの和集合が非可算個できることを使う．(3) では，$X$ を空でない3つの部分集合に分ける方法を数える．"
   },
   "methods": [],
   "tags": [

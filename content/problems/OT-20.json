@@ -8838,23 +8838,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 35,
-  "theme": "ワルドの等式 E{S(N(t)+1)}=μ(U+1) を一様寿命で確かめ，E{S(N(t))} との違いを見る",
-  "topic": "ワルドの等式 E{S(N(t)+1)}=μ(U+1) を一様寿命で確かめ，E{S(N(t))} との違いを見る",
+  "theme": "一様分布に従う間隔の更新過程",
+  "topic": "一様分布に従う間隔の更新過程",
   "statement": {
-   "tex": "寿命分布を $[0,2]$ 上の一様分布（$\\mu=1$，$K=F$）とする．\n\\begin{enumerate}\n\\item $0\\le t\\le2$ で $U(t)=e^{t/2}-1$ を示せ．\n\\item $E\\{S(N(t)+1)\\}=\\mu\\{U(t)+1\\}=t+E\\{Y(t)\\}$ を用いて $E\\{S(N(1)+1)\\}$ と $E\\{Y(1)\\}$ を求めよ．\n\\item $E\\{S(N(1))\\}=\\int_0^1\\tau[1-F(1-\\tau)]\\,dU(\\tau)$ を計算し，$\\mu E\\{N(1)\\}$ と一致しないことを示せ．その理由を述べよ．\n\\end{enumerate}"
+   "tex": "$T_1,T_2,\\dots$ を，独立で，同じ分布に従う $0$ 以上の確率変数とし，$P(T_1>0)>0$，$\\mu=E[T_1]<\\infty$ とする．$S_0=0$，$S_n=T_1+\\dots+T_n$ とし，$t\\ge0$ に対し，$S_n\\le t$ となる最大の $n$ を $N(t)$，$U(t)=E[N(t)]$ とする．$U(t)<\\infty$ であることを用いてよい．(1)(3)(4) では，$T_n$ は区間 $[0,2]$ の上の一様分布に従うとする．\n\\begin{enumerate}\n\\item $0\\le t\\le2$ のとき，$P(S_n\\le t)$ と $U(t)$ を求めよ．\n\\item $E[S_{N(t)+1}]=\\mu\\{U(t)+1\\}$ を示せ（分布は一様分布に限らない）．\n\\item $E[S_{N(1)}]$ を求めよ．また，時刻 $1$ を含む間隔の長さ $T_{N(1)+1}$ の平均を求め，$\\mu$ と比べよ．\n\\item $2\\le t\\le4$ のとき，$U(t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $u=U'$ は $u(t)=\\frac12+\\frac12\\int_0^tu$ を満たし $u=\\frac12e^{t/2}$．　(2) $E\\{S(N(1)+1)\\}=e^{1/2}\\approx1.649$，$E\\{Y(1)\\}=e^{1/2}-1\\approx0.649$．　(3) $E\\{S(N(1))\\}=2e^{1/2}-3\\approx0.297$，一方 $\\mu U(1)=e^{1/2}-1\\approx0.649$．$N(t)+1$ は停止時刻だが $N(t)$ は停止時刻でない（$N(t)=n$ は $T_{n+1}$ に依存する）のでワルドの等式が使えない．"
+   "tex": "(1) $\\dfrac1{n!}\\left(\\dfrac t2\\right)^n$，$U(t)=e^{t/2}-1$ (2) 証明 (3) $2\\sqrt e-3$，$3-\\sqrt e$ で，$\\mu=1$ より大きい (4) $U(t)=e^{t/2}-1-\\dfrac{t-2}2e^{(t-2)/2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(3) は $\\int_0^1\\tau\\cdot\\frac{1+\\tau}2\\cdot\\frac12e^{\\tau/2}d\\tau$ を部分積分で計算する．"
+    "tex": "(1) $0\\le t\\le2$ のとき，$S_n\\le t$ なら $T_i\\le2$ は自動的に成り立つので，$P(S_n\\le t)$ は，$x_i\\ge0$，$x_1+\\dots+x_n\\le t$ で定まる図形の体積 $\\frac{t^n}{n!}$ の $\\frac1{2^n}$ 倍で，$\\boldsymbol{\\frac1{n!}\\left(\\frac t2\\right)^n}$ である．$N(t)\\ge n$ は $S_n\\le t$ と同じなので\n\\[U(t)=\\sum_{n=1}^\\infty P(N(t)\\ge n)=\\sum_{n=1}^\\infty\\frac1{n!}\\left(\\frac t2\\right)^n=\\boldsymbol{e^{t/2}-1}.\\]\n\n(2) $S_{N(t)+1}=\\sum_{n=0}^\\infty T_{n+1}1_{\\{N(t)\\ge n\\}}$ である．$N(t)\\ge n$ は $S_n\\le t$ と同じで，$T_1,\\dots,T_n$ だけで決まるので，$T_{n+1}$ と独立である．各項は $0$ 以上なので，和と平均を交換できて\n\\[E[S_{N(t)+1}]=\\sum_{n=0}^\\infty\\mu P(N(t)\\ge n)=\\mu\\{1+U(t)\\}.\\]\n\n(3) $S_{N(1)}$ が正の値をとるのは，ある $n\\ge1$ で $S_n\\le1<S_n+T_{n+1}$ となるときである．(1) から，$0\\le\\tau\\le1$ で $S_n$ の密度関数の $n\\ge1$ についての和は $U'(\\tau)=\\frac12e^{\\tau/2}$ で，$P(T_{n+1}>1-\\tau)=\\frac{1+\\tau}2$ なので\n\\[E[S_{N(1)}]=\\int_0^1\\tau\\cdot\\frac{1+\\tau}2\\cdot\\frac12e^{\\tau/2}d\\tau=\\frac14\\int_0^1(\\tau+\\tau^2)e^{\\tau/2}d\\tau.\\]\n$\\frac d{d\\tau}\\{(2\\tau^2-6\\tau+12)e^{\\tau/2}\\}=(\\tau^2+\\tau)e^{\\tau/2}$ なので，値は $\\frac14(8\\sqrt e-12)=\\boldsymbol{2\\sqrt e-3}$ である．\n\n(1)(2) から $E[S_{N(1)+1}]=1\\cdot e^{1/2}=\\sqrt e$ なので，$E[T_{N(1)+1}]=\\sqrt e-(2\\sqrt e-3)=\\boldsymbol{3-\\sqrt e}=1.35\\cdots$ で，$\\mu=1$ \\textbf{より大きい}．\n\n(4) $m(t)=U(t)+1$（$t\\ge0$），$m(t)=0$（$t<0$）とする．$T_1=\\tau\\le t$ のとき，$N(t)$ は，$1$ と，時刻 $\\tau$ から数え直した回数の和なので，$U(t)=\\frac12\\int_0^2m(t-\\tau)d\\tau$，すなわち\n\\[m(t)=1+\\frac12\\int_{t-2}^tm(u)du\\qquad(t\\ge0).\\]\n$2\\le t\\le4$ で，$m$ は連続で，$2<t<4$ で微分すると，$t-2\\in(0,2)$ だから (1) により\n\\[m'(t)=\\frac12m(t)-\\frac12m(t-2)=\\frac12m(t)-\\frac12e^{(t-2)/2}.\\]\n$\\{e^{-t/2}m(t)\\}'=-\\frac12e^{-1}$ で，$m(2)=e$ なので，$e^{-t/2}m(t)=1-\\frac{t-2}{2e}$，$m(t)=e^{t/2}-\\frac{t-2}2e^{(t-2)/2}$ である．よって $\\boldsymbol{U(t)=e^{t/2}-1-\\frac{t-2}2e^{(t-2)/2}}$ である．"
    }
   ],
   "idea": {
-   "tex": "(3) は $\\int_0^1\\tau\\cdot\\frac{1+\\tau}2\\cdot\\frac12e^{\\tau/2}d\\tau$ を部分積分で計算する．"
+   "tex": "(1) では，$U(t)=\\displaystyle\\sum_{n=1}^\\infty P(S_n\\le t)$ を使う．(2) では，$S_{N(t)+1}=\\displaystyle\\sum_{n=0}^\\infty T_{n+1}1_{\\{N(t)\\ge n\\}}$ と書く．(4) では，$T_1$ の値で場合を分けて，$U$ のみたす積分方程式を作る．"
   },
   "methods": [],
   "tags": [

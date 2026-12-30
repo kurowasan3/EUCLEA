@@ -4568,23 +4568,23 @@
   "field": "GE-19",
   "level": 4,
   "minutes": 35,
-  "theme": "引き戻しの単射性：全射なら沈め込みでなくてもサードの定理で形式の引き戻しは単射，非全射の包含では不成立，コホモロジーではホップ写像 $S^3\\to S^2$ で $H^2$ が消える",
-  "topic": "引き戻しの単射性：全射なら沈め込みでなくてもサードの定理で形式の引き戻しは単射，非全射の包含では不成立，コホモロジーではホップ写像 $S^3\\to S^2$ で $H^2$ が消える",
+  "theme": "微分形式の引き戻しの単射性",
+  "topic": "微分形式の引き戻しの単射性",
   "statement": {
-   "tex": "$F:M\\to N$ を滑らかな写像とする．\n\\begin{enumerate}\n  \\item $F$ が全射なら（沈め込みでなくても）$F^*:\\Omega^k(N)\\to\\Omega^k(M)$ は単射であることをサードの定理で示せ．\n  \\item 全射でないと単射性が崩れる例を挙げよ．\n  \\item 全射な沈め込みでも，コホモロジーでの $F^*:H^k_{dR}(N)\\to H^k_{dR}(M)$ が単射とは限らない例を挙げよ．\n\\end{enumerate}"
+   "tex": "多様体は，境界をもたない $C^\\infty$ 級の多様体で，可算個の開集合からなる開集合の基をもつとし，写像と微分形式は $C^\\infty$ 級とする．$M,N$ を空でない多様体，$F:M\\to N$ を写像とし，$N$ の上の $k$ 次微分形式の全体を $\\Omega^k(N)$，ド・ラームコホモロジー群を $H^k(N)$ とする．サードの定理により，$F$ の正則値の全体は $N$ で稠密である．\n\\begin{enumerate}\n\\item $F$ が全射なら，すべての $k$ について，$F^*:\\Omega^k(N)\\to\\Omega^k(M)$ は単射であることを示せ．\n\\item $F^*:\\Omega^0(N)\\to\\Omega^0(M)$ が単射であるための，$F(M)$ の条件を求めよ．\n\\item (2) の条件をみたすが，$F^*:\\Omega^1(N)\\to\\Omega^1(M)$ が単射でない $F$ の例を挙げよ．\n\\item $F$ が全射であるが，ある $k$ について $F^*:H^k(N)\\to H^k(M)$ が単射でない $F$ の例を挙げよ．また，$M,N$ が，向きのついた $n$ 次元の連結な閉多様体で，$F$ の写像度が $0$ でないとき，すべての $k$ について $F^*:H^k(N)\\to H^k(M)$ は単射であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 下の解説　(2) $(0,1)\\hookrightarrow\\mathbb R$ と台が $[2,3]$ の 1 形式　(3) ホップ写像 $S^3\\to S^2$，$k=2$"
+   "tex": "(1) 証明 (2) $F(M)$ が $N$ で稠密であること (3) 例：$F:\\mathbb R\\to\\mathbb R^2/\\mathbb Z^2$，$F(t)=(t,\\sqrt2t)$ (4) 例：$F:\\mathbb R\\to S^1$，$F(t)=(\\cos t,\\sin t)$，$k=1$．証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 正則値は稠密で，全射性から各正則値の逆像に点があり，そこで $dF$ は全射．$F^*\\omega=0$ なら正則値で $\\omega=0$，連続性で $\\omega\\equiv0$．\n(3) $H^2(S^2)=\\mathbb R$，$H^2(S^3)=0$．"
+    "tex": "(1) $F^*\\omega=0$ とする．$q\\in N$ を正則値とすると，$F$ は全射なので，$F(p)=q$ となる $p$ があり，$dF_p:T_pM\\to T_qN$ は全射である．任意の $v_1,\\dots,v_k\\in T_qN$ に対し，$dF_p(u_i)=v_i$ となる $u_i$ をとると，$\\omega_q(v_1,\\dots,v_k)=(F^*\\omega)_p(u_1,\\dots,u_k)=0$ なので，$\\omega_q=0$ である（$k=0$ のときは，$\\omega(q)=(F^*\\omega)(p)=0$ である）．正則値の全体は稠密で，$\\omega$ は連続なので，$\\omega=0$ である．\n\n(2) $F(M)$ が稠密とする．$F^*h=h\\circ F=0$ なら，$h$ は $F(M)$ の上で $0$ で，連続性から $h=0$ である．$F(M)$ が稠密でなければ，$F(M)$ と交わらない空でない開集合があり，その中に台をもつ，$0$ でない $C^\\infty$ 級の関数 $h$ をとると，$F^*h=0$ なので，単射でない．よって，条件は\\textbf{$\\boldsymbol{F(M)}$ が $\\boldsymbol N$ で稠密であること}である．\n\n(3) $\\boldsymbol{F:\\mathbb R\\to\\mathbb R^2/\\mathbb Z^2}$，$\\boldsymbol{F(t)=(t,\\sqrt2t)}$ とする．$\\sqrt2$ は無理数なので，整数 $m$ について $F(x+m)=(x,\\sqrt2x+\\sqrt2m)$ の第2成分は，$m$ を動かすと $\\mathbb R/\\mathbb Z$ で稠密である．よって，$F$ の像は稠密である．$\\mathbb R^2/\\mathbb Z^2$ の座標を $(x,y)$ とし，$\\omega=dy-\\sqrt2\\,dx$ とすると，$\\omega\\ne0$ で，$F^*\\omega=\\sqrt2\\,dt-\\sqrt2\\,dt=0$ である．\n\n(4) $\\boldsymbol{F:\\mathbb R\\to S^1}$，$\\boldsymbol{F(t)=(\\cos t,\\sin t)}$ は全射で，$H^1(S^1)\\cong\\mathbb R$，$H^1(\\mathbb R)=0$ なので，$k=1$ で単射でない．\n\n$F$ の写像度を $\\delta\\ne0$ とし，$\\omega$ を $N$ の上の $k$ 次の閉形式で，$H^k(N)$ での類が $0$ でないものとする．ポアンカレの双対定理から，$\\int_N\\omega\\wedge\\eta\\ne0$ となる $n-k$ 次の閉形式 $\\eta$ がある．$F^*\\omega=d\\beta$ とすると，$F^*\\eta$ は閉形式なので，ストークスの定理から\n\\[\\delta\\int_N\\omega\\wedge\\eta=\\int_MF^*\\omega\\wedge F^*\\eta=\\int_Md(\\beta\\wedge F^*\\eta)=0\\]\nとなって矛盾する．よって，$F^*\\omega$ の類は $0$ でなく，$F^*:H^k(N)\\to H^k(M)$ は単射である．"
    }
   ],
   "idea": {
-   "tex": "(1) 正則値は稠密で，全射性から各正則値の逆像に点があり，そこで $dF$ は全射．$F^*\\omega=0$ なら正則値で $\\omega=0$，連続性で $\\omega\\equiv0$．\n(3) $H^2(S^2)=\\mathbb R$，$H^2(S^3)=0$．"
+   "tex": "(1) では，正則値の逆像の点で，$dF$ が全射であることを使う．(3) では，トーラスの上の，傾きが無理数の直線を考える．(4) の後半では，ポアンカレの双対定理から，$\\displaystyle\\int_N\\omega\\wedge\\eta\\ne0$ となる閉形式 $\\eta$ をとる．"
   },
   "methods": [],
   "tags": [

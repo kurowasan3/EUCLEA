@@ -5789,23 +5789,23 @@
   "field": "GE-18",
   "level": 4,
   "minutes": 35,
-  "theme": "共形曲率テンソルの巡回微分恒等式とコットン・テンソルの対称性",
-  "topic": "共形曲率テンソルの巡回微分恒等式とコットン・テンソルの対称性",
+  "theme": "共形曲率テンソルの発散",
+  "topic": "共形曲率テンソルの発散",
   "statement": {
-   "tex": "曲率の規約は $[\\nabla_\\lambda,\\nabla_\\mu]v^\\kappa=R_{\\lambda\\mu\\nu}{}^{\\kappa}v^\\nu$，$R_{\\mu\\nu}=R_{\\varepsilon\\mu\\nu}{}^{\\varepsilon}$（球面で正）とする．$C_{\\lambda\\mu\\nu}{}^{\\kappa}$ を共形曲率テンソル，$C_{\\lambda\\mu\\nu}=\\nabla_\\lambda L_{\\mu\\nu}-\\nabla_\\mu L_{\\lambda\\nu}$ とする．\n\\begin{enumerate}\n\\item $\\nabla_\\lambda C_{\\mu\\nu\\alpha}{}^{\\beta}+\\nabla_\\mu C_{\\nu\\lambda\\alpha}{}^{\\beta}+\\nabla_\\nu C_{\\lambda\\mu\\alpha}{}^{\\beta}=\\frac{1}{n-2}\\bigl(C_{\\lambda\\mu\\alpha}\\delta^\\beta_\\nu+C_{\\mu\\nu\\alpha}\\delta^\\beta_\\lambda+C_{\\nu\\lambda\\alpha}\\delta^\\beta_\\mu-C_{\\lambda\\mu}{}^{\\beta}g_{\\nu\\alpha}-C_{\\mu\\nu}{}^{\\beta}g_{\\lambda\\alpha}-C_{\\nu\\lambda}{}^{\\beta}g_{\\mu\\alpha}\\bigr)$ を示せ．\n\\item $C_{\\lambda\\mu\\nu}+C_{\\mu\\nu\\lambda}+C_{\\nu\\lambda\\mu}=0$ と $g^{\\lambda\\nu}C_{\\lambda\\mu\\nu}=0$ を示せ．\n\\item (1) を $\\lambda,\\beta$ で縮約し，(2) を用いて前々問の発散公式を再導出せよ．\n\\end{enumerate}"
+   "tex": "$n\\ge3$ とし，$n$ 次元のリーマン多様体で，添字を用いてテンソルを表す（同じ添字が上下にあるときは和をとり，添字は計量 $g_{ij}$ で上げ下げする）．曲率テンソル $R_{ijkl}$ は，$R_{ijkl}=-R_{jikl}=-R_{ijlk}=R_{klij}$ と，$\\nabla_mR_{ijkl}+\\nabla_iR_{jmkl}+\\nabla_jR_{mikl}=0$ をみたす．$R_{jk}=g^{il}R_{ijkl}$，$R=g^{jk}R_{jk}$ とし（半径 $1$ の球面では $R_{ijkl}=g_{il}g_{jk}-g_{ik}g_{jl}$ である），$\\nabla^iR_{ij}=\\dfrac12\\nabla_jR$ を用いてよい．さらに\n\\[S_{jk}=\\frac1{n-2}\\left(R_{jk}-\\frac R{2(n-1)}g_{jk}\\right),\\qquad C_{ijk}=\\nabla_iS_{jk}-\\nabla_jS_{ik},\\]\n\\[W_{ijkl}=R_{ijkl}-(g_{il}S_{jk}+g_{jk}S_{il}-g_{ik}S_{jl}-g_{jl}S_{ik})\\]\nとおく．\n\\begin{enumerate}\n\\item $s=g^{jk}S_{jk}$ を $R$ で表せ．また，$g^{il}W_{ijkl}=0$ を示せ．\n\\item $C_{ijk}+C_{jki}+C_{kij}=0$ と $g^{ik}C_{ijk}=0$ を示せ．\n\\item $\\nabla^lR_{ijkl}=\\nabla_iR_{jk}-\\nabla_jR_{ik}$ を示し，$\\nabla^lW_{ijkl}$ を $C_{ijk}$ で表せ．\n\\item $n\\ge4$ で $W=0$ なら $C=0$ であることを示せ．また，$n=3$ のとき，つねに $W=0$ であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $C$ の定義を微分し，第 2 ビアンキ恒等式で $\\nabla R$ の巡回和を消すと，$\\nabla L$ の項が $C_{\\lambda\\mu\\nu}$ にまとまる．　(2) 巡回和は $L$ の対称性で 0．トレースは $\\nabla^\\nu L_{\\mu\\nu}-\\nabla_\\mu L^\\nu{}_\\nu=\\frac{n-2}{2(n-1)}\\nabla_\\mu R-\\frac{n-2}{2(n-1)}\\nabla_\\mu R=0$．　(3) 縮約すると $\\nabla_\\varepsilon C_{\\mu\\nu\\alpha}{}^{\\varepsilon}$ の項とトレースの項が残り，$\\frac{n-3}{n-2}C_{\\mu\\nu\\alpha}$ を得る．"
+   "tex": "(1) $s=\\dfrac R{2(n-1)}$，証明 (2) 証明 (3) 証明，$\\nabla^lW_{ijkl}=(n-3)C_{ijk}$ (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$L$ の対称性と縮約ビアンキ恒等式 $\\nabla^\\nu R_{\\mu\\nu}=\\frac12\\nabla_\\mu R$ が鍵．"
+    "tex": "(1) $s=\\frac1{n-2}\\left(R-\\frac{nR}{2(n-1)}\\right)=\\boldsymbol{\\frac R{2(n-1)}}$ である．$g^{il}$ を掛けて和をとると\n\\[g^{il}(g_{il}S_{jk}+g_{jk}S_{il}-g_{ik}S_{jl}-g_{jl}S_{ik})=nS_{jk}+s\\,g_{jk}-S_{jk}-S_{jk}=(n-2)S_{jk}+s\\,g_{jk}=R_{jk}\\]\nなので，$g^{il}W_{ijkl}=R_{jk}-R_{jk}=0$ である．\n\n(2) $S_{jk}=S_{kj}$ なので\n\\[C_{ijk}+C_{jki}+C_{kij}=(\\nabla_iS_{jk}-\\nabla_jS_{ik})+(\\nabla_jS_{ki}-\\nabla_kS_{ji})+(\\nabla_kS_{ij}-\\nabla_iS_{kj})=0.\\]\nまた，$\\nabla^kS_{jk}=\\frac1{n-2}\\left(\\frac12\\nabla_jR-\\frac{\\nabla_jR}{2(n-1)}\\right)=\\frac{\\nabla_jR}{2(n-1)}=\\nabla_js$ なので，$g^{ik}C_{ijk}=\\nabla^kS_{jk}-\\nabla_js=0$ である．\n\n(3) $\\nabla_mR_{ijkl}+\\nabla_iR_{jmkl}+\\nabla_jR_{mikl}=0$ に $g^{ml}$ を掛けて和をとる．$g^{ml}R_{mikl}=R_{ik}$，$g^{ml}R_{jmkl}=-R_{jk}$ なので，$\\nabla^lR_{ijkl}-\\nabla_iR_{jk}+\\nabla_jR_{ik}=0$ で，前半が示された．\n\n(1) から $R_{jk}=(n-2)S_{jk}+s\\,g_{jk}$ なので\n\\[\\nabla^lR_{ijkl}=(n-2)C_{ijk}+g_{jk}\\nabla_is-g_{ik}\\nabla_js.\\]\n一方，(2) の計算の $\\nabla^lS_{il}=\\nabla_is$ から\n\\[\\nabla^l(g_{il}S_{jk}+g_{jk}S_{il}-g_{ik}S_{jl}-g_{jl}S_{ik})=\\nabla_iS_{jk}+g_{jk}\\nabla_is-g_{ik}\\nabla_js-\\nabla_jS_{ik}=C_{ijk}+g_{jk}\\nabla_is-g_{ik}\\nabla_js.\\]\n差をとって，$\\boldsymbol{\\nabla^lW_{ijkl}=(n-3)C_{ijk}}$ である．\n\n(4) $n\\ge4$ で $W=0$ なら，(3) から $(n-3)C_{ijk}=0$ で，$C=0$ である．\n\n$n=3$ とし，1点で正規直交基底をとる．$W$ は，$R_{ijkl}$ と同じ対称性 $W_{ijkl}=-W_{jikl}=-W_{ijlk}=W_{klij}$ をもつ（引いた式も，$S$ が対称なので，これをみたす）．$W_{ijkl}\\ne0$ なら，$i\\ne j$，$k\\ne l$ で，添字は $1,2,3$ だけなので，$\\{i,j\\}$ と $\\{k,l\\}$ は共通の添字をもつ．よって，対称性から，$W_{ijki}$（$j\\ne i$，$k\\ne i$）の形の成分がすべて $0$ であることを示せばよい．\n\n$j\\ne k$ のとき，残りの添字を $i$ とすると，(1) の $\\sum_mW_{mjkm}=0$ で，$m=j$ と $m=k$ の項は，同じ添字が並ぶので $0$ だから，$W_{ijki}=0$ である．$j=k$ のとき，$w_{ij}=W_{ijji}$ とすると $w_{ij}=w_{ji}$ で，(1) から $w_{12}+w_{13}=0$，$w_{12}+w_{23}=0$，$w_{13}+w_{23}=0$ である．これを解くと，$w_{12}=w_{13}=w_{23}=0$ である．よって $W=0$ である．"
    }
   ],
   "idea": {
-   "tex": "$L$ の対称性と縮約ビアンキ恒等式 $\\nabla^\\nu R_{\\mu\\nu}=\\frac12\\nabla_\\mu R$ が鍵．"
+   "tex": "(3) では，$R_{jk}=(n-2)S_{jk}+s\\,g_{jk}$ を使う．(4) の後半では，正規直交基底について，$W_{ijkl}$ の成分には同じ添字が現れることと，(1) を使う．"
   },
   "methods": [],
   "tags": [

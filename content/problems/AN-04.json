@@ -22373,23 +22373,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "実部の片側増大度と整関数：$\\mathrm{Re}f\\le A+B|z|$ なら 1 次以下（係数評価 $|a_n|r^n\\le2(M(r)-\\mathrm{Re}a_0)$），$\\mathrm{Re}f\\le|z|^{1/2}$ なら定数",
-  "topic": "実部の片側増大度と整関数：$\\mathrm{Re}f\\le A+B|z|$ なら 1 次以下（係数評価 $|a_n|r^n\\le2(M(r)-\\mathrm{Re}a_0)$），$\\mathrm{Re}f\\le|z|^{1/2}$ なら定数",
+  "theme": "整関数の実部の増大度",
+  "topic": "整関数の実部の増大度",
   "statement": {
-   "tex": "$f=\\sum a_nz^n$ を整関数，$M(r)=\\max_{|z|=r}\\mathrm{Re}f$ とする．\n\\begin{enumerate}\n  \\item $n\\ge1$ で $|a_n|r^n\\le2(M(r)-\\mathrm{Re}\\,a_0)$ を示せ．\n  \\item $\\mathrm{Re}f\\le A+B|z|$ なら $f$ は 1 次以下の多項式であることを示せ．\n  \\item $\\mathrm{Re}f\\le|z|^{1/2}$ なら定数であることを示せ．\n\\end{enumerate}"
+   "tex": "$f(z)=\\displaystyle\\sum_{n=0}^\\infty a_nz^n$ を整関数とし，$r>0$ に対し $M(r)=\\displaystyle\\max_{|z|=r}\\operatorname{Re}f(z)$ とする．零点をもたない整関数は，ある整関数 $g$ によって $e^{g}$ と表されることを用いてよい．\n\\begin{enumerate}\n\\item $n\\ge1$ のとき，$|a_n|r^n\\le2\\{M(r)-\\operatorname{Re}a_0\\}$ を示せ．\n\\item $k\\ge0$ を実数とする．$A,B\\ge0$ と，$r_j\\to\\infty$ となる正の数の列 $r_j$ があって，すべての $j$ で $M(r_j)\\le A+Br_j^k$ であるとき，$f$ は，次数が $k$ 以下の多項式であることを示せ．\n\\item 零点をもたない整関数 $h$ で，$h(0)=1$，$|h(z)|\\le e^{|z|}$（$z\\in\\mathbb C$）をみたすものをすべて求めよ．\n\\item 整関数 $h$ が，ある $A,B,k\\ge0$ について，$|h(z)|\\le e^{A+B|z|^k}$（$z\\in\\mathbb C$）をみたすとする．$h(z)=p$ と $h(z)=q$ がどちらも解をもたないような，異なる複素数 $p,q$ があれば，$h$ は定数であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a_nr^n=\\frac1\\pi\\int_0^{2\\pi}u(re^{i\\theta})e^{-in\\theta}d\\theta$　(2)(3) (1) で $r\\to\\infty$"
+   "tex": "(1)(2) 証明 (3) $h(z)=e^{cz}$（$c$ は $|c|\\le1$ をみたす複素数） (4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\int(M-u)\\ge0$ を使い $|a_n|r^n\\le\\frac1\\pi\\int(M-u)=2(M-\\mathrm{Re}a_0)$．"
+    "tex": "(1) $u=\\operatorname{Re}f$ とすると，$u(re^{i\\theta})=\\frac12\\sum_{m\\ge0}(a_mr^me^{im\\theta}+\\bar a_mr^me^{-im\\theta})$ で，右辺は $\\theta$ について一様収束する．$e^{-in\\theta}$（$n\\ge1$）を掛けて項別に積分すると\n\\[\\frac1\\pi\\int_0^{2\\pi}u(re^{i\\theta})e^{-in\\theta}d\\theta=a_nr^n,\\qquad\\frac1{2\\pi}\\int_0^{2\\pi}u(re^{i\\theta})d\\theta=\\operatorname{Re}a_0.\\]\n$\\int_0^{2\\pi}e^{-in\\theta}d\\theta=0$ なので，$a_nr^n=-\\frac1\\pi\\int_0^{2\\pi}\\{M(r)-u(re^{i\\theta})\\}e^{-in\\theta}d\\theta$ で，$M(r)-u\\ge0$ から\n\\[|a_n|r^n\\le\\frac1\\pi\\int_0^{2\\pi}\\{M(r)-u(re^{i\\theta})\\}d\\theta=2\\{M(r)-\\operatorname{Re}a_0\\}.\\]\n\n(2) $n>k$，$n\\ge1$ のとき，(1) から $|a_n|\\le\\frac{2(A+Br_j^k-\\operatorname{Re}a_0)}{r_j^n}\\to0$（$j\\to\\infty$）なので，$a_n=0$ である．よって，$f$ は次数が $k$ 以下の多項式である．\n\n(3) $h=e^g$ とし，$2\\pi i$ の整数倍を加えて $g(0)=0$ としてよい．$\\operatorname{Re}g(z)=\\log|h(z)|\\le|z|$ なので，(2) から $g$ は1次以下の多項式で，$g(z)=cz$ である．$z=t\\bar c$（$t>0$）とすると，$t|c|^2\\le t|c|$ から $|c|\\le1$ である．逆に，$|c|\\le1$ なら $|e^{cz}|\\le e^{|cz|}\\le e^{|z|}$ である．よって，$\\boldsymbol{h(z)=e^{cz}}$（$\\boldsymbol{|c|\\le1}$）である．\n\n(4) $h_1=\\frac{h-p}{q-p}$ とすると，$h_1$ は，値 $0$ と $1$ をとらない整関数である．$|h_1(z)|\\le\\frac{e^{A+B|z|^k}+|p|}{|q-p|}\\le e^{A_1+B|z|^k}$ となる $A_1\\ge0$ がある．$h_1=e^g$ とすると，$\\operatorname{Re}g(z)\\le A_1+B|z|^k$ で，(2) から $g$ は多項式である．$g$ が定数でなければ，代数学の基本定理から $g(z)=0$ となる $z$ があり，$h_1(z)=1$ となって矛盾する．よって，$g$ は定数で，$h_1$ と $h$ も定数である．"
    }
   ],
   "idea": {
-   "tex": "(1) $\\int(M-u)\\ge0$ を使い $|a_n|r^n\\le\\frac1\\pi\\int(M-u)=2(M-\\mathrm{Re}a_0)$．"
+   "tex": "(1) では，$u=\\operatorname{Re}f$ として，$a_nr^n=\\dfrac1\\pi\\displaystyle\\int_0^{2\\pi}u(re^{i\\theta})e^{-in\\theta}d\\theta$ を示し，$M(r)-u\\ge0$ を使う．(4) では，$\\dfrac{h-p}{q-p}$ を考える．"
   },
   "methods": [],
   "tags": [
@@ -27872,23 +27872,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "|f|>=|g| と微分係数の条件から g/f を Schwarz の補題で決定し，決まらない場合は Schwarz-Pick で評価する",
-  "topic": "|f|>=|g| と微分係数の条件から g/f を Schwarz の補題で決定し，決まらない場合は Schwarz-Pick で評価する",
+  "theme": "$|g(z)|\\le|f(z)|$ をみたす正則関数",
+  "topic": "$|g(z)|\\le|f(z)|$ をみたす正則関数",
   "statement": {
-   "tex": "$f,g$ は $\\mathbb{D}$ 上正則で $|f(z)|\\ge|g(z)|$ $(z\\in\\mathbb{D})$，$f(0)=0,\\ f'(0)=1,\\ g(0)=g'(0)=0$ とする．\n\\begin{enumerate}\n\\item $h=g/f$ は $\\mathbb{D}$ 上の正則関数に拡張され $|h|\\le 1,\\ h(0)=0$ であることを示せ．\n\\item $g''(0)=2$ のとき $g/f$ を決定せよ．\n\\item $g''(0)=1$ のとき $g/f$ は一意に定まらないことを例で示し，$\\left|\\frac{g(1/2)}{f(1/2)}\\right|$ の最大値を求めよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb D=\\{|z|<1\\}$ とする．(1)(2)(3) では，$f,g$ は $\\mathbb D$ の上の正則関数で，$|g(z)|\\le|f(z)|$（$z\\in\\mathbb D$），$f(0)=0$，$f^\\prime(0)=1$，$g(0)=g^\\prime(0)=0$ とする．\n\\begin{enumerate}\n\\item $h=\\dfrac gf$ は，$\\mathbb D$ の上の正則関数に拡張され，$|h|\\le1$，$h(0)=0$ であることを示せ．また，$h^\\prime(0)$ を $g^{\\prime\\prime}(0)$ で表せ．\n\\item $g^{\\prime\\prime}(0)=2$ のとき，$g$ を $f$ で表せ．\n\\item $0\\le c<1$，$0<a<1$ とする．$g^{\\prime\\prime}(0)=2c$ をみたすすべての $f,g$ についての，(1) の $h$ の $|h(a)|$ の最大値を求めよ．\n\\item $f_1,g_1$ を整関数とし，$f_1$ は恒等的に $0$ でなく，$|g_1(z)|\\le|f_1(z)|$（$z\\in\\mathbb C$）とする．$g_1$ は $f_1$ の定数倍であることを示せ．また，$|g_1(z)|\\le|z|^{5/2}$（$z\\in\\mathbb C$）をみたす整関数 $g_1$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f$ の零点では $g$ も零で $|h|\\le 1$ が有界なので除去可能．$h(0)=\\lim\\frac{g}{f}=0$．　(2) $h'(0)=\\frac{g''(0)}{2f'(0)}=1$ なので Schwarz の補題の等号から $h(z)=z$，$g=zf$．　(3) $f=z$ とし $g=\\frac{z^2}{2}$ と $g=\\frac{z^2}{2}+\\frac{z^3}{2}$ はともに条件を満たす．$k=h/z$ は $k(0)=\\frac12,\\ |k|\\le1$ ゆえ $|k(\\frac12)|\\le\\frac{1/2+1/2}{1+1/4}=\\frac45$．最大値 $\\frac{2}{5}$（$k(z)=\\frac{z+1/2}{1+z/2}$ で達成）．"
+   "tex": "(1) 証明，$h^\\prime(0)=\\dfrac{g^{\\prime\\prime}(0)}2$ (2) $g(z)=zf(z)$ (3) $\\dfrac{a(a+c)}{1+ac}$ (4) 証明，$g_1=0$ だけ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$h(0)=0$ から $h=zk$ と書け，$k$ に Schwarz-Pick 型の評価 $|k(z)|\\le\\frac{|k(0)|+|z|}{1+|k(0)||z|}$ を使う．"
+    "tex": "(1) $f'(0)=1$ なので $f$ は恒等的に $0$ でなく，零点は孤立している．零点以外で $h$ は正則で $|h|\\le1$ なので，リーマンの定理から，零点でも正則になるように拡張され，連続性から $|h|\\le1$ である．$g=hf$ で，$g'(0)=h'(0)f(0)+h(0)f'(0)=h(0)$ なので $h(0)=0$ である．また，$g''(0)=h''(0)f(0)+2h'(0)f'(0)+h(0)f''(0)=2h'(0)$ なので，$\\boldsymbol{h'(0)=\\frac{g''(0)}2}$ である．\n\n(2) $h$ は，$|h|\\le1$，$h(0)=0$，$h'(0)=1$ をみたすので，シュワルツの補題の等号の場合から $h(z)=z$ で，$\\boldsymbol{g(z)=zf(z)}$ である．\n\n(3) シュワルツの補題から，$h(z)=zk(z)$，$|k|\\le1$ と書け，$k(0)=h'(0)=c<1$ なので，最大値の原理から $|k|<1$ である．$\\kappa(z)=\\frac{k(z)-c}{1-ck(z)}$ とすると，$|\\kappa|<1$，$\\kappa(0)=0$ なので，$|\\kappa(a)|\\le a$ である．$k(a)=\\frac{\\kappa(a)+c}{1+c\\kappa(a)}$ で，$|w|\\le a$ のとき\n\\[\\left(\\frac{a+c}{1+ac}\\right)^2-\\left|\\frac{w+c}{1+cw}\\right|^2\\ge0\\]\nを示す．$1-\\left|\\frac{w+c}{1+cw}\\right|^2=\\frac{(1-c^2)(1-|w|^2)}{|1+cw|^2}\\ge\\frac{(1-c^2)(1-a^2)}{(1+ca)^2}=1-\\left(\\frac{a+c}{1+ac}\\right)^2$ なので，成り立つ．よって，$|h(a)|=a|k(a)|\\le\\frac{a(a+c)}{1+ac}$ である．$f(z)=z$，$g(z)=z^2\\cdot\\frac{z+c}{1+cz}$ とすると，条件をみたし，$g''(0)=2c$，$h(a)=\\frac{a(a+c)}{1+ac}$ なので，最大値は $\\boldsymbol{\\frac{a(a+c)}{1+ac}}$ である．\n\n(4) (1) と同じように，$\\frac{g_1}{f_1}$ は，絶対値が $1$ 以下の整関数に拡張される．リウヴィルの定理から定数なので，$g_1$ は $f_1$ の定数倍である．\n\n$|g_1(z)|\\le|z|^{5/2}$ とする．コーシーの評価から，$g_1$ の $z^n$ の係数の絶対値は，すべての $r>0$ で $r^{5/2-n}$ 以下である．$n\\ge3$ なら $r\\to\\infty$，$n\\le2$ なら $r\\to0$ として，係数はすべて $0$ である．よって，$\\boldsymbol{g_1=0}$ \\textbf{だけ}である．"
    }
   ],
   "idea": {
-   "tex": "$h(0)=0$ から $h=zk$ と書け，$k$ に Schwarz-Pick 型の評価 $|k(z)|\\le\\frac{|k(0)|+|z|}{1+|k(0)||z|}$ を使う．"
+   "tex": "(1) では，$f$ の零点が孤立していることと，除去可能な特異点についてのリーマンの定理を使う．(3) では，$h(z)=zk(z)$ とおき，$k(0)=c$，$|k|\\le1$ から $|k(a)|$ を評価する．"
   },
   "methods": [],
   "tags": [

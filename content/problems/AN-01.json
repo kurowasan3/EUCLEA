@@ -5308,23 +5308,23 @@
   "field": "AN-01",
   "level": 4,
   "minutes": 40,
-  "theme": "$S(x)=\\sum\\frac x{n^2x^2+1}=\\frac{\\pi\\coth(\\pi/x)-x}2$ の閉じた式と $x\\to+0$ での跳び $\\frac\\pi2$",
-  "topic": "$S(x)=\\sum\\frac x{n^2x^2+1}=\\frac{\\pi\\coth(\\pi/x)-x}2$ の閉じた式と $x\\to+0$ での跳び $\\frac\\pi2$",
+  "theme": "$\\displaystyle\\sum_{n=1}^\\infty\\frac x{n^2x^2+1}$ のふるまい",
+  "topic": "$\\displaystyle\\sum_{n=1}^\\infty\\frac x{n^2x^2+1}$ のふるまい",
   "statement": {
-   "tex": "$S(x)=\\displaystyle\\sum_{n=1}^\\infty\\frac{x}{n^2x^2+1}$ とする．\n\\begin{enumerate}\n  \\item 部分分数展開 $\\pi\\coth\\pi a=\\frac1a+\\sum_{n\\ge1}\\frac{2a}{a^2+n^2}$（既知としてよい）を用いて，$x>0$ で $S(x)=\\frac12\\left(\\pi\\coth\\frac\\pi x-x\\right)$ を示せ．\n  \\item $\\lim_{x\\to+0}S(x)$ を求め，$S$ が $x=0$ で不連続であることを示せ．\n  \\item $S$ は $\\mathbb R$ 上で一様収束しないが，$|x|\\ge\\delta>0$ 上では一様収束することを示せ．\n\\end{enumerate}"
+   "tex": "$S(x)=\\displaystyle\\sum_{n=1}^\\infty\\frac x{n^2x^2+1}$（$x$ は実数）とおく．$a>0$ のとき $\\pi\\coth\\pi a=\\dfrac1a+\\displaystyle\\sum_{n=1}^\\infty\\frac{2a}{a^2+n^2}$ であることを用いてよい．\n\\begin{enumerate}\n\\item $x>0$ のとき，$S(x)$ を $\\coth$ を用いて表せ．また，$\\displaystyle\\lim_{x\\to+0}S(x)$ を求めよ．\n\\item $S$ を定める級数は，$\\delta>0$ のとき $x\\ge\\delta$ で一様収束するが，$0<x<1$ では一様収束しないことを示せ．\n\\item (1) で求めた極限の値を $c$ とする．$\\displaystyle\\lim_{x\\to\\infty}xS(x)$ と，$\\displaystyle\\lim_{x\\to+0}e^{2\\pi/x}\\left\\{S(x)-c+\\frac x2\\right\\}$ を求めよ．\n\\item $\\varphi$ を，$t\\ge0$ で連続で，単調に減少し，$0$ 以上の値をとる関数とし，$\\displaystyle\\int_0^\\infty\\varphi(t)dt$ は収束するとする．$\\displaystyle\\lim_{x\\to+0}x\\sum_{n=1}^\\infty\\varphi(nx)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\frac\\pi2$（$S(0)=0$）　(3) 証明"
+   "tex": "(1) $S(x)=\\dfrac12\\left(\\pi\\coth\\dfrac\\pi x-x\\right)$，$\\dfrac\\pi2$ (2) 証明 (3) $\\dfrac{\\pi^2}6$，$\\pi$ (4) $\\displaystyle\\int_0^\\infty\\varphi(t)dt$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $S(x)=\\frac1x\\sum\\frac1{n^2+x^{-2}}$ で $a=\\frac1x$．\n(2) $\\coth\\frac\\pi x\\to1$．$S(x)=\\frac\\pi2-\\frac x2+O(e^{-2\\pi/x})$．\n(3) 各項は連続で極限が不連続なので一様収束しない．$|x|\\ge\\delta$ では $\\frac{|x|}{n^2x^2+1}\\le\\frac1{n^2\\delta}$．"
+    "tex": "(1) $a=\\frac1x$ とすると，$\\frac x{n^2x^2+1}=\\frac a{a^2+n^2}$ なので\n\\[S(x)=\\frac12\\left(\\pi\\coth\\pi a-\\frac1a\\right)=\\boldsymbol{\\frac12\\left(\\pi\\coth\\frac\\pi x-x\\right)}.\\]\n$x\\to+0$ のとき $\\coth\\frac\\pi x\\to1$ なので，極限は $\\boldsymbol{\\frac\\pi2}$ である．\n\n(2) $x\\ge\\delta$ のとき，$0<\\frac x{n^2x^2+1}\\le\\frac1{n^2x}\\le\\frac1{n^2\\delta}$ なので，一様収束する．$0<x<1$ で一様収束すれば，任意の $\\varepsilon>0$ に対し，$N$ を十分大きくとると，$0<x<1$ のすべての $x$ と $m>N$ で $\\sum_{n=N+1}^m\\frac x{n^2x^2+1}<\\varepsilon$ となる．ところが，$m=2N$，$x=\\frac1{2N}$ とすると，$N<n\\le2N$ で $n^2x^2\\le1$ なので，和は $N\\cdot\\frac x2=\\frac14$ 以上である．よって，$\\varepsilon=\\frac14$ で矛盾する．\n\n(3) $x\\ge1$ のとき，$xS(x)=\\sum\\frac{x^2}{n^2x^2+1}$ の第 $n$ 項は $\\frac1{n^2}$ 以下で，$x\\to\\infty$ のとき $\\frac1{n^2}$ に近づく．$\\sum\\frac1{n^2}$ は収束するので，和と極限を交換できて，極限は $\\sum\\frac1{n^2}=\\boldsymbol{\\frac{\\pi^2}6}$ である．\n\n(1) から，$c=\\frac\\pi2$ で，$S(x)-c+\\frac x2=\\frac\\pi2\\left(\\coth\\frac\\pi x-1\\right)=\\frac\\pi{e^{2\\pi/x}-1}$ なので，2つ目の極限は $\\lim\\frac{\\pi e^{2\\pi/x}}{e^{2\\pi/x}-1}=\\boldsymbol\\pi$ である．\n\n(4) $\\varphi$ は減少するので，$n\\ge1$ で\n\\[\\int_{nx}^{(n+1)x}\\varphi(t)dt\\le x\\varphi(nx)\\le\\int_{(n-1)x}^{nx}\\varphi(t)dt.\\]\n加えると，$\\int_x^\\infty\\varphi(t)dt\\le x\\sum_{n=1}^\\infty\\varphi(nx)\\le\\int_0^\\infty\\varphi(t)dt$ である．$x\\to+0$ のとき，左辺は $\\int_0^\\infty\\varphi(t)dt$ に近づくので，極限は $\\boldsymbol{\\int_0^\\infty\\varphi(t)dt}$ である．（$\\varphi(t)=\\frac1{1+t^2}$ とすると，(1) の極限 $\\frac\\pi2$ になる．）"
    }
   ],
   "idea": {
-   "tex": "(1) $S(x)=\\frac1x\\sum\\frac1{n^2+x^{-2}}$ で $a=\\frac1x$．\n(2) $\\coth\\frac\\pi x\\to1$．$S(x)=\\frac\\pi2-\\frac x2+O(e^{-2\\pi/x})$．\n(3) 各項は連続で極限が不連続なので一様収束しない．$|x|\\ge\\delta$ では $\\frac{|x|}{n^2x^2+1}\\le\\frac1{n^2\\delta}$．"
+   "tex": "(1) では $a=\\dfrac1x$ とする．(2) では，一様収束すれば，$N$ を大きくすると，第 $N+1$ 項から第 $2N$ 項までの和が，すべての $x$ で一斉に小さくなることを使い，$x=\\dfrac1{2N}$ とする．(4) では，$x\\varphi(nx)$ を，$\\varphi$ の，長さ $x$ の区間での積分と比べる．"
   },
   "methods": [],
   "tags": [
