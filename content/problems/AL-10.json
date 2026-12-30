@@ -13324,23 +13324,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 35,
-  "theme": "有限生成射影加群のトレースイデアルと零化イデアルによる環の直積分解",
-  "topic": "有限生成射影加群のトレースイデアルと零化イデアルによる環の直積分解",
+  "theme": "有限生成射影加群のトレースイデアル",
+  "topic": "有限生成射影加群のトレースイデアル",
   "statement": {
-   "tex": "$P$ を可換環 $R$ 上の有限生成射影加群，$\\tau(P)=\\sum_{\\xi\\in P^*}\\xi(P)$，$\\mathrm{ann}(P)=\\{a\\in R\\mid aP=0\\}$ とする．$R=\\tau(P)+\\mathrm{ann}(P)$ が成り立つことが知られている．\n\\begin{enumerate}\n\\item $\\tau(P)\\,\\mathrm{ann}(P)=0$ を示し，$R=\\tau(P)\\oplus\\mathrm{ann}(P)$ が環の直積分解を与える，すなわち冪等元 $e$ で $\\tau(P)=Re$，$\\mathrm{ann}(P)=R(1-e)$ となるものがあることを示せ．\n\\item $R=\\mathbb{Z}/12\\mathbb{Z}$，$P=4R$ について $\\tau(P)$，$\\mathrm{ann}(P)$，$e$ を求めよ．\n\\item $R=\\mathbb{Z}/4\\mathbb{Z}$，$P=\\mathbb{Z}/2\\mathbb{Z}$ について $\\tau(P)+\\mathrm{ann}(P)$ を求め，射影性の仮定が必要であることを確かめよ．\n\\end{enumerate}"
+   "tex": "$R$ を（単位元をもつ）可換環，$P$ を $R$ 加群とし，$P^*=\\operatorname{Hom}_R(P,R)$ とする．$\\xi(x)$（$\\xi\\in P^*$，$x\\in P$）の有限和の全体を $\\tau(P)$，$aP=0$ となる $a\\in R$ の全体を $\\operatorname{ann}(P)$ とする．どちらも $R$ のイデアルである．\n\\begin{enumerate}\n\\item $P$ が有限生成射影加群のとき，$R=\\tau(P)+\\operatorname{ann}(P)$ を示せ．\n\\item (1) の仮定のもとで，$\\tau(P)=Re$，$\\operatorname{ann}(P)=R(1-e)$ となる $e\\in R$，$e^2=e$ がただ1つあることを示せ．また，$R=\\mathbb Z/12\\mathbb Z$，$P=4R$ のとき，$P$ は射影加群であることを示し，$e$ を求めよ．\n\\item $P$ は有限生成射影加群で，$\\operatorname{ann}(P)=0$ とする．ある正の整数 $n$ と $R$ 加群 $Q$ により，$P^n\\cong R\\oplus Q$ となることを示せ．\n\\item 「有限生成である」と「射影加群である」の一方だけを仮定したのでは，(1) の等式が成り立つとは限らないことを，それぞれ例を挙げて示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a\\in\\mathrm{ann}(P)$ なら $a\\xi(x)=\\xi(ax)=0$ で積は $0$．$1=t+u$（$t\\in\\tau$，$u\\in\\mathrm{ann}$）とすると，$t^2=t(1-u)=t$，$tu=0$．$e=t$ とおけば $x\\in\\tau$ について $x=x(t+u)=xt$（$xu=0$）なので $\\tau=Re$，同様に $\\mathrm{ann}=R(1-e)$．　(2) $P=4R=\\{0,4,8\\}\\cong\\mathbb{Z}/3$．$\\tau(P)=4R$，$\\mathrm{ann}(P)=\\{0,3,6,9\\}=9R$，$e=4$（$1=4+9$）．　(3) $\\mathrm{Hom}(\\mathbb{Z}/2,\\mathbb{Z}/4)$ の像は $2R$ なので $\\tau=2R$，$\\mathrm{ann}=2R$，和は $2R\\neq R$．$\\mathbb{Z}/2$ は $\\mathbb{Z}/4$ 上射影的でない．"
+   "tex": "(1)(3) 証明 (2) 証明，$e=4$ (4) 例：$R=\\mathbb Z/4\\mathbb Z$，$P=\\mathbb Z/2\\mathbb Z$ と，$K$ を体，$R$ を $K$ の元の列の全体，$P$ を有限個を除いて $0$ である列の全体としたもの"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\tau\\cdot\\mathrm{ann}=0$ と $\\tau+\\mathrm{ann}=R$ から $1$ の分解が直交冪等元を与える．"
+    "tex": "(1) $P$ の生成元 $x_1,\\dots,x_n$ をとり，$\\pi:R^n\\to P$ を $\\pi(r_1,\\dots,r_n)=\\sum r_ix_i$ とする．$P$ は射影加群なので，$\\pi s=1$ となる準同型 $s:P\\to R^n$ がある．$s=(\\xi_1,\\dots,\\xi_n)$ とすると，$\\xi_i\\in P^*$ で，すべての $x\\in P$ について $x=\\sum_i\\xi_i(x)x_i$ である．$a_{ij}=\\xi_i(x_j)\\in\\tau(P)$ とすると，$\\sum_i(\\delta_{ij}-a_{ij})x_i=0$（$j=1,\\dots,n$）である．行列 $(\\delta_{ij}-a_{ij})$ の余因子行列を掛けると，$D=\\det(\\delta_{ij}-a_{ij})$ として，$Dx_i=0$（すべての $i$），すなわち $D\\in\\operatorname{ann}(P)$ である．行列式を展開すると，$D=1-a$，$a\\in\\tau(P)$ なので，$1=a+D\\in\\tau(P)+\\operatorname{ann}(P)$ である．よって示された．\n\n(2) $b\\in\\operatorname{ann}(P)$ なら，$b\\,\\xi(x)=\\xi(bx)=0$ なので，$\\tau(P)\\operatorname{ann}(P)=0$ である．(1) から $1=e+u$，$e\\in\\tau(P)$，$u\\in\\operatorname{ann}(P)$ とすると，$eu=0$ から $e^2=e(1-u)=e$ である．$x\\in\\tau(P)$ なら，$xu=0$ から $x=xe$ なので，$\\tau(P)=Re$ である．$x\\in\\operatorname{ann}(P)$ なら，$xe=0$ から $x=xu$ なので，$\\operatorname{ann}(P)=Ru=R(1-e)$ である．$e'$ も条件をみたすなら，$e'\\in Re$ から $e'=e'e$，$e\\in Re'$ から $e=ee'$ なので，$e'=e$ である．\n\n$R=\\mathbb Z/12\\mathbb Z$ で，$4^2=4$ なので，$R=4R\\oplus9R$（$9=1-4$）で，$P=4R$ は自由加群の直和因子だから射影加群である．$P^*$ は包含写像 $4R\\to R$ を含むので $\\tau(P)\\supset4R$ で，$\\xi(x)=\\xi(4x)=4\\xi(x)$（$x\\in4R$）から $\\tau(P)\\subset4R$ である．よって $\\tau(P)=4R$，$\\boldsymbol{e=4}$ である．（$\\operatorname{ann}(P)=9R=\\{0,3,6,9\\}$ である．）\n\n(3) (1) から $\\tau(P)=R$ なので，$1=\\sum_{i=1}^n\\xi_i(x_i)$ となる $n$，$\\xi_i\\in P^*$，$x_i\\in P$ がある．$\\Xi:P^n\\to R$ を $\\Xi(y_1,\\dots,y_n)=\\sum\\xi_i(y_i)$ とすると，$\\Xi(x_1,\\dots,x_n)=1$ で，$r\\mapsto r(x_1,\\dots,x_n)$ は $\\Xi$ の右からの逆写像である．よって，$Q=\\ker\\Xi$ として，$P^n\\cong R\\oplus Q$ である．\n\n(4) $\\boldsymbol{R=\\mathbb Z/4\\mathbb Z}$，$\\boldsymbol{P=\\mathbb Z/2\\mathbb Z}$ とする．$P$ は有限生成である．$P\\to R$ の準同型の像は，$2$ 倍すると $0$ になる元の全体 $2R$ に含まれ，$1\\mapsto2$ は準同型なので，$\\tau(P)=2R$ である．$\\operatorname{ann}(P)=2R$ で，和は $2R\\ne R$ である．\n\n$K$ を体，$R$ を $K$ の元の列 $(a_1,a_2,\\dots)$ の全体（成分ごとの演算），$P$ を，有限個を除いて $a_k=0$ である列の全体とする．第 $k$ 成分だけが $1$ の列を $e_k$ とすると，$e_k^2=e_k$ から $Re_k$ は射影加群で，$P=\\bigoplus_kRe_k$ も射影加群である．$\\xi\\in P^*$，$x\\in P$ とすると，ある $N$ について $x=(e_1+\\dots+e_N)x$ なので，$\\xi(x)=(e_1+\\dots+e_N)\\xi(x)\\in P$ で，$\\tau(P)\\subset P$ である．$aP=0$ なら，$ae_k=0$（すべての $k$）から $a=0$ なので，$\\operatorname{ann}(P)=0$ である．よって，$\\tau(P)+\\operatorname{ann}(P)\\subset P\\ne R$ である．"
    }
   ],
   "idea": {
-   "tex": "$\\tau\\cdot\\mathrm{ann}=0$ と $\\tau+\\mathrm{ann}=R$ から $1$ の分解が直交冪等元を与える．"
+   "tex": "(1) では，$x=\\displaystyle\\sum\\xi_i(x)x_i$ となる $x_i\\in P$，$\\xi_i\\in P^*$ をとり，行列式を使って，$(1-a)P=0$ となる $a\\in\\tau(P)$ を作る．"
   },
   "methods": [],
   "tags": [
@@ -21690,23 +21690,23 @@
   "field": "AL-10",
   "level": 4,
   "minutes": 40,
-  "theme": "馬蹄形補題を $0\\to\\mathbf{Z}_2\\to\\mathbf{Z}_4\\to\\mathbf{Z}_2\\to0$ で実行し，中央の分解から $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})$ を読む",
-  "topic": "馬蹄形補題を $0\\to\\mathbf{Z}_2\\to\\mathbf{Z}_4\\to\\mathbf{Z}_2\\to0$ で実行し，中央の分解から $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})$ を読む",
+  "theme": "巡回群の巡回群による拡大",
+  "topic": "巡回群の巡回群による拡大",
   "statement": {
-   "tex": "完全系列 $0\\to\\mathbf{Z}_2\\xrightarrow{i}\\mathbf{Z}_4\\xrightarrow{j}\\mathbf{Z}_2\\to0$（$i(1)=2$，$j$ は還元）と，両端の射影的分解 $0\\to\\mathbf{Z}\\xrightarrow{2}\\mathbf{Z}\\to\\mathbf{Z}_2\\to0$ を用いる．\n\\begin{enumerate}\n\\item 持ち上げ $\\phi(1)=1\\in\\mathbf{Z}_4$ をとり，$X_0=\\mathbf{Z}\\oplus\\mathbf{Z}$ と $d_0:X_0\\to\\mathbf{Z}_4$ を馬蹄形補題の方法で作り，$X_1=\\operatorname{Ker}d_0$ の基底と $d_1$ の行列を求めよ．\n\\item $i_1:\\mathbf{Z}\\to X_1$，$j_1:X_1\\to\\mathbf{Z}$ を基底に関する行列で求め，$0\\to\\mathbf{Z}\\to X_1\\to\\mathbf{Z}\\to0$ が完全であることを確かめよ．\n\\item 中央の分解に $\\operatorname{Hom}(-,\\mathbf{Z})$ を施して $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})$ を計算せよ．\n\\end{enumerate}"
+   "tex": "$m,n$ を正の整数，$c$ を整数とし，$\\mathbb Z^2$ を $(m,0)$ と $(-c,n)$ の生成する部分群で割った商群を $E_c$ とする．$(x,y)\\in\\mathbb Z^2$ の類を $[x,y]$ と書き，$i(x\\bmod m)=[x,0]$，$j([x,y])=y\\bmod n$ とおく．完全系列 $0\\to A\\to E\\xrightarrow{q}B\\to0$ は，$qs$ が $B$ の恒等写像となる準同型 $s:B\\to E$ があるとき，分裂するという．\n\\begin{enumerate}\n\\item $0\\to\\mathbb Z/m\\mathbb Z\\xrightarrow{i}E_c\\xrightarrow{j}\\mathbb Z/n\\mathbb Z\\to0$ は完全系列であることを示せ．また，どの完全系列 $0\\to\\mathbb Z/m\\mathbb Z\\xrightarrow{i^\\prime}E\\xrightarrow{j^\\prime}\\mathbb Z/n\\mathbb Z\\to0$（$E$ は可換群）についても，ある $c$ と同型 $\\theta:E_c\\to E$ で，$\\theta i=i^\\prime$，$j^\\prime\\theta=j$ となるものがあることを示せ．\n\\item $E_c$ を，$2$ つ以下の巡回群の直和で表せ．\n\\item $E_c$ の射影的分解を1つ作り，$\\operatorname{Ext}^1_{\\mathbb Z}(E_c,\\mathbb Z)\\cong E_c$ を示せ．\n\\item (1) の完全系列が分裂するための，$c$ の条件を求めよ．また，$m=n=4$ のとき，$E_c$ と同型になる群をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $d_0(a,b)=i(a \\bmod 2)+\\phi(b)=2a+b \\bmod 4$．核の基底 $u=(1,-2)$，$v=(0,4)$（指数 $4$）で $d_1=\\begin{pmatrix}1&0\\\\-2&4\\end{pmatrix}$．　(2) $d_1 i_1(1)=i_0d'_1(1)=(2,0)=2u+v$ より $i_1=\\begin{pmatrix}2\\\\1\\end{pmatrix}$．$j_0(a,b)=b$ で $j_0d_1=(-2,4)=2\\cdot(-1,2)$ より $j_1=(-1\\ \\ 2)$．$j_1i_1=-2+2=0$，$i_1$ は単射，$j_1$ は全射（$\\gcd(1,2)=1$），階数から完全．　(3) $d_1^{T}=\\begin{pmatrix}1&-2\\\\0&4\\end{pmatrix}$ のスミス標準形は $\\mathrm{diag}(1,4)$ で $\\operatorname{Ext}(\\mathbf{Z}_4,\\mathbf{Z})\\cong\\mathbf{Z}_4$．"
+   "tex": "(1) 証明 (2) $g=\\gcd(m,n,c)$ として，$\\mathbb Z/g\\mathbb Z\\oplus\\mathbb Z/\\dfrac{mn}g\\mathbb Z$ (3) 証明 (4) $c$ が $\\gcd(m,n)$ の倍数であること，$(\\mathbb Z/4\\mathbb Z)^2$，$\\mathbb Z/2\\mathbb Z\\oplus\\mathbb Z/8\\mathbb Z$，$\\mathbb Z/16\\mathbb Z$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$d_0=i\\,d'_0\\,l_0+\\phi\\,j_0$ で全射を作り，核を計算する．$i_1,j_1$ は $d_1$ の単射性を用いて一意に決まる．"
+    "tex": "(1) $i,j$ は，関係 $(m,0)$，$(-c,n)$ と矛盾しないので定義され，$j$ は全射，$ji=0$ である．$[x,0]=0$ なら，$(x,0)=u(m,0)+v(-c,n)$ となる整数 $u,v$ があり，$v=0$，$x=um$ なので，$i$ は単射である．$j([x,y])=0$ なら，$y=nk$ と書けて，$[x,nk]=[x+kc,0]$ なので，$i$ の像に属する．よって完全である．\n\n後半を示す．$j'(e)=1$ となる $e\\in E$ をとる．$j'(ne)=0$ なので，$ne=i'(c)$ となる整数 $c$ がある（$i'(x\\bmod m)$ を $i'(x)$ と書く）．$(x,y)\\mapsto i'(x)+ye$ は，$(m,0)$ を $0$ に，$(-c,n)$ を $-i'(c)+ne=0$ に移すので，準同型 $\\theta:E_c\\to E$ を引き起こし，$\\theta i=i'$，$j'\\theta=j$ である．$z\\in E$ に対し，$j'(z)=y\\bmod n$ とすると，$z-ye$ は $i'$ の像に属するので，$\\theta$ は全射である．$E_c$ と $E$ の位数はどちらも $mn$ なので，$\\theta$ は同型である．\n\n(2) 関係を列に並べた行列は $M=\\begin{pmatrix}m&-c\\\\0&n\\end{pmatrix}$ で，成分の最大公約数は $g=\\gcd(m,n,c)$，行列式は $mn$ なので，単因子は $g$，$\\frac{mn}g$ である．よって\n\\[E_c\\cong\\boldsymbol{\\mathbb Z/g\\mathbb Z\\oplus\\mathbb Z/\\tfrac{mn}g\\mathbb Z}.\\]\n\n(3) $\\det M=mn\\ne0$ なので，$M$ の定める写像 $\\mathbb Z^2\\to\\mathbb Z^2$ は単射で\n\\[0\\to\\mathbb Z^2\\xrightarrow{M}\\mathbb Z^2\\to E_c\\to0\\]\nは射影的（自由）分解である．$\\operatorname{Hom}(-,\\mathbb Z)$ を施すと，$M$ は転置 ${}^tM:\\mathbb Z^2\\to\\mathbb Z^2$ になり，$\\operatorname{Ext}^1_{\\mathbb Z}(E_c,\\mathbb Z)=\\mathbb Z^2/{}^tM\\mathbb Z^2$ である．${}^tM$ と $M$ の単因子は等しいので，これは $E_c$ と同型である．\n\n(4) 分裂することは，$j(e)=1$，$ne=0$ となる $e\\in E_c$ があることと同値である．$j(e)=1$ となる $e$ は $[x,1]$（$x$ は整数）と表され，$n[x,1]=[nx,n]=[nx+c,0]$ である．これが $0$ であることは，$i$ が単射なので，$nx+c$ が $m$ の倍数であることと同値である．このような $x$ があるための条件は，$\\boldsymbol c$ \\textbf{が} $\\boldsymbol{\\gcd(m,n)}$ \\textbf{の倍数であること}である．\n\n$m=n=4$ のとき，$g=\\gcd(4,c)$ は，$c$ が $4$ の倍数，$4$ の倍数でない偶数，奇数のとき，それぞれ $4,2,1$ である．(2) から，$E_c$ は $\\boldsymbol{(\\mathbb Z/4\\mathbb Z)^2}$，$\\boldsymbol{\\mathbb Z/2\\mathbb Z\\oplus\\mathbb Z/8\\mathbb Z}$，$\\boldsymbol{\\mathbb Z/16\\mathbb Z}$ のどれかで，すべて現れる．"
    }
   ],
   "idea": {
-   "tex": "$d_0=i\\,d'_0\\,l_0+\\phi\\,j_0$ で全射を作り，核を計算する．$i_1,j_1$ は $d_1$ の単射性を用いて一意に決まる．"
+   "tex": "(1) の後半では，$j^\\prime(e)=1$ となる $e$ をとり，$ne$ を $i^\\prime$ の像として表す．(2)(3) では，関係を並べた行列とその転置の単因子を考える．"
   },
   "methods": [],
   "tags": [

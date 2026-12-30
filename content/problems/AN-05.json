@@ -2853,23 +2853,23 @@
   "field": "AN-05",
   "level": 4,
   "minutes": 45,
-  "theme": "ダルブー変換の最小例：$w=(k+a(x))e^{kx}$，$w(p,x)=-w(-p,x)$ から $a=-p\\tanh px$，$(\\partial_x^2+u)w=k^2w$ で $u=2p^2\\mathrm{sech}^2px$（1 ソリトン）",
-  "topic": "ダルブー変換の最小例：$w=(k+a(x))e^{kx}$，$w(p,x)=-w(-p,x)$ から $a=-p\\tanh px$，$(\\partial_x^2+u)w=k^2w$ で $u=2p^2\\mathrm{sech}^2px$（1 ソリトン）",
+  "theme": "方程式 $\\psi^{\\prime\\prime}+u\\psi=k^2\\psi$ とリッカチ方程式",
+  "topic": "方程式 $\\psi^{\\prime\\prime}+u\\psi=k^2\\psi$ とリッカチ方程式",
   "statement": {
-   "tex": "$w(k,x)=(k+a(x))e^{kx}$ とする．\n\\begin{enumerate}\n  \\item $(\\partial_x^2+u)w-k^2w=(a''+2ka'+u(k+a))e^{kx}$ を示し，これが $k$ によらず $0$ となる条件が $u=-2a'$ かつ $a'=a^2+C$ であることを示せ．\n  \\item $p>0$ について条件 $w(p,x)=-w(-p,x)$ から $a(x)=-p\\tanh px$ を導け．\n  \\item このとき $a'=a^2-p^2$ を確かめ，$u=2p^2\\mathrm{sech}^2px$ を求めよ．\n  \\item $k=p$ のとき $w$ を求め，$-\\psi''-u\\psi=-p^2\\psi$ の減衰解（束縛状態）を与えることを示せ．\n\\end{enumerate}"
+   "tex": "$x$ を実数とし，$a(x)$ を実数値の $C^\\infty$ 級関数，$u(x)$ を実数値の連続関数とする．複素数 $k$ に対し，$w_k(x)=(k+a(x))e^{kx}$ とおく．(3)(4) では，$p>0$ とし，(2) で $a(0)=0$ として得られる $a,u$ を考える．\n\\begin{enumerate}\n\\item すべての $k$ で $w_k^{\\prime\\prime}+uw_k=k^2w_k$ となるための条件は，$u=-2a^\\prime$ であり，かつ $a^\\prime-a^2$ が定数であることを示せ．\n\\item $p>0$ とする．$\\mathbb R$ の全体で $a^\\prime-a^2=-p^2$ をみたす $a$ をすべて求め，それぞれについて $u=-2a^\\prime$ を求めよ．\n\\item $\\lambda$ を実数とする．$-\\psi^{\\prime\\prime}-u\\psi=\\lambda\\psi$ の，恒等的に $0$ でない解 $\\psi$ で，$\\displaystyle\\int_{-\\infty}^\\infty|\\psi(x)|^2dx<\\infty$ となるものがあるような $\\lambda$ をすべて求め，そのときの $\\psi$ を求めよ．\n\\item $\\kappa>0$ とする．$-\\psi^{\\prime\\prime}-u\\psi=\\kappa^2\\psi$ の解で，$x\\to-\\infty$ のとき $\\psi(x)-e^{i\\kappa x}\\to0$ となるものを求めよ．また，この解について，$x\\to\\infty$ のとき $\\psi(x)-Te^{i\\kappa x}\\to0$ となる定数 $T$ と，$|T|$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $a=-p\\tanh px$　(3) $u=2p^2\\mathrm{sech}^2px$　(4) $w(p,x)=p(1-\\tanh px)e^{px}=\\frac{2p}{e^{px}+e^{-px}}=p\\,\\mathrm{sech}\\,px$"
+   "tex": "(1) 証明 (2) $a=\\pm p$（$u=0$），$a=-p\\tanh p(x-x_0)$（$u=\\dfrac{2p^2}{\\cosh^2p(x-x_0)}$，$x_0$ は実数の定数） (3) $\\lambda=-p^2$，$\\psi=\\dfrac{c}{\\cosh px}$（$c\\ne0$ は定数） (4) $\\psi=\\dfrac{i\\kappa-p\\tanh px}{i\\kappa+p}e^{i\\kappa x}$，$T=\\dfrac{i\\kappa-p}{i\\kappa+p}$，$|T|=1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $k$ の 1 次と 0 次の係数を比べる：$2a'+u=0$，$a''+ua=0\\Rightarrow a''=2aa'$．\n(2) $(p+a)e^{px}=-(-p+a)e^{-px}$ から $a(e^{px}+e^{-px})=-p(e^{px}-e^{-px})$．"
+    "tex": "(1) $w_k'=(a'+ka+k^2)e^{kx}$，$w_k''=(a''+2ka'+k^2a+k^3)e^{kx}$ なので\n\\[w_k''+uw_k-k^2w_k=\\{a''+ua+k(2a'+u)\\}e^{kx}\\]\nである．すべての $k$ で $0$ となる条件は，$u=-2a'$，$a''+ua=0$ である．1つ目を2つ目に代入すると，$a''-2aa'=0$，すなわち $(a'-a^2)'=0$ なので，$a'-a^2$ が定数であることと同値である．\n\n(2) 定数 $a=\\pm p$ は解である．それ以外の解は，初期値問題の解の一意性から，$\\pm p$ の値をとらない．$\\frac{a'}{a^2-p^2}=1$ を積分して，$\\frac{a-p}{a+p}=Ce^{2px}$（$C\\ne0$）である．$C>0$ なら，$Ce^{2px}=1$ となる $x$ があるが，$\\frac{a-p}{a+p}\\ne1$ なので，$\\mathbb R$ の全体では定義されない．$C<0$ なら，$C=-e^{-2px_0}$ と書けて\n\\[a=p\\,\\frac{1-e^{2p(x-x_0)}}{1+e^{2p(x-x_0)}}=-p\\tanh p(x-x_0)\\]\nとなり，$\\mathbb R$ の全体で解である．よって，$\\boldsymbol{a=\\pm p}$（$\\boldsymbol{u=0}$）と $\\boldsymbol{a=-p\\tanh p(x-x_0)}$ $\\left(\\boldsymbol{u=\\frac{2p^2}{\\cosh^2p(x-x_0)}}\\right)$ である．\n\n(3) $a(0)=0$ から $a=-p\\tanh px$ で，$x\\to\\infty$ のとき $a\\to-p$，$x\\to-\\infty$ のとき $a\\to p$ である．$\\lambda=-k^2$ とすると，(1) から $w_k,w_{-k}$ は解である．\n\n$\\lambda<0$，$k>0$，$k\\ne p$ のとき，$x\\to\\infty$ で $w_k$ は $(k-p)e^{kx}$ 程度に大きくなり，$w_{-k}\\to0$，$x\\to-\\infty$ で $w_k\\to0$，$|w_{-k}|\\to\\infty$ である．よって，2つは1次独立で，すべての解は $c_1w_k+c_2w_{-k}$ と表される．2乗の積分が有限なら，$x\\to\\infty$ の様子から $c_1=0$，$x\\to-\\infty$ の様子から $c_2=0$ である．\n\n$k=p$ のとき，$w_p=p(1-\\tanh px)e^{px}=\\frac{p}{\\cosh px}$ は，2乗の積分が有限である．これと1次独立な解 $\\psi$ があって，2乗の積分が有限とする．$\\psi''=(p^2-u)\\psi$ も2乗の積分が有限なので，$\\psi'$ もそうである（部分積分から $\\int_0^R|\\psi'|^2dx=[\\operatorname{Re}\\psi'\\overline\\psi]_0^R-\\operatorname{Re}\\int_0^R\\psi''\\overline\\psi\\,dx$ で，左辺が $R\\to\\infty$ で発散するなら $\\operatorname{Re}\\psi'\\overline\\psi=\\frac12(|\\psi|^2)'\\to\\infty$ となって矛盾する）．よって，ロンスキアン $W=\\psi w_p'-\\psi'w_p$ は $\\mathbb R$ で積分可能であるが，$W$ は $0$ でない定数なので矛盾する．よって，解は $w_p$ の定数倍だけである．\n\n$\\lambda=0$ のとき，$w_0=a$ のほかに，$w_k$ を $k$ で微分して $k=0$ とした $1+xa$ も解である（$w_k''+uw_k=k^2w_k$ を $k$ で微分して $k=0$ とすればよい）．$x\\to\\infty$ のとき $a\\to-p$，$1+xa\\to-\\infty$ なので，$c_1a+c_2(1+xa)$ の2乗の積分が有限なら，$c_2=0$，$c_1=0$ である．\n\n$\\lambda=\\kappa^2>0$ のとき，$w_{i\\kappa},w_{-i\\kappa}$ は，$x\\to\\infty$ で $(i\\kappa-p)e^{i\\kappa x}$，$(-i\\kappa-p)e^{-i\\kappa x}$ に近づくので1次独立で，解は，$0$ に近づく項を除いて $\\gamma_1e^{i\\kappa x}+\\gamma_2e^{-i\\kappa x}$ となる．絶対値の2乗の，$1$ 周期 $\\frac{2\\pi}\\kappa$ での積分は $\\frac{2\\pi}\\kappa(|\\gamma_1|^2+|\\gamma_2|^2)$ に近づくので，2乗の積分が有限なら $\\gamma_1=\\gamma_2=0$ で，$\\psi=0$ である．\n\n以上から，$\\boldsymbol{\\lambda=-p^2}$，$\\boldsymbol{\\psi=\\frac c{\\cosh px}}$（$c\\ne0$ は定数）である．\n\n(4) $w_{i\\kappa}=(i\\kappa-p\\tanh px)e^{i\\kappa x}$ は解で，$x\\to-\\infty$ のとき $w_{i\\kappa}-(i\\kappa+p)e^{i\\kappa x}\\to0$ である．よって\n\\[\\boldsymbol{\\psi=\\frac{i\\kappa-p\\tanh px}{i\\kappa+p}e^{i\\kappa x}}\\]\nは条件をみたす．条件をみたす解の差は，$x\\to-\\infty$ で $0$ に近づき，(3) と同じ考察から $0$ なので，これだけである．$x\\to\\infty$ のとき $\\tanh px\\to1$ なので，$\\boldsymbol{T=\\frac{i\\kappa-p}{i\\kappa+p}}$，$\\boldsymbol{|T|=1}$ である．"
    }
   ],
   "idea": {
-   "tex": "(1) $k$ の 1 次と 0 次の係数を比べる：$2a'+u=0$，$a''+ua=0\\Rightarrow a''=2aa'$．\n(2) $(p+a)e^{px}=-(-p+a)e^{-px}$ から $a(e^{px}+e^{-px})=-p(e^{px}-e^{-px})$．"
+   "tex": "(1) では，$k$ について1次の係数と定数項を比べる．(3)(4) では，$w_k$ と $w_{-k}$ が解になることを使い，$x\\to\\pm\\infty$ での様子を調べる．"
   },
   "methods": [],
   "tags": [

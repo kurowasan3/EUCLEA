@@ -1506,23 +1506,23 @@
   "field": "OT-20",
   "level": 4,
   "minutes": 40,
-  "theme": "ランダムウォークのチェルノフ限界の最適化とチェビシェフとの比較",
-  "topic": "ランダムウォークのチェルノフ限界の最適化とチェビシェフとの比較",
+  "theme": "ランダムウォークの大きい偏差の確率",
+  "topic": "ランダムウォークの大きい偏差の確率",
   "statement": {
-   "tex": "$P_n$ を単純対称ランダムウォークの $n$ 歩後の位置とする．\n\\begin{enumerate}\n  \\item $t>0$ に対し $P(P_n\\geqq k)\\leqq(\\cosh t)^ne^{-tk}$ を示し，右辺を $t$ について最小化して\n  \\[P(P_n\\geqq k)\\leqq\\exp(-nD(a)),\\quad a=\\frac kn,\\quad D(a)=\\frac{1+a}2\\log(1+a)+\\frac{1-a}2\\log(1-a)\\]\n  を示せ．\n  \\item $D(a)\\geqq\\frac{a^2}2$ を示し，$\\exp(-\\frac{k^2}{2n})$ の限界より強いことを確かめよ．\n  \\item $n=10^4$，$k=400$ のとき，チェビシェフ・(2)・(1) の各上界を数値で比較せよ（真の値は約 $3.3\\times10^{-5}$）．\n\\end{enumerate}"
+   "tex": "$X_1,X_2,\\dots$ を独立で，それぞれ確率 $\\dfrac12$ で $1$，確率 $\\dfrac12$ で $-1$ をとる確率変数とし，$S_n=X_1+\\dots+X_n$ とする．$0<a<1$ に対し\n\\[D(a)=\\frac{1+a}2\\log(1+a)+\\frac{1-a}2\\log(1-a)\\]\nとおく．\n\\begin{enumerate}\n\\item $0<a<1$ のとき，$P(S_n\\ge an)\\le e^{-nD(a)}$ を示せ．\n\\item $0<a<1$ のとき，$D(a)\\ge\\dfrac{a^2}2$ を示し，$x>0$ のとき $P(|S_n|\\ge x)\\le2e^{-x^2/(2n)}$ を示せ．\n\\item $0<a<1$ のとき，$\\displaystyle\\lim_{n\\to\\infty}\\frac1n\\log P(S_n\\ge an)$ を求めよ．\n\\item $c>\\sqrt2$ とする．確率 $1$ で，有限個の $n$ を除いて $|S_n|<c\\sqrt{n\\log n}$ となることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1)(2) 証明　(3) チェビシェフ $0.0625$（$|P_n|$ の両側），$e^{-8}\\approx3.35\\times10^{-4}$，$e^{-nD}\\approx3.35\\times10^{-4}$（わずかに小さい）"
+   "tex": "(1)(2)(4) 証明 (3) $-D(a)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) マルコフ：$P(P_n\\geqq k)\\leqq E[e^{tP_n}]e^{-tk}=(\\cosh t)^ne^{-tk}$．$\\frac d{dt}(n\\log\\cosh t-tk)=n\\tanh t-k=0$ で $t=\\mathrm{artanh}\\,a$．$\\cosh t=(1-a^2)^{-1/2}$，$t=\\frac12\\log\\frac{1+a}{1-a}$ を代入して $-nD(a)$．\n(2) $D(0)=D'(0)=0$，$D''(a)=\\frac1{1-a^2}\\geqq1$．\n(3) $V(P_n)/k^2=10^4/1.6\\times10^5$．$a=0.04$ で $nD\\approx8.0021$．真の値（二項分布）とはなお1桁の差がある（多項式因子 $\\sim1/\\sqrt n$ の損失）．"
+    "tex": "(1) $t>0$ のとき，$E[e^{tX_1}]=\\cosh t$ で，$S_n\\ge an$ なら $e^{t(S_n-an)}\\ge1$ なので\n\\[P(S_n\\ge an)\\le E[e^{t(S_n-an)}]=\\left(e^{-at}\\cosh t\\right)^n\\]\nである．$\\tanh t=a$ となる $t=\\frac12\\log\\frac{1+a}{1-a}>0$ をとると，$\\cosh t=(1-a^2)^{-1/2}$ なので\n\\[\\log(e^{-at}\\cosh t)=-\\frac a2\\log\\frac{1+a}{1-a}-\\frac12\\log(1+a)-\\frac12\\log(1-a)=-D(a)\\]\nとなり，示された．（$\\log\\cosh t-at$ を微分すると $\\tanh t-a$ なので，この $t$ が右辺を最小にする．）\n\n(2) $D(0)=0$，$D'(a)=\\frac12\\log\\frac{1+a}{1-a}$，$D'(0)=0$，$D''(a)=\\frac1{1-a^2}\\ge1$ なので，2回積分して $D(a)\\ge\\frac{a^2}2$ である．\n\n$x>n$ のとき，$P(|S_n|\\ge x)=0$ である．$0<x<n$ のとき，$a=\\frac xn$ として，(1) から $P(S_n\\ge x)\\le e^{-nD(a)}\\le e^{-x^2/(2n)}$ である．$x=n$ のとき，$P(S_n\\ge n)=2^{-n}\\le e^{-n/2}$（$\\log2>\\frac12$）である．$-S_n$ も $S_n$ と同じ分布なので，$P(|S_n|\\ge x)\\le2e^{-x^2/(2n)}$ である．\n\n(3) (1) から，$\\frac1n\\log P(S_n\\ge an)\\le-D(a)$ である．\n\n下から評価する．$k_n$ を，$an$ 以上で $n$ と偶奇が等しい最小の整数とすると，$an\\le k_n<an+2$ で，$n$ が十分大きければ $k_n<n$ である．$j=\\frac{n+k_n}2$，$\\theta=\\frac jn$ とすると，$P(S_n=k_n)=2^{-n}\\binom nj$ である．成功の確率が $\\theta$ の二項分布で，成功が $i$ 回である確率を $B_i=\\binom ni\\theta^i(1-\\theta)^{n-i}$ とすると\n\\[\\frac{B_{i+1}}{B_i}=\\frac{(n-i)\\theta}{(i+1)(1-\\theta)}\\]\nが $1$ 以上であることは，$i+1\\le(n+1)\\theta$ と同値である．$(n+1)\\theta=j+\\theta$，$0<\\theta<1$ なので，$i+1\\le j$ と同値で，$B_i$ は $i=j$ で最大である．$n+1$ 個の $B_i$ の和は $1$ なので，$B_j\\ge\\frac1{n+1}$ である．よって，$a_n=\\frac{k_n}n$ とすると，$\\theta=\\frac{1+a_n}2$，$1-\\theta=\\frac{1-a_n}2$ から\n\\[P(S_n\\ge an)\\ge2^{-n}\\binom nj\\ge\\frac{2^{-n}}{n+1}\\theta^{-j}(1-\\theta)^{-(n-j)}=\\frac1{n+1}e^{-nD(a_n)}\\]\nである．$a_n\\to a$ で $D$ は連続なので，$\\frac1n\\log P(S_n\\ge an)\\ge-D(a_n)-\\frac{\\log(n+1)}n\\to-D(a)$ である．よって，極限は $\\boldsymbol{-D(a)}$ である．\n\n(4) $n\\ge2$ で，(2) から $P(|S_n|\\ge c\\sqrt{n\\log n})\\le2e^{-\\frac{c^2}2\\log n}=2n^{-c^2/2}$ である．$\\frac{c^2}2>1$ なので，これらの和は収束する．ボレル・カンテリの補題から，確率 $1$ で，$|S_n|\\ge c\\sqrt{n\\log n}$ となる $n$ は有限個である．"
    }
   ],
   "idea": {
-   "tex": "(1) マルコフ：$P(P_n\\geqq k)\\leqq E[e^{tP_n}]e^{-tk}=(\\cosh t)^ne^{-tk}$．$\\frac d{dt}(n\\log\\cosh t-tk)=n\\tanh t-k=0$ で $t=\\mathrm{artanh}\\,a$．$\\cosh t=(1-a^2)^{-1/2}$，$t=\\frac12\\log\\frac{1+a}{1-a}$ を代入して $-nD(a)$．\n(2) $D(0)=D'(0)=0$，$D''(a)=\\frac1{1-a^2}\\geqq1$．\n(3) $V(P_n)/k^2=10^4/1.6\\times10^5$．$a=0.04$ で $nD\\approx8.0021$．真の値（二項分布）とはなお1桁の差がある（多項式因子 $\\sim1/\\sqrt n$ の損失）．"
+   "tex": "(1) では，$t>0$ について $e^{tS_n}$ の平均を考え，$t$ を最もよく選ぶ．(3) の下からの評価では，成功の確率が $\\dfrac jn$ の二項分布で，最も起こりやすい回数が $j$ であることを使う．"
   },
   "methods": [],
   "tags": [

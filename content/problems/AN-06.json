@@ -13496,23 +13496,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "射影による閉部分空間の像が閉であるための条件．非有界対角作用素のグラフへの射影",
-  "topic": "射影による閉部分空間の像が閉であるための条件．非有界対角作用素のグラフへの射影",
+  "theme": "閉部分空間の正射影による像",
+  "topic": "閉部分空間の正射影による像",
   "statement": {
-   "tex": "$\\mathrm{H}=l^2\\oplus l^2$，$P(x,y)=(x,0)$ とする．\n\\begin{enumerate}\n\\item $D=\\{x=(\\xi_n);\\ \\sum n^2|\\xi_n|^2<\\infty\\}$，$B=\\mathrm{diag}(1,2,3,\\dots)$ とするとき，グラフ $\\mathrm{K}=\\{(x,Bx);\\,x\\in D\\}$ が $\\mathrm{H}$ の閉部分空間であることを示せ．\n\\item $P\\mathrm{K}=D\\oplus0$ が閉でないことを，$\\sum_n n^{-1}e_n$ を用いて示せ．\n\\item 一般に射影 $P$ について，$\\dim\\mathcal{R}(P)<\\infty$ のとき任意の閉部分空間 $\\mathrm{K}$ に対し $P\\mathrm{K}$ が閉であることを示し，(2) が $\\dim\\mathcal{R}(P)=\\dim\\mathcal{N}(P)=\\infty$ の場合に対応していることを説明せよ．\n\\end{enumerate}"
+   "tex": "$H$ をヒルベルト空間，$P$ を $H$ の正射影とし，$\\mathcal R=P(H)$，$\\mathcal N=\\ker P$ とする．$\\mathcal R$ は閉部分空間で，$\\mathcal N=\\mathcal R^\\perp$ である．閉部分空間と有限次元部分空間の和は閉部分空間であることと，バナッハ空間の間の全単射の有界線形作用素の逆作用素は有界であることを用いてよい．\n\\begin{enumerate}\n\\item $M$ を $H$ の閉部分空間とする．$P(M)$ が閉であることと，$M+\\mathcal N$ が閉であることは，同値であることを示せ．\n\\item $\\mathcal R$ と $\\mathcal N$ の一方が有限次元なら，すべての閉部分空間 $M$ について，$P(M)$ は閉であることを示せ．\n\\item $\\mathcal R$ と $\\mathcal N$ がどちらも無限次元なら，$P(M)$ が閉でない閉部分空間 $M$ があることを示せ．\n\\item $M$ を，$M\\cap\\mathcal N=\\{0\\}$ である閉部分空間とする．$P(M)$ が閉であることと，「ある $\\delta>0$ があって，すべての $x\\in M$ で $\\|Px\\|\\ge\\delta\\|x\\|$」が成り立つことは，同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(x_k,Bx_k)\\to(x,y)$ なら成分ごとに $n\\xi^{(k)}_n\\to\\eta_n$，すなわち $y=(n\\xi_n)$ で $x\\in D$，$y=Bx$．　(2) $z=\\sum n^{-1}e_n\\in l^2$ は $D$ の閉包（$=l^2$）に属するが $\\sum n^2\\cdot n^{-2}=\\infty$ より $z\\notin D$．　(3) $P\\mathrm{K}\\subset\\mathcal{R}(P)$ は有限次元部分空間なので閉．(2) では $\\mathcal{R}(P)=l^2\\oplus0$，$\\mathcal{N}(P)=0\\oplus l^2$ ともに無限次元で，$\\mathrm{K}$ は $\\varphi_n+n\\psi_n$ $(\\varphi_n=(e_n,0),\\psi_n=(0,e_n))$ の閉線形包．"
+   "tex": "(1)(2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "閉作用素のグラフは閉で，その第 1 成分への射影は定義域になる．"
+    "tex": "(1) $M+\\mathcal N=\\{x\\in H\\mid Px\\in P(M)\\}$ である．実際，$x=y+u$（$y\\in M$，$u\\in\\mathcal N$）なら $Px=Py$ で，逆に $Px=Py$（$y\\in M$）なら $x-y\\in\\mathcal N$ である．$P$ は連続なので，$P(M)$ が閉なら，$M+\\mathcal N$ は閉である．\n\nまた，$P(M)=(M+\\mathcal N)\\cap\\mathcal R$ である．実際，$y\\in M$ なら $Py=y-(y-Py)\\in M+\\mathcal N$ で，逆に，$x\\in\\mathcal R$，$Px\\in P(M)$ なら $x=Px\\in P(M)$ である．$\\mathcal R$ は閉なので，$M+\\mathcal N$ が閉なら，$P(M)$ は閉である．\n\n(2) $\\mathcal R$ が有限次元なら，$P(M)$ は有限次元で，閉である．$\\mathcal N$ が有限次元なら，$M+\\mathcal N$ は閉部分空間と有限次元部分空間の和で閉なので，(1) から $P(M)$ は閉である．\n\n(3) $\\mathcal R,\\mathcal N$ の正規直交列 $e_1,e_2,\\dots$ と $f_1,f_2,\\dots$ をとる．$k_n=\\frac{e_n+nf_n}{\\sqrt{1+n^2}}$ は正規直交列なので\n\\[M=\\left\\{\\sum_{n=1}^\\infty c_nk_n\\ \\middle|\\ \\sum_{n=1}^\\infty|c_n|^2<\\infty\\right\\}\\]\nは閉部分空間である．$Pe_n=e_n$，$Pf_n=0$ から，$P(M)$ は $\\sum\\frac{c_n}{\\sqrt{1+n^2}}e_n$（$\\sum|c_n|^2<\\infty$）の全体である．$z=\\sum\\frac1ne_n$ とすると，$z$ は $\\sum_{n\\le N}\\frac1ne_n\\in P(M)$ の極限である．$z\\in P(M)$ なら，$c_n=\\frac{\\sqrt{1+n^2}}n\\ge1$ となり，$\\sum|c_n|^2$ は発散するので矛盾する．よって，$P(M)$ は閉でない．\n\n(4) $P$ の $M$ への制限 $T:M\\to P(M)$ は，$M\\cap\\mathcal N=\\{0\\}$ から全単射である．$P(M)$ が閉なら，$M$ と $P(M)$ はバナッハ空間なので，$T^{-1}$ は有界で，$\\|x\\|\\le\\|T^{-1}\\|\\|Px\\|$（$x\\in M$）である．$M\\ne\\{0\\}$ なら $\\delta=\\|T^{-1}\\|^{-1}$ とすればよく，$M=\\{0\\}$ なら $\\delta=1$ とすればよい．\n\n逆に，$\\|Px\\|\\ge\\delta\\|x\\|$ とし，$Px_n\\to y$（$x_n\\in M$）とする．$\\|x_n-x_m\\|\\le\\frac1\\delta\\|Px_n-Px_m\\|$ なので，$x_n$ はコーシー列で，$M$ は閉だから $x_n\\to x\\in M$ である．$y=\\lim Px_n=Px\\in P(M)$ なので，$P(M)$ は閉である．"
    }
   ],
   "idea": {
-   "tex": "閉作用素のグラフは閉で，その第 1 成分への射影は定義域になる．"
+   "tex": "(1) では，$M+\\mathcal N$ を，$P(M)$ の逆像として表す．(3) では，$\\mathcal R$ と $\\mathcal N$ の正規直交列 $e_n,f_n$ を使い，$e_n+nf_n$ で張られる閉部分空間を考える．"
   },
   "methods": [],
   "tags": [
@@ -16316,23 +16316,23 @@
   "field": "AN-06",
   "level": 4,
   "minutes": 35,
-  "theme": "UA^⊥=(UA)^⊥ を満たす線形作用素の決定．ユニタリの正のスカラー倍に限ること",
-  "topic": "UA^⊥=(UA)^⊥ を満たす線形作用素の決定．ユニタリの正のスカラー倍に限ること",
+  "theme": "直交補空間と交換する線形写像",
+  "topic": "直交補空間と交換する線形写像",
   "statement": {
-   "tex": "ヒルベルト空間上の線形作用素 $U$ が，すべての部分集合 $A$ について $UA^\\perp=(UA)^\\perp$ を満たすとする．\n\\begin{enumerate}\n\\item $A=\\{0\\}$ とおいて $U$ が全射であることを示し，$U\\ne O$ を確かめよ．\n\\item $\\|x\\|=\\|y\\|\\Rightarrow\\|Ux\\|=\\|Uy\\|$ を示し，$U=cW$（$c>0$，$W$ はユニタリ）となることを導け．\n\\item 逆に $U=cW$ が条件を満たすことを示し，移動作用素 $S$ が条件を満たさないことを $A=\\{0\\}$ で確かめよ．\n\\end{enumerate}"
+   "tex": "$H\\ne\\{0\\}$ を複素ヒルベルト空間とし，$U:H\\to H$ を線形写像とする（有界とは仮定しない）．部分集合 $A\\subset H$ に対し，$U(A)=\\{Ux\\mid x\\in A\\}$ とし，$A$ のすべての元と直交する元の全体を $A^\\perp$ とする．\n\\begin{enumerate}\n\\item すべての部分集合 $A$ で $U(A^\\perp)\\subset U(A)^\\perp$ であることと，「$x\\perp y$ なら $Ux\\perp Uy$」が成り立つことは，同値であることを示せ．\n\\item (1) の条件をみたす $U$ をすべて求めよ．\n\\item すべての部分集合 $A$ で $U(A^\\perp)=U(A)^\\perp$ となる $U$ をすべて求めよ．\n\\item $H=\\ell^2$ とし，$S(x_1,x_2,\\dots)=(0,x_1,x_2,\\dots)$ とする．$S(A^\\perp)=S(A)^\\perp$ となる部分集合 $A$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $U\\{0\\}^\\perp=U\\mathrm{H}$，$(U\\{0\\})^\\perp=\\{0\\}^\\perp=\\mathrm{H}$ より全射．$\\mathrm{H}\\ne\\{0\\}$ なら $U\\ne O$．　(2) $A=\\{x\\}$ として $x\\perp y\\Rightarrow Ux\\perp Uy$．直交する単位ベクトル $e,f$ では $e+f\\perp e-f$ なので $0=(U(e+f),U(e-f))=\\|Ue\\|^2-\\|Uf\\|^2$．任意の単位ベクトル $x,y$ は両方に直交する単位ベクトル（$\\dim\\ge3$ の場合）を介するか，2 次元なら直交する単位ベクトルの組を経由して比較でき，$\\|Ux\\|=\\|Uy\\|$．よって $\\|Ux\\|=c\\|x\\|$，全射なので $c>0$，$W=U/c$ はユニタリ．　(3) $cWA^\\perp=WA^\\perp=(WA)^\\perp=(cWA)^\\perp$．$S\\{0\\}^\\perp=\\mathcal{R}(S)\\ne\\mathrm{H}$．"
+   "tex": "(1) 証明 (2) $U=cV$（$c\\ge0$，$V$ は等長な線形写像） (3) $U=cW$（$c>0$，$W$ はユニタリ作用素） (4) そのような $A$ はない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "直交性を保つ線形写像は等距離作用素のスカラー倍．"
+    "tex": "(1) 包含が成り立つとし，$x\\perp y$ とする．$A=\\{y\\}$ とすると，$x\\in A^\\perp$ なので，$Ux\\in U(A)^\\perp$，すなわち $Ux\\perp Uy$ である．逆に，直交性が保たれるとし，$x\\in A^\\perp$ とする．すべての $y\\in A$ で $x\\perp y$ なので $Ux\\perp Uy$ で，$Ux\\in U(A)^\\perp$ である．\n\n(2) $U$ が (1) の条件をみたすとする．$e,f$ を直交する単位ベクトルとする．$(e+f,e-f)=\\|e\\|^2-\\|f\\|^2=0$ なので，$0=(Ue+Uf,Ue-Uf)$ で，$Ue\\perp Uf$ から $\\|Ue\\|=\\|Uf\\|$ である．\n\n単位ベクトル $x,y$ に対し，$\\|Ux\\|=\\|Uy\\|$ を示す．$x,y$ が1次従属なら明らかである．1次独立なら，$x,y$ の張る2次元の部分空間の正規直交基底 $e,f$ をとり，$x=\\alpha e+\\beta f$，$|\\alpha|^2+|\\beta|^2=1$ とする．$Ue\\perp Uf$ と $\\|Ue\\|=\\|Uf\\|$ から\n\\[\\|Ux\\|^2=|\\alpha|^2\\|Ue\\|^2+|\\beta|^2\\|Uf\\|^2=\\|Ue\\|^2\\]\nで，$y$ についても同じなので，$\\|Ux\\|=\\|Uy\\|$ である．\n\nこの共通の値を $c$ とすると，すべての $x$ で $\\|Ux\\|=c\\|x\\|$ である．$c>0$ なら，$V=\\frac1cU$ は等長で，$c=0$ なら $U=0$ である．よって，$\\boldsymbol{U=cV}$（$\\boldsymbol{c\\ge0}$，$\\boldsymbol V$ \\textbf{は等長な線形写像}）である．逆に，等長な線形写像は，偏極等式から内積を保つので，$(Ux,Uy)=c^2(x,y)$ で，(1) の条件をみたす．\n\n(3) $U$ が条件をみたすなら，(2) から $U=cV$ である．$A=\\{0\\}$ とすると，$U(H)=\\{0\\}^\\perp=H$ なので，$U$ は全射で，$H\\ne\\{0\\}$ から $c>0$ である．$V$ は全射で等長なので，ユニタリ作用素である．\n\n逆に，$U=cW$（$c>0$，$W$ はユニタリ）とする．(1) から $U(A^\\perp)\\subset U(A)^\\perp$ である．$z\\in U(A)^\\perp$ とすると，$U$ は全射なので $z=Ux$ と書けて，すべての $y\\in A$ で $0=(Ux,Uy)=c^2(x,y)$ なので，$x\\in A^\\perp$，$z\\in U(A^\\perp)$ である．よって，求めるものは $\\boldsymbol{U=cW}$（$\\boldsymbol{c>0}$，$\\boldsymbol W$ \\textbf{はユニタリ作用素}）である．\n\n(4) $e_1=(1,0,0,\\dots)$ とする．$S$ の像の元の第1成分は $0$ なので，どの $A$ についても，$e_1\\in S(A)^\\perp$，$e_1\\notin S(A^\\perp)$ である．よって，$S(A^\\perp)=S(A)^\\perp$ となる $A$ は\\textbf{ない}．"
    }
   ],
   "idea": {
-   "tex": "直交性を保つ線形写像は等距離作用素のスカラー倍．"
+   "tex": "(2) では，直交する単位ベクトル $e,f$ について $e+f\\perp e-f$ を使い，$\\|Ue\\|=\\|Uf\\|$ を示す．一般の2つの単位ベクトルは，それらを含む2次元の部分空間の正規直交基底で表す．"
   },
   "methods": [],
   "tags": [

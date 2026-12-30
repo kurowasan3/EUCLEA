@@ -2645,23 +2645,23 @@
   "field": "AL-08",
   "level": 4,
   "minutes": 35,
-  "theme": "既約優対角行列の正則性（タウスキーの定理）",
-  "topic": "既約優対角行列の正則性（タウスキーの定理）",
+  "theme": "既約な行列の優対角性と正則性",
+  "topic": "既約な行列の優対角性と正則性",
   "statement": {
-   "tex": "$A=(a_{ij})$ を $n$ 次複素行列とする．\n\\begin{enumerate}\n  \\item $|a_{ii}|\\geqq\\sum_{j\\ne i}|a_{ij}|$（全ての $i$）だけでは $A$ が正則とは限らない例を挙げよ．\n  \\item さらに少なくとも1つの $i$ で真の不等号が成り立ち，$A$ が既約（有向グラフ $i\\to j\\ (a_{ij}\\ne0)$ が強連結）ならば $A$ は正則であることを示せ．\n\\end{enumerate}"
+   "tex": "$A=(a_{ij})$ を $n$ 次複素正方行列とし，$R_i=\\displaystyle\\sum_{j\\ne i}|a_{ij}|$ とおく．頂点を $1,\\dots,n$ とし，$i\\ne j$，$a_{ij}\\ne0$ のとき $i$ から $j$ への辺をひいた有向グラフで，どの頂点からどの頂点へも辺をたどって行けるとき，$A$ は既約であるという．すべての $i$ で $|a_{ii}|\\ge R_i$ が成り立つという条件を (W) とする．\n\\begin{enumerate}\n\\item 条件 (W) をみたすが，正則でない2次の行列で，成分がすべて $0$ でないものを挙げよ．\n\\item $A$ は既約で，条件 (W) をみたすとする．ある $i$ で $|a_{ii}|>R_i$ なら，$A$ は正則であることを示せ．\n\\item $A$ は既約で，条件 (W) をみたすとする．$A$ の核の次元は $1$ 以下であることを示せ．\n\\item $A$ は既約とし，$A$ の固有値 $\\lambda$ が，どの $i$ についても $|\\lambda-a_{ii}|\\ge R_i$ をみたすとする．すべての $i$ で $|\\lambda-a_{ii}|=R_i$ であることを示せ．また，$n\\ge2$ とし，対角成分が $2$，$|i-j|=1$ のとき $a_{ij}=-1$，それ以外の成分が $0$ である行列の固有値は，すべて $0<\\lambda<4$ をみたすことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$　(2) 証明"
+   "tex": "(1) 例：$\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ (2)(3)(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(2) $Ax=0$，$x\\ne0$ とし $|x_k|=\\max|x_i|$ となる $k$ の集合を $S$ とする．$k\\in S$ で $|a_{kk}||x_k|\\leqq\\sum_{j\\ne k}|a_{kj}||x_j|\\leqq\\sum_{j\\ne k}|a_{kj}||x_k|$．仮定と合わせ等号で，$a_{kj}\\ne0$ なら $|x_j|=|x_k|$ すなわち $j\\in S$．強連結性から $S=\\{1,\\dots,n\\}$．しかし真の不等号の行 $i$ で $|a_{ii}||x_i|>\\sum|a_{ij}||x_i|\\geqq|\\sum_{j\\ne i}a_{ij}x_j|=|a_{ii}x_i|$ となり矛盾．"
+    "tex": "(1) $\\boldsymbol{\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}}$ は，$|a_{ii}|=1=R_i$ をみたし，行列式は $0$ である．\n\n次のことを示す．$A$ は既約で，(W) をみたし，$A\\mathbf x=\\mathbf0$，$\\mathbf x=(x_1,\\dots,x_n)\\ne\\mathbf0$ とすると，$|x_1|=\\dots=|x_n|$ で，すべての $i$ で $|a_{ii}|=R_i$ である．$\\cdots(*)$\n\n$\\mu=\\max|x_i|>0$ とし，$S=\\{i\\mid|x_i|=\\mu\\}$ とする．$k\\in S$ のとき，$a_{kk}x_k=-\\sum_{j\\ne k}a_{kj}x_j$ から\n\\[|a_{kk}|\\mu\\le\\sum_{j\\ne k}|a_{kj}||x_j|\\le R_k\\mu\\le|a_{kk}|\\mu\\]\nなので，すべて等号である．よって，$|a_{kk}|=R_k$ で，$\\sum_{j\\ne k}|a_{kj}|(\\mu-|x_j|)=0$ の各項は $0$ 以上だから，$a_{kj}\\ne0$ なら $|x_j|=\\mu$，すなわち $j\\in S$ である．$S$ は空でなく，$S$ の頂点から出る辺の行き先は $S$ に属するので，既約であることから $S=\\{1,\\dots,n\\}$ である．よって $(*)$ が成り立つ．\n\n(2) $A$ が正則でないなら，$A\\mathbf x=\\mathbf0$ となる $\\mathbf x\\ne\\mathbf0$ があり，$(*)$ から，すべての $i$ で $|a_{ii}|=R_i$ となって，仮定に反する．\n\n(3) 核の次元が $2$ 以上なら，核の1次独立な $\\mathbf x,\\mathbf y$ をとり，$y_1\\mathbf x-x_1\\mathbf y$ を考える．$(*)$ から $x_1\\ne0$ なので，これは $\\mathbf0$ でない核の元で，第1成分は $0$ である．$(*)$ からすべての成分が $0$ となって矛盾する．\n\n(4) $B=A-\\lambda E$ とする．対角成分以外は $A$ と等しいので，$B$ は既約で，$B$ の $R_i$ は $A$ と同じである．仮定から $B$ は (W) をみたし，$\\lambda$ は固有値なので $B$ は正則でない．$(*)$ から，すべての $i$ で $|a_{ii}-\\lambda|=R_i$ である．\n\n後半の行列は，$i$ と $i+1$ の間に両方向の辺があるので既約で，実対称なので固有値は実数である．$R_1=R_n=1$ で，ほかの $R_i$ は $2$ である．固有値 $\\lambda$ が $\\lambda\\le0$ または $\\lambda\\ge4$ なら，$|\\lambda-2|\\ge2\\ge R_i$ がすべての $i$ で成り立つので，前半から $|\\lambda-2|=R_1=1$ となって矛盾する．よって，$0<\\lambda<4$ である．"
    }
   ],
   "idea": {
-   "tex": "(2) $Ax=0$，$x\\ne0$ とし $|x_k|=\\max|x_i|$ となる $k$ の集合を $S$ とする．$k\\in S$ で $|a_{kk}||x_k|\\leqq\\sum_{j\\ne k}|a_{kj}||x_j|\\leqq\\sum_{j\\ne k}|a_{kj}||x_k|$．仮定と合わせ等号で，$a_{kj}\\ne0$ なら $|x_j|=|x_k|$ すなわち $j\\in S$．強連結性から $S=\\{1,\\dots,n\\}$．しかし真の不等号の行 $i$ で $|a_{ii}||x_i|>\\sum|a_{ij}||x_i|\\geqq|\\sum_{j\\ne i}a_{ij}x_j|=|a_{ii}x_i|$ となり矛盾．"
+   "tex": "$A\\mathbf x=\\mathbf0$，$\\mathbf x\\ne\\mathbf0$ のとき，成分の絶対値が最大である番号の集合を考え，それが辺をたどって広がることを示す．(4) では，$A-\\lambda E$ を考える．"
   },
   "methods": [],
   "tags": [

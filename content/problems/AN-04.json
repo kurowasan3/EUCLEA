@@ -4795,23 +4795,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 45,
-  "theme": "$e^{\\lambda z}$（相異なる $\\lambda$）の $\\mathbb C(z)$ 上の線形独立性と，$e^z,e^{\\sqrt2z}$ の代数的独立性",
-  "topic": "$e^{\\lambda z}$（相異なる $\\lambda$）の $\\mathbb C(z)$ 上の線形独立性と，$e^z,e^{\\sqrt2z}$ の代数的独立性",
+  "theme": "指数関数の有理関数体上の独立性",
+  "topic": "指数関数の有理関数体上の独立性",
   "statement": {
-   "tex": "$\\mathbb C$ 上の有理型関数のなす体を $\\mathcal M$ とし，$\\mathbb C(z)\\subset\\mathcal M$ とみる．\n\\begin{enumerate}\n  \\item 相異なる複素数 $\\lambda_1,\\dots,\\lambda_k$ に対し $e^{\\lambda_1z},\\dots,e^{\\lambda_kz}$ は $\\mathbb C(z)$ 上線形独立であることを示せ．\n  \\item (1) から $e^z$ が $\\mathbb C(z)$ 上超越的であることを導け．\n  \\item $e^z$ と $e^{\\sqrt2z}$ は $\\mathbb C(z)$ 上代数的独立であることを示せ．\n\\end{enumerate}"
+   "tex": "複素平面の全体で有理型な関数のなす体を $\\mathcal M$ とし，有理関数の全体 $\\mathbb C(z)$ をその部分体とみる．$f_1,\\dots,f_k\\in\\mathcal M$ が $\\mathbb C(z)$ 上代数的に独立であるとは，$\\mathbb C(z)$ の元を係数とする $k$ 変数の多項式 $P\\ne0$ で，$P(f_1,\\dots,f_k)=0$ となるものがないことをいう．\n\\begin{enumerate}\n\\item $h$ を多項式とし，$0$ でない有理関数 $r$ が $r^\\prime=hr$ をみたすとする．$h=0$ であることを示せ．\n\\item $g_1,\\dots,g_k$ を多項式とし，$i\\ne j$ なら $g_i-g_j$ は定数でないとする．$e^{g_1},\\dots,e^{g_k}$ は $\\mathbb C(z)$ 上1次独立であることを示せ．\n\\item $\\lambda_1,\\dots,\\lambda_k$ を複素数とする．$e^{\\lambda_1z},\\dots,e^{\\lambda_kz}$ が $\\mathbb C(z)$ 上代数的に独立であるための，$\\lambda_1,\\dots,\\lambda_k$ の条件を求めよ．\n\\item $\\sin z$ と $\\sin\\sqrt2z$ は $\\mathbb C(z)$ 上代数的に独立であることを示せ．また，$\\sin z$ と $\\sin2z$ は $\\mathbb C(z)$ 上代数的に独立でないことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "証明（(1) は $k$ に関する帰納法，(3) は単項式 $e^{(a+b\\sqrt2)z}$ の指数が相異なることから）"
+   "tex": "(1)(2)(4) 証明 (3) $\\lambda_1,\\dots,\\lambda_k$ が有理数体上1次独立であること"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 分母を払い多項式係数 $\\sum p_j(z)e^{\\lambda_jz}=0$ で $\\sum\\deg p_j$ 最小の非自明関係をとる．$e^{-\\lambda_kz}$ を掛けて $\\deg p_k+1$ 回微分すると $p_k$ の項が消え，他の係数は $(\\lambda_j-\\lambda_k)^{m}p_j+\\cdots$ で次数を保ち非零，より短い関係が得られ矛盾．\n(2) $\\sum_{m}r_m(z)e^{mz}=0$ は $\\lambda=m$ の線形関係．\n(3) $\\sum r_{ab}(z)e^{az}e^{\\sqrt2bz}=\\sum r_{ab}e^{(a+b\\sqrt2)z}$，$\\sqrt2$ が無理数なので指数は相異なる．"
+    "tex": "(1) $r=C\\prod_i(z-c_i)^{m_i}$（$m_i$ は整数）と書くと，$h=\\frac{r'}r=\\sum_i\\frac{m_i}{z-c_i}$ で，$|z|\\to\\infty$ のとき $0$ に近づく．$h$ は多項式なので，$h=0$ である．\n\n(2) 自明でない関係式があるとし，$0$ でない係数の個数が最小のものをとる．番号をつけ直して，$\\sum_{j=1}^lr_je^{g_j}=0$，$r_j\\ne0$ とする．$e^{g_1}\\ne0$ なので，$l\\ge2$ である．$r_le^{g_l}$ で割り，$h_j=g_j-g_l$，$s_j=\\frac{r_j}{r_l}$ とすると\n\\[\\sum_{j=1}^{l-1}s_je^{h_j}+1=0,\\qquad\\sum_{j=1}^{l-1}(s_j'+s_jh_j')e^{h_j}=0\\]\nである（2つ目は微分したもの）．2つ目に $e^{g_l}$ を掛けると，$e^{g_1},\\dots,e^{g_{l-1}}$ の関係式になり，係数の個数の最小性から，すべての係数は $0$ である．とくに $s_1'=-h_1's_1$，$s_1\\ne0$ なので，(1) から $h_1'=0$ で，$g_1-g_l$ は定数となって矛盾する．よって，1次独立である．\n\n(3) 条件は，$\\boldsymbol{\\lambda_1,\\dots,\\lambda_k}$ \\textbf{が有理数体上1次独立であること}である．\n\n1次独立であるとする．$P=\\sum_{\\mathbf n}r_{\\mathbf n}X_1^{n_1}\\cdots X_k^{n_k}$（$\\mathbf n=(n_1,\\dots,n_k)$，$r_{\\mathbf n}\\in\\mathbb C(z)$）とすると\n\\[P(e^{\\lambda_1z},\\dots,e^{\\lambda_kz})=\\sum_{\\mathbf n}r_{\\mathbf n}e^{(n_1\\lambda_1+\\dots+n_k\\lambda_k)z}\\]\nで，異なる $\\mathbf n$ に対する $n_1\\lambda_1+\\dots+n_k\\lambda_k$ は異なる．(2) から，左辺が $0$ なら，すべての $r_{\\mathbf n}=0$，$P=0$ である．\n\n1次独立でないとする．すべてが $0$ ではない整数 $n_1,\\dots,n_k$ で，$\\sum n_j\\lambda_j=0$ となるものがある．$n_j>0$ の項と $n_j<0$ の項を分けると，$\\prod_{n_j>0}(e^{\\lambda_jz})^{n_j}=\\prod_{n_j<0}(e^{\\lambda_jz})^{-n_j}$ である．$\\prod_{n_j>0}X_j^{n_j}-\\prod_{n_j<0}X_j^{-n_j}$ は $0$ でない多項式なので，代数的に独立でない．\n\n(4) $u=e^{iz}$，$v=e^{i\\sqrt2z}$ とする．$i,i\\sqrt2$ は有理数体上1次独立なので，(3) から，$u,v$ は $\\mathbb C(z)$ 上代数的に独立で，$\\mathbb C(z)(u,v)$ の $\\mathbb C(z)$ 上の超越次数は $2$ である．$\\sin z=\\frac1{2i}(u-u^{-1})$ から，$u$ は $u^2-2i(\\sin z)u-1=0$ をみたすので，$\\mathbb C(z)(\\sin z)$ 上代数的である．同じように，$v$ は $\\mathbb C(z)(\\sin\\sqrt2z)$ 上代数的である．$\\sin z,\\sin\\sqrt2z$ が代数的に独立でないなら，$L=\\mathbb C(z)(\\sin z,\\sin\\sqrt2z)$ の超越次数は $1$ 以下で，$L$ 上代数的な $u,v$ を加えた体の超越次数も $1$ 以下となって矛盾する．よって，代数的に独立である．\n\n$\\sin^22z=4\\sin^2z\\,(1-\\sin^2z)$ なので，$P(X,Y)=Y^2-4X^2(1-X^2)\\ne0$ について $P(\\sin z,\\sin2z)=0$ で，代数的に独立でない．"
    }
   ],
   "idea": {
-   "tex": "(1) 分母を払い多項式係数 $\\sum p_j(z)e^{\\lambda_jz}=0$ で $\\sum\\deg p_j$ 最小の非自明関係をとる．$e^{-\\lambda_kz}$ を掛けて $\\deg p_k+1$ 回微分すると $p_k$ の項が消え，他の係数は $(\\lambda_j-\\lambda_k)^{m}p_j+\\cdots$ で次数を保ち非零，より短い関係が得られ矛盾．\n(2) $\\sum_{m}r_m(z)e^{mz}=0$ は $\\lambda=m$ の線形関係．\n(3) $\\sum r_{ab}(z)e^{az}e^{\\sqrt2bz}=\\sum r_{ab}e^{(a+b\\sqrt2)z}$，$\\sqrt2$ が無理数なので指数は相異なる．"
+   "tex": "(1) では，$|z|\\to\\infty$ のときの $\\dfrac{r^\\prime}r$ を調べる．(2) では，項の個数が最小の関係式をとり，1つの項を $1$ にしてから微分する．(4) では，超越次数を比べる．"
   },
   "methods": [],
   "tags": [
@@ -7615,23 +7615,23 @@
   "field": "AN-04",
   "level": 4,
   "minutes": 35,
-  "theme": "楕円関数の零点・極の関係と ℘' の零点",
-  "topic": "楕円関数の零点・極の関係と ℘' の零点",
+  "theme": "楕円関数の零点と極，$\\wp$ の微分方程式",
+  "topic": "楕円関数の零点と極，$\\wp$ の微分方程式",
   "statement": {
-   "tex": "$\\Lambda$ を格子，$f$ を $\\Lambda$ に関する楕円関数とする．\n\\begin{enumerate}\n\\item 基本平行四辺形内の極の位数の和を $m\\ge1$ とするとき，任意の $c$ について $f-c$ の零点の個数も $m$ であることを示せ．\n\\item 零点 $a_i$ と極 $b_i$（重複込み）について $\\sum a_i-\\sum b_i\\in\\Lambda$ を示せ．\n\\item ワイエルシュトラスの $\\wp'$ の零点が 3 つの半周期 $\\omega_1/2,\\omega_2/2,(\\omega_1+\\omega_2)/2$ で，いずれも単純であることを示せ．\n\\end{enumerate}"
+   "tex": "$\\omega_1,\\omega_2$ を $\\mathbb R$ 上1次独立な複素数とし，$\\Lambda=\\{m\\omega_1+n\\omega_2\\mid m,n\\in\\mathbb Z\\}$ とする．$\\Lambda$ の元を周期とする，$\\mathbb C$ 上の有理型関数を楕円関数という．$z$ と $w$ は，$z-w\\in\\Lambda$ のとき同じ点とみなし，零点と極の個数は，このようにみなした異なる点について，重複度を含めて数える．$\\wp$ を，$\\Lambda$ の点だけに極をもつ偶関数の楕円関数で，$\\wp(z)-\\dfrac1{z^2}$ が $z=0$ の近くで正則なものとする（ワイエルシュトラスの $\\wp$ 関数）．正則な楕円関数は定数であることを用いてよい．\n\\begin{enumerate}\n\\item $f$ を定数でない楕円関数とし，極の個数を $m$ とする．どの $c\\in\\mathbb C$ についても，$f-c$ の零点の個数は $m$ であることを示せ．\n\\item (1) の $f$ の零点を $a_1,\\dots,a_m$，極を $b_1,\\dots,b_m$ とする．$\\displaystyle\\sum_{i=1}^ma_i-\\sum_{i=1}^mb_i\\in\\Lambda$ を示せ．\n\\item $\\wp^\\prime$ の零点とその重複度をすべて求めよ．\n\\item (3) で求めた $\\wp^\\prime$ の異なる零点での $\\wp$ の値は，互いに異なることを示し，$(\\wp^\\prime)^2$ を，$\\wp$ とこれらの値で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\frac1{2\\pi i}\\oint\\frac{f'}{f-c}dz=0$（周期性で対辺が打ち消す）．　(2) $\\frac1{2\\pi i}\\oint z\\frac{f'}{f}dz$ を計算すると周期の整数結合になる．　(3) $\\wp'$ は奇関数で $\\wp'(\\omega/2)=-\\wp'(-\\omega/2)=-\\wp'(\\omega/2)$．$\\wp'$ は 3 位の極 1 つなので零点は 3 個で，3 つの半周期で尽き単純．"
+   "tex": "(1)(2) 証明 (3) $\\dfrac{\\omega_1}2,\\dfrac{\\omega_2}2,\\dfrac{\\omega_1+\\omega_2}2$，重複度はすべて $1$ (4) 証明，$e_1=\\wp\\left(\\dfrac{\\omega_1}2\\right)$，$e_2=\\wp\\left(\\dfrac{\\omega_2}2\\right)$，$e_3=\\wp\\left(\\dfrac{\\omega_1+\\omega_2}2\\right)$ として，$(\\wp^\\prime)^2=4(\\wp-e_1)(\\wp-e_2)(\\wp-e_3)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "偏角原理を周期平行四辺形で使うと周期性で境界積分が消える．"
+    "tex": "$\\omega_1,\\omega_2$ の順序を必要なら入れ替えて，$a,\\,a+\\omega_1,\\,a+\\omega_1+\\omega_2,\\,a+\\omega_2$ がこの順に正の向きに並ぶ平行四辺形 $\\Pi$ を考える．考える関数の零点と極は，$\\Pi$ に有限個しかないので，周の上に零点も極もないように $a$ を選べる．\n\n(1) $\\frac{f'}{f-c}$ は $\\Lambda$ の元を周期とするので，$\\Pi$ の向かい合う辺の上の積分は，向きが逆で打ち消し合い，周に沿う積分は $0$ である．偏角の原理から，$\\Pi$ の内部の $f-c$ の零点の個数と極の個数は等しい．$f-c$ の極は $f$ の極と一致し，個数は $m$ なので，零点の個数も $m$ である．\n\n(2) 零点と極を，$\\Lambda$ の元を加えて $\\Pi$ の内部にとり直しても，差は $\\Lambda$ の元だけ変わるので，結論に影響しない．留数定理から\n\\[\\frac1{2\\pi i}\\int_{\\partial\\Pi}z\\frac{f'(z)}{f(z)}dz=\\sum a_i-\\sum b_i\\]\nである．$a$ から $a+\\omega_1$ への辺と，$a+\\omega_1+\\omega_2$ から $a+\\omega_2$ への辺の積分の和は，周期性から\n\\[\\int_a^{a+\\omega_1}\\{z-(z+\\omega_2)\\}\\frac{f'(z)}{f(z)}dz=-\\omega_2\\int_a^{a+\\omega_1}\\frac{f'(z)}{f(z)}dz\\]\nである．$f(a+\\omega_1)=f(a)$ なので，右辺の積分は，$\\log f$ の変化量で，$2\\pi i$ の整数倍である．残りの2辺の和も，同じように $\\omega_1$ と $2\\pi i$ の整数倍の積である．よって，$\\sum a_i-\\sum b_i\\in\\Lambda$ である．\n\n(3) $\\wp'$ は奇関数で，極は $\\Lambda$ の点だけで，$z=0$ で $-\\frac2{z^3}$ が主要部なので，極の個数は $3$ である．(1) から，零点の個数は $3$ である．$\\omega\\in\\Lambda$，$\\frac\\omega2\\notin\\Lambda$ のとき，$\\wp'$ は $\\frac\\omega2$ で正則で，$\\wp'\\left(\\frac\\omega2\\right)=\\wp'\\left(\\frac\\omega2-\\omega\\right)=\\wp'\\left(-\\frac\\omega2\\right)=-\\wp'\\left(\\frac\\omega2\\right)$ なので，$\\wp'\\left(\\frac\\omega2\\right)=0$ である．$\\frac{\\omega_1}2,\\frac{\\omega_2}2,\\frac{\\omega_1+\\omega_2}2$ は互いに異なる点なので，これで零点は尽きている．よって，零点は $\\boldsymbol{\\frac{\\omega_1}2,\\frac{\\omega_2}2,\\frac{\\omega_1+\\omega_2}2}$ で，\\textbf{重複度はすべて 1} である．\n\n(4) (3) の3点を，順に $w_1,w_2,w_3$ とし，$e_i=\\wp(w_i)$ とする．$\\wp$ の極の個数は $2$ なので，$\\wp-e_i$ の零点の個数は $2$ である．$\\wp(w_i)-e_i=0$，$\\wp'(w_i)=0$ なので，$w_i$ は重複度 $2$ 以上の零点で，$\\wp-e_i$ の零点は，重複度 $2$ の $w_i$ だけである．$i\\ne j$ で $e_i=e_j$ なら，$w_j$ も $\\wp-e_i$ の零点となって矛盾するので，$e_1,e_2,e_3$ は互いに異なる．\n\n$(\\wp')^2$ と $(\\wp-e_1)(\\wp-e_2)(\\wp-e_3)$ は，どちらも，$w_1,w_2,w_3$ に重複度 $2$ の零点，$z=0$ に $6$ 位の極をもち，ほかに零点も極もない．よって，比は正則な楕円関数で，定数である．$z\\to0$ のとき，$z^6(\\wp')^2\\to4$，$z^6(\\wp-e_1)(\\wp-e_2)(\\wp-e_3)\\to1$ なので\n\\[\\boldsymbol{(\\wp')^2=4(\\wp-e_1)(\\wp-e_2)(\\wp-e_3)}.\\]"
    }
   ],
   "idea": {
-   "tex": "偏角原理を周期平行四辺形で使うと周期性で境界積分が消える．"
+   "tex": "(1)(2) では，平行四辺形の周に沿って，$\\dfrac{f^\\prime}{f-c}$ と $z\\dfrac{f^\\prime}f$ を積分する．(4) では，$\\wp^\\prime$ の零点での $\\wp$ の値を $e_i$ とし，$\\wp-e_i$ の零点の個数を (1) で求め，$(\\wp^\\prime)^2$ と $\\wp-e_i$ の積の比を考える．"
   },
   "methods": [],
   "tags": [
