@@ -80,8 +80,23 @@ export function validateRich(doc, opts = {}) {
     else if (AI_NAMES.test(rv.reviewer)) E(`review.reviewer に AI を書けません：${rv.reviewer}`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(rv.reviewed || '')) E('reviewed には review.reviewed（確認した日 YYYY-MM-DD）が要ります');
   } else if (rv.reviewer || rv.reviewed) E('draft なのに reviewer・reviewed が書いてあります');
-  // objects
-  const objects = doc.objects || {};
+  validateObjects(doc.objects || {}, E);
+  // checks（中身の計算はテストで。ここでは形だけ）
+  const checkIds = new Set();
+  for (const c of doc.checks || []) {
+    if (!c.id) { E('checks に id のないものがあります'); continue; }
+    if (checkIds.has(c.id)) E(`checks の id が重複：${c.id}`);
+    checkIds.add(c.id);
+    if (!c.type) E(`checks.${c.id} に type がありません`);
+    if (!c.claim) W(`checks.${c.id} に claim（何を確かめるか）がありません`);
+  }
+  const bl = validateBlocks(doc, opts, { checkIds });
+  errors.push(...bl.errors); warnings.push(...bl.warnings);
+  return { ok: errors.length === 0, errors, warnings };
+}
+
+// objects（関数・行列などの名前つきの対象）の検査。リッチ解説と講義で共通
+export function validateObjects(objects, E) {
   for (const [k, o] of Object.entries(objects)) {
     if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(k)) E(`objects の名前「${k}」は英字で始めます`);
     try {
@@ -95,15 +110,22 @@ export function validateRich(doc, opts = {}) {
       } else E(`objects.${k} の type「${o.type}」は使えません`);
     } catch (e) { E(`objects.${k} を読めません：${e.message}`); }
   }
-  // checks（中身の計算はテストで。ここでは形だけ）
-  const checkIds = new Set();
-  for (const c of doc.checks || []) {
-    if (!c.id) { E('checks に id のないものがあります'); continue; }
-    if (checkIds.has(c.id)) E(`checks の id が重複：${c.id}`);
-    checkIds.add(c.id);
-    if (!c.type) E(`checks.${c.id} に type がありません`);
-    if (!c.claim) W(`checks.${c.id} に claim（何を確かめるか）がありません`);
-  }
+}
+
+// ブロックの検査（リッチ解説と講義で共通。講義は js/lecture.js から種類・見出しの段・問題の ID の決まりを変えて呼ぶ）
+//   spec.types：ブロックの種類 → 必須の項目（既定はリッチ解説の BLOCK_TYPES）
+//   spec.sections：段（section）を検査するか（リッチ解説だけ）
+//   spec.headingLevels：見出しの level（リッチ解説は問題の画面の中なので 3・4）
+//   spec.problemId(id)：問題 ID として正しいか（既定は ID の形だけ）
+//   spec.extra(b, at, E, W)：種類ごとの追加の検査
+//   spec.checkIds：検算の ID（{{ck:}} の参照先）
+export function validateBlocks(doc, opts = {}, spec = {}) {
+  const errors = [], warnings = [];
+  const E = (m) => errors.push(m), W = (m) => warnings.push(m);
+  const types = spec.types || BLOCK_TYPES, useSections = spec.sections !== false, levels = spec.headingLevels || [3, 4];
+  const isProblem = spec.problemId || ((p) => PROBLEM_ID.test(p));
+  const checkIds = spec.checkIds || new Set();
+  const objects = doc.objects || {};
   // blocks
   const ids = new Set(), labels = new Set(), thms = new Set();
   let lastSec = -1;
@@ -114,18 +136,20 @@ export function validateRich(doc, opts = {}) {
     if (!b.id || !/^[A-Za-z0-9_\-]+$/.test(b.id)) E(`${at} の id がないか、使えない文字があります`);
     else if (ids.has(b.id)) E(`${at} の id が重複しています`);
     ids.add(b.id);
-    const need = BLOCK_TYPES[b.type];
+    const need = types[b.type];
     if (!need) { E(`${at} の type「${b.type}」は使えません`); continue; }
     for (const k of need) if (b[k] == null || (Array.isArray(b[k]) && !b[k].length)) E(`${at}（${b.type}）に ${k} がありません`);
-    const sec = SECTION_OF[b.section];
-    if (!sec) E(`${at} の section「${b.section}」は使えません`);
-    else { if (sec.i < lastSec) E(`${at}：段（section）の順が戻っています（${b.section}）`); lastSec = Math.max(lastSec, sec.i); }
+    if (useSections) {
+      const sec = SECTION_OF[b.section];
+      if (!sec) E(`${at} の section「${b.section}」は使えません`);
+      else { if (sec.i < lastSec) E(`${at}：段（section）の順が戻っています（${b.section}）`); lastSec = Math.max(lastSec, sec.i); }
+    }
     for (const k of ['concepts', 'problems', 'uses']) if (b[k] != null && !Array.isArray(b[k])) E(`${at} の ${k} は配列`);
-    for (const p of b.problems || []) if (!PROBLEM_ID.test(p)) E(`${at} の problems に問題IDでないもの：${p}`);
+    for (const p of b.problems || []) if (!isProblem(p)) E(`${at} の problems に問題IDでないもの：${p}`);
     if (b.type === 'equation') { if (labels.has(b.label)) E(`${at} の式ラベルが重複：${b.label}`); labels.add(b.label); }
     if (b.type === 'theorem') { if (b.kind && !THEOREM_KINDS[b.kind]) E(`${at} の kind「${b.kind}」は使えません`); if (b.ref) thms.add(b.ref); }
     if (b.type === 'callout' && b.kind && !CALLOUT_KINDS[b.kind]) E(`${at} の kind「${b.kind}」は使えません`);
-    if (b.type === 'heading' && b.level != null && ![3, 4].includes(b.level)) E(`${at} の level は 3 か 4`);
+    if (b.type === 'heading' && b.level != null && !levels.includes(b.level)) E(`${at} の level は ${levels.join(' か ')}`);
     if (b.type === 'derivation') for (const [j, s] of (b.steps || []).entries()) if (!s.tex) E(`${at} の steps[${j}] に tex がありません`);
     if (b.type === 'proof' && !b.text && !(b.steps || []).length) E(`${at}（proof）に text か steps が要ります`);
     if (b.type === 'table') { const w = (b.head || b.rows[0] || []).length; for (const r of b.rows || []) if (!Array.isArray(r) || r.length !== w) E(`${at} の表の列の数がそろっていません`); }
@@ -142,6 +166,7 @@ export function validateRich(doc, opts = {}) {
     }
     for (const s of textsOf(b)) if (unbalancedDollar(s)) E(`${at} の文に閉じていない $ があります`);
     for (const t of [b.tex, ...(b.steps || []).map(s => s.tex)]) if (typeof t === 'string' && /\$/.test(t)) E(`${at} の tex に $ を書かないでください（数式の中です）`);
+    if (spec.extra) spec.extra(b, at, E, W);
   }
   // 参照の解決
   for (const b of doc.blocks || []) for (const s of textsOf(b)) for (const m of s.matchAll(REF)) {
@@ -161,7 +186,7 @@ export function validateRich(doc, opts = {}) {
   }
   for (const b of doc.blocks || []) if (b.kb != null && b.type !== 'theorem') E(`${b.id}：kb は定理ブロック（theorem）だけに書けます`);
   for (const b of doc.blocks || []) for (const u of b.uses || []) if (!ids.has(u) && !checkIds.has(u) && !thms.has(u)) E(`${b.id} の uses「${u}」に当たるものがありません`);
-  return { ok: errors.length === 0, errors, warnings };
+  return { errors, warnings, ids, labels, thms };
 }
 
 // ---------------------------------------------------------------- HTML
