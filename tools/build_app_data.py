@@ -400,7 +400,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     # 数学知識体系（data/kb.json）：content/knowledge の概念・定理・問題との関係（euclea.kb/2）。中身の検査（関係・循環・証明の段・仮定の参照・検算）は node のテスト（tests/kb.test.mjs）
     kb = {'schema': 'euclea.kb/2', 'dataVersion': version, 'concepts': [], 'theorems': [], 'links': []}
     kdir = content / 'knowledge'
-    for name, key in (('concepts', 'records'), ('theorems', 'records'), ('problem-links', 'links')):
+    # 例・反例（examples.json、x.…）と比較（comparisons.json、m.…）は Phase 2a で足した独立の記録（docs/design/LEARNING_SYSTEM_DESIGN.md §5）。ファイルがあるときだけ入れる
+    for name, key in (('concepts', 'records'), ('theorems', 'records'), ('problem-links', 'links'), ('examples', 'records'), ('comparisons', 'records')):
         f = kdir / f'{name}.json'
         if not f.exists():
             continue
@@ -408,7 +409,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         if d.get('schema') != 'euclea.kb/2':
             raise SystemExit(f'{f.name}: schema が euclea.kb/2 ではありません')
         kb['links' if name == 'problem-links' else name] = d[key]
-    kids = [r['id'] for r in kb['concepts'] + kb['theorems']]
+    kids = [r['id'] for r in kb['concepts'] + kb['theorems'] + kb.get('examples', []) + kb.get('comparisons', [])]
     if len(kids) != len(set(kids)):
         raise SystemExit('knowledge: ID が重複しています')
     for l in kb['links']:

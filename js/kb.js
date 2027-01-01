@@ -115,7 +115,9 @@ export function indexKB(kb0) {
   for (const r of all) for (const f of r.former || []) if (!byId.has(f)) former.set(f, r.id);
   const resolve = (id) => byId.get(id) || (former.has(id) ? byId.get(former.get(id)) : null);
   const links = kb.links || [];
-  return { kb, all, byId, former, resolve, links, concepts: all.filter(r => r.type === 'concept'), theorems: all.filter(r => r.type === 'theorem') };
+  const K = { kb, all, byId, former, resolve, links, concepts: all.filter(r => r.type === 'concept'), theorems: all.filter(r => r.type === 'theorem') };
+  indexItems(K, kb);
+  return K;
 }
 // 証明の依存（証明の段の uses の和）
 export function proofRequires(r) {
@@ -525,7 +527,152 @@ export function validateKB(kb0, ctx = {}) {
   }
   // 重複の検査（同じ定理・概念を二重に登録しない）：名前・別名・命題の文
   for (const d of duplicatesOf(K)) E(`重複：${d.what}「${d.value}」が ${d.ids.join('・')} にあります`);
+  // 学習カード・講義のための拡張項目（Phase 2a）。書いてある項目だけを検査する（無ければ何も増えない）
+  const ext = validateExtensions(K, ctx);
+  errors.push(...ext.errors); warnings.push(...ext.warnings);
   return { ok: errors.length === 0, errors, warnings, legacy };
+}
+
+// ---------------------------------------------------------------- 学習カード・講義のための拡張（Phase 2a）
+//   docs/design/LEARNING_SYSTEM_DESIGN.md §5・§11-3。形式は euclea.kb/2 のまま、項目を足すだけ（古い版のアプリは知らない項目を読み飛ばす）。
+//   ・fields・relatedFields・units：分類（content/taxonomy.json の分野・content/syllabus.json の単元）との対応
+//   ・例・反例の ID（x.…）：概念・定理の examples・nonExamples・failures の要素に id を書くか、独立した記録（kb.examples）にする。
+//     講義・カード・証明の練習から参照されるものにだけ付ける（全件に機械的に振らない）
+//   ・比較（m.…、kb.comparisons）：似た概念・定理の違いを観点ごとの表で
+//   ・証明の段の display：段の番号（S#）を含まない表示用の文（並べ替えの練習で、番号から順が分かってしまうのを防ぐ）
+export const ITEM_KINDS = { example: '例', counterexample: '反例' };
+export const ITEM_ROLES = { example: '例', 'non-example': '例でないもの', violates: '仮定が破れる例', boundary: '境界の例' };
+const INLINE_ROLES = { examples: 'example', nonExamples: 'non-example', failures: 'failure' };
+const X_ID = /^x\.(an|sr|la|de)\.[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)*$/;
+const M_ID = /^m\.(an|sr|la|de)\.[a-z0-9][a-z0-9-]*$/;
+const FIELD_KEY = /^[A-Z][A-Z0-9]-\d{2}$/;
+function indexItems(K, kb) {
+  const items = new Map(), comparisons = new Map();
+  for (const r of K.all) for (const [key, role] of Object.entries(INLINE_ROLES)) {
+    for (const x of r[key] || []) if (x && x.id) items.set(x.id, { ...x, type: 'item', inline: true, parent: r.id, role, kind: role === 'example' ? 'example' : 'counterexample', area: r.area, fields: r.fields });
+  }
+  for (const x of kb.examples || []) if (x && x.id && !items.has(x.id)) items.set(x.id, { ...x, type: 'item', inline: false });
+  for (const m of kb.comparisons || []) if (m && m.id) comparisons.set(m.id, { ...m, type: 'comparison' });
+  K.items = items;
+  K.comparisons = comparisons;
+  // 概念・定理・例・反例・比較のどれでも引く（今までの resolve は概念・定理だけのまま。既存の画面・検査の前提を変えない）
+  K.resolveAny = (id) => K.resolve(id) || items.get(id) || comparisons.get(id) || null;
+}
+// 段の本文（text・note）が指す、同じ証明の段の番号（S#）。数式の中・{{t:ID}} の直後（他の定理の中）は除く
+export function stepLabelRefs(step) {
+  const plain = `${step.text || ''} ${step.note || ''}`.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, (m) => ' '.repeat(m.length));
+  const xr = [...plain.matchAll(/\{\{t:([a-z0-9.\-]+)\}\}/g)].map(m => m.index + m[0].length);
+  const out = [];
+  for (const m of plain.matchAll(/(?<![A-Za-z_\\])S(\d+)(?![0-9])/g)) {
+    if (xr.some(end => end <= m.index && m.index - end <= 40)) continue;
+    out.push('S' + m[1]);
+  }
+  return [...new Set(out)];
+}
+// 並べ替えの練習に使えるか：番号を含む段に、番号を含まない表示用の文（display）があること
+export function orderReadiness(r) {
+  const steps = (r.proof && r.proof.steps) || [];
+  const missing = steps.filter(s => stepLabelRefs(s).length && !s.display).map(s => s.id);
+  return { eligible: steps.length >= 3 && !missing.length, missing, steps: steps.length };
+}
+function reviewErrors(at, r, E) {
+  const pv = r.provenance || {};
+  if (!['ai', 'human'].includes(pv.author)) E(`${at}：provenance.author は ai か human`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(pv.created || '')) E(`${at}：provenance.created（YYYY-MM-DD）がありません`);
+  const rv = r.review || {};
+  if (!['draft', 'reviewed'].includes(rv.status)) E(`${at}：review.status は draft か reviewed`);
+  if (rv.status === 'reviewed') {
+    if (!rv.reviewer || AI_NAMES.test(rv.reviewer)) E(`${at}：reviewed には人の確認者（review.reviewer）が要ります。AI は確認者にできません`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rv.reviewed || '')) E(`${at}：reviewed には確認した日（review.reviewed）が要ります`);
+  } else if (rv.reviewer || rv.reviewed) E(`${at}：draft なのに確認者・確認日が書いてあります`);
+}
+// ctx.fieldKeys（分野キーの集合）・ctx.unitField（単元 ID → 分野キー）があれば、それと照合する
+export function validateExtensions(K, ctx = {}) {
+  const errors = [], warnings = [];
+  const E = (m) => errors.push(m), W = (m) => warnings.push(m);
+  const classify = (at, r, required) => {
+    if (r.fields == null) { if (required) E(`${at}：fields（分野）がありません`); }
+    else if (!Array.isArray(r.fields) || !r.fields.length) E(`${at}：fields は分野キーの配列（1 つ以上）`);
+    for (const f of [...(r.fields || []), ...(r.relatedFields || [])]) {
+      if (!FIELD_KEY.test(f)) E(`${at}：分野キー「${f}」の形が正しくありません`);
+      else if (ctx.fieldKeys && !ctx.fieldKeys.has(f)) E(`${at}：分野「${f}」が分類（taxonomy）にありません`);
+    }
+    if (r.relatedFields != null && !Array.isArray(r.relatedFields)) E(`${at}：relatedFields は配列`);
+    for (const f of r.relatedFields || []) if ((r.fields || []).includes(f)) E(`${at}：分野「${f}」が fields と relatedFields の両方にあります`);
+    if (r.units != null && !Array.isArray(r.units)) E(`${at}：units は単元 ID の配列`);
+    for (const u of r.units || []) {
+      if (!/^[A-Z][A-Z0-9]-\d{2}\.u\d{2}$/.test(u)) { E(`${at}：単元 ID「${u}」の形が正しくありません`); continue; }
+      if (ctx.unitField && !ctx.unitField.has(u)) E(`${at}：単元「${u}」が単元表（syllabus）にありません`);
+      else if (ctx.unitField && ![...(r.fields || []), ...(r.relatedFields || [])].includes(ctx.unitField.get(u))) E(`${at}：単元「${u}」の分野が fields・relatedFields にありません`);
+    }
+  };
+  for (const r of K.all) classify(r.id, r, false);
+  // 例・反例の ID（概念・定理の中）と独立した例・反例
+  const seen = new Set(K.all.map(r => r.id));
+  for (const r of K.all) for (const key of Object.keys(INLINE_ROLES)) for (const x of r[key] || []) {
+    if (!x || x.id == null) continue;
+    if (!X_ID.test(x.id)) E(`${r.id}：${key} の id「${x.id}」の形が正しくありません（x.＋分野＋英小文字・数字・ハイフン）`);
+    else if (x.id.split('.')[1] !== r.area) E(`${r.id}：${key} の id「${x.id}」の分野が ${r.area} と違います`);
+    if (seen.has(x.id)) E(`${r.id}：id「${x.id}」が重複しています`);
+    seen.add(x.id);
+  }
+  const kb = K.kb || {};
+  for (const x of kb.examples || []) {
+    const at = (x && x.id) || '(id なし)';
+    if (!x || !X_ID.test(x.id || '')) { E(`${at}：例・反例の id の形が正しくありません`); continue; }
+    if (seen.has(x.id)) E(`${at}：id が重複しています`);
+    seen.add(x.id);
+    if (!ITEM_KINDS[x.kind]) E(`${at}：kind は ${Object.keys(ITEM_KINDS).join('・')}`);
+    if (!x.name) E(`${at}：name がありません`);
+    if (!x.statement) E(`${at}：statement（何の例か・何が成り立つか）がありません`);
+    if (!Array.isArray(x.of) || !x.of.length) E(`${at}：of（どの概念・定理の例か）がありません`);
+    for (const o of x.of || []) {
+      const t = K.resolve(o.id);
+      if (!t) { E(`${at}：of の「${o.id}」が知識体系にありません`); continue; }
+      if (!ITEM_ROLES[o.role]) E(`${at}：of の role は ${Object.keys(ITEM_ROLES).join('・')}`);
+      if (o.role === 'violates') {
+        if (t.type !== 'theorem') E(`${at}：仮定が破れる例（violates）の相手は定理です：${o.id}`);
+        const hs = new Set((t.hypotheses || []).map(h => h.id));
+        if (!Array.isArray(o.hypotheses) || !o.hypotheses.length) E(`${at}：violates には破れる仮定（hypotheses）が要ります`);
+        for (const h of o.hypotheses || []) if (!hs.has(h)) E(`${at}：破れる仮定「${h}」が ${o.id} にありません`);
+      } else if (o.hypotheses != null) E(`${at}：hypotheses は role が violates のときだけ書きます`);
+    }
+    if (x.kind === 'counterexample' && !(x.of || []).some(o => o.role !== 'example')) E(`${at}：反例なのに、例でないもの・仮定が破れる例・境界の例のどれでもありません`);
+    const checkIds = new Set((x.checks || []).map(c => c.id));
+    if (x.check != null && !checkIds.has(x.check)) E(`${at}：check「${x.check}」に当たる検算がありません`);
+    for (const c of x.checks || []) if (c.mode != null && !CHECK_MODES[c.mode]) E(`${at}：検算 ${c.id} の mode「${c.mode}」は使えません`);
+    classify(at, x, true);
+    reviewErrors(at, x, E);
+  }
+  for (const m of kb.comparisons || []) {
+    const at = (m && m.id) || '(id なし)';
+    if (!m || !M_ID.test(m.id || '')) { E(`${at}：比較の id の形が正しくありません（m.＋分野＋英小文字・数字・ハイフン）`); continue; }
+    if (seen.has(m.id)) E(`${at}：id が重複しています`);
+    seen.add(m.id);
+    if (!m.name) E(`${at}：name がありません`);
+    const items = m.items || [];
+    if (!Array.isArray(items) || items.length < 2) E(`${at}：items（比べるもの）は 2 つ以上`);
+    for (const i of items) if (!K.resolveAny(i) || K.comparisons.has(i)) E(`${at}：items の「${i}」が概念・定理・例・反例にありません`);
+    if (new Set(items).size !== items.length) E(`${at}：items が重複しています`);
+    if (!Array.isArray(m.aspects) || !m.aspects.length) E(`${at}：aspects（観点）がありません`);
+    for (const a of m.aspects || []) {
+      if (!a.name) E(`${at}：観点に name がありません`);
+      const keys = Object.keys(a.values || {});
+      for (const k of keys) if (!items.includes(k)) E(`${at}：観点「${a.name}」の値の「${k}」が items にありません`);
+      for (const i of items) if (!keys.includes(i)) E(`${at}：観点「${a.name}」に「${i}」の値がありません`);
+    }
+    classify(at, m, true);
+    reviewErrors(at, m, E);
+  }
+  // 証明の段の display（番号を含まない表示用の文）
+  for (const r of K.theorems) for (const s of (r.proof && r.proof.steps) || []) {
+    if (s.display == null) continue;
+    if (typeof s.display !== 'string' || !s.display.trim()) { E(`${r.id}：${s.id} の display が空です`); continue; }
+    const refs = stepLabelRefs({ text: s.display });
+    if (refs.length) E(`${r.id}：${s.id} の display に段の番号（${refs.join('・')}）があります`);
+    if (!stepLabelRefs(s).length) W(`${r.id}：${s.id} の本文は段の番号を含まないので、display は要りません`);
+  }
+  return { errors, warnings };
 }
 
 // ---------------------------------------------------------------- 関係の計算（表示用）
