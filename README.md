@@ -1,6 +1,6 @@
 # EUCLEA 大学数学
 
-答えを見せるのではなく、自力で方針を立てて解ける頭をつくる大学数学の演習アプリ（試作版 v0.16.0）。
+答えを見せるのではなく、自力で方針を立てて解ける頭をつくる大学数学の演習アプリ（試作版 v0.16.1）。
 大学数学（学部〜院試）と、数学検定1級・統計検定（2級・準1級・1級）・アクチュアリー資格試験（1次・基礎科目）の演習を扱います。
 
 エンジンは [Lemma 受験数学](https://github.com/kurowasan3/lemma) v0.34 と同じです（今日の学習・解法カードと習熟の判定・推薦・解答の形式の切り替え・問題の図・検索・問題セット・アカウント同期・学習記録の保全・本文の分割読み込み・デザインの部品・自動テスト）。
@@ -73,6 +73,7 @@ iPhone・iPad のブラウザで動き、ホーム画面に追加するとアプ
   - データは `content/knowledge/concepts.json`・`theorems.json`・`problem-links.json`（形式 `euclea.kb/2`）→ `data/kb.json`。v1（`euclea.kb/1`）のデータも読み替えて表示できる。設計は [docs/design/MATHEMATICAL_LEARNING_DESIGN.md](docs/design/MATHEMATICAL_LEARNING_DESIGN.md)（v0.9 の設計は [KNOWLEDGE_BASE_DESIGN.md](docs/design/KNOWLEDGE_BASE_DESIGN.md)）
   - 例・反例の具体的な主張は検算（`checks`）で確かめ、**厳密な計算**か**数値で確かめただけ（証明ではない）**かを書き分ける。定理の命題そのものは自動では確かめていない（`needs-proof`）
   - **すべて AI が作成した下書きで、人による確認はまだ**。出典は書名だけで、記述との照合はしていない（章・節・頁を書く欄はあるが、頁は照合した出典にだけ書ける）。確かめていない数学的内容の一覧は [docs/audit/mathematical-learning-review-2026-12-19.md](docs/audit/mathematical-learning-review-2026-12-19.md) と [docs/audit/proof-completeness-review-2026-12-19.md](docs/audit/proof-completeness-review-2026-12-19.md)
+- **学習の基盤**（v0.16.1、講義・学習カード・証明の練習の準備。画面はまだ無い）：概念・定理に分野（`fields`）を付け、例・反例・比較を ID で参照できるようにし、講義（`euclea.lecture/1`）・道具の指定（`euclea.tool/1`）の検査と、学習コンテンツの相互参照の検査（`node tools/link_audit.mjs`）を足した。設計は [docs/design/LEARNING_SYSTEM_DESIGN.md](docs/design/LEARNING_SYSTEM_DESIGN.md)
 - **定着度**：コースごとのレーダー図（大学数学は科目、検定は分野）と分野の色分け、自信と結果のズレ、次にやること
 - **検索・問題セット・ブックマーク**（`#set=` `#ids=` `#search=` のリンクで共有）。問題番号（`AN-04-020`・`an04020` など）で探すと、選んでいない難易度の問題も出る。分野で絞り込める（言葉を入れずに分野だけ選ぶと、その分野の問題を一覧）。絞り込み・並べ方は「条件をリセット」で戻せる
 - **単元別**（`#units=<分野>`、v0.6）：科目の分野の一覧の「単元別 ›」から。単元ごとに問題数・難易度別・演習済み・未演習・正答率・習得度・解法カードの充足を出す。数えるのは人が単元に割り当てた問題（`content/syllabus.json`）だけで、院試類題の **AI判定の単元候補**（`content/units_ai.json`、人の確認前）は別に表示し、単元の問題数・充足率には入れない。どの単元にも割り当てのない問題は「単元未割り当て」に分けて数える

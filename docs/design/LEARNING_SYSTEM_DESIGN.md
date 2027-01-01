@@ -1,7 +1,7 @@
 # EUCLEA：講義・学習カード・計算／可視化・証明／導出の統合設計（Phase 0・1）
 
 - 対象：kurowasan3/EUCLEA、main = `e4a233c`（v0.16.0）。2027-01-01 時点の実データとコードから調べた。
-- この文書は調査と設計だけ。コード・データ・テストは変えていない（コミット・push もしていない）。
+- §1〜§16 は Phase 0・1（調査と設計、2027-01-01）の本文。実装で変えた点は §17 に書き、**§17 を本文より優先する**。
 - 既存の設計文書を引き継ぐ。重なる部分はそちらを正とし、ここでは差分だけを書く。
   - [EUCLEA_LEARNING_ENVIRONMENT_DESIGN.md](EUCLEA_LEARNING_ENVIRONMENT_DESIGN.md)：ワークベンチ。講義スキーマの初案（§4-1）
   - [MATHEMATICAL_LEARNING_DESIGN.md](MATHEMATICAL_LEARNING_DESIGN.md)：知識体系 `euclea.kb/2`。今の「講義ページ」
@@ -860,3 +860,39 @@ marks:    { "<問題以外の ID>": { on, t } }                                 
 | 3 | 分野名の変更（GE-15・GE-16・AN-05・OT-23）と、大区分「古典・現代幾何学」→「古典幾何学」 | 変える（§9-2） |
 | 4 | AI 作成・人の確認前の講義と証明の練習を、表示つきで公開するか、確認済みだけを出すか | 試作の間は表示つきで公開、正式版は確認済みだけ |
 | 5 | 人の確認を誰がどの速さで行うか | 講義 1 本ごとに確認してから次へ（§13） |
+
+---
+
+## 17. 実装の記録（Phase 2a：基盤、v0.16.1）
+
+画面はまだ作っていない（Phase 2b）。ここで作ったのは、データの項目・検査・道具の指定・相互参照の計算と、それを確かめるテスト。
+
+### 17-1. 設計から変えた点
+
+| 設計（§1〜§16） | 実装 | 理由 |
+|---|---|---|
+| 知識体系を `euclea.kb/3` に上げ、例・反例を全件 `x.*` に移す（§5-2・§11-3） | 形式は `euclea.kb/2` のまま、**項目を足すだけ**にした。例・反例の ID は、概念・定理の `examples`・`nonExamples`・`failures` の要素に `id` を書くか、独立した記録（`content/knowledge/examples.json`）にする。**参照されるものにだけ付ける**（全件に機械的に振らない） | 足す項目だけなら古い版のアプリも読める（主版を上げる必要がない）。全件の移行は既存の監査・テスト（過去の版との比較）を広く書き換えることになり、壊す危険に見合わない |
+| `fields` を必須にする | 今の 99 件すべてに書いた（テストで必須を確かめる）。検査は「書いてあれば正しいか」を見る | 過去の版のデータ（tests/fixtures）を検査したときに警告が増えないように（既存の監査の件数を変えない） |
+| 講義・練習・道具の JSON Schema（`tools/schema/`） | 作らず、`js/lecture.js`・`js/tools.js` の検査で行う | 知識体系・リッチ解説と同じ方式。参照の解決・式の読み込みは JSON Schema では書けない |
+| ビルドで `data/links.json` を書き出す（§4・§10） | Phase 2a では書き出さない。`js/links.js` で計算し、`tools/link_audit.mjs` で解決できない参照を CI で止める | 画面が使うのは Phase 2b から。使わないファイルを配信に足さない |
+| 講義の `ref` ブロックのキーを `id_ref` にする（§6-3） | `ref` にした（`{"type":"ref","ref":"c.la.eigenvalue","show":"definition"}`） | ブロックの `id` とは別の名前なので衝突しない。短い |
+| 講義では定理を知識体系の `ref` で（§6-1） | rich の `theorem`・`proof` のブロックを講義では**使えなく**した | 書き写しを検査で止める |
+
+### 17-2. 作ったもの
+
+| ファイル | 中身 |
+|---|---|
+| `content/knowledge/concepts.json`・`theorems.json` | 99 件に `fields`（主分類）を足した。解析 → 微分積分学 AN-01（49）・多変数解析 AN-02（8）、線形代数 → AL-08（31）、微分方程式 → 常微分方程式 AN-05（11）。8 件に `relatedFields` |
+| `js/kb.js` | `validateExtensions`（分類・単元・例の ID・独立した例・反例・比較・段の `display`）を `validateKB` の最後に呼ぶ。`indexKB` の結果に `items`・`comparisons`・`resolveAny` を足した（今までの `resolve`・`all` は概念・定理だけのまま）。`stepLabelRefs`・`orderReadiness` |
+| `js/tools.js` | `euclea.tool/1` の検査（ワークベンチ・グラフ・空間・複素数平面・教材。常微分方程式は予約だけ）、ワークベンチの URL との相互変換 |
+| `js/rich.js` | ブロックと objects の検査を `validateBlocks`・`validateObjects` に切り出した（リッチ解説の検査の結果は同じ。テストで確かめる） |
+| `js/lecture.js` | 講義と索引の検査。ブロックは rich と共通の検査＋ `ref`・`check`・`tool`・`practice`・`aside` |
+| `js/links.js` | 相互参照の計算（外向きの参照を集め、逆向きと解決できない参照を出す） |
+| `tools/link_audit.mjs` | 今のデータの相互参照と講義の検査（CI） |
+| `tools/build_app_data.py` | `examples.json`・`comparisons.json` があれば `data/kb.json` に入れる |
+| `tests/learning.test.mjs` | 上のすべての検査の正常系と異常系 |
+
+### 17-3. 変えていないもの
+
+問題データ（`content/problems`）・問題 ID・採点・学習記録の形（SCHEMA 4）・画面。知識体系の定義・命題・証明の本文。
+
