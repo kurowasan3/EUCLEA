@@ -17,6 +17,14 @@ import { validateRich, renderRich } from '../js/rich.js';
 import { runCheck, loadRichDocs } from '../tools/rich_checks.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// 人の確認：content/quality/learn-review.json に OK として記録された項目だけが確認済み（2027-01-02 に講義「固有値と対角化」の範囲を記録。
+//   docs/design/LEARNING_SYSTEM_DESIGN.md §21）。それ以外はすべて AI が作成した下書きのまま。確認済みは照合値が今の内容と合うこと
+import { reviewOf as REVIEW_OF } from '../js/kb.js';
+const LRLOG = fs.existsSync(path.join(root, 'content/quality/learn-review.json')) ? JSON.parse(fs.readFileSync(path.join(root, 'content/quality/learn-review.json'), 'utf8')) : { entries: [] };
+const HUMAN_OK = new Set(LRLOG.entries.filter(e => e.result === 'ok').map(e => e.id));
+const humanState = (r) => (HUMAN_OK.has(r.id)
+  ? REVIEW_OF(r) === 'reviewed' && !/ai|claude|gpt/i.test(r.review.reviewer) && LRLOG.entries.some(e => e.id === r.id && e.result === 'ok' && e.reviewer === r.review.reviewer && e.basis === r.review.basis)
+  : r.review.status === 'draft' && r.review.reviewer == null);
 const J = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 let n = 0, bad = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('NG', m); } };
@@ -41,7 +49,7 @@ for (const a of ['an', 'sr', 'la', 'de']) {
 }
 const allIds = [...K.all.map(r => r.id), ...K.all.flatMap(r => r.former || [])];
 ok(new Set(allIds).size === allIds.length, 'ID（旧 ID を含む）がすべて異なる');
-ok(K.all.every(r => r.provenance.author === 'ai' && r.review.status === 'draft' && r.review.reviewer == null), 'すべて AI が作成した下書き（確認者なし）');
+ok(K.all.every(r => r.provenance.author === 'ai' && humanState(r)) && K.all.filter(r => r.review.status === 'reviewed').length === [...HUMAN_OK].filter(id => K.byId.has(id)).length, `すべて AI が作成。人の確認の記録がある ${[...HUMAN_OK].filter(id => K.byId.has(id)).length} 件だけが確認済み（照合値が今の内容と合う）、ほかは下書き（確認者なし）`);
 ok(K.links.every(l => l.author === 'ai' && l.status === 'draft' && !l.reviewer), '問題との関係もすべて AI による下書き');
 ok(K.all.every(r => r.sources.length && r.sources.every(s => s.checked === false && s.locator == null)), '出典は書名だけで「照合はまだ」（章・頁を推測で書かない）');
 ok(K.concepts.every(r => r.verification.statement === 'definition'), '概念は definition（取り決め）');
@@ -252,7 +260,8 @@ for (const t of K.theorems) {
 }
 for (const c of K.concepts) {
   const h = recordPageHTML(K, c.id, {});
-  ok(h.includes(kbText(c.definition, K)) && /人による確認はまだ/.test(h) && h.includes('data-sec="intuition"') && h.includes('data-sec="def"'), `${c.id}：直観・定義と未確認の表示`);
+  const rvOK = c.review.status === 'reviewed' ? h.includes(`${c.review.reviewer} が ${c.review.reviewed} に確認`) && !/人による確認はまだ/.test(h) : /人による確認はまだ/.test(h);
+  ok(h.includes(kbText(c.definition, K)) && rvOK && h.includes('data-sec="intuition"') && h.includes('data-sec="def"'), `${c.id}：直観・定義と確認状態の表示（${c.review.status === 'reviewed' ? '確認者と日付' : '未確認'}）`);
 }
 {
   const h = recordPageHTML(K, 't.an.mvt', {});
@@ -548,7 +557,7 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   ok(FND.findings.filter(f => /^[ct]\.[a-z]{2}\./.test(f.target)).every(f => K.byId.has(f.target)), '監査の記録：対象の項目がある');
   ok(FND.findings.filter(f => f.status === 'fixed').every(f => f.test), '監査の記録：修正したものには、確かめるテストを書いた');
   ok(FND.findings.every(f => !('reviewed' in f) || f.reviewed === false) && /人による確認はまだ/.test(FND.note), '監査の記録：AI による監査で、人の確認はまだ');
-  ok(K.all.every(x => x.provenance.author === 'ai' && x.review.status === 'draft'), '項目はすべて AI 作成・未確認のまま');
+  ok(K.all.every(x => x.provenance.author === 'ai' && humanState(x)), '項目はすべて AI 作成。確認済みは人の確認の記録があるものだけ');
 }
 
 // ---------------------------------------------------------------- 6e. Phase 9：再検証・結論の部分と段の対応・問題との関係の使われ方・証明の表示
@@ -620,7 +629,7 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
     ok(/data-usage="uses"/.test(h) && /data-usage="illustrates"/.test(h) && !/data-usage="uses"[\s\S]*?kb-lu uses/.test(h.replace(/kb-uh"><span class="kb-lu uses/g, '')), '講義の関連問題：使われ方ごとに分ける（解答で使う・例/反例）');
     const hp = problemKBHTML(K, 'AN-CAL-2183');
     ok(/data-usage="states"/.test(hp) && /<span class="kb-cu">問題文<\/span>/.test(hp) && /「問題文」は問題文に出てくる（解答の本文で使うことは確かめていない）/.test(hp), '問題の画面：問題文に出てくるだけの関係には印と説明'); }
-  ok(K.all.every(x => x.provenance.author === 'ai' && x.review.status === 'draft') && K.links.every(l => l.status === 'draft' && !l.reviewer) && FND.findings.every(f => !f.reviewed), 'Phase 9 の後も、項目・関係・監査の記録はすべて AI 作成・未確認');
+  ok(K.all.every(x => x.provenance.author === 'ai' && humanState(x)) && K.links.every(l => l.status === 'draft' && !l.reviewer) && FND.findings.every(f => !f.reviewed), 'Phase 9 の後も、項目・関係・監査の記録は AI 作成。項目の確認済みは人の確認の記録があるものだけ、関係・監査は未確認');
 }
 
 // ---------------------------------------------------------------- 6f. Phase 10：独立検証（docs/audit/phase10a-independent-verification.md）に基づく修正

@@ -197,7 +197,7 @@ export function proofExerciseHTML(p, K, { kbText = (s) => esc(s), reviewBadge = 
     <div class="pf-actions"><button type="button" class="btn primary" data-grade>答え合わせ</button>${(p.hints || []).length ? '<button type="button" class="btn" data-hint>ヒント</button>' : ''}</div>
     <div class="pf-hints" hidden>${(p.hints || []).map(h => `<p class="pf-hint">${kbText(h)}</p>`).join('')}</div>
     <div class="pf-result" aria-live="polite"></div>
-    <p class="small muted">採点は、知識体系に登録した証明の構造（各段が使う前の段・根拠・仮定が破れる例）から決めています。この構造自体も AI が作成したもので、人による確認はまだです。採点が正しいことの保証ではありません。</p>
+    <p class="small muted">採点は、知識体系に登録した証明の構造（各段が使う前の段・根拠・仮定が破れる例）から決めています。${(p.review || {}).status === 'reviewed' ? 'この練習と、もとの定理の証明の構造は、人が確認しました（確認者と日付は上）。' : 'この構造自体も AI が作成したもので、人による確認はまだです。採点が正しいことの保証ではありません。'}</p>
     <p class="small"><a href="#theorem=${encodeURIComponent(t.id)}">この定理の証明を全部読む ›</a></p>
   </div>`;
 }

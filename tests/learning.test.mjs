@@ -20,6 +20,11 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 const C = loadContent();
 const K = indexKB(C.kb);
 const ctx = { problemIds: C.problemIds, techniqueIds: C.techniqueIds, fieldKeys: C.fieldKeys, unitField: C.unitField };
+// 知識体系を書きかえて規則を確かめる検査は、確認の欄を下書きに戻した写し（KBD）で行う。
+//   2027-01-02 に一部の記録へ人の確認を記録したので、確認済みの記録を書きかえると「確認のあとで内容が変わった」誤りになる（それは正しい動き）
+const KBD = clone(C.kb);
+for (const k of ['concepts', 'theorems', 'comparisons']) for (const r of KBD[k] || []) r.review = { status: 'draft', reviewer: null, reviewed: null };
+const KD = indexKB(KBD);
 
 // ---------------------------------------------------------------- 1. 知識体系の分類（fields）
 ok(K.all.length === 99 && K.all.every(r => Array.isArray(r.fields) && r.fields.length === 1), `概念・定理 99 件すべてに主分類（fields）が 1 つ（${K.all.length}）`);
@@ -51,7 +56,7 @@ extErr(d => { Cn(d, 'c.la.eigenvalue').units = ['AN-01.u01']; }, /単元「AN-01
 { const d = clone(C.kb); Cn(d, 'c.la.eigenvalue').units = ['AL-08.u10']; ok(validateExtensions(indexKB(d), ctx).errors.length === 0, '分野の合う単元は書ける'); }
 
 // ---------------------------------------------------------------- 2. 例・反例の ID と独立した記録、比較
-{ const d = clone(C.kb);
+{ const d = clone(KBD);
   Cn(d, 'c.la.diagonalization').nonExamples[0].id = 'x.la.diagonalization.nx1';
   const K2 = indexKB(d);
   const it = K2.resolveAny('x.la.diagonalization.nx1');
@@ -174,7 +179,7 @@ lecErr(d => { d.schema = 'euclea.lecture/2'; }, /読めない形式/, '主版の
   const r = validateLecture(d, lctx);
   ok(!r.ok && r.errors.some(e => /照合値/.test(e)), '名前・日付・確認項目だけでは確認済みにできない（照合値が要る：Phase 2c）');
   d.review.basis = contentBasis(d);
-  ok(validateLecture(d, lctx).errors.some(e => /差し込んでいる「c\.la\.eigenvalue」が人の確認前/.test(e)), '照合値があっても、差し込む定義が人の確認前なら確認済みにできない'); }
+  ok(validateLecture(d, { ...lctx, kb: KD }).errors.some(e => /差し込んでいる「c\.la\.eigenvalue」が人の確認前/.test(e)), '照合値があっても、差し込む定義が人の確認前なら確認済みにできない'); }
 { const d = L0(); d.prerequisites.push('c.la.eigenvalue'); ok(validateLecture(d, lctx).warnings.some(w => /前提の「c\.la\.eigenvalue」を本文でも ref/.test(w)), '前提にした記録を本文でも差し込むと警告'); }
 ok(!('theorem' in LECTURE_BLOCK_TYPES) && !('proof' in LECTURE_BLOCK_TYPES) && ['ref', 'check', 'tool', 'practice', 'aside', 'paragraph', 'derivation', 'interactive'].every(k => k in LECTURE_BLOCK_TYPES), '講義のブロックの種類：リッチ解説から theorem・proof を除き、5 種類を足したもの');
 // 講義の索引
@@ -225,7 +230,7 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
   const rc = runChecks(lec);
   ok(rc.length === lec.checks.length && rc.every(r => r.ok), `講義の検算 ${rc.filter(r => r.ok).length}/${lec.checks.length} が通る（${rc.filter(r => !r.ok).map(r => r.id).join('・')}）`);
   ok(rc.filter(r => r.mode === 'exact').length === 7 && rc.find(r => r.id === 'char').mode === 'points', '検算の種類：厳密 7・有理点で一致 1（数値だけの検算はない）');
-  ok(lec.review.status === 'draft' && lec.provenance.author === 'ai' && lec.review.checklist.length >= 4 && lec.review.checklist.every(c => c.done === false), '講義は AI の下書き（確認項目はすべて未済）');
+  ok(lec.review.status === 'reviewed' && lec.review.reviewer === 'Mitoka' && lec.review.reviewed === '2027-01-02' && lec.provenance.author === 'ai' && lec.review.checklist.length >= 4 && lec.review.checklist.every(c => c.done === true), '講義は AI が作成し、2027-01-02 に人が確認した（確認項目はすべて済み）');
   // 定義・定理を書き写していない：知識体系の定義文・命題文・仮定の文が講義の JSON に現れない
   { const txt = JSON.stringify(lec);
     const copied = K.all.flatMap(r => [r.definition, r.statement, ...(r.hypotheses || []).map(h => h.text)].filter(x => x && x.length >= 20)).filter(x => txt.includes(JSON.stringify(x).slice(1, -1)));
@@ -233,7 +238,7 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     ok(lec.blocks.filter(b => b.type === 'ref').length === 9 && lec.blocks.every(b => !['theorem', 'proof'].includes(b.type)), '定義・定理は ref で 9 か所差し込む'); }
   // 証明の練習
   for (const [id, p] of C.proofs) { const v = validateProof(p, { kb: K, fieldKeys: C.fieldKeys, unitField: C.unitField, lectureIds: new Set(C.lectures.keys()) }); ok(v.ok && v.warnings.length === 0, `${id}：検査を通る ${v.errors.join(' / ')}`); }
-  ok([...C.proofs.values()].every(p => p.review.status === 'draft' && p.provenance.author === 'ai'), '証明の練習はすべて AI の下書き');
+  ok([...C.proofs.values()].every(p => p.review.status === 'reviewed' && p.review.reviewer === 'Mitoka' && p.provenance.author === 'ai'), '証明の練習は AI が作成し、3 問とも人が確認した');
   const po = C.proofs.get('pf.la.distinct-eigen-independent.order'), pj = C.proofs.get('pf.la.eigen-char-eq.justify'), ph = C.proofs.get('pf.la.distinct-diagonalizable.hypothesis');
   // 並べ替え：依存（from）と矛盾しない並びをすべて列挙し、それがちょうど「正解」になることを確かめる
   { const t = K.resolve(po.theorem), ids = t.proof.steps.map(s => s.id);
@@ -264,7 +269,7 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     const d2 = clone(C.kb); Th(d2, 't.la.distinct-diagonalizable').failures[2].violates = ['H2'];
     ok(!validateProof(ph, { kb: indexKB(d2) }).ok, '仮定が破れる例の記録が変わっても止まる'); }
   ok(!validateProof({ ...po, format: 'flaw', id: 'pf.la.distinct-eigen-independent.flaw' }, { kb: K }).ok, '誤りの発見（flaw）はまだ作らない');
-  ok(validateProof({ ...po, review: { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02' } }, { kb: K }).errors.some(e => /定理 .* が人の確認前/.test(e)), '定理が人の確認前なら、練習だけを確認済みにできない');
+  ok(validateProof({ ...po, review: { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02' } }, { kb: KD }).errors.some(e => /定理 .* が人の確認前/.test(e)), '定理が人の確認前なら、練習だけを確認済みにできない');
   ok(validateProof({ ...pj, options: ['t.la.det-multiplicative', 't.la.rank-nullity', 't.la.det-invertible'] }, { kb: K }).errors.some(e => /段 S2 の正解/.test(e)), '根拠の選択：正解が選択肢に無いと誤り');
   ok(validateProof({ ...ph, options: ['x.la.distinct-diagonalizable.jordan', 'x.la.distinct-diagonalizable.rotation'] }, { kb: K }).errors.some(e => /すべて正解/.test(e)), '仮定の必要性：選択肢がすべて正解だと区別を問えない');
   // 知識体系に付けた ID・単元・比較
@@ -284,7 +289,8 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
   { const L = { K, proofs: C.proofs, problemTitle: () => '' };
     const h = lectureHTML(lec, L);
     ok((h.match(/data-ref="/g) || []).length === 9 && (h.match(/data-check="/g) || []).length === 4 && h.includes('href="#wb=lin:') && h.includes('data-block="w1"'), `講義の HTML：差し込み 9・理解度チェック 4・ワークベンチへのリンク・教材`);
-    ok(h.includes('AI が作成した下書き') && /証明ではありません/.test(h), '講義に「AI の下書き」と「図・数値は証明ではない」を出す');
+    // 2027-01-02 に人の確認を記録した（Mitoka）。確認済みの表示と「図・数値は証明ではない」
+    ok(lec.review.status === 'reviewed' && h.includes(`${lec.review.reviewer} が ${lec.review.reviewed} に確認しました`) && !h.includes('人による確認はまだです') && /証明ではありません/.test(h), '講義：確認者と日付を出し、「図・数値は証明ではない」を出す');
     ok(!/<script/i.test(h) && !h.includes('undefined'), '講義の HTML に script・undefined がない');
     const fb = checkFeedbackHTML(lec, lec.blocks.find(b => b.id === 'q1'), false); ok(/正しくない/.test(fb) && /実数の固有値はない/.test(fb), '選択の答え合わせ：正解の選択肢と説明を出す');
     ok(/模範の答え/.test(checkFeedbackHTML(lec, lec.blocks.find(b => b.id === 'q4'), null)), '自己採点：模範の答えを出す');
@@ -292,7 +298,8 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     ok(cp.includes('#lecture=l.la.eigen-diagonalization') && cp.includes('#proof=pf.la.distinct-diagonalizable.hypothesis') && cp.includes('#theorem=t.la.distinct-diagonalizable') && (cp.match(/#card=x\.la\.distinct-diagonalizable\./g) || []).length === 3, 'カード：講義・練習・詳しいページ・例のカードへのリンク');
     const cl = cardListHTML(K, 'AL-08', { units: [{ id: 'AL-08.u10', name: '固有値・固有空間' }, { id: 'AL-08.u11', name: '対角化可能性の判定' }] });
     ok(/固有値・固有空間<span class="muted small">（4）/.test(cl) && /対角化可能性の判定<span class="muted small">（3）/.test(cl) && /単元をまだ決めていないカード/.test(cl), 'カードの一覧：単元ごと（u10 に 4・u11 に 3、ほかは単元未定）');
-    for (const p of C.proofs.values()) { const x = proofExerciseHTML(p, K); ok(x.includes('data-grade') && /人による確認はまだ/.test(x), `${p.id}：答え合わせのボタンと「人による確認はまだ」`); }
+    for (const p of C.proofs.values()) { const x = proofExerciseHTML(p, K); ok(x.includes('data-grade') && (p.review.status === 'reviewed' ? /人が確認しました/.test(x) && !/人による確認はまだ/.test(x) : /人による確認はまだ/.test(x)), `${p.id}：答え合わせのボタンと確認状態（${p.review.status}）`); }
+    { const pd = clone(po); pd.review = { status: 'draft', reviewer: null, reviewed: null }; ok(/人による確認はまだ/.test(proofExerciseHTML(pd, K)), '下書きの練習には「人による確認はまだ」'); }
     const xo = proofExerciseHTML(po, K); ok((xo.match(/data-move="-1"/g) || []).length === 4 && !/S\d/.test(xo.replace(/data-step="S\d"/g, '').replace(/kb-hid">H\d/g, '')), '並べ替え：4 段に上へ・下へのボタン、段の番号は表示しない');
     ok(/正しい/.test(proofResultHTML(po, K, gradeOrder(po, K, ['S1', 'S2', 'S3', 'S4']))), '採点の結果の表示');
     const lf = learnFieldHTML('AL-08', { index: C.lindex, lectures: C.lectures, proofs: C.proofs, cardCount: 32 });
@@ -310,8 +317,12 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
   const { validateProof } = await import('../js/proofs.js');
   const { lectureHTML } = await import('../js/lecture.js');
   const os = await import('os');
+  // 規則の検査は、範囲を下書きに戻した写しで行う（2027-01-02 に本物のデータへ人の確認を記録したので、データの今の状態に依らないようにする）
+  const DRAFT = (r) => { const x = clone(r); x.review = { status: 'draft', reviewer: null, reviewed: null, ...(r.review && r.review.checklist ? { checklist: r.review.checklist.map(c => ({ item: c.item, done: false })) } : {}) }; return x; };
+  const kb0 = clone(C.kb); for (const k of ['concepts', 'theorems', 'comparisons']) kb0[k] = (kb0[k] || []).map(DRAFT);
+  const K0 = indexKB(kb0);
   // 照合値：キーの順に依らない。内容が変われば変わる。確認の欄・分類・置き場所では変わらない
-  const r0 = clone(K.resolve('t.la.eigen-char-eq')); delete r0.type;
+  const r0 = clone(K0.resolve('t.la.eigen-char-eq')); delete r0.type;
   const shuffled = Object.fromEntries(Object.entries(r0).reverse());
   ok(contentBasis(r0) === contentBasis(shuffled) && /^[0-9a-f]{16}$/.test(contentBasis(r0)), '照合値はキーの順に依らない 16 桁');
   ok(contentBasis({ ...r0, review: { status: 'reviewed' }, fields: ['AN-01'], units: [], techniques: [] }) === contentBasis(r0), '確認の欄・分類（fields・units・techniques）では照合値は変わらない');
@@ -328,21 +339,22 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
   ok(reviewOf(r0) === 'draft' && reviewOf(rv(r0)) === 'stale' && reviewOf(rv(r0, { basis: 'x' })) === 'stale' && reviewOf(rv(r0, { basis: contentBasis(r0) })) === 'reviewed', '確認の状態：下書き・照合値なし／違う（stale）・確認済み');
   // 知識体系：照合値が無い確認済みは警告（今までの形は壊さない）。違えば誤り。下書きに照合値は誤り
   const T = (d, id) => d.theorems.find(r => r.id === id), Cc = (d, id) => d.concepts.find(r => r.id === id);
-  { const d = clone(C.kb); Object.assign(T(d, 't.la.eigen-char-eq').review, { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02' });
+  { const d = clone(kb0); Object.assign(T(d, 't.la.eigen-char-eq').review, { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02' });
     const v = validateKB(d, ctx); ok(v.ok && v.warnings.some(w => /t\.la\.eigen-char-eq：確認の照合値/.test(w)), '照合値の無い確認済みは、誤りでなく警告（今までの形と互換）');
     T(d, 't.la.eigen-char-eq').review.basis = '0000000000000000';
     ok(validateKB(d, ctx).errors.some(e => /t\.la\.eigen-char-eq：確認のあとで内容が変わりました/.test(e)), '照合値が今の内容と違えば誤り'); }
-  { const d = clone(C.kb); T(d, 't.la.eigen-char-eq').review.basis = 'abc'; ok(validateKB(d, ctx).errors.some(e => /draft なのに.*照合値/.test(e)), '下書きに照合値があれば誤り'); }
+  { const d = clone(kb0); T(d, 't.la.eigen-char-eq').review.basis = 'abc'; ok(validateKB(d, ctx).errors.some(e => /draft なのに.*照合値/.test(e)), '下書きに照合値があれば誤り'); }
   // 確認済みの知識体系を作る（講義の範囲をすべて確認済みにした写し）
   const LC = LR.loadContent(), scope = LR.scopeOf(LC, 'l.la.eigen-diagonalization');
   ok(scope.length === 11 && scope[scope.length - 1].id === 'l.la.eigen-diagonalization' && scope.filter(e => e.kind === 'proof').length === 3 && scope.filter(e => e.kind === 'comparison').length === 1 && scope.filter(e => e.kind === 'concept').length === 3 && scope.filter(e => e.kind === 'theorem').length === 3, '確認の範囲：概念 3・定理 3・比較 1・練習 3・講義（最後）');
-  ok(scope.every(e => e.state === 'draft'), '今は範囲のすべてが人による確認前（AI の下書き）');
-  const kbRev = clone(C.kb);
+  { const log = J('content/quality/learn-review.json');
+    ok(scope.every(e => e.state === 'reviewed' && log.entries.some(x => x.id === e.id && x.result === 'ok' && x.basis === e.basis && x.reviewer === e.record.review.reviewer)), '2027-01-02 に記録した範囲の 11 項目はすべて確認済みで、照合値が今の内容と確認の履歴に合う'); }
+  const kbRev = clone(kb0);
   for (const e of scope.filter(e => ['concept', 'theorem'].includes(e.kind))) { const r = (e.kind === 'concept' ? Cc : T)(kbRev, e.id); r.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(r) }; }
   const Krev = indexKB(kbRev);
   ok(validateKB(kbRev, ctx).ok && reviewedNow(Krev, 't.la.eigen-char-eq') && reviewedNow(Krev, 'x.la.eigen-char-eq.rotation') && !reviewedNow(Krev, 'm.la.diagonalizable-cases'), '確認済みの写し：中の例は属する定理の確認で決まる。比較は別に確認が要る');
   // 比較：比べる項目が確認前なら確認済みにできない
-  { const d = clone(C.kb); const m = d.comparisons[0]; m.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(m) };
+  { const d = clone(kb0); const m = d.comparisons[0]; m.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(m) };
     ok(validateKB(d, ctx).errors.some(e => /比べている「x\.la\.diagonalization\.a」が人の確認前/.test(e)), '比較：比べる例の定理・概念が確認前なら確認済みにできない');
     const d2 = clone(kbRev); const m2 = d2.comparisons[0]; m2.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(m2) };
     ok(validateKB(d2, ctx).ok, '比較：比べる項目が確認済みなら確認済みにできる'); }
@@ -361,7 +373,7 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
   // 証明の練習：定理が確認済み（照合値も）で、練習の照合値があること
   { const p = clone(C.proofs.get('pf.la.distinct-diagonalizable.hypothesis'));
     p.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(p) };
-    ok(validateProof(p, { kb: K }).errors.some(e => /定理 t\.la\.distinct-diagonalizable が人の確認前/.test(e)), '練習：定理が確認前なら確認済みにできない');
+    ok(validateProof(p, { kb: K0 }).errors.some(e => /定理 t\.la\.distinct-diagonalizable が人の確認前/.test(e)), '練習：定理が確認前なら確認済みにできない');
     ok(validateProof(p, { kb: Krev }).ok, '練習：定理が確認済みで、照合値があれば確認済みにできる');
     const p2 = clone(p); p2.hints = ['別のヒント']; ok(validateProof(p2, { kb: Krev }).errors.some(e => /確認のあとで練習の内容が変わりました/.test(e)), '練習：確認のあとでヒントを変えると誤り'); }
   // 確認のシート：範囲のすべての項目・照合値・AI の事前分析を載せない・文中の参照を読める形に
@@ -390,7 +402,12 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     // 記録（写しのリポジトリで）：OK の項目が確認済みになり、履歴が残り、検査が通る。要修正は下書きのまま
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'euclea-lr-'));
     for (const d of ['content/knowledge', 'content/lectures', 'content/proofs']) fs.cpSync(path.join(root, d), path.join(tmp, d), { recursive: true });
+    // 写しの範囲を下書きに戻してから記録する（本物のデータは記録済み）
+    { const W = (f, fn) => { const p = path.join(tmp, f), d = JSON.parse(fs.readFileSync(p, 'utf8')); fn(d); fs.writeFileSync(p, JSON.stringify(d, null, 2) + '\n'); };
+      for (const f of ['content/knowledge/concepts.json', 'content/knowledge/theorems.json', 'content/knowledge/comparisons.json', 'content/proofs/AL-08.json']) W(f, d => { d.records = d.records.map(r => scope.some(e => e.id === r.id) ? DRAFT(r) : r); });
+      W('content/lectures/AL-08/l.la.eigen-diagonalization.json', d => { d.review = DRAFT(d).review; }); }
     const TC = LR.loadContent(tmp);
+    ok(LR.scopeOf(TC, 'l.la.eigen-diagonalization').every(e => e.state === 'draft'), '写し：範囲を下書きに戻した');
     const txt = mk(r => { if (r[0] === 'pf.la.eigen-char-eq.justify') { r[6] = '要修正'; r[7] = 'ヒント 2 の言い方'; } });
     const res = LR.checkRows(TC, txt); ok(res.errors.length === 0, `記録する CSV の検査 ${res.errors.slice(0, 2).join(' / ')}`);
     const files = LR.applyRows(TC, res.rows);
@@ -402,7 +419,7 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     const kbA = { schema: KB_SCHEMA, concepts: A.kbRaw.concept.records, theorems: A.kbRaw.theorem.records, links: C.kb.links, comparisons: A.kbRaw.comparison.records };
     const KA = indexKB(kbA);
     ok(validateKB(kbA, ctx).ok && validateLecture(A.lectures.get('l.la.eigen-diagonalization'), { ...lctx, kb: KA, lectureIds: new Set(A.lectures.keys()), proofIds: new Set(A.proofs.keys()) }).ok && [...A.proofs.values()].every(p => validateProof(p, { kb: KA }).ok), '記録のあとの知識体系・講義・練習が検査を通る');
-    const other = ['content/knowledge/concepts.json', 'content/knowledge/theorems.json'].every(f => { const a = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')).records, b = JSON.parse(fs.readFileSync(path.join(tmp, f), 'utf8')).records; return a.every((r, i) => scope.some(e => e.id === r.id) || JSON.stringify(r) === JSON.stringify(b[i])); });
+    const other = ['content/knowledge/concepts.json', 'content/knowledge/theorems.json'].every(f => { const a = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')).records, b = JSON.parse(fs.readFileSync(path.join(tmp, f), 'utf8')).records; return a.every((r, i) => scope.some(e => e.id === r.id) ? contentBasis(r) === contentBasis(b[i]) : JSON.stringify(r) === JSON.stringify(b[i])); });
     ok(other, '範囲の外の概念・定理は 1 バイトも変わらない');
     ok(LR.checkRows(LR.loadContent(tmp), txt).errors.some(e => /シートを作ったあと/.test(e)) === false, '同じ CSV をもう一度検査しても、内容は変わっていないので照合値は合う（review は照合値に入らない）');
     fs.rmSync(tmp, { recursive: true, force: true }); }

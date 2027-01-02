@@ -280,7 +280,7 @@ export function learnFieldHTML(field, F) {
     <a class="back" href="#learn">‹ 学ぶ</a>
     <div class="kicker">学ぶ・試作</div>
     <h1>${esc(name)}</h1>
-    <p class="small muted">講義・学習カード・証明の練習は試作で、すべて AI が作成した下書きです（人による確認はまだ）。</p>
+    <p class="small muted">講義・学習カード・証明の練習は試作で、AI が作成しました。人が確認したものには確認者と日付を表示し、それ以外は下書き（人による確認はまだ）です。</p>
     <h2>講義</h2>
     ${chapters.length ? chapters.map(c => `<section class="lx-chapter"><p class="lx-sub">${esc(c.title)}</p><div class="lx-plist">${c.lectures.map(id => { const d = F.lectures.get(id); return d ? `<a class="lx-prow lx-lrow" href="${lectureHref(id)}"><span><b>${esc(d.title)}</b><br><span class="small muted">${esc((d.units || []).map(u => F.unitName ? F.unitName(u) : u).join('・'))}</span></span><span class="muted small">読む ›</span></a>` : ''; }).join('')}</div></section>`).join('') : '<p class="muted">この分野の講義はまだありません。</p>'}
     <h2>学習カード</h2>

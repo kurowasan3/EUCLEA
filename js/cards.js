@@ -132,7 +132,7 @@ export function cardListHTML(K, field, ctx = {}) {
     <a class="back" href="#learn=${encodeURIComponent(field)}">‹ ${esc(ctx.fieldName ? ctx.fieldName(field) : field)}を学ぶ</a>
     <div class="kicker">学習カード・${esc(ctx.fieldName ? ctx.fieldName(field) : field)}</div>
     <h1>学習カード</h1>
-    <p class="small muted">定義・定理・例・反例・比較を 1 枚ずつ。カードの本文は、概念・定理のページと同じ知識体系のデータです（書き写していません）。すべて AI が作成し、人による確認はまだです。</p>
+    <p class="small muted">定義・定理・例・反例・比較を 1 枚ずつ。カードの本文は、概念・定理のページと同じ知識体系のデータです（書き写していません）。AI が作成したもので、人が確認したカードには確認者と日付を、それ以外には「人による確認はまだ」と表示しています。</p>
     ${groups.map(g => `<section class="lx-cgroup"><h2>${esc(g.name)}<span class="muted small">（${g.recs.length}）</span></h2>${g.recs.slice().sort((a, b) => order[a.type] - order[b.type]).map(rowOf).join('')}</section>`).join('') || '<p class="muted">この分野のカードはまだありません。</p>'}
   </div>`;
 }

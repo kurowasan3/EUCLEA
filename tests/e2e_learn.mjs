@@ -35,7 +35,8 @@ try {
     ok(await over(page) <= 1, `${tag}：分野のページが横にはみ出さない`);
     // ---- 講義
     await page.locator('a[href="#lecture=l.la.eigen-diagonalization"]').click(); await wait(page, 1800);
-    ok((await page.locator('h1').innerText()).trim() === LEC.title && /AI が作成した下書き/.test(await page.locator('.lx-page').innerText()), `${tag}：講義の題と「AI の下書き」`);
+    // 2027-01-02 に人の確認を記録した：確認者と日付が出て、「確認はまだ」は出ない
+    ok((await page.locator('h1').innerText()).trim() === LEC.title && (await page.locator('.lx-page').innerText()).includes(`${LEC.review.reviewer} が ${LEC.review.reviewed} に確認`) && !/人による確認はまだ/.test(await page.locator('.lx-foot').innerText()), `${tag}：講義の題と確認者・日付`);
     ok(await page.locator('.lx-toc .rx-toc-i').count() === nHead && await page.locator('.lx-page [data-ref]').count() === nRef && await page.locator('.lx-check').count() === nCheck, `${tag}：目次 ${nHead}・知識体系の差し込み ${nRef}・理解度チェック ${nCheck}`);
     ok(await page.locator('.lx-page .katex-error').count() === 0 && await page.locator('.lx-page .katex').count() > 40, `${tag}：数式のエラーなし（${await page.locator('.lx-page .katex').count()} 個）`);
     ok(await over(page) <= 1, `${tag}：講義が横にはみ出さない（${await over(page)}px）`);
