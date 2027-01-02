@@ -33,6 +33,11 @@ import * as M_KBV from './kbview.js';
 import { indexKB, richUsage } from './kb.js';
 import { recordPageHTML, learningPathHTML, kbIndexHTML, kbSummaryHTML, knowledgeMapSVG, areaMapSVG, mapIds, mapLegendHTML, problemKBHTML, MAP_VIEWS, hrefOf as kbHref, kindLabel as kbKind } from './kbview.js';
 import { mountWidget } from './rich.js';
+import * as M_TOOLS from './tools.js';
+import * as M_LECT from './lecture.js';
+import * as M_LINKS from './links.js';
+import * as M_PROOFS from './proofs.js';
+import * as M_CARDS from './cards.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -420,7 +425,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review', 'units', 'kb', 'concept', 'theorem', 'kmap', 'path'].includes(tab) ? 'today' : tab === 'wb' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets', 'review', 'units', 'kb', 'concept', 'theorem', 'kmap', 'path', 'learn', 'lecture', 'card', 'cards', 'proof'].includes(tab) ? 'today' : tab === 'wb' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -438,6 +443,11 @@ function route() {
   if (tab === 'concept' || tab === 'theorem') return renderKBRecord(tab, arg);
   if (tab === 'kmap') return renderKMap(arg);
   if (tab === 'path') return renderPath(arg);
+  if (tab === 'learn') return renderLearn(arg);
+  if (tab === 'lecture') return renderLecture(arg);
+  if (tab === 'cards') return renderCards(arg);
+  if (tab === 'card') return renderCard(arg);
+  if (tab === 'proof') return renderProof(arg);
   if (tab === 'drill') return renderDrillHome(view, drillCtx);
   if (tab === 'wb') return renderWorkbench(view, { ...drillCtx, mountGraph: (host, ex, o) => mountGraph(host, ex, o) }, arg);
   if (tab === 'review') return renderReviewAbout();
@@ -578,6 +588,142 @@ function renderKBRecord(tab, id) {
     const f = (r.figures || []).find(x => x.id === host.dataset.block);
     if (f) mountWidget(host.querySelector('.rx-int-body'), f, r.objects || {}, { math, tex });
   }
+}
+// ---------- 学ぶ：講義・学習カード・証明の練習（docs/design/LEARNING_SYSTEM_DESIGN.md §12・§18）
+//   データは知識体系（data/kb.json）と講義・練習（data/learn.json）。定義・定理の本文は知識体系のものをそのまま出す
+let LEARN = null;   // { d：data/learn.json, lectures：ID → 講義, proofs：ID → 練習, L：相互参照 }
+async function withLearn(fn) {
+  if (!LEARN || !KB) {
+    view.innerHTML = '<p class="muted" style="padding:40px 4px">講義・学習カードを読み込んでいます…</p>';
+    try {
+      await ensureKB();
+      const d = await M_CAT.loadLearn();
+      const lectures = new Map(Object.entries(d.lectures || {})), proofs = new Map(Object.entries(d.proofs || {}));
+      const L = M_LINKS.buildLinks({ kb: KB.K, lectures, proofs });
+      // 単元の名前（data/units.json。読めなければ単元 ID のまま）
+      let units = {};
+      try { units = (await M_CAT.loadUnits()).fields || {}; } catch { /* 単元名なしで続ける */ }
+      LEARN = { d, lectures, proofs, L, units };
+    } catch (e) { view.innerHTML = `<p class="muted" style="padding:40px 4px">講義・学習カードのデータを読み込めませんでした（${esc(e.message)}）。オフラインで、まだ一度も読み込んでいないときに起きます。</p><a class="btn" href="#today">今日へ</a>`; return; }
+  }
+  fn();
+}
+const fieldNameOf = (k) => FIELDS.find(f => f.key === k)?.name || k;
+const unitsOfField = (f) => ((LEARN && LEARN.units[f]) || []).map(([id, name]) => ({ id, name }));
+function unitNameOf(u) { const x = unitsOfField(u.split('.')[0]).find(y => y.id === u); return x ? x.name : u; }
+const learnCtx = () => ({
+  K: KB.K, proofs: LEARN.proofs, fieldName: fieldNameOf, unitName: unitNameOf,
+  problemTitle: (p) => entryById.get(p)?.th || '',
+  lectureTitle: (l) => LEARN.lectures.get(l)?.title || l,
+  chapterOf: (l) => { for (const f of Object.values((LEARN.d.index || {}).fields || {})) for (const c of f.chapters || []) if (c.lectures.includes(l)) return c; return null; },
+  inbound: (id, kinds) => M_LINKS.inboundOf(LEARN.L, id, kinds),
+  proofsFor: (id) => [...LEARN.proofs.values()].filter(p => p.theorem === id).map(p => ({ id: p.id, title: p.title, formatName: M_PROOFS.PROOF_FORMATS[p.format] })),
+});
+const cardsOfField = (k) => [...KB.K.all, ...KB.K.comparisons.values(), ...[...KB.K.items.values()].filter(x => !x.inline)].filter(r => (r.fields || []).includes(k)).length;
+function renderLearn(field = '') {
+  if (!LEARN || !KB) return withLearn(() => renderLearn(field));
+  const ctx = learnCtx();
+  if (!field) {
+    const keys = new Set([...Object.keys((LEARN.d.index || {}).fields || {}), ...[...LEARN.proofs.values()].map(p => p.field), ...KB.K.all.flatMap(r => r.fields || [])]);
+    const fields = FIELDS.filter(f => keys.has(f.key)).map(f => ({ key: f.key, name: f.name, lectures: [...LEARN.lectures.values()].filter(l => l.field === f.key).length, cards: cardsOfField(f.key), proofs: [...LEARN.proofs.values()].filter(p => p.field === f.key).length }))
+      .sort((a, b) => (b.lectures + b.proofs) - (a.lectures + a.proofs));
+    view.innerHTML = M_LECT.learnHomeHTML({ fields });
+    document.title = '学ぶ｜EUCLEA';
+    return;
+  }
+  view.innerHTML = M_LECT.learnFieldHTML(field, { index: LEARN.d.index, lectures: LEARN.lectures, proofs: LEARN.proofs, cardCount: cardsOfField(field), fieldName: fieldNameOf, unitName: unitNameOf });
+  document.title = `${fieldNameOf(field)}を学ぶ｜EUCLEA`;
+}
+function renderLecture(id) {
+  if (!LEARN || !KB) return withLearn(() => renderLecture(id));
+  const doc = LEARN.lectures.get(id);
+  if (!doc) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その講義は見つかりません。</p><a class="btn" href="#learn">学ぶへ</a>'; return; }
+  view.innerHTML = M_LECT.lectureHTML(doc, learnCtx());
+  document.title = `${doc.title}｜EUCLEA`;
+  math(view);
+  // 操作はこのページの要素にだけ付ける（view は画面の間で使い回すので、view に付けると別の画面に残る）
+  const root = view.querySelector('.lx-page');
+  kbJumps(root);
+  for (const host of root.querySelectorAll('.rx-int')) {
+    const b = doc.blocks.find(x => x.id === host.dataset.block);
+    if (b && b.type === 'tool') mountWidget(host.querySelector('.rx-int-body'), { id: b.id, type: 'interactive', widget: b.tool.widget, config: b.tool.config }, doc.objects || {}, { math, tex });
+  }
+  root.addEventListener('click', (ev) => {
+    const k = ev.target.closest('button.rx-kbref[data-kb]');
+    if (k) { location.hash = M_CARDS.cardHref(k.dataset.kb); return; }
+    const g = ev.target.closest('[data-check-go]');
+    if (g) {
+      const box = g.closest('[data-check]'), b = doc.blocks.find(x => x.id === box.dataset.check), out = box.querySelector('.lx-check-r');
+      let verdict = null;
+      if (b.kind === 'choice') {
+        const sel = box.querySelector('input[type=radio]:checked');
+        if (!sel) { out.innerHTML = '<p class="small muted">選択肢を選んでください。</p>'; return; }
+        verdict = Number(sel.value) === b.answer;
+      } else if (b.kind === 'input') {
+        const text = box.querySelector('input[type=text]').value;
+        if (!text.trim()) { out.innerHTML = '<p class="small muted">答えを入力してください。</p>'; return; }
+        const r = checkField(parseSpec(String(b.answer)).parts[0].fields[0], { mode: 'plain', text });
+        verdict = r.ok === true ? true : r.ok === false ? false : null;
+        if (r.error && r.ok !== true) out.dataset.err = r.error;
+      }
+      out.innerHTML = M_LECT.checkFeedbackHTML(doc, b, verdict) + (out.dataset.err && verdict !== true ? `<p class="small muted">${esc(out.dataset.err)}</p>` : '');
+      delete out.dataset.err;
+      math(out);
+      return;
+    }
+    const t = ev.target.closest('[data-tool]');
+    if (t) {
+      const b = doc.blocks.find(x => x.id === t.dataset.tool);
+      const mode = { graph2d: '2d', graph3d: '3d', complex: 'complex' }[b && b.tool.engine];
+      if (mode) { state.graphMode = mode; state[GKEYS[mode]] = b.tool.exprs.map(src => ({ src })); save(); location.hash = '#graph'; }
+    }
+  });
+}
+function renderCards(field) {
+  if (!LEARN || !KB) return withLearn(() => renderCards(field));
+  view.innerHTML = M_CARDS.cardListHTML(KB.K, field, { fieldName: fieldNameOf, units: unitsOfField(field) });
+  document.title = `学習カード・${fieldNameOf(field)}｜EUCLEA`;
+  math(view);
+}
+function renderCard(id) {
+  if (!LEARN || !KB) return withLearn(() => renderCard(id));
+  const r = KB.K.resolveAny(id);
+  if (!r) { view.innerHTML = '<p class="muted" style="padding:40px 4px">そのカードは見つかりません。</p><a class="btn" href="#learn">学ぶへ</a>'; return; }
+  const fields = r.fields || (r.parent && KB.K.resolve(r.parent)?.fields) || [];
+  view.innerHTML = M_CARDS.cardPageHTML(KB.K, r.id, { ...learnCtx(), back: fields[0] ? `#cards=${encodeURIComponent(fields[0])}` : '#learn', backLabel: fields[0] ? `${fieldNameOf(fields[0])}の学習カード` : '学ぶ' });
+  document.title = `${M_CARDS.cardName(KB.K, r)}｜EUCLEA`;
+  math(view);
+}
+function renderProof(id) {
+  if (!LEARN || !KB) return withLearn(() => renderProof(id));
+  const p = LEARN.proofs.get(id);
+  if (!p || !KB.K.resolve(p.theorem)) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その練習は見つかりません。</p><a class="btn" href="#learn">学ぶへ</a>'; return; }
+  const K = KB.K, kt = (s) => M_KBV.kbText(s, K);
+  view.innerHTML = `<a class="back" href="#learn=${encodeURIComponent(p.field)}">‹ ${esc(fieldNameOf(p.field))}を学ぶ</a>` + M_PROOFS.proofExerciseHTML(p, K, { kbText: kt, reviewBadge: M_KBV.reviewBadge(p) });
+  document.title = `${p.title}｜EUCLEA`;
+  math(view);
+  const root = view.querySelector('.pf-page'), list = root.querySelector('.pf-order');
+  root.addEventListener('click', (ev) => {
+    const mv = ev.target.closest('[data-move]');
+    if (mv && list) {
+      const li = mv.closest('li'), d = Number(mv.dataset.move);
+      if (d < 0 && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+      if (d > 0 && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+      mv.focus();
+      root.querySelector('.pf-result').innerHTML = '';
+      return;
+    }
+    if (ev.target.closest('[data-hint]')) { const h = root.querySelector('.pf-hints'); h.hidden = !h.hidden; return; }
+    if (ev.target.closest('[data-grade]')) {
+      let res;
+      if (p.format === 'order') res = M_PROOFS.gradeOrder(p, K, [...list.querySelectorAll('li')].map(li => li.dataset.step));
+      else if (p.format === 'justify') res = M_PROOFS.gradeJustify(p, K, Object.fromEntries([...root.querySelectorAll('fieldset[data-target]')].map(f => [f.dataset.target, f.querySelector('input:checked')?.value || null])));
+      else res = M_PROOFS.gradeHypothesis(p, K, [...root.querySelectorAll('.pf-multi input:checked')].map(i => i.value));
+      const out = root.querySelector('.pf-result');
+      out.innerHTML = M_PROOFS.proofResultHTML(p, K, res, { kbText: kt });
+      math(out);
+    }
+  });
 }
 function renderKMap(arg = '') {
   if (!KB) return withKB(() => renderKMap(arg));
@@ -1025,6 +1171,7 @@ function renderToday() {
           <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span></a>`;
       }).join('')}</div>
       <div class="c-list home-list" style="margin-top:12px">
+        <a class="c-row" href="#learn" id="learnlink"><span class="c-row__body"><span class="c-row__title">講義・学習カード・証明の練習</span><span class="c-row__desc">理論を読み、定義・定理を確かめ、証明を組み立てる（試作）</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
         <a class="c-row" href="#techs" id="techlink"><span class="c-row__body"><span class="c-row__title">解法から選ぶ</span><span class="c-row__desc">考え方の型${TECH ? ` ${TECH.list.length}枚` : ''}と、身につき具合</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
       </div>
       <div class="c-section"><h2 class="c-section__title">その他</h2></div>
@@ -3330,7 +3477,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/kb.js': M_KB.FILE_VERSION, 'js/kbview.js': M_KBV.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/kb.js': M_KB.FILE_VERSION, 'js/kbview.js': M_KBV.FILE_VERSION, 'js/tools.js': M_TOOLS.FILE_VERSION, 'js/lecture.js': M_LECT.FILE_VERSION, 'js/links.js': M_LINKS.FILE_VERSION, 'js/proofs.js': M_PROOFS.FILE_VERSION, 'js/cards.js': M_CARDS.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

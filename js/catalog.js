@@ -467,6 +467,17 @@ export function loadKB() {
   return kbData;
 }
 
+// ---------- 講義・証明の練習（data/learn.json。学ぶの画面を開いたときに読む。docs/design/LEARNING_SYSTEM_DESIGN.md §18） ----------
+let learnData = null;
+export function loadLearn() {
+  if (!learnData) {
+    learnData = fetch('data/learn.json').then(r => { if (!r.ok) throw new Error(`data/learn.json を読めません（${r.status}）`); return r.json(); })
+      .then(d => { if (META.dataVersion && d.dataVersion !== META.dataVersion) staleData.add('data/learn.json'); return d; })
+      .catch(e => { learnData = null; throw e; });
+  }
+  return learnData;
+}
+
 // ---------- 問題セット（data/collections.json） ----------
 let collections = null;
 export async function loadCollections() {
