@@ -635,7 +635,9 @@ function renderLearn(field = '') {
     document.title = '学ぶ｜EUCLEA';
     return;
   }
-  view.innerHTML = M_LECT.learnFieldHTML(field, { index: LEARN.d.index, lectures: LEARN.lectures, proofs: LEARN.proofs, cardCount: cardsOfField(field), fieldName: fieldNameOf, unitName: unitNameOf });
+  const order = new Map(KB.K.all.map((r, i) => [r.id, i]));
+  view.innerHTML = M_LECT.learnFieldHTML(field, { index: LEARN.d.index, lectures: LEARN.lectures, proofs: LEARN.proofs, cardCount: cardsOfField(field), fieldName: fieldNameOf, unitName: unitNameOf,
+    theoremName: (id) => (KB.K.resolve(id) || {}).name || id, theoremOrder: (id) => order.get(id) ?? 1e9 });
   document.title = `${fieldNameOf(field)}を学ぶ｜EUCLEA`;
 }
 function renderLecture(id) {
@@ -718,10 +720,17 @@ function renderProof(id) {
       return;
     }
     if (ev.target.closest('[data-hint]')) { const h = root.querySelector('.pf-hints'); h.hidden = !h.hidden; return; }
+    if (ev.target.closest('[data-reveal]')) {   // 自力で記述：要点を見せて、自己採点のボタンを出す
+      root.querySelector('.pf-points').hidden = false; ev.target.closest('[data-reveal]').hidden = true;
+      root.querySelector('[data-grade]').hidden = false; math(root.querySelector('.pf-points'));
+      return;
+    }
     if (ev.target.closest('[data-grade]')) {
       let res;
       if (p.format === 'order') res = M_PROOFS.gradeOrder(p, K, [...list.querySelectorAll('li')].map(li => li.dataset.step));
       else if (p.format === 'justify') res = M_PROOFS.gradeJustify(p, K, Object.fromEntries([...root.querySelectorAll('fieldset[data-target]')].map(f => [f.dataset.target, f.querySelector('input:checked')?.value || null])));
+      else if (p.format === 'blank') res = M_PROOFS.gradeBlank(p, K, Object.fromEntries([...root.querySelectorAll('[data-blank]')].map(i => [Number(i.dataset.blank), i.value])));
+      else if (p.format === 'write') res = M_PROOFS.gradeWrite(p, K, [...root.querySelectorAll('.pf-points input:checked')].map(i => i.value));
       else res = M_PROOFS.gradeHypothesis(p, K, [...root.querySelectorAll('.pf-multi input:checked')].map(i => i.value));
       const out = root.querySelector('.pf-result');
       out.innerHTML = M_PROOFS.proofResultHTML(p, K, res, { kbText: kt });

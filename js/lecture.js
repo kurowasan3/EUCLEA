@@ -286,10 +286,24 @@ export function learnFieldHTML(field, F) {
     <h2>学習カード</h2>
     <a class="lx-prow" href="#cards=${encodeURIComponent(field)}"><span>定義・定理・例・反例・比較（${F.cardCount || 0} 枚）</span><span class="muted small">一覧 ›</span></a>
     <h2>証明・導出の練習</h2>
-    ${proofs.length ? `<div class="lx-plist">${proofs.map(p => `<a class="lx-prow" href="${proofHref(p.id)}"><span>${esc(p.title)}</span><span class="muted small">${esc(PROOF_FORMATS[p.format])}・難易度 ${p.pdiff} ›</span></a>`).join('')}</div>` : '<p class="muted">この分野の証明の練習はまだありません。</p>'}
+    ${proofs.length ? proofGroupsHTML(proofs, F) : '<p class="muted">この分野の証明の練習はまだありません。</p>'}
     <h2>問題演習</h2>
     <a class="lx-prow" href="#units=${encodeURIComponent(field)}"><span>単元ごとの問題と進み具合</span><span class="muted small">›</span></a>
   </div>`;
+}
+
+// 証明の練習を定理ごとにまとめる（v0.19、Phase 4：1 定理に最大 5 形式）。定理の並びは F.theoremOrder（学ぶ順）があればそれ、なければ練習の並び
+const FORMAT_ORDER = ['order', 'justify', 'hypothesis', 'blank', 'write'];
+function proofGroupsHTML(proofs, F) {
+  const by = new Map();
+  for (const p of proofs) { if (!by.has(p.theorem)) by.set(p.theorem, []); by.get(p.theorem).push(p); }
+  const ids = [...by.keys()];
+  if (F.theoremOrder) ids.sort((a, b) => F.theoremOrder(a) - F.theoremOrder(b));
+  const reviewed = proofs.filter(p => (p.review || {}).status === 'reviewed').length;
+  return `<p class="small muted">${proofs.length} 問（${ids.length} 定理）。人が確認した練習は ${reviewed} 問で、ほかは AI が作成した下書きです。</p><div class="lx-plist">${ids.map(id => {
+    const ps = by.get(id).sort((a, b) => FORMAT_ORDER.indexOf(a.format) - FORMAT_ORDER.indexOf(b.format));
+    return `<div class="lx-prow lx-pgroup"><span><b>${esc(F.theoremName ? F.theoremName(id) : id)}</b></span><span class="lx-pchips">${ps.map(p => `<a class="chip${(p.review || {}).status === 'reviewed' ? ' on' : ''}" href="${proofHref(p.id)}" title="${esc(p.title)}（証明の難易度 ${p.pdiff}${(p.review || {}).status === 'reviewed' ? '・人が確認済み' : ''}）">${esc(PROOF_FORMATS[p.format])}</a>`).join('')}</span></div>`;
+  }).join('')}</div>`;
 }
 
 // 「学ぶ」の入口：講義・カード・練習のある分野の一覧
@@ -299,7 +313,7 @@ export function learnHomeHTML(F) {
     <a class="back" href="#today">‹ 今日</a>
     <div class="kicker">学ぶ・試作</div>
     <h1>講義・学習カード・証明の練習</h1>
-    <p class="small muted">講義で理論を読み、学習カードで定義・定理を確かめ、証明・導出の練習で証明を組み立てます。いまは試作で、講義と証明の練習は線形代数の「固有値と対角化」だけです。すべて AI が作成した下書きで、人による確認はまだです。</p>
+    <p class="small muted">講義で理論を読み、学習カードで定義・定理を確かめ、証明・導出の練習で証明を組み立てます。いまは試作で、講義は線形代数の「固有値と対角化」だけ、証明の練習は知識体系の定理ごとにあります。AI が作成したもので、人が確認したものには確認者と日付を表示し、それ以外は下書き（人による確認はまだ）です。</p>
     <div class="lx-plist">${rows}</div>
     <p class="small"><a href="#kb">概念・定理の一覧 ›</a>　<a href="#kmap">知識マップ ›</a></p>
   </div>`;
