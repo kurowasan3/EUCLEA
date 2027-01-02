@@ -1,7 +1,7 @@
 # EUCLEA：講義・学習カード・計算／可視化・証明／導出の統合設計（Phase 0・1）
 
 - 対象：kurowasan3/EUCLEA、main = `e4a233c`（v0.16.0）。2027-01-01 時点の実データとコードから調べた。
-- §1〜§16 は Phase 0・1（調査と設計、2027-01-01）の本文。実装で変えた点は §17（Phase 2a）・§18（Phase 2b）・§19（Phase 2c）・§20（Phase 3）・§21（Phase 2c の完了と Phase 4）に書き、**§17〜§21 を本文より優先する**。
+- §1〜§16 は Phase 0・1（調査と設計、2027-01-01）の本文。実装で変えた点は §17（Phase 2a）・§18（Phase 2b）・§19（Phase 2c）・§20（Phase 3）・§21（Phase 2c の完了と Phase 4）・§22（Phase 5）に書き、**§17〜§22 を本文より優先する**。
 - 既存の設計文書を引き継ぐ。重なる部分はそちらを正とし、ここでは差分だけを書く。
   - [EUCLEA_LEARNING_ENVIRONMENT_DESIGN.md](EUCLEA_LEARNING_ENVIRONMENT_DESIGN.md)：ワークベンチ。講義スキーマの初案（§4-1）
   - [MATHEMATICAL_LEARNING_DESIGN.md](MATHEMATICAL_LEARNING_DESIGN.md)：知識体系 `euclea.kb/2`。今の「講義ページ」
@@ -1056,3 +1056,21 @@ marks:    { "<問題以外の ID>": { on, t } }                                 
 - `tests/kb.test.mjs`：「D-2 の例（ライプニッツの failures）は変えない」を、id を除いて比べるようにした（足したのは選択肢のための id だけ）。id の形も確かめる。
 - `tests/learning.test.mjs`・`tests/e2e_learn.mjs`：練習が 3 問であることを前提にした数を、Phase 2b の 3 問を含むことと、分野ごとの数に替えた。人の確認を前提にした項目（§21-1）。
 - `tests/proofs4.test.mjs`（62 件）・`tests/e2e_proofs4.mjs`（40 件）を足した。
+
+## 22. 実装の記録（Phase 5：分野体系、v0.20.0）
+
+§9-2 の推奨のうち、利用者が 2027-01-02 に決めたものを行った（5 つとも推奨どおり）。
+
+| 対象 | 変更前 | 変更後 |
+|---|---|---|
+| GE-15 | 線形幾何 | アフィン幾何・射影幾何 |
+| GE-16 | 位相幾何 | 代数的位相幾何学 |
+| AN-05 | 常微分方程式 | 常微分方程式・力学系 |
+| OT-23 | 応用数学 | 数値解析・応用解析 |
+| 幾何の大区分 | 古典・現代幾何学 | 古典幾何学 |
+
+- **変えていないもの**：分野キー・問題 ID・問題データ・単元（ID と名前）・学習記録・知識体系の分類（キーで持つので名前の変更の影響を受けない）。
+- 旧名は `content/taxonomy.json` の各分野の `former` に残した。ビルドで問題の検索の語に旧名も入れるので、前の名前で探しても見つかる（`tests/fields.test.mjs`・`tests/e2e_fields.mjs` で確かめる）。
+- 名前を書き換えたのは、分類（`content/taxonomy.json`）・シラバス（`content/syllabus.json` の分野名と、旧名を指していた注記 1 つ）・README・コメントだけ。問題文・タグ・解法カードの「常微分方程式」などは数学の用語で、分野名ではないので変えていない。過去の監査の文書（`docs/EUCLEA_COMPREHENSIVE_AUDIT.md` など）と分類の手引きの移動の記録は、記録なので書き換えていない。
+- 知識体系の `fields`（§13 の「全件に」）は Phase 2a で 99 件すべてに付いている。分野の新設・分割は、§9-2 の条件（公開問題 30 問以上・講義かカード・既存の分野に入らない）を満たすものが無いので行っていない。
+- テストで期待を変えたもの：`tests/fields.test.mjs`・`tests/e2e_fields.mjs` の分野名・大区分名（利用者の決定による変更）。
