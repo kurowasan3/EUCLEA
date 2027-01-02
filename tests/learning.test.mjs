@@ -4,7 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { indexKB, validateKB, validateExtensions, stepLabelRefs, orderReadiness, KB_SCHEMA } from '../js/kb.js';
+import { indexKB, validateKB, validateExtensions, stepLabelRefs, orderReadiness, KB_SCHEMA, contentBasis, reviewOf, reviewedNow } from '../js/kb.js';
 import { validateTool, toolHref, fromWbArg, ENGINES } from '../js/tools.js';
 import { validateLecture, validateLectureIndex, LECTURE_BLOCK_TYPES, LECTURE_SCHEMA, LECTURE_INDEX_SCHEMA } from '../js/lecture.js';
 import { buildLinks, inboundOf } from '../js/links.js';
@@ -168,8 +168,12 @@ lecErr(d => { d.review = { status: 'reviewed', reviewer: '島田', reviewed: '20
 lecErr(d => { B(d, 'p1').text = '{{ck:nope}}'; }, /\{\{ck:nope\}\}/, '文中の検算の参照（リッチ解説と同じ検査）');
 lecErr(d => { B(d, 'p1').text = '{{t:t.la.nope}}'; }, /t\.la\.nope/, '文中の定理の参照（リッチ解説と同じ検査）');
 lecErr(d => { d.schema = 'euclea.lecture/2'; }, /読めない形式/, '主版の違う講義は読まない');
+// Phase 2c で確認済みの条件を強めた：名前・日付・確認項目に加えて、照合値（review.basis）と、差し込む記録がすべて確認済みであること（§8 で詳しく）
 { const d = L0(); d.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-01', checklist: [{ item: '定義が正確か', done: true }] };
-  ok(validateLecture(d, lctx).ok, '人の名前・日付・確認項目がそろえば確認済みにできる（形の上では）'); }
+  const r = validateLecture(d, lctx);
+  ok(!r.ok && r.errors.some(e => /照合値/.test(e)), '名前・日付・確認項目だけでは確認済みにできない（照合値が要る：Phase 2c）');
+  d.review.basis = contentBasis(d);
+  ok(validateLecture(d, lctx).errors.some(e => /差し込んでいる「c\.la\.eigenvalue」が人の確認前/.test(e)), '照合値があっても、差し込む定義が人の確認前なら確認済みにできない'); }
 { const d = L0(); d.prerequisites.push('c.la.eigenvalue'); ok(validateLecture(d, lctx).warnings.some(w => /前提の「c\.la\.eigenvalue」を本文でも ref/.test(w)), '前提にした記録を本文でも差し込むと警告'); }
 ok(!('theorem' in LECTURE_BLOCK_TYPES) && !('proof' in LECTURE_BLOCK_TYPES) && ['ref', 'check', 'tool', 'practice', 'aside', 'paragraph', 'derivation', 'interactive'].every(k => k in LECTURE_BLOCK_TYPES), '講義のブロックの種類：リッチ解説から theorem・proof を除き、5 種類を足したもの');
 // 講義の索引
@@ -297,6 +301,110 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     ok(d.schema === 'euclea.learn/1' && d.dataVersion === J('data/index.json').dataVersion, 'data/learn.json の形と版');
     ok(JSON.stringify(d.lectures['l.la.eigen-diagonalization']) === JSON.stringify(lec) && Object.keys(d.proofs).length === 3 && JSON.stringify(d.index) === JSON.stringify(C.lindex), 'data/learn.json は content の講義・索引・練習と同じ');
     const kb = J('data/kb.json'); ok(kb.comparisons && kb.comparisons.length === 1 && kb.comparisons[0].id === 'm.la.diagonalizable-cases', 'data/kb.json に比較が入る'); }
+}
+
+// ---------------------------------------------------------------- 8. Phase 2c：人による確認の記録（照合値・依存・確認のシートと記録の道具）
+{
+  const LR = await import('../tools/learn_review.mjs');
+  const { validateProof } = await import('../js/proofs.js');
+  const { lectureHTML } = await import('../js/lecture.js');
+  const os = await import('os');
+  // 照合値：キーの順に依らない。内容が変われば変わる。確認の欄・分類・置き場所では変わらない
+  const r0 = clone(K.resolve('t.la.eigen-char-eq')); delete r0.type;
+  const shuffled = Object.fromEntries(Object.entries(r0).reverse());
+  ok(contentBasis(r0) === contentBasis(shuffled) && /^[0-9a-f]{16}$/.test(contentBasis(r0)), '照合値はキーの順に依らない 16 桁');
+  ok(contentBasis({ ...r0, review: { status: 'reviewed' }, fields: ['AN-01'], units: [], techniques: [] }) === contentBasis(r0), '確認の欄・分類（fields・units・techniques）では照合値は変わらない');
+  ok(contentBasis({ ...r0, statement: r0.statement + ' ' }) !== contentBasis(r0) && contentBasis({ ...r0, proof: { ...r0.proof, steps: r0.proof.steps.slice(1) } }) !== contentBasis(r0), '命題・証明が変われば照合値が変わる');
+  // content/ と data/ で照合値が同じ（記録の道具は content を、アプリの検査は data を読む）
+  { const LC = LR.loadContent(); let same = true;
+    for (const k of ['concept', 'theorem', 'comparison']) for (const r of LC.kbRaw[k].records) if (contentBasis(r) !== contentBasis(K.resolveAny(r.id))) same = false;
+    const D = J('data/learn.json');
+    for (const [id, l] of LC.lectures) if (contentBasis(l) !== contentBasis(D.lectures[id])) same = false;
+    for (const [id, p] of LC.proofs) if (contentBasis(p) !== contentBasis(D.proofs[id])) same = false;
+    ok(same, 'content/ と data/ の照合値が、概念・定理・比較・講義・練習のすべてで一致'); }
+  // 状態：draft・stale・reviewed
+  const rv = (r, extra = {}) => ({ ...r, review: { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', ...extra } });
+  ok(reviewOf(r0) === 'draft' && reviewOf(rv(r0)) === 'stale' && reviewOf(rv(r0, { basis: 'x' })) === 'stale' && reviewOf(rv(r0, { basis: contentBasis(r0) })) === 'reviewed', '確認の状態：下書き・照合値なし／違う（stale）・確認済み');
+  // 知識体系：照合値が無い確認済みは警告（今までの形は壊さない）。違えば誤り。下書きに照合値は誤り
+  const T = (d, id) => d.theorems.find(r => r.id === id), Cc = (d, id) => d.concepts.find(r => r.id === id);
+  { const d = clone(C.kb); Object.assign(T(d, 't.la.eigen-char-eq').review, { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02' });
+    const v = validateKB(d, ctx); ok(v.ok && v.warnings.some(w => /t\.la\.eigen-char-eq：確認の照合値/.test(w)), '照合値の無い確認済みは、誤りでなく警告（今までの形と互換）');
+    T(d, 't.la.eigen-char-eq').review.basis = '0000000000000000';
+    ok(validateKB(d, ctx).errors.some(e => /t\.la\.eigen-char-eq：確認のあとで内容が変わりました/.test(e)), '照合値が今の内容と違えば誤り'); }
+  { const d = clone(C.kb); T(d, 't.la.eigen-char-eq').review.basis = 'abc'; ok(validateKB(d, ctx).errors.some(e => /draft なのに.*照合値/.test(e)), '下書きに照合値があれば誤り'); }
+  // 確認済みの知識体系を作る（講義の範囲をすべて確認済みにした写し）
+  const LC = LR.loadContent(), scope = LR.scopeOf(LC, 'l.la.eigen-diagonalization');
+  ok(scope.length === 11 && scope[scope.length - 1].id === 'l.la.eigen-diagonalization' && scope.filter(e => e.kind === 'proof').length === 3 && scope.filter(e => e.kind === 'comparison').length === 1 && scope.filter(e => e.kind === 'concept').length === 3 && scope.filter(e => e.kind === 'theorem').length === 3, '確認の範囲：概念 3・定理 3・比較 1・練習 3・講義（最後）');
+  ok(scope.every(e => e.state === 'draft'), '今は範囲のすべてが人による確認前（AI の下書き）');
+  const kbRev = clone(C.kb);
+  for (const e of scope.filter(e => ['concept', 'theorem'].includes(e.kind))) { const r = (e.kind === 'concept' ? Cc : T)(kbRev, e.id); r.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(r) }; }
+  const Krev = indexKB(kbRev);
+  ok(validateKB(kbRev, ctx).ok && reviewedNow(Krev, 't.la.eigen-char-eq') && reviewedNow(Krev, 'x.la.eigen-char-eq.rotation') && !reviewedNow(Krev, 'm.la.diagonalizable-cases'), '確認済みの写し：中の例は属する定理の確認で決まる。比較は別に確認が要る');
+  // 比較：比べる項目が確認前なら確認済みにできない
+  { const d = clone(C.kb); const m = d.comparisons[0]; m.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(m) };
+    ok(validateKB(d, ctx).errors.some(e => /比べている「x\.la\.diagonalization\.a」が人の確認前/.test(e)), '比較：比べる例の定理・概念が確認前なら確認済みにできない');
+    const d2 = clone(kbRev); const m2 = d2.comparisons[0]; m2.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(m2) };
+    ok(validateKB(d2, ctx).ok, '比較：比べる項目が確認済みなら確認済みにできる'); }
+  // 講義：照合値と依存
+  { const lec = clone(C.lectures.get('l.la.eigen-diagonalization'));
+    const d2 = clone(kbRev); const m2 = d2.comparisons[0]; m2.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(m2) };
+    const K2 = indexKB(d2), c2 = { ...lctx, kb: K2, lectureIds: new Set([lec.id]), proofIds: new Set(C.proofs.keys()) };
+    lec.review = { ...lec.review, status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', checklist: lec.review.checklist.map(c => ({ ...c, done: true })), basis: contentBasis(lec) };
+    const v = validateLecture(lec, c2); ok(v.ok, `講義：照合値があり、差し込む記録がすべて確認済みなら確認済みにできる ${v.errors.slice(0, 2).join(' / ')}`);
+    ok(validateLecture(lec, { ...c2, kb: Krev }).errors.some(e => /r9：差し込んでいる「m\.la\.diagonalizable-cases」/.test(e)), '講義：比較が確認前なら確認済みにできない');
+    const lec2 = clone(lec); lec2.blocks.find(b => b.id === 'p2').text += '（追記）';
+    ok(validateLecture(lec2, c2).errors.some(e => /確認のあとで講義の内容が変わりました/.test(e)), '講義：確認のあとで本文を変えると誤り（確認し直す）');
+    const lec3 = clone(lec); lec3.units = ['AL-08.u10']; ok(validateLecture(lec3, c2).ok, '講義：単元（分類）を変えても確認はそのまま');
+    const lec4 = clone(lec); delete lec4.review.basis; ok(validateLecture(lec4, c2).errors.some(e => /照合値/.test(e)), '講義：照合値の無い確認済みは誤り（新しい形式なので警告にしない）');
+    ok(lectureHTML(lec, { K: K2, proofs: C.proofs, problemTitle: () => '' }).includes('島田 が 2027-01-02 に確認しました') && !lectureHTML(lec, { K: K2, proofs: C.proofs, problemTitle: () => '' }).includes('人による確認はまだ'), '講義：確認済みなら、確認者と日付を出し「確認はまだ」を出さない'); }
+  // 証明の練習：定理が確認済み（照合値も）で、練習の照合値があること
+  { const p = clone(C.proofs.get('pf.la.distinct-diagonalizable.hypothesis'));
+    p.review = { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02', basis: contentBasis(p) };
+    ok(validateProof(p, { kb: K }).errors.some(e => /定理 t\.la\.distinct-diagonalizable が人の確認前/.test(e)), '練習：定理が確認前なら確認済みにできない');
+    ok(validateProof(p, { kb: Krev }).ok, '練習：定理が確認済みで、照合値があれば確認済みにできる');
+    const p2 = clone(p); p2.hints = ['別のヒント']; ok(validateProof(p2, { kb: Krev }).errors.some(e => /確認のあとで練習の内容が変わりました/.test(e)), '練習：確認のあとでヒントを変えると誤り'); }
+  // 確認のシート：範囲のすべての項目・照合値・AI の事前分析を載せない・文中の参照を読める形に
+  { const sm = LR.sheetMarkdown(LC, 'l.la.eigen-diagonalization', scope), sc = LR.sheetCSV(scope);
+    ok(scope.every(e => sm.includes('`' + e.id + '`') && sm.includes(e.basis) && sc.includes(`${e.id},`)), 'シート：範囲の 11 項目すべてに ID と照合値');
+    ok(!/\{\{/.test(sm) && !/undefined|\bnull\b/.test(sm), 'シート：文中の参照が置き換わり、undefined・null がない');
+    ok(/正解（この段の根拠にある定理）：正方行列の単射・全射・正則/.test(sm) && /正解でない：`x\.la\.distinct-diagonalizable\.identity`/.test(sm) && /S1 → S2、S1・S2 → S3、S3 → S4/.test(sm), 'シート：練習の採点（根拠・仮定・並べ替えの依存）を、採点と同じ規則で載せる');
+    ok(LR.parseCSV(sc)[0].join() === 'ID,種類,名前,照合値,確認者,確認日,判定,メモ' && LR.parseCSV(sc).length === 12, '記入用の CSV：見出しと 11 行'); }
+  // 記入済みの CSV の検査
+  { const today = new Date().toISOString().slice(0, 10);
+    const mk = (f) => { const rows = LR.parseCSV(LR.sheetCSV(scope)); for (const r of rows.slice(1)) { r[4] = '島田'; r[5] = today; r[6] = 'OK'; f && f(r); } return rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(',')).join('\n'); };
+    const chk = (f) => LR.checkRows(LC, mk(f));
+    const all = chk(); ok(all.errors.length === 0 && all.rows.length === 11 && all.rows.every(r => r.result === 'ok'), `すべて OK の CSV は通る ${all.errors.slice(0, 2).join(' / ')}`);
+    const has = (f, re, msg) => { const r = chk(f); ok(r.errors.some(e => re.test(e)), `${msg}（${r.errors[0] || '誤りなし'}）`); };
+    has(r => { if (r[0] === 'c.la.char-poly') r[4] = 'Claude'; }, /AI は確認者/, 'AI は確認者にできない');
+    has(r => { if (r[0] === 'c.la.char-poly') r[4] = 'a@example.com'; }, /メールアドレス/, '確認者にメールアドレスは書かない');
+    has(r => { if (r[0] === 'c.la.char-poly') r[5] = '2027-02-30'; }, /実在する日付/, '実在しない確認日');
+    has(r => { if (r[0] === 'c.la.char-poly') r[5] = '2099-01-01'; }, /未来/, '未来の確認日');
+    has(r => { if (r[0] === 'c.la.char-poly') r[6] = '要修正'; }, /メモ/, '要修正にはメモが要る');
+    has(r => { if (r[0] === 'c.la.char-poly') r[6] = 'たぶん'; }, /判定は OK・要修正・未確認/, '判定の値');
+    has(r => { if (r[0] === 'c.la.char-poly') r[3] = '0000000000000000'; }, /シートを作ったあとで内容が変わりました/, 'シートのあとで内容が変わった行は記録しない');
+    has(r => { if (r[0] === 't.la.distinct-diagonalizable') r[6] = '未確認'; }, /t\.la\.distinct-diagonalizable が OK でない.*講義を OK として記録できません/, '差し込む定理が未確認なら講義を OK にできない');
+    has(r => { if (r[0] === 't.la.distinct-diagonalizable') { r[6] = '要修正'; r[7] = 'H2 の書き方'; } }, /証明の練習を OK として記録できません/, '定理が要修正なら、その練習を OK にできない');
+    const part = chk(r => { if (r[0] === 'l.la.eigen-diagonalization' || r[0].startsWith('pf.') || r[0].startsWith('m.')) r[6] = ''; });
+    ok(part.errors.length === 0 && part.rows.filter(r => r.result === 'ok').length === 6, '定義・定理だけを OK にし、残りを空欄（未確認）にする記入は通る');
+    // 記録（写しのリポジトリで）：OK の項目が確認済みになり、履歴が残り、検査が通る。要修正は下書きのまま
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'euclea-lr-'));
+    for (const d of ['content/knowledge', 'content/lectures', 'content/proofs']) fs.cpSync(path.join(root, d), path.join(tmp, d), { recursive: true });
+    const TC = LR.loadContent(tmp);
+    const txt = mk(r => { if (r[0] === 'pf.la.eigen-char-eq.justify') { r[6] = '要修正'; r[7] = 'ヒント 2 の言い方'; } });
+    const res = LR.checkRows(TC, txt); ok(res.errors.length === 0, `記録する CSV の検査 ${res.errors.slice(0, 2).join(' / ')}`);
+    const files = LR.applyRows(TC, res.rows);
+    ok(files.includes('content/quality/learn-review.json') && files.some(f => f.startsWith('content/lectures/')), '記録で書きかえるのは各記録の review と、確認の履歴');
+    const A = LR.loadContent(tmp), sA = LR.scopeOf(A, 'l.la.eigen-diagonalization');
+    ok(sA.filter(e => e.state === 'reviewed').length === 10 && sA.find(e => e.id === 'pf.la.eigen-char-eq.justify').state === 'draft', '記録のあと：OK の 10 項目が確認済み、要修正の 1 項目は下書きのまま');
+    const log = JSON.parse(fs.readFileSync(path.join(tmp, 'content/quality/learn-review.json'), 'utf8'));
+    ok(log.schema === 'euclea.quality.learn-review/1' && log.entries.length === 11 && log.entries.find(e => e.result === 'fix').memo === 'ヒント 2 の言い方', '確認の履歴：OK・要修正の 11 件（要修正はメモつき）');
+    const kbA = { schema: KB_SCHEMA, concepts: A.kbRaw.concept.records, theorems: A.kbRaw.theorem.records, links: C.kb.links, comparisons: A.kbRaw.comparison.records };
+    const KA = indexKB(kbA);
+    ok(validateKB(kbA, ctx).ok && validateLecture(A.lectures.get('l.la.eigen-diagonalization'), { ...lctx, kb: KA, lectureIds: new Set(A.lectures.keys()), proofIds: new Set(A.proofs.keys()) }).ok && [...A.proofs.values()].every(p => validateProof(p, { kb: KA }).ok), '記録のあとの知識体系・講義・練習が検査を通る');
+    const other = ['content/knowledge/concepts.json', 'content/knowledge/theorems.json'].every(f => { const a = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')).records, b = JSON.parse(fs.readFileSync(path.join(tmp, f), 'utf8')).records; return a.every((r, i) => scope.some(e => e.id === r.id) || JSON.stringify(r) === JSON.stringify(b[i])); });
+    ok(other, '範囲の外の概念・定理は 1 バイトも変わらない');
+    ok(LR.checkRows(LR.loadContent(tmp), txt).errors.some(e => /シートを作ったあと/.test(e)) === false, '同じ CSV をもう一度検査しても、内容は変わっていないので照合値は合う（review は照合値に入らない）');
+    fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
 console.log(`learning: ${n - bad} / ${n} 件 OK`);

@@ -16,6 +16,7 @@ import { parseSpec, fieldHint } from './answer.js';
 import { panelHTML, cardHref } from './cards.js';
 import { reviewBadge } from './kbview.js';
 import { PROOF_FORMATS } from './proofs.js';
+import { contentBasis, reviewedNow } from './kb.js';
 
 export const FILE_VERSION = '0.34.0';
 
@@ -86,7 +87,11 @@ export function validateLecture(doc, ctx = {}) {
     if (!rv.reviewer || AI_NAMES.test(rv.reviewer)) E('reviewed には人の確認者（review.reviewer）が要ります。AI は確認者にできません');
     if (!DATE.test(rv.reviewed || '')) E('reviewed には確認した日（review.reviewed）が要ります');
     if ((rv.checklist || []).some(c => !c.done)) E('確認項目（review.checklist）に済んでいないものがあるのに reviewed です');
-  } else if (rv.reviewer || rv.reviewed) E('draft なのに確認者・確認日が書いてあります');
+    if (!rv.basis) E('reviewed には確認の照合値（review.basis）が要ります（tools/learn_review.mjs で記録します）');
+    else if (rv.basis !== contentBasis(doc)) E('確認のあとで講義の内容が変わりました（review.basis が今の内容と合いません）。確認し直すか、draft に戻します');
+    // 講義に差し込んで見せる定義・定理・例・比較が、すべて人の確認済みであること
+    if (ctx.kb) for (const b of doc.blocks || []) if (b && b.type === 'ref' && ctx.kb.resolveAny(b.ref) && !reviewedNow(ctx.kb, b.ref)) E(`${b.id}：差し込んでいる「${b.ref}」が人の確認前（または確認のあとで変わった）なのに、講義を確認済みにできません`);
+  } else if (rv.reviewer || rv.reviewed || rv.basis) E('draft なのに確認者・確認日・照合値が書いてあります');
   for (const c of rv.checklist || []) if (!c || !c.item || typeof c.done !== 'boolean') E('review.checklist は { item, done }');
   // objects・checks（リッチ解説と同じ形）
   validateObjects(doc.objects || {}, E);
@@ -248,7 +253,9 @@ export function lectureHTML(doc, L) {
       ${(doc.goals || []).length ? `<section class="lx-goals"><p class="lx-sub">学習目標</p><ul>${doc.goals.map(g => `<li>${richInline(g, ctx)}</li>`).join('')}</ul></section>` : ''}
       ${pre ? `<section class="lx-pre"><p class="lx-sub">前提知識</p><p class="chips">${pre}</p></section>` : ''}
       ${doc.blocks.map(b => lectureBlockHTML(b, doc, ctx, L)).join('\n')}
-      <p class="small muted lx-foot">この講義は AI が作成した下書きで、人による確認はまだです。${(doc.review && doc.review.checklist || []).length ? `確認する項目：${doc.review.checklist.map(c => esc(c.item)).join('／')}。` : ''}定義・定理は知識体系の記録をそのまま表示しています。図・教材・数値は理解のためのもので、証明ではありません。</p>
+      <p class="small muted lx-foot">${(doc.review || {}).status === 'reviewed'
+        ? `この講義は ${esc(doc.review.reviewer)} が ${esc(doc.review.reviewed)} に確認しました（差し込んでいる定義・定理・例も確認済み）。`
+        : `この講義は${(doc.provenance || {}).author === 'ai' ? ' AI が作成した' : ''}下書きで、人による確認はまだです。${(doc.review && doc.review.checklist || []).length ? `確認する項目：${doc.review.checklist.map(c => esc(c.item)).join('／')}。` : ''}`}定義・定理は知識体系の記録をそのまま表示しています。図・教材・数値は理解のためのもので、証明ではありません。</p>
     </div></div>
   </article>`;
 }

@@ -396,7 +396,8 @@ export function validateKB(kb0, ctx = {}) {
     if (rv.status === 'reviewed') {
       if (!rv.reviewer || AI_NAMES.test(rv.reviewer)) E(`${at}：reviewed には人の確認者（review.reviewer）が要ります。AI は確認者にできません`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(rv.reviewed || '')) E(`${at}：reviewed には確認した日（review.reviewed）が要ります`);
-    } else if (rv.reviewer || rv.reviewed) E(`${at}：draft なのに確認者・確認日が書いてあります`);
+      basisErrors(at, r, E, W);
+    } else if (rv.reviewer || rv.reviewed || rv.basis) E(`${at}：draft なのに確認者・確認日・照合値が書いてあります`);
     const vf = r.verification || {};
     if (!STATEMENT_CLASSES[vf.statement]) E(`${at}：verification.statement は ${Object.keys(STATEMENT_CLASSES).join('・')}`);
     if (r.type === 'theorem' && vf.statement === 'definition') E(`${at}：定理の verification.statement に definition は使えません`);
@@ -575,7 +576,7 @@ export function orderReadiness(r) {
   const missing = steps.filter(s => stepLabelRefs(s).length && !s.display).map(s => s.id);
   return { eligible: steps.length >= 3 && !missing.length, missing, steps: steps.length };
 }
-function reviewErrors(at, r, E) {
+function reviewErrors(at, r, E, W = () => {}) {
   const pv = r.provenance || {};
   if (!['ai', 'human'].includes(pv.author)) E(`${at}：provenance.author は ai か human`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(pv.created || '')) E(`${at}：provenance.created（YYYY-MM-DD）がありません`);
@@ -584,7 +585,46 @@ function reviewErrors(at, r, E) {
   if (rv.status === 'reviewed') {
     if (!rv.reviewer || AI_NAMES.test(rv.reviewer)) E(`${at}：reviewed には人の確認者（review.reviewer）が要ります。AI は確認者にできません`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(rv.reviewed || '')) E(`${at}：reviewed には確認した日（review.reviewed）が要ります`);
-  } else if (rv.reviewer || rv.reviewed) E(`${at}：draft なのに確認者・確認日が書いてあります`);
+    basisErrors(at, r, E, W);
+  } else if (rv.reviewer || rv.reviewed || rv.basis) E(`${at}：draft なのに確認者・確認日・照合値が書いてあります`);
+}
+// ---------------------------------------------------------------- 人の確認の照合値（Phase 2c。docs/design/LEARNING_SYSTEM_DESIGN.md §19）
+//   確認したときの内容の指紋を review.basis に残し、今の内容と違えば「確認のあとで内容が変わった」として止める（問題の確認の照合値と同じ考え方）。
+//   分類（fields・units など）・置き場所（lectures・field）・確認の欄そのものは数学の内容ではないので指紋に入れない。
+//   キーの順序に依らない（キーを並べ替えて文字にする）。FNV-1a を 2 つの初期値で計算した 16 桁
+const BASIS_OMIT = new Set(['review', 'type', 'fields', 'relatedFields', 'units', 'techniques', 'lectures', 'field']);
+function canon(v) {
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+function fnv(s, h) {
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+export function contentBasis(r) {
+  const o = {};
+  for (const k of Object.keys(r || {})) if (!BASIS_OMIT.has(k)) o[k] = r[k];
+  const s = canon(o);
+  return fnv(s, 0x811c9dc5) + fnv(s, 0x01000193);
+}
+// 確認の状態：reviewed（人が確認し、そのあと内容が変わっていない）・stale（確認済みと書いてあるが、照合値が無いか今の内容と違う）・draft
+export function reviewOf(r) {
+  const rv = (r && r.review) || {};
+  if (rv.status !== 'reviewed') return 'draft';
+  return rv.basis && rv.basis === contentBasis(r) ? 'reviewed' : 'stale';
+}
+// 知識体系の項目が今も人の確認済みか（中の例・反例は、属する概念・定理の確認で決まる）
+export function reviewedNow(K, id) {
+  const r = K.resolveAny ? K.resolveAny(id) : K.resolve(id);
+  if (!r) return false;
+  const base = r.type === 'item' && r.inline ? K.resolve(r.parent) : r;
+  return !!base && reviewOf(base) === 'reviewed';
+}
+function basisErrors(at, r, E, W) {
+  const rv = r.review || {};
+  if (!rv.basis) W(`${at}：確認の照合値（review.basis）がありません（確認のあとで内容が変わったかを確かめられません。tools/learn_review.mjs で記録すると付きます）`);
+  else if (rv.basis !== contentBasis(r)) E(`${at}：確認のあとで内容が変わりました（review.basis が今の内容と合いません）。確認し直すか、draft に戻します`);
 }
 // ctx.fieldKeys（分野キーの集合）・ctx.unitField（単元 ID → 分野キー）があれば、それと照合する
 export function validateExtensions(K, ctx = {}) {
@@ -642,7 +682,7 @@ export function validateExtensions(K, ctx = {}) {
     if (x.check != null && !checkIds.has(x.check)) E(`${at}：check「${x.check}」に当たる検算がありません`);
     for (const c of x.checks || []) if (c.mode != null && !CHECK_MODES[c.mode]) E(`${at}：検算 ${c.id} の mode「${c.mode}」は使えません`);
     classify(at, x, true);
-    reviewErrors(at, x, E);
+    reviewErrors(at, x, E, W);
   }
   for (const m of kb.comparisons || []) {
     const at = (m && m.id) || '(id なし)';
@@ -662,7 +702,8 @@ export function validateExtensions(K, ctx = {}) {
       for (const i of items) if (!keys.includes(i)) E(`${at}：観点「${a.name}」に「${i}」の値がありません`);
     }
     classify(at, m, true);
-    reviewErrors(at, m, E);
+    reviewErrors(at, m, E, W);
+    if ((m.review || {}).status === 'reviewed') for (const i of items) if (K.resolveAny(i) && !reviewedNow(K, i)) E(`${at}：比べている「${i}」が人の確認前（または確認のあとで変わった）なのに、比較を確認済みにできません`);
   }
   // 証明の段の display（番号を含まない表示用の文）
   for (const r of K.theorems) for (const s of (r.proof && r.proof.steps) || []) {

@@ -7,7 +7,7 @@
 //   ・練習を作ったときの証明の構造を basis（指紋）として持ち、定理の証明が変わったら検査で止める（採点の根拠が変わるので、人が見直す）
 //   ・blank・write・flaw は設計だけ（§8-2）。まだ作らない
 
-import { orderReadiness } from './kb.js';
+import { orderReadiness, reviewOf, contentBasis } from './kb.js';
 
 export const FILE_VERSION = '0.34.0';
 
@@ -104,8 +104,10 @@ export function validateProof(p, ctx = {}) {
   if (rv.status === 'reviewed') {
     if (!rv.reviewer || AI_NAMES.test(rv.reviewer)) E(`${at}：reviewed には人の確認者が要ります。AI は確認者にできません`);
     if (!DATE.test(rv.reviewed || '')) E(`${at}：reviewed には確認した日が要ります`);
-    if (t && (t.review || {}).status !== 'reviewed') E(`${at}：定理 ${t.id} が人の確認前なのに、練習を確認済みにできません（採点の根拠が未確認）`);
-  } else if (rv.reviewer || rv.reviewed) E(`${at}：draft なのに確認者・確認日が書いてあります`);
+    if (t && reviewOf(t) !== 'reviewed') E(`${at}：定理 ${t.id} が人の確認前（または確認のあとで変わった）なのに、練習を確認済みにできません（採点の根拠が未確認）`);
+    if (!rv.basis) E(`${at}：reviewed には確認の照合値（review.basis）が要ります（tools/learn_review.mjs で記録します）`);
+    else if (rv.basis !== contentBasis(p)) E(`${at}：確認のあとで練習の内容が変わりました（review.basis が今の内容と合いません）。確認し直すか、draft に戻します`);
+  } else if (rv.reviewer || rv.reviewed || rv.basis) E(`${at}：draft なのに確認者・確認日・照合値が書いてあります`);
   return { ok: errors.length === 0, errors, warnings };
 }
 
