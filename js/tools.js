@@ -14,6 +14,9 @@ import { analyzeFlat } from './graph.js';
 import { analyzeSpace } from './graph3d.js';
 import { analyzePlane } from './plane.js';
 import { WIDGETS, widgetState } from './rich.js';
+import { taylor, partialSums, readCenter, TAYLOR_MAX, SUM_MAX } from './series.js';
+import { readRHS } from './ode.js';
+import { analyze2 } from './multivar.js';
 
 export const FILE_VERSION = '0.34.0';
 
@@ -26,7 +29,10 @@ export const ENGINES = {
   graph3d: { name: 'グラフ（空間）' },
   complex: { name: 'グラフ（複素数平面）' },
   widget: { name: '動かして確かめる教材' },
-  ode: { name: '微分方程式の解曲線', reserved: true },
+  'wb-series': { name: '数学ワークベンチ（級数・テイラー多項式）' },   // v0.18（Phase 3）
+  'wb-ode': { name: '数学ワークベンチ（微分方程式）' },
+  'wb-multi': { name: '数学ワークベンチ（2 変数関数）' },
+  conformal: { name: '複素関数による格子の写像', reserved: true },   // §7-2 の 4。まだ作っていない
 };
 // ワークベンチと同じ上限（docs/design/EUCLEA_LEARNING_ENVIRONMENT_DESIGN.md §5-2「入力の上限」）
 const MAX_EXPR = 300, MAX_MATRIX = 8, MAX_LINES = 8;
@@ -88,6 +94,30 @@ export function validateTool(spec, { objects = {} } = {}) {
   } else if (spec.engine === 'complex') {
     const xs = lines('exprs');
     if (xs) analyzePlane(xs, 'complex').forEach((r, i) => { if (!r || r.error) E(`exprs[${i}] を読めません：${(r && r.error) || ''}`); });
+  } else if (spec.engine === 'wb-series') {
+    if (spec.kind === 'taylor') {
+      if (typeof spec.f !== 'string' || !spec.f.trim()) E('f（関数の式）がありません');
+      else if (spec.f.length > MAX_EXPR) E(`f は ${MAX_EXPR} 文字まで`);
+      const a = spec.a == null ? '0' : String(spec.a);
+      const n = spec.n == null ? 5 : spec.n;
+      if (!Number.isInteger(n) || n < 0 || n > TAYLOR_MAX) E(`n（次数）は 0 から ${TAYLOR_MAX} までの整数`);
+      else if (typeof spec.f === 'string' && spec.f.trim()) { const r = taylor(spec.f, a, 0); if (r.error) E(`テイラー多項式の指定を読めません：${r.error}`); }
+      else if (readCenter(a).error) E(readCenter(a).error);
+    } else if (spec.kind === 'sum') {
+      if (typeof spec.term !== 'string' || !spec.term.trim()) E('term（項 a_k の式）がありません');
+      else {
+        const k0 = spec.k0 == null ? 1 : spec.k0, n = spec.n == null ? 30 : spec.n;
+        const r = partialSums(spec.term, k0, Number.isInteger(n) && Number.isInteger(k0) ? Math.min(n, k0 + SUM_MAX - 1) : n);
+        if (r.error) E(`部分和の指定を読めません：${r.error}`);
+      }
+    } else E('kind は taylor（テイラー多項式）か sum（級数の部分和）');
+  } else if (spec.engine === 'wb-ode') {
+    try { readRHS(spec.kind, spec.f == null ? '' : String(spec.f), spec.g == null ? '' : String(spec.g)); }
+    catch (e) { E(`微分方程式の指定を読めません：${e.message}`); }
+    if (spec.init != null && !(Array.isArray(spec.init) && spec.init.length <= 4 && spec.init.every(p => Array.isArray(p) && p.length === 2 && p.every(v => typeof v === 'number' && Number.isFinite(v))))) E('init は初期値 [x, y] の配列（4 つまで）');
+  } else if (spec.engine === 'wb-multi') {
+    if (typeof spec.f !== 'string' || !spec.f.trim()) E('f（2 変数関数の式）がありません');
+    else { const r = analyze2(spec.f, { xmin: -1, xmax: 1, ymin: -1, ymax: 1 }); if (r.error) E(`f を読めません：${r.error}`); }
   } else if (spec.engine === 'widget') {
     if (!WIDGETS.includes(spec.widget)) E(`widget「${spec.widget}」は使えません（${WIDGETS.join('・')}）`);
     else { try { widgetState(spec, objects); } catch (e) { E(`教材の設定が読めません：${e.message}`); } }
@@ -104,6 +134,15 @@ export function toolHref(spec, { objects = {} } = {}) {
   if (!validateTool(spec, { objects }).ok) return null;
   if (spec.engine === 'wb-calc') return `#wb=calc:${encodeURIComponent(spec.f)}`;
   if (spec.engine === 'wb-lin') return `#wb=lin:${encodeURIComponent(matrixSrc(spec.A, objects).replace(/\s*[\n;]\s*/g, '; ').trim())}`;
+  // v0.18：区切りは「;」、微分方程式の初期値は「@x,y;x,y」（式に ; と @ は使わない）。js/workbench.js の applyWbArg と同じ形
+  if (spec.engine === 'wb-series') return spec.kind === 'taylor'
+    ? `#wb=taylor:${encodeURIComponent(`${spec.f};${spec.a == null ? '0' : spec.a};${spec.n == null ? 5 : spec.n}`)}`
+    : `#wb=sum:${encodeURIComponent(`${spec.term};${spec.k0 == null ? 1 : spec.k0};${spec.n == null ? 30 : spec.n}`)}`;
+  if (spec.engine === 'wb-ode') {
+    const eq = spec.kind === 'system' ? `${spec.f};${spec.g}` : spec.f;
+    return `#wb=ode:${encodeURIComponent(eq + (spec.init ? '@' + spec.init.map(p => p.join(',')).join(';') : ''))}`;
+  }
+  if (spec.engine === 'wb-multi') return `#wb=multi:${encodeURIComponent(spec.f)}`;
   return null;   // グラフ・教材はその場に埋め込む（画面の側で mount する）
 }
 
@@ -121,5 +160,16 @@ export function fromWbArg(arg) {
   if (!body) return null;
   if (mode === 'calc') return { engine: 'wb-calc', f: body };
   if (mode === 'lin') return { engine: 'wb-lin', A: body.replace(/;/g, '\n') };
+  if (mode === 'taylor' || mode === 'sum') {
+    const [e, p, q] = body.split(';'), int = (s) => (s != null && /^\d+$/.test(s.trim()) ? +s : undefined);
+    return mode === 'taylor' ? { engine: 'wb-series', kind: 'taylor', f: e, a: p == null ? undefined : p, n: int(q) } : { engine: 'wb-series', kind: 'sum', term: e, k0: int(p), n: int(q) };
+  }
+  if (mode === 'ode') {
+    const [eqs, init] = body.split('@'), [f, g] = eqs.split(';');
+    const spec = g != null && g.trim() ? { engine: 'wb-ode', kind: 'system', f, g } : { engine: 'wb-ode', kind: 'scalar', f };
+    if (init != null) spec.init = init.split(';').filter(Boolean).map(s => s.split(',').map(Number));
+    return spec;
+  }
+  if (mode === 'multi') return { engine: 'wb-multi', f: body };
   return null;
 }

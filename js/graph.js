@@ -186,6 +186,9 @@ export class Graph {
     this.sketchMode = false;
     this.revealed = true;
     this.trace = null;
+    // 重ねて描く層（v0.18。ワークベンチの級数・微分方程式・2 変数）：{ kind: 'path'|'field'|'arrow'|'dot', … }。式の項目の上に描く
+    this.layers = [];
+    this.onView = null;   // 表示範囲が変わったら呼ぶ（呼ぶ側で間引く）：onView({ xmin, xmax, ymin, ymax })
     this.ptrs = new Map();
     this.bindPointers();
     this.ro = new ResizeObserver(() => this.resize());
@@ -229,6 +232,7 @@ export class Graph {
   wy(py) { return this.view.cy - (py - this.H / 2) / this.ys; }
 
   setMode(mode) { this.mode = mode || 'xy'; this.trace = null; }
+  bounds() { return { xmin: this.wx(0), xmax: this.wx(this.W), ymin: this.wy(this.H), ymax: this.wy(0) }; }
 
   // items: [{src, color, hidden}]
   setExpressions(list) {
@@ -405,9 +409,56 @@ export class Graph {
         try { this.drawItem(it); } catch (e) { /* 評価できない式は飛ばす */ }
       }
     }
+    this.drawLayers(col);
     this.drawStrokes(col.sketch);
     this.drawHoles(col);
     this.drawTrace(col);
+    if (this.onView) {
+      const b = this.bounds(), key = [b.xmin, b.xmax, b.ymin, b.ymax].map(v => v.toPrecision(6)).join();
+      if (key !== this.viewKey) { this.viewKey = key; this.onView(b); }
+    }
+  }
+
+  // 重ねる層：path（点列。NaN で切る）・field（傾きの場。表示範囲の格子で、描くときに標本をとる。長さは画面で揃える）・arrow・dot
+  drawLayers(col) {
+    const { ctx } = this;
+    for (const L of this.layers || []) {
+      if (L.kind === 'path') {
+        ctx.beginPath();
+        let pen = false;
+        for (const [x, y] of L.pts) {
+          if (!Number.isFinite(x) || !Number.isFinite(y)) { pen = false; continue; }
+          const px = this.sx(x), py = this.sy(y);
+          if (Math.abs(px) > 1e5 || Math.abs(py) > 1e5) { pen = false; continue; }
+          if (pen) ctx.lineTo(px, py); else { ctx.moveTo(px, py); pen = true; }
+        }
+        ctx.globalAlpha = L.alpha || 1;
+        this.strokePath(L.color || col.axis, !!L.dash, L.width || 2.25);
+        ctx.globalAlpha = 1;
+      } else if (L.kind === 'field') {
+        const nx = L.nx || Math.max(8, Math.round(this.W / 26)), ny = L.ny || Math.max(6, Math.round(this.H / 26));
+        const cw = this.W / nx, ch = this.H / ny, len = 0.36 * Math.min(cw, ch);
+        ctx.beginPath();
+        for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+          const px = (i + 0.5) * cw, py = (j + 0.5) * ch;
+          let v;
+          try { v = L.slope(this.wx(px), this.wy(py)); } catch { continue; }
+          if (!v || !Number.isFinite(v[0]) || !Number.isFinite(v[1])) continue;
+          const dx = v[0] * this.view.scale, dy = -v[1] * this.ys, m = Math.hypot(dx, dy);
+          if (!(m > 0)) continue;
+          const ux = dx / m * len, uy = dy / m * len;
+          ctx.moveTo(px - ux, py - uy); ctx.lineTo(px + ux, py + uy);
+          if (L.arrows) { ctx.moveTo(px + ux, py + uy); ctx.lineTo(px + ux - 0.45 * ux + 0.3 * uy, py + uy - 0.45 * uy - 0.3 * ux); }
+        }
+        ctx.globalAlpha = 0.55;
+        this.strokePath(L.color || col.label, false, 1.25);
+        ctx.globalAlpha = 1;
+      } else if (L.kind === 'arrow') this.arrow(L.x0, L.y0, L.x1, L.y1, L.color || col.axis, L.label);
+      else if (L.kind === 'dot') {
+        if (L.hollow) { ctx.beginPath(); ctx.arc(this.sx(L.x), this.sy(L.y), 4.5, 0, TAU); ctx.fillStyle = col.bg; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = L.color || col.axis; ctx.stroke(); }
+        else this.dot(L.x, L.y, L.color || col.axis, L.label);
+      }
+    }
   }
 
   drawGrid(col) {

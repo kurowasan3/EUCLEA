@@ -111,7 +111,8 @@ ok(JSON.stringify(fromWbArg('lin:1 2;3 4')) === JSON.stringify({ engine: 'wb-lin
 ok(T({ engine: 'graph2d', exprs: ['y=x^2', 'x^2+y^2=4'] }).ok && !T({ engine: 'graph2d', exprs: ['y=('] }).ok && toolHref({ engine: 'graph2d', exprs: ['y=x'] }) === null, 'グラフはグラフと同じ読み方で検査し、その場に埋め込む（URL なし）');
 ok(T({ engine: 'graph3d', exprs: ['z=x^2-y^2'] }).ok && T({ engine: 'complex', exprs: ['|z-1|=2'] }).ok && !T({ engine: 'complex', exprs: ['|z-1=2'] }).ok, '空間・複素数平面');
 ok(T({ engine: 'widget', widget: 'matrix-map', config: { matrix: 'A' } }, { objects: objs }).ok && !T({ engine: 'widget', widget: 'nope' }).ok, '教材はリッチ解説と同じ設定');
-ok(!T({ engine: 'ode', f: 'y' }).ok && ENGINES.ode.reserved, '常微分方程式は設計だけ（まだ作らない）ので指定できない');
+// Phase 3 で常微分方程式（wb-ode）を作ったので、設計だけの道具の例は複素関数の写像（conformal。§7-2 の 4）に替えた
+ok(!T({ engine: 'conformal', f: 'z^2' }).ok && ENGINES.conformal.reserved && !ENGINES.ode, '複素関数の写像は設計だけ（まだ作らない）ので指定できない。旧 ode は wb-ode になった');
 ok(!T({ engine: 'graph2d', exprs: ['y=x'], view: [1, 0, 0, 1] }).ok && T({ engine: 'graph2d', exprs: ['y=x'], view: [-1, 1, -1, 1] }).ok, '表示範囲の検査');
 
 // ---------------------------------------------------------------- 5. 講義（euclea.lecture/1）
@@ -148,7 +149,7 @@ lecErr(d => { B(d, 'q2').answer = 2; }, /正しい選択肢の番号/, '選択�
 lecErr(d => { B(d, 'q2').options = ['同じ', '同じ']; }, /重複/, '選択肢の重複');
 lecErr(d => { B(d, 'q1').answer = ''; }, /answer/, '入力の答えが空');
 lecErr(d => { B(d, 'w1').tool = { engine: 'wb-lin', A: '1 2; 3' }; }, /道具の指定：A を読めません/, '道具の指定は tools.js と同じ検査');
-lecErr(d => { B(d, 'w1').tool = { engine: 'ode' }; }, /まだ作っていません/, '作っていない道具は指定できない');
+lecErr(d => { B(d, 'w1').tool = { engine: 'conformal' }; }, /まだ作っていません/, '作っていない道具は指定できない');
 lecErr(d => { B(d, 'x1').problems = []; }, /problems か proofs/, '演習への入口には行き先が要る');
 lecErr(d => { B(d, 'x1').problems = ['AL-01-999']; }, /問題IDでないもの/, '公開中でない問題は指定できない');
 { const d = L0(); B(d, 'x1').proofs = ['pf.la.nope.order'];
