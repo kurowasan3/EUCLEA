@@ -15,7 +15,7 @@ import * as M_ANS from './answer.js';
 import * as M_UI from './ui.js';
 import * as M_DRILL from './drill.js';
 import * as M_STORE from './store.js';
-import { freshState, createStore, audit, repair, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
+import { freshState, createStore, audit, repair, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX, KEY as STORE_KEY } from './store.js';
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
@@ -39,6 +39,7 @@ import * as M_LINKS from './links.js';
 import * as M_PROOFS from './proofs.js';
 import * as M_CARDS from './cards.js';
 import * as M_WB2 from './workbench2.js';
+import * as M_REC from './records.js';
 import * as M_SER from './series.js';
 import * as M_ODE from './ode.js';
 import * as M_MV from './multivar.js';
@@ -52,7 +53,7 @@ import {
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
 const VERSION = '0.34.0';
-const KEY = 'euclea.v1';
+const KEY = STORE_KEY;   // v0.21：学習記録の本体は euclea.v2（js/store.js の KEY。前の euclea.v1 から移行）
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -623,7 +624,25 @@ const learnCtx = () => ({
   inbound: (id, kinds) => M_LINKS.inboundOf(LEARN.L, id, kinds),
   proofsFor: (id) => [...LEARN.proofs.values()].filter(p => p.theorem === id).map(p => ({ id: p.id, title: p.title, formatName: M_PROOFS.PROOF_FORMATS[p.format] })),
 });
-const cardsOfField = (k) => [...KB.K.all, ...KB.K.comparisons.values(), ...[...KB.K.items.values()].filter(x => !x.inline)].filter(r => (r.fields || []).includes(k)).length;
+const cardIdsOfField = (k) => [...KB.K.all, ...KB.K.comparisons.values(), ...[...KB.K.items.values()].filter(x => !x.inline)].filter(r => (r.fields || []).includes(k)).map(r => r.id);
+const cardsOfField = (k) => cardIdsOfField(k).length;
+// v0.21（Phase 6）：分野の進み具合（問題・講義・カード・練習の 4 種を別々に）
+const progressOf = (k) => M_REC.fieldProgress(state, { problemIds: ENTRIES.filter(e => e.f === k).map(e => e.id), lectureIds: [...LEARN.lectures.values()].filter(l => l.field === k).map(l => l.id), cardIds: cardIdsOfField(k), proofIds: [...LEARN.proofs.values()].filter(p => p.field === k).map(p => p.id) });
+// ブックマークした講義・カード・練習（学ぶの入口に並べる）
+const markedLearn = () => M_REC.markedIds(state).map(id => {
+  if (LEARN.lectures.has(id)) return { id, href: `#lecture=${encodeURIComponent(id)}`, kind: '講義', name: LEARN.lectures.get(id).title };
+  if (LEARN.proofs.has(id)) return { id, href: `#proof=${encodeURIComponent(id)}`, kind: '証明の練習', name: LEARN.proofs.get(id).title };
+  const r = KB.K.resolveAny(id); return r ? { id, href: M_CARDS.cardHref(id), kind: '学習カード', name: M_CARDS.cardName(KB.K, r) } : null;
+}).filter(Boolean);
+// 学ぶ画面の★ボタン：押したら記録して、ボタンの表示を変える
+function bindMark(root, id) {
+  const b = root.querySelector('[data-mark]');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    const on = M_REC.toggleMark(state, id); save();
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = `${on ? '★' : '☆'} ブックマーク`;
+  });
+}
 function renderLearn(field = '') {
   if (!LEARN || !KB) return withLearn(() => renderLearn(field));
   const ctx = learnCtx();
@@ -631,12 +650,13 @@ function renderLearn(field = '') {
     const keys = new Set([...Object.keys((LEARN.d.index || {}).fields || {}), ...[...LEARN.proofs.values()].map(p => p.field), ...KB.K.all.flatMap(r => r.fields || [])]);
     const fields = FIELDS.filter(f => keys.has(f.key)).map(f => ({ key: f.key, name: f.name, lectures: [...LEARN.lectures.values()].filter(l => l.field === f.key).length, cards: cardsOfField(f.key), proofs: [...LEARN.proofs.values()].filter(p => p.field === f.key).length }))
       .sort((a, b) => (b.lectures + b.proofs) - (a.lectures + a.proofs));
-    view.innerHTML = M_LECT.learnHomeHTML({ fields });
+    view.innerHTML = M_LECT.learnHomeHTML({ fields, marks: markedLearn(), kdue: Object.keys(state.kcards || {}).filter(id => M_REC.kcardDue(state, id)).length });
     document.title = '学ぶ｜EUCLEA';
     return;
   }
   const order = new Map(KB.K.all.map((r, i) => [r.id, i]));
   view.innerHTML = M_LECT.learnFieldHTML(field, { index: LEARN.d.index, lectures: LEARN.lectures, proofs: LEARN.proofs, cardCount: cardsOfField(field), fieldName: fieldNameOf, unitName: unitNameOf,
+    progressHTML: M_REC.progressHTML(progressOf(field)), lectureRec: (id) => (state.lectures || {})[id] || null, proofDone: (id) => M_REC.proofHistory(state, id).length > 0,
     theoremName: (id) => (KB.K.resolve(id) || {}).name || id, theoremOrder: (id) => order.get(id) ?? 1e9 });
   document.title = `${fieldNameOf(field)}を学ぶ｜EUCLEA`;
 }
@@ -650,6 +670,22 @@ function renderLecture(id) {
   // 操作はこのページの要素にだけ付ける（view は画面の間で使い回すので、view に付けると別の画面に残る）
   const root = view.querySelector('.lx-page');
   kbJumps(root);
+  // v0.21：講義の記録（開いた時刻・読んだ位置・読み終えた印・理解度チェック）。前回の位置があれば「続きから」
+  const prev = (state.lectures || {})[id] ? { ...state.lectures[id] } : null;
+  M_REC.lectureOpen(state, id); save();
+  const h1 = root.querySelector('h1');
+  if (h1) h1.insertAdjacentHTML('afterend', `<p class="rc-bar">${M_REC.markButtonHTML(M_REC.isMarked(state, id))}${prev && prev.pos && root.querySelector('#' + CSS.escape(prev.pos)) ? ` <button type="button" class="btn small" data-resume>前回の続き（${esc(root.querySelector('#' + CSS.escape(prev.pos)).textContent.trim())}）から</button>` : ''}</p>`);
+  bindMark(root, id);
+  root.insertAdjacentHTML('beforeend', `<div class="rc-done"><button type="button" class="btn ${state.lectures[id].done ? '' : 'primary'}" data-done aria-pressed="${state.lectures[id].done}">${state.lectures[id].done ? '読み終えた（印を外す）' : '読み終えた'}</button></div>`);
+  let posTimer = null;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((ents) => {
+    if (!document.contains(root)) { io.disconnect(); return; }
+    const seen = ents.filter(e => e.isIntersecting).map(e => e.target.id).filter(Boolean);
+    if (!seen.length) return;
+    if (posTimer) clearTimeout(posTimer);
+    posTimer = setTimeout(() => { if (document.contains(root)) { M_REC.lecturePos(state, id, seen[seen.length - 1]); save(); } }, 800);
+  }, { rootMargin: '0px 0px -60% 0px' }) : null;
+  if (io) root.querySelectorAll('h2[id], h3[id]').forEach(h => io.observe(h));
   for (const host of root.querySelectorAll('.rx-int')) {
     const b = doc.blocks.find(x => x.id === host.dataset.block);
     if (b && b.type === 'tool') mountWidget(host.querySelector('.rx-int-body'), { id: b.id, type: 'interactive', widget: b.tool.widget, config: b.tool.config }, doc.objects || {}, { math, tex });
@@ -657,6 +693,13 @@ function renderLecture(id) {
   root.addEventListener('click', (ev) => {
     const k = ev.target.closest('button.rx-kbref[data-kb]');
     if (k) { location.hash = M_CARDS.cardHref(k.dataset.kb); return; }
+    if (ev.target.closest('[data-resume]')) { const h = root.querySelector('#' + CSS.escape(prev.pos)); if (h) h.scrollIntoView({ block: 'start' }); return; }
+    const dn = ev.target.closest('[data-done]');
+    if (dn) {
+      const on = !state.lectures[id].done; M_REC.lectureDone(state, id, on); save();
+      dn.classList.toggle('primary', !on); dn.setAttribute('aria-pressed', String(on)); dn.textContent = on ? '読み終えた（印を外す）' : '読み終えた';
+      return;
+    }
     const g = ev.target.closest('[data-check-go]');
     if (g) {
       const box = g.closest('[data-check]'), b = doc.blocks.find(x => x.id === box.dataset.check), out = box.querySelector('.lx-check-r');
@@ -672,6 +715,8 @@ function renderLecture(id) {
         verdict = r.ok === true ? true : r.ok === false ? false : null;
         if (r.error && r.ok !== true) out.dataset.err = r.error;
       }
+      const gv = verdict === true ? 1 : verdict === false ? 0 : b.kind === 'self' ? 2 : null;
+      if (gv !== null) { M_REC.lectureCheck(state, id, b.id, gv); save(); }
       out.innerHTML = M_LECT.checkFeedbackHTML(doc, b, verdict) + (out.dataset.err && verdict !== true ? `<p class="small muted">${esc(out.dataset.err)}</p>` : '');
       delete out.dataset.err;
       math(out);
@@ -689,6 +734,15 @@ function renderCards(field) {
   if (!LEARN || !KB) return withLearn(() => renderCards(field));
   view.innerHTML = M_CARDS.cardListHTML(KB.K, field, { fieldName: fieldNameOf, units: unitsOfField(field) });
   document.title = `学習カード・${fieldNameOf(field)}｜EUCLEA`;
+  // v0.21：想起を確かめる時期のカードに印（問題の復習とは別に数える）
+  const due = cardIdsOfField(field).filter(id => M_REC.kcardDue(state, id));
+  for (const a of view.querySelectorAll('a[href^="#card="]')) {
+    const cid = decodeURIComponent(a.getAttribute('href').slice(6));
+    if (due.includes(cid)) a.insertAdjacentHTML('beforeend', '<span class="rc-due">確かめる時期</span>');
+    else if ((state.kcards || {})[cid]) a.insertAdjacentHTML('beforeend', '<span class="rc-seen">確かめた</span>');
+  }
+  const h1 = view.querySelector('h1');
+  if (h1 && due.length) h1.insertAdjacentHTML('afterend', `<p class="rc-bar"><b>思い出せるか確かめる時期のカードが ${due.length} 枚あります。</b></p>`);
   math(view);
 }
 function renderCard(id) {
@@ -698,6 +752,24 @@ function renderCard(id) {
   const fields = r.fields || (r.parent && KB.K.resolve(r.parent)?.fields) || [];
   view.innerHTML = M_CARDS.cardPageHTML(KB.K, r.id, { ...learnCtx(), back: fields[0] ? `#cards=${encodeURIComponent(fields[0])}` : '#learn', backLabel: fields[0] ? `${fieldNameOf(fields[0])}の学習カード` : '学ぶ' });
   document.title = `${M_CARDS.cardName(KB.K, r)}｜EUCLEA`;
+  // v0.21：ブックマークと、想起の確認（学習カードの間隔反復）
+  const h1 = view.querySelector('h1');
+  if (h1) h1.insertAdjacentHTML('afterend', `<p class="rc-bar">${M_REC.markButtonHTML(M_REC.isMarked(state, r.id))}</p>`);
+  const drawRecall = () => {
+    const old = view.querySelector('.rc-recall'); if (old) old.remove();
+    const host = view.querySelector('.lx-card-page');   // 操作は view ではなくページの要素に付ける（画面をまたいで残らないように）
+    host.insertAdjacentHTML('beforeend', M_REC.recallHTML((state.kcards || {})[r.id] || null, { due: M_REC.kcardDue(state, r.id), next: M_REC.kcardNext(state, r.id) }));
+  };
+  drawRecall();
+  bindMark(view.querySelector('.lx-card-page'), r.id);
+  view.querySelector('.lx-card-page').addEventListener('click', (ev) => {
+    const gb = ev.target.closest('[data-kgrade]');
+    if (!gb) return;
+    M_REC.kcardReview(state, r.id, Number(gb.dataset.kgrade)); save();
+    drawRecall();
+    const d = new Date(M_REC.kcardNext(state, r.id));
+    view.querySelector('.rc-recall-r').textContent = `記録しました。次に確かめるのは ${d.getMonth() + 1}月${d.getDate()}日ごろです。`;
+  });
   math(view);
 }
 function renderProof(id) {
@@ -709,6 +781,10 @@ function renderProof(id) {
   document.title = `${p.title}｜EUCLEA`;
   math(view);
   const root = view.querySelector('.pf-page'), list = root.querySelector('.pf-order');
+  // v0.21：ブックマークと、これまでの記録
+  const hist = () => { const h = M_REC.proofHistory(state, p.id); return h.length ? `これまで ${h.length} 回・最高 ${Math.round(Math.max(...h.map(x => x.score)) * 100)}%${p.format === 'write' ? '（自己採点）' : ''}` : 'まだ取り組んでいません'; };
+  root.querySelector('h1').insertAdjacentHTML('afterend', `<p class="rc-bar">${M_REC.markButtonHTML(M_REC.isMarked(state, p.id))} <span class="small muted rc-hist">${esc(hist())}</span></p>`);
+  bindMark(root, p.id);
   root.addEventListener('click', (ev) => {
     const mv = ev.target.closest('[data-move]');
     if (mv && list) {
@@ -733,6 +809,8 @@ function renderProof(id) {
       else if (p.format === 'write') res = M_PROOFS.gradeWrite(p, K, [...root.querySelectorAll('.pf-points input:checked')].map(i => i.value));
       else res = M_PROOFS.gradeHypothesis(p, K, [...root.querySelectorAll('.pf-multi input:checked')].map(i => i.value));
       const out = root.querySelector('.pf-result');
+      M_REC.proofRecord(state, p, res); save();
+      root.querySelector('.rc-hist').textContent = hist();
       out.innerHTML = M_PROOFS.proofResultHTML(p, K, res, { kbText: kt });
       math(out);
     }
@@ -1184,7 +1262,7 @@ function renderToday() {
           <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span></a>`;
       }).join('')}</div>
       <div class="c-list home-list" style="margin-top:12px">
-        <a class="c-row" href="#learn" id="learnlink"><span class="c-row__body"><span class="c-row__title">講義・学習カード・証明の練習</span><span class="c-row__desc">理論を読み、定義・定理を確かめ、証明を組み立てる（試作）</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
+        <a class="c-row" href="#learn" id="learnlink"><span class="c-row__body"><span class="c-row__title">講義・学習カード・証明の練習</span><span class="c-row__desc">理論を読み、定義・定理を確かめ、証明を組み立てる（試作）${(() => { const n = Object.keys(state.kcards || {}).filter(id => M_REC.kcardDue(state, id)).length; return n ? `<br><b>思い出せるか確かめる時期の学習カード ${n} 枚</b>` : ''; })()}</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
         <a class="c-row" href="#techs" id="techlink"><span class="c-row__body"><span class="c-row__title">解法から選ぶ</span><span class="c-row__desc">考え方の型${TECH ? ` ${TECH.list.length}枚` : ''}と、身につき具合</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
       </div>
       <div class="c-section"><h2 class="c-section__title">その他</h2></div>
@@ -3490,7 +3568,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/kb.js': M_KB.FILE_VERSION, 'js/kbview.js': M_KBV.FILE_VERSION, 'js/tools.js': M_TOOLS.FILE_VERSION, 'js/lecture.js': M_LECT.FILE_VERSION, 'js/links.js': M_LINKS.FILE_VERSION, 'js/proofs.js': M_PROOFS.FILE_VERSION, 'js/cards.js': M_CARDS.FILE_VERSION, 'js/workbench2.js': M_WB2.FILE_VERSION, 'js/series.js': M_SER.FILE_VERSION, 'js/ode.js': M_ODE.FILE_VERSION, 'js/multivar.js': M_MV.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/kb.js': M_KB.FILE_VERSION, 'js/kbview.js': M_KBV.FILE_VERSION, 'js/tools.js': M_TOOLS.FILE_VERSION, 'js/lecture.js': M_LECT.FILE_VERSION, 'js/links.js': M_LINKS.FILE_VERSION, 'js/proofs.js': M_PROOFS.FILE_VERSION, 'js/cards.js': M_CARDS.FILE_VERSION, 'js/workbench2.js': M_WB2.FILE_VERSION, 'js/records.js': M_REC.FILE_VERSION, 'js/series.js': M_SER.FILE_VERSION, 'js/ode.js': M_ODE.FILE_VERSION, 'js/multivar.js': M_MV.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

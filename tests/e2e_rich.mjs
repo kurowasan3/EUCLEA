@@ -176,7 +176,7 @@ try {
     await openSolution(page, U, 'AN-02-001');
     await page.click('.rx-mode [data-mode="short"]');
     await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
-    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
     ok(st.problems['AN-02-001'] && !JSON.stringify(st).includes('rich') && !JSON.stringify(st).includes('"rx'), '学習記録にリッチ解説の項目が入らない（短く／詳しく も保存しない）');
     await ctx.close();
   }
@@ -214,7 +214,7 @@ try {
     const ctx = await b2.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
     // 記録あり・解答の形式は自己採点（解説をすぐ出すため）
     const st = JSON.parse(UI_STATE); st.settings.answer = 'self';
-    await ctx.addInitScript((s) => { if (!localStorage.getItem('euclea.v1')) localStorage.setItem('euclea.v1', s); }, JSON.stringify(st));
+    await ctx.addInitScript((s) => { if (!localStorage.getItem('euclea.v2')) localStorage.setItem('euclea.v2', s); }, JSON.stringify(st));
     const page = await ctx.newPage();
     const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (/Content Security Policy/.test(m.text())) errs.push(m.text()); });
     await page.goto(D + '#today'); await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});

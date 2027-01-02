@@ -8,10 +8,21 @@
 import { review } from './scheduler.js';
 
 export const FILE_VERSION = '0.34.0';
-export const KEY = 'euclea.v1';                  // 学習記録の本体
+export const KEY = 'euclea.v2';                  // 学習記録の本体（v0.21 で schema 5 にしたときに euclea.v1 から変えた）
+// 前の保存先。本体（KEY）が無いときだけ読んで移行する（書きかえない・消さない：古い版のアプリが残っていても、新しい記録を上書きしないように）。
+//   「消去」「ログアウトして消す」（置き換え）のときは一緒に消す（共用の端末に前の記録が残らないように）
+//   決まり（tests/store_edge.test.mjs）：schema を上げるときは保存先のキーも変える。v0.22 以前のアプリは schema 4 以外の記録を古い記録とみなして書き換えるため
+export const LEGACY_KEYS = ['euclea.v1'];
 export const SNAP_KEY = 'euclea.snap.v1';        // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'euclea.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
-export const SCHEMA = 4;                        // 記録の形の版（変えるときは MIGRATIONS に足す）
+export const SCHEMA = 5;                        // 記録の形の版（変えるときは MIGRATIONS に足す）
+// schema 5（v0.21、Phase 6。docs/design/LEARNING_SYSTEM_DESIGN.md §11-6・§23）：講義・学習カード・証明の練習の記録の入れ物を足した（足すだけ）。
+//   kcards   { 知識体系の ID: { S, D, last, reps, lapses, g } }   学習カードの想起の確認（間隔反復。解法カードの cards とは別）
+//   lectures { 講義 ID: { first, last, done, pos, checks: { ブロック ID: { t, g } } } }   g：1 正しい・0 正しくない・2 模範を見た（自己採点）
+//   proofs   [ { pf, t, fmt, score（0〜1）, detail, self } ]   証明の練習の記録（log とは別。習熟・定着度には入れない）
+//   marks    { 問題以外の ID: { on, t } }   講義・カード・練習のブックマーク（bookmarks は問題専用のまま）
+//   版を上げたのは、古い版（schema 4）のアプリがこの記録と同期しないようにするため（sync.js は新しい版の記録との同期を止める）。
+//   古い版が新しい入れ物の古い写しを持っていると、合わせるときに手元の写しが勝って新しい記録を消すおそれがある
 export const MIN_SCHEMA = 1;                    // 読み込める最も古い版（v0.1 の記録）
 export const SNAP_MAX = 2;
 export const BACKUP_FORMAT = 'euclea-backup';
@@ -20,6 +31,7 @@ export const BACKUP_VERSION = 1;
 export function freshState() {
   return {
     cards: {}, problems: {}, pstat: {}, log: [], explains: {}, bookmarks: {},
+    kcards: {}, lectures: {}, proofs: [], marks: {},
     settings: { size: 6, newPerDay: 3 },
     practice: { fields: null, levels: [0, 1, 2, 3, 4], examLevels: [1, 2, 3], course: 'univ', size: 8 }, lv0: 1,
     schema: SCHEMA,
@@ -30,7 +42,7 @@ export function freshState() {
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
-const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', cards: 'object', explains: 'object', bookmarks: 'object' };
+const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', cards: 'object', explains: 'object', bookmarks: 'object', kcards: 'object', lectures: 'object', proofs: 'array', marks: 'object' };
 
 // ---------------------------------------------------------------- 構造の確認（安い。保存のたびに使う）
 // 戻り値：致命的な問題の一覧（空なら、アプリが読み書きしてよい形）
@@ -45,6 +57,9 @@ export function structural(st) {
   if (Array.isArray(st.log) && !st.log.every(l => isObj(l) && typeof l.p === 'string' && fin(l.t))) {
     out.push({ code: 'bad_log', key: 'log', msg: '解答の記録に、問題IDか時刻の無いものがあります' });
   }
+  if (Array.isArray(st.proofs) && !st.proofs.every(l => isObj(l) && typeof l.pf === 'string' && fin(l.t))) {
+    out.push({ code: 'bad_proofs', key: 'proofs', msg: '証明の練習の記録に、練習 ID か時刻の無いものがあります' });
+  }
   if ('schema' in st && !(Number.isInteger(st.schema) && st.schema >= 1)) out.push({ code: 'bad_schema', key: 'schema', msg: 'schema が整数ではありません' });
   return out;
 }
@@ -58,6 +73,8 @@ export const MIGRATIONS = [
   { from: 1, up: (s) => ({ ...s, practice: legacyPractice(s), schema: 2 }) },
   { from: 2, up: (s) => ({ ...s, practice: legacyPractice(s), schema: 3 }) },
   { from: 3, up: (s) => ({ ...s, practice: legacyPractice(s), schema: 4 }) },
+  // v0.21（schema 5）：講義・学習カード・証明の練習の記録の入れ物を足すだけ。すでにある（古い版が同期で持ち込んだ）正しい形の入れ物はそのまま使う
+  { from: 4, up: (s) => ({ ...s, kcards: isObj(s.kcards) ? s.kcards : {}, lectures: isObj(s.lectures) ? s.lectures : {}, proofs: Array.isArray(s.proofs) ? s.proofs : [], marks: isObj(s.marks) ? s.marks : {}, schema: 5 }) },
 ];
 function legacyPractice(s) {
   return { fields: null, levels: [0, 1, 2, 3, 4], examLevels: [1, 2, 3], course: 'univ', size: (isObj(s.practice) && Number.isInteger(s.practice.size) && s.practice.size) || 8 };
@@ -169,6 +186,17 @@ export function audit(st, ctx = {}) {
   add(errors, 'bookmark_invalid', 'ブックマークの値が正しくありません', badB);
   add(warnings, 'bookmark_unknown_problem', '今の問題データに無い問題のブックマークがあります', unknownB);
 
+  // v0.21：講義・学習カード・証明の練習の記録
+  const badKC = [], badL = [], badPF = [], badM = [];
+  for (const [k, v] of Object.entries(st.kcards || {})) if (!isObj(v) || !(fin(v.S) && v.S > 0) || !fin(v.last) || !(Number.isInteger(v.reps) && v.reps >= 0)) badKC.push(k);
+  for (const [k, v] of Object.entries(st.lectures || {})) if (!isObj(v) || !fin(v.first) || !fin(v.last) || v.last < v.first || typeof v.done !== 'boolean' || (v.checks !== undefined && (!isObj(v.checks) || !Object.values(v.checks).every(c => isObj(c) && fin(c.t) && [0, 1, 2].includes(c.g))))) badL.push(k);
+  for (const l of st.proofs || []) if (!(fin(l.score) && l.score >= 0 && l.score <= 1) || typeof l.fmt !== 'string') badPF.push(`${l.pf}@${l.t}`);
+  for (const [k, v] of Object.entries(st.marks || {})) if (!isObj(v) || typeof v.on !== 'boolean' || !fin(v.t)) badM.push(k);
+  add(errors, 'kcard_invalid', '学習カードの復習状態の値が正しくありません', badKC);
+  add(errors, 'lecture_invalid', '講義の記録の値が正しくありません', badL);
+  add(errors, 'proof_invalid', '証明の練習の記録の値（score・形式）が正しくありません', badPF);
+  add(errors, 'mark_invalid', '講義・カード・練習のブックマークの値が正しくありません', badM);
+
   const badE = [];
   for (const [k, v] of Object.entries(st.explains || {})) if (!Array.isArray(v) || !v.every(e => isObj(e) && fin(e.t) && typeof e.text === 'string')) badE.push(k);
   add(errors, 'explain_invalid', '気づきのメモの形が正しくありません', badE);
@@ -178,7 +206,8 @@ export function audit(st, ctx = {}) {
   if ('settingsAt' in st && st.settingsAt !== undefined && !fin(st.settingsAt)) add(errors, 'settingsat_invalid', 'settingsAt が数値ではありません', ['settingsAt']);
   if (st.streak && st.streak.last && !/^\d{4}-\d{2}-\d{2}$/.test(st.streak.last)) add(warnings, 'streak_invalid', '連続日数の日付の形が正しくありません', [String(st.streak.last)]);
   if (Number.isInteger(st.schema) && st.schema > SCHEMA) add(warnings, 'schema_newer', `新しい版（schema ${st.schema}）の記録です。このアプリは schema ${SCHEMA} まで`, [String(st.schema)]);
-  return { errors, warnings, stats: { log: log.length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length, bookmarks: Object.keys(st.bookmarks || {}).length, cards: Object.keys(st.cards || {}).length, pstatWithoutLog: noLog.length } };
+  return { errors, warnings, stats: { log: log.length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length, bookmarks: Object.keys(st.bookmarks || {}).length, cards: Object.keys(st.cards || {}).length, pstatWithoutLog: noLog.length,
+    kcards: Object.keys(st.kcards || {}).length, lectures: Object.keys(st.lectures || {}).length, proofs: (st.proofs || []).length, marks: Object.keys(st.marks || {}).length } };
 }
 
 // 安全な自動修復だけ（削除しない）：重複した解答の記録の統合・時刻順の並べ替え・解いた回数の引き上げ。
@@ -223,7 +252,9 @@ export function hash(text) {   // FNV-1a 32bit（壊れていないかの確認�
 export function counts(st) {
   return { log: (st.log || []).length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length,
     cards: Object.keys(st.cards || {}).length, bookmarks: Object.values(st.bookmarks || {}).filter(b => b && b.on).length,
-    explains: Object.values(st.explains || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0) };
+    explains: Object.values(st.explains || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0),
+    kcards: Object.keys(st.kcards || {}).length, lectures: Object.keys(st.lectures || {}).length, proofs: (st.proofs || []).length,
+    marks: Object.values(st.marks || {}).filter(b => b && b.on).length };
 }
 export function makeBackup(st, app, now = Date.now()) {
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, app, schema: st.schema || SCHEMA, createdAt: new Date(now).toISOString(),
@@ -384,9 +415,18 @@ export function createStore(storage, { now = () => Date.now(), app = '' } = {}) 
       blocked = 'read'; lastRaw = UNKNOWN;
       return { state: freshState(), status: 'unavailable', issues: [{ code: 'read_failed', msg: String(r.error && r.error.message || r.error) }], applied: [] };
     }
-    const raw = r.value;
+    let raw = r.value, legacy = null;
     lastRaw = raw;
-    if (raw === null) return { state: freshState(), status: 'new', issues: [], applied: [] };
+    if (raw === null) {
+      // 本体が無い：前の保存先（euclea.v1）にあれば、それを読んで移行する（前の保存先は書きかえない）
+      for (const k of LEGACY_KEYS) {
+        const lr = read(k);
+        if (!lr.ok) { blocked = 'read'; lastRaw = UNKNOWN; return { state: freshState(), status: 'unavailable', issues: [{ code: 'read_failed', msg: String(lr.error && lr.error.message || lr.error) }], applied: [] }; }
+        if (lr.value !== null) { raw = lr.value; legacy = k; break; }
+      }
+      if (raw === null) return { state: freshState(), status: 'new', issues: [], applied: [] };
+    }
+    const moved = legacy ? [`保存先 ${legacy} → ${KEY}`] : [];
     let parsed;
     try { parsed = JSON.parse(raw); } catch { parsed = undefined; }
     if (!isObj(parsed)) {
@@ -419,9 +459,10 @@ export function createStore(storage, { now = () => Date.now(), app = '' } = {}) 
       const q = quarantine(raw, `移行に失敗：${e.message}`);
       return { state: { ...freshState(), ...parsed }, status: 'migrate_failed', issues: [{ code: 'migrate_failed', msg: e.message }], applied: [], quarantined: q };
     }
-    const changed = m.applied.length > 0;
-    if (changed) snapshot(raw, `移行の前（${m.applied.join('・')}）`);
-    return { state: m.state, status: changed ? 'migrated' : 'ok', issues: [], applied: m.applied };
+    const applied = [...moved, ...m.applied];
+    const changed = applied.length > 0;
+    if (changed) snapshot(raw, `移行の前（${applied.join('・')}）`);
+    return { state: m.state, status: changed ? 'migrated' : 'ok', issues: [], applied, ...(legacy ? { from: legacy } : {}) };
   }
 
   // 保存。戻り値：{ ok, reason?, merged?, size?, dropped? }
@@ -500,6 +541,8 @@ export function createStore(storage, { now = () => Date.now(), app = '' } = {}) 
       lastRaw = UNKNOWN;
       return { ...r, snapshotted };
     }
+    // 置き換え（消去・ログアウトして消す・読み込み）：前の保存先に残っている記録も消す（共用の端末に前の記録を残さない）
+    for (const k of LEGACY_KEYS) remove(k);
     return { ok: true, snapshotted, state: r.merged || next };
   }
 
@@ -511,8 +554,8 @@ export function createStore(storage, { now = () => Date.now(), app = '' } = {}) 
   // この端末で EUCLEA が使っている保存領域（文字数）
   function usage() {
     const size = (k) => { const v = get(k); return v ? v.length + k.length : 0; };
-    const main = size(KEY), snaps = size(SNAP_KEY), broken = brokenKeys().reduce((a, k) => a + size(k), 0);
-    return { main, snaps, broken, total: main + snaps + broken };
+    const main = size(KEY), snaps = size(SNAP_KEY), broken = brokenKeys().reduce((a, k) => a + size(k), 0), legacy = LEGACY_KEYS.reduce((a, k) => a + size(k), 0);
+    return { main, snaps, broken, legacy, total: main + snaps + broken + legacy };
   }
 
   return { load, save, replace, snapshot, snapshots, clearSnapshots, brokenKeys, usage, blocked: () => blocked, get };
@@ -538,6 +581,9 @@ function dropBefore(S, at) {
     explains: Object.fromEntries(Object.entries(S.explains || {}).map(([k, v]) => [k, (v || []).filter(e => e.t >= at)]).filter(([, v]) => v.length)),
     streak: S.streak && (S.streak.last || '') > dk ? S.streak : { last: '', count: 0 },
     drill: S.drill ? { ...S.drill, best: {} } : undefined,   // 自己ベストも記録のうち
+    // v0.21：講義・学習カード・練習の記録も、消した時刻より前のものは持ち込まない
+    kcards: keep(S.kcards), lectures: keep(S.lectures), marks: keep(S.marks),
+    proofs: (S.proofs || []).filter(l => l.t >= at),
   };
 }
 
@@ -598,6 +644,22 @@ export function mergeState(L, R) {
   // ブックマーク：問題ごとに、最後に付け外しした方（外した印 on:false も残して、よみがえらないようにする）
   const bmNewer = (a, b) => { const o = { ...(b || {}) }; for (const [k, v] of Object.entries(a || {})) if (!o[k] || (v && v.t >= o[k].t)) o[k] = v; return o; };
   out.bookmarks = bmNewer(L.bookmarks, R.bookmarks);
+  // v0.21（schema 5）：学習カード・講義は項目ごとに last の新しい方（講義の理解度チェックは、ブロックごとに t の新しい方を両方から）。
+  //   練習の記録は解答の記録と同じく（練習 ID・時刻）で和集合。講義・カード・練習のブックマークは bookmarks と同じ
+  out.kcards = newer(L.kcards, R.kcards);
+  out.lectures = {};
+  for (const k of new Set([...Object.keys(L.lectures || {}), ...Object.keys(R.lectures || {})])) {
+    const a = (L.lectures || {})[k], b = (R.lectures || {})[k];
+    if (!a || !b) { out.lectures[k] = a || b; continue; }
+    const base = a.last >= b.last ? a : b;
+    const checks = { ...(b.checks || {}) };
+    for (const [q, c] of Object.entries(a.checks || {})) if (!checks[q] || (c && c.t >= checks[q].t)) checks[q] = c;
+    out.lectures[k] = { ...base, first: Math.min(a.first, b.first), done: !!(a.done || b.done), checks };
+  }
+  const pm = new Map();
+  for (const r of [...(R.proofs || []), ...(L.proofs || [])]) pm.set(`${r.pf}|${r.t}`, r);
+  out.proofs = [...pm.values()].sort((a, b) => a.t - b.t);
+  out.marks = bmNewer(L.marks, R.marks);
   // 解いた問題：最後に解いた時刻は新しい方、回数は多い方（記録の数より少なくはしない）
   const count = {};
   for (const l of out.log) count[l.p] = (count[l.p] || 0) + 1;

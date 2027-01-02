@@ -164,13 +164,15 @@ const codes = (rep) => [...rep.errors, ...rep.warnings].map(x => x.code);
   const ls6 = memStorage(); ls6.failGet = true;
   ok(S.createStore(ls6).load().status === 'unavailable', '保存先を読めない環境でも起動でき、「記録が無い」とは扱わない');
   // 置き換え（読み込み・消去）は控えを残し、失敗したら元のまま
-  const ls7 = memStorage(); ls7.map.set(S.KEY, JSON.stringify(base));
+  // schema 5（v0.21）で base（v0.6 の記録、schema 4）は移行の対象になった。置き換えの検査は今の版の記録で行う（移行は「移行」の節で確かめる）
+  const baseNow = S.migrate(clone(base)).state;
+  const ls7 = memStorage(); ls7.map.set(S.KEY, JSON.stringify(baseNow));
   const c7 = S.createStore(ls7, { now: () => NOW });
   const cur = c7.load().state;
   ls7.failSet = 1;   // 控えの書き込みは成功させたい → 控え → 本体の順。1回目（控え）を失敗させると控え無しで進む
   let rr = c7.replace(cur, S.freshState(), '消去の前');
   ok(rr.ok && rr.snapshotted === false, '控えを残せないときは snapshotted:false を返す（アプリは書き出しファイルを作る）');
-  ls7.map.set(S.KEY, JSON.stringify(base)); c7.load();
+  ls7.map.set(S.KEY, JSON.stringify(baseNow)); c7.load();
   ls7.failSet = 0;
   const realSet = ls7.setItem; let calls = 0;
   ls7.setItem = (k, v) => { if (k === S.KEY && calls++ === 0) throw new Error('IOError'); return realSet(k, v); };
@@ -219,7 +221,7 @@ const codes = (rep) => [...rep.errors, ...rep.warnings].map(x => x.code);
   // 古い schema のバックアップ：移行して読む
   const v3 = clone(base); v3.schema = 3; v3.practice = { fields: ['I-01'], levels: [1, 2], size: 12 };
   const r3 = S.readBackup(v3, ctx);
-  ok(r3.state.schema === 4 && r3.state.practice.size === 12 && r3.state.log.length === base.log.length && r3.applied.includes('schema 3→4'), '古い schema のバックアップは移行してから読む（記録は残る）');
+  ok(r3.state.schema === 5 && r3.state.practice.size === 12 && r3.state.log.length === base.log.length && r3.applied.includes('schema 3→4') && r3.applied.includes('schema 4→5'), '古い schema のバックアップは移行してから読む（記録は残る）');
   // 復元：置き換え・合わせる
   const cur = { ...S.freshState(), log: [{ p: 'q01', t: NOW, g: 3 }], settings: { theme: 'dark' }, settingsAt: 5 };
   const rep = S.restoreState(cur, r.state, 'replace', NOW);
@@ -247,16 +249,16 @@ const codes = (rep) => [...rep.errors, ...rep.warnings].map(x => x.code);
   // 正常な旧版（schema 4・lv0 なし＝v0.5）
   const v5 = clone(base); delete v5.lv0; v5.practice = { fields: null, levels: [1, 2, 3, 4, 5], size: 8 };
   let m = S.migrate(v5);
-  ok(m.state.practice.levels.join() === '0,1,2,3,4,5' && m.state.lv0 === 1 && m.applied.join() === 'lv0', 'v0.5 の記録：「基礎」を選択に足す');
+  ok(m.state.practice.levels.join() === '0,1,2,3,4,5' && m.state.lv0 === 1 && m.applied.join() === 'schema 4→5,lv0', 'v0.5 の記録：「基礎」を選択に足す（schema 5 への移行と一緒に）');
   ok(!('lv0' in v5) && v5.practice.levels.length === 5, '元の記録は変えない');
   // 複数の版をまたぐ（schema 1 → 4）
   const v1 = { schema: 1, log: clone(base.log), problems: clone(base.problems), pstat: clone(base.pstat), practice: { fields: ['x'], levels: [9], size: 10 } };
   m = S.migrate(v1);
-  ok(m.state.schema === 4 && m.applied.join() === 'schema 1→2,schema 2→3,schema 3→4,lv0' && m.state.practice.size === 10 && m.state.practice.levels.includes(0), 'schema 1 → 4 を順に移行する');
+  ok(m.state.schema === 5 && m.applied.join() === 'schema 1→2,schema 2→3,schema 3→4,schema 4→5,lv0' && m.state.practice.size === 10 && m.state.practice.levels.includes(0), 'schema 1 → 5 を順に移行する');
   ok(S.stable(m.state.log) === S.stable(base.log) && S.stable(m.state.pstat) === S.stable(base.pstat), '移行の前後で解答の記録・復習状態は同じ');
   // schema の無い記録（v0.1 相当）：schema 1 とみなす
   m = S.migrate({ log: clone(base.log), problems: {} });
-  ok(m.state.schema === 4 && m.state.log.length === base.log.length && m.state.cards && m.state.bookmarks, 'schema の無い古い記録も読み、足りない項目を補う（不完全なデータ）');
+  ok(m.state.schema === 5 && m.state.log.length === base.log.length && m.state.cards && m.state.bookmarks && Array.isArray(m.state.proofs) && m.state.kcards && m.state.lectures && m.state.marks, 'schema の無い古い記録も読み、足りない項目を補う（不完全なデータ）');
   // もう一度移行しても変わらない（二重の移行を防ぐ）
   const again = S.migrate(m.state);
   ok(again.applied.length === 0 && S.stable(again.state) === S.stable(m.state), 'もう一度移行しても何も変わらない');
@@ -285,7 +287,13 @@ const codes = (rep) => [...rep.errors, ...rep.warnings].map(x => x.code);
   // 実際の v0.6 の記録（fixture）は移行なしで読める
   const ls3 = memStorage(); ls3.setItem(S.KEY, JSON.stringify(base));
   const L3 = S.createStore(ls3).load();
-  ok(L3.status === 'ok' && S.stable(L3.state.log) === S.stable(base.log), 'v0.6 の実際の記録はそのまま読める');
+  // v0.21（schema 5）：v0.6 の記録（schema 4）は移行して読む。入れ物を足すだけで、ほかの項目は変えない
+  ok(L3.status === 'migrated' && S.stable(L3.state.log) === S.stable(base.log) && Object.keys(base).every(k => k === 'schema' || S.stable(L3.state[k]) === S.stable(base[k])) && L3.state.schema === 5, 'v0.6 の実際の記録は、入れ物を足すだけの移行で読める（ほかの項目は同じ）');
+  ok(S.stable(L3.state.kcards) === '{}' && S.stable(L3.state.lectures) === '{}' && S.stable(L3.state.proofs) === '[]' && S.stable(L3.state.marks) === '{}', 'schema 4 → 5：空の入れ物を 4 つ足す');
+  // 古い版（schema 4）のアプリが同期で新しい入れ物を持ち込んでいた記録：正しい形ならそのまま使う（消さない）
+  const carried = { ...clone(base), kcards: { 'c.la.eigenvalue': { S: 3, D: 5, last: NOW - 1000, reps: 1, lapses: 0, g: 3 } }, proofs: [{ pf: 'pf.an.mvt.order', t: NOW - 500, fmt: 'order', score: 1, self: false }], marks: 'こわれた値' };
+  const mc = S.migrate(carried);
+  ok(mc.state.kcards['c.la.eigenvalue'].S === 3 && mc.state.proofs.length === 1 && S.stable(mc.state.marks) === '{}', 'schema 4 の記録にすでにある正しい形の入れ物は残し、壊れた形のものだけ空にする');
 }
 
 // ================================================================ 復習状態の合わせ方（review の再計算が scheduler と一致）

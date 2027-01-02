@@ -121,7 +121,7 @@ ok(await overflow() <= 1, `微分積分の画面が横にはみ出さない（${
 
 // ---- グラフのタブに写す
 await page.click('.wb-copy'); await page.waitForTimeout(300);
-const ge = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).graphExprs);
+const ge = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).graphExprs);
 ok(Array.isArray(ge) && ge[0].src === 'y=x^3-3x' && ge.length >= 2, `グラフのタブに f と f′ を写す（${ge && ge.map(e => e.src).join(' | ')}）`);
 
 // ---- 線形代数
@@ -175,8 +175,8 @@ ok(await overflow() <= 1, `線形代数の画面が横にはみ出さない（${
 // ---- 保存（端末の中だけ）と URL
 await page.goto(U + '#wb'); await page.reload(); await page.waitForTimeout(1200);
 ok(await page.locator('#wbA').inputValue() === '1 2 3\n4 5 6', '入力は再読み込みしても残る（端末の中）');
-const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
-ok(!('wb' in st) && st.log.length === (await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length)), 'ワークベンチの式は学習記録に入れない');
+const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
+ok(!('wb' in st) && st.log.length === (await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.length)), 'ワークベンチの式は学習記録に入れない');
 await page.goto(U + '#wb=calc:x^4-2x^2'); await page.waitForTimeout(1500);
 ok(await page.locator('#wbf').inputValue() === 'x^4-2x^2', 'URL（#wb=calc:式）で式を指定して開ける');
 const tann3 = await page.locator('.wb-table').innerText();

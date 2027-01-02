@@ -57,7 +57,7 @@ await page.locator('#amode button[data-m="input"]').click(); await page.waitForT
 await page.goto(U + '#ids=' + ID); await page.waitForTimeout(1500);
 ok(await page.locator('#inputs input').count() > 0 && await page.locator('#inputs .choice').count() === 0, '記述式：入力欄');
 SHOT && await page.screenshot({ path: out + '/5-input.png' });
-const log = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1') || '{}').log?.map(l => l.md));
+const log = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2') || '{}').log?.map(l => l.md));
 ok(JSON.stringify(log) === '["choice","self"]', '記録に形式が残る ' + JSON.stringify(log));
 ok(!errs.length, 'エラーなし ' + errs.join(' / '));
 await b.close(); srv.close();

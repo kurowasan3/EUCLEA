@@ -172,7 +172,7 @@ try {
   const b2 = await chromium.launch();
   try {
     const ctx = await b2.newContext({ viewport: PHONE, serviceWorkers: 'allow', colorScheme: 'light' });
-    await ctx.addInitScript((s) => { if (!localStorage.getItem('euclea.v1')) localStorage.setItem('euclea.v1', s); }, UI_STATE);
+    await ctx.addInitScript((s) => { if (!localStorage.getItem('euclea.v2')) localStorage.setItem('euclea.v2', s); }, UI_STATE);
     const page = await ctx.newPage();
     const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (/Content Security Policy/.test(m.text())) errs.push(m.text()); });
     await page.goto(D + '#today'); await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});

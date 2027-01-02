@@ -52,7 +52,7 @@ const browser = await chromium.launch();
 
 async function newPage({ state = null, raw = null, route = null, sw = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: sw ? 'allow' : 'block' });
-  if (state || raw !== null) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('euclea.v1', s); } }, raw !== null ? raw : JSON.stringify(state));
+  if (state || raw !== null) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('euclea.v2', s); } }, raw !== null ? raw : JSON.stringify(state));
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', e => page.errors.push(String(e)));
@@ -89,9 +89,9 @@ try {
     const sid = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.session.v1')).steps.map(x => x.pid));
     ok(sid.length > 0 && sid.every(id => /^(T2|TP|T1)-/.test(id)), `統計検定コース：ランダム出題は統計検定の問題だけ（${sid.slice(0, 3)}）`);
     await page.click('#quit'); await page.waitForTimeout(500);
-    ok(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).practice.course) === 'stat', '選んだコースが記録に残る');
+    ok(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).practice.course) === 'stat', '選んだコースが記録に残る');
     // v0.4 までの級ごとのコース ID は統計検定コースに読み替える
-    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v1')); s.practice.course = 'statp1'; localStorage.setItem('euclea.v1', JSON.stringify(s)); });
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v2')); s.practice.course = 'statp1'; localStorage.setItem('euclea.v2', JSON.stringify(s)); });
     await page.reload(); await page.waitForTimeout(1500);
     ok(await page.locator('.course-tabs button.on').getAttribute('data-c') === 'stat', '旧コース ID（statp1）は統計検定コースとして開く');
     await page.click('.course-tabs button[data-c="univ"]'); await page.waitForTimeout(600);
@@ -116,7 +116,7 @@ try {
     await page.click('#giveup'); await page.waitForTimeout(400);
     await page.locator('.dispute').first().click(); await page.waitForTimeout(300);
     ok((await page.locator('.verdict').innerText()).includes('完答'), '判定がおかしい？で完答に変わる');
-    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
     ok(st.pstat['AN-01-009'] && st.pstat['GE-02-001'], '結果が問題ID で記録される');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
@@ -160,7 +160,7 @@ try {
     for (let i = 0; i < wrong.length; i++) await all.nth(i).fill(wrong[i]);
     await page.click('#judge'); await page.waitForTimeout(300);
     await page.click('#giveup'); await page.waitForTimeout(300);
-    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
     ok(Object.keys(old.pstat).every(k => st.pstat[k]), 'v0.6 の復習状態がすべて残る');
     ok(st.practice.fields.join() === old.practice.fields.join(), '選んでいた分野が残る');
     ok(st.log.length === old.log.length + 1, '学習記録が続きに足される');
@@ -230,7 +230,7 @@ try {
     await page.locator('#conf button').nth(0).click();
     await page.click('#reveal'); await page.waitForTimeout(400);
     await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
-    const g = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.at(-1));
+    const g = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.at(-1));
     ok(g.c === 'low' && g.ok && g.g === 2, `自信なしで正解 → 早めに復習（grade ${g.g}）`);
     ok((await page.locator('.conf-note').innerText()).includes('早めに復習'), '自信なしで正解したときの一言');
     const nSteps = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.session.v1')).steps.length);
@@ -254,7 +254,7 @@ try {
     await page.goto(U + '#search=' + encodeURIComponent('a')); await page.waitForTimeout(1500);
     await page.selectOption('#sfilter', 'wrong'); await page.waitForTimeout(1200);
     const wrongIds = await page.$$eval('.res-row', els => els.map(x => x.dataset.pid));
-    const wrongAll = await page.evaluate(() => { const m = new Map(); for (const l of JSON.parse(localStorage.getItem('euclea.v1')).log) m.set(l.p, l.g); return [...m].filter(([, g]) => g < 3).map(([p]) => p); });
+    const wrongAll = await page.evaluate(() => { const m = new Map(); for (const l of JSON.parse(localStorage.getItem('euclea.v2')).log) m.set(l.p, l.g); return [...m].filter(([, g]) => g < 3).map(([p]) => p); });
     ok(wrongAll.length >= 1 && wrongIds.every(id => wrongAll.includes(id)), `検索で「間違えた」に絞れる（${wrongIds.length}件）`);
     await page.selectOption('#sfilter', 'all'); await page.waitForTimeout(800);
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
@@ -283,7 +283,7 @@ try {
     const chips = await page.locator('.tech-chips a').allInnerTexts();
     ok(chips.some(t => t.includes('留数定理')), `解説に「この問題の解法」（${chips}）`);
     await page.locator('#self button[data-g="none"]').click(); await page.waitForTimeout(400);
-    ok(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.at(-1).k === 't'), '解法カードから解いた記録に k:t');
+    ok(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.at(-1).k === 't'), '解法カードから解いた記録に k:t');
     await page.click('#quit'); await page.waitForTimeout(500);
     await page.goto(U + '#tech=residue-contour-integral'); await page.waitForTimeout(1500);
     ok((await page.locator('.tech-page .panel .chip.st').innerText()).includes('学習中'), '1問解いた解法は「学習中」');
@@ -293,7 +293,7 @@ try {
     ok(await page.locator('.tech-hits .tech-row').count() >= 1, '検索で解法カードが出る');
     {
       // 難易度を基礎〜入試基礎に絞っても，問題番号で探せば入試発展の問題が出る。絞り込みで外れた数も示す
-      const pr0 = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).practice.levels);
+      const pr0 = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).practice.levels);
       for (const c of ['lv3', 'lv4']) await page.locator('.toolbar .tog.' + c).first().click();
       await page.goto(U + '#search=' + encodeURIComponent('AN-04-020')); await page.waitForTimeout(1200);
       ok(await page.locator('.res-row[data-pid="AN-04-020"]').count() === 1, '難易度を絞っていても問題番号の検索で出る');
@@ -304,7 +304,7 @@ try {
       ok(await page.locator('.res-row').first().getAttribute('data-pid') === 'AL-01-009', '並べ方を変えても問題番号の一致が先頭');
       for (const c of ['lv3', 'lv4']) await page.locator('.toolbar .tog.' + c).first().click();
       await page.selectOption('#ssort', 'rel'); await page.waitForTimeout(500);
-      ok(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).practice.levels)) === JSON.stringify(pr0), '難易度の選択を元に戻した');
+      ok(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).practice.levels)) === JSON.stringify(pr0), '難易度の選択を元に戻した');
     }
     // EUCLEA にはまだ旧 ID（former）が無いので、無い ID のリンクで案内が出ることを確かめる
     await page.goto(U + '#tech=no-such-card'); await page.waitForTimeout(1200);
@@ -322,7 +322,7 @@ try {
       if (await page.locator('#recall').count()) {
         asked = true;
         await page.locator('#recall [data-r="3"]').click(); await page.waitForTimeout(300);
-        ok(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.at(-1).r === 3), '「解法が浮かばなかった」を記録に残す');
+        ok(await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.at(-1).r === 3), '「解法が浮かばなかった」を記録に残す');
         ok((await page.locator('#recallmsg').innerText()).includes('着眼点'), '浮かばなかったときは着眼点へ案内');
         recallTech = (await page.locator('#recall a').first().getAttribute('href')).replace('#tech=', '');
       } else { await page.click('#next'); await page.waitForTimeout(1200); }
@@ -452,7 +452,7 @@ try {
     ok(!got.some(f => f.startsWith('b/')), '読み込み済みの問題は通信せずに開く');
     await page.click('#quit').catch(() => {}); await page.waitForTimeout(400);
     // 読み込みに失敗したら，理由と「もう一度読み込む」。押すと読み直して始まる（学習記録はそのまま）
-    const logBefore = await page.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
+    const logBefore = await page.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length);
     const target = 'AN-04-020';
     await page.route('**/data/b/' + chunkOf(target) + '.json*', r => r.abort());
     await page.evaluate((id) => __lemma.open([id]), target); await page.waitForTimeout(1000);
@@ -460,7 +460,7 @@ try {
     await page.unroute('**/data/b/' + chunkOf(target) + '.json*');
     await page.click('#lretry'); await page.waitForTimeout(1200);
     ok(await page.locator('#conf button').count() === 3 && (await page.locator('.qhtml').first().innerText()).length > 10, '「もう一度読み込む」で問題が開く');
-    ok(await page.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length) === logBefore, '失敗と再試行で学習記録は変わらない');
+    ok(await page.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length) === logBefore, '失敗と再試行で学習記録は変わらない');
     await page.click('#quit').catch(() => {}); await page.waitForTimeout(400);
     // オフラインで，まだ読んでいない問題：オフラインと分かる表示。「今日の学習へ戻る」
     await page.context().setOffline(true);
@@ -507,10 +507,10 @@ try {
     const B = await newPage({ state: { ...old, log: old.log.slice(20) } });
     await login(B);
     ok(!A.asked && B.asked, 'ログイン時：アカウントにも端末にも記録があるときだけ、合わせるかを聞く');
-    const nB = await B.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
+    const nB = await B.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length);
     ok(nB === old.log.length, `端末B：両方の端末の記録が合わさる（${nB}件）`);
     await A.click('#acct-now'); await A.waitForTimeout(1500);
-    const nA = await A.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
+    const nA = await A.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length);
     ok(nA === old.log.length, '端末A：「今すぐ同期」で端末Bの記録も入る');
     // 解いたあとは自動で同期の予約が入る（ここでは画面を閉じたときの同期で確かめる）
     await A.evaluate("__lemma.open(['AN-04-001'])"); await A.waitForTimeout(800);
@@ -525,7 +525,7 @@ try {
     await A.goto(U + '#settings'); await A.waitForTimeout(1200);
     await A.click('#acct-out'); await A.waitForTimeout(300);
     await A.click('.chooser [data-k="keep"]'); await A.waitForTimeout(1200);
-    ok(await A.locator('#acct-email').count() === 1 && (await A.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length)) > 0, 'ログアウトしても端末の記録は残る');
+    ok(await A.locator('#acct-email').count() === 1 && (await A.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length)) > 0, 'ログアウトしても端末の記録は残る');
     await B.goto(U + '#settings'); await B.waitForTimeout(1200);
     await B.click('#acct-del'); await B.waitForTimeout(1200);
     ok(mock.rows.size === 0 && mock.users.size === 0, '退会でサーバーの記録とアカウントが消える');
@@ -537,12 +537,12 @@ try {
     const G = await newPage();
     // 旧版の「ベクトル」モードの式は、平面の式へ移る
     await G.goto(U + '#today'); await G.waitForTimeout(600);
-    await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v1') || '{}'); s.graphMode = 'vector'; s.graphVExprs = [{ src: 'Q=(3,3)' }]; localStorage.setItem('euclea.v1', JSON.stringify(s)); });
+    await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v2') || '{}'); s.graphMode = 'vector'; s.graphVExprs = [{ src: 'Q=(3,3)' }]; localStorage.setItem('euclea.v2', JSON.stringify(s)); });
     await G.reload(); await G.goto(U + '#graph'); await G.waitForTimeout(1200);
     ok(await G.locator('.gmode button').count() === 3, 'グラフ：平面・空間・複素数平面の3モード');
     ok((await G.locator('.gmode button').allInnerTexts()).join() === '平面,空間,複素数平面', 'グラフ：モードの名前');
     ok(await G.locator('.gmode button.on').innerText() === '平面', '旧版のベクトルモードは平面で開く');
-    const mig = await G.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    const mig = await G.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
     ok(mig.graphExprs.some(e => e.src === 'Q=(3,3)') && !(mig.graphVExprs && mig.graphVExprs.length), '旧版のベクトルの式は平面の式へ移る');
     const ink = async () => G.evaluate(() => {   // グラフに色の付いた線・点があるか（背景と格子以外の画素）
       const c = document.querySelector('.gp canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
@@ -560,7 +560,7 @@ try {
     await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
     await G.click('.gpre button[data-i="13"]'); await G.waitForTimeout(300);   // ベクトル：法線ベクトル
     ok((await G.locator('.expr-err.note').allInnerTexts()).includes('= 4'), '平面のベクトル：内積 n·A の値を表示');
-    const saved = await G.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).graphExprs.map(e => e.src));
+    const saved = await G.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).graphExprs.map(e => e.src));
     ok(saved.includes('n·(p-A)=0'), 'ベクトルの式も平面の式として保存される（同期の対象）');
     await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
     // 問題を解きながら：シートを開いて閉じても、入力中の答え・経過時間はそのまま
@@ -599,11 +599,11 @@ try {
     const figExprs = await G.$$eval('.gsheet .expr input', xs => xs.map(x => x.value));
     ok(JSON.stringify(figExprs) === JSON.stringify(['((x^2)/4)+y^2=1', '(x-3)^2+y^2=1']), '問題の図：問題文の楕円と円');
     ok(await G.locator('.gsheet .gmode').count() === 0 && await G.locator('.gsheet .fig-note').count() === 1, '問題の図：自動で取り出した旨を表示（モード切替なし）');
-    const before = await G.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('euclea.v1')).graphExprs));
+    const before = await G.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('euclea.v2')).graphExprs));
     await G.locator('.gsheet .expr input').first().fill('x^2+y^2=9'); await G.waitForTimeout(200);
-    ok(await G.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('euclea.v1')).graphExprs)) === before, '問題の図：直しても自分のグラフは変わらない');
+    ok(await G.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('euclea.v2')).graphExprs)) === before, '問題の図：直しても自分のグラフは変わらない');
     await G.click('.gsheet .gcopy'); await G.waitForTimeout(200);
-    ok((await G.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).graphExprs.map(e => e.src))).includes('x^2+y^2=9'), '問題の図：「グラフに写す」で自分のグラフへ');
+    ok((await G.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).graphExprs.map(e => e.src))).includes('x^2+y^2=9'), '問題の図：「グラフに写す」で自分のグラフへ');
     await G.click('.gsheet-close'); await G.waitForTimeout(300);
     // 図そのものが答えになる問題は、答え合わせのあと（EUCLEA の自動の図には該当がないので、本文データの図に「答え合わせのあと」の印を付けて確かめる）
     await G.route('**/data/b/AN-02-0.json*', async (r) => {
@@ -628,7 +628,7 @@ try {
     await G.click('.gsheet-close'); await G.waitForTimeout(200);
     await G.unroute('**/data/b/AN-02-0.json*');
     ok(G.errors.length === 0, `ページのエラーなし ${G.errors}`);
-    await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v1')); s.graphMode = '2d'; localStorage.setItem('euclea.v1', JSON.stringify(s)); });
+    await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v2')); s.graphMode = '2d'; localStorage.setItem('euclea.v2', JSON.stringify(s)); });
   }
   // 9. ブックマーク・記録の消去（ログイン中も効く）・バックアップの読み込み・ログイン時に端末の記録を使わない
   {
@@ -644,7 +644,7 @@ try {
     await P.click('#bmset'); await P.waitForTimeout(1000);
     ok(await P.locator('[data-bm="AN-01-009"]').count() === 1, 'ブックマーク：そこから出題できる');
     await P.click('[data-bm="AN-01-009"]'); await P.waitForTimeout(200);
-    const bm = await P.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).bookmarks['AN-01-009']);
+    const bm = await P.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).bookmarks['AN-01-009']);
     ok(bm && bm.on === false && bm.t > 0, 'ブックマーク：外すと on:false の印が残る（同期でよみがえらない）');
     // バックアップの読み込み：形の違うファイルは断る・置き換えでファイルの記録になる
     await P.goto(U + '#settings'); await P.waitForTimeout(1000);
@@ -658,7 +658,7 @@ try {
     await P.waitForTimeout(800);
     ok((await P.locator('.chooser').innerText()).includes('読み込みました'), '読み込み：結果（件数・点検）を表示する');
     await P.click('.chooser [data-k="ok"]'); await P.waitForTimeout(400);
-    const st = await P.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    const st = await P.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
     ok(st.log.length === old.log.length && st.resetAt > 0, `読み込み：置き換えるとファイルの記録になり、消した印が付く（${st.log.length}件）`);
     const snaps = await P.evaluate(() => JSON.parse(localStorage.getItem('euclea.snap.v1') || '[]'));
     ok(snaps.length === 1 && /置き換える前/.test(snaps[0].reason), '読み込み：置き換える前の記録を、端末に控えとして残す');
@@ -666,7 +666,7 @@ try {
     await P.goto(U + '#settings'); await P.waitForTimeout(800);
     const [exp] = await Promise.all([P.waitForEvent('download'), P.click('#exp')]);
     const bk = JSON.parse(fs.readFileSync(await exp.path(), 'utf8'));
-    ok(bk.format === 'euclea-backup' && bk.version === 1 && bk.schema === 4 && bk.app && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === old.log.length, '書き出し：形式・版・作成時刻・確認用の値つきのバックアップ');
+    ok(bk.format === 'euclea-backup' && bk.version === 1 && bk.schema === 5 && bk.app && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === old.log.length, '書き出し：形式・版・作成時刻・確認用の値つきのバックアップ');
     const tampered = JSON.parse(JSON.stringify(bk)); tampered.state.log.pop();
     await P.setInputFiles('#imp', { name: 't.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(tampered)) });
     await P.waitForTimeout(400);
@@ -675,7 +675,7 @@ try {
     await P.waitForTimeout(400);
     await P.click('.chooser [data-k="merge"]'); await P.waitForTimeout(600);
     await P.click('.chooser [data-k="ok"]'); await P.waitForTimeout(400);
-    ok((await P.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.length)) === old.log.length, '読み込み：同じバックアップを合わせても記録は重複しない');
+    ok((await P.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.length)) === old.log.length, '読み込み：同じバックアップを合わせても記録は重複しない');
     // 控えの時点に戻す（設定の「自動の控え」）
     await P.goto(U + '#settings'); await P.waitForTimeout(800);
     ok(await P.locator('.snap-back').count() >= 1 && (await P.locator('.integrity summary').innerText()).includes('記録の点検'), '設定：記録の点検と自動の控えが見える');
@@ -698,7 +698,7 @@ try {
     ok(srvN() === 0, `消去：アカウントの記録も消える（${srvN()}件）`);
     await Q.goto(U + '#settings'); await Q.waitForTimeout(800);
     await Q.click('#acct-now'); await Q.waitForTimeout(1500);
-    const nQ = await Q.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
+    const nQ = await Q.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length);
     ok(nQ === 0 && srvN() === 0, `消去：ほかの端末の古い記録も、同期で消える（端末 ${nQ}件・サーバー ${srvN()}件）`);
     // ログイン時に「アカウントの記録だけを使う」：端末の記録は書き出してから消える
     await P.evaluate("__lemma.open(['AN-01-009'])"); await P.waitForTimeout(800);
@@ -713,13 +713,13 @@ try {
     await R.fill('#acct-code', '123456'); await R.click('#acct-verify'); await R.waitForTimeout(1200);
     const [dl] = await Promise.all([R.waitForEvent('download', { timeout: 5000 }).catch(() => null), R.click('.chooser [data-k="remote"]')]);
     await R.waitForTimeout(1500);
-    const nR = await R.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.map(l => l.p));
+    const nR = await R.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.map(l => l.p));
     ok(dl && JSON.stringify(nR) === '["AN-01-009"]', `ログイン時「アカウントの記録だけ」：端末の記録を書き出してから、アカウントの記録になる（${nR}）`);
     // ログアウトで端末の記録も消す
     await R.goto(U + '#settings'); await R.waitForTimeout(800);
     await R.click('#acct-out'); await R.waitForTimeout(300);
     await R.click('.chooser [data-k="wipe"]'); await R.waitForTimeout(1500);
-    const nR2 = await R.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
+    const nR2 = await R.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length);
     ok(nR2 === 0 && await R.locator('#acct-email').count() === 1, 'ログアウト時に端末の記録も消せる');
     // v0.23：保存されていた記録が壊れていても、上書きせずに退避する
     const BR = await newPage({ raw: '{"log":[{"p":"AN-01-009","t":1700000000000,"g":3}], こわれた' });
@@ -738,9 +738,9 @@ try {
       await pg.locator('#self button[data-g="full"]').click(); await pg.waitForTimeout(300);
     };
     await solve(T1, 'AN-01-001');
-    const t1n = await T1.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v1') || 'null') || { log: [] }).log || []).length);
+    const t1n = await T1.evaluate(() => ((JSON.parse(localStorage.getItem('euclea.v2') || 'null') || { log: [] }).log || []).length);
     await solve(T2, 'AN-01-002');
-    const both = await T2.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.map(l => l.p));
+    const both = await T2.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.map(l => l.p));
     ok(t1n >= 1 && both.includes('AN-01-001') && both.includes('AN-01-002'), `2つのタブ：あとから保存したタブが、先のタブの記録を消さない（${both}）`);
     // v0.24：新しい版（schema 99）の記録は、古いアプリでは保存しない（解いても上書きされず、再読み込みしても元のまま）
     const newerRaw = JSON.stringify({ ...old, schema: 99, settings: { ...old.settings, answer: 'self' }, future: { x: 1 } });
@@ -750,15 +750,15 @@ try {
     await NW.evaluate("__lemma.open(['AN-01-001'])"); await NW.waitForTimeout(800);
     await NW.locator('#conf button').nth(1).click(); await NW.click('#reveal'); await NW.waitForTimeout(400);
     await NW.locator('#self button[data-g="full"]').click(); await NW.waitForTimeout(400);
-    ok(await NW.evaluate(() => localStorage.getItem('euclea.v1')) === newerRaw, '新しい schema：解いても保存された記録は書き換わらない');
+    ok(await NW.evaluate(() => localStorage.getItem('euclea.v2')) === newerRaw, '新しい schema：解いても保存された記録は書き換わらない');
     await NW.reload(); await NW.waitForTimeout(1200);
-    ok(await NW.evaluate(() => localStorage.getItem('euclea.v1')) === newerRaw, '新しい schema：再読み込みしても元の内容のまま');
+    ok(await NW.evaluate(() => localStorage.getItem('euclea.v2')) === newerRaw, '新しい schema：再読み込みしても元の内容のまま');
     // 起動時に保存先を読めなかった（一時的な障害）：空の記録で上書きせず、読めるようになったら合わせて保存する
     const RF = await newPage({ state: { ...old, settings: { ...old.settings, answer: 'self' } } });
     await RF.context().addInitScript(() => {
       if (sessionStorage.getItem('rf')) return; sessionStorage.setItem('rf', '1');
       const orig = Storage.prototype.getItem; let n = 0;
-      Storage.prototype.getItem = function (k) { if (k === 'euclea.v1' && n++ === 0) throw new Error('SecurityError'); return orig.call(this, k); };
+      Storage.prototype.getItem = function (k) { if (k === 'euclea.v2' && n++ === 0) throw new Error('SecurityError'); return orig.call(this, k); };
     });
     await RF.goto(U + '#today'); await RF.waitForTimeout(1200);
     ok((await RF.locator('.banner').innerText()).includes('読めませんでした'), '保存先を読めない：起動時に知らせる');
@@ -769,7 +769,7 @@ try {
     await RF.click('#judge'); await RF.waitForTimeout(400);
     if (await RF.locator('#giveup').count()) { await RF.click('#giveup'); await RF.waitForTimeout(400); }
     if (await RF.locator('#self button').count()) { await RF.locator('#self button[data-g="full"]').click(); await RF.waitForTimeout(400); }
-    const rfLog = await RF.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).log.map(l => l.p));
+    const rfLog = await RF.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).log.map(l => l.p));
     ok(rfLog.length === old.log.length + 1 && rfLog.includes('AN-01-001'), `保存先が復旧したら、元の記録（${old.log.length}件）と合わせて保存する（${rfLog.length}件）`);
     const errs = [...P.errors, ...Q.errors, ...R.errors, ...BR.errors, ...T1.errors, ...T2.errors, ...NW.errors, ...RF.errors].filter(e => !/status of 40[13]/.test(e));
     ok(errs.length === 0, `ページのエラーなし ${errs}`);

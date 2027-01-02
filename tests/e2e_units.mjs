@@ -39,12 +39,12 @@ ok(await page.locator('#quit').count() === 1, '単元から演習を始められ
 await page.click('#quit').catch(() => {}); await page.waitForTimeout(300);
 
 // ---- 検索：分野だけで一覧・言葉と分野の組み合わせ・リセット
-await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v1')); Object.assign(s.practice, { sfield: '', sfilter: 'all', srv: 'all', sort: 'rel' }); localStorage.setItem('euclea.v1', JSON.stringify(s)); });
+await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v2')); Object.assign(s.practice, { sfield: '', sfilter: 'all', srv: 'all', sort: 'rel' }); localStorage.setItem('euclea.v2', JSON.stringify(s)); });
 await page.goto(U + '#search='); await page.reload(); await page.waitForTimeout(1200);
 ok(await page.locator('#sfield').count() === 1 && await page.locator('#sreset').count() === 0, '最初は分野「すべて」で、リセットのボタンは出さない');
 await page.selectOption('#sfield', F); await page.waitForTimeout(1200);
 const cnt = await page.locator('#scount').innerText();
-const lvs = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')).practice.levels);
+const lvs = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')).practice.levels);
 const expect = idx.problems.filter(e => e.f === F && (lvs || [0, 1, 2, 3, 4]).includes(e.lv)).length;
 ok(cnt.includes(`${expect}問`), `言葉なしで分野の問題を一覧（${cnt} / 期待 ${expect}）`);
 ok(await page.locator('#sreset').count() === 1, '条件を変えるとリセットのボタンが出る');

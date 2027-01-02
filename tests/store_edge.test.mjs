@@ -161,11 +161,13 @@ function memStorage({ quota = Infinity } = {}) {
   ok(!q4.ok && q4.reason === 'quota' && ls4.map.get(S.KEY) === JSON.stringify(base), '容量不足（捨てる控えも無い）→ quota・前の記録のまま');
 
   // removeItem が失敗：控えを消せないと知らせる。本体は変わらない
-  const ls5 = memStorage(); ls5.map.set(S.KEY, JSON.stringify(base));
-  const s5 = S.createStore(ls5, { now: () => NOW }); s5.load(); s5.snapshot(JSON.stringify(base), 'x');
+  // 今の版の記録で確かめる（base は schema 4 で、読むと移行の控えが 1 つ増えるため。移行は store.test.mjs で確かめる）
+  const baseNow5 = S.migrate(clone(base)).state;
+  const ls5 = memStorage(); ls5.map.set(S.KEY, JSON.stringify(baseNow5));
+  const s5 = S.createStore(ls5, { now: () => NOW }); s5.load(); s5.snapshot(JSON.stringify(baseNow5), 'x');
   ls5.failRemove = true;
   const cr = s5.clearSnapshots();
-  ok(!cr.ok && cr.failed.includes(S.SNAP_KEY) && s5.snapshots().length === 1 && ls5.map.get(S.KEY) === JSON.stringify(base), 'removeItem が失敗 → 消せなかったと返し、控えも本体もそのまま');
+  ok(!cr.ok && cr.failed.includes(S.SNAP_KEY) && s5.snapshots().length === 1 && ls5.map.get(S.KEY) === JSON.stringify(baseNow5), 'removeItem が失敗 → 消せなかったと返し、控えも本体もそのまま');
 
   // 置き換え中に読めない：置き換えない
   const ls6 = memStorage(); ls6.map.set(S.KEY, JSON.stringify(base));
@@ -233,7 +235,7 @@ function memStorage({ quota = Infinity } = {}) {
   // 別のタブで移行（新しい schema）した後に、古いタブが保存
   {
     const { ls, A, a } = two();
-    const nraw = JSON.stringify({ ...JSON.parse(ls.map.get(S.KEY)), schema: 5 });
+    const nraw = JSON.stringify({ ...JSON.parse(ls.map.get(S.KEY)), schema: S.SCHEMA + 1 });   // 「今より新しい版」（v0.21 で SCHEMA が 5 になったので、定数でなく SCHEMA + 1）
     ls.map.set(S.KEY, nraw);
     a.log.push(entry('q02', NOW));
     ok(A.save(a).reason === 'newer' && ls.map.get(S.KEY) === nraw, '別のタブで新しい schema に移行した記録を、古いタブが上書きしない');

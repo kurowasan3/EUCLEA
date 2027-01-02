@@ -256,7 +256,7 @@ try {
     ok(await page.locator('#kbsheet').count() === 0, '外側を押すと閉じる');
     // 閉じたあと、自己採点はそのまま（学習記録の形は今までどおり）
     await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
-    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
     ok(st.problems['AN-01-011'] && !/"(c|t)\.(an|sr|la|de)\./.test(JSON.stringify(st)), '自己採点は記録され、記録に知識体系の項目は入らない');
     ok(page.errors.length === 0, `重ねた説明：エラーなし ${page.errors.join(' / ')}`);
     await ctx.close();
@@ -278,7 +278,7 @@ try {
     ok(await page.locator('#kbsheet a[href="#path=t.de.gronwall"]').count() === 1, '重ねた説明から学習経路へ（新しいタブ）');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
-    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v1')));
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('euclea.v2')));
     ok(st.problems[pid] && !/"(c|t)\.(an|sr|la|de)\./.test(JSON.stringify(st)), '自己採点は今までどおり記録され、記録に知識体系の項目は入らない');
     // 関係のない問題には何も出さない
     const none = [...new Set(JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.map(e => e.id))].find(p => !linksForProblem(K, p).length && /^AN-01-/.test(p));
@@ -334,7 +334,7 @@ try {
   const b2 = await chromium.launch();
   try {
     const ctx = await b2.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow', colorScheme: 'dark' });
-    await ctx.addInitScript((s) => { if (!localStorage.getItem('euclea.v1')) localStorage.setItem('euclea.v1', s); }, UI_STATE);
+    await ctx.addInitScript((s) => { if (!localStorage.getItem('euclea.v2')) localStorage.setItem('euclea.v2', s); }, UI_STATE);
     const page = await ctx.newPage();
     const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (/Content Security Policy/.test(m.text())) errs.push(m.text()); });
     await page.goto(D + '#today'); await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});

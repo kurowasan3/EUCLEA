@@ -38,6 +38,7 @@ const FILES = [
   "js/series.js",
   "js/ode.js",
   "js/multivar.js",
+  "js/records.js",
   "js/wb-worker.js",
   "js/answer.js",
   "js/ui.js",

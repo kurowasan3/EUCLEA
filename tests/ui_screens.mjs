@@ -35,7 +35,7 @@ export const PC = { width: 1280, height: 860 };
 // 記録あり（seeded）・なしの文脈。Math.random を種の決まった乱数に替え、ルートの吹き出しの言葉や出題の順を毎回同じにする
 export async function openPage(browser, { viewport = PHONE, scheme = 'light', seeded = true } = {}) {
   const ctx = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: 1, serviceWorkers: 'block', reducedMotion: 'reduce' });
-  if (seeded) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('euclea.v1', s); } }, UI_STATE);
+  if (seeded) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('euclea.v2', s); } }, UI_STATE);
   await ctx.addInitScript(() => { let x = 20261201; Math.random = () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; });
   const page = await ctx.newPage();
   page.errors = [];
@@ -49,7 +49,7 @@ const settle = (page, ms = 900) => page.waitForTimeout(ms);
 // EUCLEA の問題はすべて入力して採点できるので、解説・自己採点の画面は「解答の形式：自己採点」にして出す
 export async function selfMode(page, U) {
   await page.goto(U + '#today'); await settle(page, 600);
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v1')); s.settings.answer = 'self'; localStorage.setItem('euclea.v1', JSON.stringify(s)); });
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('euclea.v2')); s.settings.answer = 'self'; localStorage.setItem('euclea.v2', JSON.stringify(s)); });
   await page.reload(); await settle(page, 1000);
 }
 async function quit(page) { if (await page.locator('#quit').count()) { await page.locator('#quit').click(); await settle(page, 300); } }
