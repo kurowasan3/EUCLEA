@@ -85,17 +85,20 @@
       ],
       "examples": [
         {
+          "id": "x.an.monotone-sequence.e1",
           "text": "$a_n=1-\\frac1n$ は単調増加で $1$ 以下、極限は $1$。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.monotone-sequence.f1",
           "text": "$a_n=n$ は単調増加だが上に有界でなく、収束しない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.monotone-sequence.f2",
           "text": "$a_n=(-1)^n$ は有界だが単調でなく、収束しない。",
           "violates": [
             "H1"
@@ -197,17 +200,20 @@
       "statement_uses": [],
       "examples": [
         {
+          "id": "x.an.monotone-subsequence.e1",
           "text": "$a_n=(-1)^n\\left(1+\\frac1n\\right)$：偶数番目の部分列 $1+\\frac1{2k}$ は単調減少。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.monotone-subsequence.f1",
           "text": "大小のない値の列（例えば複素数の列 $i^n$）には「単調」が定まらず、この補題は使えない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.monotone-subsequence.f2",
           "text": "単調な部分列が収束するとは限らない：$a_n=n$ の部分列はどれも発散する（収束には有界性が要る→ボルツァーノ＝ワイエルシュトラスの定理）。",
           "kind": "misconception"
         }
@@ -322,14 +328,17 @@
       ],
       "examples": [
         {
+          "id": "x.an.bolzano-weierstrass.e1",
           "text": "$a_n=(-1)^n$ は有界で、偶数番目の部分列は $1$、奇数番目は $-1$ に収束する。"
         },
         {
+          "id": "x.an.bolzano-weierstrass.e2",
           "text": "$a_n=\\sin n$ は有界なので、（具体的に書けなくても）収束する部分列がある。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.bolzano-weierstrass.f1",
           "text": "$a_n=n$ は有界でなく、どの部分列も発散する。",
           "violates": [
             "H2"
@@ -449,11 +458,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.cauchy-complete.e1",
           "text": "$a_n=\\sum_{k=1}^n\\frac1{k^2}$ はコーシー列（$|a_m-a_n|\\le\\frac1{\\min(m,n)}$）なので、極限を知らなくても収束が分かる（極限は $\\frac{\\pi^2}6$。この値は検算していない）。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.cauchy-complete.f1",
           "text": "有理数の範囲で考えると成り立たない：$\\sqrt2$ の小数近似 $1,\\ 1.4,\\ 1.41,\\ \\dots$ は有理数のコーシー列だが、有理数の極限をもたない。",
           "violates": [
             "H1"
@@ -560,11 +571,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.sequential-continuity.e1",
           "text": "$f(x)=x^2$、$x_n=1+\\frac1n$ なら $f(x_n)=1+\\frac2n+\\frac1{n^2}\\to1=f(1)$。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.sequential-continuity.f1",
           "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $0$ で連続でなく、$x_n=-\\frac1n\\to0$ でも $f(x_n)=-1\\not\\to1=f(0)$。",
           "violates": [
             "H1"
@@ -698,27 +711,32 @@
       ],
       "examples": [
         {
+          "id": "x.an.ivt.e1",
           "text": "$p(x)=x^3-2x-5$ は $p(2)=-1<0<16=p(3)$ なので、$(2,3)$ に根をもつ。",
           "check": "p2"
         },
         {
+          "id": "x.an.ivt.e2",
           "text": "根を挟む区間を半分ずつにしていく二分法の根拠になる。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.ivt.f1",
           "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $[-1,1]$ で $f(-1)=-1<0<1=f(1)$ だが、$f(c)=0$ となる点はない（$x=0$ で連続でない）。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.ivt.f2",
           "text": "$k$ が $f(a),f(b)$ の間にないときは何も言えない：$f(x)=x^2$ は $[-1,1]$ で $f(\\pm1)=1$ だが、$k=\\frac12$ をとる点はある一方、$k=2$ をとる点はない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.ivt.f3",
           "text": "逆は成り立たない：中間値の性質をもつが連続でない関数がある。$f(x)=\\sin\\frac1x\\ (x\\ne0),\\ f(0)=0$ は $0$ を含むどの区間でも中間値の性質をもつが、$x=0$ で連続でない。",
           "kind": "misconception"
         }
@@ -907,6 +925,7 @@
             "id": "S5",
             "role": "claim",
             "text": "上限 $M=\\sup f$ がある。$f(y_n)>M-\\frac1n$ となる $y_n$ をとり、S2・S3 と同様に収束部分列 $y_{n_k}\\to y_*\\in[a,b]$ をとると、$f(y_*)=\\lim f(y_{n_k})=M$。",
+            "display": "上限 $M=\\sup f$ がある。$f(y_n)>M-\\frac1n$ となる $y_n$ をとり、上に有界でないとした場合と同様に、ボルツァーノ＝ワイエルシュトラスの定理と閉区間であることを使って収束部分列 $y_{n_k}\\to y_*\\in[a,b]$ をとると、$f(y_*)=\\lim f(y_{n_k})=M$。",
             "uses": [
               "c.an.supremum",
               "t.an.bolzano-weierstrass",
@@ -937,30 +956,35 @@
       ],
       "examples": [
         {
+          "id": "x.an.evt.e1",
           "text": "$f(x)=x(1-x)$ は $[0,1]$ で最大値 $\\frac14$（$x=\\frac12$）、最小値 $0$（$x=0,1$）をとる。",
           "check": "q"
         }
       ],
       "failures": [
         {
+          "id": "x.an.evt.f1",
           "text": "$f(x)=x$ は開区間 $(0,1)$ で連続だが、最大値も最小値もとらない（上限 $1$・下限 $0$ に届かない）。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.evt.f2",
           "text": "$f(x)=\\frac1x$ は $(0,1]$ で連続だが、上に有界でなく最大値をもたない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.evt.f3",
           "text": "$f(x)=x\\ (0\\le x<1),\\ f(1)=0$ は $[0,1]$ で定義されているが $x=1$ で連続でなく、上限 $1$ をとる点がない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.evt.f4",
           "text": "最大値をとる点は1つとは限らないし、端点のこともある。",
           "kind": "misconception"
         }
@@ -1110,24 +1134,28 @@
       ],
       "examples": [
         {
+          "id": "x.an.rolle.e1",
           "text": "$f(x)=x^2-x$ は $f(0)=f(1)=0$ で、$f'(c)=2c-1=0$ となる $c=\\frac12$ がある。",
           "check": "c"
         }
       ],
       "failures": [
         {
+          "id": "x.an.rolle.f1",
           "text": "$f(x)=|x|$ は $[-1,1]$ で連続、$f(-1)=f(1)$ だが、$x=0$ で微分可能でなく、$f'(x)=\\pm1$ で $0$ にならない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.rolle.f2",
           "text": "$f(x)=x\\ (0\\le x<1),\\ f(1)=0$ は $f(0)=f(1)$、$(0,1)$ で微分可能だが $x=1$ で連続でなく、$(0,1)$ で $f'=1$。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.rolle.f3",
           "text": "$f(x)=x$ は $[0,1]$ で連続・微分可能だが $f(0)\\ne f(1)$ で、$f'=1$。",
           "violates": [
             "H3"
@@ -1255,12 +1283,14 @@
       ],
       "examples": [
         {
+          "id": "x.an.mvt.e1",
           "text": "$f(x)=x^3$ を $[0,1]$ で：平均の傾き $1$ に対し $f'(c)=3c^2=1$ から $c=\\frac1{\\sqrt3}$。",
           "check": "c3"
         }
       ],
       "failures": [
         {
+          "id": "x.an.mvt.f1",
           "text": "$f(x)=|x|$ を $[-1,2]$ で：平均の傾きは $\\frac{2-1}{3}=\\frac13$ だが、$f'(x)=\\pm1\\ (x\\ne0)$ で一致する点がない（$x=0$ で微分可能でない）。",
           "violates": [
             "H2"
@@ -1268,6 +1298,7 @@
           "check": "slope"
         },
         {
+          "id": "x.an.mvt.f2",
           "text": "$c$ の位置は一般には分からず、一意とも限らない。定理は「ある」ことだけを言う。",
           "kind": "misconception"
         }
@@ -1433,6 +1464,7 @@
             "id": "S4",
             "role": "conclusion",
             "text": "H3（$g'(c)\\ne0$）と S1（$g(b)-g(a)\\ne0$）で両辺を割る。",
+            "display": "H3（$g'(c)\\ne0$）と、ロルの定理から得た $g(b)-g(a)\\ne0$ で両辺を割る。",
             "uses": [],
             "hypotheses": [
               "H3"
@@ -1450,11 +1482,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.cauchy-mvt.e1",
           "text": "$g(x)=x$ とすると、ラグランジュの平均値の定理になる。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.cauchy-mvt.f1",
           "text": "$f(x)=x^2,\\ g(x)=x^3$ を $[-1,1]$ で：左辺は $\\frac{1-1}{1-(-1)}=0$ だが、$\\frac{f'(c)}{g'(c)}=\\frac{2}{3c}$ は $0$ にならない（$g'(0)=0$）。",
           "violates": [
             "H3"
@@ -1569,6 +1603,7 @@
             "id": "S3",
             "role": "case",
             "text": "（$\\frac00$ 型）S2 の $V$ と $\\delta$ に対し $a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。$a<x<y$ なら S1 の $\\xi$ は $(x,y)\\subset(a,a+\\delta)$ にあるので $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$。$x\\to a+0$ とすると、H3 と $g(y)\\ne0$ から、極限の商の性質で $Q(x)\\to\\frac{f(y)}{g(y)}$（分子 $\\to f(y)$、分母 $\\to g(y)\\ne0$）。極限は不等式を保つ（$<$ は $\\le$ になる）ので、$L$ が有限なら $\\left|\\frac{f(y)}{g(y)}-L\\right|\\le\\varepsilon$、$L=+\\infty$ なら $\\frac{f(y)}{g(y)}\\ge M$、$L=-\\infty$ なら $\\frac{f(y)}{g(y)}\\le-M$。これが $(a,a+\\delta)$ のすべての $y$ で成り立ち、$\\varepsilon>0$ と $M$ は任意なので、$\\lim_{y\\to a+0}\\frac{f(y)}{g(y)}=L$。",
+            "display": "（$\\frac00$ 型）近傍 $V$ と、H4 からとった $\\delta$ に対し $a<y<a+\\delta$ を固定する（L1 より $g(y)\\ne0$）。$a<x<y$ なら、コーシーの平均値の定理で得た $\\xi$ は $(x,y)\\subset(a,a+\\delta)$ にあるので $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$。$x\\to a+0$ とすると、H3 と $g(y)\\ne0$ から、極限の商の性質で $Q(x)\\to\\frac{f(y)}{g(y)}$（分子 $\\to f(y)$、分母 $\\to g(y)\\ne0$）。極限は不等式を保つ（$<$ は $\\le$ になる）ので、$L$ が有限なら $\\left|\\frac{f(y)}{g(y)}-L\\right|\\le\\varepsilon$、$L=+\\infty$ なら $\\frac{f(y)}{g(y)}\\ge M$、$L=-\\infty$ なら $\\frac{f(y)}{g(y)}\\le-M$。これが $(a,a+\\delta)$ のすべての $y$ で成り立ち、$\\varepsilon>0$ と $M$ は任意なので、$\\lim_{y\\to a+0}\\frac{f(y)}{g(y)}=L$。",
             "uses": [
               "c.an.function-limit",
               "t.an.limit-laws",
@@ -1592,6 +1627,7 @@
             "id": "S4",
             "role": "case",
             "text": "（$\\frac\\cdot\\infty$ 型、$L$ が有限）$\\varepsilon>0$ に S2 で $V=(L-\\varepsilon,L+\\varepsilon)$ とし、$a<y<a+\\delta$ を固定する。以下 $y$ は固定したまま $x\\to a+0$ とする（$|g(y)|$、$|f(y)|$ は定数）。H3 の $|g(x)|\\to\\infty$ は、任意の $K>0$ に $\\eta>0$ があって $a<x<a+\\eta$ なら $|g(x)|>K$ となること（{{c:c.an.infinite-limit}} の (1)・(4)）。そのような $x$ では $g(x)\\ne0$ で、$\\left|\\frac1{g(x)}\\right|<\\frac1K$、$\\left|\\frac{g(y)}{g(x)}\\right|<\\frac{|g(y)|}K$、$\\left|\\frac{f(y)}{g(x)}\\right|<\\frac{|f(y)|}K$（分子は $y$ だけで決まる定数）。$a<x<y$ で $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$（S1）として $\\frac{f(x)}{g(x)}-L=(Q(x)-L)\\left(1-\\frac{g(y)}{g(x)}\\right)-L\\frac{g(y)}{g(x)}+\\frac{f(y)}{g(x)}$。$K=\\max\\left(1,\\ |g(y)|,\\ \\frac{|L||g(y)|}\\varepsilon,\\ \\frac{|f(y)|}\\varepsilon\\right)$ とし、その $\\eta$ について $a<x<\\min(y,a+\\eta)$ とすると、$\\left|\\frac{g(y)}{g(x)}\\right|<\\frac{|g(y)|}K\\le1$ なので $\\left|1-\\frac{g(y)}{g(x)}\\right|\\le2$、$\\left|L\\frac{g(y)}{g(x)}\\right|<\\frac{|L||g(y)|}K\\le\\varepsilon$、$\\left|\\frac{f(y)}{g(x)}\\right|<\\frac{|f(y)|}K\\le\\varepsilon$ で、$\\left|\\frac{f(x)}{g(x)}-L\\right|\\le2\\varepsilon+\\varepsilon+\\varepsilon=4\\varepsilon$。$\\varepsilon$ は任意なので $\\frac{f(x)}{g(x)}\\to L$。",
+            "display": "（$\\frac\\cdot\\infty$ 型、$L$ が有限）$\\varepsilon>0$ に対し近傍 $V=(L-\\varepsilon,L+\\varepsilon)$ とそれに対する $\\delta$ をとり、$a<y<a+\\delta$ を固定する。以下 $y$ は固定したまま $x\\to a+0$ とする（$|g(y)|$、$|f(y)|$ は定数）。H3 の $|g(x)|\\to\\infty$ は、任意の $K>0$ に $\\eta>0$ があって $a<x<a+\\eta$ なら $|g(x)|>K$ となること（{{c:c.an.infinite-limit}} の (1)・(4)）。そのような $x$ では $g(x)\\ne0$ で、$\\left|\\frac1{g(x)}\\right|<\\frac1K$、$\\left|\\frac{g(y)}{g(x)}\\right|<\\frac{|g(y)|}K$、$\\left|\\frac{f(y)}{g(x)}\\right|<\\frac{|f(y)|}K$（分子は $y$ だけで決まる定数）。$a<x<y$ で $Q(x)=\\frac{f(y)-f(x)}{g(y)-g(x)}\\in V$（コーシーの平均値の定理による）として $\\frac{f(x)}{g(x)}-L=(Q(x)-L)\\left(1-\\frac{g(y)}{g(x)}\\right)-L\\frac{g(y)}{g(x)}+\\frac{f(y)}{g(x)}$。$K=\\max\\left(1,\\ |g(y)|,\\ \\frac{|L||g(y)|}\\varepsilon,\\ \\frac{|f(y)|}\\varepsilon\\right)$ とし、その $\\eta$ について $a<x<\\min(y,a+\\eta)$ とすると、$\\left|\\frac{g(y)}{g(x)}\\right|<\\frac{|g(y)|}K\\le1$ なので $\\left|1-\\frac{g(y)}{g(x)}\\right|\\le2$、$\\left|L\\frac{g(y)}{g(x)}\\right|<\\frac{|L||g(y)|}K\\le\\varepsilon$、$\\left|\\frac{f(y)}{g(x)}\\right|<\\frac{|f(y)|}K\\le\\varepsilon$ で、$\\left|\\frac{f(x)}{g(x)}-L\\right|\\le2\\varepsilon+\\varepsilon+\\varepsilon=4\\varepsilon$。$\\varepsilon$ は任意なので $\\frac{f(x)}{g(x)}\\to L$。",
             "uses": [
               "c.an.function-limit",
               "t.an.limit-laws",
@@ -1616,6 +1652,7 @@
             "id": "S5",
             "role": "case",
             "text": "（左側極限・両側極限）$(c,a)$ で同じ形の仮定が成り立つとし、$x\\in(-a,-c)$ で $\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおく。【微分】$x\\mapsto-x$ は微分可能で導関数は $-1$、$f,g$ は開区間 $(c,a)$ の点 $-x$ で微分可能なので、連鎖律より $\\tilde f'(x)=-f'(-x)$、$\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$。よって $\\tilde f,\\tilde g$ は H1・H2 を点 $-a$ の右側（区間 $(-a,-c)$）でみたす。【極限】L2 を $H=f$、$g$、$|g|$、$\\frac{f'}{g'}$ に使うと、左側の H3・H4 は、点 $-a$ の右側での $\\tilde f,\\tilde g$ の H3・H4 と同値。S3・S4 より $\\lim_{x\\to-a+0}\\frac{\\tilde f(x)}{\\tilde g(x)}=L$ で、L2 を $H=\\frac fg$ に使って $\\lim_{u\\to a-0}\\frac{f(u)}{g(u)}=L$。右側極限と左側極限がともに $L$ なら、それぞれの $\\delta$ の小さいほうをとって、両側極限も $L$。",
+            "display": "（左側極限・両側極限）$(c,a)$ で同じ形の仮定が成り立つとし、$x\\in(-a,-c)$ で $\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおく。【微分】$x\\mapsto-x$ は微分可能で導関数は $-1$、$f,g$ は開区間 $(c,a)$ の点 $-x$ で微分可能なので、連鎖律より $\\tilde f'(x)=-f'(-x)$、$\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$。よって $\\tilde f,\\tilde g$ は H1・H2 を点 $-a$ の右側（区間 $(-a,-c)$）でみたす。【極限】L2 を $H=f$、$g$、$|g|$、$\\frac{f'}{g'}$ に使うと、左側の H3・H4 は、点 $-a$ の右側での $\\tilde f,\\tilde g$ の H3・H4 と同値。右側極限についてすでに示したことより $\\lim_{x\\to-a+0}\\frac{\\tilde f(x)}{\\tilde g(x)}=L$ で、L2 を $H=\\frac fg$ に使って $\\lim_{u\\to a-0}\\frac{f(u)}{g(u)}=L$。右側極限と左側極限がともに $L$ なら、それぞれの $\\delta$ の小さいほうをとって、両側極限も $L$。",
             "uses": [
               "t.an.chain-rule",
               "c.an.function-limit",
@@ -1637,6 +1674,7 @@
             "id": "S6",
             "role": "conclusion",
             "text": "S3（$\\frac00$ 型）・S4（$\\frac\\cdot\\infty$ 型）で右側極限について、S5 で左側極限・両側極限について結論を得る。",
+            "display": "$\\frac00$ 型・$\\frac\\cdot\\infty$ 型の右側極限と、左右の反転による左側極限・両側極限の議論を合わせて、結論を得る。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -1680,12 +1718,14 @@
       ],
       "examples": [
         {
+          "id": "x.an.lhopital.e1",
           "text": "$\\displaystyle\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}=\\lim_{x\\to0}\\frac{1-\\cos x}{3x^2}=\\frac16$（2回目もまた $\\frac00$ 型なので続ける）。",
           "check": "ex"
         }
       ],
       "failures": [
         {
+          "id": "x.an.lhopital.f1",
           "text": "$\\frac00$ 型でない：$\\lim_{x\\to0+0}\\frac{x+1}{x+2}=\\frac12$ だが、分子・分母を微分すると $\\frac11=1$ になってしまう。",
           "violates": [
             "H3"
@@ -1693,6 +1733,7 @@
           "check": "nh3"
         },
         {
+          "id": "x.an.lhopital.f2",
           "text": "$f(x)=x^2\\sin\\frac1x,\\ g(x)=x$ で $x\\to0+0$：$\\frac fg=x\\sin\\frac1x\\to0$ だが、$\\frac{f'}{g'}=2x\\sin\\frac1x-\\cos\\frac1x$ は極限をもたない。定理は使えない（この例では極限そのものは存在する）。",
           "violates": [
             "H4"
@@ -1700,12 +1741,14 @@
           "check": "nh4"
         },
         {
+          "id": "x.an.lhopital.f3",
           "text": "$x\\to\\infty$ の極限にはこの定理は使えない（$a$ は有限の点）。無限遠点の版を使う。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.lhopital.f4",
           "text": "分子・分母を別々に微分する。商 $\\frac fg$ の導関数を計算するのではない。",
           "kind": "misconception"
         }
@@ -1881,6 +1924,7 @@
             "id": "S2",
             "role": "claim",
             "text": "【極限】L1 を $H=f$、$g$、$|g|$ に使うと、H3 は「$t\\to0+0$ で $F,G\\to0$、または $|G|\\to\\infty$」と同値。S1 より $\\frac{F'(t)}{G'(t)}=\\frac{f'(1/t)}{g'(1/t)}$（$-\\frac1{t^2}\\ne0$ が約分できる）なので、L1 を $H=\\frac{f'}{g'}$ に使うと、H4 は $\\frac{F'(t)}{G'(t)}\\to L\\ (t\\to0+0)$ と同値。",
+            "display": "【極限】L1 を $H=f$、$g$、$|g|$ に使うと、H3 は「$t\\to0+0$ で $F,G\\to0$、または $|G|\\to\\infty$」と同値。$F,G$ の導関数の式より $\\frac{F'(t)}{G'(t)}=\\frac{f'(1/t)}{g'(1/t)}$（$-\\frac1{t^2}\\ne0$ が約分できる）なので、L1 を $H=\\frac{f'}{g'}$ に使うと、H4 は $\\frac{F'(t)}{G'(t)}\\to L\\ (t\\to0+0)$ と同値。",
             "uses": [
               "c.an.function-limit",
               "c.an.infinite-limit"
@@ -1913,6 +1957,7 @@
             "id": "S4",
             "role": "claim",
             "text": "$\\frac{F(t)}{G(t)}=\\frac{f(1/t)}{g(1/t)}$ なので、S3 と L1（$H=\\frac fg$）から $\\lim_{x\\to+\\infty}\\frac{f(x)}{g(x)}=L$。",
+            "display": "$\\frac{F(t)}{G(t)}=\\frac{f(1/t)}{g(1/t)}$ なので、有限の点でのロピタルの定理から得た極限と L1（$H=\\frac fg$）から $\\lim_{x\\to+\\infty}\\frac{f(x)}{g(x)}=L$。",
             "uses": [
               "c.an.function-limit",
               "c.an.infinite-limit"
@@ -1932,6 +1977,7 @@
             "id": "S5",
             "role": "case",
             "text": "（$x\\to-\\infty$）$(-\\infty,-c)$ で同じ形の仮定が成り立つとし、$x\\in(c,\\infty)$ で $\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおく。【微分】連鎖律より $\\tilde f'(x)=-f'(-x)$、$\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$ なので、$\\tilde f,\\tilde g$ は H1・H2 をみたす。【極限】L2 を $H=f$、$g$、$|g|$、$\\frac{f'}{g'}$ に使うと、$x\\to-\\infty$ での H3・H4 は、$\\tilde f,\\tilde g$ の $x\\to+\\infty$ での H3・H4 と同値。S4 より $\\frac{\\tilde f(x)}{\\tilde g(x)}\\to L\\ (x\\to+\\infty)$ で、L2 を $H=\\frac fg$ に使って $\\lim_{x\\to-\\infty}\\frac{f(x)}{g(x)}=L$。",
+            "display": "（$x\\to-\\infty$）$(-\\infty,-c)$ で同じ形の仮定が成り立つとし、$x\\in(c,\\infty)$ で $\\tilde f(x)=f(-x)$、$\\tilde g(x)=g(-x)$ とおく。【微分】連鎖律より $\\tilde f'(x)=-f'(-x)$、$\\tilde g'(x)=-g'(-x)\\ne0$、$\\frac{\\tilde f'(x)}{\\tilde g'(x)}=\\frac{f'(-x)}{g'(-x)}$ なので、$\\tilde f,\\tilde g$ は H1・H2 をみたす。【極限】L2 を $H=f$、$g$、$|g|$、$\\frac{f'}{g'}$ に使うと、$x\\to-\\infty$ での H3・H4 は、$\\tilde f,\\tilde g$ の $x\\to+\\infty$ での H3・H4 と同値。$x\\to+\\infty$ の場合にすでに示したことより $\\frac{\\tilde f(x)}{\\tilde g(x)}\\to L\\ (x\\to+\\infty)$ で、L2 を $H=\\frac fg$ に使って $\\lim_{x\\to-\\infty}\\frac{f(x)}{g(x)}=L$。",
             "uses": [
               "t.an.chain-rule",
               "c.an.function-limit",
@@ -1952,6 +1998,7 @@
             "id": "S6",
             "role": "conclusion",
             "text": "S4（$x\\to\\infty$）・S5（$x\\to-\\infty$）より結論を得る。",
+            "display": "$x\\to\\infty$ と $x\\to-\\infty$ の両方の場合から結論を得る。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -1989,12 +2036,14 @@
       ],
       "examples": [
         {
+          "id": "x.an.lhopital-infinity.e1",
           "text": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{\\log x}{x}=\\lim_{x\\to\\infty}\\frac{1/x}{1}=0$（$\\frac\\infty\\infty$ 型）。",
           "check": "lg"
         }
       ],
       "failures": [
         {
+          "id": "x.an.lhopital-infinity.f1",
           "text": "$\\frac{x+\\sin x}{x}\\to1\\ (x\\to\\infty)$ だが、$\\frac{f'}{g'}=1+\\cos x$ は極限をもたない。定理は使えない。",
           "violates": [
             "H4"
@@ -2002,6 +2051,7 @@
           "check": "xs"
         },
         {
+          "id": "x.an.lhopital-infinity.f2",
           "text": "$\\lim_{x\\to\\infty}\\frac{1/x}{1+1/x}$ には使えない：分子 $\\frac1x$ は $0$ に近づくが、分母 $1+\\frac1x$ は $1$ に近づき、$0$ にも、絶対値が $\\infty$ にもならないので、H3（$\\frac00$ 型、または $|g|\\to\\infty$）をみたさない。分子・分母を微分すると $\\frac{-1/x^2}{-1/x^2}=1$ だが、実際の極限は極限の商の性質から $\\frac01=0$。",
           "violates": [
             "H3"
@@ -2158,18 +2208,21 @@
       ],
       "examples": [
         {
+          "id": "x.an.taylor.e1",
           "text": "$f=e^x,\\ a=0,\\ x=1,\\ n=2$：$e=1+1+\\frac12+\\frac{e^\\xi}{6}\\ (0<\\xi<1)$ で、剰余 $e-\\frac52\\approx0.2183$ は $\\frac16$ と $\\frac e6$ の間。",
           "check": "rem"
         }
       ],
       "failures": [
         {
+          "id": "x.an.taylor.f1",
           "text": "$f(x)=x|x|$、$a=0$、$n=1$：$f$ は1回しか微分できず（$f'(x)=2|x|$ は $0$ で微分可能でない）、2次の剰余項 $\\frac{f''(\\xi)}{2}x^2$ の形は使えない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.taylor.f2",
           "text": "$f(x)=e^{-1/x^2}\\ (x\\ne0),\\ f(0)=0$ は $0$ でのすべての微分係数が $0$ で、テイラー級数は $0$ だが $f\\ne0$。定理（有限次の展開と剰余項）は成り立っている：剰余項が $f$ そのもの。テイラー級数が $f$ に収束するとは限らない。",
           "kind": "misconception"
         }
@@ -2293,6 +2346,7 @@
             "id": "S4",
             "role": "claim",
             "text": "$|Q_q(h)-Q_p(h)|\\le\\sum_{i,j}|H_{ij}(q)-H_{ij}(p)||h_i||h_j|\\le\\Bigl(\\sum_{i,j}|H_{ij}(q)-H_{ij}(p)|\\Bigr)|h|^2$。H1（2階の偏導関数の連続性）から、$|h|$ が十分小さければ $|Q_{p+\\theta h}(h)-Q_p(h)|\\le\\frac m2|h|^2$。S2・S3 と合わせて $f(p+h)-f(p)\\ge\\frac m4|h|^2>0\\ (h\\ne0)$ で、狭義の極小。",
+            "display": "$|Q_q(h)-Q_p(h)|\\le\\sum_{i,j}|H_{ij}(q)-H_{ij}(p)||h_i||h_j|\\le\\Bigl(\\sum_{i,j}|H_{ij}(q)-H_{ij}(p)|\\Bigr)|h|^2$。H1（2階の偏導関数の連続性）から、$|h|$ が十分小さければ $|Q_{p+\\theta h}(h)-Q_p(h)|\\le\\frac m2|h|^2$。テイラーの定理による表示と、$Q_p(h)\\ge m|h|^2$ と合わせて $f(p+h)-f(p)\\ge\\frac m4|h|^2>0\\ (h\\ne0)$ で、狭義の極小。",
             "uses": [
               "c.an.continuity",
               "t.an.triangle-inequality"
@@ -2309,6 +2363,7 @@
             "id": "S5",
             "role": "case",
             "text": "$D>0,\\ f_{xx}(p)<0$ のとき：$-f$ に S3・S4 を適用して、狭義の極大。",
+            "display": "$D>0,\\ f_{xx}(p)<0$ のとき：$-f$ に極小の場合の議論（$D>0,\\ f_{xx}(p)>0$ の場合）を適用して、狭義の極大。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -2319,6 +2374,7 @@
             "id": "S6",
             "role": "case",
             "text": "$D<0$ のとき：$H_f(p)$ の固有多項式の判別式は $(f_{xx}-f_{yy})^2+4f_{xy}^2>0$ なので、固有値は実数で、積が $D<0$ より正と負。正の固有値 $\\lambda_+$ の固有ベクトル $h_+$ では $Q_p(h_+)=\\lambda_+|h_+|^2>0$、負の $\\lambda_-$ では $Q_p(h_-)<0$。$h=th_\\pm$ と小さくとると、S4 と同じ評価で $f(p+th_+)>f(p)>f(p+th_-)$。よって極値ではない。",
+            "display": "$D<0$ のとき：$H_f(p)$ の固有多項式の判別式は $(f_{xx}-f_{yy})^2+4f_{xy}^2>0$ なので、固有値は実数で、積が $D<0$ より正と負。正の固有値 $\\lambda_+$ の固有ベクトル $h_+$ では $Q_p(h_+)=\\lambda_+|h_+|^2>0$、負の $\\lambda_-$ では $Q_p(h_-)<0$。$h=th_\\pm$ と小さくとると、極小の場合と同じ、2 階の偏導関数の連続性による評価で $f(p+th_+)>f(p)>f(p+th_-)$。よって極値ではない。",
             "uses": [
               "c.la.eigenvalue",
               "c.an.continuity",
@@ -2336,6 +2392,7 @@
             "id": "S7",
             "role": "conclusion",
             "text": "S4・S5・S6 で、3つの場合の結論が得られる。",
+            "display": "$D>0,\\ f_{xx}(p)>0$・$D>0,\\ f_{xx}(p)<0$・$D<0$ の 3 つの場合の結論が得られる。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -2364,16 +2421,19 @@
       ],
       "examples": [
         {
+          "id": "x.an.second-derivative-test.e1",
           "text": "$f=x^3-3xy+y^3$：$(1,1)$ は $D=27>0,\\ f_{xx}=6>0$ で極小。",
           "check": "mn"
         },
         {
+          "id": "x.an.second-derivative-test.e2",
           "text": "同じ $f$ の $(0,0)$ は $D=-9<0$ で鞍点。",
           "check": "sd"
         }
       ],
       "failures": [
         {
+          "id": "x.an.second-derivative-test.f1",
           "text": "$x^4+y^4$（原点で極小）と $x^4-y^4$（原点は鞍点）は、どちらも原点で $D=0$ となり、この判定法では区別できない。",
           "violates": [
             "H3"
@@ -2381,6 +2441,7 @@
           "check": "u0"
         },
         {
+          "id": "x.an.second-derivative-test.f2",
           "text": "臨界点でない点には使えない：$f=x^2+y$ の原点では $f_y=1\\ne0$ で、$D=0\\cdot0-0=0$ を計算しても意味がない（そもそも極値でない）。",
           "violates": [
             "H2"
@@ -2551,11 +2612,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.uniform-limit-continuous.e1",
           "text": "$f(x)=\\sum_{n\\ge1}\\frac{\\sin nx}{n^2}$ は、M 判定法で一様収束する連続関数の和なので連続。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.uniform-limit-continuous.f1",
           "text": "$x^n$ は $[0,1]$ で各点収束するが一様収束せず、極限（$x<1$ で $0$、$x=1$ で $1$）は連続でない。",
           "violates": [
             "H2"
@@ -2655,6 +2718,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$x\\in I$ を固定し、$y\\ne x$ で $\\varphi_n(y)=\\frac{f_n(y)-f_n(x)}{y-x}$ とおく。S1 より $|\\varphi_n(y)-\\varphi_m(y)|\\le\\sup_I|f_n'-f_m'|$ で、$(\\varphi_n)$ は $y$ について一様にコーシー、$\\varphi_n\\to\\varphi=\\frac{f(y)-f(x)}{y-x}$ は一様収束。",
+            "display": "$x\\in I$ を固定し、$y\\ne x$ で $\\varphi_n(y)=\\frac{f_n(y)-f_n(x)}{y-x}$ とおく。$f_n-f_m$ に平均値の定理を使った評価より $|\\varphi_n(y)-\\varphi_m(y)|\\le\\sup_I|f_n'-f_m'|$ で、$(\\varphi_n)$ は $y$ について一様にコーシー、$\\varphi_n\\to\\varphi=\\frac{f(y)-f(x)}{y-x}$ は一様収束。",
             "uses": [
               "c.an.uniform-convergence"
             ],
@@ -2687,6 +2751,7 @@
             "id": "S5",
             "role": "conclusion",
             "text": "よって $f'(x)=\\lim_{y\\to x}\\varphi(y)=g(x)$。S2 と合わせて結論を得る。",
+            "display": "よって $f'(x)=\\lim_{y\\to x}\\varphi(y)=g(x)$。$f_n$ が $f$ に一様収束することと合わせて結論を得る。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -2702,11 +2767,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.uniform-derivative.e1",
           "text": "べき級数の部分和の列は、収束半径の内側の閉区間でこの定理の仮定をみたす（べき級数の項別微分の証明）。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.uniform-derivative.f1",
           "text": "$f_k(x)=\\frac{\\sin kx}{\\sqrt k}$ は $0$ に一様収束するが、$f_k'(x)=\\sqrt k\\cos kx$ は一様収束しない（$f_k'(0)=\\sqrt k\\to\\infty$）。極限 $0$ の導関数は $0$ だが、$f_k'$ の極限はない。",
           "violates": [
             "H3"
@@ -2714,6 +2781,7 @@
           "check": "amp"
         },
         {
+          "id": "x.an.uniform-derivative.f2",
           "text": "$f_n(x)=n$（定数）は $f_n'=0$ が一様収束するが、どの点でも $f_n(x)$ は収束しない。",
           "violates": [
             "H2"
@@ -2899,17 +2967,20 @@
       ],
       "examples": [
         {
+          "id": "x.an.weierstrass-m-test.e1",
           "text": "$\\sum\\frac{\\sin nx}{n^2}$ は $|\\frac{\\sin nx}{n^2}|\\le\\frac1{n^2}$、$\\sum\\frac1{n^2}<\\infty$ なので $\\mathbb R$ 上で一様収束する。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.weierstrass-m-test.f1",
           "text": "$\\sum_{n\\ge0}x^n$ は $[0,1)$ で各点収束するが、$\\sup_{[0,1)}x^n=1$ で $\\sum1$ は発散し、M 判定法は使えない。実際、尾 $\\frac{x^{N+1}}{1-x}$ は $x\\to1$ でいくらでも大きく、一様収束しない。",
           "violates": [
             "H3"
           ]
         },
         {
+          "id": "x.an.weierstrass-m-test.f2",
           "text": "$M_n$ が $x$ による（$|x^n|\\le x^n$）のでは H2 にならない。",
           "violates": [
             "H2"
@@ -2983,6 +3054,7 @@
             "id": "S2",
             "role": "claim",
             "text": "$f$ の $x$ での連続性（H1）から、$|t-x|<\\delta$ なら $|f(t)-f(x)|<\\varepsilon$。$|h|<\\delta$ なら S1 の右辺の絶対値は $\\varepsilon$ 以下。",
+            "display": "$f$ の $x$ での連続性（H1）から、$|t-x|<\\delta$ なら $|f(t)-f(x)|<\\varepsilon$。$|h|<\\delta$ なら、積分の加法性で書いた $\\frac{F(x+h)-F(x)}h-f(x)$ の式の右辺の絶対値は $\\varepsilon$ 以下。",
             "uses": [
               "c.an.continuity",
               "t.an.integral-properties"
@@ -3030,6 +3102,7 @@
             "id": "S5",
             "role": "conclusion",
             "text": "S3・S4 より結論を得る。",
+            "display": "$F'=f$ と、原始関数の差が定数であることから結論を得る。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -3046,12 +3119,14 @@
       ],
       "examples": [
         {
+          "id": "x.an.ftc.e1",
           "text": "$F(x)=\\int_0^xt^2dt=\\frac{x^3}3$ で $F'(x)=x^2$。",
           "check": "f3"
         }
       ],
       "failures": [
         {
+          "id": "x.an.ftc.f1",
           "text": "$f(x)=-1\\ (x<0),\\ f(x)=1\\ (x\\ge0)$ は $[-1,1]$ で連続でなく、$F(x)=\\int_0^xf=|x|$ は $x=0$ で微分可能でない（$F'(0)=f(0)$ とは言えない）。",
           "violates": [
             "H1"
@@ -3188,12 +3263,14 @@
       ],
       "examples": [
         {
+          "id": "x.sr.comparison.e1",
           "text": "$\\frac1{n^2+n}\\le\\frac1{n^2}$ と $\\sum\\frac1{n^2}$ の収束から、$\\sum\\frac1{n^2+n}$ は収束する（和は $1$）。",
           "check": "tele"
         }
       ],
       "failures": [
         {
+          "id": "x.sr.comparison.f1",
           "text": "$a_n=-1,\\ b_n=\\frac1{n^2}$：$a_n\\le b_n$ で $\\sum b_n$ は収束するが、$\\sum a_n$ は発散する（$a_n\\ge0$ が破れている）。",
           "violates": [
             "H1"
@@ -3323,6 +3400,7 @@
             "id": "S5",
             "role": "conclusion",
             "text": "$r<1$ なら収束（S3）、$r>1$ なら発散（S4）。",
+            "display": "$r<1$ なら比較判定法で収束、$r>1$ なら項が $0$ に近づかないので発散。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -3338,18 +3416,21 @@
       ],
       "examples": [
         {
+          "id": "x.sr.ratio-test.e1",
           "text": "$a_n=\\frac{(n!)^2}{(2n)!}$：$\\frac{a_{n+1}}{a_n}=\\frac{n+1}{2(2n+1)}\\to\\frac14<1$ なので収束する。",
           "check": "rt"
         }
       ],
       "failures": [
         {
+          "id": "x.sr.ratio-test.f1",
           "text": "比の極限がない：$a_n=2^{-n+(-1)^n}$ では比が $2$ と $\\frac18$ を交互にとり極限がないが、$a_n\\le2^{1-n}$ なので $\\sum a_n$ は収束する（比判定法は使えないが、比較判定法で分かる）。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.sr.ratio-test.f2",
           "text": "$r=1$ では判定できない：$\\sum\\frac1n$（発散）も $\\sum\\frac1{n^2}$（収束）も $r=1$。",
           "kind": "misconception",
           "check": "r1"
@@ -3497,17 +3578,20 @@
       ],
       "examples": [
         {
+          "id": "x.sr.absolute-implies-convergence.e1",
           "text": "$\\sum\\frac{(-1)^n}{n^2}$ は絶対収束するので収束する。"
         }
       ],
       "failures": [
         {
+          "id": "x.sr.absolute-implies-convergence.f1",
           "text": "$a_n=(-1)^n$：$\\sum|a_n|=\\sum1$ は発散し、$\\sum a_n$ も収束しない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.sr.absolute-implies-convergence.f2",
           "text": "逆は成り立たない：$\\sum\\frac{(-1)^{n+1}}{n}$ は収束するが、絶対収束しない（条件収束）。",
           "kind": "misconception"
         }
@@ -3609,6 +3693,7 @@
             "id": "S4",
             "role": "claim",
             "text": "部分和 $f_N(t)=\\sum_{n\\le N}a_n(t-c)^n$ は微分可能で、$f_N(c)=a_0$ は収束し、$f_N'$ は S3 で一様収束する。一様収束と微分の定理より、$f$ は $[c-r,c+r]$ で微分可能で $f'=\\sum na_n(t-c)^{n-1}$。",
+            "display": "部分和 $f_N(t)=\\sum_{n\\le N}a_n(t-c)^n$ は微分可能で、$f_N(c)=a_0$ は収束し、$f_N'$ は M 判定法により一様収束する。一様収束と微分の定理より、$f$ は $[c-r,c+r]$ で微分可能で $f'=\\sum na_n(t-c)^{n-1}$。",
             "uses": [
               "t.an.uniform-derivative"
             ],
@@ -3621,6 +3706,7 @@
             "id": "S5",
             "role": "claim",
             "text": "微分した級数の収束半径は、S2 より $R$ 以上。$|a_n||x-c|^n\\le|x-c|\\cdot|na_n(x-c)^{n-1}|$ なので、もし $|x-c|>R$ で微分した級数の項が有界なら $(a_n|x-c|^n)$ も有界となり、収束半径の定義に反する。よって収束半径はちょうど $R$。",
+            "display": "微分した級数の収束半径は、$M_n$ による評価（任意の $r<R$ で成り立つ）より $R$ 以上。$|a_n||x-c|^n\\le|x-c|\\cdot|na_n(x-c)^{n-1}|$ なので、もし $|x-c|>R$ で微分した級数の項が有界なら $(a_n|x-c|^n)$ も有界となり、収束半径の定義に反する。よって収束半径はちょうど $R$。",
             "uses": [
               "c.sr.radius-of-convergence"
             ],
@@ -3633,6 +3719,7 @@
             "id": "S6",
             "role": "conclusion",
             "text": "S4・S5 より結論を得る。",
+            "display": "項別に微分できることと、収束半径が変わらないことから結論を得る。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -3649,12 +3736,14 @@
       ],
       "examples": [
         {
+          "id": "x.sr.termwise-diff.e1",
           "text": "$\\sum_{n=0}^\\infty x^n=\\frac1{1-x}$ を微分して $\\sum_{n=1}^\\infty nx^{n-1}=\\frac1{(1-x)^2}\\ (|x|<1)$。",
           "check": "td"
         }
       ],
       "failures": [
         {
+          "id": "x.sr.termwise-diff.f1",
           "text": "境界では使えない：$\\sum\\frac{x^n}{n}$ は $x=-1$ で収束するが、項別に微分した $\\sum x^{n-1}$ は $x=-1$ で発散する。",
           "violates": [
             "H2"
@@ -3755,6 +3844,7 @@
             "id": "S3",
             "role": "claim",
             "text": "（$\\Leftarrow$）$\\det A\\ne0$ なら、S2 の両辺を $\\det A$ で割って $A^{-1}=\\frac1{\\det A}\\operatorname{adj}A$ が逆行列。",
+            "display": "（$\\Leftarrow$）$\\det A\\ne0$ なら、$A\\operatorname{adj}A=\\operatorname{adj}A\\,A=(\\det A)E$ の両辺を $\\det A$ で割って $A^{-1}=\\frac1{\\det A}\\operatorname{adj}A$ が逆行列。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -3765,6 +3855,7 @@
             "id": "S4",
             "role": "conclusion",
             "text": "S1・S3 より同値と逆行列の公式を得る。",
+            "display": "両方向（$\\Rightarrow$ と $\\Leftarrow$）を合わせて、同値と逆行列の公式を得る。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -3779,12 +3870,14 @@
       ],
       "examples": [
         {
+          "id": "x.la.det-invertible.e1",
           "text": "$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ は $\\det=0$ なので逆行列をもたない。",
           "check": "d0"
         }
       ],
       "failures": [
         {
+          "id": "x.la.det-invertible.f1",
           "text": "正方行列でない $2\\times3$ 行列には行列式がなく、この定理は使えない（一方の側からの逆行列をもつことはある）。",
           "violates": [
             "H1"
@@ -4397,6 +4490,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$L>0$ のとき、$w(t)=e^{-L(t-t_0)}V(t)$、$W(t)=\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$ とおくと $W'=Ce^{-L(t-t_0)}$ なので、S2 より $(w-W)'\\le0$。平均値の定理より $w-W$ は単調減少で、$w(t)-W(t)\\le w(t_0)-W(t_0)=0$。よって $e^{-L(t-t_0)}V(t)\\le\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$。$L=0$ なら H2 は $u\\le C$ で、結論そのもの。",
+            "display": "$L>0$ のとき、$w(t)=e^{-L(t-t_0)}V(t)$、$W(t)=\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$ とおくと $W'=Ce^{-L(t-t_0)}$ なので、$\\left(e^{-L(t-t_0)}V\\right)'\\le Ce^{-L(t-t_0)}$ より $(w-W)'\\le0$。平均値の定理より $w-W$ は単調減少で、$w(t)-W(t)\\le w(t_0)-W(t_0)=0$。よって $e^{-L(t-t_0)}V(t)\\le\\frac CL\\left(1-e^{-L(t-t_0)}\\right)$。$L=0$ なら H2 は $u\\le C$ で、結論そのもの。",
             "uses": [
               "t.an.mvt",
               "t.an.derivative-rules",
@@ -4428,11 +4522,13 @@
       ],
       "examples": [
         {
+          "id": "x.de.gronwall.e1",
           "text": "$u=Ce^{L(t-t_0)}$ では等号が成り立つ：$C+L\\int_{t_0}^tCe^{L(s-t_0)}ds=Ce^{L(t-t_0)}$。"
         }
       ],
       "failures": [
         {
+          "id": "x.de.gronwall.f1",
           "text": "右辺が $u$ について1次でないと成り立たない：$u(t)=\\frac1{1-t}$ は $u=1+\\int_0^tu^2$ をみたすが、$t\\to1$ で爆発し、指数関数では押さえられない（$\\left(\\frac1{1-t}\\right)'=\\frac1{(1-t)^2}=u^2$）。",
           "violates": [
             "H2"
@@ -4440,6 +4536,7 @@
           "check": "bl"
         },
         {
+          "id": "x.de.gronwall.f2",
           "text": "$L\\ge0$ が要る：$[0,1]$ で $u\\equiv\\frac12$、$C=1$、$L=-1$ とすると $u(t)\\le1-\\int_0^tu=1-\\frac t2$ はみたされるが、$t=1$ で $u=\\frac12>e^{-1}=Ce^{L}$。",
           "violates": [
             "H2"
@@ -4447,6 +4544,7 @@
           "check": "ln"
         },
         {
+          "id": "x.de.gronwall.f3",
           "text": "向きに注意：仮定も結論も $t\\ge t_0$ の側だけ。$t<t_0$ の側には直接使えないので、$s=2t_0-t$ と時間を反転してから使う（ピカール＝リンデレフの定理の一意性の証明の局所補題）。",
           "kind": "misconception"
         }
@@ -4600,6 +4698,7 @@
             "id": "S5",
             "role": "claim",
             "text": "H5 より $\\left|\\int_{t_0}^t\\bigl(f(s,x_k(s))-f(s,x(s))\\bigr)ds\\right|\\le Lh\\sup|x_k-x|\\to0$。漸化式の極限をとって $x$ は積分方程式をみたし、S1 より解（C1）。",
+            "display": "H5 より $\\left|\\int_{t_0}^t\\bigl(f(s,x_k(s))-f(s,x(s))\\bigr)ds\\right|\\le Lh\\sup|x_k-x|\\to0$。漸化式の極限をとって $x$ は積分方程式をみたし、初期値問題と積分方程式の同値性より解（C1）。",
             "uses": [
               "c.de.lipschitz",
               "t.an.integral-properties"
@@ -4619,6 +4718,7 @@
             "id": "S6",
             "role": "claim",
             "text": "（一意性）$J$ 上の2つの解 $x,y$ について、$u=|x-y|$ は連続で $u\\ge0$。S1 と H5 から、$t\\ge t_0$ で $u(t)\\le L\\int_{t_0}^tu$。グロンウォールの不等式（$C=0$）より、$t\\ge t_0$ で $u=0$。$t\\le t_0$ の側は $u(t)\\le L\\int_t^{t_0}u$ で、L1（時間の反転）でグロンウォールの不等式の形にして $u=0$。",
+            "display": "（一意性）$J$ 上の2つの解 $x,y$ について、$u=|x-y|$ は連続で $u\\ge0$。積分方程式（初期値問題との同値性）と H5 から、$t\\ge t_0$ で $u(t)\\le L\\int_{t_0}^tu$。グロンウォールの不等式（$C=0$）より、$t\\ge t_0$ で $u=0$。$t\\le t_0$ の側は $u(t)\\le L\\int_t^{t_0}u$ で、L1（時間の反転）でグロンウォールの不等式の形にして $u=0$。",
             "uses": [
               "c.de.lipschitz",
               "t.de.gronwall",
@@ -4641,6 +4741,7 @@
             "id": "S7",
             "role": "conclusion",
             "text": "解は $[t_0-h,t_0+h]$ で存在し（S5、C1）、グラフが $R$ に入る解は一意（S6、C2）。",
+            "display": "解は $[t_0-h,t_0+h]$ で存在し（逐次近似の極限が解になること、C1）、グラフが $R$ に入る解は一意（グロンウォールの不等式による一意性、C2）。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -4669,11 +4770,13 @@
       ],
       "examples": [
         {
+          "id": "x.de.picard-lindelof.e1",
           "text": "$x'=x,\\ x(0)=1$：逐次近似は $x_k(t)=\\sum_{j=0}^k\\frac{t^j}{j!}$ で、解 $e^t$ に収束する。"
         }
       ],
       "failures": [
         {
+          "id": "x.de.picard-lindelof.f1",
           "text": "$x'=3x^{2/3},\\ x(0)=0$：$f(x)=3x^{2/3}$ は連続だが $x=0$ の近くでリプシッツ条件をみたさず、$x\\equiv0$ と $x=t^3$ の2つの解がある（$t^3$ は $t\\ge0$ で $(t^3)'=3t^2=3(t^3)^{2/3}$、$t=2$ で両辺 $12$）。",
           "violates": [
             "H5"
@@ -4681,11 +4784,13 @@
           "check": "nu"
         },
         {
+          "id": "x.de.picard-lindelof.f2",
           "text": "解は $[t_0-h,t_0+h]$ でしか保証されない：$x'=x^2,\\ x(0)=1$ は $f$ がどこでも局所リプシッツでも、解 $x=\\frac1{1-t}$ は $t\\to1$ で爆発する（$\\left(\\frac1{1-t}\\right)'=\\frac1{(1-t)^2}$）。",
           "kind": "misconception",
           "check": "blow"
         },
         {
+          "id": "x.de.picard-lindelof.f3",
           "text": "連立方程式（$x(t)\\in\\mathbb R^n$）にこのスカラー版を成分ごとに使うことはできない：各成分の式に他の成分が入るので、成分ごとの独立な方程式にはならない。ベクトル値版を使う。",
           "kind": "misconception"
         }
@@ -4861,12 +4966,14 @@
       ],
       "examples": [
         {
+          "id": "x.de.linear-first-order-solution.e1",
           "text": "$x'+x=1,\\ x(0)=0$：$P=t$ で $x=e^{-t}\\int_0^te^{s}ds=1-e^{-t}$。",
           "check": "d"
         }
       ],
       "failures": [
         {
+          "id": "x.de.linear-first-order-solution.f1",
           "text": "$p$ が区間の点で連続でない：$x'-\\frac xt=0$ を $0$ を含む区間で考えると、$x=Ct$ がどれも $x(0)=0$ をみたし（一意でない）、$x(0)=1$ をみたす解はない。$p(t)=-\\frac1t$ は $t=0$ で定義されない。",
           "violates": [
             "H1"
@@ -4973,6 +5080,7 @@
             "id": "S2",
             "role": "claim",
             "text": "$y(t)=\\sum_ic_ie^{\\lambda_it}v_i$ とする。各成分は $e^{\\lambda_it}$ の定数倍の和なので、微分の線形性（和と定数倍）と、指数関数の微分 $(e^{\\lambda_it})'=\\lambda_ie^{\\lambda_it}$（{{t:t.an.exp-properties}}の (iv)、結論の C4）から $y'(t)=\\sum_ic_i\\lambda_ie^{\\lambda_it}v_i$。一方、行列の積の線形性から $Ay(t)=\\sum_ic_ie^{\\lambda_it}Av_i$ で、S1（$Av_i=\\lambda_iv_i$）より $y'=Ay$。よって $y$ は $\\mathbb R$ 上の解。",
+            "display": "$y(t)=\\sum_ic_ie^{\\lambda_it}v_i$ とする。各成分は $e^{\\lambda_it}$ の定数倍の和なので、微分の線形性（和と定数倍）と、指数関数の微分 $(e^{\\lambda_it})'=\\lambda_ie^{\\lambda_it}$（{{t:t.an.exp-properties}}の (iv)、結論の C4）から $y'(t)=\\sum_ic_i\\lambda_ie^{\\lambda_it}v_i$。一方、行列の積の線形性から $Ay(t)=\\sum_ic_ie^{\\lambda_it}Av_i$ で、$Av_i=\\lambda_iv_i$ より $y'=Ay$。よって $y$ は $\\mathbb R$ 上の解。",
             "uses": [
               "c.de.linear-system",
               "t.an.derivative-rules",
@@ -4990,6 +5098,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$t_0\\in J$ をとる。$v_1,\\dots,v_n$ は $\\mathbb R^n$（次元 $n$）の $n$ 個の一次独立なベクトルなので、基底の延長で付け加えるベクトルはなく、$\\mathbb R^n$ の基底。よって $x(t_0)=\\sum d_iv_i$ と書ける。$c_i=d_ie^{-\\lambda_it_0}$、$y(t)=\\sum c_ie^{\\lambda_it}v_i$ とおくと、S2 より $y$ は $\\mathbb R$ 上の解で $y(t_0)=x(t_0)$。$J$ の中の、$t_0$ を含む 1 点でない有界閉区間 $I=[\\alpha,\\beta]$ を任意にとる。$x,y$ は $I$ で連続である。$y$ は $\\mathbb R$ 上で微分可能なので、各成分に「微分可能なら連続」を使う。$x$ は、$J$ の内点では同じく「微分可能なら連続」。$J$ に属する端点 $s$ では、H4 の仮定は片側の微分可能性（端点では片側）なので、$h$ を $s+h\\in J$ となる向きだけに限ると、差分商 $\\frac{x(s+h)-x(s)}h$ は $h\\to0$ で有限の $x'(s)$ に近づく（H4）。極限をもつので $0$ の近くで有界で（極限の基本性質の (iv)、片側）、$x(s+h)-x(s)=h\\cdot\\frac{x(s+h)-x(s)}h\\to0\\cdot x'(s)=0$（積の極限 (ii)、各成分ごと）。よって $x$ は $s$ で片側に連続（$J$ の外は考えない）。こうして $x,y$ は $I$ で連続なので、各成分に最大値・最小値の定理を使って、ある $B$ で $I$ 上 $\\|x(t)-x(t_0)\\|,\\|y(t)-x(t_0)\\|\\le B$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）から $I$ 上で $x=y$。$J$ のどの点も、そのような $I$（$t_0$ とその点を両端に含む区間）に入るので、$J$ 上で $x=y$。",
+            "display": "$t_0\\in J$ をとる。$v_1,\\dots,v_n$ は $\\mathbb R^n$（次元 $n$）の $n$ 個の一次独立なベクトルなので、基底の延長で付け加えるベクトルはなく、$\\mathbb R^n$ の基底。よって $x(t_0)=\\sum d_iv_i$ と書ける。$c_i=d_ie^{-\\lambda_it_0}$、$y(t)=\\sum c_ie^{\\lambda_it}v_i$ とおくと、$\\sum_ic_ie^{\\lambda_it}v_i$ の形の関数が解であることより $y$ は $\\mathbb R$ 上の解で $y(t_0)=x(t_0)$。$J$ の中の、$t_0$ を含む 1 点でない有界閉区間 $I=[\\alpha,\\beta]$ を任意にとる。$x,y$ は $I$ で連続である。$y$ は $\\mathbb R$ 上で微分可能なので、各成分に「微分可能なら連続」を使う。$x$ は、$J$ の内点では同じく「微分可能なら連続」。$J$ に属する端点 $s$ では、H4 の仮定は片側の微分可能性（端点では片側）なので、$h$ を $s+h\\in J$ となる向きだけに限ると、差分商 $\\frac{x(s+h)-x(s)}h$ は $h\\to0$ で有限の $x'(s)$ に近づく（H4）。極限をもつので $0$ の近くで有界で（極限の基本性質の (iv)、片側）、$x(s+h)-x(s)=h\\cdot\\frac{x(s+h)-x(s)}h\\to0\\cdot x'(s)=0$（積の極限 (ii)、各成分ごと）。よって $x$ は $s$ で片側に連続（$J$ の外は考えない）。こうして $x,y$ は $I$ で連続なので、各成分に最大値・最小値の定理を使って、ある $B$ で $I$ 上 $\\|x(t)-x(t_0)\\|,\\|y(t)-x(t_0)\\|\\le B$。$f(t,x)=Ax$ は連続で $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、{{t:t.de.picard-lindelof-vector}}の一意性（その結論の C2。初期時刻 $t_0$、$a=\\max(t_0-\\alpha,\\beta-t_0)>0$、$b=B+1$、区間 $I\\subset[t_0-a,t_0+a]$）から $I$ 上で $x=y$。$J$ のどの点も、そのような $I$（$t_0$ とその点を両端に含む区間）に入るので、$J$ 上で $x=y$。",
             "uses": [
               "t.de.picard-lindelof-vector",
               "c.la.norm",
@@ -5016,6 +5125,7 @@
             "id": "S4",
             "role": "conclusion",
             "text": "S1 で前半、S3 で後半が示された。",
+            "display": "$e^{\\lambda t}v$ が解であること（前半）と、どの解もこの形に書けること（後半）が示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -5033,18 +5143,21 @@
       ],
       "examples": [
         {
+          "id": "x.de.linear-system-eigen.e1",
           "text": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$：$x=e^{5t}(1,1)$ と $e^{2t}(1,-2)$ が解で、一般解は $c_1e^{5t}(1,1)+c_2e^{2t}(1,-2)$。",
           "check": "v5"
         }
       ],
       "failures": [
         {
+          "id": "x.de.linear-system-eigen.f1",
           "text": "$v$ が固有ベクトルでないと解にならない：$x=e^{5t}(1,0)$ は $x'=5e^{5t}(1,0)$ だが $Ax=e^{5t}(4,2)$。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.de.linear-system-eigen.f2",
           "text": "$A=\\begin{pmatrix}2&1\\\\-1&0\\end{pmatrix}$ は固有値 $1$（重根）で固有ベクトルが1本しかなく、$e^tv$ の形の解だけでは一般解にならない（$te^t$ の項が要る）。",
           "violates": [
             "H3"
@@ -5052,6 +5165,7 @@
           "check": "nd"
         },
         {
+          "id": "x.de.linear-system-eigen.f3",
           "text": "$J$ が 1 点 $\\{t_0\\}$ だけなら「解」に微分の意味がなく、一意性も言えない（H4 は 1 点でない区間を仮定する）。",
           "violates": [
             "H4"
@@ -5182,6 +5296,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$a=(a-b)+b$ に S2 を使うと $|a|\\le|a-b|+|b|$。$a,b$ を入れ替えて $|b|\\le|a-b|+|a|$。合わせて $\\bigl||a|-|b|\\bigr|\\le|a-b|$。",
+            "display": "$a=(a-b)+b$ に $|a+b|\\le|a|+|b|$ を使うと $|a|\\le|a-b|+|b|$。$a,b$ を入れ替えて $|b|\\le|a-b|+|a|$。合わせて $\\bigl||a|-|b|\\bigr|\\le|a-b|$。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -5192,6 +5307,7 @@
             "id": "S4",
             "role": "conclusion",
             "text": "和の不等式は S2 を $n$ についての帰納法で繰り返す：$\\left|\\sum_{k\\le n+1}a_k\\right|\\le\\left|\\sum_{k\\le n}a_k\\right|+|a_{n+1}|$。",
+            "display": "和の不等式は $|a+b|\\le|a|+|b|$ を $n$ についての帰納法で繰り返す：$\\left|\\sum_{k\\le n+1}a_k\\right|\\le\\left|\\sum_{k\\le n}a_k\\right|+|a_{n+1}|$。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -5204,11 +5320,13 @@
       "statement_uses": [],
       "examples": [
         {
+          "id": "x.an.triangle-inequality.e1",
           "text": "$a=3,\\ b=-5$：$|a+b|=2\\le8=|a|+|b|$（符号が違うと不等号は真に成り立つ）。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.triangle-inequality.f1",
           "text": "絶対値の代わりに $x^2$ を使うと成り立たない：$(1+1)^2=4>1^2+1^2=2$。三角不等式は絶対値（ノルム）の性質。",
           "violates": [
             "H1"
@@ -5216,6 +5334,7 @@
           "check": "sq"
         },
         {
+          "id": "x.an.triangle-inequality.f2",
           "text": "等号 $|a+b|=|a|+|b|$ が成り立つのは $ab\\ge0$（同符号か、一方が $0$）のときだけ。",
           "kind": "misconception"
         }
@@ -5322,6 +5441,7 @@
             "id": "S3",
             "role": "claim",
             "text": "（積）$|a_nb_n-\\alpha\\beta|\\le|a_n-\\alpha||b_n|+|\\alpha||b_n-\\beta|\\le B|a_n-\\alpha|+|\\alpha||b_n-\\beta|$。右辺は S1 により $0$ に近づく。",
+            "display": "（積）$|a_nb_n-\\alpha\\beta|\\le|a_n-\\alpha||b_n|+|\\alpha||b_n-\\beta|\\le B|a_n-\\alpha|+|\\alpha||b_n-\\beta|$。右辺は和・定数倍の性質により $0$ に近づく。",
             "uses": [
               "t.an.triangle-inequality"
             ],
@@ -5354,6 +5474,7 @@
             "id": "S5",
             "role": "claim",
             "text": "（商）H3 のもとで、$\\varepsilon=\\frac{|\\beta|}2>0$ に対する $N_1$ をとると、$n\\ge N_1$ で $|b_n-\\beta|<\\frac{|\\beta|}2$。三角不等式より $|b_n|\\ge|\\beta|-|b_n-\\beta|>\\frac{|\\beta|}2>0$ なので、$n\\ge N_1$ で $b_n\\ne0$（数列 $\\frac{a_n}{b_n}$ は $n\\ge N_1$ で定義され、最初の有限個の項は極限に関係しない）。このとき $\\left|\\frac1{b_n}-\\frac1\\beta\\right|=\\frac{|\\beta-b_n|}{|b_n||\\beta|}\\le\\frac{2|b_n-\\beta|}{|\\beta|^2}$（$|b_n|>\\frac{|\\beta|}2$ を使う）。右辺は $|b_n-\\beta|\\to0$（H1）の定数 $\\frac2{|\\beta|^2}$ 倍なので、定数倍の性質（S1）より $0$ に近づく。左辺はそれ以下なので、任意の $\\varepsilon>0$ に対し、右辺が $\\varepsilon$ 未満になる番号（と $N_1$ の大きいほう）から先で左辺も $\\varepsilon$ 未満で、$\\frac1{b_n}\\to\\frac1\\beta$。(ii)（S3）を $a_n$ と $\\frac1{b_n}$ に使って $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。",
+            "display": "（商）H3 のもとで、$\\varepsilon=\\frac{|\\beta|}2>0$ に対する $N_1$ をとると、$n\\ge N_1$ で $|b_n-\\beta|<\\frac{|\\beta|}2$。三角不等式より $|b_n|\\ge|\\beta|-|b_n-\\beta|>\\frac{|\\beta|}2>0$ なので、$n\\ge N_1$ で $b_n\\ne0$（数列 $\\frac{a_n}{b_n}$ は $n\\ge N_1$ で定義され、最初の有限個の項は極限に関係しない）。このとき $\\left|\\frac1{b_n}-\\frac1\\beta\\right|=\\frac{|\\beta-b_n|}{|b_n||\\beta|}\\le\\frac{2|b_n-\\beta|}{|\\beta|^2}$（$|b_n|>\\frac{|\\beta|}2$ を使う）。右辺は $|b_n-\\beta|\\to0$（H1）の定数 $\\frac2{|\\beta|^2}$ 倍なので、定数倍の性質より $0$ に近づく。左辺はそれ以下なので、任意の $\\varepsilon>0$ に対し、右辺が $\\varepsilon$ 未満になる番号（と $N_1$ の大きいほう）から先で左辺も $\\varepsilon$ 未満で、$\\frac1{b_n}\\to\\frac1\\beta$。(ii)（積の極限）を $a_n$ と $\\frac1{b_n}$ に使って $\\frac{a_n}{b_n}\\to\\frac\\alpha\\beta$。",
             "uses": [
               "c.an.sequence-limit",
               "t.an.triangle-inequality"
@@ -5374,6 +5495,7 @@
             "id": "S6",
             "role": "claim",
             "text": "（関数の極限）近づく先は $x\\to a$、片側 $x\\to a\\pm0$、$x\\to\\pm\\infty$ のどれかとし、数列の「$n\\ge N$」の代わりに、それぞれ「$0<|x-a|<\\delta$」「$0<\\pm(x-a)<\\delta$」「$\\pm x>K$」の範囲を使う（定義は {{c:c.an.function-limit}}・{{c:c.an.infinite-limit}}。極限の値は実数）。(a) 2 つの条件 $|f(x)-\\alpha|<\\varepsilon_1$、$|g(x)-\\beta|<\\varepsilon_2$ が、それぞれ $\\delta_1$、$\\delta_2$ の範囲で成り立てば、$\\delta=\\min(\\delta_1,\\delta_2)$ の範囲（$x\\to\\pm\\infty$ なら $K=\\max(K_1,K_2)$）で両方が成り立つ。これが S1 で 2 つの番号の大きいほうをとったことに当たり、和・定数倍が出る。(b)（有界性、S2 の代わり）$\\varepsilon=1$ に対する範囲で $|g(x)|\\le|\\beta|+1$（三角不等式）。数列と違い、その範囲の外では有界とは限らないので、(iv) は「近づく先の近く（$x\\to a$ なら $a$ の十分小さい近傍、片側極限なら片側の十分小さい近傍、$x\\to+\\infty$ なら $x$ が十分大きい範囲、$x\\to-\\infty$ なら $x$ が十分小さい範囲）で有界」で、積の評価（S3）はこの範囲の中で行う。(c)（大小、S4 の代わり）$\\alpha>\\beta$ なら、$\\varepsilon=\\frac{\\alpha-\\beta}2$ に対する 2 つの範囲の共通部分で $f(x)>g(x)$。H2 の範囲との共通部分にも定義域の点がある（$f,g$ は近づく先の近くで定義されている）ので矛盾。(d)（商、S5 の代わり）$\\varepsilon=\\frac{|\\beta|}2$ に対する範囲で $|g(x)|>\\frac{|\\beta|}2$ なので $g\\ne0$、その範囲で S5 と同じ評価。数列の版（S1〜S5）とは「範囲のとり方」だけが違い、評価の式は同じ。",
+            "display": "（関数の極限）近づく先は $x\\to a$、片側 $x\\to a\\pm0$、$x\\to\\pm\\infty$ のどれかとし、数列の「$n\\ge N$」の代わりに、それぞれ「$0<|x-a|<\\delta$」「$0<\\pm(x-a)<\\delta$」「$\\pm x>K$」の範囲を使う（定義は {{c:c.an.function-limit}}・{{c:c.an.infinite-limit}}。極限の値は実数）。(a) 2 つの条件 $|f(x)-\\alpha|<\\varepsilon_1$、$|g(x)-\\beta|<\\varepsilon_2$ が、それぞれ $\\delta_1$、$\\delta_2$ の範囲で成り立てば、$\\delta=\\min(\\delta_1,\\delta_2)$ の範囲（$x\\to\\pm\\infty$ なら $K=\\max(K_1,K_2)$）で両方が成り立つ。これが数列の和の証明で 2 つの番号の大きいほうをとったことに当たり、和・定数倍が出る。(b)（有界性の代わり）$\\varepsilon=1$ に対する範囲で $|g(x)|\\le|\\beta|+1$（三角不等式）。数列と違い、その範囲の外では有界とは限らないので、(iv) は「近づく先の近く（$x\\to a$ なら $a$ の十分小さい近傍、片側極限なら片側の十分小さい近傍、$x\\to+\\infty$ なら $x$ が十分大きい範囲、$x\\to-\\infty$ なら $x$ が十分小さい範囲）で有界」で、積の評価はこの範囲の中で行う。(c)（大小）$\\alpha>\\beta$ なら、$\\varepsilon=\\frac{\\alpha-\\beta}2$ に対する 2 つの範囲の共通部分で $f(x)>g(x)$。H2 の範囲との共通部分にも定義域の点がある（$f,g$ は近づく先の近くで定義されている）ので矛盾。(d)（商）$\\varepsilon=\\frac{|\\beta|}2$ に対する範囲で $|g(x)|>\\frac{|\\beta|}2$ なので $g\\ne0$、その範囲で数列の商と同じ評価。数列の版とは「範囲のとり方」だけが違い、評価の式は同じ。",
             "uses": [
               "c.an.function-limit",
               "c.an.infinite-limit",
@@ -5395,6 +5517,7 @@
             "id": "S7",
             "role": "conclusion",
             "text": "(i)〜(iii)・(v)（S1・S3・S4・S5）と (iv)（S2）が、数列と関数の極限の両方で示された。",
+            "display": "(i)〜(iii)・(v)（和・定数倍・積・大小・商）と (iv)（収束する数列・関数の有界性）が、数列と関数の極限の両方で示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -5411,21 +5534,25 @@
       ],
       "examples": [
         {
+          "id": "x.an.limit-laws.e1",
           "text": "$a_n=1+\\frac1n\\to1$、$b_n=2-\\frac1{n^2}\\to2$ なら $a_nb_n\\to2$。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.limit-laws.f1",
           "text": "収束しない数列には使えない：$a_n=(-1)^n$、$b_n=(-1)^{n+1}$ は収束しないが、$a_n+b_n=0$、$a_nb_n=-1$ は収束する。和・積の極限を、各項の極限の和・積として書くことはできない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.limit-laws.f2",
           "text": "$a_n<b_n$ でも $\\alpha<\\beta$ とは限らない：$a_n=0<b_n=\\frac1n$ だが、極限はどちらも $0$。",
           "kind": "misconception"
         },
         {
+          "id": "x.an.limit-laws.f3",
           "text": "分母の極限が $0$ だと商の性質は使えない：$a_n=\\frac1n\\to0$、$b_n=\\frac1{n^2}\\to0$ で $\\frac{a_n}{b_n}=n$ は発散する。$b_n=\\frac{(-1)^n}n$ なら $\\frac{a_n}{b_n}=(-1)^n$ で、極限をもたない。",
           "violates": [
             "H3"
@@ -5551,17 +5678,20 @@
       ],
       "examples": [
         {
+          "id": "x.an.differentiable-continuous.e1",
           "text": "多項式・$\\sin x$・$e^x$ は微分可能なので、各点で連続。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.differentiable-continuous.f1",
           "text": "$a$ で微分可能でないと結論は出ない：$f(x)=\\operatorname{sgn}x$（$f(0)=0$）は $\\frac{f(h)-f(0)}h=\\frac1{|h|}$ が発散し、$0$ で微分可能でも連続でもない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.differentiable-continuous.f2",
           "text": "逆は成り立たない：$|x|$ は $0$ で連続だが微分可能でない。",
           "kind": "misconception"
         }
@@ -5643,6 +5773,7 @@
             "id": "S3",
             "role": "claim",
             "text": "（べき）$(t)'=1$ と S2 から、帰納法で $(t^k)'=kt^{k-1}\\ (k\\ge1)$。$k=-1$ では $t\\ne0$ で $\\frac{1/(t+h)-1/t}h=\\frac{-1}{t(t+h)}\\to-\\frac1{t^2}$。$t^{-m}=(t^{-1})^m$ に S2 を帰納的に使って $(t^{-m})'=-mt^{-m-1}$。",
+            "display": "（べき）$(t)'=1$ と積の微分から、帰納法で $(t^k)'=kt^{k-1}\\ (k\\ge1)$。$k=-1$ では $t\\ne0$ で $\\frac{1/(t+h)-1/t}h=\\frac{-1}{t(t+h)}\\to-\\frac1{t^2}$。$t^{-m}=(t^{-1})^m$ に積の微分を帰納的に使って $(t^{-m})'=-mt^{-m-1}$。",
             "uses": [
               "c.an.derivative",
               "t.an.limit-laws"
@@ -5656,6 +5787,7 @@
             "id": "S4",
             "role": "conclusion",
             "text": "S1〜S3 で各公式が示された。",
+            "display": "和・定数倍・積・べきの各公式が示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -5670,18 +5802,21 @@
       ],
       "examples": [
         {
+          "id": "x.an.derivative-rules.e1",
           "text": "$(x\\sin x)'=\\sin x+x\\cos x$。",
           "check": "pr"
         }
       ],
       "failures": [
         {
+          "id": "x.an.derivative-rules.f1",
           "text": "微分可能でない関数には使えない：$f=g=|x|$ なら $fg=x^2$ は $0$ で微分可能だが、$f'(0)$ がないので、積の公式の右辺は意味をもたない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.derivative-rules.f2",
           "text": "$(fg)'=f'g'$ ではない：$f=g=x$ で $(x^2)'=2x$ だが $f'g'=1$。",
           "kind": "misconception",
           "check": "sq"
@@ -5784,6 +5919,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$\\varphi$ の $b$ での連続性（S1）と S2 から、$\\varphi(g(x))\\to\\varphi(b)=f'(b)\\ (x\\to a)$。",
+            "display": "$\\varphi$ の $b$ での連続性と、$x\\to a$ で $g(x)\\to b$ となることから、$\\varphi(g(x))\\to\\varphi(b)=f'(b)\\ (x\\to a)$。",
             "uses": [
               "c.an.continuity",
               "c.an.function-limit"
@@ -5798,6 +5934,7 @@
             "id": "S4",
             "role": "claim",
             "text": "S1 で $y=g(x)$ とすると $\\frac{f(g(x))-f(g(a))}{x-a}=\\varphi(g(x))\\cdot\\frac{g(x)-g(a)}{x-a}$。$x\\to a$ で、S3 と H1 より右辺は $f'(b)g'(a)$ に近づく（極限の積）。",
+            "display": "$\\varphi$ の定義の式で $y=g(x)$ とすると $\\frac{f(g(x))-f(g(a))}{x-a}=\\varphi(g(x))\\cdot\\frac{g(x)-g(a)}{x-a}$。$x\\to a$ で、$\\varphi(g(x))\\to f'(b)$ と H1 より右辺は $f'(b)g'(a)$ に近づく（極限の積）。",
             "uses": [
               "c.an.derivative",
               "t.an.limit-laws"
@@ -5827,28 +5964,33 @@
       ],
       "examples": [
         {
+          "id": "x.an.chain-rule.e1",
           "text": "$(\\sin x^2)'=2x\\cos x^2$。",
           "check": "cr"
         },
         {
+          "id": "x.an.chain-rule.e2",
           "text": "$(e^{-x^2})'=-2xe^{-x^2}$。",
           "check": "ce"
         }
       ],
       "failures": [
         {
+          "id": "x.an.chain-rule.f1",
           "text": "$f$ が $g(a)$ で微分可能でないと使えない：$f(y)=|y|$、$g(x)=x^3$ なら $f\\circ g=|x|^3$ は $0$ で微分可能（微分係数 $0$）だが、$f'(0)$ がないので公式は使えない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.chain-rule.f2",
           "text": "$g$ が微分可能でないと使えない：$g(x)=|x|$、$f(y)=y^2$ なら $f\\circ g=x^2$ は微分可能だが、$g'(0)$ がない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.chain-rule.f3",
           "text": "$(f\\circ g)'=f'\\circ g'$ ではない：$(\\sin x^2)'=2x\\cos x^2$ で、$\\cos(2x)$ ではない。",
           "kind": "misconception"
         }
@@ -5988,12 +6130,14 @@
       ],
       "examples": [
         {
+          "id": "x.an.chain-rule-multi.e1",
           "text": "$f(x,y)=x^2y$、$\\gamma(t)=(t,t^2)$：$f(\\gamma(t))=t^4$ で、公式でも $2xy\\cdot1+x^2\\cdot2t=2t^3+2t^3=4t^3$。",
           "check": "cm"
         }
       ],
       "failures": [
         {
+          "id": "x.an.chain-rule-multi.f1",
           "text": "偏導関数が連続でないと成り立たない：$f(x,y)=\\frac{xy}{x^2+y^2}$（原点では $0$）は原点で $f_x=f_y=0$ だが、$\\gamma(t)=(t,t)$ に沿うと $t\\ne0$ で $f(\\gamma(t))=\\frac12$、$t=0$ で $0$ なので、$f\\circ\\gamma$ は $0$ で連続ですらない（公式なら微分係数 $0$）。",
           "violates": [
             "H1"
@@ -6148,11 +6292,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.heine-cantor.e1",
           "text": "$\\sqrt x$ は $[0,1]$ で連続なので一様連続（$0$ での傾きは無限大でも構わない）。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.heine-cantor.f1",
           "text": "有界でない区間では成り立たない：$x^2$ は $\\mathbb R$ で連続だが一様連続でない（$x=n,\\ y=n+\\frac1n$ で値の差は $2+\\frac1{n^2}$）。",
           "violates": [
             "H2"
@@ -6160,12 +6306,14 @@
           "check": "sq"
         },
         {
+          "id": "x.an.heine-cantor.f2",
           "text": "閉でない区間では成り立たない：$\\frac1x$ は $(0,1]$ で連続だが一様連続でない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.heine-cantor.f3",
           "text": "連続でないと成り立たない：$[-1,1]$ の符号関数は、$0$ をはさむ近い2点で値が $2$ 離れる。",
           "violates": [
             "H1"
@@ -6273,6 +6421,7 @@
             "id": "S4",
             "role": "claim",
             "text": "L1 より $\\sup_{\\Delta'}s_{\\Delta'}\\le\\inf_{\\Delta'}S_{\\Delta'}$ で、どちらも $s_\\Delta$ と $S_\\Delta$ の間にある。S3 より $0\\le\\inf S-\\sup s<\\varepsilon(b-a)$。$\\varepsilon$ は任意なので $\\inf S=\\sup s$。",
+            "display": "L1 より $\\sup_{\\Delta'}s_{\\Delta'}\\le\\inf_{\\Delta'}S_{\\Delta'}$ で、どちらも $s_\\Delta$ と $S_\\Delta$ の間にある。幅が $\\delta$ 未満の分割での評価 $M_i-m_i<\\varepsilon$ より $0\\le\\inf S-\\sup s<\\varepsilon(b-a)$。$\\varepsilon$ は任意なので $\\inf S=\\sup s$。",
             "uses": [
               "c.an.supremum"
             ],
@@ -6316,17 +6465,20 @@
       ],
       "examples": [
         {
+          "id": "x.an.continuous-integrable.e1",
           "text": "$\\int_0^1x^2\\,dx=\\frac13$：多項式は連続なので可積分。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.continuous-integrable.f1",
           "text": "閉区間全体で連続でないと保証されない：$[0,1]$ で $f(x)=\\frac1x\\ (x>0)$、$f(0)=0$ は有界でなく、リーマン可積分でない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.continuous-integrable.f2",
           "text": "連続でなくても可積分なことはある：階段関数は可積分。この定理は十分条件。",
           "kind": "misconception"
         }
@@ -6509,11 +6661,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.integral-properties.e1",
           "text": "$\\left|\\int_0^{2\\pi}\\sin x\\,dx\\right|=0\\le\\int_0^{2\\pi}|\\sin x|\\,dx=4$。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.integral-properties.f1",
           "text": "$a>b$ では単調性の向きが逆になる：$\\int_1^0 1\\,dx=-1<0=\\int_1^0 0\\,dx$（$1\\ge0$ なのに）。",
           "violates": [
             "H1"
@@ -6605,6 +6759,7 @@
             "id": "S2",
             "role": "claim",
             "text": "S1 を繰り返す。$V$ の基底（$n$ 個）は $V$ を張るので、交換定理より一次独立な組は $n$ 個以下で、高々 $n-k$ 回で止まる。止まったとき、組は一次独立で $V$ を張るので基底。",
+            "display": "張る空間に入らないベクトルを加えても一次独立であることを繰り返し使う。$V$ の基底（$n$ 個）は $V$ を張るので、交換定理より一次独立な組は $n$ 個以下で、高々 $n-k$ 回で止まる。止まったとき、組は一次独立で $V$ を張るので基底。",
             "uses": [
               "c.la.basis-dimension",
               "t.la.steinitz"
@@ -6638,12 +6793,14 @@
       ],
       "examples": [
         {
+          "id": "x.la.basis-extension.e1",
           "text": "$\\mathbb R^3$ の $(1,1,0)$ に $(0,1,0),(0,0,1)$ を加えると基底になる（並べた行列の行列式は $1$）。",
           "check": "bx"
         }
       ],
       "failures": [
         {
+          "id": "x.la.basis-extension.f1",
           "text": "一次独立でない組は基底に延長できない：$(1,0),(2,0)$ を含む $\\mathbb R^2$ の基底はない（並べた行列式が $0$）。",
           "violates": [
             "H2"
@@ -6816,24 +6973,28 @@
       ],
       "examples": [
         {
+          "id": "x.la.rank-nullity.e1",
           "text": "$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$：$\\det A=0$ で、核は直線（次元 $1$）、階数は $1$。$1+1=2$。",
           "check": "dk"
         }
       ],
       "failures": [
         {
+          "id": "x.la.rank-nullity.f1",
           "text": "$V$ が無限次元では式が意味をもたない：多項式全体の空間での微分は、核が定数（次元 $1$）、像が多項式全体（無限次元）。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.la.rank-nullity.f2",
           "text": "線形でない写像では成り立たない：$T(x)=x^2$（$\\mathbb R\\to\\mathbb R$）は $T(x)=0$ の解が $\\{0\\}$ だが、値の集合 $[0,\\infty)$ は部分空間ですらない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.la.rank-nullity.f3",
           "text": "$\\dim\\operatorname{Ker}T+\\dim\\operatorname{Im}T=\\dim W$ ではない（行き先の次元は関係ない）。",
           "kind": "misconception"
         }
@@ -6959,6 +7120,7 @@
             "id": "S5",
             "role": "conclusion",
             "text": "(a)⇔(b)（S1）、(c)⇒(a)（S2）、(a)(b)⇒(c)（S3）、(a)⇔列の一次独立（S4）。",
+            "display": "(a)⇔(b)（次元定理）、(c)⇒(a)（逆行列を掛ける）、(a)(b)⇒(c)（逆写像が線形）、(a)⇔列の一次独立（$Ax$ を列の 1 次結合で書く）。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -6978,12 +7140,14 @@
       ],
       "examples": [
         {
+          "id": "x.la.injective-iff-invertible.e1",
           "text": "$\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ は $\\det=-2\\ne0$ で正則なので、列は一次独立で、$Ax=0$ の解は $0$ だけ。",
           "check": "dt"
         }
       ],
       "failures": [
         {
+          "id": "x.la.injective-iff-invertible.f1",
           "text": "正方行列でないと成り立たない：$A=\\begin{pmatrix}1\\\\0\\end{pmatrix}$（$2\\times1$）は単射だが全射でない。",
           "violates": [
             "H1"
@@ -7104,18 +7268,21 @@
       ],
       "examples": [
         {
+          "id": "x.la.det-multiplicative.e1",
           "text": "$A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$、$B=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$：$AB=\\begin{pmatrix}2&3\\\\4&7\\end{pmatrix}$ で $\\det(AB)=2=(-2)\\cdot(-1)$。",
           "check": "ab"
         }
       ],
       "failures": [
         {
+          "id": "x.la.det-multiplicative.f1",
           "text": "正方行列でないと $\\det A$ が定まらない：$A$ が $2\\times3$、$B$ が $3\\times2$ なら $\\det(AB)$ はあるが、右辺は意味をもたない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.la.det-multiplicative.f2",
           "text": "$\\det(A+B)=\\det A+\\det B$ ではない：$A=B=E_2$ で $\\det(2E_2)=4\\ne2$。",
           "kind": "misconception",
           "check": "de"
@@ -7300,6 +7467,7 @@
             "id": "S5",
             "role": "claim",
             "text": "H5 と L1 より $\\left\\|\\int_{t_0}^t\\bigl(f(s,x_k(s))-f(s,x(s))\\bigr)ds\\right\\|\\le Lh\\sup\\|x_k-x\\|\\to0$。漸化式の極限をとって $x$ は積分方程式をみたし、S1 より解（C1）。",
+            "display": "H5 と L1 より $\\left\\|\\int_{t_0}^t\\bigl(f(s,x_k(s))-f(s,x(s))\\bigr)ds\\right\\|\\le Lh\\sup\\|x_k-x\\|\\to0$。漸化式の極限をとって $x$ は積分方程式をみたし、初期値問題と積分方程式の同値性より解（C1）。",
             "uses": [
               "c.de.lipschitz",
               "t.an.integral-properties"
@@ -7322,6 +7490,7 @@
             "id": "S6",
             "role": "claim",
             "text": "（一意性）$J$ 上の2つの解 $x,y$ について、$u=\\|x-y\\|$ は連続で $u\\ge0$（実数値の関数）。S1・H5・L1 から、$t\\ge t_0$ で $u(t)\\le L\\int_{t_0}^tu$。グロンウォールの不等式（$C=0$）より、$t\\ge t_0$ で $u=0$。$t\\le t_0$ の側は L3（時間の反転）でグロンウォールの不等式の形にして $u=0$。",
+            "display": "（一意性）$J$ 上の2つの解 $x,y$ について、$u=\\|x-y\\|$ は連続で $u\\ge0$（実数値の関数）。積分方程式（初期値問題との同値性）・H5・L1 から、$t\\ge t_0$ で $u(t)\\le L\\int_{t_0}^tu$。グロンウォールの不等式（$C=0$）より、$t\\ge t_0$ で $u=0$。$t\\le t_0$ の側は L3（時間の反転）でグロンウォールの不等式の形にして $u=0$。",
             "uses": [
               "c.de.lipschitz",
               "t.de.gronwall",
@@ -7345,6 +7514,7 @@
             "id": "S7",
             "role": "conclusion",
             "text": "解は $[t_0-h,t_0+h]$ で存在し（S5、C1）、グラフが $R$ に入る解は一意（S6、C2）。",
+            "display": "解は $[t_0-h,t_0+h]$ で存在し（逐次近似の極限が解になること、C1）、グラフが $R$ に入る解は一意（グロンウォールの不等式による一意性、C2）。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -7398,11 +7568,13 @@
       ],
       "examples": [
         {
+          "id": "x.de.picard-lindelof-vector.e1",
           "text": "$x'=Ax$（$A$ は定数の $n$ 次正方行列）では $\\|Ax-Ay\\|\\le\\|A\\|\\|x-y\\|$ なので、リプシッツ条件（H5）が $L=\\|A\\|$ でみたされる。"
         }
       ],
       "failures": [
         {
+          "id": "x.de.picard-lindelof-vector.f1",
           "text": "リプシッツ条件がないと一意性が崩れる：$x=(x_1,x_2)$、$x_1'=3x_1^{2/3}$、$x_2'=0$、$x(0)=0$ には $x\\equiv0$ と $x(t)=(t^3,0)$ の2つの解がある。",
           "violates": [
             "H5"
@@ -7410,6 +7582,7 @@
           "check": "cu"
         },
         {
+          "id": "x.de.picard-lindelof-vector.f2",
           "text": "スカラー版を成分ごとに使うことはできない：連立方程式では各成分の式に他の成分が入るので、成分ごとに独立な方程式にはならない。",
           "kind": "misconception"
         }
@@ -7552,6 +7725,7 @@
             "id": "S5",
             "role": "conclusion",
             "text": "S2・S3・S4 で (i)〜(iii) が示された。特に、$\\sigma$ を $r$ 個の互換の積に書けば $\\operatorname{sgn}\\sigma=(-1)^r$。",
+            "display": "乗法性・互換の符号・互換の積への分解で (i)〜(iii) が示された。特に、$\\sigma$ を $r$ 個の互換の積に書けば $\\operatorname{sgn}\\sigma=(-1)^r$。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -7567,17 +7741,20 @@
       ],
       "examples": [
         {
+          "id": "x.la.sign-multiplicative.e1",
           "text": "$1\\to2\\to3\\to1$ は $(1\\ 3)(1\\ 2)$ と書け、符号は $(-1)^2=1$。"
         }
       ],
       "failures": [
         {
+          "id": "x.la.sign-multiplicative.f1",
           "text": "全単射でない写像には符号が定まらない：$1\\mapsto1,\\ 2\\mapsto1$ では $\\frac{\\sigma(2)-\\sigma(1)}{2-1}=0$ で、$\\pm1$ にならない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.la.sign-multiplicative.f2",
           "text": "互換の積への分け方は一通りではない（$(1\\ 2)=(1\\ 3)(2\\ 3)(1\\ 3)$）。一意なのは個数の偶奇だけ。",
           "kind": "misconception"
         }
@@ -7711,6 +7888,7 @@
             "id": "S5",
             "role": "claim",
             "text": "（v）第 $k$ 行に第 $l$ 行の $c$ 倍を加えると、(ii) で $\\det A+c\\det A''$（$A''$ は第 $k$ 行を第 $l$ 行で置き換えた行列）。(iii) より $\\det A''=0$。列について：第 $k$ 列に第 $l$ 列の $c$ 倍を加えた行列を $B$ とすると、${}^tB$ は ${}^tA$ の第 $k$ 行に第 $l$ 行の $c$ 倍を加えたもの。上の行の場合（(ii)・(iii) を ${}^tA$ に使う）より $\\det{}^tB=\\det{}^tA$ で、(i)（S2）を $B$ と $A$ に使って $\\det B=\\det{}^tB=\\det{}^tA=\\det A$。",
+            "display": "（v）第 $k$ 行に第 $l$ 行の $c$ 倍を加えると、(ii) で $\\det A+c\\det A''$（$A''$ は第 $k$ 行を第 $l$ 行で置き換えた行列）。(iii) より $\\det A''=0$。列について：第 $k$ 列に第 $l$ 列の $c$ 倍を加えた行列を $B$ とすると、${}^tB$ は ${}^tA$ の第 $k$ 行に第 $l$ 行の $c$ 倍を加えたもの。上の行の場合（(ii)・(iii) を ${}^tA$ に使う）より $\\det{}^tB=\\det{}^tA$ で、(i)（転置で行列式は変わらない）を $B$ と $A$ に使って $\\det B=\\det{}^tB=\\det{}^tA=\\det A$。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -7726,6 +7904,7 @@
             "id": "S6",
             "role": "conclusion",
             "text": "S1〜S5 で (i)〜(v) が示された。",
+            "display": "(i)〜(v) のそれぞれが示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -7741,18 +7920,21 @@
       ],
       "examples": [
         {
+          "id": "x.la.det-basic-properties.e1",
           "text": "$\\det\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}=-2$、行を入れ替えて $\\det\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}=2$。",
           "check": "sw"
         }
       ],
       "failures": [
         {
+          "id": "x.la.det-basic-properties.f1",
           "text": "正方行列でないと行列式は定義されない（$2\\times3$ 行列にはライプニッツの式の和がない）。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.la.det-basic-properties.f2",
           "text": "$\\det(cA)=c\\det A$ ではない：各行が $c$ 倍されるので $c^n\\det A$（$\\det(2E_2)=4$）。",
           "kind": "misconception",
           "check": "ce"
@@ -7932,17 +8114,20 @@
       ],
       "examples": [
         {
+          "id": "x.la.det-characterization.e1",
           "text": "$D(B)=\\det(AB)$（$A$ は固定）は多重線形・交代的なので、$\\det(AB)=D(E)\\det B=\\det A\\det B$（行列式の乗法性）。"
         }
       ],
       "failures": [
         {
+          "id": "x.la.det-characterization.f1",
           "text": "交代的でないと成り立たない：$D(B)=b_{11}b_{22}$（2 次）は各列について線形だが、$D(E)\\det B=b_{11}b_{22}-b_{12}b_{21}$ と一致しない。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.la.det-characterization.f2",
           "text": "線形でないと成り立たない：$D(B)=(\\det B)^2$ は交代的だが、$D(E)\\det B=\\det B$ と一致しない。",
           "violates": [
             "H1"
@@ -8044,6 +8229,7 @@
             "id": "S4",
             "role": "claim",
             "text": "（ii）$(A\\operatorname{adj}A)_{ik}=\\sum_ja_{ij}C_{kj}$ は、$A$ の第 $k$ 行を第 $i$ 行で置き換えた行列を第 $k$ 行で展開したもの（S1・S2。第 $k$ 行の余因子は第 $k$ 行によらない）。$i=k$ なら $\\det A$、$i\\ne k$ なら等しい行が 2 つあるので $0$。$\\operatorname{adj}A\\,A$ は列での展開（S3）で同様。",
+            "display": "（ii）$(A\\operatorname{adj}A)_{ik}=\\sum_ja_{ij}C_{kj}$ は、$A$ の第 $k$ 行を第 $i$ 行で置き換えた行列を第 $k$ 行で展開したもの（行についての余因子展開。第 $k$ 行の余因子は第 $k$ 行によらない）。$i=k$ なら $\\det A$、$i\\ne k$ なら等しい行が 2 つあるので $0$。$\\operatorname{adj}A\\,A$ は列での展開で同様。",
             "uses": [
               "t.la.det-basic-properties"
             ],
@@ -8060,6 +8246,7 @@
             "id": "S5",
             "role": "conclusion",
             "text": "(i)（S2・S3）と (ii)（S4）が示された。",
+            "display": "(i)（行・列についての余因子展開）と (ii)（余因子行列との積）が示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -8074,18 +8261,21 @@
       ],
       "examples": [
         {
+          "id": "x.la.cofactor-expansion.e1",
           "text": "$\\det\\begin{pmatrix}2&0&1\\\\1&3&0\\\\0&1&4\\end{pmatrix}$ を第 1 行で展開：$2\\cdot12-0+1\\cdot1=25$。",
           "check": "c3"
         }
       ],
       "failures": [
         {
+          "id": "x.la.cofactor-expansion.f1",
           "text": "$1\\times1$ 行列では小行列が $0\\times0$ になり、そのままでは式が意味をもたない（$\\operatorname{adj}A=(1)$ と約束すれば (ii) は成り立つ）。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.la.cofactor-expansion.f2",
           "text": "展開する行の成分に、別の行の余因子を掛けて足すと $\\det A$ ではなく $0$ になる（S4）。",
           "kind": "misconception"
         }
@@ -8218,6 +8408,7 @@
             "id": "S5",
             "role": "claim",
             "text": "（基底の個数）$V$ が $m$ 個のベクトル $w_1,\\dots,w_m$ からなる基底をもつとする。基底の定義（{{c:c.la.basis-dimension}}）は有限個のベクトルの組なので、別の基底 $u_1,\\dots,u_{m'}$ も有限個。$u$ は一次独立で $w$ は $V$ を張るので、S4 より $m'\\le m$。役割を入れ替えて（$w$ は一次独立、$u$ は張る）$m\\le m'$。よって $m=m'$。なお、無限個のベクトルの集まり（どの有限個も一次独立なもの）が $V$ を張ることはない：その中の相異なる $m+1$ 個は一次独立なので、S4 より $m+1\\le m$ となり矛盾する。",
+            "display": "（基底の個数）$V$ が $m$ 個のベクトル $w_1,\\dots,w_m$ からなる基底をもつとする。基底の定義（{{c:c.la.basis-dimension}}）は有限個のベクトルの組なので、別の基底 $u_1,\\dots,u_{m'}$ も有限個。$u$ は一次独立で $w$ は $V$ を張るので、交換定理（一次独立な組の個数は張る組の個数以下）より $m'\\le m$。役割を入れ替えて（$w$ は一次独立、$u$ は張る）$m\\le m'$。よって $m=m'$。なお、無限個のベクトルの集まり（どの有限個も一次独立なもの）が $V$ を張ることはない：その中の相異なる $m+1$ 個は一次独立なので、交換定理より $m+1\\le m$ となり矛盾する。",
             "uses": [
               "c.la.basis-dimension",
               "c.la.linear-independence"
@@ -8234,6 +8425,7 @@
             "id": "S6",
             "role": "conclusion",
             "text": "S4（$k\\le m$）と S5（基底の個数）が示された。",
+            "display": "$k\\le m$ と、基底の個数が一定であることが示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -8262,11 +8454,13 @@
       ],
       "examples": [
         {
+          "id": "x.la.steinitz.e1",
           "text": "$\\mathbb R^2$ は $(1,0),(0,1)$ で張られるので、一次独立な組は 2 個以下。3 個のベクトル $(1,0),(0,1),(1,1)$ は一次従属。"
         }
       ],
       "failures": [
         {
+          "id": "x.la.steinitz.f1",
           "text": "張る組と比べなければ成り立たない：$w_1=(1,0)$ は $\\mathbb R^2$ を張らず、一次独立な $(1,0),(0,1)$ は 2 個ある。",
           "violates": [
             "H1"
@@ -8352,6 +8546,7 @@
             "id": "S2",
             "role": "claim",
             "text": "S1 より、$W$ の一次独立な組で個数が最大のもの $u_1,\\dots,u_k$（$k\\le n$。$W=\\{0\\}$ なら $k=0$）がとれる。$W$ を張らないなら、張る空間に入らない $w\\in W$ を加えた組も一次独立（$\\sum c_iu_i+cw=0$ で $c\\ne0$ なら $w$ が張る空間に入るので $c=0$、すると $c_i=0$）で、最大性に反する。よって $u_1,\\dots,u_k$ は $W$ の基底。",
+            "display": "$W$ の一次独立な組は $n$ 個以下なので、$W$ の一次独立な組で個数が最大のもの $u_1,\\dots,u_k$（$k\\le n$。$W=\\{0\\}$ なら $k=0$）がとれる。$W$ を張らないなら、張る空間に入らない $w\\in W$ を加えた組も一次独立（$\\sum c_iu_i+cw=0$ で $c\\ne0$ なら $w$ が張る空間に入るので $c=0$、すると $c_i=0$）で、最大性に反する。よって $u_1,\\dots,u_k$ は $W$ の基底。",
             "uses": [
               "c.la.linear-independence",
               "c.la.basis-dimension"
@@ -8367,6 +8562,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$k=n$ なら、$u_1,\\dots,u_n$ は $V$ の一次独立な組で、基底の延長の補題で延長しても $n$ 個を超えられない（S1 と同じく交換定理）ので、そのまま $V$ の基底。よって $W=V$。",
+            "display": "$k=n$ なら、$u_1,\\dots,u_n$ は $V$ の一次独立な組で、基底の延長の補題で延長しても $n$ 個を超えられない（交換定理）ので、そのまま $V$ の基底。よって $W=V$。",
             "uses": [
               "t.la.basis-extension",
               "t.la.steinitz"
@@ -8396,11 +8592,13 @@
       ],
       "examples": [
         {
+          "id": "x.la.subspace-dimension.e1",
           "text": "$\\mathbb R^3$ の平面 $x+y+z=0$ は部分空間で、次元は $2\\le3$。"
         }
       ],
       "failures": [
         {
+          "id": "x.la.subspace-dimension.f1",
           "text": "$V$ が無限次元なら、部分空間の次元は有限とは限らない（多項式全体の空間の部分空間「偶数次の項だけの多項式」は無限次元）。",
           "violates": [
             "H1"
@@ -8483,6 +8681,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$\\|x+y\\|^2=\\|x\\|^2+2x\\cdot y+\\|y\\|^2\\le\\|x\\|^2+2\\|x\\|\\|y\\|+\\|y\\|^2=(\\|x\\|+\\|y\\|)^2$（S2）。",
+            "display": "$\\|x+y\\|^2=\\|x\\|^2+2x\\cdot y+\\|y\\|^2\\le\\|x\\|^2+2\\|x\\|\\|y\\|+\\|y\\|^2=(\\|x\\|+\\|y\\|)^2$（コーシー＝シュワルツの不等式）。",
             "uses": [
               "c.la.norm"
             ],
@@ -8495,6 +8694,7 @@
             "id": "S4",
             "role": "conclusion",
             "text": "S2・S3 より結論を得る。",
+            "display": "コーシー＝シュワルツの不等式と、ノルムの三角不等式が得られた。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -8509,12 +8709,14 @@
       ],
       "examples": [
         {
+          "id": "x.la.cauchy-schwarz.e1",
           "text": "$x=(1,2)$、$y=(3,4)$：$x\\cdot y=11\\le\\sqrt5\\cdot5\\approx11.18$。",
           "check": "cs"
         }
       ],
       "failures": [
         {
+          "id": "x.la.cauchy-schwarz.f1",
           "text": "内積から作ったノルムでない量には使えない：$\\|x\\|'=x_1^2+x_2^2$ では $x=y=(1,0)$ で $\\|x+y\\|'=4>\\|x\\|'+\\|y\\|'=2$。",
           "violates": [
             "H1"
@@ -8644,6 +8846,7 @@
             "id": "S4",
             "role": "claim",
             "text": "上限 $M=\\sup_Kf$ がある（$K$ は空でない）。$f(y_k)>M-\\frac1k$ となる $y_k\\in K$ をとり、S2 と同様に収束部分列 $y_{k_l}\\to y_*\\in K$ をとると、L2 と極限の大小から $M\\ge f(y_*)=\\lim f(y_{k_l})\\ge M$。",
+            "display": "上限 $M=\\sup_Kf$ がある（$K$ は空でない）。$f(y_k)>M-\\frac1k$ となる $y_k\\in K$ をとり、上に有界でないと仮定したときと同様に、L1 と $K$ が閉であることから収束部分列 $y_{k_l}\\to y_*\\in K$ をとると、L2 と極限の大小から $M\\ge f(y_*)=\\lim f(y_{k_l})\\ge M$。",
             "uses": [
               "c.an.supremum",
               "t.an.limit-laws",
@@ -8702,23 +8905,27 @@
       ],
       "examples": [
         {
+          "id": "x.an.evt-multi.e1",
           "text": "閉円板 $x^2+y^2\\le1$ の上で $f=x+2y$ は最大値 $\\sqrt5$ をとる（$(\\frac1{\\sqrt5},\\frac2{\\sqrt5})$ で）。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.evt-multi.f1",
           "text": "閉でない集合では成り立たない：開円板 $x^2+y^2<1$ の上で $f=x+2y$ は $\\sqrt5$ にいくらでも近づくが、最大値をとらない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.evt-multi.f2",
           "text": "有界でない集合では成り立たない：$\\mathbb R^2$ の上で $f=x$ は上に有界でない。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.evt-multi.f3",
           "text": "連続でないと成り立たない：閉円板で、原点で $0$、それ以外で $x^2+y^2$ の関数は最小値をとらない（下限 $0$）。",
           "violates": [
             "H2"
@@ -8815,6 +9022,7 @@
             "id": "S3",
             "role": "claim",
             "text": "$f(\\varphi(s))\\varphi'(s)$ は $[\\alpha,\\beta]$ で連続（H1・H2）、$G$ は $[\\alpha,\\beta]$ で連続で $(\\alpha,\\beta)$ で $G'=f(\\varphi)\\varphi'$（S2）なので、微分積分学の基本定理（後半）より $\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds=G(\\beta)-G(\\alpha)$。",
+            "display": "$f(\\varphi(s))\\varphi'(s)$ は $[\\alpha,\\beta]$ で連続（H1・H2）、$G$ は $[\\alpha,\\beta]$ で連続で $(\\alpha,\\beta)$ で $G'=f(\\varphi)\\varphi'$（連鎖律）なので、微分積分学の基本定理（後半）より $\\int_\\alpha^\\beta f(\\varphi(s))\\varphi'(s)\\,ds=G(\\beta)-G(\\alpha)$。",
             "uses": [
               "t.an.ftc",
               "c.an.continuity"
@@ -8851,20 +9059,24 @@
       ],
       "examples": [
         {
+          "id": "x.an.substitution.e1",
           "text": "$\\int_0^1 2x\\,e^{x^2}dx$：$\\varphi(s)=s^2$ で $\\int_0^1e^x\\,dx=e-1$。"
         },
         {
+          "id": "x.an.substitution.e2",
           "text": "$\\varphi(\\sigma)=2t_0-\\sigma$（1 次の変換）なら $\\int_{t_0}^{2t_0-t}u(2t_0-\\sigma)\\,d\\sigma=\\int_t^{t_0}u(r)\\,dr$（向きが反転）。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.substitution.f1",
           "text": "$\\varphi$ が区間で微分可能でないと使えない：$\\int_{-1}^1\\frac{dx}{1+x^2}=\\frac\\pi2$ に $x=\\frac1t$ を形式的に使うと $\\int_{-1}^1\\frac{-dt}{1+t^2}=-\\frac\\pi2$ になる（$t=0$ で $\\varphi$ が定義されない）。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.substitution.f2",
           "text": "区間 $I$ が閉区間のままで、$\\varphi(s)$ が $I$ の端点になる $s$ があると、$F$ はそこで片側にしか微分できず、連鎖律（両側の微分）はそのままでは使えない（例：$I=[0,1]$、$\\varphi(s)=s^2$ で $s=0$）。H2 で開区間にしているのはこのため。",
           "kind": "misconception"
         }
@@ -8997,6 +9209,7 @@
             "id": "S4",
             "role": "claim",
             "text": "S1 の等式を $h$ で割り、S2・S3 で $h\\to0$ とすると、$F$ は $x$ で微分可能で C2 の式が成り立つ（$x=c,d$ では $h$ の符号が片方だけで、片側の微分）。",
+            "display": "$F(x+h)-F(x)$ を区間を固定した差と端の動いた分に分けた等式を $h$ で割り、それぞれの極限で $h\\to0$ とすると、$F$ は $x$ で微分可能で C2 の式が成り立つ（$x=c,d$ では $h$ の符号が片方だけで、片側の微分）。",
             "uses": [
               "c.an.derivative",
               "t.an.limit-laws"
@@ -9048,14 +9261,17 @@
       ],
       "examples": [
         {
+          "id": "x.an.leibniz-integral-rule.e1",
           "text": "$F(x)=\\int_x^{x^2}\\frac{e^{xt}}t\\,dt$（$x>0$）：$R=[\\frac12,2]\\times[\\frac14,4]$ で $f=\\frac{e^{xt}}t$、$\\frac{\\partial f}{\\partial x}=e^{xt}$ は連続、$a(x)=x$、$b(x)=x^2$ の値は $[\\frac14,4]$ に入る。$F'(x)=\\frac{e^{x^3}}{x^2}\\cdot2x-\\frac{e^{x^2}}x+\\int_x^{x^2}e^{xt}\\,dt$ で、$F'(1)=2e-e+0=e$。"
         },
         {
+          "id": "x.an.leibniz-integral-rule.e2",
           "text": "固定区間：$F(x)=\\int_0^1e^{xt}\\,dt$ なら $F'(x)=\\int_0^1te^{xt}\\,dt$。$x=0$ で $F'(0)=\\frac12$（$F(x)=\\frac{e^x-1}x$ を直接微分した値と一致）。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.leibniz-integral-rule.f1",
           "text": "$f(x,t)=\\frac{x^3}{t^2}e^{-x^2/t}$（$t>0$）、$f(x,0)=0$ を $[0,1]$ で積分すると、$u=\\frac{x^2}t$ と置換して $F(x)=xe^{-x^2}$ で $F'(0)=1$。ところが各 $t$ で $\\frac{\\partial f}{\\partial x}(0,t)=0$ なので $\\int_0^1\\frac{\\partial f}{\\partial x}(0,t)\\,dt=0$。$f$ は点 $(0,0)$ の近くで有界でなく（$f(x,x^2)=\\frac{e^{-1}}x$）、$f$・$\\frac{\\partial f}{\\partial x}$ とも $R$ で連続でない。",
           "violates": [
             "H1",
@@ -9063,12 +9279,14 @@
           ]
         },
         {
+          "id": "x.an.leibniz-integral-rule.f2",
           "text": "$\\frac{\\partial f}{\\partial x}$ の連続性（H2 の後半）だけが破れる例：$R=[-\\frac14,\\frac14]\\times[0,1]$、$\\beta(s)=s^2(1-s)^2$（$0\\le s\\le1$、外では $0$。$\\mathbb R$ で $C^1$ 級）とし、$f(x,t)=\\operatorname{sgn}x\\,\\sqrt{|x|}\\,\\beta\\!\\left(\\frac t{\\sqrt{|x|}}-1\\right)$（$x\\ne0$）、$f(0,t)=0$。$|f|\\le\\frac{\\sqrt{|x|}}{16}$ なので $f$ は $R$ で連続（H1 はみたす）。$x\\ne0$ では $x$ で微分でき、$x=0$ では $t>0$ を固定すると $|h|<\\frac{t^2}4$ で $\\frac{f(h,t)}h=0$、$t=0$ でも $0$ なので、$\\frac{\\partial f}{\\partial x}(0,t)=0$（すべての点で存在する）。$s=\\frac t{\\sqrt x}-1$ とおくと $x>0$ で $\\frac{\\partial f}{\\partial x}=\\frac{\\beta(s)-(s+1)\\beta'(s)}{2\\sqrt x}$ で、$t=\\frac32\\sqrt x$（$s=\\frac12$）では $\\frac1{32\\sqrt x}$ なので、$(0,0)$ の近くで有界でなく連続でない。$|x|\\le\\frac14$ では $t$ の動く範囲 $[\\sqrt{|x|},2\\sqrt{|x|}]$ が $[0,1]$ に入るので、$t=\\sqrt{|x|}(s+1)$ と置換して $F(x)=x\\int_0^1\\beta=\\frac x{30}$、$F'(0)=\\frac1{30}$。ところが $\\int_0^1\\frac{\\partial f}{\\partial x}(0,t)\\,dt=0$。差分商 $\\frac{f(h,t)}h$ は各 $t$ で $0$ に収束するが、$t$ について一様でない（$t=\\frac32\\sqrt h$ での値は $\\frac1{16\\sqrt h}$）。",
           "violates": [
             "H2"
           ]
         },
         {
+          "id": "x.an.leibniz-integral-rule.f3",
           "text": "積分の端が $x$ によるのに、端の項を忘れて $F'(x)=\\int_{a(x)}^{b(x)}\\frac{\\partial f}{\\partial x}\\,dt$ とする。上の例では $F'(1)=0$ になってしまう（正しくは $e$）。",
           "kind": "misconception"
         }
@@ -9158,6 +9376,7 @@
             "id": "S3",
             "role": "claim",
             "text": "（ii）$e^0=1$ なので、S2 の $x=0$ での微分係数の定義から $\\frac{e^h-1}h=\\frac{e^h-e^0}h\\to e^0=1$。",
+            "display": "（ii）$e^0=1$ なので、$(e^x)'=e^x$ の $x=0$ での微分係数の定義から $\\frac{e^h-1}h=\\frac{e^h-e^0}h\\to e^0=1$。",
             "uses": [
               "c.an.derivative"
             ],
@@ -9173,6 +9392,7 @@
             "id": "S4",
             "role": "claim",
             "text": "（iii）$y$ を固定し $g(x)=e^{x+y}e^{-x}$ とおくと、積の微分と連鎖律と S2 より $g'(x)=e^{x+y}e^{-x}-e^{x+y}e^{-x}=0$。平均値の定理より $g$ は定数で $g(x)=g(0)=e^ye^0=e^y$（$e^0=1$：級数は $n=0$ の項だけが残る。$0^0=1$ と約束）。$y=0$ とすると $e^xe^{-x}=1$ なので $e^x\\ne0$、$e^{-x}=\\frac1{e^x}$。よって $e^{x+y}=e^ye^x$。",
+            "display": "（iii）$y$ を固定し $g(x)=e^{x+y}e^{-x}$ とおくと、積の微分と連鎖律と $(e^x)'=e^x$ より $g'(x)=e^{x+y}e^{-x}-e^{x+y}e^{-x}=0$。平均値の定理より $g$ は定数で $g(x)=g(0)=e^ye^0=e^y$（$e^0=1$：級数は $n=0$ の項だけが残る。$0^0=1$ と約束）。$y=0$ とすると $e^xe^{-x}=1$ なので $e^x\\ne0$、$e^{-x}=\\frac1{e^x}$。よって $e^{x+y}=e^ye^x$。",
             "uses": [
               "t.an.derivative-rules",
               "t.an.chain-rule",
@@ -9190,6 +9410,7 @@
             "id": "S5",
             "role": "claim",
             "text": "$e^x=(e^{x/2})^2\\ge0$ で、S4 より $e^x\\ne0$ なので $e^x>0$。",
+            "display": "$e^x=(e^{x/2})^2\\ge0$ で、$e^xe^{-x}=1$ より $e^x\\ne0$ なので $e^x>0$。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -9203,6 +9424,7 @@
             "id": "S6",
             "role": "claim",
             "text": "（iv）連鎖律と S2 から $(e^{ct})'=ce^{ct}$。",
+            "display": "（iv）連鎖律と $(e^x)'=e^x$ から $(e^{ct})'=ce^{ct}$。",
             "uses": [
               "t.an.chain-rule"
             ],
@@ -9218,6 +9440,7 @@
             "id": "S7",
             "role": "conclusion",
             "text": "S2〜S6 で (i)〜(iv) が示された。",
+            "display": "(i)〜(iv) のそれぞれが示された。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -9233,22 +9456,26 @@
       ],
       "examples": [
         {
+          "id": "x.an.exp-properties.e1",
           "text": "$(e^{2t})'=2e^{2t}$。",
           "check": "ex"
         },
         {
+          "id": "x.an.exp-properties.e2",
           "text": "$e^{1}e^{1}=e^{2}$。",
           "check": "e2"
         }
       ],
       "failures": [
         {
+          "id": "x.an.exp-properties.f1",
           "text": "底が $e$ でない指数関数では $(a^x)'=a^x$ にならない：$(2^x)'=2^x\\log2$。$(e^x)'=e^x$ は、べき級数で定義した $e^x$（H1）の性質。",
           "violates": [
             "H1"
           ]
         },
         {
+          "id": "x.an.exp-properties.f2",
           "text": "$e^{xy}=e^xe^y$ ではない（指数法則は和について）。",
           "kind": "misconception"
         }
@@ -9426,12 +9653,14 @@
       ],
       "examples": [
         {
+          "id": "x.la.rank-row-echelon.e1",
           "text": "$\\begin{pmatrix}1&2&3\\\\2&4&6\\\\1&0&1\\end{pmatrix}$ は、第 2 行 $-2\\times$ 第 1 行、第 3 行 $-$ 第 1 行で零でない行が 2 本の階段形になり、階数は $2$（行列式は $0$ で、階数 $3$ ではない）。",
           "check": "r2"
         }
       ],
       "failures": [
         {
+          "id": "x.la.rank-row-echelon.f1",
           "text": "階段形でない行列の零でない行の数は階数とは限らない：$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ は零でない行が 2 本だが、階数は $1$（行列式 $0$）。",
           "violates": [
             "H2"
@@ -9538,6 +9767,7 @@
             "id": "S3",
             "role": "conclusion",
             "text": "S1・S2 より同値。",
+            "display": "両方向（⇐ と ⇒）より同値。",
             "uses": [],
             "hypotheses": [],
             "from": [
@@ -9553,11 +9783,13 @@
       ],
       "examples": [
         {
+          "id": "x.an.closed-set-equivalence.e1",
           "text": "閉円板 $x^2+y^2\\le1$：補集合 $x^2+y^2>1$ の点 $P$ が原点から距離 $d>1$ なら、半径 $d-1$ の開球が補集合に入る。"
         }
       ],
       "failures": [
         {
+          "id": "x.an.closed-set-equivalence.f1",
           "text": "極限を $\\mathbb R^n$ でなく小さい集合の中だけでとると同値が崩れる：$K=(0,1]$ は、極限を $(0,\\infty)$ の中だけで考えれば「閉」だが、$\\mathbb R$ での補集合は $0$ のまわりで $K$ と交わり、開でない。",
           "violates": [
             "H1"

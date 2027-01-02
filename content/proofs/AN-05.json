@@ -1,0 +1,626 @@
+{
+  "schema": "euclea.proof/1",
+  "note": "証明・導出の練習（docs/design/LEARNING_SYSTEM_DESIGN.md §8）。正解は書かず、採点のときに知識体系の証明の構造から決める",
+  "records": [
+    {
+      "id": "pf.de.gronwall.order",
+      "kind": "proof",
+      "theorem": "t.de.gronwall",
+      "format": "order",
+      "field": "AN-05",
+      "title": "グロンウォールの不等式：証明を組み立てる",
+      "pdiff": 1,
+      "prompt": "「グロンウォールの不等式」の証明の段を、正しい順に並べる。",
+      "hints": [
+        "各段が、どの段の結果を使っているかに注目する。",
+        "ほかの段の結果を使わない段から考える。"
+      ],
+      "basis": "a19ee8da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.gronwall.justify",
+      "kind": "proof",
+      "theorem": "t.de.gronwall",
+      "format": "justify",
+      "field": "AN-05",
+      "title": "グロンウォールの不等式：各段の根拠",
+      "pdiff": 1,
+      "prompt": "「グロンウォールの不等式」の証明で、問われている段がどの定理を使っているかを選ぶ。",
+      "targets": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "options": [
+        "t.an.mvt",
+        "t.an.derivative-rules",
+        "t.an.ftc",
+        "t.an.exp-properties"
+      ],
+      "hints": [
+        "その段で「何から何を導いているか」を言葉にしてから、それを保証する定理を探す。"
+      ],
+      "basis": "a19ee8da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.gronwall.hypothesis",
+      "kind": "proof",
+      "theorem": "t.de.gronwall",
+      "format": "hypothesis",
+      "field": "AN-05",
+      "title": "グロンウォールの不等式：仮定 H2 は外せるか",
+      "pdiff": 1,
+      "prompt": "「グロンウォールの不等式」の仮定 H2 の役割を、例で確かめる。",
+      "drop": "H2",
+      "options": [
+        "x.de.gronwall.f3",
+        "x.de.gronwall.e1",
+        "x.de.gronwall.f2",
+        "x.de.gronwall.f1"
+      ],
+      "hints": [
+        "「仮定が成り立たない」と「結論が成り立たない」は別のこと。ほかの仮定はすべてみたし、H2 だけを破る例を選ぶ。"
+      ],
+      "basis": "a19ee8da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.gronwall.blank",
+      "kind": "proof",
+      "theorem": "t.de.gronwall",
+      "format": "blank",
+      "field": "AN-05",
+      "title": "グロンウォールの不等式：空欄の式",
+      "pdiff": 1,
+      "prompt": "「グロンウォールの不等式」の証明の空欄の式を埋める。",
+      "blanks": [
+        {
+          "step": "S2",
+          "tex": "Ce^{-L(t-t_0)}",
+          "answer": "C*exp(-L*(t-s))",
+          "placeholder": "t₀ を s と書く"
+        },
+        {
+          "step": "S4",
+          "tex": "Ce^{L(t-t_0)}",
+          "answer": "C*exp(L*(t-s))",
+          "placeholder": "t₀ を s と書く"
+        }
+      ],
+      "hints": [
+        "空欄の前後の式とのつながり（代入・変形）を確かめる。"
+      ],
+      "basis": "a19ee8da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.gronwall.write",
+      "kind": "proof",
+      "theorem": "t.de.gronwall",
+      "format": "write",
+      "field": "AN-05",
+      "title": "グロンウォールの不等式：自分で証明を書く",
+      "pdiff": 2,
+      "prompt": "「グロンウォールの不等式」を証明する。",
+      "hints": [
+        "仮定を 1 つずつ書き出し、結論を示すのにどれをどこで使うかを先に決める。"
+      ],
+      "basis": "a19ee8da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof.order",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof",
+      "format": "order",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）：証明を組み立てる",
+      "pdiff": 2,
+      "prompt": "「ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）」の証明の段を、正しい順に並べる。",
+      "given": [
+        "S1"
+      ],
+      "hints": [
+        "各段が、どの段の結果を使っているかに注目する。",
+        "ほかの段の結果を使わない段から考える。"
+      ],
+      "basis": "853440da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof.justify",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof",
+      "format": "justify",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）：各段の根拠",
+      "pdiff": 1,
+      "prompt": "「ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）」の証明で、問われている段がどの定理を使っているかを選ぶ。",
+      "targets": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "options": [
+        "t.an.ftc",
+        "t.sr.ratio-test",
+        "t.an.uniform-limit-continuous",
+        "t.an.weierstrass-m-test",
+        "t.an.integral-properties",
+        "t.de.gronwall"
+      ],
+      "hints": [
+        "その段で「何から何を導いているか」を言葉にしてから、それを保証する定理を探す。"
+      ],
+      "basis": "853440da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof.hypothesis",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof",
+      "format": "hypothesis",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）：仮定 H5 は外せるか",
+      "pdiff": 1,
+      "prompt": "「ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）」の仮定 H5 の役割を、例で確かめる。",
+      "drop": "H5",
+      "options": [
+        "x.de.picard-lindelof.e1",
+        "x.de.picard-lindelof.f2",
+        "x.de.picard-lindelof.f3",
+        "x.de.picard-lindelof.f1"
+      ],
+      "hints": [
+        "「仮定が成り立たない」と「結論が成り立たない」は別のこと。ほかの仮定はすべてみたし、H5 だけを破る例を選ぶ。"
+      ],
+      "basis": "853440da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof.write",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof",
+      "format": "write",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）：自分で証明を書く",
+      "pdiff": 3,
+      "prompt": "「ピカール＝リンデレフの定理（スカラー版：解の存在と一意性）」を証明する。",
+      "hints": [
+        "仮定を 1 つずつ書き出し、結論を示すのにどれをどこで使うかを先に決める。"
+      ],
+      "basis": "853440da",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-first-order-solution.order",
+      "kind": "proof",
+      "theorem": "t.de.linear-first-order-solution",
+      "format": "order",
+      "field": "AN-05",
+      "title": "1階線形微分方程式の解の公式：証明を組み立てる",
+      "pdiff": 2,
+      "prompt": "「1階線形微分方程式の解の公式」の証明の段を、正しい順に並べる。",
+      "hints": [
+        "各段が、どの段の結果を使っているかに注目する。",
+        "ほかの段の結果を使わない段から考える。"
+      ],
+      "basis": "3c26008a",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-first-order-solution.justify",
+      "kind": "proof",
+      "theorem": "t.de.linear-first-order-solution",
+      "format": "justify",
+      "field": "AN-05",
+      "title": "1階線形微分方程式の解の公式：各段の根拠",
+      "pdiff": 1,
+      "prompt": "「1階線形微分方程式の解の公式」の証明で、問われている段がどの定理を使っているかを選ぶ。",
+      "targets": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "options": [
+        "t.an.ftc",
+        "t.an.chain-rule",
+        "t.an.derivative-rules",
+        "t.an.exp-properties"
+      ],
+      "hints": [
+        "その段で「何から何を導いているか」を言葉にしてから、それを保証する定理を探す。"
+      ],
+      "basis": "3c26008a",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-first-order-solution.hypothesis",
+      "kind": "proof",
+      "theorem": "t.de.linear-first-order-solution",
+      "format": "hypothesis",
+      "field": "AN-05",
+      "title": "1階線形微分方程式の解の公式：仮定 H1 は外せるか",
+      "pdiff": 1,
+      "prompt": "「1階線形微分方程式の解の公式」の仮定 H1 の役割を、例で確かめる。",
+      "drop": "H1",
+      "options": [
+        "x.de.linear-first-order-solution.f1",
+        "x.de.linear-first-order-solution.e1"
+      ],
+      "hints": [
+        "「仮定が成り立たない」と「結論が成り立たない」は別のこと。ほかの仮定はすべてみたし、H1 だけを破る例を選ぶ。"
+      ],
+      "basis": "3c26008a",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-first-order-solution.write",
+      "kind": "proof",
+      "theorem": "t.de.linear-first-order-solution",
+      "format": "write",
+      "field": "AN-05",
+      "title": "1階線形微分方程式の解の公式：自分で証明を書く",
+      "pdiff": 3,
+      "prompt": "「1階線形微分方程式の解の公式」を証明する。",
+      "hints": [
+        "仮定を 1 つずつ書き出し、結論を示すのにどれをどこで使うかを先に決める。"
+      ],
+      "basis": "3c26008a",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-system-eigen.order",
+      "kind": "proof",
+      "theorem": "t.de.linear-system-eigen",
+      "format": "order",
+      "field": "AN-05",
+      "title": "固有ベクトルによる線形連立方程式の解：証明を組み立てる",
+      "pdiff": 1,
+      "prompt": "「固有ベクトルによる線形連立方程式の解」の証明の段を、正しい順に並べる。",
+      "hints": [
+        "各段が、どの段の結果を使っているかに注目する。",
+        "ほかの段の結果を使わない段から考える。"
+      ],
+      "basis": "3f967513",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-system-eigen.justify",
+      "kind": "proof",
+      "theorem": "t.de.linear-system-eigen",
+      "format": "justify",
+      "field": "AN-05",
+      "title": "固有ベクトルによる線形連立方程式の解：各段の根拠",
+      "pdiff": 1,
+      "prompt": "「固有ベクトルによる線形連立方程式の解」の証明で、問われている段がどの定理を使っているかを選ぶ。",
+      "targets": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "options": [
+        "t.an.evt",
+        "t.de.picard-lindelof-vector",
+        "t.an.derivative-rules",
+        "t.la.basis-extension",
+        "t.an.differentiable-continuous",
+        "t.an.exp-properties",
+        "t.an.limit-laws"
+      ],
+      "hints": [
+        "その段で「何から何を導いているか」を言葉にしてから、それを保証する定理を探す。"
+      ],
+      "basis": "3f967513",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-system-eigen.hypothesis",
+      "kind": "proof",
+      "theorem": "t.de.linear-system-eigen",
+      "format": "hypothesis",
+      "field": "AN-05",
+      "title": "固有ベクトルによる線形連立方程式の解：仮定 H2 は外せるか",
+      "pdiff": 1,
+      "prompt": "「固有ベクトルによる線形連立方程式の解」の仮定 H2 の役割を、例で確かめる。",
+      "drop": "H2",
+      "options": [
+        "x.de.linear-system-eigen.f1",
+        "x.de.linear-system-eigen.e1",
+        "x.de.linear-system-eigen.f3",
+        "x.de.linear-system-eigen.f2"
+      ],
+      "hints": [
+        "「仮定が成り立たない」と「結論が成り立たない」は別のこと。ほかの仮定はすべてみたし、H2 だけを破る例を選ぶ。"
+      ],
+      "basis": "3f967513",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.linear-system-eigen.write",
+      "kind": "proof",
+      "theorem": "t.de.linear-system-eigen",
+      "format": "write",
+      "field": "AN-05",
+      "title": "固有ベクトルによる線形連立方程式の解：自分で証明を書く",
+      "pdiff": 2,
+      "prompt": "「固有ベクトルによる線形連立方程式の解」を証明する。",
+      "hints": [
+        "仮定を 1 つずつ書き出し、結論を示すのにどれをどこで使うかを先に決める。"
+      ],
+      "basis": "3f967513",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof-vector.order",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof-vector",
+      "format": "order",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）：証明を組み立てる",
+      "pdiff": 2,
+      "prompt": "「ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）」の証明の段を、正しい順に並べる。",
+      "given": [
+        "S1"
+      ],
+      "hints": [
+        "各段が、どの段の結果を使っているかに注目する。",
+        "ほかの段の結果を使わない段から考える。"
+      ],
+      "basis": "f64d287d",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof-vector.justify",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof-vector",
+      "format": "justify",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）：各段の根拠",
+      "pdiff": 1,
+      "prompt": "「ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）」の証明で、問われている段がどの定理を使っているかを選ぶ。",
+      "targets": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "options": [
+        "t.an.ftc",
+        "t.sr.ratio-test",
+        "t.de.gronwall"
+      ],
+      "hints": [
+        "その段で「何から何を導いているか」を言葉にしてから、それを保証する定理を探す。"
+      ],
+      "basis": "f64d287d",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof-vector.hypothesis",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof-vector",
+      "format": "hypothesis",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）：仮定 H5 は外せるか",
+      "pdiff": 1,
+      "prompt": "「ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）」の仮定 H5 の役割を、例で確かめる。",
+      "drop": "H5",
+      "options": [
+        "x.de.picard-lindelof-vector.f1",
+        "x.de.picard-lindelof-vector.e1",
+        "x.de.picard-lindelof-vector.f2"
+      ],
+      "hints": [
+        "「仮定が成り立たない」と「結論が成り立たない」は別のこと。ほかの仮定はすべてみたし、H5 だけを破る例を選ぶ。"
+      ],
+      "basis": "f64d287d",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    },
+    {
+      "id": "pf.de.picard-lindelof-vector.write",
+      "kind": "proof",
+      "theorem": "t.de.picard-lindelof-vector",
+      "format": "write",
+      "field": "AN-05",
+      "title": "ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）：自分で証明を書く",
+      "pdiff": 3,
+      "prompt": "「ピカール＝リンデレフの定理（ベクトル値版：連立方程式の解の存在と一意性）」を証明する。",
+      "hints": [
+        "仮定を 1 つずつ書き出し、結論を示すのにどれをどこで使うかを先に決める。"
+      ],
+      "basis": "f64d287d",
+      "provenance": {
+        "author": "ai",
+        "created": "2027-01-02",
+        "method": "tools/gen_proofs.mjs（規則で作成）"
+      },
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewed": null
+      }
+    }
+  ]
+}

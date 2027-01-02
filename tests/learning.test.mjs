@@ -223,7 +223,9 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
   const { runChecks } = await import('../tools/rich_checks.mjs');
   const { eigen, parseMatrix } = await import('../js/linalg.js');
   const lec = C.lectures.get('l.la.eigen-diagonalization');
-  ok(C.lectures.size === 1 && lec && C.lindex && C.proofs.size === 3, `講義 1・索引・証明の練習 3（${C.lectures.size}・${C.proofs.size}）`);
+  // Phase 4 で、知識体系の定理の証明から練習を規則で作った（tools/gen_proofs.mjs）。Phase 2b の 3 問は変えていない
+  const P2B = ['pf.la.eigen-char-eq.justify', 'pf.la.distinct-eigen-independent.order', 'pf.la.distinct-diagonalizable.hypothesis'];
+  ok(C.lectures.size === 1 && lec && C.lindex && P2B.every(id => C.proofs.has(id)) && C.proofs.size > 200, `講義 1・索引・証明の練習（Phase 2b の 3 問を含む ${C.proofs.size} 問）`);
   const lv = validateLecture(lec, { kb: K, problemIds: C.problemIds, fieldKeys: C.fieldKeys, unitField: C.unitField, lectureIds: new Set(C.lectures.keys()), proofIds: new Set(C.proofs.keys()) });
   ok(lv.ok && lv.warnings.length === 0, `講義が検査を通る（誤り・警告 0）${lv.errors.concat(lv.warnings).slice(0, 2).join(' / ')}`);
   ok(validateLectureIndex(C.lindex, { lectures: C.lectures, fieldKeys: C.fieldKeys }).ok, '講義の索引が検査を通る');
@@ -238,7 +240,7 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     ok(lec.blocks.filter(b => b.type === 'ref').length === 9 && lec.blocks.every(b => !['theorem', 'proof'].includes(b.type)), '定義・定理は ref で 9 か所差し込む'); }
   // 証明の練習
   for (const [id, p] of C.proofs) { const v = validateProof(p, { kb: K, fieldKeys: C.fieldKeys, unitField: C.unitField, lectureIds: new Set(C.lectures.keys()) }); ok(v.ok && v.warnings.length === 0, `${id}：検査を通る ${v.errors.join(' / ')}`); }
-  ok([...C.proofs.values()].every(p => p.review.status === 'reviewed' && p.review.reviewer === 'Mitoka' && p.provenance.author === 'ai'), '証明の練習は AI が作成し、3 問とも人が確認した');
+  ok([...C.proofs.values()].every(p => p.provenance.author === 'ai') && [...C.proofs.values()].filter(p => p.review.status === 'reviewed').map(p => p.id).sort().join() === [...P2B].sort().join() && P2B.every(id => C.proofs.get(id).review.reviewer === 'Mitoka'), '証明の練習はすべて AI が作成。人が確認したのは Phase 2b の 3 問だけ（ほかは下書き）');
   const po = C.proofs.get('pf.la.distinct-eigen-independent.order'), pj = C.proofs.get('pf.la.eigen-char-eq.justify'), ph = C.proofs.get('pf.la.distinct-diagonalizable.hypothesis');
   // 並べ替え：依存（from）と矛盾しない並びをすべて列挙し、それがちょうど「正解」になることを確かめる
   { const t = K.resolve(po.theorem), ids = t.proof.steps.map(s => s.id);
@@ -303,11 +305,12 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
     const xo = proofExerciseHTML(po, K); ok((xo.match(/data-move="-1"/g) || []).length === 4 && !/S\d/.test(xo.replace(/data-step="S\d"/g, '').replace(/kb-hid">H\d/g, '')), '並べ替え：4 段に上へ・下へのボタン、段の番号は表示しない');
     ok(/正しい/.test(proofResultHTML(po, K, gradeOrder(po, K, ['S1', 'S2', 'S3', 'S4']))), '採点の結果の表示');
     const lf = learnFieldHTML('AL-08', { index: C.lindex, lectures: C.lectures, proofs: C.proofs, cardCount: 32 });
-    ok(lf.includes('#lecture=l.la.eigen-diagonalization') && (lf.match(/#proof=/g) || []).length === 3 && lf.includes('#cards=AL-08') && lf.includes('#units=AL-08'), '分野の学ぶページ：講義・練習 3・カード・問題演習への入口'); }
+    const nAL = [...C.proofs.values()].filter(p => p.field === 'AL-08').length;
+    ok(lf.includes('#lecture=l.la.eigen-diagonalization') && (lf.match(/#proof=/g) || []).length === nAL && lf.includes('#cards=AL-08') && lf.includes('#units=AL-08'), `分野の学ぶページ：講義・練習 ${nAL}（定理ごと）・カード・問題演習への入口`); }
   // アプリ用データ（data/learn.json）が content と一致
   { const d = J('data/learn.json');
     ok(d.schema === 'euclea.learn/1' && d.dataVersion === J('data/index.json').dataVersion, 'data/learn.json の形と版');
-    ok(JSON.stringify(d.lectures['l.la.eigen-diagonalization']) === JSON.stringify(lec) && Object.keys(d.proofs).length === 3 && JSON.stringify(d.index) === JSON.stringify(C.lindex), 'data/learn.json は content の講義・索引・練習と同じ');
+    ok(JSON.stringify(d.lectures['l.la.eigen-diagonalization']) === JSON.stringify(lec) && Object.keys(d.proofs).length === C.proofs.size && JSON.stringify(d.index) === JSON.stringify(C.lindex), 'data/learn.json は content の講義・索引・練習と同じ');
     const kb = J('data/kb.json'); ok(kb.comparisons && kb.comparisons.length === 1 && kb.comparisons[0].id === 'm.la.diagonalizable-cases', 'data/kb.json に比較が入る'); }
 }
 

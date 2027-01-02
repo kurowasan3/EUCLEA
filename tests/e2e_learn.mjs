@@ -31,7 +31,9 @@ try {
     ok(/講義・学習カード・証明の練習/.test(await page.locator('h1').innerText()) && await page.locator('a[href="#learn=AL-08"]').count() === 1, `${tag}：学ぶの入口に線形代数`);
     ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'today', `${tag}：下のタブは「今日」のまま`);
     await page.locator('a[href="#learn=AL-08"]').click(); await wait(page, 900);
-    ok(await page.locator('a[href="#lecture=l.la.eigen-diagonalization"]').count() === 1 && await page.locator('a[href^="#proof="]').count() === Object.keys(LD.proofs).length && await page.locator('a[href="#cards=AL-08"]').count() === 1, `${tag}：分野のページに講義・証明の練習 ${Object.keys(LD.proofs).length}・カードの一覧`);
+    // Phase 4 で練習を全定理に広げた：分野のページには、その分野の練習だけを定理ごとに出す
+    const nAL = Object.values(LD.proofs).filter(p => p.field === 'AL-08').length;
+    ok(await page.locator('a[href="#lecture=l.la.eigen-diagonalization"]').count() === 1 && await page.locator('a[href^="#proof="]').count() === nAL && await page.locator('a[href="#cards=AL-08"]').count() === 1, `${tag}：分野のページに講義・証明の練習 ${nAL}・カードの一覧`);
     ok(await over(page) <= 1, `${tag}：分野のページが横にはみ出さない`);
     // ---- 講義
     await page.locator('a[href="#lecture=l.la.eigen-diagonalization"]').click(); await wait(page, 1800);

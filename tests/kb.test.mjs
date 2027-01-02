@@ -723,7 +723,9 @@ ok(proofHTML(K, { id: 't.x', proof: { steps: [] } }) === '', '証明の段が無
   const T = (id) => K.byId.get(id), S = (id, sid) => T(id).proof.steps.find(x => x.id === sid), S10 = (id, sid) => K10.byId.get(id).proof.steps.find(x => x.id === sid);
   ok(r10.ok && r10.warnings.length === 0 && K10.all.every(x => K.byId.has(x.id)) && K10.all.length === K.all.length, 'Phase 10-B（3ef9154）のデータもそのまま検査を通り、項目は増減しない');
   // 変えないもの：D-2 の例・D-4 の定義の本文・D-5 の局所補題
-  ok(JSON.stringify(T('t.an.leibniz-integral-rule').failures) === JSON.stringify(K10.byId.get('t.an.leibniz-integral-rule').failures), 'D-2 の例（ライプニッツの failures）は変えない');
+  // Phase 4（2027-01-02）で、証明の練習の選択肢にするため例・反例に id を付けた（tools/gen_proofs.mjs）。本文・破る仮定・種類は変えていないことを、id を除いて比べる
+  const noId = (xs) => JSON.stringify((xs || []).map(({ id, ...x }) => x));
+  ok(noId(T('t.an.leibniz-integral-rule').failures) === noId(K10.byId.get('t.an.leibniz-integral-rule').failures) && T('t.an.leibniz-integral-rule').failures.every(f => /^x\.an\.leibniz-integral-rule\.f\d+$/.test(f.id)), 'D-2 の例（ライプニッツの failures）は変えない（足したのは選択肢のための id だけ）');
   ok(['c.an.function-limit', 'c.an.infinite-limit'].every(id => T(id).definition === K10.byId.get(id).definition && T(id).explanation === K10.byId.get(id).explanation), 'D-4 の極限の定義の本文は変えない');
   ok(['t.an.lhopital', 't.an.lhopital-infinity'].every(id => JSON.stringify(T(id).proof.lemmas) === JSON.stringify(K10.byId.get(id).proof.lemmas)), 'D-5 の局所補題（ロピタルの 2 定理）は変えない');
   // ---- N1（V10-13）
