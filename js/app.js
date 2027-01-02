@@ -38,6 +38,10 @@ import * as M_LECT from './lecture.js';
 import * as M_LINKS from './links.js';
 import * as M_PROOFS from './proofs.js';
 import * as M_CARDS from './cards.js';
+import * as M_WB2 from './workbench2.js';
+import * as M_SER from './series.js';
+import * as M_ODE from './ode.js';
+import * as M_MV from './multivar.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -3477,7 +3481,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/kb.js': M_KB.FILE_VERSION, 'js/kbview.js': M_KBV.FILE_VERSION, 'js/tools.js': M_TOOLS.FILE_VERSION, 'js/lecture.js': M_LECT.FILE_VERSION, 'js/links.js': M_LINKS.FILE_VERSION, 'js/proofs.js': M_PROOFS.FILE_VERSION, 'js/cards.js': M_CARDS.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/workbench.js': M_WB.FILE_VERSION, 'js/cas.js': M_CAS.FILE_VERSION, 'js/linalg.js': M_LIN.FILE_VERSION, 'js/rational.js': M_RAT.FILE_VERSION, 'js/interval.js': M_IV.FILE_VERSION, 'js/rich.js': M_RICH.FILE_VERSION, 'js/plot.js': M_PLOT.FILE_VERSION, 'js/kb.js': M_KB.FILE_VERSION, 'js/kbview.js': M_KBV.FILE_VERSION, 'js/tools.js': M_TOOLS.FILE_VERSION, 'js/lecture.js': M_LECT.FILE_VERSION, 'js/links.js': M_LINKS.FILE_VERSION, 'js/proofs.js': M_PROOFS.FILE_VERSION, 'js/cards.js': M_CARDS.FILE_VERSION, 'js/workbench2.js': M_WB2.FILE_VERSION, 'js/series.js': M_SER.FILE_VERSION, 'js/ode.js': M_ODE.FILE_VERSION, 'js/multivar.js': M_MV.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

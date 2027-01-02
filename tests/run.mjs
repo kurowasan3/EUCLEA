@@ -68,6 +68,7 @@ process.exit(ok ? 0 : 1);`]],
   ['CSS の変数に定義の無いものが無い', 'node', ['tools/css_unused.mjs', '--check']],
   ['複素数平面・ベクトルの式（plane.js）の単体テスト', 'node', ['tests/plane.test.mjs']],
   ['ワークベンチの記号計算・数値解析（cas.js・rational.js：既知の導関数・積分・根・特異点・増減表）', 'node', ['tests/cas.test.mjs']],
+  ['級数・常微分方程式・2 変数関数の計算（Phase 3：テイラー係数・部分和・既知の解との照合と誤差の推定値・停留点の分類・道具の URL）', 'node', ['tests/calc3.test.mjs']],
   ['ワークベンチの行列の厳密な計算（linalg.js：行列式・逆行列・連立方程式・固有値・対角化・恒等式）', 'node', ['tests/linalg.test.mjs']],
   ['ワークベンチの敵対的監査（2026-12-17）の再現テスト：厳密の条件・特異点・広義積分・細い山・桁落ち・対角化・グラフの跳び・入力の上限', 'node', ['tests/audit_math.test.mjs']],
   ['数学エンジンの独立検証 Phase 2 の再現テストと性質のテスト（数の書き方・未対応の関数・三角関数の零点・極・区間演算の保証された範囲・幾何的重複度）', 'node', ['tests/audit_math_phase2.test.mjs']],
@@ -84,7 +85,7 @@ process.exit(ok ? 0 : 1);`]],
   ['知識体系の監査（docs/audit/kb-closure-report.md が今のデータと合っている：未登録の根拠・循環・孤立・重複・監査の記録・Phase 7 との比較・docs/audit/phase8-mathematical-verification.md の自動生成部分）', 'node', ['tools/kb_audit.mjs', '--check']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']], ['単元別の画面と、検索の分野の絞り込み・リセット（スマートフォンの幅）', 'node', ['tests/e2e_units.mjs']], ['数学ワークベンチ（計算とグラフの連動・タップで接線・厳密／近似／計算しない・行列）', 'node', ['tests/e2e_workbench.mjs']], ['リッチ解説（iPhone・iPad・PC の幅、ライト・ダーク、操作、既存の解説との共存、dist・オフライン）', 'node', ['tests/e2e_rich.mjs']], ['数学知識体系（概念・定理・知識マップの画面、解説から重ねて開く説明、スマートフォン・PC、ライト・ダーク、dist・オフライン）', 'node', ['tests/e2e_kb.mjs']], ['分野の区分の画面（大学院のタブ・幾何の大区分の見出し：科目のページ・分野を選ぶ・定着度・検索）', 'node', ['tests/e2e_fields.mjs']], ['講義・学習カード・証明の練習（固有値と対角化：スマートフォン・PC、ライト・ダーク、理解度チェック・並べ替え・根拠・仮定、dist・オフライン）', 'node', ['tests/e2e_learn.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['問題の確認状況の表示（問題の画面・一覧・絞り込み・お知らせ）', 'node', ['tests/e2e_review.mjs']], ['単元別の画面と、検索の分野の絞り込み・リセット（スマートフォンの幅）', 'node', ['tests/e2e_units.mjs']], ['数学ワークベンチ（計算とグラフの連動・タップで接線・厳密／近似／計算しない・行列）', 'node', ['tests/e2e_workbench.mjs']], ['リッチ解説（iPhone・iPad・PC の幅、ライト・ダーク、操作、既存の解説との共存、dist・オフライン）', 'node', ['tests/e2e_rich.mjs']], ['数学知識体系（概念・定理・知識マップの画面、解説から重ねて開く説明、スマートフォン・PC、ライト・ダーク、dist・オフライン）', 'node', ['tests/e2e_kb.mjs']], ['分野の区分の画面（大学院のタブ・幾何の大区分の見出し：科目のページ・分野を選ぶ・定着度・検索）', 'node', ['tests/e2e_fields.mjs']], ['講義・学習カード・証明の練習（固有値と対角化：スマートフォン・PC、ライト・ダーク、理解度チェック・並べ替え・根拠・仮定、dist・オフライン）', 'node', ['tests/e2e_learn.mjs']], ['ワークベンチの級数・微分方程式・2 変数（スマートフォン・PC、ライト・ダーク、タップで初期値・勾配、古い保存、dist・オフライン）', 'node', ['tests/e2e_calc3.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {

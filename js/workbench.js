@@ -5,42 +5,75 @@ import { parse, toPlain, freeVars } from './parser.js';
 import { analyzeFunction, fmt } from './cas.js';
 import { Q } from './rational.js';
 import { parseMatrix, parseVector, M, rref, det, inverse, solve, eigen, texM, texV, texCharPoly, fmtComplex } from './linalg.js';
+import { seriesPanel, odePanel, multiPanel } from './workbench2.js';
 
 export const FILE_VERSION = '0.34.0';
 const KEY = 'euclea.wb.v1';
-const DEF = { mode: 'calc', f: 'x^3-3x', x0: '2', a: '0', b: '2', A: '2 1\n1 2', bv: '', show: { d1: true, d2: false, tan: true, area: true }, params: {} };
+// ser・ode・multi は v0.18（Phase 3）で足した。古い保存（これらの無いもの）は既定値で補う
+const DEF = { mode: 'calc', f: 'x^3-3x', x0: '2', a: '0', b: '2', A: '2 1\n1 2', bv: '', show: { d1: true, d2: false, tan: true, area: true }, params: {},
+  ser: { kind: 'taylor', f: 'sin(x)', a: '0', n: 5, term: '1/k^2', k0: 1, N: 30 },
+  ode: { kind: 'scalar', f: 'x - y', fx: 'y', gy: '-x - y/5', initS: [[0, 2], [0, -1]], initP: [[2, 0]] },
+  multi: { f: 'x^3 - 3x + y^2', px: '2', py: '1' } };
+export const WB_MODES = ['calc', 'series', 'ode', 'multi', 'lin'];
 
 function load() {
-  try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') return { ...DEF, ...o, show: { ...DEF.show, ...(o.show || {}) } }; } catch {}
-  return { ...DEF, show: { ...DEF.show } };
+  const fresh = () => JSON.parse(JSON.stringify(DEF));
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (o && typeof o === 'object') {
+      const d = fresh();
+      const sub = (k) => ({ ...d[k], ...(o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) ? o[k] : {}) });
+      const st = { ...d, ...o, show: { ...d.show, ...(o.show || {}) }, ser: sub('ser'), ode: sub('ode'), multi: sub('multi') };
+      if (!WB_MODES.includes(st.mode)) st.mode = 'calc';
+      for (const k of ['initS', 'initP']) if (!Array.isArray(st.ode[k]) || st.ode[k].some(p => !Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite))) st.ode[k] = d.ode[k];
+      return st;
+    }
+  } catch {}
+  return fresh();
 }
 function store(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} }
 
 // グラフの色（js/graph.js の COLORS から）：f 青・f′ 赤・f″ 紫・接線 橙・積分 緑（負の部分は青緑）
 const COL = { f: '#2f6fdf', d1: '#d9463b', d2: '#8e4fd6', tan: '#e08a1e', area: '#2e9d5b', areaNeg: '#1a9aa8' };
-const BADGE = { exact: ['厳密', 'wb-exact'], approx: ['近似', 'wb-approx'], none: ['計算しない', 'wb-none'] };
+const BADGE = { exact: ['厳密', 'wb-exact'], approx: ['近似', 'wb-approx'], fig: ['図', 'wb-fig'], none: ['計算しない', 'wb-none'] };
 const badge = (s) => { const [t, c] = BADGE[s] || BADGE.none; return `<span class="wb-badge ${c}">${t}</span>`; };
 const m = (src, display = false) => `<span class="wb-m${display ? ' d' : ''}" data-tex="${String(src).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></span>`;
 const plainNum = (x) => { const s = fmt(x, 10); return s.includes('×') ? x.toPrecision(12) : s; };
 
-// arg：'calc'・'lin'・'calc:<式>'・'lin:<行列>'
+// arg：'calc'・'lin'・'series'・'ode'・'multi'、または 'calc:<式>'・'lin:<行列>'・'taylor:<f>;<a>;<n>'・'sum:<a_k>;<k0>;<N>'・
+//   'ode:<f>[@x,y;…]'（1 階 y′ = f）・'ode:<f>;<g>[@x,y;…]'（連立）・'multi:<f>'（§20。js/tools.js の toolHref と同じ形）
+export function applyWbArg(st, arg) {
+  const i = arg.indexOf(':');
+  const mode = i < 0 ? arg : arg.slice(0, i), body = i < 0 ? '' : arg.slice(i + 1);
+  const ints = (s, lo, hi) => { const v = parseInt(s, 10); return Number.isInteger(v) && v >= lo && v <= hi ? v : null; };
+  if (mode === 'calc' || mode === 'lin' || mode === 'series' || mode === 'ode' || mode === 'multi') st.mode = mode;
+  if (body && mode === 'calc') st.f = body;
+  if (body && mode === 'lin') st.A = body.replace(/;/g, '\n');
+  if (mode === 'taylor' || mode === 'sum') {
+    st.mode = 'series'; st.ser.kind = mode;
+    const [e, p, q] = body.split(';');
+    if (mode === 'taylor') { if (e) st.ser.f = e; if (p) st.ser.a = p; const n = ints(q, 0, 15); if (n != null) st.ser.n = n; }
+    else { if (e) st.ser.term = e; const k0 = ints(p, 0, 1e6); if (k0 != null) st.ser.k0 = k0; const N = ints(q, 0, 1e6); if (N != null) st.ser.N = N; }
+  }
+  if (mode === 'ode' && body) {
+    const [eqs, init] = body.split('@');
+    const [f, g] = eqs.split(';');
+    const pts = (init || '').split(';').map(s => s.split(',').map(Number)).filter(p => p.length === 2 && p.every(Number.isFinite)).slice(0, 4);
+    if (g != null && g.trim()) { st.ode.kind = 'system'; st.ode.fx = f; st.ode.gy = g; if (init != null) st.ode.initP = pts; }
+    else { st.ode.kind = 'scalar'; st.ode.f = f; if (init != null) st.ode.initS = pts; }
+  }
+  if (mode === 'multi' && body) st.multi.f = body;
+  return st;
+}
 export function renderWorkbench(view, ctx, arg = '') {
   const st = load();
-  if (arg) {
-    const i = arg.indexOf(':');
-    const mode = i < 0 ? arg : arg.slice(0, i), body = i < 0 ? '' : arg.slice(i + 1);
-    if (mode === 'calc' || mode === 'lin') st.mode = mode;
-    if (body && mode === 'calc') st.f = body;
-    if (body && mode === 'lin') st.A = body.replace(/;/g, '\n');
-    store(st);
-  }
+  if (arg) { applyWbArg(st, arg); store(st); }
   view.innerHTML = `<div class="fade-in wb">
     <div class="kicker">数学ワークベンチ</div>
     <h1>計算と可視化</h1>
-    <p class="sub">式を入れると、計算とグラフが一緒に変わります。結果には<span class="wb-badge wb-exact">厳密</span><span class="wb-badge wb-approx">近似</span><span class="wb-badge wb-none">計算しない</span>のどれかを付けています。</p>
-    <div class="segment wb-mode" style="grid-template-columns:repeat(2,1fr)">
-      <button data-m="calc" class="${st.mode === 'calc' ? 'on' : ''}" aria-pressed="${st.mode === 'calc'}">微分積分</button>
-      <button data-m="lin" class="${st.mode === 'lin' ? 'on' : ''}" aria-pressed="${st.mode === 'lin'}">線形代数</button>
+    <p class="sub">式を入れると、計算とグラフが一緒に変わります。結果には<span class="wb-badge wb-exact">厳密</span><span class="wb-badge wb-approx">近似</span><span class="wb-badge wb-none">計算しない</span>のどれかを付けています（級数・微分方程式・2 変数では、グラフに重ねた線に<span class="wb-badge wb-fig">図</span>を付けます。図は何も主張しません）。</p>
+    <div class="segment wb-mode">
+      ${[['calc', '微分積分'], ['series', '級数'], ['ode', '微分方程式'], ['multi', '2 変数'], ['lin', '線形代数']].map(([k, l]) => `<button data-m="${k}" class="${st.mode === k ? 'on' : ''}" aria-pressed="${st.mode === k}">${l}</button>`).join('')}
     </div>
     <div class="wb-body"></div>
   </div>`;
@@ -48,7 +81,8 @@ export function renderWorkbench(view, ctx, arg = '') {
   const draw = () => {
     if (cleanup) cleanup();
     const body = view.querySelector('.wb-body');
-    cleanup = st.mode === 'calc' ? calcPanel(body, ctx, st) : linPanel(body, ctx, st);
+    const K = { badge, m, sec, renderMath, store };
+    cleanup = st.mode === 'calc' ? calcPanel(body, ctx, st) : st.mode === 'series' ? seriesPanel(body, ctx, st, K) : st.mode === 'ode' ? odePanel(body, ctx, st, K) : st.mode === 'multi' ? multiPanel(body, ctx, st, K) : linPanel(body, ctx, st);
   };
   view.querySelectorAll('.wb-mode button').forEach(b => b.addEventListener('click', () => {
     if (st.mode === b.dataset.m) return;
