@@ -266,8 +266,8 @@ function blockHTML(b, doc, ctx) {
 }
 
 // opts.mode：'detailed'（既定）か 'short'
-export function renderRich(doc, opts = {}) {
-  const pfx = `rx-${String(doc.problem).replace(/[^A-Za-z0-9]/g, '')}`;
+// 描画の文脈（式番号・図番号・定理の名前・検算）。講義（js/lecture.js）も同じものを使う
+export function richContext(doc, opts = {}, pfx) {
   const ctx = { pfx, kb: opts.kb || null, eqNum: new Map(), thm: new Map(), figNum: new Map(), checks: new Map((doc.checks || []).map(c => [c.id, c])) };
   let eq = 0, fig = 0;
   for (const b of doc.blocks) {
@@ -275,6 +275,13 @@ export function renderRich(doc, opts = {}) {
     if (b.type === 'graph' || b.type === 'figure') ctx.figNum.set(b.id, ++fig);
     if (b.type === 'theorem' && b.ref) ctx.thm.set(b.ref, { label: b.name || THEOREM_KINDS[b.kind || 'theorem'] });
   }
+  return ctx;
+}
+export const richBlockHTML = (b, doc, ctx) => blockHTML(b, doc, ctx);
+export const richInline = (s, ctx) => inline(s, ctx);
+export function renderRich(doc, opts = {}) {
+  const pfx = `rx-${String(doc.problem).replace(/[^A-Za-z0-9]/g, '')}`;
+  const ctx = richContext(doc, opts, pfx);
   // 段ごとにまとめる（並びはデータの順のまま）
   const secs = [];
   for (const b of doc.blocks) {

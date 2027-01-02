@@ -10,9 +10,14 @@
 //   ctx：kb（js/kb.js の indexKB の結果）・problemIds（公開中の問題 ID の集合）・fieldKeys（分野キーの集合）・
 //        unitField（単元 ID → 分野キー）・lectureIds（講義 ID の集合）・proofIds（証明の練習 ID の集合。まだ無ければ省く）
 
-import { BLOCK_TYPES, validateBlocks, validateObjects } from './rich.js';
-import { validateTool } from './tools.js';
-import { parseSpec } from './answer.js';
+import { BLOCK_TYPES, validateBlocks, validateObjects, richContext, richBlockHTML, richInline } from './rich.js';
+import { validateTool, toolHref, toolLabel } from './tools.js';
+import { parseSpec, fieldHint } from './answer.js';
+import { panelHTML, cardHref } from './cards.js';
+import { reviewBadge } from './kbview.js';
+import { PROOF_FORMATS } from './proofs.js';
+
+export const FILE_VERSION = '0.34.0';
 
 export const LECTURE_SCHEMA = 'euclea.lecture/1';
 export const LECTURE_INDEX_SCHEMA = 'euclea.lecture-index/1';
@@ -175,4 +180,130 @@ export function validateLectureIndex(index, ctx = {}) {
   }
   for (const id of lectures.keys()) if (!placed.has(id)) W(`講義「${id}」が索引にありません（一覧に出ません）`);
   return { ok: errors.length === 0, errors, warnings };
+}
+
+// ---------------------------------------------------------------- 表示（HTML の文字列。数式は $…$ のまま。画面の側で KaTeX にし、教材・理解度チェックを動かす）
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const lectureHref = (id) => `#lecture=${encodeURIComponent(id)}`;
+export const proofHref = (id) => `#proof=${encodeURIComponent(id)}`;
+
+// 講義の 1 ブロック。リッチ解説の種類は rich.js の描画をそのまま使い、講義の 5 種類と見出しはここで描く
+function lectureBlockHTML(b, doc, ctx, L) {
+  const id = `${ctx.pfx}-${esc(b.id)}`;
+  const t = (s) => richInline(s, ctx);
+  switch (b.type) {
+    case 'heading': return `<h${b.level} class="lx-h" id="${id}">${t(b.text)}</h${b.level}>`;
+    case 'ref': {
+      const r = L.K.resolveAny(b.ref);
+      return r ? `<div id="${id}">${panelHTML(L.K, r, b.show)}</div>` : `<p class="rx-err" id="${id}">参照「${esc(b.ref)}」が見つかりません</p>`;
+    }
+    case 'aside': return `<aside class="lx-aside lx-a-${esc(b.kind)}" id="${id}"><p class="lx-aside-k">${esc(ASIDE_KINDS[b.kind] || '')}</p><p>${t(b.text)}</p></aside>`;
+    case 'check': {
+      let ctl = '';
+      if (b.kind === 'choice') ctl = `<fieldset class="lx-opts"><legend class="sr-only">選択肢</legend>${b.options.map((o, i) => `<label class="pf-opt"><input type="radio" name="${id}-o" value="${i}"> <span>${t(o)}</span></label>`).join('')}</fieldset>`;
+      else if (b.kind === 'input') {
+        const f = parseSpec(String(b.answer)).parts[0].fields[0];
+        ctl = `<label class="lx-in"><span class="small muted">${esc(fieldHint(f) || '答え')}</span><input type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="答え"></label>`;
+      } else ctl = `<label class="lx-in"><span class="small muted">自分の答え（メモ。採点はしません）</span><textarea rows="3"></textarea></label>`;
+      return `<div class="lx-check" id="${id}" data-check="${esc(b.id)}" data-kind="${esc(b.kind)}"><p class="lx-check-k">理解度チェック・${esc(CHECK_KINDS[b.kind])}</p><p>${t(b.prompt)}</p>${ctl}
+        <p><button type="button" class="btn small" data-check-go>${b.kind === 'self' ? '模範の答えを見る' : '答え合わせ'}</button></p><div class="lx-check-r" aria-live="polite"></div></div>`;
+    }
+    case 'tool': {
+      const spec = b.tool;
+      if (spec.engine === 'widget') return richBlockHTML({ id: b.id, type: 'interactive', widget: spec.widget, config: spec.config, title: b.title || '', caption: b.caption, alt: b.alt }, doc, ctx);
+      const href = toolHref(spec, { objects: doc.objects || {} });
+      return `<div class="lx-tool" id="${id}"><p class="lx-tool-k">${esc(toolLabel(spec))}</p><p class="small">${esc(b.alt)}</p>${href ? `<a class="btn small" href="${href}">開く ›</a>` : `<button type="button" class="btn small" data-tool="${esc(b.id)}">グラフで開く ›</button>`}${b.caption ? `<p class="small muted">${t(b.caption)}</p>` : ''}</div>`;
+    }
+    case 'practice': {
+      const ps = b.problems || [], pf = b.proofs || [];
+      return `<div class="lx-practice" id="${id}"><p class="lx-tool-k">${esc(PRACTICE_ROLES[b.role] || '演習')}</p><div class="lx-plist">
+        ${pf.map(x => { const p = L.proofs && L.proofs.get(x); return `<a class="lx-prow" href="${proofHref(x)}"><span>${esc(p ? p.title : x)}</span><span class="muted small">証明・導出の練習${p ? `・${esc(PROOF_FORMATS[p.format])}` : ''} ›</span></a>`; }).join('')}
+        ${ps.map(x => `<a class="lx-prow" href="#ids=${encodeURIComponent(x)}"><span><span class="kb-pid">${esc(x)}</span> ${esc(L.problemTitle ? L.problemTitle(x) : '')}</span><span class="muted small">解く ›</span></a>`).join('')}
+      </div></div>`;
+    }
+    default: return richBlockHTML(b, doc, ctx);
+  }
+}
+
+// 講義のページ。L：{ K（知識体系の索引）, proofs（練習 ID → 練習）, problemTitle, fieldName, unitName, chapterOf（講義 ID → 章） }
+export function lectureHTML(doc, L) {
+  const pfx = `lx-${doc.id.replace(/[^a-z0-9]/g, '')}`;
+  const ctx = richContext(doc, { kb: L.K }, pfx);
+  const heads = doc.blocks.filter(b => b.type === 'heading');
+  const pre = (doc.prerequisites || []).map(p => {
+    if (/^l\./.test(p)) return `<a class="chip" href="${lectureHref(p)}">講義：${esc(L.lectureTitle ? L.lectureTitle(p) : p)}</a>`;
+    const r = L.K.resolveAny(p);
+    return r ? `<a class="chip kb-chip ${r.type}" href="${cardHref(r.id)}">${esc(r.name || r.id)}</a>` : '';
+  }).join('');
+  const ch = L.chapterOf ? L.chapterOf(doc.id) : null;
+  return `<article class="fade-in lx-page" data-lecture="${esc(doc.id)}">
+    <a class="back" href="#learn=${encodeURIComponent(doc.field)}">‹ ${esc(L.fieldName ? L.fieldName(doc.field) : doc.field)}を学ぶ</a>
+    <div class="kicker">講義・${esc(L.fieldName ? L.fieldName(doc.field) : doc.field)}${ch ? `・${esc(ch.title)}` : ''}</div>
+    <h1>${esc(doc.title)}</h1>
+    <p>${reviewBadge(doc)}</p>
+    ${doc.summary ? `<p class="lx-summary">${richInline(doc.summary, ctx)}</p>` : ''}
+    <div class="lx-grid"><aside class="lx-side">
+      <nav class="rx-toc lx-toc" aria-label="講義の目次">${heads.map(h => `<button type="button" class="rx-toc-i" data-jump="${pfx}-${esc(h.id)}">${richInline(h.text, ctx)}</button>`).join('')}</nav>
+    </aside><div class="lx-main">
+      ${(doc.goals || []).length ? `<section class="lx-goals"><p class="lx-sub">学習目標</p><ul>${doc.goals.map(g => `<li>${richInline(g, ctx)}</li>`).join('')}</ul></section>` : ''}
+      ${pre ? `<section class="lx-pre"><p class="lx-sub">前提知識</p><p class="chips">${pre}</p></section>` : ''}
+      ${doc.blocks.map(b => lectureBlockHTML(b, doc, ctx, L)).join('\n')}
+      <p class="small muted lx-foot">この講義は AI が作成した下書きで、人による確認はまだです。${(doc.review && doc.review.checklist || []).length ? `確認する項目：${doc.review.checklist.map(c => esc(c.item)).join('／')}。` : ''}定義・定理は知識体系の記録をそのまま表示しています。図・教材・数値は理解のためのもので、証明ではありません。</p>
+    </div></div>
+  </article>`;
+}
+
+// 理解度チェックの答え合わせ（画面の入力から）。input は answer.js と同じ判定
+export function gradeCheck(b, value) {
+  if (b.kind === 'choice') return { ok: Number(value) === b.answer, answered: value != null && value !== '' };
+  if (b.kind === 'input') {
+    if (!String(value || '').trim()) return { ok: false, answered: false };
+    return { ok: null, answered: true };   // 実際の判定は画面側で answer.js の checkField（式の同値）を使う
+  }
+  return { ok: null, answered: true };
+}
+
+// 分野の「学ぶ」ページ：講義（章ごと）・学習カード・証明の練習・問題演習への入口
+//   F：{ index（講義の索引）, lectures（ID → 講義）, proofs（ID → 練習）, cardCount, fieldName, unitName, progress（講義 ID → 既読）}
+export function learnFieldHTML(field, F) {
+  const chapters = (((F.index || {}).fields || {})[field] || {}).chapters || [];
+  const proofs = [...(F.proofs || new Map()).values()].filter(p => p.field === field);
+  const name = F.fieldName ? F.fieldName(field) : field;
+  return `<div class="fade-in lx-learn" data-field="${esc(field)}">
+    <a class="back" href="#learn">‹ 学ぶ</a>
+    <div class="kicker">学ぶ・試作</div>
+    <h1>${esc(name)}</h1>
+    <p class="small muted">講義・学習カード・証明の練習は試作で、すべて AI が作成した下書きです（人による確認はまだ）。</p>
+    <h2>講義</h2>
+    ${chapters.length ? chapters.map(c => `<section class="lx-chapter"><p class="lx-sub">${esc(c.title)}</p><div class="lx-plist">${c.lectures.map(id => { const d = F.lectures.get(id); return d ? `<a class="lx-prow lx-lrow" href="${lectureHref(id)}"><span><b>${esc(d.title)}</b><br><span class="small muted">${esc((d.units || []).map(u => F.unitName ? F.unitName(u) : u).join('・'))}</span></span><span class="muted small">読む ›</span></a>` : ''; }).join('')}</div></section>`).join('') : '<p class="muted">この分野の講義はまだありません。</p>'}
+    <h2>学習カード</h2>
+    <a class="lx-prow" href="#cards=${encodeURIComponent(field)}"><span>定義・定理・例・反例・比較（${F.cardCount || 0} 枚）</span><span class="muted small">一覧 ›</span></a>
+    <h2>証明・導出の練習</h2>
+    ${proofs.length ? `<div class="lx-plist">${proofs.map(p => `<a class="lx-prow" href="${proofHref(p.id)}"><span>${esc(p.title)}</span><span class="muted small">${esc(PROOF_FORMATS[p.format])}・難易度 ${p.pdiff} ›</span></a>`).join('')}</div>` : '<p class="muted">この分野の証明の練習はまだありません。</p>'}
+    <h2>問題演習</h2>
+    <a class="lx-prow" href="#units=${encodeURIComponent(field)}"><span>単元ごとの問題と進み具合</span><span class="muted small">›</span></a>
+  </div>`;
+}
+
+// 「学ぶ」の入口：講義・カード・練習のある分野の一覧
+export function learnHomeHTML(F) {
+  const rows = F.fields.map(f => `<a class="lx-prow" href="#learn=${encodeURIComponent(f.key)}"><span><b>${esc(f.name)}</b><br><span class="small muted">講義 ${f.lectures}・カード ${f.cards}・証明の練習 ${f.proofs}</span></span><span class="muted small">›</span></a>`).join('');
+  return `<div class="fade-in lx-learn">
+    <a class="back" href="#today">‹ 今日</a>
+    <div class="kicker">学ぶ・試作</div>
+    <h1>講義・学習カード・証明の練習</h1>
+    <p class="small muted">講義で理論を読み、学習カードで定義・定理を確かめ、証明・導出の練習で証明を組み立てます。いまは試作で、講義と証明の練習は線形代数の「固有値と対角化」だけです。すべて AI が作成した下書きで、人による確認はまだです。</p>
+    <div class="lx-plist">${rows}</div>
+    <p class="small"><a href="#kb">概念・定理の一覧 ›</a>　<a href="#kmap">知識マップ ›</a></p>
+  </div>`;
+}
+
+
+// 理解度チェックの答え合わせの結果（正誤と説明。数式・検算の値は講義と同じ描き方）
+export function checkFeedbackHTML(doc, b, verdict) {
+  const ctx = richContext(doc, {}, `lx-${doc.id.replace(/[^a-z0-9]/g, '')}`);
+  const t = (s) => richInline(s, ctx);
+  const head = verdict === true ? '<p class="pf-verdict ok">正しい</p>' : verdict === false ? '<p class="pf-verdict ng">正しくない</p>' : '';
+  const model = b.kind === 'self' ? `<p class="lx-sub">模範の答え</p><p>${t(b.answer)}</p>` : b.kind === 'choice' && verdict === false ? `<p>正しいのは「${t(b.options[b.answer])}」。</p>` : '';
+  return `${head}${model}${b.explain ? `<p class="lx-explain">${t(b.explain)}</p>` : ''}`;
 }

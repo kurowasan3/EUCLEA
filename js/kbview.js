@@ -19,7 +19,7 @@ export function kbText(s, K) {
 }
 export function chip(r, cls = '') { return `<a class="chip kb-chip ${r.type}${cls ? ' ' + cls : ''}" href="${hrefOf(r)}" data-kb="${esc(r.id)}"><span class="kb-k">${kindLabel(r)}</span>${esc(r.name)}</a>`; }
 const link = (K, id) => { const x = K.byId.get(id); return x ? `<a href="${hrefOf(x)}">${esc(x.name)}</a>` : esc(id); };
-function reviewBadge(r) {
+export function reviewBadge(r) {
   const rv = r.review || {}, pv = r.provenance || {};
   return rv.status === 'reviewed'
     ? `<span class="kb-badge ok">${esc(rv.reviewer)} が ${esc(rv.reviewed)} に確認</span>`

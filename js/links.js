@@ -5,6 +5,8 @@
 //   src：kb（indexKB の結果）・rich（問題 ID → リッチ解説）・lectures（講義 ID → 講義）・proofs（練習 ID → 練習。まだ無ければ省く）・
 //        problemIds・unitField（単元 ID → 分野）・techniqueIds
 
+export const FILE_VERSION = '0.34.0';
+
 const RICH_REF = /\{\{(c|t):([A-Za-z0-9_.\-]+)\}\}/g;
 const textRefs = (s) => [...String(s || '').matchAll(RICH_REF)].map(m => m[2]);
 

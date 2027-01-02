@@ -15,6 +15,8 @@ import { analyzeSpace } from './graph3d.js';
 import { analyzePlane } from './plane.js';
 import { WIDGETS, widgetState } from './rich.js';
 
+export const FILE_VERSION = '0.34.0';
+
 export const TOOL_SCHEMA = 'euclea.tool/1';
 // engine → 画面の名前。reserved は設計だけ（Phase 3 で作る。今は「計算しない」と理由を出す）
 export const ENGINES = {

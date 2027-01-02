@@ -205,5 +205,99 @@ for (const [pid, d] of Object.entries(C.rich)) { const r = validateRich(d, { kb:
   const L = buildLinks({ kb: indexKB(d), problemIds: C.problemIds });
   ok(inboundOf(L, 'c.la.diagonalization', ['example_of']).some(x => x.from === 'x.la.rotation-no-real-eigen'), '独立した反例から概念への参照'); }
 
+// ---------------------------------------------------------------- 7. Phase 2b：線形代数「固有値と対角化」の講義・カード・証明の練習
+{
+  const { validateProof, gradeOrder, gradeJustify, gradeHypothesis, orderStart, proofBasis, proofExerciseHTML, proofResultHTML, PROOF_FORMATS } = await import('../js/proofs.js');
+  const { lectureHTML, learnFieldHTML, checkFeedbackHTML } = await import('../js/lecture.js');
+  const { cardPageHTML, cardListHTML, panelHTML, cardKind, cardName } = await import('../js/cards.js');
+  const { runChecks } = await import('../tools/rich_checks.mjs');
+  const { eigen, parseMatrix } = await import('../js/linalg.js');
+  const lec = C.lectures.get('l.la.eigen-diagonalization');
+  ok(C.lectures.size === 1 && lec && C.lindex && C.proofs.size === 3, `講義 1・索引・証明の練習 3（${C.lectures.size}・${C.proofs.size}）`);
+  const lv = validateLecture(lec, { kb: K, problemIds: C.problemIds, fieldKeys: C.fieldKeys, unitField: C.unitField, lectureIds: new Set(C.lectures.keys()), proofIds: new Set(C.proofs.keys()) });
+  ok(lv.ok && lv.warnings.length === 0, `講義が検査を通る（誤り・警告 0）${lv.errors.concat(lv.warnings).slice(0, 2).join(' / ')}`);
+  ok(validateLectureIndex(C.lindex, { lectures: C.lectures, fieldKeys: C.fieldKeys }).ok, '講義の索引が検査を通る');
+  const rc = runChecks(lec);
+  ok(rc.length === lec.checks.length && rc.every(r => r.ok), `講義の検算 ${rc.filter(r => r.ok).length}/${lec.checks.length} が通る（${rc.filter(r => !r.ok).map(r => r.id).join('・')}）`);
+  ok(rc.filter(r => r.mode === 'exact').length === 7 && rc.find(r => r.id === 'char').mode === 'points', '検算の種類：厳密 7・有理点で一致 1（数値だけの検算はない）');
+  ok(lec.review.status === 'draft' && lec.provenance.author === 'ai' && lec.review.checklist.length >= 4 && lec.review.checklist.every(c => c.done === false), '講義は AI の下書き（確認項目はすべて未済）');
+  // 定義・定理を書き写していない：知識体系の定義文・命題文・仮定の文が講義の JSON に現れない
+  { const txt = JSON.stringify(lec);
+    const copied = K.all.flatMap(r => [r.definition, r.statement, ...(r.hypotheses || []).map(h => h.text)].filter(x => x && x.length >= 20)).filter(x => txt.includes(JSON.stringify(x).slice(1, -1)));
+    ok(copied.length === 0, `講義に知識体系の定義・命題を書き写していない（${copied.length}）`);
+    ok(lec.blocks.filter(b => b.type === 'ref').length === 9 && lec.blocks.every(b => !['theorem', 'proof'].includes(b.type)), '定義・定理は ref で 9 か所差し込む'); }
+  // 証明の練習
+  for (const [id, p] of C.proofs) { const v = validateProof(p, { kb: K, fieldKeys: C.fieldKeys, unitField: C.unitField, lectureIds: new Set(C.lectures.keys()) }); ok(v.ok && v.warnings.length === 0, `${id}：検査を通る ${v.errors.join(' / ')}`); }
+  ok([...C.proofs.values()].every(p => p.review.status === 'draft' && p.provenance.author === 'ai'), '証明の練習はすべて AI の下書き');
+  const po = C.proofs.get('pf.la.distinct-eigen-independent.order'), pj = C.proofs.get('pf.la.eigen-char-eq.justify'), ph = C.proofs.get('pf.la.distinct-diagonalizable.hypothesis');
+  // 並べ替え：依存（from）と矛盾しない並びをすべて列挙し、それがちょうど「正解」になることを確かめる
+  { const t = K.resolve(po.theorem), ids = t.proof.steps.map(s => s.id);
+    const perms = (a) => a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]));
+    const topo = (ord) => t.proof.steps.every(s => (s.from || []).every(f => ord.indexOf(f) < ord.indexOf(s.id)));
+    const all = perms(ids);
+    ok(all.every(o => gradeOrder(po, K, o).correct === topo(o)) && all.filter(topo).length === 1, `並べ替えの採点は依存の順序と一致（全 ${all.length} 通り、正解 ${all.filter(topo).length}）`);
+    ok(!gradeOrder(po, K, ['S1', 'S2', 'S3']).complete && !gradeOrder(po, K, ['S1', 'S1', 'S3', 'S4']).complete, '段が足りない・重複は「並べ終わっていない」');
+    const r = gradeOrder(po, K, ['S2', 'S1', 'S3', 'S4']); ok(!r.correct && r.violations.length === 1 && r.violations[0].before === 'S1' && r.violations[0].after === 'S2', '依存に反した組（S2 が S1 の前）を示す');
+    const st = orderStart(po, K); ok(st.length === 4 && !gradeOrder(po, K, st).correct && JSON.stringify(orderStart(po, K)) === JSON.stringify(st), '初めの並びは正解でなく、毎回同じ');
+    // 依存が木の形（正解が複数ある）定理でも、正解をすべて受け入れる：合成の定理で確かめる
+    const d = clone(C.kb); const T2 = Th(d, 't.la.distinct-diagonalizable'); T2.proof.steps[2].from = ['S1']; T2.proof.steps[3].from = ['S2', 'S3'];
+    const K2 = indexKB(d), p2 = { ...po, theorem: 't.la.distinct-diagonalizable' };
+    ok(gradeOrder(p2, K2, ['S1', 'S2', 'S3', 'S4']).correct && gradeOrder(p2, K2, ['S1', 'S3', 'S2', 'S4']).correct && !gradeOrder(p2, K2, ['S1', 'S2', 'S4', 'S3']).correct, '依存が分かれる証明では、正しい並びが 2 通りとも正解'); }
+  // 根拠の選択
+  { const right = gradeJustify(pj, K, { S2: 't.la.injective-iff-invertible', S3: 't.la.det-invertible' });
+    const wrong = gradeJustify(pj, K, { S2: 't.la.det-invertible', S3: 't.la.det-invertible' });
+    ok(right.correct && !wrong.correct && wrong.rows.find(r => r.step === 'S2').answers.join() === 't.la.injective-iff-invertible', '根拠の選択：正解は段の uses の定理'); }
+  // 仮定の必要性：H2 を破り結論も崩れる（ジョルダン細胞・実数の回転）だけが正解。単位行列は H2 を破るが結論は成り立つ
+  { const all3 = gradeHypothesis(ph, K, ['x.la.distinct-diagonalizable.jordan', 'x.la.distinct-diagonalizable.rotation']);
+    ok(all3.correct, '仮定の必要性：ジョルダン細胞と回転が正解');
+    const withId = gradeHypothesis(ph, K, ['x.la.distinct-diagonalizable.jordan', 'x.la.distinct-diagonalizable.rotation', 'x.la.distinct-diagonalizable.identity']);
+    ok(!withId.correct && /結論は成り立つ/.test(withId.rows.find(r => r.id === 'x.la.distinct-diagonalizable.identity').why), '単位行列を選ぶと誤り（仮定は十分条件で必要条件ではない、と説明）');
+    ok(!gradeHypothesis(ph, K, ['x.la.distinct-diagonalizable.jordan']).correct, '正解の一部だけでは誤り'); }
+  // 採点の根拠（証明の構造）が変わったら止める
+  { const d = clone(C.kb); Th(d, 't.la.distinct-eigen-independent').proof.steps[2].from = ['S2'];
+    const v = validateProof(po, { kb: indexKB(d) }); ok(!v.ok && v.errors.some(e => /証明の構造が、練習を作ったときと変わりました/.test(e)), '定理の証明の構造が変わると、練習は検査で止まる（見直しが要る）');
+    const d2 = clone(C.kb); Th(d2, 't.la.distinct-diagonalizable').failures[2].violates = ['H2'];
+    ok(!validateProof(ph, { kb: indexKB(d2) }).ok, '仮定が破れる例の記録が変わっても止まる'); }
+  ok(!validateProof({ ...po, format: 'flaw', id: 'pf.la.distinct-eigen-independent.flaw' }, { kb: K }).ok, '誤りの発見（flaw）はまだ作らない');
+  ok(validateProof({ ...po, review: { status: 'reviewed', reviewer: '島田', reviewed: '2027-01-02' } }, { kb: K }).errors.some(e => /定理 .* が人の確認前/.test(e)), '定理が人の確認前なら、練習だけを確認済みにできない');
+  ok(validateProof({ ...pj, options: ['t.la.det-multiplicative', 't.la.rank-nullity', 't.la.det-invertible'] }, { kb: K }).errors.some(e => /段 S2 の正解/.test(e)), '根拠の選択：正解が選択肢に無いと誤り');
+  ok(validateProof({ ...ph, options: ['x.la.distinct-diagonalizable.jordan', 'x.la.distinct-diagonalizable.rotation'] }, { kb: K }).errors.some(e => /すべて正解/.test(e)), '仮定の必要性：選択肢がすべて正解だと区別を問えない');
+  // 知識体系に付けた ID・単元・比較
+  { const it = K.resolveAny('x.la.distinct-diagonalizable.identity');
+    ok(it && it.inline && it.kind === 'misconception' && cardKind(it) === '誤解しやすい点' && cardKind(K.resolveAny('x.la.distinct-diagonalizable.jordan')) === '仮定が破れる例', '例の種類：単位行列は「誤解しやすい点」、ジョルダン細胞は「仮定が破れる例」（元の記録の kind を保つ）');
+    ok(cardName(K, it) === '固有値がすべて異なる行列は対角化可能の誤解しやすい点', '名前の無い例は親の名前から');
+    const m = K.resolveAny('m.la.diagonalizable-cases');
+    const facts = { 'x.la.diagonalization.a': '4 1; 2 3', 'x.la.distinct-diagonalizable.identity': '1 0; 0 1', 'x.la.distinct-diagonalizable.jordan': '2 1; 0 2' };
+    const rows = Object.fromEntries(m.aspects.map(a => [a.name, a.values]));
+    const okFacts = Object.entries(facts).every(([id, src]) => {
+      const e = eigen(parseMatrix(src)), geo = e.values.reduce((s, v) => s + v.geom, 0), dg = e.diag.ok;
+      return rows['固有空間の次元の和'][id].endsWith(`${geo}$`) && rows['実数の範囲で対角化できるか'][id].startsWith(dg ? 'できる' : 'できない');
+    });
+    ok(okFacts, '比較の表の「固有空間の次元の和」「対角化できるか」は厳密な計算（linalg.js）と一致');
+    ok(['c.la.eigenvalue', 'c.la.char-poly', 't.la.eigen-char-eq', 't.la.distinct-eigen-independent'].every(id => K.resolve(id).units.join() === 'AL-08.u10') && ['c.la.diagonalization', 't.la.distinct-diagonalizable'].every(id => K.resolve(id).units.join() === 'AL-08.u11'), '単元を付けたのは固有値・対角化の 6 件'); }
+  // 表示
+  { const L = { K, proofs: C.proofs, problemTitle: () => '' };
+    const h = lectureHTML(lec, L);
+    ok((h.match(/data-ref="/g) || []).length === 9 && (h.match(/data-check="/g) || []).length === 4 && h.includes('href="#wb=lin:') && h.includes('data-block="w1"'), `講義の HTML：差し込み 9・理解度チェック 4・ワークベンチへのリンク・教材`);
+    ok(h.includes('AI が作成した下書き') && /証明ではありません/.test(h), '講義に「AI の下書き」と「図・数値は証明ではない」を出す');
+    ok(!/<script/i.test(h) && !h.includes('undefined'), '講義の HTML に script・undefined がない');
+    const fb = checkFeedbackHTML(lec, lec.blocks.find(b => b.id === 'q1'), false); ok(/正しくない/.test(fb) && /実数の固有値はない/.test(fb), '選択の答え合わせ：正解の選択肢と説明を出す');
+    ok(/模範の答え/.test(checkFeedbackHTML(lec, lec.blocks.find(b => b.id === 'q4'), null)), '自己採点：模範の答えを出す');
+    const cp = cardPageHTML(K, 't.la.distinct-diagonalizable', { inbound: (id, kinds) => inboundOf(buildLinks({ kb: K, lectures: C.lectures, proofs: C.proofs }), id, kinds), proofsFor: (id) => [...C.proofs.values()].filter(p => p.theorem === id).map(p => ({ id: p.id, title: p.title, formatName: PROOF_FORMATS[p.format] })), lectureTitle: (x) => C.lectures.get(x).title });
+    ok(cp.includes('#lecture=l.la.eigen-diagonalization') && cp.includes('#proof=pf.la.distinct-diagonalizable.hypothesis') && cp.includes('#theorem=t.la.distinct-diagonalizable') && (cp.match(/#card=x\.la\.distinct-diagonalizable\./g) || []).length === 3, 'カード：講義・練習・詳しいページ・例のカードへのリンク');
+    const cl = cardListHTML(K, 'AL-08', { units: [{ id: 'AL-08.u10', name: '固有値・固有空間' }, { id: 'AL-08.u11', name: '対角化可能性の判定' }] });
+    ok(/固有値・固有空間<span class="muted small">（4）/.test(cl) && /対角化可能性の判定<span class="muted small">（3）/.test(cl) && /単元をまだ決めていないカード/.test(cl), 'カードの一覧：単元ごと（u10 に 4・u11 に 3、ほかは単元未定）');
+    for (const p of C.proofs.values()) { const x = proofExerciseHTML(p, K); ok(x.includes('data-grade') && /人による確認はまだ/.test(x), `${p.id}：答え合わせのボタンと「人による確認はまだ」`); }
+    const xo = proofExerciseHTML(po, K); ok((xo.match(/data-move="-1"/g) || []).length === 4 && !/S\d/.test(xo.replace(/data-step="S\d"/g, '').replace(/kb-hid">H\d/g, '')), '並べ替え：4 段に上へ・下へのボタン、段の番号は表示しない');
+    ok(/正しい/.test(proofResultHTML(po, K, gradeOrder(po, K, ['S1', 'S2', 'S3', 'S4']))), '採点の結果の表示');
+    const lf = learnFieldHTML('AL-08', { index: C.lindex, lectures: C.lectures, proofs: C.proofs, cardCount: 32 });
+    ok(lf.includes('#lecture=l.la.eigen-diagonalization') && (lf.match(/#proof=/g) || []).length === 3 && lf.includes('#cards=AL-08') && lf.includes('#units=AL-08'), '分野の学ぶページ：講義・練習 3・カード・問題演習への入口'); }
+  // アプリ用データ（data/learn.json）が content と一致
+  { const d = J('data/learn.json');
+    ok(d.schema === 'euclea.learn/1' && d.dataVersion === J('data/index.json').dataVersion, 'data/learn.json の形と版');
+    ok(JSON.stringify(d.lectures['l.la.eigen-diagonalization']) === JSON.stringify(lec) && Object.keys(d.proofs).length === 3 && JSON.stringify(d.index) === JSON.stringify(C.lindex), 'data/learn.json は content の講義・索引・練習と同じ');
+    const kb = J('data/kb.json'); ok(kb.comparisons && kb.comparisons.length === 1 && kb.comparisons[0].id === 'm.la.diagonalizable-cases', 'data/kb.json に比較が入る'); }
+}
+
 console.log(`learning: ${n - bad} / ${n} 件 OK`);
 process.exit(bad ? 1 : 0);

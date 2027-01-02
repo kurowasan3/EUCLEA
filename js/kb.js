@@ -549,7 +549,7 @@ const FIELD_KEY = /^[A-Z][A-Z0-9]-\d{2}$/;
 function indexItems(K, kb) {
   const items = new Map(), comparisons = new Map();
   for (const r of K.all) for (const [key, role] of Object.entries(INLINE_ROLES)) {
-    for (const x of r[key] || []) if (x && x.id) items.set(x.id, { ...x, type: 'item', inline: true, parent: r.id, role, kind: role === 'example' ? 'example' : 'counterexample', area: r.area, fields: r.fields });
+    for (const x of r[key] || []) if (x && x.id) items.set(x.id, { ...x, type: 'item', inline: true, parent: r.id, role, kind: x.kind === 'misconception' ? 'misconception' : role === 'example' ? 'example' : 'counterexample', area: r.area, fields: r.fields });   // failures の kind（misconception：誤解しやすい点）は残す
   }
   for (const x of kb.examples || []) if (x && x.id && !items.has(x.id)) items.set(x.id, { ...x, type: 'item', inline: false });
   for (const m of kb.comparisons || []) if (m && m.id) comparisons.set(m.id, { ...m, type: 'comparison' });

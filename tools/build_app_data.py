@@ -121,7 +121,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'syllabus.json', tax_path.parent / 'units_ai.json'] + sorted((tax_path.parent / 'collections').glob('*.json')) + sorted((tax_path.parent / 'rich').glob('*.json')) + sorted((tax_path.parent / 'knowledge').glob('*.json'))
+    extra = [tax_path.parent / 'quality' / 'human.json', tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'syllabus.json', tax_path.parent / 'units_ai.json'] + sorted((tax_path.parent / 'collections').glob('*.json')) + sorted((tax_path.parent / 'rich').glob('*.json')) + sorted((tax_path.parent / 'knowledge').glob('*.json')) + sorted((tax_path.parent / 'lectures').glob('**/*.json')) + sorted((tax_path.parent / 'proofs').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -416,6 +416,23 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         if l['problem'] not in pub:
             raise SystemExit(f'knowledge: 問題との関係 {l["problem"]} は公開中の問題にありません')
     (out / 'kb.json').write_text(json.dumps(kb, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # 講義・証明の練習（data/learn.json。docs/design/LEARNING_SYSTEM_DESIGN.md §6・§8・§18）：content/lectures（索引と講義）・content/proofs。
+    # 中身の検査（形・参照・知識体系との整合・検算）は node のテスト（tests/learning.test.mjs・tools/link_audit.mjs）
+    learn = {'schema': 'euclea.learn/1', 'dataVersion': version, 'index': None, 'lectures': {}, 'proofs': {}}
+    lidx = content / 'lectures' / 'index.json'
+    if lidx.exists():
+        learn['index'] = json.loads(lidx.read_text(encoding='utf-8'))
+    for fp in sorted((content / 'lectures').glob('*/*.json')):
+        d = json.loads(fp.read_text(encoding='utf-8'))
+        if d['id'] in learn['lectures']:
+            raise SystemExit(f'講義の id が重複：{d["id"]}')
+        learn['lectures'][d['id']] = d
+    for fp in sorted((content / 'proofs').glob('*.json')):
+        for r in json.loads(fp.read_text(encoding='utf-8')).get('records', []):
+            if r['id'] in learn['proofs']:
+                raise SystemExit(f'証明の練習の id が重複：{r["id"]}')
+            learn['proofs'][r['id']] = r
+    (out / 'learn.json').write_text(json.dumps(learn, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # 解法カード：カードの内容と、結びつく問題の ID（難易度の低い順）
     lv = {e['id']: e['lv'] for e in index}
     # よく一緒に結びつく解法（同じ問題に結びつく回数。5問以上のものを多い順に3つまで）
