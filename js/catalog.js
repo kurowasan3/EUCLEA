@@ -168,7 +168,7 @@ export function getProblem(id) {
 
 export const subjectsWithFields = (courseId = null) =>
   SUBJECT_ORDER.filter(s => !courseId || courseById(courseId).subjects.includes(s)).map(s => ({ name: s, fields: FIELDS.filter(f => f.subject === s) })).filter(x => x.fields.length);
-// 科目の中の大区分（taxonomy.json の group。例：幾何 → 集合と位相・古典・現代幾何学・微分幾何学・位相幾何学）。
+// 科目の中の大区分（taxonomy.json の group。例：幾何 → 集合と位相・古典幾何学・微分幾何学・位相幾何学。v0.20 で「古典・現代幾何学」から改名）。
 // 続いて並ぶ同じ group の分野を1つにまとめる。group の無い分野は name: null の区分になる（見出しを出さない）
 export const fieldGroups = (fields) => {
   const out = [];

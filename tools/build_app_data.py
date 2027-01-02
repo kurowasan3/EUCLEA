@@ -254,6 +254,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     cmap = TG.canonical_map(tagdict) if tagdict else {}
     alias = {t['name']: t.get('aliases', []) for t in tagdict['tags']} if tagdict else {}
     fname = {f['key']: f['name'] for f in tax['fields']}
+    # 分野の旧名（v0.20 の改名。taxonomy の former）も検索の語に入れる：前の名前で探しても見つかるように
+    fformer = {f['key']: f.get('former', []) for f in tax['fields']}
     cpath = content / 'choices.json'
     choices = json.loads(cpath.read_text(encoding='utf-8')) if cpath.exists() else {}
     fpath = content / 'figures.json'
@@ -284,7 +286,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         e, b = entry_and_body(p, unknown)
         if e.get('tg'):
             e['tg'] = list(dict.fromkeys(TG.to_canonical(t, cmap) for t in e['tg']))
-        words = [p.get('theme', ''), fname.get(p['field'], '')] + e.get('tg', []) + [a for t in e.get('tg', []) for a in alias.get(t, [])]
+        words = [p.get('theme', ''), fname.get(p['field'], ''), *fformer.get(p['field'], [])] + e.get('tg', []) + [a for t in e.get('tg', []) for a in alias.get(t, [])]
         search.append([p['id'], TG.norm(plain(' '.join(words)) + ' ' + plain(p['statement']['tex']))])
         # 問題の図：管理表の「図の式」（手書き）があればそれ、なければ問題文から自動で取り出したもの（問題文が同じときだけ）
         fg = p.get('figure')

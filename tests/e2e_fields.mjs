@@ -1,5 +1,7 @@
 // 分野の区分の画面（v0.16）：大学院のタブ、幾何の大区分の見出し（科目のページ・分野を選ぶ・定着度・検索）（Playwright・スマートフォンの幅）
-import { chromium, startServer, openPage } from './ui_screens.mjs';
+import fs from 'fs';
+import path from 'path';
+import { chromium, startServer, openPage, root } from './ui_screens.mjs';
 
 let failed = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { failed++; console.log('    FAIL ' + m); } };
@@ -18,11 +20,11 @@ ok(await over() <= 1, `タブが増えても横にはみ出さない（${await o
 // ---- 幾何の科目のページ：4つの大区分の見出しと、その下の分野
 await page.goto(U + '#practice=' + encodeURIComponent('幾何')); await page.waitForTimeout(1200);
 const heads = await page.locator('.grp-row b').allInnerTexts();
-ok(heads.join() === '集合と位相,古典・現代幾何学,微分幾何学,位相幾何学', '大区分の見出し ' + heads);
+ok(heads.join() === '集合と位相,古典幾何学,微分幾何学,位相幾何学', '大区分の見出し ' + heads);
 const rows = await page.locator('.subj-block > *').evaluateAll(es => es.map(e => e.classList.contains('grp-row') ? 'G:' + e.querySelector('b').textContent : e.querySelector('.unit-row') ? e.querySelector('.unit-row').dataset.f : ''));
-ok(rows.filter(Boolean).join() === 'G:集合と位相,GE-14,G:古典・現代幾何学,GE-15,G:微分幾何学,GE-17,GE-18,GE-19,G:位相幾何学,GE-16', '見出しの下に分野が並ぶ ' + rows);
+ok(rows.filter(Boolean).join() === 'G:集合と位相,GE-14,G:古典幾何学,GE-15,G:微分幾何学,GE-17,GE-18,GE-19,G:位相幾何学,GE-16', '見出しの下に分野が並ぶ ' + rows);
 const names = await page.locator('.unit-row .nm').allInnerTexts();
-ok(names.join() === '集合と位相,線形幾何,曲線と曲面,リーマン幾何,多様体・微分トポロジー,位相幾何', '分野名 ' + names);
+ok(names.join() === '集合と位相,アフィン幾何・射影幾何,曲線と曲面,リーマン幾何,多様体・微分トポロジー,代数的位相幾何学', '分野名 ' + names);
 const dgCount = idx.problems.filter(e => ['GE-17', 'GE-18', 'GE-19'].includes(e.f)).length;
 ok((await page.locator('.grp-row', { hasText: '微分幾何学' }).innerText()).includes(`/ ${dgCount}`), `微分幾何学の見出しに3分野の合計（${dgCount}問）`);
 ok(await over() <= 1, `科目のページが横にはみ出さない（${await over()}px）`);
@@ -39,7 +41,7 @@ ok(await page.locator('.grp-row').count() === 0 && await page.locator('.unit-row
 // ---- 分野を選ぶ：大区分の名前で3分野をまとめて選ぶ／外す
 await page.goto(U + '#practice'); await page.waitForTimeout(1000);
 await page.click('#none'); await page.waitForTimeout(300);
-ok((await page.locator('.grp-tog').allInnerTexts()).join() === '集合と位相,古典・現代幾何学,微分幾何学,位相幾何学', '分野を選ぶ：幾何の大区分');
+ok((await page.locator('.grp-tog').allInnerTexts()).join() === '集合と位相,古典幾何学,微分幾何学,位相幾何学', '分野を選ぶ：幾何の大区分');
 await page.locator('.grp-tog', { hasText: '微分幾何学' }).click(); await page.waitForTimeout(300);
 const on = await page.locator('.tog.on[data-f]').evaluateAll(bs => bs.map(b => b.dataset.f));
 ok(on.sort().join() === 'GE-17,GE-18,GE-19', '大区分を押すとその分野だけ選ばれる ' + on);
@@ -49,7 +51,7 @@ await page.click('#all'); await page.waitForTimeout(300);
 
 // ---- 定着度：幾何の分野の一覧に大区分の見出し
 await page.goto(U + '#map'); await page.waitForTimeout(1200);
-ok((await page.locator('h3.grp-h').allInnerTexts()).join() === '集合と位相,古典・現代幾何学,微分幾何学,位相幾何学', '定着度：大区分の見出し');
+ok((await page.locator('h3.grp-h').allInnerTexts()).join() === '集合と位相,古典幾何学,微分幾何学,位相幾何学', '定着度：大区分の見出し');
 ok(await over() <= 1, `定着度が横にはみ出さない（${await over()}px）`);
 
 // ---- 検索の分野の絞り込み：「幾何・微分幾何学」のように分かれる
@@ -72,6 +74,14 @@ await page.goto(U + '#map'); await page.waitForTimeout(1200);
 ok(await page.locator('svg.radar').count() === 0 && (await page.locator('.card-row .nm').allInnerTexts()).join() === '代数幾何学', '大学院の定着度：1分野なのでレーダー図は出さない');
 await page.goto(U + '#units=AG-62'); await page.waitForTimeout(1500);
 ok(await page.locator('.urow[data-u]').count() >= 10 && (await page.locator('.urow.unassigned').innerText()).includes(`${agN}問`), '代数幾何学の単元別：単元はあり、問題はすべて単元未割り当て');
+// v0.20（Phase 5）：旧名で検索しても、その分野の問題が見つかる（分野名の変更の前に覚えた名前で探せる）
+for (const [q, key] of [['線形幾何', 'GE-15'], ['応用数学', 'OT-23']]) {
+  await page.goto(U + '#search=' + encodeURIComponent(q)); await page.waitForTimeout(1500);
+  const ids = await page.locator('.results .res-row').evaluateAll(bs => bs.map(b => b.dataset.pid));
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+  const inField = new Set(idx.problems.filter(e => e.f === key).map(e => e.id));
+  ok(ids.length > 0 && ids.filter(id => inField.has(id)).length >= Math.min(10, ids.length / 2), `旧名「${q}」で検索すると ${key} の問題が出る（${ids.filter(id => inField.has(id)).length}/${ids.length}）`);
+}
 ok(page.errors.length === 0, 'ページのエラーなし ' + page.errors);
 
 await ctx.close(); await browser.close(); srv.close();
