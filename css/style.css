@@ -1250,7 +1250,7 @@ ul.wb-list li { margin: 4px 0; }
 .rxp-bg { fill: var(--g-bg); }
 .rxp-grid line { stroke: var(--g-grid); stroke-width: 1; }
 .rxp-axis line { stroke: var(--g-axis); stroke-width: 1.2; }
-.rxp-ticks text { fill: var(--g-label); font-size: 11px; }
+.rxp-ticks text { fill: var(--ink-2); font-size: 11px; }   /* v0.22（Phase 7）：--g-label では講義の中で 3.7:1 だった（11px の文字は 4.5:1 が要る） */
 .rxp-axname text { fill: var(--ink-2); font-size: 12px; font-style: italic; }
 .rxp-plabel { fill: var(--ink); font-size: 12px; paint-order: stroke; stroke: var(--g-bg); stroke-width: 3px; stroke-linejoin: round; }
 .rxp-line { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1580,7 +1580,7 @@ details.lx-proof > summary { cursor: pointer; display: flex; gap: 8px; align-ite
 /* v0.19（Phase 4）：証明の練習を定理ごとに・空欄補充・自力で記述 */
 .lx-pgroup { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .lx-pchips { display: flex; flex-wrap: wrap; gap: 6px; }
-.lx-pchips .chip { display: inline-flex; align-items: center; font-size: 13px; min-height: 36px; padding: 2px 12px; text-decoration: none; }
+.lx-pchips .chip { display: inline-flex; align-items: center; font-size: 13px; min-height: 44px; padding: 2px 12px; text-decoration: none; }
 .pf-blanks { display: grid; gap: 8px; margin: 10px 0; }
 .pf-blank { display: flex; align-items: center; gap: 8px; }
 .pf-blank span { font-weight: 700; min-width: 1.4em; }
@@ -1609,3 +1609,14 @@ details.lx-proof > summary { cursor: pointer; display: flex; gap: 8px; align-ite
 .rc-due { background: var(--warn-soft); color: var(--warn-ink); }
 .rc-seen { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
 @media (max-width: 480px) { .rc-grades { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* v0.22（Phase 7）：品質の検証で見つけたもの。ダークの種類の札（定義・定理・証明）は 3.2:1 だった → 4.5:1 以上に */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lx-kind { color: var(--accent); } }
+:root[data-theme="dark"] .lx-kind { color: var(--accent); }
+/* 押せる物を 44px 以上に（学ぶ・ワークベンチの新しい画面で足したもの） */
+.rc-mark, .pf-item-b .btn, .rc-grades .btn, .lx-toc .rx-toc-i { min-height: 44px; }
+.lx-toc .rx-toc-i { display: flex; align-items: center; }
+.wb .wb-mode button, .wb .wb-sub button { min-height: 44px; }
+.lx-page .btn.small, .pf-page .btn.small, .lx-card-page .btn.small, .rc-grades .btn.small { min-height: 44px; }   /* .btn.small（34px）より強く */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lx-check-k, :root:not([data-theme="light"]) .lx-tool-k { color: var(--accent); } }
+:root[data-theme="dark"] .lx-check-k, :root[data-theme="dark"] .lx-tool-k { color: var(--accent); }   /* ダークで 3.9:1・4.2:1 だった */
