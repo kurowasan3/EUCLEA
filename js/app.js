@@ -547,7 +547,10 @@ async function withKB(fn) {
   }
   fn();
 }
-const kbCtx = () => ({ problemTitle: (p) => entryById.get(p)?.th || '', techName: (t) => (TECH && TECH.byId.get(t) ? TECH.byId.get(t).name.replace(/\*\*/g, '') : t), richUsage: KB.usage });
+// 問題の主題（th）は作成の段階で HTML にしてある（一覧は innerHTML にそのまま入れる）。概念・定理・講義・カードは
+// 受け取った文字列を esc するので、ここで文字に戻して渡す（二重にエスケープすると「$a&gt;0$」が数式のエラーになる。v0.22 で修正）
+const problemTitleText = (p) => { const th = entryById.get(p)?.th; if (!th) return ''; const t = document.createElement('template'); t.innerHTML = th; return t.content.textContent; };
+const kbCtx = () => ({ problemTitle: problemTitleText, techName: (t) => (TECH && TECH.byId.get(t) ? TECH.byId.get(t).name.replace(/\*\*/g, '') : t), richUsage: KB.usage });
 // ページの中の移動（仮定の番号など）：# リンクを使わない（画面の切り替えと衝突しないように）
 function kbJumps(root) {
   root.addEventListener('click', (ev) => {
@@ -618,7 +621,7 @@ const unitsOfField = (f) => ((LEARN && LEARN.units[f]) || []).map(([id, name]) =
 function unitNameOf(u) { const x = unitsOfField(u.split('.')[0]).find(y => y.id === u); return x ? x.name : u; }
 const learnCtx = () => ({
   K: KB.K, proofs: LEARN.proofs, fieldName: fieldNameOf, unitName: unitNameOf,
-  problemTitle: (p) => entryById.get(p)?.th || '',
+  problemTitle: problemTitleText,
   lectureTitle: (l) => LEARN.lectures.get(l)?.title || l,
   chapterOf: (l) => { for (const f of Object.values((LEARN.d.index || {}).fields || {})) for (const c of f.chapters || []) if (c.lectures.includes(l)) return c; return null; },
   inbound: (id, kinds) => M_LINKS.inboundOf(LEARN.L, id, kinds),
